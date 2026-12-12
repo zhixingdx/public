@@ -25,7 +25,6 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	BaseUserPortalPlus_DetailUserWithoutMask_FullMethodName             = "/api.base.user.BaseUserPortalPlus/DetailUserWithoutMask"
 	BaseUserPortalPlus_QueryThirdOAuthAccountWithoutMask_FullMethodName = "/api.base.user.BaseUserPortalPlus/QueryThirdOAuthAccountWithoutMask"
 	BaseUserPortalPlus_QueryOneUser_FullMethodName                      = "/api.base.user.BaseUserPortalPlus/QueryOneUser"
 	BaseUserPortalPlus_ResolveOAuthAccess_FullMethodName                = "/api.base.user.BaseUserPortalPlus/ResolveOAuthAccess"
@@ -76,8 +75,6 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseUserPortalPlusClient interface {
-	// 供受信业务服务通过内部 gRPC 读取未脱敏用户详情。
-	DetailUserWithoutMask(ctx context.Context, in *ResourceIDRequest, opts ...grpc.CallOption) (*UserDetailReply, error)
 	// 供受信业务服务通过内部 gRPC 查询未脱敏第三方账号绑定。
 	QueryThirdOAuthAccountWithoutMask(ctx context.Context, in *AccountLookupRequest, opts ...grpc.CallOption) (*ThirdOAuthAccountMultiReply, error)
 	// 供受信业务服务通过内部 gRPC 按精确条件查询单个用户。
@@ -177,16 +174,6 @@ type baseUserPortalPlusClient struct {
 
 func NewBaseUserPortalPlusClient(cc grpc.ClientConnInterface) BaseUserPortalPlusClient {
 	return &baseUserPortalPlusClient{cc}
-}
-
-func (c *baseUserPortalPlusClient) DetailUserWithoutMask(ctx context.Context, in *ResourceIDRequest, opts ...grpc.CallOption) (*UserDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(UserDetailReply)
-	err := c.cc.Invoke(ctx, BaseUserPortalPlus_DetailUserWithoutMask_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
 }
 
 func (c *baseUserPortalPlusClient) QueryThirdOAuthAccountWithoutMask(ctx context.Context, in *AccountLookupRequest, opts ...grpc.CallOption) (*ThirdOAuthAccountMultiReply, error) {
@@ -633,8 +620,6 @@ func (c *baseUserPortalPlusClient) OAuthGetUserInfo(ctx context.Context, in *OAu
 // All implementations must embed UnimplementedBaseUserPortalPlusServer
 // for forward compatibility.
 type BaseUserPortalPlusServer interface {
-	// 供受信业务服务通过内部 gRPC 读取未脱敏用户详情。
-	DetailUserWithoutMask(context.Context, *ResourceIDRequest) (*UserDetailReply, error)
 	// 供受信业务服务通过内部 gRPC 查询未脱敏第三方账号绑定。
 	QueryThirdOAuthAccountWithoutMask(context.Context, *AccountLookupRequest) (*ThirdOAuthAccountMultiReply, error)
 	// 供受信业务服务通过内部 gRPC 按精确条件查询单个用户。
@@ -736,9 +721,6 @@ type BaseUserPortalPlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedBaseUserPortalPlusServer struct{}
 
-func (UnimplementedBaseUserPortalPlusServer) DetailUserWithoutMask(context.Context, *ResourceIDRequest) (*UserDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method DetailUserWithoutMask not implemented")
-}
 func (UnimplementedBaseUserPortalPlusServer) QueryThirdOAuthAccountWithoutMask(context.Context, *AccountLookupRequest) (*ThirdOAuthAccountMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method QueryThirdOAuthAccountWithoutMask not implemented")
 }
@@ -890,24 +872,6 @@ func RegisterBaseUserPortalPlusServer(s grpc.ServiceRegistrar, srv BaseUserPorta
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&BaseUserPortalPlus_ServiceDesc, srv)
-}
-
-func _BaseUserPortalPlus_DetailUserWithoutMask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ResourceIDRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseUserPortalPlusServer).DetailUserWithoutMask(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseUserPortalPlus_DetailUserWithoutMask_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserPortalPlusServer).DetailUserWithoutMask(ctx, req.(*ResourceIDRequest))
-	}
-	return interceptor(ctx, in, info, handler)
 }
 
 func _BaseUserPortalPlus_QueryThirdOAuthAccountWithoutMask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -1709,10 +1673,6 @@ var BaseUserPortalPlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.base.user.BaseUserPortalPlus",
 	HandlerType: (*BaseUserPortalPlusServer)(nil),
 	Methods: []grpc.MethodDesc{
-		{
-			MethodName: "DetailUserWithoutMask",
-			Handler:    _BaseUserPortalPlus_DetailUserWithoutMask_Handler,
-		},
 		{
 			MethodName: "QueryThirdOAuthAccountWithoutMask",
 			Handler:    _BaseUserPortalPlus_QueryThirdOAuthAccountWithoutMask_Handler,

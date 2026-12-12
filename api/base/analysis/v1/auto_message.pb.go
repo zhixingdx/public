@@ -4888,6 +4888,150 @@ func (x *MultiAnalysisModelProfileRequest) GetIds() []string {
 	return nil
 }
 
+type AddAnalysisModelProfileRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// [必填] 模型配置稳定编码
+	Code string `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
+	// [必填] 配置语义版本
+	Version string `protobuf:"bytes,3,opt,name=version,proto3" json:"version,omitempty"`
+	// [必填] 通用模型能力 取值:asr,vad,diarization,alignment,ocr,vlm,llm
+	Capability string `protobuf:"bytes,4,opt,name=capability,proto3" json:"capability,omitempty"`
+	// [必填] Provider 编码
+	Provider string `protobuf:"bytes,5,opt,name=provider,proto3" json:"provider,omitempty"`
+	// [必填] 调用协议 取值:openai,openai_async,http_json,grpc
+	Protocol string `protobuf:"bytes,6,opt,name=protocol,proto3" json:"protocol,omitempty"`
+	// [必填] Endpoint 安全配置引用
+	EndpointRef string `protobuf:"bytes,7,opt,name=endpointRef,proto3" json:"endpointRef,omitempty"`
+	// [必填] 模型标识
+	Model string `protobuf:"bytes,8,opt,name=model,proto3" json:"model,omitempty"`
+	// 供应商模型版本
+	ModelVersion *string `protobuf:"bytes,9,opt,name=modelVersion,proto3,oneof" json:"modelVersion,omitempty"`
+	// timeout、并发、配额和输入输出预算
+	Limits *structpb.Struct `protobuf:"bytes,10,opt,name=limits,proto3" json:"limits,omitempty"`
+	// [必填] 模型凭据安全引用
+	SecretRef string `protobuf:"bytes,11,opt,name=secretRef,proto3" json:"secretRef,omitempty"`
+	// 简介
+	Summary *string `protobuf:"bytes,217,opt,name=summary,proto3,oneof" json:"summary,omitempty"`
+	// [必填] 标题
+	Title         string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AddAnalysisModelProfileRequest) Reset() {
+	*x = AddAnalysisModelProfileRequest{}
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AddAnalysisModelProfileRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AddAnalysisModelProfileRequest) ProtoMessage() {}
+
+func (x *AddAnalysisModelProfileRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AddAnalysisModelProfileRequest.ProtoReflect.Descriptor instead.
+func (*AddAnalysisModelProfileRequest) Descriptor() ([]byte, []int) {
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *AddAnalysisModelProfileRequest) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+func (x *AddAnalysisModelProfileRequest) GetVersion() string {
+	if x != nil {
+		return x.Version
+	}
+	return ""
+}
+
+func (x *AddAnalysisModelProfileRequest) GetCapability() string {
+	if x != nil {
+		return x.Capability
+	}
+	return ""
+}
+
+func (x *AddAnalysisModelProfileRequest) GetProvider() string {
+	if x != nil {
+		return x.Provider
+	}
+	return ""
+}
+
+func (x *AddAnalysisModelProfileRequest) GetProtocol() string {
+	if x != nil {
+		return x.Protocol
+	}
+	return ""
+}
+
+func (x *AddAnalysisModelProfileRequest) GetEndpointRef() string {
+	if x != nil {
+		return x.EndpointRef
+	}
+	return ""
+}
+
+func (x *AddAnalysisModelProfileRequest) GetModel() string {
+	if x != nil {
+		return x.Model
+	}
+	return ""
+}
+
+func (x *AddAnalysisModelProfileRequest) GetModelVersion() string {
+	if x != nil && x.ModelVersion != nil {
+		return *x.ModelVersion
+	}
+	return ""
+}
+
+func (x *AddAnalysisModelProfileRequest) GetLimits() *structpb.Struct {
+	if x != nil {
+		return x.Limits
+	}
+	return nil
+}
+
+func (x *AddAnalysisModelProfileRequest) GetSecretRef() string {
+	if x != nil {
+		return x.SecretRef
+	}
+	return ""
+}
+
+func (x *AddAnalysisModelProfileRequest) GetSummary() string {
+	if x != nil && x.Summary != nil {
+		return *x.Summary
+	}
+	return ""
+}
+
+func (x *AddAnalysisModelProfileRequest) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
 type QueryAnalysisModelProfileRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -4994,7 +5138,7 @@ type QueryAnalysisModelProfileRequest struct {
 
 func (x *QueryAnalysisModelProfileRequest) Reset() {
 	*x = QueryAnalysisModelProfileRequest{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[26]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5006,7 +5150,7 @@ func (x *QueryAnalysisModelProfileRequest) String() string {
 func (*QueryAnalysisModelProfileRequest) ProtoMessage() {}
 
 func (x *QueryAnalysisModelProfileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[26]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5019,7 +5163,7 @@ func (x *QueryAnalysisModelProfileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryAnalysisModelProfileRequest.ProtoReflect.Descriptor instead.
 func (*QueryAnalysisModelProfileRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{26}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *QueryAnalysisModelProfileRequest) GetId() string {
@@ -5471,7 +5615,7 @@ type ListAnalysisModelProfileRequest struct {
 
 func (x *ListAnalysisModelProfileRequest) Reset() {
 	*x = ListAnalysisModelProfileRequest{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[27]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5483,7 +5627,7 @@ func (x *ListAnalysisModelProfileRequest) String() string {
 func (*ListAnalysisModelProfileRequest) ProtoMessage() {}
 
 func (x *ListAnalysisModelProfileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[27]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5496,7 +5640,7 @@ func (x *ListAnalysisModelProfileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAnalysisModelProfileRequest.ProtoReflect.Descriptor instead.
 func (*ListAnalysisModelProfileRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{27}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *ListAnalysisModelProfileRequest) GetId() string {
@@ -5884,7 +6028,7 @@ type AnalysisOutputDetailReply struct {
 
 func (x *AnalysisOutputDetailReply) Reset() {
 	*x = AnalysisOutputDetailReply{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[28]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5896,7 +6040,7 @@ func (x *AnalysisOutputDetailReply) String() string {
 func (*AnalysisOutputDetailReply) ProtoMessage() {}
 
 func (x *AnalysisOutputDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[28]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5909,7 +6053,7 @@ func (x *AnalysisOutputDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisOutputDetailReply.ProtoReflect.Descriptor instead.
 func (*AnalysisOutputDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{28}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *AnalysisOutputDetailReply) GetId() string {
@@ -6040,7 +6184,7 @@ type AnalysisOutputMultiReply struct {
 
 func (x *AnalysisOutputMultiReply) Reset() {
 	*x = AnalysisOutputMultiReply{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[29]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6052,7 +6196,7 @@ func (x *AnalysisOutputMultiReply) String() string {
 func (*AnalysisOutputMultiReply) ProtoMessage() {}
 
 func (x *AnalysisOutputMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[29]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6065,7 +6209,7 @@ func (x *AnalysisOutputMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisOutputMultiReply.ProtoReflect.Descriptor instead.
 func (*AnalysisOutputMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{29}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *AnalysisOutputMultiReply) GetData() []*AnalysisOutputDetailReply {
@@ -6093,7 +6237,7 @@ type AnalysisOutputListReply struct {
 
 func (x *AnalysisOutputListReply) Reset() {
 	*x = AnalysisOutputListReply{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[30]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6105,7 +6249,7 @@ func (x *AnalysisOutputListReply) String() string {
 func (*AnalysisOutputListReply) ProtoMessage() {}
 
 func (x *AnalysisOutputListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[30]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6118,7 +6262,7 @@ func (x *AnalysisOutputListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisOutputListReply.ProtoReflect.Descriptor instead.
 func (*AnalysisOutputListReply) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{30}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *AnalysisOutputListReply) GetData() []*AnalysisOutputDetailReply {
@@ -6166,7 +6310,7 @@ type OneAnalysisOutputRequest struct {
 
 func (x *OneAnalysisOutputRequest) Reset() {
 	*x = OneAnalysisOutputRequest{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[31]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6178,7 +6322,7 @@ func (x *OneAnalysisOutputRequest) String() string {
 func (*OneAnalysisOutputRequest) ProtoMessage() {}
 
 func (x *OneAnalysisOutputRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[31]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6191,7 +6335,7 @@ func (x *OneAnalysisOutputRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneAnalysisOutputRequest.ProtoReflect.Descriptor instead.
 func (*OneAnalysisOutputRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{31}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *OneAnalysisOutputRequest) GetId() string {
@@ -6210,7 +6354,7 @@ type MultiAnalysisOutputRequest struct {
 
 func (x *MultiAnalysisOutputRequest) Reset() {
 	*x = MultiAnalysisOutputRequest{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[32]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6222,7 +6366,7 @@ func (x *MultiAnalysisOutputRequest) String() string {
 func (*MultiAnalysisOutputRequest) ProtoMessage() {}
 
 func (x *MultiAnalysisOutputRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[32]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6235,7 +6379,7 @@ func (x *MultiAnalysisOutputRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiAnalysisOutputRequest.ProtoReflect.Descriptor instead.
 func (*MultiAnalysisOutputRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{32}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *MultiAnalysisOutputRequest) GetIds() []string {
@@ -6270,7 +6414,7 @@ type AnalysisPipelineDetailReply struct {
 
 func (x *AnalysisPipelineDetailReply) Reset() {
 	*x = AnalysisPipelineDetailReply{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[33]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6282,7 +6426,7 @@ func (x *AnalysisPipelineDetailReply) String() string {
 func (*AnalysisPipelineDetailReply) ProtoMessage() {}
 
 func (x *AnalysisPipelineDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[33]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6295,7 +6439,7 @@ func (x *AnalysisPipelineDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisPipelineDetailReply.ProtoReflect.Descriptor instead.
 func (*AnalysisPipelineDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{33}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *AnalysisPipelineDetailReply) GetId() string {
@@ -6377,7 +6521,7 @@ type AnalysisPipelineMultiReply struct {
 
 func (x *AnalysisPipelineMultiReply) Reset() {
 	*x = AnalysisPipelineMultiReply{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[34]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6389,7 +6533,7 @@ func (x *AnalysisPipelineMultiReply) String() string {
 func (*AnalysisPipelineMultiReply) ProtoMessage() {}
 
 func (x *AnalysisPipelineMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[34]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6402,7 +6546,7 @@ func (x *AnalysisPipelineMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisPipelineMultiReply.ProtoReflect.Descriptor instead.
 func (*AnalysisPipelineMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{34}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *AnalysisPipelineMultiReply) GetData() []*AnalysisPipelineDetailReply {
@@ -6437,7 +6581,7 @@ type AnalysisPipelineRowsItem struct {
 
 func (x *AnalysisPipelineRowsItem) Reset() {
 	*x = AnalysisPipelineRowsItem{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[35]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6449,7 +6593,7 @@ func (x *AnalysisPipelineRowsItem) String() string {
 func (*AnalysisPipelineRowsItem) ProtoMessage() {}
 
 func (x *AnalysisPipelineRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[35]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6462,7 +6606,7 @@ func (x *AnalysisPipelineRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisPipelineRowsItem.ProtoReflect.Descriptor instead.
 func (*AnalysisPipelineRowsItem) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{35}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *AnalysisPipelineRowsItem) GetId() string {
@@ -6544,7 +6688,7 @@ type AnalysisPipelineRowsReply struct {
 
 func (x *AnalysisPipelineRowsReply) Reset() {
 	*x = AnalysisPipelineRowsReply{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[36]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6556,7 +6700,7 @@ func (x *AnalysisPipelineRowsReply) String() string {
 func (*AnalysisPipelineRowsReply) ProtoMessage() {}
 
 func (x *AnalysisPipelineRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[36]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6569,7 +6713,7 @@ func (x *AnalysisPipelineRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisPipelineRowsReply.ProtoReflect.Descriptor instead.
 func (*AnalysisPipelineRowsReply) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{36}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *AnalysisPipelineRowsReply) GetData() []*AnalysisPipelineRowsItem {
@@ -6597,7 +6741,7 @@ type AnalysisPipelineListReply struct {
 
 func (x *AnalysisPipelineListReply) Reset() {
 	*x = AnalysisPipelineListReply{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[37]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6609,7 +6753,7 @@ func (x *AnalysisPipelineListReply) String() string {
 func (*AnalysisPipelineListReply) ProtoMessage() {}
 
 func (x *AnalysisPipelineListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[37]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6622,7 +6766,7 @@ func (x *AnalysisPipelineListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisPipelineListReply.ProtoReflect.Descriptor instead.
 func (*AnalysisPipelineListReply) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{37}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *AnalysisPipelineListReply) GetData() []*AnalysisPipelineRowsItem {
@@ -6670,7 +6814,7 @@ type OneAnalysisPipelineRequest struct {
 
 func (x *OneAnalysisPipelineRequest) Reset() {
 	*x = OneAnalysisPipelineRequest{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[38]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6682,7 +6826,7 @@ func (x *OneAnalysisPipelineRequest) String() string {
 func (*OneAnalysisPipelineRequest) ProtoMessage() {}
 
 func (x *OneAnalysisPipelineRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[38]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6695,7 +6839,7 @@ func (x *OneAnalysisPipelineRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneAnalysisPipelineRequest.ProtoReflect.Descriptor instead.
 func (*OneAnalysisPipelineRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{38}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *OneAnalysisPipelineRequest) GetId() string {
@@ -6714,7 +6858,7 @@ type MultiAnalysisPipelineRequest struct {
 
 func (x *MultiAnalysisPipelineRequest) Reset() {
 	*x = MultiAnalysisPipelineRequest{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[39]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6726,7 +6870,7 @@ func (x *MultiAnalysisPipelineRequest) String() string {
 func (*MultiAnalysisPipelineRequest) ProtoMessage() {}
 
 func (x *MultiAnalysisPipelineRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[39]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6739,7 +6883,7 @@ func (x *MultiAnalysisPipelineRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiAnalysisPipelineRequest.ProtoReflect.Descriptor instead.
 func (*MultiAnalysisPipelineRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{39}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *MultiAnalysisPipelineRequest) GetIds() []string {
@@ -6814,7 +6958,7 @@ type QueryAnalysisPipelineRequest struct {
 
 func (x *QueryAnalysisPipelineRequest) Reset() {
 	*x = QueryAnalysisPipelineRequest{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[40]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6826,7 +6970,7 @@ func (x *QueryAnalysisPipelineRequest) String() string {
 func (*QueryAnalysisPipelineRequest) ProtoMessage() {}
 
 func (x *QueryAnalysisPipelineRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[40]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6839,7 +6983,7 @@ func (x *QueryAnalysisPipelineRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryAnalysisPipelineRequest.ProtoReflect.Descriptor instead.
 func (*QueryAnalysisPipelineRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{40}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *QueryAnalysisPipelineRequest) GetId() string {
@@ -7117,7 +7261,7 @@ type ListAnalysisPipelineRequest struct {
 
 func (x *ListAnalysisPipelineRequest) Reset() {
 	*x = ListAnalysisPipelineRequest{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[41]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7129,7 +7273,7 @@ func (x *ListAnalysisPipelineRequest) String() string {
 func (*ListAnalysisPipelineRequest) ProtoMessage() {}
 
 func (x *ListAnalysisPipelineRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[41]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7142,7 +7286,7 @@ func (x *ListAnalysisPipelineRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAnalysisPipelineRequest.ProtoReflect.Descriptor instead.
 func (*ListAnalysisPipelineRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{41}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *ListAnalysisPipelineRequest) GetId() string {
@@ -7387,7 +7531,7 @@ type AnalysisPipelineDraftInput struct {
 
 func (x *AnalysisPipelineDraftInput) Reset() {
 	*x = AnalysisPipelineDraftInput{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[42]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7399,7 +7543,7 @@ func (x *AnalysisPipelineDraftInput) String() string {
 func (*AnalysisPipelineDraftInput) ProtoMessage() {}
 
 func (x *AnalysisPipelineDraftInput) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[42]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7412,7 +7556,7 @@ func (x *AnalysisPipelineDraftInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisPipelineDraftInput.ProtoReflect.Descriptor instead.
 func (*AnalysisPipelineDraftInput) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{42}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *AnalysisPipelineDraftInput) GetAnalysisSchemaHash() string {
@@ -7511,7 +7655,7 @@ type AddAnalysisPipelineRequest struct {
 
 func (x *AddAnalysisPipelineRequest) Reset() {
 	*x = AddAnalysisPipelineRequest{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[43]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7523,7 +7667,7 @@ func (x *AddAnalysisPipelineRequest) String() string {
 func (*AddAnalysisPipelineRequest) ProtoMessage() {}
 
 func (x *AddAnalysisPipelineRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[43]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7536,7 +7680,7 @@ func (x *AddAnalysisPipelineRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddAnalysisPipelineRequest.ProtoReflect.Descriptor instead.
 func (*AddAnalysisPipelineRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{43}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *AddAnalysisPipelineRequest) GetCode() string {
@@ -7564,7 +7708,7 @@ type AddAnalysisPipelineDraftRequest struct {
 
 func (x *AddAnalysisPipelineDraftRequest) Reset() {
 	*x = AddAnalysisPipelineDraftRequest{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[44]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7576,7 +7720,7 @@ func (x *AddAnalysisPipelineDraftRequest) String() string {
 func (*AddAnalysisPipelineDraftRequest) ProtoMessage() {}
 
 func (x *AddAnalysisPipelineDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[44]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7589,7 +7733,7 @@ func (x *AddAnalysisPipelineDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddAnalysisPipelineDraftRequest.ProtoReflect.Descriptor instead.
 func (*AddAnalysisPipelineDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{44}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *AddAnalysisPipelineDraftRequest) GetId() string {
@@ -7624,7 +7768,7 @@ type EditAnalysisPipelineDraftRequest struct {
 
 func (x *EditAnalysisPipelineDraftRequest) Reset() {
 	*x = EditAnalysisPipelineDraftRequest{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[45]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7636,7 +7780,7 @@ func (x *EditAnalysisPipelineDraftRequest) String() string {
 func (*EditAnalysisPipelineDraftRequest) ProtoMessage() {}
 
 func (x *EditAnalysisPipelineDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[45]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7649,7 +7793,7 @@ func (x *EditAnalysisPipelineDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditAnalysisPipelineDraftRequest.ProtoReflect.Descriptor instead.
 func (*EditAnalysisPipelineDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{45}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *EditAnalysisPipelineDraftRequest) GetId() string {
@@ -7683,7 +7827,7 @@ type PublishAnalysisPipelineDraftRequest struct {
 
 func (x *PublishAnalysisPipelineDraftRequest) Reset() {
 	*x = PublishAnalysisPipelineDraftRequest{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[46]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7695,7 +7839,7 @@ func (x *PublishAnalysisPipelineDraftRequest) String() string {
 func (*PublishAnalysisPipelineDraftRequest) ProtoMessage() {}
 
 func (x *PublishAnalysisPipelineDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[46]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7708,7 +7852,7 @@ func (x *PublishAnalysisPipelineDraftRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use PublishAnalysisPipelineDraftRequest.ProtoReflect.Descriptor instead.
 func (*PublishAnalysisPipelineDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{46}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *PublishAnalysisPipelineDraftRequest) GetId() string {
@@ -7735,7 +7879,7 @@ type DelAnalysisPipelineDraftRequest struct {
 
 func (x *DelAnalysisPipelineDraftRequest) Reset() {
 	*x = DelAnalysisPipelineDraftRequest{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[47]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7747,7 +7891,7 @@ func (x *DelAnalysisPipelineDraftRequest) String() string {
 func (*DelAnalysisPipelineDraftRequest) ProtoMessage() {}
 
 func (x *DelAnalysisPipelineDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[47]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7760,7 +7904,7 @@ func (x *DelAnalysisPipelineDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DelAnalysisPipelineDraftRequest.ProtoReflect.Descriptor instead.
 func (*DelAnalysisPipelineDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{47}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *DelAnalysisPipelineDraftRequest) GetId() string {
@@ -7789,7 +7933,7 @@ type ActivateAnalysisPipelineVersionRequest struct {
 
 func (x *ActivateAnalysisPipelineVersionRequest) Reset() {
 	*x = ActivateAnalysisPipelineVersionRequest{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[48]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7801,7 +7945,7 @@ func (x *ActivateAnalysisPipelineVersionRequest) String() string {
 func (*ActivateAnalysisPipelineVersionRequest) ProtoMessage() {}
 
 func (x *ActivateAnalysisPipelineVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[48]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7814,7 +7958,7 @@ func (x *ActivateAnalysisPipelineVersionRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use ActivateAnalysisPipelineVersionRequest.ProtoReflect.Descriptor instead.
 func (*ActivateAnalysisPipelineVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{48}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *ActivateAnalysisPipelineVersionRequest) GetId() string {
@@ -7885,7 +8029,7 @@ type AnalysisPipelineVersionDetailReply struct {
 
 func (x *AnalysisPipelineVersionDetailReply) Reset() {
 	*x = AnalysisPipelineVersionDetailReply{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[49]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7897,7 +8041,7 @@ func (x *AnalysisPipelineVersionDetailReply) String() string {
 func (*AnalysisPipelineVersionDetailReply) ProtoMessage() {}
 
 func (x *AnalysisPipelineVersionDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[49]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7910,7 +8054,7 @@ func (x *AnalysisPipelineVersionDetailReply) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use AnalysisPipelineVersionDetailReply.ProtoReflect.Descriptor instead.
 func (*AnalysisPipelineVersionDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{49}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *AnalysisPipelineVersionDetailReply) GetId() string {
@@ -8083,7 +8227,7 @@ type AnalysisPipelineVersionMultiReply struct {
 
 func (x *AnalysisPipelineVersionMultiReply) Reset() {
 	*x = AnalysisPipelineVersionMultiReply{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[50]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8095,7 +8239,7 @@ func (x *AnalysisPipelineVersionMultiReply) String() string {
 func (*AnalysisPipelineVersionMultiReply) ProtoMessage() {}
 
 func (x *AnalysisPipelineVersionMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[50]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8108,7 +8252,7 @@ func (x *AnalysisPipelineVersionMultiReply) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use AnalysisPipelineVersionMultiReply.ProtoReflect.Descriptor instead.
 func (*AnalysisPipelineVersionMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{50}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *AnalysisPipelineVersionMultiReply) GetData() []*AnalysisPipelineVersionDetailReply {
@@ -8170,7 +8314,7 @@ type AnalysisPipelineVersionRowsItem struct {
 
 func (x *AnalysisPipelineVersionRowsItem) Reset() {
 	*x = AnalysisPipelineVersionRowsItem{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[51]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8182,7 +8326,7 @@ func (x *AnalysisPipelineVersionRowsItem) String() string {
 func (*AnalysisPipelineVersionRowsItem) ProtoMessage() {}
 
 func (x *AnalysisPipelineVersionRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[51]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8195,7 +8339,7 @@ func (x *AnalysisPipelineVersionRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisPipelineVersionRowsItem.ProtoReflect.Descriptor instead.
 func (*AnalysisPipelineVersionRowsItem) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{51}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *AnalysisPipelineVersionRowsItem) GetId() string {
@@ -8361,7 +8505,7 @@ type AnalysisPipelineVersionRowsReply struct {
 
 func (x *AnalysisPipelineVersionRowsReply) Reset() {
 	*x = AnalysisPipelineVersionRowsReply{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[52]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8373,7 +8517,7 @@ func (x *AnalysisPipelineVersionRowsReply) String() string {
 func (*AnalysisPipelineVersionRowsReply) ProtoMessage() {}
 
 func (x *AnalysisPipelineVersionRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[52]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8386,7 +8530,7 @@ func (x *AnalysisPipelineVersionRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisPipelineVersionRowsReply.ProtoReflect.Descriptor instead.
 func (*AnalysisPipelineVersionRowsReply) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{52}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *AnalysisPipelineVersionRowsReply) GetData() []*AnalysisPipelineVersionRowsItem {
@@ -8414,7 +8558,7 @@ type AnalysisPipelineVersionListReply struct {
 
 func (x *AnalysisPipelineVersionListReply) Reset() {
 	*x = AnalysisPipelineVersionListReply{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[53]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8426,7 +8570,7 @@ func (x *AnalysisPipelineVersionListReply) String() string {
 func (*AnalysisPipelineVersionListReply) ProtoMessage() {}
 
 func (x *AnalysisPipelineVersionListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[53]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8439,7 +8583,7 @@ func (x *AnalysisPipelineVersionListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisPipelineVersionListReply.ProtoReflect.Descriptor instead.
 func (*AnalysisPipelineVersionListReply) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{53}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *AnalysisPipelineVersionListReply) GetData() []*AnalysisPipelineVersionRowsItem {
@@ -8487,7 +8631,7 @@ type OneAnalysisPipelineVersionRequest struct {
 
 func (x *OneAnalysisPipelineVersionRequest) Reset() {
 	*x = OneAnalysisPipelineVersionRequest{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[54]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8499,7 +8643,7 @@ func (x *OneAnalysisPipelineVersionRequest) String() string {
 func (*OneAnalysisPipelineVersionRequest) ProtoMessage() {}
 
 func (x *OneAnalysisPipelineVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[54]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8512,7 +8656,7 @@ func (x *OneAnalysisPipelineVersionRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use OneAnalysisPipelineVersionRequest.ProtoReflect.Descriptor instead.
 func (*OneAnalysisPipelineVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{54}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *OneAnalysisPipelineVersionRequest) GetId() string {
@@ -8531,7 +8675,7 @@ type MultiAnalysisPipelineVersionRequest struct {
 
 func (x *MultiAnalysisPipelineVersionRequest) Reset() {
 	*x = MultiAnalysisPipelineVersionRequest{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[55]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8543,7 +8687,7 @@ func (x *MultiAnalysisPipelineVersionRequest) String() string {
 func (*MultiAnalysisPipelineVersionRequest) ProtoMessage() {}
 
 func (x *MultiAnalysisPipelineVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[55]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8556,7 +8700,7 @@ func (x *MultiAnalysisPipelineVersionRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use MultiAnalysisPipelineVersionRequest.ProtoReflect.Descriptor instead.
 func (*MultiAnalysisPipelineVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{55}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *MultiAnalysisPipelineVersionRequest) GetIds() []string {
@@ -8696,7 +8840,7 @@ type QueryAnalysisPipelineVersionRequest struct {
 
 func (x *QueryAnalysisPipelineVersionRequest) Reset() {
 	*x = QueryAnalysisPipelineVersionRequest{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[56]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8708,7 +8852,7 @@ func (x *QueryAnalysisPipelineVersionRequest) String() string {
 func (*QueryAnalysisPipelineVersionRequest) ProtoMessage() {}
 
 func (x *QueryAnalysisPipelineVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[56]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8721,7 +8865,7 @@ func (x *QueryAnalysisPipelineVersionRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use QueryAnalysisPipelineVersionRequest.ProtoReflect.Descriptor instead.
 func (*QueryAnalysisPipelineVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{56}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *QueryAnalysisPipelineVersionRequest) GetId() string {
@@ -9281,7 +9425,7 @@ type ListAnalysisPipelineVersionRequest struct {
 
 func (x *ListAnalysisPipelineVersionRequest) Reset() {
 	*x = ListAnalysisPipelineVersionRequest{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[57]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9293,7 +9437,7 @@ func (x *ListAnalysisPipelineVersionRequest) String() string {
 func (*ListAnalysisPipelineVersionRequest) ProtoMessage() {}
 
 func (x *ListAnalysisPipelineVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[57]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9306,7 +9450,7 @@ func (x *ListAnalysisPipelineVersionRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ListAnalysisPipelineVersionRequest.ProtoReflect.Descriptor instead.
 func (*ListAnalysisPipelineVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{57}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *ListAnalysisPipelineVersionRequest) GetId() string {
@@ -9761,7 +9905,7 @@ type AnalysisSchemaDetailReply struct {
 
 func (x *AnalysisSchemaDetailReply) Reset() {
 	*x = AnalysisSchemaDetailReply{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[58]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9773,7 +9917,7 @@ func (x *AnalysisSchemaDetailReply) String() string {
 func (*AnalysisSchemaDetailReply) ProtoMessage() {}
 
 func (x *AnalysisSchemaDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[58]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9786,7 +9930,7 @@ func (x *AnalysisSchemaDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisSchemaDetailReply.ProtoReflect.Descriptor instead.
 func (*AnalysisSchemaDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{58}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *AnalysisSchemaDetailReply) GetId() string {
@@ -9868,7 +10012,7 @@ type AnalysisSchemaMultiReply struct {
 
 func (x *AnalysisSchemaMultiReply) Reset() {
 	*x = AnalysisSchemaMultiReply{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[59]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9880,7 +10024,7 @@ func (x *AnalysisSchemaMultiReply) String() string {
 func (*AnalysisSchemaMultiReply) ProtoMessage() {}
 
 func (x *AnalysisSchemaMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[59]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9893,7 +10037,7 @@ func (x *AnalysisSchemaMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisSchemaMultiReply.ProtoReflect.Descriptor instead.
 func (*AnalysisSchemaMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{59}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *AnalysisSchemaMultiReply) GetData() []*AnalysisSchemaDetailReply {
@@ -9928,7 +10072,7 @@ type AnalysisSchemaRowsItem struct {
 
 func (x *AnalysisSchemaRowsItem) Reset() {
 	*x = AnalysisSchemaRowsItem{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[60]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9940,7 +10084,7 @@ func (x *AnalysisSchemaRowsItem) String() string {
 func (*AnalysisSchemaRowsItem) ProtoMessage() {}
 
 func (x *AnalysisSchemaRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[60]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9953,7 +10097,7 @@ func (x *AnalysisSchemaRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisSchemaRowsItem.ProtoReflect.Descriptor instead.
 func (*AnalysisSchemaRowsItem) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{60}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *AnalysisSchemaRowsItem) GetId() string {
@@ -10035,7 +10179,7 @@ type AnalysisSchemaRowsReply struct {
 
 func (x *AnalysisSchemaRowsReply) Reset() {
 	*x = AnalysisSchemaRowsReply{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[61]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10047,7 +10191,7 @@ func (x *AnalysisSchemaRowsReply) String() string {
 func (*AnalysisSchemaRowsReply) ProtoMessage() {}
 
 func (x *AnalysisSchemaRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[61]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10060,7 +10204,7 @@ func (x *AnalysisSchemaRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisSchemaRowsReply.ProtoReflect.Descriptor instead.
 func (*AnalysisSchemaRowsReply) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{61}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *AnalysisSchemaRowsReply) GetData() []*AnalysisSchemaRowsItem {
@@ -10088,7 +10232,7 @@ type AnalysisSchemaListReply struct {
 
 func (x *AnalysisSchemaListReply) Reset() {
 	*x = AnalysisSchemaListReply{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[62]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10100,7 +10244,7 @@ func (x *AnalysisSchemaListReply) String() string {
 func (*AnalysisSchemaListReply) ProtoMessage() {}
 
 func (x *AnalysisSchemaListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[62]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10113,7 +10257,7 @@ func (x *AnalysisSchemaListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisSchemaListReply.ProtoReflect.Descriptor instead.
 func (*AnalysisSchemaListReply) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{62}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *AnalysisSchemaListReply) GetData() []*AnalysisSchemaRowsItem {
@@ -10161,7 +10305,7 @@ type OneAnalysisSchemaRequest struct {
 
 func (x *OneAnalysisSchemaRequest) Reset() {
 	*x = OneAnalysisSchemaRequest{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[63]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10173,7 +10317,7 @@ func (x *OneAnalysisSchemaRequest) String() string {
 func (*OneAnalysisSchemaRequest) ProtoMessage() {}
 
 func (x *OneAnalysisSchemaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[63]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10186,7 +10330,7 @@ func (x *OneAnalysisSchemaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneAnalysisSchemaRequest.ProtoReflect.Descriptor instead.
 func (*OneAnalysisSchemaRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{63}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *OneAnalysisSchemaRequest) GetId() string {
@@ -10205,7 +10349,7 @@ type MultiAnalysisSchemaRequest struct {
 
 func (x *MultiAnalysisSchemaRequest) Reset() {
 	*x = MultiAnalysisSchemaRequest{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[64]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10217,7 +10361,7 @@ func (x *MultiAnalysisSchemaRequest) String() string {
 func (*MultiAnalysisSchemaRequest) ProtoMessage() {}
 
 func (x *MultiAnalysisSchemaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[64]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10230,7 +10374,7 @@ func (x *MultiAnalysisSchemaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiAnalysisSchemaRequest.ProtoReflect.Descriptor instead.
 func (*MultiAnalysisSchemaRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{64}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *MultiAnalysisSchemaRequest) GetIds() []string {
@@ -10305,7 +10449,7 @@ type QueryAnalysisSchemaRequest struct {
 
 func (x *QueryAnalysisSchemaRequest) Reset() {
 	*x = QueryAnalysisSchemaRequest{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[65]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10317,7 +10461,7 @@ func (x *QueryAnalysisSchemaRequest) String() string {
 func (*QueryAnalysisSchemaRequest) ProtoMessage() {}
 
 func (x *QueryAnalysisSchemaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[65]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10330,7 +10474,7 @@ func (x *QueryAnalysisSchemaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryAnalysisSchemaRequest.ProtoReflect.Descriptor instead.
 func (*QueryAnalysisSchemaRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{65}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *QueryAnalysisSchemaRequest) GetId() string {
@@ -10608,7 +10752,7 @@ type ListAnalysisSchemaRequest struct {
 
 func (x *ListAnalysisSchemaRequest) Reset() {
 	*x = ListAnalysisSchemaRequest{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[66]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10620,7 +10764,7 @@ func (x *ListAnalysisSchemaRequest) String() string {
 func (*ListAnalysisSchemaRequest) ProtoMessage() {}
 
 func (x *ListAnalysisSchemaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[66]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10633,7 +10777,7 @@ func (x *ListAnalysisSchemaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAnalysisSchemaRequest.ProtoReflect.Descriptor instead.
 func (*ListAnalysisSchemaRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{66}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *ListAnalysisSchemaRequest) GetId() string {
@@ -10862,7 +11006,7 @@ type AnalysisSchemaDraftInput struct {
 
 func (x *AnalysisSchemaDraftInput) Reset() {
 	*x = AnalysisSchemaDraftInput{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[67]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10874,7 +11018,7 @@ func (x *AnalysisSchemaDraftInput) String() string {
 func (*AnalysisSchemaDraftInput) ProtoMessage() {}
 
 func (x *AnalysisSchemaDraftInput) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[67]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10887,7 +11031,7 @@ func (x *AnalysisSchemaDraftInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisSchemaDraftInput.ProtoReflect.Descriptor instead.
 func (*AnalysisSchemaDraftInput) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{67}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *AnalysisSchemaDraftInput) GetSchema() *structpb.Struct {
@@ -10930,7 +11074,7 @@ type AddAnalysisSchemaRequest struct {
 
 func (x *AddAnalysisSchemaRequest) Reset() {
 	*x = AddAnalysisSchemaRequest{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[68]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10942,7 +11086,7 @@ func (x *AddAnalysisSchemaRequest) String() string {
 func (*AddAnalysisSchemaRequest) ProtoMessage() {}
 
 func (x *AddAnalysisSchemaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[68]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10955,7 +11099,7 @@ func (x *AddAnalysisSchemaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddAnalysisSchemaRequest.ProtoReflect.Descriptor instead.
 func (*AddAnalysisSchemaRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{68}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *AddAnalysisSchemaRequest) GetCode() string {
@@ -10983,7 +11127,7 @@ type AddAnalysisSchemaDraftRequest struct {
 
 func (x *AddAnalysisSchemaDraftRequest) Reset() {
 	*x = AddAnalysisSchemaDraftRequest{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[69]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10995,7 +11139,7 @@ func (x *AddAnalysisSchemaDraftRequest) String() string {
 func (*AddAnalysisSchemaDraftRequest) ProtoMessage() {}
 
 func (x *AddAnalysisSchemaDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[69]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11008,7 +11152,7 @@ func (x *AddAnalysisSchemaDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddAnalysisSchemaDraftRequest.ProtoReflect.Descriptor instead.
 func (*AddAnalysisSchemaDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{69}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *AddAnalysisSchemaDraftRequest) GetId() string {
@@ -11043,7 +11187,7 @@ type EditAnalysisSchemaDraftRequest struct {
 
 func (x *EditAnalysisSchemaDraftRequest) Reset() {
 	*x = EditAnalysisSchemaDraftRequest{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[70]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11055,7 +11199,7 @@ func (x *EditAnalysisSchemaDraftRequest) String() string {
 func (*EditAnalysisSchemaDraftRequest) ProtoMessage() {}
 
 func (x *EditAnalysisSchemaDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[70]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11068,7 +11212,7 @@ func (x *EditAnalysisSchemaDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditAnalysisSchemaDraftRequest.ProtoReflect.Descriptor instead.
 func (*EditAnalysisSchemaDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{70}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *EditAnalysisSchemaDraftRequest) GetId() string {
@@ -11102,7 +11246,7 @@ type PublishAnalysisSchemaDraftRequest struct {
 
 func (x *PublishAnalysisSchemaDraftRequest) Reset() {
 	*x = PublishAnalysisSchemaDraftRequest{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[71]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11114,7 +11258,7 @@ func (x *PublishAnalysisSchemaDraftRequest) String() string {
 func (*PublishAnalysisSchemaDraftRequest) ProtoMessage() {}
 
 func (x *PublishAnalysisSchemaDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[71]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11127,7 +11271,7 @@ func (x *PublishAnalysisSchemaDraftRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use PublishAnalysisSchemaDraftRequest.ProtoReflect.Descriptor instead.
 func (*PublishAnalysisSchemaDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{71}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *PublishAnalysisSchemaDraftRequest) GetId() string {
@@ -11154,7 +11298,7 @@ type DelAnalysisSchemaDraftRequest struct {
 
 func (x *DelAnalysisSchemaDraftRequest) Reset() {
 	*x = DelAnalysisSchemaDraftRequest{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[72]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11166,7 +11310,7 @@ func (x *DelAnalysisSchemaDraftRequest) String() string {
 func (*DelAnalysisSchemaDraftRequest) ProtoMessage() {}
 
 func (x *DelAnalysisSchemaDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[72]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11179,7 +11323,7 @@ func (x *DelAnalysisSchemaDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DelAnalysisSchemaDraftRequest.ProtoReflect.Descriptor instead.
 func (*DelAnalysisSchemaDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{72}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *DelAnalysisSchemaDraftRequest) GetId() string {
@@ -11208,7 +11352,7 @@ type ActivateAnalysisSchemaVersionRequest struct {
 
 func (x *ActivateAnalysisSchemaVersionRequest) Reset() {
 	*x = ActivateAnalysisSchemaVersionRequest{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[73]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11220,7 +11364,7 @@ func (x *ActivateAnalysisSchemaVersionRequest) String() string {
 func (*ActivateAnalysisSchemaVersionRequest) ProtoMessage() {}
 
 func (x *ActivateAnalysisSchemaVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[73]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11233,7 +11377,7 @@ func (x *ActivateAnalysisSchemaVersionRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use ActivateAnalysisSchemaVersionRequest.ProtoReflect.Descriptor instead.
 func (*ActivateAnalysisSchemaVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{73}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *ActivateAnalysisSchemaVersionRequest) GetId() string {
@@ -11288,7 +11432,7 @@ type AnalysisSchemaVersionDetailReply struct {
 
 func (x *AnalysisSchemaVersionDetailReply) Reset() {
 	*x = AnalysisSchemaVersionDetailReply{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[74]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11300,7 +11444,7 @@ func (x *AnalysisSchemaVersionDetailReply) String() string {
 func (*AnalysisSchemaVersionDetailReply) ProtoMessage() {}
 
 func (x *AnalysisSchemaVersionDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[74]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11313,7 +11457,7 @@ func (x *AnalysisSchemaVersionDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisSchemaVersionDetailReply.ProtoReflect.Descriptor instead.
 func (*AnalysisSchemaVersionDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{74}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *AnalysisSchemaVersionDetailReply) GetId() string {
@@ -11430,7 +11574,7 @@ type AnalysisSchemaVersionMultiReply struct {
 
 func (x *AnalysisSchemaVersionMultiReply) Reset() {
 	*x = AnalysisSchemaVersionMultiReply{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[75]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11442,7 +11586,7 @@ func (x *AnalysisSchemaVersionMultiReply) String() string {
 func (*AnalysisSchemaVersionMultiReply) ProtoMessage() {}
 
 func (x *AnalysisSchemaVersionMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[75]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11455,7 +11599,7 @@ func (x *AnalysisSchemaVersionMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisSchemaVersionMultiReply.ProtoReflect.Descriptor instead.
 func (*AnalysisSchemaVersionMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{75}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *AnalysisSchemaVersionMultiReply) GetData() []*AnalysisSchemaVersionDetailReply {
@@ -11501,7 +11645,7 @@ type AnalysisSchemaVersionRowsItem struct {
 
 func (x *AnalysisSchemaVersionRowsItem) Reset() {
 	*x = AnalysisSchemaVersionRowsItem{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[76]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11513,7 +11657,7 @@ func (x *AnalysisSchemaVersionRowsItem) String() string {
 func (*AnalysisSchemaVersionRowsItem) ProtoMessage() {}
 
 func (x *AnalysisSchemaVersionRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[76]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11526,7 +11670,7 @@ func (x *AnalysisSchemaVersionRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisSchemaVersionRowsItem.ProtoReflect.Descriptor instead.
 func (*AnalysisSchemaVersionRowsItem) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{76}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *AnalysisSchemaVersionRowsItem) GetId() string {
@@ -11636,7 +11780,7 @@ type AnalysisSchemaVersionRowsReply struct {
 
 func (x *AnalysisSchemaVersionRowsReply) Reset() {
 	*x = AnalysisSchemaVersionRowsReply{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[77]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11648,7 +11792,7 @@ func (x *AnalysisSchemaVersionRowsReply) String() string {
 func (*AnalysisSchemaVersionRowsReply) ProtoMessage() {}
 
 func (x *AnalysisSchemaVersionRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[77]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11661,7 +11805,7 @@ func (x *AnalysisSchemaVersionRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisSchemaVersionRowsReply.ProtoReflect.Descriptor instead.
 func (*AnalysisSchemaVersionRowsReply) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{77}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *AnalysisSchemaVersionRowsReply) GetData() []*AnalysisSchemaVersionRowsItem {
@@ -11689,7 +11833,7 @@ type AnalysisSchemaVersionListReply struct {
 
 func (x *AnalysisSchemaVersionListReply) Reset() {
 	*x = AnalysisSchemaVersionListReply{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[78]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11701,7 +11845,7 @@ func (x *AnalysisSchemaVersionListReply) String() string {
 func (*AnalysisSchemaVersionListReply) ProtoMessage() {}
 
 func (x *AnalysisSchemaVersionListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[78]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11714,7 +11858,7 @@ func (x *AnalysisSchemaVersionListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisSchemaVersionListReply.ProtoReflect.Descriptor instead.
 func (*AnalysisSchemaVersionListReply) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{78}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *AnalysisSchemaVersionListReply) GetData() []*AnalysisSchemaVersionRowsItem {
@@ -11762,7 +11906,7 @@ type OneAnalysisSchemaVersionRequest struct {
 
 func (x *OneAnalysisSchemaVersionRequest) Reset() {
 	*x = OneAnalysisSchemaVersionRequest{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[79]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11774,7 +11918,7 @@ func (x *OneAnalysisSchemaVersionRequest) String() string {
 func (*OneAnalysisSchemaVersionRequest) ProtoMessage() {}
 
 func (x *OneAnalysisSchemaVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[79]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11787,7 +11931,7 @@ func (x *OneAnalysisSchemaVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneAnalysisSchemaVersionRequest.ProtoReflect.Descriptor instead.
 func (*OneAnalysisSchemaVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{79}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *OneAnalysisSchemaVersionRequest) GetId() string {
@@ -11806,7 +11950,7 @@ type MultiAnalysisSchemaVersionRequest struct {
 
 func (x *MultiAnalysisSchemaVersionRequest) Reset() {
 	*x = MultiAnalysisSchemaVersionRequest{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[80]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11818,7 +11962,7 @@ func (x *MultiAnalysisSchemaVersionRequest) String() string {
 func (*MultiAnalysisSchemaVersionRequest) ProtoMessage() {}
 
 func (x *MultiAnalysisSchemaVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[80]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11831,7 +11975,7 @@ func (x *MultiAnalysisSchemaVersionRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use MultiAnalysisSchemaVersionRequest.ProtoReflect.Descriptor instead.
 func (*MultiAnalysisSchemaVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{80}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *MultiAnalysisSchemaVersionRequest) GetIds() []string {
@@ -11949,7 +12093,7 @@ type QueryAnalysisSchemaVersionRequest struct {
 
 func (x *QueryAnalysisSchemaVersionRequest) Reset() {
 	*x = QueryAnalysisSchemaVersionRequest{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[81]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11961,7 +12105,7 @@ func (x *QueryAnalysisSchemaVersionRequest) String() string {
 func (*QueryAnalysisSchemaVersionRequest) ProtoMessage() {}
 
 func (x *QueryAnalysisSchemaVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[81]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11974,7 +12118,7 @@ func (x *QueryAnalysisSchemaVersionRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use QueryAnalysisSchemaVersionRequest.ProtoReflect.Descriptor instead.
 func (*QueryAnalysisSchemaVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{81}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *QueryAnalysisSchemaVersionRequest) GetId() string {
@@ -12435,7 +12579,7 @@ type ListAnalysisSchemaVersionRequest struct {
 
 func (x *ListAnalysisSchemaVersionRequest) Reset() {
 	*x = ListAnalysisSchemaVersionRequest{}
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[82]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12447,7 +12591,7 @@ func (x *ListAnalysisSchemaVersionRequest) String() string {
 func (*ListAnalysisSchemaVersionRequest) ProtoMessage() {}
 
 func (x *ListAnalysisSchemaVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[82]
+	mi := &file_base_analysis_v1_auto_message_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12460,7 +12604,7 @@ func (x *ListAnalysisSchemaVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAnalysisSchemaVersionRequest.ProtoReflect.Descriptor instead.
 func (*ListAnalysisSchemaVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{82}
+	return file_base_analysis_v1_auto_message_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *ListAnalysisSchemaVersionRequest) GetId() string {
@@ -13713,7 +13857,30 @@ const file_base_analysis_v1_auto_message_proto_rawDesc = "" +
 	"\x1eOneAnalysisModelProfileRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\">\n" +
 	" MultiAnalysisModelProfileRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xdc\x13\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x83\x05\n" +
+	"\x1eAddAnalysisModelProfileRequest\x12\x1e\n" +
+	"\x04code\x18\x02 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02(\x7fR\x04code\x12$\n" +
+	"\aversion\x18\x03 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02(\x1fR\aversion\x12Y\n" +
+	"\n" +
+	"capability\x18\x04 \x01(\tB9\xbaH6\xc8\x01\x01r1R\x03asrR\x03vadR\vdiarizationR\talignmentR\x03ocrR\x03vlmR\x03llmR\n" +
+	"capability\x12&\n" +
+	"\bprovider\x18\x05 \x01(\tB\n" +
+	"\xbaH\a\xc8\x01\x01r\x02(?R\bprovider\x12K\n" +
+	"\bprotocol\x18\x06 \x01(\tB/\xbaH,\xc8\x01\x01r'R\x06openaiR\fopenai_asyncR\thttp_jsonR\x04grpcR\bprotocol\x12-\n" +
+	"\vendpointRef\x18\a \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03(\xff\x01R\vendpointRef\x12!\n" +
+	"\x05model\x18\b \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03(\xff\x01R\x05model\x120\n" +
+	"\fmodelVersion\x18\t \x01(\tB\a\xbaH\x04r\x02(\x7fH\x00R\fmodelVersion\x88\x01\x01\x12/\n" +
+	"\x06limits\x18\n" +
+	" \x01(\v2\x17.google.protobuf.StructR\x06limits\x12)\n" +
+	"\tsecretRef\x18\v \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03(\xff\x01R\tsecretRef\x12(\n" +
+	"\asummary\x18\xd9\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x01R\asummary\x88\x01\x01\x12$\n" +
+	"\x05title\x18\xdb\x01 \x01(\tB\r\xbaH\n" +
+	"\xc8\x01\x01r\x05\x10\x01\x18\xff\x01R\x05titleB\x0f\n" +
+	"\r_modelVersionB\n" +
+	"\n" +
+	"\b_summary\"\xdc\x13\n" +
 	" QueryAnalysisModelProfileRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04code\x18\x02 \x01(\tH\x01R\x04code\x88\x01\x01\x12\x1d\n" +
@@ -15006,7 +15173,7 @@ func file_base_analysis_v1_auto_message_proto_rawDescGZIP() []byte {
 	return file_base_analysis_v1_auto_message_proto_rawDescData
 }
 
-var file_base_analysis_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 83)
+var file_base_analysis_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 84)
 var file_base_analysis_v1_auto_message_proto_goTypes = []any{
 	(*AnalysisJobDetailReply)(nil),                 // 0: api.base.analysis.AnalysisJobDetailReply
 	(*AnalysisJobMultiReply)(nil),                  // 1: api.base.analysis.AnalysisJobMultiReply
@@ -15034,130 +15201,132 @@ var file_base_analysis_v1_auto_message_proto_goTypes = []any{
 	(*AnalysisModelProfileListReply)(nil),          // 23: api.base.analysis.AnalysisModelProfileListReply
 	(*OneAnalysisModelProfileRequest)(nil),         // 24: api.base.analysis.OneAnalysisModelProfileRequest
 	(*MultiAnalysisModelProfileRequest)(nil),       // 25: api.base.analysis.MultiAnalysisModelProfileRequest
-	(*QueryAnalysisModelProfileRequest)(nil),       // 26: api.base.analysis.QueryAnalysisModelProfileRequest
-	(*ListAnalysisModelProfileRequest)(nil),        // 27: api.base.analysis.ListAnalysisModelProfileRequest
-	(*AnalysisOutputDetailReply)(nil),              // 28: api.base.analysis.AnalysisOutputDetailReply
-	(*AnalysisOutputMultiReply)(nil),               // 29: api.base.analysis.AnalysisOutputMultiReply
-	(*AnalysisOutputListReply)(nil),                // 30: api.base.analysis.AnalysisOutputListReply
-	(*OneAnalysisOutputRequest)(nil),               // 31: api.base.analysis.OneAnalysisOutputRequest
-	(*MultiAnalysisOutputRequest)(nil),             // 32: api.base.analysis.MultiAnalysisOutputRequest
-	(*AnalysisPipelineDetailReply)(nil),            // 33: api.base.analysis.AnalysisPipelineDetailReply
-	(*AnalysisPipelineMultiReply)(nil),             // 34: api.base.analysis.AnalysisPipelineMultiReply
-	(*AnalysisPipelineRowsItem)(nil),               // 35: api.base.analysis.AnalysisPipelineRowsItem
-	(*AnalysisPipelineRowsReply)(nil),              // 36: api.base.analysis.AnalysisPipelineRowsReply
-	(*AnalysisPipelineListReply)(nil),              // 37: api.base.analysis.AnalysisPipelineListReply
-	(*OneAnalysisPipelineRequest)(nil),             // 38: api.base.analysis.OneAnalysisPipelineRequest
-	(*MultiAnalysisPipelineRequest)(nil),           // 39: api.base.analysis.MultiAnalysisPipelineRequest
-	(*QueryAnalysisPipelineRequest)(nil),           // 40: api.base.analysis.QueryAnalysisPipelineRequest
-	(*ListAnalysisPipelineRequest)(nil),            // 41: api.base.analysis.ListAnalysisPipelineRequest
-	(*AnalysisPipelineDraftInput)(nil),             // 42: api.base.analysis.AnalysisPipelineDraftInput
-	(*AddAnalysisPipelineRequest)(nil),             // 43: api.base.analysis.AddAnalysisPipelineRequest
-	(*AddAnalysisPipelineDraftRequest)(nil),        // 44: api.base.analysis.AddAnalysisPipelineDraftRequest
-	(*EditAnalysisPipelineDraftRequest)(nil),       // 45: api.base.analysis.EditAnalysisPipelineDraftRequest
-	(*PublishAnalysisPipelineDraftRequest)(nil),    // 46: api.base.analysis.PublishAnalysisPipelineDraftRequest
-	(*DelAnalysisPipelineDraftRequest)(nil),        // 47: api.base.analysis.DelAnalysisPipelineDraftRequest
-	(*ActivateAnalysisPipelineVersionRequest)(nil), // 48: api.base.analysis.ActivateAnalysisPipelineVersionRequest
-	(*AnalysisPipelineVersionDetailReply)(nil),     // 49: api.base.analysis.AnalysisPipelineVersionDetailReply
-	(*AnalysisPipelineVersionMultiReply)(nil),      // 50: api.base.analysis.AnalysisPipelineVersionMultiReply
-	(*AnalysisPipelineVersionRowsItem)(nil),        // 51: api.base.analysis.AnalysisPipelineVersionRowsItem
-	(*AnalysisPipelineVersionRowsReply)(nil),       // 52: api.base.analysis.AnalysisPipelineVersionRowsReply
-	(*AnalysisPipelineVersionListReply)(nil),       // 53: api.base.analysis.AnalysisPipelineVersionListReply
-	(*OneAnalysisPipelineVersionRequest)(nil),      // 54: api.base.analysis.OneAnalysisPipelineVersionRequest
-	(*MultiAnalysisPipelineVersionRequest)(nil),    // 55: api.base.analysis.MultiAnalysisPipelineVersionRequest
-	(*QueryAnalysisPipelineVersionRequest)(nil),    // 56: api.base.analysis.QueryAnalysisPipelineVersionRequest
-	(*ListAnalysisPipelineVersionRequest)(nil),     // 57: api.base.analysis.ListAnalysisPipelineVersionRequest
-	(*AnalysisSchemaDetailReply)(nil),              // 58: api.base.analysis.AnalysisSchemaDetailReply
-	(*AnalysisSchemaMultiReply)(nil),               // 59: api.base.analysis.AnalysisSchemaMultiReply
-	(*AnalysisSchemaRowsItem)(nil),                 // 60: api.base.analysis.AnalysisSchemaRowsItem
-	(*AnalysisSchemaRowsReply)(nil),                // 61: api.base.analysis.AnalysisSchemaRowsReply
-	(*AnalysisSchemaListReply)(nil),                // 62: api.base.analysis.AnalysisSchemaListReply
-	(*OneAnalysisSchemaRequest)(nil),               // 63: api.base.analysis.OneAnalysisSchemaRequest
-	(*MultiAnalysisSchemaRequest)(nil),             // 64: api.base.analysis.MultiAnalysisSchemaRequest
-	(*QueryAnalysisSchemaRequest)(nil),             // 65: api.base.analysis.QueryAnalysisSchemaRequest
-	(*ListAnalysisSchemaRequest)(nil),              // 66: api.base.analysis.ListAnalysisSchemaRequest
-	(*AnalysisSchemaDraftInput)(nil),               // 67: api.base.analysis.AnalysisSchemaDraftInput
-	(*AddAnalysisSchemaRequest)(nil),               // 68: api.base.analysis.AddAnalysisSchemaRequest
-	(*AddAnalysisSchemaDraftRequest)(nil),          // 69: api.base.analysis.AddAnalysisSchemaDraftRequest
-	(*EditAnalysisSchemaDraftRequest)(nil),         // 70: api.base.analysis.EditAnalysisSchemaDraftRequest
-	(*PublishAnalysisSchemaDraftRequest)(nil),      // 71: api.base.analysis.PublishAnalysisSchemaDraftRequest
-	(*DelAnalysisSchemaDraftRequest)(nil),          // 72: api.base.analysis.DelAnalysisSchemaDraftRequest
-	(*ActivateAnalysisSchemaVersionRequest)(nil),   // 73: api.base.analysis.ActivateAnalysisSchemaVersionRequest
-	(*AnalysisSchemaVersionDetailReply)(nil),       // 74: api.base.analysis.AnalysisSchemaVersionDetailReply
-	(*AnalysisSchemaVersionMultiReply)(nil),        // 75: api.base.analysis.AnalysisSchemaVersionMultiReply
-	(*AnalysisSchemaVersionRowsItem)(nil),          // 76: api.base.analysis.AnalysisSchemaVersionRowsItem
-	(*AnalysisSchemaVersionRowsReply)(nil),         // 77: api.base.analysis.AnalysisSchemaVersionRowsReply
-	(*AnalysisSchemaVersionListReply)(nil),         // 78: api.base.analysis.AnalysisSchemaVersionListReply
-	(*OneAnalysisSchemaVersionRequest)(nil),        // 79: api.base.analysis.OneAnalysisSchemaVersionRequest
-	(*MultiAnalysisSchemaVersionRequest)(nil),      // 80: api.base.analysis.MultiAnalysisSchemaVersionRequest
-	(*QueryAnalysisSchemaVersionRequest)(nil),      // 81: api.base.analysis.QueryAnalysisSchemaVersionRequest
-	(*ListAnalysisSchemaVersionRequest)(nil),       // 82: api.base.analysis.ListAnalysisSchemaVersionRequest
-	(*v1.SortOrder)(nil),                           // 83: api.apicommon.SortOrder
-	(*structpb.Struct)(nil),                        // 84: google.protobuf.Struct
+	(*AddAnalysisModelProfileRequest)(nil),         // 26: api.base.analysis.AddAnalysisModelProfileRequest
+	(*QueryAnalysisModelProfileRequest)(nil),       // 27: api.base.analysis.QueryAnalysisModelProfileRequest
+	(*ListAnalysisModelProfileRequest)(nil),        // 28: api.base.analysis.ListAnalysisModelProfileRequest
+	(*AnalysisOutputDetailReply)(nil),              // 29: api.base.analysis.AnalysisOutputDetailReply
+	(*AnalysisOutputMultiReply)(nil),               // 30: api.base.analysis.AnalysisOutputMultiReply
+	(*AnalysisOutputListReply)(nil),                // 31: api.base.analysis.AnalysisOutputListReply
+	(*OneAnalysisOutputRequest)(nil),               // 32: api.base.analysis.OneAnalysisOutputRequest
+	(*MultiAnalysisOutputRequest)(nil),             // 33: api.base.analysis.MultiAnalysisOutputRequest
+	(*AnalysisPipelineDetailReply)(nil),            // 34: api.base.analysis.AnalysisPipelineDetailReply
+	(*AnalysisPipelineMultiReply)(nil),             // 35: api.base.analysis.AnalysisPipelineMultiReply
+	(*AnalysisPipelineRowsItem)(nil),               // 36: api.base.analysis.AnalysisPipelineRowsItem
+	(*AnalysisPipelineRowsReply)(nil),              // 37: api.base.analysis.AnalysisPipelineRowsReply
+	(*AnalysisPipelineListReply)(nil),              // 38: api.base.analysis.AnalysisPipelineListReply
+	(*OneAnalysisPipelineRequest)(nil),             // 39: api.base.analysis.OneAnalysisPipelineRequest
+	(*MultiAnalysisPipelineRequest)(nil),           // 40: api.base.analysis.MultiAnalysisPipelineRequest
+	(*QueryAnalysisPipelineRequest)(nil),           // 41: api.base.analysis.QueryAnalysisPipelineRequest
+	(*ListAnalysisPipelineRequest)(nil),            // 42: api.base.analysis.ListAnalysisPipelineRequest
+	(*AnalysisPipelineDraftInput)(nil),             // 43: api.base.analysis.AnalysisPipelineDraftInput
+	(*AddAnalysisPipelineRequest)(nil),             // 44: api.base.analysis.AddAnalysisPipelineRequest
+	(*AddAnalysisPipelineDraftRequest)(nil),        // 45: api.base.analysis.AddAnalysisPipelineDraftRequest
+	(*EditAnalysisPipelineDraftRequest)(nil),       // 46: api.base.analysis.EditAnalysisPipelineDraftRequest
+	(*PublishAnalysisPipelineDraftRequest)(nil),    // 47: api.base.analysis.PublishAnalysisPipelineDraftRequest
+	(*DelAnalysisPipelineDraftRequest)(nil),        // 48: api.base.analysis.DelAnalysisPipelineDraftRequest
+	(*ActivateAnalysisPipelineVersionRequest)(nil), // 49: api.base.analysis.ActivateAnalysisPipelineVersionRequest
+	(*AnalysisPipelineVersionDetailReply)(nil),     // 50: api.base.analysis.AnalysisPipelineVersionDetailReply
+	(*AnalysisPipelineVersionMultiReply)(nil),      // 51: api.base.analysis.AnalysisPipelineVersionMultiReply
+	(*AnalysisPipelineVersionRowsItem)(nil),        // 52: api.base.analysis.AnalysisPipelineVersionRowsItem
+	(*AnalysisPipelineVersionRowsReply)(nil),       // 53: api.base.analysis.AnalysisPipelineVersionRowsReply
+	(*AnalysisPipelineVersionListReply)(nil),       // 54: api.base.analysis.AnalysisPipelineVersionListReply
+	(*OneAnalysisPipelineVersionRequest)(nil),      // 55: api.base.analysis.OneAnalysisPipelineVersionRequest
+	(*MultiAnalysisPipelineVersionRequest)(nil),    // 56: api.base.analysis.MultiAnalysisPipelineVersionRequest
+	(*QueryAnalysisPipelineVersionRequest)(nil),    // 57: api.base.analysis.QueryAnalysisPipelineVersionRequest
+	(*ListAnalysisPipelineVersionRequest)(nil),     // 58: api.base.analysis.ListAnalysisPipelineVersionRequest
+	(*AnalysisSchemaDetailReply)(nil),              // 59: api.base.analysis.AnalysisSchemaDetailReply
+	(*AnalysisSchemaMultiReply)(nil),               // 60: api.base.analysis.AnalysisSchemaMultiReply
+	(*AnalysisSchemaRowsItem)(nil),                 // 61: api.base.analysis.AnalysisSchemaRowsItem
+	(*AnalysisSchemaRowsReply)(nil),                // 62: api.base.analysis.AnalysisSchemaRowsReply
+	(*AnalysisSchemaListReply)(nil),                // 63: api.base.analysis.AnalysisSchemaListReply
+	(*OneAnalysisSchemaRequest)(nil),               // 64: api.base.analysis.OneAnalysisSchemaRequest
+	(*MultiAnalysisSchemaRequest)(nil),             // 65: api.base.analysis.MultiAnalysisSchemaRequest
+	(*QueryAnalysisSchemaRequest)(nil),             // 66: api.base.analysis.QueryAnalysisSchemaRequest
+	(*ListAnalysisSchemaRequest)(nil),              // 67: api.base.analysis.ListAnalysisSchemaRequest
+	(*AnalysisSchemaDraftInput)(nil),               // 68: api.base.analysis.AnalysisSchemaDraftInput
+	(*AddAnalysisSchemaRequest)(nil),               // 69: api.base.analysis.AddAnalysisSchemaRequest
+	(*AddAnalysisSchemaDraftRequest)(nil),          // 70: api.base.analysis.AddAnalysisSchemaDraftRequest
+	(*EditAnalysisSchemaDraftRequest)(nil),         // 71: api.base.analysis.EditAnalysisSchemaDraftRequest
+	(*PublishAnalysisSchemaDraftRequest)(nil),      // 72: api.base.analysis.PublishAnalysisSchemaDraftRequest
+	(*DelAnalysisSchemaDraftRequest)(nil),          // 73: api.base.analysis.DelAnalysisSchemaDraftRequest
+	(*ActivateAnalysisSchemaVersionRequest)(nil),   // 74: api.base.analysis.ActivateAnalysisSchemaVersionRequest
+	(*AnalysisSchemaVersionDetailReply)(nil),       // 75: api.base.analysis.AnalysisSchemaVersionDetailReply
+	(*AnalysisSchemaVersionMultiReply)(nil),        // 76: api.base.analysis.AnalysisSchemaVersionMultiReply
+	(*AnalysisSchemaVersionRowsItem)(nil),          // 77: api.base.analysis.AnalysisSchemaVersionRowsItem
+	(*AnalysisSchemaVersionRowsReply)(nil),         // 78: api.base.analysis.AnalysisSchemaVersionRowsReply
+	(*AnalysisSchemaVersionListReply)(nil),         // 79: api.base.analysis.AnalysisSchemaVersionListReply
+	(*OneAnalysisSchemaVersionRequest)(nil),        // 80: api.base.analysis.OneAnalysisSchemaVersionRequest
+	(*MultiAnalysisSchemaVersionRequest)(nil),      // 81: api.base.analysis.MultiAnalysisSchemaVersionRequest
+	(*QueryAnalysisSchemaVersionRequest)(nil),      // 82: api.base.analysis.QueryAnalysisSchemaVersionRequest
+	(*ListAnalysisSchemaVersionRequest)(nil),       // 83: api.base.analysis.ListAnalysisSchemaVersionRequest
+	(*v1.SortOrder)(nil),                           // 84: api.apicommon.SortOrder
+	(*structpb.Struct)(nil),                        // 85: google.protobuf.Struct
 }
 var file_base_analysis_v1_auto_message_proto_depIdxs = []int32{
 	0,  // 0: api.base.analysis.AnalysisJobMultiReply.data:type_name -> api.base.analysis.AnalysisJobDetailReply
 	0,  // 1: api.base.analysis.AnalysisJobListReply.data:type_name -> api.base.analysis.AnalysisJobDetailReply
-	83, // 2: api.base.analysis.QueryAnalysisJobRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	83, // 3: api.base.analysis.ListAnalysisJobRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	84, // 2: api.base.analysis.QueryAnalysisJobRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	84, // 3: api.base.analysis.ListAnalysisJobRequest.sortOrder:type_name -> api.apicommon.SortOrder
 	7,  // 4: api.base.analysis.AnalysisJobStageMultiReply.data:type_name -> api.base.analysis.AnalysisJobStageDetailReply
 	7,  // 5: api.base.analysis.AnalysisJobStageListReply.data:type_name -> api.base.analysis.AnalysisJobStageDetailReply
-	83, // 6: api.base.analysis.QueryAnalysisJobStageRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	83, // 7: api.base.analysis.ListAnalysisJobStageRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	84, // 6: api.base.analysis.QueryAnalysisJobStageRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	84, // 7: api.base.analysis.ListAnalysisJobStageRequest.sortOrder:type_name -> api.apicommon.SortOrder
 	14, // 8: api.base.analysis.AnalysisModelInvocationMultiReply.data:type_name -> api.base.analysis.AnalysisModelInvocationDetailReply
 	14, // 9: api.base.analysis.AnalysisModelInvocationListReply.data:type_name -> api.base.analysis.AnalysisModelInvocationDetailReply
-	83, // 10: api.base.analysis.QueryAnalysisModelInvocationRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	83, // 11: api.base.analysis.ListAnalysisModelInvocationRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	84, // 12: api.base.analysis.AnalysisModelProfileDetailReply.limits:type_name -> google.protobuf.Struct
+	84, // 10: api.base.analysis.QueryAnalysisModelInvocationRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	84, // 11: api.base.analysis.ListAnalysisModelInvocationRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	85, // 12: api.base.analysis.AnalysisModelProfileDetailReply.limits:type_name -> google.protobuf.Struct
 	21, // 13: api.base.analysis.AnalysisModelProfileMultiReply.data:type_name -> api.base.analysis.AnalysisModelProfileDetailReply
 	21, // 14: api.base.analysis.AnalysisModelProfileListReply.data:type_name -> api.base.analysis.AnalysisModelProfileDetailReply
-	83, // 15: api.base.analysis.QueryAnalysisModelProfileRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	83, // 16: api.base.analysis.ListAnalysisModelProfileRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	84, // 17: api.base.analysis.AnalysisOutputDetailReply.metadata:type_name -> google.protobuf.Struct
-	28, // 18: api.base.analysis.AnalysisOutputMultiReply.data:type_name -> api.base.analysis.AnalysisOutputDetailReply
-	28, // 19: api.base.analysis.AnalysisOutputListReply.data:type_name -> api.base.analysis.AnalysisOutputDetailReply
-	49, // 20: api.base.analysis.AnalysisPipelineDetailReply.draftVersion:type_name -> api.base.analysis.AnalysisPipelineVersionDetailReply
-	49, // 21: api.base.analysis.AnalysisPipelineDetailReply.publishedVersion:type_name -> api.base.analysis.AnalysisPipelineVersionDetailReply
-	33, // 22: api.base.analysis.AnalysisPipelineMultiReply.data:type_name -> api.base.analysis.AnalysisPipelineDetailReply
-	51, // 23: api.base.analysis.AnalysisPipelineRowsItem.draftVersion:type_name -> api.base.analysis.AnalysisPipelineVersionRowsItem
-	51, // 24: api.base.analysis.AnalysisPipelineRowsItem.publishedVersion:type_name -> api.base.analysis.AnalysisPipelineVersionRowsItem
-	35, // 25: api.base.analysis.AnalysisPipelineRowsReply.data:type_name -> api.base.analysis.AnalysisPipelineRowsItem
-	35, // 26: api.base.analysis.AnalysisPipelineListReply.data:type_name -> api.base.analysis.AnalysisPipelineRowsItem
-	83, // 27: api.base.analysis.QueryAnalysisPipelineRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	83, // 28: api.base.analysis.ListAnalysisPipelineRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	84, // 29: api.base.analysis.AnalysisPipelineDraftInput.definition:type_name -> google.protobuf.Struct
-	42, // 30: api.base.analysis.AddAnalysisPipelineRequest.draft:type_name -> api.base.analysis.AnalysisPipelineDraftInput
-	42, // 31: api.base.analysis.AddAnalysisPipelineDraftRequest.draft:type_name -> api.base.analysis.AnalysisPipelineDraftInput
-	42, // 32: api.base.analysis.EditAnalysisPipelineDraftRequest.draft:type_name -> api.base.analysis.AnalysisPipelineDraftInput
-	84, // 33: api.base.analysis.AnalysisPipelineVersionDetailReply.definition:type_name -> google.protobuf.Struct
-	49, // 34: api.base.analysis.AnalysisPipelineVersionMultiReply.data:type_name -> api.base.analysis.AnalysisPipelineVersionDetailReply
-	51, // 35: api.base.analysis.AnalysisPipelineVersionRowsReply.data:type_name -> api.base.analysis.AnalysisPipelineVersionRowsItem
-	51, // 36: api.base.analysis.AnalysisPipelineVersionListReply.data:type_name -> api.base.analysis.AnalysisPipelineVersionRowsItem
-	83, // 37: api.base.analysis.QueryAnalysisPipelineVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	83, // 38: api.base.analysis.ListAnalysisPipelineVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	74, // 39: api.base.analysis.AnalysisSchemaDetailReply.draftVersion:type_name -> api.base.analysis.AnalysisSchemaVersionDetailReply
-	74, // 40: api.base.analysis.AnalysisSchemaDetailReply.publishedVersion:type_name -> api.base.analysis.AnalysisSchemaVersionDetailReply
-	58, // 41: api.base.analysis.AnalysisSchemaMultiReply.data:type_name -> api.base.analysis.AnalysisSchemaDetailReply
-	76, // 42: api.base.analysis.AnalysisSchemaRowsItem.draftVersion:type_name -> api.base.analysis.AnalysisSchemaVersionRowsItem
-	76, // 43: api.base.analysis.AnalysisSchemaRowsItem.publishedVersion:type_name -> api.base.analysis.AnalysisSchemaVersionRowsItem
-	60, // 44: api.base.analysis.AnalysisSchemaRowsReply.data:type_name -> api.base.analysis.AnalysisSchemaRowsItem
-	60, // 45: api.base.analysis.AnalysisSchemaListReply.data:type_name -> api.base.analysis.AnalysisSchemaRowsItem
-	83, // 46: api.base.analysis.QueryAnalysisSchemaRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	83, // 47: api.base.analysis.ListAnalysisSchemaRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	84, // 48: api.base.analysis.AnalysisSchemaDraftInput.schema:type_name -> google.protobuf.Struct
-	67, // 49: api.base.analysis.AddAnalysisSchemaRequest.draft:type_name -> api.base.analysis.AnalysisSchemaDraftInput
-	67, // 50: api.base.analysis.AddAnalysisSchemaDraftRequest.draft:type_name -> api.base.analysis.AnalysisSchemaDraftInput
-	67, // 51: api.base.analysis.EditAnalysisSchemaDraftRequest.draft:type_name -> api.base.analysis.AnalysisSchemaDraftInput
-	84, // 52: api.base.analysis.AnalysisSchemaVersionDetailReply.schema:type_name -> google.protobuf.Struct
-	74, // 53: api.base.analysis.AnalysisSchemaVersionMultiReply.data:type_name -> api.base.analysis.AnalysisSchemaVersionDetailReply
-	76, // 54: api.base.analysis.AnalysisSchemaVersionRowsReply.data:type_name -> api.base.analysis.AnalysisSchemaVersionRowsItem
-	76, // 55: api.base.analysis.AnalysisSchemaVersionListReply.data:type_name -> api.base.analysis.AnalysisSchemaVersionRowsItem
-	83, // 56: api.base.analysis.QueryAnalysisSchemaVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	83, // 57: api.base.analysis.ListAnalysisSchemaVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	58, // [58:58] is the sub-list for method output_type
-	58, // [58:58] is the sub-list for method input_type
-	58, // [58:58] is the sub-list for extension type_name
-	58, // [58:58] is the sub-list for extension extendee
-	0,  // [0:58] is the sub-list for field type_name
+	85, // 15: api.base.analysis.AddAnalysisModelProfileRequest.limits:type_name -> google.protobuf.Struct
+	84, // 16: api.base.analysis.QueryAnalysisModelProfileRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	84, // 17: api.base.analysis.ListAnalysisModelProfileRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	85, // 18: api.base.analysis.AnalysisOutputDetailReply.metadata:type_name -> google.protobuf.Struct
+	29, // 19: api.base.analysis.AnalysisOutputMultiReply.data:type_name -> api.base.analysis.AnalysisOutputDetailReply
+	29, // 20: api.base.analysis.AnalysisOutputListReply.data:type_name -> api.base.analysis.AnalysisOutputDetailReply
+	50, // 21: api.base.analysis.AnalysisPipelineDetailReply.draftVersion:type_name -> api.base.analysis.AnalysisPipelineVersionDetailReply
+	50, // 22: api.base.analysis.AnalysisPipelineDetailReply.publishedVersion:type_name -> api.base.analysis.AnalysisPipelineVersionDetailReply
+	34, // 23: api.base.analysis.AnalysisPipelineMultiReply.data:type_name -> api.base.analysis.AnalysisPipelineDetailReply
+	52, // 24: api.base.analysis.AnalysisPipelineRowsItem.draftVersion:type_name -> api.base.analysis.AnalysisPipelineVersionRowsItem
+	52, // 25: api.base.analysis.AnalysisPipelineRowsItem.publishedVersion:type_name -> api.base.analysis.AnalysisPipelineVersionRowsItem
+	36, // 26: api.base.analysis.AnalysisPipelineRowsReply.data:type_name -> api.base.analysis.AnalysisPipelineRowsItem
+	36, // 27: api.base.analysis.AnalysisPipelineListReply.data:type_name -> api.base.analysis.AnalysisPipelineRowsItem
+	84, // 28: api.base.analysis.QueryAnalysisPipelineRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	84, // 29: api.base.analysis.ListAnalysisPipelineRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	85, // 30: api.base.analysis.AnalysisPipelineDraftInput.definition:type_name -> google.protobuf.Struct
+	43, // 31: api.base.analysis.AddAnalysisPipelineRequest.draft:type_name -> api.base.analysis.AnalysisPipelineDraftInput
+	43, // 32: api.base.analysis.AddAnalysisPipelineDraftRequest.draft:type_name -> api.base.analysis.AnalysisPipelineDraftInput
+	43, // 33: api.base.analysis.EditAnalysisPipelineDraftRequest.draft:type_name -> api.base.analysis.AnalysisPipelineDraftInput
+	85, // 34: api.base.analysis.AnalysisPipelineVersionDetailReply.definition:type_name -> google.protobuf.Struct
+	50, // 35: api.base.analysis.AnalysisPipelineVersionMultiReply.data:type_name -> api.base.analysis.AnalysisPipelineVersionDetailReply
+	52, // 36: api.base.analysis.AnalysisPipelineVersionRowsReply.data:type_name -> api.base.analysis.AnalysisPipelineVersionRowsItem
+	52, // 37: api.base.analysis.AnalysisPipelineVersionListReply.data:type_name -> api.base.analysis.AnalysisPipelineVersionRowsItem
+	84, // 38: api.base.analysis.QueryAnalysisPipelineVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	84, // 39: api.base.analysis.ListAnalysisPipelineVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	75, // 40: api.base.analysis.AnalysisSchemaDetailReply.draftVersion:type_name -> api.base.analysis.AnalysisSchemaVersionDetailReply
+	75, // 41: api.base.analysis.AnalysisSchemaDetailReply.publishedVersion:type_name -> api.base.analysis.AnalysisSchemaVersionDetailReply
+	59, // 42: api.base.analysis.AnalysisSchemaMultiReply.data:type_name -> api.base.analysis.AnalysisSchemaDetailReply
+	77, // 43: api.base.analysis.AnalysisSchemaRowsItem.draftVersion:type_name -> api.base.analysis.AnalysisSchemaVersionRowsItem
+	77, // 44: api.base.analysis.AnalysisSchemaRowsItem.publishedVersion:type_name -> api.base.analysis.AnalysisSchemaVersionRowsItem
+	61, // 45: api.base.analysis.AnalysisSchemaRowsReply.data:type_name -> api.base.analysis.AnalysisSchemaRowsItem
+	61, // 46: api.base.analysis.AnalysisSchemaListReply.data:type_name -> api.base.analysis.AnalysisSchemaRowsItem
+	84, // 47: api.base.analysis.QueryAnalysisSchemaRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	84, // 48: api.base.analysis.ListAnalysisSchemaRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	85, // 49: api.base.analysis.AnalysisSchemaDraftInput.schema:type_name -> google.protobuf.Struct
+	68, // 50: api.base.analysis.AddAnalysisSchemaRequest.draft:type_name -> api.base.analysis.AnalysisSchemaDraftInput
+	68, // 51: api.base.analysis.AddAnalysisSchemaDraftRequest.draft:type_name -> api.base.analysis.AnalysisSchemaDraftInput
+	68, // 52: api.base.analysis.EditAnalysisSchemaDraftRequest.draft:type_name -> api.base.analysis.AnalysisSchemaDraftInput
+	85, // 53: api.base.analysis.AnalysisSchemaVersionDetailReply.schema:type_name -> google.protobuf.Struct
+	75, // 54: api.base.analysis.AnalysisSchemaVersionMultiReply.data:type_name -> api.base.analysis.AnalysisSchemaVersionDetailReply
+	77, // 55: api.base.analysis.AnalysisSchemaVersionRowsReply.data:type_name -> api.base.analysis.AnalysisSchemaVersionRowsItem
+	77, // 56: api.base.analysis.AnalysisSchemaVersionListReply.data:type_name -> api.base.analysis.AnalysisSchemaVersionRowsItem
+	84, // 57: api.base.analysis.QueryAnalysisSchemaVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	84, // 58: api.base.analysis.ListAnalysisSchemaVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	59, // [59:59] is the sub-list for method output_type
+	59, // [59:59] is the sub-list for method input_type
+	59, // [59:59] is the sub-list for extension type_name
+	59, // [59:59] is the sub-list for extension extendee
+	0,  // [0:59] is the sub-list for field type_name
 }
 
 func init() { file_base_analysis_v1_auto_message_proto_init() }
@@ -15178,33 +15347,34 @@ func file_base_analysis_v1_auto_message_proto_init() {
 	file_base_analysis_v1_auto_message_proto_msgTypes[26].OneofWrappers = []any{}
 	file_base_analysis_v1_auto_message_proto_msgTypes[27].OneofWrappers = []any{}
 	file_base_analysis_v1_auto_message_proto_msgTypes[28].OneofWrappers = []any{}
-	file_base_analysis_v1_auto_message_proto_msgTypes[33].OneofWrappers = []any{}
-	file_base_analysis_v1_auto_message_proto_msgTypes[35].OneofWrappers = []any{}
-	file_base_analysis_v1_auto_message_proto_msgTypes[40].OneofWrappers = []any{}
+	file_base_analysis_v1_auto_message_proto_msgTypes[29].OneofWrappers = []any{}
+	file_base_analysis_v1_auto_message_proto_msgTypes[34].OneofWrappers = []any{}
+	file_base_analysis_v1_auto_message_proto_msgTypes[36].OneofWrappers = []any{}
 	file_base_analysis_v1_auto_message_proto_msgTypes[41].OneofWrappers = []any{}
 	file_base_analysis_v1_auto_message_proto_msgTypes[42].OneofWrappers = []any{}
-	file_base_analysis_v1_auto_message_proto_msgTypes[44].OneofWrappers = []any{}
-	file_base_analysis_v1_auto_message_proto_msgTypes[49].OneofWrappers = []any{}
-	file_base_analysis_v1_auto_message_proto_msgTypes[51].OneofWrappers = []any{}
-	file_base_analysis_v1_auto_message_proto_msgTypes[56].OneofWrappers = []any{}
+	file_base_analysis_v1_auto_message_proto_msgTypes[43].OneofWrappers = []any{}
+	file_base_analysis_v1_auto_message_proto_msgTypes[45].OneofWrappers = []any{}
+	file_base_analysis_v1_auto_message_proto_msgTypes[50].OneofWrappers = []any{}
+	file_base_analysis_v1_auto_message_proto_msgTypes[52].OneofWrappers = []any{}
 	file_base_analysis_v1_auto_message_proto_msgTypes[57].OneofWrappers = []any{}
 	file_base_analysis_v1_auto_message_proto_msgTypes[58].OneofWrappers = []any{}
-	file_base_analysis_v1_auto_message_proto_msgTypes[60].OneofWrappers = []any{}
-	file_base_analysis_v1_auto_message_proto_msgTypes[65].OneofWrappers = []any{}
+	file_base_analysis_v1_auto_message_proto_msgTypes[59].OneofWrappers = []any{}
+	file_base_analysis_v1_auto_message_proto_msgTypes[61].OneofWrappers = []any{}
 	file_base_analysis_v1_auto_message_proto_msgTypes[66].OneofWrappers = []any{}
 	file_base_analysis_v1_auto_message_proto_msgTypes[67].OneofWrappers = []any{}
-	file_base_analysis_v1_auto_message_proto_msgTypes[69].OneofWrappers = []any{}
-	file_base_analysis_v1_auto_message_proto_msgTypes[74].OneofWrappers = []any{}
-	file_base_analysis_v1_auto_message_proto_msgTypes[76].OneofWrappers = []any{}
-	file_base_analysis_v1_auto_message_proto_msgTypes[81].OneofWrappers = []any{}
+	file_base_analysis_v1_auto_message_proto_msgTypes[68].OneofWrappers = []any{}
+	file_base_analysis_v1_auto_message_proto_msgTypes[70].OneofWrappers = []any{}
+	file_base_analysis_v1_auto_message_proto_msgTypes[75].OneofWrappers = []any{}
+	file_base_analysis_v1_auto_message_proto_msgTypes[77].OneofWrappers = []any{}
 	file_base_analysis_v1_auto_message_proto_msgTypes[82].OneofWrappers = []any{}
+	file_base_analysis_v1_auto_message_proto_msgTypes[83].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_analysis_v1_auto_message_proto_rawDesc), len(file_base_analysis_v1_auto_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   83,
+			NumMessages:   84,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

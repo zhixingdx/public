@@ -26,7 +26,7 @@ var File_base_static_v1_plus_portal_service_proto protoreflect.FileDescriptor
 
 const file_base_static_v1_plus_portal_service_proto_rawDesc = "" +
 	"\n" +
-	"(base/static/v1/plus_portal_service.proto\x12\x0fapi.base.static\x1a\x1cgoogle/api/annotations.proto\x1a!base/static/v1/plus_message.proto\x1a(base/static/v1/auto_portal_message.proto\x1a\x19apicommon/v1/common.proto2\x81\v\n" +
+	"(base/static/v1/plus_portal_service.proto\x12\x0fapi.base.static\x1a\x1cgoogle/api/annotations.proto\x1a!base/static/v1/plus_message.proto\x1a(base/static/v1/auto_portal_message.proto\x1a\x19apicommon/v1/common.proto2\xe4\t\n" +
 	"\x14BaseStaticPortalPlus\x12\xa1\x01\n" +
 	"\x13GetPublicFileAccess\x12+.api.base.static.GetPublicFileAccessRequest\x1a).api.base.static.GetPublicFileAccessReply\"2\x82\xd3\xe4\x93\x02,\x12*/api/base/static/portal/file/public/access\x12\xa2\x01\n" +
 	"\x13GetUploadCredential\x12+.api.base.static.GetUploadCredentialRequest\x1a).api.base.static.GetUploadCredentialReply\"3\x82\xd3\xe4\x93\x02-\x12+/api/base/static/portal/getUploadCredential\x12\xa2\x01\n" +
@@ -35,8 +35,7 @@ const file_base_static_v1_plus_portal_service_proto_rawDesc = "" +
 	"\x17ConfirmTemporaryUploads\x12/.api.base.static.ConfirmTemporaryUploadsRequest\x1a-.api.base.static.ConfirmTemporaryUploadsReply\"\x00\x12]\n" +
 	"\rDeleteObjects\x12%.api.base.static.DeleteObjectsRequest\x1a#.api.base.static.DeleteObjectsReply\"\x00\x12r\n" +
 	"\x14GetPrivateFileAccess\x12,.api.base.static.GetPrivateFileAccessRequest\x1a*.api.base.static.GetPrivateFileAccessReply\"\x00\x12\x9b\x01\n" +
-	"\rUploadFromURL\x12%.api.base.static.UploadFromURLRequest\x1a,.api.base.static.UploadTaskPortalDetailReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/static/portal/uploadTask/fromURL\x12\x9a\x01\n" +
-	"\rGetUploadTask\x12+.api.base.static.OneUploadTaskPortalRequest\x1a,.api.base.static.UploadTaskPortalDetailReply\".\x82\xd3\xe4\x93\x02(\x12&/api/base/static/portal/uploadTask/get\x12\x8a\x01\n" +
+	"\rUploadFromURL\x12%.api.base.static.UploadFromURLRequest\x1a,.api.base.static.UploadTaskPortalDetailReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/static/portal/uploadTask/fromURL\x12\x8a\x01\n" +
 	"\x10CancelUploadTask\x12+.api.base.static.OneUploadTaskPortalRequest\x1a\x13.api.apicommon.Bool\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/static/portal/uploadTask/cancelBJ\n" +
 	"\x0fapi.base.staticP\x01Z5github.com/zhixingdx/public/api/base/static/v1;staticb\x06proto3"
 
@@ -69,20 +68,18 @@ var file_base_static_v1_plus_portal_service_proto_depIdxs = []int32{
 	5,  // 5: api.base.static.BaseStaticPortalPlus.DeleteObjects:input_type -> api.base.static.DeleteObjectsRequest
 	6,  // 6: api.base.static.BaseStaticPortalPlus.GetPrivateFileAccess:input_type -> api.base.static.GetPrivateFileAccessRequest
 	7,  // 7: api.base.static.BaseStaticPortalPlus.UploadFromURL:input_type -> api.base.static.UploadFromURLRequest
-	8,  // 8: api.base.static.BaseStaticPortalPlus.GetUploadTask:input_type -> api.base.static.OneUploadTaskPortalRequest
-	8,  // 9: api.base.static.BaseStaticPortalPlus.CancelUploadTask:input_type -> api.base.static.OneUploadTaskPortalRequest
-	9,  // 10: api.base.static.BaseStaticPortalPlus.GetPublicFileAccess:output_type -> api.base.static.GetPublicFileAccessReply
-	10, // 11: api.base.static.BaseStaticPortalPlus.GetUploadCredential:output_type -> api.base.static.GetUploadCredentialReply
-	11, // 12: api.base.static.BaseStaticPortalPlus.GetTenantStorageUsage:output_type -> api.base.static.GetTenantStorageUsageReply
-	12, // 13: api.base.static.BaseStaticPortalPlus.GetFileMetadata:output_type -> api.base.static.GetFileMetadataReply
-	13, // 14: api.base.static.BaseStaticPortalPlus.ConfirmTemporaryUploads:output_type -> api.base.static.ConfirmTemporaryUploadsReply
-	14, // 15: api.base.static.BaseStaticPortalPlus.DeleteObjects:output_type -> api.base.static.DeleteObjectsReply
-	15, // 16: api.base.static.BaseStaticPortalPlus.GetPrivateFileAccess:output_type -> api.base.static.GetPrivateFileAccessReply
-	16, // 17: api.base.static.BaseStaticPortalPlus.UploadFromURL:output_type -> api.base.static.UploadTaskPortalDetailReply
-	16, // 18: api.base.static.BaseStaticPortalPlus.GetUploadTask:output_type -> api.base.static.UploadTaskPortalDetailReply
-	17, // 19: api.base.static.BaseStaticPortalPlus.CancelUploadTask:output_type -> api.apicommon.Bool
-	10, // [10:20] is the sub-list for method output_type
-	0,  // [0:10] is the sub-list for method input_type
+	8,  // 8: api.base.static.BaseStaticPortalPlus.CancelUploadTask:input_type -> api.base.static.OneUploadTaskPortalRequest
+	9,  // 9: api.base.static.BaseStaticPortalPlus.GetPublicFileAccess:output_type -> api.base.static.GetPublicFileAccessReply
+	10, // 10: api.base.static.BaseStaticPortalPlus.GetUploadCredential:output_type -> api.base.static.GetUploadCredentialReply
+	11, // 11: api.base.static.BaseStaticPortalPlus.GetTenantStorageUsage:output_type -> api.base.static.GetTenantStorageUsageReply
+	12, // 12: api.base.static.BaseStaticPortalPlus.GetFileMetadata:output_type -> api.base.static.GetFileMetadataReply
+	13, // 13: api.base.static.BaseStaticPortalPlus.ConfirmTemporaryUploads:output_type -> api.base.static.ConfirmTemporaryUploadsReply
+	14, // 14: api.base.static.BaseStaticPortalPlus.DeleteObjects:output_type -> api.base.static.DeleteObjectsReply
+	15, // 15: api.base.static.BaseStaticPortalPlus.GetPrivateFileAccess:output_type -> api.base.static.GetPrivateFileAccessReply
+	16, // 16: api.base.static.BaseStaticPortalPlus.UploadFromURL:output_type -> api.base.static.UploadTaskPortalDetailReply
+	17, // 17: api.base.static.BaseStaticPortalPlus.CancelUploadTask:output_type -> api.apicommon.Bool
+	9,  // [9:18] is the sub-list for method output_type
+	0,  // [0:9] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

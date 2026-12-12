@@ -397,7 +397,7 @@ extra:
         - {"name": "/api.base.iam.BaseIamManage/SetRoleAllCache", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 SetRoleAllCache"}
         - {"name": "/tenant/api.base.iam.BaseIamManage/DelRoleAllCache", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 DelRoleAllCache"}
         - {"name": "/api.base.iam.BaseIamManage/DelRoleAllCache", "package": "api.base.iam", "service": "BaseIamManage", "title": "平台 DelRoleAllCache"}
-        - {"name": "/api.base.artifact.BaseArtifactManagePlus/ListTasks", "package": "api.base.artifact", "service": "BaseArtifactManagePlus", "title": "ListTasks"}
+        - {"name": "/api.base.artifact.BaseArtifactManage/ListArtifactTaskCrossTenant", "package": "api.base.artifact", "service": "BaseArtifactManage", "title": "ListArtifactTaskCrossTenant"}
         - {"name": "/api.base.artifact.BaseArtifactManagePlus/GetTask", "package": "api.base.artifact", "service": "BaseArtifactManagePlus", "title": "GetTask"}
         - {"name": "/api.base.artifact.BaseArtifactManagePlus/CancelTask", "package": "api.base.artifact", "service": "BaseArtifactManagePlus", "title": "CancelTask"}
         - {"name": "/api.base.artifact.BaseArtifactManagePlus/RetryTask", "package": "api.base.artifact", "service": "BaseArtifactManagePlus", "title": "RetryTask"}
@@ -619,7 +619,7 @@ extra:
         - {"name": "/tenant/api.base.iam.BaseIamManage/DelStaff", "package": "api.base.iam", "service": "TenantBaseIamManage", "title": "业务 DelStaff"}
         - {"name": "/api.base.analysis.BaseAnalysisManagePlus/CancelAnalysis", "package": "api.base.analysis", "service": "BaseAnalysisManagePlus", "title": "CancelAnalysis"}
         - {"name": "/api.base.analysis.BaseAnalysisManagePlus/RetryAnalysis", "package": "api.base.analysis", "service": "BaseAnalysisManagePlus", "title": "RetryAnalysis"}
-        - {"name": "/api.base.analysis.BaseAnalysisManagePlus/CreateModelProfile", "package": "api.base.analysis", "service": "BaseAnalysisManagePlus", "title": "CreateModelProfile"}
+        - {"name": "/api.base.analysis.BaseAnalysisManage/AddAnalysisModelProfile", "package": "api.base.analysis", "service": "BaseAnalysisManage", "title": "AddAnalysisModelProfile"}
         - {"name": "/api.base.analysis.BaseAnalysisManagePlus/TestModelProfile", "package": "api.base.analysis", "service": "BaseAnalysisManagePlus", "title": "TestModelProfile"}
         - {"name": "/api.base.analysis.BaseAnalysisManagePlus/ActivateModelProfile", "package": "api.base.analysis", "service": "BaseAnalysisManagePlus", "title": "ActivateModelProfile"}
         - {"name": "/api.base.analysis.BaseAnalysisManagePlus/DeprecateModelProfile", "package": "api.base.analysis", "service": "BaseAnalysisManagePlus", "title": "DeprecateModelProfile"}

@@ -143,33 +143,6 @@ message ResolveAnalysisReferencesReply {
   string pipelineCode = 4;
 }
 
-// CreateAnalysisModelProfileRequest 创建不含真实密钥的 Provider 配置版本。
-message CreateAnalysisModelProfileRequest {
-  string code = 1
-      [ (buf.validate.field).string = {min_len : 1, max_len : 127} ];
-  string version = 2
-      [ (buf.validate.field).string = {min_len : 1, max_len : 31} ];
-  string title = 3
-      [ (buf.validate.field).string = {min_len : 1, max_len : 255} ];
-  string summary = 4 [ (buf.validate.field).string = {max_len : 1023} ];
-  string capability = 5 [ (buf.validate.field).string = {
-    in : [ "asr", "vad", "diarization", "alignment", "ocr", "vlm", "llm" ]
-  } ];
-  string provider = 6
-      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
-  string protocol = 7 [ (buf.validate.field).string = {
-    in : [ "openai", "openai_async", "http_json", "grpc" ]
-  } ];
-  string endpointRef = 8
-      [ (buf.validate.field).string = {min_len : 1, max_len : 255} ];
-  string model = 9
-      [ (buf.validate.field).string = {min_len : 1, max_len : 255} ];
-  string modelVersion = 10 [ (buf.validate.field).string = {max_len : 127} ];
-  google.protobuf.Struct limits = 11;
-  string secretRef = 12
-      [ (buf.validate.field).string = {min_len : 1, max_len : 255} ];
-}
-
 // AnalysisModelProfileActionRequest 对配置执行连通性测试、激活或废弃动作。
 message AnalysisModelProfileActionRequest {
   string id = 1 [

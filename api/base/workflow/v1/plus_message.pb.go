@@ -79,67 +79,6 @@ func (x *InstanceActionRequest) GetReason() string {
 	return ""
 }
 
-// ListInstanceRuntimeEventsRequest 分页读取一个平台实例的追加式事件投影。
-type ListInstanceRuntimeEventsRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Page          int32                  `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
-	PageSize      int32                  `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ListInstanceRuntimeEventsRequest) Reset() {
-	*x = ListInstanceRuntimeEventsRequest{}
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[1]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ListInstanceRuntimeEventsRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ListInstanceRuntimeEventsRequest) ProtoMessage() {}
-
-func (x *ListInstanceRuntimeEventsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[1]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ListInstanceRuntimeEventsRequest.ProtoReflect.Descriptor instead.
-func (*ListInstanceRuntimeEventsRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{1}
-}
-
-func (x *ListInstanceRuntimeEventsRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *ListInstanceRuntimeEventsRequest) GetPage() int32 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *ListInstanceRuntimeEventsRequest) GetPageSize() int32 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
 // ListTemporalWorkflowExecutionsRequest 查询 namespace 全量 Workflow
 // Visibility。
 type ListTemporalWorkflowExecutionsRequest struct {
@@ -154,7 +93,7 @@ type ListTemporalWorkflowExecutionsRequest struct {
 
 func (x *ListTemporalWorkflowExecutionsRequest) Reset() {
 	*x = ListTemporalWorkflowExecutionsRequest{}
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[2]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -166,7 +105,7 @@ func (x *ListTemporalWorkflowExecutionsRequest) String() string {
 func (*ListTemporalWorkflowExecutionsRequest) ProtoMessage() {}
 
 func (x *ListTemporalWorkflowExecutionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[2]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -179,7 +118,7 @@ func (x *ListTemporalWorkflowExecutionsRequest) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use ListTemporalWorkflowExecutionsRequest.ProtoReflect.Descriptor instead.
 func (*ListTemporalWorkflowExecutionsRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{2}
+	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *ListTemporalWorkflowExecutionsRequest) GetPageSize() int32 {
@@ -238,7 +177,7 @@ type TemporalWorkflowExecutionReply struct {
 
 func (x *TemporalWorkflowExecutionReply) Reset() {
 	*x = TemporalWorkflowExecutionReply{}
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[3]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -250,7 +189,7 @@ func (x *TemporalWorkflowExecutionReply) String() string {
 func (*TemporalWorkflowExecutionReply) ProtoMessage() {}
 
 func (x *TemporalWorkflowExecutionReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[3]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -263,7 +202,7 @@ func (x *TemporalWorkflowExecutionReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TemporalWorkflowExecutionReply.ProtoReflect.Descriptor instead.
 func (*TemporalWorkflowExecutionReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{3}
+	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *TemporalWorkflowExecutionReply) GetWorkflowID() string {
@@ -411,7 +350,7 @@ type TemporalWorkflowExecutionListReply struct {
 
 func (x *TemporalWorkflowExecutionListReply) Reset() {
 	*x = TemporalWorkflowExecutionListReply{}
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[4]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -423,7 +362,7 @@ func (x *TemporalWorkflowExecutionListReply) String() string {
 func (*TemporalWorkflowExecutionListReply) ProtoMessage() {}
 
 func (x *TemporalWorkflowExecutionListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[4]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -436,7 +375,7 @@ func (x *TemporalWorkflowExecutionListReply) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use TemporalWorkflowExecutionListReply.ProtoReflect.Descriptor instead.
 func (*TemporalWorkflowExecutionListReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{4}
+	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *TemporalWorkflowExecutionListReply) GetNamespace() string {
@@ -473,7 +412,7 @@ type TemporalWorkflowHistoryRequest struct {
 
 func (x *TemporalWorkflowHistoryRequest) Reset() {
 	*x = TemporalWorkflowHistoryRequest{}
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[5]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -485,7 +424,7 @@ func (x *TemporalWorkflowHistoryRequest) String() string {
 func (*TemporalWorkflowHistoryRequest) ProtoMessage() {}
 
 func (x *TemporalWorkflowHistoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[5]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -498,7 +437,7 @@ func (x *TemporalWorkflowHistoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TemporalWorkflowHistoryRequest.ProtoReflect.Descriptor instead.
 func (*TemporalWorkflowHistoryRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{5}
+	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *TemporalWorkflowHistoryRequest) GetWorkflowID() string {
@@ -552,7 +491,7 @@ type TemporalWorkflowHistoryEventReply struct {
 
 func (x *TemporalWorkflowHistoryEventReply) Reset() {
 	*x = TemporalWorkflowHistoryEventReply{}
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[6]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -564,7 +503,7 @@ func (x *TemporalWorkflowHistoryEventReply) String() string {
 func (*TemporalWorkflowHistoryEventReply) ProtoMessage() {}
 
 func (x *TemporalWorkflowHistoryEventReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[6]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -577,7 +516,7 @@ func (x *TemporalWorkflowHistoryEventReply) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use TemporalWorkflowHistoryEventReply.ProtoReflect.Descriptor instead.
 func (*TemporalWorkflowHistoryEventReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{6}
+	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *TemporalWorkflowHistoryEventReply) GetSequence() int64 {
@@ -694,7 +633,7 @@ type TemporalWorkflowHistoryReply struct {
 
 func (x *TemporalWorkflowHistoryReply) Reset() {
 	*x = TemporalWorkflowHistoryReply{}
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[7]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -706,7 +645,7 @@ func (x *TemporalWorkflowHistoryReply) String() string {
 func (*TemporalWorkflowHistoryReply) ProtoMessage() {}
 
 func (x *TemporalWorkflowHistoryReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[7]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -719,7 +658,7 @@ func (x *TemporalWorkflowHistoryReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TemporalWorkflowHistoryReply.ProtoReflect.Descriptor instead.
 func (*TemporalWorkflowHistoryReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{7}
+	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *TemporalWorkflowHistoryReply) GetRunID() string {
@@ -787,7 +726,7 @@ type WorkflowScheduleSpec struct {
 
 func (x *WorkflowScheduleSpec) Reset() {
 	*x = WorkflowScheduleSpec{}
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[8]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -799,7 +738,7 @@ func (x *WorkflowScheduleSpec) String() string {
 func (*WorkflowScheduleSpec) ProtoMessage() {}
 
 func (x *WorkflowScheduleSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[8]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -812,7 +751,7 @@ func (x *WorkflowScheduleSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkflowScheduleSpec.ProtoReflect.Descriptor instead.
 func (*WorkflowScheduleSpec) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{8}
+	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *WorkflowScheduleSpec) GetCronExpressions() []string {
@@ -885,7 +824,7 @@ type UpsertWorkflowScheduleRequest struct {
 
 func (x *UpsertWorkflowScheduleRequest) Reset() {
 	*x = UpsertWorkflowScheduleRequest{}
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[9]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -897,7 +836,7 @@ func (x *UpsertWorkflowScheduleRequest) String() string {
 func (*UpsertWorkflowScheduleRequest) ProtoMessage() {}
 
 func (x *UpsertWorkflowScheduleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[9]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -910,7 +849,7 @@ func (x *UpsertWorkflowScheduleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpsertWorkflowScheduleRequest.ProtoReflect.Descriptor instead.
 func (*UpsertWorkflowScheduleRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{9}
+	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *UpsertWorkflowScheduleRequest) GetId() string {
@@ -1007,7 +946,7 @@ type OneWorkflowScheduleRequest struct {
 
 func (x *OneWorkflowScheduleRequest) Reset() {
 	*x = OneWorkflowScheduleRequest{}
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[10]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1019,7 +958,7 @@ func (x *OneWorkflowScheduleRequest) String() string {
 func (*OneWorkflowScheduleRequest) ProtoMessage() {}
 
 func (x *OneWorkflowScheduleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[10]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1032,7 +971,7 @@ func (x *OneWorkflowScheduleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneWorkflowScheduleRequest.ProtoReflect.Descriptor instead.
 func (*OneWorkflowScheduleRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{10}
+	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *OneWorkflowScheduleRequest) GetId() string {
@@ -1053,7 +992,7 @@ type WorkflowScheduleOperationRequest struct {
 
 func (x *WorkflowScheduleOperationRequest) Reset() {
 	*x = WorkflowScheduleOperationRequest{}
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[11]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1065,7 +1004,7 @@ func (x *WorkflowScheduleOperationRequest) String() string {
 func (*WorkflowScheduleOperationRequest) ProtoMessage() {}
 
 func (x *WorkflowScheduleOperationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[11]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1078,7 +1017,7 @@ func (x *WorkflowScheduleOperationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkflowScheduleOperationRequest.ProtoReflect.Descriptor instead.
 func (*WorkflowScheduleOperationRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{11}
+	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *WorkflowScheduleOperationRequest) GetId() string {
@@ -1107,7 +1046,7 @@ type ListWorkflowSchedulesRequest struct {
 
 func (x *ListWorkflowSchedulesRequest) Reset() {
 	*x = ListWorkflowSchedulesRequest{}
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[12]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1119,7 +1058,7 @@ func (x *ListWorkflowSchedulesRequest) String() string {
 func (*ListWorkflowSchedulesRequest) ProtoMessage() {}
 
 func (x *ListWorkflowSchedulesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[12]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1132,7 +1071,7 @@ func (x *ListWorkflowSchedulesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListWorkflowSchedulesRequest.ProtoReflect.Descriptor instead.
 func (*ListWorkflowSchedulesRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{12}
+	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ListWorkflowSchedulesRequest) GetPageSize() int32 {
@@ -1169,7 +1108,7 @@ type WorkflowScheduleRecentAction struct {
 
 func (x *WorkflowScheduleRecentAction) Reset() {
 	*x = WorkflowScheduleRecentAction{}
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[13]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1181,7 +1120,7 @@ func (x *WorkflowScheduleRecentAction) String() string {
 func (*WorkflowScheduleRecentAction) ProtoMessage() {}
 
 func (x *WorkflowScheduleRecentAction) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[13]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1194,7 +1133,7 @@ func (x *WorkflowScheduleRecentAction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkflowScheduleRecentAction.ProtoReflect.Descriptor instead.
 func (*WorkflowScheduleRecentAction) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{13}
+	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *WorkflowScheduleRecentAction) GetScheduleTime() *timestamppb.Timestamp {
@@ -1263,7 +1202,7 @@ type WorkflowScheduleReply struct {
 
 func (x *WorkflowScheduleReply) Reset() {
 	*x = WorkflowScheduleReply{}
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[14]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1275,7 +1214,7 @@ func (x *WorkflowScheduleReply) String() string {
 func (*WorkflowScheduleReply) ProtoMessage() {}
 
 func (x *WorkflowScheduleReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[14]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1288,7 +1227,7 @@ func (x *WorkflowScheduleReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkflowScheduleReply.ProtoReflect.Descriptor instead.
 func (*WorkflowScheduleReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{14}
+	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *WorkflowScheduleReply) GetId() string {
@@ -1505,7 +1444,7 @@ type WorkflowScheduleListReply struct {
 
 func (x *WorkflowScheduleListReply) Reset() {
 	*x = WorkflowScheduleListReply{}
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[15]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1517,7 +1456,7 @@ func (x *WorkflowScheduleListReply) String() string {
 func (*WorkflowScheduleListReply) ProtoMessage() {}
 
 func (x *WorkflowScheduleListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[15]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1530,7 +1469,7 @@ func (x *WorkflowScheduleListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WorkflowScheduleListReply.ProtoReflect.Descriptor instead.
 func (*WorkflowScheduleListReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{15}
+	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *WorkflowScheduleListReply) GetData() []*WorkflowScheduleReply {
@@ -1560,7 +1499,7 @@ type TaskQueuePollerReply struct {
 
 func (x *TaskQueuePollerReply) Reset() {
 	*x = TaskQueuePollerReply{}
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[16]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1572,7 +1511,7 @@ func (x *TaskQueuePollerReply) String() string {
 func (*TaskQueuePollerReply) ProtoMessage() {}
 
 func (x *TaskQueuePollerReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[16]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1585,7 +1524,7 @@ func (x *TaskQueuePollerReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskQueuePollerReply.ProtoReflect.Descriptor instead.
 func (*TaskQueuePollerReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{16}
+	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *TaskQueuePollerReply) GetIdentity() string {
@@ -1632,7 +1571,7 @@ type TaskQueueTypeReply struct {
 
 func (x *TaskQueueTypeReply) Reset() {
 	*x = TaskQueueTypeReply{}
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[17]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1644,7 +1583,7 @@ func (x *TaskQueueTypeReply) String() string {
 func (*TaskQueueTypeReply) ProtoMessage() {}
 
 func (x *TaskQueueTypeReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[17]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1657,7 +1596,7 @@ func (x *TaskQueueTypeReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskQueueTypeReply.ProtoReflect.Descriptor instead.
 func (*TaskQueueTypeReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{17}
+	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *TaskQueueTypeReply) GetType() string {
@@ -1727,7 +1666,7 @@ type TaskQueueReply struct {
 
 func (x *TaskQueueReply) Reset() {
 	*x = TaskQueueReply{}
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[18]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1739,7 +1678,7 @@ func (x *TaskQueueReply) String() string {
 func (*TaskQueueReply) ProtoMessage() {}
 
 func (x *TaskQueueReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[18]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1752,7 +1691,7 @@ func (x *TaskQueueReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskQueueReply.ProtoReflect.Descriptor instead.
 func (*TaskQueueReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{18}
+	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *TaskQueueReply) GetName() string {
@@ -1828,7 +1767,7 @@ type OneTaskQueueRequest struct {
 
 func (x *OneTaskQueueRequest) Reset() {
 	*x = OneTaskQueueRequest{}
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[19]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1840,7 +1779,7 @@ func (x *OneTaskQueueRequest) String() string {
 func (*OneTaskQueueRequest) ProtoMessage() {}
 
 func (x *OneTaskQueueRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[19]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1853,7 +1792,7 @@ func (x *OneTaskQueueRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneTaskQueueRequest.ProtoReflect.Descriptor instead.
 func (*OneTaskQueueRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{19}
+	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *OneTaskQueueRequest) GetName() string {
@@ -1873,7 +1812,7 @@ type TaskQueueListReply struct {
 
 func (x *TaskQueueListReply) Reset() {
 	*x = TaskQueueListReply{}
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[20]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1885,7 +1824,7 @@ func (x *TaskQueueListReply) String() string {
 func (*TaskQueueListReply) ProtoMessage() {}
 
 func (x *TaskQueueListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[20]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1898,7 +1837,7 @@ func (x *TaskQueueListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TaskQueueListReply.ProtoReflect.Descriptor instead.
 func (*TaskQueueListReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{20}
+	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *TaskQueueListReply) GetData() []*TaskQueueReply {
@@ -1917,7 +1856,7 @@ type QueryInstancesByInputDocIDsRequest struct {
 
 func (x *QueryInstancesByInputDocIDsRequest) Reset() {
 	*x = QueryInstancesByInputDocIDsRequest{}
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[21]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1929,7 +1868,7 @@ func (x *QueryInstancesByInputDocIDsRequest) String() string {
 func (*QueryInstancesByInputDocIDsRequest) ProtoMessage() {}
 
 func (x *QueryInstancesByInputDocIDsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[21]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1942,7 +1881,7 @@ func (x *QueryInstancesByInputDocIDsRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use QueryInstancesByInputDocIDsRequest.ProtoReflect.Descriptor instead.
 func (*QueryInstancesByInputDocIDsRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{21}
+	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *QueryInstancesByInputDocIDsRequest) GetDocIDs() []string {
@@ -1962,7 +1901,7 @@ type InstanceInputDocIDRowsItem struct {
 
 func (x *InstanceInputDocIDRowsItem) Reset() {
 	*x = InstanceInputDocIDRowsItem{}
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[22]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1974,7 +1913,7 @@ func (x *InstanceInputDocIDRowsItem) String() string {
 func (*InstanceInputDocIDRowsItem) ProtoMessage() {}
 
 func (x *InstanceInputDocIDRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[22]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1987,7 +1926,7 @@ func (x *InstanceInputDocIDRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstanceInputDocIDRowsItem.ProtoReflect.Descriptor instead.
 func (*InstanceInputDocIDRowsItem) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{22}
+	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *InstanceInputDocIDRowsItem) GetId() string {
@@ -2013,7 +1952,7 @@ type InstanceInputDocIDRowsReply struct {
 
 func (x *InstanceInputDocIDRowsReply) Reset() {
 	*x = InstanceInputDocIDRowsReply{}
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[23]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2025,7 +1964,7 @@ func (x *InstanceInputDocIDRowsReply) String() string {
 func (*InstanceInputDocIDRowsReply) ProtoMessage() {}
 
 func (x *InstanceInputDocIDRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[23]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2038,7 +1977,7 @@ func (x *InstanceInputDocIDRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstanceInputDocIDRowsReply.ProtoReflect.Descriptor instead.
 func (*InstanceInputDocIDRowsReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{23}
+	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *InstanceInputDocIDRowsReply) GetData() []*InstanceInputDocIDRowsItem {
@@ -2064,7 +2003,7 @@ type ResolveDefinitionRequest struct {
 
 func (x *ResolveDefinitionRequest) Reset() {
 	*x = ResolveDefinitionRequest{}
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[24]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2076,7 +2015,7 @@ func (x *ResolveDefinitionRequest) String() string {
 func (*ResolveDefinitionRequest) ProtoMessage() {}
 
 func (x *ResolveDefinitionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[24]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2089,7 +2028,7 @@ func (x *ResolveDefinitionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResolveDefinitionRequest.ProtoReflect.Descriptor instead.
 func (*ResolveDefinitionRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{24}
+	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *ResolveDefinitionRequest) GetDefinitionVersionID() string {
@@ -2151,7 +2090,7 @@ type PublishedDefinitionReply struct {
 
 func (x *PublishedDefinitionReply) Reset() {
 	*x = PublishedDefinitionReply{}
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[25]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2163,7 +2102,7 @@ func (x *PublishedDefinitionReply) String() string {
 func (*PublishedDefinitionReply) ProtoMessage() {}
 
 func (x *PublishedDefinitionReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[25]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2176,7 +2115,7 @@ func (x *PublishedDefinitionReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublishedDefinitionReply.ProtoReflect.Descriptor instead.
 func (*PublishedDefinitionReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{25}
+	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *PublishedDefinitionReply) GetDefinitionID() string {
@@ -2260,7 +2199,7 @@ type StartInstanceRequest struct {
 
 func (x *StartInstanceRequest) Reset() {
 	*x = StartInstanceRequest{}
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[26]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2272,7 +2211,7 @@ func (x *StartInstanceRequest) String() string {
 func (*StartInstanceRequest) ProtoMessage() {}
 
 func (x *StartInstanceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[26]
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2285,7 +2224,7 @@ func (x *StartInstanceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartInstanceRequest.ProtoReflect.Descriptor instead.
 func (*StartInstanceRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{26}
+	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *StartInstanceRequest) GetDefinition() *ResolveDefinitionRequest {
@@ -2358,12 +2297,7 @@ const file_base_workflow_v1_plus_message_proto_rawDesc = "" +
 	"#base/workflow/v1/plus_message.proto\x12\x11api.base.workflow\x1a\x1bapicommon/v1/biz_call.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a6temporal/api/workflowservice/v1/request_response.proto\"T\n" +
 	"\x15InstanceActionRequest\x12\x19\n" +
 	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x02id\x12 \n" +
-	"\x06reason\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80\bR\x06reason\"\x82\x01\n" +
-	" ListInstanceRuntimeEventsRequest\x12\x19\n" +
-	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x02id\x12\x1b\n" +
-	"\x04page\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x04page\x12&\n" +
-	"\bpageSize\x18\x03 \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xf4\x03(\x00R\bpageSize\"\xbf\x01\n" +
+	"\x06reason\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80\bR\x06reason\"\xbf\x01\n" +
 	"%ListTemporalWorkflowExecutionsRequest\x12&\n" +
 	"\bpageSize\x18\x01 \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\xc8\x01(\x00R\bpageSize\x12/\n" +
@@ -2590,73 +2524,72 @@ func file_base_workflow_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_base_workflow_v1_plus_message_proto_rawDescData
 }
 
-var file_base_workflow_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 27)
+var file_base_workflow_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 26)
 var file_base_workflow_v1_plus_message_proto_goTypes = []any{
 	(*InstanceActionRequest)(nil),                 // 0: api.base.workflow.InstanceActionRequest
-	(*ListInstanceRuntimeEventsRequest)(nil),      // 1: api.base.workflow.ListInstanceRuntimeEventsRequest
-	(*ListTemporalWorkflowExecutionsRequest)(nil), // 2: api.base.workflow.ListTemporalWorkflowExecutionsRequest
-	(*TemporalWorkflowExecutionReply)(nil),        // 3: api.base.workflow.TemporalWorkflowExecutionReply
-	(*TemporalWorkflowExecutionListReply)(nil),    // 4: api.base.workflow.TemporalWorkflowExecutionListReply
-	(*TemporalWorkflowHistoryRequest)(nil),        // 5: api.base.workflow.TemporalWorkflowHistoryRequest
-	(*TemporalWorkflowHistoryEventReply)(nil),     // 6: api.base.workflow.TemporalWorkflowHistoryEventReply
-	(*TemporalWorkflowHistoryReply)(nil),          // 7: api.base.workflow.TemporalWorkflowHistoryReply
-	(*WorkflowScheduleSpec)(nil),                  // 8: api.base.workflow.WorkflowScheduleSpec
-	(*UpsertWorkflowScheduleRequest)(nil),         // 9: api.base.workflow.UpsertWorkflowScheduleRequest
-	(*OneWorkflowScheduleRequest)(nil),            // 10: api.base.workflow.OneWorkflowScheduleRequest
-	(*WorkflowScheduleOperationRequest)(nil),      // 11: api.base.workflow.WorkflowScheduleOperationRequest
-	(*ListWorkflowSchedulesRequest)(nil),          // 12: api.base.workflow.ListWorkflowSchedulesRequest
-	(*WorkflowScheduleRecentAction)(nil),          // 13: api.base.workflow.WorkflowScheduleRecentAction
-	(*WorkflowScheduleReply)(nil),                 // 14: api.base.workflow.WorkflowScheduleReply
-	(*WorkflowScheduleListReply)(nil),             // 15: api.base.workflow.WorkflowScheduleListReply
-	(*TaskQueuePollerReply)(nil),                  // 16: api.base.workflow.TaskQueuePollerReply
-	(*TaskQueueTypeReply)(nil),                    // 17: api.base.workflow.TaskQueueTypeReply
-	(*TaskQueueReply)(nil),                        // 18: api.base.workflow.TaskQueueReply
-	(*OneTaskQueueRequest)(nil),                   // 19: api.base.workflow.OneTaskQueueRequest
-	(*TaskQueueListReply)(nil),                    // 20: api.base.workflow.TaskQueueListReply
-	(*QueryInstancesByInputDocIDsRequest)(nil),    // 21: api.base.workflow.QueryInstancesByInputDocIDsRequest
-	(*InstanceInputDocIDRowsItem)(nil),            // 22: api.base.workflow.InstanceInputDocIDRowsItem
-	(*InstanceInputDocIDRowsReply)(nil),           // 23: api.base.workflow.InstanceInputDocIDRowsReply
-	(*ResolveDefinitionRequest)(nil),              // 24: api.base.workflow.ResolveDefinitionRequest
-	(*PublishedDefinitionReply)(nil),              // 25: api.base.workflow.PublishedDefinitionReply
-	(*StartInstanceRequest)(nil),                  // 26: api.base.workflow.StartInstanceRequest
-	(*timestamppb.Timestamp)(nil),                 // 27: google.protobuf.Timestamp
-	(*structpb.Struct)(nil),                       // 28: google.protobuf.Struct
-	(*v1.BizCall)(nil),                            // 29: api.apicommon.BizCall
-	(*v11.StartWorkflowExecutionRequest)(nil),     // 30: temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
+	(*ListTemporalWorkflowExecutionsRequest)(nil), // 1: api.base.workflow.ListTemporalWorkflowExecutionsRequest
+	(*TemporalWorkflowExecutionReply)(nil),        // 2: api.base.workflow.TemporalWorkflowExecutionReply
+	(*TemporalWorkflowExecutionListReply)(nil),    // 3: api.base.workflow.TemporalWorkflowExecutionListReply
+	(*TemporalWorkflowHistoryRequest)(nil),        // 4: api.base.workflow.TemporalWorkflowHistoryRequest
+	(*TemporalWorkflowHistoryEventReply)(nil),     // 5: api.base.workflow.TemporalWorkflowHistoryEventReply
+	(*TemporalWorkflowHistoryReply)(nil),          // 6: api.base.workflow.TemporalWorkflowHistoryReply
+	(*WorkflowScheduleSpec)(nil),                  // 7: api.base.workflow.WorkflowScheduleSpec
+	(*UpsertWorkflowScheduleRequest)(nil),         // 8: api.base.workflow.UpsertWorkflowScheduleRequest
+	(*OneWorkflowScheduleRequest)(nil),            // 9: api.base.workflow.OneWorkflowScheduleRequest
+	(*WorkflowScheduleOperationRequest)(nil),      // 10: api.base.workflow.WorkflowScheduleOperationRequest
+	(*ListWorkflowSchedulesRequest)(nil),          // 11: api.base.workflow.ListWorkflowSchedulesRequest
+	(*WorkflowScheduleRecentAction)(nil),          // 12: api.base.workflow.WorkflowScheduleRecentAction
+	(*WorkflowScheduleReply)(nil),                 // 13: api.base.workflow.WorkflowScheduleReply
+	(*WorkflowScheduleListReply)(nil),             // 14: api.base.workflow.WorkflowScheduleListReply
+	(*TaskQueuePollerReply)(nil),                  // 15: api.base.workflow.TaskQueuePollerReply
+	(*TaskQueueTypeReply)(nil),                    // 16: api.base.workflow.TaskQueueTypeReply
+	(*TaskQueueReply)(nil),                        // 17: api.base.workflow.TaskQueueReply
+	(*OneTaskQueueRequest)(nil),                   // 18: api.base.workflow.OneTaskQueueRequest
+	(*TaskQueueListReply)(nil),                    // 19: api.base.workflow.TaskQueueListReply
+	(*QueryInstancesByInputDocIDsRequest)(nil),    // 20: api.base.workflow.QueryInstancesByInputDocIDsRequest
+	(*InstanceInputDocIDRowsItem)(nil),            // 21: api.base.workflow.InstanceInputDocIDRowsItem
+	(*InstanceInputDocIDRowsReply)(nil),           // 22: api.base.workflow.InstanceInputDocIDRowsReply
+	(*ResolveDefinitionRequest)(nil),              // 23: api.base.workflow.ResolveDefinitionRequest
+	(*PublishedDefinitionReply)(nil),              // 24: api.base.workflow.PublishedDefinitionReply
+	(*StartInstanceRequest)(nil),                  // 25: api.base.workflow.StartInstanceRequest
+	(*timestamppb.Timestamp)(nil),                 // 26: google.protobuf.Timestamp
+	(*structpb.Struct)(nil),                       // 27: google.protobuf.Struct
+	(*v1.BizCall)(nil),                            // 28: api.apicommon.BizCall
+	(*v11.StartWorkflowExecutionRequest)(nil),     // 29: temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
 }
 var file_base_workflow_v1_plus_message_proto_depIdxs = []int32{
-	27, // 0: api.base.workflow.TemporalWorkflowExecutionReply.startTime:type_name -> google.protobuf.Timestamp
-	27, // 1: api.base.workflow.TemporalWorkflowExecutionReply.executionTime:type_name -> google.protobuf.Timestamp
-	27, // 2: api.base.workflow.TemporalWorkflowExecutionReply.closeTime:type_name -> google.protobuf.Timestamp
-	3,  // 3: api.base.workflow.TemporalWorkflowExecutionListReply.data:type_name -> api.base.workflow.TemporalWorkflowExecutionReply
-	27, // 4: api.base.workflow.TemporalWorkflowHistoryEventReply.occurredAt:type_name -> google.protobuf.Timestamp
-	28, // 5: api.base.workflow.TemporalWorkflowHistoryEventReply.payload:type_name -> google.protobuf.Struct
-	28, // 6: api.base.workflow.TemporalWorkflowHistoryEventReply.error:type_name -> google.protobuf.Struct
-	6,  // 7: api.base.workflow.TemporalWorkflowHistoryReply.events:type_name -> api.base.workflow.TemporalWorkflowHistoryEventReply
-	27, // 8: api.base.workflow.WorkflowScheduleSpec.startAt:type_name -> google.protobuf.Timestamp
-	27, // 9: api.base.workflow.WorkflowScheduleSpec.endAt:type_name -> google.protobuf.Timestamp
-	28, // 10: api.base.workflow.UpsertWorkflowScheduleRequest.input:type_name -> google.protobuf.Struct
-	8,  // 11: api.base.workflow.UpsertWorkflowScheduleRequest.spec:type_name -> api.base.workflow.WorkflowScheduleSpec
-	27, // 12: api.base.workflow.WorkflowScheduleRecentAction.scheduleTime:type_name -> google.protobuf.Timestamp
-	27, // 13: api.base.workflow.WorkflowScheduleRecentAction.actualTime:type_name -> google.protobuf.Timestamp
-	28, // 14: api.base.workflow.WorkflowScheduleReply.input:type_name -> google.protobuf.Struct
-	8,  // 15: api.base.workflow.WorkflowScheduleReply.spec:type_name -> api.base.workflow.WorkflowScheduleSpec
-	13, // 16: api.base.workflow.WorkflowScheduleReply.recentActions:type_name -> api.base.workflow.WorkflowScheduleRecentAction
-	27, // 17: api.base.workflow.WorkflowScheduleReply.nextActionTimes:type_name -> google.protobuf.Timestamp
-	27, // 18: api.base.workflow.WorkflowScheduleReply.createdAt:type_name -> google.protobuf.Timestamp
-	27, // 19: api.base.workflow.WorkflowScheduleReply.lastUpdateAt:type_name -> google.protobuf.Timestamp
-	14, // 20: api.base.workflow.WorkflowScheduleListReply.data:type_name -> api.base.workflow.WorkflowScheduleReply
-	27, // 21: api.base.workflow.TaskQueuePollerReply.lastAccessTime:type_name -> google.protobuf.Timestamp
-	16, // 22: api.base.workflow.TaskQueueTypeReply.pollers:type_name -> api.base.workflow.TaskQueuePollerReply
-	17, // 23: api.base.workflow.TaskQueueReply.types:type_name -> api.base.workflow.TaskQueueTypeReply
-	18, // 24: api.base.workflow.TaskQueueListReply.data:type_name -> api.base.workflow.TaskQueueReply
-	22, // 25: api.base.workflow.InstanceInputDocIDRowsReply.data:type_name -> api.base.workflow.InstanceInputDocIDRowsItem
-	28, // 26: api.base.workflow.PublishedDefinitionReply.content:type_name -> google.protobuf.Struct
-	24, // 27: api.base.workflow.StartInstanceRequest.definition:type_name -> api.base.workflow.ResolveDefinitionRequest
-	28, // 28: api.base.workflow.StartInstanceRequest.input:type_name -> google.protobuf.Struct
-	29, // 29: api.base.workflow.StartInstanceRequest.bizCall:type_name -> api.apicommon.BizCall
-	30, // 30: api.base.workflow.StartInstanceRequest.workflowOptions:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
-	30, // 31: api.base.workflow.StartInstanceRequest.callback:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
+	26, // 0: api.base.workflow.TemporalWorkflowExecutionReply.startTime:type_name -> google.protobuf.Timestamp
+	26, // 1: api.base.workflow.TemporalWorkflowExecutionReply.executionTime:type_name -> google.protobuf.Timestamp
+	26, // 2: api.base.workflow.TemporalWorkflowExecutionReply.closeTime:type_name -> google.protobuf.Timestamp
+	2,  // 3: api.base.workflow.TemporalWorkflowExecutionListReply.data:type_name -> api.base.workflow.TemporalWorkflowExecutionReply
+	26, // 4: api.base.workflow.TemporalWorkflowHistoryEventReply.occurredAt:type_name -> google.protobuf.Timestamp
+	27, // 5: api.base.workflow.TemporalWorkflowHistoryEventReply.payload:type_name -> google.protobuf.Struct
+	27, // 6: api.base.workflow.TemporalWorkflowHistoryEventReply.error:type_name -> google.protobuf.Struct
+	5,  // 7: api.base.workflow.TemporalWorkflowHistoryReply.events:type_name -> api.base.workflow.TemporalWorkflowHistoryEventReply
+	26, // 8: api.base.workflow.WorkflowScheduleSpec.startAt:type_name -> google.protobuf.Timestamp
+	26, // 9: api.base.workflow.WorkflowScheduleSpec.endAt:type_name -> google.protobuf.Timestamp
+	27, // 10: api.base.workflow.UpsertWorkflowScheduleRequest.input:type_name -> google.protobuf.Struct
+	7,  // 11: api.base.workflow.UpsertWorkflowScheduleRequest.spec:type_name -> api.base.workflow.WorkflowScheduleSpec
+	26, // 12: api.base.workflow.WorkflowScheduleRecentAction.scheduleTime:type_name -> google.protobuf.Timestamp
+	26, // 13: api.base.workflow.WorkflowScheduleRecentAction.actualTime:type_name -> google.protobuf.Timestamp
+	27, // 14: api.base.workflow.WorkflowScheduleReply.input:type_name -> google.protobuf.Struct
+	7,  // 15: api.base.workflow.WorkflowScheduleReply.spec:type_name -> api.base.workflow.WorkflowScheduleSpec
+	12, // 16: api.base.workflow.WorkflowScheduleReply.recentActions:type_name -> api.base.workflow.WorkflowScheduleRecentAction
+	26, // 17: api.base.workflow.WorkflowScheduleReply.nextActionTimes:type_name -> google.protobuf.Timestamp
+	26, // 18: api.base.workflow.WorkflowScheduleReply.createdAt:type_name -> google.protobuf.Timestamp
+	26, // 19: api.base.workflow.WorkflowScheduleReply.lastUpdateAt:type_name -> google.protobuf.Timestamp
+	13, // 20: api.base.workflow.WorkflowScheduleListReply.data:type_name -> api.base.workflow.WorkflowScheduleReply
+	26, // 21: api.base.workflow.TaskQueuePollerReply.lastAccessTime:type_name -> google.protobuf.Timestamp
+	15, // 22: api.base.workflow.TaskQueueTypeReply.pollers:type_name -> api.base.workflow.TaskQueuePollerReply
+	16, // 23: api.base.workflow.TaskQueueReply.types:type_name -> api.base.workflow.TaskQueueTypeReply
+	17, // 24: api.base.workflow.TaskQueueListReply.data:type_name -> api.base.workflow.TaskQueueReply
+	21, // 25: api.base.workflow.InstanceInputDocIDRowsReply.data:type_name -> api.base.workflow.InstanceInputDocIDRowsItem
+	27, // 26: api.base.workflow.PublishedDefinitionReply.content:type_name -> google.protobuf.Struct
+	23, // 27: api.base.workflow.StartInstanceRequest.definition:type_name -> api.base.workflow.ResolveDefinitionRequest
+	27, // 28: api.base.workflow.StartInstanceRequest.input:type_name -> google.protobuf.Struct
+	28, // 29: api.base.workflow.StartInstanceRequest.bizCall:type_name -> api.apicommon.BizCall
+	29, // 30: api.base.workflow.StartInstanceRequest.workflowOptions:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
+	29, // 31: api.base.workflow.StartInstanceRequest.callback:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
 	32, // [32:32] is the sub-list for method output_type
 	32, // [32:32] is the sub-list for method input_type
 	32, // [32:32] is the sub-list for extension type_name
@@ -2675,7 +2608,7 @@ func file_base_workflow_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_workflow_v1_plus_message_proto_rawDesc), len(file_base_workflow_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   27,
+			NumMessages:   26,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

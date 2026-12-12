@@ -7281,6 +7281,626 @@ func (x *ListArtifactTaskRequest) GetSortOrder() []*v1.SortOrder {
 	return nil
 }
 
+type ListArtifactTaskCrossTenantRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 可信调用服务快照
+	CallerService *string `protobuf:"bytes,2,opt,name=callerService,proto3,oneof" json:"callerService,omitempty"`
+	// 调用方幂等键
+	IdempotencyKey *string `protobuf:"bytes,3,opt,name=idempotencyKey,proto3,oneof" json:"idempotencyKey,omitempty"`
+	// 调用方请求标识
+	RequestID *string `protobuf:"bytes,4,opt,name=requestID,proto3,oneof" json:"requestID,omitempty"`
+	// 不透明业务关联标识
+	BizID *string `protobuf:"bytes,5,opt,name=bizID,proto3,oneof" json:"bizID,omitempty"`
+	// 处理器编码快照
+	OperationCode *string `protobuf:"bytes,6,opt,name=operationCode,proto3,oneof" json:"operationCode,omitempty"`
+	// 处理器版本快照
+	ProcessorVersion *string `protobuf:"bytes,7,opt,name=processorVersion,proto3,oneof" json:"processorVersion,omitempty"`
+	// 预设编码快照
+	PresetCode *string `protobuf:"bytes,8,opt,name=presetCode,proto3,oneof" json:"presetCode,omitempty"`
+	// 目标存储配置编码
+	TargetProfileCode *string `protobuf:"bytes,11,opt,name=targetProfileCode,proto3,oneof" json:"targetProfileCode,omitempty"`
+	// 目标对象前缀
+	TargetKeyPrefix *string `protobuf:"bytes,12,opt,name=targetKeyPrefix,proto3,oneof" json:"targetKeyPrefix,omitempty"`
+	// 任务状态 取值:pending,running,succeeded,failed,cancelled
+	Status *string `protobuf:"bytes,14,opt,name=status,proto3,oneof" json:"status,omitempty"`
+	// 当前执行阶段
+	Stage *string `protobuf:"bytes,15,opt,name=stage,proto3,oneof" json:"stage,omitempty"`
+	// 单调递增进度百分比
+	Progress *int32 `protobuf:"varint,16,opt,name=progress,proto3,oneof" json:"progress,omitempty"`
+	// Temporal 投递状态 取值:pending,dispatched,failed
+	DispatchStatus *string `protobuf:"bytes,17,opt,name=dispatchStatus,proto3,oneof" json:"dispatchStatus,omitempty"`
+	// 业务任务尝试序号
+	Attempt *int32 `protobuf:"varint,18,opt,name=attempt,proto3,oneof" json:"attempt,omitempty"`
+	// 确定性 Temporal Workflow ID
+	WorkflowID *string `protobuf:"bytes,19,opt,name=workflowID,proto3,oneof" json:"workflowID,omitempty"`
+	// Temporal Run ID
+	RunID *string `protobuf:"bytes,20,opt,name=runID,proto3,oneof" json:"runID,omitempty"`
+	// 稳定错误码
+	ErrorCode *string `protobuf:"bytes,21,opt,name=errorCode,proto3,oneof" json:"errorCode,omitempty"`
+	// 人工重试来源任务 ID
+	RetryOfTaskID *string `protobuf:"bytes,23,opt,name=retryOfTaskID,proto3,oneof" json:"retryOfTaskID,omitempty"`
+	// 是否已请求协作式取消
+	CancelRequested *bool `protobuf:"varint,24,opt,name=cancelRequested,proto3,oneof" json:"cancelRequested,omitempty"`
+	// 开始执行时间
+	StartedAt *int64 `protobuf:"varint,25,opt,name=startedAt,proto3,oneof" json:"startedAt,omitempty"`
+	// 终态完成时间
+	FinishedAt *int64 `protobuf:"varint,26,opt,name=finishedAt,proto3,oneof" json:"finishedAt,omitempty"`
+	// 创建任务时快照的 Activity 最大尝试次数
+	MaxAttempts *int32 `protobuf:"varint,28,opt,name=maxAttempts,proto3,oneof" json:"maxAttempts,omitempty"`
+	// 创建任务时快照的执行超时秒数
+	TimeoutSeconds *int32 `protobuf:"varint,29,opt,name=timeoutSeconds,proto3,oneof" json:"timeoutSeconds,omitempty"`
+	// 创建任务时快照的源文件字节上限
+	MaxSourceBytes *int64 `protobuf:"varint,30,opt,name=maxSourceBytes,proto3,oneof" json:"maxSourceBytes,omitempty"`
+	// 产物访问级别快照 取值:private,public
+	Visibility *string `protobuf:"bytes,31,opt,name=visibility,proto3,oneof" json:"visibility,omitempty"`
+	// 创建时间
+	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime *int64   `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	TenantIDs  []string `protobuf:"bytes,205,rep,name=tenantIDs,proto3" json:"tenantIDs,omitempty"`
+	// ID 不等于
+	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
+	// ID 包含
+	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
+	// ID 不包含
+	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
+	// 可信调用服务快照 包含
+	CallerServiceIn []string `protobuf:"bytes,541,rep,name=callerServiceIn,proto3" json:"callerServiceIn,omitempty"`
+	// 调用方幂等键 包含
+	IdempotencyKeyIn []string `protobuf:"bytes,561,rep,name=idempotencyKeyIn,proto3" json:"idempotencyKeyIn,omitempty"`
+	// 调用方请求标识 包含
+	RequestIDIn []string `protobuf:"bytes,581,rep,name=requestIDIn,proto3" json:"requestIDIn,omitempty"`
+	// 不透明业务关联标识 包含
+	BizIDIn []string `protobuf:"bytes,601,rep,name=bizIDIn,proto3" json:"bizIDIn,omitempty"`
+	// 处理器编码快照 包含
+	OperationCodeIn []string `protobuf:"bytes,621,rep,name=operationCodeIn,proto3" json:"operationCodeIn,omitempty"`
+	// 预设编码快照 包含
+	PresetCodeIn []string `protobuf:"bytes,661,rep,name=presetCodeIn,proto3" json:"presetCodeIn,omitempty"`
+	// 目标存储配置编码 包含
+	TargetProfileCodeIn []string `protobuf:"bytes,721,rep,name=targetProfileCodeIn,proto3" json:"targetProfileCodeIn,omitempty"`
+	// 任务状态 包含 单项取值:pending,running,succeeded,failed,cancelled
+	StatusIn []string `protobuf:"bytes,781,rep,name=statusIn,proto3" json:"statusIn,omitempty"`
+	// 任务状态 不包含 单项取值:pending,running,succeeded,failed,cancelled
+	StatusNotIn []string `protobuf:"bytes,782,rep,name=statusNotIn,proto3" json:"statusNotIn,omitempty"`
+	// 当前执行阶段 包含
+	StageIn []string `protobuf:"bytes,801,rep,name=stageIn,proto3" json:"stageIn,omitempty"`
+	// Temporal 投递状态 包含 单项取值:pending,dispatched,failed
+	DispatchStatusIn []string `protobuf:"bytes,841,rep,name=dispatchStatusIn,proto3" json:"dispatchStatusIn,omitempty"`
+	// 确定性 Temporal Workflow ID 包含
+	WorkflowIDIn []string `protobuf:"bytes,881,rep,name=workflowIDIn,proto3" json:"workflowIDIn,omitempty"`
+	// 稳定错误码 包含
+	ErrorCodeIn []string `protobuf:"bytes,921,rep,name=errorCodeIn,proto3" json:"errorCodeIn,omitempty"`
+	// 人工重试来源任务 ID 包含
+	RetryOfTaskIDIn []string `protobuf:"bytes,961,rep,name=retryOfTaskIDIn,proto3" json:"retryOfTaskIDIn,omitempty"`
+	// 开始执行时间 大于
+	StartedAtGt *int64 `protobuf:"varint,1003,opt,name=startedAtGt,proto3,oneof" json:"startedAtGt,omitempty"`
+	// 开始执行时间 大于等于
+	StartedAtGte *int64 `protobuf:"varint,1004,opt,name=startedAtGte,proto3,oneof" json:"startedAtGte,omitempty"`
+	// 开始执行时间 小于
+	StartedAtLt *int64 `protobuf:"varint,1005,opt,name=startedAtLt,proto3,oneof" json:"startedAtLt,omitempty"`
+	// 开始执行时间 小于等于
+	StartedAtLte *int64 `protobuf:"varint,1006,opt,name=startedAtLte,proto3,oneof" json:"startedAtLte,omitempty"`
+	// 终态完成时间 大于
+	FinishedAtGt *int64 `protobuf:"varint,1023,opt,name=finishedAtGt,proto3,oneof" json:"finishedAtGt,omitempty"`
+	// 终态完成时间 大于等于
+	FinishedAtGte *int64 `protobuf:"varint,1024,opt,name=finishedAtGte,proto3,oneof" json:"finishedAtGte,omitempty"`
+	// 终态完成时间 小于
+	FinishedAtLt *int64 `protobuf:"varint,1025,opt,name=finishedAtLt,proto3,oneof" json:"finishedAtLt,omitempty"`
+	// 终态完成时间 小于等于
+	FinishedAtLte *int64 `protobuf:"varint,1026,opt,name=finishedAtLte,proto3,oneof" json:"finishedAtLte,omitempty"`
+	// 创建时间 大于
+	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
+	// 创建时间 大于等于
+	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
+	// 创建时间 小于
+	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
+	// 创建时间 小于等于
+	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
+	// 更新时间 大于
+	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
+	// 更新时间 大于等于
+	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
+	// 更新时间 小于
+	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
+	// 更新时间 小于等于
+	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
+	// 页码
+	Page *int32 `protobuf:"varint,103,opt,name=page,proto3,oneof" json:"page,omitempty"`
+	// 每页条数
+	PageSize *int32 `protobuf:"varint,104,opt,name=pageSize,proto3,oneof" json:"pageSize,omitempty"`
+	// 排序
+	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) Reset() {
+	*x = ListArtifactTaskCrossTenantRequest{}
+	mi := &file_base_artifact_v1_auto_message_proto_msgTypes[61]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListArtifactTaskCrossTenantRequest) ProtoMessage() {}
+
+func (x *ListArtifactTaskCrossTenantRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_artifact_v1_auto_message_proto_msgTypes[61]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListArtifactTaskCrossTenantRequest.ProtoReflect.Descriptor instead.
+func (*ListArtifactTaskCrossTenantRequest) Descriptor() ([]byte, []int) {
+	return file_base_artifact_v1_auto_message_proto_rawDescGZIP(), []int{61}
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetCallerService() string {
+	if x != nil && x.CallerService != nil {
+		return *x.CallerService
+	}
+	return ""
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetIdempotencyKey() string {
+	if x != nil && x.IdempotencyKey != nil {
+		return *x.IdempotencyKey
+	}
+	return ""
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetRequestID() string {
+	if x != nil && x.RequestID != nil {
+		return *x.RequestID
+	}
+	return ""
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetBizID() string {
+	if x != nil && x.BizID != nil {
+		return *x.BizID
+	}
+	return ""
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetOperationCode() string {
+	if x != nil && x.OperationCode != nil {
+		return *x.OperationCode
+	}
+	return ""
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetProcessorVersion() string {
+	if x != nil && x.ProcessorVersion != nil {
+		return *x.ProcessorVersion
+	}
+	return ""
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetPresetCode() string {
+	if x != nil && x.PresetCode != nil {
+		return *x.PresetCode
+	}
+	return ""
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetTargetProfileCode() string {
+	if x != nil && x.TargetProfileCode != nil {
+		return *x.TargetProfileCode
+	}
+	return ""
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetTargetKeyPrefix() string {
+	if x != nil && x.TargetKeyPrefix != nil {
+		return *x.TargetKeyPrefix
+	}
+	return ""
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetStatus() string {
+	if x != nil && x.Status != nil {
+		return *x.Status
+	}
+	return ""
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetStage() string {
+	if x != nil && x.Stage != nil {
+		return *x.Stage
+	}
+	return ""
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetProgress() int32 {
+	if x != nil && x.Progress != nil {
+		return *x.Progress
+	}
+	return 0
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetDispatchStatus() string {
+	if x != nil && x.DispatchStatus != nil {
+		return *x.DispatchStatus
+	}
+	return ""
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetAttempt() int32 {
+	if x != nil && x.Attempt != nil {
+		return *x.Attempt
+	}
+	return 0
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetWorkflowID() string {
+	if x != nil && x.WorkflowID != nil {
+		return *x.WorkflowID
+	}
+	return ""
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetRunID() string {
+	if x != nil && x.RunID != nil {
+		return *x.RunID
+	}
+	return ""
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetErrorCode() string {
+	if x != nil && x.ErrorCode != nil {
+		return *x.ErrorCode
+	}
+	return ""
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetRetryOfTaskID() string {
+	if x != nil && x.RetryOfTaskID != nil {
+		return *x.RetryOfTaskID
+	}
+	return ""
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetCancelRequested() bool {
+	if x != nil && x.CancelRequested != nil {
+		return *x.CancelRequested
+	}
+	return false
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetStartedAt() int64 {
+	if x != nil && x.StartedAt != nil {
+		return *x.StartedAt
+	}
+	return 0
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetFinishedAt() int64 {
+	if x != nil && x.FinishedAt != nil {
+		return *x.FinishedAt
+	}
+	return 0
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetMaxAttempts() int32 {
+	if x != nil && x.MaxAttempts != nil {
+		return *x.MaxAttempts
+	}
+	return 0
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetTimeoutSeconds() int32 {
+	if x != nil && x.TimeoutSeconds != nil {
+		return *x.TimeoutSeconds
+	}
+	return 0
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetMaxSourceBytes() int64 {
+	if x != nil && x.MaxSourceBytes != nil {
+		return *x.MaxSourceBytes
+	}
+	return 0
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetVisibility() string {
+	if x != nil && x.Visibility != nil {
+		return *x.Visibility
+	}
+	return ""
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetCreateTime() int64 {
+	if x != nil && x.CreateTime != nil {
+		return *x.CreateTime
+	}
+	return 0
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetUpdateTime() int64 {
+	if x != nil && x.UpdateTime != nil {
+		return *x.UpdateTime
+	}
+	return 0
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetTenantIDs() []string {
+	if x != nil {
+		return x.TenantIDs
+	}
+	return nil
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetIdNot() string {
+	if x != nil && x.IdNot != nil {
+		return *x.IdNot
+	}
+	return ""
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetIdIn() []string {
+	if x != nil {
+		return x.IdIn
+	}
+	return nil
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetIdNotIn() []string {
+	if x != nil {
+		return x.IdNotIn
+	}
+	return nil
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetCallerServiceIn() []string {
+	if x != nil {
+		return x.CallerServiceIn
+	}
+	return nil
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetIdempotencyKeyIn() []string {
+	if x != nil {
+		return x.IdempotencyKeyIn
+	}
+	return nil
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetRequestIDIn() []string {
+	if x != nil {
+		return x.RequestIDIn
+	}
+	return nil
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetBizIDIn() []string {
+	if x != nil {
+		return x.BizIDIn
+	}
+	return nil
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetOperationCodeIn() []string {
+	if x != nil {
+		return x.OperationCodeIn
+	}
+	return nil
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetPresetCodeIn() []string {
+	if x != nil {
+		return x.PresetCodeIn
+	}
+	return nil
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetTargetProfileCodeIn() []string {
+	if x != nil {
+		return x.TargetProfileCodeIn
+	}
+	return nil
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetStatusIn() []string {
+	if x != nil {
+		return x.StatusIn
+	}
+	return nil
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetStatusNotIn() []string {
+	if x != nil {
+		return x.StatusNotIn
+	}
+	return nil
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetStageIn() []string {
+	if x != nil {
+		return x.StageIn
+	}
+	return nil
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetDispatchStatusIn() []string {
+	if x != nil {
+		return x.DispatchStatusIn
+	}
+	return nil
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetWorkflowIDIn() []string {
+	if x != nil {
+		return x.WorkflowIDIn
+	}
+	return nil
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetErrorCodeIn() []string {
+	if x != nil {
+		return x.ErrorCodeIn
+	}
+	return nil
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetRetryOfTaskIDIn() []string {
+	if x != nil {
+		return x.RetryOfTaskIDIn
+	}
+	return nil
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetStartedAtGt() int64 {
+	if x != nil && x.StartedAtGt != nil {
+		return *x.StartedAtGt
+	}
+	return 0
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetStartedAtGte() int64 {
+	if x != nil && x.StartedAtGte != nil {
+		return *x.StartedAtGte
+	}
+	return 0
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetStartedAtLt() int64 {
+	if x != nil && x.StartedAtLt != nil {
+		return *x.StartedAtLt
+	}
+	return 0
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetStartedAtLte() int64 {
+	if x != nil && x.StartedAtLte != nil {
+		return *x.StartedAtLte
+	}
+	return 0
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetFinishedAtGt() int64 {
+	if x != nil && x.FinishedAtGt != nil {
+		return *x.FinishedAtGt
+	}
+	return 0
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetFinishedAtGte() int64 {
+	if x != nil && x.FinishedAtGte != nil {
+		return *x.FinishedAtGte
+	}
+	return 0
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetFinishedAtLt() int64 {
+	if x != nil && x.FinishedAtLt != nil {
+		return *x.FinishedAtLt
+	}
+	return 0
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetFinishedAtLte() int64 {
+	if x != nil && x.FinishedAtLte != nil {
+		return *x.FinishedAtLte
+	}
+	return 0
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetCreateTimeGt() int64 {
+	if x != nil && x.CreateTimeGt != nil {
+		return *x.CreateTimeGt
+	}
+	return 0
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetCreateTimeGte() int64 {
+	if x != nil && x.CreateTimeGte != nil {
+		return *x.CreateTimeGte
+	}
+	return 0
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetCreateTimeLt() int64 {
+	if x != nil && x.CreateTimeLt != nil {
+		return *x.CreateTimeLt
+	}
+	return 0
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetCreateTimeLte() int64 {
+	if x != nil && x.CreateTimeLte != nil {
+		return *x.CreateTimeLte
+	}
+	return 0
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetUpdateTimeGt() int64 {
+	if x != nil && x.UpdateTimeGt != nil {
+		return *x.UpdateTimeGt
+	}
+	return 0
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetUpdateTimeGte() int64 {
+	if x != nil && x.UpdateTimeGte != nil {
+		return *x.UpdateTimeGte
+	}
+	return 0
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetUpdateTimeLt() int64 {
+	if x != nil && x.UpdateTimeLt != nil {
+		return *x.UpdateTimeLt
+	}
+	return 0
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetUpdateTimeLte() int64 {
+	if x != nil && x.UpdateTimeLte != nil {
+		return *x.UpdateTimeLte
+	}
+	return 0
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetPage() int32 {
+	if x != nil && x.Page != nil {
+		return *x.Page
+	}
+	return 0
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetPageSize() int32 {
+	if x != nil && x.PageSize != nil {
+		return *x.PageSize
+	}
+	return 0
+}
+
+func (x *ListArtifactTaskCrossTenantRequest) GetSortOrder() []*v1.SortOrder {
+	if x != nil {
+		return x.SortOrder
+	}
+	return nil
+}
+
 type ArtifactTaskStageDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -7319,7 +7939,7 @@ type ArtifactTaskStageDetailReply struct {
 
 func (x *ArtifactTaskStageDetailReply) Reset() {
 	*x = ArtifactTaskStageDetailReply{}
-	mi := &file_base_artifact_v1_auto_message_proto_msgTypes[61]
+	mi := &file_base_artifact_v1_auto_message_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7331,7 +7951,7 @@ func (x *ArtifactTaskStageDetailReply) String() string {
 func (*ArtifactTaskStageDetailReply) ProtoMessage() {}
 
 func (x *ArtifactTaskStageDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_auto_message_proto_msgTypes[61]
+	mi := &file_base_artifact_v1_auto_message_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7344,7 +7964,7 @@ func (x *ArtifactTaskStageDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArtifactTaskStageDetailReply.ProtoReflect.Descriptor instead.
 func (*ArtifactTaskStageDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_auto_message_proto_rawDescGZIP(), []int{61}
+	return file_base_artifact_v1_auto_message_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *ArtifactTaskStageDetailReply) GetId() string {
@@ -7461,7 +8081,7 @@ type ArtifactTaskStageMultiReply struct {
 
 func (x *ArtifactTaskStageMultiReply) Reset() {
 	*x = ArtifactTaskStageMultiReply{}
-	mi := &file_base_artifact_v1_auto_message_proto_msgTypes[62]
+	mi := &file_base_artifact_v1_auto_message_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7473,7 +8093,7 @@ func (x *ArtifactTaskStageMultiReply) String() string {
 func (*ArtifactTaskStageMultiReply) ProtoMessage() {}
 
 func (x *ArtifactTaskStageMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_auto_message_proto_msgTypes[62]
+	mi := &file_base_artifact_v1_auto_message_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7486,7 +8106,7 @@ func (x *ArtifactTaskStageMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArtifactTaskStageMultiReply.ProtoReflect.Descriptor instead.
 func (*ArtifactTaskStageMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_auto_message_proto_rawDescGZIP(), []int{62}
+	return file_base_artifact_v1_auto_message_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *ArtifactTaskStageMultiReply) GetData() []*ArtifactTaskStageDetailReply {
@@ -7514,7 +8134,7 @@ type ArtifactTaskStageListReply struct {
 
 func (x *ArtifactTaskStageListReply) Reset() {
 	*x = ArtifactTaskStageListReply{}
-	mi := &file_base_artifact_v1_auto_message_proto_msgTypes[63]
+	mi := &file_base_artifact_v1_auto_message_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7526,7 +8146,7 @@ func (x *ArtifactTaskStageListReply) String() string {
 func (*ArtifactTaskStageListReply) ProtoMessage() {}
 
 func (x *ArtifactTaskStageListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_auto_message_proto_msgTypes[63]
+	mi := &file_base_artifact_v1_auto_message_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7539,7 +8159,7 @@ func (x *ArtifactTaskStageListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ArtifactTaskStageListReply.ProtoReflect.Descriptor instead.
 func (*ArtifactTaskStageListReply) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_auto_message_proto_rawDescGZIP(), []int{63}
+	return file_base_artifact_v1_auto_message_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *ArtifactTaskStageListReply) GetData() []*ArtifactTaskStageDetailReply {
@@ -7587,7 +8207,7 @@ type OneArtifactTaskStageRequest struct {
 
 func (x *OneArtifactTaskStageRequest) Reset() {
 	*x = OneArtifactTaskStageRequest{}
-	mi := &file_base_artifact_v1_auto_message_proto_msgTypes[64]
+	mi := &file_base_artifact_v1_auto_message_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7599,7 +8219,7 @@ func (x *OneArtifactTaskStageRequest) String() string {
 func (*OneArtifactTaskStageRequest) ProtoMessage() {}
 
 func (x *OneArtifactTaskStageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_auto_message_proto_msgTypes[64]
+	mi := &file_base_artifact_v1_auto_message_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7612,7 +8232,7 @@ func (x *OneArtifactTaskStageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneArtifactTaskStageRequest.ProtoReflect.Descriptor instead.
 func (*OneArtifactTaskStageRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_auto_message_proto_rawDescGZIP(), []int{64}
+	return file_base_artifact_v1_auto_message_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *OneArtifactTaskStageRequest) GetId() string {
@@ -7631,7 +8251,7 @@ type MultiArtifactTaskStageRequest struct {
 
 func (x *MultiArtifactTaskStageRequest) Reset() {
 	*x = MultiArtifactTaskStageRequest{}
-	mi := &file_base_artifact_v1_auto_message_proto_msgTypes[65]
+	mi := &file_base_artifact_v1_auto_message_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7643,7 +8263,7 @@ func (x *MultiArtifactTaskStageRequest) String() string {
 func (*MultiArtifactTaskStageRequest) ProtoMessage() {}
 
 func (x *MultiArtifactTaskStageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_artifact_v1_auto_message_proto_msgTypes[65]
+	mi := &file_base_artifact_v1_auto_message_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7656,7 +8276,7 @@ func (x *MultiArtifactTaskStageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiArtifactTaskStageRequest.ProtoReflect.Descriptor instead.
 func (*MultiArtifactTaskStageRequest) Descriptor() ([]byte, []int) {
-	return file_base_artifact_v1_auto_message_proto_rawDescGZIP(), []int{65}
+	return file_base_artifact_v1_auto_message_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *MultiArtifactTaskStageRequest) GetIds() []string {
@@ -8780,6 +9400,138 @@ const file_base_artifact_v1_auto_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\a\n" +
 	"\x05_pageB\v\n" +
+	"\t_pageSize\"\xd5\x1a\n" +
+	"\"ListArtifactTaskCrossTenantRequest\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12)\n" +
+	"\rcallerService\x18\x02 \x01(\tH\x01R\rcallerService\x88\x01\x01\x12+\n" +
+	"\x0eidempotencyKey\x18\x03 \x01(\tH\x02R\x0eidempotencyKey\x88\x01\x01\x12!\n" +
+	"\trequestID\x18\x04 \x01(\tH\x03R\trequestID\x88\x01\x01\x12\x19\n" +
+	"\x05bizID\x18\x05 \x01(\tH\x04R\x05bizID\x88\x01\x01\x12)\n" +
+	"\roperationCode\x18\x06 \x01(\tH\x05R\roperationCode\x88\x01\x01\x12/\n" +
+	"\x10processorVersion\x18\a \x01(\tH\x06R\x10processorVersion\x88\x01\x01\x12#\n" +
+	"\n" +
+	"presetCode\x18\b \x01(\tH\aR\n" +
+	"presetCode\x88\x01\x01\x121\n" +
+	"\x11targetProfileCode\x18\v \x01(\tH\bR\x11targetProfileCode\x88\x01\x01\x12-\n" +
+	"\x0ftargetKeyPrefix\x18\f \x01(\tH\tR\x0ftargetKeyPrefix\x88\x01\x01\x12R\n" +
+	"\x06status\x18\x0e \x01(\tB5\xbaH2r0R\apendingR\arunningR\tsucceededR\x06failedR\tcancelledH\n" +
+	"R\x06status\x88\x01\x01\x12\x19\n" +
+	"\x05stage\x18\x0f \x01(\tH\vR\x05stage\x88\x01\x01\x12\x1f\n" +
+	"\bprogress\x18\x10 \x01(\x05H\fR\bprogress\x88\x01\x01\x12O\n" +
+	"\x0edispatchStatus\x18\x11 \x01(\tB\"\xbaH\x1fr\x1dR\apendingR\n" +
+	"dispatchedR\x06failedH\rR\x0edispatchStatus\x88\x01\x01\x12\x1d\n" +
+	"\aattempt\x18\x12 \x01(\x05H\x0eR\aattempt\x88\x01\x01\x12#\n" +
+	"\n" +
+	"workflowID\x18\x13 \x01(\tH\x0fR\n" +
+	"workflowID\x88\x01\x01\x12\x19\n" +
+	"\x05runID\x18\x14 \x01(\tH\x10R\x05runID\x88\x01\x01\x12!\n" +
+	"\terrorCode\x18\x15 \x01(\tH\x11R\terrorCode\x88\x01\x01\x12)\n" +
+	"\rretryOfTaskID\x18\x17 \x01(\tH\x12R\rretryOfTaskID\x88\x01\x01\x12-\n" +
+	"\x0fcancelRequested\x18\x18 \x01(\bH\x13R\x0fcancelRequested\x88\x01\x01\x12!\n" +
+	"\tstartedAt\x18\x19 \x01(\x03H\x14R\tstartedAt\x88\x01\x01\x12#\n" +
+	"\n" +
+	"finishedAt\x18\x1a \x01(\x03H\x15R\n" +
+	"finishedAt\x88\x01\x01\x12%\n" +
+	"\vmaxAttempts\x18\x1c \x01(\x05H\x16R\vmaxAttempts\x88\x01\x01\x12+\n" +
+	"\x0etimeoutSeconds\x18\x1d \x01(\x05H\x17R\x0etimeoutSeconds\x88\x01\x01\x12+\n" +
+	"\x0emaxSourceBytes\x18\x1e \x01(\x03H\x18R\x0emaxSourceBytes\x88\x01\x01\x12;\n" +
+	"\n" +
+	"visibility\x18\x1f \x01(\tB\x16\xbaH\x13r\x11R\aprivateR\x06publicH\x19R\n" +
+	"visibility\x88\x01\x01\x12$\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\x1aR\n" +
+	"createTime\x88\x01\x01\x12$\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\x1bR\n" +
+	"updateTime\x88\x01\x01\x12\x1d\n" +
+	"\ttenantIDs\x18\xcd\x01 \x03(\tR\ttenantIDs\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\x1cR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
+	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12)\n" +
+	"\x0fcallerServiceIn\x18\x9d\x04 \x03(\tR\x0fcallerServiceIn\x12+\n" +
+	"\x10idempotencyKeyIn\x18\xb1\x04 \x03(\tR\x10idempotencyKeyIn\x12!\n" +
+	"\vrequestIDIn\x18\xc5\x04 \x03(\tR\vrequestIDIn\x12\x19\n" +
+	"\abizIDIn\x18\xd9\x04 \x03(\tR\abizIDIn\x12)\n" +
+	"\x0foperationCodeIn\x18\xed\x04 \x03(\tR\x0foperationCodeIn\x12#\n" +
+	"\fpresetCodeIn\x18\x95\x05 \x03(\tR\fpresetCodeIn\x121\n" +
+	"\x13targetProfileCodeIn\x18\xd1\x05 \x03(\tR\x13targetProfileCodeIn\x12\x1b\n" +
+	"\bstatusIn\x18\x8d\x06 \x03(\tR\bstatusIn\x12!\n" +
+	"\vstatusNotIn\x18\x8e\x06 \x03(\tR\vstatusNotIn\x12\x19\n" +
+	"\astageIn\x18\xa1\x06 \x03(\tR\astageIn\x12+\n" +
+	"\x10dispatchStatusIn\x18\xc9\x06 \x03(\tR\x10dispatchStatusIn\x12#\n" +
+	"\fworkflowIDIn\x18\xf1\x06 \x03(\tR\fworkflowIDIn\x12!\n" +
+	"\verrorCodeIn\x18\x99\a \x03(\tR\verrorCodeIn\x12)\n" +
+	"\x0fretryOfTaskIDIn\x18\xc1\a \x03(\tR\x0fretryOfTaskIDIn\x12&\n" +
+	"\vstartedAtGt\x18\xeb\a \x01(\x03H\x1dR\vstartedAtGt\x88\x01\x01\x12(\n" +
+	"\fstartedAtGte\x18\xec\a \x01(\x03H\x1eR\fstartedAtGte\x88\x01\x01\x12&\n" +
+	"\vstartedAtLt\x18\xed\a \x01(\x03H\x1fR\vstartedAtLt\x88\x01\x01\x12(\n" +
+	"\fstartedAtLte\x18\xee\a \x01(\x03H R\fstartedAtLte\x88\x01\x01\x12(\n" +
+	"\ffinishedAtGt\x18\xff\a \x01(\x03H!R\ffinishedAtGt\x88\x01\x01\x12*\n" +
+	"\rfinishedAtGte\x18\x80\b \x01(\x03H\"R\rfinishedAtGte\x88\x01\x01\x12(\n" +
+	"\ffinishedAtLt\x18\x81\b \x01(\x03H#R\ffinishedAtLt\x88\x01\x01\x12*\n" +
+	"\rfinishedAtLte\x18\x82\b \x01(\x03H$R\rfinishedAtLte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H%R\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H&R\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H'R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H(R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H)R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H*R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H+R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H,R\rupdateTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H-R\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H.R\bpageSize\x88\x01\x01\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
+	"\x03_idB\x10\n" +
+	"\x0e_callerServiceB\x11\n" +
+	"\x0f_idempotencyKeyB\f\n" +
+	"\n" +
+	"_requestIDB\b\n" +
+	"\x06_bizIDB\x10\n" +
+	"\x0e_operationCodeB\x13\n" +
+	"\x11_processorVersionB\r\n" +
+	"\v_presetCodeB\x14\n" +
+	"\x12_targetProfileCodeB\x12\n" +
+	"\x10_targetKeyPrefixB\t\n" +
+	"\a_statusB\b\n" +
+	"\x06_stageB\v\n" +
+	"\t_progressB\x11\n" +
+	"\x0f_dispatchStatusB\n" +
+	"\n" +
+	"\b_attemptB\r\n" +
+	"\v_workflowIDB\b\n" +
+	"\x06_runIDB\f\n" +
+	"\n" +
+	"_errorCodeB\x10\n" +
+	"\x0e_retryOfTaskIDB\x12\n" +
+	"\x10_cancelRequestedB\f\n" +
+	"\n" +
+	"_startedAtB\r\n" +
+	"\v_finishedAtB\x0e\n" +
+	"\f_maxAttemptsB\x11\n" +
+	"\x0f_timeoutSecondsB\x11\n" +
+	"\x0f_maxSourceBytesB\r\n" +
+	"\v_visibilityB\r\n" +
+	"\v_createTimeB\r\n" +
+	"\v_updateTimeB\b\n" +
+	"\x06_idNotB\x0e\n" +
+	"\f_startedAtGtB\x0f\n" +
+	"\r_startedAtGteB\x0e\n" +
+	"\f_startedAtLtB\x0f\n" +
+	"\r_startedAtLteB\x0f\n" +
+	"\r_finishedAtGtB\x10\n" +
+	"\x0e_finishedAtGteB\x0f\n" +
+	"\r_finishedAtLtB\x10\n" +
+	"\x0e_finishedAtLteB\x0f\n" +
+	"\r_createTimeGtB\x10\n" +
+	"\x0e_createTimeGteB\x0f\n" +
+	"\r_createTimeLtB\x10\n" +
+	"\x0e_createTimeLteB\x0f\n" +
+	"\r_updateTimeGtB\x10\n" +
+	"\x0e_updateTimeGteB\x0f\n" +
+	"\r_updateTimeLtB\x10\n" +
+	"\x0e_updateTimeLteB\a\n" +
+	"\x05_pageB\v\n" +
 	"\t_pageSize\"\xda\x04\n" +
 	"\x1cArtifactTaskStageDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
@@ -8838,7 +9590,7 @@ func file_base_artifact_v1_auto_message_proto_rawDescGZIP() []byte {
 	return file_base_artifact_v1_auto_message_proto_rawDescData
 }
 
-var file_base_artifact_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 66)
+var file_base_artifact_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 67)
 var file_base_artifact_v1_auto_message_proto_goTypes = []any{
 	(*ArtifactCallerPolicyDetailReply)(nil),                 // 0: api.base.artifact.ArtifactCallerPolicyDetailReply
 	(*ArtifactCallerPolicyMultiReply)(nil),                  // 1: api.base.artifact.ArtifactCallerPolicyMultiReply
@@ -8901,68 +9653,70 @@ var file_base_artifact_v1_auto_message_proto_goTypes = []any{
 	(*OneArtifactTaskRequest)(nil),                          // 58: api.base.artifact.OneArtifactTaskRequest
 	(*MultiArtifactTaskRequest)(nil),                        // 59: api.base.artifact.MultiArtifactTaskRequest
 	(*ListArtifactTaskRequest)(nil),                         // 60: api.base.artifact.ListArtifactTaskRequest
-	(*ArtifactTaskStageDetailReply)(nil),                    // 61: api.base.artifact.ArtifactTaskStageDetailReply
-	(*ArtifactTaskStageMultiReply)(nil),                     // 62: api.base.artifact.ArtifactTaskStageMultiReply
-	(*ArtifactTaskStageListReply)(nil),                      // 63: api.base.artifact.ArtifactTaskStageListReply
-	(*OneArtifactTaskStageRequest)(nil),                     // 64: api.base.artifact.OneArtifactTaskStageRequest
-	(*MultiArtifactTaskStageRequest)(nil),                   // 65: api.base.artifact.MultiArtifactTaskStageRequest
-	(*v1.SortOrder)(nil),                                    // 66: api.apicommon.SortOrder
-	(*structpb.Struct)(nil),                                 // 67: google.protobuf.Struct
+	(*ListArtifactTaskCrossTenantRequest)(nil),              // 61: api.base.artifact.ListArtifactTaskCrossTenantRequest
+	(*ArtifactTaskStageDetailReply)(nil),                    // 62: api.base.artifact.ArtifactTaskStageDetailReply
+	(*ArtifactTaskStageMultiReply)(nil),                     // 63: api.base.artifact.ArtifactTaskStageMultiReply
+	(*ArtifactTaskStageListReply)(nil),                      // 64: api.base.artifact.ArtifactTaskStageListReply
+	(*OneArtifactTaskStageRequest)(nil),                     // 65: api.base.artifact.OneArtifactTaskStageRequest
+	(*MultiArtifactTaskStageRequest)(nil),                   // 66: api.base.artifact.MultiArtifactTaskStageRequest
+	(*v1.SortOrder)(nil),                                    // 67: api.apicommon.SortOrder
+	(*structpb.Struct)(nil),                                 // 68: google.protobuf.Struct
 }
 var file_base_artifact_v1_auto_message_proto_depIdxs = []int32{
 	0,  // 0: api.base.artifact.ArtifactCallerPolicyMultiReply.data:type_name -> api.base.artifact.ArtifactCallerPolicyDetailReply
 	0,  // 1: api.base.artifact.ArtifactCallerPolicyListReply.data:type_name -> api.base.artifact.ArtifactCallerPolicyDetailReply
 	7,  // 2: api.base.artifact.BatchAddArtifactCallerPolicyRequest.data:type_name -> api.base.artifact.AddArtifactCallerPolicyRequest
 	9,  // 3: api.base.artifact.BatchEditArtifactCallerPolicyRequest.data:type_name -> api.base.artifact.EditArtifactCallerPolicyRequest
-	66, // 4: api.base.artifact.QueryArtifactCallerPolicyRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	66, // 5: api.base.artifact.ListArtifactCallerPolicyRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	67, // 6: api.base.artifact.ArtifactOutputDetailReply.metadata:type_name -> google.protobuf.Struct
+	67, // 4: api.base.artifact.QueryArtifactCallerPolicyRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	67, // 5: api.base.artifact.ListArtifactCallerPolicyRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	68, // 6: api.base.artifact.ArtifactOutputDetailReply.metadata:type_name -> google.protobuf.Struct
 	13, // 7: api.base.artifact.ArtifactOutputMultiReply.data:type_name -> api.base.artifact.ArtifactOutputDetailReply
 	13, // 8: api.base.artifact.ArtifactOutputListReply.data:type_name -> api.base.artifact.ArtifactOutputDetailReply
-	67, // 9: api.base.artifact.ArtifactPresetDetailReply.parameters:type_name -> google.protobuf.Struct
+	68, // 9: api.base.artifact.ArtifactPresetDetailReply.parameters:type_name -> google.protobuf.Struct
 	18, // 10: api.base.artifact.ArtifactPresetMultiReply.data:type_name -> api.base.artifact.ArtifactPresetDetailReply
 	18, // 11: api.base.artifact.ArtifactPresetListReply.data:type_name -> api.base.artifact.ArtifactPresetDetailReply
-	67, // 12: api.base.artifact.AddArtifactPresetRequest.parameters:type_name -> google.protobuf.Struct
+	68, // 12: api.base.artifact.AddArtifactPresetRequest.parameters:type_name -> google.protobuf.Struct
 	25, // 13: api.base.artifact.BatchAddArtifactPresetRequest.data:type_name -> api.base.artifact.AddArtifactPresetRequest
-	67, // 14: api.base.artifact.EditArtifactPresetRequest.parameters:type_name -> google.protobuf.Struct
+	68, // 14: api.base.artifact.EditArtifactPresetRequest.parameters:type_name -> google.protobuf.Struct
 	27, // 15: api.base.artifact.BatchEditArtifactPresetRequest.data:type_name -> api.base.artifact.EditArtifactPresetRequest
-	66, // 16: api.base.artifact.QueryArtifactPresetRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	66, // 17: api.base.artifact.ListArtifactPresetRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	67, // 18: api.base.artifact.ArtifactProcessorDefinitionDetailReply.inputSchema:type_name -> google.protobuf.Struct
-	67, // 19: api.base.artifact.ArtifactProcessorDefinitionDetailReply.outputSchema:type_name -> google.protobuf.Struct
-	67, // 20: api.base.artifact.ArtifactProcessorDefinitionDetailReply.capabilities:type_name -> google.protobuf.Struct
+	67, // 16: api.base.artifact.QueryArtifactPresetRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	67, // 17: api.base.artifact.ListArtifactPresetRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	68, // 18: api.base.artifact.ArtifactProcessorDefinitionDetailReply.inputSchema:type_name -> google.protobuf.Struct
+	68, // 19: api.base.artifact.ArtifactProcessorDefinitionDetailReply.outputSchema:type_name -> google.protobuf.Struct
+	68, // 20: api.base.artifact.ArtifactProcessorDefinitionDetailReply.capabilities:type_name -> google.protobuf.Struct
 	31, // 21: api.base.artifact.ArtifactProcessorDefinitionMultiReply.data:type_name -> api.base.artifact.ArtifactProcessorDefinitionDetailReply
 	31, // 22: api.base.artifact.ArtifactProcessorDefinitionListReply.data:type_name -> api.base.artifact.ArtifactProcessorDefinitionDetailReply
-	67, // 23: api.base.artifact.AddArtifactProcessorDefinitionRequest.inputSchema:type_name -> google.protobuf.Struct
-	67, // 24: api.base.artifact.AddArtifactProcessorDefinitionRequest.outputSchema:type_name -> google.protobuf.Struct
-	67, // 25: api.base.artifact.AddArtifactProcessorDefinitionRequest.capabilities:type_name -> google.protobuf.Struct
+	68, // 23: api.base.artifact.AddArtifactProcessorDefinitionRequest.inputSchema:type_name -> google.protobuf.Struct
+	68, // 24: api.base.artifact.AddArtifactProcessorDefinitionRequest.outputSchema:type_name -> google.protobuf.Struct
+	68, // 25: api.base.artifact.AddArtifactProcessorDefinitionRequest.capabilities:type_name -> google.protobuf.Struct
 	36, // 26: api.base.artifact.BatchAddArtifactProcessorDefinitionRequest.data:type_name -> api.base.artifact.AddArtifactProcessorDefinitionRequest
-	67, // 27: api.base.artifact.EditArtifactProcessorDefinitionRequest.inputSchema:type_name -> google.protobuf.Struct
-	67, // 28: api.base.artifact.EditArtifactProcessorDefinitionRequest.outputSchema:type_name -> google.protobuf.Struct
-	67, // 29: api.base.artifact.EditArtifactProcessorDefinitionRequest.capabilities:type_name -> google.protobuf.Struct
+	68, // 27: api.base.artifact.EditArtifactProcessorDefinitionRequest.inputSchema:type_name -> google.protobuf.Struct
+	68, // 28: api.base.artifact.EditArtifactProcessorDefinitionRequest.outputSchema:type_name -> google.protobuf.Struct
+	68, // 29: api.base.artifact.EditArtifactProcessorDefinitionRequest.capabilities:type_name -> google.protobuf.Struct
 	38, // 30: api.base.artifact.BatchEditArtifactProcessorDefinitionRequest.data:type_name -> api.base.artifact.EditArtifactProcessorDefinitionRequest
-	66, // 31: api.base.artifact.QueryArtifactProcessorDefinitionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	66, // 32: api.base.artifact.ListArtifactProcessorDefinitionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	67, // 31: api.base.artifact.QueryArtifactProcessorDefinitionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	67, // 32: api.base.artifact.ListArtifactProcessorDefinitionRequest.sortOrder:type_name -> api.apicommon.SortOrder
 	42, // 33: api.base.artifact.ArtifactStorageProfileMultiReply.data:type_name -> api.base.artifact.ArtifactStorageProfileDetailReply
 	42, // 34: api.base.artifact.ArtifactStorageProfileListReply.data:type_name -> api.base.artifact.ArtifactStorageProfileDetailReply
 	49, // 35: api.base.artifact.BatchAddArtifactStorageProfileRequest.data:type_name -> api.base.artifact.AddArtifactStorageProfileRequest
 	51, // 36: api.base.artifact.BatchEditArtifactStorageProfileRequest.data:type_name -> api.base.artifact.EditArtifactStorageProfileRequest
-	66, // 37: api.base.artifact.QueryArtifactStorageProfileRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	66, // 38: api.base.artifact.ListArtifactStorageProfileRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	67, // 39: api.base.artifact.ArtifactTaskDetailReply.sourceObject:type_name -> google.protobuf.Struct
-	67, // 40: api.base.artifact.ArtifactTaskDetailReply.parameters:type_name -> google.protobuf.Struct
+	67, // 37: api.base.artifact.QueryArtifactStorageProfileRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	67, // 38: api.base.artifact.ListArtifactStorageProfileRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	68, // 39: api.base.artifact.ArtifactTaskDetailReply.sourceObject:type_name -> google.protobuf.Struct
+	68, // 40: api.base.artifact.ArtifactTaskDetailReply.parameters:type_name -> google.protobuf.Struct
 	55, // 41: api.base.artifact.ArtifactTaskMultiReply.data:type_name -> api.base.artifact.ArtifactTaskDetailReply
 	55, // 42: api.base.artifact.ArtifactTaskListReply.data:type_name -> api.base.artifact.ArtifactTaskDetailReply
-	66, // 43: api.base.artifact.ListArtifactTaskRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	67, // 44: api.base.artifact.ArtifactTaskStageDetailReply.inputSummary:type_name -> google.protobuf.Struct
-	67, // 45: api.base.artifact.ArtifactTaskStageDetailReply.outputSummary:type_name -> google.protobuf.Struct
-	61, // 46: api.base.artifact.ArtifactTaskStageMultiReply.data:type_name -> api.base.artifact.ArtifactTaskStageDetailReply
-	61, // 47: api.base.artifact.ArtifactTaskStageListReply.data:type_name -> api.base.artifact.ArtifactTaskStageDetailReply
-	48, // [48:48] is the sub-list for method output_type
-	48, // [48:48] is the sub-list for method input_type
-	48, // [48:48] is the sub-list for extension type_name
-	48, // [48:48] is the sub-list for extension extendee
-	0,  // [0:48] is the sub-list for field type_name
+	67, // 43: api.base.artifact.ListArtifactTaskRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	67, // 44: api.base.artifact.ListArtifactTaskCrossTenantRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	68, // 45: api.base.artifact.ArtifactTaskStageDetailReply.inputSummary:type_name -> google.protobuf.Struct
+	68, // 46: api.base.artifact.ArtifactTaskStageDetailReply.outputSummary:type_name -> google.protobuf.Struct
+	62, // 47: api.base.artifact.ArtifactTaskStageMultiReply.data:type_name -> api.base.artifact.ArtifactTaskStageDetailReply
+	62, // 48: api.base.artifact.ArtifactTaskStageListReply.data:type_name -> api.base.artifact.ArtifactTaskStageDetailReply
+	49, // [49:49] is the sub-list for method output_type
+	49, // [49:49] is the sub-list for method input_type
+	49, // [49:49] is the sub-list for extension type_name
+	49, // [49:49] is the sub-list for extension extendee
+	0,  // [0:49] is the sub-list for field type_name
 }
 
 func init() { file_base_artifact_v1_auto_message_proto_init() }
@@ -8994,13 +9748,14 @@ func file_base_artifact_v1_auto_message_proto_init() {
 	file_base_artifact_v1_auto_message_proto_msgTypes[55].OneofWrappers = []any{}
 	file_base_artifact_v1_auto_message_proto_msgTypes[60].OneofWrappers = []any{}
 	file_base_artifact_v1_auto_message_proto_msgTypes[61].OneofWrappers = []any{}
+	file_base_artifact_v1_auto_message_proto_msgTypes[62].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_artifact_v1_auto_message_proto_rawDesc), len(file_base_artifact_v1_auto_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   66,
+			NumMessages:   67,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

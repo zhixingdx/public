@@ -33,7 +33,7 @@ analysis:
       - job/cancel
       - job/retry
       - modelProfile/activate
-      - modelProfile/create
+      - analysisModelProfile/add
       - modelProfile/deprecate
       - modelProfile/test
       - output/list
@@ -72,7 +72,7 @@ artifact:
       - storageProfile/list
       - storageProfile/test
       - task/cancel
-      - task/list
+      - task/listCrossTenant
       - task/retry
 audit:
   manage:

@@ -80,6 +80,7 @@ const (
 	BaseUserManage_ListUser_FullMethodName                     = "/api.base.user.BaseUserManage/ListUser"
 	BaseUserManage_EnableUser_FullMethodName                   = "/api.base.user.BaseUserManage/EnableUser"
 	BaseUserManage_DisableUser_FullMethodName                  = "/api.base.user.BaseUserManage/DisableUser"
+	BaseUserManage_DetailUserWithoutMask_FullMethodName        = "/api.base.user.BaseUserManage/DetailUserWithoutMask"
 	BaseUserManage_DetailWechat_FullMethodName                 = "/api.base.user.BaseUserManage/DetailWechat"
 	BaseUserManage_MultiWechat_FullMethodName                  = "/api.base.user.BaseUserManage/MultiWechat"
 	BaseUserManage_QueryOneWechat_FullMethodName               = "/api.base.user.BaseUserManage/QueryOneWechat"
@@ -204,6 +205,8 @@ type BaseUserManageClient interface {
 	EnableUser(ctx context.Context, in *MultiUserRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 批量禁用用户
 	DisableUser(ctx context.Context, in *MultiUserRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// User 不脱敏读（仅 gRPC、无 HTTP，须接审计）
+	DetailUserWithoutMask(ctx context.Context, in *OneUserRequest, opts ...grpc.CallOption) (*UserDetailReply, error)
 	// 获取微信详情
 	DetailWechat(ctx context.Context, in *OneWechatRequest, opts ...grpc.CallOption) (*WechatDetailReply, error)
 	// 获取多个微信详情
@@ -786,6 +789,16 @@ func (c *baseUserManageClient) DisableUser(ctx context.Context, in *MultiUserReq
 	return out, nil
 }
 
+func (c *baseUserManageClient) DetailUserWithoutMask(ctx context.Context, in *OneUserRequest, opts ...grpc.CallOption) (*UserDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UserDetailReply)
+	err := c.cc.Invoke(ctx, BaseUserManage_DetailUserWithoutMask_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *baseUserManageClient) DetailWechat(ctx context.Context, in *OneWechatRequest, opts ...grpc.CallOption) (*WechatDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(WechatDetailReply)
@@ -962,6 +975,8 @@ type BaseUserManageServer interface {
 	EnableUser(context.Context, *MultiUserRequest) (*v1.BigNum, error)
 	// 批量禁用用户
 	DisableUser(context.Context, *MultiUserRequest) (*v1.BigNum, error)
+	// User 不脱敏读（仅 gRPC、无 HTTP，须接审计）
+	DetailUserWithoutMask(context.Context, *OneUserRequest) (*UserDetailReply, error)
 	// 获取微信详情
 	DetailWechat(context.Context, *OneWechatRequest) (*WechatDetailReply, error)
 	// 获取多个微信详情
@@ -1151,6 +1166,9 @@ func (UnimplementedBaseUserManageServer) EnableUser(context.Context, *MultiUserR
 }
 func (UnimplementedBaseUserManageServer) DisableUser(context.Context, *MultiUserRequest) (*v1.BigNum, error) {
 	return nil, status.Error(codes.Unimplemented, "method DisableUser not implemented")
+}
+func (UnimplementedBaseUserManageServer) DetailUserWithoutMask(context.Context, *OneUserRequest) (*UserDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailUserWithoutMask not implemented")
 }
 func (UnimplementedBaseUserManageServer) DetailWechat(context.Context, *OneWechatRequest) (*WechatDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method DetailWechat not implemented")
@@ -2199,6 +2217,24 @@ func _BaseUserManage_DisableUser_Handler(srv interface{}, ctx context.Context, d
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseUserManage_DetailUserWithoutMask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneUserRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseUserManageServer).DetailUserWithoutMask(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseUserManage_DetailUserWithoutMask_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseUserManageServer).DetailUserWithoutMask(ctx, req.(*OneUserRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BaseUserManage_DetailWechat_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(OneWechatRequest)
 	if err := dec(in); err != nil {
@@ -2537,6 +2573,10 @@ var BaseUserManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DisableUser",
 			Handler:    _BaseUserManage_DisableUser_Handler,
+		},
+		{
+			MethodName: "DetailUserWithoutMask",
+			Handler:    _BaseUserManage_DetailUserWithoutMask_Handler,
 		},
 		{
 			MethodName: "DetailWechat",

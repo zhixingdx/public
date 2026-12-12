@@ -107,7 +107,7 @@ server {
         set $service base-iam:12006;
         proxy_pass http://$service;
     }
-    location ~ ^/api/base/iam/portal/(?:id/create|password/key|department/(?:query|all|accessible/query|add|edit|del)|staff/(?:list|query|all|accessible/query|listRecords|getAllCache|detail|add|batchAdd|edit|enable|disable|policies|role(?:/update)?|createInviteLink|password/reset)|role/(?:mergedTree|policies|staff(?:/add|/del|/update)?)|privateRole/(?:add|edit|del|policies(?:/add|/del)?)|tenant/policies(?:/tree)?)$ {
+    location ~ ^/api/base/iam/portal/(?:id/create|password/key|department/(?:query|all|accessible/query|add|edit|del)|staff/(?:list|public/list|query|all|accessible/query|listRecords|getAllCache|detail|add|batchAdd|edit|enable|disable|policies|role(?:/update)?|createInviteLink|password/reset)|role/(?:mergedTree|policies|staff(?:/add|/del|/update)?)|privateRole/(?:add|edit|del|policies(?:/add|/del)?)|tenant/policies(?:/tree)?)$ {
         set $service base-iam:12006;
         proxy_pass http://$service;
     }
@@ -119,7 +119,7 @@ server {
         set $service base-dataset:12019;
         proxy_pass http://$service;
     }
-    location ~ ^/api/base/static/portal/(?:storage/usage|uploadTask/(?:fromURL|get|cancel))$ {
+    location ~ ^/api/base/static/portal/(?:storage/usage|uploadTask/(?:fromURL|detail|cancel))$ {
         set $service base-static:12004;
         proxy_pass http://$service;
     }

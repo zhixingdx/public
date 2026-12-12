@@ -107,83 +107,6 @@ func (x *InstanceRuntimeReply) GetEventsHasMore() bool {
 	return false
 }
 
-// InstanceRuntimeEventListReply 返回稳定页码和事件总量。
-type InstanceRuntimeEventListReply struct {
-	state         protoimpl.MessageState      `protogen:"open.v1"`
-	Data          []*InstanceEventDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	Page          int32                       `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
-	PageSize      int32                       `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
-	Count         int64                       `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
-	TotalPages    int32                       `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *InstanceRuntimeEventListReply) Reset() {
-	*x = InstanceRuntimeEventListReply{}
-	mi := &file_base_workflow_v1_plus_message_dag_proto_msgTypes[1]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *InstanceRuntimeEventListReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*InstanceRuntimeEventListReply) ProtoMessage() {}
-
-func (x *InstanceRuntimeEventListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_plus_message_dag_proto_msgTypes[1]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use InstanceRuntimeEventListReply.ProtoReflect.Descriptor instead.
-func (*InstanceRuntimeEventListReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_plus_message_dag_proto_rawDescGZIP(), []int{1}
-}
-
-func (x *InstanceRuntimeEventListReply) GetData() []*InstanceEventDetailReply {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-func (x *InstanceRuntimeEventListReply) GetPage() int32 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *InstanceRuntimeEventListReply) GetPageSize() int32 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *InstanceRuntimeEventListReply) GetCount() int64 {
-	if x != nil {
-		return x.Count
-	}
-	return 0
-}
-
-func (x *InstanceRuntimeEventListReply) GetTotalPages() int32 {
-	if x != nil {
-		return x.TotalPages
-	}
-	return 0
-}
-
 type StartManagedInstanceRequest struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
 	BusinessTenantID string                 `protobuf:"bytes,1,opt,name=businessTenantID,proto3" json:"businessTenantID,omitempty"`
@@ -194,7 +117,7 @@ type StartManagedInstanceRequest struct {
 
 func (x *StartManagedInstanceRequest) Reset() {
 	*x = StartManagedInstanceRequest{}
-	mi := &file_base_workflow_v1_plus_message_dag_proto_msgTypes[2]
+	mi := &file_base_workflow_v1_plus_message_dag_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -206,7 +129,7 @@ func (x *StartManagedInstanceRequest) String() string {
 func (*StartManagedInstanceRequest) ProtoMessage() {}
 
 func (x *StartManagedInstanceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_plus_message_dag_proto_msgTypes[2]
+	mi := &file_base_workflow_v1_plus_message_dag_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -219,7 +142,7 @@ func (x *StartManagedInstanceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartManagedInstanceRequest.ProtoReflect.Descriptor instead.
 func (*StartManagedInstanceRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_plus_message_dag_proto_rawDescGZIP(), []int{2}
+	return file_base_workflow_v1_plus_message_dag_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *StartManagedInstanceRequest) GetBusinessTenantID() string {
@@ -249,15 +172,7 @@ const file_base_workflow_v1_plus_message_dag_proto_rawDesc = "" +
 	"\n" +
 	"eventCount\x18\x05 \x01(\x03R\n" +
 	"eventCount\x12$\n" +
-	"\reventsHasMore\x18\x06 \x01(\bR\reventsHasMore\"\xc6\x01\n" +
-	"\x1dInstanceRuntimeEventListReply\x12?\n" +
-	"\x04data\x18\x01 \x03(\v2+.api.base.workflow.InstanceEventDetailReplyR\x04data\x12\x12\n" +
-	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
-	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
-	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
-	"\n" +
-	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"\x9f\x01\n" +
+	"\reventsHasMore\x18\x06 \x01(\bR\reventsHasMore\"\x9f\x01\n" +
 	"\x1bStartManagedInstanceRequest\x123\n" +
 	"\x10businessTenantID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\x10businessTenantID\x12K\n" +
 	"\binstance\x18\x02 \x01(\v2'.api.base.workflow.StartInstanceRequestB\x06\xbaH\x03\xc8\x01\x01R\binstanceBP\n" +
@@ -275,25 +190,23 @@ func file_base_workflow_v1_plus_message_dag_proto_rawDescGZIP() []byte {
 	return file_base_workflow_v1_plus_message_dag_proto_rawDescData
 }
 
-var file_base_workflow_v1_plus_message_dag_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_base_workflow_v1_plus_message_dag_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
 var file_base_workflow_v1_plus_message_dag_proto_goTypes = []any{
-	(*InstanceRuntimeReply)(nil),          // 0: api.base.workflow.InstanceRuntimeReply
-	(*InstanceRuntimeEventListReply)(nil), // 1: api.base.workflow.InstanceRuntimeEventListReply
-	(*StartManagedInstanceRequest)(nil),   // 2: api.base.workflow.StartManagedInstanceRequest
-	(*InstanceDetailReply)(nil),           // 3: api.base.workflow.InstanceDetailReply
-	(*InstanceEventDetailReply)(nil),      // 4: api.base.workflow.InstanceEventDetailReply
-	(*StartInstanceRequest)(nil),          // 5: api.base.workflow.StartInstanceRequest
+	(*InstanceRuntimeReply)(nil),        // 0: api.base.workflow.InstanceRuntimeReply
+	(*StartManagedInstanceRequest)(nil), // 1: api.base.workflow.StartManagedInstanceRequest
+	(*InstanceDetailReply)(nil),         // 2: api.base.workflow.InstanceDetailReply
+	(*InstanceEventDetailReply)(nil),    // 3: api.base.workflow.InstanceEventDetailReply
+	(*StartInstanceRequest)(nil),        // 4: api.base.workflow.StartInstanceRequest
 }
 var file_base_workflow_v1_plus_message_dag_proto_depIdxs = []int32{
-	3, // 0: api.base.workflow.InstanceRuntimeReply.instance:type_name -> api.base.workflow.InstanceDetailReply
-	4, // 1: api.base.workflow.InstanceRuntimeReply.events:type_name -> api.base.workflow.InstanceEventDetailReply
-	4, // 2: api.base.workflow.InstanceRuntimeEventListReply.data:type_name -> api.base.workflow.InstanceEventDetailReply
-	5, // 3: api.base.workflow.StartManagedInstanceRequest.instance:type_name -> api.base.workflow.StartInstanceRequest
-	4, // [4:4] is the sub-list for method output_type
-	4, // [4:4] is the sub-list for method input_type
-	4, // [4:4] is the sub-list for extension type_name
-	4, // [4:4] is the sub-list for extension extendee
-	0, // [0:4] is the sub-list for field type_name
+	2, // 0: api.base.workflow.InstanceRuntimeReply.instance:type_name -> api.base.workflow.InstanceDetailReply
+	3, // 1: api.base.workflow.InstanceRuntimeReply.events:type_name -> api.base.workflow.InstanceEventDetailReply
+	4, // 2: api.base.workflow.StartManagedInstanceRequest.instance:type_name -> api.base.workflow.StartInstanceRequest
+	3, // [3:3] is the sub-list for method output_type
+	3, // [3:3] is the sub-list for method input_type
+	3, // [3:3] is the sub-list for extension type_name
+	3, // [3:3] is the sub-list for extension extendee
+	0, // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_base_workflow_v1_plus_message_dag_proto_init() }
@@ -309,7 +222,7 @@ func file_base_workflow_v1_plus_message_dag_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_workflow_v1_plus_message_dag_proto_rawDesc), len(file_base_workflow_v1_plus_message_dag_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   3,
+			NumMessages:   2,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -52,6 +52,7 @@ const OperationBaseArtifactManageListArtifactCallerPolicy = "/api.base.artifact.
 const OperationBaseArtifactManageListArtifactPreset = "/api.base.artifact.BaseArtifactManage/ListArtifactPreset"
 const OperationBaseArtifactManageListArtifactProcessorDefinition = "/api.base.artifact.BaseArtifactManage/ListArtifactProcessorDefinition"
 const OperationBaseArtifactManageListArtifactStorageProfile = "/api.base.artifact.BaseArtifactManage/ListArtifactStorageProfile"
+const OperationBaseArtifactManageListArtifactTaskCrossTenant = "/api.base.artifact.BaseArtifactManage/ListArtifactTaskCrossTenant"
 const OperationBaseArtifactManageMultiArtifactCallerPolicy = "/api.base.artifact.BaseArtifactManage/MultiArtifactCallerPolicy"
 const OperationBaseArtifactManageMultiArtifactPreset = "/api.base.artifact.BaseArtifactManage/MultiArtifactPreset"
 const OperationBaseArtifactManageMultiArtifactProcessorDefinition = "/api.base.artifact.BaseArtifactManage/MultiArtifactProcessorDefinition"
@@ -132,6 +133,8 @@ type BaseArtifactManageHTTPServer interface {
 	ListArtifactProcessorDefinition(context.Context, *ListArtifactProcessorDefinitionRequest) (*ArtifactProcessorDefinitionListReply, error)
 	// ListArtifactStorageProfile 获取Artifact 存储配置列表
 	ListArtifactStorageProfile(context.Context, *ListArtifactStorageProfileRequest) (*ArtifactStorageProfileListReply, error)
+	// ListArtifactTaskCrossTenant 获取Artifact 任务列表(跨租户)
+	ListArtifactTaskCrossTenant(context.Context, *ListArtifactTaskCrossTenantRequest) (*ArtifactTaskListReply, error)
 	// MultiArtifactCallerPolicy 获取多个Artifact 调用方策略详情
 	MultiArtifactCallerPolicy(context.Context, *MultiArtifactCallerPolicyRequest) (*ArtifactCallerPolicyMultiReply, error)
 	// MultiArtifactPreset 获取多个Artifact 处理预设详情
@@ -205,6 +208,7 @@ func RegisterBaseArtifactManageHTTPServer(s *http.Server, srv BaseArtifactManage
 	r.Handle("POST", "/api/base/artifact/manage/storageProfile/list", _BaseArtifactManage_ListArtifactStorageProfile0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/artifact/manage/storageProfile/enable", _BaseArtifactManage_EnableArtifactStorageProfile0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/artifact/manage/storageProfile/disable", _BaseArtifactManage_DisableArtifactStorageProfile0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/artifact/manage/task/listCrossTenant", _BaseArtifactManage_ListArtifactTaskCrossTenant0_HTTP_Handler(srv))
 }
 
 func _BaseArtifactManage_Health0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
@@ -1062,6 +1066,25 @@ func _BaseArtifactManage_DisableArtifactStorageProfile0_HTTP_Handler(srv BaseArt
 	}
 }
 
+func _BaseArtifactManage_ListArtifactTaskCrossTenant0_HTTP_Handler(srv BaseArtifactManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListArtifactTaskCrossTenantRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseArtifactManageListArtifactTaskCrossTenant)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListArtifactTaskCrossTenant(ctx, req.(*ListArtifactTaskCrossTenantRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ArtifactTaskListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
 type BaseArtifactManageHTTPClient interface {
 	// AddArtifactCallerPolicy 添加Artifact 调用方策略
 	AddArtifactCallerPolicy(ctx context.Context, req *AddArtifactCallerPolicyRequest, opts ...http.CallOption) (rsp *ArtifactCallerPolicyDetailReply, err error)
@@ -1129,6 +1152,8 @@ type BaseArtifactManageHTTPClient interface {
 	ListArtifactProcessorDefinition(ctx context.Context, req *ListArtifactProcessorDefinitionRequest, opts ...http.CallOption) (rsp *ArtifactProcessorDefinitionListReply, err error)
 	// ListArtifactStorageProfile 获取Artifact 存储配置列表
 	ListArtifactStorageProfile(ctx context.Context, req *ListArtifactStorageProfileRequest, opts ...http.CallOption) (rsp *ArtifactStorageProfileListReply, err error)
+	// ListArtifactTaskCrossTenant 获取Artifact 任务列表(跨租户)
+	ListArtifactTaskCrossTenant(ctx context.Context, req *ListArtifactTaskCrossTenantRequest, opts ...http.CallOption) (rsp *ArtifactTaskListReply, err error)
 	// MultiArtifactCallerPolicy 获取多个Artifact 调用方策略详情
 	MultiArtifactCallerPolicy(ctx context.Context, req *MultiArtifactCallerPolicyRequest, opts ...http.CallOption) (rsp *ArtifactCallerPolicyMultiReply, err error)
 	// MultiArtifactPreset 获取多个Artifact 处理预设详情
@@ -1743,6 +1768,24 @@ func (c *BaseArtifactManageHTTPClientImpl) ListArtifactStorageProfile(ctx contex
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseArtifactManageListArtifactStorageProfile),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListArtifactTaskCrossTenant 获取Artifact 任务列表(跨租户)
+func (c *BaseArtifactManageHTTPClientImpl) ListArtifactTaskCrossTenant(ctx context.Context, in *ListArtifactTaskCrossTenantRequest, opts ...http.CallOption) (*ArtifactTaskListReply, error) {
+	var out ArtifactTaskListReply
+	pattern := "/api/base/artifact/manage/task/listCrossTenant"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseArtifactManageListArtifactTaskCrossTenant),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

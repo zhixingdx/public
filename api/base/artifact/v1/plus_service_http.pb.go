@@ -22,7 +22,6 @@ const OperationBaseArtifactManagePlusCreateTask = "/api.base.artifact.BaseArtifa
 const OperationBaseArtifactManagePlusCreateUploadURL = "/api.base.artifact.BaseArtifactManagePlus/CreateUploadURL"
 const OperationBaseArtifactManagePlusGetAccessURL = "/api.base.artifact.BaseArtifactManagePlus/GetAccessURL"
 const OperationBaseArtifactManagePlusGetTask = "/api.base.artifact.BaseArtifactManagePlus/GetTask"
-const OperationBaseArtifactManagePlusListTasks = "/api.base.artifact.BaseArtifactManagePlus/ListTasks"
 const OperationBaseArtifactManagePlusRetryTask = "/api.base.artifact.BaseArtifactManagePlus/RetryTask"
 const OperationBaseArtifactManagePlusTestStorageProfile = "/api.base.artifact.BaseArtifactManagePlus/TestStorageProfile"
 
@@ -37,8 +36,6 @@ type BaseArtifactManagePlusHTTPServer interface {
 	GetAccessURL(context.Context, *GetManagedArtifactAccessURLRequest) (*ArtifactAccessURLReply, error)
 	// GetTask 查询单个产物处理任务详情与运行状态。
 	GetTask(context.Context, *OneArtifactTaskRequest) (*ArtifactTaskRuntimeReply, error)
-	// ListTasks 分页查询产物处理任务列表。
-	ListTasks(context.Context, *ListArtifactTaskRequest) (*ArtifactTaskListReply, error)
 	// RetryTask 重试失败或已取消的产物处理任务。
 	RetryTask(context.Context, *RetryArtifactTaskRequest) (*ArtifactTaskDetailReply, error)
 	// TestStorageProfile 连通性测试对象存储配置。
@@ -48,7 +45,6 @@ type BaseArtifactManagePlusHTTPServer interface {
 func RegisterBaseArtifactManagePlusHTTPServer(s *http.Server, srv BaseArtifactManagePlusHTTPServer) {
 	r := s.Route("/")
 	r.Handle("POST", "/api/base/artifact/manage/task/create", _BaseArtifactManagePlus_CreateTask0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/artifact/manage/task/list", _BaseArtifactManagePlus_ListTasks0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/artifact/manage/task/detail", _BaseArtifactManagePlus_GetTask0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/artifact/manage/task/cancel", _BaseArtifactManagePlus_CancelTask0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/artifact/manage/task/retry", _BaseArtifactManagePlus_RetryTask0_HTTP_Handler(srv))
@@ -72,25 +68,6 @@ func _BaseArtifactManagePlus_CreateTask0_HTTP_Handler(srv BaseArtifactManagePlus
 			return err
 		}
 		reply := out.(*ArtifactTaskDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseArtifactManagePlus_ListTasks0_HTTP_Handler(srv BaseArtifactManagePlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListArtifactTaskRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseArtifactManagePlusListTasks)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListTasks(ctx, req.(*ListArtifactTaskRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ArtifactTaskListReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -220,8 +197,6 @@ type BaseArtifactManagePlusHTTPClient interface {
 	GetAccessURL(ctx context.Context, req *GetManagedArtifactAccessURLRequest, opts ...http.CallOption) (rsp *ArtifactAccessURLReply, err error)
 	// GetTask 查询单个产物处理任务详情与运行状态。
 	GetTask(ctx context.Context, req *OneArtifactTaskRequest, opts ...http.CallOption) (rsp *ArtifactTaskRuntimeReply, err error)
-	// ListTasks 分页查询产物处理任务列表。
-	ListTasks(ctx context.Context, req *ListArtifactTaskRequest, opts ...http.CallOption) (rsp *ArtifactTaskListReply, err error)
 	// RetryTask 重试失败或已取消的产物处理任务。
 	RetryTask(ctx context.Context, req *RetryArtifactTaskRequest, opts ...http.CallOption) (rsp *ArtifactTaskDetailReply, err error)
 	// TestStorageProfile 连通性测试对象存储配置。
@@ -318,24 +293,6 @@ func (c *BaseArtifactManagePlusHTTPClientImpl) GetTask(ctx context.Context, in *
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// ListTasks 分页查询产物处理任务列表。
-func (c *BaseArtifactManagePlusHTTPClientImpl) ListTasks(ctx context.Context, in *ListArtifactTaskRequest, opts ...http.CallOption) (*ArtifactTaskListReply, error) {
-	var out ArtifactTaskListReply
-	pattern := "/api/base/artifact/manage/task/list"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseArtifactManagePlusListTasks),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

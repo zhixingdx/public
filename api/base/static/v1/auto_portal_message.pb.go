@@ -10977,7 +10977,9 @@ type UploadTaskPortalDetailReply struct {
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
-	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 进度
+	Progress      int32 `protobuf:"varint,31,opt,name=progress,proto3" json:"progress,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -11124,6 +11126,13 @@ func (x *UploadTaskPortalDetailReply) GetUpdateTime() int64 {
 	return 0
 }
 
+func (x *UploadTaskPortalDetailReply) GetProgress() int32 {
+	if x != nil {
+		return x.Progress
+	}
+	return 0
+}
+
 type UploadTaskPortalMultiReply struct {
 	state         protoimpl.MessageState         `protogen:"open.v1"`
 	Data          []*UploadTaskPortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
@@ -11168,20 +11177,244 @@ func (x *UploadTaskPortalMultiReply) GetData() []*UploadTaskPortalDetailReply {
 	return nil
 }
 
+type UploadTaskPortalRowsItem struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 任务状态
+	Status string `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"`
+	// 源文件 URL
+	SourceURL string `protobuf:"bytes,3,opt,name=sourceURL,proto3" json:"sourceURL,omitempty"`
+	// 桶名
+	Bucket *string `protobuf:"bytes,4,opt,name=bucket,proto3,oneof" json:"bucket,omitempty"`
+	// 服务
+	Service string `protobuf:"bytes,5,opt,name=service,proto3" json:"service,omitempty"`
+	// 目录
+	Dir *string `protobuf:"bytes,6,opt,name=dir,proto3,oneof" json:"dir,omitempty"`
+	// 是否私有
+	Private *bool `protobuf:"varint,7,opt,name=private,proto3,oneof" json:"private,omitempty"`
+	// 最大文件大小限制（字节）
+	MaxSize *int64 `protobuf:"varint,8,opt,name=maxSize,proto3,oneof" json:"maxSize,omitempty"`
+	// 文件 URL
+	FileURL *string `protobuf:"bytes,9,opt,name=fileURL,proto3,oneof" json:"fileURL,omitempty"`
+	// 文件大小（字节）
+	FileSize *int64 `protobuf:"varint,10,opt,name=fileSize,proto3,oneof" json:"fileSize,omitempty"`
+	// Content-Type
+	ContentType *string `protobuf:"bytes,11,opt,name=contentType,proto3,oneof" json:"contentType,omitempty"`
+	// 错误信息
+	ErrorMsg *string `protobuf:"bytes,12,opt,name=errorMsg,proto3,oneof" json:"errorMsg,omitempty"`
+	// 是否临时上传（对象写入临时目录前缀）
+	Temporary *bool `protobuf:"varint,13,opt,name=temporary,proto3,oneof" json:"temporary,omitempty"`
+	// 完成时间
+	CompletedTime *int64 `protobuf:"varint,14,opt,name=completedTime,proto3,oneof" json:"completedTime,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UploadTaskPortalRowsItem) Reset() {
+	*x = UploadTaskPortalRowsItem{}
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[105]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UploadTaskPortalRowsItem) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UploadTaskPortalRowsItem) ProtoMessage() {}
+
+func (x *UploadTaskPortalRowsItem) ProtoReflect() protoreflect.Message {
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[105]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UploadTaskPortalRowsItem.ProtoReflect.Descriptor instead.
+func (*UploadTaskPortalRowsItem) Descriptor() ([]byte, []int) {
+	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{105}
+}
+
+func (x *UploadTaskPortalRowsItem) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *UploadTaskPortalRowsItem) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *UploadTaskPortalRowsItem) GetSourceURL() string {
+	if x != nil {
+		return x.SourceURL
+	}
+	return ""
+}
+
+func (x *UploadTaskPortalRowsItem) GetBucket() string {
+	if x != nil && x.Bucket != nil {
+		return *x.Bucket
+	}
+	return ""
+}
+
+func (x *UploadTaskPortalRowsItem) GetService() string {
+	if x != nil {
+		return x.Service
+	}
+	return ""
+}
+
+func (x *UploadTaskPortalRowsItem) GetDir() string {
+	if x != nil && x.Dir != nil {
+		return *x.Dir
+	}
+	return ""
+}
+
+func (x *UploadTaskPortalRowsItem) GetPrivate() bool {
+	if x != nil && x.Private != nil {
+		return *x.Private
+	}
+	return false
+}
+
+func (x *UploadTaskPortalRowsItem) GetMaxSize() int64 {
+	if x != nil && x.MaxSize != nil {
+		return *x.MaxSize
+	}
+	return 0
+}
+
+func (x *UploadTaskPortalRowsItem) GetFileURL() string {
+	if x != nil && x.FileURL != nil {
+		return *x.FileURL
+	}
+	return ""
+}
+
+func (x *UploadTaskPortalRowsItem) GetFileSize() int64 {
+	if x != nil && x.FileSize != nil {
+		return *x.FileSize
+	}
+	return 0
+}
+
+func (x *UploadTaskPortalRowsItem) GetContentType() string {
+	if x != nil && x.ContentType != nil {
+		return *x.ContentType
+	}
+	return ""
+}
+
+func (x *UploadTaskPortalRowsItem) GetErrorMsg() string {
+	if x != nil && x.ErrorMsg != nil {
+		return *x.ErrorMsg
+	}
+	return ""
+}
+
+func (x *UploadTaskPortalRowsItem) GetTemporary() bool {
+	if x != nil && x.Temporary != nil {
+		return *x.Temporary
+	}
+	return false
+}
+
+func (x *UploadTaskPortalRowsItem) GetCompletedTime() int64 {
+	if x != nil && x.CompletedTime != nil {
+		return *x.CompletedTime
+	}
+	return 0
+}
+
+func (x *UploadTaskPortalRowsItem) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *UploadTaskPortalRowsItem) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+type UploadTaskPortalRowsReply struct {
+	state         protoimpl.MessageState      `protogen:"open.v1"`
+	Data          []*UploadTaskPortalRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UploadTaskPortalRowsReply) Reset() {
+	*x = UploadTaskPortalRowsReply{}
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[106]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UploadTaskPortalRowsReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UploadTaskPortalRowsReply) ProtoMessage() {}
+
+func (x *UploadTaskPortalRowsReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[106]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UploadTaskPortalRowsReply.ProtoReflect.Descriptor instead.
+func (*UploadTaskPortalRowsReply) Descriptor() ([]byte, []int) {
+	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{106}
+}
+
+func (x *UploadTaskPortalRowsReply) GetData() []*UploadTaskPortalRowsItem {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
 type UploadTaskPortalListReply struct {
-	state         protoimpl.MessageState         `protogen:"open.v1"`
-	Data          []*UploadTaskPortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	Page          int32                          `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
-	PageSize      int32                          `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
-	Count         int64                          `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
-	TotalPages    int32                          `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	state         protoimpl.MessageState      `protogen:"open.v1"`
+	Data          []*UploadTaskPortalRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Page          int32                       `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                       `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	Count         int64                       `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	TotalPages    int32                       `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *UploadTaskPortalListReply) Reset() {
 	*x = UploadTaskPortalListReply{}
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[105]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11193,7 +11426,7 @@ func (x *UploadTaskPortalListReply) String() string {
 func (*UploadTaskPortalListReply) ProtoMessage() {}
 
 func (x *UploadTaskPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[105]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11206,10 +11439,10 @@ func (x *UploadTaskPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UploadTaskPortalListReply.ProtoReflect.Descriptor instead.
 func (*UploadTaskPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{105}
+	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{107}
 }
 
-func (x *UploadTaskPortalListReply) GetData() []*UploadTaskPortalDetailReply {
+func (x *UploadTaskPortalListReply) GetData() []*UploadTaskPortalRowsItem {
 	if x != nil {
 		return x.Data
 	}
@@ -11257,7 +11490,7 @@ type RestoreVideoPortalRequest struct {
 
 func (x *RestoreVideoPortalRequest) Reset() {
 	*x = RestoreVideoPortalRequest{}
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[106]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11269,7 +11502,7 @@ func (x *RestoreVideoPortalRequest) String() string {
 func (*RestoreVideoPortalRequest) ProtoMessage() {}
 
 func (x *RestoreVideoPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[106]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11282,7 +11515,7 @@ func (x *RestoreVideoPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestoreVideoPortalRequest.ProtoReflect.Descriptor instead.
 func (*RestoreVideoPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{106}
+	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *RestoreVideoPortalRequest) GetRecordID() string {
@@ -11309,7 +11542,7 @@ type OneVideoPortalRequest struct {
 
 func (x *OneVideoPortalRequest) Reset() {
 	*x = OneVideoPortalRequest{}
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[107]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11321,7 +11554,7 @@ func (x *OneVideoPortalRequest) String() string {
 func (*OneVideoPortalRequest) ProtoMessage() {}
 
 func (x *OneVideoPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[107]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11334,7 +11567,7 @@ func (x *OneVideoPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneVideoPortalRequest.ProtoReflect.Descriptor instead.
 func (*OneVideoPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{107}
+	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *OneVideoPortalRequest) GetId() string {
@@ -11353,7 +11586,7 @@ type MultiVideoPortalRequest struct {
 
 func (x *MultiVideoPortalRequest) Reset() {
 	*x = MultiVideoPortalRequest{}
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[108]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11365,7 +11598,7 @@ func (x *MultiVideoPortalRequest) String() string {
 func (*MultiVideoPortalRequest) ProtoMessage() {}
 
 func (x *MultiVideoPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[108]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11378,7 +11611,7 @@ func (x *MultiVideoPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiVideoPortalRequest.ProtoReflect.Descriptor instead.
 func (*MultiVideoPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{108}
+	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *MultiVideoPortalRequest) GetIds() []string {
@@ -11412,7 +11645,7 @@ type AddVideoPortalRequest struct {
 
 func (x *AddVideoPortalRequest) Reset() {
 	*x = AddVideoPortalRequest{}
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[109]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11424,7 +11657,7 @@ func (x *AddVideoPortalRequest) String() string {
 func (*AddVideoPortalRequest) ProtoMessage() {}
 
 func (x *AddVideoPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[109]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11437,7 +11670,7 @@ func (x *AddVideoPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddVideoPortalRequest.ProtoReflect.Descriptor instead.
 func (*AddVideoPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{109}
+	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *AddVideoPortalRequest) GetName() string {
@@ -11505,7 +11738,7 @@ type BatchAddVideoPortalRequest struct {
 
 func (x *BatchAddVideoPortalRequest) Reset() {
 	*x = BatchAddVideoPortalRequest{}
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[110]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11517,7 +11750,7 @@ func (x *BatchAddVideoPortalRequest) String() string {
 func (*BatchAddVideoPortalRequest) ProtoMessage() {}
 
 func (x *BatchAddVideoPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[110]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11530,7 +11763,7 @@ func (x *BatchAddVideoPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAddVideoPortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddVideoPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{110}
+	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *BatchAddVideoPortalRequest) GetData() []*AddVideoPortalRequest {
@@ -11570,7 +11803,7 @@ type EditVideoPortalRequest struct {
 
 func (x *EditVideoPortalRequest) Reset() {
 	*x = EditVideoPortalRequest{}
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[111]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11582,7 +11815,7 @@ func (x *EditVideoPortalRequest) String() string {
 func (*EditVideoPortalRequest) ProtoMessage() {}
 
 func (x *EditVideoPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[111]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11595,7 +11828,7 @@ func (x *EditVideoPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditVideoPortalRequest.ProtoReflect.Descriptor instead.
 func (*EditVideoPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{111}
+	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *EditVideoPortalRequest) GetId() string {
@@ -11684,7 +11917,7 @@ type BatchEditVideoPortalRequest struct {
 
 func (x *BatchEditVideoPortalRequest) Reset() {
 	*x = BatchEditVideoPortalRequest{}
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[112]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11696,7 +11929,7 @@ func (x *BatchEditVideoPortalRequest) String() string {
 func (*BatchEditVideoPortalRequest) ProtoMessage() {}
 
 func (x *BatchEditVideoPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[112]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11709,7 +11942,7 @@ func (x *BatchEditVideoPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchEditVideoPortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditVideoPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{112}
+	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{114}
 }
 
 func (x *BatchEditVideoPortalRequest) GetData() []*EditVideoPortalRequest {
@@ -11785,7 +12018,7 @@ type QueryVideoPortalRequest struct {
 
 func (x *QueryVideoPortalRequest) Reset() {
 	*x = QueryVideoPortalRequest{}
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[113]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11797,7 +12030,7 @@ func (x *QueryVideoPortalRequest) String() string {
 func (*QueryVideoPortalRequest) ProtoMessage() {}
 
 func (x *QueryVideoPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[113]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11810,7 +12043,7 @@ func (x *QueryVideoPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryVideoPortalRequest.ProtoReflect.Descriptor instead.
 func (*QueryVideoPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{113}
+	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *QueryVideoPortalRequest) GetId() string {
@@ -12082,7 +12315,7 @@ type ListVideoPortalRequest struct {
 
 func (x *ListVideoPortalRequest) Reset() {
 	*x = ListVideoPortalRequest{}
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[114]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12094,7 +12327,7 @@ func (x *ListVideoPortalRequest) String() string {
 func (*ListVideoPortalRequest) ProtoMessage() {}
 
 func (x *ListVideoPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[114]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12107,7 +12340,7 @@ func (x *ListVideoPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListVideoPortalRequest.ProtoReflect.Descriptor instead.
 func (*ListVideoPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{114}
+	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *ListVideoPortalRequest) GetId() string {
@@ -12343,7 +12576,7 @@ type VideoPortalDetailReply struct {
 
 func (x *VideoPortalDetailReply) Reset() {
 	*x = VideoPortalDetailReply{}
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[115]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12355,7 +12588,7 @@ func (x *VideoPortalDetailReply) String() string {
 func (*VideoPortalDetailReply) ProtoMessage() {}
 
 func (x *VideoPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[115]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12368,7 +12601,7 @@ func (x *VideoPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VideoPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*VideoPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{115}
+	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *VideoPortalDetailReply) GetId() string {
@@ -12457,7 +12690,7 @@ type VideoPortalMultiReply struct {
 
 func (x *VideoPortalMultiReply) Reset() {
 	*x = VideoPortalMultiReply{}
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[116]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12469,7 +12702,7 @@ func (x *VideoPortalMultiReply) String() string {
 func (*VideoPortalMultiReply) ProtoMessage() {}
 
 func (x *VideoPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[116]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12482,7 +12715,7 @@ func (x *VideoPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VideoPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*VideoPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{116}
+	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{118}
 }
 
 func (x *VideoPortalMultiReply) GetData() []*VideoPortalDetailReply {
@@ -12505,7 +12738,7 @@ type VideoPortalListReply struct {
 
 func (x *VideoPortalListReply) Reset() {
 	*x = VideoPortalListReply{}
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[117]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12517,7 +12750,7 @@ func (x *VideoPortalListReply) String() string {
 func (*VideoPortalListReply) ProtoMessage() {}
 
 func (x *VideoPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[117]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12530,7 +12763,7 @@ func (x *VideoPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VideoPortalListReply.ProtoReflect.Descriptor instead.
 func (*VideoPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{117}
+	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{119}
 }
 
 func (x *VideoPortalListReply) GetData() []*VideoPortalDetailReply {
@@ -12581,7 +12814,7 @@ type RestoreVideoCategoryPortalRequest struct {
 
 func (x *RestoreVideoCategoryPortalRequest) Reset() {
 	*x = RestoreVideoCategoryPortalRequest{}
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[118]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12593,7 +12826,7 @@ func (x *RestoreVideoCategoryPortalRequest) String() string {
 func (*RestoreVideoCategoryPortalRequest) ProtoMessage() {}
 
 func (x *RestoreVideoCategoryPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[118]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12606,7 +12839,7 @@ func (x *RestoreVideoCategoryPortalRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use RestoreVideoCategoryPortalRequest.ProtoReflect.Descriptor instead.
 func (*RestoreVideoCategoryPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{118}
+	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{120}
 }
 
 func (x *RestoreVideoCategoryPortalRequest) GetRecordID() string {
@@ -12633,7 +12866,7 @@ type OneVideoCategoryPortalRequest struct {
 
 func (x *OneVideoCategoryPortalRequest) Reset() {
 	*x = OneVideoCategoryPortalRequest{}
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[119]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12645,7 +12878,7 @@ func (x *OneVideoCategoryPortalRequest) String() string {
 func (*OneVideoCategoryPortalRequest) ProtoMessage() {}
 
 func (x *OneVideoCategoryPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[119]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12658,7 +12891,7 @@ func (x *OneVideoCategoryPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneVideoCategoryPortalRequest.ProtoReflect.Descriptor instead.
 func (*OneVideoCategoryPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{119}
+	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{121}
 }
 
 func (x *OneVideoCategoryPortalRequest) GetId() string {
@@ -12677,7 +12910,7 @@ type MultiVideoCategoryPortalRequest struct {
 
 func (x *MultiVideoCategoryPortalRequest) Reset() {
 	*x = MultiVideoCategoryPortalRequest{}
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[120]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12689,7 +12922,7 @@ func (x *MultiVideoCategoryPortalRequest) String() string {
 func (*MultiVideoCategoryPortalRequest) ProtoMessage() {}
 
 func (x *MultiVideoCategoryPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[120]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12702,7 +12935,7 @@ func (x *MultiVideoCategoryPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiVideoCategoryPortalRequest.ProtoReflect.Descriptor instead.
 func (*MultiVideoCategoryPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{120}
+	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{122}
 }
 
 func (x *MultiVideoCategoryPortalRequest) GetIds() []string {
@@ -12728,7 +12961,7 @@ type AddVideoCategoryPortalRequest struct {
 
 func (x *AddVideoCategoryPortalRequest) Reset() {
 	*x = AddVideoCategoryPortalRequest{}
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[121]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12740,7 +12973,7 @@ func (x *AddVideoCategoryPortalRequest) String() string {
 func (*AddVideoCategoryPortalRequest) ProtoMessage() {}
 
 func (x *AddVideoCategoryPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[121]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12753,7 +12986,7 @@ func (x *AddVideoCategoryPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddVideoCategoryPortalRequest.ProtoReflect.Descriptor instead.
 func (*AddVideoCategoryPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{121}
+	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{123}
 }
 
 func (x *AddVideoCategoryPortalRequest) GetName() string {
@@ -12793,7 +13026,7 @@ type BatchAddVideoCategoryPortalRequest struct {
 
 func (x *BatchAddVideoCategoryPortalRequest) Reset() {
 	*x = BatchAddVideoCategoryPortalRequest{}
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[122]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12805,7 +13038,7 @@ func (x *BatchAddVideoCategoryPortalRequest) String() string {
 func (*BatchAddVideoCategoryPortalRequest) ProtoMessage() {}
 
 func (x *BatchAddVideoCategoryPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[122]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12818,7 +13051,7 @@ func (x *BatchAddVideoCategoryPortalRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use BatchAddVideoCategoryPortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddVideoCategoryPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{122}
+	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{124}
 }
 
 func (x *BatchAddVideoCategoryPortalRequest) GetData() []*AddVideoCategoryPortalRequest {
@@ -12846,7 +13079,7 @@ type EditVideoCategoryPortalRequest struct {
 
 func (x *EditVideoCategoryPortalRequest) Reset() {
 	*x = EditVideoCategoryPortalRequest{}
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[123]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12858,7 +13091,7 @@ func (x *EditVideoCategoryPortalRequest) String() string {
 func (*EditVideoCategoryPortalRequest) ProtoMessage() {}
 
 func (x *EditVideoCategoryPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[123]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12871,7 +13104,7 @@ func (x *EditVideoCategoryPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditVideoCategoryPortalRequest.ProtoReflect.Descriptor instead.
 func (*EditVideoCategoryPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{123}
+	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{125}
 }
 
 func (x *EditVideoCategoryPortalRequest) GetId() string {
@@ -12918,7 +13151,7 @@ type BatchEditVideoCategoryPortalRequest struct {
 
 func (x *BatchEditVideoCategoryPortalRequest) Reset() {
 	*x = BatchEditVideoCategoryPortalRequest{}
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[124]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12930,7 +13163,7 @@ func (x *BatchEditVideoCategoryPortalRequest) String() string {
 func (*BatchEditVideoCategoryPortalRequest) ProtoMessage() {}
 
 func (x *BatchEditVideoCategoryPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[124]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12943,7 +13176,7 @@ func (x *BatchEditVideoCategoryPortalRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use BatchEditVideoCategoryPortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditVideoCategoryPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{124}
+	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{126}
 }
 
 func (x *BatchEditVideoCategoryPortalRequest) GetData() []*EditVideoCategoryPortalRequest {
@@ -13001,7 +13234,7 @@ type QueryVideoCategoryPortalRequest struct {
 
 func (x *QueryVideoCategoryPortalRequest) Reset() {
 	*x = QueryVideoCategoryPortalRequest{}
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[125]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13013,7 +13246,7 @@ func (x *QueryVideoCategoryPortalRequest) String() string {
 func (*QueryVideoCategoryPortalRequest) ProtoMessage() {}
 
 func (x *QueryVideoCategoryPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[125]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13026,7 +13259,7 @@ func (x *QueryVideoCategoryPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryVideoCategoryPortalRequest.ProtoReflect.Descriptor instead.
 func (*QueryVideoCategoryPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{125}
+	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{127}
 }
 
 func (x *QueryVideoCategoryPortalRequest) GetId() string {
@@ -13217,7 +13450,7 @@ type ListVideoCategoryPortalRequest struct {
 
 func (x *ListVideoCategoryPortalRequest) Reset() {
 	*x = ListVideoCategoryPortalRequest{}
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[126]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13229,7 +13462,7 @@ func (x *ListVideoCategoryPortalRequest) String() string {
 func (*ListVideoCategoryPortalRequest) ProtoMessage() {}
 
 func (x *ListVideoCategoryPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[126]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13242,7 +13475,7 @@ func (x *ListVideoCategoryPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListVideoCategoryPortalRequest.ProtoReflect.Descriptor instead.
 func (*ListVideoCategoryPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{126}
+	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{128}
 }
 
 func (x *ListVideoCategoryPortalRequest) GetId() string {
@@ -13429,7 +13662,7 @@ type AllVideoCategoryPortalRequest struct {
 
 func (x *AllVideoCategoryPortalRequest) Reset() {
 	*x = AllVideoCategoryPortalRequest{}
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[127]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13441,7 +13674,7 @@ func (x *AllVideoCategoryPortalRequest) String() string {
 func (*AllVideoCategoryPortalRequest) ProtoMessage() {}
 
 func (x *AllVideoCategoryPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[127]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13454,7 +13687,7 @@ func (x *AllVideoCategoryPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AllVideoCategoryPortalRequest.ProtoReflect.Descriptor instead.
 func (*AllVideoCategoryPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{127}
+	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{129}
 }
 
 func (x *AllVideoCategoryPortalRequest) GetId() string {
@@ -13605,7 +13838,7 @@ type VideoCategoryPortalDetailReply struct {
 
 func (x *VideoCategoryPortalDetailReply) Reset() {
 	*x = VideoCategoryPortalDetailReply{}
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[128]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[130]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13617,7 +13850,7 @@ func (x *VideoCategoryPortalDetailReply) String() string {
 func (*VideoCategoryPortalDetailReply) ProtoMessage() {}
 
 func (x *VideoCategoryPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[128]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[130]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13630,7 +13863,7 @@ func (x *VideoCategoryPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VideoCategoryPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*VideoCategoryPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{128}
+	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{130}
 }
 
 func (x *VideoCategoryPortalDetailReply) GetId() string {
@@ -13691,7 +13924,7 @@ type VideoCategoryPortalMultiReply struct {
 
 func (x *VideoCategoryPortalMultiReply) Reset() {
 	*x = VideoCategoryPortalMultiReply{}
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[129]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[131]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13703,7 +13936,7 @@ func (x *VideoCategoryPortalMultiReply) String() string {
 func (*VideoCategoryPortalMultiReply) ProtoMessage() {}
 
 func (x *VideoCategoryPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[129]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[131]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13716,7 +13949,7 @@ func (x *VideoCategoryPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VideoCategoryPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*VideoCategoryPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{129}
+	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{131}
 }
 
 func (x *VideoCategoryPortalMultiReply) GetData() []*VideoCategoryPortalDetailReply {
@@ -13739,7 +13972,7 @@ type VideoCategoryPortalListReply struct {
 
 func (x *VideoCategoryPortalListReply) Reset() {
 	*x = VideoCategoryPortalListReply{}
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[130]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[132]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13751,7 +13984,7 @@ func (x *VideoCategoryPortalListReply) String() string {
 func (*VideoCategoryPortalListReply) ProtoMessage() {}
 
 func (x *VideoCategoryPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[130]
+	mi := &file_base_static_v1_auto_portal_message_proto_msgTypes[132]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13764,7 +13997,7 @@ func (x *VideoCategoryPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VideoCategoryPortalListReply.ProtoReflect.Descriptor instead.
 func (*VideoCategoryPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{130}
+	return file_base_static_v1_auto_portal_message_proto_rawDescGZIP(), []int{132}
 }
 
 func (x *VideoCategoryPortalListReply) GetData() []*VideoCategoryPortalDetailReply {
@@ -15459,8 +15692,47 @@ const file_base_static_v1_auto_portal_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\x88\x05\n" +
+	"\t_pageSize\"\xa4\x05\n" +
 	"\x1bUploadTaskPortalDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
+	"\x06status\x18\x02 \x01(\tR\x06status\x12\x1c\n" +
+	"\tsourceURL\x18\x03 \x01(\tR\tsourceURL\x12\x1b\n" +
+	"\x06bucket\x18\x04 \x01(\tH\x00R\x06bucket\x88\x01\x01\x12\x18\n" +
+	"\aservice\x18\x05 \x01(\tR\aservice\x12\x15\n" +
+	"\x03dir\x18\x06 \x01(\tH\x01R\x03dir\x88\x01\x01\x12\x1d\n" +
+	"\aprivate\x18\a \x01(\bH\x02R\aprivate\x88\x01\x01\x12\x1d\n" +
+	"\amaxSize\x18\b \x01(\x03H\x03R\amaxSize\x88\x01\x01\x12\x1d\n" +
+	"\afileURL\x18\t \x01(\tH\x04R\afileURL\x88\x01\x01\x12\x1f\n" +
+	"\bfileSize\x18\n" +
+	" \x01(\x03H\x05R\bfileSize\x88\x01\x01\x12%\n" +
+	"\vcontentType\x18\v \x01(\tH\x06R\vcontentType\x88\x01\x01\x12\x1f\n" +
+	"\berrorMsg\x18\f \x01(\tH\aR\berrorMsg\x88\x01\x01\x12!\n" +
+	"\ttemporary\x18\r \x01(\bH\bR\ttemporary\x88\x01\x01\x12)\n" +
+	"\rcompletedTime\x18\x0e \x01(\x03H\tR\rcompletedTime\x88\x01\x01\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\x12\x1a\n" +
+	"\bprogress\x18\x1f \x01(\x05R\bprogressB\t\n" +
+	"\a_bucketB\x06\n" +
+	"\x04_dirB\n" +
+	"\n" +
+	"\b_privateB\n" +
+	"\n" +
+	"\b_maxSizeB\n" +
+	"\n" +
+	"\b_fileURLB\v\n" +
+	"\t_fileSizeB\x0e\n" +
+	"\f_contentTypeB\v\n" +
+	"\t_errorMsgB\f\n" +
+	"\n" +
+	"_temporaryB\x10\n" +
+	"\x0e_completedTime\"^\n" +
+	"\x1aUploadTaskPortalMultiReply\x12@\n" +
+	"\x04data\x18\x01 \x03(\v2,.api.base.static.UploadTaskPortalDetailReplyR\x04data\"\x85\x05\n" +
+	"\x18UploadTaskPortalRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
 	"\x06status\x18\x02 \x01(\tR\x06status\x12\x1c\n" +
 	"\tsourceURL\x18\x03 \x01(\tR\tsourceURL\x12\x1b\n" +
@@ -15495,11 +15767,11 @@ const file_base_static_v1_auto_portal_message_proto_rawDesc = "" +
 	"\t_errorMsgB\f\n" +
 	"\n" +
 	"_temporaryB\x10\n" +
-	"\x0e_completedTime\"^\n" +
-	"\x1aUploadTaskPortalMultiReply\x12@\n" +
-	"\x04data\x18\x01 \x03(\v2,.api.base.static.UploadTaskPortalDetailReplyR\x04data\"\xc3\x01\n" +
-	"\x19UploadTaskPortalListReply\x12@\n" +
-	"\x04data\x18\x01 \x03(\v2,.api.base.static.UploadTaskPortalDetailReplyR\x04data\x12\x12\n" +
+	"\x0e_completedTime\"Z\n" +
+	"\x19UploadTaskPortalRowsReply\x12=\n" +
+	"\x04data\x18\x01 \x03(\v2).api.base.static.UploadTaskPortalRowsItemR\x04data\"\xc0\x01\n" +
+	"\x19UploadTaskPortalListReply\x12=\n" +
+	"\x04data\x18\x01 \x03(\v2).api.base.static.UploadTaskPortalRowsItemR\x04data\x12\x12\n" +
 	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
 	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
@@ -15893,7 +16165,7 @@ func file_base_static_v1_auto_portal_message_proto_rawDescGZIP() []byte {
 	return file_base_static_v1_auto_portal_message_proto_rawDescData
 }
 
-var file_base_static_v1_auto_portal_message_proto_msgTypes = make([]protoimpl.MessageInfo, 131)
+var file_base_static_v1_auto_portal_message_proto_msgTypes = make([]protoimpl.MessageInfo, 133)
 var file_base_static_v1_auto_portal_message_proto_goTypes = []any{
 	(*RestoreAudioPortalRequest)(nil),           // 0: api.base.static.RestoreAudioPortalRequest
 	(*OneAudioPortalRequest)(nil),               // 1: api.base.static.OneAudioPortalRequest
@@ -16000,143 +16272,146 @@ var file_base_static_v1_auto_portal_message_proto_goTypes = []any{
 	(*ListUploadTaskPortalRequest)(nil),         // 102: api.base.static.ListUploadTaskPortalRequest
 	(*UploadTaskPortalDetailReply)(nil),         // 103: api.base.static.UploadTaskPortalDetailReply
 	(*UploadTaskPortalMultiReply)(nil),          // 104: api.base.static.UploadTaskPortalMultiReply
-	(*UploadTaskPortalListReply)(nil),           // 105: api.base.static.UploadTaskPortalListReply
-	(*RestoreVideoPortalRequest)(nil),           // 106: api.base.static.RestoreVideoPortalRequest
-	(*OneVideoPortalRequest)(nil),               // 107: api.base.static.OneVideoPortalRequest
-	(*MultiVideoPortalRequest)(nil),             // 108: api.base.static.MultiVideoPortalRequest
-	(*AddVideoPortalRequest)(nil),               // 109: api.base.static.AddVideoPortalRequest
-	(*BatchAddVideoPortalRequest)(nil),          // 110: api.base.static.BatchAddVideoPortalRequest
-	(*EditVideoPortalRequest)(nil),              // 111: api.base.static.EditVideoPortalRequest
-	(*BatchEditVideoPortalRequest)(nil),         // 112: api.base.static.BatchEditVideoPortalRequest
-	(*QueryVideoPortalRequest)(nil),             // 113: api.base.static.QueryVideoPortalRequest
-	(*ListVideoPortalRequest)(nil),              // 114: api.base.static.ListVideoPortalRequest
-	(*VideoPortalDetailReply)(nil),              // 115: api.base.static.VideoPortalDetailReply
-	(*VideoPortalMultiReply)(nil),               // 116: api.base.static.VideoPortalMultiReply
-	(*VideoPortalListReply)(nil),                // 117: api.base.static.VideoPortalListReply
-	(*RestoreVideoCategoryPortalRequest)(nil),   // 118: api.base.static.RestoreVideoCategoryPortalRequest
-	(*OneVideoCategoryPortalRequest)(nil),       // 119: api.base.static.OneVideoCategoryPortalRequest
-	(*MultiVideoCategoryPortalRequest)(nil),     // 120: api.base.static.MultiVideoCategoryPortalRequest
-	(*AddVideoCategoryPortalRequest)(nil),       // 121: api.base.static.AddVideoCategoryPortalRequest
-	(*BatchAddVideoCategoryPortalRequest)(nil),  // 122: api.base.static.BatchAddVideoCategoryPortalRequest
-	(*EditVideoCategoryPortalRequest)(nil),      // 123: api.base.static.EditVideoCategoryPortalRequest
-	(*BatchEditVideoCategoryPortalRequest)(nil), // 124: api.base.static.BatchEditVideoCategoryPortalRequest
-	(*QueryVideoCategoryPortalRequest)(nil),     // 125: api.base.static.QueryVideoCategoryPortalRequest
-	(*ListVideoCategoryPortalRequest)(nil),      // 126: api.base.static.ListVideoCategoryPortalRequest
-	(*AllVideoCategoryPortalRequest)(nil),       // 127: api.base.static.AllVideoCategoryPortalRequest
-	(*VideoCategoryPortalDetailReply)(nil),      // 128: api.base.static.VideoCategoryPortalDetailReply
-	(*VideoCategoryPortalMultiReply)(nil),       // 129: api.base.static.VideoCategoryPortalMultiReply
-	(*VideoCategoryPortalListReply)(nil),        // 130: api.base.static.VideoCategoryPortalListReply
-	(*structpb.Struct)(nil),                     // 131: google.protobuf.Struct
-	(*v1.SortOrder)(nil),                        // 132: api.apicommon.SortOrder
-	(*BucketConfig)(nil),                        // 133: api.base.static.BucketConfig
+	(*UploadTaskPortalRowsItem)(nil),            // 105: api.base.static.UploadTaskPortalRowsItem
+	(*UploadTaskPortalRowsReply)(nil),           // 106: api.base.static.UploadTaskPortalRowsReply
+	(*UploadTaskPortalListReply)(nil),           // 107: api.base.static.UploadTaskPortalListReply
+	(*RestoreVideoPortalRequest)(nil),           // 108: api.base.static.RestoreVideoPortalRequest
+	(*OneVideoPortalRequest)(nil),               // 109: api.base.static.OneVideoPortalRequest
+	(*MultiVideoPortalRequest)(nil),             // 110: api.base.static.MultiVideoPortalRequest
+	(*AddVideoPortalRequest)(nil),               // 111: api.base.static.AddVideoPortalRequest
+	(*BatchAddVideoPortalRequest)(nil),          // 112: api.base.static.BatchAddVideoPortalRequest
+	(*EditVideoPortalRequest)(nil),              // 113: api.base.static.EditVideoPortalRequest
+	(*BatchEditVideoPortalRequest)(nil),         // 114: api.base.static.BatchEditVideoPortalRequest
+	(*QueryVideoPortalRequest)(nil),             // 115: api.base.static.QueryVideoPortalRequest
+	(*ListVideoPortalRequest)(nil),              // 116: api.base.static.ListVideoPortalRequest
+	(*VideoPortalDetailReply)(nil),              // 117: api.base.static.VideoPortalDetailReply
+	(*VideoPortalMultiReply)(nil),               // 118: api.base.static.VideoPortalMultiReply
+	(*VideoPortalListReply)(nil),                // 119: api.base.static.VideoPortalListReply
+	(*RestoreVideoCategoryPortalRequest)(nil),   // 120: api.base.static.RestoreVideoCategoryPortalRequest
+	(*OneVideoCategoryPortalRequest)(nil),       // 121: api.base.static.OneVideoCategoryPortalRequest
+	(*MultiVideoCategoryPortalRequest)(nil),     // 122: api.base.static.MultiVideoCategoryPortalRequest
+	(*AddVideoCategoryPortalRequest)(nil),       // 123: api.base.static.AddVideoCategoryPortalRequest
+	(*BatchAddVideoCategoryPortalRequest)(nil),  // 124: api.base.static.BatchAddVideoCategoryPortalRequest
+	(*EditVideoCategoryPortalRequest)(nil),      // 125: api.base.static.EditVideoCategoryPortalRequest
+	(*BatchEditVideoCategoryPortalRequest)(nil), // 126: api.base.static.BatchEditVideoCategoryPortalRequest
+	(*QueryVideoCategoryPortalRequest)(nil),     // 127: api.base.static.QueryVideoCategoryPortalRequest
+	(*ListVideoCategoryPortalRequest)(nil),      // 128: api.base.static.ListVideoCategoryPortalRequest
+	(*AllVideoCategoryPortalRequest)(nil),       // 129: api.base.static.AllVideoCategoryPortalRequest
+	(*VideoCategoryPortalDetailReply)(nil),      // 130: api.base.static.VideoCategoryPortalDetailReply
+	(*VideoCategoryPortalMultiReply)(nil),       // 131: api.base.static.VideoCategoryPortalMultiReply
+	(*VideoCategoryPortalListReply)(nil),        // 132: api.base.static.VideoCategoryPortalListReply
+	(*structpb.Struct)(nil),                     // 133: google.protobuf.Struct
+	(*v1.SortOrder)(nil),                        // 134: api.apicommon.SortOrder
+	(*BucketConfig)(nil),                        // 135: api.base.static.BucketConfig
 }
 var file_base_static_v1_auto_portal_message_proto_depIdxs = []int32{
-	131, // 0: api.base.static.AddAudioPortalRequest.extra:type_name -> google.protobuf.Struct
+	133, // 0: api.base.static.AddAudioPortalRequest.extra:type_name -> google.protobuf.Struct
 	3,   // 1: api.base.static.BatchAddAudioPortalRequest.data:type_name -> api.base.static.AddAudioPortalRequest
-	131, // 2: api.base.static.EditAudioPortalRequest.extra:type_name -> google.protobuf.Struct
+	133, // 2: api.base.static.EditAudioPortalRequest.extra:type_name -> google.protobuf.Struct
 	5,   // 3: api.base.static.BatchEditAudioPortalRequest.data:type_name -> api.base.static.EditAudioPortalRequest
-	132, // 4: api.base.static.QueryAudioPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	132, // 5: api.base.static.ListAudioPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	131, // 6: api.base.static.AudioPortalDetailReply.extra:type_name -> google.protobuf.Struct
+	134, // 4: api.base.static.QueryAudioPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	134, // 5: api.base.static.ListAudioPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	133, // 6: api.base.static.AudioPortalDetailReply.extra:type_name -> google.protobuf.Struct
 	9,   // 7: api.base.static.AudioPortalMultiReply.data:type_name -> api.base.static.AudioPortalDetailReply
 	9,   // 8: api.base.static.AudioPortalListReply.data:type_name -> api.base.static.AudioPortalDetailReply
-	131, // 9: api.base.static.AddAudioCategoryPortalRequest.extra:type_name -> google.protobuf.Struct
+	133, // 9: api.base.static.AddAudioCategoryPortalRequest.extra:type_name -> google.protobuf.Struct
 	15,  // 10: api.base.static.BatchAddAudioCategoryPortalRequest.data:type_name -> api.base.static.AddAudioCategoryPortalRequest
-	131, // 11: api.base.static.EditAudioCategoryPortalRequest.extra:type_name -> google.protobuf.Struct
+	133, // 11: api.base.static.EditAudioCategoryPortalRequest.extra:type_name -> google.protobuf.Struct
 	17,  // 12: api.base.static.BatchEditAudioCategoryPortalRequest.data:type_name -> api.base.static.EditAudioCategoryPortalRequest
-	132, // 13: api.base.static.QueryAudioCategoryPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	132, // 14: api.base.static.ListAudioCategoryPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	132, // 15: api.base.static.AllAudioCategoryPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	131, // 16: api.base.static.AudioCategoryPortalDetailReply.extra:type_name -> google.protobuf.Struct
+	134, // 13: api.base.static.QueryAudioCategoryPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	134, // 14: api.base.static.ListAudioCategoryPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	134, // 15: api.base.static.AllAudioCategoryPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	133, // 16: api.base.static.AudioCategoryPortalDetailReply.extra:type_name -> google.protobuf.Struct
 	22,  // 17: api.base.static.AudioCategoryPortalMultiReply.data:type_name -> api.base.static.AudioCategoryPortalDetailReply
 	22,  // 18: api.base.static.AudioCategoryPortalListReply.data:type_name -> api.base.static.AudioCategoryPortalDetailReply
-	131, // 19: api.base.static.AddFilePortalRequest.extra:type_name -> google.protobuf.Struct
+	133, // 19: api.base.static.AddFilePortalRequest.extra:type_name -> google.protobuf.Struct
 	28,  // 20: api.base.static.BatchAddFilePortalRequest.data:type_name -> api.base.static.AddFilePortalRequest
-	131, // 21: api.base.static.EditFilePortalRequest.extra:type_name -> google.protobuf.Struct
+	133, // 21: api.base.static.EditFilePortalRequest.extra:type_name -> google.protobuf.Struct
 	30,  // 22: api.base.static.BatchEditFilePortalRequest.data:type_name -> api.base.static.EditFilePortalRequest
-	132, // 23: api.base.static.QueryFilePortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	132, // 24: api.base.static.ListFilePortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	131, // 25: api.base.static.FilePortalDetailReply.extra:type_name -> google.protobuf.Struct
+	134, // 23: api.base.static.QueryFilePortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	134, // 24: api.base.static.ListFilePortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	133, // 25: api.base.static.FilePortalDetailReply.extra:type_name -> google.protobuf.Struct
 	34,  // 26: api.base.static.FilePortalMultiReply.data:type_name -> api.base.static.FilePortalDetailReply
 	34,  // 27: api.base.static.FilePortalListReply.data:type_name -> api.base.static.FilePortalDetailReply
-	131, // 28: api.base.static.AddFileCategoryPortalRequest.extra:type_name -> google.protobuf.Struct
+	133, // 28: api.base.static.AddFileCategoryPortalRequest.extra:type_name -> google.protobuf.Struct
 	40,  // 29: api.base.static.BatchAddFileCategoryPortalRequest.data:type_name -> api.base.static.AddFileCategoryPortalRequest
-	131, // 30: api.base.static.EditFileCategoryPortalRequest.extra:type_name -> google.protobuf.Struct
+	133, // 30: api.base.static.EditFileCategoryPortalRequest.extra:type_name -> google.protobuf.Struct
 	42,  // 31: api.base.static.BatchEditFileCategoryPortalRequest.data:type_name -> api.base.static.EditFileCategoryPortalRequest
-	132, // 32: api.base.static.QueryFileCategoryPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	132, // 33: api.base.static.ListFileCategoryPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	132, // 34: api.base.static.AllFileCategoryPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	131, // 35: api.base.static.FileCategoryPortalDetailReply.extra:type_name -> google.protobuf.Struct
+	134, // 32: api.base.static.QueryFileCategoryPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	134, // 33: api.base.static.ListFileCategoryPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	134, // 34: api.base.static.AllFileCategoryPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	133, // 35: api.base.static.FileCategoryPortalDetailReply.extra:type_name -> google.protobuf.Struct
 	47,  // 36: api.base.static.FileCategoryPortalMultiReply.data:type_name -> api.base.static.FileCategoryPortalDetailReply
 	47,  // 37: api.base.static.FileCategoryPortalListReply.data:type_name -> api.base.static.FileCategoryPortalDetailReply
-	131, // 38: api.base.static.AddImagePortalRequest.extra:type_name -> google.protobuf.Struct
+	133, // 38: api.base.static.AddImagePortalRequest.extra:type_name -> google.protobuf.Struct
 	53,  // 39: api.base.static.BatchAddImagePortalRequest.data:type_name -> api.base.static.AddImagePortalRequest
-	131, // 40: api.base.static.EditImagePortalRequest.extra:type_name -> google.protobuf.Struct
+	133, // 40: api.base.static.EditImagePortalRequest.extra:type_name -> google.protobuf.Struct
 	55,  // 41: api.base.static.BatchEditImagePortalRequest.data:type_name -> api.base.static.EditImagePortalRequest
-	132, // 42: api.base.static.QueryImagePortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	132, // 43: api.base.static.ListImagePortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	131, // 44: api.base.static.ImagePortalDetailReply.extra:type_name -> google.protobuf.Struct
+	134, // 42: api.base.static.QueryImagePortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	134, // 43: api.base.static.ListImagePortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	133, // 44: api.base.static.ImagePortalDetailReply.extra:type_name -> google.protobuf.Struct
 	59,  // 45: api.base.static.ImagePortalMultiReply.data:type_name -> api.base.static.ImagePortalDetailReply
 	59,  // 46: api.base.static.ImagePortalListReply.data:type_name -> api.base.static.ImagePortalDetailReply
-	131, // 47: api.base.static.AddImageCategoryPortalRequest.extra:type_name -> google.protobuf.Struct
+	133, // 47: api.base.static.AddImageCategoryPortalRequest.extra:type_name -> google.protobuf.Struct
 	65,  // 48: api.base.static.BatchAddImageCategoryPortalRequest.data:type_name -> api.base.static.AddImageCategoryPortalRequest
-	131, // 49: api.base.static.EditImageCategoryPortalRequest.extra:type_name -> google.protobuf.Struct
+	133, // 49: api.base.static.EditImageCategoryPortalRequest.extra:type_name -> google.protobuf.Struct
 	67,  // 50: api.base.static.BatchEditImageCategoryPortalRequest.data:type_name -> api.base.static.EditImageCategoryPortalRequest
-	132, // 51: api.base.static.QueryImageCategoryPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	132, // 52: api.base.static.ListImageCategoryPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	132, // 53: api.base.static.AllImageCategoryPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	131, // 54: api.base.static.ImageCategoryPortalDetailReply.extra:type_name -> google.protobuf.Struct
+	134, // 51: api.base.static.QueryImageCategoryPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	134, // 52: api.base.static.ListImageCategoryPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	134, // 53: api.base.static.AllImageCategoryPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	133, // 54: api.base.static.ImageCategoryPortalDetailReply.extra:type_name -> google.protobuf.Struct
 	72,  // 55: api.base.static.ImageCategoryPortalMultiReply.data:type_name -> api.base.static.ImageCategoryPortalDetailReply
 	72,  // 56: api.base.static.ImageCategoryPortalListReply.data:type_name -> api.base.static.ImageCategoryPortalDetailReply
-	133, // 57: api.base.static.AddSecretPortalRequest.default:type_name -> api.base.static.BucketConfig
-	133, // 58: api.base.static.AddSecretPortalRequest.configs:type_name -> api.base.static.BucketConfig
-	133, // 59: api.base.static.EditSecretPortalRequest.default:type_name -> api.base.static.BucketConfig
-	133, // 60: api.base.static.EditSecretPortalRequest.configs:type_name -> api.base.static.BucketConfig
-	132, // 61: api.base.static.QuerySecretPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	132, // 62: api.base.static.ListSecretPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	132, // 63: api.base.static.AllSecretPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	133, // 64: api.base.static.SecretPortalDetailReply.default:type_name -> api.base.static.BucketConfig
-	133, // 65: api.base.static.SecretPortalDetailReply.configs:type_name -> api.base.static.BucketConfig
+	135, // 57: api.base.static.AddSecretPortalRequest.default:type_name -> api.base.static.BucketConfig
+	135, // 58: api.base.static.AddSecretPortalRequest.configs:type_name -> api.base.static.BucketConfig
+	135, // 59: api.base.static.EditSecretPortalRequest.default:type_name -> api.base.static.BucketConfig
+	135, // 60: api.base.static.EditSecretPortalRequest.configs:type_name -> api.base.static.BucketConfig
+	134, // 61: api.base.static.QuerySecretPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	134, // 62: api.base.static.ListSecretPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	134, // 63: api.base.static.AllSecretPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	135, // 64: api.base.static.SecretPortalDetailReply.default:type_name -> api.base.static.BucketConfig
+	135, // 65: api.base.static.SecretPortalDetailReply.configs:type_name -> api.base.static.BucketConfig
 	83,  // 66: api.base.static.SecretPortalMultiReply.data:type_name -> api.base.static.SecretPortalDetailReply
 	83,  // 67: api.base.static.SecretPortalListReply.data:type_name -> api.base.static.SecretPortalDetailReply
-	131, // 68: api.base.static.AddTagPortalRequest.extra:type_name -> google.protobuf.Struct
+	133, // 68: api.base.static.AddTagPortalRequest.extra:type_name -> google.protobuf.Struct
 	89,  // 69: api.base.static.BatchAddTagPortalRequest.data:type_name -> api.base.static.AddTagPortalRequest
-	131, // 70: api.base.static.EditTagPortalRequest.extra:type_name -> google.protobuf.Struct
+	133, // 70: api.base.static.EditTagPortalRequest.extra:type_name -> google.protobuf.Struct
 	91,  // 71: api.base.static.BatchEditTagPortalRequest.data:type_name -> api.base.static.EditTagPortalRequest
-	132, // 72: api.base.static.QueryTagPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	132, // 73: api.base.static.ListTagPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	132, // 74: api.base.static.AllTagPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	131, // 75: api.base.static.TagPortalDetailReply.extra:type_name -> google.protobuf.Struct
+	134, // 72: api.base.static.QueryTagPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	134, // 73: api.base.static.ListTagPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	134, // 74: api.base.static.AllTagPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	133, // 75: api.base.static.TagPortalDetailReply.extra:type_name -> google.protobuf.Struct
 	96,  // 76: api.base.static.TagPortalMultiReply.data:type_name -> api.base.static.TagPortalDetailReply
 	96,  // 77: api.base.static.TagPortalListReply.data:type_name -> api.base.static.TagPortalDetailReply
-	132, // 78: api.base.static.QueryUploadTaskPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	132, // 79: api.base.static.ListUploadTaskPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	134, // 78: api.base.static.QueryUploadTaskPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	134, // 79: api.base.static.ListUploadTaskPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
 	103, // 80: api.base.static.UploadTaskPortalMultiReply.data:type_name -> api.base.static.UploadTaskPortalDetailReply
-	103, // 81: api.base.static.UploadTaskPortalListReply.data:type_name -> api.base.static.UploadTaskPortalDetailReply
-	131, // 82: api.base.static.AddVideoPortalRequest.extra:type_name -> google.protobuf.Struct
-	109, // 83: api.base.static.BatchAddVideoPortalRequest.data:type_name -> api.base.static.AddVideoPortalRequest
-	131, // 84: api.base.static.EditVideoPortalRequest.extra:type_name -> google.protobuf.Struct
-	111, // 85: api.base.static.BatchEditVideoPortalRequest.data:type_name -> api.base.static.EditVideoPortalRequest
-	132, // 86: api.base.static.QueryVideoPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	132, // 87: api.base.static.ListVideoPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	131, // 88: api.base.static.VideoPortalDetailReply.extra:type_name -> google.protobuf.Struct
-	115, // 89: api.base.static.VideoPortalMultiReply.data:type_name -> api.base.static.VideoPortalDetailReply
-	115, // 90: api.base.static.VideoPortalListReply.data:type_name -> api.base.static.VideoPortalDetailReply
-	131, // 91: api.base.static.AddVideoCategoryPortalRequest.extra:type_name -> google.protobuf.Struct
-	121, // 92: api.base.static.BatchAddVideoCategoryPortalRequest.data:type_name -> api.base.static.AddVideoCategoryPortalRequest
-	131, // 93: api.base.static.EditVideoCategoryPortalRequest.extra:type_name -> google.protobuf.Struct
-	123, // 94: api.base.static.BatchEditVideoCategoryPortalRequest.data:type_name -> api.base.static.EditVideoCategoryPortalRequest
-	132, // 95: api.base.static.QueryVideoCategoryPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	132, // 96: api.base.static.ListVideoCategoryPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	132, // 97: api.base.static.AllVideoCategoryPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	131, // 98: api.base.static.VideoCategoryPortalDetailReply.extra:type_name -> google.protobuf.Struct
-	128, // 99: api.base.static.VideoCategoryPortalMultiReply.data:type_name -> api.base.static.VideoCategoryPortalDetailReply
-	128, // 100: api.base.static.VideoCategoryPortalListReply.data:type_name -> api.base.static.VideoCategoryPortalDetailReply
-	101, // [101:101] is the sub-list for method output_type
-	101, // [101:101] is the sub-list for method input_type
-	101, // [101:101] is the sub-list for extension type_name
-	101, // [101:101] is the sub-list for extension extendee
-	0,   // [0:101] is the sub-list for field type_name
+	105, // 81: api.base.static.UploadTaskPortalRowsReply.data:type_name -> api.base.static.UploadTaskPortalRowsItem
+	105, // 82: api.base.static.UploadTaskPortalListReply.data:type_name -> api.base.static.UploadTaskPortalRowsItem
+	133, // 83: api.base.static.AddVideoPortalRequest.extra:type_name -> google.protobuf.Struct
+	111, // 84: api.base.static.BatchAddVideoPortalRequest.data:type_name -> api.base.static.AddVideoPortalRequest
+	133, // 85: api.base.static.EditVideoPortalRequest.extra:type_name -> google.protobuf.Struct
+	113, // 86: api.base.static.BatchEditVideoPortalRequest.data:type_name -> api.base.static.EditVideoPortalRequest
+	134, // 87: api.base.static.QueryVideoPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	134, // 88: api.base.static.ListVideoPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	133, // 89: api.base.static.VideoPortalDetailReply.extra:type_name -> google.protobuf.Struct
+	117, // 90: api.base.static.VideoPortalMultiReply.data:type_name -> api.base.static.VideoPortalDetailReply
+	117, // 91: api.base.static.VideoPortalListReply.data:type_name -> api.base.static.VideoPortalDetailReply
+	133, // 92: api.base.static.AddVideoCategoryPortalRequest.extra:type_name -> google.protobuf.Struct
+	123, // 93: api.base.static.BatchAddVideoCategoryPortalRequest.data:type_name -> api.base.static.AddVideoCategoryPortalRequest
+	133, // 94: api.base.static.EditVideoCategoryPortalRequest.extra:type_name -> google.protobuf.Struct
+	125, // 95: api.base.static.BatchEditVideoCategoryPortalRequest.data:type_name -> api.base.static.EditVideoCategoryPortalRequest
+	134, // 96: api.base.static.QueryVideoCategoryPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	134, // 97: api.base.static.ListVideoCategoryPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	134, // 98: api.base.static.AllVideoCategoryPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	133, // 99: api.base.static.VideoCategoryPortalDetailReply.extra:type_name -> google.protobuf.Struct
+	130, // 100: api.base.static.VideoCategoryPortalMultiReply.data:type_name -> api.base.static.VideoCategoryPortalDetailReply
+	130, // 101: api.base.static.VideoCategoryPortalListReply.data:type_name -> api.base.static.VideoCategoryPortalDetailReply
+	102, // [102:102] is the sub-list for method output_type
+	102, // [102:102] is the sub-list for method input_type
+	102, // [102:102] is the sub-list for extension type_name
+	102, // [102:102] is the sub-list for extension extendee
+	0,   // [0:102] is the sub-list for field type_name
 }
 
 func init() { file_base_static_v1_auto_portal_message_proto_init() }
@@ -16192,24 +16467,25 @@ func file_base_static_v1_auto_portal_message_proto_init() {
 	file_base_static_v1_auto_portal_message_proto_msgTypes[101].OneofWrappers = []any{}
 	file_base_static_v1_auto_portal_message_proto_msgTypes[102].OneofWrappers = []any{}
 	file_base_static_v1_auto_portal_message_proto_msgTypes[103].OneofWrappers = []any{}
-	file_base_static_v1_auto_portal_message_proto_msgTypes[109].OneofWrappers = []any{}
+	file_base_static_v1_auto_portal_message_proto_msgTypes[105].OneofWrappers = []any{}
 	file_base_static_v1_auto_portal_message_proto_msgTypes[111].OneofWrappers = []any{}
 	file_base_static_v1_auto_portal_message_proto_msgTypes[113].OneofWrappers = []any{}
-	file_base_static_v1_auto_portal_message_proto_msgTypes[114].OneofWrappers = []any{}
 	file_base_static_v1_auto_portal_message_proto_msgTypes[115].OneofWrappers = []any{}
-	file_base_static_v1_auto_portal_message_proto_msgTypes[121].OneofWrappers = []any{}
+	file_base_static_v1_auto_portal_message_proto_msgTypes[116].OneofWrappers = []any{}
+	file_base_static_v1_auto_portal_message_proto_msgTypes[117].OneofWrappers = []any{}
 	file_base_static_v1_auto_portal_message_proto_msgTypes[123].OneofWrappers = []any{}
 	file_base_static_v1_auto_portal_message_proto_msgTypes[125].OneofWrappers = []any{}
-	file_base_static_v1_auto_portal_message_proto_msgTypes[126].OneofWrappers = []any{}
 	file_base_static_v1_auto_portal_message_proto_msgTypes[127].OneofWrappers = []any{}
 	file_base_static_v1_auto_portal_message_proto_msgTypes[128].OneofWrappers = []any{}
+	file_base_static_v1_auto_portal_message_proto_msgTypes[129].OneofWrappers = []any{}
+	file_base_static_v1_auto_portal_message_proto_msgTypes[130].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_static_v1_auto_portal_message_proto_rawDesc), len(file_base_static_v1_auto_portal_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   131,
+			NumMessages:   133,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

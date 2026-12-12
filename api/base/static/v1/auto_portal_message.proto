@@ -2179,6 +2179,8 @@ message UploadTaskPortalDetailReply {
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
+  // 进度
+  int32 progress = 31;
 
   // 边
 }
@@ -2187,8 +2189,49 @@ message UploadTaskPortalMultiReply {
   repeated UploadTaskPortalDetailReply data = 1;
 }
 
+message UploadTaskPortalRowsItem {
+  // ID
+  string id = 1;
+  // 任务状态
+  string status = 2;
+  // 源文件 URL
+  string sourceURL = 3;
+  // 桶名
+  optional string bucket = 4;
+  // 服务
+  string service = 5;
+  // 目录
+  optional string dir = 6;
+  // 是否私有
+  optional bool private = 7;
+  // 最大文件大小限制（字节）
+  optional int64 maxSize = 8;
+  // 文件 URL
+  optional string fileURL = 9;
+  // 文件大小（字节）
+  optional int64 fileSize = 10;
+  // Content-Type
+  optional string contentType = 11;
+  // 错误信息
+  optional string errorMsg = 12;
+  // 是否临时上传（对象写入临时目录前缀）
+  optional bool temporary = 13;
+  // 完成时间
+  optional int64 completedTime = 14;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message UploadTaskPortalRowsReply {
+  repeated UploadTaskPortalRowsItem data = 1;
+}
+
 message UploadTaskPortalListReply {
-  repeated UploadTaskPortalDetailReply data = 1;
+  repeated UploadTaskPortalRowsItem data = 1;
   int32 page = 2;
   int32 pageSize = 3;
   int64 count = 4;

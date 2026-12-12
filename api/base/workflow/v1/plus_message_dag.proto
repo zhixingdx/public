@@ -19,15 +19,6 @@ message InstanceRuntimeReply {
   bool eventsHasMore = 6;
 }
 
-// InstanceRuntimeEventListReply 返回稳定页码和事件总量。
-message InstanceRuntimeEventListReply {
-  repeated InstanceEventDetailReply data = 1;
-  int32 page = 2;
-  int32 pageSize = 3;
-  int64 count = 4;
-  int32 totalPages = 5;
-}
-
 message StartManagedInstanceRequest {
   string businessTenantID = 1 [(buf.validate.field).string.max_bytes = 63];
   StartInstanceRequest instance = 2 [(buf.validate.field).required = true];

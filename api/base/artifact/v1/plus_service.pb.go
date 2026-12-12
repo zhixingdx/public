@@ -25,12 +25,10 @@ var File_base_artifact_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_base_artifact_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"#base/artifact/v1/plus_service.proto\x12\x11api.base.artifact\x1a\x1cgoogle/api/annotations.proto\x1a#base/artifact/v1/auto_message.proto\x1a#base/artifact/v1/plus_message.proto\x1a'base/artifact/v1/plus_message_dag.proto2\xa4\n" +
-	"\n" +
+	"#base/artifact/v1/plus_service.proto\x12\x11api.base.artifact\x1a\x1cgoogle/api/annotations.proto\x1a#base/artifact/v1/auto_message.proto\x1a#base/artifact/v1/plus_message.proto\x1a'base/artifact/v1/plus_message_dag.proto2\x90\t\n" +
 	"\x16BaseArtifactManagePlus\x12\x9f\x01\n" +
 	"\n" +
-	"CreateTask\x123.api.base.artifact.CreateManagedArtifactTaskRequest\x1a*.api.base.artifact.ArtifactTaskDetailReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/artifact/manage/task/create\x12\x91\x01\n" +
-	"\tListTasks\x12*.api.base.artifact.ListArtifactTaskRequest\x1a(.api.base.artifact.ArtifactTaskListReply\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/artifact/manage/task/list\x12\x90\x01\n" +
+	"CreateTask\x123.api.base.artifact.CreateManagedArtifactTaskRequest\x1a*.api.base.artifact.ArtifactTaskDetailReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/artifact/manage/task/create\x12\x90\x01\n" +
 	"\aGetTask\x12).api.base.artifact.OneArtifactTaskRequest\x1a+.api.base.artifact.ArtifactTaskRuntimeReply\"-\x82\xd3\xe4\x93\x02'\x12%/api/base/artifact/manage/task/detail\x12\x96\x01\n" +
 	"\n" +
 	"CancelTask\x12).api.base.artifact.OneArtifactTaskRequest\x1a+.api.base.artifact.ArtifactTaskRuntimeReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/artifact/manage/task/cancel\x12\x95\x01\n" +
@@ -42,38 +40,34 @@ const file_base_artifact_v1_plus_service_proto_rawDesc = "" +
 
 var file_base_artifact_v1_plus_service_proto_goTypes = []any{
 	(*CreateManagedArtifactTaskRequest)(nil),      // 0: api.base.artifact.CreateManagedArtifactTaskRequest
-	(*ListArtifactTaskRequest)(nil),               // 1: api.base.artifact.ListArtifactTaskRequest
-	(*OneArtifactTaskRequest)(nil),                // 2: api.base.artifact.OneArtifactTaskRequest
-	(*RetryArtifactTaskRequest)(nil),              // 3: api.base.artifact.RetryArtifactTaskRequest
-	(*GetManagedArtifactAccessURLRequest)(nil),    // 4: api.base.artifact.GetManagedArtifactAccessURLRequest
-	(*CreateManagedArtifactUploadURLRequest)(nil), // 5: api.base.artifact.CreateManagedArtifactUploadURLRequest
-	(*TestArtifactStorageProfileRequest)(nil),     // 6: api.base.artifact.TestArtifactStorageProfileRequest
-	(*ArtifactTaskDetailReply)(nil),               // 7: api.base.artifact.ArtifactTaskDetailReply
-	(*ArtifactTaskListReply)(nil),                 // 8: api.base.artifact.ArtifactTaskListReply
-	(*ArtifactTaskRuntimeReply)(nil),              // 9: api.base.artifact.ArtifactTaskRuntimeReply
-	(*ArtifactAccessURLReply)(nil),                // 10: api.base.artifact.ArtifactAccessURLReply
-	(*ArtifactUploadURLReply)(nil),                // 11: api.base.artifact.ArtifactUploadURLReply
-	(*ArtifactStorageProfileTestReply)(nil),       // 12: api.base.artifact.ArtifactStorageProfileTestReply
+	(*OneArtifactTaskRequest)(nil),                // 1: api.base.artifact.OneArtifactTaskRequest
+	(*RetryArtifactTaskRequest)(nil),              // 2: api.base.artifact.RetryArtifactTaskRequest
+	(*GetManagedArtifactAccessURLRequest)(nil),    // 3: api.base.artifact.GetManagedArtifactAccessURLRequest
+	(*CreateManagedArtifactUploadURLRequest)(nil), // 4: api.base.artifact.CreateManagedArtifactUploadURLRequest
+	(*TestArtifactStorageProfileRequest)(nil),     // 5: api.base.artifact.TestArtifactStorageProfileRequest
+	(*ArtifactTaskDetailReply)(nil),               // 6: api.base.artifact.ArtifactTaskDetailReply
+	(*ArtifactTaskRuntimeReply)(nil),              // 7: api.base.artifact.ArtifactTaskRuntimeReply
+	(*ArtifactAccessURLReply)(nil),                // 8: api.base.artifact.ArtifactAccessURLReply
+	(*ArtifactUploadURLReply)(nil),                // 9: api.base.artifact.ArtifactUploadURLReply
+	(*ArtifactStorageProfileTestReply)(nil),       // 10: api.base.artifact.ArtifactStorageProfileTestReply
 }
 var file_base_artifact_v1_plus_service_proto_depIdxs = []int32{
 	0,  // 0: api.base.artifact.BaseArtifactManagePlus.CreateTask:input_type -> api.base.artifact.CreateManagedArtifactTaskRequest
-	1,  // 1: api.base.artifact.BaseArtifactManagePlus.ListTasks:input_type -> api.base.artifact.ListArtifactTaskRequest
-	2,  // 2: api.base.artifact.BaseArtifactManagePlus.GetTask:input_type -> api.base.artifact.OneArtifactTaskRequest
-	2,  // 3: api.base.artifact.BaseArtifactManagePlus.CancelTask:input_type -> api.base.artifact.OneArtifactTaskRequest
-	3,  // 4: api.base.artifact.BaseArtifactManagePlus.RetryTask:input_type -> api.base.artifact.RetryArtifactTaskRequest
-	4,  // 5: api.base.artifact.BaseArtifactManagePlus.GetAccessURL:input_type -> api.base.artifact.GetManagedArtifactAccessURLRequest
-	5,  // 6: api.base.artifact.BaseArtifactManagePlus.CreateUploadURL:input_type -> api.base.artifact.CreateManagedArtifactUploadURLRequest
-	6,  // 7: api.base.artifact.BaseArtifactManagePlus.TestStorageProfile:input_type -> api.base.artifact.TestArtifactStorageProfileRequest
-	7,  // 8: api.base.artifact.BaseArtifactManagePlus.CreateTask:output_type -> api.base.artifact.ArtifactTaskDetailReply
-	8,  // 9: api.base.artifact.BaseArtifactManagePlus.ListTasks:output_type -> api.base.artifact.ArtifactTaskListReply
-	9,  // 10: api.base.artifact.BaseArtifactManagePlus.GetTask:output_type -> api.base.artifact.ArtifactTaskRuntimeReply
-	9,  // 11: api.base.artifact.BaseArtifactManagePlus.CancelTask:output_type -> api.base.artifact.ArtifactTaskRuntimeReply
-	7,  // 12: api.base.artifact.BaseArtifactManagePlus.RetryTask:output_type -> api.base.artifact.ArtifactTaskDetailReply
-	10, // 13: api.base.artifact.BaseArtifactManagePlus.GetAccessURL:output_type -> api.base.artifact.ArtifactAccessURLReply
-	11, // 14: api.base.artifact.BaseArtifactManagePlus.CreateUploadURL:output_type -> api.base.artifact.ArtifactUploadURLReply
-	12, // 15: api.base.artifact.BaseArtifactManagePlus.TestStorageProfile:output_type -> api.base.artifact.ArtifactStorageProfileTestReply
-	8,  // [8:16] is the sub-list for method output_type
-	0,  // [0:8] is the sub-list for method input_type
+	1,  // 1: api.base.artifact.BaseArtifactManagePlus.GetTask:input_type -> api.base.artifact.OneArtifactTaskRequest
+	1,  // 2: api.base.artifact.BaseArtifactManagePlus.CancelTask:input_type -> api.base.artifact.OneArtifactTaskRequest
+	2,  // 3: api.base.artifact.BaseArtifactManagePlus.RetryTask:input_type -> api.base.artifact.RetryArtifactTaskRequest
+	3,  // 4: api.base.artifact.BaseArtifactManagePlus.GetAccessURL:input_type -> api.base.artifact.GetManagedArtifactAccessURLRequest
+	4,  // 5: api.base.artifact.BaseArtifactManagePlus.CreateUploadURL:input_type -> api.base.artifact.CreateManagedArtifactUploadURLRequest
+	5,  // 6: api.base.artifact.BaseArtifactManagePlus.TestStorageProfile:input_type -> api.base.artifact.TestArtifactStorageProfileRequest
+	6,  // 7: api.base.artifact.BaseArtifactManagePlus.CreateTask:output_type -> api.base.artifact.ArtifactTaskDetailReply
+	7,  // 8: api.base.artifact.BaseArtifactManagePlus.GetTask:output_type -> api.base.artifact.ArtifactTaskRuntimeReply
+	7,  // 9: api.base.artifact.BaseArtifactManagePlus.CancelTask:output_type -> api.base.artifact.ArtifactTaskRuntimeReply
+	6,  // 10: api.base.artifact.BaseArtifactManagePlus.RetryTask:output_type -> api.base.artifact.ArtifactTaskDetailReply
+	8,  // 11: api.base.artifact.BaseArtifactManagePlus.GetAccessURL:output_type -> api.base.artifact.ArtifactAccessURLReply
+	9,  // 12: api.base.artifact.BaseArtifactManagePlus.CreateUploadURL:output_type -> api.base.artifact.ArtifactUploadURLReply
+	10, // 13: api.base.artifact.BaseArtifactManagePlus.TestStorageProfile:output_type -> api.base.artifact.ArtifactStorageProfileTestReply
+	7,  // [7:14] is the sub-list for method output_type
+	0,  // [0:7] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

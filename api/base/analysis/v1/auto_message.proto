@@ -1060,6 +1060,80 @@ message MultiAnalysisModelProfileRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
+message AddAnalysisModelProfileRequest {
+  // [必填] 模型配置稳定编码
+  string code = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_bytes: 127}
+  ];
+  // [必填] 配置语义版本
+  string version = 3 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_bytes: 31}
+  ];
+  // [必填] 通用模型能力 取值:asr,vad,diarization,alignment,ocr,vlm,llm
+  string capability = 4 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {
+      in: [
+        "asr",
+        "vad",
+        "diarization",
+        "alignment",
+        "ocr",
+        "vlm",
+        "llm"
+      ]
+    }
+  ];
+  // [必填] Provider 编码
+  string provider = 5 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_bytes: 63}
+  ];
+  // [必填] 调用协议 取值:openai,openai_async,http_json,grpc
+  string protocol = 6 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {
+      in: [
+        "openai",
+        "openai_async",
+        "http_json",
+        "grpc"
+      ]
+    }
+  ];
+  // [必填] Endpoint 安全配置引用
+  string endpointRef = 7 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_bytes: 255}
+  ];
+  // [必填] 模型标识
+  string model = 8 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_bytes: 255}
+  ];
+  // 供应商模型版本
+  optional string modelVersion = 9 [(buf.validate.field).string = {max_bytes: 127}];
+  // timeout、并发、配额和输入输出预算
+  google.protobuf.Struct limits = 10;
+  // [必填] 模型凭据安全引用
+  string secretRef = 11 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_bytes: 255}
+  ];
+  // 简介
+  optional string summary = 217 [(buf.validate.field).string = {max_len: 1023}];
+  // [必填] 标题
+  string title = 219 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {
+      min_len: 1
+      max_len: 255
+    }
+  ];
+}
+
 message QueryAnalysisModelProfileRequest {
   // ID
   optional string id = 1;

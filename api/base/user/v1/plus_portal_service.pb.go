@@ -31,9 +31,8 @@ var File_base_user_v1_plus_portal_service_proto protoreflect.FileDescriptor
 
 const file_base_user_v1_plus_portal_service_proto_rawDesc = "" +
 	"\n" +
-	"&base/user/v1/plus_portal_service.proto\x12\rapi.base.user\x1a!base/wechat/v1/plus_message.proto\x1a!base/static/v1/plus_message.proto\x1a\x1fbase/safe/v1/plus_message.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a!base/user/v1/portal_message.proto\x1a&base/user/v1/auto_portal_message.proto\x1a\x1fbase/user/v1/plus_message.proto\x1a\x1fbase/user/v1/auto_message.proto2\xbf-\n" +
-	"\x12BaseUserPortalPlus\x12[\n" +
-	"\x15DetailUserWithoutMask\x12 .api.base.user.ResourceIDRequest\x1a\x1e.api.base.user.UserDetailReply\"\x00\x12v\n" +
+	"&base/user/v1/plus_portal_service.proto\x12\rapi.base.user\x1a!base/wechat/v1/plus_message.proto\x1a!base/static/v1/plus_message.proto\x1a\x1fbase/safe/v1/plus_message.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a!base/user/v1/portal_message.proto\x1a&base/user/v1/auto_portal_message.proto\x1a\x1fbase/user/v1/plus_message.proto\x1a\x1fbase/user/v1/auto_message.proto2\xe2,\n" +
+	"\x12BaseUserPortalPlus\x12v\n" +
 	"!QueryThirdOAuthAccountWithoutMask\x12#.api.base.user.AccountLookupRequest\x1a*.api.base.user.ThirdOAuthAccountMultiReply\"\x00\x12R\n" +
 	"\fQueryOneUser\x12 .api.base.user.UserLookupRequest\x1a\x1e.api.base.user.UserDetailReply\"\x00\x12e\n" +
 	"\x12ResolveOAuthAccess\x12,.api.base.user.OAuthAccessTokenParamsRequest\x1a\x1f.api.base.user.OAuthAccessReply\"\x00\x12X\n" +
@@ -81,10 +80,10 @@ const file_base_user_v1_plus_portal_service_proto_rawDesc = "" +
 	"\rapi.base.userP\x01Z1github.com/zhixingdx/public/api/base/user/v1;userb\x06proto3"
 
 var file_base_user_v1_plus_portal_service_proto_goTypes = []any{
-	(*ResourceIDRequest)(nil),                    // 0: api.base.user.ResourceIDRequest
-	(*AccountLookupRequest)(nil),                 // 1: api.base.user.AccountLookupRequest
-	(*UserLookupRequest)(nil),                    // 2: api.base.user.UserLookupRequest
-	(*OAuthAccessTokenParamsRequest)(nil),        // 3: api.base.user.OAuthAccessTokenParamsRequest
+	(*AccountLookupRequest)(nil),                 // 0: api.base.user.AccountLookupRequest
+	(*UserLookupRequest)(nil),                    // 1: api.base.user.UserLookupRequest
+	(*OAuthAccessTokenParamsRequest)(nil),        // 2: api.base.user.OAuthAccessTokenParamsRequest
+	(*ResourceIDRequest)(nil),                    // 3: api.base.user.ResourceIDRequest
 	(*emptypb.Empty)(nil),                        // 4: google.protobuf.Empty
 	(*PasswordKeyRequest)(nil),                   // 5: api.base.user.PasswordKeyRequest
 	(*v1.GetUploadCredentialByMicroRequest)(nil), // 6: api.base.static.GetUploadCredentialByMicroRequest
@@ -113,8 +112,8 @@ var file_base_user_v1_plus_portal_service_proto_goTypes = []any{
 	(*ThirdOAuthRefreshTokenRequest)(nil),        // 29: api.base.user.ThirdOAuthRefreshTokenRequest
 	(*ThirdOAuthUserRequest)(nil),                // 30: api.base.user.ThirdOAuthUserRequest
 	(*OAuthTokenRequest)(nil),                    // 31: api.base.user.OAuthTokenRequest
-	(*UserDetailReply)(nil),                      // 32: api.base.user.UserDetailReply
-	(*ThirdOAuthAccountMultiReply)(nil),          // 33: api.base.user.ThirdOAuthAccountMultiReply
+	(*ThirdOAuthAccountMultiReply)(nil),          // 32: api.base.user.ThirdOAuthAccountMultiReply
+	(*UserDetailReply)(nil),                      // 33: api.base.user.UserDetailReply
 	(*OAuthAccessReply)(nil),                     // 34: api.base.user.OAuthAccessReply
 	(*AppSupplierAccessReply)(nil),               // 35: api.base.user.AppSupplierAccessReply
 	(*AppDisplayReply)(nil),                      // 36: api.base.user.AppDisplayReply
@@ -134,98 +133,96 @@ var file_base_user_v1_plus_portal_service_proto_goTypes = []any{
 	(*OAuthTokenReply)(nil),                      // 50: api.base.user.OAuthTokenReply
 }
 var file_base_user_v1_plus_portal_service_proto_depIdxs = []int32{
-	0,  // 0: api.base.user.BaseUserPortalPlus.DetailUserWithoutMask:input_type -> api.base.user.ResourceIDRequest
-	1,  // 1: api.base.user.BaseUserPortalPlus.QueryThirdOAuthAccountWithoutMask:input_type -> api.base.user.AccountLookupRequest
-	2,  // 2: api.base.user.BaseUserPortalPlus.QueryOneUser:input_type -> api.base.user.UserLookupRequest
-	3,  // 3: api.base.user.BaseUserPortalPlus.ResolveOAuthAccess:input_type -> api.base.user.OAuthAccessTokenParamsRequest
-	0,  // 4: api.base.user.BaseUserPortalPlus.GetAppCache:input_type -> api.base.user.ResourceIDRequest
-	0,  // 5: api.base.user.BaseUserPortalPlus.GetAppDisplay:input_type -> api.base.user.ResourceIDRequest
-	4,  // 6: api.base.user.BaseUserPortalPlus.GetTimestamp:input_type -> google.protobuf.Empty
-	4,  // 7: api.base.user.BaseUserPortalPlus.CreateID:input_type -> google.protobuf.Empty
-	5,  // 8: api.base.user.BaseUserPortalPlus.GetPasswordKey:input_type -> api.base.user.PasswordKeyRequest
-	6,  // 9: api.base.user.BaseUserPortalPlus.GetUploadCredential:input_type -> api.base.static.GetUploadCredentialByMicroRequest
-	7,  // 10: api.base.user.BaseUserPortalPlus.GetImageCaptcha:input_type -> api.base.user.ImageRequest
-	4,  // 11: api.base.user.BaseUserPortalPlus.GetAuthConfig:input_type -> google.protobuf.Empty
-	4,  // 12: api.base.user.BaseUserPortalPlus.GetAuthCache:input_type -> google.protobuf.Empty
-	8,  // 13: api.base.user.BaseUserPortalPlus.Login:input_type -> api.base.user.LoginRequest
-	9,  // 14: api.base.user.BaseUserPortalPlus.Join:input_type -> api.base.user.JoinRequest
-	4,  // 15: api.base.user.BaseUserPortalPlus.Logout:input_type -> google.protobuf.Empty
-	10, // 16: api.base.user.BaseUserPortalPlus.GetMyInfo:input_type -> api.base.user.MyInfoRequest
-	11, // 17: api.base.user.BaseUserPortalPlus.GetPhoneCaptcha:input_type -> api.base.user.PhoneCaptchaRequest
-	12, // 18: api.base.user.BaseUserPortalPlus.GetMyPhoneCaptcha:input_type -> api.base.user.MyPhoneCaptchaRequest
-	13, // 19: api.base.user.BaseUserPortalPlus.VerifyMyPhoneCaptcha:input_type -> api.base.user.VerifyMyPhoneCaptchaRequest
-	14, // 20: api.base.user.BaseUserPortalPlus.LoginByPhone:input_type -> api.base.user.PhoneRequest
-	15, // 21: api.base.user.BaseUserPortalPlus.GetMailCaptcha:input_type -> api.base.user.MailCaptchaRequest
-	16, // 22: api.base.user.BaseUserPortalPlus.LoginByMail:input_type -> api.base.user.MailRequest
-	17, // 23: api.base.user.BaseUserPortalPlus.LoginByWechatMiniCode:input_type -> api.base.wechat.MiniCode2SessionRequest
-	18, // 24: api.base.user.BaseUserPortalPlus.LoginByWechatMiniPhone:input_type -> api.base.wechat.MiniGetPhoneNumberRequest
-	14, // 25: api.base.user.BaseUserPortalPlus.BindPhone:input_type -> api.base.user.PhoneRequest
-	18, // 26: api.base.user.BaseUserPortalPlus.BindPhoneByWechat:input_type -> api.base.wechat.MiniGetPhoneNumberRequest
-	17, // 27: api.base.user.BaseUserPortalPlus.BindWechatMini:input_type -> api.base.wechat.MiniCode2SessionRequest
-	4,  // 28: api.base.user.BaseUserPortalPlus.IsBind:input_type -> google.protobuf.Empty
-	4,  // 29: api.base.user.BaseUserPortalPlus.Destroy:input_type -> google.protobuf.Empty
-	19, // 30: api.base.user.BaseUserPortalPlus.UpdateMyAvatar:input_type -> api.base.user.UpdateMyAvatarRequest
-	20, // 31: api.base.user.BaseUserPortalPlus.UpdateMyInfo:input_type -> api.base.user.UpdateMyInfoRequest
-	21, // 32: api.base.user.BaseUserPortalPlus.InitPassword:input_type -> api.base.user.InitPasswordRequest
-	22, // 33: api.base.user.BaseUserPortalPlus.UpdatePassword:input_type -> api.base.user.UpdatePasswordRequest
-	23, // 34: api.base.user.BaseUserPortalPlus.ResetPassword:input_type -> api.base.user.ResetPasswordRequest
-	24, // 35: api.base.user.BaseUserPortalPlus.OAuthAcceptLogin:input_type -> api.base.user.OAuthLoginRequest
-	25, // 36: api.base.user.BaseUserPortalPlus.OAuthAcceptConsent:input_type -> api.base.user.OAuthConsentRequest
-	26, // 37: api.base.user.BaseUserPortalPlus.OAuthGetUserToken:input_type -> api.base.user.OAuthCodeRequest
-	27, // 38: api.base.user.BaseUserPortalPlus.OAuthAcceptLogout:input_type -> api.base.user.OAuthLogoutRequest
-	28, // 39: api.base.user.BaseUserPortalPlus.ThirdOAuthAccessToken:input_type -> api.base.user.ThirdOAuthAccessTokenRequest
-	29, // 40: api.base.user.BaseUserPortalPlus.ThirdOAuthRefreshToken:input_type -> api.base.user.ThirdOAuthRefreshTokenRequest
-	30, // 41: api.base.user.BaseUserPortalPlus.ThirdOAuthUser:input_type -> api.base.user.ThirdOAuthUserRequest
-	28, // 42: api.base.user.BaseUserPortalPlus.ThirdOAuthLoginByCode:input_type -> api.base.user.ThirdOAuthAccessTokenRequest
-	31, // 43: api.base.user.BaseUserPortalPlus.OAuthGetAccessToken:input_type -> api.base.user.OAuthTokenRequest
-	3,  // 44: api.base.user.BaseUserPortalPlus.OAuthGetUserInfo:input_type -> api.base.user.OAuthAccessTokenParamsRequest
-	32, // 45: api.base.user.BaseUserPortalPlus.DetailUserWithoutMask:output_type -> api.base.user.UserDetailReply
-	33, // 46: api.base.user.BaseUserPortalPlus.QueryThirdOAuthAccountWithoutMask:output_type -> api.base.user.ThirdOAuthAccountMultiReply
-	32, // 47: api.base.user.BaseUserPortalPlus.QueryOneUser:output_type -> api.base.user.UserDetailReply
-	34, // 48: api.base.user.BaseUserPortalPlus.ResolveOAuthAccess:output_type -> api.base.user.OAuthAccessReply
-	35, // 49: api.base.user.BaseUserPortalPlus.GetAppCache:output_type -> api.base.user.AppSupplierAccessReply
-	36, // 50: api.base.user.BaseUserPortalPlus.GetAppDisplay:output_type -> api.base.user.AppDisplayReply
-	37, // 51: api.base.user.BaseUserPortalPlus.GetTimestamp:output_type -> api.apicommon.Str
-	37, // 52: api.base.user.BaseUserPortalPlus.CreateID:output_type -> api.apicommon.Str
-	38, // 53: api.base.user.BaseUserPortalPlus.GetPasswordKey:output_type -> api.base.user.PasswordKeyReply
-	39, // 54: api.base.user.BaseUserPortalPlus.GetUploadCredential:output_type -> api.base.static.GetUploadCredentialReply
-	40, // 55: api.base.user.BaseUserPortalPlus.GetImageCaptcha:output_type -> api.base.safe.ImageCaptchaReply
-	41, // 56: api.base.user.BaseUserPortalPlus.GetAuthConfig:output_type -> api.base.user.AuthConfigReply
-	42, // 57: api.base.user.BaseUserPortalPlus.GetAuthCache:output_type -> api.base.user.AuthPortalDetailReply
-	43, // 58: api.base.user.BaseUserPortalPlus.Login:output_type -> api.base.user.UserAuthReply
-	43, // 59: api.base.user.BaseUserPortalPlus.Join:output_type -> api.base.user.UserAuthReply
-	44, // 60: api.base.user.BaseUserPortalPlus.Logout:output_type -> api.apicommon.Bool
-	43, // 61: api.base.user.BaseUserPortalPlus.GetMyInfo:output_type -> api.base.user.UserAuthReply
-	45, // 62: api.base.user.BaseUserPortalPlus.GetPhoneCaptcha:output_type -> api.base.safe.IssueChallengeResponse
-	45, // 63: api.base.user.BaseUserPortalPlus.GetMyPhoneCaptcha:output_type -> api.base.safe.IssueChallengeResponse
-	44, // 64: api.base.user.BaseUserPortalPlus.VerifyMyPhoneCaptcha:output_type -> api.apicommon.Bool
-	43, // 65: api.base.user.BaseUserPortalPlus.LoginByPhone:output_type -> api.base.user.UserAuthReply
-	45, // 66: api.base.user.BaseUserPortalPlus.GetMailCaptcha:output_type -> api.base.safe.IssueChallengeResponse
-	43, // 67: api.base.user.BaseUserPortalPlus.LoginByMail:output_type -> api.base.user.UserAuthReply
-	43, // 68: api.base.user.BaseUserPortalPlus.LoginByWechatMiniCode:output_type -> api.base.user.UserAuthReply
-	43, // 69: api.base.user.BaseUserPortalPlus.LoginByWechatMiniPhone:output_type -> api.base.user.UserAuthReply
-	43, // 70: api.base.user.BaseUserPortalPlus.BindPhone:output_type -> api.base.user.UserAuthReply
-	43, // 71: api.base.user.BaseUserPortalPlus.BindPhoneByWechat:output_type -> api.base.user.UserAuthReply
-	44, // 72: api.base.user.BaseUserPortalPlus.BindWechatMini:output_type -> api.apicommon.Bool
-	44, // 73: api.base.user.BaseUserPortalPlus.IsBind:output_type -> api.apicommon.Bool
-	44, // 74: api.base.user.BaseUserPortalPlus.Destroy:output_type -> api.apicommon.Bool
-	46, // 75: api.base.user.BaseUserPortalPlus.UpdateMyAvatar:output_type -> api.base.user.UserPortalDetailReply
-	46, // 76: api.base.user.BaseUserPortalPlus.UpdateMyInfo:output_type -> api.base.user.UserPortalDetailReply
-	44, // 77: api.base.user.BaseUserPortalPlus.InitPassword:output_type -> api.apicommon.Bool
-	44, // 78: api.base.user.BaseUserPortalPlus.UpdatePassword:output_type -> api.apicommon.Bool
-	44, // 79: api.base.user.BaseUserPortalPlus.ResetPassword:output_type -> api.apicommon.Bool
-	47, // 80: api.base.user.BaseUserPortalPlus.OAuthAcceptLogin:output_type -> api.base.user.OAuthRedirectResponse
-	47, // 81: api.base.user.BaseUserPortalPlus.OAuthAcceptConsent:output_type -> api.base.user.OAuthRedirectResponse
-	43, // 82: api.base.user.BaseUserPortalPlus.OAuthGetUserToken:output_type -> api.base.user.UserAuthReply
-	47, // 83: api.base.user.BaseUserPortalPlus.OAuthAcceptLogout:output_type -> api.base.user.OAuthRedirectResponse
-	48, // 84: api.base.user.BaseUserPortalPlus.ThirdOAuthAccessToken:output_type -> api.base.user.ThirdOAuthTokenResponse
-	48, // 85: api.base.user.BaseUserPortalPlus.ThirdOAuthRefreshToken:output_type -> api.base.user.ThirdOAuthTokenResponse
-	49, // 86: api.base.user.BaseUserPortalPlus.ThirdOAuthUser:output_type -> google.protobuf.Struct
-	43, // 87: api.base.user.BaseUserPortalPlus.ThirdOAuthLoginByCode:output_type -> api.base.user.UserAuthReply
-	50, // 88: api.base.user.BaseUserPortalPlus.OAuthGetAccessToken:output_type -> api.base.user.OAuthTokenReply
-	46, // 89: api.base.user.BaseUserPortalPlus.OAuthGetUserInfo:output_type -> api.base.user.UserPortalDetailReply
-	45, // [45:90] is the sub-list for method output_type
-	0,  // [0:45] is the sub-list for method input_type
+	0,  // 0: api.base.user.BaseUserPortalPlus.QueryThirdOAuthAccountWithoutMask:input_type -> api.base.user.AccountLookupRequest
+	1,  // 1: api.base.user.BaseUserPortalPlus.QueryOneUser:input_type -> api.base.user.UserLookupRequest
+	2,  // 2: api.base.user.BaseUserPortalPlus.ResolveOAuthAccess:input_type -> api.base.user.OAuthAccessTokenParamsRequest
+	3,  // 3: api.base.user.BaseUserPortalPlus.GetAppCache:input_type -> api.base.user.ResourceIDRequest
+	3,  // 4: api.base.user.BaseUserPortalPlus.GetAppDisplay:input_type -> api.base.user.ResourceIDRequest
+	4,  // 5: api.base.user.BaseUserPortalPlus.GetTimestamp:input_type -> google.protobuf.Empty
+	4,  // 6: api.base.user.BaseUserPortalPlus.CreateID:input_type -> google.protobuf.Empty
+	5,  // 7: api.base.user.BaseUserPortalPlus.GetPasswordKey:input_type -> api.base.user.PasswordKeyRequest
+	6,  // 8: api.base.user.BaseUserPortalPlus.GetUploadCredential:input_type -> api.base.static.GetUploadCredentialByMicroRequest
+	7,  // 9: api.base.user.BaseUserPortalPlus.GetImageCaptcha:input_type -> api.base.user.ImageRequest
+	4,  // 10: api.base.user.BaseUserPortalPlus.GetAuthConfig:input_type -> google.protobuf.Empty
+	4,  // 11: api.base.user.BaseUserPortalPlus.GetAuthCache:input_type -> google.protobuf.Empty
+	8,  // 12: api.base.user.BaseUserPortalPlus.Login:input_type -> api.base.user.LoginRequest
+	9,  // 13: api.base.user.BaseUserPortalPlus.Join:input_type -> api.base.user.JoinRequest
+	4,  // 14: api.base.user.BaseUserPortalPlus.Logout:input_type -> google.protobuf.Empty
+	10, // 15: api.base.user.BaseUserPortalPlus.GetMyInfo:input_type -> api.base.user.MyInfoRequest
+	11, // 16: api.base.user.BaseUserPortalPlus.GetPhoneCaptcha:input_type -> api.base.user.PhoneCaptchaRequest
+	12, // 17: api.base.user.BaseUserPortalPlus.GetMyPhoneCaptcha:input_type -> api.base.user.MyPhoneCaptchaRequest
+	13, // 18: api.base.user.BaseUserPortalPlus.VerifyMyPhoneCaptcha:input_type -> api.base.user.VerifyMyPhoneCaptchaRequest
+	14, // 19: api.base.user.BaseUserPortalPlus.LoginByPhone:input_type -> api.base.user.PhoneRequest
+	15, // 20: api.base.user.BaseUserPortalPlus.GetMailCaptcha:input_type -> api.base.user.MailCaptchaRequest
+	16, // 21: api.base.user.BaseUserPortalPlus.LoginByMail:input_type -> api.base.user.MailRequest
+	17, // 22: api.base.user.BaseUserPortalPlus.LoginByWechatMiniCode:input_type -> api.base.wechat.MiniCode2SessionRequest
+	18, // 23: api.base.user.BaseUserPortalPlus.LoginByWechatMiniPhone:input_type -> api.base.wechat.MiniGetPhoneNumberRequest
+	14, // 24: api.base.user.BaseUserPortalPlus.BindPhone:input_type -> api.base.user.PhoneRequest
+	18, // 25: api.base.user.BaseUserPortalPlus.BindPhoneByWechat:input_type -> api.base.wechat.MiniGetPhoneNumberRequest
+	17, // 26: api.base.user.BaseUserPortalPlus.BindWechatMini:input_type -> api.base.wechat.MiniCode2SessionRequest
+	4,  // 27: api.base.user.BaseUserPortalPlus.IsBind:input_type -> google.protobuf.Empty
+	4,  // 28: api.base.user.BaseUserPortalPlus.Destroy:input_type -> google.protobuf.Empty
+	19, // 29: api.base.user.BaseUserPortalPlus.UpdateMyAvatar:input_type -> api.base.user.UpdateMyAvatarRequest
+	20, // 30: api.base.user.BaseUserPortalPlus.UpdateMyInfo:input_type -> api.base.user.UpdateMyInfoRequest
+	21, // 31: api.base.user.BaseUserPortalPlus.InitPassword:input_type -> api.base.user.InitPasswordRequest
+	22, // 32: api.base.user.BaseUserPortalPlus.UpdatePassword:input_type -> api.base.user.UpdatePasswordRequest
+	23, // 33: api.base.user.BaseUserPortalPlus.ResetPassword:input_type -> api.base.user.ResetPasswordRequest
+	24, // 34: api.base.user.BaseUserPortalPlus.OAuthAcceptLogin:input_type -> api.base.user.OAuthLoginRequest
+	25, // 35: api.base.user.BaseUserPortalPlus.OAuthAcceptConsent:input_type -> api.base.user.OAuthConsentRequest
+	26, // 36: api.base.user.BaseUserPortalPlus.OAuthGetUserToken:input_type -> api.base.user.OAuthCodeRequest
+	27, // 37: api.base.user.BaseUserPortalPlus.OAuthAcceptLogout:input_type -> api.base.user.OAuthLogoutRequest
+	28, // 38: api.base.user.BaseUserPortalPlus.ThirdOAuthAccessToken:input_type -> api.base.user.ThirdOAuthAccessTokenRequest
+	29, // 39: api.base.user.BaseUserPortalPlus.ThirdOAuthRefreshToken:input_type -> api.base.user.ThirdOAuthRefreshTokenRequest
+	30, // 40: api.base.user.BaseUserPortalPlus.ThirdOAuthUser:input_type -> api.base.user.ThirdOAuthUserRequest
+	28, // 41: api.base.user.BaseUserPortalPlus.ThirdOAuthLoginByCode:input_type -> api.base.user.ThirdOAuthAccessTokenRequest
+	31, // 42: api.base.user.BaseUserPortalPlus.OAuthGetAccessToken:input_type -> api.base.user.OAuthTokenRequest
+	2,  // 43: api.base.user.BaseUserPortalPlus.OAuthGetUserInfo:input_type -> api.base.user.OAuthAccessTokenParamsRequest
+	32, // 44: api.base.user.BaseUserPortalPlus.QueryThirdOAuthAccountWithoutMask:output_type -> api.base.user.ThirdOAuthAccountMultiReply
+	33, // 45: api.base.user.BaseUserPortalPlus.QueryOneUser:output_type -> api.base.user.UserDetailReply
+	34, // 46: api.base.user.BaseUserPortalPlus.ResolveOAuthAccess:output_type -> api.base.user.OAuthAccessReply
+	35, // 47: api.base.user.BaseUserPortalPlus.GetAppCache:output_type -> api.base.user.AppSupplierAccessReply
+	36, // 48: api.base.user.BaseUserPortalPlus.GetAppDisplay:output_type -> api.base.user.AppDisplayReply
+	37, // 49: api.base.user.BaseUserPortalPlus.GetTimestamp:output_type -> api.apicommon.Str
+	37, // 50: api.base.user.BaseUserPortalPlus.CreateID:output_type -> api.apicommon.Str
+	38, // 51: api.base.user.BaseUserPortalPlus.GetPasswordKey:output_type -> api.base.user.PasswordKeyReply
+	39, // 52: api.base.user.BaseUserPortalPlus.GetUploadCredential:output_type -> api.base.static.GetUploadCredentialReply
+	40, // 53: api.base.user.BaseUserPortalPlus.GetImageCaptcha:output_type -> api.base.safe.ImageCaptchaReply
+	41, // 54: api.base.user.BaseUserPortalPlus.GetAuthConfig:output_type -> api.base.user.AuthConfigReply
+	42, // 55: api.base.user.BaseUserPortalPlus.GetAuthCache:output_type -> api.base.user.AuthPortalDetailReply
+	43, // 56: api.base.user.BaseUserPortalPlus.Login:output_type -> api.base.user.UserAuthReply
+	43, // 57: api.base.user.BaseUserPortalPlus.Join:output_type -> api.base.user.UserAuthReply
+	44, // 58: api.base.user.BaseUserPortalPlus.Logout:output_type -> api.apicommon.Bool
+	43, // 59: api.base.user.BaseUserPortalPlus.GetMyInfo:output_type -> api.base.user.UserAuthReply
+	45, // 60: api.base.user.BaseUserPortalPlus.GetPhoneCaptcha:output_type -> api.base.safe.IssueChallengeResponse
+	45, // 61: api.base.user.BaseUserPortalPlus.GetMyPhoneCaptcha:output_type -> api.base.safe.IssueChallengeResponse
+	44, // 62: api.base.user.BaseUserPortalPlus.VerifyMyPhoneCaptcha:output_type -> api.apicommon.Bool
+	43, // 63: api.base.user.BaseUserPortalPlus.LoginByPhone:output_type -> api.base.user.UserAuthReply
+	45, // 64: api.base.user.BaseUserPortalPlus.GetMailCaptcha:output_type -> api.base.safe.IssueChallengeResponse
+	43, // 65: api.base.user.BaseUserPortalPlus.LoginByMail:output_type -> api.base.user.UserAuthReply
+	43, // 66: api.base.user.BaseUserPortalPlus.LoginByWechatMiniCode:output_type -> api.base.user.UserAuthReply
+	43, // 67: api.base.user.BaseUserPortalPlus.LoginByWechatMiniPhone:output_type -> api.base.user.UserAuthReply
+	43, // 68: api.base.user.BaseUserPortalPlus.BindPhone:output_type -> api.base.user.UserAuthReply
+	43, // 69: api.base.user.BaseUserPortalPlus.BindPhoneByWechat:output_type -> api.base.user.UserAuthReply
+	44, // 70: api.base.user.BaseUserPortalPlus.BindWechatMini:output_type -> api.apicommon.Bool
+	44, // 71: api.base.user.BaseUserPortalPlus.IsBind:output_type -> api.apicommon.Bool
+	44, // 72: api.base.user.BaseUserPortalPlus.Destroy:output_type -> api.apicommon.Bool
+	46, // 73: api.base.user.BaseUserPortalPlus.UpdateMyAvatar:output_type -> api.base.user.UserPortalDetailReply
+	46, // 74: api.base.user.BaseUserPortalPlus.UpdateMyInfo:output_type -> api.base.user.UserPortalDetailReply
+	44, // 75: api.base.user.BaseUserPortalPlus.InitPassword:output_type -> api.apicommon.Bool
+	44, // 76: api.base.user.BaseUserPortalPlus.UpdatePassword:output_type -> api.apicommon.Bool
+	44, // 77: api.base.user.BaseUserPortalPlus.ResetPassword:output_type -> api.apicommon.Bool
+	47, // 78: api.base.user.BaseUserPortalPlus.OAuthAcceptLogin:output_type -> api.base.user.OAuthRedirectResponse
+	47, // 79: api.base.user.BaseUserPortalPlus.OAuthAcceptConsent:output_type -> api.base.user.OAuthRedirectResponse
+	43, // 80: api.base.user.BaseUserPortalPlus.OAuthGetUserToken:output_type -> api.base.user.UserAuthReply
+	47, // 81: api.base.user.BaseUserPortalPlus.OAuthAcceptLogout:output_type -> api.base.user.OAuthRedirectResponse
+	48, // 82: api.base.user.BaseUserPortalPlus.ThirdOAuthAccessToken:output_type -> api.base.user.ThirdOAuthTokenResponse
+	48, // 83: api.base.user.BaseUserPortalPlus.ThirdOAuthRefreshToken:output_type -> api.base.user.ThirdOAuthTokenResponse
+	49, // 84: api.base.user.BaseUserPortalPlus.ThirdOAuthUser:output_type -> google.protobuf.Struct
+	43, // 85: api.base.user.BaseUserPortalPlus.ThirdOAuthLoginByCode:output_type -> api.base.user.UserAuthReply
+	50, // 86: api.base.user.BaseUserPortalPlus.OAuthGetAccessToken:output_type -> api.base.user.OAuthTokenReply
+	46, // 87: api.base.user.BaseUserPortalPlus.OAuthGetUserInfo:output_type -> api.base.user.UserPortalDetailReply
+	44, // [44:88] is the sub-list for method output_type
+	0,  // [0:44] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

@@ -803,6 +803,11 @@ service BaseStaticPortal {
     };
   }
 
+  // 获取上传任务详情
+  rpc DetailUploadTask(OneUploadTaskPortalRequest) returns (UploadTaskPortalDetailReply) {
+    option (google.api.http) = {get: "/api/base/static/portal/uploadTask/detail"};
+  }
+
   // 批量获取上传任务详情
   rpc MultiUploadTask(MultiUploadTaskPortalRequest) returns (UploadTaskPortalMultiReply) {
     option (google.api.http) = {
@@ -820,7 +825,7 @@ service BaseStaticPortal {
   }
 
   // 查询上传任务
-  rpc QueryUploadTask(QueryUploadTaskPortalRequest) returns (UploadTaskPortalMultiReply) {
+  rpc QueryUploadTask(QueryUploadTaskPortalRequest) returns (UploadTaskPortalRowsReply) {
     option (google.api.http) = {
       post: "/api/base/static/portal/uploadTask/query"
       body: "*"

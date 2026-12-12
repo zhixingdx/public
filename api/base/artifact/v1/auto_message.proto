@@ -1539,6 +1539,162 @@ message ListArtifactTaskRequest {
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
+message ListArtifactTaskCrossTenantRequest {
+  // ID
+  optional string id = 1;
+  // 可信调用服务快照
+  optional string callerService = 2;
+  // 调用方幂等键
+  optional string idempotencyKey = 3;
+  // 调用方请求标识
+  optional string requestID = 4;
+  // 不透明业务关联标识
+  optional string bizID = 5;
+  // 处理器编码快照
+  optional string operationCode = 6;
+  // 处理器版本快照
+  optional string processorVersion = 7;
+  // 预设编码快照
+  optional string presetCode = 8;
+  // 目标存储配置编码
+  optional string targetProfileCode = 11;
+  // 目标对象前缀
+  optional string targetKeyPrefix = 12;
+  // 任务状态 取值:pending,running,succeeded,failed,cancelled
+  optional string status = 14 [(buf.validate.field).string = {
+    in: [
+      "pending",
+      "running",
+      "succeeded",
+      "failed",
+      "cancelled"
+    ]
+  }];
+  // 当前执行阶段
+  optional string stage = 15;
+  // 单调递增进度百分比
+  optional int32 progress = 16;
+  // Temporal 投递状态 取值:pending,dispatched,failed
+  optional string dispatchStatus = 17 [(buf.validate.field).string = {
+    in: [
+      "pending",
+      "dispatched",
+      "failed"
+    ]
+  }];
+  // 业务任务尝试序号
+  optional int32 attempt = 18;
+  // 确定性 Temporal Workflow ID
+  optional string workflowID = 19;
+  // Temporal Run ID
+  optional string runID = 20;
+  // 稳定错误码
+  optional string errorCode = 21;
+  // 人工重试来源任务 ID
+  optional string retryOfTaskID = 23;
+  // 是否已请求协作式取消
+  optional bool cancelRequested = 24;
+  // 开始执行时间
+  optional int64 startedAt = 25;
+  // 终态完成时间
+  optional int64 finishedAt = 26;
+  // 创建任务时快照的 Activity 最大尝试次数
+  optional int32 maxAttempts = 28;
+  // 创建任务时快照的执行超时秒数
+  optional int32 timeoutSeconds = 29;
+  // 创建任务时快照的源文件字节上限
+  optional int64 maxSourceBytes = 30;
+  // 产物访问级别快照 取值:private,public
+  optional string visibility = 31 [(buf.validate.field).string = {
+    in: [
+      "private",
+      "public"
+    ]
+  }];
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  repeated string tenantIDs = 205;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 可信调用服务快照 包含
+  repeated string callerServiceIn = 541;
+  // 调用方幂等键 包含
+  repeated string idempotencyKeyIn = 561;
+  // 调用方请求标识 包含
+  repeated string requestIDIn = 581;
+  // 不透明业务关联标识 包含
+  repeated string bizIDIn = 601;
+  // 处理器编码快照 包含
+  repeated string operationCodeIn = 621;
+  // 预设编码快照 包含
+  repeated string presetCodeIn = 661;
+  // 目标存储配置编码 包含
+  repeated string targetProfileCodeIn = 721;
+  // 任务状态 包含 单项取值:pending,running,succeeded,failed,cancelled
+  repeated string statusIn = 781;
+  // 任务状态 不包含 单项取值:pending,running,succeeded,failed,cancelled
+  repeated string statusNotIn = 782;
+  // 当前执行阶段 包含
+  repeated string stageIn = 801;
+  // Temporal 投递状态 包含 单项取值:pending,dispatched,failed
+  repeated string dispatchStatusIn = 841;
+  // 确定性 Temporal Workflow ID 包含
+  repeated string workflowIDIn = 881;
+  // 稳定错误码 包含
+  repeated string errorCodeIn = 921;
+  // 人工重试来源任务 ID 包含
+  repeated string retryOfTaskIDIn = 961;
+  // 开始执行时间 大于
+  optional int64 startedAtGt = 1003;
+  // 开始执行时间 大于等于
+  optional int64 startedAtGte = 1004;
+  // 开始执行时间 小于
+  optional int64 startedAtLt = 1005;
+  // 开始执行时间 小于等于
+  optional int64 startedAtLte = 1006;
+  // 终态完成时间 大于
+  optional int64 finishedAtGt = 1023;
+  // 终态完成时间 大于等于
+  optional int64 finishedAtGte = 1024;
+  // 终态完成时间 小于
+  optional int64 finishedAtLt = 1025;
+  // 终态完成时间 小于等于
+  optional int64 finishedAtLte = 1026;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+
+  // 页码
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
+  // 每页条数
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
 message ArtifactTaskStageDetailReply {
   // ID
   string id = 1;

@@ -25,7 +25,7 @@ var File_base_analysis_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_base_analysis_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"#base/analysis/v1/plus_service.proto\x12\x11api.base.analysis\x1a\x1cgoogle/api/annotations.proto\x1a#base/analysis/v1/auto_message.proto\x1a#base/analysis/v1/plus_message.proto\x1a'base/analysis/v1/plus_message_dag.proto2\xe6\x0e\n" +
+	"#base/analysis/v1/plus_service.proto\x12\x11api.base.analysis\x1a\x1cgoogle/api/annotations.proto\x1a#base/analysis/v1/auto_message.proto\x1a#base/analysis/v1/plus_message.proto\x1a'base/analysis/v1/plus_message_dag.proto2\xab\r\n" +
 	"\x16BaseAnalysisManagePlus\x12\x9d\x01\n" +
 	"\x0eSubmitAnalysis\x12/.api.base.analysis.SubmitManagedAnalysisRequest\x1a).api.base.analysis.AnalysisJobDetailReply\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/base/analysis/manage/job/submit\x12\x91\x01\n" +
 	"\vGetAnalysis\x12(.api.base.analysis.OneAnalysisJobRequest\x1a*.api.base.analysis.AnalysisJobRuntimeReply\",\x82\xd3\xe4\x93\x02&\x12$/api/base/analysis/manage/job/detail\x12\x97\x01\n" +
@@ -33,8 +33,7 @@ const file_base_analysis_v1_plus_service_proto_rawDesc = "" +
 	"\rRetryAnalysis\x12'.api.base.analysis.RetryAnalysisRequest\x1a).api.base.analysis.AnalysisJobDetailReply\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/analysis/manage/job/retry\x12\x9e\x01\n" +
 	"\vListOutputs\x120.api.base.analysis.ListAnalysisJobOutputsRequest\x1a+.api.base.analysis.AnalysisOutputMultiReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/analysis/manage/output/list\x12\xa3\x01\n" +
 	"\x0fGetOutputAccess\x121.api.base.analysis.GetAnalysisOutputAccessRequest\x1a,.api.base.analysis.AnalysisOutputAccessReply\"/\x82\xd3\xe4\x93\x02)\x12'/api/base/analysis/manage/output/access\x12\xb0\x01\n" +
-	"\x10DashboardSummary\x122.api.base.analysis.AnalysisDashboardSummaryRequest\x1a0.api.base.analysis.AnalysisDashboardSummaryReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/analysis/manage/dashboard/summary\x12\xb8\x01\n" +
-	"\x12CreateModelProfile\x124.api.base.analysis.CreateAnalysisModelProfileRequest\x1a2.api.base.analysis.AnalysisModelProfileDetailReply\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/base/analysis/manage/modelProfile/create\x12\xb2\x01\n" +
+	"\x10DashboardSummary\x122.api.base.analysis.AnalysisDashboardSummaryRequest\x1a0.api.base.analysis.AnalysisDashboardSummaryReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/analysis/manage/dashboard/summary\x12\xb2\x01\n" +
 	"\x10TestModelProfile\x124.api.base.analysis.AnalysisModelProfileActionRequest\x1a0.api.base.analysis.AnalysisModelProfileTestReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/analysis/manage/modelProfile/test\x12\xbc\x01\n" +
 	"\x14ActivateModelProfile\x124.api.base.analysis.AnalysisModelProfileActionRequest\x1a2.api.base.analysis.AnalysisModelProfileDetailReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/base/analysis/manage/modelProfile/activate\x12\xbe\x01\n" +
 	"\x15DeprecateModelProfile\x124.api.base.analysis.AnalysisModelProfileActionRequest\x1a2.api.base.analysis.AnalysisModelProfileDetailReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/base/analysis/manage/modelProfile/deprecateBP\n" +
@@ -47,15 +46,14 @@ var file_base_analysis_v1_plus_service_proto_goTypes = []any{
 	(*ListAnalysisJobOutputsRequest)(nil),     // 3: api.base.analysis.ListAnalysisJobOutputsRequest
 	(*GetAnalysisOutputAccessRequest)(nil),    // 4: api.base.analysis.GetAnalysisOutputAccessRequest
 	(*AnalysisDashboardSummaryRequest)(nil),   // 5: api.base.analysis.AnalysisDashboardSummaryRequest
-	(*CreateAnalysisModelProfileRequest)(nil), // 6: api.base.analysis.CreateAnalysisModelProfileRequest
-	(*AnalysisModelProfileActionRequest)(nil), // 7: api.base.analysis.AnalysisModelProfileActionRequest
-	(*AnalysisJobDetailReply)(nil),            // 8: api.base.analysis.AnalysisJobDetailReply
-	(*AnalysisJobRuntimeReply)(nil),           // 9: api.base.analysis.AnalysisJobRuntimeReply
-	(*AnalysisOutputMultiReply)(nil),          // 10: api.base.analysis.AnalysisOutputMultiReply
-	(*AnalysisOutputAccessReply)(nil),         // 11: api.base.analysis.AnalysisOutputAccessReply
-	(*AnalysisDashboardSummaryReply)(nil),     // 12: api.base.analysis.AnalysisDashboardSummaryReply
+	(*AnalysisModelProfileActionRequest)(nil), // 6: api.base.analysis.AnalysisModelProfileActionRequest
+	(*AnalysisJobDetailReply)(nil),            // 7: api.base.analysis.AnalysisJobDetailReply
+	(*AnalysisJobRuntimeReply)(nil),           // 8: api.base.analysis.AnalysisJobRuntimeReply
+	(*AnalysisOutputMultiReply)(nil),          // 9: api.base.analysis.AnalysisOutputMultiReply
+	(*AnalysisOutputAccessReply)(nil),         // 10: api.base.analysis.AnalysisOutputAccessReply
+	(*AnalysisDashboardSummaryReply)(nil),     // 11: api.base.analysis.AnalysisDashboardSummaryReply
+	(*AnalysisModelProfileTestReply)(nil),     // 12: api.base.analysis.AnalysisModelProfileTestReply
 	(*AnalysisModelProfileDetailReply)(nil),   // 13: api.base.analysis.AnalysisModelProfileDetailReply
-	(*AnalysisModelProfileTestReply)(nil),     // 14: api.base.analysis.AnalysisModelProfileTestReply
 }
 var file_base_analysis_v1_plus_service_proto_depIdxs = []int32{
 	0,  // 0: api.base.analysis.BaseAnalysisManagePlus.SubmitAnalysis:input_type -> api.base.analysis.SubmitManagedAnalysisRequest
@@ -65,23 +63,21 @@ var file_base_analysis_v1_plus_service_proto_depIdxs = []int32{
 	3,  // 4: api.base.analysis.BaseAnalysisManagePlus.ListOutputs:input_type -> api.base.analysis.ListAnalysisJobOutputsRequest
 	4,  // 5: api.base.analysis.BaseAnalysisManagePlus.GetOutputAccess:input_type -> api.base.analysis.GetAnalysisOutputAccessRequest
 	5,  // 6: api.base.analysis.BaseAnalysisManagePlus.DashboardSummary:input_type -> api.base.analysis.AnalysisDashboardSummaryRequest
-	6,  // 7: api.base.analysis.BaseAnalysisManagePlus.CreateModelProfile:input_type -> api.base.analysis.CreateAnalysisModelProfileRequest
-	7,  // 8: api.base.analysis.BaseAnalysisManagePlus.TestModelProfile:input_type -> api.base.analysis.AnalysisModelProfileActionRequest
-	7,  // 9: api.base.analysis.BaseAnalysisManagePlus.ActivateModelProfile:input_type -> api.base.analysis.AnalysisModelProfileActionRequest
-	7,  // 10: api.base.analysis.BaseAnalysisManagePlus.DeprecateModelProfile:input_type -> api.base.analysis.AnalysisModelProfileActionRequest
-	8,  // 11: api.base.analysis.BaseAnalysisManagePlus.SubmitAnalysis:output_type -> api.base.analysis.AnalysisJobDetailReply
-	9,  // 12: api.base.analysis.BaseAnalysisManagePlus.GetAnalysis:output_type -> api.base.analysis.AnalysisJobRuntimeReply
-	9,  // 13: api.base.analysis.BaseAnalysisManagePlus.CancelAnalysis:output_type -> api.base.analysis.AnalysisJobRuntimeReply
-	8,  // 14: api.base.analysis.BaseAnalysisManagePlus.RetryAnalysis:output_type -> api.base.analysis.AnalysisJobDetailReply
-	10, // 15: api.base.analysis.BaseAnalysisManagePlus.ListOutputs:output_type -> api.base.analysis.AnalysisOutputMultiReply
-	11, // 16: api.base.analysis.BaseAnalysisManagePlus.GetOutputAccess:output_type -> api.base.analysis.AnalysisOutputAccessReply
-	12, // 17: api.base.analysis.BaseAnalysisManagePlus.DashboardSummary:output_type -> api.base.analysis.AnalysisDashboardSummaryReply
-	13, // 18: api.base.analysis.BaseAnalysisManagePlus.CreateModelProfile:output_type -> api.base.analysis.AnalysisModelProfileDetailReply
-	14, // 19: api.base.analysis.BaseAnalysisManagePlus.TestModelProfile:output_type -> api.base.analysis.AnalysisModelProfileTestReply
-	13, // 20: api.base.analysis.BaseAnalysisManagePlus.ActivateModelProfile:output_type -> api.base.analysis.AnalysisModelProfileDetailReply
-	13, // 21: api.base.analysis.BaseAnalysisManagePlus.DeprecateModelProfile:output_type -> api.base.analysis.AnalysisModelProfileDetailReply
-	11, // [11:22] is the sub-list for method output_type
-	0,  // [0:11] is the sub-list for method input_type
+	6,  // 7: api.base.analysis.BaseAnalysisManagePlus.TestModelProfile:input_type -> api.base.analysis.AnalysisModelProfileActionRequest
+	6,  // 8: api.base.analysis.BaseAnalysisManagePlus.ActivateModelProfile:input_type -> api.base.analysis.AnalysisModelProfileActionRequest
+	6,  // 9: api.base.analysis.BaseAnalysisManagePlus.DeprecateModelProfile:input_type -> api.base.analysis.AnalysisModelProfileActionRequest
+	7,  // 10: api.base.analysis.BaseAnalysisManagePlus.SubmitAnalysis:output_type -> api.base.analysis.AnalysisJobDetailReply
+	8,  // 11: api.base.analysis.BaseAnalysisManagePlus.GetAnalysis:output_type -> api.base.analysis.AnalysisJobRuntimeReply
+	8,  // 12: api.base.analysis.BaseAnalysisManagePlus.CancelAnalysis:output_type -> api.base.analysis.AnalysisJobRuntimeReply
+	7,  // 13: api.base.analysis.BaseAnalysisManagePlus.RetryAnalysis:output_type -> api.base.analysis.AnalysisJobDetailReply
+	9,  // 14: api.base.analysis.BaseAnalysisManagePlus.ListOutputs:output_type -> api.base.analysis.AnalysisOutputMultiReply
+	10, // 15: api.base.analysis.BaseAnalysisManagePlus.GetOutputAccess:output_type -> api.base.analysis.AnalysisOutputAccessReply
+	11, // 16: api.base.analysis.BaseAnalysisManagePlus.DashboardSummary:output_type -> api.base.analysis.AnalysisDashboardSummaryReply
+	12, // 17: api.base.analysis.BaseAnalysisManagePlus.TestModelProfile:output_type -> api.base.analysis.AnalysisModelProfileTestReply
+	13, // 18: api.base.analysis.BaseAnalysisManagePlus.ActivateModelProfile:output_type -> api.base.analysis.AnalysisModelProfileDetailReply
+	13, // 19: api.base.analysis.BaseAnalysisManagePlus.DeprecateModelProfile:output_type -> api.base.analysis.AnalysisModelProfileDetailReply
+	10, // [10:20] is the sub-list for method output_type
+	0,  // [0:10] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

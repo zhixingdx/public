@@ -27,14 +27,13 @@ var File_base_workflow_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_base_workflow_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"#base/workflow/v1/plus_service.proto\x12\x11api.base.workflow\x1a\x19apicommon/v1/common.proto\x1a#base/workflow/v1/auto_message.proto\x1a#base/workflow/v1/plus_message.proto\x1a'base/workflow/v1/plus_message_dag.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\xd2\x18\n" +
+	"#base/workflow/v1/plus_service.proto\x12\x11api.base.workflow\x1a\x19apicommon/v1/common.proto\x1a#base/workflow/v1/auto_message.proto\x1a#base/workflow/v1/plus_message.proto\x1a'base/workflow/v1/plus_message_dag.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\x97\x17\n" +
 	"\x16BaseWorkflowManagePlus\x12\xa3\x01\n" +
 	"\x14StartManagedInstance\x12..api.base.workflow.StartManagedInstanceRequest\x1a&.api.base.workflow.InstanceDetailReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/workflow/manage/instance/start\x12\x98\x01\n" +
 	"\x0eCancelInstance\x12(.api.base.workflow.InstanceActionRequest\x1a&.api.base.workflow.InstanceDetailReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/workflow/manage/instance/cancel\x12\x9e\x01\n" +
 	"\x11TerminateInstance\x12(.api.base.workflow.InstanceActionRequest\x1a&.api.base.workflow.InstanceDetailReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/base/workflow/manage/instance/terminate\x12\x9a\x01\n" +
 	"\x0fRefreshInstance\x12(.api.base.workflow.InstanceActionRequest\x1a&.api.base.workflow.InstanceDetailReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/workflow/manage/instance/refresh\x12\x9e\x01\n" +
-	"\x15DetailInstanceRuntime\x12(.api.base.workflow.InstanceActionRequest\x1a'.api.base.workflow.InstanceRuntimeReply\"2\x82\xd3\xe4\x93\x02,\x12*/api/base/workflow/manage/instance/runtime\x12\xb8\x01\n" +
-	"\x19ListInstanceRuntimeEvents\x123.api.base.workflow.ListInstanceRuntimeEventsRequest\x1a0.api.base.workflow.InstanceRuntimeEventListReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/workflow/manage/instance/events\x12\xc6\x01\n" +
+	"\x15DetailInstanceRuntime\x12(.api.base.workflow.InstanceActionRequest\x1a'.api.base.workflow.InstanceRuntimeReply\"2\x82\xd3\xe4\x93\x02,\x12*/api/base/workflow/manage/instance/runtime\x12\xc6\x01\n" +
 	"\x1eListTemporalWorkflowExecutions\x128.api.base.workflow.ListTemporalWorkflowExecutionsRequest\x1a5.api.base.workflow.TemporalWorkflowExecutionListReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/workflow/manage/execution/list\x12\xb8\x01\n" +
 	"\x1dDetailTemporalWorkflowHistory\x121.api.base.workflow.TemporalWorkflowHistoryRequest\x1a/.api.base.workflow.TemporalWorkflowHistoryReply\"3\x82\xd3\xe4\x93\x02-\x12+/api/base/workflow/manage/execution/history\x12\xaa\x01\n" +
 	"\x16CreateWorkflowSchedule\x120.api.base.workflow.UpsertWorkflowScheduleRequest\x1a(.api.base.workflow.WorkflowScheduleReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/workflow/manage/schedule/create\x12\xaa\x01\n" +
@@ -53,27 +52,25 @@ const file_base_workflow_v1_plus_service_proto_rawDesc = "" +
 var file_base_workflow_v1_plus_service_proto_goTypes = []any{
 	(*StartManagedInstanceRequest)(nil),           // 0: api.base.workflow.StartManagedInstanceRequest
 	(*InstanceActionRequest)(nil),                 // 1: api.base.workflow.InstanceActionRequest
-	(*ListInstanceRuntimeEventsRequest)(nil),      // 2: api.base.workflow.ListInstanceRuntimeEventsRequest
-	(*ListTemporalWorkflowExecutionsRequest)(nil), // 3: api.base.workflow.ListTemporalWorkflowExecutionsRequest
-	(*TemporalWorkflowHistoryRequest)(nil),        // 4: api.base.workflow.TemporalWorkflowHistoryRequest
-	(*UpsertWorkflowScheduleRequest)(nil),         // 5: api.base.workflow.UpsertWorkflowScheduleRequest
-	(*OneWorkflowScheduleRequest)(nil),            // 6: api.base.workflow.OneWorkflowScheduleRequest
-	(*ListWorkflowSchedulesRequest)(nil),          // 7: api.base.workflow.ListWorkflowSchedulesRequest
-	(*WorkflowScheduleOperationRequest)(nil),      // 8: api.base.workflow.WorkflowScheduleOperationRequest
-	(*emptypb.Empty)(nil),                         // 9: google.protobuf.Empty
-	(*OneTaskQueueRequest)(nil),                   // 10: api.base.workflow.OneTaskQueueRequest
-	(*ResolveDefinitionRequest)(nil),              // 11: api.base.workflow.ResolveDefinitionRequest
-	(*InstanceDetailReply)(nil),                   // 12: api.base.workflow.InstanceDetailReply
-	(*InstanceRuntimeReply)(nil),                  // 13: api.base.workflow.InstanceRuntimeReply
-	(*InstanceRuntimeEventListReply)(nil),         // 14: api.base.workflow.InstanceRuntimeEventListReply
-	(*TemporalWorkflowExecutionListReply)(nil),    // 15: api.base.workflow.TemporalWorkflowExecutionListReply
-	(*TemporalWorkflowHistoryReply)(nil),          // 16: api.base.workflow.TemporalWorkflowHistoryReply
-	(*WorkflowScheduleReply)(nil),                 // 17: api.base.workflow.WorkflowScheduleReply
-	(*WorkflowScheduleListReply)(nil),             // 18: api.base.workflow.WorkflowScheduleListReply
-	(*v1.Bool)(nil),                               // 19: api.apicommon.Bool
-	(*TaskQueueListReply)(nil),                    // 20: api.base.workflow.TaskQueueListReply
-	(*TaskQueueReply)(nil),                        // 21: api.base.workflow.TaskQueueReply
-	(*PublishedDefinitionReply)(nil),              // 22: api.base.workflow.PublishedDefinitionReply
+	(*ListTemporalWorkflowExecutionsRequest)(nil), // 2: api.base.workflow.ListTemporalWorkflowExecutionsRequest
+	(*TemporalWorkflowHistoryRequest)(nil),        // 3: api.base.workflow.TemporalWorkflowHistoryRequest
+	(*UpsertWorkflowScheduleRequest)(nil),         // 4: api.base.workflow.UpsertWorkflowScheduleRequest
+	(*OneWorkflowScheduleRequest)(nil),            // 5: api.base.workflow.OneWorkflowScheduleRequest
+	(*ListWorkflowSchedulesRequest)(nil),          // 6: api.base.workflow.ListWorkflowSchedulesRequest
+	(*WorkflowScheduleOperationRequest)(nil),      // 7: api.base.workflow.WorkflowScheduleOperationRequest
+	(*emptypb.Empty)(nil),                         // 8: google.protobuf.Empty
+	(*OneTaskQueueRequest)(nil),                   // 9: api.base.workflow.OneTaskQueueRequest
+	(*ResolveDefinitionRequest)(nil),              // 10: api.base.workflow.ResolveDefinitionRequest
+	(*InstanceDetailReply)(nil),                   // 11: api.base.workflow.InstanceDetailReply
+	(*InstanceRuntimeReply)(nil),                  // 12: api.base.workflow.InstanceRuntimeReply
+	(*TemporalWorkflowExecutionListReply)(nil),    // 13: api.base.workflow.TemporalWorkflowExecutionListReply
+	(*TemporalWorkflowHistoryReply)(nil),          // 14: api.base.workflow.TemporalWorkflowHistoryReply
+	(*WorkflowScheduleReply)(nil),                 // 15: api.base.workflow.WorkflowScheduleReply
+	(*WorkflowScheduleListReply)(nil),             // 16: api.base.workflow.WorkflowScheduleListReply
+	(*v1.Bool)(nil),                               // 17: api.apicommon.Bool
+	(*TaskQueueListReply)(nil),                    // 18: api.base.workflow.TaskQueueListReply
+	(*TaskQueueReply)(nil),                        // 19: api.base.workflow.TaskQueueReply
+	(*PublishedDefinitionReply)(nil),              // 20: api.base.workflow.PublishedDefinitionReply
 }
 var file_base_workflow_v1_plus_service_proto_depIdxs = []int32{
 	0,  // 0: api.base.workflow.BaseWorkflowManagePlus.StartManagedInstance:input_type -> api.base.workflow.StartManagedInstanceRequest
@@ -81,41 +78,39 @@ var file_base_workflow_v1_plus_service_proto_depIdxs = []int32{
 	1,  // 2: api.base.workflow.BaseWorkflowManagePlus.TerminateInstance:input_type -> api.base.workflow.InstanceActionRequest
 	1,  // 3: api.base.workflow.BaseWorkflowManagePlus.RefreshInstance:input_type -> api.base.workflow.InstanceActionRequest
 	1,  // 4: api.base.workflow.BaseWorkflowManagePlus.DetailInstanceRuntime:input_type -> api.base.workflow.InstanceActionRequest
-	2,  // 5: api.base.workflow.BaseWorkflowManagePlus.ListInstanceRuntimeEvents:input_type -> api.base.workflow.ListInstanceRuntimeEventsRequest
-	3,  // 6: api.base.workflow.BaseWorkflowManagePlus.ListTemporalWorkflowExecutions:input_type -> api.base.workflow.ListTemporalWorkflowExecutionsRequest
-	4,  // 7: api.base.workflow.BaseWorkflowManagePlus.DetailTemporalWorkflowHistory:input_type -> api.base.workflow.TemporalWorkflowHistoryRequest
-	5,  // 8: api.base.workflow.BaseWorkflowManagePlus.CreateWorkflowSchedule:input_type -> api.base.workflow.UpsertWorkflowScheduleRequest
-	5,  // 9: api.base.workflow.BaseWorkflowManagePlus.UpdateWorkflowSchedule:input_type -> api.base.workflow.UpsertWorkflowScheduleRequest
-	6,  // 10: api.base.workflow.BaseWorkflowManagePlus.DetailWorkflowSchedule:input_type -> api.base.workflow.OneWorkflowScheduleRequest
-	7,  // 11: api.base.workflow.BaseWorkflowManagePlus.ListWorkflowSchedules:input_type -> api.base.workflow.ListWorkflowSchedulesRequest
-	6,  // 12: api.base.workflow.BaseWorkflowManagePlus.DeleteWorkflowSchedule:input_type -> api.base.workflow.OneWorkflowScheduleRequest
-	8,  // 13: api.base.workflow.BaseWorkflowManagePlus.PauseWorkflowSchedule:input_type -> api.base.workflow.WorkflowScheduleOperationRequest
-	8,  // 14: api.base.workflow.BaseWorkflowManagePlus.UnpauseWorkflowSchedule:input_type -> api.base.workflow.WorkflowScheduleOperationRequest
-	8,  // 15: api.base.workflow.BaseWorkflowManagePlus.TriggerWorkflowSchedule:input_type -> api.base.workflow.WorkflowScheduleOperationRequest
-	9,  // 16: api.base.workflow.BaseWorkflowManagePlus.ListTaskQueues:input_type -> google.protobuf.Empty
-	10, // 17: api.base.workflow.BaseWorkflowManagePlus.DetailTaskQueue:input_type -> api.base.workflow.OneTaskQueueRequest
-	11, // 18: api.base.workflow.BaseWorkflowManagePlus.ResolveDefinition:input_type -> api.base.workflow.ResolveDefinitionRequest
-	12, // 19: api.base.workflow.BaseWorkflowManagePlus.StartManagedInstance:output_type -> api.base.workflow.InstanceDetailReply
-	12, // 20: api.base.workflow.BaseWorkflowManagePlus.CancelInstance:output_type -> api.base.workflow.InstanceDetailReply
-	12, // 21: api.base.workflow.BaseWorkflowManagePlus.TerminateInstance:output_type -> api.base.workflow.InstanceDetailReply
-	12, // 22: api.base.workflow.BaseWorkflowManagePlus.RefreshInstance:output_type -> api.base.workflow.InstanceDetailReply
-	13, // 23: api.base.workflow.BaseWorkflowManagePlus.DetailInstanceRuntime:output_type -> api.base.workflow.InstanceRuntimeReply
-	14, // 24: api.base.workflow.BaseWorkflowManagePlus.ListInstanceRuntimeEvents:output_type -> api.base.workflow.InstanceRuntimeEventListReply
-	15, // 25: api.base.workflow.BaseWorkflowManagePlus.ListTemporalWorkflowExecutions:output_type -> api.base.workflow.TemporalWorkflowExecutionListReply
-	16, // 26: api.base.workflow.BaseWorkflowManagePlus.DetailTemporalWorkflowHistory:output_type -> api.base.workflow.TemporalWorkflowHistoryReply
-	17, // 27: api.base.workflow.BaseWorkflowManagePlus.CreateWorkflowSchedule:output_type -> api.base.workflow.WorkflowScheduleReply
-	17, // 28: api.base.workflow.BaseWorkflowManagePlus.UpdateWorkflowSchedule:output_type -> api.base.workflow.WorkflowScheduleReply
-	17, // 29: api.base.workflow.BaseWorkflowManagePlus.DetailWorkflowSchedule:output_type -> api.base.workflow.WorkflowScheduleReply
-	18, // 30: api.base.workflow.BaseWorkflowManagePlus.ListWorkflowSchedules:output_type -> api.base.workflow.WorkflowScheduleListReply
-	19, // 31: api.base.workflow.BaseWorkflowManagePlus.DeleteWorkflowSchedule:output_type -> api.apicommon.Bool
-	17, // 32: api.base.workflow.BaseWorkflowManagePlus.PauseWorkflowSchedule:output_type -> api.base.workflow.WorkflowScheduleReply
-	17, // 33: api.base.workflow.BaseWorkflowManagePlus.UnpauseWorkflowSchedule:output_type -> api.base.workflow.WorkflowScheduleReply
-	17, // 34: api.base.workflow.BaseWorkflowManagePlus.TriggerWorkflowSchedule:output_type -> api.base.workflow.WorkflowScheduleReply
-	20, // 35: api.base.workflow.BaseWorkflowManagePlus.ListTaskQueues:output_type -> api.base.workflow.TaskQueueListReply
-	21, // 36: api.base.workflow.BaseWorkflowManagePlus.DetailTaskQueue:output_type -> api.base.workflow.TaskQueueReply
-	22, // 37: api.base.workflow.BaseWorkflowManagePlus.ResolveDefinition:output_type -> api.base.workflow.PublishedDefinitionReply
-	19, // [19:38] is the sub-list for method output_type
-	0,  // [0:19] is the sub-list for method input_type
+	2,  // 5: api.base.workflow.BaseWorkflowManagePlus.ListTemporalWorkflowExecutions:input_type -> api.base.workflow.ListTemporalWorkflowExecutionsRequest
+	3,  // 6: api.base.workflow.BaseWorkflowManagePlus.DetailTemporalWorkflowHistory:input_type -> api.base.workflow.TemporalWorkflowHistoryRequest
+	4,  // 7: api.base.workflow.BaseWorkflowManagePlus.CreateWorkflowSchedule:input_type -> api.base.workflow.UpsertWorkflowScheduleRequest
+	4,  // 8: api.base.workflow.BaseWorkflowManagePlus.UpdateWorkflowSchedule:input_type -> api.base.workflow.UpsertWorkflowScheduleRequest
+	5,  // 9: api.base.workflow.BaseWorkflowManagePlus.DetailWorkflowSchedule:input_type -> api.base.workflow.OneWorkflowScheduleRequest
+	6,  // 10: api.base.workflow.BaseWorkflowManagePlus.ListWorkflowSchedules:input_type -> api.base.workflow.ListWorkflowSchedulesRequest
+	5,  // 11: api.base.workflow.BaseWorkflowManagePlus.DeleteWorkflowSchedule:input_type -> api.base.workflow.OneWorkflowScheduleRequest
+	7,  // 12: api.base.workflow.BaseWorkflowManagePlus.PauseWorkflowSchedule:input_type -> api.base.workflow.WorkflowScheduleOperationRequest
+	7,  // 13: api.base.workflow.BaseWorkflowManagePlus.UnpauseWorkflowSchedule:input_type -> api.base.workflow.WorkflowScheduleOperationRequest
+	7,  // 14: api.base.workflow.BaseWorkflowManagePlus.TriggerWorkflowSchedule:input_type -> api.base.workflow.WorkflowScheduleOperationRequest
+	8,  // 15: api.base.workflow.BaseWorkflowManagePlus.ListTaskQueues:input_type -> google.protobuf.Empty
+	9,  // 16: api.base.workflow.BaseWorkflowManagePlus.DetailTaskQueue:input_type -> api.base.workflow.OneTaskQueueRequest
+	10, // 17: api.base.workflow.BaseWorkflowManagePlus.ResolveDefinition:input_type -> api.base.workflow.ResolveDefinitionRequest
+	11, // 18: api.base.workflow.BaseWorkflowManagePlus.StartManagedInstance:output_type -> api.base.workflow.InstanceDetailReply
+	11, // 19: api.base.workflow.BaseWorkflowManagePlus.CancelInstance:output_type -> api.base.workflow.InstanceDetailReply
+	11, // 20: api.base.workflow.BaseWorkflowManagePlus.TerminateInstance:output_type -> api.base.workflow.InstanceDetailReply
+	11, // 21: api.base.workflow.BaseWorkflowManagePlus.RefreshInstance:output_type -> api.base.workflow.InstanceDetailReply
+	12, // 22: api.base.workflow.BaseWorkflowManagePlus.DetailInstanceRuntime:output_type -> api.base.workflow.InstanceRuntimeReply
+	13, // 23: api.base.workflow.BaseWorkflowManagePlus.ListTemporalWorkflowExecutions:output_type -> api.base.workflow.TemporalWorkflowExecutionListReply
+	14, // 24: api.base.workflow.BaseWorkflowManagePlus.DetailTemporalWorkflowHistory:output_type -> api.base.workflow.TemporalWorkflowHistoryReply
+	15, // 25: api.base.workflow.BaseWorkflowManagePlus.CreateWorkflowSchedule:output_type -> api.base.workflow.WorkflowScheduleReply
+	15, // 26: api.base.workflow.BaseWorkflowManagePlus.UpdateWorkflowSchedule:output_type -> api.base.workflow.WorkflowScheduleReply
+	15, // 27: api.base.workflow.BaseWorkflowManagePlus.DetailWorkflowSchedule:output_type -> api.base.workflow.WorkflowScheduleReply
+	16, // 28: api.base.workflow.BaseWorkflowManagePlus.ListWorkflowSchedules:output_type -> api.base.workflow.WorkflowScheduleListReply
+	17, // 29: api.base.workflow.BaseWorkflowManagePlus.DeleteWorkflowSchedule:output_type -> api.apicommon.Bool
+	15, // 30: api.base.workflow.BaseWorkflowManagePlus.PauseWorkflowSchedule:output_type -> api.base.workflow.WorkflowScheduleReply
+	15, // 31: api.base.workflow.BaseWorkflowManagePlus.UnpauseWorkflowSchedule:output_type -> api.base.workflow.WorkflowScheduleReply
+	15, // 32: api.base.workflow.BaseWorkflowManagePlus.TriggerWorkflowSchedule:output_type -> api.base.workflow.WorkflowScheduleReply
+	18, // 33: api.base.workflow.BaseWorkflowManagePlus.ListTaskQueues:output_type -> api.base.workflow.TaskQueueListReply
+	19, // 34: api.base.workflow.BaseWorkflowManagePlus.DetailTaskQueue:output_type -> api.base.workflow.TaskQueueReply
+	20, // 35: api.base.workflow.BaseWorkflowManagePlus.ResolveDefinition:output_type -> api.base.workflow.PublishedDefinitionReply
+	18, // [18:36] is the sub-list for method output_type
+	0,  // [0:18] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

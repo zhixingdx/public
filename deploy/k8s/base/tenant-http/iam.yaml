@@ -41,6 +41,7 @@ staff:
   - staff/list
   - staff/listRecords
   - staff/password/reset
+  - staff/public/list
   - staff/query
   - staff/role/update
 global:

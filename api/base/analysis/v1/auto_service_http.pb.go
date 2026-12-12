@@ -21,6 +21,7 @@ const _ = http.SupportPackageIsVersion3
 
 const OperationBaseAnalysisManageActivateAnalysisPipelineVersion = "/api.base.analysis.BaseAnalysisManage/ActivateAnalysisPipelineVersion"
 const OperationBaseAnalysisManageActivateAnalysisSchemaVersion = "/api.base.analysis.BaseAnalysisManage/ActivateAnalysisSchemaVersion"
+const OperationBaseAnalysisManageAddAnalysisModelProfile = "/api.base.analysis.BaseAnalysisManage/AddAnalysisModelProfile"
 const OperationBaseAnalysisManageAddAnalysisPipeline = "/api.base.analysis.BaseAnalysisManage/AddAnalysisPipeline"
 const OperationBaseAnalysisManageAddAnalysisPipelineDraft = "/api.base.analysis.BaseAnalysisManage/AddAnalysisPipelineDraft"
 const OperationBaseAnalysisManageAddAnalysisSchema = "/api.base.analysis.BaseAnalysisManage/AddAnalysisSchema"
@@ -88,6 +89,8 @@ type BaseAnalysisManageHTTPServer interface {
 	ActivateAnalysisPipelineVersion(context.Context, *ActivateAnalysisPipelineVersionRequest) (*AnalysisPipelineDetailReply, error)
 	// ActivateAnalysisSchemaVersion 激活历史发布版本，保留原修订号和当前草稿
 	ActivateAnalysisSchemaVersion(context.Context, *ActivateAnalysisSchemaVersionRequest) (*AnalysisSchemaDetailReply, error)
+	// AddAnalysisModelProfile 添加分析模型配置
+	AddAnalysisModelProfile(context.Context, *AddAnalysisModelProfileRequest) (*AnalysisModelProfileDetailReply, error)
 	// AddAnalysisPipeline 创建资源及首个草稿
 	AddAnalysisPipeline(context.Context, *AddAnalysisPipelineRequest) (*AnalysisPipelineDetailReply, error)
 	// AddAnalysisPipelineDraft 创建或克隆新草稿
@@ -233,6 +236,7 @@ func RegisterBaseAnalysisManageHTTPServer(s *http.Server, srv BaseAnalysisManage
 	r.Handle("POST", "/api/base/analysis/manage/analysisModelInvocation/query", _BaseAnalysisManage_QueryAnalysisModelInvocation0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/analysis/manage/analysisModelInvocation/count", _BaseAnalysisManage_CountAnalysisModelInvocation0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/analysis/manage/analysisModelInvocation/list", _BaseAnalysisManage_ListAnalysisModelInvocation0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/analysis/manage/analysisModelProfile/add", _BaseAnalysisManage_AddAnalysisModelProfile0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/analysis/manage/analysisModelProfile/detail", _BaseAnalysisManage_DetailAnalysisModelProfile0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/analysis/manage/analysisModelProfile/multi", _BaseAnalysisManage_MultiAnalysisModelProfile0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/analysis/manage/analysisModelProfile/queryOne", _BaseAnalysisManage_QueryOneAnalysisModelProfile0_HTTP_Handler(srv))
@@ -636,6 +640,25 @@ func _BaseAnalysisManage_ListAnalysisModelInvocation0_HTTP_Handler(srv BaseAnaly
 			return err
 		}
 		reply := out.(*AnalysisModelInvocationListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseAnalysisManage_AddAnalysisModelProfile0_HTTP_Handler(srv BaseAnalysisManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddAnalysisModelProfileRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseAnalysisManageAddAnalysisModelProfile)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddAnalysisModelProfile(ctx, req.(*AddAnalysisModelProfileRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AnalysisModelProfileDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1481,6 +1504,8 @@ type BaseAnalysisManageHTTPClient interface {
 	ActivateAnalysisPipelineVersion(ctx context.Context, req *ActivateAnalysisPipelineVersionRequest, opts ...http.CallOption) (rsp *AnalysisPipelineDetailReply, err error)
 	// ActivateAnalysisSchemaVersion 激活历史发布版本，保留原修订号和当前草稿
 	ActivateAnalysisSchemaVersion(ctx context.Context, req *ActivateAnalysisSchemaVersionRequest, opts ...http.CallOption) (rsp *AnalysisSchemaDetailReply, err error)
+	// AddAnalysisModelProfile 添加分析模型配置
+	AddAnalysisModelProfile(ctx context.Context, req *AddAnalysisModelProfileRequest, opts ...http.CallOption) (rsp *AnalysisModelProfileDetailReply, err error)
 	// AddAnalysisPipeline 创建资源及首个草稿
 	AddAnalysisPipeline(ctx context.Context, req *AddAnalysisPipelineRequest, opts ...http.CallOption) (rsp *AnalysisPipelineDetailReply, err error)
 	// AddAnalysisPipelineDraft 创建或克隆新草稿
@@ -1640,6 +1665,24 @@ func (c *BaseAnalysisManageHTTPClientImpl) ActivateAnalysisSchemaVersion(ctx con
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseAnalysisManageActivateAnalysisSchemaVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddAnalysisModelProfile 添加分析模型配置
+func (c *BaseAnalysisManageHTTPClientImpl) AddAnalysisModelProfile(ctx context.Context, in *AddAnalysisModelProfileRequest, opts ...http.CallOption) (*AnalysisModelProfileDetailReply, error) {
+	var out AnalysisModelProfileDetailReply
+	pattern := "/api/base/analysis/manage/analysisModelProfile/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseAnalysisManageAddAnalysisModelProfile),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

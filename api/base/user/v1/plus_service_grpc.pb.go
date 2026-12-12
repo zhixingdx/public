@@ -32,7 +32,6 @@ const (
 	BaseUserManagePlus_ProcessThirdAccountSync_FullMethodName = "/api.base.user.BaseUserManagePlus/ProcessThirdAccountSync"
 	BaseUserManagePlus_StartProfileBackfill_FullMethodName    = "/api.base.user.BaseUserManagePlus/StartProfileBackfill"
 	BaseUserManagePlus_GetProfileBackfill_FullMethodName      = "/api.base.user.BaseUserManagePlus/GetProfileBackfill"
-	BaseUserManagePlus_DetailUserWithoutMask_FullMethodName   = "/api.base.user.BaseUserManagePlus/DetailUserWithoutMask"
 	BaseUserManagePlus_QueryOneUser_FullMethodName            = "/api.base.user.BaseUserManagePlus/QueryOneUser"
 )
 
@@ -62,8 +61,6 @@ type BaseUserManagePlusClient interface {
 	StartProfileBackfill(ctx context.Context, in *StartProfileBackfillRequest, opts ...grpc.CallOption) (*ProfileBackfillReply, error)
 	// 查询全局最近一次补全的进度与分类计数，不返回用户明细或敏感原值。
 	GetProfileBackfill(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*ProfileBackfillReply, error)
-	// [仅内部 gRPC] 读取全局用户不脱敏资料并写入敏感读取审计，供后台管理流程调用。
-	DetailUserWithoutMask(ctx context.Context, in *OneUserRequest, opts ...grpc.CallOption) (*UserDetailReply, error)
 	// [仅内部 gRPC] 精确查询单个全局用户，供后台开通流程调用。
 	QueryOneUser(ctx context.Context, in *UserLookupRequest, opts ...grpc.CallOption) (*UserDetailReply, error)
 }
@@ -186,16 +183,6 @@ func (c *baseUserManagePlusClient) GetProfileBackfill(ctx context.Context, in *e
 	return out, nil
 }
 
-func (c *baseUserManagePlusClient) DetailUserWithoutMask(ctx context.Context, in *OneUserRequest, opts ...grpc.CallOption) (*UserDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(UserDetailReply)
-	err := c.cc.Invoke(ctx, BaseUserManagePlus_DetailUserWithoutMask_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *baseUserManagePlusClient) QueryOneUser(ctx context.Context, in *UserLookupRequest, opts ...grpc.CallOption) (*UserDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(UserDetailReply)
@@ -232,8 +219,6 @@ type BaseUserManagePlusServer interface {
 	StartProfileBackfill(context.Context, *StartProfileBackfillRequest) (*ProfileBackfillReply, error)
 	// 查询全局最近一次补全的进度与分类计数，不返回用户明细或敏感原值。
 	GetProfileBackfill(context.Context, *emptypb.Empty) (*ProfileBackfillReply, error)
-	// [仅内部 gRPC] 读取全局用户不脱敏资料并写入敏感读取审计，供后台管理流程调用。
-	DetailUserWithoutMask(context.Context, *OneUserRequest) (*UserDetailReply, error)
 	// [仅内部 gRPC] 精确查询单个全局用户，供后台开通流程调用。
 	QueryOneUser(context.Context, *UserLookupRequest) (*UserDetailReply, error)
 	mustEmbedUnimplementedBaseUserManagePlusServer()
@@ -278,9 +263,6 @@ func (UnimplementedBaseUserManagePlusServer) StartProfileBackfill(context.Contex
 }
 func (UnimplementedBaseUserManagePlusServer) GetProfileBackfill(context.Context, *emptypb.Empty) (*ProfileBackfillReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetProfileBackfill not implemented")
-}
-func (UnimplementedBaseUserManagePlusServer) DetailUserWithoutMask(context.Context, *OneUserRequest) (*UserDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method DetailUserWithoutMask not implemented")
 }
 func (UnimplementedBaseUserManagePlusServer) QueryOneUser(context.Context, *UserLookupRequest) (*UserDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method QueryOneUser not implemented")
@@ -504,24 +486,6 @@ func _BaseUserManagePlus_GetProfileBackfill_Handler(srv interface{}, ctx context
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseUserManagePlus_DetailUserWithoutMask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneUserRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseUserManagePlusServer).DetailUserWithoutMask(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseUserManagePlus_DetailUserWithoutMask_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManagePlusServer).DetailUserWithoutMask(ctx, req.(*OneUserRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _BaseUserManagePlus_QueryOneUser_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(UserLookupRequest)
 	if err := dec(in); err != nil {
@@ -590,10 +554,6 @@ var BaseUserManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetProfileBackfill",
 			Handler:    _BaseUserManagePlus_GetProfileBackfill_Handler,
-		},
-		{
-			MethodName: "DetailUserWithoutMask",
-			Handler:    _BaseUserManagePlus_DetailUserWithoutMask_Handler,
 		},
 		{
 			MethodName: "QueryOneUser",

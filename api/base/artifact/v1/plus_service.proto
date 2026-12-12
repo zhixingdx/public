@@ -19,13 +19,6 @@ service BaseArtifactManagePlus {
       body : "*"
     };
   }
-  // 分页查询产物处理任务列表。
-  rpc ListTasks(ListArtifactTaskRequest) returns (ArtifactTaskListReply) {
-    option (google.api.http) = {
-      post : "/api/base/artifact/manage/task/list"
-      body : "*"
-    };
-  }
   // 查询单个产物处理任务详情与运行状态。
   rpc GetTask(OneArtifactTaskRequest) returns (ArtifactTaskRuntimeReply) {
     option (google.api.http) = {

@@ -62,7 +62,6 @@ const (
 	BaseIamPortalPlus_ListGroupStaff_FullMethodName                  = "/api.base.iam.BaseIamPortalPlus/ListGroupStaff"
 	BaseIamPortalPlus_DelGroupStaffByGroupIDAndStaffs_FullMethodName = "/api.base.iam.BaseIamPortalPlus/DelGroupStaffByGroupIDAndStaffs"
 	BaseIamPortalPlus_QueryAccessibleDepartments_FullMethodName      = "/api.base.iam.BaseIamPortalPlus/QueryAccessibleDepartments"
-	BaseIamPortalPlus_ListMyStaffs_FullMethodName                    = "/api.base.iam.BaseIamPortalPlus/ListMyStaffs"
 	BaseIamPortalPlus_QueryAccessibleStaffs_FullMethodName           = "/api.base.iam.BaseIamPortalPlus/QueryAccessibleStaffs"
 	BaseIamPortalPlus_ListStaffRecords_FullMethodName                = "/api.base.iam.BaseIamPortalPlus/ListStaffRecords"
 	BaseIamPortalPlus_OAuthGetUserTenants_FullMethodName             = "/api.base.iam.BaseIamPortalPlus/OAuthGetUserTenants"
@@ -153,8 +152,6 @@ type BaseIamPortalPlusClient interface {
 	DelGroupStaffByGroupIDAndStaffs(ctx context.Context, in *DelGroupRelPortalRequest, opts ...grpc.CallOption) (*v12.Bool, error)
 	// [免权限] 获取可访问租户的部门公开信息
 	QueryAccessibleDepartments(ctx context.Context, in *QueryDepartmentPortalCrossTenantRequest, opts ...grpc.CallOption) (*DepartmentPublicMultiReply, error)
-	// [免权限] 获取当前租户的员工信息列表
-	ListMyStaffs(ctx context.Context, in *ListStaffPortalRequest, opts ...grpc.CallOption) (*StaffPortalListReply, error)
 	// [免权限] 获取可访问租户的员工公开信息
 	QueryAccessibleStaffs(ctx context.Context, in *QueryStaffPortalCrossTenantRequest, opts ...grpc.CallOption) (*StaffPublicMultiReply, error)
 	// 租户查询范围内的员工档案列表
@@ -551,16 +548,6 @@ func (c *baseIamPortalPlusClient) QueryAccessibleDepartments(ctx context.Context
 	return out, nil
 }
 
-func (c *baseIamPortalPlusClient) ListMyStaffs(ctx context.Context, in *ListStaffPortalRequest, opts ...grpc.CallOption) (*StaffPortalListReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(StaffPortalListReply)
-	err := c.cc.Invoke(ctx, BaseIamPortalPlus_ListMyStaffs_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *baseIamPortalPlusClient) QueryAccessibleStaffs(ctx context.Context, in *QueryStaffPortalCrossTenantRequest, opts ...grpc.CallOption) (*StaffPublicMultiReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(StaffPublicMultiReply)
@@ -721,8 +708,6 @@ type BaseIamPortalPlusServer interface {
 	DelGroupStaffByGroupIDAndStaffs(context.Context, *DelGroupRelPortalRequest) (*v12.Bool, error)
 	// [免权限] 获取可访问租户的部门公开信息
 	QueryAccessibleDepartments(context.Context, *QueryDepartmentPortalCrossTenantRequest) (*DepartmentPublicMultiReply, error)
-	// [免权限] 获取当前租户的员工信息列表
-	ListMyStaffs(context.Context, *ListStaffPortalRequest) (*StaffPortalListReply, error)
 	// [免权限] 获取可访问租户的员工公开信息
 	QueryAccessibleStaffs(context.Context, *QueryStaffPortalCrossTenantRequest) (*StaffPublicMultiReply, error)
 	// 租户查询范围内的员工档案列表
@@ -859,9 +844,6 @@ func (UnimplementedBaseIamPortalPlusServer) DelGroupStaffByGroupIDAndStaffs(cont
 }
 func (UnimplementedBaseIamPortalPlusServer) QueryAccessibleDepartments(context.Context, *QueryDepartmentPortalCrossTenantRequest) (*DepartmentPublicMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method QueryAccessibleDepartments not implemented")
-}
-func (UnimplementedBaseIamPortalPlusServer) ListMyStaffs(context.Context, *ListStaffPortalRequest) (*StaffPortalListReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListMyStaffs not implemented")
 }
 func (UnimplementedBaseIamPortalPlusServer) QueryAccessibleStaffs(context.Context, *QueryStaffPortalCrossTenantRequest) (*StaffPublicMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method QueryAccessibleStaffs not implemented")
@@ -1574,24 +1556,6 @@ func _BaseIamPortalPlus_QueryAccessibleDepartments_Handler(srv interface{}, ctx 
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseIamPortalPlus_ListMyStaffs_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListStaffPortalRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseIamPortalPlusServer).ListMyStaffs(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseIamPortalPlus_ListMyStaffs_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamPortalPlusServer).ListMyStaffs(ctx, req.(*ListStaffPortalRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _BaseIamPortalPlus_QueryAccessibleStaffs_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(QueryStaffPortalCrossTenantRequest)
 	if err := dec(in); err != nil {
@@ -1890,10 +1854,6 @@ var BaseIamPortalPlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "QueryAccessibleDepartments",
 			Handler:    _BaseIamPortalPlus_QueryAccessibleDepartments_Handler,
-		},
-		{
-			MethodName: "ListMyStaffs",
-			Handler:    _BaseIamPortalPlus_ListMyStaffs_Handler,
 		},
 		{
 			MethodName: "QueryAccessibleStaffs",

@@ -18,8 +18,6 @@ import "base/user/v1/plus_message.proto";
 import "base/user/v1/auto_message.proto";
 
 service BaseUserPortalPlus {
-  // 供受信业务服务通过内部 gRPC 读取未脱敏用户详情。
-  rpc DetailUserWithoutMask(ResourceIDRequest) returns (UserDetailReply) {}
   // 供受信业务服务通过内部 gRPC 查询未脱敏第三方账号绑定。
   rpc QueryThirdOAuthAccountWithoutMask(AccountLookupRequest) returns (ThirdOAuthAccountMultiReply) {}
   // 供受信业务服务通过内部 gRPC 按精确条件查询单个用户。

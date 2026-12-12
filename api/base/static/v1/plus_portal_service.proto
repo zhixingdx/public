@@ -48,12 +48,6 @@ service BaseStaticPortalPlus {
       body : "*"
     };
   };
-  // [免权限] 查询当前租户上传任务状态（仍需登录）。
-  rpc GetUploadTask(OneUploadTaskPortalRequest) returns (UploadTaskPortalDetailReply) {
-    option (google.api.http) = {
-      get : "/api/base/static/portal/uploadTask/get"
-    };
-  };
   // [免权限] 取消当前租户上传任务（仍需登录）。
   rpc CancelUploadTask(OneUploadTaskPortalRequest) returns (api.apicommon.Bool) {
     option (google.api.http) = {
