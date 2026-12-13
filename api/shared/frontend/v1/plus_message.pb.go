@@ -1544,14 +1544,13 @@ const file_shared_frontend_v1_plus_message_proto_rawDesc = "" +
 	"\x10validationStatus\x18\a \x01(\tR\x10validationStatus\x1aW\n" +
 	"\x10ContentI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12-\n" +
-	"\x05value\x18\x02 \x01(\v2\x17.google.protobuf.StructR\x05value:\x028\x01\"\xb4\x03\n" +
+	"\x05value\x18\x02 \x01(\v2\x17.google.protobuf.StructR\x05value:\x028\x01\"\xcc\x03\n" +
 	"\x15SaveObjectDataRequest\x12'\n" +
 	"\tversionID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\tversionID\x12:\n" +
 	"\x13expectedContentHash\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\x13expectedContentHash\x121\n" +
 	"\x0fschemaVersionID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x0fschemaVersionID\x129\n" +
-	"\acontent\x18\x04 \x01(\v2\x17.google.protobuf.StructB\x06\xbaH\x03\xc8\x01\x01R\acontent\x12o\n" +
-	"\vcontentI18n\x18\x05 \x03(\v2;.api.shared.frontend.SaveObjectDataRequest.ContentI18nEntryB\x10\xbaH\r\x9a\x01\n" +
-	"\x10 \"\x06r\x04\x10\x01\x18#R\vcontentI18n\x1aW\n" +
+	"\acontent\x18\x04 \x01(\v2\x17.google.protobuf.StructB\x06\xbaH\x03\xc8\x01\x01R\acontent\x12\x86\x01\n" +
+	"\vcontentI18n\x18\x05 \x03(\v2;.api.shared.frontend.SaveObjectDataRequest.ContentI18nEntryB'\xbaH$\x9a\x01!\x10 \"\x1dr\x1b\x10\x01\x18#2\x15^[A-Za-z0-9_-]{1,35}$R\vcontentI18n\x1aW\n" +
 	"\x10ContentI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12-\n" +
 	"\x05value\x18\x02 \x01(\v2\x17.google.protobuf.StructR\x05value:\x028\x01BT\n" +

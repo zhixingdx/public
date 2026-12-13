@@ -2,6 +2,8 @@
 package mixin
 
 import (
+	"fmt"
+
 	"entgo.io/ent"
 	"entgo.io/ent/schema/field"
 	"entgo.io/ent/schema/mixin"
@@ -52,20 +54,28 @@ func (HiddenLanguages) Fields() []ent.Field {
 
 // Fields 构造国际化扩展信息字段，并把实例级 Portal 编辑能力写入字段注解。
 func (m ExtraI18n) Fields() []ent.Field {
-	return []ent.Field{
-		field.JSON("extraI18n", map[string]*structpb.Struct{}).
-			Optional().
-			Default(map[string]*structpb.Struct{}).
-			Comment("国际化扩展信息").
-			Annotations(ann.Field{
-				PbIndex:                   300,
-				I18NFor:                   "extra",
-				PortalOnlyLocalLang:       true,
-				PortalI18NEditable:        m.PortalI18NEditable,
-				PortalI18NEditablePbIndex: portalExtraI18NPbIndex,
-				Query:                     ann.FieldQuery{Disabled: true},
-			}),
-	}
+	f := field.JSON("extraI18n", map[string]*structpb.Struct{}).
+		Optional().
+		Default(map[string]*structpb.Struct{}).
+		Comment("国际化扩展信息").
+		Annotations(ann.Field{
+			PbIndex:                   300,
+			I18NFor:                   "extra",
+			PortalOnlyLocalLang:       true,
+			PortalI18NEditable:        m.PortalI18NEditable,
+			PortalI18NEditablePbIndex: portalExtraI18NPbIndex,
+			Validate:                  fieldrule.I18NMapKeyProtoValidate(),
+			Query:                     ann.FieldQuery{Disabled: true},
+		})
+	f.Descriptor().Validators = append(f.Descriptor().Validators, func(values map[string]*structpb.Struct) error {
+		for lang := range values {
+			if !fieldrule.ValidLangKey(lang) {
+				return fmt.Errorf("extraI18n[%q] 语言键格式无效", lang)
+			}
+		}
+		return nil
+	})
+	return []ent.Field{f}
 }
 
 // Content  mixin 通常用于表示 内容	存放 html 之类的大文本信息
@@ -78,23 +88,19 @@ type ContentI18n struct {
 // Fields 构造国际化内容字段，并把实例级 Portal 编辑能力写入字段注解。
 func (m ContentI18n) Fields() []ent.Field {
 	return []ent.Field{
-		field.JSON("contentI18n", map[string]string{}).
-			Optional().
-			Default(make(map[string]string)).
-			Comment("国际化内容").
-			Annotations(ann.Field{
-				PbIndex:                   301,
-				I18NFor:                   "content",
-				S3Presign:                 true,
-				PortalOnlyLocalLang:       true,
-				PortalI18NEditable:        m.PortalI18NEditable,
-				PortalI18NEditablePbIndex: portalContentI18NPbIndex,
-				XSSFilter:                 true,
-				Query:                     ann.FieldQuery{Disabled: true},
-				// 查询不返回 只在详情中返回
-				NotQueryReply:       true,
-				NotPortalQueryReply: true,
-			}),
+		i18nFreeTextMap("contentI18n", "国际化内容", ann.Field{
+			PbIndex:                   301,
+			I18NFor:                   "content",
+			S3Presign:                 true,
+			PortalOnlyLocalLang:       true,
+			PortalI18NEditable:        m.PortalI18NEditable,
+			PortalI18NEditablePbIndex: portalContentI18NPbIndex,
+			XSSFilter:                 true,
+			Query:                     ann.FieldQuery{Disabled: true},
+			// 查询不返回 只在详情中返回
+			NotQueryReply:       true,
+			NotPortalQueryReply: true,
+		}),
 	}
 }
 
@@ -108,20 +114,16 @@ type SummaryI18n struct {
 // Fields 构造国际化简介字段，并把实例级 Portal 编辑能力写入字段注解。
 func (m SummaryI18n) Fields() []ent.Field {
 	return []ent.Field{
-		field.JSON("summaryI18n", map[string]string{}).
-			Optional().
-			Default(make(map[string]string)).
-			Comment("国际化简介").
-			Annotations(ann.Field{
-				PbIndex:                   302,
-				I18NFor:                   "summary",
-				S3Presign:                 true,
-				PortalOnlyLocalLang:       true,
-				PortalI18NEditable:        m.PortalI18NEditable,
-				PortalI18NEditablePbIndex: portalSummaryI18NPbIndex,
-				XSSFilter:                 true,
-				Query:                     ann.FieldQuery{Disabled: true},
-			}),
+		i18nFreeTextMap("summaryI18n", "国际化简介", ann.Field{
+			PbIndex:                   302,
+			I18NFor:                   "summary",
+			S3Presign:                 true,
+			PortalOnlyLocalLang:       true,
+			PortalI18NEditable:        m.PortalI18NEditable,
+			PortalI18NEditablePbIndex: portalSummaryI18NPbIndex,
+			XSSFilter:                 true,
+			Query:                     ann.FieldQuery{Disabled: true},
+		}),
 	}
 }
 
@@ -169,7 +171,6 @@ func (m TitleI18n) Fields() []ent.Field {
 			PortalOnlyLocalLang:       true,
 			PortalI18NEditable:        m.PortalI18NEditable,
 			PortalI18NEditablePbIndex: portalTitleI18NPbIndex,
-			IndexJSONObjKeysLen:       7,
 			Query: ann.FieldQuery{
 				Like:    true,
 				NotLike: true,
@@ -215,7 +216,6 @@ func (m TitlePublicReadableI18n) Fields() []ent.Field {
 			PortalOnlyLocalLang:       true,
 			PortalI18NEditable:        m.PortalI18NEditable,
 			PortalI18NEditablePbIndex: portalTitleI18NPbIndex,
-			IndexJSONObjKeysLen:       7,
 			Query: ann.FieldQuery{
 				Like:    true,
 				NotLike: true,
@@ -257,19 +257,29 @@ type MarkdownI18n struct {
 // Fields 构造国际化 Markdown 字段，并把实例级 Portal 编辑能力写入字段注解。
 func (m MarkdownI18n) Fields() []ent.Field {
 	return []ent.Field{
-		field.JSON("markdownI18n", map[string]string{}).
-			Optional().
-			Default(make(map[string]string)).
-			Comment("国际化内容 markdown").
-			Annotations(ann.Field{
-				PbIndex:                   306,
-				I18NFor:                   "markdown",
-				PortalOnlyLocalLang:       true,
-				PortalI18NEditable:        m.PortalI18NEditable,
-				PortalI18NEditablePbIndex: portalMarkdownI18NPbIndex,
-				Query:                     ann.FieldQuery{Disabled: true},
-				NotQueryReply:             true,
-				NotPortalQueryReply:       true,
-			}),
+		i18nFreeTextMap("markdownI18n", "国际化内容 markdown", ann.Field{
+			PbIndex:                   306,
+			I18NFor:                   "markdown",
+			PortalOnlyLocalLang:       true,
+			PortalI18NEditable:        m.PortalI18NEditable,
+			PortalI18NEditablePbIndex: portalMarkdownI18NPbIndex,
+			Query:                     ann.FieldQuery{Disabled: true},
+			NotQueryReply:             true,
+			NotPortalQueryReply:       true,
+		}),
 	}
+}
+
+func i18nFreeTextMap(name, comment string, cfg ann.Field) ent.Field {
+	cfg.Validate = fieldrule.I18NMapKeyProtoValidate()
+	f := field.JSON(name, map[string]string{}).Optional().Default(make(map[string]string)).Comment(comment).Annotations(cfg)
+	f.Descriptor().Validators = append(f.Descriptor().Validators, func(values map[string]string) error {
+		for lang := range values {
+			if !fieldrule.ValidLangKey(lang) {
+				return fmt.Errorf("%s[%q] 语言键格式无效", name, lang)
+			}
+		}
+		return nil
+	})
+	return f
 }

@@ -39,14 +39,36 @@ func Items(f ent.Field, cfg ann.Field, rule StringRule) ent.Field {
 	return f
 }
 
-// Values 对 map[string]string 各语言的值执行与主字段相同的校验。
+const i18nKeyProtoRule = `{min_len:1,max_len:35,pattern:"^[A-Za-z0-9_-]+$"}`
+
+// I18NMapKeyProtoValidate 返回多语言 map<string, *> 字段在 Proto 中通用的键格式约束。
+func I18NMapKeyProtoValidate() string {
+	return "{keys:{string:" + i18nKeyProtoRule + "}}"
+}
+
+// ValidLangKey 校验多语言字典键是否合法（1..35 位 ASCII 字母、数字、连字符或下划线，且不为通配符 *）。
+func ValidLangKey(key string) bool {
+	if len(key) == 0 || len(key) > 35 || key == "*" {
+		return false
+	}
+	for i := 0; i < len(key); i++ {
+		c := key[i]
+		if (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '-' || c == '_' {
+			continue
+		}
+		return false
+	}
+	return true
+}
+
+// Values 对 map[string]string 各语言的键与值同时执行边界校验。
 func Values(f ent.Field, cfg ann.Field, rule StringRule) ent.Field {
-	cfg.Validate = "{values:{string:" + rule.Proto + "}}"
+	cfg.Validate = "{keys:{string:" + i18nKeyProtoRule + "},values:{string:" + rule.Proto + "}}"
 	d := f.Descriptor()
 	d.Annotations = append(d.Annotations, cfg)
 	d.Validators = append(d.Validators, func(values map[string]string) error {
 		for lang, value := range values {
-			if !rule.Valid(value) {
+			if !ValidLangKey(lang) || !rule.Valid(value) {
 				return fmt.Errorf("%s[%q] 格式或长度无效", d.Name, lang)
 			}
 		}

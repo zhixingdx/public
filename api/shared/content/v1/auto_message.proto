@@ -382,11 +382,26 @@ message ArticleDraftInput {
   // 内容
   optional string content = 216;
   // 国际化内容
-  map<string, string> contentI18n = 301;
+  map<string, string> contentI18n = 301 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 封面
   optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
   // 国际化封面
   map<string, string> coverI18n = 303 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
     values: {
       string: {max_bytes: 2047}
     }
@@ -394,7 +409,15 @@ message ArticleDraftInput {
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 国际化扩展信息
-  map<string, google.protobuf.Struct> extraI18n = 300;
+  map<string, google.protobuf.Struct> extraI18n = 300 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 跳转链接
   optional string jumpURL = 7 [(buf.validate.field).string = {max_bytes: 2047}];
   // 发布时间
@@ -403,6 +426,13 @@ message ArticleDraftInput {
   optional string subTitle = 222 [(buf.validate.field).string = {max_len: 511}];
   // 国际化副标题
   map<string, string> subTitleI18n = 305 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
     values: {
       string: {max_len: 511}
     }
@@ -410,7 +440,15 @@ message ArticleDraftInput {
   // 简介
   optional string summary = 217;
   // 国际化简介
-  map<string, string> summaryI18n = 302;
+  map<string, string> summaryI18n = 302 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 标签
   repeated string tagIDs = 5 [(buf.validate.field).repeated = {
     items: {
@@ -424,6 +462,13 @@ message ArticleDraftInput {
   ];
   // 国际化标题
   map<string, string> titleI18n = 304 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
     values: {
       string: {max_len: 511}
     }
@@ -659,6 +704,13 @@ message AddArticleCategoryRequest {
   optional int32 sort = 4;
   // 国际化名称
   map<string, string> nameI18n = 5 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
     values: {
       string: {max_len: 255}
     }
@@ -697,11 +749,34 @@ message AddArticleCategoryRequest {
     }
   }];
   // 国际化扩展信息
-  map<string, google.protobuf.Struct> extraI18n = 300;
+  map<string, google.protobuf.Struct> extraI18n = 300 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 国际化简介
-  map<string, string> summaryI18n = 302;
+  map<string, string> summaryI18n = 302 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 国际化封面
   map<string, string> coverI18n = 303 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
     values: {
       string: {max_bytes: 2047}
     }
@@ -723,6 +798,13 @@ message EditArticleCategoryRequest {
   optional int32 sort = 4;
   // 国际化名称
   map<string, string> nameI18n = 5 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
     values: {
       string: {max_len: 255}
     }
@@ -767,15 +849,38 @@ message EditArticleCategoryRequest {
   // 隐藏语言 为空时忽略更新
   bool hiddenLanguagesIgnoreUpdateIfEmpty = 6481;
   // 国际化扩展信息
-  map<string, google.protobuf.Struct> extraI18n = 300;
+  map<string, google.protobuf.Struct> extraI18n = 300 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 国际化扩展信息 为空时忽略更新
   bool extraI18nIgnoreUpdateIfEmpty = 6501;
   // 国际化简介
-  map<string, string> summaryI18n = 302;
+  map<string, string> summaryI18n = 302 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 国际化简介 为空时忽略更新
   bool summaryI18nIgnoreUpdateIfEmpty = 6541;
   // 国际化封面
   map<string, string> coverI18n = 303 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
     values: {
       string: {max_bytes: 2047}
     }
@@ -798,7 +903,15 @@ message QueryArticleCategoryRequest {
   // 排序
   optional int32 sort = 4;
   // 国际化名称
-  map<string, string> nameI18n = 5;
+  map<string, string> nameI18n = 5 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
@@ -832,9 +945,25 @@ message QueryArticleCategoryRequest {
   // 名称 模糊匹配
   optional string nameLike = 547;
   // 国际化名称 模糊匹配
-  map<string, string> nameI18nLike = 607;
+  map<string, string> nameI18nLike = 607 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 国际化名称 模糊不匹配
-  map<string, string> nameI18nNotLike = 608;
+  map<string, string> nameI18nNotLike = 608 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -893,7 +1022,15 @@ message ListArticleCategoryRequest {
   // 排序
   optional int32 sort = 4;
   // 国际化名称
-  map<string, string> nameI18n = 5;
+  map<string, string> nameI18n = 5 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
@@ -927,9 +1064,25 @@ message ListArticleCategoryRequest {
   // 名称 模糊匹配
   optional string nameLike = 547;
   // 国际化名称 模糊匹配
-  map<string, string> nameI18nLike = 607;
+  map<string, string> nameI18nLike = 607 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 国际化名称 模糊不匹配
-  map<string, string> nameI18nNotLike = 608;
+  map<string, string> nameI18nNotLike = 608 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -988,7 +1141,15 @@ message AllArticleCategoryRequest {
   // 排序
   optional int32 sort = 4;
   // 国际化名称
-  map<string, string> nameI18n = 5;
+  map<string, string> nameI18n = 5 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
@@ -1022,9 +1183,25 @@ message AllArticleCategoryRequest {
   // 名称 模糊匹配
   optional string nameLike = 547;
   // 国际化名称 模糊匹配
-  map<string, string> nameI18nLike = 607;
+  map<string, string> nameI18nLike = 607 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 国际化名称 模糊不匹配
-  map<string, string> nameI18nNotLike = 608;
+  map<string, string> nameI18nNotLike = 608 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -1507,7 +1684,15 @@ message QueryArticleVersionRequest {
   // 发布员工 ID
   optional string publishedByStaff = 243;
   // 国际化标题
-  map<string, string> titleI18n = 304;
+  map<string, string> titleI18n = 304 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
 
   // ID 不等于
   optional string idNot = 520;
@@ -1590,9 +1775,25 @@ message QueryArticleVersionRequest {
   // 发布时间 小于等于
   optional int64 publishedTimeLte = 5346;
   // 国际化标题 模糊匹配
-  map<string, string> titleI18nLike = 6587;
+  map<string, string> titleI18nLike = 6587 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 国际化标题 模糊不匹配
-  map<string, string> titleI18nNotLike = 6588;
+  map<string, string> titleI18nNotLike = 6588 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
 
   // 条数
   optional int32 limit = 101 [(buf.validate.field).int32 = {
@@ -1647,7 +1848,15 @@ message ListArticleVersionRequest {
   // 发布员工 ID
   optional string publishedByStaff = 243;
   // 国际化标题
-  map<string, string> titleI18n = 304;
+  map<string, string> titleI18n = 304 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
 
   // ID 不等于
   optional string idNot = 520;
@@ -1730,9 +1939,25 @@ message ListArticleVersionRequest {
   // 发布时间 小于等于
   optional int64 publishedTimeLte = 5346;
   // 国际化标题 模糊匹配
-  map<string, string> titleI18nLike = 6587;
+  map<string, string> titleI18nLike = 6587 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 国际化标题 模糊不匹配
-  map<string, string> titleI18nNotLike = 6588;
+  map<string, string> titleI18nNotLike = 6588 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
 
   // 页码
   optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
@@ -1830,6 +2055,13 @@ message AddAuthorRequest {
   ];
   // 国际化名称
   map<string, string> nameI18n = 3 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
     values: {
       string: {max_len: 127}
     }
@@ -1851,11 +2083,34 @@ message AddAuthorRequest {
     }
   }];
   // 国际化扩展信息
-  map<string, google.protobuf.Struct> extraI18n = 300;
+  map<string, google.protobuf.Struct> extraI18n = 300 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 国际化简介
-  map<string, string> summaryI18n = 302;
+  map<string, string> summaryI18n = 302 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 国际化封面
   map<string, string> coverI18n = 303 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
     values: {
       string: {max_bytes: 2047}
     }
@@ -1873,6 +2128,13 @@ message EditAuthorRequest {
   optional string name = 2 [(buf.validate.field).string = {max_len: 127}];
   // 国际化名称
   map<string, string> nameI18n = 3 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
     values: {
       string: {max_len: 127}
     }
@@ -1898,15 +2160,38 @@ message EditAuthorRequest {
   // 隐藏语言 为空时忽略更新
   bool hiddenLanguagesIgnoreUpdateIfEmpty = 6481;
   // 国际化扩展信息
-  map<string, google.protobuf.Struct> extraI18n = 300;
+  map<string, google.protobuf.Struct> extraI18n = 300 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 国际化扩展信息 为空时忽略更新
   bool extraI18nIgnoreUpdateIfEmpty = 6501;
   // 国际化简介
-  map<string, string> summaryI18n = 302;
+  map<string, string> summaryI18n = 302 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 国际化简介 为空时忽略更新
   bool summaryI18nIgnoreUpdateIfEmpty = 6541;
   // 国际化封面
   map<string, string> coverI18n = 303 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
     values: {
       string: {max_bytes: 2047}
     }
@@ -1925,7 +2210,15 @@ message QueryAuthorRequest {
   // 名称
   optional string name = 2;
   // 国际化名称
-  map<string, string> nameI18n = 3;
+  map<string, string> nameI18n = 3 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
@@ -1948,9 +2241,25 @@ message QueryAuthorRequest {
   // 名称 模糊匹配
   optional string nameLike = 547;
   // 国际化名称 模糊匹配
-  map<string, string> nameI18nLike = 567;
+  map<string, string> nameI18nLike = 567 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 国际化名称 模糊不匹配
-  map<string, string> nameI18nNotLike = 568;
+  map<string, string> nameI18nNotLike = 568 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -1999,7 +2308,15 @@ message ListAuthorRequest {
   // 名称
   optional string name = 2;
   // 国际化名称
-  map<string, string> nameI18n = 3;
+  map<string, string> nameI18n = 3 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
@@ -2022,9 +2339,25 @@ message ListAuthorRequest {
   // 名称 模糊匹配
   optional string nameLike = 547;
   // 国际化名称 模糊匹配
-  map<string, string> nameI18nLike = 567;
+  map<string, string> nameI18nLike = 567 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 国际化名称 模糊不匹配
-  map<string, string> nameI18nNotLike = 568;
+  map<string, string> nameI18nNotLike = 568 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -2423,11 +2756,26 @@ message PageDraftInput {
   // 内容
   optional string content = 216;
   // 国际化内容
-  map<string, string> contentI18n = 301;
+  map<string, string> contentI18n = 301 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 封面
   optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
   // 国际化封面
   map<string, string> coverI18n = 303 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
     values: {
       string: {max_bytes: 2047}
     }
@@ -2435,13 +2783,28 @@ message PageDraftInput {
   // 扩展信息
   google.protobuf.Struct extra = 215;
   // 国际化扩展信息
-  map<string, google.protobuf.Struct> extraI18n = 300;
+  map<string, google.protobuf.Struct> extraI18n = 300 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 跳转链接
   optional string jumpURL = 3 [(buf.validate.field).string = {max_bytes: 2047}];
   // 副标题
   optional string subTitle = 222 [(buf.validate.field).string = {max_len: 511}];
   // 国际化副标题
   map<string, string> subTitleI18n = 305 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
     values: {
       string: {max_len: 511}
     }
@@ -2449,7 +2812,15 @@ message PageDraftInput {
   // 简介
   optional string summary = 217;
   // 国际化简介
-  map<string, string> summaryI18n = 302;
+  map<string, string> summaryI18n = 302 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 标签
   repeated string tagIDs = 5 [(buf.validate.field).repeated = {
     items: {
@@ -2463,6 +2834,13 @@ message PageDraftInput {
   ];
   // 国际化标题
   map<string, string> titleI18n = 304 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
     values: {
       string: {max_len: 511}
     }
@@ -2694,6 +3072,13 @@ message AddPageCategoryRequest {
   optional int32 sort = 4;
   // 国际化名称
   map<string, string> nameI18n = 5 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
     values: {
       string: {max_len: 255}
     }
@@ -2732,11 +3117,34 @@ message AddPageCategoryRequest {
     }
   }];
   // 国际化扩展信息
-  map<string, google.protobuf.Struct> extraI18n = 300;
+  map<string, google.protobuf.Struct> extraI18n = 300 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 国际化简介
-  map<string, string> summaryI18n = 302;
+  map<string, string> summaryI18n = 302 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 国际化封面
   map<string, string> coverI18n = 303 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
     values: {
       string: {max_bytes: 2047}
     }
@@ -2758,6 +3166,13 @@ message EditPageCategoryRequest {
   optional int32 sort = 4;
   // 国际化名称
   map<string, string> nameI18n = 5 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
     values: {
       string: {max_len: 255}
     }
@@ -2802,15 +3217,38 @@ message EditPageCategoryRequest {
   // 隐藏语言 为空时忽略更新
   bool hiddenLanguagesIgnoreUpdateIfEmpty = 6481;
   // 国际化扩展信息
-  map<string, google.protobuf.Struct> extraI18n = 300;
+  map<string, google.protobuf.Struct> extraI18n = 300 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 国际化扩展信息 为空时忽略更新
   bool extraI18nIgnoreUpdateIfEmpty = 6501;
   // 国际化简介
-  map<string, string> summaryI18n = 302;
+  map<string, string> summaryI18n = 302 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 国际化简介 为空时忽略更新
   bool summaryI18nIgnoreUpdateIfEmpty = 6541;
   // 国际化封面
   map<string, string> coverI18n = 303 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
     values: {
       string: {max_bytes: 2047}
     }
@@ -2833,7 +3271,15 @@ message QueryPageCategoryRequest {
   // 排序
   optional int32 sort = 4;
   // 国际化名称
-  map<string, string> nameI18n = 5;
+  map<string, string> nameI18n = 5 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
@@ -2867,9 +3313,25 @@ message QueryPageCategoryRequest {
   // 名称 模糊匹配
   optional string nameLike = 547;
   // 国际化名称 模糊匹配
-  map<string, string> nameI18nLike = 607;
+  map<string, string> nameI18nLike = 607 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 国际化名称 模糊不匹配
-  map<string, string> nameI18nNotLike = 608;
+  map<string, string> nameI18nNotLike = 608 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -2928,7 +3390,15 @@ message ListPageCategoryRequest {
   // 排序
   optional int32 sort = 4;
   // 国际化名称
-  map<string, string> nameI18n = 5;
+  map<string, string> nameI18n = 5 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
@@ -2962,9 +3432,25 @@ message ListPageCategoryRequest {
   // 名称 模糊匹配
   optional string nameLike = 547;
   // 国际化名称 模糊匹配
-  map<string, string> nameI18nLike = 607;
+  map<string, string> nameI18nLike = 607 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 国际化名称 模糊不匹配
-  map<string, string> nameI18nNotLike = 608;
+  map<string, string> nameI18nNotLike = 608 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -3023,7 +3509,15 @@ message AllPageCategoryRequest {
   // 排序
   optional int32 sort = 4;
   // 国际化名称
-  map<string, string> nameI18n = 5;
+  map<string, string> nameI18n = 5 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
@@ -3057,9 +3551,25 @@ message AllPageCategoryRequest {
   // 名称 模糊匹配
   optional string nameLike = 547;
   // 国际化名称 模糊匹配
-  map<string, string> nameI18nLike = 607;
+  map<string, string> nameI18nLike = 607 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 国际化名称 模糊不匹配
-  map<string, string> nameI18nNotLike = 608;
+  map<string, string> nameI18nNotLike = 608 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -3294,7 +3804,15 @@ message QueryPageVersionRequest {
   // 发布员工 ID
   optional string publishedByStaff = 243;
   // 国际化标题
-  map<string, string> titleI18n = 304;
+  map<string, string> titleI18n = 304 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
 
   // ID 不等于
   optional string idNot = 520;
@@ -3369,9 +3887,25 @@ message QueryPageVersionRequest {
   // 发布时间 小于等于
   optional int64 publishedTimeLte = 5346;
   // 国际化标题 模糊匹配
-  map<string, string> titleI18nLike = 6587;
+  map<string, string> titleI18nLike = 6587 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 国际化标题 模糊不匹配
-  map<string, string> titleI18nNotLike = 6588;
+  map<string, string> titleI18nNotLike = 6588 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
 
   // 条数
   optional int32 limit = 101 [(buf.validate.field).int32 = {
@@ -3424,7 +3958,15 @@ message ListPageVersionRequest {
   // 发布员工 ID
   optional string publishedByStaff = 243;
   // 国际化标题
-  map<string, string> titleI18n = 304;
+  map<string, string> titleI18n = 304 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
 
   // ID 不等于
   optional string idNot = 520;
@@ -3499,9 +4041,25 @@ message ListPageVersionRequest {
   // 发布时间 小于等于
   optional int64 publishedTimeLte = 5346;
   // 国际化标题 模糊匹配
-  map<string, string> titleI18nLike = 6587;
+  map<string, string> titleI18nLike = 6587 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 国际化标题 模糊不匹配
-  map<string, string> titleI18nNotLike = 6588;
+  map<string, string> titleI18nNotLike = 6588 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
 
   // 页码
   optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
@@ -3599,6 +4157,13 @@ message AddTagRequest {
   ];
   // 国际化名称
   map<string, string> nameI18n = 3 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
     values: {
       string: {max_len: 255}
     }
@@ -3620,11 +4185,34 @@ message AddTagRequest {
     }
   }];
   // 国际化扩展信息
-  map<string, google.protobuf.Struct> extraI18n = 300;
+  map<string, google.protobuf.Struct> extraI18n = 300 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 国际化简介
-  map<string, string> summaryI18n = 302;
+  map<string, string> summaryI18n = 302 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 国际化封面
   map<string, string> coverI18n = 303 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
     values: {
       string: {max_bytes: 2047}
     }
@@ -3642,6 +4230,13 @@ message EditTagRequest {
   optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
   // 国际化名称
   map<string, string> nameI18n = 3 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
     values: {
       string: {max_len: 255}
     }
@@ -3667,15 +4262,38 @@ message EditTagRequest {
   // 隐藏语言 为空时忽略更新
   bool hiddenLanguagesIgnoreUpdateIfEmpty = 6481;
   // 国际化扩展信息
-  map<string, google.protobuf.Struct> extraI18n = 300;
+  map<string, google.protobuf.Struct> extraI18n = 300 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 国际化扩展信息 为空时忽略更新
   bool extraI18nIgnoreUpdateIfEmpty = 6501;
   // 国际化简介
-  map<string, string> summaryI18n = 302;
+  map<string, string> summaryI18n = 302 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 国际化简介 为空时忽略更新
   bool summaryI18nIgnoreUpdateIfEmpty = 6541;
   // 国际化封面
   map<string, string> coverI18n = 303 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
     values: {
       string: {max_bytes: 2047}
     }
@@ -3694,7 +4312,15 @@ message QueryTagRequest {
   // 名称
   optional string name = 2;
   // 国际化名称
-  map<string, string> nameI18n = 3;
+  map<string, string> nameI18n = 3 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
@@ -3717,9 +4343,25 @@ message QueryTagRequest {
   // 名称 模糊匹配
   optional string nameLike = 547;
   // 国际化名称 模糊匹配
-  map<string, string> nameI18nLike = 567;
+  map<string, string> nameI18nLike = 567 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 国际化名称 模糊不匹配
-  map<string, string> nameI18nNotLike = 568;
+  map<string, string> nameI18nNotLike = 568 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -3768,7 +4410,15 @@ message ListTagRequest {
   // 名称
   optional string name = 2;
   // 国际化名称
-  map<string, string> nameI18n = 3;
+  map<string, string> nameI18n = 3 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
@@ -3791,9 +4441,25 @@ message ListTagRequest {
   // 名称 模糊匹配
   optional string nameLike = 547;
   // 国际化名称 模糊匹配
-  map<string, string> nameI18nLike = 567;
+  map<string, string> nameI18nLike = 567 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 国际化名称 模糊不匹配
-  map<string, string> nameI18nNotLike = 568;
+  map<string, string> nameI18nNotLike = 568 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于

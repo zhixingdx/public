@@ -16977,11 +16977,10 @@ const file_base_tenant_v1_auto_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\x14\n" +
 	"\x12_creatorByStaffNotB\x14\n" +
-	"\x12_updaterByStaffNot\"\x93\x02\n" +
+	"\x12_updaterByStaffNot\"\xad\x02\n" +
 	"\x0fRealmDraftInput\x12\"\n" +
-	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12]\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v2/.api.base.tenant.RealmDraftInput.TitleI18nEntryB\r\xbaH\n" +
-	"\x9a\x01\a*\x05r\x03\x18\xff\x03R\ttitleI18n\x12?\n" +
+	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12w\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v2/.api.base.tenant.RealmDraftInput.TitleI18nEntryB'\xbaH$\x9a\x01!\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x05r\x03\x18\xff\x03R\ttitleI18n\x12?\n" +
 	"\n" +
 	"webProfile\x18\x03 \x01(\v2\x17.google.protobuf.StructB\x06\xbaH\x03\xc8\x01\x01R\n" +
 	"webProfile\x1a<\n" +
@@ -17086,7 +17085,7 @@ const file_base_tenant_v1_auto_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"8\n" +
 	"\x18MultiRealmVersionRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xcf\x18\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xb7\x19\n" +
 	"\x18QueryRealmVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1d\n" +
 	"\arealmID\x18\x02 \x01(\tH\x01R\arealmID\x88\x01\x01\x12$\n" +
@@ -17106,8 +17105,8 @@ const file_base_tenant_v1_auto_message_proto_rawDesc = "" +
 	"\vcontentHash\x18\xf1\x01 \x01(\tH\n" +
 	"R\vcontentHash\x88\x01\x01\x12*\n" +
 	"\rpublishedTime\x18\xf2\x01 \x01(\x03H\vR\rpublishedTime\x88\x01\x01\x120\n" +
-	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\fR\x10publishedByStaff\x88\x01\x01\x12W\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v28.api.base.tenant.QueryRealmVersionRequest.TitleI18nEntryR\ttitleI18n\x12\x1a\n" +
+	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\fR\x10publishedByStaff\x88\x01\x01\x12y\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v28.api.base.tenant.QueryRealmVersionRequest.TitleI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\ttitleI18n\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\rR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12\x1d\n" +
@@ -17149,9 +17148,9 @@ const file_base_tenant_v1_auto_message_proto_rawDesc = "" +
 	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H\x1fR\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
 	"\x10publishedTimeGte\x18\xe0) \x01(\x03H R\x10publishedTimeGte\x88\x01\x01\x12.\n" +
 	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H!R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
-	"\x10publishedTimeLte\x18\xe2) \x01(\x03H\"R\x10publishedTimeLte\x88\x01\x01\x12c\n" +
-	"\rtitleI18nLike\x18\xbb3 \x03(\v2<.api.base.tenant.QueryRealmVersionRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12l\n" +
-	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2?.api.base.tenant.QueryRealmVersionRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12%\n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H\"R\x10publishedTimeLte\x88\x01\x01\x12\x85\x01\n" +
+	"\rtitleI18nLike\x18\xbb3 \x03(\v2<.api.base.tenant.QueryRealmVersionRequest.TitleI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\rtitleI18nLike\x12\x8e\x01\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2?.api.base.tenant.QueryRealmVersionRequest.TitleI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x10titleI18nNotLike\x12%\n" +
 	"\x05limit\x18e \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H#R\x05limit\x88\x01\x01\x12$\n" +
 	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H$R\x06offset\x88\x01\x01\x126\n" +
@@ -17203,7 +17202,7 @@ const file_base_tenant_v1_auto_message_proto_rawDesc = "" +
 	"\x10_publishedTimeLtB\x13\n" +
 	"\x11_publishedTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xce\x18\n" +
+	"\a_offset\"\xb6\x19\n" +
 	"\x17ListRealmVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1d\n" +
 	"\arealmID\x18\x02 \x01(\tH\x01R\arealmID\x88\x01\x01\x12$\n" +
@@ -17223,8 +17222,8 @@ const file_base_tenant_v1_auto_message_proto_rawDesc = "" +
 	"\vcontentHash\x18\xf1\x01 \x01(\tH\n" +
 	"R\vcontentHash\x88\x01\x01\x12*\n" +
 	"\rpublishedTime\x18\xf2\x01 \x01(\x03H\vR\rpublishedTime\x88\x01\x01\x120\n" +
-	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\fR\x10publishedByStaff\x88\x01\x01\x12V\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v27.api.base.tenant.ListRealmVersionRequest.TitleI18nEntryR\ttitleI18n\x12\x1a\n" +
+	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\fR\x10publishedByStaff\x88\x01\x01\x12x\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v27.api.base.tenant.ListRealmVersionRequest.TitleI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\ttitleI18n\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\rR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12\x1d\n" +
@@ -17266,9 +17265,9 @@ const file_base_tenant_v1_auto_message_proto_rawDesc = "" +
 	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H\x1fR\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
 	"\x10publishedTimeGte\x18\xe0) \x01(\x03H R\x10publishedTimeGte\x88\x01\x01\x12.\n" +
 	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H!R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
-	"\x10publishedTimeLte\x18\xe2) \x01(\x03H\"R\x10publishedTimeLte\x88\x01\x01\x12b\n" +
-	"\rtitleI18nLike\x18\xbb3 \x03(\v2;.api.base.tenant.ListRealmVersionRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12k\n" +
-	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2>.api.base.tenant.ListRealmVersionRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12 \n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H\"R\x10publishedTimeLte\x88\x01\x01\x12\x84\x01\n" +
+	"\rtitleI18nLike\x18\xbb3 \x03(\v2;.api.base.tenant.ListRealmVersionRequest.TitleI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\rtitleI18nLike\x12\x8d\x01\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2>.api.base.tenant.ListRealmVersionRequest.TitleI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x10titleI18nNotLike\x12 \n" +
 	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H#R\x04page\x88\x01\x01\x12+\n" +
 	"\bpageSize\x18h \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H$R\bpageSize\x88\x01\x01\x126\n" +
@@ -17636,7 +17635,7 @@ const file_base_tenant_v1_auto_message_proto_rawDesc = "" +
 	"\x10OneTenantRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"0\n" +
 	"\x12MultiTenantRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x86\x13\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xb2\x14\n" +
 	"\x10AddTenantRequest\x12 \n" +
 	"\x04name\x18\x02 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04\x10\x02\x18?R\x04name\x127\n" +
 	"\x05realm\x18\x03 \x01(\tB!\xbaH\x1er\x1c \x02(\x1f2\x16^[a-z][a-z0-9-]{1,30}$R\x05realm\x12&\n" +
@@ -17654,12 +17653,11 @@ const file_base_tenant_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
 	"unitTypeID\x18\r \x01(\tB\a\xbaH\x04r\x02(?H\aR\n" +
 	"unitTypeID\x88\x01\x01\x12(\n" +
-	"\bregionID\x18\x0f \x01(\tB\a\xbaH\x04r\x02(\x0fH\bR\bregionID\x88\x01\x01\x12Y\n" +
-	"\bnameI18n\x18\x15 \x03(\v2/.api.base.tenant.AddTenantRequest.NameI18nEntryB\f\xbaH\t\x9a\x01\x06*\x04r\x02\x18?R\bnameI18n\x12b\n" +
-	"\vcompanyI18n\x18\x16 \x03(\v22.api.base.tenant.AddTenantRequest.CompanyI18nEntryB\f\xbaH\t\x9a\x01\x06*\x04r\x02\x18\x7fR\vcompanyI18n\x12c\n" +
-	"\vaddressI18n\x18\x17 \x03(\v22.api.base.tenant.AddTenantRequest.AddressI18nEntryB\r\xbaH\n" +
-	"\x9a\x01\a*\x05r\x03\x18\xff\x03R\vaddressI18n\x12b\n" +
-	"\vcontactI18n\x18\x18 \x03(\v22.api.base.tenant.AddTenantRequest.ContactI18nEntryB\f\xbaH\t\x9a\x01\x06*\x04r\x02\x18?R\vcontactI18n\x120\n" +
+	"\bregionID\x18\x0f \x01(\tB\a\xbaH\x04r\x02(\x0fH\bR\bregionID\x88\x01\x01\x12s\n" +
+	"\bnameI18n\x18\x15 \x03(\v2/.api.base.tenant.AddTenantRequest.NameI18nEntryB&\xbaH#\x9a\x01 \"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x04r\x02\x18?R\bnameI18n\x12|\n" +
+	"\vcompanyI18n\x18\x16 \x03(\v22.api.base.tenant.AddTenantRequest.CompanyI18nEntryB&\xbaH#\x9a\x01 \"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x04r\x02\x18\x7fR\vcompanyI18n\x12}\n" +
+	"\vaddressI18n\x18\x17 \x03(\v22.api.base.tenant.AddTenantRequest.AddressI18nEntryB'\xbaH$\x9a\x01!\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x05r\x03\x18\xff\x03R\vaddressI18n\x12|\n" +
+	"\vcontactI18n\x18\x18 \x03(\v22.api.base.tenant.AddTenantRequest.ContactI18nEntryB&\xbaH#\x9a\x01 \"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x04r\x02\x18?R\vcontactI18n\x120\n" +
 	"\vcontactMail\x18\x1a \x01(\tB\t\xbaH\x06r\x04(?`\x01H\tR\vcontactMail\x88\x01\x01\x120\n" +
 	"\fcontactPhone\x18\x1b \x01(\tB\a\xbaH\x04r\x02(\x0fH\n" +
 	"R\fcontactPhone\x88\x01\x01\x12<\n" +
@@ -17679,9 +17677,9 @@ const file_base_tenant_v1_auto_message_proto_rawDesc = "" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x10R\asummary\x88\x01\x01\x12\"\n" +
 	"\x04logo\x18\xea\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\aH\x11R\x04logo\x88\x01\x01\x12%\n" +
-	"\x06tagIDs\x18\xfa\x01 \x03(\tB\f\xbaH\t\x92\x01\x06\"\x04r\x02\x18?R\x06tagIDs\x12O\n" +
-	"\textraI18n\x18\xac\x02 \x03(\v20.api.base.tenant.AddTenantRequest.ExtraI18nEntryR\textraI18n\x12U\n" +
-	"\vsummaryI18n\x18\xae\x02 \x03(\v22.api.base.tenant.AddTenantRequest.SummaryI18nEntryR\vsummaryI18n\x1a;\n" +
+	"\x06tagIDs\x18\xfa\x01 \x03(\tB\f\xbaH\t\x92\x01\x06\"\x04r\x02\x18?R\x06tagIDs\x12q\n" +
+	"\textraI18n\x18\xac\x02 \x03(\v20.api.base.tenant.AddTenantRequest.ExtraI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\textraI18n\x12w\n" +
+	"\vsummaryI18n\x18\xae\x02 \x03(\v22.api.base.tenant.AddTenantRequest.SummaryI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\vsummaryI18n\x1a;\n" +
 	"\rNameI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a>\n" +
@@ -17724,7 +17722,7 @@ const file_base_tenant_v1_auto_message_proto_rawDesc = "" +
 	"\b_summaryB\a\n" +
 	"\x05_logo\"X\n" +
 	"\x15BatchAddTenantRequest\x12?\n" +
-	"\x04data\x18\x01 \x03(\v2!.api.base.tenant.AddTenantRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xa0\x19\n" +
+	"\x04data\x18\x01 \x03(\v2!.api.base.tenant.AddTenantRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xcc\x1a\n" +
 	"\x11EditTenantRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\"\n" +
 	"\x04name\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x02\x18?H\x00R\x04name\x88\x01\x01\x12&\n" +
@@ -17743,15 +17741,14 @@ const file_base_tenant_v1_auto_message_proto_rawDesc = "" +
 	"unitTypeID\x18\r \x01(\tB\a\xbaH\x04r\x02(?H\tR\n" +
 	"unitTypeID\x88\x01\x01\x12(\n" +
 	"\bregionID\x18\x0f \x01(\tB\a\xbaH\x04r\x02(\x0fH\n" +
-	"R\bregionID\x88\x01\x01\x12Z\n" +
-	"\bnameI18n\x18\x15 \x03(\v20.api.base.tenant.EditTenantRequest.NameI18nEntryB\f\xbaH\t\x9a\x01\x06*\x04r\x02\x18?R\bnameI18n\x12A\n" +
-	"\x1bnameI18nIgnoreUpdateIfEmpty\x18\x99\a \x01(\bR\x1bnameI18nIgnoreUpdateIfEmpty\x12c\n" +
-	"\vcompanyI18n\x18\x16 \x03(\v23.api.base.tenant.EditTenantRequest.CompanyI18nEntryB\f\xbaH\t\x9a\x01\x06*\x04r\x02\x18\x7fR\vcompanyI18n\x12G\n" +
-	"\x1ecompanyI18nIgnoreUpdateIfEmpty\x18\xad\a \x01(\bR\x1ecompanyI18nIgnoreUpdateIfEmpty\x12d\n" +
-	"\vaddressI18n\x18\x17 \x03(\v23.api.base.tenant.EditTenantRequest.AddressI18nEntryB\r\xbaH\n" +
-	"\x9a\x01\a*\x05r\x03\x18\xff\x03R\vaddressI18n\x12G\n" +
-	"\x1eaddressI18nIgnoreUpdateIfEmpty\x18\xc1\a \x01(\bR\x1eaddressI18nIgnoreUpdateIfEmpty\x12c\n" +
-	"\vcontactI18n\x18\x18 \x03(\v23.api.base.tenant.EditTenantRequest.ContactI18nEntryB\f\xbaH\t\x9a\x01\x06*\x04r\x02\x18?R\vcontactI18n\x12G\n" +
+	"R\bregionID\x88\x01\x01\x12t\n" +
+	"\bnameI18n\x18\x15 \x03(\v20.api.base.tenant.EditTenantRequest.NameI18nEntryB&\xbaH#\x9a\x01 \"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x04r\x02\x18?R\bnameI18n\x12A\n" +
+	"\x1bnameI18nIgnoreUpdateIfEmpty\x18\x99\a \x01(\bR\x1bnameI18nIgnoreUpdateIfEmpty\x12}\n" +
+	"\vcompanyI18n\x18\x16 \x03(\v23.api.base.tenant.EditTenantRequest.CompanyI18nEntryB&\xbaH#\x9a\x01 \"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x04r\x02\x18\x7fR\vcompanyI18n\x12G\n" +
+	"\x1ecompanyI18nIgnoreUpdateIfEmpty\x18\xad\a \x01(\bR\x1ecompanyI18nIgnoreUpdateIfEmpty\x12~\n" +
+	"\vaddressI18n\x18\x17 \x03(\v23.api.base.tenant.EditTenantRequest.AddressI18nEntryB'\xbaH$\x9a\x01!\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x05r\x03\x18\xff\x03R\vaddressI18n\x12G\n" +
+	"\x1eaddressI18nIgnoreUpdateIfEmpty\x18\xc1\a \x01(\bR\x1eaddressI18nIgnoreUpdateIfEmpty\x12}\n" +
+	"\vcontactI18n\x18\x18 \x03(\v23.api.base.tenant.EditTenantRequest.ContactI18nEntryB&\xbaH#\x9a\x01 \"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x04r\x02\x18?R\vcontactI18n\x12G\n" +
 	"\x1econtactI18nIgnoreUpdateIfEmpty\x18\xd5\a \x01(\bR\x1econtactI18nIgnoreUpdateIfEmpty\x12~\n" +
 	"\vcontactMail\x18\x1a \x01(\tBW\xbaHT\xba\x01M\n" +
 	"\x13tenant.contact_mail\x12\x18须为空或有效邮箱\x1a\x1cthis == '' || this.isEmail()r\x02(?H\vR\vcontactMail\x88\x01\x01\x120\n" +
@@ -17775,10 +17772,10 @@ const file_base_tenant_v1_auto_message_proto_rawDesc = "" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x16R\asummary\x88\x01\x01\x12\"\n" +
 	"\x04logo\x18\xea\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\aH\x17R\x04logo\x88\x01\x01\x12%\n" +
 	"\x06tagIDs\x18\xfa\x01 \x03(\tB\f\xbaH\t\x92\x01\x06\"\x04r\x02\x18?R\x06tagIDs\x12=\n" +
-	"\x19tagIDsIgnoreUpdateIfEmpty\x18\xfd* \x01(\bR\x19tagIDsIgnoreUpdateIfEmpty\x12P\n" +
-	"\textraI18n\x18\xac\x02 \x03(\v21.api.base.tenant.EditTenantRequest.ExtraI18nEntryR\textraI18n\x12C\n" +
-	"\x1cextraI18nIgnoreUpdateIfEmpty\x18\xe52 \x01(\bR\x1cextraI18nIgnoreUpdateIfEmpty\x12V\n" +
-	"\vsummaryI18n\x18\xae\x02 \x03(\v23.api.base.tenant.EditTenantRequest.SummaryI18nEntryR\vsummaryI18n\x12G\n" +
+	"\x19tagIDsIgnoreUpdateIfEmpty\x18\xfd* \x01(\bR\x19tagIDsIgnoreUpdateIfEmpty\x12r\n" +
+	"\textraI18n\x18\xac\x02 \x03(\v21.api.base.tenant.EditTenantRequest.ExtraI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\textraI18n\x12C\n" +
+	"\x1cextraI18nIgnoreUpdateIfEmpty\x18\xe52 \x01(\bR\x1cextraI18nIgnoreUpdateIfEmpty\x12x\n" +
+	"\vsummaryI18n\x18\xae\x02 \x03(\v23.api.base.tenant.EditTenantRequest.SummaryI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\vsummaryI18n\x12G\n" +
 	"\x1esummaryI18nIgnoreUpdateIfEmpty\x18\x8d3 \x01(\bR\x1esummaryI18nIgnoreUpdateIfEmpty\x1a;\n" +
 	"\rNameI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
@@ -17828,7 +17825,7 @@ const file_base_tenant_v1_auto_message_proto_rawDesc = "" +
 	"\b_summaryB\a\n" +
 	"\x05_logo\"Z\n" +
 	"\x16BatchEditTenantRequest\x12@\n" +
-	"\x04data\x18\x01 \x03(\v2\".api.base.tenant.EditTenantRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xc6-\n" +
+	"\x04data\x18\x01 \x03(\v2\".api.base.tenant.EditTenantRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xe50\n" +
 	"\x12QueryTenantRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x19\n" +
@@ -17848,11 +17845,11 @@ const file_base_tenant_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
 	"unitTypeID\x18\r \x01(\tH\vR\n" +
 	"unitTypeID\x88\x01\x01\x12\x1f\n" +
-	"\bregionID\x18\x0f \x01(\tH\fR\bregionID\x88\x01\x01\x12M\n" +
-	"\bnameI18n\x18\x15 \x03(\v21.api.base.tenant.QueryTenantRequest.NameI18nEntryR\bnameI18n\x12V\n" +
-	"\vcompanyI18n\x18\x16 \x03(\v24.api.base.tenant.QueryTenantRequest.CompanyI18nEntryR\vcompanyI18n\x12V\n" +
-	"\vaddressI18n\x18\x17 \x03(\v24.api.base.tenant.QueryTenantRequest.AddressI18nEntryR\vaddressI18n\x12V\n" +
-	"\vcontactI18n\x18\x18 \x03(\v24.api.base.tenant.QueryTenantRequest.ContactI18nEntryR\vcontactI18n\x12%\n" +
+	"\bregionID\x18\x0f \x01(\tH\fR\bregionID\x88\x01\x01\x12o\n" +
+	"\bnameI18n\x18\x15 \x03(\v21.api.base.tenant.QueryTenantRequest.NameI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\bnameI18n\x12x\n" +
+	"\vcompanyI18n\x18\x16 \x03(\v24.api.base.tenant.QueryTenantRequest.CompanyI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\vcompanyI18n\x12x\n" +
+	"\vaddressI18n\x18\x17 \x03(\v24.api.base.tenant.QueryTenantRequest.AddressI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\vaddressI18n\x12x\n" +
+	"\vcontactI18n\x18\x18 \x03(\v24.api.base.tenant.QueryTenantRequest.ContactI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\vcontactI18n\x12%\n" +
 	"\vcontactMail\x18\x1a \x01(\tH\rR\vcontactMail\x88\x01\x01\x12'\n" +
 	"\fcontactPhone\x18\x1b \x01(\tH\x0eR\fcontactPhone\x88\x01\x01\x123\n" +
 	"\x12contactPhonePrefix\x18\x1c \x01(\tH\x0fR\x12contactPhonePrefix\x88\x01\x01\x12-\n" +
@@ -17888,15 +17885,15 @@ const file_base_tenant_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
 	"provinceIn\x18\xa9\x05 \x03(\tR\n" +
 	"provinceIn\x12\x17\n" +
-	"\x06cityIn\x18\xbd\x05 \x03(\tR\x06cityIn\x12Z\n" +
-	"\fnameI18nLike\x18\x9f\a \x03(\v25.api.base.tenant.QueryTenantRequest.NameI18nLikeEntryR\fnameI18nLike\x12c\n" +
-	"\x0fnameI18nNotLike\x18\xa0\a \x03(\v28.api.base.tenant.QueryTenantRequest.NameI18nNotLikeEntryR\x0fnameI18nNotLike\x12c\n" +
-	"\x0fcompanyI18nLike\x18\xb3\a \x03(\v28.api.base.tenant.QueryTenantRequest.CompanyI18nLikeEntryR\x0fcompanyI18nLike\x12l\n" +
-	"\x12companyI18nNotLike\x18\xb4\a \x03(\v2;.api.base.tenant.QueryTenantRequest.CompanyI18nNotLikeEntryR\x12companyI18nNotLike\x12c\n" +
-	"\x0faddressI18nLike\x18\xc7\a \x03(\v28.api.base.tenant.QueryTenantRequest.AddressI18nLikeEntryR\x0faddressI18nLike\x12l\n" +
-	"\x12addressI18nNotLike\x18\xc8\a \x03(\v2;.api.base.tenant.QueryTenantRequest.AddressI18nNotLikeEntryR\x12addressI18nNotLike\x12c\n" +
-	"\x0fcontactI18nLike\x18\xdb\a \x03(\v28.api.base.tenant.QueryTenantRequest.ContactI18nLikeEntryR\x0fcontactI18nLike\x12l\n" +
-	"\x12contactI18nNotLike\x18\xdc\a \x03(\v2;.api.base.tenant.QueryTenantRequest.ContactI18nNotLikeEntryR\x12contactI18nNotLike\x12,\n" +
+	"\x06cityIn\x18\xbd\x05 \x03(\tR\x06cityIn\x12|\n" +
+	"\fnameI18nLike\x18\x9f\a \x03(\v25.api.base.tenant.QueryTenantRequest.NameI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\fnameI18nLike\x12\x85\x01\n" +
+	"\x0fnameI18nNotLike\x18\xa0\a \x03(\v28.api.base.tenant.QueryTenantRequest.NameI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x0fnameI18nNotLike\x12\x85\x01\n" +
+	"\x0fcompanyI18nLike\x18\xb3\a \x03(\v28.api.base.tenant.QueryTenantRequest.CompanyI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x0fcompanyI18nLike\x12\x8e\x01\n" +
+	"\x12companyI18nNotLike\x18\xb4\a \x03(\v2;.api.base.tenant.QueryTenantRequest.CompanyI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x12companyI18nNotLike\x12\x85\x01\n" +
+	"\x0faddressI18nLike\x18\xc7\a \x03(\v28.api.base.tenant.QueryTenantRequest.AddressI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x0faddressI18nLike\x12\x8e\x01\n" +
+	"\x12addressI18nNotLike\x18\xc8\a \x03(\v2;.api.base.tenant.QueryTenantRequest.AddressI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x12addressI18nNotLike\x12\x85\x01\n" +
+	"\x0fcontactI18nLike\x18\xdb\a \x03(\v28.api.base.tenant.QueryTenantRequest.ContactI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x0fcontactI18nLike\x12\x8e\x01\n" +
+	"\x12contactI18nNotLike\x18\xdc\a \x03(\v2;.api.base.tenant.QueryTenantRequest.ContactI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x12contactI18nNotLike\x12,\n" +
 	"\x0econtactMailNot\x18\xfc\a \x01(\tH\x1dR\x0econtactMailNot\x88\x01\x01\x12%\n" +
 	"\rcontactMailIn\x18\xfd\a \x03(\tR\rcontactMailIn\x12+\n" +
 	"\x10contactMailNotIn\x18\xfe\a \x03(\tR\x10contactMailNotIn\x12.\n" +
@@ -18028,7 +18025,7 @@ const file_base_tenant_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xbc-\n" +
+	"\a_offset\"\xdb0\n" +
 	"\x11ListTenantRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x19\n" +
@@ -18048,11 +18045,11 @@ const file_base_tenant_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
 	"unitTypeID\x18\r \x01(\tH\vR\n" +
 	"unitTypeID\x88\x01\x01\x12\x1f\n" +
-	"\bregionID\x18\x0f \x01(\tH\fR\bregionID\x88\x01\x01\x12L\n" +
-	"\bnameI18n\x18\x15 \x03(\v20.api.base.tenant.ListTenantRequest.NameI18nEntryR\bnameI18n\x12U\n" +
-	"\vcompanyI18n\x18\x16 \x03(\v23.api.base.tenant.ListTenantRequest.CompanyI18nEntryR\vcompanyI18n\x12U\n" +
-	"\vaddressI18n\x18\x17 \x03(\v23.api.base.tenant.ListTenantRequest.AddressI18nEntryR\vaddressI18n\x12U\n" +
-	"\vcontactI18n\x18\x18 \x03(\v23.api.base.tenant.ListTenantRequest.ContactI18nEntryR\vcontactI18n\x12%\n" +
+	"\bregionID\x18\x0f \x01(\tH\fR\bregionID\x88\x01\x01\x12n\n" +
+	"\bnameI18n\x18\x15 \x03(\v20.api.base.tenant.ListTenantRequest.NameI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\bnameI18n\x12w\n" +
+	"\vcompanyI18n\x18\x16 \x03(\v23.api.base.tenant.ListTenantRequest.CompanyI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\vcompanyI18n\x12w\n" +
+	"\vaddressI18n\x18\x17 \x03(\v23.api.base.tenant.ListTenantRequest.AddressI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\vaddressI18n\x12w\n" +
+	"\vcontactI18n\x18\x18 \x03(\v23.api.base.tenant.ListTenantRequest.ContactI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\vcontactI18n\x12%\n" +
 	"\vcontactMail\x18\x1a \x01(\tH\rR\vcontactMail\x88\x01\x01\x12'\n" +
 	"\fcontactPhone\x18\x1b \x01(\tH\x0eR\fcontactPhone\x88\x01\x01\x123\n" +
 	"\x12contactPhonePrefix\x18\x1c \x01(\tH\x0fR\x12contactPhonePrefix\x88\x01\x01\x12-\n" +
@@ -18088,15 +18085,15 @@ const file_base_tenant_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
 	"provinceIn\x18\xa9\x05 \x03(\tR\n" +
 	"provinceIn\x12\x17\n" +
-	"\x06cityIn\x18\xbd\x05 \x03(\tR\x06cityIn\x12Y\n" +
-	"\fnameI18nLike\x18\x9f\a \x03(\v24.api.base.tenant.ListTenantRequest.NameI18nLikeEntryR\fnameI18nLike\x12b\n" +
-	"\x0fnameI18nNotLike\x18\xa0\a \x03(\v27.api.base.tenant.ListTenantRequest.NameI18nNotLikeEntryR\x0fnameI18nNotLike\x12b\n" +
-	"\x0fcompanyI18nLike\x18\xb3\a \x03(\v27.api.base.tenant.ListTenantRequest.CompanyI18nLikeEntryR\x0fcompanyI18nLike\x12k\n" +
-	"\x12companyI18nNotLike\x18\xb4\a \x03(\v2:.api.base.tenant.ListTenantRequest.CompanyI18nNotLikeEntryR\x12companyI18nNotLike\x12b\n" +
-	"\x0faddressI18nLike\x18\xc7\a \x03(\v27.api.base.tenant.ListTenantRequest.AddressI18nLikeEntryR\x0faddressI18nLike\x12k\n" +
-	"\x12addressI18nNotLike\x18\xc8\a \x03(\v2:.api.base.tenant.ListTenantRequest.AddressI18nNotLikeEntryR\x12addressI18nNotLike\x12b\n" +
-	"\x0fcontactI18nLike\x18\xdb\a \x03(\v27.api.base.tenant.ListTenantRequest.ContactI18nLikeEntryR\x0fcontactI18nLike\x12k\n" +
-	"\x12contactI18nNotLike\x18\xdc\a \x03(\v2:.api.base.tenant.ListTenantRequest.ContactI18nNotLikeEntryR\x12contactI18nNotLike\x12,\n" +
+	"\x06cityIn\x18\xbd\x05 \x03(\tR\x06cityIn\x12{\n" +
+	"\fnameI18nLike\x18\x9f\a \x03(\v24.api.base.tenant.ListTenantRequest.NameI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\fnameI18nLike\x12\x84\x01\n" +
+	"\x0fnameI18nNotLike\x18\xa0\a \x03(\v27.api.base.tenant.ListTenantRequest.NameI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x0fnameI18nNotLike\x12\x84\x01\n" +
+	"\x0fcompanyI18nLike\x18\xb3\a \x03(\v27.api.base.tenant.ListTenantRequest.CompanyI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x0fcompanyI18nLike\x12\x8d\x01\n" +
+	"\x12companyI18nNotLike\x18\xb4\a \x03(\v2:.api.base.tenant.ListTenantRequest.CompanyI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x12companyI18nNotLike\x12\x84\x01\n" +
+	"\x0faddressI18nLike\x18\xc7\a \x03(\v27.api.base.tenant.ListTenantRequest.AddressI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x0faddressI18nLike\x12\x8d\x01\n" +
+	"\x12addressI18nNotLike\x18\xc8\a \x03(\v2:.api.base.tenant.ListTenantRequest.AddressI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x12addressI18nNotLike\x12\x84\x01\n" +
+	"\x0fcontactI18nLike\x18\xdb\a \x03(\v27.api.base.tenant.ListTenantRequest.ContactI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x0fcontactI18nLike\x12\x8d\x01\n" +
+	"\x12contactI18nNotLike\x18\xdc\a \x03(\v2:.api.base.tenant.ListTenantRequest.ContactI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x12contactI18nNotLike\x12,\n" +
 	"\x0econtactMailNot\x18\xfc\a \x01(\tH\x1dR\x0econtactMailNot\x88\x01\x01\x12%\n" +
 	"\rcontactMailIn\x18\xfd\a \x03(\tR\rcontactMailIn\x12+\n" +
 	"\x10contactMailNotIn\x18\xfe\a \x03(\tR\x10contactMailNotIn\x12.\n" +
@@ -18228,7 +18225,7 @@ const file_base_tenant_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xb4-\n" +
+	"\t_pageSize\"\xd30\n" +
 	"\x13SearchTenantRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x19\n" +
@@ -18248,11 +18245,11 @@ const file_base_tenant_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
 	"unitTypeID\x18\r \x01(\tH\vR\n" +
 	"unitTypeID\x88\x01\x01\x12\x1f\n" +
-	"\bregionID\x18\x0f \x01(\tH\fR\bregionID\x88\x01\x01\x12N\n" +
-	"\bnameI18n\x18\x15 \x03(\v22.api.base.tenant.SearchTenantRequest.NameI18nEntryR\bnameI18n\x12W\n" +
-	"\vcompanyI18n\x18\x16 \x03(\v25.api.base.tenant.SearchTenantRequest.CompanyI18nEntryR\vcompanyI18n\x12W\n" +
-	"\vaddressI18n\x18\x17 \x03(\v25.api.base.tenant.SearchTenantRequest.AddressI18nEntryR\vaddressI18n\x12W\n" +
-	"\vcontactI18n\x18\x18 \x03(\v25.api.base.tenant.SearchTenantRequest.ContactI18nEntryR\vcontactI18n\x12%\n" +
+	"\bregionID\x18\x0f \x01(\tH\fR\bregionID\x88\x01\x01\x12p\n" +
+	"\bnameI18n\x18\x15 \x03(\v22.api.base.tenant.SearchTenantRequest.NameI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\bnameI18n\x12y\n" +
+	"\vcompanyI18n\x18\x16 \x03(\v25.api.base.tenant.SearchTenantRequest.CompanyI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\vcompanyI18n\x12y\n" +
+	"\vaddressI18n\x18\x17 \x03(\v25.api.base.tenant.SearchTenantRequest.AddressI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\vaddressI18n\x12y\n" +
+	"\vcontactI18n\x18\x18 \x03(\v25.api.base.tenant.SearchTenantRequest.ContactI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\vcontactI18n\x12%\n" +
 	"\vcontactMail\x18\x1a \x01(\tH\rR\vcontactMail\x88\x01\x01\x12'\n" +
 	"\fcontactPhone\x18\x1b \x01(\tH\x0eR\fcontactPhone\x88\x01\x01\x123\n" +
 	"\x12contactPhonePrefix\x18\x1c \x01(\tH\x0fR\x12contactPhonePrefix\x88\x01\x01\x12-\n" +
@@ -18288,15 +18285,15 @@ const file_base_tenant_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
 	"provinceIn\x18\xa9\x05 \x03(\tR\n" +
 	"provinceIn\x12\x17\n" +
-	"\x06cityIn\x18\xbd\x05 \x03(\tR\x06cityIn\x12[\n" +
-	"\fnameI18nLike\x18\x9f\a \x03(\v26.api.base.tenant.SearchTenantRequest.NameI18nLikeEntryR\fnameI18nLike\x12d\n" +
-	"\x0fnameI18nNotLike\x18\xa0\a \x03(\v29.api.base.tenant.SearchTenantRequest.NameI18nNotLikeEntryR\x0fnameI18nNotLike\x12d\n" +
-	"\x0fcompanyI18nLike\x18\xb3\a \x03(\v29.api.base.tenant.SearchTenantRequest.CompanyI18nLikeEntryR\x0fcompanyI18nLike\x12m\n" +
-	"\x12companyI18nNotLike\x18\xb4\a \x03(\v2<.api.base.tenant.SearchTenantRequest.CompanyI18nNotLikeEntryR\x12companyI18nNotLike\x12d\n" +
-	"\x0faddressI18nLike\x18\xc7\a \x03(\v29.api.base.tenant.SearchTenantRequest.AddressI18nLikeEntryR\x0faddressI18nLike\x12m\n" +
-	"\x12addressI18nNotLike\x18\xc8\a \x03(\v2<.api.base.tenant.SearchTenantRequest.AddressI18nNotLikeEntryR\x12addressI18nNotLike\x12d\n" +
-	"\x0fcontactI18nLike\x18\xdb\a \x03(\v29.api.base.tenant.SearchTenantRequest.ContactI18nLikeEntryR\x0fcontactI18nLike\x12m\n" +
-	"\x12contactI18nNotLike\x18\xdc\a \x03(\v2<.api.base.tenant.SearchTenantRequest.ContactI18nNotLikeEntryR\x12contactI18nNotLike\x12,\n" +
+	"\x06cityIn\x18\xbd\x05 \x03(\tR\x06cityIn\x12}\n" +
+	"\fnameI18nLike\x18\x9f\a \x03(\v26.api.base.tenant.SearchTenantRequest.NameI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\fnameI18nLike\x12\x86\x01\n" +
+	"\x0fnameI18nNotLike\x18\xa0\a \x03(\v29.api.base.tenant.SearchTenantRequest.NameI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x0fnameI18nNotLike\x12\x86\x01\n" +
+	"\x0fcompanyI18nLike\x18\xb3\a \x03(\v29.api.base.tenant.SearchTenantRequest.CompanyI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x0fcompanyI18nLike\x12\x8f\x01\n" +
+	"\x12companyI18nNotLike\x18\xb4\a \x03(\v2<.api.base.tenant.SearchTenantRequest.CompanyI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x12companyI18nNotLike\x12\x86\x01\n" +
+	"\x0faddressI18nLike\x18\xc7\a \x03(\v29.api.base.tenant.SearchTenantRequest.AddressI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x0faddressI18nLike\x12\x8f\x01\n" +
+	"\x12addressI18nNotLike\x18\xc8\a \x03(\v2<.api.base.tenant.SearchTenantRequest.AddressI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x12addressI18nNotLike\x12\x86\x01\n" +
+	"\x0fcontactI18nLike\x18\xdb\a \x03(\v29.api.base.tenant.SearchTenantRequest.ContactI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x0fcontactI18nLike\x12\x8f\x01\n" +
+	"\x12contactI18nNotLike\x18\xdc\a \x03(\v2<.api.base.tenant.SearchTenantRequest.ContactI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x12contactI18nNotLike\x12,\n" +
 	"\x0econtactMailNot\x18\xfc\a \x01(\tH\x1dR\x0econtactMailNot\x88\x01\x01\x12%\n" +
 	"\rcontactMailIn\x18\xfd\a \x03(\tR\rcontactMailIn\x12+\n" +
 	"\x10contactMailNotIn\x18\xfe\a \x03(\tR\x10contactMailNotIn\x12.\n" +

@@ -12057,7 +12057,7 @@ const file_base_tenant_v1_auto_portal_message_proto_rawDesc = "" +
 	"\b_summaryB\a\n" +
 	"\x05_logo\"d\n" +
 	"\x1bBatchAddTenantPortalRequest\x12E\n" +
-	"\x04data\x18\x01 \x03(\v2'.api.base.tenant.AddTenantPortalRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xea\x18\n" +
+	"\x04data\x18\x01 \x03(\v2'.api.base.tenant.AddTenantPortalRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\x99\x1a\n" +
 	"\x17EditTenantPortalRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\"\n" +
 	"\x04name\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x02\x18?H\x00R\x04name\x88\x01\x01\x12&\n" +
@@ -12072,16 +12072,15 @@ const file_base_tenant_v1_auto_portal_message_proto_rawDesc = "" +
 	"\n" +
 	"unitTypeID\x18\r \x01(\tB\a\xbaH\x04r\x02(?H\bR\n" +
 	"unitTypeID\x88\x01\x01\x12(\n" +
-	"\bregionID\x18\x0f \x01(\tB\a\xbaH\x04r\x02(\x0fH\tR\bregionID\x88\x01\x01\x12`\n" +
-	"\bnameI18n\x18\x15 \x03(\v26.api.base.tenant.EditTenantPortalRequest.NameI18nEntryB\f\xbaH\t\x9a\x01\x06*\x04r\x02\x18?R\bnameI18n\x12F\n" +
+	"\bregionID\x18\x0f \x01(\tB\a\xbaH\x04r\x02(\x0fH\tR\bregionID\x88\x01\x01\x12z\n" +
+	"\bnameI18n\x18\x15 \x03(\v26.api.base.tenant.EditTenantPortalRequest.NameI18nEntryB&\xbaH#\x9a\x01 \"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x04r\x02\x18?R\bnameI18n\x12F\n" +
 	"\x1bnameI18nIgnoreUpdateIfEmpty\x18\x99\a \x01(\bH\n" +
-	"R\x1bnameI18nIgnoreUpdateIfEmpty\x88\x01\x01\x12i\n" +
-	"\vcompanyI18n\x18\x16 \x03(\v29.api.base.tenant.EditTenantPortalRequest.CompanyI18nEntryB\f\xbaH\t\x9a\x01\x06*\x04r\x02\x18\x7fR\vcompanyI18n\x12L\n" +
-	"\x1ecompanyI18nIgnoreUpdateIfEmpty\x18\xad\a \x01(\bH\vR\x1ecompanyI18nIgnoreUpdateIfEmpty\x88\x01\x01\x12j\n" +
-	"\vaddressI18n\x18\x17 \x03(\v29.api.base.tenant.EditTenantPortalRequest.AddressI18nEntryB\r\xbaH\n" +
-	"\x9a\x01\a*\x05r\x03\x18\xff\x03R\vaddressI18n\x12L\n" +
-	"\x1eaddressI18nIgnoreUpdateIfEmpty\x18\xc1\a \x01(\bH\fR\x1eaddressI18nIgnoreUpdateIfEmpty\x88\x01\x01\x12i\n" +
-	"\vcontactI18n\x18\x18 \x03(\v29.api.base.tenant.EditTenantPortalRequest.ContactI18nEntryB\f\xbaH\t\x9a\x01\x06*\x04r\x02\x18?R\vcontactI18n\x12L\n" +
+	"R\x1bnameI18nIgnoreUpdateIfEmpty\x88\x01\x01\x12\x83\x01\n" +
+	"\vcompanyI18n\x18\x16 \x03(\v29.api.base.tenant.EditTenantPortalRequest.CompanyI18nEntryB&\xbaH#\x9a\x01 \"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x04r\x02\x18\x7fR\vcompanyI18n\x12L\n" +
+	"\x1ecompanyI18nIgnoreUpdateIfEmpty\x18\xad\a \x01(\bH\vR\x1ecompanyI18nIgnoreUpdateIfEmpty\x88\x01\x01\x12\x84\x01\n" +
+	"\vaddressI18n\x18\x17 \x03(\v29.api.base.tenant.EditTenantPortalRequest.AddressI18nEntryB'\xbaH$\x9a\x01!\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x05r\x03\x18\xff\x03R\vaddressI18n\x12L\n" +
+	"\x1eaddressI18nIgnoreUpdateIfEmpty\x18\xc1\a \x01(\bH\fR\x1eaddressI18nIgnoreUpdateIfEmpty\x88\x01\x01\x12\x83\x01\n" +
+	"\vcontactI18n\x18\x18 \x03(\v29.api.base.tenant.EditTenantPortalRequest.ContactI18nEntryB&\xbaH#\x9a\x01 \"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x04r\x02\x18?R\vcontactI18n\x12L\n" +
 	"\x1econtactI18nIgnoreUpdateIfEmpty\x18\xd5\a \x01(\bH\rR\x1econtactI18nIgnoreUpdateIfEmpty\x88\x01\x01\x12~\n" +
 	"\vcontactMail\x18\x1a \x01(\tBW\xbaHT\xba\x01M\n" +
 	"\x13tenant.contact_mail\x12\x18须为空或有效邮箱\x1a\x1cthis == '' || this.isEmail()r\x02(?H\x0eR\vcontactMail\x88\x01\x01\x120\n" +
@@ -12098,10 +12097,10 @@ const file_base_tenant_v1_auto_portal_message_proto_rawDesc = "" +
 	"\asummary\x18\xd9\x01 \x01(\tH\x14R\asummary\x88\x01\x01\x12\"\n" +
 	"\x04logo\x18\xea\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\aH\x15R\x04logo\x88\x01\x01\x12%\n" +
 	"\x06tagIDs\x18\xfa\x01 \x03(\tB\f\xbaH\t\x92\x01\x06\"\x04r\x02\x18?R\x06tagIDs\x12=\n" +
-	"\x19tagIDsIgnoreUpdateIfEmpty\x18\xfd* \x01(\bR\x19tagIDsIgnoreUpdateIfEmpty\x12V\n" +
-	"\textraI18n\x18\xac\x02 \x03(\v27.api.base.tenant.EditTenantPortalRequest.ExtraI18nEntryR\textraI18n\x12H\n" +
-	"\x1cextraI18nIgnoreUpdateIfEmpty\x18\xe52 \x01(\bH\x16R\x1cextraI18nIgnoreUpdateIfEmpty\x88\x01\x01\x12\\\n" +
-	"\vsummaryI18n\x18\xae\x02 \x03(\v29.api.base.tenant.EditTenantPortalRequest.SummaryI18nEntryR\vsummaryI18n\x12L\n" +
+	"\x19tagIDsIgnoreUpdateIfEmpty\x18\xfd* \x01(\bR\x19tagIDsIgnoreUpdateIfEmpty\x12x\n" +
+	"\textraI18n\x18\xac\x02 \x03(\v27.api.base.tenant.EditTenantPortalRequest.ExtraI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\textraI18n\x12H\n" +
+	"\x1cextraI18nIgnoreUpdateIfEmpty\x18\xe52 \x01(\bH\x16R\x1cextraI18nIgnoreUpdateIfEmpty\x88\x01\x01\x12~\n" +
+	"\vsummaryI18n\x18\xae\x02 \x03(\v29.api.base.tenant.EditTenantPortalRequest.SummaryI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\vsummaryI18n\x12L\n" +
 	"\x1esummaryI18nIgnoreUpdateIfEmpty\x18\x8d3 \x01(\bH\x17R\x1esummaryI18nIgnoreUpdateIfEmpty\x88\x01\x01\x1a;\n" +
 	"\rNameI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +

@@ -158,4 +158,44 @@ func TestAuthMiddleResolvesDefaultAndExplicitIdentityAndStripsSpoofing(t *testin
 	})(badCtx, nil)
 	require.Error(t, err)
 	require.True(t, fault.IsForbidden(err))
+
+	// 5. gray 接口未携带认证头时按匿名放行；携带畸形或失效令牌时严禁降级为匿名。
+	anonGrayCtx := transport.NewServerContext(
+		metadata.NewServerContext(context.Background(), metadata.Metadata{
+			meta.TenantIDHeader: {"tenant-a"},
+		}),
+		&fakeTransport{op: "/gray/op", header: fakeHeader(http.Header{})},
+	)
+	_, err = mw(func(ctx context.Context, _ any) (any, error) {
+		_, verified := VerifiedIdentityCode(ctx)
+		require.False(t, verified)
+		return "ok", nil
+	})(anonGrayCtx, nil)
+	require.NoError(t, err)
+
+	blankBearerHdr := http.Header{}
+	blankBearerHdr.Set("Authorization", "Bearer   ")
+	blankBearerGrayCtx := transport.NewServerContext(
+		metadata.NewServerContext(context.Background(), metadata.Metadata{
+			meta.TenantIDHeader: {"tenant-a"},
+		}),
+		&fakeTransport{op: "/gray/op", header: fakeHeader(blankBearerHdr)},
+	)
+	_, err = mw(func(context.Context, any) (any, error) {
+		return "unexpected-anonymous-fallback", nil
+	})(blankBearerGrayCtx, nil)
+	require.Error(t, err)
+	require.True(t, fault.IsUnauthorized(err))
+
+	failedVerifyGrayCtx := transport.NewServerContext(
+		metadata.NewServerContext(context.Background(), metadata.Metadata{
+			meta.TenantIDHeader: {"tenant-a"},
+		}),
+		&fakeTransport{op: "/gray/op", header: fakeHeader(badHdr)},
+	)
+	_, err = mw(func(context.Context, any) (any, error) {
+		return "unexpected-anonymous-fallback", nil
+	})(failedVerifyGrayCtx, nil)
+	require.Error(t, err)
+	require.True(t, fault.IsForbidden(err))
 }

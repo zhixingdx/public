@@ -22839,14 +22839,14 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xdc\b\n" +
+	"\t_pageSize\"\x98\t\n" +
 	"\rAppDraftInput\x12O\n" +
 	"\achannel\x18\x03 \x01(\tB0\xbaH-r+R\x03webR\x02h5R\x03appR\vminiprogramR\adesktopR\x05embedH\x00R\achannel\x88\x01\x01\x127\n" +
 	"\n" +
 	"components\x18\f \x01(\v2\x17.google.protobuf.StructR\n" +
 	"components\x12.\n" +
-	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12P\n" +
-	"\textraI18n\x18\xac\x02 \x03(\v21.api.shared.frontend.AppDraftInput.ExtraI18nEntryR\textraI18n\x12(\n" +
+	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12r\n" +
+	"\textraI18n\x18\xac\x02 \x03(\v21.api.shared.frontend.AppDraftInput.ExtraI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\textraI18n\x12(\n" +
 	"\afavicon\x18\xeb\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\aH\x01R\afavicon\x88\x01\x01\x12\x1e\n" +
 	"\x03icp\x18\b \x01(\tB\a\xbaH\x04r\x02(?H\x02R\x03icp\x88\x01\x01\x12/\n" +
 	"\x06layout\x18\r \x01(\v2\x17.google.protobuf.StructR\x06layout\x12\"\n" +
@@ -22854,9 +22854,8 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\fminiPlatform\x18\x05 \x01(\tBW\xbaHTrRR\x06wechatR\x02jdR\x05baiduR\x06alipayR\x06douyinR\x02qqR\bdingtalkR\x05wecomR\talipayiotR\x06feishuR\x05otherH\x04R\fminiPlatform\x88\x01\x01\x12_\n" +
 	"\bplatform\x18\x04 \x01(\tB>\xbaH;r9R\aandroidR\x03iosR\x03macR\awindowsR\x05linuxR\x03PadR\x03POSR\x03PDAR\x05otherH\x05R\bplatform\x88\x01\x01\x12-\n" +
 	"\x05theme\x18\t \x01(\v2\x17.google.protobuf.StructR\x05theme\x12\"\n" +
-	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12_\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v21.api.shared.frontend.AppDraftInput.TitleI18nEntryB\r\xbaH\n" +
-	"\x9a\x01\a*\x05r\x03\x18\xff\x03R\ttitleI18n\x12\"\n" +
+	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12y\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v21.api.shared.frontend.AppDraftInput.TitleI18nEntryB'\xbaH$\x9a\x01!\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x05r\x03\x18\xff\x03R\ttitleI18n\x12\"\n" +
 	"\x05uiLib\x18\v \x01(\tB\a\xbaH\x04r\x02(\x7fH\x06R\x05uiLib\x88\x01\x01\x1aU\n" +
 	"\x0eExtraI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12-\n" +
@@ -23047,7 +23046,7 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"6\n" +
 	"\x16MultiAppVersionRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xec\x1b\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xd4\x1c\n" +
 	"\x16QueryAppVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x19\n" +
 	"\x05appID\x18\x02 \x01(\tH\x01R\x05appID\x88\x01\x01\x12O\n" +
@@ -23072,8 +23071,8 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"deprecatedH\x0eR\x06status\x88\x01\x01\x12&\n" +
 	"\vcontentHash\x18\xf1\x01 \x01(\tH\x0fR\vcontentHash\x88\x01\x01\x12*\n" +
 	"\rpublishedTime\x18\xf2\x01 \x01(\x03H\x10R\rpublishedTime\x88\x01\x01\x120\n" +
-	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\x11R\x10publishedByStaff\x88\x01\x01\x12Y\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v2:.api.shared.frontend.QueryAppVersionRequest.TitleI18nEntryR\ttitleI18n\x12\x1a\n" +
+	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\x11R\x10publishedByStaff\x88\x01\x01\x12{\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v2:.api.shared.frontend.QueryAppVersionRequest.TitleI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\ttitleI18n\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\x12R\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12\x19\n" +
@@ -23115,9 +23114,9 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H$R\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
 	"\x10publishedTimeGte\x18\xe0) \x01(\x03H%R\x10publishedTimeGte\x88\x01\x01\x12.\n" +
 	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H&R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
-	"\x10publishedTimeLte\x18\xe2) \x01(\x03H'R\x10publishedTimeLte\x88\x01\x01\x12e\n" +
-	"\rtitleI18nLike\x18\xbb3 \x03(\v2>.api.shared.frontend.QueryAppVersionRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12n\n" +
-	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2A.api.shared.frontend.QueryAppVersionRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12%\n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H'R\x10publishedTimeLte\x88\x01\x01\x12\x87\x01\n" +
+	"\rtitleI18nLike\x18\xbb3 \x03(\v2>.api.shared.frontend.QueryAppVersionRequest.TitleI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\rtitleI18nLike\x12\x90\x01\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2A.api.shared.frontend.QueryAppVersionRequest.TitleI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x10titleI18nNotLike\x12%\n" +
 	"\x05limit\x18e \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H(R\x05limit\x88\x01\x01\x12$\n" +
 	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H)R\x06offset\x88\x01\x01\x126\n" +
@@ -23174,7 +23173,7 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x10_publishedTimeLtB\x13\n" +
 	"\x11_publishedTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xeb\x1b\n" +
+	"\a_offset\"\xd3\x1c\n" +
 	"\x15ListAppVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x19\n" +
 	"\x05appID\x18\x02 \x01(\tH\x01R\x05appID\x88\x01\x01\x12O\n" +
@@ -23199,8 +23198,8 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"deprecatedH\x0eR\x06status\x88\x01\x01\x12&\n" +
 	"\vcontentHash\x18\xf1\x01 \x01(\tH\x0fR\vcontentHash\x88\x01\x01\x12*\n" +
 	"\rpublishedTime\x18\xf2\x01 \x01(\x03H\x10R\rpublishedTime\x88\x01\x01\x120\n" +
-	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\x11R\x10publishedByStaff\x88\x01\x01\x12X\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v29.api.shared.frontend.ListAppVersionRequest.TitleI18nEntryR\ttitleI18n\x12\x1a\n" +
+	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\x11R\x10publishedByStaff\x88\x01\x01\x12z\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v29.api.shared.frontend.ListAppVersionRequest.TitleI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\ttitleI18n\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\x12R\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12\x19\n" +
@@ -23242,9 +23241,9 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H$R\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
 	"\x10publishedTimeGte\x18\xe0) \x01(\x03H%R\x10publishedTimeGte\x88\x01\x01\x12.\n" +
 	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H&R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
-	"\x10publishedTimeLte\x18\xe2) \x01(\x03H'R\x10publishedTimeLte\x88\x01\x01\x12d\n" +
-	"\rtitleI18nLike\x18\xbb3 \x03(\v2=.api.shared.frontend.ListAppVersionRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12m\n" +
-	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2@.api.shared.frontend.ListAppVersionRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12 \n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H'R\x10publishedTimeLte\x88\x01\x01\x12\x86\x01\n" +
+	"\rtitleI18nLike\x18\xbb3 \x03(\v2=.api.shared.frontend.ListAppVersionRequest.TitleI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\rtitleI18nLike\x12\x8f\x01\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2@.api.shared.frontend.ListAppVersionRequest.TitleI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x10titleI18nNotLike\x12 \n" +
 	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H(R\x04page\x88\x01\x01\x12+\n" +
 	"\bpageSize\x18h \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H)R\bpageSize\x88\x01\x01\x126\n" +
@@ -23485,12 +23484,11 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\x91\x02\n" +
+	"\t_pageSize\"\xac\x02\n" +
 	"\x14DataSchemaDraftInput\x12/\n" +
 	"\x06schema\x18\x05 \x01(\v2\x17.google.protobuf.StructR\x06schema\x12\"\n" +
-	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12f\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v28.api.shared.frontend.DataSchemaDraftInput.TitleI18nEntryB\r\xbaH\n" +
-	"\x9a\x01\a*\x05r\x03\x18\xff\x03R\ttitleI18n\x1a<\n" +
+	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12\x80\x01\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v28.api.shared.frontend.DataSchemaDraftInput.TitleI18nEntryB'\xbaH$\x9a\x01!\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x05r\x03\x18\xff\x03R\ttitleI18n\x1a<\n" +
 	"\x0eTitleI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xab\x01\n" +
@@ -23740,13 +23738,12 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xce\x02\n" +
+	"\t_pageSize\"\xe9\x02\n" +
 	"\x14DictionaryDraftInput\x121\n" +
 	"\aoptions\x18\x03 \x03(\v2\x17.google.protobuf.StructR\aoptions\x129\n" +
 	"\voptionsI18n\x18\x04 \x01(\v2\x17.google.protobuf.StructR\voptionsI18n\x12\"\n" +
-	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12f\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v28.api.shared.frontend.DictionaryDraftInput.TitleI18nEntryB\r\xbaH\n" +
-	"\x9a\x01\a*\x05r\x03\x18\xff\x03R\ttitleI18n\x1a<\n" +
+	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12\x80\x01\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v28.api.shared.frontend.DictionaryDraftInput.TitleI18nEntryB'\xbaH$\x9a\x01!\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x05r\x03\x18\xff\x03R\ttitleI18n\x1a<\n" +
 	"\x0eTitleI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xbb\x04\n" +
@@ -23856,7 +23853,7 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"=\n" +
 	"\x1dMultiDictionaryVersionRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\x88\x19\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xf1\x19\n" +
 	"\x1dQueryDictionaryVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12'\n" +
 	"\fdictionaryID\x18\x02 \x01(\tH\x01R\fdictionaryID\x88\x01\x01\x12$\n" +
@@ -23876,8 +23873,8 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\vcontentHash\x18\xf1\x01 \x01(\tH\n" +
 	"R\vcontentHash\x88\x01\x01\x12*\n" +
 	"\rpublishedTime\x18\xf2\x01 \x01(\x03H\vR\rpublishedTime\x88\x01\x01\x120\n" +
-	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\fR\x10publishedByStaff\x88\x01\x01\x12`\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v2A.api.shared.frontend.QueryDictionaryVersionRequest.TitleI18nEntryR\ttitleI18n\x12\x1a\n" +
+	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\fR\x10publishedByStaff\x88\x01\x01\x12\x82\x01\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v2A.api.shared.frontend.QueryDictionaryVersionRequest.TitleI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\ttitleI18n\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\rR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12'\n" +
@@ -23919,9 +23916,9 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H\x1fR\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
 	"\x10publishedTimeGte\x18\xe0) \x01(\x03H R\x10publishedTimeGte\x88\x01\x01\x12.\n" +
 	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H!R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
-	"\x10publishedTimeLte\x18\xe2) \x01(\x03H\"R\x10publishedTimeLte\x88\x01\x01\x12l\n" +
-	"\rtitleI18nLike\x18\xbb3 \x03(\v2E.api.shared.frontend.QueryDictionaryVersionRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12u\n" +
-	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2H.api.shared.frontend.QueryDictionaryVersionRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12%\n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H\"R\x10publishedTimeLte\x88\x01\x01\x12\x8e\x01\n" +
+	"\rtitleI18nLike\x18\xbb3 \x03(\v2E.api.shared.frontend.QueryDictionaryVersionRequest.TitleI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\rtitleI18nLike\x12\x97\x01\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2H.api.shared.frontend.QueryDictionaryVersionRequest.TitleI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x10titleI18nNotLike\x12%\n" +
 	"\x05limit\x18e \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H#R\x05limit\x88\x01\x01\x12$\n" +
 	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H$R\x06offset\x88\x01\x01\x126\n" +
@@ -23972,7 +23969,7 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x10_publishedTimeLtB\x13\n" +
 	"\x11_publishedTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\x87\x19\n" +
+	"\a_offset\"\xf0\x19\n" +
 	"\x1cListDictionaryVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12'\n" +
 	"\fdictionaryID\x18\x02 \x01(\tH\x01R\fdictionaryID\x88\x01\x01\x12$\n" +
@@ -23992,8 +23989,8 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\vcontentHash\x18\xf1\x01 \x01(\tH\n" +
 	"R\vcontentHash\x88\x01\x01\x12*\n" +
 	"\rpublishedTime\x18\xf2\x01 \x01(\x03H\vR\rpublishedTime\x88\x01\x01\x120\n" +
-	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\fR\x10publishedByStaff\x88\x01\x01\x12_\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v2@.api.shared.frontend.ListDictionaryVersionRequest.TitleI18nEntryR\ttitleI18n\x12\x1a\n" +
+	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\fR\x10publishedByStaff\x88\x01\x01\x12\x81\x01\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v2@.api.shared.frontend.ListDictionaryVersionRequest.TitleI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\ttitleI18n\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\rR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12'\n" +
@@ -24035,9 +24032,9 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H\x1fR\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
 	"\x10publishedTimeGte\x18\xe0) \x01(\x03H R\x10publishedTimeGte\x88\x01\x01\x12.\n" +
 	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H!R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
-	"\x10publishedTimeLte\x18\xe2) \x01(\x03H\"R\x10publishedTimeLte\x88\x01\x01\x12k\n" +
-	"\rtitleI18nLike\x18\xbb3 \x03(\v2D.api.shared.frontend.ListDictionaryVersionRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12t\n" +
-	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2G.api.shared.frontend.ListDictionaryVersionRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12 \n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H\"R\x10publishedTimeLte\x88\x01\x01\x12\x8d\x01\n" +
+	"\rtitleI18nLike\x18\xbb3 \x03(\v2D.api.shared.frontend.ListDictionaryVersionRequest.TitleI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\rtitleI18nLike\x12\x96\x01\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2G.api.shared.frontend.ListDictionaryVersionRequest.TitleI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x10titleI18nNotLike\x12 \n" +
 	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H#R\x04page\x88\x01\x01\x12+\n" +
 	"\bpageSize\x18h \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H$R\bpageSize\x88\x01\x01\x126\n" +
@@ -24286,7 +24283,7 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xd9\f\n" +
+	"\t_pageSize\"\x95\r\n" +
 	"\x10EntityDraftInput\x12@\n" +
 	"\x03api\x18\n" +
 	" \x03(\v2..api.shared.frontend.EntityDraftInput.ApiEntryR\x03api\x12'\n" +
@@ -24297,16 +24294,16 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x13defaultDetailValues\x18\r \x01(\v2\x17.google.protobuf.StructR\x13defaultDetailValues\x12E\n" +
 	"\x11defaultFormValues\x18\v \x01(\v2\x17.google.protobuf.StructR\x11defaultFormValues\x12G\n" +
 	"\x12defaultQueryValues\x18\f \x01(\v2\x17.google.protobuf.StructR\x12defaultQueryValues\x12.\n" +
-	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12S\n" +
-	"\textraI18n\x18\xac\x02 \x03(\v24.api.shared.frontend.EntityDraftInput.ExtraI18nEntryR\textraI18n\x12[\n" +
+	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12u\n" +
+	"\textraI18n\x18\xac\x02 \x03(\v24.api.shared.frontend.EntityDraftInput.ExtraI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\textraI18n\x12[\n" +
 	"\ffieldsConfig\x18\t \x03(\v27.api.shared.frontend.EntityDraftInput.FieldsConfigEntryR\ffieldsConfig\x12[\n" +
 	"\fi18nFieldMap\x18\x0e \x03(\v27.api.shared.frontend.EntityDraftInput.I18nFieldMapEntryR\fi18nFieldMap\x12;\n" +
 	"\fi18nInSchema\x18\x0f \x01(\v2\x17.google.protobuf.StructR\fi18nInSchema\x12=\n" +
 	"\ri18nOutSchema\x18\x10 \x01(\v2\x17.google.protobuf.StructR\ri18nOutSchema\x12\"\n" +
 	"\x05idKey\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x7fH\x00R\x05idKey\x88\x01\x01\x12$\n" +
 	"\x06idsKey\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x7fH\x01R\x06idsKey\x88\x01\x01\x12(\n" +
-	"\blabelKey\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x7fH\x02R\blabelKey\x88\x01\x01\x12]\n" +
-	"\bnameI18n\x18\x15 \x03(\v23.api.shared.frontend.EntityDraftInput.NameI18nEntryB\f\xbaH\t\x9a\x01\x06*\x04r\x02\x18\x7fR\bnameI18n\x12C\n" +
+	"\blabelKey\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x7fH\x02R\blabelKey\x88\x01\x01\x12w\n" +
+	"\bnameI18n\x18\x15 \x03(\v23.api.shared.frontend.EntityDraftInput.NameI18nEntryB&\xbaH#\x9a\x01 \"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x04r\x02\x18\x7fR\bnameI18n\x12C\n" +
 	"\x04path\x18\a \x03(\v2/.api.shared.frontend.EntityDraftInput.PathEntryR\x04path\x1a]\n" +
 	"\bApiEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12;\n" +
@@ -24908,16 +24905,15 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xbe\x04\n" +
+	"\t_pageSize\"\x82\x05\n" +
 	"\x10ObjectDraftInput\x12/\n" +
 	"\x06config\x18\x03 \x01(\v2\x17.google.protobuf.StructR\x06config\x121\n" +
-	"\acontent\x18\x04 \x01(\v2\x17.google.protobuf.StructR\acontent\x12X\n" +
-	"\vcontentI18n\x18\x05 \x03(\v26.api.shared.frontend.ObjectDraftInput.ContentI18nEntryR\vcontentI18n\x12\x1a\n" +
+	"\acontent\x18\x04 \x01(\v2\x17.google.protobuf.StructR\acontent\x12\x81\x01\n" +
+	"\vcontentI18n\x18\x05 \x03(\v26.api.shared.frontend.ObjectDraftInput.ContentI18nEntryB'\xbaH$\x9a\x01!\x10 \"\x1dr\x1b\x10\x01\x18#2\x15^[A-Za-z0-9_-]{1,35}$R\vcontentI18n\x12\x1a\n" +
 	"\bfavorite\x18\a \x01(\bR\bfavorite\x121\n" +
 	"\x0fschemaVersionID\x18\x06 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x0fschemaVersionID\x12\"\n" +
-	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12b\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v24.api.shared.frontend.ObjectDraftInput.TitleI18nEntryB\r\xbaH\n" +
-	"\x9a\x01\a*\x05r\x03\x18\xff\x03R\ttitleI18n\x1aW\n" +
+	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12|\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v24.api.shared.frontend.ObjectDraftInput.TitleI18nEntryB'\xbaH$\x9a\x01!\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x05r\x03\x18\xff\x03R\ttitleI18n\x1aW\n" +
 	"\x10ContentI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12-\n" +
 	"\x05value\x18\x02 \x01(\v2\x17.google.protobuf.StructR\x05value:\x028\x01\x1a<\n" +
@@ -25038,7 +25034,7 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"9\n" +
 	"\x19MultiObjectVersionRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\x84\x1a\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xec\x1a\n" +
 	"\x19QueryObjectVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
 	"\bobjectID\x18\x02 \x01(\tH\x01R\bobjectID\x88\x01\x01\x12-\n" +
@@ -25060,8 +25056,8 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"deprecatedH\vR\x06status\x88\x01\x01\x12&\n" +
 	"\vcontentHash\x18\xf1\x01 \x01(\tH\fR\vcontentHash\x88\x01\x01\x12*\n" +
 	"\rpublishedTime\x18\xf2\x01 \x01(\x03H\rR\rpublishedTime\x88\x01\x01\x120\n" +
-	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\x0eR\x10publishedByStaff\x88\x01\x01\x12\\\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v2=.api.shared.frontend.QueryObjectVersionRequest.TitleI18nEntryR\ttitleI18n\x12\x1a\n" +
+	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\x0eR\x10publishedByStaff\x88\x01\x01\x12~\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v2=.api.shared.frontend.QueryObjectVersionRequest.TitleI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\ttitleI18n\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\x0fR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12\x1f\n" +
@@ -25106,9 +25102,9 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H!R\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
 	"\x10publishedTimeGte\x18\xe0) \x01(\x03H\"R\x10publishedTimeGte\x88\x01\x01\x12.\n" +
 	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H#R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
-	"\x10publishedTimeLte\x18\xe2) \x01(\x03H$R\x10publishedTimeLte\x88\x01\x01\x12h\n" +
-	"\rtitleI18nLike\x18\xbb3 \x03(\v2A.api.shared.frontend.QueryObjectVersionRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12q\n" +
-	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2D.api.shared.frontend.QueryObjectVersionRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12%\n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H$R\x10publishedTimeLte\x88\x01\x01\x12\x8a\x01\n" +
+	"\rtitleI18nLike\x18\xbb3 \x03(\v2A.api.shared.frontend.QueryObjectVersionRequest.TitleI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\rtitleI18nLike\x12\x93\x01\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2D.api.shared.frontend.QueryObjectVersionRequest.TitleI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x10titleI18nNotLike\x12%\n" +
 	"\x05limit\x18e \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H%R\x05limit\x88\x01\x01\x12$\n" +
 	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H&R\x06offset\x88\x01\x01\x126\n" +
@@ -25161,7 +25157,7 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x10_publishedTimeLtB\x13\n" +
 	"\x11_publishedTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\x83\x1a\n" +
+	"\a_offset\"\xeb\x1a\n" +
 	"\x18ListObjectVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
 	"\bobjectID\x18\x02 \x01(\tH\x01R\bobjectID\x88\x01\x01\x12-\n" +
@@ -25183,8 +25179,8 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"deprecatedH\vR\x06status\x88\x01\x01\x12&\n" +
 	"\vcontentHash\x18\xf1\x01 \x01(\tH\fR\vcontentHash\x88\x01\x01\x12*\n" +
 	"\rpublishedTime\x18\xf2\x01 \x01(\x03H\rR\rpublishedTime\x88\x01\x01\x120\n" +
-	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\x0eR\x10publishedByStaff\x88\x01\x01\x12[\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v2<.api.shared.frontend.ListObjectVersionRequest.TitleI18nEntryR\ttitleI18n\x12\x1a\n" +
+	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\x0eR\x10publishedByStaff\x88\x01\x01\x12}\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v2<.api.shared.frontend.ListObjectVersionRequest.TitleI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\ttitleI18n\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\x0fR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12\x1f\n" +
@@ -25229,9 +25225,9 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H!R\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
 	"\x10publishedTimeGte\x18\xe0) \x01(\x03H\"R\x10publishedTimeGte\x88\x01\x01\x12.\n" +
 	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H#R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
-	"\x10publishedTimeLte\x18\xe2) \x01(\x03H$R\x10publishedTimeLte\x88\x01\x01\x12g\n" +
-	"\rtitleI18nLike\x18\xbb3 \x03(\v2@.api.shared.frontend.ListObjectVersionRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12p\n" +
-	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2C.api.shared.frontend.ListObjectVersionRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12 \n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H$R\x10publishedTimeLte\x88\x01\x01\x12\x89\x01\n" +
+	"\rtitleI18nLike\x18\xbb3 \x03(\v2@.api.shared.frontend.ListObjectVersionRequest.TitleI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\rtitleI18nLike\x12\x92\x01\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2C.api.shared.frontend.ListObjectVersionRequest.TitleI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x10titleI18nNotLike\x12 \n" +
 	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H%R\x04page\x88\x01\x01\x12+\n" +
 	"\bpageSize\x18h \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H&R\bpageSize\x88\x01\x01\x126\n" +
@@ -25360,7 +25356,7 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"9\n" +
 	"\x19MultiSchemaVersionRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xf8\x18\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xe0\x19\n" +
 	"\x19QuerySchemaVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12'\n" +
 	"\fdataSchemaID\x18\x02 \x01(\tH\x01R\fdataSchemaID\x88\x01\x01\x12$\n" +
@@ -25380,8 +25376,8 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\vcontentHash\x18\xf1\x01 \x01(\tH\n" +
 	"R\vcontentHash\x88\x01\x01\x12*\n" +
 	"\rpublishedTime\x18\xf2\x01 \x01(\x03H\vR\rpublishedTime\x88\x01\x01\x120\n" +
-	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\fR\x10publishedByStaff\x88\x01\x01\x12\\\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v2=.api.shared.frontend.QuerySchemaVersionRequest.TitleI18nEntryR\ttitleI18n\x12\x1a\n" +
+	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\fR\x10publishedByStaff\x88\x01\x01\x12~\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v2=.api.shared.frontend.QuerySchemaVersionRequest.TitleI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\ttitleI18n\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\rR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12'\n" +
@@ -25423,9 +25419,9 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H\x1fR\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
 	"\x10publishedTimeGte\x18\xe0) \x01(\x03H R\x10publishedTimeGte\x88\x01\x01\x12.\n" +
 	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H!R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
-	"\x10publishedTimeLte\x18\xe2) \x01(\x03H\"R\x10publishedTimeLte\x88\x01\x01\x12h\n" +
-	"\rtitleI18nLike\x18\xbb3 \x03(\v2A.api.shared.frontend.QuerySchemaVersionRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12q\n" +
-	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2D.api.shared.frontend.QuerySchemaVersionRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12%\n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H\"R\x10publishedTimeLte\x88\x01\x01\x12\x8a\x01\n" +
+	"\rtitleI18nLike\x18\xbb3 \x03(\v2A.api.shared.frontend.QuerySchemaVersionRequest.TitleI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\rtitleI18nLike\x12\x93\x01\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2D.api.shared.frontend.QuerySchemaVersionRequest.TitleI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x10titleI18nNotLike\x12%\n" +
 	"\x05limit\x18e \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H#R\x05limit\x88\x01\x01\x12$\n" +
 	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H$R\x06offset\x88\x01\x01\x126\n" +
@@ -25476,7 +25472,7 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x10_publishedTimeLtB\x13\n" +
 	"\x11_publishedTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xf7\x18\n" +
+	"\a_offset\"\xdf\x19\n" +
 	"\x18ListSchemaVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12'\n" +
 	"\fdataSchemaID\x18\x02 \x01(\tH\x01R\fdataSchemaID\x88\x01\x01\x12$\n" +
@@ -25496,8 +25492,8 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\vcontentHash\x18\xf1\x01 \x01(\tH\n" +
 	"R\vcontentHash\x88\x01\x01\x12*\n" +
 	"\rpublishedTime\x18\xf2\x01 \x01(\x03H\vR\rpublishedTime\x88\x01\x01\x120\n" +
-	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\fR\x10publishedByStaff\x88\x01\x01\x12[\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v2<.api.shared.frontend.ListSchemaVersionRequest.TitleI18nEntryR\ttitleI18n\x12\x1a\n" +
+	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\fR\x10publishedByStaff\x88\x01\x01\x12}\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v2<.api.shared.frontend.ListSchemaVersionRequest.TitleI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\ttitleI18n\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\rR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12'\n" +
@@ -25539,9 +25535,9 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H\x1fR\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
 	"\x10publishedTimeGte\x18\xe0) \x01(\x03H R\x10publishedTimeGte\x88\x01\x01\x12.\n" +
 	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H!R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
-	"\x10publishedTimeLte\x18\xe2) \x01(\x03H\"R\x10publishedTimeLte\x88\x01\x01\x12g\n" +
-	"\rtitleI18nLike\x18\xbb3 \x03(\v2@.api.shared.frontend.ListSchemaVersionRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12p\n" +
-	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2C.api.shared.frontend.ListSchemaVersionRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12 \n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H\"R\x10publishedTimeLte\x88\x01\x01\x12\x89\x01\n" +
+	"\rtitleI18nLike\x18\xbb3 \x03(\v2@.api.shared.frontend.ListSchemaVersionRequest.TitleI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\rtitleI18nLike\x12\x92\x01\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2C.api.shared.frontend.ListSchemaVersionRequest.TitleI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x10titleI18nNotLike\x12 \n" +
 	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H#R\x04page\x88\x01\x01\x12+\n" +
 	"\bpageSize\x18h \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H$R\bpageSize\x88\x01\x01\x126\n" +
@@ -25832,7 +25828,7 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xa3\b\n" +
+	"\t_pageSize\"\xdf\b\n" +
 	"\x0eViewDraftInput\x12=\n" +
 	"\rdefaultValues\x18\t \x01(\v2\x17.google.protobuf.StructR\rdefaultValues\x129\n" +
 	"\vdetailStore\x18\n" +
@@ -25840,17 +25836,16 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\bentityID\x18\a \x01(\tB\a\xbaH\x04r\x02(\x0fH\x00R\bentityID\x88\x01\x01\x12\x1f\n" +
 	"\bentityOp\x18\b \x01(\tH\x01R\bentityOp\x88\x01\x01\x126\n" +
 	"\x0fentityVersionID\x18\x13 \x01(\tB\a\xbaH\x04r\x02(\x0fH\x02R\x0fentityVersionID\x88\x01\x01\x12.\n" +
-	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12Q\n" +
-	"\textraI18n\x18\xac\x02 \x03(\v22.api.shared.frontend.ViewDraftInput.ExtraI18nEntryR\textraI18n\x12)\n" +
+	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12s\n" +
+	"\textraI18n\x18\xac\x02 \x03(\v22.api.shared.frontend.ViewDraftInput.ExtraI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\textraI18n\x12)\n" +
 	"\rnotPickValues\x18\f \x01(\bH\x03R\rnotPickValues\x88\x01\x01\x12\x1a\n" +
 	"\bomitKeys\x18\r \x03(\tR\bomitKeys\x12!\n" +
 	"\toperation\x18\x0e \x01(\tH\x04R\toperation\x88\x01\x01\x12/\n" +
 	"\x06schema\x18\x04 \x01(\v2\x17.google.protobuf.StructR\x06schema\x12-\n" +
 	"\x05scope\x18\x06 \x01(\v2\x17.google.protobuf.StructR\x05scope\x12-\n" +
 	"\x05store\x18\x05 \x01(\v2\x17.google.protobuf.StructR\x05store\x12\"\n" +
-	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12`\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v22.api.shared.frontend.ViewDraftInput.TitleI18nEntryB\r\xbaH\n" +
-	"\x9a\x01\a*\x05r\x03\x18\xff\x03R\ttitleI18n\x12/\n" +
+	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12z\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v22.api.shared.frontend.ViewDraftInput.TitleI18nEntryB'\xbaH$\x9a\x01!\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x05r\x03\x18\xff\x03R\ttitleI18n\x12/\n" +
 	"\x06values\x18\v \x01(\v2\x17.google.protobuf.StructR\x06values\x1aU\n" +
 	"\x0eExtraI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12-\n" +
@@ -26010,7 +26005,7 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"7\n" +
 	"\x17MultiViewVersionRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xd6\x1b\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xbe\x1c\n" +
 	"\x17QueryViewVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1b\n" +
 	"\x06viewID\x18\x02 \x01(\tH\x01R\x06viewID\x88\x01\x01\x12\x1f\n" +
@@ -26035,8 +26030,8 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"deprecatedH\x0eR\x06status\x88\x01\x01\x12&\n" +
 	"\vcontentHash\x18\xf1\x01 \x01(\tH\x0fR\vcontentHash\x88\x01\x01\x12*\n" +
 	"\rpublishedTime\x18\xf2\x01 \x01(\x03H\x10R\rpublishedTime\x88\x01\x01\x120\n" +
-	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\x11R\x10publishedByStaff\x88\x01\x01\x12Z\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v2;.api.shared.frontend.QueryViewVersionRequest.TitleI18nEntryR\ttitleI18n\x12\x1a\n" +
+	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\x11R\x10publishedByStaff\x88\x01\x01\x12|\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v2;.api.shared.frontend.QueryViewVersionRequest.TitleI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\ttitleI18n\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\x12R\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12\x1b\n" +
@@ -26083,9 +26078,9 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H$R\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
 	"\x10publishedTimeGte\x18\xe0) \x01(\x03H%R\x10publishedTimeGte\x88\x01\x01\x12.\n" +
 	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H&R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
-	"\x10publishedTimeLte\x18\xe2) \x01(\x03H'R\x10publishedTimeLte\x88\x01\x01\x12f\n" +
-	"\rtitleI18nLike\x18\xbb3 \x03(\v2?.api.shared.frontend.QueryViewVersionRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12o\n" +
-	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2B.api.shared.frontend.QueryViewVersionRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12%\n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H'R\x10publishedTimeLte\x88\x01\x01\x12\x88\x01\n" +
+	"\rtitleI18nLike\x18\xbb3 \x03(\v2?.api.shared.frontend.QueryViewVersionRequest.TitleI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\rtitleI18nLike\x12\x91\x01\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2B.api.shared.frontend.QueryViewVersionRequest.TitleI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x10titleI18nNotLike\x12%\n" +
 	"\x05limit\x18e \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H(R\x05limit\x88\x01\x01\x12$\n" +
 	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H)R\x06offset\x88\x01\x01\x126\n" +
@@ -26142,7 +26137,7 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x10_publishedTimeLtB\x13\n" +
 	"\x11_publishedTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xd5\x1b\n" +
+	"\a_offset\"\xbd\x1c\n" +
 	"\x16ListViewVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1b\n" +
 	"\x06viewID\x18\x02 \x01(\tH\x01R\x06viewID\x88\x01\x01\x12\x1f\n" +
@@ -26167,8 +26162,8 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"deprecatedH\x0eR\x06status\x88\x01\x01\x12&\n" +
 	"\vcontentHash\x18\xf1\x01 \x01(\tH\x0fR\vcontentHash\x88\x01\x01\x12*\n" +
 	"\rpublishedTime\x18\xf2\x01 \x01(\x03H\x10R\rpublishedTime\x88\x01\x01\x120\n" +
-	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\x11R\x10publishedByStaff\x88\x01\x01\x12Y\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v2:.api.shared.frontend.ListViewVersionRequest.TitleI18nEntryR\ttitleI18n\x12\x1a\n" +
+	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\x11R\x10publishedByStaff\x88\x01\x01\x12{\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v2:.api.shared.frontend.ListViewVersionRequest.TitleI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\ttitleI18n\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\x12R\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12\x1b\n" +
@@ -26215,9 +26210,9 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H$R\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
 	"\x10publishedTimeGte\x18\xe0) \x01(\x03H%R\x10publishedTimeGte\x88\x01\x01\x12.\n" +
 	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H&R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
-	"\x10publishedTimeLte\x18\xe2) \x01(\x03H'R\x10publishedTimeLte\x88\x01\x01\x12e\n" +
-	"\rtitleI18nLike\x18\xbb3 \x03(\v2>.api.shared.frontend.ListViewVersionRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12n\n" +
-	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2A.api.shared.frontend.ListViewVersionRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12 \n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H'R\x10publishedTimeLte\x88\x01\x01\x12\x87\x01\n" +
+	"\rtitleI18nLike\x18\xbb3 \x03(\v2>.api.shared.frontend.ListViewVersionRequest.TitleI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\rtitleI18nLike\x12\x90\x01\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2A.api.shared.frontend.ListViewVersionRequest.TitleI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x10titleI18nNotLike\x12 \n" +
 	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H(R\x04page\x88\x01\x01\x12+\n" +
 	"\bpageSize\x18h \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H)R\bpageSize\x88\x01\x01\x126\n" +

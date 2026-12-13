@@ -17,8 +17,16 @@ func TestStringCollectionBoundaries(t *testing.T) {
 		if d.Name == "coverI18n" {
 			s += "abc"
 		}
-		require.NoError(t, check(map[string]string{"en": "", "zh": s}))
+		require.NoError(t, check(map[string]string{"en": "", "zh": s, "zh-Hant-HK": "ok", "en_US": "ok", "default": "ok"}))
 		require.Error(t, check(map[string]string{"en": "", "zh": s + "a"}))
+		require.Error(t, check(map[string]string{`zh"')) OR 1=1--`: "ok"}))
+		require.Error(t, check(map[string]string{"*": "ok"}))
+		require.Error(t, check(map[string]string{strings.Repeat("a", 36): "ok"}))
+	}
+	for _, m := range []ent.Mixin{ContentI18n{}, SummaryI18n{}, MarkdownI18n{}} {
+		check := m.Fields()[0].Descriptor().Validators[0].(func(map[string]string) error)
+		require.NoError(t, check(map[string]string{"zh-CN": "正文"}))
+		require.Error(t, check(map[string]string{`zh' OR '1'='1`: "正文"}))
 	}
 	for _, tc := range []struct {
 		field ent.Field

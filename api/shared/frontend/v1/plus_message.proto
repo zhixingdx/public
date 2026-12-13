@@ -171,6 +171,6 @@ message SaveObjectDataRequest {
   google.protobuf.Struct content = 4 [(buf.validate.field).required = true];
   map<string, google.protobuf.Struct> contentI18n = 5 [(buf.validate.field).map = {
     max_pairs: 32,
-    keys: {string: {min_len: 1, max_len: 35}}
+    keys: {string: {min_len: 1, max_len: 35, pattern: "^[A-Za-z0-9_-]{1,35}$"}}
   }];
 }

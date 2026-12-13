@@ -125,6 +125,13 @@ message AddBuildingRequest {
   optional string kind = 4 [(buf.validate.field).string = {max_bytes: 127}];
   // 国际化名称
   map<string, string> nameI18n = 21 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
     values: {
       string: {max_len: 127}
     }
@@ -138,7 +145,15 @@ message AddBuildingRequest {
   // 简介
   optional string summary = 217;
   // 国际化扩展信息
-  map<string, google.protobuf.Struct> extraI18n = 300;
+  map<string, google.protobuf.Struct> extraI18n = 300 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
 }
 
 message BatchAddBuildingRequest {
@@ -159,6 +174,13 @@ message EditBuildingRequest {
   optional string kind = 4 [(buf.validate.field).string = {max_bytes: 127}];
   // 国际化名称
   map<string, string> nameI18n = 21 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
     values: {
       string: {max_len: 127}
     }
@@ -174,7 +196,15 @@ message EditBuildingRequest {
   // 简介
   optional string summary = 217;
   // 国际化扩展信息
-  map<string, google.protobuf.Struct> extraI18n = 300;
+  map<string, google.protobuf.Struct> extraI18n = 300 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 国际化扩展信息 为空时忽略更新
   bool extraI18nIgnoreUpdateIfEmpty = 6501;
 }
@@ -196,7 +226,15 @@ message ListBuildingRequest {
   // 类型
   optional string kind = 4;
   // 国际化名称
-  map<string, string> nameI18n = 21;
+  map<string, string> nameI18n = 21 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
@@ -219,9 +257,25 @@ message ListBuildingRequest {
   // 建筑名称 模糊匹配
   optional string nameLike = 547;
   // 国际化名称 模糊匹配
-  map<string, string> nameI18nLike = 927;
+  map<string, string> nameI18nLike = 927 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 国际化名称 模糊不匹配
-  map<string, string> nameI18nNotLike = 928;
+  map<string, string> nameI18nNotLike = 928 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -789,7 +843,15 @@ message AddRoomRequest {
   // 简介
   optional string summary = 217;
   // 国际化扩展信息
-  map<string, google.protobuf.Struct> extraI18n = 300;
+  map<string, google.protobuf.Struct> extraI18n = 300 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
 }
 
 message BatchAddRoomRequest {
@@ -833,7 +895,15 @@ message EditRoomRequest {
   // 简介
   optional string summary = 217;
   // 国际化扩展信息
-  map<string, google.protobuf.Struct> extraI18n = 300;
+  map<string, google.protobuf.Struct> extraI18n = 300 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
   // 国际化扩展信息 为空时忽略更新
   bool extraI18nIgnoreUpdateIfEmpty = 6501;
 

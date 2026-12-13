@@ -10192,7 +10192,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\x15OneAppByDomainRequest\x12\x1f\n" +
 	"\x06domain\x18\r \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x06domain\"=\n" +
 	"\x17MultiAppByDomainRequest\x12\"\n" +
-	"\adomains\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\adomains\"\xc0\v\n" +
+	"\adomains\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\adomains\"\xfc\v\n" +
 	"\rAddAppRequest\x12+\n" +
 	"\tappSecret\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\tappSecret\x88\x01\x01\x12O\n" +
 	"\achannel\x18\x04 \x01(\tB0\xbaH-r+R\x03webR\x02h5R\x03appR\vminiprogramR\adesktopR\x05embedH\x01R\achannel\x88\x01\x01\x12_\n" +
@@ -10216,10 +10216,9 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12\"\n" +
 	"\x04logo\x18\xea\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\aH\tR\x04logo\x88\x01\x01\x12(\n" +
 	"\afavicon\x18\xeb\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\aH\n" +
-	"R\afavicon\x88\x01\x01\x12J\n" +
-	"\textraI18n\x18\xac\x02 \x03(\v2+.api.base.user.AddAppRequest.ExtraI18nEntryR\textraI18n\x12Y\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v2+.api.base.user.AddAppRequest.TitleI18nEntryB\r\xbaH\n" +
-	"\x9a\x01\a*\x05r\x03\x18\xff\x03R\ttitleI18n\x1aU\n" +
+	"R\afavicon\x88\x01\x01\x12l\n" +
+	"\textraI18n\x18\xac\x02 \x03(\v2+.api.base.user.AddAppRequest.ExtraI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\textraI18n\x12s\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v2+.api.base.user.AddAppRequest.TitleI18nEntryB'\xbaH$\x9a\x01!\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x05r\x03\x18\xff\x03R\ttitleI18n\x1aU\n" +
 	"\x0eExtraI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12-\n" +
 	"\x05value\x18\x02 \x01(\v2\x17.google.protobuf.StructR\x05value:\x028\x01\x1a<\n" +
@@ -10241,7 +10240,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\a_remarkB\a\n" +
 	"\x05_logoB\n" +
 	"\n" +
-	"\b_favicon\"\xc8\x0e\n" +
+	"\b_favicon\"\x84\x0f\n" +
 	"\x0eEditAppRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12+\n" +
 	"\tappSecret\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\tappSecret\x88\x01\x01\x12O\n" +
@@ -10268,11 +10267,10 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12$\n" +
 	"\x05title\x18\xdb\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03H\fR\x05title\x88\x01\x01\x12\"\n" +
 	"\x04logo\x18\xea\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\aH\rR\x04logo\x88\x01\x01\x12(\n" +
-	"\afavicon\x18\xeb\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\aH\x0eR\afavicon\x88\x01\x01\x12K\n" +
-	"\textraI18n\x18\xac\x02 \x03(\v2,.api.base.user.EditAppRequest.ExtraI18nEntryR\textraI18n\x12C\n" +
-	"\x1cextraI18nIgnoreUpdateIfEmpty\x18\xe52 \x01(\bR\x1cextraI18nIgnoreUpdateIfEmpty\x12Z\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v2,.api.base.user.EditAppRequest.TitleI18nEntryB\r\xbaH\n" +
-	"\x9a\x01\a*\x05r\x03\x18\xff\x03R\ttitleI18n\x12C\n" +
+	"\afavicon\x18\xeb\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\aH\x0eR\afavicon\x88\x01\x01\x12m\n" +
+	"\textraI18n\x18\xac\x02 \x03(\v2,.api.base.user.EditAppRequest.ExtraI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\textraI18n\x12C\n" +
+	"\x1cextraI18nIgnoreUpdateIfEmpty\x18\xe52 \x01(\bR\x1cextraI18nIgnoreUpdateIfEmpty\x12t\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v2,.api.base.user.EditAppRequest.TitleI18nEntryB'\xbaH$\x9a\x01!\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x05r\x03\x18\xff\x03R\ttitleI18n\x12C\n" +
 	"\x1ctitleI18nIgnoreUpdateIfEmpty\x18\xb53 \x01(\bR\x1ctitleI18nIgnoreUpdateIfEmpty\x1aU\n" +
 	"\x0eExtraI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12-\n" +
@@ -10301,7 +10299,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
 	"\b_favicon\"R\n" +
 	"\x13BatchEditAppRequest\x12;\n" +
-	"\x04data\x18\x01 \x03(\v2\x1d.api.base.user.EditAppRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xd5\x17\n" +
+	"\x04data\x18\x01 \x03(\v2\x1d.api.base.user.EditAppRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xbc\x18\n" +
 	"\x0fQueryAppRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12O\n" +
 	"\achannel\x18\x04 \x01(\tB0\xbaH-r+R\x03webR\x02h5R\x03appR\vminiprogramR\adesktopR\x05embedH\x01R\achannel\x88\x01\x01\x12_\n" +
@@ -10330,8 +10328,8 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\rR\x06remark\x88\x01\x01\x12\x1a\n" +
 	"\x05title\x18\xdb\x01 \x01(\tH\x0eR\x05title\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x0fR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x10R\x0eupdaterByStaff\x88\x01\x01\x12L\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v2-.api.base.user.QueryAppRequest.TitleI18nEntryR\ttitleI18n\x12\x1a\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x10R\x0eupdaterByStaff\x88\x01\x01\x12n\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v2-.api.base.user.QueryAppRequest.TitleI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\ttitleI18n\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\x11R\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12)\n" +
@@ -10355,9 +10353,9 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x1eR\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12X\n" +
-	"\rtitleI18nLike\x18\xbb3 \x03(\v21.api.base.user.QueryAppRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12a\n" +
-	"\x10titleI18nNotLike\x18\xbc3 \x03(\v24.api.base.user.QueryAppRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12%\n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12z\n" +
+	"\rtitleI18nLike\x18\xbb3 \x03(\v21.api.base.user.QueryAppRequest.TitleI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\rtitleI18nLike\x12\x83\x01\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v24.api.base.user.QueryAppRequest.TitleI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x10titleI18nNotLike\x12%\n" +
 	"\x05limit\x18e \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1fR\x05limit\x88\x01\x01\x12$\n" +
 	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H R\x06offset\x88\x01\x01\x126\n" +
@@ -10407,7 +10405,7 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xd4\x17\n" +
+	"\a_offset\"\xbb\x18\n" +
 	"\x0eListAppRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12O\n" +
 	"\achannel\x18\x04 \x01(\tB0\xbaH-r+R\x03webR\x02h5R\x03appR\vminiprogramR\adesktopR\x05embedH\x01R\achannel\x88\x01\x01\x12_\n" +
@@ -10436,8 +10434,8 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\x06remark\x18\xd6\x01 \x01(\tH\rR\x06remark\x88\x01\x01\x12\x1a\n" +
 	"\x05title\x18\xdb\x01 \x01(\tH\x0eR\x05title\x88\x01\x01\x12,\n" +
 	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x0fR\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
-	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x10R\x0eupdaterByStaff\x88\x01\x01\x12K\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v2,.api.base.user.ListAppRequest.TitleI18nEntryR\ttitleI18n\x12\x1a\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x10R\x0eupdaterByStaff\x88\x01\x01\x12m\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v2,.api.base.user.ListAppRequest.TitleI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\ttitleI18n\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\x11R\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12)\n" +
@@ -10461,9 +10459,9 @@ const file_base_user_v1_auto_message_proto_rawDesc = "" +
 	"\x13creatorByStaffNotIn\x18\xa6& \x03(\tR\x13creatorByStaffNotIn\x122\n" +
 	"\x11updaterByStaffNot\x18\xb8& \x01(\tH\x1eR\x11updaterByStaffNot\x88\x01\x01\x12+\n" +
 	"\x10updaterByStaffIn\x18\xb9& \x03(\tR\x10updaterByStaffIn\x121\n" +
-	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12W\n" +
-	"\rtitleI18nLike\x18\xbb3 \x03(\v20.api.base.user.ListAppRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12`\n" +
-	"\x10titleI18nNotLike\x18\xbc3 \x03(\v23.api.base.user.ListAppRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12 \n" +
+	"\x13updaterByStaffNotIn\x18\xba& \x03(\tR\x13updaterByStaffNotIn\x12y\n" +
+	"\rtitleI18nLike\x18\xbb3 \x03(\v20.api.base.user.ListAppRequest.TitleI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\rtitleI18nLike\x12\x82\x01\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v23.api.base.user.ListAppRequest.TitleI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x10titleI18nNotLike\x12 \n" +
 	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x1fR\x04page\x88\x01\x01\x12+\n" +
 	"\bpageSize\x18h \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H R\bpageSize\x88\x01\x01\x126\n" +

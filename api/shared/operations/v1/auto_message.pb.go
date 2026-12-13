@@ -13842,15 +13842,14 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"4\n" +
 	"\x14MultiActivityRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\x98\x13\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xe9\x14\n" +
 	"\x12AddActivityRequest\x12.\n" +
 	"\vcategoryIDs\x18\x02 \x03(\tB\f\xbaH\t\x92\x01\x06\"\x04r\x02(\x0fR\vcategoryIDs\x12!\n" +
 	"\tstartDate\x18\x03 \x01(\x03H\x00R\tstartDate\x88\x01\x01\x12\x1d\n" +
 	"\aendDate\x18\x04 \x01(\x03H\x01R\aendDate\x88\x01\x01\x126\n" +
 	"\x0fschemaVersionID\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fH\x02R\x0fschemaVersionID\x88\x01\x01\x12#\n" +
-	"\x05place\x18\x06 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x03R\x05place\x88\x01\x01\x12e\n" +
-	"\tplaceI18n\x18\a \x03(\v28.api.shared.operations.AddActivityRequest.PlaceI18nEntryB\r\xbaH\n" +
-	"\x9a\x01\a*\x05r\x03\x18\xff\x01R\tplaceI18n\x12!\n" +
+	"\x05place\x18\x06 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x03R\x05place\x88\x01\x01\x12\x7f\n" +
+	"\tplaceI18n\x18\a \x03(\v28.api.shared.operations.AddActivityRequest.PlaceI18nEntryB'\xbaH$\x9a\x01!\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x05r\x03\x18\xff\x01R\tplaceI18n\x12!\n" +
 	"\tcanSignup\x18\b \x01(\bH\x04R\tcanSignup\x88\x01\x01\x12'\n" +
 	"\ajumpURL\x18\t \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\x05R\ajumpURL\x88\x01\x01\x12!\n" +
 	"\tneedLogin\x18\n" +
@@ -13868,16 +13867,13 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\fR\x0fvisibilityScope\x88\x01\x01\x12N\n" +
 	"\x0evisibleTenants\x18\xe8\x01 \x03(\tB%\xbaH\"\x92\x01\x1f\"\x1dr\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\x0evisibleTenants\x12O\n" +
 	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\rR\vmemberScope\x88\x01\x01\x12Q\n" +
-	"\ridentityCodes\x18\xfc\x01 \x03(\tB*\xbaH'\x92\x01$\x10@\x18\x01\"\x1er\x1c2\x1a^[a-z0-9][a-z0-9_-]{0,62}$R\ridentityCodes\x12W\n" +
-	"\textraI18n\x18\xac\x02 \x03(\v28.api.shared.operations.AddActivityRequest.ExtraI18nEntryR\textraI18n\x12]\n" +
-	"\vcontentI18n\x18\xad\x02 \x03(\v2:.api.shared.operations.AddActivityRequest.ContentI18nEntryR\vcontentI18n\x12]\n" +
-	"\vsummaryI18n\x18\xae\x02 \x03(\v2:.api.shared.operations.AddActivityRequest.SummaryI18nEntryR\vsummaryI18n\x12f\n" +
-	"\tcoverI18n\x18\xaf\x02 \x03(\v28.api.shared.operations.AddActivityRequest.CoverI18nEntryB\r\xbaH\n" +
-	"\x9a\x01\a*\x05r\x03(\xff\x0fR\tcoverI18n\x12f\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v28.api.shared.operations.AddActivityRequest.TitleI18nEntryB\r\xbaH\n" +
-	"\x9a\x01\a*\x05r\x03\x18\xff\x03R\ttitleI18n\x12o\n" +
-	"\fsubTitleI18n\x18\xb1\x02 \x03(\v2;.api.shared.operations.AddActivityRequest.SubTitleI18nEntryB\r\xbaH\n" +
-	"\x9a\x01\a*\x05r\x03\x18\xff\x03R\fsubTitleI18n\x12B\n" +
+	"\ridentityCodes\x18\xfc\x01 \x03(\tB*\xbaH'\x92\x01$\x10@\x18\x01\"\x1er\x1c2\x1a^[a-z0-9][a-z0-9_-]{0,62}$R\ridentityCodes\x12y\n" +
+	"\textraI18n\x18\xac\x02 \x03(\v28.api.shared.operations.AddActivityRequest.ExtraI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\textraI18n\x12\x7f\n" +
+	"\vcontentI18n\x18\xad\x02 \x03(\v2:.api.shared.operations.AddActivityRequest.ContentI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\vcontentI18n\x12\x7f\n" +
+	"\vsummaryI18n\x18\xae\x02 \x03(\v2:.api.shared.operations.AddActivityRequest.SummaryI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\vsummaryI18n\x12\x80\x01\n" +
+	"\tcoverI18n\x18\xaf\x02 \x03(\v28.api.shared.operations.AddActivityRequest.CoverI18nEntryB'\xbaH$\x9a\x01!\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x05r\x03(\xff\x0fR\tcoverI18n\x12\x80\x01\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v28.api.shared.operations.AddActivityRequest.TitleI18nEntryB'\xbaH$\x9a\x01!\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x05r\x03\x18\xff\x03R\ttitleI18n\x12\x89\x01\n" +
+	"\fsubTitleI18n\x18\xb1\x02 \x03(\v2;.api.shared.operations.AddActivityRequest.SubTitleI18nEntryB'\xbaH$\x9a\x01!\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x05r\x03\x18\xff\x03R\fsubTitleI18n\x12B\n" +
 	"\x0fattachmentsI18n\x18\xb3\x02 \x01(\v2\x17.google.protobuf.StructR\x0fattachmentsI18n\x1a<\n" +
 	"\x0ePlaceI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
@@ -13923,7 +13919,7 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\f_memberScope\"d\n" +
 	"\x17BatchAddActivityRequest\x12I\n" +
 	"\x04data\x18\x01 \x03(\v2).api.shared.operations.AddActivityRequestB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xbc\x1a\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\x90\x1c\n" +
 	"\x13EditActivityRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12.\n" +
 	"\vcategoryIDs\x18\x02 \x03(\tB\f\xbaH\t\x92\x01\x06\"\x04r\x02(\x0fR\vcategoryIDs\x12G\n" +
@@ -13931,9 +13927,8 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\tstartDate\x18\x03 \x01(\x03H\x00R\tstartDate\x88\x01\x01\x12\x1d\n" +
 	"\aendDate\x18\x04 \x01(\x03H\x01R\aendDate\x88\x01\x01\x126\n" +
 	"\x0fschemaVersionID\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fH\x02R\x0fschemaVersionID\x88\x01\x01\x12#\n" +
-	"\x05place\x18\x06 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x03R\x05place\x88\x01\x01\x12f\n" +
-	"\tplaceI18n\x18\a \x03(\v29.api.shared.operations.EditActivityRequest.PlaceI18nEntryB\r\xbaH\n" +
-	"\x9a\x01\a*\x05r\x03\x18\xff\x01R\tplaceI18n\x12C\n" +
+	"\x05place\x18\x06 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x03R\x05place\x88\x01\x01\x12\x80\x01\n" +
+	"\tplaceI18n\x18\a \x03(\v29.api.shared.operations.EditActivityRequest.PlaceI18nEntryB'\xbaH$\x9a\x01!\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x05r\x03\x18\xff\x01R\tplaceI18n\x12C\n" +
 	"\x1cplaceI18nIgnoreUpdateIfEmpty\x18\x81\x05 \x01(\bR\x1cplaceI18nIgnoreUpdateIfEmpty\x12!\n" +
 	"\tcanSignup\x18\b \x01(\bH\x04R\tcanSignup\x88\x01\x01\x12'\n" +
 	"\ajumpURL\x18\t \x01(\tB\b\xbaH\x05r\x03(\xff\x0fH\x05R\ajumpURL\x88\x01\x01\x12!\n" +
@@ -13955,21 +13950,18 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"!visibleTenantsIgnoreUpdateIfEmpty\x18\x95( \x01(\bR!visibleTenantsIgnoreUpdateIfEmpty\x12O\n" +
 	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\x0fR\vmemberScope\x88\x01\x01\x12Q\n" +
 	"\ridentityCodes\x18\xfc\x01 \x03(\tB*\xbaH'\x92\x01$\x10@\x18\x01\"\x1er\x1c2\x1a^[a-z0-9][a-z0-9_-]{0,62}$R\ridentityCodes\x12K\n" +
-	" identityCodesIgnoreUpdateIfEmpty\x18\xa5+ \x01(\bR identityCodesIgnoreUpdateIfEmpty\x12X\n" +
-	"\textraI18n\x18\xac\x02 \x03(\v29.api.shared.operations.EditActivityRequest.ExtraI18nEntryR\textraI18n\x12C\n" +
-	"\x1cextraI18nIgnoreUpdateIfEmpty\x18\xe52 \x01(\bR\x1cextraI18nIgnoreUpdateIfEmpty\x12^\n" +
-	"\vcontentI18n\x18\xad\x02 \x03(\v2;.api.shared.operations.EditActivityRequest.ContentI18nEntryR\vcontentI18n\x12G\n" +
-	"\x1econtentI18nIgnoreUpdateIfEmpty\x18\xf92 \x01(\bR\x1econtentI18nIgnoreUpdateIfEmpty\x12^\n" +
-	"\vsummaryI18n\x18\xae\x02 \x03(\v2;.api.shared.operations.EditActivityRequest.SummaryI18nEntryR\vsummaryI18n\x12G\n" +
-	"\x1esummaryI18nIgnoreUpdateIfEmpty\x18\x8d3 \x01(\bR\x1esummaryI18nIgnoreUpdateIfEmpty\x12g\n" +
-	"\tcoverI18n\x18\xaf\x02 \x03(\v29.api.shared.operations.EditActivityRequest.CoverI18nEntryB\r\xbaH\n" +
-	"\x9a\x01\a*\x05r\x03(\xff\x0fR\tcoverI18n\x12C\n" +
-	"\x1ccoverI18nIgnoreUpdateIfEmpty\x18\xa13 \x01(\bR\x1ccoverI18nIgnoreUpdateIfEmpty\x12g\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v29.api.shared.operations.EditActivityRequest.TitleI18nEntryB\r\xbaH\n" +
-	"\x9a\x01\a*\x05r\x03\x18\xff\x03R\ttitleI18n\x12C\n" +
-	"\x1ctitleI18nIgnoreUpdateIfEmpty\x18\xb53 \x01(\bR\x1ctitleI18nIgnoreUpdateIfEmpty\x12p\n" +
-	"\fsubTitleI18n\x18\xb1\x02 \x03(\v2<.api.shared.operations.EditActivityRequest.SubTitleI18nEntryB\r\xbaH\n" +
-	"\x9a\x01\a*\x05r\x03\x18\xff\x03R\fsubTitleI18n\x12I\n" +
+	" identityCodesIgnoreUpdateIfEmpty\x18\xa5+ \x01(\bR identityCodesIgnoreUpdateIfEmpty\x12z\n" +
+	"\textraI18n\x18\xac\x02 \x03(\v29.api.shared.operations.EditActivityRequest.ExtraI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\textraI18n\x12C\n" +
+	"\x1cextraI18nIgnoreUpdateIfEmpty\x18\xe52 \x01(\bR\x1cextraI18nIgnoreUpdateIfEmpty\x12\x80\x01\n" +
+	"\vcontentI18n\x18\xad\x02 \x03(\v2;.api.shared.operations.EditActivityRequest.ContentI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\vcontentI18n\x12G\n" +
+	"\x1econtentI18nIgnoreUpdateIfEmpty\x18\xf92 \x01(\bR\x1econtentI18nIgnoreUpdateIfEmpty\x12\x80\x01\n" +
+	"\vsummaryI18n\x18\xae\x02 \x03(\v2;.api.shared.operations.EditActivityRequest.SummaryI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\vsummaryI18n\x12G\n" +
+	"\x1esummaryI18nIgnoreUpdateIfEmpty\x18\x8d3 \x01(\bR\x1esummaryI18nIgnoreUpdateIfEmpty\x12\x81\x01\n" +
+	"\tcoverI18n\x18\xaf\x02 \x03(\v29.api.shared.operations.EditActivityRequest.CoverI18nEntryB'\xbaH$\x9a\x01!\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x05r\x03(\xff\x0fR\tcoverI18n\x12C\n" +
+	"\x1ccoverI18nIgnoreUpdateIfEmpty\x18\xa13 \x01(\bR\x1ccoverI18nIgnoreUpdateIfEmpty\x12\x81\x01\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v29.api.shared.operations.EditActivityRequest.TitleI18nEntryB'\xbaH$\x9a\x01!\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x05r\x03\x18\xff\x03R\ttitleI18n\x12C\n" +
+	"\x1ctitleI18nIgnoreUpdateIfEmpty\x18\xb53 \x01(\bR\x1ctitleI18nIgnoreUpdateIfEmpty\x12\x8a\x01\n" +
+	"\fsubTitleI18n\x18\xb1\x02 \x03(\v2<.api.shared.operations.EditActivityRequest.SubTitleI18nEntryB'\xbaH$\x9a\x01!\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x05r\x03\x18\xff\x03R\fsubTitleI18n\x12I\n" +
 	"\x1fsubTitleI18nIgnoreUpdateIfEmpty\x18\xc93 \x01(\bR\x1fsubTitleI18nIgnoreUpdateIfEmpty\x12B\n" +
 	"\x0fattachmentsI18n\x18\xb3\x02 \x01(\v2\x17.google.protobuf.StructR\x0fattachmentsI18n\x12O\n" +
 	"\"attachmentsI18nIgnoreUpdateIfEmpty\x18\xf13 \x01(\bR\"attachmentsI18nIgnoreUpdateIfEmpty\x1a<\n" +
@@ -14019,15 +14011,15 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\f_memberScope\"f\n" +
 	"\x18BatchEditActivityRequest\x12J\n" +
 	"\x04data\x18\x01 \x03(\v2*.api.shared.operations.EditActivityRequestB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xee\x1c\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xf8\x1d\n" +
 	"\x14QueryActivityRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12 \n" +
 	"\vcategoryIDs\x18\x02 \x03(\tR\vcategoryIDs\x12!\n" +
 	"\tstartDate\x18\x03 \x01(\x03H\x01R\tstartDate\x88\x01\x01\x12\x1d\n" +
 	"\aendDate\x18\x04 \x01(\x03H\x02R\aendDate\x88\x01\x01\x12-\n" +
 	"\x0fschemaVersionID\x18\x05 \x01(\tH\x03R\x0fschemaVersionID\x88\x01\x01\x12\x19\n" +
-	"\x05place\x18\x06 \x01(\tH\x04R\x05place\x88\x01\x01\x12X\n" +
-	"\tplaceI18n\x18\a \x03(\v2:.api.shared.operations.QueryActivityRequest.PlaceI18nEntryR\tplaceI18n\x12!\n" +
+	"\x05place\x18\x06 \x01(\tH\x04R\x05place\x88\x01\x01\x12z\n" +
+	"\tplaceI18n\x18\a \x03(\v2:.api.shared.operations.QueryActivityRequest.PlaceI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\tplaceI18n\x12!\n" +
 	"\tcanSignup\x18\b \x01(\bH\x05R\tcanSignup\x88\x01\x01\x12\x1d\n" +
 	"\ajumpURL\x18\t \x01(\tH\x06R\ajumpURL\x88\x01\x01\x12!\n" +
 	"\tneedLogin\x18\n" +
@@ -14047,8 +14039,8 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\x0fR\x0fvisibilityScope\x88\x01\x01\x12'\n" +
 	"\x0evisibleTenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12O\n" +
 	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\x10R\vmemberScope\x88\x01\x01\x12%\n" +
-	"\ridentityCodes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12Y\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v2:.api.shared.operations.QueryActivityRequest.TitleI18nEntryR\ttitleI18n\x12\x1a\n" +
+	"\ridentityCodes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12{\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v2:.api.shared.operations.QueryActivityRequest.TitleI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\ttitleI18n\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\x11R\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12'\n" +
@@ -14089,9 +14081,9 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x11visibleTenantsAnd\x18\x9d( \x03(\tR\x11visibleTenantsAnd\x12%\n" +
 	"\rmemberScopeIn\x18\x91+ \x03(\tR\rmemberScopeIn\x12+\n" +
 	"\x10memberScopeNotIn\x18\x92+ \x03(\tR\x10memberScopeNotIn\x12+\n" +
-	"\x10identityCodesAnd\x18\xad+ \x03(\tR\x10identityCodesAnd\x12e\n" +
-	"\rtitleI18nLike\x18\xbb3 \x03(\v2>.api.shared.operations.QueryActivityRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12n\n" +
-	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2A.api.shared.operations.QueryActivityRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12%\n" +
+	"\x10identityCodesAnd\x18\xad+ \x03(\tR\x10identityCodesAnd\x12\x87\x01\n" +
+	"\rtitleI18nLike\x18\xbb3 \x03(\v2>.api.shared.operations.QueryActivityRequest.TitleI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\rtitleI18nLike\x12\x90\x01\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2A.api.shared.operations.QueryActivityRequest.TitleI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x10titleI18nNotLike\x12%\n" +
 	"\x05limit\x18e \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H'R\x05limit\x88\x01\x01\x12$\n" +
 	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H(R\x06offset\x88\x01\x01\x126\n" +
@@ -14156,15 +14148,15 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xec\x1c\n" +
+	"\a_offset\"\xf6\x1d\n" +
 	"\x13ListActivityRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12 \n" +
 	"\vcategoryIDs\x18\x02 \x03(\tR\vcategoryIDs\x12!\n" +
 	"\tstartDate\x18\x03 \x01(\x03H\x01R\tstartDate\x88\x01\x01\x12\x1d\n" +
 	"\aendDate\x18\x04 \x01(\x03H\x02R\aendDate\x88\x01\x01\x12-\n" +
 	"\x0fschemaVersionID\x18\x05 \x01(\tH\x03R\x0fschemaVersionID\x88\x01\x01\x12\x19\n" +
-	"\x05place\x18\x06 \x01(\tH\x04R\x05place\x88\x01\x01\x12W\n" +
-	"\tplaceI18n\x18\a \x03(\v29.api.shared.operations.ListActivityRequest.PlaceI18nEntryR\tplaceI18n\x12!\n" +
+	"\x05place\x18\x06 \x01(\tH\x04R\x05place\x88\x01\x01\x12y\n" +
+	"\tplaceI18n\x18\a \x03(\v29.api.shared.operations.ListActivityRequest.PlaceI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\tplaceI18n\x12!\n" +
 	"\tcanSignup\x18\b \x01(\bH\x05R\tcanSignup\x88\x01\x01\x12\x1d\n" +
 	"\ajumpURL\x18\t \x01(\tH\x06R\ajumpURL\x88\x01\x01\x12!\n" +
 	"\tneedLogin\x18\n" +
@@ -14184,8 +14176,8 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\x0fR\x0fvisibilityScope\x88\x01\x01\x12'\n" +
 	"\x0evisibleTenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12O\n" +
 	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\x10R\vmemberScope\x88\x01\x01\x12%\n" +
-	"\ridentityCodes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12X\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v29.api.shared.operations.ListActivityRequest.TitleI18nEntryR\ttitleI18n\x12\x1a\n" +
+	"\ridentityCodes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12z\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v29.api.shared.operations.ListActivityRequest.TitleI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\ttitleI18n\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\x11R\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12'\n" +
@@ -14226,9 +14218,9 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x11visibleTenantsAnd\x18\x9d( \x03(\tR\x11visibleTenantsAnd\x12%\n" +
 	"\rmemberScopeIn\x18\x91+ \x03(\tR\rmemberScopeIn\x12+\n" +
 	"\x10memberScopeNotIn\x18\x92+ \x03(\tR\x10memberScopeNotIn\x12+\n" +
-	"\x10identityCodesAnd\x18\xad+ \x03(\tR\x10identityCodesAnd\x12d\n" +
-	"\rtitleI18nLike\x18\xbb3 \x03(\v2=.api.shared.operations.ListActivityRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12m\n" +
-	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2@.api.shared.operations.ListActivityRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12 \n" +
+	"\x10identityCodesAnd\x18\xad+ \x03(\tR\x10identityCodesAnd\x12\x86\x01\n" +
+	"\rtitleI18nLike\x18\xbb3 \x03(\v2=.api.shared.operations.ListActivityRequest.TitleI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\rtitleI18nLike\x12\x8f\x01\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2@.api.shared.operations.ListActivityRequest.TitleI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x10titleI18nNotLike\x12 \n" +
 	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H'R\x04page\x88\x01\x01\x12+\n" +
 	"\bpageSize\x18h \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H(R\bpageSize\x88\x01\x01\x126\n" +
@@ -14412,13 +14404,12 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"<\n" +
 	"\x1cMultiActivityCategoryRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xae\v\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xaa\f\n" +
 	"\x1aAddActivityCategoryRequest\x12;\n" +
 	"\x04name\x18\x02 \x01(\tB'\xbaH$\xc8\x01\x01r\x1f\x18\xff\x012\x1a[^\\p{Z}\\t\\n\\v\\f\\r\\x{0085}]R\x04name\x12(\n" +
 	"\bparentID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fH\x00R\bparentID\x88\x01\x01\x12\x17\n" +
-	"\x04sort\x18\x04 \x01(\x05H\x01R\x04sort\x88\x01\x01\x12j\n" +
-	"\bnameI18n\x18\x15 \x03(\v2?.api.shared.operations.AddActivityCategoryRequest.NameI18nEntryB\r\xbaH\n" +
-	"\x9a\x01\a*\x05r\x03\x18\xff\x01R\bnameI18n\x12\x17\n" +
+	"\x04sort\x18\x04 \x01(\x05H\x01R\x04sort\x88\x01\x01\x12\x84\x01\n" +
+	"\bnameI18n\x18\x15 \x03(\v2?.api.shared.operations.AddActivityCategoryRequest.NameI18nEntryB'\xbaH$\x9a\x01!\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x05r\x03\x18\xff\x01R\bnameI18n\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x02R\x06remark\x88\x01\x01\x12.\n" +
 	"\x05extra\x18\xd7\x01 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12\x1e\n" +
@@ -14427,11 +14418,10 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\x05R\x0fvisibilityScope\x88\x01\x01\x12N\n" +
 	"\x0evisibleTenants\x18\xe8\x01 \x03(\tB%\xbaH\"\x92\x01\x1f\"\x1dr\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\x0evisibleTenants\x12O\n" +
 	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\x06R\vmemberScope\x88\x01\x01\x12Q\n" +
-	"\ridentityCodes\x18\xfc\x01 \x03(\tB*\xbaH'\x92\x01$\x10@\x18\x01\"\x1er\x1c2\x1a^[a-z0-9][a-z0-9_-]{0,62}$R\ridentityCodes\x12_\n" +
-	"\textraI18n\x18\xac\x02 \x03(\v2@.api.shared.operations.AddActivityCategoryRequest.ExtraI18nEntryR\textraI18n\x12e\n" +
-	"\vsummaryI18n\x18\xae\x02 \x03(\v2B.api.shared.operations.AddActivityCategoryRequest.SummaryI18nEntryR\vsummaryI18n\x12n\n" +
-	"\tcoverI18n\x18\xaf\x02 \x03(\v2@.api.shared.operations.AddActivityCategoryRequest.CoverI18nEntryB\r\xbaH\n" +
-	"\x9a\x01\a*\x05r\x03(\xff\x0fR\tcoverI18n\x1a;\n" +
+	"\ridentityCodes\x18\xfc\x01 \x03(\tB*\xbaH'\x92\x01$\x10@\x18\x01\"\x1er\x1c2\x1a^[a-z0-9][a-z0-9_-]{0,62}$R\ridentityCodes\x12\x81\x01\n" +
+	"\textraI18n\x18\xac\x02 \x03(\v2@.api.shared.operations.AddActivityCategoryRequest.ExtraI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\textraI18n\x12\x87\x01\n" +
+	"\vsummaryI18n\x18\xae\x02 \x03(\v2B.api.shared.operations.AddActivityCategoryRequest.SummaryI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\vsummaryI18n\x12\x88\x01\n" +
+	"\tcoverI18n\x18\xaf\x02 \x03(\v2@.api.shared.operations.AddActivityCategoryRequest.CoverI18nEntryB'\xbaH$\x9a\x01!\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x05r\x03(\xff\x0fR\tcoverI18n\x1a;\n" +
 	"\rNameI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aU\n" +
@@ -14454,14 +14444,13 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\f_memberScope\"t\n" +
 	"\x1fBatchAddActivityCategoryRequest\x12Q\n" +
 	"\x04data\x18\x01 \x03(\v21.api.shared.operations.AddActivityCategoryRequestB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\x90\x0f\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\x8c\x10\n" +
 	"\x1bEditActivityCategoryRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12=\n" +
 	"\x04name\x18\x02 \x01(\tB$\xbaH!r\x1f\x18\xff\x012\x1a[^\\p{Z}\\t\\n\\v\\f\\r\\x{0085}]H\x00R\x04name\x88\x01\x01\x12(\n" +
 	"\bparentID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fH\x01R\bparentID\x88\x01\x01\x12\x17\n" +
-	"\x04sort\x18\x04 \x01(\x05H\x02R\x04sort\x88\x01\x01\x12k\n" +
-	"\bnameI18n\x18\x15 \x03(\v2@.api.shared.operations.EditActivityCategoryRequest.NameI18nEntryB\r\xbaH\n" +
-	"\x9a\x01\a*\x05r\x03\x18\xff\x01R\bnameI18n\x12A\n" +
+	"\x04sort\x18\x04 \x01(\x05H\x02R\x04sort\x88\x01\x01\x12\x85\x01\n" +
+	"\bnameI18n\x18\x15 \x03(\v2@.api.shared.operations.EditActivityCategoryRequest.NameI18nEntryB'\xbaH$\x9a\x01!\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x05r\x03\x18\xff\x01R\bnameI18n\x12A\n" +
 	"\x1bnameI18nIgnoreUpdateIfEmpty\x18\x99\a \x01(\bR\x1bnameI18nIgnoreUpdateIfEmpty\x12\x1c\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bH\x03R\x06switch\x88\x01\x01\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x04R\x06remark\x88\x01\x01\x12.\n" +
@@ -14473,13 +14462,12 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"!visibleTenantsIgnoreUpdateIfEmpty\x18\x95( \x01(\bR!visibleTenantsIgnoreUpdateIfEmpty\x12O\n" +
 	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\bR\vmemberScope\x88\x01\x01\x12Q\n" +
 	"\ridentityCodes\x18\xfc\x01 \x03(\tB*\xbaH'\x92\x01$\x10@\x18\x01\"\x1er\x1c2\x1a^[a-z0-9][a-z0-9_-]{0,62}$R\ridentityCodes\x12K\n" +
-	" identityCodesIgnoreUpdateIfEmpty\x18\xa5+ \x01(\bR identityCodesIgnoreUpdateIfEmpty\x12`\n" +
-	"\textraI18n\x18\xac\x02 \x03(\v2A.api.shared.operations.EditActivityCategoryRequest.ExtraI18nEntryR\textraI18n\x12C\n" +
-	"\x1cextraI18nIgnoreUpdateIfEmpty\x18\xe52 \x01(\bR\x1cextraI18nIgnoreUpdateIfEmpty\x12f\n" +
-	"\vsummaryI18n\x18\xae\x02 \x03(\v2C.api.shared.operations.EditActivityCategoryRequest.SummaryI18nEntryR\vsummaryI18n\x12G\n" +
-	"\x1esummaryI18nIgnoreUpdateIfEmpty\x18\x8d3 \x01(\bR\x1esummaryI18nIgnoreUpdateIfEmpty\x12o\n" +
-	"\tcoverI18n\x18\xaf\x02 \x03(\v2A.api.shared.operations.EditActivityCategoryRequest.CoverI18nEntryB\r\xbaH\n" +
-	"\x9a\x01\a*\x05r\x03(\xff\x0fR\tcoverI18n\x12C\n" +
+	" identityCodesIgnoreUpdateIfEmpty\x18\xa5+ \x01(\bR identityCodesIgnoreUpdateIfEmpty\x12\x82\x01\n" +
+	"\textraI18n\x18\xac\x02 \x03(\v2A.api.shared.operations.EditActivityCategoryRequest.ExtraI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\textraI18n\x12C\n" +
+	"\x1cextraI18nIgnoreUpdateIfEmpty\x18\xe52 \x01(\bR\x1cextraI18nIgnoreUpdateIfEmpty\x12\x88\x01\n" +
+	"\vsummaryI18n\x18\xae\x02 \x03(\v2C.api.shared.operations.EditActivityCategoryRequest.SummaryI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\vsummaryI18n\x12G\n" +
+	"\x1esummaryI18nIgnoreUpdateIfEmpty\x18\x8d3 \x01(\bR\x1esummaryI18nIgnoreUpdateIfEmpty\x12\x89\x01\n" +
+	"\tcoverI18n\x18\xaf\x02 \x03(\v2A.api.shared.operations.EditActivityCategoryRequest.CoverI18nEntryB'\xbaH$\x9a\x01!\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x05r\x03(\xff\x0fR\tcoverI18n\x12C\n" +
 	"\x1ccoverI18nIgnoreUpdateIfEmpty\x18\xa13 \x01(\bR\x1ccoverI18nIgnoreUpdateIfEmpty\x1a;\n" +
 	"\rNameI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
@@ -14505,13 +14493,13 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\f_memberScope\"v\n" +
 	" BatchEditActivityCategoryRequest\x12R\n" +
 	"\x04data\x18\x01 \x03(\v22.api.shared.operations.EditActivityCategoryRequestB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xa7\x15\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\x8f\x16\n" +
 	"\x1cQueryActivityCategoryRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x1f\n" +
 	"\bparentID\x18\x03 \x01(\tH\x02R\bparentID\x88\x01\x01\x12\x17\n" +
-	"\x04sort\x18\x04 \x01(\x05H\x03R\x04sort\x88\x01\x01\x12]\n" +
-	"\bnameI18n\x18\x15 \x03(\v2A.api.shared.operations.QueryActivityCategoryRequest.NameI18nEntryR\bnameI18n\x12$\n" +
+	"\x04sort\x18\x04 \x01(\x05H\x03R\x04sort\x88\x01\x01\x12\x7f\n" +
+	"\bnameI18n\x18\x15 \x03(\v2A.api.shared.operations.QueryActivityCategoryRequest.NameI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\bnameI18n\x12$\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03H\x04R\n" +
 	"createTime\x88\x01\x01\x12$\n" +
@@ -14530,9 +14518,9 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\fR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
-	"\bnameLike\x18\xa3\x04 \x01(\tH\rR\bnameLike\x88\x01\x01\x12j\n" +
-	"\fnameI18nLike\x18\x9f\a \x03(\v2E.api.shared.operations.QueryActivityCategoryRequest.NameI18nLikeEntryR\fnameI18nLike\x12s\n" +
-	"\x0fnameI18nNotLike\x18\xa0\a \x03(\v2H.api.shared.operations.QueryActivityCategoryRequest.NameI18nNotLikeEntryR\x0fnameI18nNotLike\x12(\n" +
+	"\bnameLike\x18\xa3\x04 \x01(\tH\rR\bnameLike\x88\x01\x01\x12\x8c\x01\n" +
+	"\fnameI18nLike\x18\x9f\a \x03(\v2E.api.shared.operations.QueryActivityCategoryRequest.NameI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\fnameI18nLike\x12\x95\x01\n" +
+	"\x0fnameI18nNotLike\x18\xa0\a \x03(\v2H.api.shared.operations.QueryActivityCategoryRequest.NameI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x0fnameI18nNotLike\x12(\n" +
 	"\fcreateTimeGt\x18\xab# \x01(\x03H\x0eR\fcreateTimeGt\x88\x01\x01\x12*\n" +
 	"\rcreateTimeGte\x18\xac# \x01(\x03H\x0fR\rcreateTimeGte\x88\x01\x01\x12(\n" +
 	"\fcreateTimeLt\x18\xad# \x01(\x03H\x10R\fcreateTimeLt\x88\x01\x01\x12*\n" +
@@ -14595,13 +14583,13 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xa6\x15\n" +
+	"\a_offset\"\x8e\x16\n" +
 	"\x1bListActivityCategoryRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x1f\n" +
 	"\bparentID\x18\x03 \x01(\tH\x02R\bparentID\x88\x01\x01\x12\x17\n" +
-	"\x04sort\x18\x04 \x01(\x05H\x03R\x04sort\x88\x01\x01\x12\\\n" +
-	"\bnameI18n\x18\x15 \x03(\v2@.api.shared.operations.ListActivityCategoryRequest.NameI18nEntryR\bnameI18n\x12$\n" +
+	"\x04sort\x18\x04 \x01(\x05H\x03R\x04sort\x88\x01\x01\x12~\n" +
+	"\bnameI18n\x18\x15 \x03(\v2@.api.shared.operations.ListActivityCategoryRequest.NameI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\bnameI18n\x12$\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03H\x04R\n" +
 	"createTime\x88\x01\x01\x12$\n" +
@@ -14620,9 +14608,9 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\fR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
-	"\bnameLike\x18\xa3\x04 \x01(\tH\rR\bnameLike\x88\x01\x01\x12i\n" +
-	"\fnameI18nLike\x18\x9f\a \x03(\v2D.api.shared.operations.ListActivityCategoryRequest.NameI18nLikeEntryR\fnameI18nLike\x12r\n" +
-	"\x0fnameI18nNotLike\x18\xa0\a \x03(\v2G.api.shared.operations.ListActivityCategoryRequest.NameI18nNotLikeEntryR\x0fnameI18nNotLike\x12(\n" +
+	"\bnameLike\x18\xa3\x04 \x01(\tH\rR\bnameLike\x88\x01\x01\x12\x8b\x01\n" +
+	"\fnameI18nLike\x18\x9f\a \x03(\v2D.api.shared.operations.ListActivityCategoryRequest.NameI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\fnameI18nLike\x12\x94\x01\n" +
+	"\x0fnameI18nNotLike\x18\xa0\a \x03(\v2G.api.shared.operations.ListActivityCategoryRequest.NameI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x0fnameI18nNotLike\x12(\n" +
 	"\fcreateTimeGt\x18\xab# \x01(\x03H\x0eR\fcreateTimeGt\x88\x01\x01\x12*\n" +
 	"\rcreateTimeGte\x18\xac# \x01(\x03H\x0fR\rcreateTimeGte\x88\x01\x01\x12(\n" +
 	"\fcreateTimeLt\x18\xad# \x01(\x03H\x10R\fcreateTimeLt\x88\x01\x01\x12*\n" +
@@ -14689,13 +14677,13 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"$AccessibleAllActivityCategoryRequest\x12A\n" +
 	"\btenantID\x18\x01 \x01(\tB \xbaH\x1dr\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$H\x00R\btenantID\x88\x01\x01\x12G\n" +
 	"\x05query\x18\x02 \x01(\v21.api.shared.operations.AllActivityCategoryRequestR\x05queryB\v\n" +
-	"\t_tenantID\"\xbd\x14\n" +
+	"\t_tenantID\"\xa5\x15\n" +
 	"\x1aAllActivityCategoryRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x1f\n" +
 	"\bparentID\x18\x03 \x01(\tH\x02R\bparentID\x88\x01\x01\x12\x17\n" +
-	"\x04sort\x18\x04 \x01(\x05H\x03R\x04sort\x88\x01\x01\x12[\n" +
-	"\bnameI18n\x18\x15 \x03(\v2?.api.shared.operations.AllActivityCategoryRequest.NameI18nEntryR\bnameI18n\x12$\n" +
+	"\x04sort\x18\x04 \x01(\x05H\x03R\x04sort\x88\x01\x01\x12}\n" +
+	"\bnameI18n\x18\x15 \x03(\v2?.api.shared.operations.AllActivityCategoryRequest.NameI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\bnameI18n\x12$\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03H\x04R\n" +
 	"createTime\x88\x01\x01\x12$\n" +
@@ -14714,9 +14702,9 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\fR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
-	"\bnameLike\x18\xa3\x04 \x01(\tH\rR\bnameLike\x88\x01\x01\x12h\n" +
-	"\fnameI18nLike\x18\x9f\a \x03(\v2C.api.shared.operations.AllActivityCategoryRequest.NameI18nLikeEntryR\fnameI18nLike\x12q\n" +
-	"\x0fnameI18nNotLike\x18\xa0\a \x03(\v2F.api.shared.operations.AllActivityCategoryRequest.NameI18nNotLikeEntryR\x0fnameI18nNotLike\x12(\n" +
+	"\bnameLike\x18\xa3\x04 \x01(\tH\rR\bnameLike\x88\x01\x01\x12\x8a\x01\n" +
+	"\fnameI18nLike\x18\x9f\a \x03(\v2C.api.shared.operations.AllActivityCategoryRequest.NameI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\fnameI18nLike\x12\x93\x01\n" +
+	"\x0fnameI18nNotLike\x18\xa0\a \x03(\v2F.api.shared.operations.AllActivityCategoryRequest.NameI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x0fnameI18nNotLike\x12(\n" +
 	"\fcreateTimeGt\x18\xab# \x01(\x03H\x0eR\fcreateTimeGt\x88\x01\x01\x12*\n" +
 	"\rcreateTimeGte\x18\xac# \x01(\x03H\x0fR\rcreateTimeGte\x88\x01\x01\x12(\n" +
 	"\fcreateTimeLt\x18\xad# \x01(\x03H\x10R\fcreateTimeLt\x88\x01\x01\x12*\n" +
@@ -15090,12 +15078,11 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\x93\x02\n" +
+	"\t_pageSize\"\xae\x02\n" +
 	"\x14DataSchemaDraftInput\x12/\n" +
 	"\x06schema\x18\x05 \x01(\v2\x17.google.protobuf.StructR\x06schema\x12\"\n" +
-	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12h\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v2:.api.shared.operations.DataSchemaDraftInput.TitleI18nEntryB\r\xbaH\n" +
-	"\x9a\x01\a*\x05r\x03\x18\xff\x03R\ttitleI18n\x1a<\n" +
+	"\x05title\x18\xdb\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x03R\x05title\x12\x82\x01\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v2:.api.shared.operations.DataSchemaDraftInput.TitleI18nEntryB'\xbaH$\x9a\x01!\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x05r\x03\x18\xff\x03R\ttitleI18n\x1a<\n" +
 	"\x0eTitleI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xad\x01\n" +
@@ -15283,7 +15270,7 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"4\n" +
 	"\x14MultiFormConfRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xb6\x0e\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xb0\x0f\n" +
 	"\x12AddFormConfRequest\x12\x1f\n" +
 	"\x04name\x18\x02 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\x18\xff\x01R\x04name\x12!\n" +
 	"\tstartDate\x18\x03 \x01(\x03H\x00R\tstartDate\x88\x01\x01\x12\x1d\n" +
@@ -15304,13 +15291,11 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"R\x0fvisibilityScope\x88\x01\x01\x12N\n" +
 	"\x0evisibleTenants\x18\xe8\x01 \x03(\tB%\xbaH\"\x92\x01\x1f\"\x1dr\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\x0evisibleTenants\x12O\n" +
 	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\vR\vmemberScope\x88\x01\x01\x12Q\n" +
-	"\ridentityCodes\x18\xfc\x01 \x03(\tB*\xbaH'\x92\x01$\x10@\x18\x01\"\x1er\x1c2\x1a^[a-z0-9][a-z0-9_-]{0,62}$R\ridentityCodes\x12W\n" +
-	"\textraI18n\x18\xac\x02 \x03(\v28.api.shared.operations.AddFormConfRequest.ExtraI18nEntryR\textraI18n\x12]\n" +
-	"\vsummaryI18n\x18\xae\x02 \x03(\v2:.api.shared.operations.AddFormConfRequest.SummaryI18nEntryR\vsummaryI18n\x12f\n" +
-	"\tcoverI18n\x18\xaf\x02 \x03(\v28.api.shared.operations.AddFormConfRequest.CoverI18nEntryB\r\xbaH\n" +
-	"\x9a\x01\a*\x05r\x03(\xff\x0fR\tcoverI18n\x12f\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v28.api.shared.operations.AddFormConfRequest.TitleI18nEntryB\r\xbaH\n" +
-	"\x9a\x01\a*\x05r\x03\x18\xff\x03R\ttitleI18n\x12B\n" +
+	"\ridentityCodes\x18\xfc\x01 \x03(\tB*\xbaH'\x92\x01$\x10@\x18\x01\"\x1er\x1c2\x1a^[a-z0-9][a-z0-9_-]{0,62}$R\ridentityCodes\x12y\n" +
+	"\textraI18n\x18\xac\x02 \x03(\v28.api.shared.operations.AddFormConfRequest.ExtraI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\textraI18n\x12\x7f\n" +
+	"\vsummaryI18n\x18\xae\x02 \x03(\v2:.api.shared.operations.AddFormConfRequest.SummaryI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\vsummaryI18n\x12\x80\x01\n" +
+	"\tcoverI18n\x18\xaf\x02 \x03(\v28.api.shared.operations.AddFormConfRequest.CoverI18nEntryB'\xbaH$\x9a\x01!\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x05r\x03(\xff\x0fR\tcoverI18n\x12\x80\x01\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v28.api.shared.operations.AddFormConfRequest.TitleI18nEntryB'\xbaH$\x9a\x01!\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x05r\x03\x18\xff\x03R\ttitleI18n\x12B\n" +
 	"\x0fattachmentsI18n\x18\xb3\x02 \x01(\v2\x17.google.protobuf.StructR\x0fattachmentsI18n\x1aU\n" +
 	"\x0eExtraI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12-\n" +
@@ -15344,7 +15329,7 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\f_memberScope\"d\n" +
 	"\x17BatchAddFormConfRequest\x12I\n" +
 	"\x04data\x18\x01 \x03(\v2).api.shared.operations.AddFormConfRequestB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xc0\x13\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xbb\x14\n" +
 	"\x13EditFormConfRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
 	"\x04name\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01H\x00R\x04name\x88\x01\x01\x12!\n" +
@@ -15369,16 +15354,14 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"!visibleTenantsIgnoreUpdateIfEmpty\x18\x95( \x01(\bR!visibleTenantsIgnoreUpdateIfEmpty\x12O\n" +
 	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\x0eR\vmemberScope\x88\x01\x01\x12Q\n" +
 	"\ridentityCodes\x18\xfc\x01 \x03(\tB*\xbaH'\x92\x01$\x10@\x18\x01\"\x1er\x1c2\x1a^[a-z0-9][a-z0-9_-]{0,62}$R\ridentityCodes\x12K\n" +
-	" identityCodesIgnoreUpdateIfEmpty\x18\xa5+ \x01(\bR identityCodesIgnoreUpdateIfEmpty\x12X\n" +
-	"\textraI18n\x18\xac\x02 \x03(\v29.api.shared.operations.EditFormConfRequest.ExtraI18nEntryR\textraI18n\x12C\n" +
-	"\x1cextraI18nIgnoreUpdateIfEmpty\x18\xe52 \x01(\bR\x1cextraI18nIgnoreUpdateIfEmpty\x12^\n" +
-	"\vsummaryI18n\x18\xae\x02 \x03(\v2;.api.shared.operations.EditFormConfRequest.SummaryI18nEntryR\vsummaryI18n\x12G\n" +
-	"\x1esummaryI18nIgnoreUpdateIfEmpty\x18\x8d3 \x01(\bR\x1esummaryI18nIgnoreUpdateIfEmpty\x12g\n" +
-	"\tcoverI18n\x18\xaf\x02 \x03(\v29.api.shared.operations.EditFormConfRequest.CoverI18nEntryB\r\xbaH\n" +
-	"\x9a\x01\a*\x05r\x03(\xff\x0fR\tcoverI18n\x12C\n" +
-	"\x1ccoverI18nIgnoreUpdateIfEmpty\x18\xa13 \x01(\bR\x1ccoverI18nIgnoreUpdateIfEmpty\x12g\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v29.api.shared.operations.EditFormConfRequest.TitleI18nEntryB\r\xbaH\n" +
-	"\x9a\x01\a*\x05r\x03\x18\xff\x03R\ttitleI18n\x12C\n" +
+	" identityCodesIgnoreUpdateIfEmpty\x18\xa5+ \x01(\bR identityCodesIgnoreUpdateIfEmpty\x12z\n" +
+	"\textraI18n\x18\xac\x02 \x03(\v29.api.shared.operations.EditFormConfRequest.ExtraI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\textraI18n\x12C\n" +
+	"\x1cextraI18nIgnoreUpdateIfEmpty\x18\xe52 \x01(\bR\x1cextraI18nIgnoreUpdateIfEmpty\x12\x80\x01\n" +
+	"\vsummaryI18n\x18\xae\x02 \x03(\v2;.api.shared.operations.EditFormConfRequest.SummaryI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\vsummaryI18n\x12G\n" +
+	"\x1esummaryI18nIgnoreUpdateIfEmpty\x18\x8d3 \x01(\bR\x1esummaryI18nIgnoreUpdateIfEmpty\x12\x81\x01\n" +
+	"\tcoverI18n\x18\xaf\x02 \x03(\v29.api.shared.operations.EditFormConfRequest.CoverI18nEntryB'\xbaH$\x9a\x01!\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x05r\x03(\xff\x0fR\tcoverI18n\x12C\n" +
+	"\x1ccoverI18nIgnoreUpdateIfEmpty\x18\xa13 \x01(\bR\x1ccoverI18nIgnoreUpdateIfEmpty\x12\x81\x01\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v29.api.shared.operations.EditFormConfRequest.TitleI18nEntryB'\xbaH$\x9a\x01!\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x05r\x03\x18\xff\x03R\ttitleI18n\x12C\n" +
 	"\x1ctitleI18nIgnoreUpdateIfEmpty\x18\xb53 \x01(\bR\x1ctitleI18nIgnoreUpdateIfEmpty\x12B\n" +
 	"\x0fattachmentsI18n\x18\xb3\x02 \x01(\v2\x17.google.protobuf.StructR\x0fattachmentsI18n\x12O\n" +
 	"\"attachmentsI18nIgnoreUpdateIfEmpty\x18\xf13 \x01(\bR\"attachmentsI18nIgnoreUpdateIfEmpty\x1aU\n" +
@@ -15417,7 +15400,7 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\f_memberScope\"f\n" +
 	"\x18BatchEditFormConfRequest\x12J\n" +
 	"\x04data\x18\x01 \x03(\v2*.api.shared.operations.EditFormConfRequestB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xbf\x1b\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04data\"\xa7\x1c\n" +
 	"\x14QueryFormConfRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12!\n" +
@@ -15443,8 +15426,8 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\x10R\x0fvisibilityScope\x88\x01\x01\x12'\n" +
 	"\x0evisibleTenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12O\n" +
 	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\x11R\vmemberScope\x88\x01\x01\x12%\n" +
-	"\ridentityCodes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12Y\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v2:.api.shared.operations.QueryFormConfRequest.TitleI18nEntryR\ttitleI18n\x12\x1a\n" +
+	"\ridentityCodes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12{\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v2:.api.shared.operations.QueryFormConfRequest.TitleI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\ttitleI18n\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\x12R\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12&\n" +
@@ -15484,9 +15467,9 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x11visibleTenantsAnd\x18\x9d( \x03(\tR\x11visibleTenantsAnd\x12%\n" +
 	"\rmemberScopeIn\x18\x91+ \x03(\tR\rmemberScopeIn\x12+\n" +
 	"\x10memberScopeNotIn\x18\x92+ \x03(\tR\x10memberScopeNotIn\x12+\n" +
-	"\x10identityCodesAnd\x18\xad+ \x03(\tR\x10identityCodesAnd\x12e\n" +
-	"\rtitleI18nLike\x18\xbb3 \x03(\v2>.api.shared.operations.QueryFormConfRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12n\n" +
-	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2A.api.shared.operations.QueryFormConfRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12%\n" +
+	"\x10identityCodesAnd\x18\xad+ \x03(\tR\x10identityCodesAnd\x12\x87\x01\n" +
+	"\rtitleI18nLike\x18\xbb3 \x03(\v2>.api.shared.operations.QueryFormConfRequest.TitleI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\rtitleI18nLike\x12\x90\x01\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2A.api.shared.operations.QueryFormConfRequest.TitleI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x10titleI18nNotLike\x12%\n" +
 	"\x05limit\x18e \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H(R\x05limit\x88\x01\x01\x12$\n" +
 	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H)R\x06offset\x88\x01\x01\x126\n" +
@@ -15549,7 +15532,7 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xbe\x1b\n" +
+	"\a_offset\"\xa6\x1c\n" +
 	"\x13ListFormConfRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12!\n" +
@@ -15575,8 +15558,8 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB$\xbaH!r\x1fR\binternalR\x05crossR\x06publicR\x04noneH\x10R\x0fvisibilityScope\x88\x01\x01\x12'\n" +
 	"\x0evisibleTenants\x18\xe8\x01 \x03(\tR\x0evisibleTenants\x12O\n" +
 	"\vmemberScope\x18\xfb\x01 \x01(\tB'\xbaH$r\"R\x04noneR\x06publicR\binternalR\bidentityH\x11R\vmemberScope\x88\x01\x01\x12%\n" +
-	"\ridentityCodes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12X\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v29.api.shared.operations.ListFormConfRequest.TitleI18nEntryR\ttitleI18n\x12\x1a\n" +
+	"\ridentityCodes\x18\xfc\x01 \x03(\tR\ridentityCodes\x12z\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v29.api.shared.operations.ListFormConfRequest.TitleI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\ttitleI18n\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\x12R\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12&\n" +
@@ -15616,9 +15599,9 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x11visibleTenantsAnd\x18\x9d( \x03(\tR\x11visibleTenantsAnd\x12%\n" +
 	"\rmemberScopeIn\x18\x91+ \x03(\tR\rmemberScopeIn\x12+\n" +
 	"\x10memberScopeNotIn\x18\x92+ \x03(\tR\x10memberScopeNotIn\x12+\n" +
-	"\x10identityCodesAnd\x18\xad+ \x03(\tR\x10identityCodesAnd\x12d\n" +
-	"\rtitleI18nLike\x18\xbb3 \x03(\v2=.api.shared.operations.ListFormConfRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12m\n" +
-	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2@.api.shared.operations.ListFormConfRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12 \n" +
+	"\x10identityCodesAnd\x18\xad+ \x03(\tR\x10identityCodesAnd\x12\x86\x01\n" +
+	"\rtitleI18nLike\x18\xbb3 \x03(\v2=.api.shared.operations.ListFormConfRequest.TitleI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\rtitleI18nLike\x12\x8f\x01\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2@.api.shared.operations.ListFormConfRequest.TitleI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x10titleI18nNotLike\x12 \n" +
 	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H(R\x04page\x88\x01\x01\x12+\n" +
 	"\bpageSize\x18h \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H)R\bpageSize\x88\x01\x01\x126\n" +
@@ -15914,7 +15897,7 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"9\n" +
 	"\x19MultiSchemaVersionRequest\x12\x1c\n" +
 	"\x03ids\x18\x01 \x03(\tB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xfe\x18\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x03ids\"\xe7\x19\n" +
 	"\x19QuerySchemaVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12'\n" +
 	"\fdataSchemaID\x18\x02 \x01(\tH\x01R\fdataSchemaID\x88\x01\x01\x12$\n" +
@@ -15934,8 +15917,8 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\vcontentHash\x18\xf1\x01 \x01(\tH\n" +
 	"R\vcontentHash\x88\x01\x01\x12*\n" +
 	"\rpublishedTime\x18\xf2\x01 \x01(\x03H\vR\rpublishedTime\x88\x01\x01\x120\n" +
-	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\fR\x10publishedByStaff\x88\x01\x01\x12^\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v2?.api.shared.operations.QuerySchemaVersionRequest.TitleI18nEntryR\ttitleI18n\x12\x1a\n" +
+	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\fR\x10publishedByStaff\x88\x01\x01\x12\x80\x01\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v2?.api.shared.operations.QuerySchemaVersionRequest.TitleI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\ttitleI18n\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\rR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12'\n" +
@@ -15977,9 +15960,9 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H\x1fR\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
 	"\x10publishedTimeGte\x18\xe0) \x01(\x03H R\x10publishedTimeGte\x88\x01\x01\x12.\n" +
 	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H!R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
-	"\x10publishedTimeLte\x18\xe2) \x01(\x03H\"R\x10publishedTimeLte\x88\x01\x01\x12j\n" +
-	"\rtitleI18nLike\x18\xbb3 \x03(\v2C.api.shared.operations.QuerySchemaVersionRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12s\n" +
-	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2F.api.shared.operations.QuerySchemaVersionRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12%\n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H\"R\x10publishedTimeLte\x88\x01\x01\x12\x8c\x01\n" +
+	"\rtitleI18nLike\x18\xbb3 \x03(\v2C.api.shared.operations.QuerySchemaVersionRequest.TitleI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\rtitleI18nLike\x12\x95\x01\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2F.api.shared.operations.QuerySchemaVersionRequest.TitleI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x10titleI18nNotLike\x12%\n" +
 	"\x05limit\x18e \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H#R\x05limit\x88\x01\x01\x12$\n" +
 	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H$R\x06offset\x88\x01\x01\x126\n" +
@@ -16030,7 +16013,7 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x10_publishedTimeLtB\x13\n" +
 	"\x11_publishedTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xfd\x18\n" +
+	"\a_offset\"\xe5\x19\n" +
 	"\x18ListSchemaVersionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12'\n" +
 	"\fdataSchemaID\x18\x02 \x01(\tH\x01R\fdataSchemaID\x88\x01\x01\x12$\n" +
@@ -16050,8 +16033,8 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\vcontentHash\x18\xf1\x01 \x01(\tH\n" +
 	"R\vcontentHash\x88\x01\x01\x12*\n" +
 	"\rpublishedTime\x18\xf2\x01 \x01(\x03H\vR\rpublishedTime\x88\x01\x01\x120\n" +
-	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\fR\x10publishedByStaff\x88\x01\x01\x12]\n" +
-	"\ttitleI18n\x18\xb0\x02 \x03(\v2>.api.shared.operations.ListSchemaVersionRequest.TitleI18nEntryR\ttitleI18n\x12\x1a\n" +
+	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\fR\x10publishedByStaff\x88\x01\x01\x12\x7f\n" +
+	"\ttitleI18n\x18\xb0\x02 \x03(\v2>.api.shared.operations.ListSchemaVersionRequest.TitleI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\ttitleI18n\x12\x1a\n" +
 	"\x05idNot\x18\x88\x04 \x01(\tH\rR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12'\n" +
@@ -16093,9 +16076,9 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H\x1fR\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
 	"\x10publishedTimeGte\x18\xe0) \x01(\x03H R\x10publishedTimeGte\x88\x01\x01\x12.\n" +
 	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H!R\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
-	"\x10publishedTimeLte\x18\xe2) \x01(\x03H\"R\x10publishedTimeLte\x88\x01\x01\x12i\n" +
-	"\rtitleI18nLike\x18\xbb3 \x03(\v2B.api.shared.operations.ListSchemaVersionRequest.TitleI18nLikeEntryR\rtitleI18nLike\x12r\n" +
-	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2E.api.shared.operations.ListSchemaVersionRequest.TitleI18nNotLikeEntryR\x10titleI18nNotLike\x12 \n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H\"R\x10publishedTimeLte\x88\x01\x01\x12\x8b\x01\n" +
+	"\rtitleI18nLike\x18\xbb3 \x03(\v2B.api.shared.operations.ListSchemaVersionRequest.TitleI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\rtitleI18nLike\x12\x94\x01\n" +
+	"\x10titleI18nNotLike\x18\xbc3 \x03(\v2E.api.shared.operations.ListSchemaVersionRequest.TitleI18nNotLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\x10titleI18nNotLike\x12 \n" +
 	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H#R\x04page\x88\x01\x01\x12+\n" +
 	"\bpageSize\x18h \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H$R\bpageSize\x88\x01\x01\x126\n" +

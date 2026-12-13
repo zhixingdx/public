@@ -612,7 +612,7 @@ message SearchContentRequest {
   // 更新人
   optional string updaterByStaff = 221 [(buf.validate.field).string = {max_len: 64}];
   // 国际化标题
-  map<string, string> titleI18n = 304 [(buf.validate.field).map = {max_pairs: 64, keys: {string: {max_len: 16}}, values: {string: {max_len: 511}}}];
+  map<string, string> titleI18n = 304 [(buf.validate.field).map = {max_pairs: 64, keys: {string: {pattern: "^[A-Za-z0-9_-]{1,35}$"}}, values: {string: {max_len: 511}}}];
 
   // ID 不等于
   optional string idNot = 520 [(buf.validate.field).string = {max_len: 64}];
@@ -669,9 +669,9 @@ message SearchContentRequest {
   // 更新人 不包含
   repeated string updaterByStaffNotIn = 4922 [(buf.validate.field).repeated = {max_items: 100, items: {string: {max_len: 64}}}];
   // 国际化标题 模糊匹配
-  map<string, string> titleI18nLike = 6587 [(buf.validate.field).map = {max_pairs: 64, keys: {string: {max_len: 16}}, values: {string: {max_len: 511}}}];
+  map<string, string> titleI18nLike = 6587 [(buf.validate.field).map = {max_pairs: 64, keys: {string: {pattern: "^[A-Za-z0-9_-]{1,35}$"}}, values: {string: {max_len: 511}}}];
   // 国际化标题 模糊不匹配
-  map<string, string> titleI18nNotLike = 6588 [(buf.validate.field).map = {max_pairs: 64, keys: {string: {max_len: 16}}, values: {string: {max_len: 511}}}];
+  map<string, string> titleI18nNotLike = 6588 [(buf.validate.field).map = {max_pairs: 64, keys: {string: {pattern: "^[A-Za-z0-9_-]{1,35}$"}}, values: {string: {max_len: 511}}}];
 
   // 数据来源类型
   optional string sourceType = 60 [(buf.validate.field).string = {max_len: 32}];

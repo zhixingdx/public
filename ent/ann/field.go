@@ -141,10 +141,6 @@ type Field struct {
 	// ALTER TABLE `articles` ADD INDEX category_ids ((CAST(`category_ids` as char(15) ARRAY)))
 	IndexJSONArrItemLen int
 
-	// JSON 对象 keys CAST 索引 item 的长度 为 0 时不生成索引
-	// ALTER TABLE `articles` ADD INDEX title_i18n ((CAST(JSON_KEYS(`title_i18n`) as char(7) ARRAY)))
-	IndexJSONObjKeysLen int
-
 	// PublicReadable 标识该字段可在 /public/ 只读接口中返回（非敏感展示字段）
 	// 建议仅用于昵称、头像、名称等可公开展示信息
 	PublicReadable bool
