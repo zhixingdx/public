@@ -1108,7 +1108,10 @@ message ListQueryTemplateRequest {
 
 message QueryTemplateDraftInput {
   // 结果缓存秒数
-  int32 cacheTTLSeconds = 7;
+  int32 cacheTTLSeconds = 7 [(buf.validate.field).int32 = {
+    lte: 3600
+    gte: 0
+  }];
   // 查询租户数据范围
   string dataScope = 11 [(buf.validate.field).string = {
     in: [
@@ -1118,9 +1121,15 @@ message QueryTemplateDraftInput {
     ]
   }];
   // [必填] OpenSearch 数据源编码
-  string dataSource = 5 [(buf.validate.field).required = true];
+  string dataSource = 5 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+    }
+  ];
   // 版本说明
-  optional string description = 4;
+  optional string description = 4 [(buf.validate.field).string = {max_len: 1023}];
   // 模板参数定义
   google.protobuf.Struct parameters = 8;
   // [必填] 受控 OpenSearch 查询 DSL
@@ -1139,7 +1148,13 @@ message QueryTemplateDraftInput {
     }
   ];
   // [必填] 版本标题
-  string title = 3 [(buf.validate.field).required = true];
+  string title = 3 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {
+      min_len: 1
+      max_len: 127
+    }
+  ];
 }
 
 message AddQueryTemplateRequest {
@@ -1147,8 +1162,8 @@ message AddQueryTemplateRequest {
   string code = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 63
+      min_bytes: 1
+      max_bytes: 63
       pattern: "^[a-z][a-z0-9._-]{0,62}$"
     }
   ];

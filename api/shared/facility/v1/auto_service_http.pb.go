@@ -19,19 +19,99 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
+const OperationSharedFacilityManageAddBuilding = "/api.shared.facility.SharedFacilityManage/AddBuilding"
+const OperationSharedFacilityManageAddRoom = "/api.shared.facility.SharedFacilityManage/AddRoom"
+const OperationSharedFacilityManageBatchAddRoom = "/api.shared.facility.SharedFacilityManage/BatchAddRoom"
+const OperationSharedFacilityManageDelBuilding = "/api.shared.facility.SharedFacilityManage/DelBuilding"
+const OperationSharedFacilityManageDelRoom = "/api.shared.facility.SharedFacilityManage/DelRoom"
+const OperationSharedFacilityManageDetailBuilding = "/api.shared.facility.SharedFacilityManage/DetailBuilding"
+const OperationSharedFacilityManageDetailDevice = "/api.shared.facility.SharedFacilityManage/DetailDevice"
+const OperationSharedFacilityManageDetailDevicePreReg = "/api.shared.facility.SharedFacilityManage/DetailDevicePreReg"
+const OperationSharedFacilityManageDetailRoom = "/api.shared.facility.SharedFacilityManage/DetailRoom"
+const OperationSharedFacilityManageEditBuilding = "/api.shared.facility.SharedFacilityManage/EditBuilding"
+const OperationSharedFacilityManageEditRoom = "/api.shared.facility.SharedFacilityManage/EditRoom"
 const OperationSharedFacilityManageHealth = "/api.shared.facility.SharedFacilityManage/Health"
+const OperationSharedFacilityManageListBuilding = "/api.shared.facility.SharedFacilityManage/ListBuilding"
+const OperationSharedFacilityManageListDevice = "/api.shared.facility.SharedFacilityManage/ListDevice"
+const OperationSharedFacilityManageListDevicePreReg = "/api.shared.facility.SharedFacilityManage/ListDevicePreReg"
+const OperationSharedFacilityManageListRoom = "/api.shared.facility.SharedFacilityManage/ListRoom"
+const OperationSharedFacilityManageMultiBuilding = "/api.shared.facility.SharedFacilityManage/MultiBuilding"
+const OperationSharedFacilityManageMultiDevice = "/api.shared.facility.SharedFacilityManage/MultiDevice"
+const OperationSharedFacilityManageMultiRoom = "/api.shared.facility.SharedFacilityManage/MultiRoom"
+const OperationSharedFacilityManageRestoreBuilding = "/api.shared.facility.SharedFacilityManage/RestoreBuilding"
+const OperationSharedFacilityManageRestoreRoom = "/api.shared.facility.SharedFacilityManage/RestoreRoom"
 
 type SharedFacilityManageHTTPServer interface {
+	// AddBuilding 添加楼栋
+	AddBuilding(context.Context, *AddBuildingRequest) (*BuildingDetailReply, error)
+	// AddRoom 添加房间
+	AddRoom(context.Context, *AddRoomRequest) (*RoomDetailReply, error)
+	// BatchAddRoom 批量添加房间
+	BatchAddRoom(context.Context, *BatchAddRoomRequest) (*RoomMultiReply, error)
+	// DelBuilding 批量删除楼栋
+	DelBuilding(context.Context, *MultiBuildingRequest) (*v1.BigNum, error)
+	// DelRoom 批量删除房间
+	DelRoom(context.Context, *MultiRoomRequest) (*v1.BigNum, error)
+	// DetailBuilding 获取楼栋详情
+	DetailBuilding(context.Context, *OneBuildingRequest) (*BuildingDetailReply, error)
+	// DetailDevice 获取终端详情
+	DetailDevice(context.Context, *OneDeviceRequest) (*DeviceDetailReply, error)
+	// DetailDevicePreReg 获取设备预登记详情
+	DetailDevicePreReg(context.Context, *OneDevicePreRegRequest) (*DevicePreRegDetailReply, error)
+	// DetailRoom 获取房间详情
+	DetailRoom(context.Context, *OneRoomRequest) (*RoomDetailReply, error)
+	// EditBuilding 编辑楼栋
+	EditBuilding(context.Context, *EditBuildingRequest) (*BuildingDetailReply, error)
+	// EditRoom 编辑房间
+	EditRoom(context.Context, *EditRoomRequest) (*RoomDetailReply, error)
 	// Health 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
+	// ListBuilding 获取楼栋列表
+	ListBuilding(context.Context, *ListBuildingRequest) (*BuildingListReply, error)
+	// ListDevice 获取终端列表
+	ListDevice(context.Context, *ListDeviceRequest) (*DeviceListReply, error)
+	// ListDevicePreReg 获取设备预登记列表
+	ListDevicePreReg(context.Context, *ListDevicePreRegRequest) (*DevicePreRegListReply, error)
+	// ListRoom 获取房间列表
+	ListRoom(context.Context, *ListRoomRequest) (*RoomListReply, error)
+	// MultiBuilding 获取多个楼栋详情
+	MultiBuilding(context.Context, *MultiBuildingRequest) (*BuildingMultiReply, error)
+	// MultiDevice 获取多个终端详情
+	MultiDevice(context.Context, *MultiDeviceRequest) (*DeviceMultiReply, error)
+	// MultiRoom 获取多个房间详情
+	MultiRoom(context.Context, *MultiRoomRequest) (*RoomMultiReply, error)
+	// RestoreBuilding 恢复楼栋归档
+	RestoreBuilding(context.Context, *RestoreBuildingRequest) (*BuildingDetailReply, error)
+	// RestoreRoom 恢复房间归档
+	RestoreRoom(context.Context, *RestoreRoomRequest) (*RoomDetailReply, error)
 }
 
 func RegisterSharedFacilityManageHTTPServer(s *http.Server, srv SharedFacilityManageHTTPServer) {
 	r := s.Route("/")
-	r.Handle("GET", "/api/shared/facility/manage/health", _SharedFacilityManage_Health1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/facility/manage/health", _SharedFacilityManage_Health0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/building/restore", _SharedFacilityManage_RestoreBuilding0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/building/add", _SharedFacilityManage_AddBuilding0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/building/edit", _SharedFacilityManage_EditBuilding0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/facility/manage/building/detail", _SharedFacilityManage_DetailBuilding0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/facility/manage/building/multi", _SharedFacilityManage_MultiBuilding0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/building/del", _SharedFacilityManage_DelBuilding0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/building/list", _SharedFacilityManage_ListBuilding0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/facility/manage/device/detail", _SharedFacilityManage_DetailDevice0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/facility/manage/device/multi", _SharedFacilityManage_MultiDevice0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/device/list", _SharedFacilityManage_ListDevice0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/facility/manage/devicePreReg/detail", _SharedFacilityManage_DetailDevicePreReg0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/devicePreReg/list", _SharedFacilityManage_ListDevicePreReg0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/room/restore", _SharedFacilityManage_RestoreRoom0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/room/add", _SharedFacilityManage_AddRoom0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/room/batchAdd", _SharedFacilityManage_BatchAddRoom0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/room/edit", _SharedFacilityManage_EditRoom0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/facility/manage/room/detail", _SharedFacilityManage_DetailRoom0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/facility/manage/room/multi", _SharedFacilityManage_MultiRoom0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/room/del", _SharedFacilityManage_DelRoom0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/facility/manage/room/list", _SharedFacilityManage_ListRoom0_HTTP_Handler(srv))
 }
 
-func _SharedFacilityManage_Health1_HTTP_Handler(srv SharedFacilityManageHTTPServer) func(ctx http.Context) error {
+func _SharedFacilityManage_Health0_HTTP_Handler(srv SharedFacilityManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in emptypb.Empty
 		if err := ctx.BindQuery(&in); err != nil {
@@ -50,9 +130,429 @@ func _SharedFacilityManage_Health1_HTTP_Handler(srv SharedFacilityManageHTTPServ
 	}
 }
 
+func _SharedFacilityManage_RestoreBuilding0_HTTP_Handler(srv SharedFacilityManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RestoreBuildingRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManageRestoreBuilding)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreBuilding(ctx, req.(*RestoreBuildingRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*BuildingDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManage_AddBuilding0_HTTP_Handler(srv SharedFacilityManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddBuildingRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManageAddBuilding)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddBuilding(ctx, req.(*AddBuildingRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*BuildingDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManage_EditBuilding0_HTTP_Handler(srv SharedFacilityManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditBuildingRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManageEditBuilding)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditBuilding(ctx, req.(*EditBuildingRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*BuildingDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManage_DetailBuilding0_HTTP_Handler(srv SharedFacilityManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneBuildingRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManageDetailBuilding)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailBuilding(ctx, req.(*OneBuildingRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*BuildingDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManage_MultiBuilding0_HTTP_Handler(srv SharedFacilityManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiBuildingRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManageMultiBuilding)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MultiBuilding(ctx, req.(*MultiBuildingRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*BuildingMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManage_DelBuilding0_HTTP_Handler(srv SharedFacilityManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiBuildingRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManageDelBuilding)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelBuilding(ctx, req.(*MultiBuildingRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManage_ListBuilding0_HTTP_Handler(srv SharedFacilityManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListBuildingRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManageListBuilding)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListBuilding(ctx, req.(*ListBuildingRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*BuildingListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManage_DetailDevice0_HTTP_Handler(srv SharedFacilityManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneDeviceRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManageDetailDevice)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailDevice(ctx, req.(*OneDeviceRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DeviceDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManage_MultiDevice0_HTTP_Handler(srv SharedFacilityManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiDeviceRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManageMultiDevice)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MultiDevice(ctx, req.(*MultiDeviceRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DeviceMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManage_ListDevice0_HTTP_Handler(srv SharedFacilityManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListDeviceRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManageListDevice)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListDevice(ctx, req.(*ListDeviceRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DeviceListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManage_DetailDevicePreReg0_HTTP_Handler(srv SharedFacilityManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneDevicePreRegRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManageDetailDevicePreReg)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailDevicePreReg(ctx, req.(*OneDevicePreRegRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DevicePreRegDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManage_ListDevicePreReg0_HTTP_Handler(srv SharedFacilityManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListDevicePreRegRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManageListDevicePreReg)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListDevicePreReg(ctx, req.(*ListDevicePreRegRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DevicePreRegListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManage_RestoreRoom0_HTTP_Handler(srv SharedFacilityManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RestoreRoomRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManageRestoreRoom)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreRoom(ctx, req.(*RestoreRoomRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*RoomDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManage_AddRoom0_HTTP_Handler(srv SharedFacilityManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddRoomRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManageAddRoom)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddRoom(ctx, req.(*AddRoomRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*RoomDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManage_BatchAddRoom0_HTTP_Handler(srv SharedFacilityManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in BatchAddRoomRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManageBatchAddRoom)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BatchAddRoom(ctx, req.(*BatchAddRoomRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*RoomMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManage_EditRoom0_HTTP_Handler(srv SharedFacilityManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditRoomRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManageEditRoom)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditRoom(ctx, req.(*EditRoomRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*RoomDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManage_DetailRoom0_HTTP_Handler(srv SharedFacilityManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneRoomRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManageDetailRoom)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailRoom(ctx, req.(*OneRoomRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*RoomDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManage_MultiRoom0_HTTP_Handler(srv SharedFacilityManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiRoomRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManageMultiRoom)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MultiRoom(ctx, req.(*MultiRoomRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*RoomMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManage_DelRoom0_HTTP_Handler(srv SharedFacilityManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiRoomRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManageDelRoom)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelRoom(ctx, req.(*MultiRoomRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFacilityManage_ListRoom0_HTTP_Handler(srv SharedFacilityManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListRoomRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFacilityManageListRoom)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListRoom(ctx, req.(*ListRoomRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*RoomListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
 type SharedFacilityManageHTTPClient interface {
+	// AddBuilding 添加楼栋
+	AddBuilding(ctx context.Context, req *AddBuildingRequest, opts ...http.CallOption) (rsp *BuildingDetailReply, err error)
+	// AddRoom 添加房间
+	AddRoom(ctx context.Context, req *AddRoomRequest, opts ...http.CallOption) (rsp *RoomDetailReply, err error)
+	// BatchAddRoom 批量添加房间
+	BatchAddRoom(ctx context.Context, req *BatchAddRoomRequest, opts ...http.CallOption) (rsp *RoomMultiReply, err error)
+	// DelBuilding 批量删除楼栋
+	DelBuilding(ctx context.Context, req *MultiBuildingRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DelRoom 批量删除房间
+	DelRoom(ctx context.Context, req *MultiRoomRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DetailBuilding 获取楼栋详情
+	DetailBuilding(ctx context.Context, req *OneBuildingRequest, opts ...http.CallOption) (rsp *BuildingDetailReply, err error)
+	// DetailDevice 获取终端详情
+	DetailDevice(ctx context.Context, req *OneDeviceRequest, opts ...http.CallOption) (rsp *DeviceDetailReply, err error)
+	// DetailDevicePreReg 获取设备预登记详情
+	DetailDevicePreReg(ctx context.Context, req *OneDevicePreRegRequest, opts ...http.CallOption) (rsp *DevicePreRegDetailReply, err error)
+	// DetailRoom 获取房间详情
+	DetailRoom(ctx context.Context, req *OneRoomRequest, opts ...http.CallOption) (rsp *RoomDetailReply, err error)
+	// EditBuilding 编辑楼栋
+	EditBuilding(ctx context.Context, req *EditBuildingRequest, opts ...http.CallOption) (rsp *BuildingDetailReply, err error)
+	// EditRoom 编辑房间
+	EditRoom(ctx context.Context, req *EditRoomRequest, opts ...http.CallOption) (rsp *RoomDetailReply, err error)
 	// Health 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	// ListBuilding 获取楼栋列表
+	ListBuilding(ctx context.Context, req *ListBuildingRequest, opts ...http.CallOption) (rsp *BuildingListReply, err error)
+	// ListDevice 获取终端列表
+	ListDevice(ctx context.Context, req *ListDeviceRequest, opts ...http.CallOption) (rsp *DeviceListReply, err error)
+	// ListDevicePreReg 获取设备预登记列表
+	ListDevicePreReg(ctx context.Context, req *ListDevicePreRegRequest, opts ...http.CallOption) (rsp *DevicePreRegListReply, err error)
+	// ListRoom 获取房间列表
+	ListRoom(ctx context.Context, req *ListRoomRequest, opts ...http.CallOption) (rsp *RoomListReply, err error)
+	// MultiBuilding 获取多个楼栋详情
+	MultiBuilding(ctx context.Context, req *MultiBuildingRequest, opts ...http.CallOption) (rsp *BuildingMultiReply, err error)
+	// MultiDevice 获取多个终端详情
+	MultiDevice(ctx context.Context, req *MultiDeviceRequest, opts ...http.CallOption) (rsp *DeviceMultiReply, err error)
+	// MultiRoom 获取多个房间详情
+	MultiRoom(ctx context.Context, req *MultiRoomRequest, opts ...http.CallOption) (rsp *RoomMultiReply, err error)
+	// RestoreBuilding 恢复楼栋归档
+	RestoreBuilding(ctx context.Context, req *RestoreBuildingRequest, opts ...http.CallOption) (rsp *BuildingDetailReply, err error)
+	// RestoreRoom 恢复房间归档
+	RestoreRoom(ctx context.Context, req *RestoreRoomRequest, opts ...http.CallOption) (rsp *RoomDetailReply, err error)
 }
 
 type SharedFacilityManageHTTPClientImpl struct {
@@ -61,6 +561,200 @@ type SharedFacilityManageHTTPClientImpl struct {
 
 func NewSharedFacilityManageHTTPClient(client *http.Client) SharedFacilityManageHTTPClient {
 	return &SharedFacilityManageHTTPClientImpl{client}
+}
+
+// AddBuilding 添加楼栋
+func (c *SharedFacilityManageHTTPClientImpl) AddBuilding(ctx context.Context, in *AddBuildingRequest, opts ...http.CallOption) (*BuildingDetailReply, error) {
+	var out BuildingDetailReply
+	pattern := "/api/shared/facility/manage/building/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFacilityManageAddBuilding),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddRoom 添加房间
+func (c *SharedFacilityManageHTTPClientImpl) AddRoom(ctx context.Context, in *AddRoomRequest, opts ...http.CallOption) (*RoomDetailReply, error) {
+	var out RoomDetailReply
+	pattern := "/api/shared/facility/manage/room/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFacilityManageAddRoom),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// BatchAddRoom 批量添加房间
+func (c *SharedFacilityManageHTTPClientImpl) BatchAddRoom(ctx context.Context, in *BatchAddRoomRequest, opts ...http.CallOption) (*RoomMultiReply, error) {
+	var out RoomMultiReply
+	pattern := "/api/shared/facility/manage/room/batchAdd"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFacilityManageBatchAddRoom),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelBuilding 批量删除楼栋
+func (c *SharedFacilityManageHTTPClientImpl) DelBuilding(ctx context.Context, in *MultiBuildingRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/facility/manage/building/del"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFacilityManageDelBuilding),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelRoom 批量删除房间
+func (c *SharedFacilityManageHTTPClientImpl) DelRoom(ctx context.Context, in *MultiRoomRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/facility/manage/room/del"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFacilityManageDelRoom),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailBuilding 获取楼栋详情
+func (c *SharedFacilityManageHTTPClientImpl) DetailBuilding(ctx context.Context, in *OneBuildingRequest, opts ...http.CallOption) (*BuildingDetailReply, error) {
+	var out BuildingDetailReply
+	pattern := "/api/shared/facility/manage/building/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedFacilityManageDetailBuilding),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailDevice 获取终端详情
+func (c *SharedFacilityManageHTTPClientImpl) DetailDevice(ctx context.Context, in *OneDeviceRequest, opts ...http.CallOption) (*DeviceDetailReply, error) {
+	var out DeviceDetailReply
+	pattern := "/api/shared/facility/manage/device/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedFacilityManageDetailDevice),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailDevicePreReg 获取设备预登记详情
+func (c *SharedFacilityManageHTTPClientImpl) DetailDevicePreReg(ctx context.Context, in *OneDevicePreRegRequest, opts ...http.CallOption) (*DevicePreRegDetailReply, error) {
+	var out DevicePreRegDetailReply
+	pattern := "/api/shared/facility/manage/devicePreReg/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedFacilityManageDetailDevicePreReg),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailRoom 获取房间详情
+func (c *SharedFacilityManageHTTPClientImpl) DetailRoom(ctx context.Context, in *OneRoomRequest, opts ...http.CallOption) (*RoomDetailReply, error) {
+	var out RoomDetailReply
+	pattern := "/api/shared/facility/manage/room/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedFacilityManageDetailRoom),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditBuilding 编辑楼栋
+func (c *SharedFacilityManageHTTPClientImpl) EditBuilding(ctx context.Context, in *EditBuildingRequest, opts ...http.CallOption) (*BuildingDetailReply, error) {
+	var out BuildingDetailReply
+	pattern := "/api/shared/facility/manage/building/edit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFacilityManageEditBuilding),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditRoom 编辑房间
+func (c *SharedFacilityManageHTTPClientImpl) EditRoom(ctx context.Context, in *EditRoomRequest, opts ...http.CallOption) (*RoomDetailReply, error) {
+	var out RoomDetailReply
+	pattern := "/api/shared/facility/manage/room/edit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFacilityManageEditRoom),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
 }
 
 // Health 健康检查 Health
@@ -74,6 +768,165 @@ func (c *SharedFacilityManageHTTPClientImpl) Health(ctx context.Context, in *emp
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListBuilding 获取楼栋列表
+func (c *SharedFacilityManageHTTPClientImpl) ListBuilding(ctx context.Context, in *ListBuildingRequest, opts ...http.CallOption) (*BuildingListReply, error) {
+	var out BuildingListReply
+	pattern := "/api/shared/facility/manage/building/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFacilityManageListBuilding),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListDevice 获取终端列表
+func (c *SharedFacilityManageHTTPClientImpl) ListDevice(ctx context.Context, in *ListDeviceRequest, opts ...http.CallOption) (*DeviceListReply, error) {
+	var out DeviceListReply
+	pattern := "/api/shared/facility/manage/device/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFacilityManageListDevice),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListDevicePreReg 获取设备预登记列表
+func (c *SharedFacilityManageHTTPClientImpl) ListDevicePreReg(ctx context.Context, in *ListDevicePreRegRequest, opts ...http.CallOption) (*DevicePreRegListReply, error) {
+	var out DevicePreRegListReply
+	pattern := "/api/shared/facility/manage/devicePreReg/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFacilityManageListDevicePreReg),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListRoom 获取房间列表
+func (c *SharedFacilityManageHTTPClientImpl) ListRoom(ctx context.Context, in *ListRoomRequest, opts ...http.CallOption) (*RoomListReply, error) {
+	var out RoomListReply
+	pattern := "/api/shared/facility/manage/room/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFacilityManageListRoom),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MultiBuilding 获取多个楼栋详情
+func (c *SharedFacilityManageHTTPClientImpl) MultiBuilding(ctx context.Context, in *MultiBuildingRequest, opts ...http.CallOption) (*BuildingMultiReply, error) {
+	var out BuildingMultiReply
+	pattern := "/api/shared/facility/manage/building/multi"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedFacilityManageMultiBuilding),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MultiDevice 获取多个终端详情
+func (c *SharedFacilityManageHTTPClientImpl) MultiDevice(ctx context.Context, in *MultiDeviceRequest, opts ...http.CallOption) (*DeviceMultiReply, error) {
+	var out DeviceMultiReply
+	pattern := "/api/shared/facility/manage/device/multi"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedFacilityManageMultiDevice),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MultiRoom 获取多个房间详情
+func (c *SharedFacilityManageHTTPClientImpl) MultiRoom(ctx context.Context, in *MultiRoomRequest, opts ...http.CallOption) (*RoomMultiReply, error) {
+	var out RoomMultiReply
+	pattern := "/api/shared/facility/manage/room/multi"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedFacilityManageMultiRoom),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RestoreBuilding 恢复楼栋归档
+func (c *SharedFacilityManageHTTPClientImpl) RestoreBuilding(ctx context.Context, in *RestoreBuildingRequest, opts ...http.CallOption) (*BuildingDetailReply, error) {
+	var out BuildingDetailReply
+	pattern := "/api/shared/facility/manage/building/restore"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFacilityManageRestoreBuilding),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RestoreRoom 恢复房间归档
+func (c *SharedFacilityManageHTTPClientImpl) RestoreRoom(ctx context.Context, in *RestoreRoomRequest, opts ...http.CallOption) (*RoomDetailReply, error) {
+	var out RoomDetailReply
+	pattern := "/api/shared/facility/manage/room/restore"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFacilityManageRestoreRoom),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

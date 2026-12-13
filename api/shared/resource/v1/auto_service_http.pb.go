@@ -19,16 +19,32 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
+const OperationSharedResourceManageAddTenantFileCategory = "/api.shared.resource.SharedResourceManage/AddTenantFileCategory"
+const OperationSharedResourceManageEditTenantFile = "/api.shared.resource.SharedResourceManage/EditTenantFile"
+const OperationSharedResourceManageEditTenantFileCategory = "/api.shared.resource.SharedResourceManage/EditTenantFileCategory"
 const OperationSharedResourceManageHealth = "/api.shared.resource.SharedResourceManage/Health"
+const OperationSharedResourceManageListTenantFileCategory = "/api.shared.resource.SharedResourceManage/ListTenantFileCategory"
 
 type SharedResourceManageHTTPServer interface {
+	// AddTenantFileCategory 添加资料分类
+	AddTenantFileCategory(context.Context, *AddTenantFileCategoryRequest) (*TenantFileCategoryDetailReply, error)
+	// EditTenantFile 编辑租户文件
+	EditTenantFile(context.Context, *EditTenantFileRequest) (*TenantFileDetailReply, error)
+	// EditTenantFileCategory 编辑资料分类
+	EditTenantFileCategory(context.Context, *EditTenantFileCategoryRequest) (*TenantFileCategoryDetailReply, error)
 	// Health 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
+	// ListTenantFileCategory 获取资料分类列表
+	ListTenantFileCategory(context.Context, *ListTenantFileCategoryRequest) (*TenantFileCategoryListReply, error)
 }
 
 func RegisterSharedResourceManageHTTPServer(s *http.Server, srv SharedResourceManageHTTPServer) {
 	r := s.Route("/")
 	r.Handle("GET", "/api/shared/resource/manage/health", _SharedResourceManage_Health1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/resource/manage/tenantFile/edit", _SharedResourceManage_EditTenantFile0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/resource/manage/category/add", _SharedResourceManage_AddTenantFileCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/resource/manage/category/edit", _SharedResourceManage_EditTenantFileCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/resource/manage/category/list", _SharedResourceManage_ListTenantFileCategory0_HTTP_Handler(srv))
 }
 
 func _SharedResourceManage_Health1_HTTP_Handler(srv SharedResourceManageHTTPServer) func(ctx http.Context) error {
@@ -50,9 +66,93 @@ func _SharedResourceManage_Health1_HTTP_Handler(srv SharedResourceManageHTTPServ
 	}
 }
 
+func _SharedResourceManage_EditTenantFile0_HTTP_Handler(srv SharedResourceManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditTenantFileRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedResourceManageEditTenantFile)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditTenantFile(ctx, req.(*EditTenantFileRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TenantFileDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedResourceManage_AddTenantFileCategory0_HTTP_Handler(srv SharedResourceManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddTenantFileCategoryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedResourceManageAddTenantFileCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddTenantFileCategory(ctx, req.(*AddTenantFileCategoryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TenantFileCategoryDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedResourceManage_EditTenantFileCategory0_HTTP_Handler(srv SharedResourceManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditTenantFileCategoryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedResourceManageEditTenantFileCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditTenantFileCategory(ctx, req.(*EditTenantFileCategoryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TenantFileCategoryDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedResourceManage_ListTenantFileCategory0_HTTP_Handler(srv SharedResourceManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListTenantFileCategoryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedResourceManageListTenantFileCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListTenantFileCategory(ctx, req.(*ListTenantFileCategoryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TenantFileCategoryListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
 type SharedResourceManageHTTPClient interface {
+	// AddTenantFileCategory 添加资料分类
+	AddTenantFileCategory(ctx context.Context, req *AddTenantFileCategoryRequest, opts ...http.CallOption) (rsp *TenantFileCategoryDetailReply, err error)
+	// EditTenantFile 编辑租户文件
+	EditTenantFile(ctx context.Context, req *EditTenantFileRequest, opts ...http.CallOption) (rsp *TenantFileDetailReply, err error)
+	// EditTenantFileCategory 编辑资料分类
+	EditTenantFileCategory(ctx context.Context, req *EditTenantFileCategoryRequest, opts ...http.CallOption) (rsp *TenantFileCategoryDetailReply, err error)
 	// Health 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	// ListTenantFileCategory 获取资料分类列表
+	ListTenantFileCategory(ctx context.Context, req *ListTenantFileCategoryRequest, opts ...http.CallOption) (rsp *TenantFileCategoryListReply, err error)
 }
 
 type SharedResourceManageHTTPClientImpl struct {
@@ -61,6 +161,60 @@ type SharedResourceManageHTTPClientImpl struct {
 
 func NewSharedResourceManageHTTPClient(client *http.Client) SharedResourceManageHTTPClient {
 	return &SharedResourceManageHTTPClientImpl{client}
+}
+
+// AddTenantFileCategory 添加资料分类
+func (c *SharedResourceManageHTTPClientImpl) AddTenantFileCategory(ctx context.Context, in *AddTenantFileCategoryRequest, opts ...http.CallOption) (*TenantFileCategoryDetailReply, error) {
+	var out TenantFileCategoryDetailReply
+	pattern := "/api/shared/resource/manage/category/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedResourceManageAddTenantFileCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditTenantFile 编辑租户文件
+func (c *SharedResourceManageHTTPClientImpl) EditTenantFile(ctx context.Context, in *EditTenantFileRequest, opts ...http.CallOption) (*TenantFileDetailReply, error) {
+	var out TenantFileDetailReply
+	pattern := "/api/shared/resource/manage/tenantFile/edit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedResourceManageEditTenantFile),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditTenantFileCategory 编辑资料分类
+func (c *SharedResourceManageHTTPClientImpl) EditTenantFileCategory(ctx context.Context, in *EditTenantFileCategoryRequest, opts ...http.CallOption) (*TenantFileCategoryDetailReply, error) {
+	var out TenantFileCategoryDetailReply
+	pattern := "/api/shared/resource/manage/category/edit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedResourceManageEditTenantFileCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
 }
 
 // Health 健康检查 Health
@@ -74,6 +228,24 @@ func (c *SharedResourceManageHTTPClientImpl) Health(ctx context.Context, in *emp
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListTenantFileCategory 获取资料分类列表
+func (c *SharedResourceManageHTTPClientImpl) ListTenantFileCategory(ctx context.Context, in *ListTenantFileCategoryRequest, opts ...http.CallOption) (*TenantFileCategoryListReply, error) {
+	var out TenantFileCategoryListReply
+	pattern := "/api/shared/resource/manage/category/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedResourceManageListTenantFileCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

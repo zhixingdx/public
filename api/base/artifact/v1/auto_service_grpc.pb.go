@@ -69,6 +69,7 @@ const (
 	BaseArtifactManage_ListArtifactStorageProfile_FullMethodName          = "/api.base.artifact.BaseArtifactManage/ListArtifactStorageProfile"
 	BaseArtifactManage_EnableArtifactStorageProfile_FullMethodName        = "/api.base.artifact.BaseArtifactManage/EnableArtifactStorageProfile"
 	BaseArtifactManage_DisableArtifactStorageProfile_FullMethodName       = "/api.base.artifact.BaseArtifactManage/DisableArtifactStorageProfile"
+	BaseArtifactManage_ListArtifactTaskCrossTenant_FullMethodName         = "/api.base.artifact.BaseArtifactManage/ListArtifactTaskCrossTenant"
 )
 
 // BaseArtifactManageClient is the client API for BaseArtifactManage service.
@@ -165,6 +166,8 @@ type BaseArtifactManageClient interface {
 	EnableArtifactStorageProfile(ctx context.Context, in *MultiArtifactStorageProfileRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 批量禁用Artifact 存储配置
 	DisableArtifactStorageProfile(ctx context.Context, in *MultiArtifactStorageProfileRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取Artifact 任务列表(跨租户)
+	ListArtifactTaskCrossTenant(ctx context.Context, in *ListArtifactTaskCrossTenantRequest, opts ...grpc.CallOption) (*ArtifactTaskListReply, error)
 }
 
 type baseArtifactManageClient struct {
@@ -625,6 +628,16 @@ func (c *baseArtifactManageClient) DisableArtifactStorageProfile(ctx context.Con
 	return out, nil
 }
 
+func (c *baseArtifactManageClient) ListArtifactTaskCrossTenant(ctx context.Context, in *ListArtifactTaskCrossTenantRequest, opts ...grpc.CallOption) (*ArtifactTaskListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ArtifactTaskListReply)
+	err := c.cc.Invoke(ctx, BaseArtifactManage_ListArtifactTaskCrossTenant_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // BaseArtifactManageServer is the server API for BaseArtifactManage service.
 // All implementations must embed UnimplementedBaseArtifactManageServer
 // for forward compatibility.
@@ -719,6 +732,8 @@ type BaseArtifactManageServer interface {
 	EnableArtifactStorageProfile(context.Context, *MultiArtifactStorageProfileRequest) (*v1.BigNum, error)
 	// 批量禁用Artifact 存储配置
 	DisableArtifactStorageProfile(context.Context, *MultiArtifactStorageProfileRequest) (*v1.BigNum, error)
+	// 获取Artifact 任务列表(跨租户)
+	ListArtifactTaskCrossTenant(context.Context, *ListArtifactTaskCrossTenantRequest) (*ArtifactTaskListReply, error)
 	mustEmbedUnimplementedBaseArtifactManageServer()
 }
 
@@ -863,6 +878,9 @@ func (UnimplementedBaseArtifactManageServer) EnableArtifactStorageProfile(contex
 }
 func (UnimplementedBaseArtifactManageServer) DisableArtifactStorageProfile(context.Context, *MultiArtifactStorageProfileRequest) (*v1.BigNum, error) {
 	return nil, status.Error(codes.Unimplemented, "method DisableArtifactStorageProfile not implemented")
+}
+func (UnimplementedBaseArtifactManageServer) ListArtifactTaskCrossTenant(context.Context, *ListArtifactTaskCrossTenantRequest) (*ArtifactTaskListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListArtifactTaskCrossTenant not implemented")
 }
 func (UnimplementedBaseArtifactManageServer) mustEmbedUnimplementedBaseArtifactManageServer() {}
 func (UnimplementedBaseArtifactManageServer) testEmbeddedByValue()                            {}
@@ -1695,6 +1713,24 @@ func _BaseArtifactManage_DisableArtifactStorageProfile_Handler(srv interface{}, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseArtifactManage_ListArtifactTaskCrossTenant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListArtifactTaskCrossTenantRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseArtifactManageServer).ListArtifactTaskCrossTenant(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseArtifactManage_ListArtifactTaskCrossTenant_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseArtifactManageServer).ListArtifactTaskCrossTenant(ctx, req.(*ListArtifactTaskCrossTenantRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // BaseArtifactManage_ServiceDesc is the grpc.ServiceDesc for BaseArtifactManage service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -1881,6 +1917,10 @@ var BaseArtifactManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DisableArtifactStorageProfile",
 			Handler:    _BaseArtifactManage_DisableArtifactStorageProfile_Handler,
+		},
+		{
+			MethodName: "ListArtifactTaskCrossTenant",
+			Handler:    _BaseArtifactManage_ListArtifactTaskCrossTenant_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

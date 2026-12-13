@@ -46,12 +46,12 @@ message PublishShareRequest {
     ]
   }];
   string resourceID = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 191
+    min_bytes: 1
+    max_bytes: 191
   }];
   string versionID = 3 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 191
+    min_bytes: 1
+    max_bytes: 191
   }];
   string application = 4 [(buf.validate.field).string = {max_len: 255}];
   string title = 5 [(buf.validate.field).string = {
@@ -84,8 +84,8 @@ message PublishShareRequest {
 
 message ConfigID {
   string id = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 191
+    min_bytes: 1
+    max_bytes: 191
   }];
 }
 
@@ -98,8 +98,8 @@ message ConfigControlRequest {
     ]
   }];
   string id = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 191
+    min_bytes: 1
+    max_bytes: 191
   }];
   optional string credential = 3 [(buf.validate.field).string = {max_len: 16384}];
   optional bool enabled = 4;
@@ -108,8 +108,8 @@ message ConfigControlRequest {
 
 message DiscoverApplicationsRequest {
   string providerID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 191
+    min_bytes: 1
+    max_bytes: 191
   }];
   int32 page = 2 [(buf.validate.field).int32 = {
     gte: 0
@@ -135,7 +135,7 @@ message DiscoverApplicationsReply {
 }
 
 message TestProviderRequest {
-  string providerID = 1 [(buf.validate.field).string = {max_len: 191}];
+  string providerID = 1 [(buf.validate.field).string = {max_bytes: 191}];
   string kind = 2 [(buf.validate.field).string = {
     in: [
       "",
@@ -145,7 +145,7 @@ message TestProviderRequest {
       "huawei_agentarts"
     ]
   }];
-  string endpoint = 3 [(buf.validate.field).string = {max_len: 512}];
+  string endpoint = 3 [(buf.validate.field).string = {max_bytes: 512}];
   string account = 4 [(buf.validate.field).string = {max_len: 128}];
   optional string credential = 5 [(buf.validate.field).string = {max_len: 16384}];
   optional string discoveryCredential = 6 [(buf.validate.field).string = {max_len: 65536}];
@@ -210,7 +210,7 @@ message ConfigSharePage {
 }
 
 message MyConversationListRequest {
-  string agentID = 1 [(buf.validate.field).string = {max_len: 63}];
+  string agentID = 1 [(buf.validate.field).string = {max_bytes: 63}];
   int32 page = 2 [(buf.validate.field).int32 = {
     gte: 0
     lte: 100000
@@ -219,7 +219,7 @@ message MyConversationListRequest {
     gte: 0
     lte: 100
   }];
-  string contextID = 4 [(buf.validate.field).string = {max_len: 191}];
+  string contextID = 4 [(buf.validate.field).string = {max_bytes: 191}];
   string scene = 5 [(buf.validate.field).string = {
     in: [
       "",
@@ -228,13 +228,13 @@ message MyConversationListRequest {
       "debug"
     ]
   }];
-  string publicationID = 6 [(buf.validate.field).string = {max_len: 63}];
+  string publicationID = 6 [(buf.validate.field).string = {max_bytes: 63}];
 }
 
 message MyConversationRequest {
   string id = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 191
+    min_bytes: 1
+    max_bytes: 191
   }];
 }
 
@@ -256,8 +256,8 @@ message MyConversationList {
 
 message MyMessageListRequest {
   string conversationID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 191
+    min_bytes: 1
+    max_bytes: 191
   }];
   int32 page = 2 [(buf.validate.field).int32 = {
     gte: 0
@@ -344,8 +344,8 @@ message MyMessageList {
 
 message RenameMyConversationRequest {
   string id = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 191
+    min_bytes: 1
+    max_bytes: 191
   }];
   string name = 2 [(buf.validate.field).string = {
     min_len: 1
@@ -355,20 +355,20 @@ message RenameMyConversationRequest {
 
 message SetMyConversationFavoriteRequest {
   string id = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 191
+    min_bytes: 1
+    max_bytes: 191
   }];
   optional bool favorite = 2;
 }
 
 message FeedbackMyMessageRequest {
   string conversationID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 191
+    min_bytes: 1
+    max_bytes: 191
   }];
   string id = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 191
+    min_bytes: 1
+    max_bytes: 191
   }];
   string feedback = 3 [(buf.validate.field).string = {
     in: [
@@ -381,8 +381,8 @@ message FeedbackMyMessageRequest {
 
 message IssueAccessTokenRequest {
   string tenantID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   string subjectType = 2 [(buf.validate.field).string = {
     in: [
@@ -392,12 +392,12 @@ message IssueAccessTokenRequest {
     ]
   }];
   string subjectID = 3 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   string sourceService = 4 [(buf.validate.field).string = {max_len: 63}];
   string sourceBizID = 5 [(buf.validate.field).string = {max_len: 191}];
-  string agentID = 6 [(buf.validate.field).string = {max_len: 63}];
+  string agentID = 6 [(buf.validate.field).string = {max_bytes: 63}];
   repeated string scopes = 7 [(buf.validate.field).repeated = {
     min_items: 1
     max_items: 5
@@ -445,9 +445,9 @@ message CreateAccessTokenRequest {
       "app"
     ]
   }];
-  string subjectID = 2 [(buf.validate.field).string = {max_len: 63}];
+  string subjectID = 2 [(buf.validate.field).string = {max_bytes: 63}];
   string sourceBizID = 3 [(buf.validate.field).string = {max_len: 191}];
-  string agentID = 4 [(buf.validate.field).string = {max_len: 63}];
+  string agentID = 4 [(buf.validate.field).string = {max_bytes: 63}];
   repeated string scopes = 5 [(buf.validate.field).repeated = {
     min_items: 1
     max_items: 5
@@ -507,8 +507,8 @@ message SetTenantSettingRequest {
       "shared"
     ]
   }];
-  string defaultModelID = 2 [(buf.validate.field).string = {max_len: 191}];
-  string defaultShareID = 3 [(buf.validate.field).string = {max_len: 191}];
+  string defaultModelID = 2 [(buf.validate.field).string = {max_bytes: 191}];
+  string defaultShareID = 3 [(buf.validate.field).string = {max_bytes: 191}];
 }
 
 message TenantSettingReply {
@@ -543,8 +543,8 @@ message TranslateTextRequest {
       }
     }
   }];
-  string modelID = 4 [(buf.validate.field).string = {max_len: 191}];
-  string shareID = 5 [(buf.validate.field).string = {max_len: 191}];
+  string modelID = 4 [(buf.validate.field).string = {max_bytes: 191}];
+  string shareID = 5 [(buf.validate.field).string = {max_bytes: 191}];
 }
 
 message TranslateTextReply {
@@ -553,8 +553,8 @@ message TranslateTextReply {
 
 message UpdateShareQuotaRequest {
   string id = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 191
+    min_bytes: 1
+    max_bytes: 191
   }];
   int32 maxConcurrentPerTenant = 2 [(buf.validate.field).int32 = {
     gte: 0
@@ -589,8 +589,8 @@ message UsageSummaryRequest {
       "translate"
     ]
   }];
-  string agentID = 5 [(buf.validate.field).string = {max_len: 63}];
-  string shareID = 6 [(buf.validate.field).string = {max_len: 63}];
+  string agentID = 5 [(buf.validate.field).string = {max_bytes: 63}];
+  string shareID = 6 [(buf.validate.field).string = {max_bytes: 63}];
   string consumerTenantID = 7 [(buf.validate.field).string = {max_len: 63}];
 }
 
@@ -626,12 +626,12 @@ message UsageSummaryReply {
 
 message PublishAgentPublicationRequest {
   string agentID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   string agentVersionID = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   string category = 3 [(buf.validate.field).string = {max_len: 64}];
   repeated string tags = 4 [(buf.validate.field).repeated = {
@@ -658,13 +658,13 @@ message PublishAgentPublicationRequest {
 
 message UnpublishAgentPublicationRequest {
   string id = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
 }
 
 message ListAgentPublicationsRequest {
-  string agentID = 1 [(buf.validate.field).string = {max_len: 63}];
+  string agentID = 1 [(buf.validate.field).string = {max_bytes: 63}];
   string status = 2 [(buf.validate.field).string = {
     in: [
       "",
@@ -714,15 +714,15 @@ message ListPlazaAgentsRequest {
 
 message GetPlazaAgentRequest {
   string publicationID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
 }
 
 message SetMyAgentFavoriteRequest {
   string publicationID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   bool favorite = 2;
 }
@@ -754,12 +754,12 @@ message ListPlazaAgentsReply {
 
 message GetAgentDebugReportRequest {
   string agentID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
-  string taskID = 2 [(buf.validate.field).string = {max_len: 191}];
-  string conversationID = 3 [(buf.validate.field).string = {max_len: 191}];
-  string contextID = 4 [(buf.validate.field).string = {max_len: 191}];
+  string taskID = 2 [(buf.validate.field).string = {max_bytes: 191}];
+  string conversationID = 3 [(buf.validate.field).string = {max_bytes: 191}];
+  string contextID = 4 [(buf.validate.field).string = {max_bytes: 191}];
   int32 limit = 5 [(buf.validate.field).int32 = {
     gte: 0
     lte: 50
@@ -794,12 +794,12 @@ message GetAgentDebugReportReply {
 
 message PublishMyMessageArtifactRequest {
   string conversationID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 191
+    min_bytes: 1
+    max_bytes: 191
   }];
   string messageID = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 191
+    min_bytes: 1
+    max_bytes: 191
   }];
   string kind = 3 [(buf.validate.field).string = {
     in: [
@@ -811,7 +811,7 @@ message PublishMyMessageArtifactRequest {
     ]
   }];
   string title = 4 [(buf.validate.field).string = {max_len: 255}];
-  string idempotencyKey = 5 [(buf.validate.field).string = {max_len: 191}];
+  string idempotencyKey = 5 [(buf.validate.field).string = {max_bytes: 191}];
 }
 
 message ListMyArtifactsRequest {
@@ -824,7 +824,7 @@ message ListMyArtifactsRequest {
       "text"
     ]
   }];
-  string conversationID = 2 [(buf.validate.field).string = {max_len: 191}];
+  string conversationID = 2 [(buf.validate.field).string = {max_bytes: 191}];
   string after = 3 [(buf.validate.field).string = {max_len: 256}];
   int32 limit = 4 [(buf.validate.field).int32 = {
     gte: 0
@@ -839,15 +839,15 @@ message ListMyArtifactsReply {
 
 message GetMyArtifactRequest {
   string id = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
 }
 
 message SaveMyArtifactRequest {
   string id = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   string expectedContentHash = 2 [(buf.validate.field).string = {len: 64}];
   optional string title = 3 [(buf.validate.field).string = {max_len: 255}];
@@ -858,17 +858,17 @@ message SaveMyArtifactRequest {
 }
 
 message UpsertLibraryDocRequest {
-  string id = 1 [(buf.validate.field).string = {max_len: 63}];
+  string id = 1 [(buf.validate.field).string = {max_bytes: 63}];
   string libraryID = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   string title = 3 [(buf.validate.field).string = {
     min_len: 1
     max_len: 255
   }];
   string mimeType = 4 [(buf.validate.field).string = {max_len: 127}];
-  string sourceURI = 5 [(buf.validate.field).string = {max_len: 1023}];
+  string sourceURI = 5 [(buf.validate.field).string = {max_bytes: 1023}];
   string content = 6 [(buf.validate.field).string = {max_len: 1048576}];
   map<string, string> metadata = 7 [(buf.validate.field).map = {
     max_pairs: 64
@@ -889,8 +889,8 @@ message UpsertLibraryDocRequest {
 
 message RetryDocIndexRequest {
   string id = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
 }
 
@@ -928,7 +928,7 @@ message AccessibleLibrarySummary {
 }
 
 message ListAccessibleLibrariesRequest {
-  string categoryID = 1 [(buf.validate.field).string = {max_len: 63}];
+  string categoryID = 1 [(buf.validate.field).string = {max_bytes: 63}];
   string keyword = 2 [(buf.validate.field).string = {max_len: 128}];
   string after = 3 [(buf.validate.field).string = {max_len: 256}];
   int32 limit = 4 [(buf.validate.field).int32 = {
@@ -944,12 +944,12 @@ message ListAccessibleLibrariesReply {
 
 message BindAgentLibraryRequest {
   string agentID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   string libraryID = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   int32 topK = 3 [(buf.validate.field).int32 = {
     gte: 0
@@ -963,19 +963,19 @@ message BindAgentLibraryRequest {
 
 message UnbindAgentLibraryRequest {
   string agentID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   string libraryID = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
 }
 
 message ListAgentLibrariesRequest {
   string agentID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
 }
 
@@ -1069,14 +1069,15 @@ message RetrieveAccessibleLibraryChunksReply {
 
 message SetSkillVisibilityRequest {
   string id = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 15
+    min_bytes: 1
+    max_bytes: 15
   }];
   string visibilityScope = 2 [(buf.validate.field).string = {
     in: [
       "internal",
       "cross",
-      "public"
+      "public",
+      "none"
     ]
   }];
   repeated string visibleTenants = 3 [(buf.validate.field).repeated = {
@@ -1126,12 +1127,12 @@ message ListAccessibleSkillsReply {
 
 message BindAgentSkillRequest {
   string agentID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   string skillID = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   int32 sort = 3 [(buf.validate.field).int32 = {
     gte: -10000
@@ -1141,19 +1142,19 @@ message BindAgentSkillRequest {
 
 message UnbindAgentSkillRequest {
   string agentID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   string skillID = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
 }
 
 message ListAgentSkillsRequest {
   string agentID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
 }
 
@@ -1175,7 +1176,7 @@ message ListAgentSkillsReply {
 }
 
 message UpsertOntologyAgentBindingRequest {
-  string id = 1 [(buf.validate.field).string = {max_len: 63}];
+  string id = 1 [(buf.validate.field).string = {max_bytes: 63}];
   string scopeType = 2 [(buf.validate.field).string = {
     in: [
       "catalog",
@@ -1183,12 +1184,12 @@ message UpsertOntologyAgentBindingRequest {
     ]
   }];
   string scopeID = 3 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 64
+    min_bytes: 1
+    max_bytes: 64
   }];
   string agentID = 4 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   string description = 5 [(buf.validate.field).string = {max_len: 255}];
   optional bool enabled = 6;
@@ -1215,7 +1216,7 @@ message ListOntologyAgentBindingsRequest {
       "domain"
     ]
   }];
-  string agentID = 2 [(buf.validate.field).string = {max_len: 63}];
+  string agentID = 2 [(buf.validate.field).string = {max_bytes: 63}];
   string after = 3 [(buf.validate.field).string = {max_len: 191}];
   int32 limit = 4 [(buf.validate.field).int32 = {
     gte: 0
@@ -1245,8 +1246,8 @@ message ListMyAgentCatalogReply {
 
 message MyAgentIDRequest {
   string id = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
 }
 
@@ -1305,7 +1306,7 @@ message MyAgentDetail {
 }
 
 message SaveMyAgentRequest {
-  string id = 1 [(buf.validate.field).string = {max_len: 63}];
+  string id = 1 [(buf.validate.field).string = {max_bytes: 63}];
   string code = 2 [(buf.validate.field).string = {max_len: 127}];
   string title = 3 [(buf.validate.field).string = {
     min_len: 1
@@ -1329,9 +1330,9 @@ message SaveMyAgentRequest {
       "agent"
     ]
   }];
-  string modelID = 11 [(buf.validate.field).string = {max_len: 191}];
-  string shareID = 12 [(buf.validate.field).string = {max_len: 191}];
-  string configVersionID = 13 [(buf.validate.field).string = {max_len: 191}];
+  string modelID = 11 [(buf.validate.field).string = {max_bytes: 191}];
+  string shareID = 12 [(buf.validate.field).string = {max_bytes: 191}];
+  string configVersionID = 13 [(buf.validate.field).string = {max_bytes: 191}];
   string instruction = 14 [(buf.validate.field).string = {max_len: 65536}];
   string agentsMD = 15 [(buf.validate.field).string = {max_len: 65536}];
   bool enableA2UI = 16;
@@ -1376,8 +1377,8 @@ message SaveMyAgentRequest {
 
 message TestSpeechConfigRequest {
   string id = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   string providerVoice = 2 [(buf.validate.field).string = {max_len: 191}];
   string text = 3 [(buf.validate.field).string = {max_len: 200}];
@@ -1393,14 +1394,15 @@ message TestSpeechConfigReply {
 
 message SetVoiceToneVisibilityRequest {
   string id = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   string visibilityScope = 2 [(buf.validate.field).string = {
     in: [
       "internal",
       "cross",
-      "public"
+      "public",
+      "none"
     ]
   }];
   repeated string visibleTenants = 3 [(buf.validate.field).repeated = {
@@ -1463,12 +1465,12 @@ message ListAccessibleVoiceTonesReply {
 
 message BindAgentVoiceToneRequest {
   string agentID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   string voiceToneID = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   bool isDefault = 3;
   int32 sort = 4 [(buf.validate.field).int32 = {
@@ -1479,19 +1481,19 @@ message BindAgentVoiceToneRequest {
 
 message UnbindAgentVoiceToneRequest {
   string agentID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   string voiceToneID = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
 }
 
 message ListAgentVoiceTonesRequest {
   string agentID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
 }
 
@@ -1519,14 +1521,15 @@ message ListAgentVoiceTonesReply {
 
 message SetDigitalHumanVisibilityRequest {
   string id = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   string visibilityScope = 2 [(buf.validate.field).string = {
     in: [
       "internal",
       "cross",
-      "public"
+      "public",
+      "none"
     ]
   }];
   repeated string visibleTenants = 3 [(buf.validate.field).repeated = {
@@ -1587,12 +1590,12 @@ message ListAccessibleDigitalHumansReply {
 
 message BindAgentDigitalHumanRequest {
   string agentID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   string digitalHumanID = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   bool isDefault = 3;
   int32 sort = 4 [(buf.validate.field).int32 = {
@@ -1603,19 +1606,19 @@ message BindAgentDigitalHumanRequest {
 
 message UnbindAgentDigitalHumanRequest {
   string agentID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
   string digitalHumanID = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
 }
 
 message ListAgentDigitalHumansRequest {
   string agentID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
 }
 
@@ -1674,7 +1677,7 @@ message AgentSpeechDigitalHumanItem {
 }
 
 message GetMySpeechProfileRequest {
-  string publicationID = 1 [(buf.validate.field).string = {max_len: 63}];
+  string publicationID = 1 [(buf.validate.field).string = {max_bytes: 63}];
   string personalAgentID = 2 [(buf.validate.field).string = {max_len: 63}];
 }
 
@@ -1692,10 +1695,10 @@ message AgentSpeechProfileReply {
 
 message TextToSpeechRequest {
   string agentID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 63
+    min_bytes: 1
+    max_bytes: 63
   }];
-  string voiceToneID = 2 [(buf.validate.field).string = {max_len: 63}];
+  string voiceToneID = 2 [(buf.validate.field).string = {max_bytes: 63}];
   string text = 3 [(buf.validate.field).string = {
     min_len: 1
     max_len: 16000
@@ -1728,9 +1731,9 @@ message TextToSpeechRequest {
 }
 
 message MyTextToSpeechRequest {
-  string publicationID = 1 [(buf.validate.field).string = {max_len: 63}];
+  string publicationID = 1 [(buf.validate.field).string = {max_bytes: 63}];
   string personalAgentID = 2 [(buf.validate.field).string = {max_len: 63}];
-  string voiceToneID = 3 [(buf.validate.field).string = {max_len: 63}];
+  string voiceToneID = 3 [(buf.validate.field).string = {max_bytes: 63}];
   string text = 4 [(buf.validate.field).string = {
     min_len: 1
     max_len: 16000
@@ -1773,7 +1776,7 @@ message TextToSpeechReply {
 }
 
 message CreateMySpeechSessionRequest {
-  string publicationID = 1 [(buf.validate.field).string = {max_len: 63}];
+  string publicationID = 1 [(buf.validate.field).string = {max_bytes: 63}];
   string personalAgentID = 2 [(buf.validate.field).string = {max_len: 63}];
   repeated string scopes = 3 [(buf.validate.field).repeated = {
     min_items: 1

@@ -166,7 +166,7 @@ const file_base_iam_v1_plus_message_dag_proto_rawDesc = "" +
 	"\x0e_oauthProviderB\x10\n" +
 	"\x0e_oauthClientID\"z\n" +
 	"\x15GroupRelPortalRequest\x12#\n" +
-	"\agroupID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\agroupID\x12<\n" +
+	"\agroupID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\agroupID\x12<\n" +
 	"\x06staffs\x18\x02 \x01(\v2$.api.base.iam.ListStaffPortalRequestR\x06staffsBA\n" +
 	"\fapi.base.iamP\x01Z/github.com/zhixingdx/public/api/base/iam/v1;iamb\x06proto3"
 

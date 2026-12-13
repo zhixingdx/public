@@ -28,10 +28,10 @@ type SharedApprovalManageHTTPServer interface {
 
 func RegisterSharedApprovalManageHTTPServer(s *http.Server, srv SharedApprovalManageHTTPServer) {
 	r := s.Route("/")
-	r.Handle("GET", "/api/shared/approval/manage/health", _SharedApprovalManage_Health1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/approval/manage/health", _SharedApprovalManage_Health0_HTTP_Handler(srv))
 }
 
-func _SharedApprovalManage_Health1_HTTP_Handler(srv SharedApprovalManageHTTPServer) func(ctx http.Context) error {
+func _SharedApprovalManage_Health0_HTTP_Handler(srv SharedApprovalManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in emptypb.Empty
 		if err := ctx.BindQuery(&in); err != nil {

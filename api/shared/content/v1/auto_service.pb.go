@@ -30,9 +30,10 @@ var File_shared_content_v1_auto_service_proto protoreflect.FileDescriptor
 
 const file_shared_content_v1_auto_service_proto_rawDesc = "" +
 	"\n" +
-	"$shared/content/v1/auto_service.proto\x12\x12api.shared.content\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a$shared/content/v1/auto_message.proto2\u0080\x01\n" +
+	"$shared/content/v1/auto_service.proto\x12\x12api.shared.content\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a$shared/content/v1/auto_message.proto2\x84\x88\x01\n" +
 	"\x13SharedContentManage\x12`\n" +
-	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\")\x82\xd3\xe4\x93\x02#\x12!/api/shared/content/manage/health\x12\x91\x01\n" +
+	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\")\x82\xd3\xe4\x93\x02#\x12!/api/shared/content/manage/health\x12\x9a\x01\n" +
+	"\x0eRestoreArticle\x12).api.shared.content.RestoreArticleRequest\x1a&.api.shared.content.ArticleDetailReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/content/manage/article/restore\x12\x91\x01\n" +
 	"\vEditArticle\x12&.api.shared.content.EditArticleRequest\x1a&.api.shared.content.ArticleDetailReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/content/manage/article/edit\x12\x91\x01\n" +
 	"\rDetailArticle\x12%.api.shared.content.OneArticleRequest\x1a&.api.shared.content.ArticleDetailReply\"1\x82\xd3\xe4\x93\x02+\x12)/api/shared/content/manage/article/detail\x12\x90\x01\n" +
 	"\fMultiArticle\x12'.api.shared.content.MultiArticleRequest\x1a%.api.shared.content.ArticleMultiReply\"0\x82\xd3\xe4\x93\x02*\x12(/api/shared/content/manage/article/multi\x12\x7f\n" +
@@ -51,7 +52,8 @@ const file_shared_content_v1_auto_service_proto_rawDesc = "" +
 	"\x13PublishArticleDraft\x12..api.shared.content.PublishArticleDraftRequest\x1a&.api.shared.content.ArticleDetailReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/content/manage/article/publishDraft\x12\x9d\x01\n" +
 	"\x0fDelArticleDraft\x12*.api.shared.content.DelArticleDraftRequest\x1a&.api.shared.content.ArticleDetailReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/content/manage/article/delDraft\x12\xaf\x01\n" +
 	"\x17DeprecateArticleVersion\x12,.api.shared.content.OneArticleVersionRequest\x1a&.api.shared.content.ArticleDetailReply\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/content/manage/article/deprecateVersion\x12\xb2\x01\n" +
-	"\x16ActivateArticleVersion\x121.api.shared.content.ActivateArticleVersionRequest\x1a&.api.shared.content.ArticleDetailReply\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/content/manage/article/activateVersion\x12\xae\x01\n" +
+	"\x16ActivateArticleVersion\x121.api.shared.content.ActivateArticleVersionRequest\x1a&.api.shared.content.ArticleDetailReply\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/content/manage/article/activateVersion\x12\xba\x01\n" +
+	"\x16RestoreArticleCategory\x121.api.shared.content.RestoreArticleCategoryRequest\x1a..api.shared.content.ArticleCategoryDetailReply\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/content/manage/articleCategory/restore\x12\xae\x01\n" +
 	"\x12AddArticleCategory\x12-.api.shared.content.AddArticleCategoryRequest\x1a..api.shared.content.ArticleCategoryDetailReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/content/manage/articleCategory/add\x12\xbc\x01\n" +
 	"\x17BatchAddArticleCategory\x122.api.shared.content.BatchAddArticleCategoryRequest\x1a-.api.shared.content.ArticleCategoryMultiReply\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/content/manage/articleCategory/batchAdd\x12\xb1\x01\n" +
 	"\x13EditArticleCategory\x12..api.shared.content.EditArticleCategoryRequest\x1a..api.shared.content.ArticleCategoryDetailReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/content/manage/articleCategory/edit\x12\xb1\x01\n" +
@@ -79,7 +81,8 @@ const file_shared_content_v1_auto_service_proto_rawDesc = "" +
 	"\x16QueryOneArticleVersion\x12..api.shared.content.QueryArticleVersionRequest\x1a-.api.shared.content.ArticleVersionDetailReply\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/content/manage/articleVersion/queryOne\x12\xae\x01\n" +
 	"\x13QueryArticleVersion\x12..api.shared.content.QueryArticleVersionRequest\x1a+.api.shared.content.ArticleVersionRowsReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/content/manage/articleVersion/query\x12\x98\x01\n" +
 	"\x13CountArticleVersion\x12..api.shared.content.QueryArticleVersionRequest\x1a\x15.api.apicommon.BigNum\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/content/manage/articleVersion/count\x12\xab\x01\n" +
-	"\x12ListArticleVersion\x12-.api.shared.content.ListArticleVersionRequest\x1a+.api.shared.content.ArticleVersionListReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/content/manage/articleVersion/list\x12\x8a\x01\n" +
+	"\x12ListArticleVersion\x12-.api.shared.content.ListArticleVersionRequest\x1a+.api.shared.content.ArticleVersionListReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/content/manage/articleVersion/list\x12\x96\x01\n" +
+	"\rRestoreAuthor\x12(.api.shared.content.RestoreAuthorRequest\x1a%.api.shared.content.AuthorDetailReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/content/manage/author/restore\x12\x8a\x01\n" +
 	"\tAddAuthor\x12$.api.shared.content.AddAuthorRequest\x1a%.api.shared.content.AuthorDetailReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/shared/content/manage/author/add\x12\x98\x01\n" +
 	"\x0eBatchAddAuthor\x12).api.shared.content.BatchAddAuthorRequest\x1a$.api.shared.content.AuthorMultiReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/content/manage/author/batchAdd\x12\x8d\x01\n" +
 	"\n" +
@@ -93,7 +96,8 @@ const file_shared_content_v1_auto_service_proto_rawDesc = "" +
 	"\n" +
 	"ListAuthor\x12%.api.shared.content.ListAuthorRequest\x1a#.api.shared.content.AuthorListReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/shared/content/manage/author/list\x12\x82\x01\n" +
 	"\fEnableAuthor\x12&.api.shared.content.MultiAuthorRequest\x1a\x15.api.apicommon.BigNum\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/content/manage/author/enable\x12\x84\x01\n" +
-	"\rDisableAuthor\x12&.api.shared.content.MultiAuthorRequest\x1a\x15.api.apicommon.BigNum\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/content/manage/author/disable\x12\x85\x01\n" +
+	"\rDisableAuthor\x12&.api.shared.content.MultiAuthorRequest\x1a\x15.api.apicommon.BigNum\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/content/manage/author/disable\x12\x8e\x01\n" +
+	"\vRestorePage\x12&.api.shared.content.RestorePageRequest\x1a#.api.shared.content.PageDetailReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/content/manage/page/restore\x12\x85\x01\n" +
 	"\bEditPage\x12#.api.shared.content.EditPageRequest\x1a#.api.shared.content.PageDetailReply\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/shared/content/manage/page/edit\x12\x85\x01\n" +
 	"\n" +
 	"DetailPage\x12\".api.shared.content.OnePageRequest\x1a#.api.shared.content.PageDetailReply\".\x82\xd3\xe4\x93\x02(\x12&/api/shared/content/manage/page/detail\x12\x84\x01\n" +
@@ -112,7 +116,8 @@ const file_shared_content_v1_auto_service_proto_rawDesc = "" +
 	"\x10PublishPageDraft\x12+.api.shared.content.PublishPageDraftRequest\x1a#.api.shared.content.PageDetailReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/content/manage/page/publishDraft\x12\x91\x01\n" +
 	"\fDelPageDraft\x12'.api.shared.content.DelPageDraftRequest\x1a#.api.shared.content.PageDetailReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/content/manage/page/delDraft\x12\xa3\x01\n" +
 	"\x14DeprecatePageVersion\x12).api.shared.content.OnePageVersionRequest\x1a#.api.shared.content.PageDetailReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/content/manage/page/deprecateVersion\x12\xa6\x01\n" +
-	"\x13ActivatePageVersion\x12..api.shared.content.ActivatePageVersionRequest\x1a#.api.shared.content.PageDetailReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/content/manage/page/activateVersion\x12\xa2\x01\n" +
+	"\x13ActivatePageVersion\x12..api.shared.content.ActivatePageVersionRequest\x1a#.api.shared.content.PageDetailReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/content/manage/page/activateVersion\x12\xae\x01\n" +
+	"\x13RestorePageCategory\x12..api.shared.content.RestorePageCategoryRequest\x1a+.api.shared.content.PageCategoryDetailReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/content/manage/pageCategory/restore\x12\xa2\x01\n" +
 	"\x0fAddPageCategory\x12*.api.shared.content.AddPageCategoryRequest\x1a+.api.shared.content.PageCategoryDetailReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/content/manage/pageCategory/add\x12\xb0\x01\n" +
 	"\x14BatchAddPageCategory\x12/.api.shared.content.BatchAddPageCategoryRequest\x1a*.api.shared.content.PageCategoryMultiReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/content/manage/pageCategory/batchAdd\x12\xa5\x01\n" +
 	"\x10EditPageCategory\x12+.api.shared.content.EditPageCategoryRequest\x1a+.api.shared.content.PageCategoryDetailReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/content/manage/pageCategory/edit\x12\xa5\x01\n" +
@@ -132,7 +137,9 @@ const file_shared_content_v1_auto_service_proto_rawDesc = "" +
 	"\x13QueryOnePageVersion\x12+.api.shared.content.QueryPageVersionRequest\x1a*.api.shared.content.PageVersionDetailReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/content/manage/pageVersion/queryOne\x12\xa2\x01\n" +
 	"\x10QueryPageVersion\x12+.api.shared.content.QueryPageVersionRequest\x1a(.api.shared.content.PageVersionRowsReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/content/manage/pageVersion/query\x12\x8f\x01\n" +
 	"\x10CountPageVersion\x12+.api.shared.content.QueryPageVersionRequest\x1a\x15.api.apicommon.BigNum\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/content/manage/pageVersion/count\x12\x9f\x01\n" +
-	"\x0fListPageVersion\x12*.api.shared.content.ListPageVersionRequest\x1a(.api.shared.content.PageVersionListReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/content/manage/pageVersion/list\x12~\n" +
+	"\x0fListPageVersion\x12*.api.shared.content.ListPageVersionRequest\x1a(.api.shared.content.PageVersionListReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/content/manage/pageVersion/list\x12\x8a\x01\n" +
+	"\n" +
+	"RestoreTag\x12%.api.shared.content.RestoreTagRequest\x1a\".api.shared.content.TagDetailReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/shared/content/manage/tag/restore\x12~\n" +
 	"\x06AddTag\x12!.api.shared.content.AddTagRequest\x1a\".api.shared.content.TagDetailReply\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/shared/content/manage/tag/add\x12\x8c\x01\n" +
 	"\vBatchAddTag\x12&.api.shared.content.BatchAddTagRequest\x1a!.api.shared.content.TagMultiReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/content/manage/tag/batchAdd\x12\x81\x01\n" +
 	"\aEditTag\x12\".api.shared.content.EditTagRequest\x1a\".api.shared.content.TagDetailReply\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/shared/content/manage/tag/edit\x12\x81\x01\n" +
@@ -150,328 +157,346 @@ const file_shared_content_v1_auto_service_proto_rawDesc = "" +
 
 var file_shared_content_v1_auto_service_proto_goTypes = []any{
 	(*emptypb.Empty)(nil),                  // 0: google.protobuf.Empty
-	(*EditArticleRequest)(nil),             // 1: api.shared.content.EditArticleRequest
-	(*OneArticleRequest)(nil),              // 2: api.shared.content.OneArticleRequest
-	(*MultiArticleRequest)(nil),            // 3: api.shared.content.MultiArticleRequest
-	(*QueryArticleRequest)(nil),            // 4: api.shared.content.QueryArticleRequest
-	(*ListArticleRequest)(nil),             // 5: api.shared.content.ListArticleRequest
-	(*AddArticleRequest)(nil),              // 6: api.shared.content.AddArticleRequest
-	(*AddArticleDraftRequest)(nil),         // 7: api.shared.content.AddArticleDraftRequest
-	(*EditArticleDraftRequest)(nil),        // 8: api.shared.content.EditArticleDraftRequest
-	(*PublishArticleDraftRequest)(nil),     // 9: api.shared.content.PublishArticleDraftRequest
-	(*DelArticleDraftRequest)(nil),         // 10: api.shared.content.DelArticleDraftRequest
-	(*OneArticleVersionRequest)(nil),       // 11: api.shared.content.OneArticleVersionRequest
-	(*ActivateArticleVersionRequest)(nil),  // 12: api.shared.content.ActivateArticleVersionRequest
-	(*AddArticleCategoryRequest)(nil),      // 13: api.shared.content.AddArticleCategoryRequest
-	(*BatchAddArticleCategoryRequest)(nil), // 14: api.shared.content.BatchAddArticleCategoryRequest
-	(*EditArticleCategoryRequest)(nil),     // 15: api.shared.content.EditArticleCategoryRequest
-	(*OneArticleCategoryRequest)(nil),      // 16: api.shared.content.OneArticleCategoryRequest
-	(*MultiArticleCategoryRequest)(nil),    // 17: api.shared.content.MultiArticleCategoryRequest
-	(*QueryArticleCategoryRequest)(nil),    // 18: api.shared.content.QueryArticleCategoryRequest
-	(*ListArticleCategoryRequest)(nil),     // 19: api.shared.content.ListArticleCategoryRequest
-	(*AllArticleCategoryRequest)(nil),      // 20: api.shared.content.AllArticleCategoryRequest
-	(*TreeArticleCategoryRequest)(nil),     // 21: api.shared.content.TreeArticleCategoryRequest
-	(*QueryArticleFavoriteRequest)(nil),    // 22: api.shared.content.QueryArticleFavoriteRequest
-	(*ListArticleFavoriteRequest)(nil),     // 23: api.shared.content.ListArticleFavoriteRequest
-	(*QueryArticleLikeRequest)(nil),        // 24: api.shared.content.QueryArticleLikeRequest
-	(*ListArticleLikeRequest)(nil),         // 25: api.shared.content.ListArticleLikeRequest
-	(*MultiArticleVersionRequest)(nil),     // 26: api.shared.content.MultiArticleVersionRequest
-	(*QueryArticleVersionRequest)(nil),     // 27: api.shared.content.QueryArticleVersionRequest
-	(*ListArticleVersionRequest)(nil),      // 28: api.shared.content.ListArticleVersionRequest
-	(*AddAuthorRequest)(nil),               // 29: api.shared.content.AddAuthorRequest
-	(*BatchAddAuthorRequest)(nil),          // 30: api.shared.content.BatchAddAuthorRequest
-	(*EditAuthorRequest)(nil),              // 31: api.shared.content.EditAuthorRequest
-	(*OneAuthorRequest)(nil),               // 32: api.shared.content.OneAuthorRequest
-	(*MultiAuthorRequest)(nil),             // 33: api.shared.content.MultiAuthorRequest
-	(*QueryAuthorRequest)(nil),             // 34: api.shared.content.QueryAuthorRequest
-	(*ListAuthorRequest)(nil),              // 35: api.shared.content.ListAuthorRequest
-	(*EditPageRequest)(nil),                // 36: api.shared.content.EditPageRequest
-	(*OnePageRequest)(nil),                 // 37: api.shared.content.OnePageRequest
-	(*MultiPageRequest)(nil),               // 38: api.shared.content.MultiPageRequest
-	(*QueryPageRequest)(nil),               // 39: api.shared.content.QueryPageRequest
-	(*ListPageRequest)(nil),                // 40: api.shared.content.ListPageRequest
-	(*AddPageRequest)(nil),                 // 41: api.shared.content.AddPageRequest
-	(*AddPageDraftRequest)(nil),            // 42: api.shared.content.AddPageDraftRequest
-	(*EditPageDraftRequest)(nil),           // 43: api.shared.content.EditPageDraftRequest
-	(*PublishPageDraftRequest)(nil),        // 44: api.shared.content.PublishPageDraftRequest
-	(*DelPageDraftRequest)(nil),            // 45: api.shared.content.DelPageDraftRequest
-	(*OnePageVersionRequest)(nil),          // 46: api.shared.content.OnePageVersionRequest
-	(*ActivatePageVersionRequest)(nil),     // 47: api.shared.content.ActivatePageVersionRequest
-	(*AddPageCategoryRequest)(nil),         // 48: api.shared.content.AddPageCategoryRequest
-	(*BatchAddPageCategoryRequest)(nil),    // 49: api.shared.content.BatchAddPageCategoryRequest
-	(*EditPageCategoryRequest)(nil),        // 50: api.shared.content.EditPageCategoryRequest
-	(*OnePageCategoryRequest)(nil),         // 51: api.shared.content.OnePageCategoryRequest
-	(*MultiPageCategoryRequest)(nil),       // 52: api.shared.content.MultiPageCategoryRequest
-	(*QueryPageCategoryRequest)(nil),       // 53: api.shared.content.QueryPageCategoryRequest
-	(*ListPageCategoryRequest)(nil),        // 54: api.shared.content.ListPageCategoryRequest
-	(*AllPageCategoryRequest)(nil),         // 55: api.shared.content.AllPageCategoryRequest
-	(*TreePageCategoryRequest)(nil),        // 56: api.shared.content.TreePageCategoryRequest
-	(*MultiPageVersionRequest)(nil),        // 57: api.shared.content.MultiPageVersionRequest
-	(*QueryPageVersionRequest)(nil),        // 58: api.shared.content.QueryPageVersionRequest
-	(*ListPageVersionRequest)(nil),         // 59: api.shared.content.ListPageVersionRequest
-	(*AddTagRequest)(nil),                  // 60: api.shared.content.AddTagRequest
-	(*BatchAddTagRequest)(nil),             // 61: api.shared.content.BatchAddTagRequest
-	(*EditTagRequest)(nil),                 // 62: api.shared.content.EditTagRequest
-	(*OneTagRequest)(nil),                  // 63: api.shared.content.OneTagRequest
-	(*MultiTagRequest)(nil),                // 64: api.shared.content.MultiTagRequest
-	(*QueryTagRequest)(nil),                // 65: api.shared.content.QueryTagRequest
-	(*ListTagRequest)(nil),                 // 66: api.shared.content.ListTagRequest
-	(*v1.Bool)(nil),                        // 67: api.apicommon.Bool
-	(*ArticleDetailReply)(nil),             // 68: api.shared.content.ArticleDetailReply
-	(*ArticleMultiReply)(nil),              // 69: api.shared.content.ArticleMultiReply
-	(*v1.BigNum)(nil),                      // 70: api.apicommon.BigNum
-	(*ArticleRowsReply)(nil),               // 71: api.shared.content.ArticleRowsReply
-	(*ArticleListReply)(nil),               // 72: api.shared.content.ArticleListReply
-	(*ArticleCategoryDetailReply)(nil),     // 73: api.shared.content.ArticleCategoryDetailReply
-	(*ArticleCategoryMultiReply)(nil),      // 74: api.shared.content.ArticleCategoryMultiReply
-	(*ArticleCategoryListReply)(nil),       // 75: api.shared.content.ArticleCategoryListReply
-	(*ArticleCategoryTreeReply)(nil),       // 76: api.shared.content.ArticleCategoryTreeReply
-	(*ArticleFavoriteDetailReply)(nil),     // 77: api.shared.content.ArticleFavoriteDetailReply
-	(*ArticleFavoriteMultiReply)(nil),      // 78: api.shared.content.ArticleFavoriteMultiReply
-	(*ArticleFavoriteListReply)(nil),       // 79: api.shared.content.ArticleFavoriteListReply
-	(*ArticleLikeDetailReply)(nil),         // 80: api.shared.content.ArticleLikeDetailReply
-	(*ArticleLikeMultiReply)(nil),          // 81: api.shared.content.ArticleLikeMultiReply
-	(*ArticleLikeListReply)(nil),           // 82: api.shared.content.ArticleLikeListReply
-	(*ArticleVersionDetailReply)(nil),      // 83: api.shared.content.ArticleVersionDetailReply
-	(*ArticleVersionMultiReply)(nil),       // 84: api.shared.content.ArticleVersionMultiReply
-	(*ArticleVersionRowsReply)(nil),        // 85: api.shared.content.ArticleVersionRowsReply
-	(*ArticleVersionListReply)(nil),        // 86: api.shared.content.ArticleVersionListReply
-	(*AuthorDetailReply)(nil),              // 87: api.shared.content.AuthorDetailReply
-	(*AuthorMultiReply)(nil),               // 88: api.shared.content.AuthorMultiReply
-	(*AuthorListReply)(nil),                // 89: api.shared.content.AuthorListReply
-	(*PageDetailReply)(nil),                // 90: api.shared.content.PageDetailReply
-	(*PageMultiReply)(nil),                 // 91: api.shared.content.PageMultiReply
-	(*PageRowsReply)(nil),                  // 92: api.shared.content.PageRowsReply
-	(*PageListReply)(nil),                  // 93: api.shared.content.PageListReply
-	(*PageCategoryDetailReply)(nil),        // 94: api.shared.content.PageCategoryDetailReply
-	(*PageCategoryMultiReply)(nil),         // 95: api.shared.content.PageCategoryMultiReply
-	(*PageCategoryListReply)(nil),          // 96: api.shared.content.PageCategoryListReply
-	(*PageCategoryTreeReply)(nil),          // 97: api.shared.content.PageCategoryTreeReply
-	(*PageVersionDetailReply)(nil),         // 98: api.shared.content.PageVersionDetailReply
-	(*PageVersionMultiReply)(nil),          // 99: api.shared.content.PageVersionMultiReply
-	(*PageVersionRowsReply)(nil),           // 100: api.shared.content.PageVersionRowsReply
-	(*PageVersionListReply)(nil),           // 101: api.shared.content.PageVersionListReply
-	(*TagDetailReply)(nil),                 // 102: api.shared.content.TagDetailReply
-	(*TagMultiReply)(nil),                  // 103: api.shared.content.TagMultiReply
-	(*TagListReply)(nil),                   // 104: api.shared.content.TagListReply
+	(*RestoreArticleRequest)(nil),          // 1: api.shared.content.RestoreArticleRequest
+	(*EditArticleRequest)(nil),             // 2: api.shared.content.EditArticleRequest
+	(*OneArticleRequest)(nil),              // 3: api.shared.content.OneArticleRequest
+	(*MultiArticleRequest)(nil),            // 4: api.shared.content.MultiArticleRequest
+	(*QueryArticleRequest)(nil),            // 5: api.shared.content.QueryArticleRequest
+	(*ListArticleRequest)(nil),             // 6: api.shared.content.ListArticleRequest
+	(*AddArticleRequest)(nil),              // 7: api.shared.content.AddArticleRequest
+	(*AddArticleDraftRequest)(nil),         // 8: api.shared.content.AddArticleDraftRequest
+	(*EditArticleDraftRequest)(nil),        // 9: api.shared.content.EditArticleDraftRequest
+	(*PublishArticleDraftRequest)(nil),     // 10: api.shared.content.PublishArticleDraftRequest
+	(*DelArticleDraftRequest)(nil),         // 11: api.shared.content.DelArticleDraftRequest
+	(*OneArticleVersionRequest)(nil),       // 12: api.shared.content.OneArticleVersionRequest
+	(*ActivateArticleVersionRequest)(nil),  // 13: api.shared.content.ActivateArticleVersionRequest
+	(*RestoreArticleCategoryRequest)(nil),  // 14: api.shared.content.RestoreArticleCategoryRequest
+	(*AddArticleCategoryRequest)(nil),      // 15: api.shared.content.AddArticleCategoryRequest
+	(*BatchAddArticleCategoryRequest)(nil), // 16: api.shared.content.BatchAddArticleCategoryRequest
+	(*EditArticleCategoryRequest)(nil),     // 17: api.shared.content.EditArticleCategoryRequest
+	(*OneArticleCategoryRequest)(nil),      // 18: api.shared.content.OneArticleCategoryRequest
+	(*MultiArticleCategoryRequest)(nil),    // 19: api.shared.content.MultiArticleCategoryRequest
+	(*QueryArticleCategoryRequest)(nil),    // 20: api.shared.content.QueryArticleCategoryRequest
+	(*ListArticleCategoryRequest)(nil),     // 21: api.shared.content.ListArticleCategoryRequest
+	(*AllArticleCategoryRequest)(nil),      // 22: api.shared.content.AllArticleCategoryRequest
+	(*TreeArticleCategoryRequest)(nil),     // 23: api.shared.content.TreeArticleCategoryRequest
+	(*QueryArticleFavoriteRequest)(nil),    // 24: api.shared.content.QueryArticleFavoriteRequest
+	(*ListArticleFavoriteRequest)(nil),     // 25: api.shared.content.ListArticleFavoriteRequest
+	(*QueryArticleLikeRequest)(nil),        // 26: api.shared.content.QueryArticleLikeRequest
+	(*ListArticleLikeRequest)(nil),         // 27: api.shared.content.ListArticleLikeRequest
+	(*MultiArticleVersionRequest)(nil),     // 28: api.shared.content.MultiArticleVersionRequest
+	(*QueryArticleVersionRequest)(nil),     // 29: api.shared.content.QueryArticleVersionRequest
+	(*ListArticleVersionRequest)(nil),      // 30: api.shared.content.ListArticleVersionRequest
+	(*RestoreAuthorRequest)(nil),           // 31: api.shared.content.RestoreAuthorRequest
+	(*AddAuthorRequest)(nil),               // 32: api.shared.content.AddAuthorRequest
+	(*BatchAddAuthorRequest)(nil),          // 33: api.shared.content.BatchAddAuthorRequest
+	(*EditAuthorRequest)(nil),              // 34: api.shared.content.EditAuthorRequest
+	(*OneAuthorRequest)(nil),               // 35: api.shared.content.OneAuthorRequest
+	(*MultiAuthorRequest)(nil),             // 36: api.shared.content.MultiAuthorRequest
+	(*QueryAuthorRequest)(nil),             // 37: api.shared.content.QueryAuthorRequest
+	(*ListAuthorRequest)(nil),              // 38: api.shared.content.ListAuthorRequest
+	(*RestorePageRequest)(nil),             // 39: api.shared.content.RestorePageRequest
+	(*EditPageRequest)(nil),                // 40: api.shared.content.EditPageRequest
+	(*OnePageRequest)(nil),                 // 41: api.shared.content.OnePageRequest
+	(*MultiPageRequest)(nil),               // 42: api.shared.content.MultiPageRequest
+	(*QueryPageRequest)(nil),               // 43: api.shared.content.QueryPageRequest
+	(*ListPageRequest)(nil),                // 44: api.shared.content.ListPageRequest
+	(*AddPageRequest)(nil),                 // 45: api.shared.content.AddPageRequest
+	(*AddPageDraftRequest)(nil),            // 46: api.shared.content.AddPageDraftRequest
+	(*EditPageDraftRequest)(nil),           // 47: api.shared.content.EditPageDraftRequest
+	(*PublishPageDraftRequest)(nil),        // 48: api.shared.content.PublishPageDraftRequest
+	(*DelPageDraftRequest)(nil),            // 49: api.shared.content.DelPageDraftRequest
+	(*OnePageVersionRequest)(nil),          // 50: api.shared.content.OnePageVersionRequest
+	(*ActivatePageVersionRequest)(nil),     // 51: api.shared.content.ActivatePageVersionRequest
+	(*RestorePageCategoryRequest)(nil),     // 52: api.shared.content.RestorePageCategoryRequest
+	(*AddPageCategoryRequest)(nil),         // 53: api.shared.content.AddPageCategoryRequest
+	(*BatchAddPageCategoryRequest)(nil),    // 54: api.shared.content.BatchAddPageCategoryRequest
+	(*EditPageCategoryRequest)(nil),        // 55: api.shared.content.EditPageCategoryRequest
+	(*OnePageCategoryRequest)(nil),         // 56: api.shared.content.OnePageCategoryRequest
+	(*MultiPageCategoryRequest)(nil),       // 57: api.shared.content.MultiPageCategoryRequest
+	(*QueryPageCategoryRequest)(nil),       // 58: api.shared.content.QueryPageCategoryRequest
+	(*ListPageCategoryRequest)(nil),        // 59: api.shared.content.ListPageCategoryRequest
+	(*AllPageCategoryRequest)(nil),         // 60: api.shared.content.AllPageCategoryRequest
+	(*TreePageCategoryRequest)(nil),        // 61: api.shared.content.TreePageCategoryRequest
+	(*MultiPageVersionRequest)(nil),        // 62: api.shared.content.MultiPageVersionRequest
+	(*QueryPageVersionRequest)(nil),        // 63: api.shared.content.QueryPageVersionRequest
+	(*ListPageVersionRequest)(nil),         // 64: api.shared.content.ListPageVersionRequest
+	(*RestoreTagRequest)(nil),              // 65: api.shared.content.RestoreTagRequest
+	(*AddTagRequest)(nil),                  // 66: api.shared.content.AddTagRequest
+	(*BatchAddTagRequest)(nil),             // 67: api.shared.content.BatchAddTagRequest
+	(*EditTagRequest)(nil),                 // 68: api.shared.content.EditTagRequest
+	(*OneTagRequest)(nil),                  // 69: api.shared.content.OneTagRequest
+	(*MultiTagRequest)(nil),                // 70: api.shared.content.MultiTagRequest
+	(*QueryTagRequest)(nil),                // 71: api.shared.content.QueryTagRequest
+	(*ListTagRequest)(nil),                 // 72: api.shared.content.ListTagRequest
+	(*v1.Bool)(nil),                        // 73: api.apicommon.Bool
+	(*ArticleDetailReply)(nil),             // 74: api.shared.content.ArticleDetailReply
+	(*ArticleMultiReply)(nil),              // 75: api.shared.content.ArticleMultiReply
+	(*v1.BigNum)(nil),                      // 76: api.apicommon.BigNum
+	(*ArticleRowsReply)(nil),               // 77: api.shared.content.ArticleRowsReply
+	(*ArticleListReply)(nil),               // 78: api.shared.content.ArticleListReply
+	(*ArticleCategoryDetailReply)(nil),     // 79: api.shared.content.ArticleCategoryDetailReply
+	(*ArticleCategoryMultiReply)(nil),      // 80: api.shared.content.ArticleCategoryMultiReply
+	(*ArticleCategoryListReply)(nil),       // 81: api.shared.content.ArticleCategoryListReply
+	(*ArticleCategoryTreeReply)(nil),       // 82: api.shared.content.ArticleCategoryTreeReply
+	(*ArticleFavoriteDetailReply)(nil),     // 83: api.shared.content.ArticleFavoriteDetailReply
+	(*ArticleFavoriteMultiReply)(nil),      // 84: api.shared.content.ArticleFavoriteMultiReply
+	(*ArticleFavoriteListReply)(nil),       // 85: api.shared.content.ArticleFavoriteListReply
+	(*ArticleLikeDetailReply)(nil),         // 86: api.shared.content.ArticleLikeDetailReply
+	(*ArticleLikeMultiReply)(nil),          // 87: api.shared.content.ArticleLikeMultiReply
+	(*ArticleLikeListReply)(nil),           // 88: api.shared.content.ArticleLikeListReply
+	(*ArticleVersionDetailReply)(nil),      // 89: api.shared.content.ArticleVersionDetailReply
+	(*ArticleVersionMultiReply)(nil),       // 90: api.shared.content.ArticleVersionMultiReply
+	(*ArticleVersionRowsReply)(nil),        // 91: api.shared.content.ArticleVersionRowsReply
+	(*ArticleVersionListReply)(nil),        // 92: api.shared.content.ArticleVersionListReply
+	(*AuthorDetailReply)(nil),              // 93: api.shared.content.AuthorDetailReply
+	(*AuthorMultiReply)(nil),               // 94: api.shared.content.AuthorMultiReply
+	(*AuthorListReply)(nil),                // 95: api.shared.content.AuthorListReply
+	(*PageDetailReply)(nil),                // 96: api.shared.content.PageDetailReply
+	(*PageMultiReply)(nil),                 // 97: api.shared.content.PageMultiReply
+	(*PageRowsReply)(nil),                  // 98: api.shared.content.PageRowsReply
+	(*PageListReply)(nil),                  // 99: api.shared.content.PageListReply
+	(*PageCategoryDetailReply)(nil),        // 100: api.shared.content.PageCategoryDetailReply
+	(*PageCategoryMultiReply)(nil),         // 101: api.shared.content.PageCategoryMultiReply
+	(*PageCategoryListReply)(nil),          // 102: api.shared.content.PageCategoryListReply
+	(*PageCategoryTreeReply)(nil),          // 103: api.shared.content.PageCategoryTreeReply
+	(*PageVersionDetailReply)(nil),         // 104: api.shared.content.PageVersionDetailReply
+	(*PageVersionMultiReply)(nil),          // 105: api.shared.content.PageVersionMultiReply
+	(*PageVersionRowsReply)(nil),           // 106: api.shared.content.PageVersionRowsReply
+	(*PageVersionListReply)(nil),           // 107: api.shared.content.PageVersionListReply
+	(*TagDetailReply)(nil),                 // 108: api.shared.content.TagDetailReply
+	(*TagMultiReply)(nil),                  // 109: api.shared.content.TagMultiReply
+	(*TagListReply)(nil),                   // 110: api.shared.content.TagListReply
 }
 var file_shared_content_v1_auto_service_proto_depIdxs = []int32{
 	0,   // 0: api.shared.content.SharedContentManage.Health:input_type -> google.protobuf.Empty
-	1,   // 1: api.shared.content.SharedContentManage.EditArticle:input_type -> api.shared.content.EditArticleRequest
-	2,   // 2: api.shared.content.SharedContentManage.DetailArticle:input_type -> api.shared.content.OneArticleRequest
-	3,   // 3: api.shared.content.SharedContentManage.MultiArticle:input_type -> api.shared.content.MultiArticleRequest
-	3,   // 4: api.shared.content.SharedContentManage.DelArticle:input_type -> api.shared.content.MultiArticleRequest
-	4,   // 5: api.shared.content.SharedContentManage.QueryOneArticle:input_type -> api.shared.content.QueryArticleRequest
-	4,   // 6: api.shared.content.SharedContentManage.QueryArticle:input_type -> api.shared.content.QueryArticleRequest
-	4,   // 7: api.shared.content.SharedContentManage.CountArticle:input_type -> api.shared.content.QueryArticleRequest
-	5,   // 8: api.shared.content.SharedContentManage.ListArticle:input_type -> api.shared.content.ListArticleRequest
-	3,   // 9: api.shared.content.SharedContentManage.EnableArticle:input_type -> api.shared.content.MultiArticleRequest
-	3,   // 10: api.shared.content.SharedContentManage.DisableArticle:input_type -> api.shared.content.MultiArticleRequest
-	6,   // 11: api.shared.content.SharedContentManage.AddArticle:input_type -> api.shared.content.AddArticleRequest
-	7,   // 12: api.shared.content.SharedContentManage.AddArticleDraft:input_type -> api.shared.content.AddArticleDraftRequest
-	8,   // 13: api.shared.content.SharedContentManage.EditArticleDraft:input_type -> api.shared.content.EditArticleDraftRequest
-	9,   // 14: api.shared.content.SharedContentManage.PublishArticleDraft:input_type -> api.shared.content.PublishArticleDraftRequest
-	10,  // 15: api.shared.content.SharedContentManage.DelArticleDraft:input_type -> api.shared.content.DelArticleDraftRequest
-	11,  // 16: api.shared.content.SharedContentManage.DeprecateArticleVersion:input_type -> api.shared.content.OneArticleVersionRequest
-	12,  // 17: api.shared.content.SharedContentManage.ActivateArticleVersion:input_type -> api.shared.content.ActivateArticleVersionRequest
-	13,  // 18: api.shared.content.SharedContentManage.AddArticleCategory:input_type -> api.shared.content.AddArticleCategoryRequest
-	14,  // 19: api.shared.content.SharedContentManage.BatchAddArticleCategory:input_type -> api.shared.content.BatchAddArticleCategoryRequest
-	15,  // 20: api.shared.content.SharedContentManage.EditArticleCategory:input_type -> api.shared.content.EditArticleCategoryRequest
-	16,  // 21: api.shared.content.SharedContentManage.DetailArticleCategory:input_type -> api.shared.content.OneArticleCategoryRequest
-	17,  // 22: api.shared.content.SharedContentManage.MultiArticleCategory:input_type -> api.shared.content.MultiArticleCategoryRequest
-	17,  // 23: api.shared.content.SharedContentManage.DelArticleCategory:input_type -> api.shared.content.MultiArticleCategoryRequest
-	18,  // 24: api.shared.content.SharedContentManage.QueryOneArticleCategory:input_type -> api.shared.content.QueryArticleCategoryRequest
-	18,  // 25: api.shared.content.SharedContentManage.QueryArticleCategory:input_type -> api.shared.content.QueryArticleCategoryRequest
-	18,  // 26: api.shared.content.SharedContentManage.CountArticleCategory:input_type -> api.shared.content.QueryArticleCategoryRequest
-	19,  // 27: api.shared.content.SharedContentManage.ListArticleCategory:input_type -> api.shared.content.ListArticleCategoryRequest
-	20,  // 28: api.shared.content.SharedContentManage.AllArticleCategory:input_type -> api.shared.content.AllArticleCategoryRequest
-	21,  // 29: api.shared.content.SharedContentManage.TreeArticleCategory:input_type -> api.shared.content.TreeArticleCategoryRequest
-	17,  // 30: api.shared.content.SharedContentManage.EnableArticleCategory:input_type -> api.shared.content.MultiArticleCategoryRequest
-	17,  // 31: api.shared.content.SharedContentManage.DisableArticleCategory:input_type -> api.shared.content.MultiArticleCategoryRequest
-	22,  // 32: api.shared.content.SharedContentManage.QueryOneArticleFavorite:input_type -> api.shared.content.QueryArticleFavoriteRequest
-	22,  // 33: api.shared.content.SharedContentManage.QueryArticleFavorite:input_type -> api.shared.content.QueryArticleFavoriteRequest
-	22,  // 34: api.shared.content.SharedContentManage.CountArticleFavorite:input_type -> api.shared.content.QueryArticleFavoriteRequest
-	23,  // 35: api.shared.content.SharedContentManage.ListArticleFavorite:input_type -> api.shared.content.ListArticleFavoriteRequest
-	24,  // 36: api.shared.content.SharedContentManage.QueryOneArticleLike:input_type -> api.shared.content.QueryArticleLikeRequest
-	24,  // 37: api.shared.content.SharedContentManage.QueryArticleLike:input_type -> api.shared.content.QueryArticleLikeRequest
-	24,  // 38: api.shared.content.SharedContentManage.CountArticleLike:input_type -> api.shared.content.QueryArticleLikeRequest
-	25,  // 39: api.shared.content.SharedContentManage.ListArticleLike:input_type -> api.shared.content.ListArticleLikeRequest
-	11,  // 40: api.shared.content.SharedContentManage.DetailArticleVersion:input_type -> api.shared.content.OneArticleVersionRequest
-	26,  // 41: api.shared.content.SharedContentManage.MultiArticleVersion:input_type -> api.shared.content.MultiArticleVersionRequest
-	27,  // 42: api.shared.content.SharedContentManage.QueryOneArticleVersion:input_type -> api.shared.content.QueryArticleVersionRequest
-	27,  // 43: api.shared.content.SharedContentManage.QueryArticleVersion:input_type -> api.shared.content.QueryArticleVersionRequest
-	27,  // 44: api.shared.content.SharedContentManage.CountArticleVersion:input_type -> api.shared.content.QueryArticleVersionRequest
-	28,  // 45: api.shared.content.SharedContentManage.ListArticleVersion:input_type -> api.shared.content.ListArticleVersionRequest
-	29,  // 46: api.shared.content.SharedContentManage.AddAuthor:input_type -> api.shared.content.AddAuthorRequest
-	30,  // 47: api.shared.content.SharedContentManage.BatchAddAuthor:input_type -> api.shared.content.BatchAddAuthorRequest
-	31,  // 48: api.shared.content.SharedContentManage.EditAuthor:input_type -> api.shared.content.EditAuthorRequest
-	32,  // 49: api.shared.content.SharedContentManage.DetailAuthor:input_type -> api.shared.content.OneAuthorRequest
-	33,  // 50: api.shared.content.SharedContentManage.MultiAuthor:input_type -> api.shared.content.MultiAuthorRequest
-	33,  // 51: api.shared.content.SharedContentManage.DelAuthor:input_type -> api.shared.content.MultiAuthorRequest
-	34,  // 52: api.shared.content.SharedContentManage.QueryOneAuthor:input_type -> api.shared.content.QueryAuthorRequest
-	34,  // 53: api.shared.content.SharedContentManage.QueryAuthor:input_type -> api.shared.content.QueryAuthorRequest
-	34,  // 54: api.shared.content.SharedContentManage.CountAuthor:input_type -> api.shared.content.QueryAuthorRequest
-	35,  // 55: api.shared.content.SharedContentManage.ListAuthor:input_type -> api.shared.content.ListAuthorRequest
-	33,  // 56: api.shared.content.SharedContentManage.EnableAuthor:input_type -> api.shared.content.MultiAuthorRequest
-	33,  // 57: api.shared.content.SharedContentManage.DisableAuthor:input_type -> api.shared.content.MultiAuthorRequest
-	36,  // 58: api.shared.content.SharedContentManage.EditPage:input_type -> api.shared.content.EditPageRequest
-	37,  // 59: api.shared.content.SharedContentManage.DetailPage:input_type -> api.shared.content.OnePageRequest
-	38,  // 60: api.shared.content.SharedContentManage.MultiPage:input_type -> api.shared.content.MultiPageRequest
-	38,  // 61: api.shared.content.SharedContentManage.DelPage:input_type -> api.shared.content.MultiPageRequest
-	39,  // 62: api.shared.content.SharedContentManage.QueryOnePage:input_type -> api.shared.content.QueryPageRequest
-	39,  // 63: api.shared.content.SharedContentManage.QueryPage:input_type -> api.shared.content.QueryPageRequest
-	39,  // 64: api.shared.content.SharedContentManage.CountPage:input_type -> api.shared.content.QueryPageRequest
-	40,  // 65: api.shared.content.SharedContentManage.ListPage:input_type -> api.shared.content.ListPageRequest
-	38,  // 66: api.shared.content.SharedContentManage.EnablePage:input_type -> api.shared.content.MultiPageRequest
-	38,  // 67: api.shared.content.SharedContentManage.DisablePage:input_type -> api.shared.content.MultiPageRequest
-	41,  // 68: api.shared.content.SharedContentManage.AddPage:input_type -> api.shared.content.AddPageRequest
-	42,  // 69: api.shared.content.SharedContentManage.AddPageDraft:input_type -> api.shared.content.AddPageDraftRequest
-	43,  // 70: api.shared.content.SharedContentManage.EditPageDraft:input_type -> api.shared.content.EditPageDraftRequest
-	44,  // 71: api.shared.content.SharedContentManage.PublishPageDraft:input_type -> api.shared.content.PublishPageDraftRequest
-	45,  // 72: api.shared.content.SharedContentManage.DelPageDraft:input_type -> api.shared.content.DelPageDraftRequest
-	46,  // 73: api.shared.content.SharedContentManage.DeprecatePageVersion:input_type -> api.shared.content.OnePageVersionRequest
-	47,  // 74: api.shared.content.SharedContentManage.ActivatePageVersion:input_type -> api.shared.content.ActivatePageVersionRequest
-	48,  // 75: api.shared.content.SharedContentManage.AddPageCategory:input_type -> api.shared.content.AddPageCategoryRequest
-	49,  // 76: api.shared.content.SharedContentManage.BatchAddPageCategory:input_type -> api.shared.content.BatchAddPageCategoryRequest
-	50,  // 77: api.shared.content.SharedContentManage.EditPageCategory:input_type -> api.shared.content.EditPageCategoryRequest
-	51,  // 78: api.shared.content.SharedContentManage.DetailPageCategory:input_type -> api.shared.content.OnePageCategoryRequest
-	52,  // 79: api.shared.content.SharedContentManage.MultiPageCategory:input_type -> api.shared.content.MultiPageCategoryRequest
-	52,  // 80: api.shared.content.SharedContentManage.DelPageCategory:input_type -> api.shared.content.MultiPageCategoryRequest
-	53,  // 81: api.shared.content.SharedContentManage.QueryOnePageCategory:input_type -> api.shared.content.QueryPageCategoryRequest
-	53,  // 82: api.shared.content.SharedContentManage.QueryPageCategory:input_type -> api.shared.content.QueryPageCategoryRequest
-	53,  // 83: api.shared.content.SharedContentManage.CountPageCategory:input_type -> api.shared.content.QueryPageCategoryRequest
-	54,  // 84: api.shared.content.SharedContentManage.ListPageCategory:input_type -> api.shared.content.ListPageCategoryRequest
-	55,  // 85: api.shared.content.SharedContentManage.AllPageCategory:input_type -> api.shared.content.AllPageCategoryRequest
-	56,  // 86: api.shared.content.SharedContentManage.TreePageCategory:input_type -> api.shared.content.TreePageCategoryRequest
-	52,  // 87: api.shared.content.SharedContentManage.EnablePageCategory:input_type -> api.shared.content.MultiPageCategoryRequest
-	52,  // 88: api.shared.content.SharedContentManage.DisablePageCategory:input_type -> api.shared.content.MultiPageCategoryRequest
-	46,  // 89: api.shared.content.SharedContentManage.DetailPageVersion:input_type -> api.shared.content.OnePageVersionRequest
-	57,  // 90: api.shared.content.SharedContentManage.MultiPageVersion:input_type -> api.shared.content.MultiPageVersionRequest
-	58,  // 91: api.shared.content.SharedContentManage.QueryOnePageVersion:input_type -> api.shared.content.QueryPageVersionRequest
-	58,  // 92: api.shared.content.SharedContentManage.QueryPageVersion:input_type -> api.shared.content.QueryPageVersionRequest
-	58,  // 93: api.shared.content.SharedContentManage.CountPageVersion:input_type -> api.shared.content.QueryPageVersionRequest
-	59,  // 94: api.shared.content.SharedContentManage.ListPageVersion:input_type -> api.shared.content.ListPageVersionRequest
-	60,  // 95: api.shared.content.SharedContentManage.AddTag:input_type -> api.shared.content.AddTagRequest
-	61,  // 96: api.shared.content.SharedContentManage.BatchAddTag:input_type -> api.shared.content.BatchAddTagRequest
-	62,  // 97: api.shared.content.SharedContentManage.EditTag:input_type -> api.shared.content.EditTagRequest
-	63,  // 98: api.shared.content.SharedContentManage.DetailTag:input_type -> api.shared.content.OneTagRequest
-	64,  // 99: api.shared.content.SharedContentManage.MultiTag:input_type -> api.shared.content.MultiTagRequest
-	64,  // 100: api.shared.content.SharedContentManage.DelTag:input_type -> api.shared.content.MultiTagRequest
-	65,  // 101: api.shared.content.SharedContentManage.QueryOneTag:input_type -> api.shared.content.QueryTagRequest
-	65,  // 102: api.shared.content.SharedContentManage.QueryTag:input_type -> api.shared.content.QueryTagRequest
-	65,  // 103: api.shared.content.SharedContentManage.CountTag:input_type -> api.shared.content.QueryTagRequest
-	66,  // 104: api.shared.content.SharedContentManage.ListTag:input_type -> api.shared.content.ListTagRequest
-	64,  // 105: api.shared.content.SharedContentManage.EnableTag:input_type -> api.shared.content.MultiTagRequest
-	64,  // 106: api.shared.content.SharedContentManage.DisableTag:input_type -> api.shared.content.MultiTagRequest
-	67,  // 107: api.shared.content.SharedContentManage.Health:output_type -> api.apicommon.Bool
-	68,  // 108: api.shared.content.SharedContentManage.EditArticle:output_type -> api.shared.content.ArticleDetailReply
-	68,  // 109: api.shared.content.SharedContentManage.DetailArticle:output_type -> api.shared.content.ArticleDetailReply
-	69,  // 110: api.shared.content.SharedContentManage.MultiArticle:output_type -> api.shared.content.ArticleMultiReply
-	70,  // 111: api.shared.content.SharedContentManage.DelArticle:output_type -> api.apicommon.BigNum
-	68,  // 112: api.shared.content.SharedContentManage.QueryOneArticle:output_type -> api.shared.content.ArticleDetailReply
-	71,  // 113: api.shared.content.SharedContentManage.QueryArticle:output_type -> api.shared.content.ArticleRowsReply
-	70,  // 114: api.shared.content.SharedContentManage.CountArticle:output_type -> api.apicommon.BigNum
-	72,  // 115: api.shared.content.SharedContentManage.ListArticle:output_type -> api.shared.content.ArticleListReply
-	70,  // 116: api.shared.content.SharedContentManage.EnableArticle:output_type -> api.apicommon.BigNum
-	70,  // 117: api.shared.content.SharedContentManage.DisableArticle:output_type -> api.apicommon.BigNum
-	68,  // 118: api.shared.content.SharedContentManage.AddArticle:output_type -> api.shared.content.ArticleDetailReply
-	68,  // 119: api.shared.content.SharedContentManage.AddArticleDraft:output_type -> api.shared.content.ArticleDetailReply
-	68,  // 120: api.shared.content.SharedContentManage.EditArticleDraft:output_type -> api.shared.content.ArticleDetailReply
-	68,  // 121: api.shared.content.SharedContentManage.PublishArticleDraft:output_type -> api.shared.content.ArticleDetailReply
-	68,  // 122: api.shared.content.SharedContentManage.DelArticleDraft:output_type -> api.shared.content.ArticleDetailReply
-	68,  // 123: api.shared.content.SharedContentManage.DeprecateArticleVersion:output_type -> api.shared.content.ArticleDetailReply
-	68,  // 124: api.shared.content.SharedContentManage.ActivateArticleVersion:output_type -> api.shared.content.ArticleDetailReply
-	73,  // 125: api.shared.content.SharedContentManage.AddArticleCategory:output_type -> api.shared.content.ArticleCategoryDetailReply
-	74,  // 126: api.shared.content.SharedContentManage.BatchAddArticleCategory:output_type -> api.shared.content.ArticleCategoryMultiReply
-	73,  // 127: api.shared.content.SharedContentManage.EditArticleCategory:output_type -> api.shared.content.ArticleCategoryDetailReply
-	73,  // 128: api.shared.content.SharedContentManage.DetailArticleCategory:output_type -> api.shared.content.ArticleCategoryDetailReply
-	74,  // 129: api.shared.content.SharedContentManage.MultiArticleCategory:output_type -> api.shared.content.ArticleCategoryMultiReply
-	70,  // 130: api.shared.content.SharedContentManage.DelArticleCategory:output_type -> api.apicommon.BigNum
-	73,  // 131: api.shared.content.SharedContentManage.QueryOneArticleCategory:output_type -> api.shared.content.ArticleCategoryDetailReply
-	74,  // 132: api.shared.content.SharedContentManage.QueryArticleCategory:output_type -> api.shared.content.ArticleCategoryMultiReply
-	70,  // 133: api.shared.content.SharedContentManage.CountArticleCategory:output_type -> api.apicommon.BigNum
-	75,  // 134: api.shared.content.SharedContentManage.ListArticleCategory:output_type -> api.shared.content.ArticleCategoryListReply
-	74,  // 135: api.shared.content.SharedContentManage.AllArticleCategory:output_type -> api.shared.content.ArticleCategoryMultiReply
-	76,  // 136: api.shared.content.SharedContentManage.TreeArticleCategory:output_type -> api.shared.content.ArticleCategoryTreeReply
-	70,  // 137: api.shared.content.SharedContentManage.EnableArticleCategory:output_type -> api.apicommon.BigNum
-	70,  // 138: api.shared.content.SharedContentManage.DisableArticleCategory:output_type -> api.apicommon.BigNum
-	77,  // 139: api.shared.content.SharedContentManage.QueryOneArticleFavorite:output_type -> api.shared.content.ArticleFavoriteDetailReply
-	78,  // 140: api.shared.content.SharedContentManage.QueryArticleFavorite:output_type -> api.shared.content.ArticleFavoriteMultiReply
-	70,  // 141: api.shared.content.SharedContentManage.CountArticleFavorite:output_type -> api.apicommon.BigNum
-	79,  // 142: api.shared.content.SharedContentManage.ListArticleFavorite:output_type -> api.shared.content.ArticleFavoriteListReply
-	80,  // 143: api.shared.content.SharedContentManage.QueryOneArticleLike:output_type -> api.shared.content.ArticleLikeDetailReply
-	81,  // 144: api.shared.content.SharedContentManage.QueryArticleLike:output_type -> api.shared.content.ArticleLikeMultiReply
-	70,  // 145: api.shared.content.SharedContentManage.CountArticleLike:output_type -> api.apicommon.BigNum
-	82,  // 146: api.shared.content.SharedContentManage.ListArticleLike:output_type -> api.shared.content.ArticleLikeListReply
-	83,  // 147: api.shared.content.SharedContentManage.DetailArticleVersion:output_type -> api.shared.content.ArticleVersionDetailReply
-	84,  // 148: api.shared.content.SharedContentManage.MultiArticleVersion:output_type -> api.shared.content.ArticleVersionMultiReply
-	83,  // 149: api.shared.content.SharedContentManage.QueryOneArticleVersion:output_type -> api.shared.content.ArticleVersionDetailReply
-	85,  // 150: api.shared.content.SharedContentManage.QueryArticleVersion:output_type -> api.shared.content.ArticleVersionRowsReply
-	70,  // 151: api.shared.content.SharedContentManage.CountArticleVersion:output_type -> api.apicommon.BigNum
-	86,  // 152: api.shared.content.SharedContentManage.ListArticleVersion:output_type -> api.shared.content.ArticleVersionListReply
-	87,  // 153: api.shared.content.SharedContentManage.AddAuthor:output_type -> api.shared.content.AuthorDetailReply
-	88,  // 154: api.shared.content.SharedContentManage.BatchAddAuthor:output_type -> api.shared.content.AuthorMultiReply
-	87,  // 155: api.shared.content.SharedContentManage.EditAuthor:output_type -> api.shared.content.AuthorDetailReply
-	87,  // 156: api.shared.content.SharedContentManage.DetailAuthor:output_type -> api.shared.content.AuthorDetailReply
-	88,  // 157: api.shared.content.SharedContentManage.MultiAuthor:output_type -> api.shared.content.AuthorMultiReply
-	70,  // 158: api.shared.content.SharedContentManage.DelAuthor:output_type -> api.apicommon.BigNum
-	87,  // 159: api.shared.content.SharedContentManage.QueryOneAuthor:output_type -> api.shared.content.AuthorDetailReply
-	88,  // 160: api.shared.content.SharedContentManage.QueryAuthor:output_type -> api.shared.content.AuthorMultiReply
-	70,  // 161: api.shared.content.SharedContentManage.CountAuthor:output_type -> api.apicommon.BigNum
-	89,  // 162: api.shared.content.SharedContentManage.ListAuthor:output_type -> api.shared.content.AuthorListReply
-	70,  // 163: api.shared.content.SharedContentManage.EnableAuthor:output_type -> api.apicommon.BigNum
-	70,  // 164: api.shared.content.SharedContentManage.DisableAuthor:output_type -> api.apicommon.BigNum
-	90,  // 165: api.shared.content.SharedContentManage.EditPage:output_type -> api.shared.content.PageDetailReply
-	90,  // 166: api.shared.content.SharedContentManage.DetailPage:output_type -> api.shared.content.PageDetailReply
-	91,  // 167: api.shared.content.SharedContentManage.MultiPage:output_type -> api.shared.content.PageMultiReply
-	70,  // 168: api.shared.content.SharedContentManage.DelPage:output_type -> api.apicommon.BigNum
-	90,  // 169: api.shared.content.SharedContentManage.QueryOnePage:output_type -> api.shared.content.PageDetailReply
-	92,  // 170: api.shared.content.SharedContentManage.QueryPage:output_type -> api.shared.content.PageRowsReply
-	70,  // 171: api.shared.content.SharedContentManage.CountPage:output_type -> api.apicommon.BigNum
-	93,  // 172: api.shared.content.SharedContentManage.ListPage:output_type -> api.shared.content.PageListReply
-	70,  // 173: api.shared.content.SharedContentManage.EnablePage:output_type -> api.apicommon.BigNum
-	70,  // 174: api.shared.content.SharedContentManage.DisablePage:output_type -> api.apicommon.BigNum
-	90,  // 175: api.shared.content.SharedContentManage.AddPage:output_type -> api.shared.content.PageDetailReply
-	90,  // 176: api.shared.content.SharedContentManage.AddPageDraft:output_type -> api.shared.content.PageDetailReply
-	90,  // 177: api.shared.content.SharedContentManage.EditPageDraft:output_type -> api.shared.content.PageDetailReply
-	90,  // 178: api.shared.content.SharedContentManage.PublishPageDraft:output_type -> api.shared.content.PageDetailReply
-	90,  // 179: api.shared.content.SharedContentManage.DelPageDraft:output_type -> api.shared.content.PageDetailReply
-	90,  // 180: api.shared.content.SharedContentManage.DeprecatePageVersion:output_type -> api.shared.content.PageDetailReply
-	90,  // 181: api.shared.content.SharedContentManage.ActivatePageVersion:output_type -> api.shared.content.PageDetailReply
-	94,  // 182: api.shared.content.SharedContentManage.AddPageCategory:output_type -> api.shared.content.PageCategoryDetailReply
-	95,  // 183: api.shared.content.SharedContentManage.BatchAddPageCategory:output_type -> api.shared.content.PageCategoryMultiReply
-	94,  // 184: api.shared.content.SharedContentManage.EditPageCategory:output_type -> api.shared.content.PageCategoryDetailReply
-	94,  // 185: api.shared.content.SharedContentManage.DetailPageCategory:output_type -> api.shared.content.PageCategoryDetailReply
-	95,  // 186: api.shared.content.SharedContentManage.MultiPageCategory:output_type -> api.shared.content.PageCategoryMultiReply
-	70,  // 187: api.shared.content.SharedContentManage.DelPageCategory:output_type -> api.apicommon.BigNum
-	94,  // 188: api.shared.content.SharedContentManage.QueryOnePageCategory:output_type -> api.shared.content.PageCategoryDetailReply
-	95,  // 189: api.shared.content.SharedContentManage.QueryPageCategory:output_type -> api.shared.content.PageCategoryMultiReply
-	70,  // 190: api.shared.content.SharedContentManage.CountPageCategory:output_type -> api.apicommon.BigNum
-	96,  // 191: api.shared.content.SharedContentManage.ListPageCategory:output_type -> api.shared.content.PageCategoryListReply
-	95,  // 192: api.shared.content.SharedContentManage.AllPageCategory:output_type -> api.shared.content.PageCategoryMultiReply
-	97,  // 193: api.shared.content.SharedContentManage.TreePageCategory:output_type -> api.shared.content.PageCategoryTreeReply
-	70,  // 194: api.shared.content.SharedContentManage.EnablePageCategory:output_type -> api.apicommon.BigNum
-	70,  // 195: api.shared.content.SharedContentManage.DisablePageCategory:output_type -> api.apicommon.BigNum
-	98,  // 196: api.shared.content.SharedContentManage.DetailPageVersion:output_type -> api.shared.content.PageVersionDetailReply
-	99,  // 197: api.shared.content.SharedContentManage.MultiPageVersion:output_type -> api.shared.content.PageVersionMultiReply
-	98,  // 198: api.shared.content.SharedContentManage.QueryOnePageVersion:output_type -> api.shared.content.PageVersionDetailReply
-	100, // 199: api.shared.content.SharedContentManage.QueryPageVersion:output_type -> api.shared.content.PageVersionRowsReply
-	70,  // 200: api.shared.content.SharedContentManage.CountPageVersion:output_type -> api.apicommon.BigNum
-	101, // 201: api.shared.content.SharedContentManage.ListPageVersion:output_type -> api.shared.content.PageVersionListReply
-	102, // 202: api.shared.content.SharedContentManage.AddTag:output_type -> api.shared.content.TagDetailReply
-	103, // 203: api.shared.content.SharedContentManage.BatchAddTag:output_type -> api.shared.content.TagMultiReply
-	102, // 204: api.shared.content.SharedContentManage.EditTag:output_type -> api.shared.content.TagDetailReply
-	102, // 205: api.shared.content.SharedContentManage.DetailTag:output_type -> api.shared.content.TagDetailReply
-	103, // 206: api.shared.content.SharedContentManage.MultiTag:output_type -> api.shared.content.TagMultiReply
-	70,  // 207: api.shared.content.SharedContentManage.DelTag:output_type -> api.apicommon.BigNum
-	102, // 208: api.shared.content.SharedContentManage.QueryOneTag:output_type -> api.shared.content.TagDetailReply
-	103, // 209: api.shared.content.SharedContentManage.QueryTag:output_type -> api.shared.content.TagMultiReply
-	70,  // 210: api.shared.content.SharedContentManage.CountTag:output_type -> api.apicommon.BigNum
-	104, // 211: api.shared.content.SharedContentManage.ListTag:output_type -> api.shared.content.TagListReply
-	70,  // 212: api.shared.content.SharedContentManage.EnableTag:output_type -> api.apicommon.BigNum
-	70,  // 213: api.shared.content.SharedContentManage.DisableTag:output_type -> api.apicommon.BigNum
-	107, // [107:214] is the sub-list for method output_type
-	0,   // [0:107] is the sub-list for method input_type
+	1,   // 1: api.shared.content.SharedContentManage.RestoreArticle:input_type -> api.shared.content.RestoreArticleRequest
+	2,   // 2: api.shared.content.SharedContentManage.EditArticle:input_type -> api.shared.content.EditArticleRequest
+	3,   // 3: api.shared.content.SharedContentManage.DetailArticle:input_type -> api.shared.content.OneArticleRequest
+	4,   // 4: api.shared.content.SharedContentManage.MultiArticle:input_type -> api.shared.content.MultiArticleRequest
+	4,   // 5: api.shared.content.SharedContentManage.DelArticle:input_type -> api.shared.content.MultiArticleRequest
+	5,   // 6: api.shared.content.SharedContentManage.QueryOneArticle:input_type -> api.shared.content.QueryArticleRequest
+	5,   // 7: api.shared.content.SharedContentManage.QueryArticle:input_type -> api.shared.content.QueryArticleRequest
+	5,   // 8: api.shared.content.SharedContentManage.CountArticle:input_type -> api.shared.content.QueryArticleRequest
+	6,   // 9: api.shared.content.SharedContentManage.ListArticle:input_type -> api.shared.content.ListArticleRequest
+	4,   // 10: api.shared.content.SharedContentManage.EnableArticle:input_type -> api.shared.content.MultiArticleRequest
+	4,   // 11: api.shared.content.SharedContentManage.DisableArticle:input_type -> api.shared.content.MultiArticleRequest
+	7,   // 12: api.shared.content.SharedContentManage.AddArticle:input_type -> api.shared.content.AddArticleRequest
+	8,   // 13: api.shared.content.SharedContentManage.AddArticleDraft:input_type -> api.shared.content.AddArticleDraftRequest
+	9,   // 14: api.shared.content.SharedContentManage.EditArticleDraft:input_type -> api.shared.content.EditArticleDraftRequest
+	10,  // 15: api.shared.content.SharedContentManage.PublishArticleDraft:input_type -> api.shared.content.PublishArticleDraftRequest
+	11,  // 16: api.shared.content.SharedContentManage.DelArticleDraft:input_type -> api.shared.content.DelArticleDraftRequest
+	12,  // 17: api.shared.content.SharedContentManage.DeprecateArticleVersion:input_type -> api.shared.content.OneArticleVersionRequest
+	13,  // 18: api.shared.content.SharedContentManage.ActivateArticleVersion:input_type -> api.shared.content.ActivateArticleVersionRequest
+	14,  // 19: api.shared.content.SharedContentManage.RestoreArticleCategory:input_type -> api.shared.content.RestoreArticleCategoryRequest
+	15,  // 20: api.shared.content.SharedContentManage.AddArticleCategory:input_type -> api.shared.content.AddArticleCategoryRequest
+	16,  // 21: api.shared.content.SharedContentManage.BatchAddArticleCategory:input_type -> api.shared.content.BatchAddArticleCategoryRequest
+	17,  // 22: api.shared.content.SharedContentManage.EditArticleCategory:input_type -> api.shared.content.EditArticleCategoryRequest
+	18,  // 23: api.shared.content.SharedContentManage.DetailArticleCategory:input_type -> api.shared.content.OneArticleCategoryRequest
+	19,  // 24: api.shared.content.SharedContentManage.MultiArticleCategory:input_type -> api.shared.content.MultiArticleCategoryRequest
+	19,  // 25: api.shared.content.SharedContentManage.DelArticleCategory:input_type -> api.shared.content.MultiArticleCategoryRequest
+	20,  // 26: api.shared.content.SharedContentManage.QueryOneArticleCategory:input_type -> api.shared.content.QueryArticleCategoryRequest
+	20,  // 27: api.shared.content.SharedContentManage.QueryArticleCategory:input_type -> api.shared.content.QueryArticleCategoryRequest
+	20,  // 28: api.shared.content.SharedContentManage.CountArticleCategory:input_type -> api.shared.content.QueryArticleCategoryRequest
+	21,  // 29: api.shared.content.SharedContentManage.ListArticleCategory:input_type -> api.shared.content.ListArticleCategoryRequest
+	22,  // 30: api.shared.content.SharedContentManage.AllArticleCategory:input_type -> api.shared.content.AllArticleCategoryRequest
+	23,  // 31: api.shared.content.SharedContentManage.TreeArticleCategory:input_type -> api.shared.content.TreeArticleCategoryRequest
+	19,  // 32: api.shared.content.SharedContentManage.EnableArticleCategory:input_type -> api.shared.content.MultiArticleCategoryRequest
+	19,  // 33: api.shared.content.SharedContentManage.DisableArticleCategory:input_type -> api.shared.content.MultiArticleCategoryRequest
+	24,  // 34: api.shared.content.SharedContentManage.QueryOneArticleFavorite:input_type -> api.shared.content.QueryArticleFavoriteRequest
+	24,  // 35: api.shared.content.SharedContentManage.QueryArticleFavorite:input_type -> api.shared.content.QueryArticleFavoriteRequest
+	24,  // 36: api.shared.content.SharedContentManage.CountArticleFavorite:input_type -> api.shared.content.QueryArticleFavoriteRequest
+	25,  // 37: api.shared.content.SharedContentManage.ListArticleFavorite:input_type -> api.shared.content.ListArticleFavoriteRequest
+	26,  // 38: api.shared.content.SharedContentManage.QueryOneArticleLike:input_type -> api.shared.content.QueryArticleLikeRequest
+	26,  // 39: api.shared.content.SharedContentManage.QueryArticleLike:input_type -> api.shared.content.QueryArticleLikeRequest
+	26,  // 40: api.shared.content.SharedContentManage.CountArticleLike:input_type -> api.shared.content.QueryArticleLikeRequest
+	27,  // 41: api.shared.content.SharedContentManage.ListArticleLike:input_type -> api.shared.content.ListArticleLikeRequest
+	12,  // 42: api.shared.content.SharedContentManage.DetailArticleVersion:input_type -> api.shared.content.OneArticleVersionRequest
+	28,  // 43: api.shared.content.SharedContentManage.MultiArticleVersion:input_type -> api.shared.content.MultiArticleVersionRequest
+	29,  // 44: api.shared.content.SharedContentManage.QueryOneArticleVersion:input_type -> api.shared.content.QueryArticleVersionRequest
+	29,  // 45: api.shared.content.SharedContentManage.QueryArticleVersion:input_type -> api.shared.content.QueryArticleVersionRequest
+	29,  // 46: api.shared.content.SharedContentManage.CountArticleVersion:input_type -> api.shared.content.QueryArticleVersionRequest
+	30,  // 47: api.shared.content.SharedContentManage.ListArticleVersion:input_type -> api.shared.content.ListArticleVersionRequest
+	31,  // 48: api.shared.content.SharedContentManage.RestoreAuthor:input_type -> api.shared.content.RestoreAuthorRequest
+	32,  // 49: api.shared.content.SharedContentManage.AddAuthor:input_type -> api.shared.content.AddAuthorRequest
+	33,  // 50: api.shared.content.SharedContentManage.BatchAddAuthor:input_type -> api.shared.content.BatchAddAuthorRequest
+	34,  // 51: api.shared.content.SharedContentManage.EditAuthor:input_type -> api.shared.content.EditAuthorRequest
+	35,  // 52: api.shared.content.SharedContentManage.DetailAuthor:input_type -> api.shared.content.OneAuthorRequest
+	36,  // 53: api.shared.content.SharedContentManage.MultiAuthor:input_type -> api.shared.content.MultiAuthorRequest
+	36,  // 54: api.shared.content.SharedContentManage.DelAuthor:input_type -> api.shared.content.MultiAuthorRequest
+	37,  // 55: api.shared.content.SharedContentManage.QueryOneAuthor:input_type -> api.shared.content.QueryAuthorRequest
+	37,  // 56: api.shared.content.SharedContentManage.QueryAuthor:input_type -> api.shared.content.QueryAuthorRequest
+	37,  // 57: api.shared.content.SharedContentManage.CountAuthor:input_type -> api.shared.content.QueryAuthorRequest
+	38,  // 58: api.shared.content.SharedContentManage.ListAuthor:input_type -> api.shared.content.ListAuthorRequest
+	36,  // 59: api.shared.content.SharedContentManage.EnableAuthor:input_type -> api.shared.content.MultiAuthorRequest
+	36,  // 60: api.shared.content.SharedContentManage.DisableAuthor:input_type -> api.shared.content.MultiAuthorRequest
+	39,  // 61: api.shared.content.SharedContentManage.RestorePage:input_type -> api.shared.content.RestorePageRequest
+	40,  // 62: api.shared.content.SharedContentManage.EditPage:input_type -> api.shared.content.EditPageRequest
+	41,  // 63: api.shared.content.SharedContentManage.DetailPage:input_type -> api.shared.content.OnePageRequest
+	42,  // 64: api.shared.content.SharedContentManage.MultiPage:input_type -> api.shared.content.MultiPageRequest
+	42,  // 65: api.shared.content.SharedContentManage.DelPage:input_type -> api.shared.content.MultiPageRequest
+	43,  // 66: api.shared.content.SharedContentManage.QueryOnePage:input_type -> api.shared.content.QueryPageRequest
+	43,  // 67: api.shared.content.SharedContentManage.QueryPage:input_type -> api.shared.content.QueryPageRequest
+	43,  // 68: api.shared.content.SharedContentManage.CountPage:input_type -> api.shared.content.QueryPageRequest
+	44,  // 69: api.shared.content.SharedContentManage.ListPage:input_type -> api.shared.content.ListPageRequest
+	42,  // 70: api.shared.content.SharedContentManage.EnablePage:input_type -> api.shared.content.MultiPageRequest
+	42,  // 71: api.shared.content.SharedContentManage.DisablePage:input_type -> api.shared.content.MultiPageRequest
+	45,  // 72: api.shared.content.SharedContentManage.AddPage:input_type -> api.shared.content.AddPageRequest
+	46,  // 73: api.shared.content.SharedContentManage.AddPageDraft:input_type -> api.shared.content.AddPageDraftRequest
+	47,  // 74: api.shared.content.SharedContentManage.EditPageDraft:input_type -> api.shared.content.EditPageDraftRequest
+	48,  // 75: api.shared.content.SharedContentManage.PublishPageDraft:input_type -> api.shared.content.PublishPageDraftRequest
+	49,  // 76: api.shared.content.SharedContentManage.DelPageDraft:input_type -> api.shared.content.DelPageDraftRequest
+	50,  // 77: api.shared.content.SharedContentManage.DeprecatePageVersion:input_type -> api.shared.content.OnePageVersionRequest
+	51,  // 78: api.shared.content.SharedContentManage.ActivatePageVersion:input_type -> api.shared.content.ActivatePageVersionRequest
+	52,  // 79: api.shared.content.SharedContentManage.RestorePageCategory:input_type -> api.shared.content.RestorePageCategoryRequest
+	53,  // 80: api.shared.content.SharedContentManage.AddPageCategory:input_type -> api.shared.content.AddPageCategoryRequest
+	54,  // 81: api.shared.content.SharedContentManage.BatchAddPageCategory:input_type -> api.shared.content.BatchAddPageCategoryRequest
+	55,  // 82: api.shared.content.SharedContentManage.EditPageCategory:input_type -> api.shared.content.EditPageCategoryRequest
+	56,  // 83: api.shared.content.SharedContentManage.DetailPageCategory:input_type -> api.shared.content.OnePageCategoryRequest
+	57,  // 84: api.shared.content.SharedContentManage.MultiPageCategory:input_type -> api.shared.content.MultiPageCategoryRequest
+	57,  // 85: api.shared.content.SharedContentManage.DelPageCategory:input_type -> api.shared.content.MultiPageCategoryRequest
+	58,  // 86: api.shared.content.SharedContentManage.QueryOnePageCategory:input_type -> api.shared.content.QueryPageCategoryRequest
+	58,  // 87: api.shared.content.SharedContentManage.QueryPageCategory:input_type -> api.shared.content.QueryPageCategoryRequest
+	58,  // 88: api.shared.content.SharedContentManage.CountPageCategory:input_type -> api.shared.content.QueryPageCategoryRequest
+	59,  // 89: api.shared.content.SharedContentManage.ListPageCategory:input_type -> api.shared.content.ListPageCategoryRequest
+	60,  // 90: api.shared.content.SharedContentManage.AllPageCategory:input_type -> api.shared.content.AllPageCategoryRequest
+	61,  // 91: api.shared.content.SharedContentManage.TreePageCategory:input_type -> api.shared.content.TreePageCategoryRequest
+	57,  // 92: api.shared.content.SharedContentManage.EnablePageCategory:input_type -> api.shared.content.MultiPageCategoryRequest
+	57,  // 93: api.shared.content.SharedContentManage.DisablePageCategory:input_type -> api.shared.content.MultiPageCategoryRequest
+	50,  // 94: api.shared.content.SharedContentManage.DetailPageVersion:input_type -> api.shared.content.OnePageVersionRequest
+	62,  // 95: api.shared.content.SharedContentManage.MultiPageVersion:input_type -> api.shared.content.MultiPageVersionRequest
+	63,  // 96: api.shared.content.SharedContentManage.QueryOnePageVersion:input_type -> api.shared.content.QueryPageVersionRequest
+	63,  // 97: api.shared.content.SharedContentManage.QueryPageVersion:input_type -> api.shared.content.QueryPageVersionRequest
+	63,  // 98: api.shared.content.SharedContentManage.CountPageVersion:input_type -> api.shared.content.QueryPageVersionRequest
+	64,  // 99: api.shared.content.SharedContentManage.ListPageVersion:input_type -> api.shared.content.ListPageVersionRequest
+	65,  // 100: api.shared.content.SharedContentManage.RestoreTag:input_type -> api.shared.content.RestoreTagRequest
+	66,  // 101: api.shared.content.SharedContentManage.AddTag:input_type -> api.shared.content.AddTagRequest
+	67,  // 102: api.shared.content.SharedContentManage.BatchAddTag:input_type -> api.shared.content.BatchAddTagRequest
+	68,  // 103: api.shared.content.SharedContentManage.EditTag:input_type -> api.shared.content.EditTagRequest
+	69,  // 104: api.shared.content.SharedContentManage.DetailTag:input_type -> api.shared.content.OneTagRequest
+	70,  // 105: api.shared.content.SharedContentManage.MultiTag:input_type -> api.shared.content.MultiTagRequest
+	70,  // 106: api.shared.content.SharedContentManage.DelTag:input_type -> api.shared.content.MultiTagRequest
+	71,  // 107: api.shared.content.SharedContentManage.QueryOneTag:input_type -> api.shared.content.QueryTagRequest
+	71,  // 108: api.shared.content.SharedContentManage.QueryTag:input_type -> api.shared.content.QueryTagRequest
+	71,  // 109: api.shared.content.SharedContentManage.CountTag:input_type -> api.shared.content.QueryTagRequest
+	72,  // 110: api.shared.content.SharedContentManage.ListTag:input_type -> api.shared.content.ListTagRequest
+	70,  // 111: api.shared.content.SharedContentManage.EnableTag:input_type -> api.shared.content.MultiTagRequest
+	70,  // 112: api.shared.content.SharedContentManage.DisableTag:input_type -> api.shared.content.MultiTagRequest
+	73,  // 113: api.shared.content.SharedContentManage.Health:output_type -> api.apicommon.Bool
+	74,  // 114: api.shared.content.SharedContentManage.RestoreArticle:output_type -> api.shared.content.ArticleDetailReply
+	74,  // 115: api.shared.content.SharedContentManage.EditArticle:output_type -> api.shared.content.ArticleDetailReply
+	74,  // 116: api.shared.content.SharedContentManage.DetailArticle:output_type -> api.shared.content.ArticleDetailReply
+	75,  // 117: api.shared.content.SharedContentManage.MultiArticle:output_type -> api.shared.content.ArticleMultiReply
+	76,  // 118: api.shared.content.SharedContentManage.DelArticle:output_type -> api.apicommon.BigNum
+	74,  // 119: api.shared.content.SharedContentManage.QueryOneArticle:output_type -> api.shared.content.ArticleDetailReply
+	77,  // 120: api.shared.content.SharedContentManage.QueryArticle:output_type -> api.shared.content.ArticleRowsReply
+	76,  // 121: api.shared.content.SharedContentManage.CountArticle:output_type -> api.apicommon.BigNum
+	78,  // 122: api.shared.content.SharedContentManage.ListArticle:output_type -> api.shared.content.ArticleListReply
+	76,  // 123: api.shared.content.SharedContentManage.EnableArticle:output_type -> api.apicommon.BigNum
+	76,  // 124: api.shared.content.SharedContentManage.DisableArticle:output_type -> api.apicommon.BigNum
+	74,  // 125: api.shared.content.SharedContentManage.AddArticle:output_type -> api.shared.content.ArticleDetailReply
+	74,  // 126: api.shared.content.SharedContentManage.AddArticleDraft:output_type -> api.shared.content.ArticleDetailReply
+	74,  // 127: api.shared.content.SharedContentManage.EditArticleDraft:output_type -> api.shared.content.ArticleDetailReply
+	74,  // 128: api.shared.content.SharedContentManage.PublishArticleDraft:output_type -> api.shared.content.ArticleDetailReply
+	74,  // 129: api.shared.content.SharedContentManage.DelArticleDraft:output_type -> api.shared.content.ArticleDetailReply
+	74,  // 130: api.shared.content.SharedContentManage.DeprecateArticleVersion:output_type -> api.shared.content.ArticleDetailReply
+	74,  // 131: api.shared.content.SharedContentManage.ActivateArticleVersion:output_type -> api.shared.content.ArticleDetailReply
+	79,  // 132: api.shared.content.SharedContentManage.RestoreArticleCategory:output_type -> api.shared.content.ArticleCategoryDetailReply
+	79,  // 133: api.shared.content.SharedContentManage.AddArticleCategory:output_type -> api.shared.content.ArticleCategoryDetailReply
+	80,  // 134: api.shared.content.SharedContentManage.BatchAddArticleCategory:output_type -> api.shared.content.ArticleCategoryMultiReply
+	79,  // 135: api.shared.content.SharedContentManage.EditArticleCategory:output_type -> api.shared.content.ArticleCategoryDetailReply
+	79,  // 136: api.shared.content.SharedContentManage.DetailArticleCategory:output_type -> api.shared.content.ArticleCategoryDetailReply
+	80,  // 137: api.shared.content.SharedContentManage.MultiArticleCategory:output_type -> api.shared.content.ArticleCategoryMultiReply
+	76,  // 138: api.shared.content.SharedContentManage.DelArticleCategory:output_type -> api.apicommon.BigNum
+	79,  // 139: api.shared.content.SharedContentManage.QueryOneArticleCategory:output_type -> api.shared.content.ArticleCategoryDetailReply
+	80,  // 140: api.shared.content.SharedContentManage.QueryArticleCategory:output_type -> api.shared.content.ArticleCategoryMultiReply
+	76,  // 141: api.shared.content.SharedContentManage.CountArticleCategory:output_type -> api.apicommon.BigNum
+	81,  // 142: api.shared.content.SharedContentManage.ListArticleCategory:output_type -> api.shared.content.ArticleCategoryListReply
+	80,  // 143: api.shared.content.SharedContentManage.AllArticleCategory:output_type -> api.shared.content.ArticleCategoryMultiReply
+	82,  // 144: api.shared.content.SharedContentManage.TreeArticleCategory:output_type -> api.shared.content.ArticleCategoryTreeReply
+	76,  // 145: api.shared.content.SharedContentManage.EnableArticleCategory:output_type -> api.apicommon.BigNum
+	76,  // 146: api.shared.content.SharedContentManage.DisableArticleCategory:output_type -> api.apicommon.BigNum
+	83,  // 147: api.shared.content.SharedContentManage.QueryOneArticleFavorite:output_type -> api.shared.content.ArticleFavoriteDetailReply
+	84,  // 148: api.shared.content.SharedContentManage.QueryArticleFavorite:output_type -> api.shared.content.ArticleFavoriteMultiReply
+	76,  // 149: api.shared.content.SharedContentManage.CountArticleFavorite:output_type -> api.apicommon.BigNum
+	85,  // 150: api.shared.content.SharedContentManage.ListArticleFavorite:output_type -> api.shared.content.ArticleFavoriteListReply
+	86,  // 151: api.shared.content.SharedContentManage.QueryOneArticleLike:output_type -> api.shared.content.ArticleLikeDetailReply
+	87,  // 152: api.shared.content.SharedContentManage.QueryArticleLike:output_type -> api.shared.content.ArticleLikeMultiReply
+	76,  // 153: api.shared.content.SharedContentManage.CountArticleLike:output_type -> api.apicommon.BigNum
+	88,  // 154: api.shared.content.SharedContentManage.ListArticleLike:output_type -> api.shared.content.ArticleLikeListReply
+	89,  // 155: api.shared.content.SharedContentManage.DetailArticleVersion:output_type -> api.shared.content.ArticleVersionDetailReply
+	90,  // 156: api.shared.content.SharedContentManage.MultiArticleVersion:output_type -> api.shared.content.ArticleVersionMultiReply
+	89,  // 157: api.shared.content.SharedContentManage.QueryOneArticleVersion:output_type -> api.shared.content.ArticleVersionDetailReply
+	91,  // 158: api.shared.content.SharedContentManage.QueryArticleVersion:output_type -> api.shared.content.ArticleVersionRowsReply
+	76,  // 159: api.shared.content.SharedContentManage.CountArticleVersion:output_type -> api.apicommon.BigNum
+	92,  // 160: api.shared.content.SharedContentManage.ListArticleVersion:output_type -> api.shared.content.ArticleVersionListReply
+	93,  // 161: api.shared.content.SharedContentManage.RestoreAuthor:output_type -> api.shared.content.AuthorDetailReply
+	93,  // 162: api.shared.content.SharedContentManage.AddAuthor:output_type -> api.shared.content.AuthorDetailReply
+	94,  // 163: api.shared.content.SharedContentManage.BatchAddAuthor:output_type -> api.shared.content.AuthorMultiReply
+	93,  // 164: api.shared.content.SharedContentManage.EditAuthor:output_type -> api.shared.content.AuthorDetailReply
+	93,  // 165: api.shared.content.SharedContentManage.DetailAuthor:output_type -> api.shared.content.AuthorDetailReply
+	94,  // 166: api.shared.content.SharedContentManage.MultiAuthor:output_type -> api.shared.content.AuthorMultiReply
+	76,  // 167: api.shared.content.SharedContentManage.DelAuthor:output_type -> api.apicommon.BigNum
+	93,  // 168: api.shared.content.SharedContentManage.QueryOneAuthor:output_type -> api.shared.content.AuthorDetailReply
+	94,  // 169: api.shared.content.SharedContentManage.QueryAuthor:output_type -> api.shared.content.AuthorMultiReply
+	76,  // 170: api.shared.content.SharedContentManage.CountAuthor:output_type -> api.apicommon.BigNum
+	95,  // 171: api.shared.content.SharedContentManage.ListAuthor:output_type -> api.shared.content.AuthorListReply
+	76,  // 172: api.shared.content.SharedContentManage.EnableAuthor:output_type -> api.apicommon.BigNum
+	76,  // 173: api.shared.content.SharedContentManage.DisableAuthor:output_type -> api.apicommon.BigNum
+	96,  // 174: api.shared.content.SharedContentManage.RestorePage:output_type -> api.shared.content.PageDetailReply
+	96,  // 175: api.shared.content.SharedContentManage.EditPage:output_type -> api.shared.content.PageDetailReply
+	96,  // 176: api.shared.content.SharedContentManage.DetailPage:output_type -> api.shared.content.PageDetailReply
+	97,  // 177: api.shared.content.SharedContentManage.MultiPage:output_type -> api.shared.content.PageMultiReply
+	76,  // 178: api.shared.content.SharedContentManage.DelPage:output_type -> api.apicommon.BigNum
+	96,  // 179: api.shared.content.SharedContentManage.QueryOnePage:output_type -> api.shared.content.PageDetailReply
+	98,  // 180: api.shared.content.SharedContentManage.QueryPage:output_type -> api.shared.content.PageRowsReply
+	76,  // 181: api.shared.content.SharedContentManage.CountPage:output_type -> api.apicommon.BigNum
+	99,  // 182: api.shared.content.SharedContentManage.ListPage:output_type -> api.shared.content.PageListReply
+	76,  // 183: api.shared.content.SharedContentManage.EnablePage:output_type -> api.apicommon.BigNum
+	76,  // 184: api.shared.content.SharedContentManage.DisablePage:output_type -> api.apicommon.BigNum
+	96,  // 185: api.shared.content.SharedContentManage.AddPage:output_type -> api.shared.content.PageDetailReply
+	96,  // 186: api.shared.content.SharedContentManage.AddPageDraft:output_type -> api.shared.content.PageDetailReply
+	96,  // 187: api.shared.content.SharedContentManage.EditPageDraft:output_type -> api.shared.content.PageDetailReply
+	96,  // 188: api.shared.content.SharedContentManage.PublishPageDraft:output_type -> api.shared.content.PageDetailReply
+	96,  // 189: api.shared.content.SharedContentManage.DelPageDraft:output_type -> api.shared.content.PageDetailReply
+	96,  // 190: api.shared.content.SharedContentManage.DeprecatePageVersion:output_type -> api.shared.content.PageDetailReply
+	96,  // 191: api.shared.content.SharedContentManage.ActivatePageVersion:output_type -> api.shared.content.PageDetailReply
+	100, // 192: api.shared.content.SharedContentManage.RestorePageCategory:output_type -> api.shared.content.PageCategoryDetailReply
+	100, // 193: api.shared.content.SharedContentManage.AddPageCategory:output_type -> api.shared.content.PageCategoryDetailReply
+	101, // 194: api.shared.content.SharedContentManage.BatchAddPageCategory:output_type -> api.shared.content.PageCategoryMultiReply
+	100, // 195: api.shared.content.SharedContentManage.EditPageCategory:output_type -> api.shared.content.PageCategoryDetailReply
+	100, // 196: api.shared.content.SharedContentManage.DetailPageCategory:output_type -> api.shared.content.PageCategoryDetailReply
+	101, // 197: api.shared.content.SharedContentManage.MultiPageCategory:output_type -> api.shared.content.PageCategoryMultiReply
+	76,  // 198: api.shared.content.SharedContentManage.DelPageCategory:output_type -> api.apicommon.BigNum
+	100, // 199: api.shared.content.SharedContentManage.QueryOnePageCategory:output_type -> api.shared.content.PageCategoryDetailReply
+	101, // 200: api.shared.content.SharedContentManage.QueryPageCategory:output_type -> api.shared.content.PageCategoryMultiReply
+	76,  // 201: api.shared.content.SharedContentManage.CountPageCategory:output_type -> api.apicommon.BigNum
+	102, // 202: api.shared.content.SharedContentManage.ListPageCategory:output_type -> api.shared.content.PageCategoryListReply
+	101, // 203: api.shared.content.SharedContentManage.AllPageCategory:output_type -> api.shared.content.PageCategoryMultiReply
+	103, // 204: api.shared.content.SharedContentManage.TreePageCategory:output_type -> api.shared.content.PageCategoryTreeReply
+	76,  // 205: api.shared.content.SharedContentManage.EnablePageCategory:output_type -> api.apicommon.BigNum
+	76,  // 206: api.shared.content.SharedContentManage.DisablePageCategory:output_type -> api.apicommon.BigNum
+	104, // 207: api.shared.content.SharedContentManage.DetailPageVersion:output_type -> api.shared.content.PageVersionDetailReply
+	105, // 208: api.shared.content.SharedContentManage.MultiPageVersion:output_type -> api.shared.content.PageVersionMultiReply
+	104, // 209: api.shared.content.SharedContentManage.QueryOnePageVersion:output_type -> api.shared.content.PageVersionDetailReply
+	106, // 210: api.shared.content.SharedContentManage.QueryPageVersion:output_type -> api.shared.content.PageVersionRowsReply
+	76,  // 211: api.shared.content.SharedContentManage.CountPageVersion:output_type -> api.apicommon.BigNum
+	107, // 212: api.shared.content.SharedContentManage.ListPageVersion:output_type -> api.shared.content.PageVersionListReply
+	108, // 213: api.shared.content.SharedContentManage.RestoreTag:output_type -> api.shared.content.TagDetailReply
+	108, // 214: api.shared.content.SharedContentManage.AddTag:output_type -> api.shared.content.TagDetailReply
+	109, // 215: api.shared.content.SharedContentManage.BatchAddTag:output_type -> api.shared.content.TagMultiReply
+	108, // 216: api.shared.content.SharedContentManage.EditTag:output_type -> api.shared.content.TagDetailReply
+	108, // 217: api.shared.content.SharedContentManage.DetailTag:output_type -> api.shared.content.TagDetailReply
+	109, // 218: api.shared.content.SharedContentManage.MultiTag:output_type -> api.shared.content.TagMultiReply
+	76,  // 219: api.shared.content.SharedContentManage.DelTag:output_type -> api.apicommon.BigNum
+	108, // 220: api.shared.content.SharedContentManage.QueryOneTag:output_type -> api.shared.content.TagDetailReply
+	109, // 221: api.shared.content.SharedContentManage.QueryTag:output_type -> api.shared.content.TagMultiReply
+	76,  // 222: api.shared.content.SharedContentManage.CountTag:output_type -> api.apicommon.BigNum
+	110, // 223: api.shared.content.SharedContentManage.ListTag:output_type -> api.shared.content.TagListReply
+	76,  // 224: api.shared.content.SharedContentManage.EnableTag:output_type -> api.apicommon.BigNum
+	76,  // 225: api.shared.content.SharedContentManage.DisableTag:output_type -> api.apicommon.BigNum
+	113, // [113:226] is the sub-list for method output_type
+	0,   // [0:113] is the sub-list for method input_type
 	0,   // [0:0] is the sub-list for extension type_name
 	0,   // [0:0] is the sub-list for extension extendee
 	0,   // [0:0] is the sub-list for field type_name

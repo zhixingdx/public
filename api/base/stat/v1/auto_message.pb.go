@@ -9337,14 +9337,15 @@ const file_base_stat_v1_auto_message_proto_rawDesc = "" +
 	"\x12_creatorByStaffNotB\x14\n" +
 	"\x12_updaterByStaffNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xdc\x03\n" +
-	"\x17QueryTemplateDraftInput\x12(\n" +
-	"\x0fcacheTTLSeconds\x18\a \x01(\x05R\x0fcacheTTLSeconds\x12<\n" +
-	"\tdataScope\x18\v \x01(\tB\x1e\xbaH\x1br\x19R\x06tenantR\arelatedR\x06publicR\tdataScope\x12&\n" +
+	"\t_pageSize\"\xfe\x03\n" +
+	"\x17QueryTemplateDraftInput\x124\n" +
+	"\x0fcacheTTLSeconds\x18\a \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\x90\x1c(\x00R\x0fcacheTTLSeconds\x12<\n" +
+	"\tdataScope\x18\v \x01(\tB\x1e\xbaH\x1br\x19R\x06tenantR\arelatedR\x06publicR\tdataScope\x12,\n" +
 	"\n" +
-	"dataSource\x18\x05 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\n" +
-	"dataSource\x12%\n" +
-	"\vdescription\x18\x04 \x01(\tH\x00R\vdescription\x88\x01\x01\x127\n" +
+	"dataSource\x18\x05 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04 \x01(?R\n" +
+	"dataSource\x12/\n" +
+	"\vdescription\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x00R\vdescription\x88\x01\x01\x127\n" +
 	"\n" +
 	"parameters\x18\b \x01(\v2\x17.google.protobuf.StructR\n" +
 	"parameters\x12;\n" +
@@ -9353,11 +9354,11 @@ const file_base_stat_v1_auto_message_proto_rawDesc = "" +
 	" \x03(\tR\fresultFields\x12B\n" +
 	"\n" +
 	"resultMode\x18\x06 \x01(\tB\"\xbaH\x1f\xc8\x01\x01r\x1aR\vaggregationR\x04hitsR\x05countR\n" +
-	"resultMode\x12\x1c\n" +
-	"\x05title\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x05titleB\x0e\n" +
+	"resultMode\x12\"\n" +
+	"\x05title\x18\x03 \x01(\tB\f\xbaH\t\xc8\x01\x01r\x04\x10\x01\x18\x7fR\x05titleB\x0e\n" +
 	"\f_description\"\xb4\x01\n" +
 	"\x17AddQueryTemplateRequest\x12:\n" +
-	"\x04code\x18\x02 \x01(\tB&\xbaH#\xc8\x01\x01r\x1e\x10\x01\x18?2\x18^[a-z][a-z0-9._-]{0,62}$R\x04code\x12\x17\n" +
+	"\x04code\x18\x02 \x01(\tB&\xbaH#\xc8\x01\x01r\x1e \x01(?2\x18^[a-z][a-z0-9._-]{0,62}$R\x04code\x12\x17\n" +
 	"\x06switch\x18\xd5\x01 \x01(\bR\x06switch\x12D\n" +
 	"\x05draft\x18\x14 \x01(\v2&.api.base.stat.QueryTemplateDraftInputB\x06\xbaH\x03\xc8\x01\x01R\x05draft\"\xc1\x01\n" +
 	"\x1cAddQueryTemplateDraftRequest\x12\x17\n" +

@@ -187,14 +187,14 @@ message ActionDraftInput {
   string endpointVersionID = 6 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 15
+      min_bytes: 1
+      max_bytes: 15
     }
   ];
   // 版本化通用执行配置；仅发布配置可决定参数与结果映射
   google.protobuf.Struct executionConfig = 10;
   // 关联 objectID
-  optional string objectID = 5 [(buf.validate.field).string = {max_len: 15}];
+  optional string objectID = 5 [(buf.validate.field).string = {max_bytes: 15}];
   // 前置条件说明；一期不执行
   optional string preconditions = 7 [(buf.validate.field).string = {max_len: 4095}];
   // 受校验的语义配置；空对象继承
@@ -214,16 +214,16 @@ message AddActionRequest {
   string catalogID = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 15
+      min_bytes: 1
+      max_bytes: 15
     }
   ];
   // [必填] 稳定业务标识
   string code = 3 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 2
-      max_len: 63
+      min_bytes: 2
+      max_bytes: 63
       pattern: "^[a-z][a-z0-9._-]{1,62}$"
     }
   ];
@@ -546,8 +546,8 @@ message AddCatalogRequest {
   string namespace = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 2
-      max_len: 63
+      min_bytes: 2
+      max_bytes: 63
       pattern: "^[a-z][a-z0-9._-]{1,62}$"
     }
   ];
@@ -711,16 +711,16 @@ message AddDomainRequest {
   string catalogID = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 15
+      min_bytes: 1
+      max_bytes: 15
     }
   ];
   // [必填] 稳定业务标识
   string code = 3 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 2
-      max_len: 63
+      min_bytes: 2
+      max_bytes: 63
       pattern: "^[a-z][a-z0-9._-]{1,62}$"
     }
   ];
@@ -735,9 +735,9 @@ message AddDomainRequest {
   // 说明
   optional string description = 5 [(buf.validate.field).string = {max_len: 4095}];
   // 基础逻辑域
-  optional string baseDomain = 6 [(buf.validate.field).string = {max_len: 127}];
+  optional string baseDomain = 6 [(buf.validate.field).string = {max_bytes: 127}];
   // 展示颜色
-  optional string color = 7 [(buf.validate.field).string = {max_len: 31}];
+  optional string color = 7 [(buf.validate.field).string = {max_bytes: 31}];
   // 受校验的语义配置；空对象继承
   google.protobuf.Struct semanticConfig = 8;
 }
@@ -753,9 +753,9 @@ message EditDomainRequest {
   // 说明
   optional string description = 5 [(buf.validate.field).string = {max_len: 4095}];
   // 基础逻辑域
-  optional string baseDomain = 6 [(buf.validate.field).string = {max_len: 127}];
+  optional string baseDomain = 6 [(buf.validate.field).string = {max_bytes: 127}];
   // 展示颜色
-  optional string color = 7 [(buf.validate.field).string = {max_len: 31}];
+  optional string color = 7 [(buf.validate.field).string = {max_bytes: 31}];
   // 受校验的语义配置；空对象继承
   google.protobuf.Struct semanticConfig = 8;
 }
@@ -1018,8 +1018,8 @@ message EndpointDraftInput {
   string environment = 9 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 31
+      min_bytes: 1
+      max_bytes: 31
     }
   ];
   // [必填] inputSchema 定义
@@ -1045,8 +1045,8 @@ message EndpointDraftInput {
   string operationRef = 12 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 255
+      min_bytes: 1
+      max_bytes: 255
     }
   ];
   // [必填] outputSchema 定义
@@ -1059,14 +1059,14 @@ message EndpointDraftInput {
   string path = 10 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 511
+      min_bytes: 1
+      max_bytes: 511
     }
   ];
   // 提供方实现修订声明；不保证远端代码冻结
-  optional string providerRevision = 16 [(buf.validate.field).string = {max_len: 127}];
+  optional string providerRevision = 16 [(buf.validate.field).string = {max_bytes: 127}];
   // 超时秒数
-  optional int32 timeoutSeconds = 13;
+  optional int32 timeoutSeconds = 13 [(buf.validate.field).int32 = {gt: 0}];
   // [必填] 名称
   string title = 3 [
     (buf.validate.field).required = true,
@@ -1082,16 +1082,16 @@ message AddEndpointRequest {
   string sourceID = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 15
+      min_bytes: 1
+      max_bytes: 15
     }
   ];
   // [必填] 稳定业务标识
   string code = 3 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 2
-      max_len: 63
+      min_bytes: 2
+      max_bytes: 63
       pattern: "^[a-z][a-z0-9._-]{1,62}$"
     }
   ];
@@ -1469,16 +1469,16 @@ message AddLinkRequest {
   string catalogID = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 15
+      min_bytes: 1
+      max_bytes: 15
     }
   ];
   // [必填] 稳定业务标识
   string code = 3 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 2
-      max_len: 63
+      min_bytes: 2
+      max_bytes: 63
       pattern: "^[a-z][a-z0-9._-]{1,62}$"
     }
   ];
@@ -1486,16 +1486,16 @@ message AddLinkRequest {
   string sourceObjectID = 4 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 15
+      min_bytes: 1
+      max_bytes: 15
     }
   ];
   // [必填] 关联 targetObjectID
   string targetObjectID = 5 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 15
+      min_bytes: 1
+      max_bytes: 15
     }
   ];
   // [必填] 名称
@@ -1733,16 +1733,16 @@ message AddLinkPropertyRequest {
   string linkID = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 15
+      min_bytes: 1
+      max_bytes: 15
     }
   ];
   // [必填] 稳定业务标识
   string code = 3 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 2
-      max_len: 63
+      min_bytes: 2
+      max_bytes: 63
       pattern: "^[a-z][a-z0-9._-]{1,62}$"
     }
   ];
@@ -1943,24 +1943,24 @@ message AddMappingRequest {
   string objectID = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 15
+      min_bytes: 1
+      max_bytes: 15
     }
   ];
   // [必填] 关联 endpointVersionID
   string endpointVersionID = 3 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 15
+      min_bytes: 1
+      max_bytes: 15
     }
   ];
   // [必填] 稳定业务标识
   string code = 4 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 2
-      max_len: 63
+      min_bytes: 2
+      max_bytes: 63
       pattern: "^[a-z][a-z0-9._-]{1,62}$"
     }
   ];
@@ -1983,8 +1983,8 @@ message EditMappingRequest {
   string id = 1;
   // 关联 endpointVersionID
   optional string endpointVersionID = 3 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 15
+    min_bytes: 1
+    max_bytes: 15
   }];
   // 名称
   optional string title = 5 [(buf.validate.field).string = {
@@ -2141,24 +2141,24 @@ message AddObjectRequest {
   string catalogID = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 15
+      min_bytes: 1
+      max_bytes: 15
     }
   ];
   // [必填] 关联 domainID
   string domainID = 3 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 15
+      min_bytes: 1
+      max_bytes: 15
     }
   ];
   // [必填] 稳定业务标识
   string code = 4 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 2
-      max_len: 63
+      min_bytes: 2
+      max_bytes: 63
       pattern: "^[a-z][a-z0-9._-]{1,62}$"
     }
   ];
@@ -2173,11 +2173,11 @@ message AddObjectRequest {
   // 说明
   optional string description = 6 [(buf.validate.field).string = {max_len: 4095}];
   // 对象层级
-  optional string level = 7 [(buf.validate.field).string = {max_len: 31}];
+  optional string level = 7 [(buf.validate.field).string = {max_bytes: 31}];
   // 主键属性标识
-  optional string primaryPropertyCode = 8 [(buf.validate.field).string = {max_len: 63}];
+  optional string primaryPropertyCode = 8 [(buf.validate.field).string = {max_bytes: 63}];
   // 状态属性标识
-  optional string statePropertyCode = 9 [(buf.validate.field).string = {max_len: 63}];
+  optional string statePropertyCode = 9 [(buf.validate.field).string = {max_bytes: 63}];
   // 对象展示与受控导航配置
   google.protobuf.Struct displayConfig = 10;
 }
@@ -2193,11 +2193,11 @@ message EditObjectRequest {
   // 说明
   optional string description = 6 [(buf.validate.field).string = {max_len: 4095}];
   // 对象层级
-  optional string level = 7 [(buf.validate.field).string = {max_len: 31}];
+  optional string level = 7 [(buf.validate.field).string = {max_bytes: 31}];
   // 主键属性标识
-  optional string primaryPropertyCode = 8 [(buf.validate.field).string = {max_len: 63}];
+  optional string primaryPropertyCode = 8 [(buf.validate.field).string = {max_bytes: 63}];
   // 状态属性标识
-  optional string statePropertyCode = 9 [(buf.validate.field).string = {max_len: 63}];
+  optional string statePropertyCode = 9 [(buf.validate.field).string = {max_bytes: 63}];
   // 对象展示与受控导航配置
   google.protobuf.Struct displayConfig = 10;
 }
@@ -2381,16 +2381,16 @@ message AddPropertyRequest {
   string objectID = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 15
+      min_bytes: 1
+      max_bytes: 15
     }
   ];
   // [必填] 稳定业务标识
   string code = 3 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 2
-      max_len: 63
+      min_bytes: 2
+      max_bytes: 63
       pattern: "^[a-z][a-z0-9._-]{1,62}$"
     }
   ];
@@ -2566,18 +2566,18 @@ message AddRuleRequest {
   string catalogID = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 15
+      min_bytes: 1
+      max_bytes: 15
     }
   ];
   // 关联 objectID
-  optional string objectID = 3 [(buf.validate.field).string = {max_len: 15}];
+  optional string objectID = 3 [(buf.validate.field).string = {max_bytes: 15}];
   // [必填] 稳定业务标识
   string code = 4 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 2
-      max_len: 63
+      min_bytes: 2
+      max_bytes: 63
       pattern: "^[a-z][a-z0-9._-]{1,62}$"
     }
   ];
@@ -2809,8 +2809,8 @@ message AddSourceRequest {
   string code = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 2
-      max_len: 63
+      min_bytes: 2
+      max_bytes: 63
       pattern: "^[a-z][a-z0-9._-]{1,62}$"
     }
   ];
@@ -2828,12 +2828,12 @@ message AddSourceRequest {
   string ownerService = 5 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 127
+      min_bytes: 1
+      max_bytes: 127
     }
   ];
   // 负责团队
-  optional string ownerTeam = 6 [(buf.validate.field).string = {max_len: 127}];
+  optional string ownerTeam = 6 [(buf.validate.field).string = {max_bytes: 127}];
   // accessType 类型 取值:api
   optional string accessType = 7 [(buf.validate.field).string = {
     in: ["api"]
@@ -2851,7 +2851,7 @@ message EditSourceRequest {
   // 说明
   optional string description = 4 [(buf.validate.field).string = {max_len: 4095}];
   // 负责团队
-  optional string ownerTeam = 6 [(buf.validate.field).string = {max_len: 127}];
+  optional string ownerTeam = 6 [(buf.validate.field).string = {max_bytes: 127}];
 }
 
 message ListSourceRequest {

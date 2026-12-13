@@ -100,8 +100,8 @@ message GetUploadCredentialReply {
 
 message ConfirmTemporaryUploadsRequest {
   string service = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 127
+    min_bytes: 1
+    max_bytes: 127
   }];
   string bucket = 2 [(buf.validate.field).string.max_len = 127];
   repeated string urls = 3 [(buf.validate.field).repeated = {
@@ -279,8 +279,8 @@ message UploadFromURLRequest {
   }];
   optional string bucket = 4 [(buf.validate.field).string.max_len = 127];
   string service = 5 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 127
+    min_bytes: 1
+    max_bytes: 127
   }];
   optional string dir = 6 [(buf.validate.field).string.max_len = 127];
   optional bool private = 7;
@@ -293,8 +293,8 @@ message UploadFromURLRequest {
 // 管理端获取上传凭证请求（显式指定存储归属租户）
 message ManageGetUploadCredentialRequest {
   string tenantID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 64
+    min_bytes: 1
+    max_bytes: 64
   }];
   GetUploadCredentialRequest request = 2 [(buf.validate.field).required = true];
 }
@@ -302,26 +302,26 @@ message ManageGetUploadCredentialRequest {
 // 管理端确认临时上传请求（显式指定签发上传凭证时的归属租户）
 message ManageConfirmTemporaryUploadsRequest {
   string tenantID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 64
+    min_bytes: 1
+    max_bytes: 64
   }];
   ConfirmTemporaryUploadsRequest request = 2 [(buf.validate.field).required = true];
 }
 
 // 管理端获取私有文件访问权限请求；tenantID 为空时按完整对象 URL 匹配平台或已配置桶签名
 message ManageGetPrivateFileAccessRequest {
-  optional string tenantID = 1 [(buf.validate.field).string.max_len = 64];
+  optional string tenantID = 1 [(buf.validate.field).string.max_bytes = 63];
   GetPrivateFileAccessRequest request = 2 [(buf.validate.field).required = true];
 }
 
 // 管理端获取文件元数据请求；tenantID 为空时按完整对象 URL 匹配平台或已配置桶读取
 message ManageGetFileMetadataRequest {
-  optional string tenantID = 1 [(buf.validate.field).string.max_len = 64];
+  optional string tenantID = 1 [(buf.validate.field).string.max_bytes = 63];
   GetFileMetadataRequest request = 2 [(buf.validate.field).required = true];
 }
 
 // 管理端批量删除对象请求；tenantID 为空时按完整对象 URL 匹配平台或已配置桶删除
 message ManageDeleteObjectsRequest {
-  optional string tenantID = 1 [(buf.validate.field).string.max_len = 64];
+  optional string tenantID = 1 [(buf.validate.field).string.max_bytes = 63];
   DeleteObjectsRequest request = 2 [(buf.validate.field).required = true];
 }

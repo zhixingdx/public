@@ -807,51 +807,6 @@ func (x *ModerateContentCommentRequest) GetIdempotencyKey() string {
 	return ""
 }
 
-// RestoreContentRequest 指定 base-audit 已确认的删除归档。
-type RestoreContentRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	RecordID      string                 `protobuf:"bytes,1,opt,name=recordID,proto3" json:"recordID,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RestoreContentRequest) Reset() {
-	*x = RestoreContentRequest{}
-	mi := &file_shared_content_v1_plus_message_proto_msgTypes[11]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RestoreContentRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RestoreContentRequest) ProtoMessage() {}
-
-func (x *RestoreContentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_content_v1_plus_message_proto_msgTypes[11]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RestoreContentRequest.ProtoReflect.Descriptor instead.
-func (*RestoreContentRequest) Descriptor() ([]byte, []int) {
-	return file_shared_content_v1_plus_message_proto_rawDescGZIP(), []int{11}
-}
-
-func (x *RestoreContentRequest) GetRecordID() string {
-	if x != nil {
-		return x.RecordID
-	}
-	return ""
-}
-
 var File_shared_content_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_content_v1_plus_message_proto_rawDesc = "" +
@@ -924,10 +879,7 @@ const file_shared_content_v1_plus_message_proto_rawDesc = "" +
 	"\x06action\x18\x04 \x01(\tB\x1c\xbaH\x19r\x17R\x04hideR\arestoreR\x06deleteR\x06action\x12 \n" +
 	"\x06reason\x18\x05 \x01(\tB\b\xbaH\x05r\x03(\x80 R\x06reason\x122\n" +
 	"\x0eidempotencyKey\x18\x06 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x10\x18\x80\x01R\x0eidempotencyKey\"?\n" +
-	"\x15RestoreContentRequest\x12&\n" +
-	"\brecordID\x18\x01 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\brecordIDBQ\n" +
+	"\xbaH\ar\x05\x10\x10\x18\x80\x01R\x0eidempotencyKeyBQ\n" +
 	"\x12api.shared.contentP\x01Z9github.com/zhixingdx/public/api/shared/content/v1;contentb\x06proto3"
 
 var (
@@ -942,7 +894,7 @@ func file_shared_content_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_content_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_content_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_shared_content_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_shared_content_v1_plus_message_proto_goTypes = []any{
 	(*Attachment)(nil),                           // 0: api.shared.content.Attachment
 	(*Video)(nil),                                // 1: api.shared.content.Video
@@ -955,7 +907,6 @@ var file_shared_content_v1_plus_message_proto_goTypes = []any{
 	(*DeleteMyContentCommentRequest)(nil),        // 8: api.shared.content.DeleteMyContentCommentRequest
 	(*ListManageableContentCommentsRequest)(nil), // 9: api.shared.content.ListManageableContentCommentsRequest
 	(*ModerateContentCommentRequest)(nil),        // 10: api.shared.content.ModerateContentCommentRequest
-	(*RestoreContentRequest)(nil),                // 11: api.shared.content.RestoreContentRequest
 }
 var file_shared_content_v1_plus_message_proto_depIdxs = []int32{
 	2, // 0: api.shared.content.ListContentCommentsRequest.target:type_name -> api.shared.content.ContentCommentTarget
@@ -984,7 +935,7 @@ func file_shared_content_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_content_v1_plus_message_proto_rawDesc), len(file_shared_content_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   12,
+			NumMessages:   11,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

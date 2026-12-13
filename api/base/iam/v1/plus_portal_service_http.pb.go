@@ -51,7 +51,6 @@ const OperationBaseIamPortalPlusGetTimestamp = "/api.base.iam.BaseIamPortalPlus/
 const OperationBaseIamPortalPlusGetUploadCredential = "/api.base.iam.BaseIamPortalPlus/GetUploadCredential"
 const OperationBaseIamPortalPlusGetUserBindStaffs = "/api.base.iam.BaseIamPortalPlus/GetUserBindStaffs"
 const OperationBaseIamPortalPlusListGroupStaff = "/api.base.iam.BaseIamPortalPlus/ListGroupStaff"
-const OperationBaseIamPortalPlusListMyStaffs = "/api.base.iam.BaseIamPortalPlus/ListMyStaffs"
 const OperationBaseIamPortalPlusListStaffRecords = "/api.base.iam.BaseIamPortalPlus/ListStaffRecords"
 const OperationBaseIamPortalPlusListThirdOAuthProviders = "/api.base.iam.BaseIamPortalPlus/ListThirdOAuthProviders"
 const OperationBaseIamPortalPlusLogin = "/api.base.iam.BaseIamPortalPlus/Login"
@@ -129,8 +128,6 @@ type BaseIamPortalPlusHTTPServer interface {
 	GetUserBindStaffs(context.Context, *emptypb.Empty) (*StaffRowsReply, error)
 	// ListGroupStaff 获取组下的员工列表
 	ListGroupStaff(context.Context, *GroupRelPortalRequest) (*StaffPortalListReply, error)
-	// ListMyStaffs [免权限] 获取当前租户的员工信息列表
-	ListMyStaffs(context.Context, *ListStaffPortalRequest) (*StaffPortalListReply, error)
 	// ListStaffRecords 租户查询范围内的员工档案列表
 	ListStaffRecords(context.Context, *ListStaffPortalCrossTenantRequest) (*ListStaffRecordsReply, error)
 	// ListThirdOAuthProviders [免鉴权] 获取当前租户可用的第三方 OAuth 员工登录项
@@ -206,7 +203,6 @@ func RegisterBaseIamPortalPlusHTTPServer(s *http.Server, srv BaseIamPortalPlusHT
 	r.Handle("POST", "/api/base/iam/portal/groupRel/staff/list", _BaseIamPortalPlus_ListGroupStaff0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/groupRel/staff/delByGroupIDAndStaffs", _BaseIamPortalPlus_DelGroupStaffByGroupIDAndStaffs0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/department/accessible/query", _BaseIamPortalPlus_QueryAccessibleDepartments0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/portal/staff/my/list", _BaseIamPortalPlus_ListMyStaffs0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/staff/accessible/query", _BaseIamPortalPlus_QueryAccessibleStaffs0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/staff/listRecords", _BaseIamPortalPlus_ListStaffRecords0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/oauth/user/tenants", _BaseIamPortalPlus_OAuthGetUserTenants0_HTTP_Handler(srv))
@@ -920,25 +916,6 @@ func _BaseIamPortalPlus_QueryAccessibleDepartments0_HTTP_Handler(srv BaseIamPort
 	}
 }
 
-func _BaseIamPortalPlus_ListMyStaffs0_HTTP_Handler(srv BaseIamPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListStaffPortalRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseIamPortalPlusListMyStaffs)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListMyStaffs(ctx, req.(*ListStaffPortalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*StaffPortalListReply)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _BaseIamPortalPlus_QueryAccessibleStaffs0_HTTP_Handler(srv BaseIamPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in QueryStaffPortalCrossTenantRequest
@@ -1150,8 +1127,6 @@ type BaseIamPortalPlusHTTPClient interface {
 	GetUserBindStaffs(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *StaffRowsReply, err error)
 	// ListGroupStaff 获取组下的员工列表
 	ListGroupStaff(ctx context.Context, req *GroupRelPortalRequest, opts ...http.CallOption) (rsp *StaffPortalListReply, err error)
-	// ListMyStaffs [免权限] 获取当前租户的员工信息列表
-	ListMyStaffs(ctx context.Context, req *ListStaffPortalRequest, opts ...http.CallOption) (rsp *StaffPortalListReply, err error)
 	// ListStaffRecords 租户查询范围内的员工档案列表
 	ListStaffRecords(ctx context.Context, req *ListStaffPortalCrossTenantRequest, opts ...http.CallOption) (rsp *ListStaffRecordsReply, err error)
 	// ListThirdOAuthProviders [免鉴权] 获取当前租户可用的第三方 OAuth 员工登录项
@@ -1676,24 +1651,6 @@ func (c *BaseIamPortalPlusHTTPClientImpl) ListGroupStaff(ctx context.Context, in
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseIamPortalPlusListGroupStaff),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// ListMyStaffs [免权限] 获取当前租户的员工信息列表
-func (c *BaseIamPortalPlusHTTPClientImpl) ListMyStaffs(ctx context.Context, in *ListStaffPortalRequest, opts ...http.CallOption) (*StaffPortalListReply, error) {
-	var out StaffPortalListReply
-	pattern := "/api/base/iam/portal/staff/my/list"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamPortalPlusListMyStaffs),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

@@ -12,7 +12,7 @@ option java_package = "api.shared.facility";
 
 // id 留空新增，有值时完整替换设备名称、类型、房间和开关。
 message SaveTerminalRequest {
-  string id = 1 [(buf.validate.field).string = {max_len: 15}];
+  string id = 1 [(buf.validate.field).string = {max_bytes: 15}];
   string name = 2 [(buf.validate.field).string = {
     min_len: 1
     max_len: 127
@@ -22,16 +22,16 @@ message SaveTerminalRequest {
     max_len: 31
   }];
   string roomID = 4 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 15
+    min_bytes: 1
+    max_bytes: 15
   }];
   bool enabled = 5;
 }
 
 message TerminalKey {
   string id = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 15
+    min_bytes: 1
+    max_bytes: 15
   }];
 }
 
@@ -41,16 +41,16 @@ message PreRegisterRequest {
     max_len: 127
   }];
   string uniqueID = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 255
+    min_bytes: 1
+    max_bytes: 255
   }];
   string name = 3 [(buf.validate.field).string = {
     min_len: 1
     max_len: 127
   }];
   string roomID = 4 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 15
+    min_bytes: 1
+    max_bytes: 15
   }];
   string deviceType = 5 [(buf.validate.field).string = {
     min_len: 1
@@ -64,7 +64,7 @@ message ClaimRequest {
   HeartbeatRequest existingSession = 2;
   // 与预登记完全匹配的品牌、硬件唯一标识，用于选择本机出厂密钥。
   string brand = 3 [(buf.validate.field).string = {max_len: 127}];
-  string uniqueID = 4 [(buf.validate.field).string = {max_len: 255}];
+  string uniqueID = 4 [(buf.validate.field).string = {max_bytes: 255}];
 }
 
 message PairingCode {
@@ -79,8 +79,8 @@ message ApprovePairingRequest {
     max_len: 64
   }];
   string deviceID = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 15
+    min_bytes: 1
+    max_bytes: 15
   }];
 }
 
@@ -98,7 +98,7 @@ message TerminalSession {
 }
 
 message HeartbeatRequest {
-  string tenantID = 1 [(buf.validate.field).string = {max_len: 63}];
+  string tenantID = 1 [(buf.validate.field).string = {max_bytes: 63}];
   string token = 2 [(buf.validate.field).string = {max_len: 256}];
 }
 
@@ -112,7 +112,7 @@ message OnlineSelection {
   }
   Scope scope = 1 [(buf.validate.field).enum = {defined_only: true}];
   string deviceType = 2 [(buf.validate.field).string = {max_len: 31}];
-  string roomID = 3 [(buf.validate.field).string = {max_len: 15}];
+  string roomID = 3 [(buf.validate.field).string = {max_bytes: 15}];
 }
 
 message DeviceSelection {
@@ -121,8 +121,8 @@ message DeviceSelection {
     max_items: 500
     items: {
       string: {
-        min_len: 1
-        max_len: 15
+        min_bytes: 1
+        max_bytes: 15
       }
     }
   }];
@@ -157,7 +157,7 @@ message EnrollCameraRequest {
     gte: 0
     lte: 256
   }];
-  string roomID = 5 [(buf.validate.field).string = {max_len: 15}];
+  string roomID = 5 [(buf.validate.field).string = {max_bytes: 15}];
 }
 
 message CameraAccess {
@@ -194,20 +194,20 @@ message CameraInventory {
 
 message AssignChannelRequest {
   string cameraID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 15
+    min_bytes: 1
+    max_bytes: 15
   }];
   string channelID = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 127
+    min_bytes: 1
+    max_bytes: 127
   }];
-  string roomID = 3 [(buf.validate.field).string = {max_len: 15}];
+  string roomID = 3 [(buf.validate.field).string = {max_bytes: 15}];
 }
 
 message RoomChannelsRequest {
   string roomID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 15
+    min_bytes: 1
+    max_bytes: 15
   }];
   FacilityPage page = 2;
   bool includeHistory = 3;
@@ -231,12 +231,12 @@ message RoomChannelPage {
 
 message RoomChannelSelection {
   string roomID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 15
+    min_bytes: 1
+    max_bytes: 15
   }];
   string assignmentID = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 15
+    min_bytes: 1
+    max_bytes: 15
   }];
   string roomTenantID = 3 [(buf.validate.field).string = {max_len: 63}];
 }
@@ -276,8 +276,8 @@ message RoomRecordQuery {
     max_items: 200
     items: {
       string: {
-        min_len: 1
-        max_len: 15
+        min_bytes: 1
+        max_bytes: 15
       }
     }
   }];
@@ -302,15 +302,15 @@ message RoomRecordNotice {
 
 message LocationQuery {
   FacilityPage page = 1;
-  string tenantID = 2 [(buf.validate.field).string = {max_len: 63}];
-  string buildingID = 3 [(buf.validate.field).string = {max_len: 15}];
+  string tenantID = 2 [(buf.validate.field).string = {max_bytes: 63}];
+  string buildingID = 3 [(buf.validate.field).string = {max_bytes: 15}];
   string name = 4 [(buf.validate.field).string = {max_len: 512}];
   repeated string ids = 5 [(buf.validate.field).repeated = {
     max_items: 100
     items: {
       string: {
-        min_len: 1
-        max_len: 15
+        min_bytes: 1
+        max_bytes: 15
       }
     }
   }];

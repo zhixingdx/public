@@ -213,13 +213,13 @@ message AgentDraftInput {
   // AGENTS.md 协作规范指令
   optional string agentsMD = 16 [(buf.validate.field).string = {max_len: 65536}];
   // 固定的远端应用
-  optional string application = 7 [(buf.validate.field).string = {max_len: 255}];
+  optional string application = 7 [(buf.validate.field).string = {max_bytes: 255}];
   // 图标或头像标识
-  optional string avatar = 11 [(buf.validate.field).string = {max_len: 512}];
+  optional string avatar = 11 [(buf.validate.field).string = {max_bytes: 512}];
   // 分类编码
-  optional string category = 12 [(buf.validate.field).string = {max_len: 64}];
+  optional string category = 12 [(buf.validate.field).string = {max_bytes: 64}];
   // 固定的配置版本 ID
-  optional string configVersionID = 6 [(buf.validate.field).string = {max_len: 255}];
+  optional string configVersionID = 6 [(buf.validate.field).string = {max_bytes: 255}];
   // Agent 简介
   optional string description = 10 [(buf.validate.field).string = {max_len: 500}];
   // 是否启用 A2UI 动态交互卡片输出
@@ -236,7 +236,7 @@ message AgentDraftInput {
   // 运行指令
   optional string instruction = 8 [(buf.validate.field).string = {max_len: 65536}];
   // 自有模型 ID
-  optional string modelID = 4 [(buf.validate.field).string = {max_len: 255}];
+  optional string modelID = 4 [(buf.validate.field).string = {max_bytes: 255}];
   // 授权委派的本体子智能体绑定 ID 列表
   repeated string ontologyBindingIDs = 20;
   // 授权发现只读动作的本体领域 ID 列表
@@ -246,9 +246,9 @@ message AgentDraftInput {
   // 输入框占位提示
   optional string placeholder = 14 [(buf.validate.field).string = {max_len: 255}];
   // 自有供应商 ID
-  optional string providerID = 9 [(buf.validate.field).string = {max_len: 255}];
+  optional string providerID = 9 [(buf.validate.field).string = {max_bytes: 255}];
   // 官方共享授权 ID
-  optional string shareID = 5 [(buf.validate.field).string = {max_len: 255}];
+  optional string shareID = 5 [(buf.validate.field).string = {max_bytes: 255}];
   // 推荐提问列表
   repeated string suggestedQuestions = 15;
   // [必填] 标题
@@ -257,9 +257,9 @@ message AgentDraftInput {
     (buf.validate.field).string = {max_len: 511}
   ];
   // 绑定的工作流 ID
-  optional string workflowID = 17 [(buf.validate.field).string = {max_len: 15}];
+  optional string workflowID = 17 [(buf.validate.field).string = {max_bytes: 15}];
   // 绑定的工作流版本 ID
-  optional string workflowVersionID = 18 [(buf.validate.field).string = {max_len: 15}];
+  optional string workflowVersionID = 18 [(buf.validate.field).string = {max_bytes: 15}];
 }
 
 message AddAgentRequest {
@@ -267,8 +267,8 @@ message AddAgentRequest {
   string code = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 127
+      min_bytes: 1
+      max_bytes: 127
     }
   ];
   // 开关
@@ -880,8 +880,8 @@ message AddAiWorkflowRequest {
   string code = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 127
+      min_bytes: 1
+      max_bytes: 127
     }
   ];
   // 开关
@@ -1251,8 +1251,8 @@ message AddDigitalHumanRequest {
   string code = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 127
+      min_bytes: 1
+      max_bytes: 127
     }
   ];
   // [必填] 数字人展示名称
@@ -1269,6 +1269,7 @@ message AddDigitalHumanRequest {
   string kind = 5 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
+      min_bytes: 1
       in: [
         "2d",
         "glb",
@@ -1277,29 +1278,38 @@ message AddDigitalHumanRequest {
     }
   ];
   // 2D 形象封面或 3D 降级封面 URL
-  optional string coverURL = 6 [(buf.validate.field).string = {max_len: 1023}];
+  optional string coverURL = 6 [(buf.validate.field).string = {max_bytes: 1023}];
   // 舞台背景图片 URL
-  optional string backgroundURL = 7 [(buf.validate.field).string = {max_len: 1023}];
+  optional string backgroundURL = 7 [(buf.validate.field).string = {max_bytes: 1023}];
   // 3D 待机（idle）主模型 URL
-  optional string modelURL = 8 [(buf.validate.field).string = {max_len: 1023}];
+  optional string modelURL = 8 [(buf.validate.field).string = {max_bytes: 1023}];
   // 3D 思考态（thinking）模型 URL
-  optional string thinkingModelURL = 9 [(buf.validate.field).string = {max_len: 1023}];
+  optional string thinkingModelURL = 9 [(buf.validate.field).string = {max_bytes: 1023}];
   // 3D 播报态（speaking）模型 URL
-  optional string speakingModelURL = 10 [(buf.validate.field).string = {max_len: 1023}];
+  optional string speakingModelURL = 10 [(buf.validate.field).string = {max_bytes: 1023}];
   // 关联默认音色 ID
-  optional string defaultVoiceToneID = 11 [(buf.validate.field).string = {max_len: 15}];
+  optional string defaultVoiceToneID = 11 [(buf.validate.field).string = {max_bytes: 15}];
   // 开关
   bool switch = 213;
-  // 租户可见范围 取值:internal,cross,public
+  // 租户可见范围 取值:internal,cross,public,none
   optional string visibilityScope = 231 [(buf.validate.field).string = {
     in: [
       "internal",
       "cross",
-      "public"
+      "public",
+      "none"
     ]
   }];
   // 可见租户
-  repeated string visibleTenants = 232;
+  repeated string visibleTenants = 232 [(buf.validate.field).repeated = {
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 63
+        pattern: "^[!-~]([ -~]*[!-~])?$"
+      }
+    }
+  }];
 }
 
 message EditDigitalHumanRequest {
@@ -1314,6 +1324,7 @@ message EditDigitalHumanRequest {
   optional string description = 4 [(buf.validate.field).string = {max_len: 1023}];
   // 数字人形态（2d / glb / vrm）
   optional string kind = 5 [(buf.validate.field).string = {
+    min_bytes: 1
     in: [
       "2d",
       "glb",
@@ -1321,29 +1332,38 @@ message EditDigitalHumanRequest {
     ]
   }];
   // 2D 形象封面或 3D 降级封面 URL
-  optional string coverURL = 6 [(buf.validate.field).string = {max_len: 1023}];
+  optional string coverURL = 6 [(buf.validate.field).string = {max_bytes: 1023}];
   // 舞台背景图片 URL
-  optional string backgroundURL = 7 [(buf.validate.field).string = {max_len: 1023}];
+  optional string backgroundURL = 7 [(buf.validate.field).string = {max_bytes: 1023}];
   // 3D 待机（idle）主模型 URL
-  optional string modelURL = 8 [(buf.validate.field).string = {max_len: 1023}];
+  optional string modelURL = 8 [(buf.validate.field).string = {max_bytes: 1023}];
   // 3D 思考态（thinking）模型 URL
-  optional string thinkingModelURL = 9 [(buf.validate.field).string = {max_len: 1023}];
+  optional string thinkingModelURL = 9 [(buf.validate.field).string = {max_bytes: 1023}];
   // 3D 播报态（speaking）模型 URL
-  optional string speakingModelURL = 10 [(buf.validate.field).string = {max_len: 1023}];
+  optional string speakingModelURL = 10 [(buf.validate.field).string = {max_bytes: 1023}];
   // 关联默认音色 ID
-  optional string defaultVoiceToneID = 11 [(buf.validate.field).string = {max_len: 15}];
+  optional string defaultVoiceToneID = 11 [(buf.validate.field).string = {max_bytes: 15}];
   // 开关
   optional bool switch = 213;
-  // 租户可见范围 取值:internal,cross,public
+  // 租户可见范围 取值:internal,cross,public,none
   optional string visibilityScope = 231 [(buf.validate.field).string = {
     in: [
       "internal",
       "cross",
-      "public"
+      "public",
+      "none"
     ]
   }];
   // 可见租户
-  repeated string visibleTenants = 232;
+  repeated string visibleTenants = 232 [(buf.validate.field).repeated = {
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 63
+        pattern: "^[!-~]([ -~]*[!-~])?$"
+      }
+    }
+  }];
   // 可见租户 为空时忽略更新
   bool visibleTenantsIgnoreUpdateIfEmpty = 5141;
 }
@@ -1542,8 +1562,8 @@ message AddLibraryRequest {
   string code = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 127
+      min_bytes: 1
+      max_bytes: 127
     }
   ];
   // [必填] 知识库名称
@@ -1557,23 +1577,32 @@ message AddLibraryRequest {
   // 知识库说明
   optional string description = 4 [(buf.validate.field).string = {max_len: 1023}];
   // 所属分类 ID
-  optional string categoryID = 5 [(buf.validate.field).string = {max_len: 15}];
+  optional string categoryID = 5 [(buf.validate.field).string = {max_bytes: 15}];
   // 绑定的元数据 Schema 编码
-  optional string metadataSchemaCode = 6 [(buf.validate.field).string = {max_len: 64}];
+  optional string metadataSchemaCode = 6 [(buf.validate.field).string = {max_bytes: 64}];
   // 绑定的 base-rag 检索方案版本 ID
-  optional string retrievalProfileID = 8 [(buf.validate.field).string = {max_len: 15}];
+  optional string retrievalProfileID = 8 [(buf.validate.field).string = {max_bytes: 15}];
   // 开关
   bool switch = 213;
-  // 租户可见范围 取值:internal,cross,public
+  // 租户可见范围 取值:internal,cross,public,none
   optional string visibilityScope = 231 [(buf.validate.field).string = {
     in: [
       "internal",
       "cross",
-      "public"
+      "public",
+      "none"
     ]
   }];
   // 可见租户
-  repeated string visibleTenants = 232;
+  repeated string visibleTenants = 232 [(buf.validate.field).repeated = {
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 63
+        pattern: "^[!-~]([ -~]*[!-~])?$"
+      }
+    }
+  }];
 }
 
 message EditLibraryRequest {
@@ -1587,23 +1616,32 @@ message EditLibraryRequest {
   // 知识库说明
   optional string description = 4 [(buf.validate.field).string = {max_len: 1023}];
   // 所属分类 ID
-  optional string categoryID = 5 [(buf.validate.field).string = {max_len: 15}];
+  optional string categoryID = 5 [(buf.validate.field).string = {max_bytes: 15}];
   // 绑定的元数据 Schema 编码
-  optional string metadataSchemaCode = 6 [(buf.validate.field).string = {max_len: 64}];
+  optional string metadataSchemaCode = 6 [(buf.validate.field).string = {max_bytes: 64}];
   // 绑定的 base-rag 检索方案版本 ID
-  optional string retrievalProfileID = 8 [(buf.validate.field).string = {max_len: 15}];
+  optional string retrievalProfileID = 8 [(buf.validate.field).string = {max_bytes: 15}];
   // 开关
   optional bool switch = 213;
-  // 租户可见范围 取值:internal,cross,public
+  // 租户可见范围 取值:internal,cross,public,none
   optional string visibilityScope = 231 [(buf.validate.field).string = {
     in: [
       "internal",
       "cross",
-      "public"
+      "public",
+      "none"
     ]
   }];
   // 可见租户
-  repeated string visibleTenants = 232;
+  repeated string visibleTenants = 232 [(buf.validate.field).repeated = {
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 63
+        pattern: "^[!-~]([ -~]*[!-~])?$"
+      }
+    }
+  }];
   // 可见租户 为空时忽略更新
   bool visibleTenantsIgnoreUpdateIfEmpty = 5141;
 }
@@ -1674,7 +1712,7 @@ message AddLibraryCategoryRequest {
     }
   ];
   // 父级分类 ID（空串表示顶层分类）
-  optional string parentID = 3 [(buf.validate.field).string = {max_len: 15}];
+  optional string parentID = 3 [(buf.validate.field).string = {max_bytes: 15}];
   // 同级展示排序权重
   optional int32 sort = 4;
   // 开关
@@ -1690,7 +1728,7 @@ message EditLibraryCategoryRequest {
     max_len: 127
   }];
   // 父级分类 ID（空串表示顶层分类）
-  optional string parentID = 3 [(buf.validate.field).string = {max_len: 15}];
+  optional string parentID = 3 [(buf.validate.field).string = {max_bytes: 15}];
   // 同级展示排序权重
   optional int32 sort = 4;
   // 开关
@@ -1882,12 +1920,12 @@ message AddMetadataSchemaRequest {
   string code = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 64
+      min_bytes: 1
+      max_bytes: 64
     }
   ];
   // Schema 版本号
-  optional int32 version = 3;
+  optional int32 version = 3 [(buf.validate.field).int32 = {gt: 0}];
   // [必填] Schema 名称
   string title = 4 [
     (buf.validate.field).required = true,
@@ -1897,7 +1935,7 @@ message AddMetadataSchemaRequest {
     }
   ];
   // 状态（draft/published/deprecated）
-  optional string status = 5 [(buf.validate.field).string = {max_len: 24}];
+  optional string status = 5 [(buf.validate.field).string = {max_bytes: 24}];
   // 字段定义 JSON 数组
   optional string fields = 6;
   // 开关
@@ -1908,14 +1946,14 @@ message EditMetadataSchemaRequest {
   // ID
   string id = 1;
   // Schema 版本号
-  optional int32 version = 3;
+  optional int32 version = 3 [(buf.validate.field).int32 = {gt: 0}];
   // Schema 名称
   optional string title = 4 [(buf.validate.field).string = {
     min_len: 1
     max_len: 127
   }];
   // 状态（draft/published/deprecated）
-  optional string status = 5 [(buf.validate.field).string = {max_len: 24}];
+  optional string status = 5 [(buf.validate.field).string = {max_bytes: 24}];
   // 字段定义 JSON 数组
   optional string fields = 6;
   // 开关
@@ -2038,9 +2076,10 @@ message ModelDraftInput {
     lte: 1048576
   }];
   // 模型标识
-  optional string modelName = 3 [(buf.validate.field).string = {max_len: 255}];
+  optional string modelName = 3 [(buf.validate.field).string = {max_bytes: 255}];
   // 采样温度
   optional double temperature = 5 [(buf.validate.field).double = {
+    finite: true
     gte: 0
     lte: 2
   }];
@@ -2056,14 +2095,15 @@ message AddModelRequest {
   string code = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 127
+      min_bytes: 1
+      max_bytes: 127
     }
   ];
   // [必填] 供应商类型
   string kind = 7 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
+      min_bytes: 1
       in: ["openai_compatible"]
     }
   ];
@@ -2071,16 +2111,16 @@ message AddModelRequest {
   string endpoint = 8 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 512
+      min_bytes: 1
+      max_bytes: 512
     }
   ];
   // [必填] 供应商账号或工作区
   string account = 9 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 128
+      min_bytes: 1
+      max_bytes: 128
     }
   ];
   // 运行凭据密文
@@ -2389,11 +2429,11 @@ message ProviderDraftInput {
   // 同一执行身份获准调用的其他华为运行时名称
   repeated string additionalApplications = 5;
   // 固定应用标识
-  optional string application = 4 [(buf.validate.field).string = {max_len: 255}];
+  optional string application = 4 [(buf.validate.field).string = {max_bytes: 255}];
   // 应用运行模式
-  optional string mode = 6 [(buf.validate.field).string = {max_len: 255}];
+  optional string mode = 6 [(buf.validate.field).string = {max_bytes: 255}];
   // 运行协议
-  optional string protocol = 3 [(buf.validate.field).string = {max_len: 255}];
+  optional string protocol = 3 [(buf.validate.field).string = {max_bytes: 255}];
   // [必填] 标题
   string title = 219 [
     (buf.validate.field).required = true,
@@ -2406,14 +2446,15 @@ message AddProviderRequest {
   string code = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 127
+      min_bytes: 1
+      max_bytes: 127
     }
   ];
   // [必填] 供应商类型
   string kind = 7 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
+      min_bytes: 1
       in: [
         "hiagent",
         "dify",
@@ -2426,16 +2467,16 @@ message AddProviderRequest {
   string endpoint = 8 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 512
+      min_bytes: 1
+      max_bytes: 512
     }
   ];
   // [必填] 供应商账号或工作区
   string account = 9 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 128
+      min_bytes: 1
+      max_bytes: 128
     }
   ];
   // 运行凭据密文
@@ -2749,7 +2790,7 @@ message SkillPortalSwitchRequest {
 
 message SkillDraftInput {
   // 技能分类编码
-  optional string category = 4 [(buf.validate.field).string = {max_len: 64}];
+  optional string category = 4 [(buf.validate.field).string = {max_bytes: 64}];
   // Markdown 技能指令模板
   optional string content = 5 [(buf.validate.field).string = {max_len: 65536}];
   // 技能简介
@@ -2766,22 +2807,31 @@ message AddSkillRequest {
   string code = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 127
+      min_bytes: 1
+      max_bytes: 127
     }
   ];
   // 开关
   bool switch = 213;
-  // 租户可见范围 取值:internal,cross,public
+  // 租户可见范围 取值:internal,cross,public,none
   optional string visibilityScope = 231 [(buf.validate.field).string = {
     in: [
       "internal",
       "cross",
-      "public"
+      "public",
+      "none"
     ]
   }];
   // 可见租户
-  repeated string visibleTenants = 232;
+  repeated string visibleTenants = 232 [(buf.validate.field).repeated = {
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 63
+        pattern: "^[!-~]([ -~]*[!-~])?$"
+      }
+    }
+  }];
 
   // 首个草稿完整 payload
   SkillDraftInput draft = 20 [(buf.validate.field).required = true];
@@ -2988,8 +3038,8 @@ message AddSpeechConfigRequest {
   string code = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 127
+      min_bytes: 1
+      max_bytes: 127
     }
   ];
   // [必填] 语音配置名称
@@ -3004,6 +3054,7 @@ message AddSpeechConfigRequest {
   string kind = 4 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
+      min_bytes: 1
       in: [
         "openai_compatible",
         "volcengine"
@@ -3014,22 +3065,22 @@ message AddSpeechConfigRequest {
   string endpoint = 5 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 512
+      min_bytes: 1
+      max_bytes: 512
     }
   ];
   // 流式语音合成 WSS 地址
-  optional string ttsWsEndpoint = 6 [(buf.validate.field).string = {max_len: 512}];
+  optional string ttsWsEndpoint = 6 [(buf.validate.field).string = {max_bytes: 512}];
   // 流式语音识别 WSS 地址
-  optional string asrWsEndpoint = 7 [(buf.validate.field).string = {max_len: 512}];
+  optional string asrWsEndpoint = 7 [(buf.validate.field).string = {max_bytes: 512}];
   // 供应商应用 ID 或资源标识
-  optional string appID = 8 [(buf.validate.field).string = {max_len: 128}];
+  optional string appID = 8 [(buf.validate.field).string = {max_bytes: 128}];
   // 供应商集群或资源编码
-  optional string cluster = 9 [(buf.validate.field).string = {max_len: 128}];
+  optional string cluster = 9 [(buf.validate.field).string = {max_bytes: 128}];
   // 默认语音合成模型名
-  optional string modelName = 10 [(buf.validate.field).string = {max_len: 128}];
+  optional string modelName = 10 [(buf.validate.field).string = {max_bytes: 128}];
   // 默认语音识别模型名
-  optional string asrModelName = 11 [(buf.validate.field).string = {max_len: 128}];
+  optional string asrModelName = 11 [(buf.validate.field).string = {max_bytes: 128}];
   // 语音运行凭据密文
   optional string credential = 12 [(buf.validate.field).string = {max_len: 16384}];
   // 开关
@@ -3046,21 +3097,21 @@ message EditSpeechConfigRequest {
   }];
   // 语音 HTTPS 服务地址
   optional string endpoint = 5 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 512
+    min_bytes: 1
+    max_bytes: 512
   }];
   // 流式语音合成 WSS 地址
-  optional string ttsWsEndpoint = 6 [(buf.validate.field).string = {max_len: 512}];
+  optional string ttsWsEndpoint = 6 [(buf.validate.field).string = {max_bytes: 512}];
   // 流式语音识别 WSS 地址
-  optional string asrWsEndpoint = 7 [(buf.validate.field).string = {max_len: 512}];
+  optional string asrWsEndpoint = 7 [(buf.validate.field).string = {max_bytes: 512}];
   // 供应商应用 ID 或资源标识
-  optional string appID = 8 [(buf.validate.field).string = {max_len: 128}];
+  optional string appID = 8 [(buf.validate.field).string = {max_bytes: 128}];
   // 供应商集群或资源编码
-  optional string cluster = 9 [(buf.validate.field).string = {max_len: 128}];
+  optional string cluster = 9 [(buf.validate.field).string = {max_bytes: 128}];
   // 默认语音合成模型名
-  optional string modelName = 10 [(buf.validate.field).string = {max_len: 128}];
+  optional string modelName = 10 [(buf.validate.field).string = {max_bytes: 128}];
   // 默认语音识别模型名
-  optional string asrModelName = 11 [(buf.validate.field).string = {max_len: 128}];
+  optional string asrModelName = 11 [(buf.validate.field).string = {max_bytes: 128}];
   // 语音运行凭据密文
   optional string credential = 12 [(buf.validate.field).string = {max_len: 16384}];
   // 开关
@@ -3266,8 +3317,8 @@ message AddVoiceToneRequest {
   string code = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 127
+      min_bytes: 1
+      max_bytes: 127
     }
   ];
   // [必填] 音色展示名称
@@ -3284,20 +3335,20 @@ message AddVoiceToneRequest {
   string speechConfigID = 5 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 15
+      min_bytes: 1
+      max_bytes: 15
     }
   ];
   // [必填] 供应商侧音色标识
   string providerVoice = 6 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 191
+      min_bytes: 1
+      max_bytes: 191
     }
   ];
   // 音色语种标签
-  optional string language = 7 [(buf.validate.field).string = {max_len: 32}];
+  optional string language = 7 [(buf.validate.field).string = {max_bytes: 32}];
   // 音色性别标签
   optional string gender = 8 [(buf.validate.field).string = {
     in: [
@@ -3318,27 +3369,73 @@ message AddVoiceToneRequest {
     ]
   }];
   // 默认音频采样率 Hz
-  optional int32 sampleRate = 10;
+  optional int32 sampleRate = 10 [
+    (buf.validate.field).int32 = {lte: 48000},
+    (buf.validate.field).cel = {
+      id: "voice.sampleRate"
+      message: "须为零或在允许范围内"
+      expression: "this == 0 || this >= 8000"
+    }
+  ];
   // 默认语速倍率
-  optional double speedRatio = 11;
+  optional double speedRatio = 11 [
+    (buf.validate.field).double = {
+      lte: 4
+      finite: true
+    },
+    (buf.validate.field).cel = {
+      id: "voice.speedRatio"
+      message: "须为零或在允许范围内"
+      expression: "this == 0.0 || this >= 0.25"
+    }
+  ];
   // 默认音量倍率
-  optional double volumeRatio = 12;
+  optional double volumeRatio = 12 [
+    (buf.validate.field).double = {
+      lte: 3
+      finite: true
+    },
+    (buf.validate.field).cel = {
+      id: "voice.volumeRatio"
+      message: "须为零或在允许范围内"
+      expression: "this == 0.0 || this >= 0.1"
+    }
+  ];
   // 默认音高倍率
-  optional double pitchRatio = 13;
+  optional double pitchRatio = 13 [
+    (buf.validate.field).double = {
+      lte: 3
+      finite: true
+    },
+    (buf.validate.field).cel = {
+      id: "voice.pitchRatio"
+      message: "须为零或在允许范围内"
+      expression: "this == 0.0 || this >= 0.1"
+    }
+  ];
   // 试听示例音频 URL
-  optional string sampleAudioURL = 14 [(buf.validate.field).string = {max_len: 1023}];
+  optional string sampleAudioURL = 14 [(buf.validate.field).string = {max_bytes: 1023}];
   // 开关
   bool switch = 213;
-  // 租户可见范围 取值:internal,cross,public
+  // 租户可见范围 取值:internal,cross,public,none
   optional string visibilityScope = 231 [(buf.validate.field).string = {
     in: [
       "internal",
       "cross",
-      "public"
+      "public",
+      "none"
     ]
   }];
   // 可见租户
-  repeated string visibleTenants = 232;
+  repeated string visibleTenants = 232 [(buf.validate.field).repeated = {
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 63
+        pattern: "^[!-~]([ -~]*[!-~])?$"
+      }
+    }
+  }];
 }
 
 message EditVoiceToneRequest {
@@ -3353,16 +3450,16 @@ message EditVoiceToneRequest {
   optional string description = 4 [(buf.validate.field).string = {max_len: 1023}];
   // 关联语音供应商配置 ID
   optional string speechConfigID = 5 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 15
+    min_bytes: 1
+    max_bytes: 15
   }];
   // 供应商侧音色标识
   optional string providerVoice = 6 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 191
+    min_bytes: 1
+    max_bytes: 191
   }];
   // 音色语种标签
-  optional string language = 7 [(buf.validate.field).string = {max_len: 32}];
+  optional string language = 7 [(buf.validate.field).string = {max_bytes: 32}];
   // 音色性别标签
   optional string gender = 8 [(buf.validate.field).string = {
     in: [
@@ -3383,27 +3480,51 @@ message EditVoiceToneRequest {
     ]
   }];
   // 默认音频采样率 Hz
-  optional int32 sampleRate = 10;
+  optional int32 sampleRate = 10 [(buf.validate.field).int32 = {
+    gte: 8000
+    lte: 48000
+  }];
   // 默认语速倍率
-  optional double speedRatio = 11;
+  optional double speedRatio = 11 [(buf.validate.field).double = {
+    gte: 0.25
+    lte: 4
+    finite: true
+  }];
   // 默认音量倍率
-  optional double volumeRatio = 12;
+  optional double volumeRatio = 12 [(buf.validate.field).double = {
+    gte: 0.1
+    lte: 3
+    finite: true
+  }];
   // 默认音高倍率
-  optional double pitchRatio = 13;
+  optional double pitchRatio = 13 [(buf.validate.field).double = {
+    gte: 0.1
+    lte: 3
+    finite: true
+  }];
   // 试听示例音频 URL
-  optional string sampleAudioURL = 14 [(buf.validate.field).string = {max_len: 1023}];
+  optional string sampleAudioURL = 14 [(buf.validate.field).string = {max_bytes: 1023}];
   // 开关
   optional bool switch = 213;
-  // 租户可见范围 取值:internal,cross,public
+  // 租户可见范围 取值:internal,cross,public,none
   optional string visibilityScope = 231 [(buf.validate.field).string = {
     in: [
       "internal",
       "cross",
-      "public"
+      "public",
+      "none"
     ]
   }];
   // 可见租户
-  repeated string visibleTenants = 232;
+  repeated string visibleTenants = 232 [(buf.validate.field).repeated = {
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 63
+        pattern: "^[!-~]([ -~]*[!-~])?$"
+      }
+    }
+  }];
   // 可见租户 为空时忽略更新
   bool visibleTenantsIgnoreUpdateIfEmpty = 5141;
 }

@@ -914,17 +914,19 @@ const file_base_notify_v1_plus_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x02id\x12\x1b\n" +
 	"\x04name\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x04name\x12\"\n" +
 	"\acontent\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x04R\acontent\x12\x1c\n" +
-	"\x04desc\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\x04desc\"\xd2\x02\n" +
-	"\x12SendSmsCodeRequest\x12/\n" +
-	"\fphone_prefix\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\bH\x00R\vphonePrefix\x88\x01\x01\x12\x1f\n" +
-	"\x05phone\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18 R\x05phone\x12\x1d\n" +
-	"\x04code\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x10R\x04code\x12\x1b\n" +
+	"\x04desc\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\x04desc\"\xe1\x06\n" +
+	"\x12SendSmsCodeRequest\x12G\n" +
+	"\fphone_prefix\x18\x01 \x01(\tB\x1f\xbaH\x1cr\x1a2\x18^([+]?[1-9][0-9]{0,2})?$H\x00R\vphonePrefix\x88\x01\x01\x12*\n" +
+	"\x05phone\x18\x02 \x01(\tB\x14\xbaH\x11r\x0f2\r^[0-9]{6,13}$R\x05phone\x12\x1d\n" +
+	"\x04code\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x04\x18\x06R\x04code\x12\x1b\n" +
 	"\x04name\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18?R\x04name\x12!\n" +
 	"\aprofile\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18?R\aprofile\x12#\n" +
-	"\btemplate\x18\x06 \x01(\tB\a\xbaH\x04r\x02\x18?R\btemplate\x121\n" +
-	"\bbiz_call\x18\a \x01(\v2\x16.api.apicommon.BizCallR\abizCall\x12\"\n" +
+	"\btemplate\x18\x06 \x01(\tB\a\xbaH\x04r\x02\x18?R\btemplate\x12\xc0\x02\n" +
+	"\bbiz_call\x18\a \x01(\v2\x16.api.apicommon.BizCallB\x8c\x02\xbaH\x88\x02\xba\x01\x81\x02\n" +
+	"\x16notify.biz_call.length\x12P来源服务和动作各需 1～127 字节，业务对象标识最多 127 字节\x1a\x94\x01this.service != '' && bytes(this.service).size() <= 127 && this.action != '' && bytes(this.action).size() <= 127 && bytes(this.biz_id).size() <= 127\xc8\x01\x01R\abizCall\x12\"\n" +
 	"\x06expire\x18\b \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xa0\v(\x00R\x06expireB\x0f\n" +
+	"\xbaH\a\x1a\x05\x18\xa0\v(\x00R\x06expire:\xd9\x01\xbaH\xd5\x01\x1a\xd2\x01\n" +
+	"\x17notify.sms.phone_length\x124国际区号与本地号码合计最多 15 位数字\x1a\x80\x01this.phone.size() + (this.phone_prefix == '' ? 2 : this.phone_prefix.size() - (this.phone_prefix.startsWith('+') ? 1 : 0)) <= 15B\x0f\n" +
 	"\r_phone_prefix\"\x8c\x03\n" +
 	"\x13SendSmsCodeResponse\x12 \n" +
 	"\tserial_no\x18\x01 \x01(\tH\x00R\bserialNo\x88\x01\x01\x12\x19\n" +
@@ -949,7 +951,7 @@ const file_base_notify_v1_plus_message_proto_rawDesc = "" +
 	"\t_iso_codeB\n" +
 	"\n" +
 	"\b_successB\r\n" +
-	"\v_request_id\"\xfa\x01\n" +
+	"\v_request_id\"\x8a\x04\n" +
 	"\x14SendEmailCodeRequest\x12 \n" +
 	"\x05email\x18\x01 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x03\x18\xff\x01R\x05email\x12\x1d\n" +
@@ -957,13 +959,14 @@ const file_base_notify_v1_plus_message_proto_rawDesc = "" +
 	"\x06expire\x18\x03 \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\xa0\v(\x00R\x06expire\x12\x1f\n" +
 	"\x06config\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18?R\x06config\x12#\n" +
-	"\btemplate\x18\x06 \x01(\tB\a\xbaH\x04r\x02\x18?R\btemplate\x121\n" +
-	"\bbiz_call\x18\a \x01(\v2\x16.api.apicommon.BizCallR\abizCallJ\x04\b\x05\x10\x06\"U\n" +
+	"\btemplate\x18\x06 \x01(\tB\a\xbaH\x04r\x02\x18?R\btemplate\x12\xc0\x02\n" +
+	"\bbiz_call\x18\a \x01(\v2\x16.api.apicommon.BizCallB\x8c\x02\xbaH\x88\x02\xba\x01\x81\x02\n" +
+	"\x16notify.biz_call.length\x12P来源服务和动作各需 1～127 字节，业务对象标识最多 127 字节\x1a\x94\x01this.service != '' && bytes(this.service).size() <= 127 && this.action != '' && bytes(this.action).size() <= 127 && bytes(this.biz_id).size() <= 127\xc8\x01\x01R\abizCallJ\x04\b\x05\x10\x06\"U\n" +
 	"\x15SendEmailCodeResponse\x12\x1d\n" +
 	"\n" +
 	"message_id\x18\x01 \x01(\tR\tmessageId\x12\x1d\n" +
 	"\n" +
-	"request_id\x18\x02 \x01(\tR\trequestId\"\xc6\x06\n" +
+	"request_id\x18\x02 \x01(\tR\trequestId\"\xd6\b\n" +
 	"\x10SendEmailRequest\x12\x1f\n" +
 	"\x06config\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18?R\x06config\x126\n" +
 	"\x12from_email_address\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\x10fromEmailAddress\x123\n" +
@@ -979,8 +982,9 @@ const file_base_notify_v1_plus_message_proto_rawDesc = "" +
 	"\vunsubscribe\x18\n" +
 	" \x01(\tB\a\xbaH\x04r\x02\x18@R\vunsubscribe\x12!\n" +
 	"\ftrigger_type\x18\v \x01(\x04R\vtriggerType\x12#\n" +
-	"\acontent\x18\f \x01(\tB\t\xbaH\x06r\x04(\x80\x80@R\acontent\x121\n" +
-	"\bbiz_call\x18\r \x01(\v2\x16.api.apicommon.BizCallR\abizCall\x1a[\n" +
+	"\acontent\x18\f \x01(\tB\t\xbaH\x06r\x04(\x80\x80@R\acontent\x12\xc0\x02\n" +
+	"\bbiz_call\x18\r \x01(\v2\x16.api.apicommon.BizCallB\x8c\x02\xbaH\x88\x02\xba\x01\x81\x02\n" +
+	"\x16notify.biz_call.length\x12P来源服务和动作各需 1～127 字节，业务对象标识最多 127 字节\x1a\x94\x01this.service != '' && bytes(this.service).size() <= 127 && this.action != '' && bytes(this.action).size() <= 127 && bytes(this.biz_id).size() <= 127\xc8\x01\x01R\abizCall\x1a[\n" +
 	"\bTemplate\x12\x1f\n" +
 	"\vtemplate_id\x18\x01 \x01(\x04R\n" +
 	"templateId\x12.\n" +

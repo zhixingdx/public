@@ -195,12 +195,13 @@ message QueryProcessRequest {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
-  // 租户可见范围 取值:internal,cross,public
+  // 租户可见范围 取值:internal,cross,public,none
   optional string visibilityScope = 231 [(buf.validate.field).string = {
     in: [
       "internal",
       "cross",
-      "public"
+      "public",
+      "none"
     ]
   }];
   // 可见租户
@@ -244,9 +245,9 @@ message QueryProcessRequest {
   repeated string updaterByStaffIn = 4921;
   // 更新人 不包含
   repeated string updaterByStaffNotIn = 4922;
-  // 租户可见范围 包含 单项取值:internal,cross,public
+  // 租户可见范围 包含 单项取值:internal,cross,public,none
   repeated string visibilityScopeIn = 5121;
-  // 租户可见范围 不包含 单项取值:internal,cross,public
+  // 租户可见范围 不包含 单项取值:internal,cross,public,none
   repeated string visibilityScopeNotIn = 5122;
   // 可见租户 包含且
   repeated string visibleTenantsAnd = 5149;
@@ -281,12 +282,13 @@ message ListProcessRequest {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
-  // 租户可见范围 取值:internal,cross,public
+  // 租户可见范围 取值:internal,cross,public,none
   optional string visibilityScope = 231 [(buf.validate.field).string = {
     in: [
       "internal",
       "cross",
-      "public"
+      "public",
+      "none"
     ]
   }];
   // 可见租户
@@ -330,9 +332,9 @@ message ListProcessRequest {
   repeated string updaterByStaffIn = 4921;
   // 更新人 不包含
   repeated string updaterByStaffNotIn = 4922;
-  // 租户可见范围 包含 单项取值:internal,cross,public
+  // 租户可见范围 包含 单项取值:internal,cross,public,none
   repeated string visibilityScopeIn = 5121;
-  // 租户可见范围 不包含 单项取值:internal,cross,public
+  // 租户可见范围 不包含 单项取值:internal,cross,public,none
   repeated string visibilityScopeNotIn = 5122;
   // 可见租户 包含且
   repeated string visibleTenantsAnd = 5149;
@@ -350,7 +352,11 @@ message ListProcessRequest {
 
 message ProcessDraftInput {
   // 按当前角色校验存量审批
-  repeated string approverRoles = 6;
+  repeated string approverRoles = 6 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 63}
+    }
+  }];
   // [必填] 详情展示
   google.protobuf.Struct detailSchema = 5 [(buf.validate.field).required = true];
   // [必填] 列表展示
@@ -369,22 +375,31 @@ message AddProcessRequest {
   string code = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 127
+      min_bytes: 1
+      max_bytes: 127
     }
   ];
   // 开关
   bool switch = 213;
-  // 租户可见范围 取值:internal,cross,public
+  // 租户可见范围 取值:internal,cross,public,none
   optional string visibilityScope = 231 [(buf.validate.field).string = {
     in: [
       "internal",
       "cross",
-      "public"
+      "public",
+      "none"
     ]
   }];
   // 可见租户
-  repeated string visibleTenants = 232;
+  repeated string visibleTenants = 232 [(buf.validate.field).repeated = {
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 63
+        pattern: "^[!-~]([ -~]*[!-~])?$"
+      }
+    }
+  }];
 
   // 首个草稿完整 payload
   ProcessDraftInput draft = 20 [(buf.validate.field).required = true];

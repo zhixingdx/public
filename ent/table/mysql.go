@@ -17,14 +17,17 @@ const (
 	MySQLCaseSensitiveCollation = "utf8mb4_0900_as_cs"
 )
 
-// MigrateOptions 为 MySQL Schema.Create 追加统一的表默认字符集和排序规则。
+// MigrateOptions 按数据库方言设置表默认值和字段排序规则。
 //
 // Ent v0.14.6 会在表没有显式 annotation 时使用 utf8mb4_bin，并为 MySQL UUID
 // 回退列显式设置 utf8mb4_bin。这里在迁移边界统一修正表默认值，并让未声明
 // 物理类型的 UUID 列继承表默认值；这里不写入列级 collation，避免覆盖显式规则
 // 或在启动时触发存量列批量转换。该选项也覆盖 Casbin 等外部 Ent Schema；
-// PostgreSQL 等其他方言保持原迁移选项不变。
+// PostgreSQL 将字段显式指定的 utf8mb4_0900_bin 对应到内置的 C 排序规则。
 func MigrateOptions(driver string, options ...schema.MigrateOption) []schema.MigrateOption {
+	if driver == dialect.Postgres {
+		return append(options, schema.WithDiffHook(postgresBinaryColumns))
+	}
 	if driver != dialect.MySQL {
 		return options
 	}

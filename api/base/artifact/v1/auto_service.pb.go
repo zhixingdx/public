@@ -30,7 +30,7 @@ var File_base_artifact_v1_auto_service_proto protoreflect.FileDescriptor
 
 const file_base_artifact_v1_auto_service_proto_rawDesc = "" +
 	"\n" +
-	"#base/artifact/v1/auto_service.proto\x12\x11api.base.artifact\x1a\x19apicommon/v1/common.proto\x1a#base/artifact/v1/auto_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\xe5?\n" +
+	"#base/artifact/v1/auto_service.proto\x12\x11api.base.artifact\x1a\x19apicommon/v1/common.proto\x1a#base/artifact/v1/auto_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\xa1A\n" +
 	"\x12BaseArtifactManage\x12_\n" +
 	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"(\x82\xd3\xe4\x93\x02\"\x12 /api/base/artifact/manage/health\x12\xb7\x01\n" +
 	"\x17AddArtifactCallerPolicy\x121.api.base.artifact.AddArtifactCallerPolicyRequest\x1a2.api.base.artifact.ArtifactCallerPolicyDetailReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/artifact/manage/callerPolicy/add\x12\xba\x01\n" +
@@ -76,7 +76,8 @@ const file_base_artifact_v1_auto_service_proto_rawDesc = "" +
 	"\x1bCountArtifactStorageProfile\x125.api.base.artifact.QueryArtifactStorageProfileRequest\x1a\x15.api.apicommon.BigNum\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/base/artifact/manage/storageProfile/count\x12\xc0\x01\n" +
 	"\x1aListArtifactStorageProfile\x124.api.base.artifact.ListArtifactStorageProfileRequest\x1a2.api.base.artifact.ArtifactStorageProfileListReply\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/base/artifact/manage/storageProfile/list\x12\xa8\x01\n" +
 	"\x1cEnableArtifactStorageProfile\x125.api.base.artifact.MultiArtifactStorageProfileRequest\x1a\x15.api.apicommon.BigNum\":\x82\xd3\xe4\x93\x024:\x01*\"//api/base/artifact/manage/storageProfile/enable\x12\xaa\x01\n" +
-	"\x1dDisableArtifactStorageProfile\x125.api.base.artifact.MultiArtifactStorageProfileRequest\x1a\x15.api.apicommon.BigNum\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/base/artifact/manage/storageProfile/disableBP\n" +
+	"\x1dDisableArtifactStorageProfile\x125.api.base.artifact.MultiArtifactStorageProfileRequest\x1a\x15.api.apicommon.BigNum\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/base/artifact/manage/storageProfile/disable\x12\xb9\x01\n" +
+	"\x1bListArtifactTaskCrossTenant\x125.api.base.artifact.ListArtifactTaskCrossTenantRequest\x1a(.api.base.artifact.ArtifactTaskListReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/base/artifact/manage/task/listCrossTenantBP\n" +
 	"\x11api.base.artifactP\x01Z9github.com/zhixingdx/public/api/base/artifact/v1;artifactb\x06proto3"
 
 var file_base_artifact_v1_auto_service_proto_goTypes = []any{
@@ -105,20 +106,22 @@ var file_base_artifact_v1_auto_service_proto_goTypes = []any{
 	(*MultiArtifactStorageProfileRequest)(nil),      // 22: api.base.artifact.MultiArtifactStorageProfileRequest
 	(*QueryArtifactStorageProfileRequest)(nil),      // 23: api.base.artifact.QueryArtifactStorageProfileRequest
 	(*ListArtifactStorageProfileRequest)(nil),       // 24: api.base.artifact.ListArtifactStorageProfileRequest
-	(*v1.Bool)(nil),                                // 25: api.apicommon.Bool
-	(*ArtifactCallerPolicyDetailReply)(nil),        // 26: api.base.artifact.ArtifactCallerPolicyDetailReply
-	(*ArtifactCallerPolicyMultiReply)(nil),         // 27: api.base.artifact.ArtifactCallerPolicyMultiReply
-	(*v1.BigNum)(nil),                              // 28: api.apicommon.BigNum
-	(*ArtifactCallerPolicyListReply)(nil),          // 29: api.base.artifact.ArtifactCallerPolicyListReply
-	(*ArtifactPresetDetailReply)(nil),              // 30: api.base.artifact.ArtifactPresetDetailReply
-	(*ArtifactPresetMultiReply)(nil),               // 31: api.base.artifact.ArtifactPresetMultiReply
-	(*ArtifactPresetListReply)(nil),                // 32: api.base.artifact.ArtifactPresetListReply
-	(*ArtifactProcessorDefinitionDetailReply)(nil), // 33: api.base.artifact.ArtifactProcessorDefinitionDetailReply
-	(*ArtifactProcessorDefinitionMultiReply)(nil),  // 34: api.base.artifact.ArtifactProcessorDefinitionMultiReply
-	(*ArtifactProcessorDefinitionListReply)(nil),   // 35: api.base.artifact.ArtifactProcessorDefinitionListReply
-	(*ArtifactStorageProfileDetailReply)(nil),      // 36: api.base.artifact.ArtifactStorageProfileDetailReply
-	(*ArtifactStorageProfileMultiReply)(nil),       // 37: api.base.artifact.ArtifactStorageProfileMultiReply
-	(*ArtifactStorageProfileListReply)(nil),        // 38: api.base.artifact.ArtifactStorageProfileListReply
+	(*ListArtifactTaskCrossTenantRequest)(nil),      // 25: api.base.artifact.ListArtifactTaskCrossTenantRequest
+	(*v1.Bool)(nil),                                // 26: api.apicommon.Bool
+	(*ArtifactCallerPolicyDetailReply)(nil),        // 27: api.base.artifact.ArtifactCallerPolicyDetailReply
+	(*ArtifactCallerPolicyMultiReply)(nil),         // 28: api.base.artifact.ArtifactCallerPolicyMultiReply
+	(*v1.BigNum)(nil),                              // 29: api.apicommon.BigNum
+	(*ArtifactCallerPolicyListReply)(nil),          // 30: api.base.artifact.ArtifactCallerPolicyListReply
+	(*ArtifactPresetDetailReply)(nil),              // 31: api.base.artifact.ArtifactPresetDetailReply
+	(*ArtifactPresetMultiReply)(nil),               // 32: api.base.artifact.ArtifactPresetMultiReply
+	(*ArtifactPresetListReply)(nil),                // 33: api.base.artifact.ArtifactPresetListReply
+	(*ArtifactProcessorDefinitionDetailReply)(nil), // 34: api.base.artifact.ArtifactProcessorDefinitionDetailReply
+	(*ArtifactProcessorDefinitionMultiReply)(nil),  // 35: api.base.artifact.ArtifactProcessorDefinitionMultiReply
+	(*ArtifactProcessorDefinitionListReply)(nil),   // 36: api.base.artifact.ArtifactProcessorDefinitionListReply
+	(*ArtifactStorageProfileDetailReply)(nil),      // 37: api.base.artifact.ArtifactStorageProfileDetailReply
+	(*ArtifactStorageProfileMultiReply)(nil),       // 38: api.base.artifact.ArtifactStorageProfileMultiReply
+	(*ArtifactStorageProfileListReply)(nil),        // 39: api.base.artifact.ArtifactStorageProfileListReply
+	(*ArtifactTaskListReply)(nil),                  // 40: api.base.artifact.ArtifactTaskListReply
 }
 var file_base_artifact_v1_auto_service_proto_depIdxs = []int32{
 	0,  // 0: api.base.artifact.BaseArtifactManage.Health:input_type -> google.protobuf.Empty
@@ -166,53 +169,55 @@ var file_base_artifact_v1_auto_service_proto_depIdxs = []int32{
 	24, // 42: api.base.artifact.BaseArtifactManage.ListArtifactStorageProfile:input_type -> api.base.artifact.ListArtifactStorageProfileRequest
 	22, // 43: api.base.artifact.BaseArtifactManage.EnableArtifactStorageProfile:input_type -> api.base.artifact.MultiArtifactStorageProfileRequest
 	22, // 44: api.base.artifact.BaseArtifactManage.DisableArtifactStorageProfile:input_type -> api.base.artifact.MultiArtifactStorageProfileRequest
-	25, // 45: api.base.artifact.BaseArtifactManage.Health:output_type -> api.apicommon.Bool
-	26, // 46: api.base.artifact.BaseArtifactManage.AddArtifactCallerPolicy:output_type -> api.base.artifact.ArtifactCallerPolicyDetailReply
-	26, // 47: api.base.artifact.BaseArtifactManage.EditArtifactCallerPolicy:output_type -> api.base.artifact.ArtifactCallerPolicyDetailReply
-	26, // 48: api.base.artifact.BaseArtifactManage.DetailArtifactCallerPolicy:output_type -> api.base.artifact.ArtifactCallerPolicyDetailReply
-	27, // 49: api.base.artifact.BaseArtifactManage.MultiArtifactCallerPolicy:output_type -> api.base.artifact.ArtifactCallerPolicyMultiReply
-	28, // 50: api.base.artifact.BaseArtifactManage.DelArtifactCallerPolicy:output_type -> api.apicommon.BigNum
-	26, // 51: api.base.artifact.BaseArtifactManage.QueryOneArtifactCallerPolicy:output_type -> api.base.artifact.ArtifactCallerPolicyDetailReply
-	27, // 52: api.base.artifact.BaseArtifactManage.QueryArtifactCallerPolicy:output_type -> api.base.artifact.ArtifactCallerPolicyMultiReply
-	28, // 53: api.base.artifact.BaseArtifactManage.CountArtifactCallerPolicy:output_type -> api.apicommon.BigNum
-	29, // 54: api.base.artifact.BaseArtifactManage.ListArtifactCallerPolicy:output_type -> api.base.artifact.ArtifactCallerPolicyListReply
-	28, // 55: api.base.artifact.BaseArtifactManage.EnableArtifactCallerPolicy:output_type -> api.apicommon.BigNum
-	28, // 56: api.base.artifact.BaseArtifactManage.DisableArtifactCallerPolicy:output_type -> api.apicommon.BigNum
-	30, // 57: api.base.artifact.BaseArtifactManage.AddArtifactPreset:output_type -> api.base.artifact.ArtifactPresetDetailReply
-	30, // 58: api.base.artifact.BaseArtifactManage.EditArtifactPreset:output_type -> api.base.artifact.ArtifactPresetDetailReply
-	30, // 59: api.base.artifact.BaseArtifactManage.DetailArtifactPreset:output_type -> api.base.artifact.ArtifactPresetDetailReply
-	31, // 60: api.base.artifact.BaseArtifactManage.MultiArtifactPreset:output_type -> api.base.artifact.ArtifactPresetMultiReply
-	28, // 61: api.base.artifact.BaseArtifactManage.DelArtifactPreset:output_type -> api.apicommon.BigNum
-	30, // 62: api.base.artifact.BaseArtifactManage.QueryOneArtifactPreset:output_type -> api.base.artifact.ArtifactPresetDetailReply
-	31, // 63: api.base.artifact.BaseArtifactManage.QueryArtifactPreset:output_type -> api.base.artifact.ArtifactPresetMultiReply
-	28, // 64: api.base.artifact.BaseArtifactManage.CountArtifactPreset:output_type -> api.apicommon.BigNum
-	32, // 65: api.base.artifact.BaseArtifactManage.ListArtifactPreset:output_type -> api.base.artifact.ArtifactPresetListReply
-	28, // 66: api.base.artifact.BaseArtifactManage.EnableArtifactPreset:output_type -> api.apicommon.BigNum
-	28, // 67: api.base.artifact.BaseArtifactManage.DisableArtifactPreset:output_type -> api.apicommon.BigNum
-	33, // 68: api.base.artifact.BaseArtifactManage.AddArtifactProcessorDefinition:output_type -> api.base.artifact.ArtifactProcessorDefinitionDetailReply
-	33, // 69: api.base.artifact.BaseArtifactManage.EditArtifactProcessorDefinition:output_type -> api.base.artifact.ArtifactProcessorDefinitionDetailReply
-	33, // 70: api.base.artifact.BaseArtifactManage.DetailArtifactProcessorDefinition:output_type -> api.base.artifact.ArtifactProcessorDefinitionDetailReply
-	34, // 71: api.base.artifact.BaseArtifactManage.MultiArtifactProcessorDefinition:output_type -> api.base.artifact.ArtifactProcessorDefinitionMultiReply
-	28, // 72: api.base.artifact.BaseArtifactManage.DelArtifactProcessorDefinition:output_type -> api.apicommon.BigNum
-	33, // 73: api.base.artifact.BaseArtifactManage.QueryOneArtifactProcessorDefinition:output_type -> api.base.artifact.ArtifactProcessorDefinitionDetailReply
-	34, // 74: api.base.artifact.BaseArtifactManage.QueryArtifactProcessorDefinition:output_type -> api.base.artifact.ArtifactProcessorDefinitionMultiReply
-	28, // 75: api.base.artifact.BaseArtifactManage.CountArtifactProcessorDefinition:output_type -> api.apicommon.BigNum
-	35, // 76: api.base.artifact.BaseArtifactManage.ListArtifactProcessorDefinition:output_type -> api.base.artifact.ArtifactProcessorDefinitionListReply
-	28, // 77: api.base.artifact.BaseArtifactManage.EnableArtifactProcessorDefinition:output_type -> api.apicommon.BigNum
-	28, // 78: api.base.artifact.BaseArtifactManage.DisableArtifactProcessorDefinition:output_type -> api.apicommon.BigNum
-	36, // 79: api.base.artifact.BaseArtifactManage.AddArtifactStorageProfile:output_type -> api.base.artifact.ArtifactStorageProfileDetailReply
-	36, // 80: api.base.artifact.BaseArtifactManage.EditArtifactStorageProfile:output_type -> api.base.artifact.ArtifactStorageProfileDetailReply
-	36, // 81: api.base.artifact.BaseArtifactManage.DetailArtifactStorageProfile:output_type -> api.base.artifact.ArtifactStorageProfileDetailReply
-	37, // 82: api.base.artifact.BaseArtifactManage.MultiArtifactStorageProfile:output_type -> api.base.artifact.ArtifactStorageProfileMultiReply
-	28, // 83: api.base.artifact.BaseArtifactManage.DelArtifactStorageProfile:output_type -> api.apicommon.BigNum
-	36, // 84: api.base.artifact.BaseArtifactManage.QueryOneArtifactStorageProfile:output_type -> api.base.artifact.ArtifactStorageProfileDetailReply
-	37, // 85: api.base.artifact.BaseArtifactManage.QueryArtifactStorageProfile:output_type -> api.base.artifact.ArtifactStorageProfileMultiReply
-	28, // 86: api.base.artifact.BaseArtifactManage.CountArtifactStorageProfile:output_type -> api.apicommon.BigNum
-	38, // 87: api.base.artifact.BaseArtifactManage.ListArtifactStorageProfile:output_type -> api.base.artifact.ArtifactStorageProfileListReply
-	28, // 88: api.base.artifact.BaseArtifactManage.EnableArtifactStorageProfile:output_type -> api.apicommon.BigNum
-	28, // 89: api.base.artifact.BaseArtifactManage.DisableArtifactStorageProfile:output_type -> api.apicommon.BigNum
-	45, // [45:90] is the sub-list for method output_type
-	0,  // [0:45] is the sub-list for method input_type
+	25, // 45: api.base.artifact.BaseArtifactManage.ListArtifactTaskCrossTenant:input_type -> api.base.artifact.ListArtifactTaskCrossTenantRequest
+	26, // 46: api.base.artifact.BaseArtifactManage.Health:output_type -> api.apicommon.Bool
+	27, // 47: api.base.artifact.BaseArtifactManage.AddArtifactCallerPolicy:output_type -> api.base.artifact.ArtifactCallerPolicyDetailReply
+	27, // 48: api.base.artifact.BaseArtifactManage.EditArtifactCallerPolicy:output_type -> api.base.artifact.ArtifactCallerPolicyDetailReply
+	27, // 49: api.base.artifact.BaseArtifactManage.DetailArtifactCallerPolicy:output_type -> api.base.artifact.ArtifactCallerPolicyDetailReply
+	28, // 50: api.base.artifact.BaseArtifactManage.MultiArtifactCallerPolicy:output_type -> api.base.artifact.ArtifactCallerPolicyMultiReply
+	29, // 51: api.base.artifact.BaseArtifactManage.DelArtifactCallerPolicy:output_type -> api.apicommon.BigNum
+	27, // 52: api.base.artifact.BaseArtifactManage.QueryOneArtifactCallerPolicy:output_type -> api.base.artifact.ArtifactCallerPolicyDetailReply
+	28, // 53: api.base.artifact.BaseArtifactManage.QueryArtifactCallerPolicy:output_type -> api.base.artifact.ArtifactCallerPolicyMultiReply
+	29, // 54: api.base.artifact.BaseArtifactManage.CountArtifactCallerPolicy:output_type -> api.apicommon.BigNum
+	30, // 55: api.base.artifact.BaseArtifactManage.ListArtifactCallerPolicy:output_type -> api.base.artifact.ArtifactCallerPolicyListReply
+	29, // 56: api.base.artifact.BaseArtifactManage.EnableArtifactCallerPolicy:output_type -> api.apicommon.BigNum
+	29, // 57: api.base.artifact.BaseArtifactManage.DisableArtifactCallerPolicy:output_type -> api.apicommon.BigNum
+	31, // 58: api.base.artifact.BaseArtifactManage.AddArtifactPreset:output_type -> api.base.artifact.ArtifactPresetDetailReply
+	31, // 59: api.base.artifact.BaseArtifactManage.EditArtifactPreset:output_type -> api.base.artifact.ArtifactPresetDetailReply
+	31, // 60: api.base.artifact.BaseArtifactManage.DetailArtifactPreset:output_type -> api.base.artifact.ArtifactPresetDetailReply
+	32, // 61: api.base.artifact.BaseArtifactManage.MultiArtifactPreset:output_type -> api.base.artifact.ArtifactPresetMultiReply
+	29, // 62: api.base.artifact.BaseArtifactManage.DelArtifactPreset:output_type -> api.apicommon.BigNum
+	31, // 63: api.base.artifact.BaseArtifactManage.QueryOneArtifactPreset:output_type -> api.base.artifact.ArtifactPresetDetailReply
+	32, // 64: api.base.artifact.BaseArtifactManage.QueryArtifactPreset:output_type -> api.base.artifact.ArtifactPresetMultiReply
+	29, // 65: api.base.artifact.BaseArtifactManage.CountArtifactPreset:output_type -> api.apicommon.BigNum
+	33, // 66: api.base.artifact.BaseArtifactManage.ListArtifactPreset:output_type -> api.base.artifact.ArtifactPresetListReply
+	29, // 67: api.base.artifact.BaseArtifactManage.EnableArtifactPreset:output_type -> api.apicommon.BigNum
+	29, // 68: api.base.artifact.BaseArtifactManage.DisableArtifactPreset:output_type -> api.apicommon.BigNum
+	34, // 69: api.base.artifact.BaseArtifactManage.AddArtifactProcessorDefinition:output_type -> api.base.artifact.ArtifactProcessorDefinitionDetailReply
+	34, // 70: api.base.artifact.BaseArtifactManage.EditArtifactProcessorDefinition:output_type -> api.base.artifact.ArtifactProcessorDefinitionDetailReply
+	34, // 71: api.base.artifact.BaseArtifactManage.DetailArtifactProcessorDefinition:output_type -> api.base.artifact.ArtifactProcessorDefinitionDetailReply
+	35, // 72: api.base.artifact.BaseArtifactManage.MultiArtifactProcessorDefinition:output_type -> api.base.artifact.ArtifactProcessorDefinitionMultiReply
+	29, // 73: api.base.artifact.BaseArtifactManage.DelArtifactProcessorDefinition:output_type -> api.apicommon.BigNum
+	34, // 74: api.base.artifact.BaseArtifactManage.QueryOneArtifactProcessorDefinition:output_type -> api.base.artifact.ArtifactProcessorDefinitionDetailReply
+	35, // 75: api.base.artifact.BaseArtifactManage.QueryArtifactProcessorDefinition:output_type -> api.base.artifact.ArtifactProcessorDefinitionMultiReply
+	29, // 76: api.base.artifact.BaseArtifactManage.CountArtifactProcessorDefinition:output_type -> api.apicommon.BigNum
+	36, // 77: api.base.artifact.BaseArtifactManage.ListArtifactProcessorDefinition:output_type -> api.base.artifact.ArtifactProcessorDefinitionListReply
+	29, // 78: api.base.artifact.BaseArtifactManage.EnableArtifactProcessorDefinition:output_type -> api.apicommon.BigNum
+	29, // 79: api.base.artifact.BaseArtifactManage.DisableArtifactProcessorDefinition:output_type -> api.apicommon.BigNum
+	37, // 80: api.base.artifact.BaseArtifactManage.AddArtifactStorageProfile:output_type -> api.base.artifact.ArtifactStorageProfileDetailReply
+	37, // 81: api.base.artifact.BaseArtifactManage.EditArtifactStorageProfile:output_type -> api.base.artifact.ArtifactStorageProfileDetailReply
+	37, // 82: api.base.artifact.BaseArtifactManage.DetailArtifactStorageProfile:output_type -> api.base.artifact.ArtifactStorageProfileDetailReply
+	38, // 83: api.base.artifact.BaseArtifactManage.MultiArtifactStorageProfile:output_type -> api.base.artifact.ArtifactStorageProfileMultiReply
+	29, // 84: api.base.artifact.BaseArtifactManage.DelArtifactStorageProfile:output_type -> api.apicommon.BigNum
+	37, // 85: api.base.artifact.BaseArtifactManage.QueryOneArtifactStorageProfile:output_type -> api.base.artifact.ArtifactStorageProfileDetailReply
+	38, // 86: api.base.artifact.BaseArtifactManage.QueryArtifactStorageProfile:output_type -> api.base.artifact.ArtifactStorageProfileMultiReply
+	29, // 87: api.base.artifact.BaseArtifactManage.CountArtifactStorageProfile:output_type -> api.apicommon.BigNum
+	39, // 88: api.base.artifact.BaseArtifactManage.ListArtifactStorageProfile:output_type -> api.base.artifact.ArtifactStorageProfileListReply
+	29, // 89: api.base.artifact.BaseArtifactManage.EnableArtifactStorageProfile:output_type -> api.apicommon.BigNum
+	29, // 90: api.base.artifact.BaseArtifactManage.DisableArtifactStorageProfile:output_type -> api.apicommon.BigNum
+	40, // 91: api.base.artifact.BaseArtifactManage.ListArtifactTaskCrossTenant:output_type -> api.base.artifact.ArtifactTaskListReply
+	46, // [46:92] is the sub-list for method output_type
+	0,  // [0:46] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

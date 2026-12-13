@@ -28,10 +28,10 @@ type SharedTaskManageHTTPServer interface {
 
 func RegisterSharedTaskManageHTTPServer(s *http.Server, srv SharedTaskManageHTTPServer) {
 	r := s.Route("/")
-	r.Handle("GET", "/api/shared/task/manage/health", _SharedTaskManage_Health1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/task/manage/health", _SharedTaskManage_Health0_HTTP_Handler(srv))
 }
 
-func _SharedTaskManage_Health1_HTTP_Handler(srv SharedTaskManageHTTPServer) func(ctx http.Context) error {
+func _SharedTaskManage_Health0_HTTP_Handler(srv SharedTaskManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in emptypb.Empty
 		if err := ctx.BindQuery(&in); err != nil {

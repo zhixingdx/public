@@ -1,0 +1,9 @@
+syntax = "proto3";
+package api.shared.operations;
+
+option go_package = "github.com/zhixingdx/public/api/shared/operations/v1;operations";
+option java_multiple_files = true;
+option java_package = "api.shared.operations";
+
+// 员工管理扩展预留服务。
+service SharedOperationsManagePlus {}

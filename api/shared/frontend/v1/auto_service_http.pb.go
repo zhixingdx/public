@@ -19,16 +19,592 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
+const OperationSharedFrontendManageActivateAppVersion = "/api.shared.frontend.SharedFrontendManage/ActivateAppVersion"
+const OperationSharedFrontendManageActivateDataSchemaVersion = "/api.shared.frontend.SharedFrontendManage/ActivateDataSchemaVersion"
+const OperationSharedFrontendManageActivateDictionaryVersion = "/api.shared.frontend.SharedFrontendManage/ActivateDictionaryVersion"
+const OperationSharedFrontendManageActivateEntityVersion = "/api.shared.frontend.SharedFrontendManage/ActivateEntityVersion"
+const OperationSharedFrontendManageActivateObjectVersion = "/api.shared.frontend.SharedFrontendManage/ActivateObjectVersion"
+const OperationSharedFrontendManageActivateViewVersion = "/api.shared.frontend.SharedFrontendManage/ActivateViewVersion"
+const OperationSharedFrontendManageAddApp = "/api.shared.frontend.SharedFrontendManage/AddApp"
+const OperationSharedFrontendManageAddAppDraft = "/api.shared.frontend.SharedFrontendManage/AddAppDraft"
+const OperationSharedFrontendManageAddDataSchema = "/api.shared.frontend.SharedFrontendManage/AddDataSchema"
+const OperationSharedFrontendManageAddDataSchemaDraft = "/api.shared.frontend.SharedFrontendManage/AddDataSchemaDraft"
+const OperationSharedFrontendManageAddDictionary = "/api.shared.frontend.SharedFrontendManage/AddDictionary"
+const OperationSharedFrontendManageAddDictionaryDraft = "/api.shared.frontend.SharedFrontendManage/AddDictionaryDraft"
+const OperationSharedFrontendManageAddEntity = "/api.shared.frontend.SharedFrontendManage/AddEntity"
+const OperationSharedFrontendManageAddEntityDraft = "/api.shared.frontend.SharedFrontendManage/AddEntityDraft"
+const OperationSharedFrontendManageAddObject = "/api.shared.frontend.SharedFrontendManage/AddObject"
+const OperationSharedFrontendManageAddObjectDraft = "/api.shared.frontend.SharedFrontendManage/AddObjectDraft"
+const OperationSharedFrontendManageAddView = "/api.shared.frontend.SharedFrontendManage/AddView"
+const OperationSharedFrontendManageAddViewDraft = "/api.shared.frontend.SharedFrontendManage/AddViewDraft"
+const OperationSharedFrontendManageCountApp = "/api.shared.frontend.SharedFrontendManage/CountApp"
+const OperationSharedFrontendManageCountAppVersion = "/api.shared.frontend.SharedFrontendManage/CountAppVersion"
+const OperationSharedFrontendManageCountDataSchema = "/api.shared.frontend.SharedFrontendManage/CountDataSchema"
+const OperationSharedFrontendManageCountDictionary = "/api.shared.frontend.SharedFrontendManage/CountDictionary"
+const OperationSharedFrontendManageCountDictionaryVersion = "/api.shared.frontend.SharedFrontendManage/CountDictionaryVersion"
+const OperationSharedFrontendManageCountEntity = "/api.shared.frontend.SharedFrontendManage/CountEntity"
+const OperationSharedFrontendManageCountEntityVersion = "/api.shared.frontend.SharedFrontendManage/CountEntityVersion"
+const OperationSharedFrontendManageCountObject = "/api.shared.frontend.SharedFrontendManage/CountObject"
+const OperationSharedFrontendManageCountObjectVersion = "/api.shared.frontend.SharedFrontendManage/CountObjectVersion"
+const OperationSharedFrontendManageCountSchemaVersion = "/api.shared.frontend.SharedFrontendManage/CountSchemaVersion"
+const OperationSharedFrontendManageCountView = "/api.shared.frontend.SharedFrontendManage/CountView"
+const OperationSharedFrontendManageCountViewVersion = "/api.shared.frontend.SharedFrontendManage/CountViewVersion"
+const OperationSharedFrontendManageDelApp = "/api.shared.frontend.SharedFrontendManage/DelApp"
+const OperationSharedFrontendManageDelAppDraft = "/api.shared.frontend.SharedFrontendManage/DelAppDraft"
+const OperationSharedFrontendManageDelDataSchema = "/api.shared.frontend.SharedFrontendManage/DelDataSchema"
+const OperationSharedFrontendManageDelDataSchemaDraft = "/api.shared.frontend.SharedFrontendManage/DelDataSchemaDraft"
+const OperationSharedFrontendManageDelDictionary = "/api.shared.frontend.SharedFrontendManage/DelDictionary"
+const OperationSharedFrontendManageDelDictionaryDraft = "/api.shared.frontend.SharedFrontendManage/DelDictionaryDraft"
+const OperationSharedFrontendManageDelEntity = "/api.shared.frontend.SharedFrontendManage/DelEntity"
+const OperationSharedFrontendManageDelEntityDraft = "/api.shared.frontend.SharedFrontendManage/DelEntityDraft"
+const OperationSharedFrontendManageDelObject = "/api.shared.frontend.SharedFrontendManage/DelObject"
+const OperationSharedFrontendManageDelObjectDraft = "/api.shared.frontend.SharedFrontendManage/DelObjectDraft"
+const OperationSharedFrontendManageDelView = "/api.shared.frontend.SharedFrontendManage/DelView"
+const OperationSharedFrontendManageDelViewDraft = "/api.shared.frontend.SharedFrontendManage/DelViewDraft"
+const OperationSharedFrontendManageDeprecateAppVersion = "/api.shared.frontend.SharedFrontendManage/DeprecateAppVersion"
+const OperationSharedFrontendManageDeprecateDataSchemaVersion = "/api.shared.frontend.SharedFrontendManage/DeprecateDataSchemaVersion"
+const OperationSharedFrontendManageDeprecateDictionaryVersion = "/api.shared.frontend.SharedFrontendManage/DeprecateDictionaryVersion"
+const OperationSharedFrontendManageDeprecateEntityVersion = "/api.shared.frontend.SharedFrontendManage/DeprecateEntityVersion"
+const OperationSharedFrontendManageDeprecateObjectVersion = "/api.shared.frontend.SharedFrontendManage/DeprecateObjectVersion"
+const OperationSharedFrontendManageDeprecateViewVersion = "/api.shared.frontend.SharedFrontendManage/DeprecateViewVersion"
+const OperationSharedFrontendManageDetailApp = "/api.shared.frontend.SharedFrontendManage/DetailApp"
+const OperationSharedFrontendManageDetailAppVersion = "/api.shared.frontend.SharedFrontendManage/DetailAppVersion"
+const OperationSharedFrontendManageDetailDataSchema = "/api.shared.frontend.SharedFrontendManage/DetailDataSchema"
+const OperationSharedFrontendManageDetailDictionary = "/api.shared.frontend.SharedFrontendManage/DetailDictionary"
+const OperationSharedFrontendManageDetailDictionaryVersion = "/api.shared.frontend.SharedFrontendManage/DetailDictionaryVersion"
+const OperationSharedFrontendManageDetailEntity = "/api.shared.frontend.SharedFrontendManage/DetailEntity"
+const OperationSharedFrontendManageDetailEntityVersion = "/api.shared.frontend.SharedFrontendManage/DetailEntityVersion"
+const OperationSharedFrontendManageDetailObject = "/api.shared.frontend.SharedFrontendManage/DetailObject"
+const OperationSharedFrontendManageDetailObjectVersion = "/api.shared.frontend.SharedFrontendManage/DetailObjectVersion"
+const OperationSharedFrontendManageDetailSchemaVersion = "/api.shared.frontend.SharedFrontendManage/DetailSchemaVersion"
+const OperationSharedFrontendManageDetailView = "/api.shared.frontend.SharedFrontendManage/DetailView"
+const OperationSharedFrontendManageDetailViewVersion = "/api.shared.frontend.SharedFrontendManage/DetailViewVersion"
+const OperationSharedFrontendManageDisableApp = "/api.shared.frontend.SharedFrontendManage/DisableApp"
+const OperationSharedFrontendManageDisableDataSchema = "/api.shared.frontend.SharedFrontendManage/DisableDataSchema"
+const OperationSharedFrontendManageDisableDictionary = "/api.shared.frontend.SharedFrontendManage/DisableDictionary"
+const OperationSharedFrontendManageDisableEntity = "/api.shared.frontend.SharedFrontendManage/DisableEntity"
+const OperationSharedFrontendManageDisableObject = "/api.shared.frontend.SharedFrontendManage/DisableObject"
+const OperationSharedFrontendManageDisableView = "/api.shared.frontend.SharedFrontendManage/DisableView"
+const OperationSharedFrontendManageEditAppDraft = "/api.shared.frontend.SharedFrontendManage/EditAppDraft"
+const OperationSharedFrontendManageEditAppVersionMetadata = "/api.shared.frontend.SharedFrontendManage/EditAppVersionMetadata"
+const OperationSharedFrontendManageEditDataSchemaDraft = "/api.shared.frontend.SharedFrontendManage/EditDataSchemaDraft"
+const OperationSharedFrontendManageEditDictionaryDraft = "/api.shared.frontend.SharedFrontendManage/EditDictionaryDraft"
+const OperationSharedFrontendManageEditDictionaryVersionMetadata = "/api.shared.frontend.SharedFrontendManage/EditDictionaryVersionMetadata"
+const OperationSharedFrontendManageEditEntityDraft = "/api.shared.frontend.SharedFrontendManage/EditEntityDraft"
+const OperationSharedFrontendManageEditEntityVersionMetadata = "/api.shared.frontend.SharedFrontendManage/EditEntityVersionMetadata"
+const OperationSharedFrontendManageEditObjectDraft = "/api.shared.frontend.SharedFrontendManage/EditObjectDraft"
+const OperationSharedFrontendManageEditObjectVersionMetadata = "/api.shared.frontend.SharedFrontendManage/EditObjectVersionMetadata"
+const OperationSharedFrontendManageEditSchemaVersionMetadata = "/api.shared.frontend.SharedFrontendManage/EditSchemaVersionMetadata"
+const OperationSharedFrontendManageEditViewDraft = "/api.shared.frontend.SharedFrontendManage/EditViewDraft"
+const OperationSharedFrontendManageEditViewVersionMetadata = "/api.shared.frontend.SharedFrontendManage/EditViewVersionMetadata"
+const OperationSharedFrontendManageEnableApp = "/api.shared.frontend.SharedFrontendManage/EnableApp"
+const OperationSharedFrontendManageEnableDataSchema = "/api.shared.frontend.SharedFrontendManage/EnableDataSchema"
+const OperationSharedFrontendManageEnableDictionary = "/api.shared.frontend.SharedFrontendManage/EnableDictionary"
+const OperationSharedFrontendManageEnableEntity = "/api.shared.frontend.SharedFrontendManage/EnableEntity"
+const OperationSharedFrontendManageEnableObject = "/api.shared.frontend.SharedFrontendManage/EnableObject"
+const OperationSharedFrontendManageEnableView = "/api.shared.frontend.SharedFrontendManage/EnableView"
 const OperationSharedFrontendManageHealth = "/api.shared.frontend.SharedFrontendManage/Health"
+const OperationSharedFrontendManageListApp = "/api.shared.frontend.SharedFrontendManage/ListApp"
+const OperationSharedFrontendManageListAppVersion = "/api.shared.frontend.SharedFrontendManage/ListAppVersion"
+const OperationSharedFrontendManageListDataSchema = "/api.shared.frontend.SharedFrontendManage/ListDataSchema"
+const OperationSharedFrontendManageListDictionary = "/api.shared.frontend.SharedFrontendManage/ListDictionary"
+const OperationSharedFrontendManageListDictionaryVersion = "/api.shared.frontend.SharedFrontendManage/ListDictionaryVersion"
+const OperationSharedFrontendManageListEntity = "/api.shared.frontend.SharedFrontendManage/ListEntity"
+const OperationSharedFrontendManageListEntityVersion = "/api.shared.frontend.SharedFrontendManage/ListEntityVersion"
+const OperationSharedFrontendManageListObject = "/api.shared.frontend.SharedFrontendManage/ListObject"
+const OperationSharedFrontendManageListObjectVersion = "/api.shared.frontend.SharedFrontendManage/ListObjectVersion"
+const OperationSharedFrontendManageListSchemaVersion = "/api.shared.frontend.SharedFrontendManage/ListSchemaVersion"
+const OperationSharedFrontendManageListView = "/api.shared.frontend.SharedFrontendManage/ListView"
+const OperationSharedFrontendManageListViewVersion = "/api.shared.frontend.SharedFrontendManage/ListViewVersion"
+const OperationSharedFrontendManageMultiApp = "/api.shared.frontend.SharedFrontendManage/MultiApp"
+const OperationSharedFrontendManageMultiAppVersion = "/api.shared.frontend.SharedFrontendManage/MultiAppVersion"
+const OperationSharedFrontendManageMultiDataSchema = "/api.shared.frontend.SharedFrontendManage/MultiDataSchema"
+const OperationSharedFrontendManageMultiDictionary = "/api.shared.frontend.SharedFrontendManage/MultiDictionary"
+const OperationSharedFrontendManageMultiDictionaryVersion = "/api.shared.frontend.SharedFrontendManage/MultiDictionaryVersion"
+const OperationSharedFrontendManageMultiEntity = "/api.shared.frontend.SharedFrontendManage/MultiEntity"
+const OperationSharedFrontendManageMultiEntityVersion = "/api.shared.frontend.SharedFrontendManage/MultiEntityVersion"
+const OperationSharedFrontendManageMultiObject = "/api.shared.frontend.SharedFrontendManage/MultiObject"
+const OperationSharedFrontendManageMultiObjectVersion = "/api.shared.frontend.SharedFrontendManage/MultiObjectVersion"
+const OperationSharedFrontendManageMultiSchemaVersion = "/api.shared.frontend.SharedFrontendManage/MultiSchemaVersion"
+const OperationSharedFrontendManageMultiView = "/api.shared.frontend.SharedFrontendManage/MultiView"
+const OperationSharedFrontendManageMultiViewVersion = "/api.shared.frontend.SharedFrontendManage/MultiViewVersion"
+const OperationSharedFrontendManagePublishAppDraft = "/api.shared.frontend.SharedFrontendManage/PublishAppDraft"
+const OperationSharedFrontendManagePublishDataSchemaDraft = "/api.shared.frontend.SharedFrontendManage/PublishDataSchemaDraft"
+const OperationSharedFrontendManagePublishDictionaryDraft = "/api.shared.frontend.SharedFrontendManage/PublishDictionaryDraft"
+const OperationSharedFrontendManagePublishEntityDraft = "/api.shared.frontend.SharedFrontendManage/PublishEntityDraft"
+const OperationSharedFrontendManagePublishObjectDraft = "/api.shared.frontend.SharedFrontendManage/PublishObjectDraft"
+const OperationSharedFrontendManagePublishViewDraft = "/api.shared.frontend.SharedFrontendManage/PublishViewDraft"
+const OperationSharedFrontendManageQueryApp = "/api.shared.frontend.SharedFrontendManage/QueryApp"
+const OperationSharedFrontendManageQueryAppVersion = "/api.shared.frontend.SharedFrontendManage/QueryAppVersion"
+const OperationSharedFrontendManageQueryDataSchema = "/api.shared.frontend.SharedFrontendManage/QueryDataSchema"
+const OperationSharedFrontendManageQueryDictionary = "/api.shared.frontend.SharedFrontendManage/QueryDictionary"
+const OperationSharedFrontendManageQueryDictionaryVersion = "/api.shared.frontend.SharedFrontendManage/QueryDictionaryVersion"
+const OperationSharedFrontendManageQueryEntity = "/api.shared.frontend.SharedFrontendManage/QueryEntity"
+const OperationSharedFrontendManageQueryEntityVersion = "/api.shared.frontend.SharedFrontendManage/QueryEntityVersion"
+const OperationSharedFrontendManageQueryObject = "/api.shared.frontend.SharedFrontendManage/QueryObject"
+const OperationSharedFrontendManageQueryObjectVersion = "/api.shared.frontend.SharedFrontendManage/QueryObjectVersion"
+const OperationSharedFrontendManageQueryOneApp = "/api.shared.frontend.SharedFrontendManage/QueryOneApp"
+const OperationSharedFrontendManageQueryOneAppVersion = "/api.shared.frontend.SharedFrontendManage/QueryOneAppVersion"
+const OperationSharedFrontendManageQueryOneDataSchema = "/api.shared.frontend.SharedFrontendManage/QueryOneDataSchema"
+const OperationSharedFrontendManageQueryOneDictionary = "/api.shared.frontend.SharedFrontendManage/QueryOneDictionary"
+const OperationSharedFrontendManageQueryOneDictionaryVersion = "/api.shared.frontend.SharedFrontendManage/QueryOneDictionaryVersion"
+const OperationSharedFrontendManageQueryOneEntity = "/api.shared.frontend.SharedFrontendManage/QueryOneEntity"
+const OperationSharedFrontendManageQueryOneEntityVersion = "/api.shared.frontend.SharedFrontendManage/QueryOneEntityVersion"
+const OperationSharedFrontendManageQueryOneObject = "/api.shared.frontend.SharedFrontendManage/QueryOneObject"
+const OperationSharedFrontendManageQueryOneObjectVersion = "/api.shared.frontend.SharedFrontendManage/QueryOneObjectVersion"
+const OperationSharedFrontendManageQueryOneSchemaVersion = "/api.shared.frontend.SharedFrontendManage/QueryOneSchemaVersion"
+const OperationSharedFrontendManageQueryOneView = "/api.shared.frontend.SharedFrontendManage/QueryOneView"
+const OperationSharedFrontendManageQueryOneViewVersion = "/api.shared.frontend.SharedFrontendManage/QueryOneViewVersion"
+const OperationSharedFrontendManageQuerySchemaVersion = "/api.shared.frontend.SharedFrontendManage/QuerySchemaVersion"
+const OperationSharedFrontendManageQueryView = "/api.shared.frontend.SharedFrontendManage/QueryView"
+const OperationSharedFrontendManageQueryViewVersion = "/api.shared.frontend.SharedFrontendManage/QueryViewVersion"
+const OperationSharedFrontendManageRestoreApp = "/api.shared.frontend.SharedFrontendManage/RestoreApp"
+const OperationSharedFrontendManageRestoreDataSchema = "/api.shared.frontend.SharedFrontendManage/RestoreDataSchema"
+const OperationSharedFrontendManageRestoreDictionary = "/api.shared.frontend.SharedFrontendManage/RestoreDictionary"
+const OperationSharedFrontendManageRestoreEntity = "/api.shared.frontend.SharedFrontendManage/RestoreEntity"
+const OperationSharedFrontendManageRestoreObject = "/api.shared.frontend.SharedFrontendManage/RestoreObject"
+const OperationSharedFrontendManageRestoreView = "/api.shared.frontend.SharedFrontendManage/RestoreView"
 
 type SharedFrontendManageHTTPServer interface {
+	// ActivateAppVersion 激活历史发布版本，保留原修订号和当前草稿
+	ActivateAppVersion(context.Context, *ActivateAppVersionRequest) (*AppDetailReply, error)
+	// ActivateDataSchemaVersion 激活历史发布版本，保留原修订号和当前草稿
+	ActivateDataSchemaVersion(context.Context, *ActivateDataSchemaVersionRequest) (*DataSchemaDetailReply, error)
+	// ActivateDictionaryVersion 激活历史发布版本，保留原修订号和当前草稿
+	ActivateDictionaryVersion(context.Context, *ActivateDictionaryVersionRequest) (*DictionaryDetailReply, error)
+	// ActivateEntityVersion 激活历史发布版本，保留原修订号和当前草稿
+	ActivateEntityVersion(context.Context, *ActivateEntityVersionRequest) (*EntityDetailReply, error)
+	// ActivateObjectVersion 激活历史发布版本，保留原修订号和当前草稿
+	ActivateObjectVersion(context.Context, *ActivateObjectVersionRequest) (*ObjectDetailReply, error)
+	// ActivateViewVersion 激活历史发布版本，保留原修订号和当前草稿
+	ActivateViewVersion(context.Context, *ActivateViewVersionRequest) (*ViewDetailReply, error)
+	// AddApp 创建资源及首个草稿
+	AddApp(context.Context, *AddAppRequest) (*AppDetailReply, error)
+	// AddAppDraft 创建或克隆新草稿
+	AddAppDraft(context.Context, *AddAppDraftRequest) (*AppDetailReply, error)
+	// AddDataSchema 创建资源及首个草稿
+	AddDataSchema(context.Context, *AddDataSchemaRequest) (*DataSchemaDetailReply, error)
+	// AddDataSchemaDraft 创建或克隆新草稿
+	AddDataSchemaDraft(context.Context, *AddDataSchemaDraftRequest) (*DataSchemaDetailReply, error)
+	// AddDictionary 创建资源及首个草稿
+	AddDictionary(context.Context, *AddDictionaryRequest) (*DictionaryDetailReply, error)
+	// AddDictionaryDraft 创建或克隆新草稿
+	AddDictionaryDraft(context.Context, *AddDictionaryDraftRequest) (*DictionaryDetailReply, error)
+	// AddEntity 创建资源及首个草稿
+	AddEntity(context.Context, *AddEntityRequest) (*EntityDetailReply, error)
+	// AddEntityDraft 创建或克隆新草稿
+	AddEntityDraft(context.Context, *AddEntityDraftRequest) (*EntityDetailReply, error)
+	// AddObject 创建资源及首个草稿
+	AddObject(context.Context, *AddObjectRequest) (*ObjectDetailReply, error)
+	// AddObjectDraft 创建或克隆新草稿
+	AddObjectDraft(context.Context, *AddObjectDraftRequest) (*ObjectDetailReply, error)
+	// AddView 创建资源及首个草稿
+	AddView(context.Context, *AddViewRequest) (*ViewDetailReply, error)
+	// AddViewDraft 创建或克隆新草稿
+	AddViewDraft(context.Context, *AddViewDraftRequest) (*ViewDetailReply, error)
+	// CountApp 查询App数量
+	CountApp(context.Context, *QueryAppRequest) (*v1.BigNum, error)
+	// CountAppVersion 查询App版本数量
+	CountAppVersion(context.Context, *QueryAppVersionRequest) (*v1.BigNum, error)
+	// CountDataSchema 查询数据 Schema数量
+	CountDataSchema(context.Context, *QueryDataSchemaRequest) (*v1.BigNum, error)
+	// CountDictionary 查询租户字典数量
+	CountDictionary(context.Context, *QueryDictionaryRequest) (*v1.BigNum, error)
+	// CountDictionaryVersion 查询租户字典版本数量
+	CountDictionaryVersion(context.Context, *QueryDictionaryVersionRequest) (*v1.BigNum, error)
+	// CountEntity 查询Entity数量
+	CountEntity(context.Context, *QueryEntityRequest) (*v1.BigNum, error)
+	// CountEntityVersion 查询Entity版本数量
+	CountEntityVersion(context.Context, *QueryEntityVersionRequest) (*v1.BigNum, error)
+	// CountObject 查询数据对象数量
+	CountObject(context.Context, *QueryObjectRequest) (*v1.BigNum, error)
+	// CountObjectVersion 查询数据对象版本数量
+	CountObjectVersion(context.Context, *QueryObjectVersionRequest) (*v1.BigNum, error)
+	// CountSchemaVersion 查询Schema 版本数量
+	CountSchemaVersion(context.Context, *QuerySchemaVersionRequest) (*v1.BigNum, error)
+	// CountView 查询View数量
+	CountView(context.Context, *QueryViewRequest) (*v1.BigNum, error)
+	// CountViewVersion 查询View版本数量
+	CountViewVersion(context.Context, *QueryViewVersionRequest) (*v1.BigNum, error)
+	// DelApp 批量删除App
+	DelApp(context.Context, *MultiAppRequest) (*v1.BigNum, error)
+	// DelAppDraft 删除当前草稿
+	DelAppDraft(context.Context, *DelAppDraftRequest) (*AppDetailReply, error)
+	// DelDataSchema 批量删除数据 Schema
+	DelDataSchema(context.Context, *MultiDataSchemaRequest) (*v1.BigNum, error)
+	// DelDataSchemaDraft 删除当前草稿
+	DelDataSchemaDraft(context.Context, *DelDataSchemaDraftRequest) (*DataSchemaDetailReply, error)
+	// DelDictionary 批量删除租户字典
+	DelDictionary(context.Context, *MultiDictionaryRequest) (*v1.BigNum, error)
+	// DelDictionaryDraft 删除当前草稿
+	DelDictionaryDraft(context.Context, *DelDictionaryDraftRequest) (*DictionaryDetailReply, error)
+	// DelEntity 批量删除Entity
+	DelEntity(context.Context, *MultiEntityRequest) (*v1.BigNum, error)
+	// DelEntityDraft 删除当前草稿
+	DelEntityDraft(context.Context, *DelEntityDraftRequest) (*EntityDetailReply, error)
+	// DelObject 批量删除数据对象
+	DelObject(context.Context, *MultiObjectRequest) (*v1.BigNum, error)
+	// DelObjectDraft 删除当前草稿
+	DelObjectDraft(context.Context, *DelObjectDraftRequest) (*ObjectDetailReply, error)
+	// DelView 批量删除View
+	DelView(context.Context, *MultiViewRequest) (*v1.BigNum, error)
+	// DelViewDraft 删除当前草稿
+	DelViewDraft(context.Context, *DelViewDraftRequest) (*ViewDetailReply, error)
+	// DeprecateAppVersion 废弃历史发布版本
+	DeprecateAppVersion(context.Context, *OneAppVersionRequest) (*AppDetailReply, error)
+	// DeprecateDataSchemaVersion 废弃历史发布版本
+	DeprecateDataSchemaVersion(context.Context, *OneSchemaVersionRequest) (*DataSchemaDetailReply, error)
+	// DeprecateDictionaryVersion 废弃历史发布版本
+	DeprecateDictionaryVersion(context.Context, *OneDictionaryVersionRequest) (*DictionaryDetailReply, error)
+	// DeprecateEntityVersion 废弃历史发布版本
+	DeprecateEntityVersion(context.Context, *OneEntityVersionRequest) (*EntityDetailReply, error)
+	// DeprecateObjectVersion 废弃历史发布版本
+	DeprecateObjectVersion(context.Context, *OneObjectVersionRequest) (*ObjectDetailReply, error)
+	// DeprecateViewVersion 废弃历史发布版本
+	DeprecateViewVersion(context.Context, *OneViewVersionRequest) (*ViewDetailReply, error)
+	// DetailApp 获取App详情
+	DetailApp(context.Context, *OneAppRequest) (*AppDetailReply, error)
+	// DetailAppVersion 获取App版本详情
+	DetailAppVersion(context.Context, *OneAppVersionRequest) (*AppVersionDetailReply, error)
+	// DetailDataSchema 获取数据 Schema详情
+	DetailDataSchema(context.Context, *OneDataSchemaRequest) (*DataSchemaDetailReply, error)
+	// DetailDictionary 获取租户字典详情
+	DetailDictionary(context.Context, *OneDictionaryRequest) (*DictionaryDetailReply, error)
+	// DetailDictionaryVersion 获取租户字典版本详情
+	DetailDictionaryVersion(context.Context, *OneDictionaryVersionRequest) (*DictionaryVersionDetailReply, error)
+	// DetailEntity 获取Entity详情
+	DetailEntity(context.Context, *OneEntityRequest) (*EntityDetailReply, error)
+	// DetailEntityVersion 获取Entity版本详情
+	DetailEntityVersion(context.Context, *OneEntityVersionRequest) (*EntityVersionDetailReply, error)
+	// DetailObject 获取数据对象详情
+	DetailObject(context.Context, *OneObjectRequest) (*ObjectDetailReply, error)
+	// DetailObjectVersion 获取数据对象版本详情
+	DetailObjectVersion(context.Context, *OneObjectVersionRequest) (*ObjectVersionDetailReply, error)
+	// DetailSchemaVersion 获取Schema 版本详情
+	DetailSchemaVersion(context.Context, *OneSchemaVersionRequest) (*SchemaVersionDetailReply, error)
+	// DetailView 获取View详情
+	DetailView(context.Context, *OneViewRequest) (*ViewDetailReply, error)
+	// DetailViewVersion 获取View版本详情
+	DetailViewVersion(context.Context, *OneViewVersionRequest) (*ViewVersionDetailReply, error)
+	// DisableApp 批量禁用App
+	DisableApp(context.Context, *MultiAppRequest) (*v1.BigNum, error)
+	// DisableDataSchema 批量禁用数据 Schema
+	DisableDataSchema(context.Context, *MultiDataSchemaRequest) (*v1.BigNum, error)
+	// DisableDictionary 批量禁用租户字典
+	DisableDictionary(context.Context, *MultiDictionaryRequest) (*v1.BigNum, error)
+	// DisableEntity 批量禁用Entity
+	DisableEntity(context.Context, *MultiEntityRequest) (*v1.BigNum, error)
+	// DisableObject 批量禁用数据对象
+	DisableObject(context.Context, *MultiObjectRequest) (*v1.BigNum, error)
+	// DisableView 批量禁用View
+	DisableView(context.Context, *MultiViewRequest) (*v1.BigNum, error)
+	// EditAppDraft 完整编辑当前草稿
+	EditAppDraft(context.Context, *EditAppDraftRequest) (*AppDetailReply, error)
+	// EditAppVersionMetadata 编辑版本控制元数据
+	EditAppVersionMetadata(context.Context, *EditAppVersionMetadataRequest) (*AppVersionDetailReply, error)
+	// EditDataSchemaDraft 完整编辑当前草稿
+	EditDataSchemaDraft(context.Context, *EditDataSchemaDraftRequest) (*DataSchemaDetailReply, error)
+	// EditDictionaryDraft 完整编辑当前草稿
+	EditDictionaryDraft(context.Context, *EditDictionaryDraftRequest) (*DictionaryDetailReply, error)
+	// EditDictionaryVersionMetadata 编辑版本控制元数据
+	EditDictionaryVersionMetadata(context.Context, *EditDictionaryVersionMetadataRequest) (*DictionaryVersionDetailReply, error)
+	// EditEntityDraft 完整编辑当前草稿
+	EditEntityDraft(context.Context, *EditEntityDraftRequest) (*EntityDetailReply, error)
+	// EditEntityVersionMetadata 编辑版本控制元数据
+	EditEntityVersionMetadata(context.Context, *EditEntityVersionMetadataRequest) (*EntityVersionDetailReply, error)
+	// EditObjectDraft 完整编辑当前草稿
+	EditObjectDraft(context.Context, *EditObjectDraftRequest) (*ObjectDetailReply, error)
+	// EditObjectVersionMetadata 编辑版本控制元数据
+	EditObjectVersionMetadata(context.Context, *EditObjectVersionMetadataRequest) (*ObjectVersionDetailReply, error)
+	// EditSchemaVersionMetadata 编辑版本控制元数据
+	EditSchemaVersionMetadata(context.Context, *EditSchemaVersionMetadataRequest) (*SchemaVersionDetailReply, error)
+	// EditViewDraft 完整编辑当前草稿
+	EditViewDraft(context.Context, *EditViewDraftRequest) (*ViewDetailReply, error)
+	// EditViewVersionMetadata 编辑版本控制元数据
+	EditViewVersionMetadata(context.Context, *EditViewVersionMetadataRequest) (*ViewVersionDetailReply, error)
+	// EnableApp 批量启用App
+	EnableApp(context.Context, *MultiAppRequest) (*v1.BigNum, error)
+	// EnableDataSchema 批量启用数据 Schema
+	EnableDataSchema(context.Context, *MultiDataSchemaRequest) (*v1.BigNum, error)
+	// EnableDictionary 批量启用租户字典
+	EnableDictionary(context.Context, *MultiDictionaryRequest) (*v1.BigNum, error)
+	// EnableEntity 批量启用Entity
+	EnableEntity(context.Context, *MultiEntityRequest) (*v1.BigNum, error)
+	// EnableObject 批量启用数据对象
+	EnableObject(context.Context, *MultiObjectRequest) (*v1.BigNum, error)
+	// EnableView 批量启用View
+	EnableView(context.Context, *MultiViewRequest) (*v1.BigNum, error)
 	// Health 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
+	// ListApp 获取App列表
+	ListApp(context.Context, *ListAppRequest) (*AppListReply, error)
+	// ListAppVersion 获取App版本列表
+	ListAppVersion(context.Context, *ListAppVersionRequest) (*AppVersionListReply, error)
+	// ListDataSchema 获取数据 Schema列表
+	ListDataSchema(context.Context, *ListDataSchemaRequest) (*DataSchemaListReply, error)
+	// ListDictionary 获取租户字典列表
+	ListDictionary(context.Context, *ListDictionaryRequest) (*DictionaryListReply, error)
+	// ListDictionaryVersion 获取租户字典版本列表
+	ListDictionaryVersion(context.Context, *ListDictionaryVersionRequest) (*DictionaryVersionListReply, error)
+	// ListEntity 获取Entity列表
+	ListEntity(context.Context, *ListEntityRequest) (*EntityListReply, error)
+	// ListEntityVersion 获取Entity版本列表
+	ListEntityVersion(context.Context, *ListEntityVersionRequest) (*EntityVersionListReply, error)
+	// ListObject 获取数据对象列表
+	ListObject(context.Context, *ListObjectRequest) (*ObjectListReply, error)
+	// ListObjectVersion 获取数据对象版本列表
+	ListObjectVersion(context.Context, *ListObjectVersionRequest) (*ObjectVersionListReply, error)
+	// ListSchemaVersion 获取Schema 版本列表
+	ListSchemaVersion(context.Context, *ListSchemaVersionRequest) (*SchemaVersionListReply, error)
+	// ListView 获取View列表
+	ListView(context.Context, *ListViewRequest) (*ViewListReply, error)
+	// ListViewVersion 获取View版本列表
+	ListViewVersion(context.Context, *ListViewVersionRequest) (*ViewVersionListReply, error)
+	// MultiApp 获取多个App详情
+	MultiApp(context.Context, *MultiAppRequest) (*AppMultiReply, error)
+	// MultiAppVersion 获取多个App版本详情
+	MultiAppVersion(context.Context, *MultiAppVersionRequest) (*AppVersionMultiReply, error)
+	// MultiDataSchema 获取多个数据 Schema详情
+	MultiDataSchema(context.Context, *MultiDataSchemaRequest) (*DataSchemaMultiReply, error)
+	// MultiDictionary 获取多个租户字典详情
+	MultiDictionary(context.Context, *MultiDictionaryRequest) (*DictionaryMultiReply, error)
+	// MultiDictionaryVersion 获取多个租户字典版本详情
+	MultiDictionaryVersion(context.Context, *MultiDictionaryVersionRequest) (*DictionaryVersionMultiReply, error)
+	// MultiEntity 获取多个Entity详情
+	MultiEntity(context.Context, *MultiEntityRequest) (*EntityMultiReply, error)
+	// MultiEntityVersion 获取多个Entity版本详情
+	MultiEntityVersion(context.Context, *MultiEntityVersionRequest) (*EntityVersionMultiReply, error)
+	// MultiObject 获取多个数据对象详情
+	MultiObject(context.Context, *MultiObjectRequest) (*ObjectMultiReply, error)
+	// MultiObjectVersion 获取多个数据对象版本详情
+	MultiObjectVersion(context.Context, *MultiObjectVersionRequest) (*ObjectVersionMultiReply, error)
+	// MultiSchemaVersion 获取多个Schema 版本详情
+	MultiSchemaVersion(context.Context, *MultiSchemaVersionRequest) (*SchemaVersionMultiReply, error)
+	// MultiView 获取多个View详情
+	MultiView(context.Context, *MultiViewRequest) (*ViewMultiReply, error)
+	// MultiViewVersion 获取多个View版本详情
+	MultiViewVersion(context.Context, *MultiViewVersionRequest) (*ViewVersionMultiReply, error)
+	// PublishAppDraft 发布当前草稿
+	PublishAppDraft(context.Context, *PublishAppDraftRequest) (*AppDetailReply, error)
+	// PublishDataSchemaDraft 发布当前草稿
+	PublishDataSchemaDraft(context.Context, *PublishDataSchemaDraftRequest) (*DataSchemaDetailReply, error)
+	// PublishDictionaryDraft 发布当前草稿
+	PublishDictionaryDraft(context.Context, *PublishDictionaryDraftRequest) (*DictionaryDetailReply, error)
+	// PublishEntityDraft 发布当前草稿
+	PublishEntityDraft(context.Context, *PublishEntityDraftRequest) (*EntityDetailReply, error)
+	// PublishObjectDraft 发布当前草稿
+	PublishObjectDraft(context.Context, *PublishObjectDraftRequest) (*ObjectDetailReply, error)
+	// PublishViewDraft 发布当前草稿
+	PublishViewDraft(context.Context, *PublishViewDraftRequest) (*ViewDetailReply, error)
+	// QueryApp 查询App
+	QueryApp(context.Context, *QueryAppRequest) (*AppRowsReply, error)
+	// QueryAppVersion 查询App版本
+	QueryAppVersion(context.Context, *QueryAppVersionRequest) (*AppVersionRowsReply, error)
+	// QueryDataSchema 查询数据 Schema
+	QueryDataSchema(context.Context, *QueryDataSchemaRequest) (*DataSchemaRowsReply, error)
+	// QueryDictionary 查询租户字典
+	QueryDictionary(context.Context, *QueryDictionaryRequest) (*DictionaryRowsReply, error)
+	// QueryDictionaryVersion 查询租户字典版本
+	QueryDictionaryVersion(context.Context, *QueryDictionaryVersionRequest) (*DictionaryVersionRowsReply, error)
+	// QueryEntity 查询Entity
+	QueryEntity(context.Context, *QueryEntityRequest) (*EntityRowsReply, error)
+	// QueryEntityVersion 查询Entity版本
+	QueryEntityVersion(context.Context, *QueryEntityVersionRequest) (*EntityVersionRowsReply, error)
+	// QueryObject 查询数据对象
+	QueryObject(context.Context, *QueryObjectRequest) (*ObjectRowsReply, error)
+	// QueryObjectVersion 查询数据对象版本
+	QueryObjectVersion(context.Context, *QueryObjectVersionRequest) (*ObjectVersionRowsReply, error)
+	// QueryOneApp 查询单个App
+	QueryOneApp(context.Context, *QueryAppRequest) (*AppDetailReply, error)
+	// QueryOneAppVersion 查询单个App版本
+	QueryOneAppVersion(context.Context, *QueryAppVersionRequest) (*AppVersionDetailReply, error)
+	// QueryOneDataSchema 查询单个数据 Schema
+	QueryOneDataSchema(context.Context, *QueryDataSchemaRequest) (*DataSchemaDetailReply, error)
+	// QueryOneDictionary 查询单个租户字典
+	QueryOneDictionary(context.Context, *QueryDictionaryRequest) (*DictionaryDetailReply, error)
+	// QueryOneDictionaryVersion 查询单个租户字典版本
+	QueryOneDictionaryVersion(context.Context, *QueryDictionaryVersionRequest) (*DictionaryVersionDetailReply, error)
+	// QueryOneEntity 查询单个Entity
+	QueryOneEntity(context.Context, *QueryEntityRequest) (*EntityDetailReply, error)
+	// QueryOneEntityVersion 查询单个Entity版本
+	QueryOneEntityVersion(context.Context, *QueryEntityVersionRequest) (*EntityVersionDetailReply, error)
+	// QueryOneObject 查询单个数据对象
+	QueryOneObject(context.Context, *QueryObjectRequest) (*ObjectDetailReply, error)
+	// QueryOneObjectVersion 查询单个数据对象版本
+	QueryOneObjectVersion(context.Context, *QueryObjectVersionRequest) (*ObjectVersionDetailReply, error)
+	// QueryOneSchemaVersion 查询单个Schema 版本
+	QueryOneSchemaVersion(context.Context, *QuerySchemaVersionRequest) (*SchemaVersionDetailReply, error)
+	// QueryOneView 查询单个View
+	QueryOneView(context.Context, *QueryViewRequest) (*ViewDetailReply, error)
+	// QueryOneViewVersion 查询单个View版本
+	QueryOneViewVersion(context.Context, *QueryViewVersionRequest) (*ViewVersionDetailReply, error)
+	// QuerySchemaVersion 查询Schema 版本
+	QuerySchemaVersion(context.Context, *QuerySchemaVersionRequest) (*SchemaVersionRowsReply, error)
+	// QueryView 查询View
+	QueryView(context.Context, *QueryViewRequest) (*ViewRowsReply, error)
+	// QueryViewVersion 查询View版本
+	QueryViewVersion(context.Context, *QueryViewVersionRequest) (*ViewVersionRowsReply, error)
+	// RestoreApp 恢复App归档
+	RestoreApp(context.Context, *RestoreAppRequest) (*AppDetailReply, error)
+	// RestoreDataSchema 恢复数据 Schema归档
+	RestoreDataSchema(context.Context, *RestoreDataSchemaRequest) (*DataSchemaDetailReply, error)
+	// RestoreDictionary 恢复租户字典归档
+	RestoreDictionary(context.Context, *RestoreDictionaryRequest) (*DictionaryDetailReply, error)
+	// RestoreEntity 恢复Entity归档
+	RestoreEntity(context.Context, *RestoreEntityRequest) (*EntityDetailReply, error)
+	// RestoreObject 恢复数据对象归档
+	RestoreObject(context.Context, *RestoreObjectRequest) (*ObjectDetailReply, error)
+	// RestoreView 恢复View归档
+	RestoreView(context.Context, *RestoreViewRequest) (*ViewDetailReply, error)
 }
 
 func RegisterSharedFrontendManageHTTPServer(s *http.Server, srv SharedFrontendManageHTTPServer) {
 	r := s.Route("/")
 	r.Handle("GET", "/api/shared/frontend/manage/health", _SharedFrontendManage_Health1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/app/restore", _SharedFrontendManage_RestoreApp0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/frontend/manage/app/detail", _SharedFrontendManage_DetailApp0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/frontend/manage/app/multi", _SharedFrontendManage_MultiApp0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/app/del", _SharedFrontendManage_DelApp0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/app/queryOne", _SharedFrontendManage_QueryOneApp0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/app/query", _SharedFrontendManage_QueryApp0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/app/count", _SharedFrontendManage_CountApp0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/app/list", _SharedFrontendManage_ListApp0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/app/enable", _SharedFrontendManage_EnableApp0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/app/disable", _SharedFrontendManage_DisableApp0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/app/add", _SharedFrontendManage_AddApp0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/app/addDraft", _SharedFrontendManage_AddAppDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/app/editDraft", _SharedFrontendManage_EditAppDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/app/publishDraft", _SharedFrontendManage_PublishAppDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/app/delDraft", _SharedFrontendManage_DelAppDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/app/deprecateVersion", _SharedFrontendManage_DeprecateAppVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/app/activateVersion", _SharedFrontendManage_ActivateAppVersion0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/frontend/manage/appVersion/detail", _SharedFrontendManage_DetailAppVersion0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/frontend/manage/appVersion/multi", _SharedFrontendManage_MultiAppVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/appVersion/queryOne", _SharedFrontendManage_QueryOneAppVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/appVersion/query", _SharedFrontendManage_QueryAppVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/appVersion/count", _SharedFrontendManage_CountAppVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/appVersion/list", _SharedFrontendManage_ListAppVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/appVersion/editMetadata", _SharedFrontendManage_EditAppVersionMetadata0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/dataSchema/restore", _SharedFrontendManage_RestoreDataSchema0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/frontend/manage/dataSchema/detail", _SharedFrontendManage_DetailDataSchema0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/frontend/manage/dataSchema/multi", _SharedFrontendManage_MultiDataSchema0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/dataSchema/del", _SharedFrontendManage_DelDataSchema0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/dataSchema/queryOne", _SharedFrontendManage_QueryOneDataSchema0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/dataSchema/query", _SharedFrontendManage_QueryDataSchema0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/dataSchema/count", _SharedFrontendManage_CountDataSchema0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/dataSchema/list", _SharedFrontendManage_ListDataSchema0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/dataSchema/enable", _SharedFrontendManage_EnableDataSchema0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/dataSchema/disable", _SharedFrontendManage_DisableDataSchema0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/dataSchema/add", _SharedFrontendManage_AddDataSchema0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/dataSchema/addDraft", _SharedFrontendManage_AddDataSchemaDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/dataSchema/editDraft", _SharedFrontendManage_EditDataSchemaDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/dataSchema/publishDraft", _SharedFrontendManage_PublishDataSchemaDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/dataSchema/delDraft", _SharedFrontendManage_DelDataSchemaDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/dataSchema/deprecateVersion", _SharedFrontendManage_DeprecateDataSchemaVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/dataSchema/activateVersion", _SharedFrontendManage_ActivateDataSchemaVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/dictionary/restore", _SharedFrontendManage_RestoreDictionary0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/frontend/manage/dictionary/detail", _SharedFrontendManage_DetailDictionary0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/frontend/manage/dictionary/multi", _SharedFrontendManage_MultiDictionary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/dictionary/del", _SharedFrontendManage_DelDictionary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/dictionary/queryOne", _SharedFrontendManage_QueryOneDictionary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/dictionary/query", _SharedFrontendManage_QueryDictionary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/dictionary/count", _SharedFrontendManage_CountDictionary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/dictionary/list", _SharedFrontendManage_ListDictionary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/dictionary/enable", _SharedFrontendManage_EnableDictionary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/dictionary/disable", _SharedFrontendManage_DisableDictionary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/dictionary/add", _SharedFrontendManage_AddDictionary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/dictionary/addDraft", _SharedFrontendManage_AddDictionaryDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/dictionary/editDraft", _SharedFrontendManage_EditDictionaryDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/dictionary/publishDraft", _SharedFrontendManage_PublishDictionaryDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/dictionary/delDraft", _SharedFrontendManage_DelDictionaryDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/dictionary/deprecateVersion", _SharedFrontendManage_DeprecateDictionaryVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/dictionary/activateVersion", _SharedFrontendManage_ActivateDictionaryVersion0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/frontend/manage/dictionaryVersion/detail", _SharedFrontendManage_DetailDictionaryVersion0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/frontend/manage/dictionaryVersion/multi", _SharedFrontendManage_MultiDictionaryVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/dictionaryVersion/queryOne", _SharedFrontendManage_QueryOneDictionaryVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/dictionaryVersion/query", _SharedFrontendManage_QueryDictionaryVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/dictionaryVersion/count", _SharedFrontendManage_CountDictionaryVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/dictionaryVersion/list", _SharedFrontendManage_ListDictionaryVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/dictionaryVersion/editMetadata", _SharedFrontendManage_EditDictionaryVersionMetadata0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/entity/restore", _SharedFrontendManage_RestoreEntity0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/frontend/manage/entity/detail", _SharedFrontendManage_DetailEntity0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/frontend/manage/entity/multi", _SharedFrontendManage_MultiEntity0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/entity/del", _SharedFrontendManage_DelEntity0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/entity/queryOne", _SharedFrontendManage_QueryOneEntity0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/entity/query", _SharedFrontendManage_QueryEntity0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/entity/count", _SharedFrontendManage_CountEntity0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/entity/list", _SharedFrontendManage_ListEntity0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/entity/enable", _SharedFrontendManage_EnableEntity0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/entity/disable", _SharedFrontendManage_DisableEntity0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/entity/add", _SharedFrontendManage_AddEntity0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/entity/addDraft", _SharedFrontendManage_AddEntityDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/entity/editDraft", _SharedFrontendManage_EditEntityDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/entity/publishDraft", _SharedFrontendManage_PublishEntityDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/entity/delDraft", _SharedFrontendManage_DelEntityDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/entity/deprecateVersion", _SharedFrontendManage_DeprecateEntityVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/entity/activateVersion", _SharedFrontendManage_ActivateEntityVersion0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/frontend/manage/entityVersion/detail", _SharedFrontendManage_DetailEntityVersion0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/frontend/manage/entityVersion/multi", _SharedFrontendManage_MultiEntityVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/entityVersion/queryOne", _SharedFrontendManage_QueryOneEntityVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/entityVersion/query", _SharedFrontendManage_QueryEntityVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/entityVersion/count", _SharedFrontendManage_CountEntityVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/entityVersion/list", _SharedFrontendManage_ListEntityVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/entityVersion/editMetadata", _SharedFrontendManage_EditEntityVersionMetadata0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/object/restore", _SharedFrontendManage_RestoreObject0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/frontend/manage/object/detail", _SharedFrontendManage_DetailObject0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/frontend/manage/object/multi", _SharedFrontendManage_MultiObject0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/object/del", _SharedFrontendManage_DelObject0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/object/queryOne", _SharedFrontendManage_QueryOneObject0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/object/query", _SharedFrontendManage_QueryObject0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/object/count", _SharedFrontendManage_CountObject0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/object/list", _SharedFrontendManage_ListObject0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/object/enable", _SharedFrontendManage_EnableObject0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/object/disable", _SharedFrontendManage_DisableObject0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/object/add", _SharedFrontendManage_AddObject0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/object/addDraft", _SharedFrontendManage_AddObjectDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/object/editDraft", _SharedFrontendManage_EditObjectDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/object/publishDraft", _SharedFrontendManage_PublishObjectDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/object/delDraft", _SharedFrontendManage_DelObjectDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/object/deprecateVersion", _SharedFrontendManage_DeprecateObjectVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/object/activateVersion", _SharedFrontendManage_ActivateObjectVersion0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/frontend/manage/objectVersion/detail", _SharedFrontendManage_DetailObjectVersion0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/frontend/manage/objectVersion/multi", _SharedFrontendManage_MultiObjectVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/objectVersion/queryOne", _SharedFrontendManage_QueryOneObjectVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/objectVersion/query", _SharedFrontendManage_QueryObjectVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/objectVersion/count", _SharedFrontendManage_CountObjectVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/objectVersion/list", _SharedFrontendManage_ListObjectVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/objectVersion/editMetadata", _SharedFrontendManage_EditObjectVersionMetadata0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/frontend/manage/schemaVersion/detail", _SharedFrontendManage_DetailSchemaVersion0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/frontend/manage/schemaVersion/multi", _SharedFrontendManage_MultiSchemaVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/schemaVersion/queryOne", _SharedFrontendManage_QueryOneSchemaVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/schemaVersion/query", _SharedFrontendManage_QuerySchemaVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/schemaVersion/count", _SharedFrontendManage_CountSchemaVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/schemaVersion/list", _SharedFrontendManage_ListSchemaVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/schemaVersion/editMetadata", _SharedFrontendManage_EditSchemaVersionMetadata0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/view/restore", _SharedFrontendManage_RestoreView0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/frontend/manage/view/detail", _SharedFrontendManage_DetailView0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/frontend/manage/view/multi", _SharedFrontendManage_MultiView0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/view/del", _SharedFrontendManage_DelView0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/view/queryOne", _SharedFrontendManage_QueryOneView0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/view/query", _SharedFrontendManage_QueryView0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/view/count", _SharedFrontendManage_CountView0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/view/list", _SharedFrontendManage_ListView0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/view/enable", _SharedFrontendManage_EnableView0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/view/disable", _SharedFrontendManage_DisableView0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/view/add", _SharedFrontendManage_AddView0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/view/addDraft", _SharedFrontendManage_AddViewDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/view/editDraft", _SharedFrontendManage_EditViewDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/view/publishDraft", _SharedFrontendManage_PublishViewDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/view/delDraft", _SharedFrontendManage_DelViewDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/view/deprecateVersion", _SharedFrontendManage_DeprecateViewVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/view/activateVersion", _SharedFrontendManage_ActivateViewVersion0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/frontend/manage/viewVersion/detail", _SharedFrontendManage_DetailViewVersion0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/frontend/manage/viewVersion/multi", _SharedFrontendManage_MultiViewVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/viewVersion/queryOne", _SharedFrontendManage_QueryOneViewVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/viewVersion/query", _SharedFrontendManage_QueryViewVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/viewVersion/count", _SharedFrontendManage_CountViewVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/viewVersion/list", _SharedFrontendManage_ListViewVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/viewVersion/editMetadata", _SharedFrontendManage_EditViewVersionMetadata0_HTTP_Handler(srv))
 }
 
 func _SharedFrontendManage_Health1_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
@@ -50,9 +626,3033 @@ func _SharedFrontendManage_Health1_HTTP_Handler(srv SharedFrontendManageHTTPServ
 	}
 }
 
+func _SharedFrontendManage_RestoreApp0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RestoreAppRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageRestoreApp)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreApp(ctx, req.(*RestoreAppRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AppDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DetailApp0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneAppRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDetailApp)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailApp(ctx, req.(*OneAppRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AppDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_MultiApp0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiAppRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageMultiApp)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MultiApp(ctx, req.(*MultiAppRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AppMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DelApp0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiAppRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDelApp)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelApp(ctx, req.(*MultiAppRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_QueryOneApp0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryAppRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageQueryOneApp)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryOneApp(ctx, req.(*QueryAppRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AppDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_QueryApp0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryAppRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageQueryApp)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryApp(ctx, req.(*QueryAppRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AppRowsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_CountApp0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryAppRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageCountApp)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CountApp(ctx, req.(*QueryAppRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_ListApp0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListAppRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageListApp)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListApp(ctx, req.(*ListAppRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AppListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_EnableApp0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiAppRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageEnableApp)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EnableApp(ctx, req.(*MultiAppRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DisableApp0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiAppRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDisableApp)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DisableApp(ctx, req.(*MultiAppRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_AddApp0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddAppRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageAddApp)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddApp(ctx, req.(*AddAppRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AppDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_AddAppDraft0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddAppDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageAddAppDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddAppDraft(ctx, req.(*AddAppDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AppDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_EditAppDraft0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditAppDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageEditAppDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditAppDraft(ctx, req.(*EditAppDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AppDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_PublishAppDraft0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PublishAppDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManagePublishAppDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PublishAppDraft(ctx, req.(*PublishAppDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AppDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DelAppDraft0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DelAppDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDelAppDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelAppDraft(ctx, req.(*DelAppDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AppDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DeprecateAppVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneAppVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDeprecateAppVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DeprecateAppVersion(ctx, req.(*OneAppVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AppDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_ActivateAppVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ActivateAppVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageActivateAppVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ActivateAppVersion(ctx, req.(*ActivateAppVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AppDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DetailAppVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneAppVersionRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDetailAppVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailAppVersion(ctx, req.(*OneAppVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AppVersionDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_MultiAppVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiAppVersionRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageMultiAppVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MultiAppVersion(ctx, req.(*MultiAppVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AppVersionMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_QueryOneAppVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryAppVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageQueryOneAppVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryOneAppVersion(ctx, req.(*QueryAppVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AppVersionDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_QueryAppVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryAppVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageQueryAppVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryAppVersion(ctx, req.(*QueryAppVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AppVersionRowsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_CountAppVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryAppVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageCountAppVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CountAppVersion(ctx, req.(*QueryAppVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_ListAppVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListAppVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageListAppVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListAppVersion(ctx, req.(*ListAppVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AppVersionListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_EditAppVersionMetadata0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditAppVersionMetadataRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageEditAppVersionMetadata)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditAppVersionMetadata(ctx, req.(*EditAppVersionMetadataRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AppVersionDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_RestoreDataSchema0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RestoreDataSchemaRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageRestoreDataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreDataSchema(ctx, req.(*RestoreDataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DetailDataSchema0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneDataSchemaRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDetailDataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailDataSchema(ctx, req.(*OneDataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_MultiDataSchema0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiDataSchemaRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageMultiDataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MultiDataSchema(ctx, req.(*MultiDataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DelDataSchema0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiDataSchemaRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDelDataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelDataSchema(ctx, req.(*MultiDataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_QueryOneDataSchema0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryDataSchemaRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageQueryOneDataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryOneDataSchema(ctx, req.(*QueryDataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_QueryDataSchema0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryDataSchemaRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageQueryDataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryDataSchema(ctx, req.(*QueryDataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaRowsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_CountDataSchema0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryDataSchemaRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageCountDataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CountDataSchema(ctx, req.(*QueryDataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_ListDataSchema0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListDataSchemaRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageListDataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListDataSchema(ctx, req.(*ListDataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_EnableDataSchema0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiDataSchemaRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageEnableDataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EnableDataSchema(ctx, req.(*MultiDataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DisableDataSchema0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiDataSchemaRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDisableDataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DisableDataSchema(ctx, req.(*MultiDataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_AddDataSchema0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddDataSchemaRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageAddDataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddDataSchema(ctx, req.(*AddDataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_AddDataSchemaDraft0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddDataSchemaDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageAddDataSchemaDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddDataSchemaDraft(ctx, req.(*AddDataSchemaDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_EditDataSchemaDraft0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditDataSchemaDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageEditDataSchemaDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditDataSchemaDraft(ctx, req.(*EditDataSchemaDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_PublishDataSchemaDraft0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PublishDataSchemaDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManagePublishDataSchemaDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PublishDataSchemaDraft(ctx, req.(*PublishDataSchemaDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DelDataSchemaDraft0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DelDataSchemaDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDelDataSchemaDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelDataSchemaDraft(ctx, req.(*DelDataSchemaDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DeprecateDataSchemaVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneSchemaVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDeprecateDataSchemaVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DeprecateDataSchemaVersion(ctx, req.(*OneSchemaVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_ActivateDataSchemaVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ActivateDataSchemaVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageActivateDataSchemaVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ActivateDataSchemaVersion(ctx, req.(*ActivateDataSchemaVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_RestoreDictionary0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RestoreDictionaryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageRestoreDictionary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreDictionary(ctx, req.(*RestoreDictionaryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DictionaryDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DetailDictionary0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneDictionaryRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDetailDictionary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailDictionary(ctx, req.(*OneDictionaryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DictionaryDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_MultiDictionary0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiDictionaryRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageMultiDictionary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MultiDictionary(ctx, req.(*MultiDictionaryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DictionaryMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DelDictionary0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiDictionaryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDelDictionary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelDictionary(ctx, req.(*MultiDictionaryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_QueryOneDictionary0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryDictionaryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageQueryOneDictionary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryOneDictionary(ctx, req.(*QueryDictionaryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DictionaryDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_QueryDictionary0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryDictionaryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageQueryDictionary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryDictionary(ctx, req.(*QueryDictionaryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DictionaryRowsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_CountDictionary0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryDictionaryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageCountDictionary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CountDictionary(ctx, req.(*QueryDictionaryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_ListDictionary0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListDictionaryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageListDictionary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListDictionary(ctx, req.(*ListDictionaryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DictionaryListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_EnableDictionary0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiDictionaryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageEnableDictionary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EnableDictionary(ctx, req.(*MultiDictionaryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DisableDictionary0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiDictionaryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDisableDictionary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DisableDictionary(ctx, req.(*MultiDictionaryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_AddDictionary0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddDictionaryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageAddDictionary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddDictionary(ctx, req.(*AddDictionaryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DictionaryDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_AddDictionaryDraft0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddDictionaryDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageAddDictionaryDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddDictionaryDraft(ctx, req.(*AddDictionaryDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DictionaryDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_EditDictionaryDraft0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditDictionaryDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageEditDictionaryDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditDictionaryDraft(ctx, req.(*EditDictionaryDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DictionaryDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_PublishDictionaryDraft0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PublishDictionaryDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManagePublishDictionaryDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PublishDictionaryDraft(ctx, req.(*PublishDictionaryDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DictionaryDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DelDictionaryDraft0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DelDictionaryDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDelDictionaryDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelDictionaryDraft(ctx, req.(*DelDictionaryDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DictionaryDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DeprecateDictionaryVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneDictionaryVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDeprecateDictionaryVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DeprecateDictionaryVersion(ctx, req.(*OneDictionaryVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DictionaryDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_ActivateDictionaryVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ActivateDictionaryVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageActivateDictionaryVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ActivateDictionaryVersion(ctx, req.(*ActivateDictionaryVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DictionaryDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DetailDictionaryVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneDictionaryVersionRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDetailDictionaryVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailDictionaryVersion(ctx, req.(*OneDictionaryVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DictionaryVersionDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_MultiDictionaryVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiDictionaryVersionRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageMultiDictionaryVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MultiDictionaryVersion(ctx, req.(*MultiDictionaryVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DictionaryVersionMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_QueryOneDictionaryVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryDictionaryVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageQueryOneDictionaryVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryOneDictionaryVersion(ctx, req.(*QueryDictionaryVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DictionaryVersionDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_QueryDictionaryVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryDictionaryVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageQueryDictionaryVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryDictionaryVersion(ctx, req.(*QueryDictionaryVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DictionaryVersionRowsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_CountDictionaryVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryDictionaryVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageCountDictionaryVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CountDictionaryVersion(ctx, req.(*QueryDictionaryVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_ListDictionaryVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListDictionaryVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageListDictionaryVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListDictionaryVersion(ctx, req.(*ListDictionaryVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DictionaryVersionListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_EditDictionaryVersionMetadata0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditDictionaryVersionMetadataRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageEditDictionaryVersionMetadata)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditDictionaryVersionMetadata(ctx, req.(*EditDictionaryVersionMetadataRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DictionaryVersionDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_RestoreEntity0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RestoreEntityRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageRestoreEntity)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreEntity(ctx, req.(*RestoreEntityRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*EntityDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DetailEntity0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneEntityRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDetailEntity)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailEntity(ctx, req.(*OneEntityRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*EntityDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_MultiEntity0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiEntityRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageMultiEntity)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MultiEntity(ctx, req.(*MultiEntityRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*EntityMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DelEntity0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiEntityRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDelEntity)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelEntity(ctx, req.(*MultiEntityRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_QueryOneEntity0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryEntityRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageQueryOneEntity)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryOneEntity(ctx, req.(*QueryEntityRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*EntityDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_QueryEntity0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryEntityRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageQueryEntity)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryEntity(ctx, req.(*QueryEntityRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*EntityRowsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_CountEntity0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryEntityRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageCountEntity)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CountEntity(ctx, req.(*QueryEntityRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_ListEntity0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListEntityRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageListEntity)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListEntity(ctx, req.(*ListEntityRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*EntityListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_EnableEntity0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiEntityRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageEnableEntity)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EnableEntity(ctx, req.(*MultiEntityRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DisableEntity0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiEntityRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDisableEntity)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DisableEntity(ctx, req.(*MultiEntityRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_AddEntity0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddEntityRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageAddEntity)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddEntity(ctx, req.(*AddEntityRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*EntityDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_AddEntityDraft0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddEntityDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageAddEntityDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddEntityDraft(ctx, req.(*AddEntityDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*EntityDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_EditEntityDraft0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditEntityDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageEditEntityDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditEntityDraft(ctx, req.(*EditEntityDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*EntityDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_PublishEntityDraft0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PublishEntityDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManagePublishEntityDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PublishEntityDraft(ctx, req.(*PublishEntityDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*EntityDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DelEntityDraft0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DelEntityDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDelEntityDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelEntityDraft(ctx, req.(*DelEntityDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*EntityDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DeprecateEntityVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneEntityVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDeprecateEntityVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DeprecateEntityVersion(ctx, req.(*OneEntityVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*EntityDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_ActivateEntityVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ActivateEntityVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageActivateEntityVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ActivateEntityVersion(ctx, req.(*ActivateEntityVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*EntityDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DetailEntityVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneEntityVersionRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDetailEntityVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailEntityVersion(ctx, req.(*OneEntityVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*EntityVersionDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_MultiEntityVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiEntityVersionRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageMultiEntityVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MultiEntityVersion(ctx, req.(*MultiEntityVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*EntityVersionMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_QueryOneEntityVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryEntityVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageQueryOneEntityVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryOneEntityVersion(ctx, req.(*QueryEntityVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*EntityVersionDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_QueryEntityVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryEntityVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageQueryEntityVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryEntityVersion(ctx, req.(*QueryEntityVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*EntityVersionRowsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_CountEntityVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryEntityVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageCountEntityVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CountEntityVersion(ctx, req.(*QueryEntityVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_ListEntityVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListEntityVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageListEntityVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListEntityVersion(ctx, req.(*ListEntityVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*EntityVersionListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_EditEntityVersionMetadata0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditEntityVersionMetadataRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageEditEntityVersionMetadata)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditEntityVersionMetadata(ctx, req.(*EditEntityVersionMetadataRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*EntityVersionDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_RestoreObject0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RestoreObjectRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageRestoreObject)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreObject(ctx, req.(*RestoreObjectRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ObjectDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DetailObject0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneObjectRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDetailObject)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailObject(ctx, req.(*OneObjectRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ObjectDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_MultiObject0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiObjectRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageMultiObject)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MultiObject(ctx, req.(*MultiObjectRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ObjectMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DelObject0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiObjectRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDelObject)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelObject(ctx, req.(*MultiObjectRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_QueryOneObject0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryObjectRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageQueryOneObject)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryOneObject(ctx, req.(*QueryObjectRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ObjectDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_QueryObject0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryObjectRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageQueryObject)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryObject(ctx, req.(*QueryObjectRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ObjectRowsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_CountObject0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryObjectRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageCountObject)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CountObject(ctx, req.(*QueryObjectRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_ListObject0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListObjectRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageListObject)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListObject(ctx, req.(*ListObjectRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ObjectListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_EnableObject0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiObjectRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageEnableObject)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EnableObject(ctx, req.(*MultiObjectRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DisableObject0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiObjectRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDisableObject)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DisableObject(ctx, req.(*MultiObjectRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_AddObject0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddObjectRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageAddObject)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddObject(ctx, req.(*AddObjectRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ObjectDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_AddObjectDraft0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddObjectDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageAddObjectDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddObjectDraft(ctx, req.(*AddObjectDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ObjectDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_EditObjectDraft0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditObjectDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageEditObjectDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditObjectDraft(ctx, req.(*EditObjectDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ObjectDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_PublishObjectDraft0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PublishObjectDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManagePublishObjectDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PublishObjectDraft(ctx, req.(*PublishObjectDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ObjectDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DelObjectDraft0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DelObjectDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDelObjectDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelObjectDraft(ctx, req.(*DelObjectDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ObjectDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DeprecateObjectVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneObjectVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDeprecateObjectVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DeprecateObjectVersion(ctx, req.(*OneObjectVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ObjectDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_ActivateObjectVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ActivateObjectVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageActivateObjectVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ActivateObjectVersion(ctx, req.(*ActivateObjectVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ObjectDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DetailObjectVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneObjectVersionRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDetailObjectVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailObjectVersion(ctx, req.(*OneObjectVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ObjectVersionDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_MultiObjectVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiObjectVersionRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageMultiObjectVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MultiObjectVersion(ctx, req.(*MultiObjectVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ObjectVersionMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_QueryOneObjectVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryObjectVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageQueryOneObjectVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryOneObjectVersion(ctx, req.(*QueryObjectVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ObjectVersionDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_QueryObjectVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryObjectVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageQueryObjectVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryObjectVersion(ctx, req.(*QueryObjectVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ObjectVersionRowsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_CountObjectVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryObjectVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageCountObjectVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CountObjectVersion(ctx, req.(*QueryObjectVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_ListObjectVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListObjectVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageListObjectVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListObjectVersion(ctx, req.(*ListObjectVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ObjectVersionListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_EditObjectVersionMetadata0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditObjectVersionMetadataRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageEditObjectVersionMetadata)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditObjectVersionMetadata(ctx, req.(*EditObjectVersionMetadataRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ObjectVersionDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DetailSchemaVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneSchemaVersionRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDetailSchemaVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailSchemaVersion(ctx, req.(*OneSchemaVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SchemaVersionDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_MultiSchemaVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiSchemaVersionRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageMultiSchemaVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MultiSchemaVersion(ctx, req.(*MultiSchemaVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SchemaVersionMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_QueryOneSchemaVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QuerySchemaVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageQueryOneSchemaVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryOneSchemaVersion(ctx, req.(*QuerySchemaVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SchemaVersionDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_QuerySchemaVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QuerySchemaVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageQuerySchemaVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QuerySchemaVersion(ctx, req.(*QuerySchemaVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SchemaVersionRowsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_CountSchemaVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QuerySchemaVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageCountSchemaVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CountSchemaVersion(ctx, req.(*QuerySchemaVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_ListSchemaVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListSchemaVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageListSchemaVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListSchemaVersion(ctx, req.(*ListSchemaVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SchemaVersionListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_EditSchemaVersionMetadata0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditSchemaVersionMetadataRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageEditSchemaVersionMetadata)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditSchemaVersionMetadata(ctx, req.(*EditSchemaVersionMetadataRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SchemaVersionDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_RestoreView0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RestoreViewRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageRestoreView)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreView(ctx, req.(*RestoreViewRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ViewDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DetailView0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneViewRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDetailView)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailView(ctx, req.(*OneViewRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ViewDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_MultiView0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiViewRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageMultiView)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MultiView(ctx, req.(*MultiViewRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ViewMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DelView0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiViewRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDelView)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelView(ctx, req.(*MultiViewRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_QueryOneView0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryViewRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageQueryOneView)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryOneView(ctx, req.(*QueryViewRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ViewDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_QueryView0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryViewRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageQueryView)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryView(ctx, req.(*QueryViewRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ViewRowsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_CountView0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryViewRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageCountView)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CountView(ctx, req.(*QueryViewRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_ListView0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListViewRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageListView)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListView(ctx, req.(*ListViewRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ViewListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_EnableView0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiViewRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageEnableView)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EnableView(ctx, req.(*MultiViewRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DisableView0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiViewRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDisableView)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DisableView(ctx, req.(*MultiViewRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_AddView0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddViewRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageAddView)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddView(ctx, req.(*AddViewRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ViewDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_AddViewDraft0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddViewDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageAddViewDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddViewDraft(ctx, req.(*AddViewDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ViewDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_EditViewDraft0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditViewDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageEditViewDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditViewDraft(ctx, req.(*EditViewDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ViewDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_PublishViewDraft0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PublishViewDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManagePublishViewDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PublishViewDraft(ctx, req.(*PublishViewDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ViewDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DelViewDraft0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DelViewDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDelViewDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelViewDraft(ctx, req.(*DelViewDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ViewDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DeprecateViewVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneViewVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDeprecateViewVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DeprecateViewVersion(ctx, req.(*OneViewVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ViewDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_ActivateViewVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ActivateViewVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageActivateViewVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ActivateViewVersion(ctx, req.(*ActivateViewVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ViewDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_DetailViewVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneViewVersionRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageDetailViewVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailViewVersion(ctx, req.(*OneViewVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ViewVersionDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_MultiViewVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiViewVersionRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageMultiViewVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MultiViewVersion(ctx, req.(*MultiViewVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ViewVersionMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_QueryOneViewVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryViewVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageQueryOneViewVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryOneViewVersion(ctx, req.(*QueryViewVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ViewVersionDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_QueryViewVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryViewVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageQueryViewVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryViewVersion(ctx, req.(*QueryViewVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ViewVersionRowsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_CountViewVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryViewVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageCountViewVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CountViewVersion(ctx, req.(*QueryViewVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_ListViewVersion0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListViewVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageListViewVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListViewVersion(ctx, req.(*ListViewVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ViewVersionListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManage_EditViewVersionMetadata0_HTTP_Handler(srv SharedFrontendManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditViewVersionMetadataRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManageEditViewVersionMetadata)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditViewVersionMetadata(ctx, req.(*EditViewVersionMetadataRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ViewVersionDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
 type SharedFrontendManageHTTPClient interface {
+	// ActivateAppVersion 激活历史发布版本，保留原修订号和当前草稿
+	ActivateAppVersion(ctx context.Context, req *ActivateAppVersionRequest, opts ...http.CallOption) (rsp *AppDetailReply, err error)
+	// ActivateDataSchemaVersion 激活历史发布版本，保留原修订号和当前草稿
+	ActivateDataSchemaVersion(ctx context.Context, req *ActivateDataSchemaVersionRequest, opts ...http.CallOption) (rsp *DataSchemaDetailReply, err error)
+	// ActivateDictionaryVersion 激活历史发布版本，保留原修订号和当前草稿
+	ActivateDictionaryVersion(ctx context.Context, req *ActivateDictionaryVersionRequest, opts ...http.CallOption) (rsp *DictionaryDetailReply, err error)
+	// ActivateEntityVersion 激活历史发布版本，保留原修订号和当前草稿
+	ActivateEntityVersion(ctx context.Context, req *ActivateEntityVersionRequest, opts ...http.CallOption) (rsp *EntityDetailReply, err error)
+	// ActivateObjectVersion 激活历史发布版本，保留原修订号和当前草稿
+	ActivateObjectVersion(ctx context.Context, req *ActivateObjectVersionRequest, opts ...http.CallOption) (rsp *ObjectDetailReply, err error)
+	// ActivateViewVersion 激活历史发布版本，保留原修订号和当前草稿
+	ActivateViewVersion(ctx context.Context, req *ActivateViewVersionRequest, opts ...http.CallOption) (rsp *ViewDetailReply, err error)
+	// AddApp 创建资源及首个草稿
+	AddApp(ctx context.Context, req *AddAppRequest, opts ...http.CallOption) (rsp *AppDetailReply, err error)
+	// AddAppDraft 创建或克隆新草稿
+	AddAppDraft(ctx context.Context, req *AddAppDraftRequest, opts ...http.CallOption) (rsp *AppDetailReply, err error)
+	// AddDataSchema 创建资源及首个草稿
+	AddDataSchema(ctx context.Context, req *AddDataSchemaRequest, opts ...http.CallOption) (rsp *DataSchemaDetailReply, err error)
+	// AddDataSchemaDraft 创建或克隆新草稿
+	AddDataSchemaDraft(ctx context.Context, req *AddDataSchemaDraftRequest, opts ...http.CallOption) (rsp *DataSchemaDetailReply, err error)
+	// AddDictionary 创建资源及首个草稿
+	AddDictionary(ctx context.Context, req *AddDictionaryRequest, opts ...http.CallOption) (rsp *DictionaryDetailReply, err error)
+	// AddDictionaryDraft 创建或克隆新草稿
+	AddDictionaryDraft(ctx context.Context, req *AddDictionaryDraftRequest, opts ...http.CallOption) (rsp *DictionaryDetailReply, err error)
+	// AddEntity 创建资源及首个草稿
+	AddEntity(ctx context.Context, req *AddEntityRequest, opts ...http.CallOption) (rsp *EntityDetailReply, err error)
+	// AddEntityDraft 创建或克隆新草稿
+	AddEntityDraft(ctx context.Context, req *AddEntityDraftRequest, opts ...http.CallOption) (rsp *EntityDetailReply, err error)
+	// AddObject 创建资源及首个草稿
+	AddObject(ctx context.Context, req *AddObjectRequest, opts ...http.CallOption) (rsp *ObjectDetailReply, err error)
+	// AddObjectDraft 创建或克隆新草稿
+	AddObjectDraft(ctx context.Context, req *AddObjectDraftRequest, opts ...http.CallOption) (rsp *ObjectDetailReply, err error)
+	// AddView 创建资源及首个草稿
+	AddView(ctx context.Context, req *AddViewRequest, opts ...http.CallOption) (rsp *ViewDetailReply, err error)
+	// AddViewDraft 创建或克隆新草稿
+	AddViewDraft(ctx context.Context, req *AddViewDraftRequest, opts ...http.CallOption) (rsp *ViewDetailReply, err error)
+	// CountApp 查询App数量
+	CountApp(ctx context.Context, req *QueryAppRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// CountAppVersion 查询App版本数量
+	CountAppVersion(ctx context.Context, req *QueryAppVersionRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// CountDataSchema 查询数据 Schema数量
+	CountDataSchema(ctx context.Context, req *QueryDataSchemaRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// CountDictionary 查询租户字典数量
+	CountDictionary(ctx context.Context, req *QueryDictionaryRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// CountDictionaryVersion 查询租户字典版本数量
+	CountDictionaryVersion(ctx context.Context, req *QueryDictionaryVersionRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// CountEntity 查询Entity数量
+	CountEntity(ctx context.Context, req *QueryEntityRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// CountEntityVersion 查询Entity版本数量
+	CountEntityVersion(ctx context.Context, req *QueryEntityVersionRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// CountObject 查询数据对象数量
+	CountObject(ctx context.Context, req *QueryObjectRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// CountObjectVersion 查询数据对象版本数量
+	CountObjectVersion(ctx context.Context, req *QueryObjectVersionRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// CountSchemaVersion 查询Schema 版本数量
+	CountSchemaVersion(ctx context.Context, req *QuerySchemaVersionRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// CountView 查询View数量
+	CountView(ctx context.Context, req *QueryViewRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// CountViewVersion 查询View版本数量
+	CountViewVersion(ctx context.Context, req *QueryViewVersionRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DelApp 批量删除App
+	DelApp(ctx context.Context, req *MultiAppRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DelAppDraft 删除当前草稿
+	DelAppDraft(ctx context.Context, req *DelAppDraftRequest, opts ...http.CallOption) (rsp *AppDetailReply, err error)
+	// DelDataSchema 批量删除数据 Schema
+	DelDataSchema(ctx context.Context, req *MultiDataSchemaRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DelDataSchemaDraft 删除当前草稿
+	DelDataSchemaDraft(ctx context.Context, req *DelDataSchemaDraftRequest, opts ...http.CallOption) (rsp *DataSchemaDetailReply, err error)
+	// DelDictionary 批量删除租户字典
+	DelDictionary(ctx context.Context, req *MultiDictionaryRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DelDictionaryDraft 删除当前草稿
+	DelDictionaryDraft(ctx context.Context, req *DelDictionaryDraftRequest, opts ...http.CallOption) (rsp *DictionaryDetailReply, err error)
+	// DelEntity 批量删除Entity
+	DelEntity(ctx context.Context, req *MultiEntityRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DelEntityDraft 删除当前草稿
+	DelEntityDraft(ctx context.Context, req *DelEntityDraftRequest, opts ...http.CallOption) (rsp *EntityDetailReply, err error)
+	// DelObject 批量删除数据对象
+	DelObject(ctx context.Context, req *MultiObjectRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DelObjectDraft 删除当前草稿
+	DelObjectDraft(ctx context.Context, req *DelObjectDraftRequest, opts ...http.CallOption) (rsp *ObjectDetailReply, err error)
+	// DelView 批量删除View
+	DelView(ctx context.Context, req *MultiViewRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DelViewDraft 删除当前草稿
+	DelViewDraft(ctx context.Context, req *DelViewDraftRequest, opts ...http.CallOption) (rsp *ViewDetailReply, err error)
+	// DeprecateAppVersion 废弃历史发布版本
+	DeprecateAppVersion(ctx context.Context, req *OneAppVersionRequest, opts ...http.CallOption) (rsp *AppDetailReply, err error)
+	// DeprecateDataSchemaVersion 废弃历史发布版本
+	DeprecateDataSchemaVersion(ctx context.Context, req *OneSchemaVersionRequest, opts ...http.CallOption) (rsp *DataSchemaDetailReply, err error)
+	// DeprecateDictionaryVersion 废弃历史发布版本
+	DeprecateDictionaryVersion(ctx context.Context, req *OneDictionaryVersionRequest, opts ...http.CallOption) (rsp *DictionaryDetailReply, err error)
+	// DeprecateEntityVersion 废弃历史发布版本
+	DeprecateEntityVersion(ctx context.Context, req *OneEntityVersionRequest, opts ...http.CallOption) (rsp *EntityDetailReply, err error)
+	// DeprecateObjectVersion 废弃历史发布版本
+	DeprecateObjectVersion(ctx context.Context, req *OneObjectVersionRequest, opts ...http.CallOption) (rsp *ObjectDetailReply, err error)
+	// DeprecateViewVersion 废弃历史发布版本
+	DeprecateViewVersion(ctx context.Context, req *OneViewVersionRequest, opts ...http.CallOption) (rsp *ViewDetailReply, err error)
+	// DetailApp 获取App详情
+	DetailApp(ctx context.Context, req *OneAppRequest, opts ...http.CallOption) (rsp *AppDetailReply, err error)
+	// DetailAppVersion 获取App版本详情
+	DetailAppVersion(ctx context.Context, req *OneAppVersionRequest, opts ...http.CallOption) (rsp *AppVersionDetailReply, err error)
+	// DetailDataSchema 获取数据 Schema详情
+	DetailDataSchema(ctx context.Context, req *OneDataSchemaRequest, opts ...http.CallOption) (rsp *DataSchemaDetailReply, err error)
+	// DetailDictionary 获取租户字典详情
+	DetailDictionary(ctx context.Context, req *OneDictionaryRequest, opts ...http.CallOption) (rsp *DictionaryDetailReply, err error)
+	// DetailDictionaryVersion 获取租户字典版本详情
+	DetailDictionaryVersion(ctx context.Context, req *OneDictionaryVersionRequest, opts ...http.CallOption) (rsp *DictionaryVersionDetailReply, err error)
+	// DetailEntity 获取Entity详情
+	DetailEntity(ctx context.Context, req *OneEntityRequest, opts ...http.CallOption) (rsp *EntityDetailReply, err error)
+	// DetailEntityVersion 获取Entity版本详情
+	DetailEntityVersion(ctx context.Context, req *OneEntityVersionRequest, opts ...http.CallOption) (rsp *EntityVersionDetailReply, err error)
+	// DetailObject 获取数据对象详情
+	DetailObject(ctx context.Context, req *OneObjectRequest, opts ...http.CallOption) (rsp *ObjectDetailReply, err error)
+	// DetailObjectVersion 获取数据对象版本详情
+	DetailObjectVersion(ctx context.Context, req *OneObjectVersionRequest, opts ...http.CallOption) (rsp *ObjectVersionDetailReply, err error)
+	// DetailSchemaVersion 获取Schema 版本详情
+	DetailSchemaVersion(ctx context.Context, req *OneSchemaVersionRequest, opts ...http.CallOption) (rsp *SchemaVersionDetailReply, err error)
+	// DetailView 获取View详情
+	DetailView(ctx context.Context, req *OneViewRequest, opts ...http.CallOption) (rsp *ViewDetailReply, err error)
+	// DetailViewVersion 获取View版本详情
+	DetailViewVersion(ctx context.Context, req *OneViewVersionRequest, opts ...http.CallOption) (rsp *ViewVersionDetailReply, err error)
+	// DisableApp 批量禁用App
+	DisableApp(ctx context.Context, req *MultiAppRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DisableDataSchema 批量禁用数据 Schema
+	DisableDataSchema(ctx context.Context, req *MultiDataSchemaRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DisableDictionary 批量禁用租户字典
+	DisableDictionary(ctx context.Context, req *MultiDictionaryRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DisableEntity 批量禁用Entity
+	DisableEntity(ctx context.Context, req *MultiEntityRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DisableObject 批量禁用数据对象
+	DisableObject(ctx context.Context, req *MultiObjectRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DisableView 批量禁用View
+	DisableView(ctx context.Context, req *MultiViewRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// EditAppDraft 完整编辑当前草稿
+	EditAppDraft(ctx context.Context, req *EditAppDraftRequest, opts ...http.CallOption) (rsp *AppDetailReply, err error)
+	// EditAppVersionMetadata 编辑版本控制元数据
+	EditAppVersionMetadata(ctx context.Context, req *EditAppVersionMetadataRequest, opts ...http.CallOption) (rsp *AppVersionDetailReply, err error)
+	// EditDataSchemaDraft 完整编辑当前草稿
+	EditDataSchemaDraft(ctx context.Context, req *EditDataSchemaDraftRequest, opts ...http.CallOption) (rsp *DataSchemaDetailReply, err error)
+	// EditDictionaryDraft 完整编辑当前草稿
+	EditDictionaryDraft(ctx context.Context, req *EditDictionaryDraftRequest, opts ...http.CallOption) (rsp *DictionaryDetailReply, err error)
+	// EditDictionaryVersionMetadata 编辑版本控制元数据
+	EditDictionaryVersionMetadata(ctx context.Context, req *EditDictionaryVersionMetadataRequest, opts ...http.CallOption) (rsp *DictionaryVersionDetailReply, err error)
+	// EditEntityDraft 完整编辑当前草稿
+	EditEntityDraft(ctx context.Context, req *EditEntityDraftRequest, opts ...http.CallOption) (rsp *EntityDetailReply, err error)
+	// EditEntityVersionMetadata 编辑版本控制元数据
+	EditEntityVersionMetadata(ctx context.Context, req *EditEntityVersionMetadataRequest, opts ...http.CallOption) (rsp *EntityVersionDetailReply, err error)
+	// EditObjectDraft 完整编辑当前草稿
+	EditObjectDraft(ctx context.Context, req *EditObjectDraftRequest, opts ...http.CallOption) (rsp *ObjectDetailReply, err error)
+	// EditObjectVersionMetadata 编辑版本控制元数据
+	EditObjectVersionMetadata(ctx context.Context, req *EditObjectVersionMetadataRequest, opts ...http.CallOption) (rsp *ObjectVersionDetailReply, err error)
+	// EditSchemaVersionMetadata 编辑版本控制元数据
+	EditSchemaVersionMetadata(ctx context.Context, req *EditSchemaVersionMetadataRequest, opts ...http.CallOption) (rsp *SchemaVersionDetailReply, err error)
+	// EditViewDraft 完整编辑当前草稿
+	EditViewDraft(ctx context.Context, req *EditViewDraftRequest, opts ...http.CallOption) (rsp *ViewDetailReply, err error)
+	// EditViewVersionMetadata 编辑版本控制元数据
+	EditViewVersionMetadata(ctx context.Context, req *EditViewVersionMetadataRequest, opts ...http.CallOption) (rsp *ViewVersionDetailReply, err error)
+	// EnableApp 批量启用App
+	EnableApp(ctx context.Context, req *MultiAppRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// EnableDataSchema 批量启用数据 Schema
+	EnableDataSchema(ctx context.Context, req *MultiDataSchemaRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// EnableDictionary 批量启用租户字典
+	EnableDictionary(ctx context.Context, req *MultiDictionaryRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// EnableEntity 批量启用Entity
+	EnableEntity(ctx context.Context, req *MultiEntityRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// EnableObject 批量启用数据对象
+	EnableObject(ctx context.Context, req *MultiObjectRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// EnableView 批量启用View
+	EnableView(ctx context.Context, req *MultiViewRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// Health 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	// ListApp 获取App列表
+	ListApp(ctx context.Context, req *ListAppRequest, opts ...http.CallOption) (rsp *AppListReply, err error)
+	// ListAppVersion 获取App版本列表
+	ListAppVersion(ctx context.Context, req *ListAppVersionRequest, opts ...http.CallOption) (rsp *AppVersionListReply, err error)
+	// ListDataSchema 获取数据 Schema列表
+	ListDataSchema(ctx context.Context, req *ListDataSchemaRequest, opts ...http.CallOption) (rsp *DataSchemaListReply, err error)
+	// ListDictionary 获取租户字典列表
+	ListDictionary(ctx context.Context, req *ListDictionaryRequest, opts ...http.CallOption) (rsp *DictionaryListReply, err error)
+	// ListDictionaryVersion 获取租户字典版本列表
+	ListDictionaryVersion(ctx context.Context, req *ListDictionaryVersionRequest, opts ...http.CallOption) (rsp *DictionaryVersionListReply, err error)
+	// ListEntity 获取Entity列表
+	ListEntity(ctx context.Context, req *ListEntityRequest, opts ...http.CallOption) (rsp *EntityListReply, err error)
+	// ListEntityVersion 获取Entity版本列表
+	ListEntityVersion(ctx context.Context, req *ListEntityVersionRequest, opts ...http.CallOption) (rsp *EntityVersionListReply, err error)
+	// ListObject 获取数据对象列表
+	ListObject(ctx context.Context, req *ListObjectRequest, opts ...http.CallOption) (rsp *ObjectListReply, err error)
+	// ListObjectVersion 获取数据对象版本列表
+	ListObjectVersion(ctx context.Context, req *ListObjectVersionRequest, opts ...http.CallOption) (rsp *ObjectVersionListReply, err error)
+	// ListSchemaVersion 获取Schema 版本列表
+	ListSchemaVersion(ctx context.Context, req *ListSchemaVersionRequest, opts ...http.CallOption) (rsp *SchemaVersionListReply, err error)
+	// ListView 获取View列表
+	ListView(ctx context.Context, req *ListViewRequest, opts ...http.CallOption) (rsp *ViewListReply, err error)
+	// ListViewVersion 获取View版本列表
+	ListViewVersion(ctx context.Context, req *ListViewVersionRequest, opts ...http.CallOption) (rsp *ViewVersionListReply, err error)
+	// MultiApp 获取多个App详情
+	MultiApp(ctx context.Context, req *MultiAppRequest, opts ...http.CallOption) (rsp *AppMultiReply, err error)
+	// MultiAppVersion 获取多个App版本详情
+	MultiAppVersion(ctx context.Context, req *MultiAppVersionRequest, opts ...http.CallOption) (rsp *AppVersionMultiReply, err error)
+	// MultiDataSchema 获取多个数据 Schema详情
+	MultiDataSchema(ctx context.Context, req *MultiDataSchemaRequest, opts ...http.CallOption) (rsp *DataSchemaMultiReply, err error)
+	// MultiDictionary 获取多个租户字典详情
+	MultiDictionary(ctx context.Context, req *MultiDictionaryRequest, opts ...http.CallOption) (rsp *DictionaryMultiReply, err error)
+	// MultiDictionaryVersion 获取多个租户字典版本详情
+	MultiDictionaryVersion(ctx context.Context, req *MultiDictionaryVersionRequest, opts ...http.CallOption) (rsp *DictionaryVersionMultiReply, err error)
+	// MultiEntity 获取多个Entity详情
+	MultiEntity(ctx context.Context, req *MultiEntityRequest, opts ...http.CallOption) (rsp *EntityMultiReply, err error)
+	// MultiEntityVersion 获取多个Entity版本详情
+	MultiEntityVersion(ctx context.Context, req *MultiEntityVersionRequest, opts ...http.CallOption) (rsp *EntityVersionMultiReply, err error)
+	// MultiObject 获取多个数据对象详情
+	MultiObject(ctx context.Context, req *MultiObjectRequest, opts ...http.CallOption) (rsp *ObjectMultiReply, err error)
+	// MultiObjectVersion 获取多个数据对象版本详情
+	MultiObjectVersion(ctx context.Context, req *MultiObjectVersionRequest, opts ...http.CallOption) (rsp *ObjectVersionMultiReply, err error)
+	// MultiSchemaVersion 获取多个Schema 版本详情
+	MultiSchemaVersion(ctx context.Context, req *MultiSchemaVersionRequest, opts ...http.CallOption) (rsp *SchemaVersionMultiReply, err error)
+	// MultiView 获取多个View详情
+	MultiView(ctx context.Context, req *MultiViewRequest, opts ...http.CallOption) (rsp *ViewMultiReply, err error)
+	// MultiViewVersion 获取多个View版本详情
+	MultiViewVersion(ctx context.Context, req *MultiViewVersionRequest, opts ...http.CallOption) (rsp *ViewVersionMultiReply, err error)
+	// PublishAppDraft 发布当前草稿
+	PublishAppDraft(ctx context.Context, req *PublishAppDraftRequest, opts ...http.CallOption) (rsp *AppDetailReply, err error)
+	// PublishDataSchemaDraft 发布当前草稿
+	PublishDataSchemaDraft(ctx context.Context, req *PublishDataSchemaDraftRequest, opts ...http.CallOption) (rsp *DataSchemaDetailReply, err error)
+	// PublishDictionaryDraft 发布当前草稿
+	PublishDictionaryDraft(ctx context.Context, req *PublishDictionaryDraftRequest, opts ...http.CallOption) (rsp *DictionaryDetailReply, err error)
+	// PublishEntityDraft 发布当前草稿
+	PublishEntityDraft(ctx context.Context, req *PublishEntityDraftRequest, opts ...http.CallOption) (rsp *EntityDetailReply, err error)
+	// PublishObjectDraft 发布当前草稿
+	PublishObjectDraft(ctx context.Context, req *PublishObjectDraftRequest, opts ...http.CallOption) (rsp *ObjectDetailReply, err error)
+	// PublishViewDraft 发布当前草稿
+	PublishViewDraft(ctx context.Context, req *PublishViewDraftRequest, opts ...http.CallOption) (rsp *ViewDetailReply, err error)
+	// QueryApp 查询App
+	QueryApp(ctx context.Context, req *QueryAppRequest, opts ...http.CallOption) (rsp *AppRowsReply, err error)
+	// QueryAppVersion 查询App版本
+	QueryAppVersion(ctx context.Context, req *QueryAppVersionRequest, opts ...http.CallOption) (rsp *AppVersionRowsReply, err error)
+	// QueryDataSchema 查询数据 Schema
+	QueryDataSchema(ctx context.Context, req *QueryDataSchemaRequest, opts ...http.CallOption) (rsp *DataSchemaRowsReply, err error)
+	// QueryDictionary 查询租户字典
+	QueryDictionary(ctx context.Context, req *QueryDictionaryRequest, opts ...http.CallOption) (rsp *DictionaryRowsReply, err error)
+	// QueryDictionaryVersion 查询租户字典版本
+	QueryDictionaryVersion(ctx context.Context, req *QueryDictionaryVersionRequest, opts ...http.CallOption) (rsp *DictionaryVersionRowsReply, err error)
+	// QueryEntity 查询Entity
+	QueryEntity(ctx context.Context, req *QueryEntityRequest, opts ...http.CallOption) (rsp *EntityRowsReply, err error)
+	// QueryEntityVersion 查询Entity版本
+	QueryEntityVersion(ctx context.Context, req *QueryEntityVersionRequest, opts ...http.CallOption) (rsp *EntityVersionRowsReply, err error)
+	// QueryObject 查询数据对象
+	QueryObject(ctx context.Context, req *QueryObjectRequest, opts ...http.CallOption) (rsp *ObjectRowsReply, err error)
+	// QueryObjectVersion 查询数据对象版本
+	QueryObjectVersion(ctx context.Context, req *QueryObjectVersionRequest, opts ...http.CallOption) (rsp *ObjectVersionRowsReply, err error)
+	// QueryOneApp 查询单个App
+	QueryOneApp(ctx context.Context, req *QueryAppRequest, opts ...http.CallOption) (rsp *AppDetailReply, err error)
+	// QueryOneAppVersion 查询单个App版本
+	QueryOneAppVersion(ctx context.Context, req *QueryAppVersionRequest, opts ...http.CallOption) (rsp *AppVersionDetailReply, err error)
+	// QueryOneDataSchema 查询单个数据 Schema
+	QueryOneDataSchema(ctx context.Context, req *QueryDataSchemaRequest, opts ...http.CallOption) (rsp *DataSchemaDetailReply, err error)
+	// QueryOneDictionary 查询单个租户字典
+	QueryOneDictionary(ctx context.Context, req *QueryDictionaryRequest, opts ...http.CallOption) (rsp *DictionaryDetailReply, err error)
+	// QueryOneDictionaryVersion 查询单个租户字典版本
+	QueryOneDictionaryVersion(ctx context.Context, req *QueryDictionaryVersionRequest, opts ...http.CallOption) (rsp *DictionaryVersionDetailReply, err error)
+	// QueryOneEntity 查询单个Entity
+	QueryOneEntity(ctx context.Context, req *QueryEntityRequest, opts ...http.CallOption) (rsp *EntityDetailReply, err error)
+	// QueryOneEntityVersion 查询单个Entity版本
+	QueryOneEntityVersion(ctx context.Context, req *QueryEntityVersionRequest, opts ...http.CallOption) (rsp *EntityVersionDetailReply, err error)
+	// QueryOneObject 查询单个数据对象
+	QueryOneObject(ctx context.Context, req *QueryObjectRequest, opts ...http.CallOption) (rsp *ObjectDetailReply, err error)
+	// QueryOneObjectVersion 查询单个数据对象版本
+	QueryOneObjectVersion(ctx context.Context, req *QueryObjectVersionRequest, opts ...http.CallOption) (rsp *ObjectVersionDetailReply, err error)
+	// QueryOneSchemaVersion 查询单个Schema 版本
+	QueryOneSchemaVersion(ctx context.Context, req *QuerySchemaVersionRequest, opts ...http.CallOption) (rsp *SchemaVersionDetailReply, err error)
+	// QueryOneView 查询单个View
+	QueryOneView(ctx context.Context, req *QueryViewRequest, opts ...http.CallOption) (rsp *ViewDetailReply, err error)
+	// QueryOneViewVersion 查询单个View版本
+	QueryOneViewVersion(ctx context.Context, req *QueryViewVersionRequest, opts ...http.CallOption) (rsp *ViewVersionDetailReply, err error)
+	// QuerySchemaVersion 查询Schema 版本
+	QuerySchemaVersion(ctx context.Context, req *QuerySchemaVersionRequest, opts ...http.CallOption) (rsp *SchemaVersionRowsReply, err error)
+	// QueryView 查询View
+	QueryView(ctx context.Context, req *QueryViewRequest, opts ...http.CallOption) (rsp *ViewRowsReply, err error)
+	// QueryViewVersion 查询View版本
+	QueryViewVersion(ctx context.Context, req *QueryViewVersionRequest, opts ...http.CallOption) (rsp *ViewVersionRowsReply, err error)
+	// RestoreApp 恢复App归档
+	RestoreApp(ctx context.Context, req *RestoreAppRequest, opts ...http.CallOption) (rsp *AppDetailReply, err error)
+	// RestoreDataSchema 恢复数据 Schema归档
+	RestoreDataSchema(ctx context.Context, req *RestoreDataSchemaRequest, opts ...http.CallOption) (rsp *DataSchemaDetailReply, err error)
+	// RestoreDictionary 恢复租户字典归档
+	RestoreDictionary(ctx context.Context, req *RestoreDictionaryRequest, opts ...http.CallOption) (rsp *DictionaryDetailReply, err error)
+	// RestoreEntity 恢复Entity归档
+	RestoreEntity(ctx context.Context, req *RestoreEntityRequest, opts ...http.CallOption) (rsp *EntityDetailReply, err error)
+	// RestoreObject 恢复数据对象归档
+	RestoreObject(ctx context.Context, req *RestoreObjectRequest, opts ...http.CallOption) (rsp *ObjectDetailReply, err error)
+	// RestoreView 恢复View归档
+	RestoreView(ctx context.Context, req *RestoreViewRequest, opts ...http.CallOption) (rsp *ViewDetailReply, err error)
 }
 
 type SharedFrontendManageHTTPClientImpl struct {
@@ -61,6 +3661,1506 @@ type SharedFrontendManageHTTPClientImpl struct {
 
 func NewSharedFrontendManageHTTPClient(client *http.Client) SharedFrontendManageHTTPClient {
 	return &SharedFrontendManageHTTPClientImpl{client}
+}
+
+// ActivateAppVersion 激活历史发布版本，保留原修订号和当前草稿
+func (c *SharedFrontendManageHTTPClientImpl) ActivateAppVersion(ctx context.Context, in *ActivateAppVersionRequest, opts ...http.CallOption) (*AppDetailReply, error) {
+	var out AppDetailReply
+	pattern := "/api/shared/frontend/manage/app/activateVersion"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageActivateAppVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ActivateDataSchemaVersion 激活历史发布版本，保留原修订号和当前草稿
+func (c *SharedFrontendManageHTTPClientImpl) ActivateDataSchemaVersion(ctx context.Context, in *ActivateDataSchemaVersionRequest, opts ...http.CallOption) (*DataSchemaDetailReply, error) {
+	var out DataSchemaDetailReply
+	pattern := "/api/shared/frontend/manage/dataSchema/activateVersion"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageActivateDataSchemaVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ActivateDictionaryVersion 激活历史发布版本，保留原修订号和当前草稿
+func (c *SharedFrontendManageHTTPClientImpl) ActivateDictionaryVersion(ctx context.Context, in *ActivateDictionaryVersionRequest, opts ...http.CallOption) (*DictionaryDetailReply, error) {
+	var out DictionaryDetailReply
+	pattern := "/api/shared/frontend/manage/dictionary/activateVersion"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageActivateDictionaryVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ActivateEntityVersion 激活历史发布版本，保留原修订号和当前草稿
+func (c *SharedFrontendManageHTTPClientImpl) ActivateEntityVersion(ctx context.Context, in *ActivateEntityVersionRequest, opts ...http.CallOption) (*EntityDetailReply, error) {
+	var out EntityDetailReply
+	pattern := "/api/shared/frontend/manage/entity/activateVersion"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageActivateEntityVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ActivateObjectVersion 激活历史发布版本，保留原修订号和当前草稿
+func (c *SharedFrontendManageHTTPClientImpl) ActivateObjectVersion(ctx context.Context, in *ActivateObjectVersionRequest, opts ...http.CallOption) (*ObjectDetailReply, error) {
+	var out ObjectDetailReply
+	pattern := "/api/shared/frontend/manage/object/activateVersion"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageActivateObjectVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ActivateViewVersion 激活历史发布版本，保留原修订号和当前草稿
+func (c *SharedFrontendManageHTTPClientImpl) ActivateViewVersion(ctx context.Context, in *ActivateViewVersionRequest, opts ...http.CallOption) (*ViewDetailReply, error) {
+	var out ViewDetailReply
+	pattern := "/api/shared/frontend/manage/view/activateVersion"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageActivateViewVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddApp 创建资源及首个草稿
+func (c *SharedFrontendManageHTTPClientImpl) AddApp(ctx context.Context, in *AddAppRequest, opts ...http.CallOption) (*AppDetailReply, error) {
+	var out AppDetailReply
+	pattern := "/api/shared/frontend/manage/app/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageAddApp),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddAppDraft 创建或克隆新草稿
+func (c *SharedFrontendManageHTTPClientImpl) AddAppDraft(ctx context.Context, in *AddAppDraftRequest, opts ...http.CallOption) (*AppDetailReply, error) {
+	var out AppDetailReply
+	pattern := "/api/shared/frontend/manage/app/addDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageAddAppDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddDataSchema 创建资源及首个草稿
+func (c *SharedFrontendManageHTTPClientImpl) AddDataSchema(ctx context.Context, in *AddDataSchemaRequest, opts ...http.CallOption) (*DataSchemaDetailReply, error) {
+	var out DataSchemaDetailReply
+	pattern := "/api/shared/frontend/manage/dataSchema/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageAddDataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddDataSchemaDraft 创建或克隆新草稿
+func (c *SharedFrontendManageHTTPClientImpl) AddDataSchemaDraft(ctx context.Context, in *AddDataSchemaDraftRequest, opts ...http.CallOption) (*DataSchemaDetailReply, error) {
+	var out DataSchemaDetailReply
+	pattern := "/api/shared/frontend/manage/dataSchema/addDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageAddDataSchemaDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddDictionary 创建资源及首个草稿
+func (c *SharedFrontendManageHTTPClientImpl) AddDictionary(ctx context.Context, in *AddDictionaryRequest, opts ...http.CallOption) (*DictionaryDetailReply, error) {
+	var out DictionaryDetailReply
+	pattern := "/api/shared/frontend/manage/dictionary/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageAddDictionary),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddDictionaryDraft 创建或克隆新草稿
+func (c *SharedFrontendManageHTTPClientImpl) AddDictionaryDraft(ctx context.Context, in *AddDictionaryDraftRequest, opts ...http.CallOption) (*DictionaryDetailReply, error) {
+	var out DictionaryDetailReply
+	pattern := "/api/shared/frontend/manage/dictionary/addDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageAddDictionaryDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddEntity 创建资源及首个草稿
+func (c *SharedFrontendManageHTTPClientImpl) AddEntity(ctx context.Context, in *AddEntityRequest, opts ...http.CallOption) (*EntityDetailReply, error) {
+	var out EntityDetailReply
+	pattern := "/api/shared/frontend/manage/entity/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageAddEntity),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddEntityDraft 创建或克隆新草稿
+func (c *SharedFrontendManageHTTPClientImpl) AddEntityDraft(ctx context.Context, in *AddEntityDraftRequest, opts ...http.CallOption) (*EntityDetailReply, error) {
+	var out EntityDetailReply
+	pattern := "/api/shared/frontend/manage/entity/addDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageAddEntityDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddObject 创建资源及首个草稿
+func (c *SharedFrontendManageHTTPClientImpl) AddObject(ctx context.Context, in *AddObjectRequest, opts ...http.CallOption) (*ObjectDetailReply, error) {
+	var out ObjectDetailReply
+	pattern := "/api/shared/frontend/manage/object/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageAddObject),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddObjectDraft 创建或克隆新草稿
+func (c *SharedFrontendManageHTTPClientImpl) AddObjectDraft(ctx context.Context, in *AddObjectDraftRequest, opts ...http.CallOption) (*ObjectDetailReply, error) {
+	var out ObjectDetailReply
+	pattern := "/api/shared/frontend/manage/object/addDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageAddObjectDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddView 创建资源及首个草稿
+func (c *SharedFrontendManageHTTPClientImpl) AddView(ctx context.Context, in *AddViewRequest, opts ...http.CallOption) (*ViewDetailReply, error) {
+	var out ViewDetailReply
+	pattern := "/api/shared/frontend/manage/view/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageAddView),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddViewDraft 创建或克隆新草稿
+func (c *SharedFrontendManageHTTPClientImpl) AddViewDraft(ctx context.Context, in *AddViewDraftRequest, opts ...http.CallOption) (*ViewDetailReply, error) {
+	var out ViewDetailReply
+	pattern := "/api/shared/frontend/manage/view/addDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageAddViewDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CountApp 查询App数量
+func (c *SharedFrontendManageHTTPClientImpl) CountApp(ctx context.Context, in *QueryAppRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/frontend/manage/app/count"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageCountApp),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CountAppVersion 查询App版本数量
+func (c *SharedFrontendManageHTTPClientImpl) CountAppVersion(ctx context.Context, in *QueryAppVersionRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/frontend/manage/appVersion/count"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageCountAppVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CountDataSchema 查询数据 Schema数量
+func (c *SharedFrontendManageHTTPClientImpl) CountDataSchema(ctx context.Context, in *QueryDataSchemaRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/frontend/manage/dataSchema/count"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageCountDataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CountDictionary 查询租户字典数量
+func (c *SharedFrontendManageHTTPClientImpl) CountDictionary(ctx context.Context, in *QueryDictionaryRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/frontend/manage/dictionary/count"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageCountDictionary),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CountDictionaryVersion 查询租户字典版本数量
+func (c *SharedFrontendManageHTTPClientImpl) CountDictionaryVersion(ctx context.Context, in *QueryDictionaryVersionRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/frontend/manage/dictionaryVersion/count"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageCountDictionaryVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CountEntity 查询Entity数量
+func (c *SharedFrontendManageHTTPClientImpl) CountEntity(ctx context.Context, in *QueryEntityRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/frontend/manage/entity/count"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageCountEntity),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CountEntityVersion 查询Entity版本数量
+func (c *SharedFrontendManageHTTPClientImpl) CountEntityVersion(ctx context.Context, in *QueryEntityVersionRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/frontend/manage/entityVersion/count"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageCountEntityVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CountObject 查询数据对象数量
+func (c *SharedFrontendManageHTTPClientImpl) CountObject(ctx context.Context, in *QueryObjectRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/frontend/manage/object/count"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageCountObject),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CountObjectVersion 查询数据对象版本数量
+func (c *SharedFrontendManageHTTPClientImpl) CountObjectVersion(ctx context.Context, in *QueryObjectVersionRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/frontend/manage/objectVersion/count"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageCountObjectVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CountSchemaVersion 查询Schema 版本数量
+func (c *SharedFrontendManageHTTPClientImpl) CountSchemaVersion(ctx context.Context, in *QuerySchemaVersionRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/frontend/manage/schemaVersion/count"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageCountSchemaVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CountView 查询View数量
+func (c *SharedFrontendManageHTTPClientImpl) CountView(ctx context.Context, in *QueryViewRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/frontend/manage/view/count"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageCountView),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CountViewVersion 查询View版本数量
+func (c *SharedFrontendManageHTTPClientImpl) CountViewVersion(ctx context.Context, in *QueryViewVersionRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/frontend/manage/viewVersion/count"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageCountViewVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelApp 批量删除App
+func (c *SharedFrontendManageHTTPClientImpl) DelApp(ctx context.Context, in *MultiAppRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/frontend/manage/app/del"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDelApp),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelAppDraft 删除当前草稿
+func (c *SharedFrontendManageHTTPClientImpl) DelAppDraft(ctx context.Context, in *DelAppDraftRequest, opts ...http.CallOption) (*AppDetailReply, error) {
+	var out AppDetailReply
+	pattern := "/api/shared/frontend/manage/app/delDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDelAppDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelDataSchema 批量删除数据 Schema
+func (c *SharedFrontendManageHTTPClientImpl) DelDataSchema(ctx context.Context, in *MultiDataSchemaRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/frontend/manage/dataSchema/del"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDelDataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelDataSchemaDraft 删除当前草稿
+func (c *SharedFrontendManageHTTPClientImpl) DelDataSchemaDraft(ctx context.Context, in *DelDataSchemaDraftRequest, opts ...http.CallOption) (*DataSchemaDetailReply, error) {
+	var out DataSchemaDetailReply
+	pattern := "/api/shared/frontend/manage/dataSchema/delDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDelDataSchemaDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelDictionary 批量删除租户字典
+func (c *SharedFrontendManageHTTPClientImpl) DelDictionary(ctx context.Context, in *MultiDictionaryRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/frontend/manage/dictionary/del"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDelDictionary),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelDictionaryDraft 删除当前草稿
+func (c *SharedFrontendManageHTTPClientImpl) DelDictionaryDraft(ctx context.Context, in *DelDictionaryDraftRequest, opts ...http.CallOption) (*DictionaryDetailReply, error) {
+	var out DictionaryDetailReply
+	pattern := "/api/shared/frontend/manage/dictionary/delDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDelDictionaryDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelEntity 批量删除Entity
+func (c *SharedFrontendManageHTTPClientImpl) DelEntity(ctx context.Context, in *MultiEntityRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/frontend/manage/entity/del"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDelEntity),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelEntityDraft 删除当前草稿
+func (c *SharedFrontendManageHTTPClientImpl) DelEntityDraft(ctx context.Context, in *DelEntityDraftRequest, opts ...http.CallOption) (*EntityDetailReply, error) {
+	var out EntityDetailReply
+	pattern := "/api/shared/frontend/manage/entity/delDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDelEntityDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelObject 批量删除数据对象
+func (c *SharedFrontendManageHTTPClientImpl) DelObject(ctx context.Context, in *MultiObjectRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/frontend/manage/object/del"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDelObject),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelObjectDraft 删除当前草稿
+func (c *SharedFrontendManageHTTPClientImpl) DelObjectDraft(ctx context.Context, in *DelObjectDraftRequest, opts ...http.CallOption) (*ObjectDetailReply, error) {
+	var out ObjectDetailReply
+	pattern := "/api/shared/frontend/manage/object/delDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDelObjectDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelView 批量删除View
+func (c *SharedFrontendManageHTTPClientImpl) DelView(ctx context.Context, in *MultiViewRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/frontend/manage/view/del"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDelView),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelViewDraft 删除当前草稿
+func (c *SharedFrontendManageHTTPClientImpl) DelViewDraft(ctx context.Context, in *DelViewDraftRequest, opts ...http.CallOption) (*ViewDetailReply, error) {
+	var out ViewDetailReply
+	pattern := "/api/shared/frontend/manage/view/delDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDelViewDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DeprecateAppVersion 废弃历史发布版本
+func (c *SharedFrontendManageHTTPClientImpl) DeprecateAppVersion(ctx context.Context, in *OneAppVersionRequest, opts ...http.CallOption) (*AppDetailReply, error) {
+	var out AppDetailReply
+	pattern := "/api/shared/frontend/manage/app/deprecateVersion"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDeprecateAppVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DeprecateDataSchemaVersion 废弃历史发布版本
+func (c *SharedFrontendManageHTTPClientImpl) DeprecateDataSchemaVersion(ctx context.Context, in *OneSchemaVersionRequest, opts ...http.CallOption) (*DataSchemaDetailReply, error) {
+	var out DataSchemaDetailReply
+	pattern := "/api/shared/frontend/manage/dataSchema/deprecateVersion"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDeprecateDataSchemaVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DeprecateDictionaryVersion 废弃历史发布版本
+func (c *SharedFrontendManageHTTPClientImpl) DeprecateDictionaryVersion(ctx context.Context, in *OneDictionaryVersionRequest, opts ...http.CallOption) (*DictionaryDetailReply, error) {
+	var out DictionaryDetailReply
+	pattern := "/api/shared/frontend/manage/dictionary/deprecateVersion"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDeprecateDictionaryVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DeprecateEntityVersion 废弃历史发布版本
+func (c *SharedFrontendManageHTTPClientImpl) DeprecateEntityVersion(ctx context.Context, in *OneEntityVersionRequest, opts ...http.CallOption) (*EntityDetailReply, error) {
+	var out EntityDetailReply
+	pattern := "/api/shared/frontend/manage/entity/deprecateVersion"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDeprecateEntityVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DeprecateObjectVersion 废弃历史发布版本
+func (c *SharedFrontendManageHTTPClientImpl) DeprecateObjectVersion(ctx context.Context, in *OneObjectVersionRequest, opts ...http.CallOption) (*ObjectDetailReply, error) {
+	var out ObjectDetailReply
+	pattern := "/api/shared/frontend/manage/object/deprecateVersion"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDeprecateObjectVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DeprecateViewVersion 废弃历史发布版本
+func (c *SharedFrontendManageHTTPClientImpl) DeprecateViewVersion(ctx context.Context, in *OneViewVersionRequest, opts ...http.CallOption) (*ViewDetailReply, error) {
+	var out ViewDetailReply
+	pattern := "/api/shared/frontend/manage/view/deprecateVersion"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDeprecateViewVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailApp 获取App详情
+func (c *SharedFrontendManageHTTPClientImpl) DetailApp(ctx context.Context, in *OneAppRequest, opts ...http.CallOption) (*AppDetailReply, error) {
+	var out AppDetailReply
+	pattern := "/api/shared/frontend/manage/app/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDetailApp),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailAppVersion 获取App版本详情
+func (c *SharedFrontendManageHTTPClientImpl) DetailAppVersion(ctx context.Context, in *OneAppVersionRequest, opts ...http.CallOption) (*AppVersionDetailReply, error) {
+	var out AppVersionDetailReply
+	pattern := "/api/shared/frontend/manage/appVersion/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDetailAppVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailDataSchema 获取数据 Schema详情
+func (c *SharedFrontendManageHTTPClientImpl) DetailDataSchema(ctx context.Context, in *OneDataSchemaRequest, opts ...http.CallOption) (*DataSchemaDetailReply, error) {
+	var out DataSchemaDetailReply
+	pattern := "/api/shared/frontend/manage/dataSchema/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDetailDataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailDictionary 获取租户字典详情
+func (c *SharedFrontendManageHTTPClientImpl) DetailDictionary(ctx context.Context, in *OneDictionaryRequest, opts ...http.CallOption) (*DictionaryDetailReply, error) {
+	var out DictionaryDetailReply
+	pattern := "/api/shared/frontend/manage/dictionary/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDetailDictionary),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailDictionaryVersion 获取租户字典版本详情
+func (c *SharedFrontendManageHTTPClientImpl) DetailDictionaryVersion(ctx context.Context, in *OneDictionaryVersionRequest, opts ...http.CallOption) (*DictionaryVersionDetailReply, error) {
+	var out DictionaryVersionDetailReply
+	pattern := "/api/shared/frontend/manage/dictionaryVersion/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDetailDictionaryVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailEntity 获取Entity详情
+func (c *SharedFrontendManageHTTPClientImpl) DetailEntity(ctx context.Context, in *OneEntityRequest, opts ...http.CallOption) (*EntityDetailReply, error) {
+	var out EntityDetailReply
+	pattern := "/api/shared/frontend/manage/entity/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDetailEntity),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailEntityVersion 获取Entity版本详情
+func (c *SharedFrontendManageHTTPClientImpl) DetailEntityVersion(ctx context.Context, in *OneEntityVersionRequest, opts ...http.CallOption) (*EntityVersionDetailReply, error) {
+	var out EntityVersionDetailReply
+	pattern := "/api/shared/frontend/manage/entityVersion/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDetailEntityVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailObject 获取数据对象详情
+func (c *SharedFrontendManageHTTPClientImpl) DetailObject(ctx context.Context, in *OneObjectRequest, opts ...http.CallOption) (*ObjectDetailReply, error) {
+	var out ObjectDetailReply
+	pattern := "/api/shared/frontend/manage/object/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDetailObject),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailObjectVersion 获取数据对象版本详情
+func (c *SharedFrontendManageHTTPClientImpl) DetailObjectVersion(ctx context.Context, in *OneObjectVersionRequest, opts ...http.CallOption) (*ObjectVersionDetailReply, error) {
+	var out ObjectVersionDetailReply
+	pattern := "/api/shared/frontend/manage/objectVersion/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDetailObjectVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailSchemaVersion 获取Schema 版本详情
+func (c *SharedFrontendManageHTTPClientImpl) DetailSchemaVersion(ctx context.Context, in *OneSchemaVersionRequest, opts ...http.CallOption) (*SchemaVersionDetailReply, error) {
+	var out SchemaVersionDetailReply
+	pattern := "/api/shared/frontend/manage/schemaVersion/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDetailSchemaVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailView 获取View详情
+func (c *SharedFrontendManageHTTPClientImpl) DetailView(ctx context.Context, in *OneViewRequest, opts ...http.CallOption) (*ViewDetailReply, error) {
+	var out ViewDetailReply
+	pattern := "/api/shared/frontend/manage/view/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDetailView),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailViewVersion 获取View版本详情
+func (c *SharedFrontendManageHTTPClientImpl) DetailViewVersion(ctx context.Context, in *OneViewVersionRequest, opts ...http.CallOption) (*ViewVersionDetailReply, error) {
+	var out ViewVersionDetailReply
+	pattern := "/api/shared/frontend/manage/viewVersion/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDetailViewVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DisableApp 批量禁用App
+func (c *SharedFrontendManageHTTPClientImpl) DisableApp(ctx context.Context, in *MultiAppRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/frontend/manage/app/disable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDisableApp),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DisableDataSchema 批量禁用数据 Schema
+func (c *SharedFrontendManageHTTPClientImpl) DisableDataSchema(ctx context.Context, in *MultiDataSchemaRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/frontend/manage/dataSchema/disable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDisableDataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DisableDictionary 批量禁用租户字典
+func (c *SharedFrontendManageHTTPClientImpl) DisableDictionary(ctx context.Context, in *MultiDictionaryRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/frontend/manage/dictionary/disable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDisableDictionary),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DisableEntity 批量禁用Entity
+func (c *SharedFrontendManageHTTPClientImpl) DisableEntity(ctx context.Context, in *MultiEntityRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/frontend/manage/entity/disable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDisableEntity),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DisableObject 批量禁用数据对象
+func (c *SharedFrontendManageHTTPClientImpl) DisableObject(ctx context.Context, in *MultiObjectRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/frontend/manage/object/disable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDisableObject),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DisableView 批量禁用View
+func (c *SharedFrontendManageHTTPClientImpl) DisableView(ctx context.Context, in *MultiViewRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/frontend/manage/view/disable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageDisableView),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditAppDraft 完整编辑当前草稿
+func (c *SharedFrontendManageHTTPClientImpl) EditAppDraft(ctx context.Context, in *EditAppDraftRequest, opts ...http.CallOption) (*AppDetailReply, error) {
+	var out AppDetailReply
+	pattern := "/api/shared/frontend/manage/app/editDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageEditAppDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditAppVersionMetadata 编辑版本控制元数据
+func (c *SharedFrontendManageHTTPClientImpl) EditAppVersionMetadata(ctx context.Context, in *EditAppVersionMetadataRequest, opts ...http.CallOption) (*AppVersionDetailReply, error) {
+	var out AppVersionDetailReply
+	pattern := "/api/shared/frontend/manage/appVersion/editMetadata"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageEditAppVersionMetadata),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditDataSchemaDraft 完整编辑当前草稿
+func (c *SharedFrontendManageHTTPClientImpl) EditDataSchemaDraft(ctx context.Context, in *EditDataSchemaDraftRequest, opts ...http.CallOption) (*DataSchemaDetailReply, error) {
+	var out DataSchemaDetailReply
+	pattern := "/api/shared/frontend/manage/dataSchema/editDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageEditDataSchemaDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditDictionaryDraft 完整编辑当前草稿
+func (c *SharedFrontendManageHTTPClientImpl) EditDictionaryDraft(ctx context.Context, in *EditDictionaryDraftRequest, opts ...http.CallOption) (*DictionaryDetailReply, error) {
+	var out DictionaryDetailReply
+	pattern := "/api/shared/frontend/manage/dictionary/editDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageEditDictionaryDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditDictionaryVersionMetadata 编辑版本控制元数据
+func (c *SharedFrontendManageHTTPClientImpl) EditDictionaryVersionMetadata(ctx context.Context, in *EditDictionaryVersionMetadataRequest, opts ...http.CallOption) (*DictionaryVersionDetailReply, error) {
+	var out DictionaryVersionDetailReply
+	pattern := "/api/shared/frontend/manage/dictionaryVersion/editMetadata"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageEditDictionaryVersionMetadata),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditEntityDraft 完整编辑当前草稿
+func (c *SharedFrontendManageHTTPClientImpl) EditEntityDraft(ctx context.Context, in *EditEntityDraftRequest, opts ...http.CallOption) (*EntityDetailReply, error) {
+	var out EntityDetailReply
+	pattern := "/api/shared/frontend/manage/entity/editDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageEditEntityDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditEntityVersionMetadata 编辑版本控制元数据
+func (c *SharedFrontendManageHTTPClientImpl) EditEntityVersionMetadata(ctx context.Context, in *EditEntityVersionMetadataRequest, opts ...http.CallOption) (*EntityVersionDetailReply, error) {
+	var out EntityVersionDetailReply
+	pattern := "/api/shared/frontend/manage/entityVersion/editMetadata"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageEditEntityVersionMetadata),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditObjectDraft 完整编辑当前草稿
+func (c *SharedFrontendManageHTTPClientImpl) EditObjectDraft(ctx context.Context, in *EditObjectDraftRequest, opts ...http.CallOption) (*ObjectDetailReply, error) {
+	var out ObjectDetailReply
+	pattern := "/api/shared/frontend/manage/object/editDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageEditObjectDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditObjectVersionMetadata 编辑版本控制元数据
+func (c *SharedFrontendManageHTTPClientImpl) EditObjectVersionMetadata(ctx context.Context, in *EditObjectVersionMetadataRequest, opts ...http.CallOption) (*ObjectVersionDetailReply, error) {
+	var out ObjectVersionDetailReply
+	pattern := "/api/shared/frontend/manage/objectVersion/editMetadata"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageEditObjectVersionMetadata),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditSchemaVersionMetadata 编辑版本控制元数据
+func (c *SharedFrontendManageHTTPClientImpl) EditSchemaVersionMetadata(ctx context.Context, in *EditSchemaVersionMetadataRequest, opts ...http.CallOption) (*SchemaVersionDetailReply, error) {
+	var out SchemaVersionDetailReply
+	pattern := "/api/shared/frontend/manage/schemaVersion/editMetadata"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageEditSchemaVersionMetadata),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditViewDraft 完整编辑当前草稿
+func (c *SharedFrontendManageHTTPClientImpl) EditViewDraft(ctx context.Context, in *EditViewDraftRequest, opts ...http.CallOption) (*ViewDetailReply, error) {
+	var out ViewDetailReply
+	pattern := "/api/shared/frontend/manage/view/editDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageEditViewDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditViewVersionMetadata 编辑版本控制元数据
+func (c *SharedFrontendManageHTTPClientImpl) EditViewVersionMetadata(ctx context.Context, in *EditViewVersionMetadataRequest, opts ...http.CallOption) (*ViewVersionDetailReply, error) {
+	var out ViewVersionDetailReply
+	pattern := "/api/shared/frontend/manage/viewVersion/editMetadata"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageEditViewVersionMetadata),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EnableApp 批量启用App
+func (c *SharedFrontendManageHTTPClientImpl) EnableApp(ctx context.Context, in *MultiAppRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/frontend/manage/app/enable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageEnableApp),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EnableDataSchema 批量启用数据 Schema
+func (c *SharedFrontendManageHTTPClientImpl) EnableDataSchema(ctx context.Context, in *MultiDataSchemaRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/frontend/manage/dataSchema/enable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageEnableDataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EnableDictionary 批量启用租户字典
+func (c *SharedFrontendManageHTTPClientImpl) EnableDictionary(ctx context.Context, in *MultiDictionaryRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/frontend/manage/dictionary/enable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageEnableDictionary),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EnableEntity 批量启用Entity
+func (c *SharedFrontendManageHTTPClientImpl) EnableEntity(ctx context.Context, in *MultiEntityRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/frontend/manage/entity/enable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageEnableEntity),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EnableObject 批量启用数据对象
+func (c *SharedFrontendManageHTTPClientImpl) EnableObject(ctx context.Context, in *MultiObjectRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/frontend/manage/object/enable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageEnableObject),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EnableView 批量启用View
+func (c *SharedFrontendManageHTTPClientImpl) EnableView(ctx context.Context, in *MultiViewRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/frontend/manage/view/enable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageEnableView),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
 }
 
 // Health 健康检查 Health
@@ -74,6 +5174,1074 @@ func (c *SharedFrontendManageHTTPClientImpl) Health(ctx context.Context, in *emp
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListApp 获取App列表
+func (c *SharedFrontendManageHTTPClientImpl) ListApp(ctx context.Context, in *ListAppRequest, opts ...http.CallOption) (*AppListReply, error) {
+	var out AppListReply
+	pattern := "/api/shared/frontend/manage/app/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageListApp),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListAppVersion 获取App版本列表
+func (c *SharedFrontendManageHTTPClientImpl) ListAppVersion(ctx context.Context, in *ListAppVersionRequest, opts ...http.CallOption) (*AppVersionListReply, error) {
+	var out AppVersionListReply
+	pattern := "/api/shared/frontend/manage/appVersion/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageListAppVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListDataSchema 获取数据 Schema列表
+func (c *SharedFrontendManageHTTPClientImpl) ListDataSchema(ctx context.Context, in *ListDataSchemaRequest, opts ...http.CallOption) (*DataSchemaListReply, error) {
+	var out DataSchemaListReply
+	pattern := "/api/shared/frontend/manage/dataSchema/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageListDataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListDictionary 获取租户字典列表
+func (c *SharedFrontendManageHTTPClientImpl) ListDictionary(ctx context.Context, in *ListDictionaryRequest, opts ...http.CallOption) (*DictionaryListReply, error) {
+	var out DictionaryListReply
+	pattern := "/api/shared/frontend/manage/dictionary/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageListDictionary),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListDictionaryVersion 获取租户字典版本列表
+func (c *SharedFrontendManageHTTPClientImpl) ListDictionaryVersion(ctx context.Context, in *ListDictionaryVersionRequest, opts ...http.CallOption) (*DictionaryVersionListReply, error) {
+	var out DictionaryVersionListReply
+	pattern := "/api/shared/frontend/manage/dictionaryVersion/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageListDictionaryVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListEntity 获取Entity列表
+func (c *SharedFrontendManageHTTPClientImpl) ListEntity(ctx context.Context, in *ListEntityRequest, opts ...http.CallOption) (*EntityListReply, error) {
+	var out EntityListReply
+	pattern := "/api/shared/frontend/manage/entity/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageListEntity),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListEntityVersion 获取Entity版本列表
+func (c *SharedFrontendManageHTTPClientImpl) ListEntityVersion(ctx context.Context, in *ListEntityVersionRequest, opts ...http.CallOption) (*EntityVersionListReply, error) {
+	var out EntityVersionListReply
+	pattern := "/api/shared/frontend/manage/entityVersion/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageListEntityVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListObject 获取数据对象列表
+func (c *SharedFrontendManageHTTPClientImpl) ListObject(ctx context.Context, in *ListObjectRequest, opts ...http.CallOption) (*ObjectListReply, error) {
+	var out ObjectListReply
+	pattern := "/api/shared/frontend/manage/object/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageListObject),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListObjectVersion 获取数据对象版本列表
+func (c *SharedFrontendManageHTTPClientImpl) ListObjectVersion(ctx context.Context, in *ListObjectVersionRequest, opts ...http.CallOption) (*ObjectVersionListReply, error) {
+	var out ObjectVersionListReply
+	pattern := "/api/shared/frontend/manage/objectVersion/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageListObjectVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListSchemaVersion 获取Schema 版本列表
+func (c *SharedFrontendManageHTTPClientImpl) ListSchemaVersion(ctx context.Context, in *ListSchemaVersionRequest, opts ...http.CallOption) (*SchemaVersionListReply, error) {
+	var out SchemaVersionListReply
+	pattern := "/api/shared/frontend/manage/schemaVersion/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageListSchemaVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListView 获取View列表
+func (c *SharedFrontendManageHTTPClientImpl) ListView(ctx context.Context, in *ListViewRequest, opts ...http.CallOption) (*ViewListReply, error) {
+	var out ViewListReply
+	pattern := "/api/shared/frontend/manage/view/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageListView),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListViewVersion 获取View版本列表
+func (c *SharedFrontendManageHTTPClientImpl) ListViewVersion(ctx context.Context, in *ListViewVersionRequest, opts ...http.CallOption) (*ViewVersionListReply, error) {
+	var out ViewVersionListReply
+	pattern := "/api/shared/frontend/manage/viewVersion/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageListViewVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MultiApp 获取多个App详情
+func (c *SharedFrontendManageHTTPClientImpl) MultiApp(ctx context.Context, in *MultiAppRequest, opts ...http.CallOption) (*AppMultiReply, error) {
+	var out AppMultiReply
+	pattern := "/api/shared/frontend/manage/app/multi"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedFrontendManageMultiApp),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MultiAppVersion 获取多个App版本详情
+func (c *SharedFrontendManageHTTPClientImpl) MultiAppVersion(ctx context.Context, in *MultiAppVersionRequest, opts ...http.CallOption) (*AppVersionMultiReply, error) {
+	var out AppVersionMultiReply
+	pattern := "/api/shared/frontend/manage/appVersion/multi"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedFrontendManageMultiAppVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MultiDataSchema 获取多个数据 Schema详情
+func (c *SharedFrontendManageHTTPClientImpl) MultiDataSchema(ctx context.Context, in *MultiDataSchemaRequest, opts ...http.CallOption) (*DataSchemaMultiReply, error) {
+	var out DataSchemaMultiReply
+	pattern := "/api/shared/frontend/manage/dataSchema/multi"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedFrontendManageMultiDataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MultiDictionary 获取多个租户字典详情
+func (c *SharedFrontendManageHTTPClientImpl) MultiDictionary(ctx context.Context, in *MultiDictionaryRequest, opts ...http.CallOption) (*DictionaryMultiReply, error) {
+	var out DictionaryMultiReply
+	pattern := "/api/shared/frontend/manage/dictionary/multi"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedFrontendManageMultiDictionary),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MultiDictionaryVersion 获取多个租户字典版本详情
+func (c *SharedFrontendManageHTTPClientImpl) MultiDictionaryVersion(ctx context.Context, in *MultiDictionaryVersionRequest, opts ...http.CallOption) (*DictionaryVersionMultiReply, error) {
+	var out DictionaryVersionMultiReply
+	pattern := "/api/shared/frontend/manage/dictionaryVersion/multi"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedFrontendManageMultiDictionaryVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MultiEntity 获取多个Entity详情
+func (c *SharedFrontendManageHTTPClientImpl) MultiEntity(ctx context.Context, in *MultiEntityRequest, opts ...http.CallOption) (*EntityMultiReply, error) {
+	var out EntityMultiReply
+	pattern := "/api/shared/frontend/manage/entity/multi"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedFrontendManageMultiEntity),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MultiEntityVersion 获取多个Entity版本详情
+func (c *SharedFrontendManageHTTPClientImpl) MultiEntityVersion(ctx context.Context, in *MultiEntityVersionRequest, opts ...http.CallOption) (*EntityVersionMultiReply, error) {
+	var out EntityVersionMultiReply
+	pattern := "/api/shared/frontend/manage/entityVersion/multi"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedFrontendManageMultiEntityVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MultiObject 获取多个数据对象详情
+func (c *SharedFrontendManageHTTPClientImpl) MultiObject(ctx context.Context, in *MultiObjectRequest, opts ...http.CallOption) (*ObjectMultiReply, error) {
+	var out ObjectMultiReply
+	pattern := "/api/shared/frontend/manage/object/multi"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedFrontendManageMultiObject),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MultiObjectVersion 获取多个数据对象版本详情
+func (c *SharedFrontendManageHTTPClientImpl) MultiObjectVersion(ctx context.Context, in *MultiObjectVersionRequest, opts ...http.CallOption) (*ObjectVersionMultiReply, error) {
+	var out ObjectVersionMultiReply
+	pattern := "/api/shared/frontend/manage/objectVersion/multi"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedFrontendManageMultiObjectVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MultiSchemaVersion 获取多个Schema 版本详情
+func (c *SharedFrontendManageHTTPClientImpl) MultiSchemaVersion(ctx context.Context, in *MultiSchemaVersionRequest, opts ...http.CallOption) (*SchemaVersionMultiReply, error) {
+	var out SchemaVersionMultiReply
+	pattern := "/api/shared/frontend/manage/schemaVersion/multi"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedFrontendManageMultiSchemaVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MultiView 获取多个View详情
+func (c *SharedFrontendManageHTTPClientImpl) MultiView(ctx context.Context, in *MultiViewRequest, opts ...http.CallOption) (*ViewMultiReply, error) {
+	var out ViewMultiReply
+	pattern := "/api/shared/frontend/manage/view/multi"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedFrontendManageMultiView),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MultiViewVersion 获取多个View版本详情
+func (c *SharedFrontendManageHTTPClientImpl) MultiViewVersion(ctx context.Context, in *MultiViewVersionRequest, opts ...http.CallOption) (*ViewVersionMultiReply, error) {
+	var out ViewVersionMultiReply
+	pattern := "/api/shared/frontend/manage/viewVersion/multi"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedFrontendManageMultiViewVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PublishAppDraft 发布当前草稿
+func (c *SharedFrontendManageHTTPClientImpl) PublishAppDraft(ctx context.Context, in *PublishAppDraftRequest, opts ...http.CallOption) (*AppDetailReply, error) {
+	var out AppDetailReply
+	pattern := "/api/shared/frontend/manage/app/publishDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManagePublishAppDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PublishDataSchemaDraft 发布当前草稿
+func (c *SharedFrontendManageHTTPClientImpl) PublishDataSchemaDraft(ctx context.Context, in *PublishDataSchemaDraftRequest, opts ...http.CallOption) (*DataSchemaDetailReply, error) {
+	var out DataSchemaDetailReply
+	pattern := "/api/shared/frontend/manage/dataSchema/publishDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManagePublishDataSchemaDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PublishDictionaryDraft 发布当前草稿
+func (c *SharedFrontendManageHTTPClientImpl) PublishDictionaryDraft(ctx context.Context, in *PublishDictionaryDraftRequest, opts ...http.CallOption) (*DictionaryDetailReply, error) {
+	var out DictionaryDetailReply
+	pattern := "/api/shared/frontend/manage/dictionary/publishDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManagePublishDictionaryDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PublishEntityDraft 发布当前草稿
+func (c *SharedFrontendManageHTTPClientImpl) PublishEntityDraft(ctx context.Context, in *PublishEntityDraftRequest, opts ...http.CallOption) (*EntityDetailReply, error) {
+	var out EntityDetailReply
+	pattern := "/api/shared/frontend/manage/entity/publishDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManagePublishEntityDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PublishObjectDraft 发布当前草稿
+func (c *SharedFrontendManageHTTPClientImpl) PublishObjectDraft(ctx context.Context, in *PublishObjectDraftRequest, opts ...http.CallOption) (*ObjectDetailReply, error) {
+	var out ObjectDetailReply
+	pattern := "/api/shared/frontend/manage/object/publishDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManagePublishObjectDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PublishViewDraft 发布当前草稿
+func (c *SharedFrontendManageHTTPClientImpl) PublishViewDraft(ctx context.Context, in *PublishViewDraftRequest, opts ...http.CallOption) (*ViewDetailReply, error) {
+	var out ViewDetailReply
+	pattern := "/api/shared/frontend/manage/view/publishDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManagePublishViewDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryApp 查询App
+func (c *SharedFrontendManageHTTPClientImpl) QueryApp(ctx context.Context, in *QueryAppRequest, opts ...http.CallOption) (*AppRowsReply, error) {
+	var out AppRowsReply
+	pattern := "/api/shared/frontend/manage/app/query"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageQueryApp),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryAppVersion 查询App版本
+func (c *SharedFrontendManageHTTPClientImpl) QueryAppVersion(ctx context.Context, in *QueryAppVersionRequest, opts ...http.CallOption) (*AppVersionRowsReply, error) {
+	var out AppVersionRowsReply
+	pattern := "/api/shared/frontend/manage/appVersion/query"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageQueryAppVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryDataSchema 查询数据 Schema
+func (c *SharedFrontendManageHTTPClientImpl) QueryDataSchema(ctx context.Context, in *QueryDataSchemaRequest, opts ...http.CallOption) (*DataSchemaRowsReply, error) {
+	var out DataSchemaRowsReply
+	pattern := "/api/shared/frontend/manage/dataSchema/query"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageQueryDataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryDictionary 查询租户字典
+func (c *SharedFrontendManageHTTPClientImpl) QueryDictionary(ctx context.Context, in *QueryDictionaryRequest, opts ...http.CallOption) (*DictionaryRowsReply, error) {
+	var out DictionaryRowsReply
+	pattern := "/api/shared/frontend/manage/dictionary/query"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageQueryDictionary),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryDictionaryVersion 查询租户字典版本
+func (c *SharedFrontendManageHTTPClientImpl) QueryDictionaryVersion(ctx context.Context, in *QueryDictionaryVersionRequest, opts ...http.CallOption) (*DictionaryVersionRowsReply, error) {
+	var out DictionaryVersionRowsReply
+	pattern := "/api/shared/frontend/manage/dictionaryVersion/query"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageQueryDictionaryVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryEntity 查询Entity
+func (c *SharedFrontendManageHTTPClientImpl) QueryEntity(ctx context.Context, in *QueryEntityRequest, opts ...http.CallOption) (*EntityRowsReply, error) {
+	var out EntityRowsReply
+	pattern := "/api/shared/frontend/manage/entity/query"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageQueryEntity),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryEntityVersion 查询Entity版本
+func (c *SharedFrontendManageHTTPClientImpl) QueryEntityVersion(ctx context.Context, in *QueryEntityVersionRequest, opts ...http.CallOption) (*EntityVersionRowsReply, error) {
+	var out EntityVersionRowsReply
+	pattern := "/api/shared/frontend/manage/entityVersion/query"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageQueryEntityVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryObject 查询数据对象
+func (c *SharedFrontendManageHTTPClientImpl) QueryObject(ctx context.Context, in *QueryObjectRequest, opts ...http.CallOption) (*ObjectRowsReply, error) {
+	var out ObjectRowsReply
+	pattern := "/api/shared/frontend/manage/object/query"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageQueryObject),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryObjectVersion 查询数据对象版本
+func (c *SharedFrontendManageHTTPClientImpl) QueryObjectVersion(ctx context.Context, in *QueryObjectVersionRequest, opts ...http.CallOption) (*ObjectVersionRowsReply, error) {
+	var out ObjectVersionRowsReply
+	pattern := "/api/shared/frontend/manage/objectVersion/query"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageQueryObjectVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryOneApp 查询单个App
+func (c *SharedFrontendManageHTTPClientImpl) QueryOneApp(ctx context.Context, in *QueryAppRequest, opts ...http.CallOption) (*AppDetailReply, error) {
+	var out AppDetailReply
+	pattern := "/api/shared/frontend/manage/app/queryOne"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageQueryOneApp),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryOneAppVersion 查询单个App版本
+func (c *SharedFrontendManageHTTPClientImpl) QueryOneAppVersion(ctx context.Context, in *QueryAppVersionRequest, opts ...http.CallOption) (*AppVersionDetailReply, error) {
+	var out AppVersionDetailReply
+	pattern := "/api/shared/frontend/manage/appVersion/queryOne"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageQueryOneAppVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryOneDataSchema 查询单个数据 Schema
+func (c *SharedFrontendManageHTTPClientImpl) QueryOneDataSchema(ctx context.Context, in *QueryDataSchemaRequest, opts ...http.CallOption) (*DataSchemaDetailReply, error) {
+	var out DataSchemaDetailReply
+	pattern := "/api/shared/frontend/manage/dataSchema/queryOne"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageQueryOneDataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryOneDictionary 查询单个租户字典
+func (c *SharedFrontendManageHTTPClientImpl) QueryOneDictionary(ctx context.Context, in *QueryDictionaryRequest, opts ...http.CallOption) (*DictionaryDetailReply, error) {
+	var out DictionaryDetailReply
+	pattern := "/api/shared/frontend/manage/dictionary/queryOne"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageQueryOneDictionary),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryOneDictionaryVersion 查询单个租户字典版本
+func (c *SharedFrontendManageHTTPClientImpl) QueryOneDictionaryVersion(ctx context.Context, in *QueryDictionaryVersionRequest, opts ...http.CallOption) (*DictionaryVersionDetailReply, error) {
+	var out DictionaryVersionDetailReply
+	pattern := "/api/shared/frontend/manage/dictionaryVersion/queryOne"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageQueryOneDictionaryVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryOneEntity 查询单个Entity
+func (c *SharedFrontendManageHTTPClientImpl) QueryOneEntity(ctx context.Context, in *QueryEntityRequest, opts ...http.CallOption) (*EntityDetailReply, error) {
+	var out EntityDetailReply
+	pattern := "/api/shared/frontend/manage/entity/queryOne"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageQueryOneEntity),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryOneEntityVersion 查询单个Entity版本
+func (c *SharedFrontendManageHTTPClientImpl) QueryOneEntityVersion(ctx context.Context, in *QueryEntityVersionRequest, opts ...http.CallOption) (*EntityVersionDetailReply, error) {
+	var out EntityVersionDetailReply
+	pattern := "/api/shared/frontend/manage/entityVersion/queryOne"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageQueryOneEntityVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryOneObject 查询单个数据对象
+func (c *SharedFrontendManageHTTPClientImpl) QueryOneObject(ctx context.Context, in *QueryObjectRequest, opts ...http.CallOption) (*ObjectDetailReply, error) {
+	var out ObjectDetailReply
+	pattern := "/api/shared/frontend/manage/object/queryOne"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageQueryOneObject),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryOneObjectVersion 查询单个数据对象版本
+func (c *SharedFrontendManageHTTPClientImpl) QueryOneObjectVersion(ctx context.Context, in *QueryObjectVersionRequest, opts ...http.CallOption) (*ObjectVersionDetailReply, error) {
+	var out ObjectVersionDetailReply
+	pattern := "/api/shared/frontend/manage/objectVersion/queryOne"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageQueryOneObjectVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryOneSchemaVersion 查询单个Schema 版本
+func (c *SharedFrontendManageHTTPClientImpl) QueryOneSchemaVersion(ctx context.Context, in *QuerySchemaVersionRequest, opts ...http.CallOption) (*SchemaVersionDetailReply, error) {
+	var out SchemaVersionDetailReply
+	pattern := "/api/shared/frontend/manage/schemaVersion/queryOne"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageQueryOneSchemaVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryOneView 查询单个View
+func (c *SharedFrontendManageHTTPClientImpl) QueryOneView(ctx context.Context, in *QueryViewRequest, opts ...http.CallOption) (*ViewDetailReply, error) {
+	var out ViewDetailReply
+	pattern := "/api/shared/frontend/manage/view/queryOne"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageQueryOneView),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryOneViewVersion 查询单个View版本
+func (c *SharedFrontendManageHTTPClientImpl) QueryOneViewVersion(ctx context.Context, in *QueryViewVersionRequest, opts ...http.CallOption) (*ViewVersionDetailReply, error) {
+	var out ViewVersionDetailReply
+	pattern := "/api/shared/frontend/manage/viewVersion/queryOne"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageQueryOneViewVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QuerySchemaVersion 查询Schema 版本
+func (c *SharedFrontendManageHTTPClientImpl) QuerySchemaVersion(ctx context.Context, in *QuerySchemaVersionRequest, opts ...http.CallOption) (*SchemaVersionRowsReply, error) {
+	var out SchemaVersionRowsReply
+	pattern := "/api/shared/frontend/manage/schemaVersion/query"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageQuerySchemaVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryView 查询View
+func (c *SharedFrontendManageHTTPClientImpl) QueryView(ctx context.Context, in *QueryViewRequest, opts ...http.CallOption) (*ViewRowsReply, error) {
+	var out ViewRowsReply
+	pattern := "/api/shared/frontend/manage/view/query"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageQueryView),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryViewVersion 查询View版本
+func (c *SharedFrontendManageHTTPClientImpl) QueryViewVersion(ctx context.Context, in *QueryViewVersionRequest, opts ...http.CallOption) (*ViewVersionRowsReply, error) {
+	var out ViewVersionRowsReply
+	pattern := "/api/shared/frontend/manage/viewVersion/query"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageQueryViewVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RestoreApp 恢复App归档
+func (c *SharedFrontendManageHTTPClientImpl) RestoreApp(ctx context.Context, in *RestoreAppRequest, opts ...http.CallOption) (*AppDetailReply, error) {
+	var out AppDetailReply
+	pattern := "/api/shared/frontend/manage/app/restore"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageRestoreApp),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RestoreDataSchema 恢复数据 Schema归档
+func (c *SharedFrontendManageHTTPClientImpl) RestoreDataSchema(ctx context.Context, in *RestoreDataSchemaRequest, opts ...http.CallOption) (*DataSchemaDetailReply, error) {
+	var out DataSchemaDetailReply
+	pattern := "/api/shared/frontend/manage/dataSchema/restore"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageRestoreDataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RestoreDictionary 恢复租户字典归档
+func (c *SharedFrontendManageHTTPClientImpl) RestoreDictionary(ctx context.Context, in *RestoreDictionaryRequest, opts ...http.CallOption) (*DictionaryDetailReply, error) {
+	var out DictionaryDetailReply
+	pattern := "/api/shared/frontend/manage/dictionary/restore"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageRestoreDictionary),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RestoreEntity 恢复Entity归档
+func (c *SharedFrontendManageHTTPClientImpl) RestoreEntity(ctx context.Context, in *RestoreEntityRequest, opts ...http.CallOption) (*EntityDetailReply, error) {
+	var out EntityDetailReply
+	pattern := "/api/shared/frontend/manage/entity/restore"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageRestoreEntity),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RestoreObject 恢复数据对象归档
+func (c *SharedFrontendManageHTTPClientImpl) RestoreObject(ctx context.Context, in *RestoreObjectRequest, opts ...http.CallOption) (*ObjectDetailReply, error) {
+	var out ObjectDetailReply
+	pattern := "/api/shared/frontend/manage/object/restore"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageRestoreObject),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RestoreView 恢复View归档
+func (c *SharedFrontendManageHTTPClientImpl) RestoreView(ctx context.Context, in *RestoreViewRequest, opts ...http.CallOption) (*ViewDetailReply, error) {
+	var out ViewDetailReply
+	pattern := "/api/shared/frontend/manage/view/restore"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManageRestoreView),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

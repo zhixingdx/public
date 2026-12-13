@@ -22,7 +22,6 @@ const OperationBaseStaticPortalPlusCancelUploadTask = "/api.base.static.BaseStat
 const OperationBaseStaticPortalPlusGetPublicFileAccess = "/api.base.static.BaseStaticPortalPlus/GetPublicFileAccess"
 const OperationBaseStaticPortalPlusGetTenantStorageUsage = "/api.base.static.BaseStaticPortalPlus/GetTenantStorageUsage"
 const OperationBaseStaticPortalPlusGetUploadCredential = "/api.base.static.BaseStaticPortalPlus/GetUploadCredential"
-const OperationBaseStaticPortalPlusGetUploadTask = "/api.base.static.BaseStaticPortalPlus/GetUploadTask"
 const OperationBaseStaticPortalPlusUploadFromURL = "/api.base.static.BaseStaticPortalPlus/UploadFromURL"
 
 type BaseStaticPortalPlusHTTPServer interface {
@@ -34,8 +33,6 @@ type BaseStaticPortalPlusHTTPServer interface {
 	GetTenantStorageUsage(context.Context, *GetTenantStorageUsageRequest) (*GetTenantStorageUsageReply, error)
 	// GetUploadCredential 获取上传凭证
 	GetUploadCredential(context.Context, *GetUploadCredentialRequest) (*GetUploadCredentialReply, error)
-	// GetUploadTask [免权限] 查询当前租户上传任务状态（仍需登录）。
-	GetUploadTask(context.Context, *OneUploadTaskPortalRequest) (*UploadTaskPortalDetailReply, error)
 	// UploadFromURL [免权限] 从 URL 转存到 S3（仍需登录；异步任务，返回任务 ID）。
 	UploadFromURL(context.Context, *UploadFromURLRequest) (*UploadTaskPortalDetailReply, error)
 }
@@ -46,7 +43,6 @@ func RegisterBaseStaticPortalPlusHTTPServer(s *http.Server, srv BaseStaticPortal
 	r.Handle("GET", "/api/base/static/portal/getUploadCredential", _BaseStaticPortalPlus_GetUploadCredential0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/static/portal/storage/usage", _BaseStaticPortalPlus_GetTenantStorageUsage0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/uploadTask/fromURL", _BaseStaticPortalPlus_UploadFromURL0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/portal/uploadTask/get", _BaseStaticPortalPlus_GetUploadTask0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/uploadTask/cancel", _BaseStaticPortalPlus_CancelUploadTask0_HTTP_Handler(srv))
 }
 
@@ -126,25 +122,6 @@ func _BaseStaticPortalPlus_UploadFromURL0_HTTP_Handler(srv BaseStaticPortalPlusH
 	}
 }
 
-func _BaseStaticPortalPlus_GetUploadTask0_HTTP_Handler(srv BaseStaticPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneUploadTaskPortalRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseStaticPortalPlusGetUploadTask)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetUploadTask(ctx, req.(*OneUploadTaskPortalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*UploadTaskPortalDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _BaseStaticPortalPlus_CancelUploadTask0_HTTP_Handler(srv BaseStaticPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in OneUploadTaskPortalRequest
@@ -173,8 +150,6 @@ type BaseStaticPortalPlusHTTPClient interface {
 	GetTenantStorageUsage(ctx context.Context, req *GetTenantStorageUsageRequest, opts ...http.CallOption) (rsp *GetTenantStorageUsageReply, err error)
 	// GetUploadCredential 获取上传凭证
 	GetUploadCredential(ctx context.Context, req *GetUploadCredentialRequest, opts ...http.CallOption) (rsp *GetUploadCredentialReply, err error)
-	// GetUploadTask [免权限] 查询当前租户上传任务状态（仍需登录）。
-	GetUploadTask(ctx context.Context, req *OneUploadTaskPortalRequest, opts ...http.CallOption) (rsp *UploadTaskPortalDetailReply, err error)
 	// UploadFromURL [免权限] 从 URL 转存到 S3（仍需登录；异步任务，返回任务 ID）。
 	UploadFromURL(ctx context.Context, req *UploadFromURLRequest, opts ...http.CallOption) (rsp *UploadTaskPortalDetailReply, err error)
 }
@@ -247,23 +222,6 @@ func (c *BaseStaticPortalPlusHTTPClientImpl) GetUploadCredential(ctx context.Con
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationBaseStaticPortalPlusGetUploadCredential),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetUploadTask [免权限] 查询当前租户上传任务状态（仍需登录）。
-func (c *BaseStaticPortalPlusHTTPClientImpl) GetUploadTask(ctx context.Context, in *OneUploadTaskPortalRequest, opts ...http.CallOption) (*UploadTaskPortalDetailReply, error) {
-	var out UploadTaskPortalDetailReply
-	pattern := "/api/base/static/portal/uploadTask/get"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseStaticPortalPlusGetUploadTask),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)

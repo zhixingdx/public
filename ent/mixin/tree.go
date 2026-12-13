@@ -29,7 +29,7 @@ func (TreeRootID) Fields() []ent.Field {
 			Annotations(ann.Field{
 				PbIndex:    treeRootIDPbIndex,
 				TreeRootID: true,
-				Validate:   "{max_len:31}",
+				Validate:   "{max_bytes:31}",
 				Query: ann.FieldQuery{
 					In:    true,
 					NotIn: true,

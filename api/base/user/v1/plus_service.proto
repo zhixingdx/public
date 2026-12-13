@@ -90,9 +90,6 @@ service BaseUserManagePlus {
       get : "/api/base/user/manage/user/profileBackfill"
     };
   }
-  // [仅内部 gRPC] 读取全局用户不脱敏资料并写入敏感读取审计，供后台管理流程调用。
-  rpc DetailUserWithoutMask(OneUserRequest) returns (UserDetailReply);
-
   // [仅内部 gRPC] 精确查询单个全局用户，供后台开通流程调用。
   rpc QueryOneUser(UserLookupRequest) returns (UserDetailReply);
 }

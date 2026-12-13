@@ -7,7 +7,6 @@
 package content
 
 import (
-	v11 "github.com/zhixingdx/public/api/apicommon/v1"
 	v1 "github.com/zhixingdx/public/api/shared/comment/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
@@ -27,60 +26,39 @@ var File_shared_content_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_shared_content_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"$shared/content/v1/plus_service.proto\x12\x12api.shared.content\x1a\x1cgoogle/api/annotations.proto\x1a\x19apicommon/v1/common.proto\x1a$shared/comment/v1/plus_message.proto\x1a$shared/content/v1/plus_message.proto\x1a(shared/content/v1/plus_message_dag.proto2\xda\r\n" +
+	"$shared/content/v1/plus_service.proto\x12\x12api.shared.content\x1a\x1cgoogle/api/annotations.proto\x1a$shared/comment/v1/plus_message.proto\x1a$shared/content/v1/plus_message.proto\x1a(shared/content/v1/plus_message_dag.proto2\x95\a\n" +
 	"\x17SharedContentManagePlus\x12\xbd\x01\n" +
 	" ListArticleCommentsForModeration\x128.api.shared.content.ListManageableContentCommentsRequest\x1a$.api.shared.comment.CommentPageReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/content/manage/articleComment/list\x12\xb4\x01\n" +
 	"\x16ModerateArticleComment\x121.api.shared.content.ModerateContentCommentRequest\x1a(.api.shared.comment.ModerateCommentReply\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/content/manage/articleComment/moderate\x12\xb7\x01\n" +
 	"\x1dListPageCommentsForModeration\x128.api.shared.content.ListManageableContentCommentsRequest\x1a$.api.shared.comment.CommentPageReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/content/manage/pageComment/list\x12\xae\x01\n" +
 	"\x13ModeratePageComment\x121.api.shared.content.ModerateContentCommentRequest\x1a(.api.shared.comment.ModerateCommentReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/content/manage/pageComment/moderate\x12\x97\x01\n" +
-	"\x16RestoreArticleCategory\x12).api.shared.content.RestoreContentRequest\x1a\x13.api.apicommon.Bool\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/content/manage/articleCategory/restore\x12\x91\x01\n" +
-	"\x13RestorePageCategory\x12).api.shared.content.RestoreContentRequest\x1a\x13.api.apicommon.Bool\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/content/manage/pageCategory/restore\x12\x85\x01\n" +
-	"\rRestoreAuthor\x12).api.shared.content.RestoreContentRequest\x1a\x13.api.apicommon.Bool\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/content/manage/author/restore\x12\x7f\n" +
-	"\n" +
-	"RestoreTag\x12).api.shared.content.RestoreContentRequest\x1a\x13.api.apicommon.Bool\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/shared/content/manage/tag/restore\x12\x87\x01\n" +
-	"\x0eRestoreArticle\x12).api.shared.content.RestoreContentRequest\x1a\x13.api.apicommon.Bool\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/content/manage/article/restore\x12\x81\x01\n" +
-	"\vRestorePage\x12).api.shared.content.RestoreContentRequest\x1a\x13.api.apicommon.Bool\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/content/manage/page/restore\x12\x97\x01\n" +
 	"\rSearchContent\x12(.api.shared.content.SearchContentRequest\x1a&.api.shared.content.SearchContentReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/content/manage/content/searchBQ\n" +
 	"\x12api.shared.contentP\x01Z9github.com/zhixingdx/public/api/shared/content/v1;contentb\x06proto3"
 
 var file_shared_content_v1_plus_service_proto_goTypes = []any{
 	(*ListManageableContentCommentsRequest)(nil), // 0: api.shared.content.ListManageableContentCommentsRequest
 	(*ModerateContentCommentRequest)(nil),        // 1: api.shared.content.ModerateContentCommentRequest
-	(*RestoreContentRequest)(nil),                // 2: api.shared.content.RestoreContentRequest
-	(*SearchContentRequest)(nil),                 // 3: api.shared.content.SearchContentRequest
-	(*v1.CommentPageReply)(nil),                  // 4: api.shared.comment.CommentPageReply
-	(*v1.ModerateCommentReply)(nil),              // 5: api.shared.comment.ModerateCommentReply
-	(*v11.Bool)(nil),                             // 6: api.apicommon.Bool
-	(*SearchContentReply)(nil),                   // 7: api.shared.content.SearchContentReply
+	(*SearchContentRequest)(nil),                 // 2: api.shared.content.SearchContentRequest
+	(*v1.CommentPageReply)(nil),                  // 3: api.shared.comment.CommentPageReply
+	(*v1.ModerateCommentReply)(nil),              // 4: api.shared.comment.ModerateCommentReply
+	(*SearchContentReply)(nil),                   // 5: api.shared.content.SearchContentReply
 }
 var file_shared_content_v1_plus_service_proto_depIdxs = []int32{
-	0,  // 0: api.shared.content.SharedContentManagePlus.ListArticleCommentsForModeration:input_type -> api.shared.content.ListManageableContentCommentsRequest
-	1,  // 1: api.shared.content.SharedContentManagePlus.ModerateArticleComment:input_type -> api.shared.content.ModerateContentCommentRequest
-	0,  // 2: api.shared.content.SharedContentManagePlus.ListPageCommentsForModeration:input_type -> api.shared.content.ListManageableContentCommentsRequest
-	1,  // 3: api.shared.content.SharedContentManagePlus.ModeratePageComment:input_type -> api.shared.content.ModerateContentCommentRequest
-	2,  // 4: api.shared.content.SharedContentManagePlus.RestoreArticleCategory:input_type -> api.shared.content.RestoreContentRequest
-	2,  // 5: api.shared.content.SharedContentManagePlus.RestorePageCategory:input_type -> api.shared.content.RestoreContentRequest
-	2,  // 6: api.shared.content.SharedContentManagePlus.RestoreAuthor:input_type -> api.shared.content.RestoreContentRequest
-	2,  // 7: api.shared.content.SharedContentManagePlus.RestoreTag:input_type -> api.shared.content.RestoreContentRequest
-	2,  // 8: api.shared.content.SharedContentManagePlus.RestoreArticle:input_type -> api.shared.content.RestoreContentRequest
-	2,  // 9: api.shared.content.SharedContentManagePlus.RestorePage:input_type -> api.shared.content.RestoreContentRequest
-	3,  // 10: api.shared.content.SharedContentManagePlus.SearchContent:input_type -> api.shared.content.SearchContentRequest
-	4,  // 11: api.shared.content.SharedContentManagePlus.ListArticleCommentsForModeration:output_type -> api.shared.comment.CommentPageReply
-	5,  // 12: api.shared.content.SharedContentManagePlus.ModerateArticleComment:output_type -> api.shared.comment.ModerateCommentReply
-	4,  // 13: api.shared.content.SharedContentManagePlus.ListPageCommentsForModeration:output_type -> api.shared.comment.CommentPageReply
-	5,  // 14: api.shared.content.SharedContentManagePlus.ModeratePageComment:output_type -> api.shared.comment.ModerateCommentReply
-	6,  // 15: api.shared.content.SharedContentManagePlus.RestoreArticleCategory:output_type -> api.apicommon.Bool
-	6,  // 16: api.shared.content.SharedContentManagePlus.RestorePageCategory:output_type -> api.apicommon.Bool
-	6,  // 17: api.shared.content.SharedContentManagePlus.RestoreAuthor:output_type -> api.apicommon.Bool
-	6,  // 18: api.shared.content.SharedContentManagePlus.RestoreTag:output_type -> api.apicommon.Bool
-	6,  // 19: api.shared.content.SharedContentManagePlus.RestoreArticle:output_type -> api.apicommon.Bool
-	6,  // 20: api.shared.content.SharedContentManagePlus.RestorePage:output_type -> api.apicommon.Bool
-	7,  // 21: api.shared.content.SharedContentManagePlus.SearchContent:output_type -> api.shared.content.SearchContentReply
-	11, // [11:22] is the sub-list for method output_type
-	0,  // [0:11] is the sub-list for method input_type
-	0,  // [0:0] is the sub-list for extension type_name
-	0,  // [0:0] is the sub-list for extension extendee
-	0,  // [0:0] is the sub-list for field type_name
+	0, // 0: api.shared.content.SharedContentManagePlus.ListArticleCommentsForModeration:input_type -> api.shared.content.ListManageableContentCommentsRequest
+	1, // 1: api.shared.content.SharedContentManagePlus.ModerateArticleComment:input_type -> api.shared.content.ModerateContentCommentRequest
+	0, // 2: api.shared.content.SharedContentManagePlus.ListPageCommentsForModeration:input_type -> api.shared.content.ListManageableContentCommentsRequest
+	1, // 3: api.shared.content.SharedContentManagePlus.ModeratePageComment:input_type -> api.shared.content.ModerateContentCommentRequest
+	2, // 4: api.shared.content.SharedContentManagePlus.SearchContent:input_type -> api.shared.content.SearchContentRequest
+	3, // 5: api.shared.content.SharedContentManagePlus.ListArticleCommentsForModeration:output_type -> api.shared.comment.CommentPageReply
+	4, // 6: api.shared.content.SharedContentManagePlus.ModerateArticleComment:output_type -> api.shared.comment.ModerateCommentReply
+	3, // 7: api.shared.content.SharedContentManagePlus.ListPageCommentsForModeration:output_type -> api.shared.comment.CommentPageReply
+	4, // 8: api.shared.content.SharedContentManagePlus.ModeratePageComment:output_type -> api.shared.comment.ModerateCommentReply
+	5, // 9: api.shared.content.SharedContentManagePlus.SearchContent:output_type -> api.shared.content.SearchContentReply
+	5, // [5:10] is the sub-list for method output_type
+	0, // [0:5] is the sub-list for method input_type
+	0, // [0:0] is the sub-list for extension type_name
+	0, // [0:0] is the sub-list for extension extendee
+	0, // [0:0] is the sub-list for field type_name
 }
 
 func init() { file_shared_content_v1_plus_service_proto_init() }

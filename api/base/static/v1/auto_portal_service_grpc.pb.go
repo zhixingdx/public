@@ -126,6 +126,7 @@ const (
 	BaseStaticPortal_ListTag_FullMethodName                = "/api.base.static.BaseStaticPortal/ListTag"
 	BaseStaticPortal_AllTag_FullMethodName                 = "/api.base.static.BaseStaticPortal/AllTag"
 	BaseStaticPortal_RestoreTag_FullMethodName             = "/api.base.static.BaseStaticPortal/RestoreTag"
+	BaseStaticPortal_DetailUploadTask_FullMethodName       = "/api.base.static.BaseStaticPortal/DetailUploadTask"
 	BaseStaticPortal_MultiUploadTask_FullMethodName        = "/api.base.static.BaseStaticPortal/MultiUploadTask"
 	BaseStaticPortal_QueryOneUploadTask_FullMethodName     = "/api.base.static.BaseStaticPortal/QueryOneUploadTask"
 	BaseStaticPortal_QueryUploadTask_FullMethodName        = "/api.base.static.BaseStaticPortal/QueryUploadTask"
@@ -366,12 +367,14 @@ type BaseStaticPortalClient interface {
 	AllTag(ctx context.Context, in *AllTagPortalRequest, opts ...grpc.CallOption) (*TagPortalMultiReply, error)
 	// 恢复标签归档
 	RestoreTag(ctx context.Context, in *RestoreTagPortalRequest, opts ...grpc.CallOption) (*TagPortalDetailReply, error)
+	// 获取上传任务详情
+	DetailUploadTask(ctx context.Context, in *OneUploadTaskPortalRequest, opts ...grpc.CallOption) (*UploadTaskPortalDetailReply, error)
 	// 批量获取上传任务详情
 	MultiUploadTask(ctx context.Context, in *MultiUploadTaskPortalRequest, opts ...grpc.CallOption) (*UploadTaskPortalMultiReply, error)
 	// 查询单个上传任务
 	QueryOneUploadTask(ctx context.Context, in *QueryUploadTaskPortalRequest, opts ...grpc.CallOption) (*UploadTaskPortalDetailReply, error)
 	// 查询上传任务
-	QueryUploadTask(ctx context.Context, in *QueryUploadTaskPortalRequest, opts ...grpc.CallOption) (*UploadTaskPortalMultiReply, error)
+	QueryUploadTask(ctx context.Context, in *QueryUploadTaskPortalRequest, opts ...grpc.CallOption) (*UploadTaskPortalRowsReply, error)
 	// 查询上传任务数量
 	CountUploadTask(ctx context.Context, in *QueryUploadTaskPortalRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取上传任务列表
@@ -1456,6 +1459,16 @@ func (c *baseStaticPortalClient) RestoreTag(ctx context.Context, in *RestoreTagP
 	return out, nil
 }
 
+func (c *baseStaticPortalClient) DetailUploadTask(ctx context.Context, in *OneUploadTaskPortalRequest, opts ...grpc.CallOption) (*UploadTaskPortalDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UploadTaskPortalDetailReply)
+	err := c.cc.Invoke(ctx, BaseStaticPortal_DetailUploadTask_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *baseStaticPortalClient) MultiUploadTask(ctx context.Context, in *MultiUploadTaskPortalRequest, opts ...grpc.CallOption) (*UploadTaskPortalMultiReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(UploadTaskPortalMultiReply)
@@ -1476,9 +1489,9 @@ func (c *baseStaticPortalClient) QueryOneUploadTask(ctx context.Context, in *Que
 	return out, nil
 }
 
-func (c *baseStaticPortalClient) QueryUploadTask(ctx context.Context, in *QueryUploadTaskPortalRequest, opts ...grpc.CallOption) (*UploadTaskPortalMultiReply, error) {
+func (c *baseStaticPortalClient) QueryUploadTask(ctx context.Context, in *QueryUploadTaskPortalRequest, opts ...grpc.CallOption) (*UploadTaskPortalRowsReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(UploadTaskPortalMultiReply)
+	out := new(UploadTaskPortalRowsReply)
 	err := c.cc.Invoke(ctx, BaseStaticPortal_QueryUploadTask_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -1964,12 +1977,14 @@ type BaseStaticPortalServer interface {
 	AllTag(context.Context, *AllTagPortalRequest) (*TagPortalMultiReply, error)
 	// 恢复标签归档
 	RestoreTag(context.Context, *RestoreTagPortalRequest) (*TagPortalDetailReply, error)
+	// 获取上传任务详情
+	DetailUploadTask(context.Context, *OneUploadTaskPortalRequest) (*UploadTaskPortalDetailReply, error)
 	// 批量获取上传任务详情
 	MultiUploadTask(context.Context, *MultiUploadTaskPortalRequest) (*UploadTaskPortalMultiReply, error)
 	// 查询单个上传任务
 	QueryOneUploadTask(context.Context, *QueryUploadTaskPortalRequest) (*UploadTaskPortalDetailReply, error)
 	// 查询上传任务
-	QueryUploadTask(context.Context, *QueryUploadTaskPortalRequest) (*UploadTaskPortalMultiReply, error)
+	QueryUploadTask(context.Context, *QueryUploadTaskPortalRequest) (*UploadTaskPortalRowsReply, error)
 	// 查询上传任务数量
 	CountUploadTask(context.Context, *QueryUploadTaskPortalRequest) (*v1.BigNum, error)
 	// 获取上传任务列表
@@ -2340,13 +2355,16 @@ func (UnimplementedBaseStaticPortalServer) AllTag(context.Context, *AllTagPortal
 func (UnimplementedBaseStaticPortalServer) RestoreTag(context.Context, *RestoreTagPortalRequest) (*TagPortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method RestoreTag not implemented")
 }
+func (UnimplementedBaseStaticPortalServer) DetailUploadTask(context.Context, *OneUploadTaskPortalRequest) (*UploadTaskPortalDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailUploadTask not implemented")
+}
 func (UnimplementedBaseStaticPortalServer) MultiUploadTask(context.Context, *MultiUploadTaskPortalRequest) (*UploadTaskPortalMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method MultiUploadTask not implemented")
 }
 func (UnimplementedBaseStaticPortalServer) QueryOneUploadTask(context.Context, *QueryUploadTaskPortalRequest) (*UploadTaskPortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method QueryOneUploadTask not implemented")
 }
-func (UnimplementedBaseStaticPortalServer) QueryUploadTask(context.Context, *QueryUploadTaskPortalRequest) (*UploadTaskPortalMultiReply, error) {
+func (UnimplementedBaseStaticPortalServer) QueryUploadTask(context.Context, *QueryUploadTaskPortalRequest) (*UploadTaskPortalRowsReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method QueryUploadTask not implemented")
 }
 func (UnimplementedBaseStaticPortalServer) CountUploadTask(context.Context, *QueryUploadTaskPortalRequest) (*v1.BigNum, error) {
@@ -4287,6 +4305,24 @@ func _BaseStaticPortal_RestoreTag_Handler(srv interface{}, ctx context.Context, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseStaticPortal_DetailUploadTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneUploadTaskPortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseStaticPortalServer).DetailUploadTask(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseStaticPortal_DetailUploadTask_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseStaticPortalServer).DetailUploadTask(ctx, req.(*OneUploadTaskPortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BaseStaticPortal_MultiUploadTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(MultiUploadTaskPortalRequest)
 	if err := dec(in); err != nil {
@@ -5241,6 +5277,10 @@ var BaseStaticPortal_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "RestoreTag",
 			Handler:    _BaseStaticPortal_RestoreTag_Handler,
+		},
+		{
+			MethodName: "DetailUploadTask",
+			Handler:    _BaseStaticPortal_DetailUploadTask_Handler,
 		},
 		{
 			MethodName: "MultiUploadTask",

@@ -1,0 +1,444 @@
+syntax = "proto3";
+
+package api.shared.member;
+
+option go_package = "github.com/zhixingdx/public/api/shared/member/v1;member";
+option java_multiple_files = true;
+option java_package = "api.shared.member";
+
+import "buf/validate/validate.proto";
+import "google/protobuf/struct.proto";
+import "google/protobuf/timestamp.proto";
+
+// RegisterConfig 定义租户成员注册策略。
+message RegisterConfig {
+  reserved 7;
+  reserved "defaultIdentity";
+
+  bool enabled = 1;
+  bool allowPassword = 2;
+  bool allowPhone = 3;
+  bool allowMail = 4;
+  bool allowThirdAutoRegister = 5;
+  bool requirePhone = 6;
+}
+
+// LoginConfig 定义租户成员登录与平台通行证关联策略。
+message LoginConfig {
+  bool allowPassword = 1;
+  bool allowPhone = 2;
+  bool allowMail = 3;
+  bool allowThird = 4;
+  // passportPolicy 控制平台通行证接入策略：disabled | bind_only | auto_register。
+  string passportPolicy = 5
+      [ (buf.validate.field).string = {max_len : 31} ];
+  int64 tokenExpire = 6 [ (buf.validate.field).int64 = {gte : 0, lte : 31536000} ];
+  bool tokenStrong = 7;
+}
+
+// AuthSettingReply 返回租户完整认证配置。
+message AuthSettingReply {
+  string id = 1;
+  RegisterConfig register = 2;
+  LoginConfig login = 3;
+  string remark = 4;
+  google.protobuf.Timestamp updateTime = 5;
+}
+
+// SaveAuthRequest 保存租户认证配置。
+message SaveAuthRequest {
+  RegisterConfig register = 1 [ (buf.validate.field).required = true ];
+  LoginConfig login = 2 [ (buf.validate.field).required = true ];
+  string remark = 3 [ (buf.validate.field).string = {max_len : 255} ];
+}
+
+// OAuthEndpoints 定义自定义 OAuth2/OIDC 的端点路径。
+message OAuthEndpoints {
+  string authorizeURL = 1 [ (buf.validate.field).string = {max_len : 1023} ];
+  string tokenURL = 2 [ (buf.validate.field).string = {max_len : 1023} ];
+  string userInfoURL = 3 [ (buf.validate.field).string = {max_len : 1023} ];
+  string tokenMethod = 4 [ (buf.validate.field).string = {max_len : 15} ];
+  string userInfoMethod = 5 [ (buf.validate.field).string = {max_len : 15} ];
+}
+
+// OAuthFieldMap 定义第三方用户信息 JSON 字段到绑定快照的提取键名。
+message OAuthFieldMap {
+  string openID = 1 [ (buf.validate.field).string = {max_bytes : 63} ];
+  string unionID = 2 [ (buf.validate.field).string = {max_bytes : 63} ];
+  string nickname = 3 [ (buf.validate.field).string = {max_len : 63} ];
+  string avatar = 4 [ (buf.validate.field).string = {max_len : 63} ];
+}
+
+// OAuthConfig 保存第三方认证源的协议端点与字段映射配置。
+message OAuthConfig {
+  string baseURL = 1 [ (buf.validate.field).string = {max_len : 1023} ];
+  OAuthEndpoints endpoints = 2;
+  OAuthFieldMap fieldMap = 3;
+}
+
+// PublicProviderView 是登录页可见的脱敏第三方认证源信息（不含任何密钥、授权范围、回调白名单与内部端点）。
+message PublicProviderView {
+  string type = 1;
+  string appID = 2;
+  string name = 3;
+  string logo = 4;
+}
+
+// PublicAuthConfigReply 返回租户门户登录页所需的脱敏公开认证配置。
+message PublicAuthConfigReply {
+  RegisterConfig register = 1;
+  LoginConfig login = 2;
+  repeated PublicProviderView providers = 3;
+}
+
+// PasswordKeyRequest 申请指定动作的一次性 JWE 口令公钥挑战。
+message PasswordKeyRequest {
+  string action = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 31} ];
+}
+
+// PasswordKeyReply 返回 P-256 公钥参数与单次挑战标识。
+message PasswordKeyReply {
+  string kid = 1;
+  string kty = 2;
+  string crv = 3;
+  string alg = 4;
+  string enc = 5;
+  string x = 6;
+  string y = 7;
+  string challenge = 8;
+  int64 expiresAt = 9;
+}
+
+// ImageCaptchaReply 返回图形验证码挑战 ID 与图片编码。
+message ImageCaptchaReply {
+  string challengeID = 1;
+  string imageBase64 = 2;
+}
+
+// SendVerifyCodeRequest 发送手机或邮箱验证码。
+message SendVerifyCodeRequest {
+  // purpose 取值：login | register | reset-password | bind | bound-phone。
+  string purpose = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 31} ];
+  string phonePrefix = 2 [ (buf.validate.field).string = {max_len : 7} ];
+  string phone = 3 [ (buf.validate.field).string = {max_len : 15} ];
+  string mail = 4 [ (buf.validate.field).string = {max_len : 63} ];
+  string captchaID = 5 [ (buf.validate.field).string = {max_len : 127} ];
+  string captchaCode = 6 [ (buf.validate.field).string = {max_len : 31} ];
+}
+
+// SendVerifyCodeReply 返回验证码挑战 ID。
+message SendVerifyCodeReply { string challengeID = 1; }
+
+// IdentityView 是成员单个身份的对外展示视图。
+message IdentityView {
+  reserved 5;
+  reserved "isDefault";
+
+  string id = 1;
+  string memberID = 2;
+  string code = 3;
+  bool switch = 4;
+  string nickname = 6;
+  string avatar = 7;
+  string bio = 8;
+  google.protobuf.Struct extra = 9;
+  string source = 10;
+}
+
+// MemberView 是成员基础认证账号的脱敏视图（不含密码、密文与盲索引）。
+message MemberView {
+  reserved 8;
+  reserved "defaultIdentity";
+
+  string id = 1;
+  bool switch = 2;
+  string name = 3;
+  string phonePrefix = 4;
+  string phone = 5;
+  string mail = 6;
+  string userID = 7;
+  bool verified = 9;
+  bool hasPassword = 10;
+  google.protobuf.Timestamp createTime = 11;
+  google.protobuf.Timestamp updateTime = 12;
+}
+
+// MemberAuthReply 返回已认证成员的账号信息、当前生效身份及全部可用身份。
+message MemberAuthReply {
+  string token = 1;
+  MemberView member = 2;
+  IdentityView currentIdentity = 3;
+  repeated IdentityView identities = 4;
+}
+
+// ThirdLoginReply 返回第三方认证结果；未完成绑定时返回 needBind 与短期 bindTicket。
+message ThirdLoginReply {
+  bool needBind = 1;
+  string bindTicket = 2;
+  MemberAuthReply auth = 3;
+}
+
+// RegisterRequest 自助注册租户成员账号并自动创建默认身份（code="default"）。
+message RegisterRequest {
+  string name = 1 [ (buf.validate.field).string = {max_len : 63} ];
+  string password = 2 [ (buf.validate.field).string = {max_len : 4096} ];
+  string phonePrefix = 3 [ (buf.validate.field).string = {max_len : 7} ];
+  string phone = 4 [ (buf.validate.field).string = {max_len : 15} ];
+  string mail = 5 [ (buf.validate.field).string = {max_len : 63} ];
+  string challengeID = 6 [ (buf.validate.field).string = {max_len : 127} ];
+  string code = 7 [ (buf.validate.field).string = {max_len : 16} ];
+  string nickname = 8 [ (buf.validate.field).string = {max_len : 63} ];
+  string avatar = 9 [ (buf.validate.field).string = {max_len : 511} ];
+  string captchaID = 10 [ (buf.validate.field).string = {max_len : 127} ];
+  string captchaCode = 11 [ (buf.validate.field).string = {max_len : 31} ];
+  string bindTicket = 12 [ (buf.validate.field).string = {max_len : 127} ];
+}
+
+// LoginByPasswordRequest 使用用户名、手机号或邮箱加 JWE 口令登录。
+message LoginByPasswordRequest {
+  string account = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+  string phonePrefix = 2 [ (buf.validate.field).string = {max_len : 7} ];
+  string password = 3
+      [ (buf.validate.field).string = {min_len : 1, max_len : 4096} ];
+  string captchaID = 4 [ (buf.validate.field).string = {max_len : 127} ];
+  string captchaCode = 5 [ (buf.validate.field).string = {max_len : 31} ];
+  string bindTicket = 6 [ (buf.validate.field).string = {max_len : 127} ];
+}
+
+// LoginByCodeRequest 使用手机或邮箱验证码登录（允许时可自动注册）。
+message LoginByCodeRequest {
+  string phonePrefix = 1 [ (buf.validate.field).string = {max_len : 7} ];
+  string phone = 2 [ (buf.validate.field).string = {max_len : 15} ];
+  string mail = 3 [ (buf.validate.field).string = {max_len : 63} ];
+  string challengeID = 4
+      [ (buf.validate.field).string = {min_len : 1, max_len : 127} ];
+  string code = 5
+      [ (buf.validate.field).string = {min_len : 1, max_len : 16} ];
+  string bindTicket = 6 [ (buf.validate.field).string = {max_len : 127} ];
+}
+
+// ResetPasswordRequest 通过手机或邮箱验证码重置登录口令。
+message ResetPasswordRequest {
+  string phonePrefix = 1 [ (buf.validate.field).string = {max_len : 7} ];
+  string phone = 2 [ (buf.validate.field).string = {max_len : 15} ];
+  string mail = 3 [ (buf.validate.field).string = {max_len : 63} ];
+  string challengeID = 4
+      [ (buf.validate.field).string = {min_len : 1, max_len : 127} ];
+  string code = 5
+      [ (buf.validate.field).string = {min_len : 1, max_len : 16} ];
+  string password = 6
+      [ (buf.validate.field).string = {min_len : 1, max_len : 4096} ];
+}
+
+// LoginByPassportRequest 使用平台 base-user 通行证令牌登录本租户。
+message LoginByPassportRequest {
+  string passportToken = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 4096} ];
+}
+
+// LoginByWechatMiniRequest 使用微信小程序 jsCode 登录。
+message LoginByWechatMiniRequest {
+  string appID = 1
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
+  string jsCode = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 255} ];
+}
+
+// LoginByWechatMiniPhoneRequest 使用微信小程序手机号授权码快捷登录。
+message LoginByWechatMiniPhoneRequest {
+  string appID = 1
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
+  string code = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 255} ];
+  string bindTicket = 3 [ (buf.validate.field).string = {max_len : 127} ];
+}
+
+// GetThirdAuthURLRequest 构造第三方 OAuth 授权跳转链接。
+message GetThirdAuthURLRequest {
+  string type = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 31} ];
+  string appID = 2
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
+  string redirectURI = 3
+      [ (buf.validate.field).string = {min_len : 1, max_len : 1023} ];
+  // purpose 取值：login | bind。
+  string purpose = 4 [ (buf.validate.field).string = {max_len : 15} ];
+}
+
+// GetThirdAuthURLReply 返回带一次性防重放 state 的授权 URL。
+message GetThirdAuthURLReply {
+  string authorizeURL = 1;
+  string state = 2;
+}
+
+// LoginByThirdCodeRequest 使用第三方授权回调 code 与 state 登录。
+message LoginByThirdCodeRequest {
+  string type = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 31} ];
+  string appID = 2
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
+  string code = 3
+      [ (buf.validate.field).string = {min_len : 1, max_len : 1024} ];
+  string state = 4
+      [ (buf.validate.field).string = {min_len : 1, max_len : 255} ];
+  string redirectURI = 5 [ (buf.validate.field).string = {max_len : 1023} ];
+}
+
+// UpdateMyIdentityRequest 修改本人某个身份（省略 code 时改当前生效身份）的展示详情。
+message UpdateMyIdentityRequest {
+  string code = 1 [ (buf.validate.field).string = {max_len : 63} ];
+  optional string nickname = 2 [ (buf.validate.field).string = {max_len : 63} ];
+  optional string avatar = 3 [ (buf.validate.field).string = {max_len : 511} ];
+  optional string bio = 4 [ (buf.validate.field).string = {max_len : 255} ];
+  google.protobuf.Struct extra = 5;
+}
+
+// AvatarUploadCredentialRequest 申请本人头像上传凭证。
+message AvatarUploadCredentialRequest {
+  string filename = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 255} ];
+}
+
+// AvatarUploadCredentialReply 返回对象存储直传与预览地址。
+message AvatarUploadCredentialReply {
+  string uploadURL = 1;
+  string accessURL = 2;
+  string method = 3;
+  map<string, string> headers = 4;
+}
+
+// InitMyPasswordRequest 为无密码成员首次设置口令。
+message InitMyPasswordRequest {
+  string password = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 4096} ];
+}
+
+// UpdateMyPasswordRequest 凭原口令或本人已绑定手机验证码修改登录口令。
+message UpdateMyPasswordRequest {
+  string oldPassword = 1 [ (buf.validate.field).string = {max_len : 4096} ];
+  string challengeID = 2 [ (buf.validate.field).string = {max_len : 127} ];
+  string code = 3 [ (buf.validate.field).string = {max_len : 16} ];
+  string newPassword = 4
+      [ (buf.validate.field).string = {min_len : 1, max_len : 4096} ];
+}
+
+// BindMyContactRequest 绑定或更换本人手机或邮箱。
+message BindMyContactRequest {
+  string phonePrefix = 1 [ (buf.validate.field).string = {max_len : 7} ];
+  string phone = 2 [ (buf.validate.field).string = {max_len : 15} ];
+  string mail = 3 [ (buf.validate.field).string = {max_len : 63} ];
+  string challengeID = 4
+      [ (buf.validate.field).string = {min_len : 1, max_len : 127} ];
+  string code = 5
+      [ (buf.validate.field).string = {min_len : 1, max_len : 16} ];
+}
+
+// BindMyPassportRequest 双向验证绑定平台 base-user 通行证。
+message BindMyPassportRequest {
+  string passportToken = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 4096} ];
+}
+
+// MyBindingView 返回本人已绑定第三方账号的脱敏视图。
+message MyBindingView {
+  string id = 1;
+  string type = 2;
+  string appID = 3;
+  string nickname = 4;
+  string avatar = 5;
+  google.protobuf.Timestamp lastLoginTime = 6;
+  google.protobuf.Timestamp createTime = 7;
+}
+
+// ListMyBindingsReply 返回本人已绑定第三方账号列表。
+message ListMyBindingsReply { repeated MyBindingView data = 1; }
+
+// BindMyThirdRequest 在已登录状态下绑定第三方账号（支持 bindTicket、微信小程序 jsCode 或 OAuth code）。
+message BindMyThirdRequest {
+  string bindTicket = 1 [ (buf.validate.field).string = {max_len : 127} ];
+  string type = 2 [ (buf.validate.field).string = {max_len : 31} ];
+  string appID = 3 [ (buf.validate.field).string = {max_bytes : 63} ];
+  string code = 4 [ (buf.validate.field).string = {max_len : 1024} ];
+  string state = 5 [ (buf.validate.field).string = {max_len : 255} ];
+  string redirectURI = 6 [ (buf.validate.field).string = {max_len : 1023} ];
+}
+
+// UnbindMyThirdRequest 解绑本人指定的第三方绑定记录。
+message UnbindMyThirdRequest {
+  string id = 1
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
+}
+
+// ResetMemberPasswordRequest 租户员工在管理端重置指定成员的登录口令。
+message ResetMemberPasswordRequest {
+  string memberID = 1
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
+  string password = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 4096} ];
+}
+
+// DetailMemberWithoutMaskRequest 受控读取未脱敏成员联系方式并强制记录审计。
+message DetailMemberWithoutMaskRequest {
+  string id = 1
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
+  string purpose = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 255} ];
+}
+
+// VerifySessionRequest 供内部服务与 memberauth 中间件校验成员令牌并解析指定或默认身份。
+message VerifySessionRequest {
+  string token = 1
+      [ (buf.validate.field).string = {min_len : 1, max_len : 4096} ];
+  string userAgent = 2 [ (buf.validate.field).string = {max_len : 1024} ];
+  // identity 来自请求头 x-md-global-identity；为空时固定回退至 "default" 默认身份。
+  string identity = 3 [ (buf.validate.field).string = {max_len : 63} ];
+}
+
+// IdentityDisplayQuery 指定要回显的成员与身份代码（code 为空时取 "default" 默认身份）。
+message IdentityDisplayQuery {
+  string memberID = 1
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
+  string code = 2 [ (buf.validate.field).string = {max_len : 63} ];
+}
+
+// BatchGetIdentityDisplayRequest 批量查询成员身份展示信息。
+message BatchGetIdentityDisplayRequest {
+  repeated IdentityDisplayQuery items = 1
+      [ (buf.validate.field).repeated = {min_items : 1, max_items : 100} ];
+}
+
+// BatchGetIdentityDisplayReply 返回成员身份展示列表。
+message BatchGetIdentityDisplayReply { repeated IdentityView data = 1; }
+
+// GrantIdentityRequest 内部业务服务为成员开通或更新业务身份详情。
+message GrantIdentityRequest {
+  string memberID = 1
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
+  string code = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+  optional string nickname = 3 [ (buf.validate.field).string = {max_len : 63} ];
+  optional string avatar = 4 [ (buf.validate.field).string = {max_len : 511} ];
+  optional string bio = 5 [ (buf.validate.field).string = {max_len : 255} ];
+  google.protobuf.Struct extra = 6;
+}
+
+// DisableIdentityRequest 内部业务服务停用其授予的成员身份。
+message DisableIdentityRequest {
+  string memberID = 1
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
+  string code = 2
+      [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
+}
+
+// QueryMemberKeyRequest 内网按唯一键精确查询单个脱敏成员。
+message QueryMemberKeyRequest {
+  string id = 1 [ (buf.validate.field).string = {max_bytes : 63} ];
+  string name = 2 [ (buf.validate.field).string = {max_len : 63} ];
+  string phonePrefix = 3 [ (buf.validate.field).string = {max_len : 7} ];
+  string phone = 4 [ (buf.validate.field).string = {max_len : 15} ];
+  string mail = 5 [ (buf.validate.field).string = {max_len : 63} ];
+  string userID = 6 [ (buf.validate.field).string = {max_bytes : 63} ];
+}

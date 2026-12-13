@@ -600,8 +600,7 @@ message SearchContentRequest {
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
-  // 租户 ID
-  string tenantID = 205 [(buf.validate.field).string = {max_len: 63}];
+  reserved 205;
   // 开关
   optional bool switch = 213;
   // 备注

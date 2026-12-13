@@ -26,7 +26,6 @@ const (
 	BaseAnalysisManagePlus_ListOutputs_FullMethodName           = "/api.base.analysis.BaseAnalysisManagePlus/ListOutputs"
 	BaseAnalysisManagePlus_GetOutputAccess_FullMethodName       = "/api.base.analysis.BaseAnalysisManagePlus/GetOutputAccess"
 	BaseAnalysisManagePlus_DashboardSummary_FullMethodName      = "/api.base.analysis.BaseAnalysisManagePlus/DashboardSummary"
-	BaseAnalysisManagePlus_CreateModelProfile_FullMethodName    = "/api.base.analysis.BaseAnalysisManagePlus/CreateModelProfile"
 	BaseAnalysisManagePlus_TestModelProfile_FullMethodName      = "/api.base.analysis.BaseAnalysisManagePlus/TestModelProfile"
 	BaseAnalysisManagePlus_ActivateModelProfile_FullMethodName  = "/api.base.analysis.BaseAnalysisManagePlus/ActivateModelProfile"
 	BaseAnalysisManagePlus_DeprecateModelProfile_FullMethodName = "/api.base.analysis.BaseAnalysisManagePlus/DeprecateModelProfile"
@@ -50,8 +49,6 @@ type BaseAnalysisManagePlusClient interface {
 	GetOutputAccess(ctx context.Context, in *GetAnalysisOutputAccessRequest, opts ...grpc.CallOption) (*AnalysisOutputAccessReply, error)
 	// 查询分析平台运行概览统计。
 	DashboardSummary(ctx context.Context, in *AnalysisDashboardSummaryRequest, opts ...grpc.CallOption) (*AnalysisDashboardSummaryReply, error)
-	// 创建分析模型配置。
-	CreateModelProfile(ctx context.Context, in *CreateAnalysisModelProfileRequest, opts ...grpc.CallOption) (*AnalysisModelProfileDetailReply, error)
 	// 连通性测试分析模型配置。
 	TestModelProfile(ctx context.Context, in *AnalysisModelProfileActionRequest, opts ...grpc.CallOption) (*AnalysisModelProfileTestReply, error)
 	// 启用指定分析模型配置。
@@ -138,16 +135,6 @@ func (c *baseAnalysisManagePlusClient) DashboardSummary(ctx context.Context, in 
 	return out, nil
 }
 
-func (c *baseAnalysisManagePlusClient) CreateModelProfile(ctx context.Context, in *CreateAnalysisModelProfileRequest, opts ...grpc.CallOption) (*AnalysisModelProfileDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AnalysisModelProfileDetailReply)
-	err := c.cc.Invoke(ctx, BaseAnalysisManagePlus_CreateModelProfile_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *baseAnalysisManagePlusClient) TestModelProfile(ctx context.Context, in *AnalysisModelProfileActionRequest, opts ...grpc.CallOption) (*AnalysisModelProfileTestReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AnalysisModelProfileTestReply)
@@ -196,8 +183,6 @@ type BaseAnalysisManagePlusServer interface {
 	GetOutputAccess(context.Context, *GetAnalysisOutputAccessRequest) (*AnalysisOutputAccessReply, error)
 	// 查询分析平台运行概览统计。
 	DashboardSummary(context.Context, *AnalysisDashboardSummaryRequest) (*AnalysisDashboardSummaryReply, error)
-	// 创建分析模型配置。
-	CreateModelProfile(context.Context, *CreateAnalysisModelProfileRequest) (*AnalysisModelProfileDetailReply, error)
 	// 连通性测试分析模型配置。
 	TestModelProfile(context.Context, *AnalysisModelProfileActionRequest) (*AnalysisModelProfileTestReply, error)
 	// 启用指定分析模型配置。
@@ -234,9 +219,6 @@ func (UnimplementedBaseAnalysisManagePlusServer) GetOutputAccess(context.Context
 }
 func (UnimplementedBaseAnalysisManagePlusServer) DashboardSummary(context.Context, *AnalysisDashboardSummaryRequest) (*AnalysisDashboardSummaryReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method DashboardSummary not implemented")
-}
-func (UnimplementedBaseAnalysisManagePlusServer) CreateModelProfile(context.Context, *CreateAnalysisModelProfileRequest) (*AnalysisModelProfileDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method CreateModelProfile not implemented")
 }
 func (UnimplementedBaseAnalysisManagePlusServer) TestModelProfile(context.Context, *AnalysisModelProfileActionRequest) (*AnalysisModelProfileTestReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method TestModelProfile not implemented")
@@ -395,24 +377,6 @@ func _BaseAnalysisManagePlus_DashboardSummary_Handler(srv interface{}, ctx conte
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseAnalysisManagePlus_CreateModelProfile_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CreateAnalysisModelProfileRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseAnalysisManagePlusServer).CreateModelProfile(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseAnalysisManagePlus_CreateModelProfile_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseAnalysisManagePlusServer).CreateModelProfile(ctx, req.(*CreateAnalysisModelProfileRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _BaseAnalysisManagePlus_TestModelProfile_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(AnalysisModelProfileActionRequest)
 	if err := dec(in); err != nil {
@@ -501,10 +465,6 @@ var BaseAnalysisManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DashboardSummary",
 			Handler:    _BaseAnalysisManagePlus_DashboardSummary_Handler,
-		},
-		{
-			MethodName: "CreateModelProfile",
-			Handler:    _BaseAnalysisManagePlus_CreateModelProfile_Handler,
 		},
 		{
 			MethodName: "TestModelProfile",

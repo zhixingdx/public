@@ -26,7 +26,6 @@ const (
 	BaseWorkflowManagePlus_TerminateInstance_FullMethodName              = "/api.base.workflow.BaseWorkflowManagePlus/TerminateInstance"
 	BaseWorkflowManagePlus_RefreshInstance_FullMethodName                = "/api.base.workflow.BaseWorkflowManagePlus/RefreshInstance"
 	BaseWorkflowManagePlus_DetailInstanceRuntime_FullMethodName          = "/api.base.workflow.BaseWorkflowManagePlus/DetailInstanceRuntime"
-	BaseWorkflowManagePlus_ListInstanceRuntimeEvents_FullMethodName      = "/api.base.workflow.BaseWorkflowManagePlus/ListInstanceRuntimeEvents"
 	BaseWorkflowManagePlus_ListTemporalWorkflowExecutions_FullMethodName = "/api.base.workflow.BaseWorkflowManagePlus/ListTemporalWorkflowExecutions"
 	BaseWorkflowManagePlus_DetailTemporalWorkflowHistory_FullMethodName  = "/api.base.workflow.BaseWorkflowManagePlus/DetailTemporalWorkflowHistory"
 	BaseWorkflowManagePlus_CreateWorkflowSchedule_FullMethodName         = "/api.base.workflow.BaseWorkflowManagePlus/CreateWorkflowSchedule"
@@ -56,8 +55,6 @@ type BaseWorkflowManagePlusClient interface {
 	RefreshInstance(ctx context.Context, in *InstanceActionRequest, opts ...grpc.CallOption) (*InstanceDetailReply, error)
 	// 查询实例快照、节点状态与脱敏 Temporal 时间线。
 	DetailInstanceRuntime(ctx context.Context, in *InstanceActionRequest, opts ...grpc.CallOption) (*InstanceRuntimeReply, error)
-	// 分页查询本地追加式运行事件投影。
-	ListInstanceRuntimeEvents(ctx context.Context, in *ListInstanceRuntimeEventsRequest, opts ...grpc.CallOption) (*InstanceRuntimeEventListReply, error)
 	// 查询 namespace 内全量 Temporal Workflow
 	// Visibility。
 	ListTemporalWorkflowExecutions(ctx context.Context, in *ListTemporalWorkflowExecutionsRequest, opts ...grpc.CallOption) (*TemporalWorkflowExecutionListReply, error)
@@ -139,16 +136,6 @@ func (c *baseWorkflowManagePlusClient) DetailInstanceRuntime(ctx context.Context
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(InstanceRuntimeReply)
 	err := c.cc.Invoke(ctx, BaseWorkflowManagePlus_DetailInstanceRuntime_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseWorkflowManagePlusClient) ListInstanceRuntimeEvents(ctx context.Context, in *ListInstanceRuntimeEventsRequest, opts ...grpc.CallOption) (*InstanceRuntimeEventListReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(InstanceRuntimeEventListReply)
-	err := c.cc.Invoke(ctx, BaseWorkflowManagePlus_ListInstanceRuntimeEvents_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -299,8 +286,6 @@ type BaseWorkflowManagePlusServer interface {
 	RefreshInstance(context.Context, *InstanceActionRequest) (*InstanceDetailReply, error)
 	// 查询实例快照、节点状态与脱敏 Temporal 时间线。
 	DetailInstanceRuntime(context.Context, *InstanceActionRequest) (*InstanceRuntimeReply, error)
-	// 分页查询本地追加式运行事件投影。
-	ListInstanceRuntimeEvents(context.Context, *ListInstanceRuntimeEventsRequest) (*InstanceRuntimeEventListReply, error)
 	// 查询 namespace 内全量 Temporal Workflow
 	// Visibility。
 	ListTemporalWorkflowExecutions(context.Context, *ListTemporalWorkflowExecutionsRequest) (*TemporalWorkflowExecutionListReply, error)
@@ -352,9 +337,6 @@ func (UnimplementedBaseWorkflowManagePlusServer) RefreshInstance(context.Context
 }
 func (UnimplementedBaseWorkflowManagePlusServer) DetailInstanceRuntime(context.Context, *InstanceActionRequest) (*InstanceRuntimeReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method DetailInstanceRuntime not implemented")
-}
-func (UnimplementedBaseWorkflowManagePlusServer) ListInstanceRuntimeEvents(context.Context, *ListInstanceRuntimeEventsRequest) (*InstanceRuntimeEventListReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListInstanceRuntimeEvents not implemented")
 }
 func (UnimplementedBaseWorkflowManagePlusServer) ListTemporalWorkflowExecutions(context.Context, *ListTemporalWorkflowExecutionsRequest) (*TemporalWorkflowExecutionListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListTemporalWorkflowExecutions not implemented")
@@ -503,24 +485,6 @@ func _BaseWorkflowManagePlus_DetailInstanceRuntime_Handler(srv interface{}, ctx 
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseWorkflowManagePlusServer).DetailInstanceRuntime(ctx, req.(*InstanceActionRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseWorkflowManagePlus_ListInstanceRuntimeEvents_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListInstanceRuntimeEventsRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseWorkflowManagePlusServer).ListInstanceRuntimeEvents(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseWorkflowManagePlus_ListInstanceRuntimeEvents_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseWorkflowManagePlusServer).ListInstanceRuntimeEvents(ctx, req.(*ListInstanceRuntimeEventsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -785,10 +749,6 @@ var BaseWorkflowManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DetailInstanceRuntime",
 			Handler:    _BaseWorkflowManagePlus_DetailInstanceRuntime_Handler,
-		},
-		{
-			MethodName: "ListInstanceRuntimeEvents",
-			Handler:    _BaseWorkflowManagePlus_ListInstanceRuntimeEvents_Handler,
 		},
 		{
 			MethodName: "ListTemporalWorkflowExecutions",

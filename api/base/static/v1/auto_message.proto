@@ -105,16 +105,24 @@ message AddAudioRequest {
   // [必填] 地址
   string src = 3 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 4095}
+    (buf.validate.field).string = {max_bytes: 4095}
   ];
   // 格式
-  optional string format = 4 [(buf.validate.field).string = {max_len: 63}];
+  optional string format = 4 [(buf.validate.field).string = {max_bytes: 63}];
   // 分类
-  repeated string categoryIDs = 5;
+  repeated string categoryIDs = 5 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
@@ -123,9 +131,13 @@ message AddAudioRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
   // 标签
-  repeated string tagIDs = 250;
+  repeated string tagIDs = 250 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
 }
 
 message BatchAddAudioRequest {
@@ -133,7 +145,11 @@ message BatchAddAudioRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
 }
 
@@ -143,15 +159,23 @@ message EditAudioRequest {
   // 名称
   optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
   // 地址
-  optional string src = 3 [(buf.validate.field).string = {max_len: 4095}];
+  optional string src = 3 [(buf.validate.field).string = {max_bytes: 4095}];
   // 格式
-  optional string format = 4 [(buf.validate.field).string = {max_len: 63}];
+  optional string format = 4 [(buf.validate.field).string = {max_bytes: 63}];
   // 分类
-  repeated string categoryIDs = 5;
+  repeated string categoryIDs = 5 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 分类 为空时忽略更新
   bool categoryIDsIgnoreUpdateIfEmpty = 601;
   // 租户 ID
-  string tenantID = 205 [(buf.validate.field).string = {max_len: 63}];
+  string tenantID = 205 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+    pattern: "^[!-~]([ -~]*[!-~])?$"
+  }];
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 扩展信息
@@ -159,9 +183,13 @@ message EditAudioRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
   // 标签
-  repeated string tagIDs = 250;
+  repeated string tagIDs = 250 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 标签 为空时忽略更新
   bool tagIDsIgnoreUpdateIfEmpty = 5501;
 }
@@ -171,7 +199,11 @@ message BatchEditAudioRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
 }
 
@@ -434,7 +466,11 @@ message AddAudioCategoryRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
@@ -443,7 +479,7 @@ message AddAudioCategoryRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
 }
 
 message BatchAddAudioCategoryRequest {
@@ -451,7 +487,11 @@ message BatchAddAudioCategoryRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
 }
 
@@ -461,7 +501,11 @@ message EditAudioCategoryRequest {
   // 名称
   optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
   // 租户 ID
-  string tenantID = 205 [(buf.validate.field).string = {max_len: 63}];
+  string tenantID = 205 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+    pattern: "^[!-~]([ -~]*[!-~])?$"
+  }];
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 扩展信息
@@ -469,7 +513,7 @@ message EditAudioCategoryRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
 }
 
 message BatchEditAudioCategoryRequest {
@@ -477,7 +521,11 @@ message BatchEditAudioCategoryRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
 }
 
@@ -775,16 +823,24 @@ message AddFileRequest {
   // [必填] 地址
   string src = 3 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 4095}
+    (buf.validate.field).string = {max_bytes: 4095}
   ];
   // 格式
-  optional string format = 4 [(buf.validate.field).string = {max_len: 63}];
+  optional string format = 4 [(buf.validate.field).string = {max_bytes: 63}];
   // 分类
-  repeated string categoryIDs = 5;
+  repeated string categoryIDs = 5 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
@@ -793,9 +849,13 @@ message AddFileRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
   // 标签
-  repeated string tagIDs = 250;
+  repeated string tagIDs = 250 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
 }
 
 message BatchAddFileRequest {
@@ -803,7 +863,11 @@ message BatchAddFileRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
 }
 
@@ -813,15 +877,23 @@ message EditFileRequest {
   // 名称
   optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
   // 地址
-  optional string src = 3 [(buf.validate.field).string = {max_len: 4095}];
+  optional string src = 3 [(buf.validate.field).string = {max_bytes: 4095}];
   // 格式
-  optional string format = 4 [(buf.validate.field).string = {max_len: 63}];
+  optional string format = 4 [(buf.validate.field).string = {max_bytes: 63}];
   // 分类
-  repeated string categoryIDs = 5;
+  repeated string categoryIDs = 5 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 分类 为空时忽略更新
   bool categoryIDsIgnoreUpdateIfEmpty = 601;
   // 租户 ID
-  string tenantID = 205 [(buf.validate.field).string = {max_len: 63}];
+  string tenantID = 205 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+    pattern: "^[!-~]([ -~]*[!-~])?$"
+  }];
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 扩展信息
@@ -829,9 +901,13 @@ message EditFileRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
   // 标签
-  repeated string tagIDs = 250;
+  repeated string tagIDs = 250 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 标签 为空时忽略更新
   bool tagIDsIgnoreUpdateIfEmpty = 5501;
 }
@@ -841,7 +917,11 @@ message BatchEditFileRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
 }
 
@@ -1104,7 +1184,11 @@ message AddFileCategoryRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
@@ -1113,7 +1197,7 @@ message AddFileCategoryRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
 }
 
 message BatchAddFileCategoryRequest {
@@ -1121,7 +1205,11 @@ message BatchAddFileCategoryRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
 }
 
@@ -1131,7 +1219,11 @@ message EditFileCategoryRequest {
   // 名称
   optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
   // 租户 ID
-  string tenantID = 205 [(buf.validate.field).string = {max_len: 63}];
+  string tenantID = 205 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+    pattern: "^[!-~]([ -~]*[!-~])?$"
+  }];
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 扩展信息
@@ -1139,7 +1231,7 @@ message EditFileCategoryRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
 }
 
 message BatchEditFileCategoryRequest {
@@ -1147,7 +1239,11 @@ message BatchEditFileCategoryRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
 }
 
@@ -1445,16 +1541,24 @@ message AddImageRequest {
   // [必填] 地址
   string src = 3 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 4095}
+    (buf.validate.field).string = {max_bytes: 4095}
   ];
   // 格式
-  optional string format = 4 [(buf.validate.field).string = {max_len: 63}];
+  optional string format = 4 [(buf.validate.field).string = {max_bytes: 63}];
   // 分类
-  repeated string categoryIDs = 5;
+  repeated string categoryIDs = 5 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
@@ -1463,9 +1567,13 @@ message AddImageRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
   // 标签
-  repeated string tagIDs = 250;
+  repeated string tagIDs = 250 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
 }
 
 message BatchAddImageRequest {
@@ -1473,7 +1581,11 @@ message BatchAddImageRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
 }
 
@@ -1483,15 +1595,23 @@ message EditImageRequest {
   // 名称
   optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
   // 地址
-  optional string src = 3 [(buf.validate.field).string = {max_len: 4095}];
+  optional string src = 3 [(buf.validate.field).string = {max_bytes: 4095}];
   // 格式
-  optional string format = 4 [(buf.validate.field).string = {max_len: 63}];
+  optional string format = 4 [(buf.validate.field).string = {max_bytes: 63}];
   // 分类
-  repeated string categoryIDs = 5;
+  repeated string categoryIDs = 5 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 分类 为空时忽略更新
   bool categoryIDsIgnoreUpdateIfEmpty = 601;
   // 租户 ID
-  string tenantID = 205 [(buf.validate.field).string = {max_len: 63}];
+  string tenantID = 205 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+    pattern: "^[!-~]([ -~]*[!-~])?$"
+  }];
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 扩展信息
@@ -1499,9 +1619,13 @@ message EditImageRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
   // 标签
-  repeated string tagIDs = 250;
+  repeated string tagIDs = 250 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 标签 为空时忽略更新
   bool tagIDsIgnoreUpdateIfEmpty = 5501;
 }
@@ -1511,7 +1635,11 @@ message BatchEditImageRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
 }
 
@@ -1774,7 +1902,11 @@ message AddImageCategoryRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
@@ -1783,7 +1915,7 @@ message AddImageCategoryRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
 }
 
 message BatchAddImageCategoryRequest {
@@ -1791,7 +1923,11 @@ message BatchAddImageCategoryRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
 }
 
@@ -1801,7 +1937,11 @@ message EditImageCategoryRequest {
   // 名称
   optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
   // 租户 ID
-  string tenantID = 205 [(buf.validate.field).string = {max_len: 63}];
+  string tenantID = 205 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+    pattern: "^[!-~]([ -~]*[!-~])?$"
+  }];
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 扩展信息
@@ -1809,7 +1949,7 @@ message EditImageCategoryRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
 }
 
 message BatchEditImageCategoryRequest {
@@ -1817,7 +1957,11 @@ message BatchEditImageCategoryRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
 }
 
@@ -2383,7 +2527,11 @@ message AddTagRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
@@ -2392,7 +2540,7 @@ message AddTagRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
 }
 
 message BatchAddTagRequest {
@@ -2400,7 +2548,11 @@ message BatchAddTagRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
 }
 
@@ -2410,7 +2562,11 @@ message EditTagRequest {
   // 名称
   optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
   // 租户 ID
-  string tenantID = 205 [(buf.validate.field).string = {max_len: 63}];
+  string tenantID = 205 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+    pattern: "^[!-~]([ -~]*[!-~])?$"
+  }];
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 扩展信息
@@ -2418,7 +2574,7 @@ message EditTagRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
 }
 
 message BatchEditTagRequest {
@@ -2426,7 +2582,11 @@ message BatchEditTagRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
 }
 
@@ -2713,14 +2873,14 @@ message AddUploadTaskRequest {
     (buf.validate.field).string = {max_len: 4095}
   ];
   // 桶名
-  optional string bucket = 4 [(buf.validate.field).string = {max_len: 127}];
+  optional string bucket = 4 [(buf.validate.field).string = {max_bytes: 127}];
   // [必填] 服务
   string service = 5 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 127}
+    (buf.validate.field).string = {max_bytes: 127}
   ];
   // 目录
-  optional string dir = 6 [(buf.validate.field).string = {max_len: 127}];
+  optional string dir = 6 [(buf.validate.field).string = {max_bytes: 127}];
   // 是否私有
   optional bool private = 7;
   // 最大文件大小限制（字节）
@@ -2730,7 +2890,11 @@ message AddUploadTaskRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
   // workflow 配置
   temporal.api.workflowservice.v1.StartWorkflowExecutionRequest workflowOptions = 224;
@@ -2741,7 +2905,11 @@ message BatchAddUploadTaskRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
 }
 
@@ -3020,16 +3188,24 @@ message AddVideoRequest {
   // [必填] 地址
   string src = 3 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 4095}
+    (buf.validate.field).string = {max_bytes: 4095}
   ];
   // 格式
-  optional string format = 4 [(buf.validate.field).string = {max_len: 63}];
+  optional string format = 4 [(buf.validate.field).string = {max_bytes: 63}];
   // 分类
-  repeated string categoryIDs = 5;
+  repeated string categoryIDs = 5 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
@@ -3038,9 +3214,13 @@ message AddVideoRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
   // 标签
-  repeated string tagIDs = 250;
+  repeated string tagIDs = 250 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
 }
 
 message BatchAddVideoRequest {
@@ -3048,7 +3228,11 @@ message BatchAddVideoRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
 }
 
@@ -3058,15 +3242,23 @@ message EditVideoRequest {
   // 名称
   optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
   // 地址
-  optional string src = 3 [(buf.validate.field).string = {max_len: 4095}];
+  optional string src = 3 [(buf.validate.field).string = {max_bytes: 4095}];
   // 格式
-  optional string format = 4 [(buf.validate.field).string = {max_len: 63}];
+  optional string format = 4 [(buf.validate.field).string = {max_bytes: 63}];
   // 分类
-  repeated string categoryIDs = 5;
+  repeated string categoryIDs = 5 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 分类 为空时忽略更新
   bool categoryIDsIgnoreUpdateIfEmpty = 601;
   // 租户 ID
-  string tenantID = 205 [(buf.validate.field).string = {max_len: 63}];
+  string tenantID = 205 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+    pattern: "^[!-~]([ -~]*[!-~])?$"
+  }];
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 扩展信息
@@ -3074,9 +3266,13 @@ message EditVideoRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
   // 标签
-  repeated string tagIDs = 250;
+  repeated string tagIDs = 250 [(buf.validate.field).repeated = {
+    items: {
+      string: {max_bytes: 15}
+    }
+  }];
   // 标签 为空时忽略更新
   bool tagIDsIgnoreUpdateIfEmpty = 5501;
 }
@@ -3086,7 +3282,11 @@ message BatchEditVideoRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
 }
 
@@ -3349,7 +3549,11 @@ message AddVideoCategoryRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
@@ -3358,7 +3562,7 @@ message AddVideoCategoryRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
 }
 
 message BatchAddVideoCategoryRequest {
@@ -3366,7 +3570,11 @@ message BatchAddVideoCategoryRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
 }
 
@@ -3376,7 +3584,11 @@ message EditVideoCategoryRequest {
   // 名称
   optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
   // 租户 ID
-  string tenantID = 205 [(buf.validate.field).string = {max_len: 63}];
+  string tenantID = 205 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 63
+    pattern: "^[!-~]([ -~]*[!-~])?$"
+  }];
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
   // 扩展信息
@@ -3384,7 +3596,7 @@ message EditVideoCategoryRequest {
   // 简介
   optional string summary = 217;
   // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_len: 2047}];
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
 }
 
 message BatchEditVideoCategoryRequest {
@@ -3392,7 +3604,11 @@ message BatchEditVideoCategoryRequest {
   // [必填] 租户 ID
   string tenantID = 205 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+      pattern: "^[!-~]([ -~]*[!-~])?$"
+    }
   ];
 }
 

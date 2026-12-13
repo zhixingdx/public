@@ -34,13 +34,31 @@ const (
 	SharedTaskManagePlus_ListMyTask_FullMethodName                        = "/api.shared.task.SharedTaskManagePlus/ListMyTask"
 	SharedTaskManagePlus_BatchPatchAssignedTaskCrossTenant_FullMethodName = "/api.shared.task.SharedTaskManagePlus/BatchPatchAssignedTaskCrossTenant"
 	SharedTaskManagePlus_AcceptAssignedTaskCrossTenant_FullMethodName     = "/api.shared.task.SharedTaskManagePlus/AcceptAssignedTaskCrossTenant"
+	SharedTaskManagePlus_ListMyTasks_FullMethodName                       = "/api.shared.task.SharedTaskManagePlus/ListMyTasks"
+	SharedTaskManagePlus_ReadMyTask_FullMethodName                        = "/api.shared.task.SharedTaskManagePlus/ReadMyTask"
+	SharedTaskManagePlus_CompleteMyTask_FullMethodName                    = "/api.shared.task.SharedTaskManagePlus/CompleteMyTask"
+	SharedTaskManagePlus_AssignTasks_FullMethodName                       = "/api.shared.task.SharedTaskManagePlus/AssignTasks"
+	SharedTaskManagePlus_ListAssignedTasks_FullMethodName                 = "/api.shared.task.SharedTaskManagePlus/ListAssignedTasks"
+	SharedTaskManagePlus_ReadAssignedTask_FullMethodName                  = "/api.shared.task.SharedTaskManagePlus/ReadAssignedTask"
+	SharedTaskManagePlus_EditAssignedTask_FullMethodName                  = "/api.shared.task.SharedTaskManagePlus/EditAssignedTask"
+	SharedTaskManagePlus_WithdrawAssignedTask_FullMethodName              = "/api.shared.task.SharedTaskManagePlus/WithdrawAssignedTask"
+	SharedTaskManagePlus_DeleteAssignedTasks_FullMethodName               = "/api.shared.task.SharedTaskManagePlus/DeleteAssignedTasks"
+	SharedTaskManagePlus_RestoreAssignedTasks_FullMethodName              = "/api.shared.task.SharedTaskManagePlus/RestoreAssignedTasks"
+	SharedTaskManagePlus_ListTemplates_FullMethodName                     = "/api.shared.task.SharedTaskManagePlus/ListTemplates"
+	SharedTaskManagePlus_ReadTemplate_FullMethodName                      = "/api.shared.task.SharedTaskManagePlus/ReadTemplate"
+	SharedTaskManagePlus_AddTemplate_FullMethodName                       = "/api.shared.task.SharedTaskManagePlus/AddTemplate"
+	SharedTaskManagePlus_EditTemplate_FullMethodName                      = "/api.shared.task.SharedTaskManagePlus/EditTemplate"
+	SharedTaskManagePlus_EnableTemplates_FullMethodName                   = "/api.shared.task.SharedTaskManagePlus/EnableTemplates"
+	SharedTaskManagePlus_DisableTemplates_FullMethodName                  = "/api.shared.task.SharedTaskManagePlus/DisableTemplates"
+	SharedTaskManagePlus_DeleteTemplates_FullMethodName                   = "/api.shared.task.SharedTaskManagePlus/DeleteTemplates"
+	SharedTaskManagePlus_RestoreTemplates_FullMethodName                  = "/api.shared.task.SharedTaskManagePlus/RestoreTemplates"
 )
 
 // SharedTaskManagePlusClient is the client API for SharedTaskManagePlus service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 //
-// SharedTaskManagePlus 仅在内网 gRPC 对白名单业务来源服务开放，按 caller 服务身份与可信租户/员工上下文隔离。
+// SharedTaskManagePlus 的内网方法按来源服务授权，HTTP 方法按租户员工身份授权。
 type SharedTaskManagePlusClient interface {
 	// 受信业务来源服务在原归属租户按操作员工身份恢复整组已确认归档任务
 	RestoreSourceTasks(ctx context.Context, in *TaskRestore, opts ...grpc.CallOption) (*TaskViews, error)
@@ -70,6 +88,42 @@ type SharedTaskManagePlusClient interface {
 	BatchPatchAssignedTaskCrossTenant(ctx context.Context, in *TaskPatch, opts ...grpc.CallOption) (*TaskViews, error)
 	// 受信业务来源服务为已核验的受邀员工建立跨租户定向任务待办
 	AcceptAssignedTaskCrossTenant(ctx context.Context, in *AcceptTaskRequest, opts ...grpc.CallOption) (*TaskViews, error)
+	// [免权限] 查询我的任务列表
+	ListMyTasks(ctx context.Context, in *TaskSelection, opts ...grpc.CallOption) (*TaskPage, error)
+	// [免权限] 查询本人任务详情
+	ReadMyTask(ctx context.Context, in *TaskKey, opts ...grpc.CallOption) (*TaskView, error)
+	// [免权限] 本人完成原生任务
+	CompleteMyTask(ctx context.Context, in *TaskCommand, opts ...grpc.CallOption) (*v1.Bool, error)
+	// 派发原生任务给一个或多个员工
+	AssignTasks(ctx context.Context, in *DispatchRequest, opts ...grpc.CallOption) (*TaskViews, error)
+	// 查询我分配的任务列表
+	ListAssignedTasks(ctx context.Context, in *TaskSelection, opts ...grpc.CallOption) (*TaskPage, error)
+	// 查询我分配的任务详情
+	ReadAssignedTask(ctx context.Context, in *TaskKey, opts ...grpc.CallOption) (*TaskView, error)
+	// 编辑我分配的任务及调整同批处理人
+	EditAssignedTask(ctx context.Context, in *TaskEdit, opts ...grpc.CallOption) (*TaskViews, error)
+	// 撤回我分配的单个任务
+	WithdrawAssignedTask(ctx context.Context, in *TaskCommand, opts ...grpc.CallOption) (*v1.Bool, error)
+	// 归档删除我分配的任务
+	DeleteAssignedTasks(ctx context.Context, in *TaskDelete, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 从已确认归档恢复我分配的任务
+	RestoreAssignedTasks(ctx context.Context, in *TaskRestore, opts ...grpc.CallOption) (*TaskViews, error)
+	// 查询本租户任务模板列表
+	ListTemplates(ctx context.Context, in *TemplateSelection, opts ...grpc.CallOption) (*TaskTemplates, error)
+	// 查询本租户任务模板详情
+	ReadTemplate(ctx context.Context, in *TemplateSelection, opts ...grpc.CallOption) (*TaskTemplateView, error)
+	// 新增本租户任务模板
+	AddTemplate(ctx context.Context, in *TaskTemplateInput, opts ...grpc.CallOption) (*TaskTemplateView, error)
+	// 编辑本租户任务模板
+	EditTemplate(ctx context.Context, in *TaskTemplateInput, opts ...grpc.CallOption) (*TaskTemplateView, error)
+	// 启用本租户任务模板
+	EnableTemplates(ctx context.Context, in *TemplateSelection, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 停用本租户任务模板
+	DisableTemplates(ctx context.Context, in *TemplateSelection, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 归档删除本租户任务模板
+	DeleteTemplates(ctx context.Context, in *TemplateSelection, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 从已确认归档恢复停用任务模板
+	RestoreTemplates(ctx context.Context, in *TaskRestore, opts ...grpc.CallOption) (*TaskTemplates, error)
 }
 
 type sharedTaskManagePlusClient struct {
@@ -220,11 +274,191 @@ func (c *sharedTaskManagePlusClient) AcceptAssignedTaskCrossTenant(ctx context.C
 	return out, nil
 }
 
+func (c *sharedTaskManagePlusClient) ListMyTasks(ctx context.Context, in *TaskSelection, opts ...grpc.CallOption) (*TaskPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TaskPage)
+	err := c.cc.Invoke(ctx, SharedTaskManagePlus_ListMyTasks_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManagePlusClient) ReadMyTask(ctx context.Context, in *TaskKey, opts ...grpc.CallOption) (*TaskView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TaskView)
+	err := c.cc.Invoke(ctx, SharedTaskManagePlus_ReadMyTask_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManagePlusClient) CompleteMyTask(ctx context.Context, in *TaskCommand, opts ...grpc.CallOption) (*v1.Bool, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.Bool)
+	err := c.cc.Invoke(ctx, SharedTaskManagePlus_CompleteMyTask_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManagePlusClient) AssignTasks(ctx context.Context, in *DispatchRequest, opts ...grpc.CallOption) (*TaskViews, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TaskViews)
+	err := c.cc.Invoke(ctx, SharedTaskManagePlus_AssignTasks_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManagePlusClient) ListAssignedTasks(ctx context.Context, in *TaskSelection, opts ...grpc.CallOption) (*TaskPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TaskPage)
+	err := c.cc.Invoke(ctx, SharedTaskManagePlus_ListAssignedTasks_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManagePlusClient) ReadAssignedTask(ctx context.Context, in *TaskKey, opts ...grpc.CallOption) (*TaskView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TaskView)
+	err := c.cc.Invoke(ctx, SharedTaskManagePlus_ReadAssignedTask_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManagePlusClient) EditAssignedTask(ctx context.Context, in *TaskEdit, opts ...grpc.CallOption) (*TaskViews, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TaskViews)
+	err := c.cc.Invoke(ctx, SharedTaskManagePlus_EditAssignedTask_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManagePlusClient) WithdrawAssignedTask(ctx context.Context, in *TaskCommand, opts ...grpc.CallOption) (*v1.Bool, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.Bool)
+	err := c.cc.Invoke(ctx, SharedTaskManagePlus_WithdrawAssignedTask_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManagePlusClient) DeleteAssignedTasks(ctx context.Context, in *TaskDelete, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedTaskManagePlus_DeleteAssignedTasks_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManagePlusClient) RestoreAssignedTasks(ctx context.Context, in *TaskRestore, opts ...grpc.CallOption) (*TaskViews, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TaskViews)
+	err := c.cc.Invoke(ctx, SharedTaskManagePlus_RestoreAssignedTasks_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManagePlusClient) ListTemplates(ctx context.Context, in *TemplateSelection, opts ...grpc.CallOption) (*TaskTemplates, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TaskTemplates)
+	err := c.cc.Invoke(ctx, SharedTaskManagePlus_ListTemplates_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManagePlusClient) ReadTemplate(ctx context.Context, in *TemplateSelection, opts ...grpc.CallOption) (*TaskTemplateView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TaskTemplateView)
+	err := c.cc.Invoke(ctx, SharedTaskManagePlus_ReadTemplate_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManagePlusClient) AddTemplate(ctx context.Context, in *TaskTemplateInput, opts ...grpc.CallOption) (*TaskTemplateView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TaskTemplateView)
+	err := c.cc.Invoke(ctx, SharedTaskManagePlus_AddTemplate_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManagePlusClient) EditTemplate(ctx context.Context, in *TaskTemplateInput, opts ...grpc.CallOption) (*TaskTemplateView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TaskTemplateView)
+	err := c.cc.Invoke(ctx, SharedTaskManagePlus_EditTemplate_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManagePlusClient) EnableTemplates(ctx context.Context, in *TemplateSelection, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedTaskManagePlus_EnableTemplates_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManagePlusClient) DisableTemplates(ctx context.Context, in *TemplateSelection, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedTaskManagePlus_DisableTemplates_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManagePlusClient) DeleteTemplates(ctx context.Context, in *TemplateSelection, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedTaskManagePlus_DeleteTemplates_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManagePlusClient) RestoreTemplates(ctx context.Context, in *TaskRestore, opts ...grpc.CallOption) (*TaskTemplates, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TaskTemplates)
+	err := c.cc.Invoke(ctx, SharedTaskManagePlus_RestoreTemplates_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedTaskManagePlusServer is the server API for SharedTaskManagePlus service.
 // All implementations must embed UnimplementedSharedTaskManagePlusServer
 // for forward compatibility.
 //
-// SharedTaskManagePlus 仅在内网 gRPC 对白名单业务来源服务开放，按 caller 服务身份与可信租户/员工上下文隔离。
+// SharedTaskManagePlus 的内网方法按来源服务授权，HTTP 方法按租户员工身份授权。
 type SharedTaskManagePlusServer interface {
 	// 受信业务来源服务在原归属租户按操作员工身份恢复整组已确认归档任务
 	RestoreSourceTasks(context.Context, *TaskRestore) (*TaskViews, error)
@@ -254,6 +488,42 @@ type SharedTaskManagePlusServer interface {
 	BatchPatchAssignedTaskCrossTenant(context.Context, *TaskPatch) (*TaskViews, error)
 	// 受信业务来源服务为已核验的受邀员工建立跨租户定向任务待办
 	AcceptAssignedTaskCrossTenant(context.Context, *AcceptTaskRequest) (*TaskViews, error)
+	// [免权限] 查询我的任务列表
+	ListMyTasks(context.Context, *TaskSelection) (*TaskPage, error)
+	// [免权限] 查询本人任务详情
+	ReadMyTask(context.Context, *TaskKey) (*TaskView, error)
+	// [免权限] 本人完成原生任务
+	CompleteMyTask(context.Context, *TaskCommand) (*v1.Bool, error)
+	// 派发原生任务给一个或多个员工
+	AssignTasks(context.Context, *DispatchRequest) (*TaskViews, error)
+	// 查询我分配的任务列表
+	ListAssignedTasks(context.Context, *TaskSelection) (*TaskPage, error)
+	// 查询我分配的任务详情
+	ReadAssignedTask(context.Context, *TaskKey) (*TaskView, error)
+	// 编辑我分配的任务及调整同批处理人
+	EditAssignedTask(context.Context, *TaskEdit) (*TaskViews, error)
+	// 撤回我分配的单个任务
+	WithdrawAssignedTask(context.Context, *TaskCommand) (*v1.Bool, error)
+	// 归档删除我分配的任务
+	DeleteAssignedTasks(context.Context, *TaskDelete) (*v1.BigNum, error)
+	// 从已确认归档恢复我分配的任务
+	RestoreAssignedTasks(context.Context, *TaskRestore) (*TaskViews, error)
+	// 查询本租户任务模板列表
+	ListTemplates(context.Context, *TemplateSelection) (*TaskTemplates, error)
+	// 查询本租户任务模板详情
+	ReadTemplate(context.Context, *TemplateSelection) (*TaskTemplateView, error)
+	// 新增本租户任务模板
+	AddTemplate(context.Context, *TaskTemplateInput) (*TaskTemplateView, error)
+	// 编辑本租户任务模板
+	EditTemplate(context.Context, *TaskTemplateInput) (*TaskTemplateView, error)
+	// 启用本租户任务模板
+	EnableTemplates(context.Context, *TemplateSelection) (*v1.BigNum, error)
+	// 停用本租户任务模板
+	DisableTemplates(context.Context, *TemplateSelection) (*v1.BigNum, error)
+	// 归档删除本租户任务模板
+	DeleteTemplates(context.Context, *TemplateSelection) (*v1.BigNum, error)
+	// 从已确认归档恢复停用任务模板
+	RestoreTemplates(context.Context, *TaskRestore) (*TaskTemplates, error)
 	mustEmbedUnimplementedSharedTaskManagePlusServer()
 }
 
@@ -305,6 +575,60 @@ func (UnimplementedSharedTaskManagePlusServer) BatchPatchAssignedTaskCrossTenant
 }
 func (UnimplementedSharedTaskManagePlusServer) AcceptAssignedTaskCrossTenant(context.Context, *AcceptTaskRequest) (*TaskViews, error) {
 	return nil, status.Error(codes.Unimplemented, "method AcceptAssignedTaskCrossTenant not implemented")
+}
+func (UnimplementedSharedTaskManagePlusServer) ListMyTasks(context.Context, *TaskSelection) (*TaskPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMyTasks not implemented")
+}
+func (UnimplementedSharedTaskManagePlusServer) ReadMyTask(context.Context, *TaskKey) (*TaskView, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReadMyTask not implemented")
+}
+func (UnimplementedSharedTaskManagePlusServer) CompleteMyTask(context.Context, *TaskCommand) (*v1.Bool, error) {
+	return nil, status.Error(codes.Unimplemented, "method CompleteMyTask not implemented")
+}
+func (UnimplementedSharedTaskManagePlusServer) AssignTasks(context.Context, *DispatchRequest) (*TaskViews, error) {
+	return nil, status.Error(codes.Unimplemented, "method AssignTasks not implemented")
+}
+func (UnimplementedSharedTaskManagePlusServer) ListAssignedTasks(context.Context, *TaskSelection) (*TaskPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListAssignedTasks not implemented")
+}
+func (UnimplementedSharedTaskManagePlusServer) ReadAssignedTask(context.Context, *TaskKey) (*TaskView, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReadAssignedTask not implemented")
+}
+func (UnimplementedSharedTaskManagePlusServer) EditAssignedTask(context.Context, *TaskEdit) (*TaskViews, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditAssignedTask not implemented")
+}
+func (UnimplementedSharedTaskManagePlusServer) WithdrawAssignedTask(context.Context, *TaskCommand) (*v1.Bool, error) {
+	return nil, status.Error(codes.Unimplemented, "method WithdrawAssignedTask not implemented")
+}
+func (UnimplementedSharedTaskManagePlusServer) DeleteAssignedTasks(context.Context, *TaskDelete) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeleteAssignedTasks not implemented")
+}
+func (UnimplementedSharedTaskManagePlusServer) RestoreAssignedTasks(context.Context, *TaskRestore) (*TaskViews, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreAssignedTasks not implemented")
+}
+func (UnimplementedSharedTaskManagePlusServer) ListTemplates(context.Context, *TemplateSelection) (*TaskTemplates, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListTemplates not implemented")
+}
+func (UnimplementedSharedTaskManagePlusServer) ReadTemplate(context.Context, *TemplateSelection) (*TaskTemplateView, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReadTemplate not implemented")
+}
+func (UnimplementedSharedTaskManagePlusServer) AddTemplate(context.Context, *TaskTemplateInput) (*TaskTemplateView, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddTemplate not implemented")
+}
+func (UnimplementedSharedTaskManagePlusServer) EditTemplate(context.Context, *TaskTemplateInput) (*TaskTemplateView, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditTemplate not implemented")
+}
+func (UnimplementedSharedTaskManagePlusServer) EnableTemplates(context.Context, *TemplateSelection) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method EnableTemplates not implemented")
+}
+func (UnimplementedSharedTaskManagePlusServer) DisableTemplates(context.Context, *TemplateSelection) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DisableTemplates not implemented")
+}
+func (UnimplementedSharedTaskManagePlusServer) DeleteTemplates(context.Context, *TemplateSelection) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeleteTemplates not implemented")
+}
+func (UnimplementedSharedTaskManagePlusServer) RestoreTemplates(context.Context, *TaskRestore) (*TaskTemplates, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreTemplates not implemented")
 }
 func (UnimplementedSharedTaskManagePlusServer) mustEmbedUnimplementedSharedTaskManagePlusServer() {}
 func (UnimplementedSharedTaskManagePlusServer) testEmbeddedByValue()                              {}
@@ -579,6 +903,330 @@ func _SharedTaskManagePlus_AcceptAssignedTaskCrossTenant_Handler(srv interface{}
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedTaskManagePlus_ListMyTasks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TaskSelection)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManagePlusServer).ListMyTasks(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManagePlus_ListMyTasks_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManagePlusServer).ListMyTasks(ctx, req.(*TaskSelection))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManagePlus_ReadMyTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TaskKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManagePlusServer).ReadMyTask(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManagePlus_ReadMyTask_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManagePlusServer).ReadMyTask(ctx, req.(*TaskKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManagePlus_CompleteMyTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TaskCommand)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManagePlusServer).CompleteMyTask(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManagePlus_CompleteMyTask_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManagePlusServer).CompleteMyTask(ctx, req.(*TaskCommand))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManagePlus_AssignTasks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DispatchRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManagePlusServer).AssignTasks(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManagePlus_AssignTasks_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManagePlusServer).AssignTasks(ctx, req.(*DispatchRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManagePlus_ListAssignedTasks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TaskSelection)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManagePlusServer).ListAssignedTasks(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManagePlus_ListAssignedTasks_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManagePlusServer).ListAssignedTasks(ctx, req.(*TaskSelection))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManagePlus_ReadAssignedTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TaskKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManagePlusServer).ReadAssignedTask(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManagePlus_ReadAssignedTask_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManagePlusServer).ReadAssignedTask(ctx, req.(*TaskKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManagePlus_EditAssignedTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TaskEdit)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManagePlusServer).EditAssignedTask(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManagePlus_EditAssignedTask_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManagePlusServer).EditAssignedTask(ctx, req.(*TaskEdit))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManagePlus_WithdrawAssignedTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TaskCommand)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManagePlusServer).WithdrawAssignedTask(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManagePlus_WithdrawAssignedTask_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManagePlusServer).WithdrawAssignedTask(ctx, req.(*TaskCommand))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManagePlus_DeleteAssignedTasks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TaskDelete)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManagePlusServer).DeleteAssignedTasks(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManagePlus_DeleteAssignedTasks_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManagePlusServer).DeleteAssignedTasks(ctx, req.(*TaskDelete))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManagePlus_RestoreAssignedTasks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TaskRestore)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManagePlusServer).RestoreAssignedTasks(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManagePlus_RestoreAssignedTasks_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManagePlusServer).RestoreAssignedTasks(ctx, req.(*TaskRestore))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManagePlus_ListTemplates_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TemplateSelection)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManagePlusServer).ListTemplates(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManagePlus_ListTemplates_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManagePlusServer).ListTemplates(ctx, req.(*TemplateSelection))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManagePlus_ReadTemplate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TemplateSelection)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManagePlusServer).ReadTemplate(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManagePlus_ReadTemplate_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManagePlusServer).ReadTemplate(ctx, req.(*TemplateSelection))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManagePlus_AddTemplate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TaskTemplateInput)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManagePlusServer).AddTemplate(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManagePlus_AddTemplate_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManagePlusServer).AddTemplate(ctx, req.(*TaskTemplateInput))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManagePlus_EditTemplate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TaskTemplateInput)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManagePlusServer).EditTemplate(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManagePlus_EditTemplate_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManagePlusServer).EditTemplate(ctx, req.(*TaskTemplateInput))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManagePlus_EnableTemplates_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TemplateSelection)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManagePlusServer).EnableTemplates(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManagePlus_EnableTemplates_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManagePlusServer).EnableTemplates(ctx, req.(*TemplateSelection))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManagePlus_DisableTemplates_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TemplateSelection)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManagePlusServer).DisableTemplates(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManagePlus_DisableTemplates_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManagePlusServer).DisableTemplates(ctx, req.(*TemplateSelection))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManagePlus_DeleteTemplates_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TemplateSelection)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManagePlusServer).DeleteTemplates(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManagePlus_DeleteTemplates_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManagePlusServer).DeleteTemplates(ctx, req.(*TemplateSelection))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManagePlus_RestoreTemplates_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TaskRestore)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManagePlusServer).RestoreTemplates(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManagePlus_RestoreTemplates_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManagePlusServer).RestoreTemplates(ctx, req.(*TaskRestore))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedTaskManagePlus_ServiceDesc is the grpc.ServiceDesc for SharedTaskManagePlus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -641,6 +1289,78 @@ var SharedTaskManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "AcceptAssignedTaskCrossTenant",
 			Handler:    _SharedTaskManagePlus_AcceptAssignedTaskCrossTenant_Handler,
+		},
+		{
+			MethodName: "ListMyTasks",
+			Handler:    _SharedTaskManagePlus_ListMyTasks_Handler,
+		},
+		{
+			MethodName: "ReadMyTask",
+			Handler:    _SharedTaskManagePlus_ReadMyTask_Handler,
+		},
+		{
+			MethodName: "CompleteMyTask",
+			Handler:    _SharedTaskManagePlus_CompleteMyTask_Handler,
+		},
+		{
+			MethodName: "AssignTasks",
+			Handler:    _SharedTaskManagePlus_AssignTasks_Handler,
+		},
+		{
+			MethodName: "ListAssignedTasks",
+			Handler:    _SharedTaskManagePlus_ListAssignedTasks_Handler,
+		},
+		{
+			MethodName: "ReadAssignedTask",
+			Handler:    _SharedTaskManagePlus_ReadAssignedTask_Handler,
+		},
+		{
+			MethodName: "EditAssignedTask",
+			Handler:    _SharedTaskManagePlus_EditAssignedTask_Handler,
+		},
+		{
+			MethodName: "WithdrawAssignedTask",
+			Handler:    _SharedTaskManagePlus_WithdrawAssignedTask_Handler,
+		},
+		{
+			MethodName: "DeleteAssignedTasks",
+			Handler:    _SharedTaskManagePlus_DeleteAssignedTasks_Handler,
+		},
+		{
+			MethodName: "RestoreAssignedTasks",
+			Handler:    _SharedTaskManagePlus_RestoreAssignedTasks_Handler,
+		},
+		{
+			MethodName: "ListTemplates",
+			Handler:    _SharedTaskManagePlus_ListTemplates_Handler,
+		},
+		{
+			MethodName: "ReadTemplate",
+			Handler:    _SharedTaskManagePlus_ReadTemplate_Handler,
+		},
+		{
+			MethodName: "AddTemplate",
+			Handler:    _SharedTaskManagePlus_AddTemplate_Handler,
+		},
+		{
+			MethodName: "EditTemplate",
+			Handler:    _SharedTaskManagePlus_EditTemplate_Handler,
+		},
+		{
+			MethodName: "EnableTemplates",
+			Handler:    _SharedTaskManagePlus_EnableTemplates_Handler,
+		},
+		{
+			MethodName: "DisableTemplates",
+			Handler:    _SharedTaskManagePlus_DisableTemplates_Handler,
+		},
+		{
+			MethodName: "DeleteTemplates",
+			Handler:    _SharedTaskManagePlus_DeleteTemplates_Handler,
+		},
+		{
+			MethodName: "RestoreTemplates",
+			Handler:    _SharedTaskManagePlus_RestoreTemplates_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

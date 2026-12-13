@@ -32,21 +32,32 @@ message SmsSign {
 }
 
 message SendSmsCodeRequest {
+  option (buf.validate.message).cel = {
+    id: "notify.sms.phone_length"
+    message: "国际区号与本地号码合计最多 15 位数字"
+    expression: "this.phone.size() + (this.phone_prefix == '' ? 2 : this.phone_prefix.size() - (this.phone_prefix.startsWith('+') ? 1 : 0)) <= 15"
+  };
   // 国际区号，允许带 +，默认 86。phone 只填写单个号码的本地数字部分。
-  optional string phone_prefix = 1 [(buf.validate.field).string = {max_len: 8}];
+  optional string phone_prefix = 1 [(buf.validate.field).string = {pattern: "^([+]?[1-9][0-9]{0,2})?$"}];
   string phone = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 32
+    pattern: "^[0-9]{6,13}$"
   }];
   string code = 3 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 16
+    min_len: 4
+    max_len: 6
   }];
   string name = 4 [(buf.validate.field).string = {max_len: 63}];
   string profile = 5 [(buf.validate.field).string = {max_len: 63}];
   string template = 6 [(buf.validate.field).string = {max_len: 63}];
   // 来源业务的 service、action 必填；有业务对象时填写 biz_id。
-  api.apicommon.BizCall biz_call = 7;
+  api.apicommon.BizCall biz_call = 7 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).cel = {
+      id: "notify.biz_call.length"
+      message: "来源服务和动作各需 1～127 字节，业务对象标识最多 127 字节"
+      expression: "this.service != '' && bytes(this.service).size() <= 127 && this.action != '' && bytes(this.action).size() <= 127 && bytes(this.biz_id).size() <= 127"
+    }
+  ];
   // 有效分钟数，未传或为 0 时默认按 10 分钟填充模板占位符。
   int32 expire = 8 [(buf.validate.field).int32 = {
     gte: 0
@@ -84,7 +95,14 @@ message SendEmailCodeRequest {
   reserved 5;
   string template = 6 [(buf.validate.field).string = {max_len: 63}];
   // 来源业务的 service、action 必填；有业务对象时填写 biz_id。
-  api.apicommon.BizCall biz_call = 7;
+  api.apicommon.BizCall biz_call = 7 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).cel = {
+      id: "notify.biz_call.length"
+      message: "来源服务和动作各需 1～127 字节，业务对象标识最多 127 字节"
+      expression: "this.service != '' && bytes(this.service).size() <= 127 && this.action != '' && bytes(this.action).size() <= 127 && bytes(this.biz_id).size() <= 127"
+    }
+  ];
 }
 
 message SendEmailCodeResponse {
@@ -140,7 +158,14 @@ message SendEmailRequest {
   uint64 trigger_type = 11;
   string content = 12 [(buf.validate.field).string = {max_bytes: 1048576}];
   // 来源业务的 service、action 必填；有业务对象时填写 biz_id。
-  api.apicommon.BizCall biz_call = 13;
+  api.apicommon.BizCall biz_call = 13 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).cel = {
+      id: "notify.biz_call.length"
+      message: "来源服务和动作各需 1～127 字节，业务对象标识最多 127 字节"
+      expression: "this.service != '' && bytes(this.service).size() <= 127 && this.action != '' && bytes(this.action).size() <= 127 && bytes(this.biz_id).size() <= 127"
+    }
+  ];
 }
 
 message SendEmailResponse {

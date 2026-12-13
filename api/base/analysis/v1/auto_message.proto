@@ -1060,6 +1060,80 @@ message MultiAnalysisModelProfileRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
+message AddAnalysisModelProfileRequest {
+  // [必填] 模型配置稳定编码
+  string code = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_bytes: 127}
+  ];
+  // [必填] 配置语义版本
+  string version = 3 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_bytes: 31}
+  ];
+  // [必填] 通用模型能力 取值:asr,vad,diarization,alignment,ocr,vlm,llm
+  string capability = 4 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {
+      in: [
+        "asr",
+        "vad",
+        "diarization",
+        "alignment",
+        "ocr",
+        "vlm",
+        "llm"
+      ]
+    }
+  ];
+  // [必填] Provider 编码
+  string provider = 5 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_bytes: 63}
+  ];
+  // [必填] 调用协议 取值:openai,openai_async,http_json,grpc
+  string protocol = 6 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {
+      in: [
+        "openai",
+        "openai_async",
+        "http_json",
+        "grpc"
+      ]
+    }
+  ];
+  // [必填] Endpoint 安全配置引用
+  string endpointRef = 7 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_bytes: 255}
+  ];
+  // [必填] 模型标识
+  string model = 8 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_bytes: 255}
+  ];
+  // 供应商模型版本
+  optional string modelVersion = 9 [(buf.validate.field).string = {max_bytes: 127}];
+  // timeout、并发、配额和输入输出预算
+  google.protobuf.Struct limits = 10;
+  // [必填] 模型凭据安全引用
+  string secretRef = 11 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_bytes: 255}
+  ];
+  // 简介
+  optional string summary = 217 [(buf.validate.field).string = {max_len: 1023}];
+  // [必填] 标题
+  string title = 219 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {
+      min_len: 1
+      max_len: 255
+    }
+  ];
+}
+
 message QueryAnalysisModelProfileRequest {
   // ID
   optional string id = 1;
@@ -1607,11 +1681,11 @@ message ListAnalysisPipelineRequest {
 
 message AnalysisPipelineDraftInput {
   // 分析输入 Schema 安全摘要
-  optional string analysisSchemaHash = 15 [(buf.validate.field).string = {max_len: 64}];
+  optional string analysisSchemaHash = 15 [(buf.validate.field).string = {max_bytes: 64}];
   // 分析输入 Schema 版本 ID
-  optional string analysisSchemaID = 13 [(buf.validate.field).string = {max_len: 15}];
+  optional string analysisSchemaID = 13 [(buf.validate.field).string = {max_bytes: 15}];
   // 分析输入 Schema 语义版本
-  optional string analysisSchemaVersion = 14 [(buf.validate.field).string = {max_len: 31}];
+  optional string analysisSchemaVersion = 14 [(buf.validate.field).string = {max_bytes: 31}];
   // 供应商无关流程定义
   google.protobuf.Struct definition = 5;
   // 最低成功等级
@@ -1626,7 +1700,7 @@ message AnalysisPipelineDraftInput {
     ]
   }];
   // 流程定义 Schema 版本
-  string schemaVersion = 6 [(buf.validate.field).string = {max_len: 31}];
+  string schemaVersion = 6 [(buf.validate.field).string = {max_bytes: 31}];
   // 简介
   optional string summary = 217;
   // [必填] 标题
@@ -1637,14 +1711,17 @@ message AnalysisPipelineDraftInput {
   // [必填] 语义版本
   string version = 3 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 31}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 31
+    }
   ];
   // Workflow Definition 安全摘要
-  optional string workflowDefinitionHash = 18 [(buf.validate.field).string = {max_len: 64}];
+  optional string workflowDefinitionHash = 18 [(buf.validate.field).string = {max_bytes: 64}];
   // Workflow Definition 版本 ID
-  optional string workflowDefinitionID = 16 [(buf.validate.field).string = {max_len: 15}];
+  optional string workflowDefinitionID = 16 [(buf.validate.field).string = {max_bytes: 15}];
   // Workflow Definition 语义版本
-  optional string workflowDefinitionVersion = 17 [(buf.validate.field).string = {max_len: 31}];
+  optional string workflowDefinitionVersion = 17 [(buf.validate.field).string = {max_bytes: 31}];
 }
 
 message AddAnalysisPipelineRequest {
@@ -1652,8 +1729,8 @@ message AddAnalysisPipelineRequest {
   string code = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 127
+      min_bytes: 1
+      max_bytes: 127
     }
   ];
 
@@ -2341,7 +2418,10 @@ message AnalysisSchemaDraftInput {
   // [必填] 语义版本
   string version = 3 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 31}
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 31
+    }
   ];
 }
 
@@ -2350,8 +2430,8 @@ message AddAnalysisSchemaRequest {
   string code = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 127
+      min_bytes: 1
+      max_bytes: 127
     }
   ];
 

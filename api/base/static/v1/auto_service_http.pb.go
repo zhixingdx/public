@@ -441,7 +441,7 @@ func RegisterBaseStaticManageHTTPServer(s *http.Server, srv BaseStaticManageHTTP
 	r.Handle("POST", "/api/base/static/manage/tag/count", _BaseStaticManage_CountTag1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/manage/tag/list", _BaseStaticManage_ListTag1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/manage/tag/all", _BaseStaticManage_AllTag1_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/manage/uploadTask/detail", _BaseStaticManage_DetailUploadTask0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/static/manage/uploadTask/detail", _BaseStaticManage_DetailUploadTask1_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/static/manage/uploadTask/multi", _BaseStaticManage_MultiUploadTask1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/manage/uploadTask/del", _BaseStaticManage_DelUploadTask0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/manage/uploadTask/queryOne", _BaseStaticManage_QueryOneUploadTask1_HTTP_Handler(srv))
@@ -2048,7 +2048,7 @@ func _BaseStaticManage_AllTag1_HTTP_Handler(srv BaseStaticManageHTTPServer) func
 	}
 }
 
-func _BaseStaticManage_DetailUploadTask0_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
+func _BaseStaticManage_DetailUploadTask1_HTTP_Handler(srv BaseStaticManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in OneUploadTaskRequest
 		if err := ctx.BindQuery(&in); err != nil {

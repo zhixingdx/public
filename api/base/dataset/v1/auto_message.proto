@@ -286,14 +286,18 @@ message DataObjectDraftInput {
   // 管理端收藏标记
   bool favorite = 7;
   // 绑定的已发布 Schema 版本 ID
-  string schemaVersionID = 6;
+  string schemaVersionID = 6 [(buf.validate.field).string = {max_bytes: 15}];
   // [必填] 标题
   string title = 219 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {max_len: 511}
   ];
   // 国际化标题
-  map<string, string> titleI18n = 304;
+  map<string, string> titleI18n = 304 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 511}
+    }
+  }];
 }
 
 message AddDataObjectRequest {
@@ -301,8 +305,8 @@ message AddDataObjectRequest {
   string name = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 127
+      min_bytes: 1
+      max_bytes: 127
     }
   ];
   // 开关
@@ -317,7 +321,15 @@ message AddDataObjectRequest {
     ]
   }];
   // 可见租户
-  repeated string visibleTenants = 232;
+  repeated string visibleTenants = 232 [(buf.validate.field).repeated = {
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 63
+        pattern: "^[!-~]([ -~]*[!-~])?$"
+      }
+    }
+  }];
 
   // 首个草稿完整 payload
   DataObjectDraftInput draft = 20 [(buf.validate.field).required = true];
@@ -1000,7 +1012,11 @@ message DataSchemaDraftInput {
     (buf.validate.field).string = {max_len: 511}
   ];
   // 国际化标题
-  map<string, string> titleI18n = 304;
+  map<string, string> titleI18n = 304 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 511}
+    }
+  }];
 }
 
 message AddDataSchemaRequest {
@@ -1008,8 +1024,8 @@ message AddDataSchemaRequest {
   string name = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 127
+      min_bytes: 1
+      max_bytes: 127
     }
   ];
   // 开关
@@ -1024,7 +1040,15 @@ message AddDataSchemaRequest {
     ]
   }];
   // 可见租户
-  repeated string visibleTenants = 232;
+  repeated string visibleTenants = 232 [(buf.validate.field).repeated = {
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 63
+        pattern: "^[!-~]([ -~]*[!-~])?$"
+      }
+    }
+  }];
 
   // 首个草稿完整 payload
   DataSchemaDraftInput draft = 20 [(buf.validate.field).required = true];
@@ -1340,7 +1364,11 @@ message DictionaryDraftInput {
     (buf.validate.field).string = {max_len: 511}
   ];
   // 国际化标题
-  map<string, string> titleI18n = 304;
+  map<string, string> titleI18n = 304 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 511}
+    }
+  }];
 }
 
 message AddDictionaryRequest {
@@ -1348,8 +1376,8 @@ message AddDictionaryRequest {
   string name = 2 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 127
+      min_bytes: 1
+      max_bytes: 127
     }
   ];
   // 开关
@@ -1364,7 +1392,15 @@ message AddDictionaryRequest {
     ]
   }];
   // 可见租户
-  repeated string visibleTenants = 232;
+  repeated string visibleTenants = 232 [(buf.validate.field).repeated = {
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 63
+        pattern: "^[!-~]([ -~]*[!-~])?$"
+      }
+    }
+  }];
 
   // 首个草稿完整 payload
   DictionaryDraftInput draft = 20 [(buf.validate.field).required = true];
@@ -1825,15 +1861,21 @@ message MultiRegionRequest {
 
 message AddRegionRequest {
   // 直接上级编码，根节点为空
-  string parentCode = 2;
+  string parentCode = 2 [(buf.validate.field).string = {max_bytes: 31}];
   // [必填] 行政级别
-  string level = 3 [(buf.validate.field).required = true];
+  string level = 3 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 31
+    }
+  ];
   // [必填] 地区稳定编码
   string code = 4 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 31
+      min_bytes: 1
+      max_bytes: 31
     }
   ];
   // 开关
@@ -1853,9 +1895,21 @@ message AddRegionRequest {
     ]
   }];
   // 可见租户
-  repeated string visibleTenants = 232;
+  repeated string visibleTenants = 232 [(buf.validate.field).repeated = {
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 63
+        pattern: "^[!-~]([ -~]*[!-~])?$"
+      }
+    }
+  }];
   // 国际化标题
-  map<string, string> titleI18n = 304;
+  map<string, string> titleI18n = 304 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 511}
+    }
+  }];
 }
 
 message BatchAddRegionRequest {
@@ -1866,9 +1920,12 @@ message EditRegionRequest {
   // ID
   string id = 1;
   // 直接上级编码，根节点为空
-  optional string parentCode = 2;
+  optional string parentCode = 2 [(buf.validate.field).string = {max_bytes: 31}];
   // 行政级别
-  optional string level = 3;
+  optional string level = 3 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 31
+  }];
   // 开关
   optional bool switch = 213;
   // 标题
@@ -1883,11 +1940,23 @@ message EditRegionRequest {
     ]
   }];
   // 可见租户
-  repeated string visibleTenants = 232;
+  repeated string visibleTenants = 232 [(buf.validate.field).repeated = {
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 63
+        pattern: "^[!-~]([ -~]*[!-~])?$"
+      }
+    }
+  }];
   // 可见租户 为空时忽略更新
   bool visibleTenantsIgnoreUpdateIfEmpty = 5141;
   // 国际化标题
-  map<string, string> titleI18n = 304;
+  map<string, string> titleI18n = 304 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 511}
+    }
+  }];
   // 国际化标题 为空时忽略更新
   bool titleI18nIgnoreUpdateIfEmpty = 6581;
 }

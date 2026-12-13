@@ -346,4 +346,12 @@ service BaseArtifactManage {
       body: "*"
     };
   }
+
+  // 获取Artifact 任务列表(跨租户)
+  rpc ListArtifactTaskCrossTenant(ListArtifactTaskCrossTenantRequest) returns (ArtifactTaskListReply) {
+    option (google.api.http) = {
+      post: "/api/base/artifact/manage/task/listCrossTenant"
+      body: "*"
+    };
+  }
 }

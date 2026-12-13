@@ -82,6 +82,7 @@ const OperationBaseStaticPortalDetailImage = "/api.base.static.BaseStaticPortal/
 const OperationBaseStaticPortalDetailImageCategory = "/api.base.static.BaseStaticPortal/DetailImageCategory"
 const OperationBaseStaticPortalDetailSecret = "/api.base.static.BaseStaticPortal/DetailSecret"
 const OperationBaseStaticPortalDetailTag = "/api.base.static.BaseStaticPortal/DetailTag"
+const OperationBaseStaticPortalDetailUploadTask = "/api.base.static.BaseStaticPortal/DetailUploadTask"
 const OperationBaseStaticPortalDetailVideo = "/api.base.static.BaseStaticPortal/DetailVideo"
 const OperationBaseStaticPortalDetailVideoCategory = "/api.base.static.BaseStaticPortal/DetailVideoCategory"
 const OperationBaseStaticPortalDisableSecret = "/api.base.static.BaseStaticPortal/DisableSecret"
@@ -279,6 +280,8 @@ type BaseStaticPortalHTTPServer interface {
 	DetailSecret(context.Context, *OneSecretPortalRequest) (*SecretPortalDetailReply, error)
 	// DetailTag 获取标签详情
 	DetailTag(context.Context, *OneTagPortalRequest) (*TagPortalDetailReply, error)
+	// DetailUploadTask 获取上传任务详情
+	DetailUploadTask(context.Context, *OneUploadTaskPortalRequest) (*UploadTaskPortalDetailReply, error)
 	// DetailVideo 获取视频详情
 	DetailVideo(context.Context, *OneVideoPortalRequest) (*VideoPortalDetailReply, error)
 	// DetailVideoCategory 获取视频分类详情
@@ -392,7 +395,7 @@ type BaseStaticPortalHTTPServer interface {
 	// QueryTag 查询标签
 	QueryTag(context.Context, *QueryTagPortalRequest) (*TagPortalMultiReply, error)
 	// QueryUploadTask 查询上传任务
-	QueryUploadTask(context.Context, *QueryUploadTaskPortalRequest) (*UploadTaskPortalMultiReply, error)
+	QueryUploadTask(context.Context, *QueryUploadTaskPortalRequest) (*UploadTaskPortalRowsReply, error)
 	// QueryVideo 查询视频
 	QueryVideo(context.Context, *QueryVideoPortalRequest) (*VideoPortalMultiReply, error)
 	// QueryVideoCategory 查询视频分类
@@ -523,6 +526,7 @@ func RegisterBaseStaticPortalHTTPServer(s *http.Server, srv BaseStaticPortalHTTP
 	r.Handle("POST", "/api/base/static/portal/tag/list", _BaseStaticPortal_ListTag0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/tag/all", _BaseStaticPortal_AllTag0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/tag/restore", _BaseStaticPortal_RestoreTag0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/static/portal/uploadTask/detail", _BaseStaticPortal_DetailUploadTask0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/uploadTask/multi", _BaseStaticPortal_MultiUploadTask0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/uploadTask/queryOne", _BaseStaticPortal_QueryOneUploadTask0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/uploadTask/query", _BaseStaticPortal_QueryUploadTask0_HTTP_Handler(srv))
@@ -2493,6 +2497,25 @@ func _BaseStaticPortal_RestoreTag0_HTTP_Handler(srv BaseStaticPortalHTTPServer) 
 	}
 }
 
+func _BaseStaticPortal_DetailUploadTask0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneUploadTaskPortalRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseStaticPortalDetailUploadTask)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailUploadTask(ctx, req.(*OneUploadTaskPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*UploadTaskPortalDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _BaseStaticPortal_MultiUploadTask0_HTTP_Handler(srv BaseStaticPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiUploadTaskPortalRequest
@@ -2545,7 +2568,7 @@ func _BaseStaticPortal_QueryUploadTask0_HTTP_Handler(srv BaseStaticPortalHTTPSer
 		if err != nil {
 			return err
 		}
-		reply := out.(*UploadTaskPortalMultiReply)
+		reply := out.(*UploadTaskPortalRowsReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -3190,6 +3213,8 @@ type BaseStaticPortalHTTPClient interface {
 	DetailSecret(ctx context.Context, req *OneSecretPortalRequest, opts ...http.CallOption) (rsp *SecretPortalDetailReply, err error)
 	// DetailTag 获取标签详情
 	DetailTag(ctx context.Context, req *OneTagPortalRequest, opts ...http.CallOption) (rsp *TagPortalDetailReply, err error)
+	// DetailUploadTask 获取上传任务详情
+	DetailUploadTask(ctx context.Context, req *OneUploadTaskPortalRequest, opts ...http.CallOption) (rsp *UploadTaskPortalDetailReply, err error)
 	// DetailVideo 获取视频详情
 	DetailVideo(ctx context.Context, req *OneVideoPortalRequest, opts ...http.CallOption) (rsp *VideoPortalDetailReply, err error)
 	// DetailVideoCategory 获取视频分类详情
@@ -3303,7 +3328,7 @@ type BaseStaticPortalHTTPClient interface {
 	// QueryTag 查询标签
 	QueryTag(ctx context.Context, req *QueryTagPortalRequest, opts ...http.CallOption) (rsp *TagPortalMultiReply, err error)
 	// QueryUploadTask 查询上传任务
-	QueryUploadTask(ctx context.Context, req *QueryUploadTaskPortalRequest, opts ...http.CallOption) (rsp *UploadTaskPortalMultiReply, err error)
+	QueryUploadTask(ctx context.Context, req *QueryUploadTaskPortalRequest, opts ...http.CallOption) (rsp *UploadTaskPortalRowsReply, err error)
 	// QueryVideo 查询视频
 	QueryVideo(ctx context.Context, req *QueryVideoPortalRequest, opts ...http.CallOption) (rsp *VideoPortalMultiReply, err error)
 	// QueryVideoCategory 查询视频分类
@@ -4464,6 +4489,23 @@ func (c *BaseStaticPortalHTTPClientImpl) DetailTag(ctx context.Context, in *OneT
 	return &out, nil
 }
 
+// DetailUploadTask 获取上传任务详情
+func (c *BaseStaticPortalHTTPClientImpl) DetailUploadTask(ctx context.Context, in *OneUploadTaskPortalRequest, opts ...http.CallOption) (*UploadTaskPortalDetailReply, error) {
+	var out UploadTaskPortalDetailReply
+	pattern := "/api/base/static/portal/uploadTask/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationBaseStaticPortalDetailUploadTask),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // DetailVideo 获取视频详情
 func (c *BaseStaticPortalHTTPClientImpl) DetailVideo(ctx context.Context, in *OneVideoPortalRequest, opts ...http.CallOption) (*VideoPortalDetailReply, error) {
 	var out VideoPortalDetailReply
@@ -5470,8 +5512,8 @@ func (c *BaseStaticPortalHTTPClientImpl) QueryTag(ctx context.Context, in *Query
 }
 
 // QueryUploadTask 查询上传任务
-func (c *BaseStaticPortalHTTPClientImpl) QueryUploadTask(ctx context.Context, in *QueryUploadTaskPortalRequest, opts ...http.CallOption) (*UploadTaskPortalMultiReply, error) {
-	var out UploadTaskPortalMultiReply
+func (c *BaseStaticPortalHTTPClientImpl) QueryUploadTask(ctx context.Context, in *QueryUploadTaskPortalRequest, opts ...http.CallOption) (*UploadTaskPortalRowsReply, error) {
+	var out UploadTaskPortalRowsReply
 	pattern := "/api/base/static/portal/uploadTask/query"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{

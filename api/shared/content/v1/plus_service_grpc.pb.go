@@ -8,7 +8,6 @@ package content
 
 import (
 	context "context"
-	v11 "github.com/zhixingdx/public/api/apicommon/v1"
 	v1 "github.com/zhixingdx/public/api/shared/comment/v1"
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
@@ -25,12 +24,6 @@ const (
 	SharedContentManagePlus_ModerateArticleComment_FullMethodName           = "/api.shared.content.SharedContentManagePlus/ModerateArticleComment"
 	SharedContentManagePlus_ListPageCommentsForModeration_FullMethodName    = "/api.shared.content.SharedContentManagePlus/ListPageCommentsForModeration"
 	SharedContentManagePlus_ModeratePageComment_FullMethodName              = "/api.shared.content.SharedContentManagePlus/ModeratePageComment"
-	SharedContentManagePlus_RestoreArticleCategory_FullMethodName           = "/api.shared.content.SharedContentManagePlus/RestoreArticleCategory"
-	SharedContentManagePlus_RestorePageCategory_FullMethodName              = "/api.shared.content.SharedContentManagePlus/RestorePageCategory"
-	SharedContentManagePlus_RestoreAuthor_FullMethodName                    = "/api.shared.content.SharedContentManagePlus/RestoreAuthor"
-	SharedContentManagePlus_RestoreTag_FullMethodName                       = "/api.shared.content.SharedContentManagePlus/RestoreTag"
-	SharedContentManagePlus_RestoreArticle_FullMethodName                   = "/api.shared.content.SharedContentManagePlus/RestoreArticle"
-	SharedContentManagePlus_RestorePage_FullMethodName                      = "/api.shared.content.SharedContentManagePlus/RestorePage"
 	SharedContentManagePlus_SearchContent_FullMethodName                    = "/api.shared.content.SharedContentManagePlus/SearchContent"
 )
 
@@ -38,27 +31,15 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedContentManagePlusClient interface {
-	// 读取目标租户文章评论审核队列
+	// 读取本租户文章评论审核队列
 	ListArticleCommentsForModeration(ctx context.Context, in *ListManageableContentCommentsRequest, opts ...grpc.CallOption) (*v1.CommentPageReply, error)
-	// 审核目标租户文章下的评论（隐藏、恢复或删除）
+	// 审核本租户文章下的评论（隐藏、恢复或删除）
 	ModerateArticleComment(ctx context.Context, in *ModerateContentCommentRequest, opts ...grpc.CallOption) (*v1.ModerateCommentReply, error)
-	// 读取目标租户页面评论审核队列
+	// 读取本租户页面评论审核队列
 	ListPageCommentsForModeration(ctx context.Context, in *ListManageableContentCommentsRequest, opts ...grpc.CallOption) (*v1.CommentPageReply, error)
-	// 审核目标租户页面下的评论（隐藏、恢复或删除）
+	// 审核本租户页面下的评论（隐藏、恢复或删除）
 	ModeratePageComment(ctx context.Context, in *ModerateContentCommentRequest, opts ...grpc.CallOption) (*v1.ModerateCommentReply, error)
-	// 从已确认删除归档恢复文章分类（停用态恢复）
-	RestoreArticleCategory(ctx context.Context, in *RestoreContentRequest, opts ...grpc.CallOption) (*v11.Bool, error)
-	// 从已确认删除归档恢复页面分类（停用态恢复）
-	RestorePageCategory(ctx context.Context, in *RestoreContentRequest, opts ...grpc.CallOption) (*v11.Bool, error)
-	// 从已确认删除归档恢复作者（停用态恢复）
-	RestoreAuthor(ctx context.Context, in *RestoreContentRequest, opts ...grpc.CallOption) (*v11.Bool, error)
-	// 从已确认删除归档恢复标签（停用态恢复）
-	RestoreTag(ctx context.Context, in *RestoreContentRequest, opts ...grpc.CallOption) (*v11.Bool, error)
-	// 从已确认删除归档恢复文章及历史版本（停用态恢复）
-	RestoreArticle(ctx context.Context, in *RestoreContentRequest, opts ...grpc.CallOption) (*v11.Bool, error)
-	// 从已确认删除归档恢复页面及历史版本（停用态恢复）
-	RestorePage(ctx context.Context, in *RestoreContentRequest, opts ...grpc.CallOption) (*v11.Bool, error)
-	// 按目标租户检索已发布内容
+	// 按本租户检索已发布内容
 	SearchContent(ctx context.Context, in *SearchContentRequest, opts ...grpc.CallOption) (*SearchContentReply, error)
 }
 
@@ -110,66 +91,6 @@ func (c *sharedContentManagePlusClient) ModeratePageComment(ctx context.Context,
 	return out, nil
 }
 
-func (c *sharedContentManagePlusClient) RestoreArticleCategory(ctx context.Context, in *RestoreContentRequest, opts ...grpc.CallOption) (*v11.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v11.Bool)
-	err := c.cc.Invoke(ctx, SharedContentManagePlus_RestoreArticleCategory_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedContentManagePlusClient) RestorePageCategory(ctx context.Context, in *RestoreContentRequest, opts ...grpc.CallOption) (*v11.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v11.Bool)
-	err := c.cc.Invoke(ctx, SharedContentManagePlus_RestorePageCategory_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedContentManagePlusClient) RestoreAuthor(ctx context.Context, in *RestoreContentRequest, opts ...grpc.CallOption) (*v11.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v11.Bool)
-	err := c.cc.Invoke(ctx, SharedContentManagePlus_RestoreAuthor_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedContentManagePlusClient) RestoreTag(ctx context.Context, in *RestoreContentRequest, opts ...grpc.CallOption) (*v11.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v11.Bool)
-	err := c.cc.Invoke(ctx, SharedContentManagePlus_RestoreTag_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedContentManagePlusClient) RestoreArticle(ctx context.Context, in *RestoreContentRequest, opts ...grpc.CallOption) (*v11.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v11.Bool)
-	err := c.cc.Invoke(ctx, SharedContentManagePlus_RestoreArticle_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedContentManagePlusClient) RestorePage(ctx context.Context, in *RestoreContentRequest, opts ...grpc.CallOption) (*v11.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v11.Bool)
-	err := c.cc.Invoke(ctx, SharedContentManagePlus_RestorePage_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *sharedContentManagePlusClient) SearchContent(ctx context.Context, in *SearchContentRequest, opts ...grpc.CallOption) (*SearchContentReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SearchContentReply)
@@ -184,27 +105,15 @@ func (c *sharedContentManagePlusClient) SearchContent(ctx context.Context, in *S
 // All implementations must embed UnimplementedSharedContentManagePlusServer
 // for forward compatibility.
 type SharedContentManagePlusServer interface {
-	// 读取目标租户文章评论审核队列
+	// 读取本租户文章评论审核队列
 	ListArticleCommentsForModeration(context.Context, *ListManageableContentCommentsRequest) (*v1.CommentPageReply, error)
-	// 审核目标租户文章下的评论（隐藏、恢复或删除）
+	// 审核本租户文章下的评论（隐藏、恢复或删除）
 	ModerateArticleComment(context.Context, *ModerateContentCommentRequest) (*v1.ModerateCommentReply, error)
-	// 读取目标租户页面评论审核队列
+	// 读取本租户页面评论审核队列
 	ListPageCommentsForModeration(context.Context, *ListManageableContentCommentsRequest) (*v1.CommentPageReply, error)
-	// 审核目标租户页面下的评论（隐藏、恢复或删除）
+	// 审核本租户页面下的评论（隐藏、恢复或删除）
 	ModeratePageComment(context.Context, *ModerateContentCommentRequest) (*v1.ModerateCommentReply, error)
-	// 从已确认删除归档恢复文章分类（停用态恢复）
-	RestoreArticleCategory(context.Context, *RestoreContentRequest) (*v11.Bool, error)
-	// 从已确认删除归档恢复页面分类（停用态恢复）
-	RestorePageCategory(context.Context, *RestoreContentRequest) (*v11.Bool, error)
-	// 从已确认删除归档恢复作者（停用态恢复）
-	RestoreAuthor(context.Context, *RestoreContentRequest) (*v11.Bool, error)
-	// 从已确认删除归档恢复标签（停用态恢复）
-	RestoreTag(context.Context, *RestoreContentRequest) (*v11.Bool, error)
-	// 从已确认删除归档恢复文章及历史版本（停用态恢复）
-	RestoreArticle(context.Context, *RestoreContentRequest) (*v11.Bool, error)
-	// 从已确认删除归档恢复页面及历史版本（停用态恢复）
-	RestorePage(context.Context, *RestoreContentRequest) (*v11.Bool, error)
-	// 按目标租户检索已发布内容
+	// 按本租户检索已发布内容
 	SearchContent(context.Context, *SearchContentRequest) (*SearchContentReply, error)
 	mustEmbedUnimplementedSharedContentManagePlusServer()
 }
@@ -227,24 +136,6 @@ func (UnimplementedSharedContentManagePlusServer) ListPageCommentsForModeration(
 }
 func (UnimplementedSharedContentManagePlusServer) ModeratePageComment(context.Context, *ModerateContentCommentRequest) (*v1.ModerateCommentReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ModeratePageComment not implemented")
-}
-func (UnimplementedSharedContentManagePlusServer) RestoreArticleCategory(context.Context, *RestoreContentRequest) (*v11.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method RestoreArticleCategory not implemented")
-}
-func (UnimplementedSharedContentManagePlusServer) RestorePageCategory(context.Context, *RestoreContentRequest) (*v11.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method RestorePageCategory not implemented")
-}
-func (UnimplementedSharedContentManagePlusServer) RestoreAuthor(context.Context, *RestoreContentRequest) (*v11.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method RestoreAuthor not implemented")
-}
-func (UnimplementedSharedContentManagePlusServer) RestoreTag(context.Context, *RestoreContentRequest) (*v11.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method RestoreTag not implemented")
-}
-func (UnimplementedSharedContentManagePlusServer) RestoreArticle(context.Context, *RestoreContentRequest) (*v11.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method RestoreArticle not implemented")
-}
-func (UnimplementedSharedContentManagePlusServer) RestorePage(context.Context, *RestoreContentRequest) (*v11.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method RestorePage not implemented")
 }
 func (UnimplementedSharedContentManagePlusServer) SearchContent(context.Context, *SearchContentRequest) (*SearchContentReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method SearchContent not implemented")
@@ -343,114 +234,6 @@ func _SharedContentManagePlus_ModeratePageComment_Handler(srv interface{}, ctx c
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedContentManagePlus_RestoreArticleCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RestoreContentRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedContentManagePlusServer).RestoreArticleCategory(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedContentManagePlus_RestoreArticleCategory_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedContentManagePlusServer).RestoreArticleCategory(ctx, req.(*RestoreContentRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedContentManagePlus_RestorePageCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RestoreContentRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedContentManagePlusServer).RestorePageCategory(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedContentManagePlus_RestorePageCategory_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedContentManagePlusServer).RestorePageCategory(ctx, req.(*RestoreContentRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedContentManagePlus_RestoreAuthor_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RestoreContentRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedContentManagePlusServer).RestoreAuthor(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedContentManagePlus_RestoreAuthor_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedContentManagePlusServer).RestoreAuthor(ctx, req.(*RestoreContentRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedContentManagePlus_RestoreTag_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RestoreContentRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedContentManagePlusServer).RestoreTag(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedContentManagePlus_RestoreTag_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedContentManagePlusServer).RestoreTag(ctx, req.(*RestoreContentRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedContentManagePlus_RestoreArticle_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RestoreContentRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedContentManagePlusServer).RestoreArticle(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedContentManagePlus_RestoreArticle_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedContentManagePlusServer).RestoreArticle(ctx, req.(*RestoreContentRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedContentManagePlus_RestorePage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RestoreContentRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedContentManagePlusServer).RestorePage(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedContentManagePlus_RestorePage_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedContentManagePlusServer).RestorePage(ctx, req.(*RestoreContentRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _SharedContentManagePlus_SearchContent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(SearchContentRequest)
 	if err := dec(in); err != nil {
@@ -491,30 +274,6 @@ var SharedContentManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ModeratePageComment",
 			Handler:    _SharedContentManagePlus_ModeratePageComment_Handler,
-		},
-		{
-			MethodName: "RestoreArticleCategory",
-			Handler:    _SharedContentManagePlus_RestoreArticleCategory_Handler,
-		},
-		{
-			MethodName: "RestorePageCategory",
-			Handler:    _SharedContentManagePlus_RestorePageCategory_Handler,
-		},
-		{
-			MethodName: "RestoreAuthor",
-			Handler:    _SharedContentManagePlus_RestoreAuthor_Handler,
-		},
-		{
-			MethodName: "RestoreTag",
-			Handler:    _SharedContentManagePlus_RestoreTag_Handler,
-		},
-		{
-			MethodName: "RestoreArticle",
-			Handler:    _SharedContentManagePlus_RestoreArticle_Handler,
-		},
-		{
-			MethodName: "RestorePage",
-			Handler:    _SharedContentManagePlus_RestorePage_Handler,
 		},
 		{
 			MethodName: "SearchContent",

@@ -6,6 +6,7 @@ import (
 	"entgo.io/ent/schema/field"
 	"entgo.io/ent/schema/mixin"
 	"github.com/zhixingdx/public/ent/ann"
+	"github.com/zhixingdx/public/ent/fieldrule"
 	"google.golang.org/protobuf/types/known/structpb"
 )
 
@@ -35,21 +36,17 @@ type HiddenLanguages struct {
 // Fields _
 func (HiddenLanguages) Fields() []ent.Field {
 	return []ent.Field{
-		field.JSON("hiddenLanguages", []string{}).
-			Optional().
-			Default([]string{}).
-			Comment("隐藏语言").
-			Annotations(ann.Field{
-				PbIndex:               299,
-				PortalHiddenLanguages: true,
-				IndexJSONArrItemLen:   15,
-				NotPortalAdd:          true,
-				NotPortalEdit:         true,
-				NotPortalQuery:        true,
-				NotPortalQueryReply:   true,
-				NotPortalDetailReply:  true,
-				Query:                 ann.FieldQuery{Disabled: true},
-			}),
+		stringList("hiddenLanguages", "隐藏语言", fieldrule.MaxBytes(15), ann.Field{
+			PbIndex:               299,
+			PortalHiddenLanguages: true,
+			IndexJSONArrItemLen:   15,
+			NotPortalAdd:          true,
+			NotPortalEdit:         true,
+			NotPortalQuery:        true,
+			NotPortalQueryReply:   true,
+			NotPortalDetailReply:  true,
+			Query:                 ann.FieldQuery{Disabled: true},
+		}),
 	}
 }
 
@@ -138,48 +135,46 @@ type CoverI18n struct {
 // Fields 构造国际化封面字段，并把实例级 Portal 编辑能力写入字段注解。
 func (m CoverI18n) Fields() []ent.Field {
 	return []ent.Field{
-		field.JSON("coverI18n", map[string]string{}).
-			Optional().
-			Default(make(map[string]string)).
-			Comment("国际化封面").
-			Annotations(ann.Field{
-				PbIndex:                   303,
-				I18NFor:                   "cover",
-				S3Presign:                 true,
-				PortalOnlyLocalLang:       true,
-				PortalI18NEditable:        m.PortalI18NEditable,
-				PortalI18NEditablePbIndex: portalCoverI18NPbIndex,
-				Query:                     ann.FieldQuery{Disabled: true},
-			}),
+		translations("coverI18n", "国际化封面", fieldrule.MaxBytes(2047), ann.Field{
+			PbIndex:                   303,
+			I18NFor:                   "cover",
+			S3Presign:                 true,
+			PortalOnlyLocalLang:       true,
+			PortalI18NEditable:        m.PortalI18NEditable,
+			PortalI18NEditablePbIndex: portalCoverI18NPbIndex,
+			Query:                     ann.FieldQuery{Disabled: true},
+		}),
 	}
 }
 
 // TitleI18n  mixin 通常用于表示 标题
 type TitleI18n struct {
 	mixin.Schema
+	// CountBytes 使翻译值沿用主标题的字节上限。
+	CountBytes bool
 	// PortalI18NEditable 显式允许 Portal 在详情和编辑接口中管理完整多语言内容。
 	PortalI18NEditable bool
 }
 
 // Fields 构造国际化标题字段，并把实例级 Portal 编辑能力写入字段注解。
 func (m TitleI18n) Fields() []ent.Field {
+	rule := fieldrule.MaxRunes(511)
+	if m.CountBytes {
+		rule = fieldrule.MaxBytes(511)
+	}
 	return []ent.Field{
-		field.JSON("titleI18n", map[string]string{}).
-			Optional().
-			Default(make(map[string]string)).
-			Comment("国际化标题").
-			Annotations(ann.Field{
-				PbIndex:                   304,
-				I18NFor:                   "title",
-				PortalOnlyLocalLang:       true,
-				PortalI18NEditable:        m.PortalI18NEditable,
-				PortalI18NEditablePbIndex: portalTitleI18NPbIndex,
-				IndexJSONObjKeysLen:       7,
-				Query: ann.FieldQuery{
-					Like:    true,
-					NotLike: true,
-				},
-			}),
+		translations("titleI18n", "国际化标题", rule, ann.Field{
+			PbIndex:                   304,
+			I18NFor:                   "title",
+			PortalOnlyLocalLang:       true,
+			PortalI18NEditable:        m.PortalI18NEditable,
+			PortalI18NEditablePbIndex: portalTitleI18NPbIndex,
+			IndexJSONObjKeysLen:       7,
+			Query: ann.FieldQuery{
+				Like:    true,
+				NotLike: true,
+			},
+		}),
 	}
 }
 
@@ -193,18 +188,14 @@ type SubTitleI18n struct {
 // Fields 构造国际化副标题字段，并把实例级 Portal 编辑能力写入字段注解。
 func (m SubTitleI18n) Fields() []ent.Field {
 	return []ent.Field{
-		field.JSON("subTitleI18n", map[string]string{}).
-			Optional().
-			Default(make(map[string]string)).
-			Comment("国际化副标题").
-			Annotations(ann.Field{
-				PbIndex:                   305,
-				I18NFor:                   "subTitle",
-				PortalOnlyLocalLang:       true,
-				PortalI18NEditable:        m.PortalI18NEditable,
-				PortalI18NEditablePbIndex: portalSubTitleI18NPbIndex,
-				Query:                     ann.FieldQuery{Disabled: true},
-			}),
+		translations("subTitleI18n", "国际化副标题", fieldrule.MaxRunes(511), ann.Field{
+			PbIndex:                   305,
+			I18NFor:                   "subTitle",
+			PortalOnlyLocalLang:       true,
+			PortalI18NEditable:        m.PortalI18NEditable,
+			PortalI18NEditablePbIndex: portalSubTitleI18NPbIndex,
+			Query:                     ann.FieldQuery{Disabled: true},
+		}),
 	}
 }
 
@@ -218,23 +209,19 @@ type TitlePublicReadableI18n struct {
 // Fields 构造公开可读的国际化标题字段，并把实例级 Portal 编辑能力写入字段注解。
 func (m TitlePublicReadableI18n) Fields() []ent.Field {
 	return []ent.Field{
-		field.JSON("titleI18n", map[string]string{}).
-			Optional().
-			Default(make(map[string]string)).
-			Comment("国际化标题").
-			Annotations(ann.Field{
-				PbIndex:                   304,
-				I18NFor:                   "title",
-				PortalOnlyLocalLang:       true,
-				PortalI18NEditable:        m.PortalI18NEditable,
-				PortalI18NEditablePbIndex: portalTitleI18NPbIndex,
-				IndexJSONObjKeysLen:       7,
-				Query: ann.FieldQuery{
-					Like:    true,
-					NotLike: true,
-				},
-				PublicReadable: true,
-			}),
+		translations("titleI18n", "国际化标题", fieldrule.MaxRunes(511), ann.Field{
+			PbIndex:                   304,
+			I18NFor:                   "title",
+			PortalOnlyLocalLang:       true,
+			PortalI18NEditable:        m.PortalI18NEditable,
+			PortalI18NEditablePbIndex: portalTitleI18NPbIndex,
+			IndexJSONObjKeysLen:       7,
+			Query: ann.FieldQuery{
+				Like:    true,
+				NotLike: true,
+			},
+			PublicReadable: true,
+		}),
 	}
 }
 
@@ -248,19 +235,15 @@ type SubTitlePublicReadableI18n struct {
 // Fields 构造公开可读的国际化副标题字段，并把实例级 Portal 编辑能力写入字段注解。
 func (m SubTitlePublicReadableI18n) Fields() []ent.Field {
 	return []ent.Field{
-		field.JSON("subTitleI18n", map[string]string{}).
-			Optional().
-			Default(make(map[string]string)).
-			Comment("国际化副标题").
-			Annotations(ann.Field{
-				PbIndex:                   305,
-				I18NFor:                   "subTitle",
-				PortalOnlyLocalLang:       true,
-				PortalI18NEditable:        m.PortalI18NEditable,
-				PortalI18NEditablePbIndex: portalSubTitleI18NPbIndex,
-				Query:                     ann.FieldQuery{Disabled: true},
-				PublicReadable:            true,
-			}),
+		translations("subTitleI18n", "国际化副标题", fieldrule.MaxRunes(511), ann.Field{
+			PbIndex:                   305,
+			I18NFor:                   "subTitle",
+			PortalOnlyLocalLang:       true,
+			PortalI18NEditable:        m.PortalI18NEditable,
+			PortalI18NEditablePbIndex: portalSubTitleI18NPbIndex,
+			Query:                     ann.FieldQuery{Disabled: true},
+			PublicReadable:            true,
+		}),
 	}
 }
 

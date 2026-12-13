@@ -12,7 +12,7 @@ message CreateRoomRequest {
   int32 visitorLimit = 3 [(buf.validate.field).int32.gte = 0];
 }
 message IssueRoomCredentialRequest {
-  string roomID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 15}];
+  string roomID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
   // 受邀人员按自己的租户与主体身份区分，房间归属来自可信 metadata。
   string participantTenantID = 2 [(buf.validate.field).string = {min_len: 1, max_bytes: 63}];
   string participantType = 3 [(buf.validate.field).string = {min_len: 1, max_bytes: 31}];
@@ -22,7 +22,7 @@ message IssueRoomCredentialRequest {
   uint32 ttlSeconds = 7 [(buf.validate.field).uint32.gt = 0];
   bool exemptSeat = 8;
   // 续签传回本次连接标识；重新建立连接时省略。
-  string sessionKey = 9 [(buf.validate.field).string.max_len = 63];
+  string sessionKey = 9 [(buf.validate.field).string.max_bytes = 63];
 }
 message VolcengineCredential {
   string appID = 1;
@@ -48,12 +48,12 @@ message EndpointCredentialRequest {
   uint32 ttlSeconds = 4 [(buf.validate.field).uint32.gt = 0];
 }
 message RoomMemberRequest {
-  string roomID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 15}];
+  string roomID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
   string memberID = 2 [(buf.validate.field).string = {min_len: 1, max_len: 15}];
 }
 message RoomPresenceRequest {
   RoomMemberRequest member = 1 [(buf.validate.field).required = true];
-  string sessionKey = 2 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
+  string sessionKey = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
   int64 sequence = 3 [(buf.validate.field).int64.gt = 0];
   bool online = 4;
   optional bool audioActive = 5;
@@ -67,8 +67,8 @@ message MemberControlRequest {
   string command = 3 [(buf.validate.field).string = {in: ["requestPublish","cancelPublish","allowPublish","denyPublish","requestShare","cancelShare","allowShare","denyShare","mute","unmute","cameraOff","cameraOn","remove","readmit"]}];
 }
 message RoomMembersRequest {
-  string roomID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 15}];
-  string afterID = 2 [(buf.validate.field).string.max_len = 15];
+  string roomID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string afterID = 2 [(buf.validate.field).string.max_bytes = 15];
   int32 limit = 3 [(buf.validate.field).int32 = {gte: 1, lte: 100}];
 }
 message RoomMemberState {
@@ -93,7 +93,7 @@ message RoomMembersReply {
   string nextAfterID = 2;
 }
 message ListPublishRequestsRequest {
-  string roomID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 15}];
+  string roomID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
   int64 afterOrder = 2 [(buf.validate.field).int64.gte = 0];
   int32 limit = 3 [(buf.validate.field).int32 = {gte: 1, lte: 100}];
 }
@@ -102,16 +102,16 @@ message ListPublishRequestsReply {
   int64 nextAfterOrder = 2;
 }
 message LeavePublishRequest {
-  string roomID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 15}];
+  string roomID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
   // 由可信调用方从登录态提供，与入会签发使用同一参与者身份。
   string participantTenantID = 2 [(buf.validate.field).string = {min_len: 1, max_bytes: 63}];
   string participantType = 3 [(buf.validate.field).string = {min_len: 1, max_bytes: 31}];
   string participantID = 4 [(buf.validate.field).string = {min_len: 1, max_bytes: 127}];
-  string sessionKey = 5 [(buf.validate.field).string = {min_len: 1, max_bytes: 63}];
+  string sessionKey = 5 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
   int64 expectedRevision = 6 [(buf.validate.field).int64.gt = 0];
 }
 message StartRecordingRequest {
-  string roomID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 15}];
+  string roomID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
   api.apicommon.BizCallRequest bizCall = 2 [(buf.validate.field).required = true];
 }
 message RecordingCommandRequest {

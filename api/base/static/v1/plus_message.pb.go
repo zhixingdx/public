@@ -1859,7 +1859,7 @@ const file_base_static_v1_plus_message_proto_rawDesc = "" +
 	"\tuploadURL\x18\x01 \x01(\tR\tuploadURL\x12\x1c\n" +
 	"\taccessURL\x18\x03 \x01(\tR\taccessURLJ\x04\b\x02\x10\x03R\acdnHost\"\x8d\x01\n" +
 	"\x1eConfirmTemporaryUploadsRequest\x12#\n" +
-	"\aservice\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x7fR\aservice\x12\x1f\n" +
+	"\aservice\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\aservice\x12\x1f\n" +
 	"\x06bucket\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x06bucket\x12%\n" +
 	"\x04urls\x18\x03 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10@\"\ar\x05\x10\x01\x18\x80@R\x04urls\"\xa4\x01\n" +
 	"\x1cConfirmTemporaryUploadsReply\x12K\n" +
@@ -1953,7 +1953,7 @@ const file_base_static_v1_plus_message_proto_rawDesc = "" +
 	"\tsourceURL\x18\x03 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\xff\x1fR\tsourceURL\x12$\n" +
 	"\x06bucket\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x00R\x06bucket\x88\x01\x01\x12#\n" +
-	"\aservice\x18\x05 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x7fR\aservice\x12\x1e\n" +
+	"\aservice\x18\x05 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\aservice\x12\x1e\n" +
 	"\x03dir\x18\x06 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x01R\x03dir\x88\x01\x01\x12\x1d\n" +
 	"\aprivate\x18\a \x01(\bH\x02R\aprivate\x88\x01\x01\x12&\n" +
 	"\amaxSize\x18\b \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x03R\amaxSize\x88\x01\x01\x12!\n" +
@@ -1968,21 +1968,21 @@ const file_base_static_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
 	"_temporary\"\x98\x01\n" +
 	" ManageGetUploadCredentialRequest\x12%\n" +
-	"\btenantID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18@R\btenantID\x12M\n" +
+	"\btenantID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(@R\btenantID\x12M\n" +
 	"\arequest\x18\x02 \x01(\v2+.api.base.static.GetUploadCredentialRequestB\x06\xbaH\x03\xc8\x01\x01R\arequest\"\xa0\x01\n" +
 	"$ManageConfirmTemporaryUploadsRequest\x12%\n" +
-	"\btenantID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18@R\btenantID\x12Q\n" +
+	"\btenantID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(@R\btenantID\x12Q\n" +
 	"\arequest\x18\x02 \x01(\v2/.api.base.static.ConfirmTemporaryUploadsRequestB\x06\xbaH\x03\xc8\x01\x01R\arequest\"\xaa\x01\n" +
 	"!ManageGetPrivateFileAccessRequest\x12(\n" +
-	"\btenantID\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18@H\x00R\btenantID\x88\x01\x01\x12N\n" +
+	"\btenantID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?H\x00R\btenantID\x88\x01\x01\x12N\n" +
 	"\arequest\x18\x02 \x01(\v2,.api.base.static.GetPrivateFileAccessRequestB\x06\xbaH\x03\xc8\x01\x01R\arequestB\v\n" +
 	"\t_tenantID\"\xa0\x01\n" +
 	"\x1cManageGetFileMetadataRequest\x12(\n" +
-	"\btenantID\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18@H\x00R\btenantID\x88\x01\x01\x12I\n" +
+	"\btenantID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?H\x00R\btenantID\x88\x01\x01\x12I\n" +
 	"\arequest\x18\x02 \x01(\v2'.api.base.static.GetFileMetadataRequestB\x06\xbaH\x03\xc8\x01\x01R\arequestB\v\n" +
 	"\t_tenantID\"\x9c\x01\n" +
 	"\x1aManageDeleteObjectsRequest\x12(\n" +
-	"\btenantID\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18@H\x00R\btenantID\x88\x01\x01\x12G\n" +
+	"\btenantID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?H\x00R\btenantID\x88\x01\x01\x12G\n" +
 	"\arequest\x18\x02 \x01(\v2%.api.base.static.DeleteObjectsRequestB\x06\xbaH\x03\xc8\x01\x01R\arequestB\v\n" +
 	"\t_tenantIDBJ\n" +
 	"\x0fapi.base.staticP\x01Z5github.com/zhixingdx/public/api/base/static/v1;staticb\x06proto3"

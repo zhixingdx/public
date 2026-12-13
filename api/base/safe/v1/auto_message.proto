@@ -70,10 +70,11 @@ message ListMailCaptchaRequest {
   optional string id = 1;
   // 验证码挑战标识
   optional string challengeID = 6;
-  // 发起者类型：user、staff 或认证服务 service 取值:user,staff,service
+  // 发起者类型：user、staff 或认证服务 service 取值:user,member,staff,service
   optional string actorType = 10 [(buf.validate.field).string = {
     in: [
       "user",
+      "member",
       "staff",
       "service"
     ]
@@ -179,10 +180,11 @@ message ListPhoneCaptchaRequest {
   optional string id = 1;
   // 验证码挑战标识
   optional string challengeID = 6;
-  // 发起者类型：user、staff 或认证服务 service 取值:user,staff,service
+  // 发起者类型：user、staff 或认证服务 service 取值:user,member,staff,service
   optional string actorType = 10 [(buf.validate.field).string = {
     in: [
       "user",
+      "member",
       "staff",
       "service"
     ]

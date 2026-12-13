@@ -119,7 +119,7 @@ message CreateCommentRequest {
 message ReplyCommentRequest {
   CommentWrite write = 1 [ (buf.validate.field).required = true ];
   string parentID = 2
-      [ (buf.validate.field).string = {min_len : 1, max_len : 128} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 128} ];
   ContextWrite context = 3;
 }
 
@@ -127,30 +127,30 @@ message ReplyCommentRequest {
 message CommentIDRequest {
   api.apicommon.BizCall bizCall = 1 [ (buf.validate.field).required = true ];
   string commentID = 2
-      [ (buf.validate.field).string = {min_len : 1, max_len : 128} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 128} ];
 }
 
 // CommentListRequest 使用与目标和身份绑定的密封 cursor（limit=0 归一为默认页大小 20）。
 message CommentListRequest {
   api.apicommon.BizCall bizCall = 1 [ (buf.validate.field).required = true ];
   int32 limit = 2 [ (buf.validate.field).int32 = {gte : 0, lte : 100} ];
-  string cursor = 3 [ (buf.validate.field).string = {max_len : 2048} ];
+  string cursor = 3 [ (buf.validate.field).string = {max_bytes : 2048} ];
 }
 
 // ReplyListRequest 列出目标内指定父评论的直接回复（limit=0 归一为默认页大小 20）。
 message ReplyListRequest {
   api.apicommon.BizCall bizCall = 1 [ (buf.validate.field).required = true ];
   string parentID = 2
-      [ (buf.validate.field).string = {min_len : 1, max_len : 128} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 128} ];
   int32 limit = 3 [ (buf.validate.field).int32 = {gte : 0, lte : 100} ];
-  string cursor = 4 [ (buf.validate.field).string = {max_len : 2048} ];
+  string cursor = 4 [ (buf.validate.field).string = {max_bytes : 2048} ];
 }
 
 // EditMyCommentRequest 使用版本比较交换修改本人正文。
 message EditMyCommentRequest {
   api.apicommon.BizCall bizCall = 1 [ (buf.validate.field).required = true ];
   string commentID = 2
-      [ (buf.validate.field).string = {min_len : 1, max_len : 128} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 128} ];
   int64 expectedVersion = 3 [ (buf.validate.field).int64 = {gt : 0} ];
   string content = 4 [ (buf.validate.field).string = {
     min_len : 1,
@@ -166,7 +166,7 @@ message EditMyCommentRequest {
 message DeleteMyCommentByBizCallRequest {
   api.apicommon.BizCall bizCall = 1 [ (buf.validate.field).required = true ];
   string commentID = 2
-      [ (buf.validate.field).string = {min_len : 1, max_len : 128} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 128} ];
   int64 expectedVersion = 3 [ (buf.validate.field).int64 = {gt : 0} ];
   string idempotencyKey = 4
       [ (buf.validate.field).string = {min_len : 16, max_len : 128} ];
@@ -215,7 +215,7 @@ message GetTargetContextRequest {
 message ReplaceCommentContextRequest {
   api.apicommon.BizCall bizCall = 1 [ (buf.validate.field).required = true ];
   string commentID = 2
-      [ (buf.validate.field).string = {min_len : 1, max_len : 128} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 128} ];
   int64 expectedVersion = 3 [ (buf.validate.field).int64 = {gt : 0} ];
   string idempotencyKey = 4
       [ (buf.validate.field).string = {min_len : 16, max_len : 128} ];
@@ -228,7 +228,7 @@ message SearchCommentsRequest {
   string query = 2 [ (buf.validate.field).string = {max_len : 256} ];
   api.apicommon.ResourceMetadataExpression metadata = 3;
   int32 limit = 4 [ (buf.validate.field).int32 = {gte : 0, lte : 100} ];
-  string cursor = 5 [ (buf.validate.field).string = {max_len : 2048} ];
+  string cursor = 5 [ (buf.validate.field).string = {max_bytes : 2048} ];
 }
 
 // ManageableListCommentRequest 在目标管理范围内分页筛选评论（limit=0 归一为默认页大小 20）。
@@ -240,14 +240,14 @@ message ManageableListCommentRequest {
   string query = 3 [ (buf.validate.field).string = {max_bytes : 256} ];
   api.apicommon.ResourceMetadataExpression metadata = 4;
   int32 limit = 5 [ (buf.validate.field).int32 = {gte : 0, lte : 100} ];
-  string cursor = 6 [ (buf.validate.field).string = {max_len : 2048} ];
+  string cursor = 6 [ (buf.validate.field).string = {max_bytes : 2048} ];
 }
 
 // ModerateCommentRequest 是审核的状态、版本、原因和幂等输入。
 message ModerateCommentRequest {
   api.apicommon.BizCall bizCall = 1 [ (buf.validate.field).required = true ];
   string commentID = 2
-      [ (buf.validate.field).string = {min_len : 1, max_len : 128} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 128} ];
   int64 expectedVersion = 3 [ (buf.validate.field).int64 = {gt : 0} ];
   string action = 4
       [ (buf.validate.field).string = {in : [ "hide", "restore", "delete" ]} ];
@@ -267,7 +267,7 @@ message ModerateCommentReply {
 message GetCommentContextRequest {
   api.apicommon.BizCall bizCall = 1 [ (buf.validate.field).required = true ];
   string commentID = 2
-      [ (buf.validate.field).string = {min_len : 1, max_len : 128} ];
+      [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 128} ];
   string space = 3
       [ (buf.validate.field).string = {min_len : 1, max_len : 63} ];
 }

@@ -17,7 +17,7 @@ type AuthCodeTokens map[string]string
 func (tokens AuthCodeTokens) Validate() error {
 	seen := map[string]bool{}
 	for service, token := range tokens {
-		if (service != "base-user" && service != "base-iam" && service != "base-safe") || len(token) < 32 || strings.IndexFunc(token, func(r rune) bool { return r <= 32 || r >= 127 }) >= 0 || seen[token] {
+		if (service != "base-user" && service != "base-iam" && service != "shared-member" && service != "base-safe") || len(token) < 32 || strings.IndexFunc(token, func(r rune) bool { return r <= 32 || r >= 127 }) >= 0 || seen[token] {
 			return errors.New("authCodeTokens 需要按认证服务设置独立的至少 32 字节可打印凭据")
 		}
 		seen[token] = true
@@ -29,10 +29,10 @@ func (tokens AuthCodeTokens) Validate() error {
 // safe 按业务来源验证认证服务；notify 只接受 safe 代为投递，并保存原认证服务身份。
 func (tokens AuthCodeTokens) CodeActor(ctx context.Context, call *apicommon.BizCall, caller string) (Actor, error) {
 	md, _ := km.FromServerContext(ctx)
-	if len(md.Values("x-md-global-user-id"))+len(md.Values("x-md-global-staff-id")) > 0 {
+	if len(md.Values("x-md-global-user-id"))+len(md.Values("x-md-global-member-id"))+len(md.Values("x-md-global-staff-id")) > 0 {
 		return FromContext(ctx)
 	}
-	if call.GetService() != "base-user" && call.GetService() != "base-iam" {
+	if call.GetService() != "base-user" && call.GetService() != "base-iam" && call.GetService() != "shared-member" {
 		return Actor{}, ErrPersonRequired
 	}
 	switch call.GetAction() {

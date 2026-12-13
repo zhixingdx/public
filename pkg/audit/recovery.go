@@ -83,6 +83,22 @@ func (r *Runtime) ReadConfirmedDeletion(ctx context.Context, tenant, service, ac
 		return nil, fault.ErrorNotFound("删除归档不存在")
 	}
 	snapshot := []byte(payload.GetSnapshot())
+	var ref archiveReference
+	if json.Unmarshal(snapshot, &ref) != nil {
+		return nil, fault.ErrorInternalServerError("删除归档引用无效")
+	}
+	if ref.Body != nil {
+		if ParseSnapshotID(ref.ID) != call.GetBizId() || (resourceTenant && ValueText(ref.TenantID) != tenant) {
+			return nil, fault.ErrorNotFound("删除归档与资源归属不一致")
+		}
+		r.mu.Lock()
+		db := r.archiveStore
+		r.mu.Unlock()
+		snapshot, err = readArchiveBody(ctx, db, tenant, r.producer.SourceDeploymentID, record, ref.Body)
+		if err != nil {
+			return nil, fault.ErrorInternalServerError("删除归档正文校验失败")
+		}
+	}
 	var identity struct {
 		ID       json.RawMessage `json:"id"`
 		TenantID string          `json:"tenantID"`

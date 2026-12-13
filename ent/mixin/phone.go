@@ -26,7 +26,7 @@ func (Phone) Fields() []ent.Field {
 			Annotations(
 				ann.Field{
 					PbIndex:  207,
-					Validate: "{max_len:7}",
+					Validate: "{max_bytes:7}",
 					Query: ann.FieldQuery{
 						NotEq: true,
 						In:    true,
@@ -43,7 +43,7 @@ func (Phone) Fields() []ent.Field {
 				ann.Field{
 					PbIndex:     208,
 					MaskEncrypt: utils.MaskTypePhone,
-					Validate:    "{max_len:15}",
+					Validate:    "{max_bytes:15}",
 					Query: ann.FieldQuery{
 						NotEq: true,
 						In:    true,

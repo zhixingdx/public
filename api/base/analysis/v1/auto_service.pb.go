@@ -30,7 +30,7 @@ var File_base_analysis_v1_auto_service_proto protoreflect.FileDescriptor
 
 const file_base_analysis_v1_auto_service_proto_rawDesc = "" +
 	"\n" +
-	"#base/analysis/v1/auto_service.proto\x12\x11api.base.analysis\x1a\x19apicommon/v1/common.proto\x1a#base/analysis/v1/auto_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\x85\\\n" +
+	"#base/analysis/v1/auto_service.proto\x12\x11api.base.analysis\x1a\x19apicommon/v1/common.proto\x1a#base/analysis/v1/auto_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\xc7]\n" +
 	"\x12BaseAnalysisManage\x12_\n" +
 	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"(\x82\xd3\xe4\x93\x02\"\x12 /api/base/analysis/manage/health\x12\x9e\x01\n" +
 	"\x11DetailAnalysisJob\x12(.api.base.analysis.OneAnalysisJobRequest\x1a).api.base.analysis.AnalysisJobDetailReply\"4\x82\xd3\xe4\x93\x02.\x12,/api/base/analysis/manage/analysisJob/detail\x12\x9d\x01\n" +
@@ -50,7 +50,8 @@ const file_base_analysis_v1_auto_service_proto_rawDesc = "" +
 	"\x1fQueryOneAnalysisModelInvocation\x126.api.base.analysis.QueryAnalysisModelInvocationRequest\x1a5.api.base.analysis.AnalysisModelInvocationDetailReply\"E\x82\xd3\xe4\x93\x02?:\x01*\":/api/base/analysis/manage/analysisModelInvocation/queryOne\x12\xd0\x01\n" +
 	"\x1cQueryAnalysisModelInvocation\x126.api.base.analysis.QueryAnalysisModelInvocationRequest\x1a4.api.base.analysis.AnalysisModelInvocationMultiReply\"B\x82\xd3\xe4\x93\x02<:\x01*\"7/api/base/analysis/manage/analysisModelInvocation/query\x12\xb1\x01\n" +
 	"\x1cCountAnalysisModelInvocation\x126.api.base.analysis.QueryAnalysisModelInvocationRequest\x1a\x15.api.apicommon.BigNum\"B\x82\xd3\xe4\x93\x02<:\x01*\"7/api/base/analysis/manage/analysisModelInvocation/count\x12\xcc\x01\n" +
-	"\x1bListAnalysisModelInvocation\x125.api.base.analysis.ListAnalysisModelInvocationRequest\x1a3.api.base.analysis.AnalysisModelInvocationListReply\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/base/analysis/manage/analysisModelInvocation/list\x12\xc2\x01\n" +
+	"\x1bListAnalysisModelInvocation\x125.api.base.analysis.ListAnalysisModelInvocationRequest\x1a3.api.base.analysis.AnalysisModelInvocationListReply\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/base/analysis/manage/analysisModelInvocation/list\x12\xbf\x01\n" +
+	"\x17AddAnalysisModelProfile\x121.api.base.analysis.AddAnalysisModelProfileRequest\x1a2.api.base.analysis.AnalysisModelProfileDetailReply\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/base/analysis/manage/analysisModelProfile/add\x12\xc2\x01\n" +
 	"\x1aDetailAnalysisModelProfile\x121.api.base.analysis.OneAnalysisModelProfileRequest\x1a2.api.base.analysis.AnalysisModelProfileDetailReply\"=\x82\xd3\xe4\x93\x027\x125/api/base/analysis/manage/analysisModelProfile/detail\x12\xc1\x01\n" +
 	"\x19MultiAnalysisModelProfile\x123.api.base.analysis.MultiAnalysisModelProfileRequest\x1a1.api.base.analysis.AnalysisModelProfileMultiReply\"<\x82\xd3\xe4\x93\x026\x124/api/base/analysis/manage/analysisModelProfile/multi\x12\xcb\x01\n" +
 	"\x1cQueryOneAnalysisModelProfile\x123.api.base.analysis.QueryAnalysisModelProfileRequest\x1a2.api.base.analysis.AnalysisModelProfileDetailReply\"B\x82\xd3\xe4\x93\x02<:\x01*\"7/api/base/analysis/manage/analysisModelProfile/queryOne\x12\xc4\x01\n" +
@@ -111,68 +112,69 @@ var file_base_analysis_v1_auto_service_proto_goTypes = []any{
 	(*MultiAnalysisModelInvocationRequest)(nil),    // 10: api.base.analysis.MultiAnalysisModelInvocationRequest
 	(*QueryAnalysisModelInvocationRequest)(nil),    // 11: api.base.analysis.QueryAnalysisModelInvocationRequest
 	(*ListAnalysisModelInvocationRequest)(nil),     // 12: api.base.analysis.ListAnalysisModelInvocationRequest
-	(*OneAnalysisModelProfileRequest)(nil),         // 13: api.base.analysis.OneAnalysisModelProfileRequest
-	(*MultiAnalysisModelProfileRequest)(nil),       // 14: api.base.analysis.MultiAnalysisModelProfileRequest
-	(*QueryAnalysisModelProfileRequest)(nil),       // 15: api.base.analysis.QueryAnalysisModelProfileRequest
-	(*ListAnalysisModelProfileRequest)(nil),        // 16: api.base.analysis.ListAnalysisModelProfileRequest
-	(*OneAnalysisPipelineRequest)(nil),             // 17: api.base.analysis.OneAnalysisPipelineRequest
-	(*MultiAnalysisPipelineRequest)(nil),           // 18: api.base.analysis.MultiAnalysisPipelineRequest
-	(*QueryAnalysisPipelineRequest)(nil),           // 19: api.base.analysis.QueryAnalysisPipelineRequest
-	(*ListAnalysisPipelineRequest)(nil),            // 20: api.base.analysis.ListAnalysisPipelineRequest
-	(*AddAnalysisPipelineRequest)(nil),             // 21: api.base.analysis.AddAnalysisPipelineRequest
-	(*AddAnalysisPipelineDraftRequest)(nil),        // 22: api.base.analysis.AddAnalysisPipelineDraftRequest
-	(*EditAnalysisPipelineDraftRequest)(nil),       // 23: api.base.analysis.EditAnalysisPipelineDraftRequest
-	(*PublishAnalysisPipelineDraftRequest)(nil),    // 24: api.base.analysis.PublishAnalysisPipelineDraftRequest
-	(*DelAnalysisPipelineDraftRequest)(nil),        // 25: api.base.analysis.DelAnalysisPipelineDraftRequest
-	(*OneAnalysisPipelineVersionRequest)(nil),      // 26: api.base.analysis.OneAnalysisPipelineVersionRequest
-	(*ActivateAnalysisPipelineVersionRequest)(nil), // 27: api.base.analysis.ActivateAnalysisPipelineVersionRequest
-	(*MultiAnalysisPipelineVersionRequest)(nil),    // 28: api.base.analysis.MultiAnalysisPipelineVersionRequest
-	(*QueryAnalysisPipelineVersionRequest)(nil),    // 29: api.base.analysis.QueryAnalysisPipelineVersionRequest
-	(*ListAnalysisPipelineVersionRequest)(nil),     // 30: api.base.analysis.ListAnalysisPipelineVersionRequest
-	(*OneAnalysisSchemaRequest)(nil),               // 31: api.base.analysis.OneAnalysisSchemaRequest
-	(*MultiAnalysisSchemaRequest)(nil),             // 32: api.base.analysis.MultiAnalysisSchemaRequest
-	(*QueryAnalysisSchemaRequest)(nil),             // 33: api.base.analysis.QueryAnalysisSchemaRequest
-	(*ListAnalysisSchemaRequest)(nil),              // 34: api.base.analysis.ListAnalysisSchemaRequest
-	(*AddAnalysisSchemaRequest)(nil),               // 35: api.base.analysis.AddAnalysisSchemaRequest
-	(*AddAnalysisSchemaDraftRequest)(nil),          // 36: api.base.analysis.AddAnalysisSchemaDraftRequest
-	(*EditAnalysisSchemaDraftRequest)(nil),         // 37: api.base.analysis.EditAnalysisSchemaDraftRequest
-	(*PublishAnalysisSchemaDraftRequest)(nil),      // 38: api.base.analysis.PublishAnalysisSchemaDraftRequest
-	(*DelAnalysisSchemaDraftRequest)(nil),          // 39: api.base.analysis.DelAnalysisSchemaDraftRequest
-	(*OneAnalysisSchemaVersionRequest)(nil),        // 40: api.base.analysis.OneAnalysisSchemaVersionRequest
-	(*ActivateAnalysisSchemaVersionRequest)(nil),   // 41: api.base.analysis.ActivateAnalysisSchemaVersionRequest
-	(*MultiAnalysisSchemaVersionRequest)(nil),      // 42: api.base.analysis.MultiAnalysisSchemaVersionRequest
-	(*QueryAnalysisSchemaVersionRequest)(nil),      // 43: api.base.analysis.QueryAnalysisSchemaVersionRequest
-	(*ListAnalysisSchemaVersionRequest)(nil),       // 44: api.base.analysis.ListAnalysisSchemaVersionRequest
-	(*v1.Bool)(nil),                                // 45: api.apicommon.Bool
-	(*AnalysisJobDetailReply)(nil),                 // 46: api.base.analysis.AnalysisJobDetailReply
-	(*AnalysisJobMultiReply)(nil),                  // 47: api.base.analysis.AnalysisJobMultiReply
-	(*v1.BigNum)(nil),                              // 48: api.apicommon.BigNum
-	(*AnalysisJobListReply)(nil),                   // 49: api.base.analysis.AnalysisJobListReply
-	(*AnalysisJobStageDetailReply)(nil),            // 50: api.base.analysis.AnalysisJobStageDetailReply
-	(*AnalysisJobStageMultiReply)(nil),             // 51: api.base.analysis.AnalysisJobStageMultiReply
-	(*AnalysisJobStageListReply)(nil),              // 52: api.base.analysis.AnalysisJobStageListReply
-	(*AnalysisModelInvocationDetailReply)(nil),     // 53: api.base.analysis.AnalysisModelInvocationDetailReply
-	(*AnalysisModelInvocationMultiReply)(nil),      // 54: api.base.analysis.AnalysisModelInvocationMultiReply
-	(*AnalysisModelInvocationListReply)(nil),       // 55: api.base.analysis.AnalysisModelInvocationListReply
-	(*AnalysisModelProfileDetailReply)(nil),        // 56: api.base.analysis.AnalysisModelProfileDetailReply
-	(*AnalysisModelProfileMultiReply)(nil),         // 57: api.base.analysis.AnalysisModelProfileMultiReply
-	(*AnalysisModelProfileListReply)(nil),          // 58: api.base.analysis.AnalysisModelProfileListReply
-	(*AnalysisPipelineDetailReply)(nil),            // 59: api.base.analysis.AnalysisPipelineDetailReply
-	(*AnalysisPipelineMultiReply)(nil),             // 60: api.base.analysis.AnalysisPipelineMultiReply
-	(*AnalysisPipelineRowsReply)(nil),              // 61: api.base.analysis.AnalysisPipelineRowsReply
-	(*AnalysisPipelineListReply)(nil),              // 62: api.base.analysis.AnalysisPipelineListReply
-	(*AnalysisPipelineVersionDetailReply)(nil),     // 63: api.base.analysis.AnalysisPipelineVersionDetailReply
-	(*AnalysisPipelineVersionMultiReply)(nil),      // 64: api.base.analysis.AnalysisPipelineVersionMultiReply
-	(*AnalysisPipelineVersionRowsReply)(nil),       // 65: api.base.analysis.AnalysisPipelineVersionRowsReply
-	(*AnalysisPipelineVersionListReply)(nil),       // 66: api.base.analysis.AnalysisPipelineVersionListReply
-	(*AnalysisSchemaDetailReply)(nil),              // 67: api.base.analysis.AnalysisSchemaDetailReply
-	(*AnalysisSchemaMultiReply)(nil),               // 68: api.base.analysis.AnalysisSchemaMultiReply
-	(*AnalysisSchemaRowsReply)(nil),                // 69: api.base.analysis.AnalysisSchemaRowsReply
-	(*AnalysisSchemaListReply)(nil),                // 70: api.base.analysis.AnalysisSchemaListReply
-	(*AnalysisSchemaVersionDetailReply)(nil),       // 71: api.base.analysis.AnalysisSchemaVersionDetailReply
-	(*AnalysisSchemaVersionMultiReply)(nil),        // 72: api.base.analysis.AnalysisSchemaVersionMultiReply
-	(*AnalysisSchemaVersionRowsReply)(nil),         // 73: api.base.analysis.AnalysisSchemaVersionRowsReply
-	(*AnalysisSchemaVersionListReply)(nil),         // 74: api.base.analysis.AnalysisSchemaVersionListReply
+	(*AddAnalysisModelProfileRequest)(nil),         // 13: api.base.analysis.AddAnalysisModelProfileRequest
+	(*OneAnalysisModelProfileRequest)(nil),         // 14: api.base.analysis.OneAnalysisModelProfileRequest
+	(*MultiAnalysisModelProfileRequest)(nil),       // 15: api.base.analysis.MultiAnalysisModelProfileRequest
+	(*QueryAnalysisModelProfileRequest)(nil),       // 16: api.base.analysis.QueryAnalysisModelProfileRequest
+	(*ListAnalysisModelProfileRequest)(nil),        // 17: api.base.analysis.ListAnalysisModelProfileRequest
+	(*OneAnalysisPipelineRequest)(nil),             // 18: api.base.analysis.OneAnalysisPipelineRequest
+	(*MultiAnalysisPipelineRequest)(nil),           // 19: api.base.analysis.MultiAnalysisPipelineRequest
+	(*QueryAnalysisPipelineRequest)(nil),           // 20: api.base.analysis.QueryAnalysisPipelineRequest
+	(*ListAnalysisPipelineRequest)(nil),            // 21: api.base.analysis.ListAnalysisPipelineRequest
+	(*AddAnalysisPipelineRequest)(nil),             // 22: api.base.analysis.AddAnalysisPipelineRequest
+	(*AddAnalysisPipelineDraftRequest)(nil),        // 23: api.base.analysis.AddAnalysisPipelineDraftRequest
+	(*EditAnalysisPipelineDraftRequest)(nil),       // 24: api.base.analysis.EditAnalysisPipelineDraftRequest
+	(*PublishAnalysisPipelineDraftRequest)(nil),    // 25: api.base.analysis.PublishAnalysisPipelineDraftRequest
+	(*DelAnalysisPipelineDraftRequest)(nil),        // 26: api.base.analysis.DelAnalysisPipelineDraftRequest
+	(*OneAnalysisPipelineVersionRequest)(nil),      // 27: api.base.analysis.OneAnalysisPipelineVersionRequest
+	(*ActivateAnalysisPipelineVersionRequest)(nil), // 28: api.base.analysis.ActivateAnalysisPipelineVersionRequest
+	(*MultiAnalysisPipelineVersionRequest)(nil),    // 29: api.base.analysis.MultiAnalysisPipelineVersionRequest
+	(*QueryAnalysisPipelineVersionRequest)(nil),    // 30: api.base.analysis.QueryAnalysisPipelineVersionRequest
+	(*ListAnalysisPipelineVersionRequest)(nil),     // 31: api.base.analysis.ListAnalysisPipelineVersionRequest
+	(*OneAnalysisSchemaRequest)(nil),               // 32: api.base.analysis.OneAnalysisSchemaRequest
+	(*MultiAnalysisSchemaRequest)(nil),             // 33: api.base.analysis.MultiAnalysisSchemaRequest
+	(*QueryAnalysisSchemaRequest)(nil),             // 34: api.base.analysis.QueryAnalysisSchemaRequest
+	(*ListAnalysisSchemaRequest)(nil),              // 35: api.base.analysis.ListAnalysisSchemaRequest
+	(*AddAnalysisSchemaRequest)(nil),               // 36: api.base.analysis.AddAnalysisSchemaRequest
+	(*AddAnalysisSchemaDraftRequest)(nil),          // 37: api.base.analysis.AddAnalysisSchemaDraftRequest
+	(*EditAnalysisSchemaDraftRequest)(nil),         // 38: api.base.analysis.EditAnalysisSchemaDraftRequest
+	(*PublishAnalysisSchemaDraftRequest)(nil),      // 39: api.base.analysis.PublishAnalysisSchemaDraftRequest
+	(*DelAnalysisSchemaDraftRequest)(nil),          // 40: api.base.analysis.DelAnalysisSchemaDraftRequest
+	(*OneAnalysisSchemaVersionRequest)(nil),        // 41: api.base.analysis.OneAnalysisSchemaVersionRequest
+	(*ActivateAnalysisSchemaVersionRequest)(nil),   // 42: api.base.analysis.ActivateAnalysisSchemaVersionRequest
+	(*MultiAnalysisSchemaVersionRequest)(nil),      // 43: api.base.analysis.MultiAnalysisSchemaVersionRequest
+	(*QueryAnalysisSchemaVersionRequest)(nil),      // 44: api.base.analysis.QueryAnalysisSchemaVersionRequest
+	(*ListAnalysisSchemaVersionRequest)(nil),       // 45: api.base.analysis.ListAnalysisSchemaVersionRequest
+	(*v1.Bool)(nil),                                // 46: api.apicommon.Bool
+	(*AnalysisJobDetailReply)(nil),                 // 47: api.base.analysis.AnalysisJobDetailReply
+	(*AnalysisJobMultiReply)(nil),                  // 48: api.base.analysis.AnalysisJobMultiReply
+	(*v1.BigNum)(nil),                              // 49: api.apicommon.BigNum
+	(*AnalysisJobListReply)(nil),                   // 50: api.base.analysis.AnalysisJobListReply
+	(*AnalysisJobStageDetailReply)(nil),            // 51: api.base.analysis.AnalysisJobStageDetailReply
+	(*AnalysisJobStageMultiReply)(nil),             // 52: api.base.analysis.AnalysisJobStageMultiReply
+	(*AnalysisJobStageListReply)(nil),              // 53: api.base.analysis.AnalysisJobStageListReply
+	(*AnalysisModelInvocationDetailReply)(nil),     // 54: api.base.analysis.AnalysisModelInvocationDetailReply
+	(*AnalysisModelInvocationMultiReply)(nil),      // 55: api.base.analysis.AnalysisModelInvocationMultiReply
+	(*AnalysisModelInvocationListReply)(nil),       // 56: api.base.analysis.AnalysisModelInvocationListReply
+	(*AnalysisModelProfileDetailReply)(nil),        // 57: api.base.analysis.AnalysisModelProfileDetailReply
+	(*AnalysisModelProfileMultiReply)(nil),         // 58: api.base.analysis.AnalysisModelProfileMultiReply
+	(*AnalysisModelProfileListReply)(nil),          // 59: api.base.analysis.AnalysisModelProfileListReply
+	(*AnalysisPipelineDetailReply)(nil),            // 60: api.base.analysis.AnalysisPipelineDetailReply
+	(*AnalysisPipelineMultiReply)(nil),             // 61: api.base.analysis.AnalysisPipelineMultiReply
+	(*AnalysisPipelineRowsReply)(nil),              // 62: api.base.analysis.AnalysisPipelineRowsReply
+	(*AnalysisPipelineListReply)(nil),              // 63: api.base.analysis.AnalysisPipelineListReply
+	(*AnalysisPipelineVersionDetailReply)(nil),     // 64: api.base.analysis.AnalysisPipelineVersionDetailReply
+	(*AnalysisPipelineVersionMultiReply)(nil),      // 65: api.base.analysis.AnalysisPipelineVersionMultiReply
+	(*AnalysisPipelineVersionRowsReply)(nil),       // 66: api.base.analysis.AnalysisPipelineVersionRowsReply
+	(*AnalysisPipelineVersionListReply)(nil),       // 67: api.base.analysis.AnalysisPipelineVersionListReply
+	(*AnalysisSchemaDetailReply)(nil),              // 68: api.base.analysis.AnalysisSchemaDetailReply
+	(*AnalysisSchemaMultiReply)(nil),               // 69: api.base.analysis.AnalysisSchemaMultiReply
+	(*AnalysisSchemaRowsReply)(nil),                // 70: api.base.analysis.AnalysisSchemaRowsReply
+	(*AnalysisSchemaListReply)(nil),                // 71: api.base.analysis.AnalysisSchemaListReply
+	(*AnalysisSchemaVersionDetailReply)(nil),       // 72: api.base.analysis.AnalysisSchemaVersionDetailReply
+	(*AnalysisSchemaVersionMultiReply)(nil),        // 73: api.base.analysis.AnalysisSchemaVersionMultiReply
+	(*AnalysisSchemaVersionRowsReply)(nil),         // 74: api.base.analysis.AnalysisSchemaVersionRowsReply
+	(*AnalysisSchemaVersionListReply)(nil),         // 75: api.base.analysis.AnalysisSchemaVersionListReply
 }
 var file_base_analysis_v1_auto_service_proto_depIdxs = []int32{
 	0,  // 0: api.base.analysis.BaseAnalysisManage.Health:input_type -> google.protobuf.Empty
@@ -194,115 +196,117 @@ var file_base_analysis_v1_auto_service_proto_depIdxs = []int32{
 	11, // 16: api.base.analysis.BaseAnalysisManage.QueryAnalysisModelInvocation:input_type -> api.base.analysis.QueryAnalysisModelInvocationRequest
 	11, // 17: api.base.analysis.BaseAnalysisManage.CountAnalysisModelInvocation:input_type -> api.base.analysis.QueryAnalysisModelInvocationRequest
 	12, // 18: api.base.analysis.BaseAnalysisManage.ListAnalysisModelInvocation:input_type -> api.base.analysis.ListAnalysisModelInvocationRequest
-	13, // 19: api.base.analysis.BaseAnalysisManage.DetailAnalysisModelProfile:input_type -> api.base.analysis.OneAnalysisModelProfileRequest
-	14, // 20: api.base.analysis.BaseAnalysisManage.MultiAnalysisModelProfile:input_type -> api.base.analysis.MultiAnalysisModelProfileRequest
-	15, // 21: api.base.analysis.BaseAnalysisManage.QueryOneAnalysisModelProfile:input_type -> api.base.analysis.QueryAnalysisModelProfileRequest
-	15, // 22: api.base.analysis.BaseAnalysisManage.QueryAnalysisModelProfile:input_type -> api.base.analysis.QueryAnalysisModelProfileRequest
-	15, // 23: api.base.analysis.BaseAnalysisManage.CountAnalysisModelProfile:input_type -> api.base.analysis.QueryAnalysisModelProfileRequest
-	16, // 24: api.base.analysis.BaseAnalysisManage.ListAnalysisModelProfile:input_type -> api.base.analysis.ListAnalysisModelProfileRequest
-	17, // 25: api.base.analysis.BaseAnalysisManage.DetailAnalysisPipeline:input_type -> api.base.analysis.OneAnalysisPipelineRequest
-	18, // 26: api.base.analysis.BaseAnalysisManage.MultiAnalysisPipeline:input_type -> api.base.analysis.MultiAnalysisPipelineRequest
-	19, // 27: api.base.analysis.BaseAnalysisManage.QueryOneAnalysisPipeline:input_type -> api.base.analysis.QueryAnalysisPipelineRequest
-	19, // 28: api.base.analysis.BaseAnalysisManage.QueryAnalysisPipeline:input_type -> api.base.analysis.QueryAnalysisPipelineRequest
-	19, // 29: api.base.analysis.BaseAnalysisManage.CountAnalysisPipeline:input_type -> api.base.analysis.QueryAnalysisPipelineRequest
-	20, // 30: api.base.analysis.BaseAnalysisManage.ListAnalysisPipeline:input_type -> api.base.analysis.ListAnalysisPipelineRequest
-	21, // 31: api.base.analysis.BaseAnalysisManage.AddAnalysisPipeline:input_type -> api.base.analysis.AddAnalysisPipelineRequest
-	22, // 32: api.base.analysis.BaseAnalysisManage.AddAnalysisPipelineDraft:input_type -> api.base.analysis.AddAnalysisPipelineDraftRequest
-	23, // 33: api.base.analysis.BaseAnalysisManage.EditAnalysisPipelineDraft:input_type -> api.base.analysis.EditAnalysisPipelineDraftRequest
-	24, // 34: api.base.analysis.BaseAnalysisManage.PublishAnalysisPipelineDraft:input_type -> api.base.analysis.PublishAnalysisPipelineDraftRequest
-	25, // 35: api.base.analysis.BaseAnalysisManage.DelAnalysisPipelineDraft:input_type -> api.base.analysis.DelAnalysisPipelineDraftRequest
-	26, // 36: api.base.analysis.BaseAnalysisManage.DeprecateAnalysisPipelineVersion:input_type -> api.base.analysis.OneAnalysisPipelineVersionRequest
-	27, // 37: api.base.analysis.BaseAnalysisManage.ActivateAnalysisPipelineVersion:input_type -> api.base.analysis.ActivateAnalysisPipelineVersionRequest
-	26, // 38: api.base.analysis.BaseAnalysisManage.DetailAnalysisPipelineVersion:input_type -> api.base.analysis.OneAnalysisPipelineVersionRequest
-	28, // 39: api.base.analysis.BaseAnalysisManage.MultiAnalysisPipelineVersion:input_type -> api.base.analysis.MultiAnalysisPipelineVersionRequest
-	29, // 40: api.base.analysis.BaseAnalysisManage.QueryOneAnalysisPipelineVersion:input_type -> api.base.analysis.QueryAnalysisPipelineVersionRequest
-	29, // 41: api.base.analysis.BaseAnalysisManage.QueryAnalysisPipelineVersion:input_type -> api.base.analysis.QueryAnalysisPipelineVersionRequest
-	29, // 42: api.base.analysis.BaseAnalysisManage.CountAnalysisPipelineVersion:input_type -> api.base.analysis.QueryAnalysisPipelineVersionRequest
-	30, // 43: api.base.analysis.BaseAnalysisManage.ListAnalysisPipelineVersion:input_type -> api.base.analysis.ListAnalysisPipelineVersionRequest
-	31, // 44: api.base.analysis.BaseAnalysisManage.DetailAnalysisSchema:input_type -> api.base.analysis.OneAnalysisSchemaRequest
-	32, // 45: api.base.analysis.BaseAnalysisManage.MultiAnalysisSchema:input_type -> api.base.analysis.MultiAnalysisSchemaRequest
-	33, // 46: api.base.analysis.BaseAnalysisManage.QueryOneAnalysisSchema:input_type -> api.base.analysis.QueryAnalysisSchemaRequest
-	33, // 47: api.base.analysis.BaseAnalysisManage.QueryAnalysisSchema:input_type -> api.base.analysis.QueryAnalysisSchemaRequest
-	33, // 48: api.base.analysis.BaseAnalysisManage.CountAnalysisSchema:input_type -> api.base.analysis.QueryAnalysisSchemaRequest
-	34, // 49: api.base.analysis.BaseAnalysisManage.ListAnalysisSchema:input_type -> api.base.analysis.ListAnalysisSchemaRequest
-	35, // 50: api.base.analysis.BaseAnalysisManage.AddAnalysisSchema:input_type -> api.base.analysis.AddAnalysisSchemaRequest
-	36, // 51: api.base.analysis.BaseAnalysisManage.AddAnalysisSchemaDraft:input_type -> api.base.analysis.AddAnalysisSchemaDraftRequest
-	37, // 52: api.base.analysis.BaseAnalysisManage.EditAnalysisSchemaDraft:input_type -> api.base.analysis.EditAnalysisSchemaDraftRequest
-	38, // 53: api.base.analysis.BaseAnalysisManage.PublishAnalysisSchemaDraft:input_type -> api.base.analysis.PublishAnalysisSchemaDraftRequest
-	39, // 54: api.base.analysis.BaseAnalysisManage.DelAnalysisSchemaDraft:input_type -> api.base.analysis.DelAnalysisSchemaDraftRequest
-	40, // 55: api.base.analysis.BaseAnalysisManage.DeprecateAnalysisSchemaVersion:input_type -> api.base.analysis.OneAnalysisSchemaVersionRequest
-	41, // 56: api.base.analysis.BaseAnalysisManage.ActivateAnalysisSchemaVersion:input_type -> api.base.analysis.ActivateAnalysisSchemaVersionRequest
-	40, // 57: api.base.analysis.BaseAnalysisManage.DetailAnalysisSchemaVersion:input_type -> api.base.analysis.OneAnalysisSchemaVersionRequest
-	42, // 58: api.base.analysis.BaseAnalysisManage.MultiAnalysisSchemaVersion:input_type -> api.base.analysis.MultiAnalysisSchemaVersionRequest
-	43, // 59: api.base.analysis.BaseAnalysisManage.QueryOneAnalysisSchemaVersion:input_type -> api.base.analysis.QueryAnalysisSchemaVersionRequest
-	43, // 60: api.base.analysis.BaseAnalysisManage.QueryAnalysisSchemaVersion:input_type -> api.base.analysis.QueryAnalysisSchemaVersionRequest
-	43, // 61: api.base.analysis.BaseAnalysisManage.CountAnalysisSchemaVersion:input_type -> api.base.analysis.QueryAnalysisSchemaVersionRequest
-	44, // 62: api.base.analysis.BaseAnalysisManage.ListAnalysisSchemaVersion:input_type -> api.base.analysis.ListAnalysisSchemaVersionRequest
-	45, // 63: api.base.analysis.BaseAnalysisManage.Health:output_type -> api.apicommon.Bool
-	46, // 64: api.base.analysis.BaseAnalysisManage.DetailAnalysisJob:output_type -> api.base.analysis.AnalysisJobDetailReply
-	47, // 65: api.base.analysis.BaseAnalysisManage.MultiAnalysisJob:output_type -> api.base.analysis.AnalysisJobMultiReply
-	46, // 66: api.base.analysis.BaseAnalysisManage.QueryOneAnalysisJob:output_type -> api.base.analysis.AnalysisJobDetailReply
-	47, // 67: api.base.analysis.BaseAnalysisManage.QueryAnalysisJob:output_type -> api.base.analysis.AnalysisJobMultiReply
-	48, // 68: api.base.analysis.BaseAnalysisManage.CountAnalysisJob:output_type -> api.apicommon.BigNum
-	49, // 69: api.base.analysis.BaseAnalysisManage.ListAnalysisJob:output_type -> api.base.analysis.AnalysisJobListReply
-	50, // 70: api.base.analysis.BaseAnalysisManage.DetailAnalysisJobStage:output_type -> api.base.analysis.AnalysisJobStageDetailReply
-	51, // 71: api.base.analysis.BaseAnalysisManage.MultiAnalysisJobStage:output_type -> api.base.analysis.AnalysisJobStageMultiReply
-	50, // 72: api.base.analysis.BaseAnalysisManage.QueryOneAnalysisJobStage:output_type -> api.base.analysis.AnalysisJobStageDetailReply
-	51, // 73: api.base.analysis.BaseAnalysisManage.QueryAnalysisJobStage:output_type -> api.base.analysis.AnalysisJobStageMultiReply
-	48, // 74: api.base.analysis.BaseAnalysisManage.CountAnalysisJobStage:output_type -> api.apicommon.BigNum
-	52, // 75: api.base.analysis.BaseAnalysisManage.ListAnalysisJobStage:output_type -> api.base.analysis.AnalysisJobStageListReply
-	53, // 76: api.base.analysis.BaseAnalysisManage.DetailAnalysisModelInvocation:output_type -> api.base.analysis.AnalysisModelInvocationDetailReply
-	54, // 77: api.base.analysis.BaseAnalysisManage.MultiAnalysisModelInvocation:output_type -> api.base.analysis.AnalysisModelInvocationMultiReply
-	53, // 78: api.base.analysis.BaseAnalysisManage.QueryOneAnalysisModelInvocation:output_type -> api.base.analysis.AnalysisModelInvocationDetailReply
-	54, // 79: api.base.analysis.BaseAnalysisManage.QueryAnalysisModelInvocation:output_type -> api.base.analysis.AnalysisModelInvocationMultiReply
-	48, // 80: api.base.analysis.BaseAnalysisManage.CountAnalysisModelInvocation:output_type -> api.apicommon.BigNum
-	55, // 81: api.base.analysis.BaseAnalysisManage.ListAnalysisModelInvocation:output_type -> api.base.analysis.AnalysisModelInvocationListReply
-	56, // 82: api.base.analysis.BaseAnalysisManage.DetailAnalysisModelProfile:output_type -> api.base.analysis.AnalysisModelProfileDetailReply
-	57, // 83: api.base.analysis.BaseAnalysisManage.MultiAnalysisModelProfile:output_type -> api.base.analysis.AnalysisModelProfileMultiReply
-	56, // 84: api.base.analysis.BaseAnalysisManage.QueryOneAnalysisModelProfile:output_type -> api.base.analysis.AnalysisModelProfileDetailReply
-	57, // 85: api.base.analysis.BaseAnalysisManage.QueryAnalysisModelProfile:output_type -> api.base.analysis.AnalysisModelProfileMultiReply
-	48, // 86: api.base.analysis.BaseAnalysisManage.CountAnalysisModelProfile:output_type -> api.apicommon.BigNum
-	58, // 87: api.base.analysis.BaseAnalysisManage.ListAnalysisModelProfile:output_type -> api.base.analysis.AnalysisModelProfileListReply
-	59, // 88: api.base.analysis.BaseAnalysisManage.DetailAnalysisPipeline:output_type -> api.base.analysis.AnalysisPipelineDetailReply
-	60, // 89: api.base.analysis.BaseAnalysisManage.MultiAnalysisPipeline:output_type -> api.base.analysis.AnalysisPipelineMultiReply
-	59, // 90: api.base.analysis.BaseAnalysisManage.QueryOneAnalysisPipeline:output_type -> api.base.analysis.AnalysisPipelineDetailReply
-	61, // 91: api.base.analysis.BaseAnalysisManage.QueryAnalysisPipeline:output_type -> api.base.analysis.AnalysisPipelineRowsReply
-	48, // 92: api.base.analysis.BaseAnalysisManage.CountAnalysisPipeline:output_type -> api.apicommon.BigNum
-	62, // 93: api.base.analysis.BaseAnalysisManage.ListAnalysisPipeline:output_type -> api.base.analysis.AnalysisPipelineListReply
-	59, // 94: api.base.analysis.BaseAnalysisManage.AddAnalysisPipeline:output_type -> api.base.analysis.AnalysisPipelineDetailReply
-	59, // 95: api.base.analysis.BaseAnalysisManage.AddAnalysisPipelineDraft:output_type -> api.base.analysis.AnalysisPipelineDetailReply
-	59, // 96: api.base.analysis.BaseAnalysisManage.EditAnalysisPipelineDraft:output_type -> api.base.analysis.AnalysisPipelineDetailReply
-	59, // 97: api.base.analysis.BaseAnalysisManage.PublishAnalysisPipelineDraft:output_type -> api.base.analysis.AnalysisPipelineDetailReply
-	59, // 98: api.base.analysis.BaseAnalysisManage.DelAnalysisPipelineDraft:output_type -> api.base.analysis.AnalysisPipelineDetailReply
-	59, // 99: api.base.analysis.BaseAnalysisManage.DeprecateAnalysisPipelineVersion:output_type -> api.base.analysis.AnalysisPipelineDetailReply
-	59, // 100: api.base.analysis.BaseAnalysisManage.ActivateAnalysisPipelineVersion:output_type -> api.base.analysis.AnalysisPipelineDetailReply
-	63, // 101: api.base.analysis.BaseAnalysisManage.DetailAnalysisPipelineVersion:output_type -> api.base.analysis.AnalysisPipelineVersionDetailReply
-	64, // 102: api.base.analysis.BaseAnalysisManage.MultiAnalysisPipelineVersion:output_type -> api.base.analysis.AnalysisPipelineVersionMultiReply
-	63, // 103: api.base.analysis.BaseAnalysisManage.QueryOneAnalysisPipelineVersion:output_type -> api.base.analysis.AnalysisPipelineVersionDetailReply
-	65, // 104: api.base.analysis.BaseAnalysisManage.QueryAnalysisPipelineVersion:output_type -> api.base.analysis.AnalysisPipelineVersionRowsReply
-	48, // 105: api.base.analysis.BaseAnalysisManage.CountAnalysisPipelineVersion:output_type -> api.apicommon.BigNum
-	66, // 106: api.base.analysis.BaseAnalysisManage.ListAnalysisPipelineVersion:output_type -> api.base.analysis.AnalysisPipelineVersionListReply
-	67, // 107: api.base.analysis.BaseAnalysisManage.DetailAnalysisSchema:output_type -> api.base.analysis.AnalysisSchemaDetailReply
-	68, // 108: api.base.analysis.BaseAnalysisManage.MultiAnalysisSchema:output_type -> api.base.analysis.AnalysisSchemaMultiReply
-	67, // 109: api.base.analysis.BaseAnalysisManage.QueryOneAnalysisSchema:output_type -> api.base.analysis.AnalysisSchemaDetailReply
-	69, // 110: api.base.analysis.BaseAnalysisManage.QueryAnalysisSchema:output_type -> api.base.analysis.AnalysisSchemaRowsReply
-	48, // 111: api.base.analysis.BaseAnalysisManage.CountAnalysisSchema:output_type -> api.apicommon.BigNum
-	70, // 112: api.base.analysis.BaseAnalysisManage.ListAnalysisSchema:output_type -> api.base.analysis.AnalysisSchemaListReply
-	67, // 113: api.base.analysis.BaseAnalysisManage.AddAnalysisSchema:output_type -> api.base.analysis.AnalysisSchemaDetailReply
-	67, // 114: api.base.analysis.BaseAnalysisManage.AddAnalysisSchemaDraft:output_type -> api.base.analysis.AnalysisSchemaDetailReply
-	67, // 115: api.base.analysis.BaseAnalysisManage.EditAnalysisSchemaDraft:output_type -> api.base.analysis.AnalysisSchemaDetailReply
-	67, // 116: api.base.analysis.BaseAnalysisManage.PublishAnalysisSchemaDraft:output_type -> api.base.analysis.AnalysisSchemaDetailReply
-	67, // 117: api.base.analysis.BaseAnalysisManage.DelAnalysisSchemaDraft:output_type -> api.base.analysis.AnalysisSchemaDetailReply
-	67, // 118: api.base.analysis.BaseAnalysisManage.DeprecateAnalysisSchemaVersion:output_type -> api.base.analysis.AnalysisSchemaDetailReply
-	67, // 119: api.base.analysis.BaseAnalysisManage.ActivateAnalysisSchemaVersion:output_type -> api.base.analysis.AnalysisSchemaDetailReply
-	71, // 120: api.base.analysis.BaseAnalysisManage.DetailAnalysisSchemaVersion:output_type -> api.base.analysis.AnalysisSchemaVersionDetailReply
-	72, // 121: api.base.analysis.BaseAnalysisManage.MultiAnalysisSchemaVersion:output_type -> api.base.analysis.AnalysisSchemaVersionMultiReply
-	71, // 122: api.base.analysis.BaseAnalysisManage.QueryOneAnalysisSchemaVersion:output_type -> api.base.analysis.AnalysisSchemaVersionDetailReply
-	73, // 123: api.base.analysis.BaseAnalysisManage.QueryAnalysisSchemaVersion:output_type -> api.base.analysis.AnalysisSchemaVersionRowsReply
-	48, // 124: api.base.analysis.BaseAnalysisManage.CountAnalysisSchemaVersion:output_type -> api.apicommon.BigNum
-	74, // 125: api.base.analysis.BaseAnalysisManage.ListAnalysisSchemaVersion:output_type -> api.base.analysis.AnalysisSchemaVersionListReply
-	63, // [63:126] is the sub-list for method output_type
-	0,  // [0:63] is the sub-list for method input_type
+	13, // 19: api.base.analysis.BaseAnalysisManage.AddAnalysisModelProfile:input_type -> api.base.analysis.AddAnalysisModelProfileRequest
+	14, // 20: api.base.analysis.BaseAnalysisManage.DetailAnalysisModelProfile:input_type -> api.base.analysis.OneAnalysisModelProfileRequest
+	15, // 21: api.base.analysis.BaseAnalysisManage.MultiAnalysisModelProfile:input_type -> api.base.analysis.MultiAnalysisModelProfileRequest
+	16, // 22: api.base.analysis.BaseAnalysisManage.QueryOneAnalysisModelProfile:input_type -> api.base.analysis.QueryAnalysisModelProfileRequest
+	16, // 23: api.base.analysis.BaseAnalysisManage.QueryAnalysisModelProfile:input_type -> api.base.analysis.QueryAnalysisModelProfileRequest
+	16, // 24: api.base.analysis.BaseAnalysisManage.CountAnalysisModelProfile:input_type -> api.base.analysis.QueryAnalysisModelProfileRequest
+	17, // 25: api.base.analysis.BaseAnalysisManage.ListAnalysisModelProfile:input_type -> api.base.analysis.ListAnalysisModelProfileRequest
+	18, // 26: api.base.analysis.BaseAnalysisManage.DetailAnalysisPipeline:input_type -> api.base.analysis.OneAnalysisPipelineRequest
+	19, // 27: api.base.analysis.BaseAnalysisManage.MultiAnalysisPipeline:input_type -> api.base.analysis.MultiAnalysisPipelineRequest
+	20, // 28: api.base.analysis.BaseAnalysisManage.QueryOneAnalysisPipeline:input_type -> api.base.analysis.QueryAnalysisPipelineRequest
+	20, // 29: api.base.analysis.BaseAnalysisManage.QueryAnalysisPipeline:input_type -> api.base.analysis.QueryAnalysisPipelineRequest
+	20, // 30: api.base.analysis.BaseAnalysisManage.CountAnalysisPipeline:input_type -> api.base.analysis.QueryAnalysisPipelineRequest
+	21, // 31: api.base.analysis.BaseAnalysisManage.ListAnalysisPipeline:input_type -> api.base.analysis.ListAnalysisPipelineRequest
+	22, // 32: api.base.analysis.BaseAnalysisManage.AddAnalysisPipeline:input_type -> api.base.analysis.AddAnalysisPipelineRequest
+	23, // 33: api.base.analysis.BaseAnalysisManage.AddAnalysisPipelineDraft:input_type -> api.base.analysis.AddAnalysisPipelineDraftRequest
+	24, // 34: api.base.analysis.BaseAnalysisManage.EditAnalysisPipelineDraft:input_type -> api.base.analysis.EditAnalysisPipelineDraftRequest
+	25, // 35: api.base.analysis.BaseAnalysisManage.PublishAnalysisPipelineDraft:input_type -> api.base.analysis.PublishAnalysisPipelineDraftRequest
+	26, // 36: api.base.analysis.BaseAnalysisManage.DelAnalysisPipelineDraft:input_type -> api.base.analysis.DelAnalysisPipelineDraftRequest
+	27, // 37: api.base.analysis.BaseAnalysisManage.DeprecateAnalysisPipelineVersion:input_type -> api.base.analysis.OneAnalysisPipelineVersionRequest
+	28, // 38: api.base.analysis.BaseAnalysisManage.ActivateAnalysisPipelineVersion:input_type -> api.base.analysis.ActivateAnalysisPipelineVersionRequest
+	27, // 39: api.base.analysis.BaseAnalysisManage.DetailAnalysisPipelineVersion:input_type -> api.base.analysis.OneAnalysisPipelineVersionRequest
+	29, // 40: api.base.analysis.BaseAnalysisManage.MultiAnalysisPipelineVersion:input_type -> api.base.analysis.MultiAnalysisPipelineVersionRequest
+	30, // 41: api.base.analysis.BaseAnalysisManage.QueryOneAnalysisPipelineVersion:input_type -> api.base.analysis.QueryAnalysisPipelineVersionRequest
+	30, // 42: api.base.analysis.BaseAnalysisManage.QueryAnalysisPipelineVersion:input_type -> api.base.analysis.QueryAnalysisPipelineVersionRequest
+	30, // 43: api.base.analysis.BaseAnalysisManage.CountAnalysisPipelineVersion:input_type -> api.base.analysis.QueryAnalysisPipelineVersionRequest
+	31, // 44: api.base.analysis.BaseAnalysisManage.ListAnalysisPipelineVersion:input_type -> api.base.analysis.ListAnalysisPipelineVersionRequest
+	32, // 45: api.base.analysis.BaseAnalysisManage.DetailAnalysisSchema:input_type -> api.base.analysis.OneAnalysisSchemaRequest
+	33, // 46: api.base.analysis.BaseAnalysisManage.MultiAnalysisSchema:input_type -> api.base.analysis.MultiAnalysisSchemaRequest
+	34, // 47: api.base.analysis.BaseAnalysisManage.QueryOneAnalysisSchema:input_type -> api.base.analysis.QueryAnalysisSchemaRequest
+	34, // 48: api.base.analysis.BaseAnalysisManage.QueryAnalysisSchema:input_type -> api.base.analysis.QueryAnalysisSchemaRequest
+	34, // 49: api.base.analysis.BaseAnalysisManage.CountAnalysisSchema:input_type -> api.base.analysis.QueryAnalysisSchemaRequest
+	35, // 50: api.base.analysis.BaseAnalysisManage.ListAnalysisSchema:input_type -> api.base.analysis.ListAnalysisSchemaRequest
+	36, // 51: api.base.analysis.BaseAnalysisManage.AddAnalysisSchema:input_type -> api.base.analysis.AddAnalysisSchemaRequest
+	37, // 52: api.base.analysis.BaseAnalysisManage.AddAnalysisSchemaDraft:input_type -> api.base.analysis.AddAnalysisSchemaDraftRequest
+	38, // 53: api.base.analysis.BaseAnalysisManage.EditAnalysisSchemaDraft:input_type -> api.base.analysis.EditAnalysisSchemaDraftRequest
+	39, // 54: api.base.analysis.BaseAnalysisManage.PublishAnalysisSchemaDraft:input_type -> api.base.analysis.PublishAnalysisSchemaDraftRequest
+	40, // 55: api.base.analysis.BaseAnalysisManage.DelAnalysisSchemaDraft:input_type -> api.base.analysis.DelAnalysisSchemaDraftRequest
+	41, // 56: api.base.analysis.BaseAnalysisManage.DeprecateAnalysisSchemaVersion:input_type -> api.base.analysis.OneAnalysisSchemaVersionRequest
+	42, // 57: api.base.analysis.BaseAnalysisManage.ActivateAnalysisSchemaVersion:input_type -> api.base.analysis.ActivateAnalysisSchemaVersionRequest
+	41, // 58: api.base.analysis.BaseAnalysisManage.DetailAnalysisSchemaVersion:input_type -> api.base.analysis.OneAnalysisSchemaVersionRequest
+	43, // 59: api.base.analysis.BaseAnalysisManage.MultiAnalysisSchemaVersion:input_type -> api.base.analysis.MultiAnalysisSchemaVersionRequest
+	44, // 60: api.base.analysis.BaseAnalysisManage.QueryOneAnalysisSchemaVersion:input_type -> api.base.analysis.QueryAnalysisSchemaVersionRequest
+	44, // 61: api.base.analysis.BaseAnalysisManage.QueryAnalysisSchemaVersion:input_type -> api.base.analysis.QueryAnalysisSchemaVersionRequest
+	44, // 62: api.base.analysis.BaseAnalysisManage.CountAnalysisSchemaVersion:input_type -> api.base.analysis.QueryAnalysisSchemaVersionRequest
+	45, // 63: api.base.analysis.BaseAnalysisManage.ListAnalysisSchemaVersion:input_type -> api.base.analysis.ListAnalysisSchemaVersionRequest
+	46, // 64: api.base.analysis.BaseAnalysisManage.Health:output_type -> api.apicommon.Bool
+	47, // 65: api.base.analysis.BaseAnalysisManage.DetailAnalysisJob:output_type -> api.base.analysis.AnalysisJobDetailReply
+	48, // 66: api.base.analysis.BaseAnalysisManage.MultiAnalysisJob:output_type -> api.base.analysis.AnalysisJobMultiReply
+	47, // 67: api.base.analysis.BaseAnalysisManage.QueryOneAnalysisJob:output_type -> api.base.analysis.AnalysisJobDetailReply
+	48, // 68: api.base.analysis.BaseAnalysisManage.QueryAnalysisJob:output_type -> api.base.analysis.AnalysisJobMultiReply
+	49, // 69: api.base.analysis.BaseAnalysisManage.CountAnalysisJob:output_type -> api.apicommon.BigNum
+	50, // 70: api.base.analysis.BaseAnalysisManage.ListAnalysisJob:output_type -> api.base.analysis.AnalysisJobListReply
+	51, // 71: api.base.analysis.BaseAnalysisManage.DetailAnalysisJobStage:output_type -> api.base.analysis.AnalysisJobStageDetailReply
+	52, // 72: api.base.analysis.BaseAnalysisManage.MultiAnalysisJobStage:output_type -> api.base.analysis.AnalysisJobStageMultiReply
+	51, // 73: api.base.analysis.BaseAnalysisManage.QueryOneAnalysisJobStage:output_type -> api.base.analysis.AnalysisJobStageDetailReply
+	52, // 74: api.base.analysis.BaseAnalysisManage.QueryAnalysisJobStage:output_type -> api.base.analysis.AnalysisJobStageMultiReply
+	49, // 75: api.base.analysis.BaseAnalysisManage.CountAnalysisJobStage:output_type -> api.apicommon.BigNum
+	53, // 76: api.base.analysis.BaseAnalysisManage.ListAnalysisJobStage:output_type -> api.base.analysis.AnalysisJobStageListReply
+	54, // 77: api.base.analysis.BaseAnalysisManage.DetailAnalysisModelInvocation:output_type -> api.base.analysis.AnalysisModelInvocationDetailReply
+	55, // 78: api.base.analysis.BaseAnalysisManage.MultiAnalysisModelInvocation:output_type -> api.base.analysis.AnalysisModelInvocationMultiReply
+	54, // 79: api.base.analysis.BaseAnalysisManage.QueryOneAnalysisModelInvocation:output_type -> api.base.analysis.AnalysisModelInvocationDetailReply
+	55, // 80: api.base.analysis.BaseAnalysisManage.QueryAnalysisModelInvocation:output_type -> api.base.analysis.AnalysisModelInvocationMultiReply
+	49, // 81: api.base.analysis.BaseAnalysisManage.CountAnalysisModelInvocation:output_type -> api.apicommon.BigNum
+	56, // 82: api.base.analysis.BaseAnalysisManage.ListAnalysisModelInvocation:output_type -> api.base.analysis.AnalysisModelInvocationListReply
+	57, // 83: api.base.analysis.BaseAnalysisManage.AddAnalysisModelProfile:output_type -> api.base.analysis.AnalysisModelProfileDetailReply
+	57, // 84: api.base.analysis.BaseAnalysisManage.DetailAnalysisModelProfile:output_type -> api.base.analysis.AnalysisModelProfileDetailReply
+	58, // 85: api.base.analysis.BaseAnalysisManage.MultiAnalysisModelProfile:output_type -> api.base.analysis.AnalysisModelProfileMultiReply
+	57, // 86: api.base.analysis.BaseAnalysisManage.QueryOneAnalysisModelProfile:output_type -> api.base.analysis.AnalysisModelProfileDetailReply
+	58, // 87: api.base.analysis.BaseAnalysisManage.QueryAnalysisModelProfile:output_type -> api.base.analysis.AnalysisModelProfileMultiReply
+	49, // 88: api.base.analysis.BaseAnalysisManage.CountAnalysisModelProfile:output_type -> api.apicommon.BigNum
+	59, // 89: api.base.analysis.BaseAnalysisManage.ListAnalysisModelProfile:output_type -> api.base.analysis.AnalysisModelProfileListReply
+	60, // 90: api.base.analysis.BaseAnalysisManage.DetailAnalysisPipeline:output_type -> api.base.analysis.AnalysisPipelineDetailReply
+	61, // 91: api.base.analysis.BaseAnalysisManage.MultiAnalysisPipeline:output_type -> api.base.analysis.AnalysisPipelineMultiReply
+	60, // 92: api.base.analysis.BaseAnalysisManage.QueryOneAnalysisPipeline:output_type -> api.base.analysis.AnalysisPipelineDetailReply
+	62, // 93: api.base.analysis.BaseAnalysisManage.QueryAnalysisPipeline:output_type -> api.base.analysis.AnalysisPipelineRowsReply
+	49, // 94: api.base.analysis.BaseAnalysisManage.CountAnalysisPipeline:output_type -> api.apicommon.BigNum
+	63, // 95: api.base.analysis.BaseAnalysisManage.ListAnalysisPipeline:output_type -> api.base.analysis.AnalysisPipelineListReply
+	60, // 96: api.base.analysis.BaseAnalysisManage.AddAnalysisPipeline:output_type -> api.base.analysis.AnalysisPipelineDetailReply
+	60, // 97: api.base.analysis.BaseAnalysisManage.AddAnalysisPipelineDraft:output_type -> api.base.analysis.AnalysisPipelineDetailReply
+	60, // 98: api.base.analysis.BaseAnalysisManage.EditAnalysisPipelineDraft:output_type -> api.base.analysis.AnalysisPipelineDetailReply
+	60, // 99: api.base.analysis.BaseAnalysisManage.PublishAnalysisPipelineDraft:output_type -> api.base.analysis.AnalysisPipelineDetailReply
+	60, // 100: api.base.analysis.BaseAnalysisManage.DelAnalysisPipelineDraft:output_type -> api.base.analysis.AnalysisPipelineDetailReply
+	60, // 101: api.base.analysis.BaseAnalysisManage.DeprecateAnalysisPipelineVersion:output_type -> api.base.analysis.AnalysisPipelineDetailReply
+	60, // 102: api.base.analysis.BaseAnalysisManage.ActivateAnalysisPipelineVersion:output_type -> api.base.analysis.AnalysisPipelineDetailReply
+	64, // 103: api.base.analysis.BaseAnalysisManage.DetailAnalysisPipelineVersion:output_type -> api.base.analysis.AnalysisPipelineVersionDetailReply
+	65, // 104: api.base.analysis.BaseAnalysisManage.MultiAnalysisPipelineVersion:output_type -> api.base.analysis.AnalysisPipelineVersionMultiReply
+	64, // 105: api.base.analysis.BaseAnalysisManage.QueryOneAnalysisPipelineVersion:output_type -> api.base.analysis.AnalysisPipelineVersionDetailReply
+	66, // 106: api.base.analysis.BaseAnalysisManage.QueryAnalysisPipelineVersion:output_type -> api.base.analysis.AnalysisPipelineVersionRowsReply
+	49, // 107: api.base.analysis.BaseAnalysisManage.CountAnalysisPipelineVersion:output_type -> api.apicommon.BigNum
+	67, // 108: api.base.analysis.BaseAnalysisManage.ListAnalysisPipelineVersion:output_type -> api.base.analysis.AnalysisPipelineVersionListReply
+	68, // 109: api.base.analysis.BaseAnalysisManage.DetailAnalysisSchema:output_type -> api.base.analysis.AnalysisSchemaDetailReply
+	69, // 110: api.base.analysis.BaseAnalysisManage.MultiAnalysisSchema:output_type -> api.base.analysis.AnalysisSchemaMultiReply
+	68, // 111: api.base.analysis.BaseAnalysisManage.QueryOneAnalysisSchema:output_type -> api.base.analysis.AnalysisSchemaDetailReply
+	70, // 112: api.base.analysis.BaseAnalysisManage.QueryAnalysisSchema:output_type -> api.base.analysis.AnalysisSchemaRowsReply
+	49, // 113: api.base.analysis.BaseAnalysisManage.CountAnalysisSchema:output_type -> api.apicommon.BigNum
+	71, // 114: api.base.analysis.BaseAnalysisManage.ListAnalysisSchema:output_type -> api.base.analysis.AnalysisSchemaListReply
+	68, // 115: api.base.analysis.BaseAnalysisManage.AddAnalysisSchema:output_type -> api.base.analysis.AnalysisSchemaDetailReply
+	68, // 116: api.base.analysis.BaseAnalysisManage.AddAnalysisSchemaDraft:output_type -> api.base.analysis.AnalysisSchemaDetailReply
+	68, // 117: api.base.analysis.BaseAnalysisManage.EditAnalysisSchemaDraft:output_type -> api.base.analysis.AnalysisSchemaDetailReply
+	68, // 118: api.base.analysis.BaseAnalysisManage.PublishAnalysisSchemaDraft:output_type -> api.base.analysis.AnalysisSchemaDetailReply
+	68, // 119: api.base.analysis.BaseAnalysisManage.DelAnalysisSchemaDraft:output_type -> api.base.analysis.AnalysisSchemaDetailReply
+	68, // 120: api.base.analysis.BaseAnalysisManage.DeprecateAnalysisSchemaVersion:output_type -> api.base.analysis.AnalysisSchemaDetailReply
+	68, // 121: api.base.analysis.BaseAnalysisManage.ActivateAnalysisSchemaVersion:output_type -> api.base.analysis.AnalysisSchemaDetailReply
+	72, // 122: api.base.analysis.BaseAnalysisManage.DetailAnalysisSchemaVersion:output_type -> api.base.analysis.AnalysisSchemaVersionDetailReply
+	73, // 123: api.base.analysis.BaseAnalysisManage.MultiAnalysisSchemaVersion:output_type -> api.base.analysis.AnalysisSchemaVersionMultiReply
+	72, // 124: api.base.analysis.BaseAnalysisManage.QueryOneAnalysisSchemaVersion:output_type -> api.base.analysis.AnalysisSchemaVersionDetailReply
+	74, // 125: api.base.analysis.BaseAnalysisManage.QueryAnalysisSchemaVersion:output_type -> api.base.analysis.AnalysisSchemaVersionRowsReply
+	49, // 126: api.base.analysis.BaseAnalysisManage.CountAnalysisSchemaVersion:output_type -> api.apicommon.BigNum
+	75, // 127: api.base.analysis.BaseAnalysisManage.ListAnalysisSchemaVersion:output_type -> api.base.analysis.AnalysisSchemaVersionListReply
+	64, // [64:128] is the sub-list for method output_type
+	0,  // [0:64] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

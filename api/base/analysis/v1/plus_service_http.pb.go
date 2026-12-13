@@ -19,7 +19,6 @@ const _ = http.SupportPackageIsVersion3
 
 const OperationBaseAnalysisManagePlusActivateModelProfile = "/api.base.analysis.BaseAnalysisManagePlus/ActivateModelProfile"
 const OperationBaseAnalysisManagePlusCancelAnalysis = "/api.base.analysis.BaseAnalysisManagePlus/CancelAnalysis"
-const OperationBaseAnalysisManagePlusCreateModelProfile = "/api.base.analysis.BaseAnalysisManagePlus/CreateModelProfile"
 const OperationBaseAnalysisManagePlusDashboardSummary = "/api.base.analysis.BaseAnalysisManagePlus/DashboardSummary"
 const OperationBaseAnalysisManagePlusDeprecateModelProfile = "/api.base.analysis.BaseAnalysisManagePlus/DeprecateModelProfile"
 const OperationBaseAnalysisManagePlusGetAnalysis = "/api.base.analysis.BaseAnalysisManagePlus/GetAnalysis"
@@ -34,8 +33,6 @@ type BaseAnalysisManagePlusHTTPServer interface {
 	ActivateModelProfile(context.Context, *AnalysisModelProfileActionRequest) (*AnalysisModelProfileDetailReply, error)
 	// CancelAnalysis 取消运行中的分析任务。
 	CancelAnalysis(context.Context, *OneAnalysisJobRequest) (*AnalysisJobRuntimeReply, error)
-	// CreateModelProfile 创建分析模型配置。
-	CreateModelProfile(context.Context, *CreateAnalysisModelProfileRequest) (*AnalysisModelProfileDetailReply, error)
 	// DashboardSummary 查询分析平台运行概览统计。
 	DashboardSummary(context.Context, *AnalysisDashboardSummaryRequest) (*AnalysisDashboardSummaryReply, error)
 	// DeprecateModelProfile 废弃指定分析模型配置。
@@ -63,7 +60,6 @@ func RegisterBaseAnalysisManagePlusHTTPServer(s *http.Server, srv BaseAnalysisMa
 	r.Handle("POST", "/api/base/analysis/manage/output/list", _BaseAnalysisManagePlus_ListOutputs0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/analysis/manage/output/access", _BaseAnalysisManagePlus_GetOutputAccess0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/analysis/manage/dashboard/summary", _BaseAnalysisManagePlus_DashboardSummary0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/analysis/manage/modelProfile/create", _BaseAnalysisManagePlus_CreateModelProfile0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/analysis/manage/modelProfile/test", _BaseAnalysisManagePlus_TestModelProfile0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/analysis/manage/modelProfile/activate", _BaseAnalysisManagePlus_ActivateModelProfile0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/analysis/manage/modelProfile/deprecate", _BaseAnalysisManagePlus_DeprecateModelProfile0_HTTP_Handler(srv))
@@ -202,25 +198,6 @@ func _BaseAnalysisManagePlus_DashboardSummary0_HTTP_Handler(srv BaseAnalysisMana
 	}
 }
 
-func _BaseAnalysisManagePlus_CreateModelProfile0_HTTP_Handler(srv BaseAnalysisManagePlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in CreateAnalysisModelProfileRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseAnalysisManagePlusCreateModelProfile)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.CreateModelProfile(ctx, req.(*CreateAnalysisModelProfileRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*AnalysisModelProfileDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _BaseAnalysisManagePlus_TestModelProfile0_HTTP_Handler(srv BaseAnalysisManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AnalysisModelProfileActionRequest
@@ -283,8 +260,6 @@ type BaseAnalysisManagePlusHTTPClient interface {
 	ActivateModelProfile(ctx context.Context, req *AnalysisModelProfileActionRequest, opts ...http.CallOption) (rsp *AnalysisModelProfileDetailReply, err error)
 	// CancelAnalysis 取消运行中的分析任务。
 	CancelAnalysis(ctx context.Context, req *OneAnalysisJobRequest, opts ...http.CallOption) (rsp *AnalysisJobRuntimeReply, err error)
-	// CreateModelProfile 创建分析模型配置。
-	CreateModelProfile(ctx context.Context, req *CreateAnalysisModelProfileRequest, opts ...http.CallOption) (rsp *AnalysisModelProfileDetailReply, err error)
 	// DashboardSummary 查询分析平台运行概览统计。
 	DashboardSummary(ctx context.Context, req *AnalysisDashboardSummaryRequest, opts ...http.CallOption) (rsp *AnalysisDashboardSummaryReply, err error)
 	// DeprecateModelProfile 废弃指定分析模型配置。
@@ -338,24 +313,6 @@ func (c *BaseAnalysisManagePlusHTTPClientImpl) CancelAnalysis(ctx context.Contex
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseAnalysisManagePlusCancelAnalysis),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// CreateModelProfile 创建分析模型配置。
-func (c *BaseAnalysisManagePlusHTTPClientImpl) CreateModelProfile(ctx context.Context, in *CreateAnalysisModelProfileRequest, opts ...http.CallOption) (*AnalysisModelProfileDetailReply, error) {
-	var out AnalysisModelProfileDetailReply
-	pattern := "/api/base/analysis/manage/modelProfile/create"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseAnalysisManagePlusCreateModelProfile),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

@@ -7314,12 +7314,12 @@ const file_shared_calendar_v1_plus_message_proto_rawDesc = "" +
 	"\aSubject\x127\n" +
 	"\x04type\x18\x01 \x01(\tB#\xbaH r\x1e\x10\x01\x18?2\x18^[a-z][a-z0-9_.-]{0,62}$R\x04type\x12\x1a\n" +
 	"\x02id\x18\x02 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\x02id\"\xa8\x01\n" +
+	"\xbaH\ar\x05 \x01(\x80\x01R\x02id\"\xa8\x01\n" +
 	"\aBizCall\x12>\n" +
-	"\aservice\x18\x01 \x01(\tB$\xbaH!\xd8\x01\x01r\x1c\x18?2\x18^[a-z][a-z0-9_.-]{0,62}$R\aservice\x12;\n" +
-	"\x06action\x18\x02 \x01(\tB#\xbaH r\x1e\x10\x01\x18?2\x18^[a-z][a-z0-9_.-]{0,62}$R\x06action\x12 \n" +
+	"\aservice\x18\x01 \x01(\tB$\xbaH!\xd8\x01\x01r\x1c(?2\x18^[a-z][a-z0-9_.-]{0,62}$R\aservice\x12;\n" +
+	"\x06action\x18\x02 \x01(\tB#\xbaH r\x1e \x01(?2\x18^[a-z][a-z0-9_.-]{0,62}$R\x06action\x12 \n" +
 	"\x05bizID\x18\x03 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\x05bizID\"d\n" +
+	"\xbaH\ar\x05 \x01(\xff\x01R\x05bizID\"d\n" +
 	"\x04Date\x12\x1e\n" +
 	"\x04year\x18\x01 \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\x8fN(\x01R\x04year\x12\x1f\n" +
@@ -7341,7 +7341,7 @@ const file_shared_calendar_v1_plus_message_proto_rawDesc = "" +
 	"\bdateTime\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampH\x00R\bdateTime\x12/\n" +
 	"\x04date\x18\x03 \x01(\v2\x19.api.shared.calendar.DateH\x00R\x04date\x12D\n" +
 	"\n" +
-	"sourceType\x18\x04 \x01(\tB$\xbaH!\xd8\x01\x01r\x1c\x18?2\x18^[a-z][a-z0-9_.-]{0,62}$R\n" +
+	"sourceType\x18\x04 \x01(\tB$\xbaH!\xd8\x01\x01r\x1c(?2\x18^[a-z][a-z0-9_.-]{0,62}$R\n" +
 	"sourceType\x12$\n" +
 	"\bsourceID\x18\x05 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\bsourceID\x12.\n" +
 	"\rsourceVersion\x18\x06 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\rsourceVersionB\x0e\n" +
@@ -7361,7 +7361,7 @@ const file_shared_calendar_v1_plus_message_proto_rawDesc = "" +
 	"recurrence\x12A\n" +
 	"\ftransparency\x18\x05 \x01(\tB\x1d\xbaH\x1a\xd8\x01\x01r\x15R\x06opaqueR\vtransparentR\ftransparency\"\xc1\x01\n" +
 	"\x12EventSchedulePhase\x125\n" +
-	"\x11firstOccurrenceID\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18HR\x11firstOccurrenceID\x124\n" +
+	"\x11firstOccurrenceID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(HR\x11firstOccurrenceID\x124\n" +
 	"\x0foccurrenceCount\x18\x02 \x01(\x03B\n" +
 	"\xbaH\a\"\x05\x18\x90N(\x00R\x0foccurrenceCount\x12>\n" +
 	"\bschedule\x18\x03 \x01(\v2\".api.shared.calendar.EventScheduleR\bschedule\"\x8e\x01\n" +
@@ -7381,39 +7381,39 @@ const file_shared_calendar_v1_plus_message_proto_rawDesc = "" +
 	"\rminutesBefore\x18\x02 \x01(\x05B\v\xbaH\b\x1a\x06\x18\xa0\x8a (\x00R\rminutesBefore\x12B\n" +
 	"\trecipient\x18\x03 \x01(\v2\x1c.api.shared.calendar.SubjectB\x06\xbaH\x03\xc8\x01\x01R\trecipient\"\xd8\x02\n" +
 	"\x0eFileAttachment\x12\x1e\n" +
-	"\x05title\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03R\x05title\x12#\n" +
+	"\x05title\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x03R\x05title\x12#\n" +
 	"\asummary\x18\x02 \x01(\tB\t\xbaH\x06r\x04(\xff\xff\x03R\asummary\x12\x1c\n" +
-	"\x04icon\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aR\x04icon\x12$\n" +
-	"\bmimeType\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\bmimeType\x12\x1b\n" +
+	"\x04icon\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\xff\aR\x04icon\x12$\n" +
+	"\bmimeType\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\bmimeType\x12\x1b\n" +
 	"\x04size\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x04size\x12E\n" +
 	"\vstorageType\x18\x06 \x01(\tB#\xbaH r\x1e\x10\x01\x18?2\x18^[a-z][a-z0-9_.-]{0,62}$R\vstorageType\x12\x1e\n" +
 	"\x04path\x18\a \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\xff\aR\x04path\x12\x1c\n" +
-	"\x04hash\x18\b \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\x04hash\x12\x1b\n" +
+	"\xbaH\ar\x05 \x01(\xff\aR\x04path\x12\x1c\n" +
+	"\x04hash\x18\b \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x04hash\x12\x1b\n" +
 	"\x04sort\x18\t \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x04sort\"\xcb\x02\n" +
 	"\x12EmbeddedAttachment\x12\x1e\n" +
-	"\x05title\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03R\x05title\x12#\n" +
+	"\x05title\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x03R\x05title\x12#\n" +
 	"\asummary\x18\x02 \x01(\tB\t\xbaH\x06r\x04(\xff\xff\x03R\asummary\x12\x1c\n" +
-	"\x04icon\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aR\x04icon\x12G\n" +
+	"\x04icon\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\xff\aR\x04icon\x12G\n" +
 	"\fembeddedType\x18\x04 \x01(\tB#\xbaH r\x1e\x10\x01\x18?2\x18^[a-z][a-z0-9_.-]{0,62}$R\fembeddedType\x121\n" +
-	"\x0epayloadVersion\x18\x05 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\x0epayloadVersion\x129\n" +
+	"\x0epayloadVersion\x18\x05 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x0epayloadVersion\x129\n" +
 	"\apayload\x18\x06 \x01(\v2\x17.google.protobuf.StructB\x06\xbaH\x03\xc8\x01\x01R\apayload\x12\x1b\n" +
 	"\x04sort\x18\a \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x04sort\"\xf4\x02\n" +
 	"\x13ReferenceAttachment\x12\x1e\n" +
-	"\x05title\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03R\x05title\x12#\n" +
+	"\x05title\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\xff\x03R\x05title\x12#\n" +
 	"\asummary\x18\x02 \x01(\tB\t\xbaH\x06r\x04(\xff\xff\x03R\asummary\x12\x1c\n" +
-	"\x04icon\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aR\x04icon\x12I\n" +
+	"\x04icon\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\xff\aR\x04icon\x12I\n" +
 	"\rreferenceType\x18\x04 \x01(\tB#\xbaH r\x1e\x10\x01\x18?2\x18^[a-z][a-z0-9_.-]{0,62}$R\rreferenceType\x12,\n" +
 	"\vreferenceID\x18\x05 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\vreferenceID\x12/\n" +
-	"\x0epayloadVersion\x18\x06 \x01(\tB\a\xbaH\x04r\x02\x18?R\x0epayloadVersion\x123\n" +
+	"\xbaH\ar\x05 \x01(\x80\x01R\vreferenceID\x12/\n" +
+	"\x0epayloadVersion\x18\x06 \x01(\tB\a\xbaH\x04r\x02(?R\x0epayloadVersion\x123\n" +
 	"\bsnapshot\x18\a \x01(\v2\x17.google.protobuf.StructR\bsnapshot\x12\x1b\n" +
 	"\x04sort\x18\b \x01(\x05B\a\xbaH\x04\x1a\x02(\x00R\x04sort\"\xd6\x02\n" +
 	"\n" +
 	"Attachment\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x0fR\x02id\x12!\n" +
-	"\aeventID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x0fR\aeventID\x12+\n" +
-	"\foccurrenceID\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18HR\foccurrenceID\x129\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12!\n" +
+	"\aeventID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\aeventID\x12+\n" +
+	"\foccurrenceID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(HR\foccurrenceID\x129\n" +
 	"\x04file\x18\n" +
 	" \x01(\v2#.api.shared.calendar.FileAttachmentH\x00R\x04file\x12E\n" +
 	"\bembedded\x18\v \x01(\v2'.api.shared.calendar.EmbeddedAttachmentH\x00R\bembedded\x12H\n" +
@@ -7489,11 +7489,11 @@ const file_shared_calendar_v1_plus_message_proto_rawDesc = "" +
 	"\x03end\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampB\x06\xbaH\x03\xc8\x01\x01R\x03end\"\xae\x02\n" +
 	"\x11FreeBusyCondition\x12+\n" +
 	"\n" +
-	"calendarID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fH\x00R\n" +
+	"calendarID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fH\x00R\n" +
 	"calendarID\x128\n" +
 	"\asubject\x18\x02 \x01(\v2\x1c.api.shared.calendar.SubjectH\x00R\asubject\x12%\n" +
-	"\aeventID\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fH\x00R\aeventID\x12/\n" +
-	"\foccurrenceID\x18\x04 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18HH\x00R\foccurrenceID\x12F\n" +
+	"\aeventID\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fH\x00R\aeventID\x12/\n" +
+	"\foccurrenceID\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(HH\x00R\foccurrenceID\x12F\n" +
 	"\bmetadata\x18\x05 \x01(\v2(.api.apicommon.ResourceMetadataPredicateH\x00R\bmetadataB\x12\n" +
 	"\tcondition\x12\x05\xbaH\x02\b\x01\"\xf5\x01\n" +
 	"\x12FreeBusyExpression\x12@\n" +
@@ -7524,9 +7524,9 @@ const file_shared_calendar_v1_plus_message_proto_rawDesc = "" +
 	"\abizCall\x18\a \x01(\v2\x1c.api.shared.calendar.BizCallR\abizCall\"\xed\x04\n" +
 	"\n" +
 	"EventWrite\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x0fR\x02id\x12)\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12)\n" +
 	"\n" +
-	"calendarID\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\n" +
+	"calendarID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\n" +
 	"calendarID\x12\x1e\n" +
 	"\x05title\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03R\x05title\x12#\n" +
 	"\acontent\x18\x04 \x01(\tB\t\xbaH\x06r\x04(\xff\xff\x03R\acontent\x12$\n" +
@@ -7636,7 +7636,7 @@ const file_shared_calendar_v1_plus_message_proto_rawDesc = "" +
 	"\bcalendar\x18\x01 \x01(\v2\".api.shared.calendar.CalendarWriteB\x06\xbaH\x03\xc8\x01\x01R\bcalendar\"\x81\x02\n" +
 	"\x15UpdateCalendarRequest\x12)\n" +
 	"\n" +
-	"calendarID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\n" +
+	"calendarID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\n" +
 	"calendarID\x121\n" +
 	"\x0fexpectedVersion\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x0fexpectedVersion\x12F\n" +
 	"\bcalendar\x18\x03 \x01(\v2\".api.shared.calendar.CalendarWriteB\x06\xbaH\x03\xc8\x01\x01R\bcalendar\x12B\n" +
@@ -7645,7 +7645,7 @@ const file_shared_calendar_v1_plus_message_proto_rawDesc = "" +
 	"updateMask\"q\n" +
 	"\x11CalendarIDRequest\x12)\n" +
 	"\n" +
-	"calendarID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\n" +
+	"calendarID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\n" +
 	"calendarID\x121\n" +
 	"\x0fexpectedVersion\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x0fexpectedVersion\"E\n" +
 	"\x14ListCalendarsRequest\x12-\n" +
@@ -7662,10 +7662,10 @@ const file_shared_calendar_v1_plus_message_proto_rawDesc = "" +
 	"\x1bStageOccurrenceDraftRequest\x12>\n" +
 	"\abizCall\x18\x01 \x01(\v2\x1c.api.shared.calendar.BizCallB\x06\xbaH\x03\xc8\x01\x01R\abizCall\x12)\n" +
 	"\n" +
-	"calendarID\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\n" +
+	"calendarID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\n" +
 	"calendarID\x12#\n" +
-	"\aeventID\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\aeventID\x12-\n" +
-	"\foccurrenceID\x18\x04 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18HR\foccurrenceID\x12;\n" +
+	"\aeventID\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\aeventID\x12-\n" +
+	"\foccurrenceID\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(HR\foccurrenceID\x12;\n" +
 	"\x14expectedEventVersion\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x14expectedEventVersion\x12;\n" +
 	"\x14expectedDraftVersion\x18\x06 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x14expectedDraftVersion\x129\n" +
 	"\n" +
@@ -7676,9 +7676,9 @@ const file_shared_calendar_v1_plus_message_proto_rawDesc = "" +
 	"\x1aStageFollowingDraftRequest\x12>\n" +
 	"\abizCall\x18\x01 \x01(\v2\x1c.api.shared.calendar.BizCallB\x06\xbaH\x03\xc8\x01\x01R\abizCall\x12)\n" +
 	"\n" +
-	"calendarID\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\n" +
+	"calendarID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\n" +
 	"calendarID\x12#\n" +
-	"\aeventID\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\aeventID\x125\n" +
+	"\aeventID\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\aeventID\x125\n" +
 	"\x10fromOccurrenceID\x18\x04 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18HR\x10fromOccurrenceID\x12;\n" +
 	"\x14expectedEventVersion\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x14expectedEventVersion\x12;\n" +
 	"\x14expectedDraftVersion\x18\x06 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x14expectedDraftVersion\x12F\n" +
@@ -7690,19 +7690,19 @@ const file_shared_calendar_v1_plus_message_proto_rawDesc = "" +
 	"\x1dStageCancelFutureDraftRequest\x12>\n" +
 	"\abizCall\x18\x01 \x01(\v2\x1c.api.shared.calendar.BizCallB\x06\xbaH\x03\xc8\x01\x01R\abizCall\x12)\n" +
 	"\n" +
-	"calendarID\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\n" +
+	"calendarID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\n" +
 	"calendarID\x12#\n" +
-	"\aeventID\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\aeventID\x12;\n" +
+	"\aeventID\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\aeventID\x12;\n" +
 	"\x14expectedEventVersion\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x14expectedEventVersion\x12;\n" +
 	"\x14expectedDraftVersion\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x14expectedDraftVersion\"r\n" +
 	"\x16ListEventDraftsRequest\x12)\n" +
 	"\n" +
-	"calendarID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\n" +
+	"calendarID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\n" +
 	"calendarID\x12-\n" +
 	"\x04page\x18\x02 \x01(\v2\x19.api.shared.calendar.PageR\x04page\"\xb3\x02\n" +
 	"\x1bListDraftOccurrencesRequest\x12)\n" +
 	"\n" +
-	"calendarID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\n" +
+	"calendarID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\n" +
 	"calendarID\x12;\n" +
 	"\x06window\x18\x02 \x01(\v2\x1b.api.shared.calendar.WindowB\x06\xbaH\x03\xc8\x01\x01R\x06window\x12-\n" +
 	"\x04page\x18\x03 \x01(\v2\x19.api.shared.calendar.PageR\x04page\x12E\n" +
@@ -7716,12 +7716,12 @@ const file_shared_calendar_v1_plus_message_proto_rawDesc = "" +
 	"\x14expectedDraftVersion\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x14expectedDraftVersion\"\x98\x01\n" +
 	"\x1eBatchPublishEventDraftsRequest\x12)\n" +
 	"\n" +
-	"calendarID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\n" +
+	"calendarID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\n" +
 	"calendarID\x12K\n" +
 	"\x04data\x18\x02 \x03(\v2*.api.shared.calendar.EventDraftPublishItemB\v\xbaH\b\x92\x01\x05\b\x01\x10\xd0\x0fR\x04data\"\x8f\x02\n" +
 	"\x1cPublishAllEventDraftsRequest\x12)\n" +
 	"\n" +
-	"calendarID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\n" +
+	"calendarID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\n" +
 	"calendarID\x12L\n" +
 	"\x0ebizCallService\x18\x02 \x01(\tB$\xbaH!\xd8\x01\x01r\x1c\x18?2\x18^[a-z][a-z0-9_.-]{0,62}$R\x0ebizCallService\x12J\n" +
 	"\rbizCallAction\x18\x03 \x01(\tB$\xbaH!\xd8\x01\x01r\x1c\x18?2\x18^[a-z][a-z0-9_.-]{0,62}$R\rbizCallAction\x12*\n" +
@@ -7730,17 +7730,17 @@ const file_shared_calendar_v1_plus_message_proto_rawDesc = "" +
 	"\abizCall\x18\x01 \x01(\v2\x1c.api.shared.calendar.BizCallB\x06\xbaH\x03\xc8\x01\x01R\abizCall\x12;\n" +
 	"\x14expectedDraftVersion\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x14expectedDraftVersion\"h\n" +
 	"\x0eEventIDRequest\x12#\n" +
-	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\aeventID\x121\n" +
+	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\aeventID\x121\n" +
 	"\x0fexpectedVersion\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x0fexpectedVersion\"m\n" +
 	"\x11ListEventsRequest\x12)\n" +
 	"\n" +
-	"calendarID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\n" +
+	"calendarID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\n" +
 	"calendarID\x12-\n" +
 	"\x04page\x18\x02 \x01(\v2\x19.api.shared.calendar.PageR\x04page\"G\n" +
 	"\x15BatchGetEventsRequest\x12.\n" +
 	"\beventIDs\x18\x01 \x03(\tB\x12\xbaH\x0f\x92\x01\f\b\x01\x10\xc8\x01\"\x05r\x03\x18\x80\x01R\beventIDs\"\xbf\x02\n" +
 	"\x19UpdateEventContentRequest\x12#\n" +
-	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\aeventID\x121\n" +
+	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\aeventID\x121\n" +
 	"\x0fexpectedVersion\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x0fexpectedVersion\x12 \n" +
 	"\x05title\x18\x03 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\xff\x03R\x05title\x12#\n" +
@@ -7750,35 +7750,35 @@ const file_shared_calendar_v1_plus_message_proto_rawDesc = "" +
 	"visibility\x18\x06 \x01(\tB=\xbaH:\xd8\x01\x01r5R\ainheritR\aprivateR\tattendeesR\x06tenantR\x0efree_busy_onlyR\n" +
 	"visibility\"\xc4\x01\n" +
 	"\x1aUpdateEventScheduleRequest\x12#\n" +
-	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\aeventID\x121\n" +
+	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\aeventID\x121\n" +
 	"\x0fexpectedVersion\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x0fexpectedVersion\x12N\n" +
 	"\bschedule\x18\x03 \x01(\v2*.api.shared.calendar.NonStructuralScheduleB\x06\xbaH\x03\xc8\x01\x01R\bschedule\"\x9f\x01\n" +
 	"\x1aMoveEventToCalendarRequest\x12#\n" +
-	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\aeventID\x121\n" +
+	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\aeventID\x121\n" +
 	"\x0fexpectedVersion\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x0fexpectedVersion\x12)\n" +
 	"\n" +
-	"calendarID\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\n" +
+	"calendarID\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\n" +
 	"calendarID\"\x91\x03\n" +
 	"\x1aPreviewConvertEventRequest\x12#\n" +
-	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\aeventID\x121\n" +
+	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\aeventID\x121\n" +
 	"\x0fexpectedVersion\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x0fexpectedVersion\x12F\n" +
 	"\bschedule\x18\x03 \x01(\v2\".api.shared.calendar.EventScheduleB\x06\xbaH\x03\xc8\x01\x01R\bschedule\x12W\n" +
 	"\x0eidentityPolicy\x18\x04 \x01(\x0e2#.api.shared.calendar.IdentityPolicyB\n" +
 	"\xbaH\a\x82\x01\x04\x10\x01 \x00R\x0eidentityPolicy\x12E\n" +
-	"\x19effectiveFromOccurrenceID\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18HR\x19effectiveFromOccurrenceID\x123\n" +
-	"\x10keepOccurrenceID\x18\x06 \x01(\tB\a\xbaH\x04r\x02\x18HR\x10keepOccurrenceID\"\xc4\x03\n" +
+	"\x19effectiveFromOccurrenceID\x18\x05 \x01(\tB\a\xbaH\x04r\x02(HR\x19effectiveFromOccurrenceID\x123\n" +
+	"\x10keepOccurrenceID\x18\x06 \x01(\tB\a\xbaH\x04r\x02(HR\x10keepOccurrenceID\"\xc4\x03\n" +
 	"\x19CommitConvertEventRequest\x12#\n" +
-	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\aeventID\x121\n" +
+	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\aeventID\x121\n" +
 	"\x0fexpectedVersion\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x0fexpectedVersion\x12F\n" +
 	"\bschedule\x18\x03 \x01(\v2\".api.shared.calendar.EventScheduleB\x06\xbaH\x03\xc8\x01\x01R\bschedule\x12W\n" +
 	"\x0eidentityPolicy\x18\x04 \x01(\x0e2#.api.shared.calendar.IdentityPolicyB\n" +
 	"\xbaH\a\x82\x01\x04\x10\x01 \x00R\x0eidentityPolicy\x12E\n" +
-	"\x19effectiveFromOccurrenceID\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18HR\x19effectiveFromOccurrenceID\x123\n" +
-	"\x10keepOccurrenceID\x18\x06 \x01(\tB\a\xbaH\x04r\x02\x18HR\x10keepOccurrenceID\x122\n" +
+	"\x19effectiveFromOccurrenceID\x18\x05 \x01(\tB\a\xbaH\x04r\x02(HR\x19effectiveFromOccurrenceID\x123\n" +
+	"\x10keepOccurrenceID\x18\x06 \x01(\tB\a\xbaH\x04r\x02(HR\x10keepOccurrenceID\x122\n" +
 	"\x0epreviewVersion\x18\a \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\x0epreviewVersion\"\xa5\x03\n" +
 	"\x17PreviewFollowingRequest\x12#\n" +
-	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\aeventID\x121\n" +
+	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\aeventID\x121\n" +
 	"\x0fexpectedVersion\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x0fexpectedVersion\x125\n" +
 	"\x10fromOccurrenceID\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18HR\x10fromOccurrenceID\x12F\n" +
 	"\bschedule\x18\x04 \x01(\v2\".api.shared.calendar.EventScheduleB\x06\xbaH\x03\xc8\x01\x01R\bschedule\x12W\n" +
@@ -7787,7 +7787,7 @@ const file_shared_calendar_v1_plus_message_proto_rawDesc = "" +
 	"\x0fexceptionPolicy\x18\x06 \x01(\x0e2$.api.shared.calendar.ExceptionPolicyB\n" +
 	"\xbaH\a\x82\x01\x04\x10\x01 \x00R\x0fexceptionPolicy\"\xd8\x03\n" +
 	"\x16CommitFollowingRequest\x12#\n" +
-	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\aeventID\x121\n" +
+	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\aeventID\x121\n" +
 	"\x0fexpectedVersion\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x0fexpectedVersion\x125\n" +
 	"\x10fromOccurrenceID\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18HR\x10fromOccurrenceID\x12F\n" +
 	"\bschedule\x18\x04 \x01(\v2\".api.shared.calendar.EventScheduleB\x06\xbaH\x03\xc8\x01\x01R\bschedule\x12W\n" +
@@ -7798,18 +7798,18 @@ const file_shared_calendar_v1_plus_message_proto_rawDesc = "" +
 	"\x0epreviewVersion\x18\a \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\x0epreviewVersion\"\xe6\x01\n" +
 	"\x17ReplaceAttendeesRequest\x12#\n" +
-	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\aeventID\x12+\n" +
-	"\foccurrenceID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18HR\foccurrenceID\x121\n" +
+	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\aeventID\x12+\n" +
+	"\foccurrenceID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(HR\foccurrenceID\x121\n" +
 	"\x0fexpectedVersion\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x0fexpectedVersion\x12F\n" +
 	"\tattendees\x18\x04 \x03(\v2\x1d.api.shared.calendar.AttendeeB\t\xbaH\x06\x92\x01\x03\x10\xf4\x03R\tattendees\"\xe5\x01\n" +
 	"\x17ReplaceRemindersRequest\x12#\n" +
-	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\aeventID\x12+\n" +
-	"\foccurrenceID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18HR\foccurrenceID\x121\n" +
+	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\aeventID\x12+\n" +
+	"\foccurrenceID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(HR\foccurrenceID\x121\n" +
 	"\x0fexpectedVersion\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x0fexpectedVersion\x12E\n" +
 	"\treminders\x18\x04 \x03(\v2\x1d.api.shared.calendar.ReminderB\b\xbaH\x05\x92\x01\x02\x10\x14R\treminders\"\x9a\x01\n" +
 	"\x13OccurrenceIDRequest\x12-\n" +
-	"\foccurrenceID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18HR\foccurrenceID\x12!\n" +
-	"\aeventID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x0fR\aeventID\x121\n" +
+	"\foccurrenceID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(HR\foccurrenceID\x12!\n" +
+	"\aeventID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\aeventID\x121\n" +
 	"\x0fexpectedVersion\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x0fexpectedVersion\"\x8b\x02\n" +
 	"\x11OccurrenceSession\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\"\n" +
@@ -7819,7 +7819,7 @@ const file_shared_calendar_v1_plus_message_proto_rawDesc = "" +
 	"\aendedAt\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\aendedAt\x12:\n" +
 	"\tstartedBy\x18\x06 \x01(\v2\x1c.api.shared.calendar.SubjectR\tstartedBy\"I\n" +
 	"\x18OccurrenceSessionRequest\x12-\n" +
-	"\foccurrenceID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18HR\foccurrenceID\"Z\n" +
+	"\foccurrenceID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(HR\foccurrenceID\"Z\n" +
 	"\x16OccurrenceSessionReply\x12@\n" +
 	"\asession\x18\x01 \x01(\v2&.api.shared.calendar.OccurrenceSessionR\asession\"^\n" +
 	"!BatchGetOccurrenceSessionsRequest\x129\n" +
@@ -7834,7 +7834,7 @@ const file_shared_calendar_v1_plus_message_proto_rawDesc = "" +
 	"\bmetadata\x18\x03 \x01(\v2).api.apicommon.ResourceMetadataExpressionR\bmetadata\x12*\n" +
 	"\x10includeCancelled\x18\x04 \x01(\bR\x10includeCancelled\x12'\n" +
 	"\n" +
-	"calendarID\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18\x0fR\n" +
+	"calendarID\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\n" +
 	"calendarID\x128\n" +
 	"\x0emetadataSpaces\x18\x06 \x03(\tB\x10\xbaH\r\x92\x01\n" +
 	"\x10@\"\x06r\x04\x10\x01\x18?R\x0emetadataSpaces\"\xa4\x03\n" +
@@ -7845,14 +7845,14 @@ const file_shared_calendar_v1_plus_message_proto_rawDesc = "" +
 	"\x10includeCancelled\x18\x04 \x01(\bR\x10includeCancelled\x12E\n" +
 	"\bmetadata\x18\x05 \x01(\v2).api.apicommon.ResourceMetadataExpressionR\bmetadata\x12'\n" +
 	"\n" +
-	"calendarID\x18\x06 \x01(\tB\a\xbaH\x04r\x02\x18\x0fR\n" +
+	"calendarID\x18\x06 \x01(\tB\a\xbaH\x04r\x02(\x0fR\n" +
 	"calendarID\x128\n" +
 	"\x0emetadataSpaces\x18\a \x03(\tB\x10\xbaH\r\x92\x01\n" +
 	"\x10@\"\x06r\x04\x10\x01\x18?R\x0emetadataSpaces\"\xaf\x01\n" +
 	"\x0fFreeBusyRequest\x12;\n" +
 	"\x06window\x18\x01 \x01(\v2\x1b.api.shared.calendar.WindowB\x06\xbaH\x03\xc8\x01\x01R\x06window\x12'\n" +
 	"\n" +
-	"calendarID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x0fR\n" +
+	"calendarID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\n" +
 	"calendarID\x126\n" +
 	"\asubject\x18\x03 \x01(\v2\x1c.api.shared.calendar.SubjectR\asubject\"\xa9\x01\n" +
 	"\x19ManageableFreeBusyRequest\x12;\n" +
@@ -7867,13 +7867,13 @@ const file_shared_calendar_v1_plus_message_proto_rawDesc = "" +
 	"expression\x12D\n" +
 	"\x16minimumDurationSeconds\x18\x03 \x01(\x03B\f\xbaH\t\"\a\x18\x80\xe8\xf8\x04(\x01R\x16minimumDurationSeconds\"\xe0\x01\n" +
 	"\x1bRescheduleOccurrenceRequest\x12#\n" +
-	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\aeventID\x12-\n" +
-	"\foccurrenceID\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18HR\foccurrenceID\x121\n" +
+	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\aeventID\x12-\n" +
+	"\foccurrenceID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(HR\foccurrenceID\x121\n" +
 	"\x0fexpectedVersion\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x0fexpectedVersion\x12:\n" +
 	"\x04time\x18\x04 \x01(\v2\x1e.api.shared.calendar.EventTimeB\x06\xbaH\x03\xc8\x01\x01R\x04time\"\xf3\x02\n" +
 	"\x1eUpdateOccurrenceContentRequest\x12#\n" +
-	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\aeventID\x12-\n" +
-	"\foccurrenceID\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18HR\foccurrenceID\x121\n" +
+	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\aeventID\x12-\n" +
+	"\foccurrenceID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(HR\foccurrenceID\x121\n" +
 	"\x0fexpectedVersion\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x0fexpectedVersion\x12 \n" +
 	"\x05title\x18\x04 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\xff\x03R\x05title\x12#\n" +
@@ -7883,8 +7883,8 @@ const file_shared_calendar_v1_plus_message_proto_rawDesc = "" +
 	"visibility\x18\a \x01(\tB=\xbaH:\xd8\x01\x01r5R\ainheritR\aprivateR\tattendeesR\x06tenantR\x0efree_busy_onlyR\n" +
 	"visibility\"\xed\x01\n" +
 	"\x18RespondInvitationRequest\x12#\n" +
-	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\aeventID\x12+\n" +
-	"\foccurrenceID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18HR\foccurrenceID\x121\n" +
+	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\aeventID\x12+\n" +
+	"\foccurrenceID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(HR\foccurrenceID\x121\n" +
 	"\x0fexpectedVersion\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x0fexpectedVersion\x12L\n" +
 	"\x0eresponseStatus\x18\x04 \x01(\tB$\xbaH!r\x1fR\bacceptedR\bdeclinedR\ttentativeR\x0eresponseStatus\"P\n" +
 	"\x0eBizCallRequest\x12>\n" +
@@ -7900,27 +7900,27 @@ const file_shared_calendar_v1_plus_message_proto_rawDesc = "" +
 	"\x0fexpectedVersion\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x0fexpectedVersion\x12=\n" +
 	"\x05event\x18\x04 \x01(\v2\x1f.api.shared.calendar.EventWriteB\x06\xbaH\x03\xc8\x01\x01R\x05event\"\xbc\x01\n" +
 	"\x19AddEventAttachmentRequest\x12#\n" +
-	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\aeventID\x121\n" +
+	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\aeventID\x121\n" +
 	"\x0fexpectedVersion\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x0fexpectedVersion\x12G\n" +
 	"\n" +
 	"attachment\x18\x03 \x01(\v2\x1f.api.shared.calendar.AttachmentB\x06\xbaH\x03\xc8\x01\x01R\n" +
 	"attachment\"\xf0\x01\n" +
 	"\x1eAddOccurrenceAttachmentRequest\x12#\n" +
-	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\aeventID\x12-\n" +
-	"\foccurrenceID\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18HR\foccurrenceID\x121\n" +
+	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\aeventID\x12-\n" +
+	"\foccurrenceID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(HR\foccurrenceID\x121\n" +
 	"\x0fexpectedVersion\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x0fexpectedVersion\x12G\n" +
 	"\n" +
 	"attachment\x18\x04 \x01(\v2\x1f.api.shared.calendar.AttachmentB\x06\xbaH\x03\xc8\x01\x01R\n" +
 	"attachment\"\xcd\x01\n" +
 	"\x17RemoveAttachmentRequest\x12#\n" +
-	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\aeventID\x12+\n" +
-	"\foccurrenceID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18HR\foccurrenceID\x12-\n" +
+	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\aeventID\x12+\n" +
+	"\foccurrenceID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(HR\foccurrenceID\x12-\n" +
 	"\fattachmentID\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\fattachmentID\x121\n" +
 	"\x0fexpectedVersion\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x0fexpectedVersion\"B\n" +
 	"\x1bListEventAttachmentsRequest\x12#\n" +
-	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\aeventID\"Q\n" +
+	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\aeventID\"Q\n" +
 	" ListOccurrenceAttachmentsRequest\x12-\n" +
-	"\foccurrenceID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18HR\foccurrenceID*\xaa\x01\n" +
+	"\foccurrenceID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(HR\foccurrenceID*\xaa\x01\n" +
 	"\x0eIdentityPolicy\x12\x1f\n" +
 	"\x1bIDENTITY_POLICY_UNSPECIFIED\x10\x00\x12%\n" +
 	"!IDENTITY_POLICY_PRESERVE_BY_ORDER\x10\x01\x12)\n" +

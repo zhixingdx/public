@@ -4,12 +4,27 @@
 syntax = "proto3";
 package api.shared.facility;
 
+import "apicommon/v1/common.proto";
 import "buf/validate/validate.proto";
 import "google/protobuf/struct.proto";
 
 option go_package = "github.com/zhixingdx/public/api/shared/facility/v1;facility";
 option java_multiple_files = true;
 option java_package = "api.shared.facility";
+
+// 恢复楼栋归档请求
+message RestoreBuildingRequest {
+  // 审计归档记录 ID
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 128
+  }];
+  // 恢复原因与用途说明
+  string purpose = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
+}
 
 message BuildingDetailReply {
   // ID
@@ -96,6 +111,157 @@ message MultiBuildingRequest {
     min_items: 1
     max_items: 100
   }];
+}
+
+message AddBuildingRequest {
+  // [必填] 建筑名称
+  string name = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_len: 127}
+  ];
+  // 上级建筑编码
+  optional string parentID = 3 [(buf.validate.field).string = {max_bytes: 15}];
+  // 类型
+  optional string kind = 4 [(buf.validate.field).string = {max_bytes: 127}];
+  // 国际化名称
+  map<string, string> nameI18n = 21 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 127}
+    }
+  }];
+  // 启用
+  bool enabled = 213;
+  // 备注
+  optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
+  // 扩展信息
+  google.protobuf.Struct extra = 215;
+  // 简介
+  optional string summary = 217;
+  // 国际化扩展信息
+  map<string, google.protobuf.Struct> extraI18n = 300;
+}
+
+message BatchAddBuildingRequest {
+  repeated AddBuildingRequest data = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 100
+  }];
+}
+
+message EditBuildingRequest {
+  // ID
+  string id = 1;
+  // 建筑名称
+  optional string name = 2 [(buf.validate.field).string = {max_len: 127}];
+  // 上级建筑编码
+  optional string parentID = 3 [(buf.validate.field).string = {max_bytes: 15}];
+  // 类型
+  optional string kind = 4 [(buf.validate.field).string = {max_bytes: 127}];
+  // 国际化名称
+  map<string, string> nameI18n = 21 [(buf.validate.field).map = {
+    values: {
+      string: {max_len: 127}
+    }
+  }];
+  // 国际化名称 为空时忽略更新
+  bool nameI18nIgnoreUpdateIfEmpty = 921;
+  // 启用
+  optional bool enabled = 213;
+  // 备注
+  optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
+  // 扩展信息
+  google.protobuf.Struct extra = 215;
+  // 简介
+  optional string summary = 217;
+  // 国际化扩展信息
+  map<string, google.protobuf.Struct> extraI18n = 300;
+  // 国际化扩展信息 为空时忽略更新
+  bool extraI18nIgnoreUpdateIfEmpty = 6501;
+}
+
+message BatchEditBuildingRequest {
+  repeated EditBuildingRequest data = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 100
+  }];
+}
+
+message ListBuildingRequest {
+  // ID
+  optional string id = 1;
+  // 建筑名称
+  optional string name = 2;
+  // 上级建筑编码
+  optional string parentID = 3;
+  // 类型
+  optional string kind = 4;
+  // 国际化名称
+  map<string, string> nameI18n = 21;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 启用
+  optional bool enabled = 213;
+  // 备注
+  optional string remark = 214;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 建筑名称 模糊匹配
+  optional string nameLike = 547;
+  // 国际化名称 模糊匹配
+  map<string, string> nameI18nLike = 927;
+  // 国际化名称 模糊不匹配
+  map<string, string> nameI18nNotLike = 928;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+  // 备注 模糊匹配
+  optional string remarkLike = 4787;
+  // 创建人 不等于
+  optional string creatorByStaffNot = 4900;
+  // 创建人 包含
+  repeated string creatorByStaffIn = 4901;
+  // 创建人 不包含
+  repeated string creatorByStaffNotIn = 4902;
+  // 更新人 不等于
+  optional string updaterByStaffNot = 4920;
+  // 更新人 包含
+  repeated string updaterByStaffIn = 4921;
+  // 更新人 不包含
+  repeated string updaterByStaffNotIn = 4922;
+
+  // 页码
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
+  // 每页条数
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
 message CameraDetailReply {
@@ -185,6 +351,80 @@ message MultiDeviceRequest {
   }];
 }
 
+message ListDeviceRequest {
+  // ID
+  optional string id = 1;
+  // 房间ID
+  optional string roomID = 5;
+  // 设备类型
+  optional string deviceType = 7;
+  // 设备名称
+  optional string name = 12;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 启用
+  optional bool enabled = 213;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 房间ID 包含
+  repeated string roomIDIn = 601;
+  // 设备类型 包含
+  repeated string deviceTypeIn = 641;
+  // 设备名称 模糊匹配
+  optional string nameLike = 747;
+  // 设备名称 模糊不匹配
+  optional string nameNotLike = 748;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+  // 创建人 不等于
+  optional string creatorByStaffNot = 4900;
+  // 创建人 包含
+  repeated string creatorByStaffIn = 4901;
+  // 创建人 不包含
+  repeated string creatorByStaffNotIn = 4902;
+  // 更新人 不等于
+  optional string updaterByStaffNot = 4920;
+  // 更新人 包含
+  repeated string updaterByStaffIn = 4921;
+  // 更新人 不包含
+  repeated string updaterByStaffNotIn = 4922;
+
+  // 页码
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
+  // 每页条数
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
 message DevicePreRegDetailReply {
   // ID
   string id = 1;
@@ -243,6 +483,80 @@ message MultiDevicePreRegRequest {
   }];
 }
 
+message ListDevicePreRegRequest {
+  // ID
+  optional string id = 1;
+  // 品牌
+  optional string brand = 2;
+  // 唯一标识(SN/UUID/CPU ID等)
+  optional string uniqueID = 3;
+  // 首次认领的房间
+  optional string roomID = 5;
+  // 首次认领的类型
+  optional string deviceType = 6;
+  // 首次认领的设备名称
+  optional string name = 7;
+  // 首次认领生成的台账 ID
+  optional string deviceID = 8;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 备注
+  optional string remark = 214;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+  // 备注 模糊匹配
+  optional string remarkLike = 4787;
+  // 创建人 不等于
+  optional string creatorByStaffNot = 4900;
+  // 创建人 包含
+  repeated string creatorByStaffIn = 4901;
+  // 创建人 不包含
+  repeated string creatorByStaffNotIn = 4902;
+  // 更新人 不等于
+  optional string updaterByStaffNot = 4920;
+  // 更新人 包含
+  repeated string updaterByStaffIn = 4921;
+  // 更新人 不包含
+  repeated string updaterByStaffNotIn = 4922;
+
+  // 页码
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
+  // 每页条数
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
 message PresenceCursorDetailReply {
   // ID
   string id = 1;
@@ -274,6 +588,20 @@ message OnePresenceCursorRequest {
 
 message MultiPresenceCursorRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+// 恢复房间归档请求
+message RestoreRoomRequest {
+  // 审计归档记录 ID
+  string recordID = 1 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 128
+  }];
+  // 恢复原因与用途说明
+  string purpose = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 255
+  }];
 }
 
 message RoomDetailReply {
@@ -418,6 +746,196 @@ message MultiRoomRequest {
     min_items: 1
     max_items: 1000
   }];
+}
+
+message AddRoomRequest {
+  // [必填] 场地名称
+  string name = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_len: 127}
+  ];
+  // 楼层
+  optional int32 floor = 3 [(buf.validate.field).int32 = {
+    gt: -10
+    lt: 100
+  }];
+  // 容纳人数
+  optional int32 capacity = 4 [(buf.validate.field).int32 = {
+    gte: 0
+    lt: 10000
+  }];
+  // 面积(平方米)
+  optional double area = 5 [(buf.validate.field).double = {
+    finite: true
+    gte: 0
+    lt: 10000
+  }];
+  // [必填] 建筑ID
+  string buildingID = 6 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_bytes: 15}
+  ];
+  // [必填] 场地类型
+  string kind = 7 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_bytes: 127}
+  ];
+  // 启用
+  bool enabled = 213;
+  // 备注
+  optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
+  // 扩展信息
+  google.protobuf.Struct extra = 215;
+  // 简介
+  optional string summary = 217;
+  // 国际化扩展信息
+  map<string, google.protobuf.Struct> extraI18n = 300;
+}
+
+message BatchAddRoomRequest {
+  repeated AddRoomRequest data = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 1000
+  }];
+}
+
+message EditRoomRequest {
+  // ID
+  string id = 1;
+  // 场地名称
+  optional string name = 2 [(buf.validate.field).string = {max_len: 127}];
+  // 楼层
+  optional int32 floor = 3 [(buf.validate.field).int32 = {
+    gt: -10
+    lt: 100
+  }];
+  // 容纳人数
+  optional int32 capacity = 4 [(buf.validate.field).int32 = {
+    gte: 0
+    lt: 10000
+  }];
+  // 面积(平方米)
+  optional double area = 5 [(buf.validate.field).double = {
+    finite: true
+    gte: 0
+    lt: 10000
+  }];
+  // 建筑ID
+  optional string buildingID = 6 [(buf.validate.field).string = {max_bytes: 15}];
+  // 场地类型
+  optional string kind = 7 [(buf.validate.field).string = {max_bytes: 127}];
+  // 启用
+  optional bool enabled = 213;
+  // 备注
+  optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
+  // 扩展信息
+  google.protobuf.Struct extra = 215;
+  // 简介
+  optional string summary = 217;
+  // 国际化扩展信息
+  map<string, google.protobuf.Struct> extraI18n = 300;
+  // 国际化扩展信息 为空时忽略更新
+  bool extraI18nIgnoreUpdateIfEmpty = 6501;
+
+  // 编辑时显式将楼层清空为 NULL（与 floor 互斥，允许 floor=0 表示地面层）
+  bool clearFloor = 30;
+  // 编辑时显式将容纳人数清空为 NULL（与 capacity 互斥）
+  bool clearCapacity = 31;
+  // 编辑时显式将面积清空为 NULL（与 area 互斥）
+  bool clearArea = 32;
+}
+
+message BatchEditRoomRequest {
+  repeated EditRoomRequest data = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 1000
+  }];
+}
+
+message ListRoomRequest {
+  // ID
+  optional string id = 1;
+  // 场地名称
+  optional string name = 2;
+  // 楼层
+  optional int32 floor = 3;
+  // 容纳人数
+  optional int32 capacity = 4;
+  // 面积(平方米)
+  optional double area = 5;
+  // 建筑ID
+  optional string buildingID = 6;
+  // 场地类型
+  optional string kind = 7;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 启用
+  optional bool enabled = 213;
+  // 备注
+  optional string remark = 214;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 场地名称 模糊匹配
+  optional string nameLike = 547;
+  // 楼层 包含
+  repeated int32 floorIn = 561;
+  // 容纳人数 包含
+  repeated int32 capacityIn = 581;
+  // 建筑ID 包含
+  repeated string buildingIDIn = 621;
+  // 场地类型 包含
+  repeated string kindIn = 641;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+  // 备注 模糊匹配
+  optional string remarkLike = 4787;
+  // 创建人 不等于
+  optional string creatorByStaffNot = 4900;
+  // 创建人 包含
+  repeated string creatorByStaffIn = 4901;
+  // 创建人 不包含
+  repeated string creatorByStaffNotIn = 4902;
+  // 更新人 不等于
+  optional string updaterByStaffNot = 4920;
+  // 更新人 包含
+  repeated string updaterByStaffIn = 4921;
+  // 更新人 不包含
+  repeated string updaterByStaffNotIn = 4922;
+
+  // 页码
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
+  // 每页条数
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
 message RoomChannelDetailReply {

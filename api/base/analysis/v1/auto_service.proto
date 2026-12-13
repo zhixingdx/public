@@ -145,6 +145,14 @@ service BaseAnalysisManage {
     };
   }
 
+  // 添加分析模型配置
+  rpc AddAnalysisModelProfile(AddAnalysisModelProfileRequest) returns (AnalysisModelProfileDetailReply) {
+    option (google.api.http) = {
+      post: "/api/base/analysis/manage/analysisModelProfile/add"
+      body: "*"
+    };
+  }
+
   // 获取分析模型配置详情
   rpc DetailAnalysisModelProfile(OneAnalysisModelProfileRequest) returns (AnalysisModelProfileDetailReply) {
     option (google.api.http) = {get: "/api/base/analysis/manage/analysisModelProfile/detail"};

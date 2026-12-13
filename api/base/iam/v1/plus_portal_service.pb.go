@@ -31,7 +31,7 @@ var File_base_iam_v1_plus_portal_service_proto protoreflect.FileDescriptor
 
 const file_base_iam_v1_plus_portal_service_proto_rawDesc = "" +
 	"\n" +
-	"%base/iam/v1/plus_portal_service.proto\x12\fapi.base.iam\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1ebase/iam/v1/plus_message.proto\x1a\"base/iam/v1/plus_message_dag.proto\x1a\x1ebase/iam/v1/auto_message.proto\x1a%base/iam/v1/auto_portal_message.proto\x1a\x1fbase/safe/v1/plus_message.proto\x1a\x1fbase/user/v1/plus_message.proto\x1a!base/static/v1/plus_message.proto\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/protobuf/struct.proto2\xc70\n" +
+	"%base/iam/v1/plus_portal_service.proto\x12\fapi.base.iam\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1ebase/iam/v1/plus_message.proto\x1a\"base/iam/v1/plus_message_dag.proto\x1a\x1ebase/iam/v1/auto_message.proto\x1a%base/iam/v1/auto_portal_message.proto\x1a\x1fbase/safe/v1/plus_message.proto\x1a\x1fbase/user/v1/plus_message.proto\x1a!base/static/v1/plus_message.proto\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/protobuf/struct.proto2\xbd/\n" +
 	"\x11BaseIamPortalPlus\x12\x82\x01\n" +
 	"\x0eGetPasswordKey\x12!.api.base.user.PasswordKeyRequest\x1a\x1f.api.base.user.PasswordKeyReply\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/base/iam/portal/password/key\x12v\n" +
 	"\x11GetUserBindStaffs\x12\x16.google.protobuf.Empty\x1a\x1c.api.base.iam.StaffRowsReply\"+\x82\xd3\xe4\x93\x02%\x12#/api/base/iam/portal/staff/userBind\x12\xaf\x01\n" +
@@ -69,8 +69,7 @@ const file_base_iam_v1_plus_portal_service_proto_rawDesc = "" +
 	"\x10VerifyInviteLink\x12\x1f.api.base.iam.VerifyLinkRequest\x1a\x13.api.apicommon.Bool\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/iam/portal/staff/verifyInviteLink\x12\x8e\x01\n" +
 	"\x0eListGroupStaff\x12#.api.base.iam.GroupRelPortalRequest\x1a\".api.base.iam.StaffPortalListReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/iam/portal/groupRel/staff/list\x12\xa4\x01\n" +
 	"\x1fDelGroupStaffByGroupIDAndStaffs\x12&.api.base.iam.DelGroupRelPortalRequest\x1a\x13.api.apicommon.Bool\"D\x82\xd3\xe4\x93\x02>:\x01*\"9/api/base/iam/portal/groupRel/staff/delByGroupIDAndStaffs\x12\xba\x01\n" +
-	"\x1aQueryAccessibleDepartments\x125.api.base.iam.QueryDepartmentPortalCrossTenantRequest\x1a(.api.base.iam.DepartmentPublicMultiReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/base/iam/portal/department/accessible/query\x12\x87\x01\n" +
-	"\fListMyStaffs\x12$.api.base.iam.ListStaffPortalRequest\x1a\".api.base.iam.StaffPortalListReply\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/iam/portal/staff/my/list\x12\xa6\x01\n" +
+	"\x1aQueryAccessibleDepartments\x125.api.base.iam.QueryDepartmentPortalCrossTenantRequest\x1a(.api.base.iam.DepartmentPublicMultiReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/base/iam/portal/department/accessible/query\x12\xa6\x01\n" +
 	"\x15QueryAccessibleStaffs\x120.api.base.iam.QueryStaffPortalCrossTenantRequest\x1a#.api.base.iam.StaffPublicMultiReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/iam/portal/staff/accessible/query\x12\x9b\x01\n" +
 	"\x10ListStaffRecords\x12/.api.base.iam.ListStaffPortalCrossTenantRequest\x1a#.api.base.iam.ListStaffRecordsReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/iam/portal/staff/listRecords\x12\x9e\x01\n" +
 	"\x13OAuthGetUserTenants\x12+.api.base.iam.OAuthAccessTokenParamsRequest\x1a&.api.base.iam.OAuthGetUserTenantsReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/iam/portal/oauth/user/tenants\x12\x90\x01\n" +
@@ -105,35 +104,34 @@ var file_base_iam_v1_plus_portal_service_proto_goTypes = []any{
 	(*GroupRelPortalRequest)(nil),                   // 20: api.base.iam.GroupRelPortalRequest
 	(*DelGroupRelPortalRequest)(nil),                // 21: api.base.iam.DelGroupRelPortalRequest
 	(*QueryDepartmentPortalCrossTenantRequest)(nil), // 22: api.base.iam.QueryDepartmentPortalCrossTenantRequest
-	(*ListStaffPortalRequest)(nil),                  // 23: api.base.iam.ListStaffPortalRequest
-	(*QueryStaffPortalCrossTenantRequest)(nil),      // 24: api.base.iam.QueryStaffPortalCrossTenantRequest
-	(*ListStaffPortalCrossTenantRequest)(nil),       // 25: api.base.iam.ListStaffPortalCrossTenantRequest
-	(*OAuthAccessTokenParamsRequest)(nil),           // 26: api.base.iam.OAuthAccessTokenParamsRequest
-	(*ThirdOAuthAccessTokenRequest)(nil),            // 27: api.base.iam.ThirdOAuthAccessTokenRequest
-	(*ThirdOAuthRefreshTokenRequest)(nil),           // 28: api.base.iam.ThirdOAuthRefreshTokenRequest
-	(*ThirdOAuthProviderAccountRequest)(nil),        // 29: api.base.iam.ThirdOAuthProviderAccountRequest
-	(*v1.PasswordKeyReply)(nil),                     // 30: api.base.user.PasswordKeyReply
-	(*StaffRowsReply)(nil),                          // 31: api.base.iam.StaffRowsReply
-	(*AuthReply)(nil),                               // 32: api.base.iam.AuthReply
-	(*v13.ImageCaptchaReply)(nil),                   // 33: api.base.safe.ImageCaptchaReply
-	(*v11.Bool)(nil),                                // 34: api.apicommon.Bool
-	(*MenusReply)(nil),                              // 35: api.base.iam.MenusReply
-	(*RolesReply)(nil),                              // 36: api.base.iam.RolesReply
-	(*v11.StrArray)(nil),                            // 37: api.apicommon.StrArray
-	(*PoliciesMultiReply)(nil),                      // 38: api.base.iam.PoliciesMultiReply
-	(*PoliciesTreeReply)(nil),                       // 39: api.base.iam.PoliciesTreeReply
-	(*RolePortalTreeReply)(nil),                     // 40: api.base.iam.RolePortalTreeReply
-	(*StaffPortalMultiReply)(nil),                   // 41: api.base.iam.StaffPortalMultiReply
-	(*v12.GetUploadCredentialReply)(nil),            // 42: api.base.static.GetUploadCredentialReply
-	(*StaffPortalRowsReply)(nil),                    // 43: api.base.iam.StaffPortalRowsReply
-	(*StaffPortalListReply)(nil),                    // 44: api.base.iam.StaffPortalListReply
-	(*DepartmentPublicMultiReply)(nil),              // 45: api.base.iam.DepartmentPublicMultiReply
-	(*StaffPublicMultiReply)(nil),                   // 46: api.base.iam.StaffPublicMultiReply
-	(*ListStaffRecordsReply)(nil),                   // 47: api.base.iam.ListStaffRecordsReply
-	(*OAuthGetUserTenantsReply)(nil),                // 48: api.base.iam.OAuthGetUserTenantsReply
-	(*ThirdOAuthProviderListReply)(nil),             // 49: api.base.iam.ThirdOAuthProviderListReply
-	(*ThirdOAuthTokenResponse)(nil),                 // 50: api.base.iam.ThirdOAuthTokenResponse
-	(*structpb.Struct)(nil),                         // 51: google.protobuf.Struct
+	(*QueryStaffPortalCrossTenantRequest)(nil),      // 23: api.base.iam.QueryStaffPortalCrossTenantRequest
+	(*ListStaffPortalCrossTenantRequest)(nil),       // 24: api.base.iam.ListStaffPortalCrossTenantRequest
+	(*OAuthAccessTokenParamsRequest)(nil),           // 25: api.base.iam.OAuthAccessTokenParamsRequest
+	(*ThirdOAuthAccessTokenRequest)(nil),            // 26: api.base.iam.ThirdOAuthAccessTokenRequest
+	(*ThirdOAuthRefreshTokenRequest)(nil),           // 27: api.base.iam.ThirdOAuthRefreshTokenRequest
+	(*ThirdOAuthProviderAccountRequest)(nil),        // 28: api.base.iam.ThirdOAuthProviderAccountRequest
+	(*v1.PasswordKeyReply)(nil),                     // 29: api.base.user.PasswordKeyReply
+	(*StaffRowsReply)(nil),                          // 30: api.base.iam.StaffRowsReply
+	(*AuthReply)(nil),                               // 31: api.base.iam.AuthReply
+	(*v13.ImageCaptchaReply)(nil),                   // 32: api.base.safe.ImageCaptchaReply
+	(*v11.Bool)(nil),                                // 33: api.apicommon.Bool
+	(*MenusReply)(nil),                              // 34: api.base.iam.MenusReply
+	(*RolesReply)(nil),                              // 35: api.base.iam.RolesReply
+	(*v11.StrArray)(nil),                            // 36: api.apicommon.StrArray
+	(*PoliciesMultiReply)(nil),                      // 37: api.base.iam.PoliciesMultiReply
+	(*PoliciesTreeReply)(nil),                       // 38: api.base.iam.PoliciesTreeReply
+	(*RolePortalTreeReply)(nil),                     // 39: api.base.iam.RolePortalTreeReply
+	(*StaffPortalMultiReply)(nil),                   // 40: api.base.iam.StaffPortalMultiReply
+	(*v12.GetUploadCredentialReply)(nil),            // 41: api.base.static.GetUploadCredentialReply
+	(*StaffPortalRowsReply)(nil),                    // 42: api.base.iam.StaffPortalRowsReply
+	(*StaffPortalListReply)(nil),                    // 43: api.base.iam.StaffPortalListReply
+	(*DepartmentPublicMultiReply)(nil),              // 44: api.base.iam.DepartmentPublicMultiReply
+	(*StaffPublicMultiReply)(nil),                   // 45: api.base.iam.StaffPublicMultiReply
+	(*ListStaffRecordsReply)(nil),                   // 46: api.base.iam.ListStaffRecordsReply
+	(*OAuthGetUserTenantsReply)(nil),                // 47: api.base.iam.OAuthGetUserTenantsReply
+	(*ThirdOAuthProviderListReply)(nil),             // 48: api.base.iam.ThirdOAuthProviderListReply
+	(*ThirdOAuthTokenResponse)(nil),                 // 49: api.base.iam.ThirdOAuthTokenResponse
+	(*structpb.Struct)(nil),                         // 50: google.protobuf.Struct
 }
 var file_base_iam_v1_plus_portal_service_proto_depIdxs = []int32{
 	0,  // 0: api.base.iam.BaseIamPortalPlus.GetPasswordKey:input_type -> api.base.user.PasswordKeyRequest
@@ -173,63 +171,61 @@ var file_base_iam_v1_plus_portal_service_proto_depIdxs = []int32{
 	20, // 34: api.base.iam.BaseIamPortalPlus.ListGroupStaff:input_type -> api.base.iam.GroupRelPortalRequest
 	21, // 35: api.base.iam.BaseIamPortalPlus.DelGroupStaffByGroupIDAndStaffs:input_type -> api.base.iam.DelGroupRelPortalRequest
 	22, // 36: api.base.iam.BaseIamPortalPlus.QueryAccessibleDepartments:input_type -> api.base.iam.QueryDepartmentPortalCrossTenantRequest
-	23, // 37: api.base.iam.BaseIamPortalPlus.ListMyStaffs:input_type -> api.base.iam.ListStaffPortalRequest
-	24, // 38: api.base.iam.BaseIamPortalPlus.QueryAccessibleStaffs:input_type -> api.base.iam.QueryStaffPortalCrossTenantRequest
-	25, // 39: api.base.iam.BaseIamPortalPlus.ListStaffRecords:input_type -> api.base.iam.ListStaffPortalCrossTenantRequest
-	26, // 40: api.base.iam.BaseIamPortalPlus.OAuthGetUserTenants:input_type -> api.base.iam.OAuthAccessTokenParamsRequest
-	1,  // 41: api.base.iam.BaseIamPortalPlus.ListThirdOAuthProviders:input_type -> google.protobuf.Empty
-	27, // 42: api.base.iam.BaseIamPortalPlus.ThirdOAuthAccessToken:input_type -> api.base.iam.ThirdOAuthAccessTokenRequest
-	28, // 43: api.base.iam.BaseIamPortalPlus.ThirdOAuthRefreshToken:input_type -> api.base.iam.ThirdOAuthRefreshTokenRequest
-	29, // 44: api.base.iam.BaseIamPortalPlus.ThirdOAuthProviderAccount:input_type -> api.base.iam.ThirdOAuthProviderAccountRequest
-	27, // 45: api.base.iam.BaseIamPortalPlus.ThirdOAuthStaffLoginByCode:input_type -> api.base.iam.ThirdOAuthAccessTokenRequest
-	30, // 46: api.base.iam.BaseIamPortalPlus.GetPasswordKey:output_type -> api.base.user.PasswordKeyReply
-	31, // 47: api.base.iam.BaseIamPortalPlus.GetUserBindStaffs:output_type -> api.base.iam.StaffRowsReply
-	31, // 48: api.base.iam.BaseIamPortalPlus.AutoCreateStaffForPlatformUser:output_type -> api.base.iam.StaffRowsReply
-	32, // 49: api.base.iam.BaseIamPortalPlus.LoginByUser:output_type -> api.base.iam.AuthReply
-	33, // 50: api.base.iam.BaseIamPortalPlus.GetImageCaptcha:output_type -> api.base.safe.ImageCaptchaReply
-	32, // 51: api.base.iam.BaseIamPortalPlus.Login:output_type -> api.base.iam.AuthReply
-	34, // 52: api.base.iam.BaseIamPortalPlus.Logout:output_type -> api.apicommon.Bool
-	34, // 53: api.base.iam.BaseIamPortalPlus.ChangePassword:output_type -> api.apicommon.Bool
-	34, // 54: api.base.iam.BaseIamPortalPlus.ResetStaffPassword:output_type -> api.apicommon.Bool
-	32, // 55: api.base.iam.BaseIamPortalPlus.GetStaffInfo:output_type -> api.base.iam.AuthReply
-	11, // 56: api.base.iam.BaseIamPortalPlus.GetTimestamp:output_type -> api.apicommon.Str
-	11, // 57: api.base.iam.BaseIamPortalPlus.CreateID:output_type -> api.apicommon.Str
-	35, // 58: api.base.iam.BaseIamPortalPlus.MyMenu:output_type -> api.base.iam.MenusReply
-	34, // 59: api.base.iam.BaseIamPortalPlus.CheckStaffPermission:output_type -> api.apicommon.Bool
-	36, // 60: api.base.iam.BaseIamPortalPlus.GetStaffRole:output_type -> api.base.iam.RolesReply
-	37, // 61: api.base.iam.BaseIamPortalPlus.GetStaffPolicies:output_type -> api.apicommon.StrArray
-	37, // 62: api.base.iam.BaseIamPortalPlus.GetStaffOperations:output_type -> api.apicommon.StrArray
-	38, // 63: api.base.iam.BaseIamPortalPlus.GetTenantPolicies:output_type -> api.base.iam.PoliciesMultiReply
-	39, // 64: api.base.iam.BaseIamPortalPlus.GetTenantPoliciesTree:output_type -> api.base.iam.PoliciesTreeReply
-	40, // 65: api.base.iam.BaseIamPortalPlus.GetMergedRoleTree:output_type -> api.base.iam.RolePortalTreeReply
-	37, // 66: api.base.iam.BaseIamPortalPlus.GetRolePolicies:output_type -> api.apicommon.StrArray
-	37, // 67: api.base.iam.BaseIamPortalPlus.GetPrivateRolePolicies:output_type -> api.apicommon.StrArray
-	34, // 68: api.base.iam.BaseIamPortalPlus.AddPrivateRolePolicies:output_type -> api.apicommon.Bool
-	34, // 69: api.base.iam.BaseIamPortalPlus.DelPrivateRolePolicies:output_type -> api.apicommon.Bool
-	37, // 70: api.base.iam.BaseIamPortalPlus.GetPrivateRoleOperations:output_type -> api.apicommon.StrArray
-	34, // 71: api.base.iam.BaseIamPortalPlus.UpdateStaffRole:output_type -> api.apicommon.Bool
-	41, // 72: api.base.iam.BaseIamPortalPlus.GetRoleStaffs:output_type -> api.base.iam.StaffPortalMultiReply
-	34, // 73: api.base.iam.BaseIamPortalPlus.UpdateRoleStaff:output_type -> api.apicommon.Bool
-	34, // 74: api.base.iam.BaseIamPortalPlus.DelRoleStaff:output_type -> api.apicommon.Bool
-	34, // 75: api.base.iam.BaseIamPortalPlus.AddRoleStaff:output_type -> api.apicommon.Bool
-	42, // 76: api.base.iam.BaseIamPortalPlus.GetUploadCredential:output_type -> api.base.static.GetUploadCredentialReply
-	43, // 77: api.base.iam.BaseIamPortalPlus.GetDepartmentStaffs:output_type -> api.base.iam.StaffPortalRowsReply
-	11, // 78: api.base.iam.BaseIamPortalPlus.CreateInviteLink:output_type -> api.apicommon.Str
-	34, // 79: api.base.iam.BaseIamPortalPlus.VerifyInviteLink:output_type -> api.apicommon.Bool
-	44, // 80: api.base.iam.BaseIamPortalPlus.ListGroupStaff:output_type -> api.base.iam.StaffPortalListReply
-	34, // 81: api.base.iam.BaseIamPortalPlus.DelGroupStaffByGroupIDAndStaffs:output_type -> api.apicommon.Bool
-	45, // 82: api.base.iam.BaseIamPortalPlus.QueryAccessibleDepartments:output_type -> api.base.iam.DepartmentPublicMultiReply
-	44, // 83: api.base.iam.BaseIamPortalPlus.ListMyStaffs:output_type -> api.base.iam.StaffPortalListReply
-	46, // 84: api.base.iam.BaseIamPortalPlus.QueryAccessibleStaffs:output_type -> api.base.iam.StaffPublicMultiReply
-	47, // 85: api.base.iam.BaseIamPortalPlus.ListStaffRecords:output_type -> api.base.iam.ListStaffRecordsReply
-	48, // 86: api.base.iam.BaseIamPortalPlus.OAuthGetUserTenants:output_type -> api.base.iam.OAuthGetUserTenantsReply
-	49, // 87: api.base.iam.BaseIamPortalPlus.ListThirdOAuthProviders:output_type -> api.base.iam.ThirdOAuthProviderListReply
-	50, // 88: api.base.iam.BaseIamPortalPlus.ThirdOAuthAccessToken:output_type -> api.base.iam.ThirdOAuthTokenResponse
-	50, // 89: api.base.iam.BaseIamPortalPlus.ThirdOAuthRefreshToken:output_type -> api.base.iam.ThirdOAuthTokenResponse
-	51, // 90: api.base.iam.BaseIamPortalPlus.ThirdOAuthProviderAccount:output_type -> google.protobuf.Struct
-	32, // 91: api.base.iam.BaseIamPortalPlus.ThirdOAuthStaffLoginByCode:output_type -> api.base.iam.AuthReply
-	46, // [46:92] is the sub-list for method output_type
-	0,  // [0:46] is the sub-list for method input_type
+	23, // 37: api.base.iam.BaseIamPortalPlus.QueryAccessibleStaffs:input_type -> api.base.iam.QueryStaffPortalCrossTenantRequest
+	24, // 38: api.base.iam.BaseIamPortalPlus.ListStaffRecords:input_type -> api.base.iam.ListStaffPortalCrossTenantRequest
+	25, // 39: api.base.iam.BaseIamPortalPlus.OAuthGetUserTenants:input_type -> api.base.iam.OAuthAccessTokenParamsRequest
+	1,  // 40: api.base.iam.BaseIamPortalPlus.ListThirdOAuthProviders:input_type -> google.protobuf.Empty
+	26, // 41: api.base.iam.BaseIamPortalPlus.ThirdOAuthAccessToken:input_type -> api.base.iam.ThirdOAuthAccessTokenRequest
+	27, // 42: api.base.iam.BaseIamPortalPlus.ThirdOAuthRefreshToken:input_type -> api.base.iam.ThirdOAuthRefreshTokenRequest
+	28, // 43: api.base.iam.BaseIamPortalPlus.ThirdOAuthProviderAccount:input_type -> api.base.iam.ThirdOAuthProviderAccountRequest
+	26, // 44: api.base.iam.BaseIamPortalPlus.ThirdOAuthStaffLoginByCode:input_type -> api.base.iam.ThirdOAuthAccessTokenRequest
+	29, // 45: api.base.iam.BaseIamPortalPlus.GetPasswordKey:output_type -> api.base.user.PasswordKeyReply
+	30, // 46: api.base.iam.BaseIamPortalPlus.GetUserBindStaffs:output_type -> api.base.iam.StaffRowsReply
+	30, // 47: api.base.iam.BaseIamPortalPlus.AutoCreateStaffForPlatformUser:output_type -> api.base.iam.StaffRowsReply
+	31, // 48: api.base.iam.BaseIamPortalPlus.LoginByUser:output_type -> api.base.iam.AuthReply
+	32, // 49: api.base.iam.BaseIamPortalPlus.GetImageCaptcha:output_type -> api.base.safe.ImageCaptchaReply
+	31, // 50: api.base.iam.BaseIamPortalPlus.Login:output_type -> api.base.iam.AuthReply
+	33, // 51: api.base.iam.BaseIamPortalPlus.Logout:output_type -> api.apicommon.Bool
+	33, // 52: api.base.iam.BaseIamPortalPlus.ChangePassword:output_type -> api.apicommon.Bool
+	33, // 53: api.base.iam.BaseIamPortalPlus.ResetStaffPassword:output_type -> api.apicommon.Bool
+	31, // 54: api.base.iam.BaseIamPortalPlus.GetStaffInfo:output_type -> api.base.iam.AuthReply
+	11, // 55: api.base.iam.BaseIamPortalPlus.GetTimestamp:output_type -> api.apicommon.Str
+	11, // 56: api.base.iam.BaseIamPortalPlus.CreateID:output_type -> api.apicommon.Str
+	34, // 57: api.base.iam.BaseIamPortalPlus.MyMenu:output_type -> api.base.iam.MenusReply
+	33, // 58: api.base.iam.BaseIamPortalPlus.CheckStaffPermission:output_type -> api.apicommon.Bool
+	35, // 59: api.base.iam.BaseIamPortalPlus.GetStaffRole:output_type -> api.base.iam.RolesReply
+	36, // 60: api.base.iam.BaseIamPortalPlus.GetStaffPolicies:output_type -> api.apicommon.StrArray
+	36, // 61: api.base.iam.BaseIamPortalPlus.GetStaffOperations:output_type -> api.apicommon.StrArray
+	37, // 62: api.base.iam.BaseIamPortalPlus.GetTenantPolicies:output_type -> api.base.iam.PoliciesMultiReply
+	38, // 63: api.base.iam.BaseIamPortalPlus.GetTenantPoliciesTree:output_type -> api.base.iam.PoliciesTreeReply
+	39, // 64: api.base.iam.BaseIamPortalPlus.GetMergedRoleTree:output_type -> api.base.iam.RolePortalTreeReply
+	36, // 65: api.base.iam.BaseIamPortalPlus.GetRolePolicies:output_type -> api.apicommon.StrArray
+	36, // 66: api.base.iam.BaseIamPortalPlus.GetPrivateRolePolicies:output_type -> api.apicommon.StrArray
+	33, // 67: api.base.iam.BaseIamPortalPlus.AddPrivateRolePolicies:output_type -> api.apicommon.Bool
+	33, // 68: api.base.iam.BaseIamPortalPlus.DelPrivateRolePolicies:output_type -> api.apicommon.Bool
+	36, // 69: api.base.iam.BaseIamPortalPlus.GetPrivateRoleOperations:output_type -> api.apicommon.StrArray
+	33, // 70: api.base.iam.BaseIamPortalPlus.UpdateStaffRole:output_type -> api.apicommon.Bool
+	40, // 71: api.base.iam.BaseIamPortalPlus.GetRoleStaffs:output_type -> api.base.iam.StaffPortalMultiReply
+	33, // 72: api.base.iam.BaseIamPortalPlus.UpdateRoleStaff:output_type -> api.apicommon.Bool
+	33, // 73: api.base.iam.BaseIamPortalPlus.DelRoleStaff:output_type -> api.apicommon.Bool
+	33, // 74: api.base.iam.BaseIamPortalPlus.AddRoleStaff:output_type -> api.apicommon.Bool
+	41, // 75: api.base.iam.BaseIamPortalPlus.GetUploadCredential:output_type -> api.base.static.GetUploadCredentialReply
+	42, // 76: api.base.iam.BaseIamPortalPlus.GetDepartmentStaffs:output_type -> api.base.iam.StaffPortalRowsReply
+	11, // 77: api.base.iam.BaseIamPortalPlus.CreateInviteLink:output_type -> api.apicommon.Str
+	33, // 78: api.base.iam.BaseIamPortalPlus.VerifyInviteLink:output_type -> api.apicommon.Bool
+	43, // 79: api.base.iam.BaseIamPortalPlus.ListGroupStaff:output_type -> api.base.iam.StaffPortalListReply
+	33, // 80: api.base.iam.BaseIamPortalPlus.DelGroupStaffByGroupIDAndStaffs:output_type -> api.apicommon.Bool
+	44, // 81: api.base.iam.BaseIamPortalPlus.QueryAccessibleDepartments:output_type -> api.base.iam.DepartmentPublicMultiReply
+	45, // 82: api.base.iam.BaseIamPortalPlus.QueryAccessibleStaffs:output_type -> api.base.iam.StaffPublicMultiReply
+	46, // 83: api.base.iam.BaseIamPortalPlus.ListStaffRecords:output_type -> api.base.iam.ListStaffRecordsReply
+	47, // 84: api.base.iam.BaseIamPortalPlus.OAuthGetUserTenants:output_type -> api.base.iam.OAuthGetUserTenantsReply
+	48, // 85: api.base.iam.BaseIamPortalPlus.ListThirdOAuthProviders:output_type -> api.base.iam.ThirdOAuthProviderListReply
+	49, // 86: api.base.iam.BaseIamPortalPlus.ThirdOAuthAccessToken:output_type -> api.base.iam.ThirdOAuthTokenResponse
+	49, // 87: api.base.iam.BaseIamPortalPlus.ThirdOAuthRefreshToken:output_type -> api.base.iam.ThirdOAuthTokenResponse
+	50, // 88: api.base.iam.BaseIamPortalPlus.ThirdOAuthProviderAccount:output_type -> google.protobuf.Struct
+	31, // 89: api.base.iam.BaseIamPortalPlus.ThirdOAuthStaffLoginByCode:output_type -> api.base.iam.AuthReply
+	45, // [45:90] is the sub-list for method output_type
+	0,  // [0:45] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

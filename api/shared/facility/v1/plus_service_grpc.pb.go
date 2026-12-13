@@ -21,37 +21,123 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SharedFacilityManagePlus_ReserveRoomRecord_FullMethodName       = "/api.shared.facility.SharedFacilityManagePlus/ReserveRoomRecord"
-	SharedFacilityManagePlus_GetRoomRecord_FullMethodName           = "/api.shared.facility.SharedFacilityManagePlus/GetRoomRecord"
-	SharedFacilityManagePlus_ListRoomRecords_FullMethodName         = "/api.shared.facility.SharedFacilityManagePlus/ListRoomRecords"
-	SharedFacilityManagePlus_ListAccessibleRooms_FullMethodName     = "/api.shared.facility.SharedFacilityManagePlus/ListAccessibleRooms"
-	SharedFacilityManagePlus_ListAccessibleBuildings_FullMethodName = "/api.shared.facility.SharedFacilityManagePlus/ListAccessibleBuildings"
-	SharedFacilityManagePlus_ListRoomDevices_FullMethodName         = "/api.shared.facility.SharedFacilityManagePlus/ListRoomDevices"
-	SharedFacilityManagePlus_OpenRoomLive_FullMethodName            = "/api.shared.facility.SharedFacilityManagePlus/OpenRoomLive"
-	SharedFacilityManagePlus_ListRoomChannels_FullMethodName        = "/api.shared.facility.SharedFacilityManagePlus/ListRoomChannels"
-	SharedFacilityManagePlus_RoomRecordFinished_FullMethodName      = "/api.shared.facility.SharedFacilityManagePlus/RoomRecordFinished"
+	SharedFacilityManagePlus_BeginPairing_FullMethodName                  = "/api.shared.facility.SharedFacilityManagePlus/BeginPairing"
+	SharedFacilityManagePlus_PollPairing_FullMethodName                   = "/api.shared.facility.SharedFacilityManagePlus/PollPairing"
+	SharedFacilityManagePlus_ClaimPreRegistration_FullMethodName          = "/api.shared.facility.SharedFacilityManagePlus/ClaimPreRegistration"
+	SharedFacilityManagePlus_Heartbeat_FullMethodName                     = "/api.shared.facility.SharedFacilityManagePlus/Heartbeat"
+	SharedFacilityManagePlus_GetTerminalInfo_FullMethodName               = "/api.shared.facility.SharedFacilityManagePlus/GetTerminalInfo"
+	SharedFacilityManagePlus_ListPartnerRooms_FullMethodName              = "/api.shared.facility.SharedFacilityManagePlus/ListPartnerRooms"
+	SharedFacilityManagePlus_IssueTerminalAiToken_FullMethodName          = "/api.shared.facility.SharedFacilityManagePlus/IssueTerminalAiToken"
+	SharedFacilityManagePlus_IssueTerminalUploadCredential_FullMethodName = "/api.shared.facility.SharedFacilityManagePlus/IssueTerminalUploadCredential"
+	SharedFacilityManagePlus_IssueTerminalRtcEndpoint_FullMethodName      = "/api.shared.facility.SharedFacilityManagePlus/IssueTerminalRtcEndpoint"
+	SharedFacilityManagePlus_IssueTerminalWhiteboard_FullMethodName       = "/api.shared.facility.SharedFacilityManagePlus/IssueTerminalWhiteboard"
+	SharedFacilityManagePlus_CloseTerminalWhiteboard_FullMethodName       = "/api.shared.facility.SharedFacilityManagePlus/CloseTerminalWhiteboard"
+	SharedFacilityManagePlus_ApprovePairing_FullMethodName                = "/api.shared.facility.SharedFacilityManagePlus/ApprovePairing"
+	SharedFacilityManagePlus_ReserveRoomRecord_FullMethodName             = "/api.shared.facility.SharedFacilityManagePlus/ReserveRoomRecord"
+	SharedFacilityManagePlus_GetRoomRecord_FullMethodName                 = "/api.shared.facility.SharedFacilityManagePlus/GetRoomRecord"
+	SharedFacilityManagePlus_ListRoomRecords_FullMethodName               = "/api.shared.facility.SharedFacilityManagePlus/ListRoomRecords"
+	SharedFacilityManagePlus_ListAccessibleRooms_FullMethodName           = "/api.shared.facility.SharedFacilityManagePlus/ListAccessibleRooms"
+	SharedFacilityManagePlus_ListAccessibleBuildings_FullMethodName       = "/api.shared.facility.SharedFacilityManagePlus/ListAccessibleBuildings"
+	SharedFacilityManagePlus_ListRoomDevices_FullMethodName               = "/api.shared.facility.SharedFacilityManagePlus/ListRoomDevices"
+	SharedFacilityManagePlus_OpenRoomLive_FullMethodName                  = "/api.shared.facility.SharedFacilityManagePlus/OpenRoomLive"
+	SharedFacilityManagePlus_ListRoomChannels_FullMethodName              = "/api.shared.facility.SharedFacilityManagePlus/ListRoomChannels"
+	SharedFacilityManagePlus_SaveTerminal_FullMethodName                  = "/api.shared.facility.SharedFacilityManagePlus/SaveTerminal"
+	SharedFacilityManagePlus_DeleteTerminal_FullMethodName                = "/api.shared.facility.SharedFacilityManagePlus/DeleteTerminal"
+	SharedFacilityManagePlus_PreRegister_FullMethodName                   = "/api.shared.facility.SharedFacilityManagePlus/PreRegister"
+	SharedFacilityManagePlus_CancelPreRegistration_FullMethodName         = "/api.shared.facility.SharedFacilityManagePlus/CancelPreRegistration"
+	SharedFacilityManagePlus_CountOnline_FullMethodName                   = "/api.shared.facility.SharedFacilityManagePlus/CountOnline"
+	SharedFacilityManagePlus_BatchPresence_FullMethodName                 = "/api.shared.facility.SharedFacilityManagePlus/BatchPresence"
+	SharedFacilityManagePlus_EnrollCamera_FullMethodName                  = "/api.shared.facility.SharedFacilityManagePlus/EnrollCamera"
+	SharedFacilityManagePlus_ListCameras_FullMethodName                   = "/api.shared.facility.SharedFacilityManagePlus/ListCameras"
+	SharedFacilityManagePlus_InspectCamera_FullMethodName                 = "/api.shared.facility.SharedFacilityManagePlus/InspectCamera"
+	SharedFacilityManagePlus_RetireCamera_FullMethodName                  = "/api.shared.facility.SharedFacilityManagePlus/RetireCamera"
+	SharedFacilityManagePlus_AssignRoomChannel_FullMethodName             = "/api.shared.facility.SharedFacilityManagePlus/AssignRoomChannel"
+	SharedFacilityManagePlus_ListRoomRecordings_FullMethodName            = "/api.shared.facility.SharedFacilityManagePlus/ListRoomRecordings"
+	SharedFacilityManagePlus_OpenRoomPlayback_FullMethodName              = "/api.shared.facility.SharedFacilityManagePlus/OpenRoomPlayback"
+	SharedFacilityManagePlus_GetDeviceOverview_FullMethodName             = "/api.shared.facility.SharedFacilityManagePlus/GetDeviceOverview"
+	SharedFacilityManagePlus_RoomRecordFinished_FullMethodName            = "/api.shared.facility.SharedFacilityManagePlus/RoomRecordFinished"
 )
 
 // SharedFacilityManagePlusClient is the client API for SharedFacilityManagePlus service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedFacilityManagePlusClient interface {
-	// 受信业务按自己的 BizCall 预约设备端或云端录像。
+	// [免鉴权] 终端发起短时扫码申请
+	BeginPairing(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*PairingCode, error)
+	// [免鉴权] 终端凭私有轮询密钥领取会话
+	PollPairing(ctx context.Context, in *PollPairingRequest, opts ...grpc.CallOption) (*TerminalSession, error)
+	// [免鉴权] 终端凭出厂证明认领
+	ClaimPreRegistration(ctx context.Context, in *ClaimRequest, opts ...grpc.CallOption) (*TerminalSession, error)
+	// [免鉴权] 用终端会话续期在线状态
+	Heartbeat(ctx context.Context, in *HeartbeatRequest, opts ...grpc.CallOption) (*v1.DevicePresence, error)
+	// [免鉴权] 凭设备会话读取本机台账与房间
+	GetTerminalInfo(ctx context.Context, in *HeartbeatRequest, opts ...grpc.CallOption) (*TerminalInfo, error)
+	// [免鉴权] 凭设备会话查询直接协作单位场地
+	ListPartnerRooms(ctx context.Context, in *PartnerRoomRequest, opts ...grpc.CallOption) (*LocationPage, error)
+	// [免鉴权] 凭设备会话换取受限 AI 运行令牌
+	IssueTerminalAiToken(ctx context.Context, in *TerminalAiTokenRequest, opts ...grpc.CallOption) (*TerminalAiTokenReply, error)
+	// [免鉴权] 凭设备会话换取隔离目录短期私有上传凭证
+	IssueTerminalUploadCredential(ctx context.Context, in *TerminalUploadCredentialRequest, opts ...grpc.CallOption) (*TerminalUploadCredentialReply, error)
+	// [免鉴权] 凭设备会话换取租户独占房外 RTC 信令短期凭证
+	IssueTerminalRtcEndpoint(ctx context.Context, in *TerminalRtcEndpointRequest, opts ...grpc.CallOption) (*TerminalRtcEndpointReply, error)
+	// [免鉴权] 凭设备会话开启或续签本机独立白板协作房短期凭证
+	IssueTerminalWhiteboard(ctx context.Context, in *TerminalWhiteboardRequest, opts ...grpc.CallOption) (*TerminalWhiteboardReply, error)
+	// [免鉴权] 凭设备会话关闭本机独立白板协作房后续签发
+	CloseTerminalWhiteboard(ctx context.Context, in *CloseTerminalWhiteboardRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// 员工扫码并选择本租户终端
+	ApprovePairing(ctx context.Context, in *ApprovePairingRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// 预约或导出房间录像
+	// gRPC：受信业务按自己的 BizCall 预约设备端或云端录像。
 	ReserveRoomRecord(ctx context.Context, in *ReserveRoomRecordRequest, opts ...grpc.CallOption) (*RoomRecordInfo, error)
-	// 受信业务查询自己提交的录像及临时下载地址。
+	// 查询录像结果并领取临时下载地址
+	// gRPC：受信业务查询自己提交的录像及临时下载地址。
 	GetRoomRecord(ctx context.Context, in *TerminalKey, opts ...grpc.CallOption) (*RoomRecordInfo, error)
-	// 受信业务按业务对象分页找回录像任务。
+	// 查询房间录像任务
+	// gRPC：受信业务按业务对象分页找回录像任务。
 	ListRoomRecords(ctx context.Context, in *RoomRecordQuery, opts ...grpc.CallOption) (*RoomRecordPage, error)
-	// 受信业务查询当前租户可访问的房间目录。
+	// 查询可访问单位的已启用场地
+	// gRPC：受信业务查询当前租户可访问的房间目录。
 	ListAccessibleRooms(ctx context.Context, in *LocationQuery, opts ...grpc.CallOption) (*LocationPage, error)
-	// 受信业务查询当前租户可访问的建筑目录。
+	// 查询可访问单位的已启用建筑
+	// gRPC：受信业务查询当前租户可访问的建筑目录。
 	ListAccessibleBuildings(ctx context.Context, in *LocationQuery, opts ...grpc.CallOption) (*LocationPage, error)
-	// 受信业务按可访问单位查询指定房间内的设备明细及在线状态。
+	// 查询房间设备明细及在线状态
+	// gRPC：受信业务按可访问单位查询指定房间内的设备明细及在线状态。
 	ListRoomDevices(ctx context.Context, in *InventoryQuery, opts ...grpc.CallOption) (*InventoryPage, error)
-	// 受信业务按可访问单位打开指定房间通道的实时直播流。
+	// 巡查房间实时画面
+	// gRPC：受信业务按可访问单位打开指定房间通道的实时直播流。
 	OpenRoomLive(ctx context.Context, in *RoomChannelSelection, opts ...grpc.CallOption) (*v1.PlaybackReply, error)
-	// 受信业务按可访问单位查询指定房间已分配的视频通道目录。
+	// 查询房间已分配的视频通道
+	// gRPC：受信业务按可访问单位查询指定房间已分配的视频通道目录。
 	ListRoomChannels(ctx context.Context, in *RoomChannelsRequest, opts ...grpc.CallOption) (*RoomChannelPage, error)
+	// 维护本租户的终端台账
+	SaveTerminal(ctx context.Context, in *SaveTerminalRequest, opts ...grpc.CallOption) (*TerminalKey, error)
+	// 删除终端台账与关联预登记
+	DeleteTerminal(ctx context.Context, in *TerminalKey, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// 按品牌和硬件标识预登记
+	PreRegister(ctx context.Context, in *PreRegisterRequest, opts ...grpc.CallOption) (*TerminalKey, error)
+	// 移除本租户的预登记
+	CancelPreRegistration(ctx context.Context, in *TerminalKey, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// 按租户或业务归属去重统计
+	CountOnline(ctx context.Context, in *OnlineSelection, opts ...grpc.CallOption) (*v1.CountOnlineDevicesReply, error)
+	// 批量查台账终端在线状态
+	BatchPresence(ctx context.Context, in *DeviceSelection, opts ...grpc.CallOption) (*v1.BatchGetDevicePresenceReply, error)
+	// 登记摄像头或重新领取同一设备的接入凭据
+	EnrollCamera(ctx context.Context, in *EnrollCameraRequest, opts ...grpc.CallOption) (*CameraAccess, error)
+	// 查询本租户摄像头台账
+	ListCameras(ctx context.Context, in *FacilityPage, opts ...grpc.CallOption) (*CameraPage, error)
+	// 管理摄像头并查看所有供应商通道
+	InspectCamera(ctx context.Context, in *TerminalKey, opts ...grpc.CallOption) (*CameraInventory, error)
+	// 退役并解绑摄像头
+	RetireCamera(ctx context.Context, in *TerminalKey, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// 分配通道到房间或解除分配
+	AssignRoomChannel(ctx context.Context, in *AssignChannelRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// 查询房间通道录像时间线
+	ListRoomRecordings(ctx context.Context, in *RoomVideoWindow, opts ...grpc.CallOption) (*v1.RecordingTimeline, error)
+	// 播放房间通道的指定时段
+	OpenRoomPlayback(ctx context.Context, in *RoomVideoWindow, opts ...grpc.CallOption) (*v1.PlaybackReply, error)
+	// 按台账筛选条件统计设备状态
+	GetDeviceOverview(ctx context.Context, in *InventoryFilter, opts ...grpc.CallOption) (*InventoryStats, error)
 	// 订阅方实现并在自己的 gRPC 地址注册本方法，按租户与 recordID 幂等接收终态。
 	RoomRecordFinished(ctx context.Context, in *RoomRecordNotice, opts ...grpc.CallOption) (*emptypb.Empty, error)
 }
@@ -62,6 +148,126 @@ type sharedFacilityManagePlusClient struct {
 
 func NewSharedFacilityManagePlusClient(cc grpc.ClientConnInterface) SharedFacilityManagePlusClient {
 	return &sharedFacilityManagePlusClient{cc}
+}
+
+func (c *sharedFacilityManagePlusClient) BeginPairing(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*PairingCode, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PairingCode)
+	err := c.cc.Invoke(ctx, SharedFacilityManagePlus_BeginPairing_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManagePlusClient) PollPairing(ctx context.Context, in *PollPairingRequest, opts ...grpc.CallOption) (*TerminalSession, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TerminalSession)
+	err := c.cc.Invoke(ctx, SharedFacilityManagePlus_PollPairing_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManagePlusClient) ClaimPreRegistration(ctx context.Context, in *ClaimRequest, opts ...grpc.CallOption) (*TerminalSession, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TerminalSession)
+	err := c.cc.Invoke(ctx, SharedFacilityManagePlus_ClaimPreRegistration_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManagePlusClient) Heartbeat(ctx context.Context, in *HeartbeatRequest, opts ...grpc.CallOption) (*v1.DevicePresence, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.DevicePresence)
+	err := c.cc.Invoke(ctx, SharedFacilityManagePlus_Heartbeat_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManagePlusClient) GetTerminalInfo(ctx context.Context, in *HeartbeatRequest, opts ...grpc.CallOption) (*TerminalInfo, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TerminalInfo)
+	err := c.cc.Invoke(ctx, SharedFacilityManagePlus_GetTerminalInfo_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManagePlusClient) ListPartnerRooms(ctx context.Context, in *PartnerRoomRequest, opts ...grpc.CallOption) (*LocationPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(LocationPage)
+	err := c.cc.Invoke(ctx, SharedFacilityManagePlus_ListPartnerRooms_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManagePlusClient) IssueTerminalAiToken(ctx context.Context, in *TerminalAiTokenRequest, opts ...grpc.CallOption) (*TerminalAiTokenReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TerminalAiTokenReply)
+	err := c.cc.Invoke(ctx, SharedFacilityManagePlus_IssueTerminalAiToken_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManagePlusClient) IssueTerminalUploadCredential(ctx context.Context, in *TerminalUploadCredentialRequest, opts ...grpc.CallOption) (*TerminalUploadCredentialReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TerminalUploadCredentialReply)
+	err := c.cc.Invoke(ctx, SharedFacilityManagePlus_IssueTerminalUploadCredential_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManagePlusClient) IssueTerminalRtcEndpoint(ctx context.Context, in *TerminalRtcEndpointRequest, opts ...grpc.CallOption) (*TerminalRtcEndpointReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TerminalRtcEndpointReply)
+	err := c.cc.Invoke(ctx, SharedFacilityManagePlus_IssueTerminalRtcEndpoint_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManagePlusClient) IssueTerminalWhiteboard(ctx context.Context, in *TerminalWhiteboardRequest, opts ...grpc.CallOption) (*TerminalWhiteboardReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TerminalWhiteboardReply)
+	err := c.cc.Invoke(ctx, SharedFacilityManagePlus_IssueTerminalWhiteboard_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManagePlusClient) CloseTerminalWhiteboard(ctx context.Context, in *CloseTerminalWhiteboardRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SharedFacilityManagePlus_CloseTerminalWhiteboard_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManagePlusClient) ApprovePairing(ctx context.Context, in *ApprovePairingRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SharedFacilityManagePlus_ApprovePairing_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *sharedFacilityManagePlusClient) ReserveRoomRecord(ctx context.Context, in *ReserveRoomRecordRequest, opts ...grpc.CallOption) (*RoomRecordInfo, error) {
@@ -144,6 +350,146 @@ func (c *sharedFacilityManagePlusClient) ListRoomChannels(ctx context.Context, i
 	return out, nil
 }
 
+func (c *sharedFacilityManagePlusClient) SaveTerminal(ctx context.Context, in *SaveTerminalRequest, opts ...grpc.CallOption) (*TerminalKey, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TerminalKey)
+	err := c.cc.Invoke(ctx, SharedFacilityManagePlus_SaveTerminal_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManagePlusClient) DeleteTerminal(ctx context.Context, in *TerminalKey, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SharedFacilityManagePlus_DeleteTerminal_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManagePlusClient) PreRegister(ctx context.Context, in *PreRegisterRequest, opts ...grpc.CallOption) (*TerminalKey, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TerminalKey)
+	err := c.cc.Invoke(ctx, SharedFacilityManagePlus_PreRegister_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManagePlusClient) CancelPreRegistration(ctx context.Context, in *TerminalKey, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SharedFacilityManagePlus_CancelPreRegistration_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManagePlusClient) CountOnline(ctx context.Context, in *OnlineSelection, opts ...grpc.CallOption) (*v1.CountOnlineDevicesReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.CountOnlineDevicesReply)
+	err := c.cc.Invoke(ctx, SharedFacilityManagePlus_CountOnline_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManagePlusClient) BatchPresence(ctx context.Context, in *DeviceSelection, opts ...grpc.CallOption) (*v1.BatchGetDevicePresenceReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BatchGetDevicePresenceReply)
+	err := c.cc.Invoke(ctx, SharedFacilityManagePlus_BatchPresence_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManagePlusClient) EnrollCamera(ctx context.Context, in *EnrollCameraRequest, opts ...grpc.CallOption) (*CameraAccess, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CameraAccess)
+	err := c.cc.Invoke(ctx, SharedFacilityManagePlus_EnrollCamera_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManagePlusClient) ListCameras(ctx context.Context, in *FacilityPage, opts ...grpc.CallOption) (*CameraPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CameraPage)
+	err := c.cc.Invoke(ctx, SharedFacilityManagePlus_ListCameras_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManagePlusClient) InspectCamera(ctx context.Context, in *TerminalKey, opts ...grpc.CallOption) (*CameraInventory, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CameraInventory)
+	err := c.cc.Invoke(ctx, SharedFacilityManagePlus_InspectCamera_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManagePlusClient) RetireCamera(ctx context.Context, in *TerminalKey, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SharedFacilityManagePlus_RetireCamera_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManagePlusClient) AssignRoomChannel(ctx context.Context, in *AssignChannelRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, SharedFacilityManagePlus_AssignRoomChannel_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManagePlusClient) ListRoomRecordings(ctx context.Context, in *RoomVideoWindow, opts ...grpc.CallOption) (*v1.RecordingTimeline, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.RecordingTimeline)
+	err := c.cc.Invoke(ctx, SharedFacilityManagePlus_ListRoomRecordings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManagePlusClient) OpenRoomPlayback(ctx context.Context, in *RoomVideoWindow, opts ...grpc.CallOption) (*v1.PlaybackReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.PlaybackReply)
+	err := c.cc.Invoke(ctx, SharedFacilityManagePlus_OpenRoomPlayback_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFacilityManagePlusClient) GetDeviceOverview(ctx context.Context, in *InventoryFilter, opts ...grpc.CallOption) (*InventoryStats, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(InventoryStats)
+	err := c.cc.Invoke(ctx, SharedFacilityManagePlus_GetDeviceOverview_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *sharedFacilityManagePlusClient) RoomRecordFinished(ctx context.Context, in *RoomRecordNotice, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(emptypb.Empty)
@@ -158,22 +504,82 @@ func (c *sharedFacilityManagePlusClient) RoomRecordFinished(ctx context.Context,
 // All implementations must embed UnimplementedSharedFacilityManagePlusServer
 // for forward compatibility.
 type SharedFacilityManagePlusServer interface {
-	// 受信业务按自己的 BizCall 预约设备端或云端录像。
+	// [免鉴权] 终端发起短时扫码申请
+	BeginPairing(context.Context, *emptypb.Empty) (*PairingCode, error)
+	// [免鉴权] 终端凭私有轮询密钥领取会话
+	PollPairing(context.Context, *PollPairingRequest) (*TerminalSession, error)
+	// [免鉴权] 终端凭出厂证明认领
+	ClaimPreRegistration(context.Context, *ClaimRequest) (*TerminalSession, error)
+	// [免鉴权] 用终端会话续期在线状态
+	Heartbeat(context.Context, *HeartbeatRequest) (*v1.DevicePresence, error)
+	// [免鉴权] 凭设备会话读取本机台账与房间
+	GetTerminalInfo(context.Context, *HeartbeatRequest) (*TerminalInfo, error)
+	// [免鉴权] 凭设备会话查询直接协作单位场地
+	ListPartnerRooms(context.Context, *PartnerRoomRequest) (*LocationPage, error)
+	// [免鉴权] 凭设备会话换取受限 AI 运行令牌
+	IssueTerminalAiToken(context.Context, *TerminalAiTokenRequest) (*TerminalAiTokenReply, error)
+	// [免鉴权] 凭设备会话换取隔离目录短期私有上传凭证
+	IssueTerminalUploadCredential(context.Context, *TerminalUploadCredentialRequest) (*TerminalUploadCredentialReply, error)
+	// [免鉴权] 凭设备会话换取租户独占房外 RTC 信令短期凭证
+	IssueTerminalRtcEndpoint(context.Context, *TerminalRtcEndpointRequest) (*TerminalRtcEndpointReply, error)
+	// [免鉴权] 凭设备会话开启或续签本机独立白板协作房短期凭证
+	IssueTerminalWhiteboard(context.Context, *TerminalWhiteboardRequest) (*TerminalWhiteboardReply, error)
+	// [免鉴权] 凭设备会话关闭本机独立白板协作房后续签发
+	CloseTerminalWhiteboard(context.Context, *CloseTerminalWhiteboardRequest) (*emptypb.Empty, error)
+	// 员工扫码并选择本租户终端
+	ApprovePairing(context.Context, *ApprovePairingRequest) (*emptypb.Empty, error)
+	// 预约或导出房间录像
+	// gRPC：受信业务按自己的 BizCall 预约设备端或云端录像。
 	ReserveRoomRecord(context.Context, *ReserveRoomRecordRequest) (*RoomRecordInfo, error)
-	// 受信业务查询自己提交的录像及临时下载地址。
+	// 查询录像结果并领取临时下载地址
+	// gRPC：受信业务查询自己提交的录像及临时下载地址。
 	GetRoomRecord(context.Context, *TerminalKey) (*RoomRecordInfo, error)
-	// 受信业务按业务对象分页找回录像任务。
+	// 查询房间录像任务
+	// gRPC：受信业务按业务对象分页找回录像任务。
 	ListRoomRecords(context.Context, *RoomRecordQuery) (*RoomRecordPage, error)
-	// 受信业务查询当前租户可访问的房间目录。
+	// 查询可访问单位的已启用场地
+	// gRPC：受信业务查询当前租户可访问的房间目录。
 	ListAccessibleRooms(context.Context, *LocationQuery) (*LocationPage, error)
-	// 受信业务查询当前租户可访问的建筑目录。
+	// 查询可访问单位的已启用建筑
+	// gRPC：受信业务查询当前租户可访问的建筑目录。
 	ListAccessibleBuildings(context.Context, *LocationQuery) (*LocationPage, error)
-	// 受信业务按可访问单位查询指定房间内的设备明细及在线状态。
+	// 查询房间设备明细及在线状态
+	// gRPC：受信业务按可访问单位查询指定房间内的设备明细及在线状态。
 	ListRoomDevices(context.Context, *InventoryQuery) (*InventoryPage, error)
-	// 受信业务按可访问单位打开指定房间通道的实时直播流。
+	// 巡查房间实时画面
+	// gRPC：受信业务按可访问单位打开指定房间通道的实时直播流。
 	OpenRoomLive(context.Context, *RoomChannelSelection) (*v1.PlaybackReply, error)
-	// 受信业务按可访问单位查询指定房间已分配的视频通道目录。
+	// 查询房间已分配的视频通道
+	// gRPC：受信业务按可访问单位查询指定房间已分配的视频通道目录。
 	ListRoomChannels(context.Context, *RoomChannelsRequest) (*RoomChannelPage, error)
+	// 维护本租户的终端台账
+	SaveTerminal(context.Context, *SaveTerminalRequest) (*TerminalKey, error)
+	// 删除终端台账与关联预登记
+	DeleteTerminal(context.Context, *TerminalKey) (*emptypb.Empty, error)
+	// 按品牌和硬件标识预登记
+	PreRegister(context.Context, *PreRegisterRequest) (*TerminalKey, error)
+	// 移除本租户的预登记
+	CancelPreRegistration(context.Context, *TerminalKey) (*emptypb.Empty, error)
+	// 按租户或业务归属去重统计
+	CountOnline(context.Context, *OnlineSelection) (*v1.CountOnlineDevicesReply, error)
+	// 批量查台账终端在线状态
+	BatchPresence(context.Context, *DeviceSelection) (*v1.BatchGetDevicePresenceReply, error)
+	// 登记摄像头或重新领取同一设备的接入凭据
+	EnrollCamera(context.Context, *EnrollCameraRequest) (*CameraAccess, error)
+	// 查询本租户摄像头台账
+	ListCameras(context.Context, *FacilityPage) (*CameraPage, error)
+	// 管理摄像头并查看所有供应商通道
+	InspectCamera(context.Context, *TerminalKey) (*CameraInventory, error)
+	// 退役并解绑摄像头
+	RetireCamera(context.Context, *TerminalKey) (*emptypb.Empty, error)
+	// 分配通道到房间或解除分配
+	AssignRoomChannel(context.Context, *AssignChannelRequest) (*emptypb.Empty, error)
+	// 查询房间通道录像时间线
+	ListRoomRecordings(context.Context, *RoomVideoWindow) (*v1.RecordingTimeline, error)
+	// 播放房间通道的指定时段
+	OpenRoomPlayback(context.Context, *RoomVideoWindow) (*v1.PlaybackReply, error)
+	// 按台账筛选条件统计设备状态
+	GetDeviceOverview(context.Context, *InventoryFilter) (*InventoryStats, error)
 	// 订阅方实现并在自己的 gRPC 地址注册本方法，按租户与 recordID 幂等接收终态。
 	RoomRecordFinished(context.Context, *RoomRecordNotice) (*emptypb.Empty, error)
 	mustEmbedUnimplementedSharedFacilityManagePlusServer()
@@ -186,6 +592,42 @@ type SharedFacilityManagePlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSharedFacilityManagePlusServer struct{}
 
+func (UnimplementedSharedFacilityManagePlusServer) BeginPairing(context.Context, *emptypb.Empty) (*PairingCode, error) {
+	return nil, status.Error(codes.Unimplemented, "method BeginPairing not implemented")
+}
+func (UnimplementedSharedFacilityManagePlusServer) PollPairing(context.Context, *PollPairingRequest) (*TerminalSession, error) {
+	return nil, status.Error(codes.Unimplemented, "method PollPairing not implemented")
+}
+func (UnimplementedSharedFacilityManagePlusServer) ClaimPreRegistration(context.Context, *ClaimRequest) (*TerminalSession, error) {
+	return nil, status.Error(codes.Unimplemented, "method ClaimPreRegistration not implemented")
+}
+func (UnimplementedSharedFacilityManagePlusServer) Heartbeat(context.Context, *HeartbeatRequest) (*v1.DevicePresence, error) {
+	return nil, status.Error(codes.Unimplemented, "method Heartbeat not implemented")
+}
+func (UnimplementedSharedFacilityManagePlusServer) GetTerminalInfo(context.Context, *HeartbeatRequest) (*TerminalInfo, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetTerminalInfo not implemented")
+}
+func (UnimplementedSharedFacilityManagePlusServer) ListPartnerRooms(context.Context, *PartnerRoomRequest) (*LocationPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListPartnerRooms not implemented")
+}
+func (UnimplementedSharedFacilityManagePlusServer) IssueTerminalAiToken(context.Context, *TerminalAiTokenRequest) (*TerminalAiTokenReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method IssueTerminalAiToken not implemented")
+}
+func (UnimplementedSharedFacilityManagePlusServer) IssueTerminalUploadCredential(context.Context, *TerminalUploadCredentialRequest) (*TerminalUploadCredentialReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method IssueTerminalUploadCredential not implemented")
+}
+func (UnimplementedSharedFacilityManagePlusServer) IssueTerminalRtcEndpoint(context.Context, *TerminalRtcEndpointRequest) (*TerminalRtcEndpointReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method IssueTerminalRtcEndpoint not implemented")
+}
+func (UnimplementedSharedFacilityManagePlusServer) IssueTerminalWhiteboard(context.Context, *TerminalWhiteboardRequest) (*TerminalWhiteboardReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method IssueTerminalWhiteboard not implemented")
+}
+func (UnimplementedSharedFacilityManagePlusServer) CloseTerminalWhiteboard(context.Context, *CloseTerminalWhiteboardRequest) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method CloseTerminalWhiteboard not implemented")
+}
+func (UnimplementedSharedFacilityManagePlusServer) ApprovePairing(context.Context, *ApprovePairingRequest) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method ApprovePairing not implemented")
+}
 func (UnimplementedSharedFacilityManagePlusServer) ReserveRoomRecord(context.Context, *ReserveRoomRecordRequest) (*RoomRecordInfo, error) {
 	return nil, status.Error(codes.Unimplemented, "method ReserveRoomRecord not implemented")
 }
@@ -210,6 +652,48 @@ func (UnimplementedSharedFacilityManagePlusServer) OpenRoomLive(context.Context,
 func (UnimplementedSharedFacilityManagePlusServer) ListRoomChannels(context.Context, *RoomChannelsRequest) (*RoomChannelPage, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListRoomChannels not implemented")
 }
+func (UnimplementedSharedFacilityManagePlusServer) SaveTerminal(context.Context, *SaveTerminalRequest) (*TerminalKey, error) {
+	return nil, status.Error(codes.Unimplemented, "method SaveTerminal not implemented")
+}
+func (UnimplementedSharedFacilityManagePlusServer) DeleteTerminal(context.Context, *TerminalKey) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeleteTerminal not implemented")
+}
+func (UnimplementedSharedFacilityManagePlusServer) PreRegister(context.Context, *PreRegisterRequest) (*TerminalKey, error) {
+	return nil, status.Error(codes.Unimplemented, "method PreRegister not implemented")
+}
+func (UnimplementedSharedFacilityManagePlusServer) CancelPreRegistration(context.Context, *TerminalKey) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method CancelPreRegistration not implemented")
+}
+func (UnimplementedSharedFacilityManagePlusServer) CountOnline(context.Context, *OnlineSelection) (*v1.CountOnlineDevicesReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountOnline not implemented")
+}
+func (UnimplementedSharedFacilityManagePlusServer) BatchPresence(context.Context, *DeviceSelection) (*v1.BatchGetDevicePresenceReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchPresence not implemented")
+}
+func (UnimplementedSharedFacilityManagePlusServer) EnrollCamera(context.Context, *EnrollCameraRequest) (*CameraAccess, error) {
+	return nil, status.Error(codes.Unimplemented, "method EnrollCamera not implemented")
+}
+func (UnimplementedSharedFacilityManagePlusServer) ListCameras(context.Context, *FacilityPage) (*CameraPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListCameras not implemented")
+}
+func (UnimplementedSharedFacilityManagePlusServer) InspectCamera(context.Context, *TerminalKey) (*CameraInventory, error) {
+	return nil, status.Error(codes.Unimplemented, "method InspectCamera not implemented")
+}
+func (UnimplementedSharedFacilityManagePlusServer) RetireCamera(context.Context, *TerminalKey) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method RetireCamera not implemented")
+}
+func (UnimplementedSharedFacilityManagePlusServer) AssignRoomChannel(context.Context, *AssignChannelRequest) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method AssignRoomChannel not implemented")
+}
+func (UnimplementedSharedFacilityManagePlusServer) ListRoomRecordings(context.Context, *RoomVideoWindow) (*v1.RecordingTimeline, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListRoomRecordings not implemented")
+}
+func (UnimplementedSharedFacilityManagePlusServer) OpenRoomPlayback(context.Context, *RoomVideoWindow) (*v1.PlaybackReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method OpenRoomPlayback not implemented")
+}
+func (UnimplementedSharedFacilityManagePlusServer) GetDeviceOverview(context.Context, *InventoryFilter) (*InventoryStats, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetDeviceOverview not implemented")
+}
 func (UnimplementedSharedFacilityManagePlusServer) RoomRecordFinished(context.Context, *RoomRecordNotice) (*emptypb.Empty, error) {
 	return nil, status.Error(codes.Unimplemented, "method RoomRecordFinished not implemented")
 }
@@ -233,6 +717,222 @@ func RegisterSharedFacilityManagePlusServer(s grpc.ServiceRegistrar, srv SharedF
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&SharedFacilityManagePlus_ServiceDesc, srv)
+}
+
+func _SharedFacilityManagePlus_BeginPairing_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(emptypb.Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManagePlusServer).BeginPairing(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManagePlus_BeginPairing_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManagePlusServer).BeginPairing(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManagePlus_PollPairing_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PollPairingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManagePlusServer).PollPairing(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManagePlus_PollPairing_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManagePlusServer).PollPairing(ctx, req.(*PollPairingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManagePlus_ClaimPreRegistration_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ClaimRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManagePlusServer).ClaimPreRegistration(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManagePlus_ClaimPreRegistration_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManagePlusServer).ClaimPreRegistration(ctx, req.(*ClaimRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManagePlus_Heartbeat_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(HeartbeatRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManagePlusServer).Heartbeat(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManagePlus_Heartbeat_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManagePlusServer).Heartbeat(ctx, req.(*HeartbeatRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManagePlus_GetTerminalInfo_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(HeartbeatRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManagePlusServer).GetTerminalInfo(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManagePlus_GetTerminalInfo_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManagePlusServer).GetTerminalInfo(ctx, req.(*HeartbeatRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManagePlus_ListPartnerRooms_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PartnerRoomRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManagePlusServer).ListPartnerRooms(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManagePlus_ListPartnerRooms_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManagePlusServer).ListPartnerRooms(ctx, req.(*PartnerRoomRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManagePlus_IssueTerminalAiToken_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TerminalAiTokenRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManagePlusServer).IssueTerminalAiToken(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManagePlus_IssueTerminalAiToken_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManagePlusServer).IssueTerminalAiToken(ctx, req.(*TerminalAiTokenRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManagePlus_IssueTerminalUploadCredential_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TerminalUploadCredentialRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManagePlusServer).IssueTerminalUploadCredential(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManagePlus_IssueTerminalUploadCredential_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManagePlusServer).IssueTerminalUploadCredential(ctx, req.(*TerminalUploadCredentialRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManagePlus_IssueTerminalRtcEndpoint_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TerminalRtcEndpointRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManagePlusServer).IssueTerminalRtcEndpoint(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManagePlus_IssueTerminalRtcEndpoint_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManagePlusServer).IssueTerminalRtcEndpoint(ctx, req.(*TerminalRtcEndpointRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManagePlus_IssueTerminalWhiteboard_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TerminalWhiteboardRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManagePlusServer).IssueTerminalWhiteboard(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManagePlus_IssueTerminalWhiteboard_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManagePlusServer).IssueTerminalWhiteboard(ctx, req.(*TerminalWhiteboardRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManagePlus_CloseTerminalWhiteboard_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CloseTerminalWhiteboardRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManagePlusServer).CloseTerminalWhiteboard(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManagePlus_CloseTerminalWhiteboard_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManagePlusServer).CloseTerminalWhiteboard(ctx, req.(*CloseTerminalWhiteboardRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManagePlus_ApprovePairing_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ApprovePairingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManagePlusServer).ApprovePairing(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManagePlus_ApprovePairing_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManagePlusServer).ApprovePairing(ctx, req.(*ApprovePairingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _SharedFacilityManagePlus_ReserveRoomRecord_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -379,6 +1079,258 @@ func _SharedFacilityManagePlus_ListRoomChannels_Handler(srv interface{}, ctx con
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedFacilityManagePlus_SaveTerminal_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SaveTerminalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManagePlusServer).SaveTerminal(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManagePlus_SaveTerminal_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManagePlusServer).SaveTerminal(ctx, req.(*SaveTerminalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManagePlus_DeleteTerminal_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TerminalKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManagePlusServer).DeleteTerminal(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManagePlus_DeleteTerminal_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManagePlusServer).DeleteTerminal(ctx, req.(*TerminalKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManagePlus_PreRegister_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PreRegisterRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManagePlusServer).PreRegister(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManagePlus_PreRegister_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManagePlusServer).PreRegister(ctx, req.(*PreRegisterRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManagePlus_CancelPreRegistration_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TerminalKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManagePlusServer).CancelPreRegistration(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManagePlus_CancelPreRegistration_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManagePlusServer).CancelPreRegistration(ctx, req.(*TerminalKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManagePlus_CountOnline_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OnlineSelection)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManagePlusServer).CountOnline(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManagePlus_CountOnline_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManagePlusServer).CountOnline(ctx, req.(*OnlineSelection))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManagePlus_BatchPresence_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeviceSelection)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManagePlusServer).BatchPresence(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManagePlus_BatchPresence_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManagePlusServer).BatchPresence(ctx, req.(*DeviceSelection))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManagePlus_EnrollCamera_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EnrollCameraRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManagePlusServer).EnrollCamera(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManagePlus_EnrollCamera_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManagePlusServer).EnrollCamera(ctx, req.(*EnrollCameraRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManagePlus_ListCameras_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(FacilityPage)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManagePlusServer).ListCameras(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManagePlus_ListCameras_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManagePlusServer).ListCameras(ctx, req.(*FacilityPage))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManagePlus_InspectCamera_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TerminalKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManagePlusServer).InspectCamera(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManagePlus_InspectCamera_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManagePlusServer).InspectCamera(ctx, req.(*TerminalKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManagePlus_RetireCamera_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TerminalKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManagePlusServer).RetireCamera(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManagePlus_RetireCamera_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManagePlusServer).RetireCamera(ctx, req.(*TerminalKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManagePlus_AssignRoomChannel_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssignChannelRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManagePlusServer).AssignRoomChannel(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManagePlus_AssignRoomChannel_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManagePlusServer).AssignRoomChannel(ctx, req.(*AssignChannelRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManagePlus_ListRoomRecordings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RoomVideoWindow)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManagePlusServer).ListRoomRecordings(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManagePlus_ListRoomRecordings_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManagePlusServer).ListRoomRecordings(ctx, req.(*RoomVideoWindow))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManagePlus_OpenRoomPlayback_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RoomVideoWindow)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManagePlusServer).OpenRoomPlayback(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManagePlus_OpenRoomPlayback_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManagePlusServer).OpenRoomPlayback(ctx, req.(*RoomVideoWindow))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFacilityManagePlus_GetDeviceOverview_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(InventoryFilter)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFacilityManagePlusServer).GetDeviceOverview(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFacilityManagePlus_GetDeviceOverview_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFacilityManagePlusServer).GetDeviceOverview(ctx, req.(*InventoryFilter))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SharedFacilityManagePlus_RoomRecordFinished_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(RoomRecordNotice)
 	if err := dec(in); err != nil {
@@ -404,6 +1356,54 @@ var SharedFacilityManagePlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.shared.facility.SharedFacilityManagePlus",
 	HandlerType: (*SharedFacilityManagePlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "BeginPairing",
+			Handler:    _SharedFacilityManagePlus_BeginPairing_Handler,
+		},
+		{
+			MethodName: "PollPairing",
+			Handler:    _SharedFacilityManagePlus_PollPairing_Handler,
+		},
+		{
+			MethodName: "ClaimPreRegistration",
+			Handler:    _SharedFacilityManagePlus_ClaimPreRegistration_Handler,
+		},
+		{
+			MethodName: "Heartbeat",
+			Handler:    _SharedFacilityManagePlus_Heartbeat_Handler,
+		},
+		{
+			MethodName: "GetTerminalInfo",
+			Handler:    _SharedFacilityManagePlus_GetTerminalInfo_Handler,
+		},
+		{
+			MethodName: "ListPartnerRooms",
+			Handler:    _SharedFacilityManagePlus_ListPartnerRooms_Handler,
+		},
+		{
+			MethodName: "IssueTerminalAiToken",
+			Handler:    _SharedFacilityManagePlus_IssueTerminalAiToken_Handler,
+		},
+		{
+			MethodName: "IssueTerminalUploadCredential",
+			Handler:    _SharedFacilityManagePlus_IssueTerminalUploadCredential_Handler,
+		},
+		{
+			MethodName: "IssueTerminalRtcEndpoint",
+			Handler:    _SharedFacilityManagePlus_IssueTerminalRtcEndpoint_Handler,
+		},
+		{
+			MethodName: "IssueTerminalWhiteboard",
+			Handler:    _SharedFacilityManagePlus_IssueTerminalWhiteboard_Handler,
+		},
+		{
+			MethodName: "CloseTerminalWhiteboard",
+			Handler:    _SharedFacilityManagePlus_CloseTerminalWhiteboard_Handler,
+		},
+		{
+			MethodName: "ApprovePairing",
+			Handler:    _SharedFacilityManagePlus_ApprovePairing_Handler,
+		},
 		{
 			MethodName: "ReserveRoomRecord",
 			Handler:    _SharedFacilityManagePlus_ReserveRoomRecord_Handler,
@@ -435,6 +1435,62 @@ var SharedFacilityManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListRoomChannels",
 			Handler:    _SharedFacilityManagePlus_ListRoomChannels_Handler,
+		},
+		{
+			MethodName: "SaveTerminal",
+			Handler:    _SharedFacilityManagePlus_SaveTerminal_Handler,
+		},
+		{
+			MethodName: "DeleteTerminal",
+			Handler:    _SharedFacilityManagePlus_DeleteTerminal_Handler,
+		},
+		{
+			MethodName: "PreRegister",
+			Handler:    _SharedFacilityManagePlus_PreRegister_Handler,
+		},
+		{
+			MethodName: "CancelPreRegistration",
+			Handler:    _SharedFacilityManagePlus_CancelPreRegistration_Handler,
+		},
+		{
+			MethodName: "CountOnline",
+			Handler:    _SharedFacilityManagePlus_CountOnline_Handler,
+		},
+		{
+			MethodName: "BatchPresence",
+			Handler:    _SharedFacilityManagePlus_BatchPresence_Handler,
+		},
+		{
+			MethodName: "EnrollCamera",
+			Handler:    _SharedFacilityManagePlus_EnrollCamera_Handler,
+		},
+		{
+			MethodName: "ListCameras",
+			Handler:    _SharedFacilityManagePlus_ListCameras_Handler,
+		},
+		{
+			MethodName: "InspectCamera",
+			Handler:    _SharedFacilityManagePlus_InspectCamera_Handler,
+		},
+		{
+			MethodName: "RetireCamera",
+			Handler:    _SharedFacilityManagePlus_RetireCamera_Handler,
+		},
+		{
+			MethodName: "AssignRoomChannel",
+			Handler:    _SharedFacilityManagePlus_AssignRoomChannel_Handler,
+		},
+		{
+			MethodName: "ListRoomRecordings",
+			Handler:    _SharedFacilityManagePlus_ListRoomRecordings_Handler,
+		},
+		{
+			MethodName: "OpenRoomPlayback",
+			Handler:    _SharedFacilityManagePlus_OpenRoomPlayback_Handler,
+		},
+		{
+			MethodName: "GetDeviceOverview",
+			Handler:    _SharedFacilityManagePlus_GetDeviceOverview_Handler,
 		},
 		{
 			MethodName: "RoomRecordFinished",

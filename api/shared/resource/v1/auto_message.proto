@@ -4,6 +4,7 @@
 syntax = "proto3";
 package api.shared.resource;
 
+import "apicommon/v1/common.proto";
 import "buf/validate/validate.proto";
 
 option go_package = "github.com/zhixingdx/public/api/shared/resource/v1;resource";
@@ -20,7 +21,7 @@ message FileDetailReply {
   // 名称
   string name = 4;
   // 父文件夹标识，空为根目录
-  string folderID = 5;
+  string parentID = 5;
   // 是否文件夹
   bool isFolder = 6;
   // base-static 稳定对象地址
@@ -68,98 +69,6 @@ message OneFileRequest {
 }
 
 message MultiFileRequest {
-  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
-}
-
-message LibraryCategoryDetailReply {
-  // ID
-  string id = 1;
-  // 名称
-  string name = 2;
-  // 变更版本
-  int64 revision = 3;
-  // 已归档
-  bool trashed = 4;
-  // 同次归档分组，未归档为空
-  string trashBatch = 5;
-  // 创建时间
-  int64 createTime = 201;
-  // 更新时间
-  int64 updateTime = 202;
-
-  // 边
-}
-
-message LibraryCategoryMultiReply {
-  repeated LibraryCategoryDetailReply data = 1;
-}
-
-message LibraryCategoryListReply {
-  // 数据
-  repeated LibraryCategoryDetailReply data = 1;
-  // 当前页
-  int32 page = 2;
-  // 每页条数
-  int32 pageSize = 3;
-  // 总条数
-  int64 count = 4;
-  // 总页数
-  int32 totalPages = 5;
-}
-
-message OneLibraryCategoryRequest {
-  // ID
-  string id = 1 [(buf.validate.field).string = {min_len: 1}];
-}
-
-message MultiLibraryCategoryRequest {
-  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
-}
-
-message LibraryEntryDetailReply {
-  // ID
-  string id = 1;
-  // 源文件标识
-  string sourceFileID = 2;
-  // 资料分类标识
-  string categoryID = 3;
-  // 当前发布投稿标识
-  string publicationID = 4;
-  // 当前发布版可见
-  bool listed = 5;
-  // 变更版本
-  int64 revision = 6;
-  // 创建时间
-  int64 createTime = 201;
-  // 更新时间
-  int64 updateTime = 202;
-
-  // 边
-}
-
-message LibraryEntryMultiReply {
-  repeated LibraryEntryDetailReply data = 1;
-}
-
-message LibraryEntryListReply {
-  // 数据
-  repeated LibraryEntryDetailReply data = 1;
-  // 当前页
-  int32 page = 2;
-  // 每页条数
-  int32 pageSize = 3;
-  // 总条数
-  int64 count = 4;
-  // 总页数
-  int32 totalPages = 5;
-}
-
-message OneLibraryEntryRequest {
-  // ID
-  string id = 1 [(buf.validate.field).string = {min_len: 1}];
-}
-
-message MultiLibraryEntryRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
@@ -228,7 +137,7 @@ message NoteCommitDetailReply {
   // 笔记标识
   string noteID = 2;
   // 协同提交幂等键
-  string commitKey = 3;
+  string commitID = 3;
   // 协同状态摘要
   string stateHash = 4;
   // 变更版本
@@ -393,13 +302,13 @@ message PublicationDetailReply {
   // 审批实例标识
   string instanceID = 12;
   // 投稿幂等命令键
-  string commandKey = 13;
+  string commandID = 13;
   // 审批流程标识
   string processID = 14;
   // 已消费审批序号
   int64 sequence = 15;
   // 投稿时的组织条目版本
-  int64 baseRevision = 16;
+  int64 entryRevision = 16;
   // 投稿时的源文件版本
   int64 fileRevision = 17;
   // 送审渠道
@@ -436,6 +345,195 @@ message OnePublicationRequest {
 
 message MultiPublicationRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message TenantFileDetailReply {
+  // ID
+  string id = 1;
+  // 源文件标识
+  string fileID = 2;
+  // 资料分类标识
+  string categoryID = 3;
+  // 当前发布投稿标识
+  string publicationID = 4;
+  // 当前发布版可见
+  bool listed = 5;
+  // 变更版本
+  int64 revision = 6;
+  // 组织文件名称
+  string name = 7;
+  // 内容类型
+  string mimeType = 9;
+  // 文件字节数
+  int64 size = 10;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message TenantFileMultiReply {
+  repeated TenantFileDetailReply data = 1;
+}
+
+message TenantFileListReply {
+  // 数据
+  repeated TenantFileDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneTenantFileRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiTenantFileRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message EditTenantFileRequest {
+  // ID
+  string id = 1;
+  // 组织文件名称
+  optional string name = 7 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 191
+  }];
+
+  // 所见组织文件版本
+  int64 expectedRevision = 11;
+  // 用本人已有文件替换内容
+  string replacementFileID = 12;
+}
+
+message TenantFileCategoryDetailReply {
+  // ID
+  string id = 1;
+  // 名称
+  string name = 2;
+  // 已归档
+  bool trashed = 4;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 变更版本
+  int64 revision = 3;
+
+  // 边
+}
+
+message TenantFileCategoryMultiReply {
+  repeated TenantFileCategoryDetailReply data = 1;
+}
+
+message TenantFileCategoryListReply {
+  // 数据
+  repeated TenantFileCategoryDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneTenantFileCategoryRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiTenantFileCategoryRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message AddTenantFileCategoryRequest {
+  // [必填] 名称
+  string name = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {
+      min_len: 1
+      max_len: 191
+    }
+  ];
+}
+
+message BatchAddTenantFileCategoryRequest {
+  repeated AddTenantFileCategoryRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message EditTenantFileCategoryRequest {
+  // ID
+  string id = 1;
+  // 名称
+  optional string name = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 191
+  }];
+
+  // 编辑时看到的分类版本
+  int64 expectedRevision = 6;
+}
+
+message BatchEditTenantFileCategoryRequest {
+  repeated EditTenantFileCategoryRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message ListTenantFileCategoryRequest {
+  // ID
+  optional string id = 1;
+  // 名称
+  optional string name = 2;
+  // 已归档
+  optional bool trashed = 4;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+
+  // 页码
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
+  // 每页条数
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
 message UploadTicketDetailReply {

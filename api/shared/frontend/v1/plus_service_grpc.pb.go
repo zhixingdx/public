@@ -20,32 +20,47 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SharedFrontendManagePlus_GetAppByKey_FullMethodName          = "/api.shared.frontend.SharedFrontendManagePlus/GetAppByKey"
-	SharedFrontendManagePlus_GetViewContent_FullMethodName       = "/api.shared.frontend.SharedFrontendManagePlus/GetViewContent"
-	SharedFrontendManagePlus_GetViewEntityContent_FullMethodName = "/api.shared.frontend.SharedFrontendManagePlus/GetViewEntityContent"
-	SharedFrontendManagePlus_GetDictionaryOptions_FullMethodName = "/api.shared.frontend.SharedFrontendManagePlus/GetDictionaryOptions"
-	SharedFrontendManagePlus_GetObjectContent_FullMethodName     = "/api.shared.frontend.SharedFrontendManagePlus/GetObjectContent"
-	SharedFrontendManagePlus_GenerateQRCode_FullMethodName       = "/api.shared.frontend.SharedFrontendManagePlus/GenerateQRCode"
+	SharedFrontendManagePlus_GetAppByKey_FullMethodName               = "/api.shared.frontend.SharedFrontendManagePlus/GetAppByKey"
+	SharedFrontendManagePlus_GetViewContent_FullMethodName            = "/api.shared.frontend.SharedFrontendManagePlus/GetViewContent"
+	SharedFrontendManagePlus_GetViewEntityContent_FullMethodName      = "/api.shared.frontend.SharedFrontendManagePlus/GetViewEntityContent"
+	SharedFrontendManagePlus_GetDictionaryOptions_FullMethodName      = "/api.shared.frontend.SharedFrontendManagePlus/GetDictionaryOptions"
+	SharedFrontendManagePlus_GetObjectContent_FullMethodName          = "/api.shared.frontend.SharedFrontendManagePlus/GetObjectContent"
+	SharedFrontendManagePlus_GenerateQRCode_FullMethodName            = "/api.shared.frontend.SharedFrontendManagePlus/GenerateQRCode"
+	SharedFrontendManagePlus_SetResourceAccess_FullMethodName         = "/api.shared.frontend.SharedFrontendManagePlus/SetResourceAccess"
+	SharedFrontendManagePlus_AddDomainApp_FullMethodName              = "/api.shared.frontend.SharedFrontendManagePlus/AddDomainApp"
+	SharedFrontendManagePlus_ListBindableSchemaVersion_FullMethodName = "/api.shared.frontend.SharedFrontendManagePlus/ListBindableSchemaVersion"
+	SharedFrontendManagePlus_GetObjectData_FullMethodName             = "/api.shared.frontend.SharedFrontendManagePlus/GetObjectData"
+	SharedFrontendManagePlus_SaveObjectData_FullMethodName            = "/api.shared.frontend.SharedFrontendManagePlus/SaveObjectData"
 )
 
 // SharedFrontendManagePlusClient is the client API for SharedFrontendManagePlus service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 //
-// SharedFrontendManagePlus 提供受信内网服务按已授权租户读取已发布配置与生成二维码的 gRPC 接口。
+// SharedFrontendManagePlus 提供租户员工业务动作，内网 gRPC 单独注册受信读取清单。
 type SharedFrontendManagePlusClient interface {
-	// 受信服务按已授权租户读取已发布应用运行配置
+	// 按租户稳定键读取已发布应用运行配置
 	GetAppByKey(ctx context.Context, in *v1.Str, opts ...grpc.CallOption) (*AppContentReply, error)
-	// 受信服务按已授权租户读取应用中已发布的页面配置
+	// 读取应用中已发布的页面配置
 	GetViewContent(ctx context.Context, in *AppViewContentRequest, opts ...grpc.CallOption) (*ViewContentReply, error)
-	// 受信服务按已授权租户读取页面固定版本关联的只读实体操作投影
+	// 读取页面固定版本关联的只读实体操作投影
 	GetViewEntityContent(ctx context.Context, in *AppViewContentRequest, opts ...grpc.CallOption) (*ViewEntityContentReply, error)
-	// 受信服务按已授权租户读取已发布字典选项
+	// 读取已发布租户字典选项
 	GetDictionaryOptions(ctx context.Context, in *NamedContentRequest, opts ...grpc.CallOption) (*DictionaryOptionsReply, error)
-	// 受信服务按已授权租户读取已发布对象正文
+	// 读取已发布数据对象正文
 	GetObjectContent(ctx context.Context, in *NamedContentRequest, opts ...grpc.CallOption) (*ObjectContentReply, error)
-	// 受信服务按已授权租户将内容编码为二维码图片
+	// 将指定内容编码为二维码图片
 	GenerateQRCode(ctx context.Context, in *GenerateQRCodeRequest, opts ...grpc.CallOption) (*v1.Str, error)
+	// 设置指定租户资源的成员范围和当前身份名单
+	SetResourceAccess(ctx context.Context, in *ResourceAccessRequest, opts ...grpc.CallOption) (*v1.Bool, error)
+	// 从已登记验证域名创建站点应用
+	AddDomainApp(ctx context.Context, in *AddAppRequest, opts ...grpc.CallOption) (*AppDetailReply, error)
+	// 查询当前租户可供对象新绑定的已发布 Schema 版本
+	ListBindableSchemaVersion(ctx context.Context, in *BindableSchemaVersionRequest, opts ...grpc.CallOption) (*BindableSchemaVersions, error)
+	// 读取对象草稿或当前发布正文及 Schema 校验诊断
+	GetObjectData(ctx context.Context, in *OneObjectRequest, opts ...grpc.CallOption) (*ObjectDataReply, error)
+	// 按草稿版本 ID 与摘要 CAS 保存对象正文、多语言及精确 Schema 绑定
+	SaveObjectData(ctx context.Context, in *SaveObjectDataRequest, opts ...grpc.CallOption) (*ObjectDataReply, error)
 }
 
 type sharedFrontendManagePlusClient struct {
@@ -116,24 +131,84 @@ func (c *sharedFrontendManagePlusClient) GenerateQRCode(ctx context.Context, in 
 	return out, nil
 }
 
+func (c *sharedFrontendManagePlusClient) SetResourceAccess(ctx context.Context, in *ResourceAccessRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.Bool)
+	err := c.cc.Invoke(ctx, SharedFrontendManagePlus_SetResourceAccess_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManagePlusClient) AddDomainApp(ctx context.Context, in *AddAppRequest, opts ...grpc.CallOption) (*AppDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AppDetailReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManagePlus_AddDomainApp_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManagePlusClient) ListBindableSchemaVersion(ctx context.Context, in *BindableSchemaVersionRequest, opts ...grpc.CallOption) (*BindableSchemaVersions, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BindableSchemaVersions)
+	err := c.cc.Invoke(ctx, SharedFrontendManagePlus_ListBindableSchemaVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManagePlusClient) GetObjectData(ctx context.Context, in *OneObjectRequest, opts ...grpc.CallOption) (*ObjectDataReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ObjectDataReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManagePlus_GetObjectData_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManagePlusClient) SaveObjectData(ctx context.Context, in *SaveObjectDataRequest, opts ...grpc.CallOption) (*ObjectDataReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ObjectDataReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManagePlus_SaveObjectData_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedFrontendManagePlusServer is the server API for SharedFrontendManagePlus service.
 // All implementations must embed UnimplementedSharedFrontendManagePlusServer
 // for forward compatibility.
 //
-// SharedFrontendManagePlus 提供受信内网服务按已授权租户读取已发布配置与生成二维码的 gRPC 接口。
+// SharedFrontendManagePlus 提供租户员工业务动作，内网 gRPC 单独注册受信读取清单。
 type SharedFrontendManagePlusServer interface {
-	// 受信服务按已授权租户读取已发布应用运行配置
+	// 按租户稳定键读取已发布应用运行配置
 	GetAppByKey(context.Context, *v1.Str) (*AppContentReply, error)
-	// 受信服务按已授权租户读取应用中已发布的页面配置
+	// 读取应用中已发布的页面配置
 	GetViewContent(context.Context, *AppViewContentRequest) (*ViewContentReply, error)
-	// 受信服务按已授权租户读取页面固定版本关联的只读实体操作投影
+	// 读取页面固定版本关联的只读实体操作投影
 	GetViewEntityContent(context.Context, *AppViewContentRequest) (*ViewEntityContentReply, error)
-	// 受信服务按已授权租户读取已发布字典选项
+	// 读取已发布租户字典选项
 	GetDictionaryOptions(context.Context, *NamedContentRequest) (*DictionaryOptionsReply, error)
-	// 受信服务按已授权租户读取已发布对象正文
+	// 读取已发布数据对象正文
 	GetObjectContent(context.Context, *NamedContentRequest) (*ObjectContentReply, error)
-	// 受信服务按已授权租户将内容编码为二维码图片
+	// 将指定内容编码为二维码图片
 	GenerateQRCode(context.Context, *GenerateQRCodeRequest) (*v1.Str, error)
+	// 设置指定租户资源的成员范围和当前身份名单
+	SetResourceAccess(context.Context, *ResourceAccessRequest) (*v1.Bool, error)
+	// 从已登记验证域名创建站点应用
+	AddDomainApp(context.Context, *AddAppRequest) (*AppDetailReply, error)
+	// 查询当前租户可供对象新绑定的已发布 Schema 版本
+	ListBindableSchemaVersion(context.Context, *BindableSchemaVersionRequest) (*BindableSchemaVersions, error)
+	// 读取对象草稿或当前发布正文及 Schema 校验诊断
+	GetObjectData(context.Context, *OneObjectRequest) (*ObjectDataReply, error)
+	// 按草稿版本 ID 与摘要 CAS 保存对象正文、多语言及精确 Schema 绑定
+	SaveObjectData(context.Context, *SaveObjectDataRequest) (*ObjectDataReply, error)
 	mustEmbedUnimplementedSharedFrontendManagePlusServer()
 }
 
@@ -161,6 +236,21 @@ func (UnimplementedSharedFrontendManagePlusServer) GetObjectContent(context.Cont
 }
 func (UnimplementedSharedFrontendManagePlusServer) GenerateQRCode(context.Context, *GenerateQRCodeRequest) (*v1.Str, error) {
 	return nil, status.Error(codes.Unimplemented, "method GenerateQRCode not implemented")
+}
+func (UnimplementedSharedFrontendManagePlusServer) SetResourceAccess(context.Context, *ResourceAccessRequest) (*v1.Bool, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetResourceAccess not implemented")
+}
+func (UnimplementedSharedFrontendManagePlusServer) AddDomainApp(context.Context, *AddAppRequest) (*AppDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddDomainApp not implemented")
+}
+func (UnimplementedSharedFrontendManagePlusServer) ListBindableSchemaVersion(context.Context, *BindableSchemaVersionRequest) (*BindableSchemaVersions, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListBindableSchemaVersion not implemented")
+}
+func (UnimplementedSharedFrontendManagePlusServer) GetObjectData(context.Context, *OneObjectRequest) (*ObjectDataReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetObjectData not implemented")
+}
+func (UnimplementedSharedFrontendManagePlusServer) SaveObjectData(context.Context, *SaveObjectDataRequest) (*ObjectDataReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method SaveObjectData not implemented")
 }
 func (UnimplementedSharedFrontendManagePlusServer) mustEmbedUnimplementedSharedFrontendManagePlusServer() {
 }
@@ -292,6 +382,96 @@ func _SharedFrontendManagePlus_GenerateQRCode_Handler(srv interface{}, ctx conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedFrontendManagePlus_SetResourceAccess_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResourceAccessRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManagePlusServer).SetResourceAccess(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManagePlus_SetResourceAccess_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManagePlusServer).SetResourceAccess(ctx, req.(*ResourceAccessRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManagePlus_AddDomainApp_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddAppRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManagePlusServer).AddDomainApp(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManagePlus_AddDomainApp_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManagePlusServer).AddDomainApp(ctx, req.(*AddAppRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManagePlus_ListBindableSchemaVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BindableSchemaVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManagePlusServer).ListBindableSchemaVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManagePlus_ListBindableSchemaVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManagePlusServer).ListBindableSchemaVersion(ctx, req.(*BindableSchemaVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManagePlus_GetObjectData_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneObjectRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManagePlusServer).GetObjectData(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManagePlus_GetObjectData_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManagePlusServer).GetObjectData(ctx, req.(*OneObjectRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManagePlus_SaveObjectData_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SaveObjectDataRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManagePlusServer).SaveObjectData(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManagePlus_SaveObjectData_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManagePlusServer).SaveObjectData(ctx, req.(*SaveObjectDataRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedFrontendManagePlus_ServiceDesc is the grpc.ServiceDesc for SharedFrontendManagePlus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -322,6 +502,26 @@ var SharedFrontendManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GenerateQRCode",
 			Handler:    _SharedFrontendManagePlus_GenerateQRCode_Handler,
+		},
+		{
+			MethodName: "SetResourceAccess",
+			Handler:    _SharedFrontendManagePlus_SetResourceAccess_Handler,
+		},
+		{
+			MethodName: "AddDomainApp",
+			Handler:    _SharedFrontendManagePlus_AddDomainApp_Handler,
+		},
+		{
+			MethodName: "ListBindableSchemaVersion",
+			Handler:    _SharedFrontendManagePlus_ListBindableSchemaVersion_Handler,
+		},
+		{
+			MethodName: "GetObjectData",
+			Handler:    _SharedFrontendManagePlus_GetObjectData_Handler,
+		},
+		{
+			MethodName: "SaveObjectData",
+			Handler:    _SharedFrontendManagePlus_SaveObjectData_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

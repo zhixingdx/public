@@ -16,11 +16,12 @@ func ValidID(s string) bool {
 	return len(s) > 0 && len(s) <= 63 && utf8.ValidString(s) && strings.TrimSpace(s) == s && strings.IndexFunc(s, unicode.IsControl) < 0
 }
 
-// ActorType 表示经校验的发起者身份类别（终端用户 user、员工 staff、受控认证服务 service）。
+// ActorType 表示经校验的发起者身份类别（平台用户 user、租户成员 member、租户员工 staff、受控认证服务 service）。
 type ActorType string
 
 const (
 	ActorTypeUser    ActorType = "user"
+	ActorTypeMember  ActorType = "member"
 	ActorTypeStaff   ActorType = "staff"
 	ActorTypeService ActorType = "service"
 )
@@ -29,6 +30,7 @@ const (
 func (ActorType) Values() []string {
 	return []string{
 		string(ActorTypeUser),
+		string(ActorTypeMember),
 		string(ActorTypeStaff),
 		string(ActorTypeService),
 	}
@@ -46,11 +48,11 @@ type Actor struct {
 // ErrPersonRequired 表示调用方未提供可归属到个人的身份。
 var ErrPersonRequired = errors.New("valid staff or user identity required")
 
-// FromContext 仅接受可信调用方转发的人员身份。同一员工兼具用户身份时使用员工身份。
+// FromContext 仅接受可信调用方转发的人员身份。同时存在时员工身份优先于成员与平台用户身份。
 func FromContext(ctx context.Context) (Actor, error) {
 	md, _ := metadata.FromServerContext(ctx)
 	var actor Actor
-	for _, kind := range []string{"user", "staff"} {
+	for _, kind := range []string{"user", "member", "staff"} {
 		ids := md.Values("x-md-global-" + kind + "-id")
 		if len(ids) == 0 {
 			continue

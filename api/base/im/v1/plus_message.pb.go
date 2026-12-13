@@ -1173,10 +1173,10 @@ const file_base_im_v1_plus_message_proto_rawDesc = "" +
 	"\v_senderName\"\xd0\x02\n" +
 	"\x19SystemTenantNotifyRequest\x12#\n" +
 	"\asvcRole\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x1fR\asvcRole\x120\n" +
-	"\bstaffIDs\x18\x03 \x03(\tB\x14\xbaH\x11\x92\x01\x0e\b\x01\x10d\x18\x01\"\x06r\x04\x10\x01\x18\x0fR\bstaffIDs\x123\n" +
+	"\bstaffIDs\x18\x03 \x03(\tB\x14\xbaH\x11\x92\x01\x0e\b\x01\x10d\x18\x01\"\x06r\x04 \x01(\x0fR\bstaffIDs\x123\n" +
 	"\x06notice\x18\x04 \x01(\v2\x13.api.base.im.NoticeB\x06\xbaH\x03\xc8\x01\x01R\x06notice\x12#\n" +
 	"\buserName\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18?R\buserName\x125\n" +
-	"\x0eidempotencyKey\x18\x06 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01H\x00R\x0eidempotencyKey\x88\x01\x01\x128\n" +
+	"\x0eidempotencyKey\x18\x06 \x01(\tB\b\xbaH\x05r\x03(\x80\x01H\x00R\x0eidempotencyKey\x88\x01\x01\x128\n" +
 	"\abizCall\x18\a \x01(\v2\x16.api.apicommon.BizCallB\x06\xbaH\x03\xc8\x01\x01R\abizCallB\x11\n" +
 	"\x0f_idempotencyKey\"9\n" +
 	"\x17SystemTenantNotifyReply\x12\x1e\n" +
@@ -1192,7 +1192,7 @@ const file_base_im_v1_plus_message_proto_rawDesc = "" +
 	"\aimToken\x18\x01 \x01(\tR\aimToken\x12\x10\n" +
 	"\x03uid\x18\x02 \x01(\tR\x03uid\"\xb4\x03\n" +
 	"\"CreateGroupChatConversationRequest\x12#\n" +
-	"\astaffID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\astaffID\x12/\n" +
+	"\astaffID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\astaffID\x12/\n" +
 	"\rstaffTenantID\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\rstaffTenantID\x12\x1e\n" +
 	"\x04name\x18\x03 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\x04name\x12+\n" +
@@ -1210,7 +1210,7 @@ const file_base_im_v1_plus_message_proto_rawDesc = "" +
 	"\x06result\x18\x01 \x01(\bR\x06result\x12\x18\n" +
 	"\agroupID\x18\x02 \x01(\tR\agroupID\"\xbc\x01\n" +
 	"#DestroyGroupChatConversationRequest\x12#\n" +
-	"\astaffID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\astaffID\x12/\n" +
+	"\astaffID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\astaffID\x12/\n" +
 	"\rstaffTenantID\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\rstaffTenantID\x12?\n" +
 	"\abizCall\x18\x04 \x01(\v2\x1d.api.apicommon.BizCallRequestB\x06\xbaH\x03\xc8\x01\x01R\abizCall\";\n" +
 	"!DestroyGroupChatConversationReply\x12\x16\n" +
@@ -1219,7 +1219,7 @@ const file_base_im_v1_plus_message_proto_rawDesc = "" +
 	"\abizCall\x18\x05 \x01(\v2\x1d.api.apicommon.BizCallRequestB\x06\xbaH\x03\xc8\x01\x01R\abizCall\x12#\n" +
 	"\bpageSize\x18\x02 \x01(\rB\a\xbaH\x04*\x02\x18dR\bpageSize\x12 \n" +
 	"\x06cursor\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\x80 R\x06cursor\x12&\n" +
-	"\astaffID\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x0fH\x00R\astaffID\x88\x01\x01B\n" +
+	"\astaffID\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x0fH\x00R\astaffID\x88\x01\x01B\n" +
 	"\n" +
 	"\b_staffID\"\x81\x01\n" +
 	"\x13ConversationMessage\x12\x0e\n" +
@@ -1251,7 +1251,7 @@ const file_base_im_v1_plus_message_proto_rawDesc = "" +
 	"\x06sender\x18\x02 \x01(\tR\x06sender\x12\x1a\n" +
 	"\breceiver\x18\x03 \x01(\tR\breceiver\"\xae\x01\n" +
 	"\x15AddGroupMemberRequest\x12#\n" +
-	"\astaffID\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\astaffID\x12/\n" +
+	"\astaffID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\astaffID\x12/\n" +
 	"\rstaffTenantID\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18?R\rstaffTenantID\x12?\n" +
 	"\abizCall\x18\x04 \x01(\v2\x1d.api.apicommon.BizCallRequestB\x06\xbaH\x03\xc8\x01\x01R\abizCall\"/\n" +
 	"\x13AddGroupMemberReply\x12\x18\n" +

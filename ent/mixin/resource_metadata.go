@@ -43,26 +43,26 @@ func (ResourceMetadata) Fields() []ent.Field {
 	return []ent.Field{
 		field.String("space").
 			NotEmpty().
-			MaxLen(63).
+			MaxRuneLen(63).
 			Comment("行业或业务元数据空间").
 			Annotations(ann.Field{
 				PbIndex:   ResourceMetadataSpacePBIndex,
-				Validate:  "{max_len:63}",
+				Validate:  "{min_len:1,max_len:63}",
 				Query:     disabledQuery,
 				NotSearch: true,
 			}),
 		field.String("name").
 			NotEmpty().
-			MaxLen(63).
+			MaxRuneLen(63).
 			Comment("空间内元数据属性名").
 			Annotations(ann.Field{
 				PbIndex:   ResourceMetadataNamePBIndex,
-				Validate:  "{max_len:63}",
+				Validate:  "{min_len:1,max_len:63}",
 				Query:     disabledQuery,
 				NotSearch: true,
 			}),
 		field.String("value").
-			MaxLen(255).
+			MaxRuneLen(255).
 			Default("").
 			Comment("可检索的规范 ID 或 code，空串仅作为 document 行哨兵").
 			Annotations(ann.Field{

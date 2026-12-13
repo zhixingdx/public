@@ -6,28 +6,45 @@ option go_package = "github.com/zhixingdx/public/api/shared/calendar/v1;calendar
 option java_multiple_files = true;
 option java_package = "api.shared.calendar";
 
+import "google/api/annotations.proto";
 import "shared/calendar/v1/plus_message.proto";
 
 
 // SharedCalendarManagePlus 提供内网服务身份绑定的排程命令与查询。
 service SharedCalendarManagePlus {
   // 在管理范围内创建一个日历。
-  rpc CreateCalendar(CreateCalendarRequest) returns (WriteReply) {}
+  rpc CreateCalendar(CreateCalendarRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/admin/calendar/create" body: "*"};
+  }
   // 更新管理范围内日历的基础信息。
-  rpc UpdateCalendar(UpdateCalendarRequest) returns (WriteReply) {}
+  rpc UpdateCalendar(UpdateCalendarRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/admin/calendar/update" body: "*"};
+  }
   // 归档管理范围内的日历，使其退出正常使用状态。
-  rpc ArchiveCalendar(CalendarIDRequest) returns (WriteReply) {}
+  rpc ArchiveCalendar(CalendarIDRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/admin/calendar/archive" body: "*"};
+  }
   // 重新启用管理范围内已归档的日历。
-  rpc ActivateCalendar(CalendarIDRequest) returns (WriteReply) {}
+  rpc ActivateCalendar(CalendarIDRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/admin/calendar/activate" body: "*"};
+  }
   // 分页查询当前调用者具有管理权限的日历。
   rpc ListManageableCalendars(ListCalendarsRequest)
-      returns (CalendarPageReply) {}
+      returns (CalendarPageReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/admin/calendars" body: "*"};
+  }
   // 获取当前调用者具有管理权限的单个日历。
-  rpc GetManageableCalendar(CalendarIDRequest) returns (CalendarReply) {}
+  rpc GetManageableCalendar(CalendarIDRequest) returns (CalendarReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/admin/calendar/detail" body: "*"};
+  }
   // 分页查询当前调用者可管理日历中的 Event family。
-  rpc ListManageableEvents(ListEventsRequest) returns (EventPageReply) {}
+  rpc ListManageableEvents(ListEventsRequest) returns (EventPageReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/admin/events" body: "*"};
+  }
   // 获取当前调用者具有管理权限的单个 Event family。
-  rpc GetManageableEvent(EventIDRequest) returns (EventReply) {}
+  rpc GetManageableEvent(EventIDRequest) returns (EventReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/admin/event/detail" body: "*"};
+  }
   // 批量获取当前调用者具有管理权限的 Event family。
   rpc BatchGetManageableEvents(BatchGetEventsRequest)
       returns (BatchGetEventsReply) {}
@@ -41,39 +58,61 @@ service SharedCalendarManagePlus {
   rpc ReplayStageFollowingDraft(StageFollowingDraftRequest)
       returns (ReplayEventDraftReply) {}
   // 保存完整候选修订，不改变正式 Event、忙闲或提醒。
-  rpc SaveEventDraft(SaveEventDraftRequest) returns (EventDraftReply) {}
+  rpc SaveEventDraft(SaveEventDraftRequest) returns (EventDraftReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/admin/draft/save" body: "*"};
+  }
   // 使用 Calendar 原生 identity range
   // 规划器保存单次变化草稿。
   rpc StageOccurrenceDraft(StageOccurrenceDraftRequest)
-      returns (EventDraftReply) {}
+      returns (EventDraftReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/admin/draft/stageOccurrence" body: "*"};
+  }
   // 复用原生结构规划器暂存本次及以后变更。
   rpc StageFollowingDraft(StageFollowingDraftRequest)
-      returns (EventDraftReply) {}
+      returns (EventDraftReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/admin/draft/stageFollowing" body: "*"};
+  }
   // 保留历史，只把未开始的定时发生项写入候选草稿。
   rpc StageCancelFutureDraft(StageCancelFutureDraftRequest)
-      returns (EventDraftReply) {}
+      returns (EventDraftReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/admin/draft/stageCancelFuture" body: "*"};
+  }
   // 按稳定业务键读取待发布修订。
-  rpc GetEventDraftByBizCall(BizCallRequest) returns (EventDraftReply) {}
+  rpc GetEventDraftByBizCall(BizCallRequest) returns (EventDraftReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/admin/draft/detail" body: "*"};
+  }
   // 按日历分页读取待发布修订。
   rpc ListManageableEventDrafts(ListEventDraftsRequest)
-      returns (EventDraftPageReply) {}
+      returns (EventDraftPageReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/admin/drafts" body: "*"};
+  }
   // 在有限窗口投影候选日程。
   rpc ListManageableDraftOccurrences(ListDraftOccurrencesRequest)
-      returns (DraftOccurrenceListReply) {}
+      returns (DraftOccurrenceListReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/admin/draft/occurrences" body: "*"};
+  }
   // 在单事务中检查源版本与忙闲冲突后发布草稿。
   rpc PublishEventDraft(PublishEventDraftRequest) returns (WriteReply) {}
   // 在同一事务中发布同一日历内的有界草稿集合。
   rpc BatchPublishEventDrafts(BatchPublishEventDraftsRequest)
       returns (WriteReply) {}
   // 在一个事务内提交当前日历的全部草稿；超出安全预算则整单拒绝。
-  rpc PublishAllEventDrafts(PublishAllEventDraftsRequest) returns (WriteReply) {}
+  rpc PublishAllEventDrafts(PublishAllEventDraftsRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/admin/draft/publishAll" body: "*"};
+  }
   // 丢弃待发布修订，保持正式 Event 原样。
-  rpc DiscardEventDraft(DiscardEventDraftRequest) returns (WriteReply) {}
+  rpc DiscardEventDraft(DiscardEventDraftRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/admin/draft/discard" body: "*"};
+  }
   // 查询管理范围内指定窗口的日程实例。
   rpc ListManageableOccurrences(ListOccurrencesRequest)
-      returns (OccurrenceListReply) {}
+      returns (OccurrenceListReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/admin/occurrences" body: "*"};
+  }
   // 获取管理范围内由 occurrenceID 标识的日程实例。
-  rpc GetManageableOccurrence(OccurrenceIDRequest) returns (OccurrenceReply) {}
+  rpc GetManageableOccurrence(OccurrenceIDRequest) returns (OccurrenceReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/admin/occurrence/detail" body: "*"};
+  }
   // 读取已开始的执行会话；未开始时返回空 session。
   rpc GetOccurrenceSession(OccurrenceSessionRequest)
       returns (OccurrenceSessionReply) {}
@@ -101,9 +140,13 @@ service SharedCalendarManagePlus {
   // 将 Event family 迁移到另一个可管理日历。
   rpc MoveEventToCalendar(MoveEventToCalendarRequest) returns (WriteReply) {}
   // 取消整个 Event family 及其后续可见实例。
-  rpc CancelEvent(EventIDRequest) returns (WriteReply) {}
+  rpc CancelEvent(EventIDRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/admin/event/cancel" body: "*"};
+  }
   // 恢复已取消的 Event family。
-  rpc RestoreEvent(EventIDRequest) returns (WriteReply) {}
+  rpc RestoreEvent(EventIDRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/admin/event/restore" body: "*"};
+  }
   // 预览单次与重复 Event family 互转的影响范围。
   rpc PreviewConvertEvent(PreviewConvertEventRequest) returns (PreviewReply) {}
   // 按预览确认结果将单次事件转换为重复事件。
@@ -121,41 +164,67 @@ service SharedCalendarManagePlus {
   rpc ReplaceEventReminders(ReplaceRemindersRequest) returns (WriteReply) {}
   // 检查管理范围内资源和参与者的时间冲突。
   rpc CheckManageableConflicts(ManageableFreeBusyRequest)
-      returns (ConflictReply) {}
+      returns (ConflictReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/admin/conflicts" body: "*"};
+  }
   // 计算管理范围内资源和参与者的忙闲区间。
   rpc EvaluateManageableFreeBusy(ManageableFreeBusyRequest)
-      returns (FreeBusyReply) {}
+      returns (FreeBusyReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/admin/freeBusy" body: "*"};
+  }
   // 在管理范围和给定约束内查找可用时间段。
-  rpc FindManageableFreeSlots(FindFreeSlotsRequest) returns (FreeSlotsReply) {}
+  rpc FindManageableFreeSlots(FindFreeSlotsRequest) returns (FreeSlotsReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/admin/freeSlots" body: "*"};
+  }
   // 为当前登录主体创建个人日历。
-  rpc CreateMyCalendar(CreateMyCalendarRequest) returns (WriteReply) {}
+  rpc CreateMyCalendar(CreateMyCalendarRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/my/calendar/create" body: "*"};
+  }
   // 分页查询当前登录主体拥有的个人日历。
-  rpc ListMyCalendars(ListCalendarsRequest) returns (CalendarPageReply) {}
+  rpc ListMyCalendars(ListCalendarsRequest) returns (CalendarPageReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/my/calendars" body: "*"};
+  }
   // 获取当前登录主体拥有的单个个人日历。
-  rpc GetMyCalendar(CalendarIDRequest) returns (CalendarReply) {}
+  rpc GetMyCalendar(CalendarIDRequest) returns (CalendarReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/my/calendar/detail" body: "*"};
+  }
   // 更新当前登录主体拥有的个人日历。
-  rpc UpdateMyCalendar(UpdateCalendarRequest) returns (WriteReply) {}
+  rpc UpdateMyCalendar(UpdateCalendarRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/my/calendar/update" body: "*"};
+  }
   // 归档当前登录主体拥有的个人日历。
-  rpc ArchiveMyCalendar(CalendarIDRequest) returns (WriteReply) {}
+  rpc ArchiveMyCalendar(CalendarIDRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/my/calendar/archive" body: "*"};
+  }
   // 重新启用当前登录主体拥有的已归档日历。
-  rpc ActivateMyCalendar(CalendarIDRequest) returns (WriteReply) {}
+  rpc ActivateMyCalendar(CalendarIDRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/my/calendar/activate" body: "*"};
+  }
   // 分页查询当前登录主体有权访问的日历。
   rpc ListAccessibleCalendars(ListCalendarsRequest)
       returns (CalendarPageReply) {}
   // 获取当前登录主体有权访问的单个日历。
   rpc GetAccessibleCalendar(CalendarIDRequest) returns (CalendarReply) {}
   // 查询当前登录主体拥有日历中的日程实例。
-  rpc ListMyOccurrences(ListOccurrencesRequest) returns (OccurrenceListReply) {}
+  rpc ListMyOccurrences(ListOccurrencesRequest) returns (OccurrenceListReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/my/occurrences" body: "*"};
+  }
   // 获取当前登录主体拥有日历中的单个日程实例。
-  rpc GetMyOccurrence(OccurrenceIDRequest) returns (OccurrenceReply) {}
+  rpc GetMyOccurrence(OccurrenceIDRequest) returns (OccurrenceReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/my/occurrence/detail" body: "*"};
+  }
   // 批量获取当前登录主体拥有日历中的日程实例。
   rpc BatchGetMyOccurrences(BatchGetOccurrencesRequest)
       returns (BatchGetOccurrencesReply) {}
   // 查询当前登录主体有权访问的日程实例。
   rpc ListAccessibleOccurrences(ListOccurrencesRequest)
-      returns (OccurrenceListReply) {}
+      returns (OccurrenceListReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/accessible/occurrences" body: "*"};
+  }
   // 获取当前登录主体有权访问的单个日程实例。
-  rpc GetAccessibleOccurrence(OccurrenceIDRequest) returns (OccurrenceReply) {}
+  rpc GetAccessibleOccurrence(OccurrenceIDRequest) returns (OccurrenceReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/accessible/occurrence/detail" body: "*"};
+  }
   // 批量获取当前登录主体有权访问的日程实例。
   rpc BatchGetAccessibleOccurrences(BatchGetOccurrencesRequest)
       returns (BatchGetOccurrencesReply) {}
@@ -163,7 +232,9 @@ service SharedCalendarManagePlus {
   rpc ListAccessibleOccurrencesByAttendee(ListOccurrencesByAttendeeRequest)
       returns (OccurrenceListReply) {}
   // 计算当前登录主体在指定窗口内的忙闲状态。
-  rpc GetMyFreeBusy(FreeBusyRequest) returns (FreeBusyReply) {}
+  rpc GetMyFreeBusy(FreeBusyRequest) returns (FreeBusyReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/my/freeBusy" body: "*"};
+  }
   // 计算当前登录主体可访问日历的忙闲状态。
   rpc GetAccessibleCalendarFreeBusy(FreeBusyRequest) returns (FreeBusyReply) {}
   // 计算当前登录主体可访问参与者的忙闲状态。
@@ -172,16 +243,24 @@ service SharedCalendarManagePlus {
   rpc CheckAccessibleConflicts(FreeBusyRequest) returns (ConflictReply) {}
   // 更新当前登录主体对整个 Event family 的邀请响应。
   rpc RespondToMyEventInvitation(RespondInvitationRequest)
-      returns (WriteReply) {}
+      returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/my/invitation/event/respond" body: "*"};
+  }
   // 更新当前登录主体对单个日程实例的邀请响应。
   rpc RespondToMyOccurrenceInvitation(RespondInvitationRequest)
-      returns (WriteReply) {}
+      returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/my/invitation/occurrence/respond" body: "*"};
+  }
   // 仅调整指定日程实例的时间并保留系列其他实例。
   rpc RescheduleOccurrence(RescheduleOccurrenceRequest) returns (WriteReply) {}
   // 仅取消指定日程实例并保留系列其他实例。
-  rpc CancelOccurrence(OccurrenceIDRequest) returns (WriteReply) {}
+  rpc CancelOccurrence(OccurrenceIDRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/admin/occurrence/cancel" body: "*"};
+  }
   // 恢复系列中已单独取消的指定日程实例。
-  rpc RestoreOccurrence(OccurrenceIDRequest) returns (WriteReply) {}
+  rpc RestoreOccurrence(OccurrenceIDRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/admin/occurrence/restore" body: "*"};
+  }
   // 仅覆盖指定日程实例的内容字段。
   rpc UpdateOccurrenceContent(UpdateOccurrenceContentRequest)
       returns (WriteReply) {}
@@ -215,14 +294,31 @@ service SharedCalendarManagePlus {
       returns (AttachmentListReply) {}
   // 查询当前登录主体拥有 Event family 的附件。
   rpc ListMyEventAttachments(ListEventAttachmentsRequest)
-      returns (AttachmentListReply) {}
+      returns (AttachmentListReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/my/event/attachments" body: "*"};
+  }
   // 查询当前登录主体拥有实例的合并附件视图。
   rpc ListMyOccurrenceAttachments(ListOccurrenceAttachmentsRequest)
-      returns (AttachmentListReply) {}
+      returns (AttachmentListReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/my/occurrence/attachments" body: "*"};
+  }
   // 查询当前登录主体可访问 Event family 的附件。
   rpc ListAccessibleEventAttachments(ListEventAttachmentsRequest)
-      returns (AttachmentListReply) {}
+      returns (AttachmentListReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/accessible/event/attachments" body: "*"};
+  }
   // 查询当前登录主体可访问实例的合并附件视图。
   rpc ListAccessibleOccurrenceAttachments(ListOccurrenceAttachmentsRequest)
-      returns (AttachmentListReply) {}
+      returns (AttachmentListReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/accessible/occurrence/attachments" body: "*"};
+  }
+
+  // 在指定日历中创建单次或重复 Event family。
+  rpc CreateMyEvent(CreateEventRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/my/event/create" body: "*"};
+  }
+  // 仅调整指定日程实例的时间并保留系列其他实例。
+  rpc RescheduleMyOccurrence(RescheduleOccurrenceRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/my/occurrence/reschedule" body: "*"};
+  }
 }

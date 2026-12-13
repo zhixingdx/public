@@ -1730,7 +1730,7 @@ const file_base_device_v1_plus_message_proto_rawDesc = "" +
 	"!base/device/v1/plus_message.proto\x12\x0fapi.base.device\x1a\x1bapicommon/v1/biz_call.proto\x1a\x1bbuf/validate/validate.proto\"\x97\x02\n" +
 	"\x15RegisterCameraRequest\x12)\n" +
 	"\n" +
-	"deviceCode\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18@R\n" +
+	"deviceCode\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(@R\n" +
 	"deviceCode\x12\x1d\n" +
 	"\x04name\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18@R\x04name\x12%\n" +
 	"\x04kind\x18\x03 \x01(\tB\x11\xbaH\x0er\fR\x00R\x03ipcR\x03nvrR\x04kind\x12.\n" +
@@ -1738,7 +1738,7 @@ const file_base_device_v1_plus_message_proto_rawDesc = "" +
 	"\xbaH\a\x1a\x05\x18\x80\x02(\x00R\fchannelCount\x12W\n" +
 	"\x0eaccessProtocol\x18\x05 \x01(\x0e2%.api.base.device.CameraAccessProtocolB\b\xbaH\x05\x82\x01\x02\x10\x01R\x0eaccessProtocolJ\x04\b\x06\x10\a\"8\n" +
 	"\x0fCameraReference\x12%\n" +
-	"\bdeviceID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18 R\bdeviceID\"\xb8\x03\n" +
+	"\bdeviceID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01( R\bdeviceID\"\xb8\x03\n" +
 	"\x11RegistrationReply\x12\x1a\n" +
 	"\bdeviceID\x18\x01 \x01(\tR\bdeviceID\x12 \n" +
 	"\vsipServerID\x18\x02 \x01(\tR\vsipServerID\x12\x1c\n" +
@@ -1766,13 +1766,13 @@ const file_base_device_v1_plus_message_proto_rawDesc = "" +
 	"\x05state\x18\x01 \x01(\tR\x05state\x12:\n" +
 	"\bchannels\x18\x02 \x03(\v2\x1e.api.base.device.CameraChannelR\bchannels\"f\n" +
 	"\x13CameraStreamRequest\x12%\n" +
-	"\bdeviceID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18 R\bdeviceID\x12(\n" +
+	"\bdeviceID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01( R\bdeviceID\x12(\n" +
 	"\tchannelID\x18\x02 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\tchannelID\"\xee\x01\n" +
+	"\xbaH\ar\x05 \x01(\x80\x01R\tchannelID\"\xee\x01\n" +
 	"\x0fRecordingWindow\x12%\n" +
-	"\bdeviceID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18 R\bdeviceID\x12(\n" +
+	"\bdeviceID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01( R\bdeviceID\x12(\n" +
 	"\tchannelID\x18\x02 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\tchannelID\x12D\n" +
+	"\xbaH\ar\x05 \x01(\x80\x01R\tchannelID\x12D\n" +
 	"\x06source\x18\x03 \x01(\x0e2 .api.base.device.RecordingSourceB\n" +
 	"\xbaH\a\x82\x01\x04\x10\x01 \x00R\x06source\x12#\n" +
 	"\bstartSec\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\bstartSec\x12\x1f\n" +
@@ -1798,7 +1798,7 @@ const file_base_device_v1_plus_message_proto_rawDesc = "" +
 	"\bcoverage\x18\x04 \x03(\v2!.api.base.device.RecordedIntervalR\bcoverage\x12 \n" +
 	"\vdownloadURL\x18\x05 \x01(\tR\vdownloadURLJ\x04\b\x03\x10\x04R\tobjectKey\"G\n" +
 	"\x1eReportTerminalHeartbeatRequest\x12%\n" +
-	"\bdeviceID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18IR\bdeviceID\"\x8e\x01\n" +
+	"\bdeviceID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(IR\bdeviceID\"\x8e\x01\n" +
 	"\x0eDevicePresence\x12\x1a\n" +
 	"\bdeviceID\x18\x01 \x01(\tR\bdeviceID\x12:\n" +
 	"\x05state\x18\x02 \x01(\x0e2$.api.base.device.DevicePresenceStateR\x05state\x12$\n" +

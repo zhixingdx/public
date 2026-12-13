@@ -20,7 +20,6 @@ const _ = grpc.SupportPackageIsVersion9
 
 const (
 	BaseArtifactManagePlus_CreateTask_FullMethodName         = "/api.base.artifact.BaseArtifactManagePlus/CreateTask"
-	BaseArtifactManagePlus_ListTasks_FullMethodName          = "/api.base.artifact.BaseArtifactManagePlus/ListTasks"
 	BaseArtifactManagePlus_GetTask_FullMethodName            = "/api.base.artifact.BaseArtifactManagePlus/GetTask"
 	BaseArtifactManagePlus_CancelTask_FullMethodName         = "/api.base.artifact.BaseArtifactManagePlus/CancelTask"
 	BaseArtifactManagePlus_RetryTask_FullMethodName          = "/api.base.artifact.BaseArtifactManagePlus/RetryTask"
@@ -37,8 +36,6 @@ const (
 type BaseArtifactManagePlusClient interface {
 	// 创建平台管理侧产物处理任务。
 	CreateTask(ctx context.Context, in *CreateManagedArtifactTaskRequest, opts ...grpc.CallOption) (*ArtifactTaskDetailReply, error)
-	// 分页查询产物处理任务列表。
-	ListTasks(ctx context.Context, in *ListArtifactTaskRequest, opts ...grpc.CallOption) (*ArtifactTaskListReply, error)
 	// 查询单个产物处理任务详情与运行状态。
 	GetTask(ctx context.Context, in *OneArtifactTaskRequest, opts ...grpc.CallOption) (*ArtifactTaskRuntimeReply, error)
 	// 取消运行中的产物处理任务。
@@ -65,16 +62,6 @@ func (c *baseArtifactManagePlusClient) CreateTask(ctx context.Context, in *Creat
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ArtifactTaskDetailReply)
 	err := c.cc.Invoke(ctx, BaseArtifactManagePlus_CreateTask_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseArtifactManagePlusClient) ListTasks(ctx context.Context, in *ListArtifactTaskRequest, opts ...grpc.CallOption) (*ArtifactTaskListReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ArtifactTaskListReply)
-	err := c.cc.Invoke(ctx, BaseArtifactManagePlus_ListTasks_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -149,8 +136,6 @@ func (c *baseArtifactManagePlusClient) TestStorageProfile(ctx context.Context, i
 type BaseArtifactManagePlusServer interface {
 	// 创建平台管理侧产物处理任务。
 	CreateTask(context.Context, *CreateManagedArtifactTaskRequest) (*ArtifactTaskDetailReply, error)
-	// 分页查询产物处理任务列表。
-	ListTasks(context.Context, *ListArtifactTaskRequest) (*ArtifactTaskListReply, error)
 	// 查询单个产物处理任务详情与运行状态。
 	GetTask(context.Context, *OneArtifactTaskRequest) (*ArtifactTaskRuntimeReply, error)
 	// 取消运行中的产物处理任务。
@@ -175,9 +160,6 @@ type UnimplementedBaseArtifactManagePlusServer struct{}
 
 func (UnimplementedBaseArtifactManagePlusServer) CreateTask(context.Context, *CreateManagedArtifactTaskRequest) (*ArtifactTaskDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateTask not implemented")
-}
-func (UnimplementedBaseArtifactManagePlusServer) ListTasks(context.Context, *ListArtifactTaskRequest) (*ArtifactTaskListReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListTasks not implemented")
 }
 func (UnimplementedBaseArtifactManagePlusServer) GetTask(context.Context, *OneArtifactTaskRequest) (*ArtifactTaskRuntimeReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetTask not implemented")
@@ -233,24 +215,6 @@ func _BaseArtifactManagePlus_CreateTask_Handler(srv interface{}, ctx context.Con
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseArtifactManagePlusServer).CreateTask(ctx, req.(*CreateManagedArtifactTaskRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseArtifactManagePlus_ListTasks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListArtifactTaskRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseArtifactManagePlusServer).ListTasks(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseArtifactManagePlus_ListTasks_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseArtifactManagePlusServer).ListTasks(ctx, req.(*ListArtifactTaskRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -373,10 +337,6 @@ var BaseArtifactManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CreateTask",
 			Handler:    _BaseArtifactManagePlus_CreateTask_Handler,
-		},
-		{
-			MethodName: "ListTasks",
-			Handler:    _BaseArtifactManagePlus_ListTasks_Handler,
 		},
 		{
 			MethodName: "GetTask",

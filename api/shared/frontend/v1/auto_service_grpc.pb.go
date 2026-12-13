@@ -25,6 +25,16 @@ const _ = grpc.SupportPackageIsVersion9
 
 const (
 	SharedFrontendManage_Health_FullMethodName                        = "/api.shared.frontend.SharedFrontendManage/Health"
+	SharedFrontendManage_RestoreApp_FullMethodName                    = "/api.shared.frontend.SharedFrontendManage/RestoreApp"
+	SharedFrontendManage_DetailApp_FullMethodName                     = "/api.shared.frontend.SharedFrontendManage/DetailApp"
+	SharedFrontendManage_MultiApp_FullMethodName                      = "/api.shared.frontend.SharedFrontendManage/MultiApp"
+	SharedFrontendManage_DelApp_FullMethodName                        = "/api.shared.frontend.SharedFrontendManage/DelApp"
+	SharedFrontendManage_QueryOneApp_FullMethodName                   = "/api.shared.frontend.SharedFrontendManage/QueryOneApp"
+	SharedFrontendManage_QueryApp_FullMethodName                      = "/api.shared.frontend.SharedFrontendManage/QueryApp"
+	SharedFrontendManage_CountApp_FullMethodName                      = "/api.shared.frontend.SharedFrontendManage/CountApp"
+	SharedFrontendManage_ListApp_FullMethodName                       = "/api.shared.frontend.SharedFrontendManage/ListApp"
+	SharedFrontendManage_EnableApp_FullMethodName                     = "/api.shared.frontend.SharedFrontendManage/EnableApp"
+	SharedFrontendManage_DisableApp_FullMethodName                    = "/api.shared.frontend.SharedFrontendManage/DisableApp"
 	SharedFrontendManage_AddApp_FullMethodName                        = "/api.shared.frontend.SharedFrontendManage/AddApp"
 	SharedFrontendManage_AddAppDraft_FullMethodName                   = "/api.shared.frontend.SharedFrontendManage/AddAppDraft"
 	SharedFrontendManage_EditAppDraft_FullMethodName                  = "/api.shared.frontend.SharedFrontendManage/EditAppDraft"
@@ -32,7 +42,23 @@ const (
 	SharedFrontendManage_DelAppDraft_FullMethodName                   = "/api.shared.frontend.SharedFrontendManage/DelAppDraft"
 	SharedFrontendManage_DeprecateAppVersion_FullMethodName           = "/api.shared.frontend.SharedFrontendManage/DeprecateAppVersion"
 	SharedFrontendManage_ActivateAppVersion_FullMethodName            = "/api.shared.frontend.SharedFrontendManage/ActivateAppVersion"
+	SharedFrontendManage_DetailAppVersion_FullMethodName              = "/api.shared.frontend.SharedFrontendManage/DetailAppVersion"
+	SharedFrontendManage_MultiAppVersion_FullMethodName               = "/api.shared.frontend.SharedFrontendManage/MultiAppVersion"
+	SharedFrontendManage_QueryOneAppVersion_FullMethodName            = "/api.shared.frontend.SharedFrontendManage/QueryOneAppVersion"
+	SharedFrontendManage_QueryAppVersion_FullMethodName               = "/api.shared.frontend.SharedFrontendManage/QueryAppVersion"
+	SharedFrontendManage_CountAppVersion_FullMethodName               = "/api.shared.frontend.SharedFrontendManage/CountAppVersion"
+	SharedFrontendManage_ListAppVersion_FullMethodName                = "/api.shared.frontend.SharedFrontendManage/ListAppVersion"
 	SharedFrontendManage_EditAppVersionMetadata_FullMethodName        = "/api.shared.frontend.SharedFrontendManage/EditAppVersionMetadata"
+	SharedFrontendManage_RestoreDataSchema_FullMethodName             = "/api.shared.frontend.SharedFrontendManage/RestoreDataSchema"
+	SharedFrontendManage_DetailDataSchema_FullMethodName              = "/api.shared.frontend.SharedFrontendManage/DetailDataSchema"
+	SharedFrontendManage_MultiDataSchema_FullMethodName               = "/api.shared.frontend.SharedFrontendManage/MultiDataSchema"
+	SharedFrontendManage_DelDataSchema_FullMethodName                 = "/api.shared.frontend.SharedFrontendManage/DelDataSchema"
+	SharedFrontendManage_QueryOneDataSchema_FullMethodName            = "/api.shared.frontend.SharedFrontendManage/QueryOneDataSchema"
+	SharedFrontendManage_QueryDataSchema_FullMethodName               = "/api.shared.frontend.SharedFrontendManage/QueryDataSchema"
+	SharedFrontendManage_CountDataSchema_FullMethodName               = "/api.shared.frontend.SharedFrontendManage/CountDataSchema"
+	SharedFrontendManage_ListDataSchema_FullMethodName                = "/api.shared.frontend.SharedFrontendManage/ListDataSchema"
+	SharedFrontendManage_EnableDataSchema_FullMethodName              = "/api.shared.frontend.SharedFrontendManage/EnableDataSchema"
+	SharedFrontendManage_DisableDataSchema_FullMethodName             = "/api.shared.frontend.SharedFrontendManage/DisableDataSchema"
 	SharedFrontendManage_AddDataSchema_FullMethodName                 = "/api.shared.frontend.SharedFrontendManage/AddDataSchema"
 	SharedFrontendManage_AddDataSchemaDraft_FullMethodName            = "/api.shared.frontend.SharedFrontendManage/AddDataSchemaDraft"
 	SharedFrontendManage_EditDataSchemaDraft_FullMethodName           = "/api.shared.frontend.SharedFrontendManage/EditDataSchemaDraft"
@@ -40,6 +66,16 @@ const (
 	SharedFrontendManage_DelDataSchemaDraft_FullMethodName            = "/api.shared.frontend.SharedFrontendManage/DelDataSchemaDraft"
 	SharedFrontendManage_DeprecateDataSchemaVersion_FullMethodName    = "/api.shared.frontend.SharedFrontendManage/DeprecateDataSchemaVersion"
 	SharedFrontendManage_ActivateDataSchemaVersion_FullMethodName     = "/api.shared.frontend.SharedFrontendManage/ActivateDataSchemaVersion"
+	SharedFrontendManage_RestoreDictionary_FullMethodName             = "/api.shared.frontend.SharedFrontendManage/RestoreDictionary"
+	SharedFrontendManage_DetailDictionary_FullMethodName              = "/api.shared.frontend.SharedFrontendManage/DetailDictionary"
+	SharedFrontendManage_MultiDictionary_FullMethodName               = "/api.shared.frontend.SharedFrontendManage/MultiDictionary"
+	SharedFrontendManage_DelDictionary_FullMethodName                 = "/api.shared.frontend.SharedFrontendManage/DelDictionary"
+	SharedFrontendManage_QueryOneDictionary_FullMethodName            = "/api.shared.frontend.SharedFrontendManage/QueryOneDictionary"
+	SharedFrontendManage_QueryDictionary_FullMethodName               = "/api.shared.frontend.SharedFrontendManage/QueryDictionary"
+	SharedFrontendManage_CountDictionary_FullMethodName               = "/api.shared.frontend.SharedFrontendManage/CountDictionary"
+	SharedFrontendManage_ListDictionary_FullMethodName                = "/api.shared.frontend.SharedFrontendManage/ListDictionary"
+	SharedFrontendManage_EnableDictionary_FullMethodName              = "/api.shared.frontend.SharedFrontendManage/EnableDictionary"
+	SharedFrontendManage_DisableDictionary_FullMethodName             = "/api.shared.frontend.SharedFrontendManage/DisableDictionary"
 	SharedFrontendManage_AddDictionary_FullMethodName                 = "/api.shared.frontend.SharedFrontendManage/AddDictionary"
 	SharedFrontendManage_AddDictionaryDraft_FullMethodName            = "/api.shared.frontend.SharedFrontendManage/AddDictionaryDraft"
 	SharedFrontendManage_EditDictionaryDraft_FullMethodName           = "/api.shared.frontend.SharedFrontendManage/EditDictionaryDraft"
@@ -47,7 +83,23 @@ const (
 	SharedFrontendManage_DelDictionaryDraft_FullMethodName            = "/api.shared.frontend.SharedFrontendManage/DelDictionaryDraft"
 	SharedFrontendManage_DeprecateDictionaryVersion_FullMethodName    = "/api.shared.frontend.SharedFrontendManage/DeprecateDictionaryVersion"
 	SharedFrontendManage_ActivateDictionaryVersion_FullMethodName     = "/api.shared.frontend.SharedFrontendManage/ActivateDictionaryVersion"
+	SharedFrontendManage_DetailDictionaryVersion_FullMethodName       = "/api.shared.frontend.SharedFrontendManage/DetailDictionaryVersion"
+	SharedFrontendManage_MultiDictionaryVersion_FullMethodName        = "/api.shared.frontend.SharedFrontendManage/MultiDictionaryVersion"
+	SharedFrontendManage_QueryOneDictionaryVersion_FullMethodName     = "/api.shared.frontend.SharedFrontendManage/QueryOneDictionaryVersion"
+	SharedFrontendManage_QueryDictionaryVersion_FullMethodName        = "/api.shared.frontend.SharedFrontendManage/QueryDictionaryVersion"
+	SharedFrontendManage_CountDictionaryVersion_FullMethodName        = "/api.shared.frontend.SharedFrontendManage/CountDictionaryVersion"
+	SharedFrontendManage_ListDictionaryVersion_FullMethodName         = "/api.shared.frontend.SharedFrontendManage/ListDictionaryVersion"
 	SharedFrontendManage_EditDictionaryVersionMetadata_FullMethodName = "/api.shared.frontend.SharedFrontendManage/EditDictionaryVersionMetadata"
+	SharedFrontendManage_RestoreEntity_FullMethodName                 = "/api.shared.frontend.SharedFrontendManage/RestoreEntity"
+	SharedFrontendManage_DetailEntity_FullMethodName                  = "/api.shared.frontend.SharedFrontendManage/DetailEntity"
+	SharedFrontendManage_MultiEntity_FullMethodName                   = "/api.shared.frontend.SharedFrontendManage/MultiEntity"
+	SharedFrontendManage_DelEntity_FullMethodName                     = "/api.shared.frontend.SharedFrontendManage/DelEntity"
+	SharedFrontendManage_QueryOneEntity_FullMethodName                = "/api.shared.frontend.SharedFrontendManage/QueryOneEntity"
+	SharedFrontendManage_QueryEntity_FullMethodName                   = "/api.shared.frontend.SharedFrontendManage/QueryEntity"
+	SharedFrontendManage_CountEntity_FullMethodName                   = "/api.shared.frontend.SharedFrontendManage/CountEntity"
+	SharedFrontendManage_ListEntity_FullMethodName                    = "/api.shared.frontend.SharedFrontendManage/ListEntity"
+	SharedFrontendManage_EnableEntity_FullMethodName                  = "/api.shared.frontend.SharedFrontendManage/EnableEntity"
+	SharedFrontendManage_DisableEntity_FullMethodName                 = "/api.shared.frontend.SharedFrontendManage/DisableEntity"
 	SharedFrontendManage_AddEntity_FullMethodName                     = "/api.shared.frontend.SharedFrontendManage/AddEntity"
 	SharedFrontendManage_AddEntityDraft_FullMethodName                = "/api.shared.frontend.SharedFrontendManage/AddEntityDraft"
 	SharedFrontendManage_EditEntityDraft_FullMethodName               = "/api.shared.frontend.SharedFrontendManage/EditEntityDraft"
@@ -55,7 +107,23 @@ const (
 	SharedFrontendManage_DelEntityDraft_FullMethodName                = "/api.shared.frontend.SharedFrontendManage/DelEntityDraft"
 	SharedFrontendManage_DeprecateEntityVersion_FullMethodName        = "/api.shared.frontend.SharedFrontendManage/DeprecateEntityVersion"
 	SharedFrontendManage_ActivateEntityVersion_FullMethodName         = "/api.shared.frontend.SharedFrontendManage/ActivateEntityVersion"
+	SharedFrontendManage_DetailEntityVersion_FullMethodName           = "/api.shared.frontend.SharedFrontendManage/DetailEntityVersion"
+	SharedFrontendManage_MultiEntityVersion_FullMethodName            = "/api.shared.frontend.SharedFrontendManage/MultiEntityVersion"
+	SharedFrontendManage_QueryOneEntityVersion_FullMethodName         = "/api.shared.frontend.SharedFrontendManage/QueryOneEntityVersion"
+	SharedFrontendManage_QueryEntityVersion_FullMethodName            = "/api.shared.frontend.SharedFrontendManage/QueryEntityVersion"
+	SharedFrontendManage_CountEntityVersion_FullMethodName            = "/api.shared.frontend.SharedFrontendManage/CountEntityVersion"
+	SharedFrontendManage_ListEntityVersion_FullMethodName             = "/api.shared.frontend.SharedFrontendManage/ListEntityVersion"
 	SharedFrontendManage_EditEntityVersionMetadata_FullMethodName     = "/api.shared.frontend.SharedFrontendManage/EditEntityVersionMetadata"
+	SharedFrontendManage_RestoreObject_FullMethodName                 = "/api.shared.frontend.SharedFrontendManage/RestoreObject"
+	SharedFrontendManage_DetailObject_FullMethodName                  = "/api.shared.frontend.SharedFrontendManage/DetailObject"
+	SharedFrontendManage_MultiObject_FullMethodName                   = "/api.shared.frontend.SharedFrontendManage/MultiObject"
+	SharedFrontendManage_DelObject_FullMethodName                     = "/api.shared.frontend.SharedFrontendManage/DelObject"
+	SharedFrontendManage_QueryOneObject_FullMethodName                = "/api.shared.frontend.SharedFrontendManage/QueryOneObject"
+	SharedFrontendManage_QueryObject_FullMethodName                   = "/api.shared.frontend.SharedFrontendManage/QueryObject"
+	SharedFrontendManage_CountObject_FullMethodName                   = "/api.shared.frontend.SharedFrontendManage/CountObject"
+	SharedFrontendManage_ListObject_FullMethodName                    = "/api.shared.frontend.SharedFrontendManage/ListObject"
+	SharedFrontendManage_EnableObject_FullMethodName                  = "/api.shared.frontend.SharedFrontendManage/EnableObject"
+	SharedFrontendManage_DisableObject_FullMethodName                 = "/api.shared.frontend.SharedFrontendManage/DisableObject"
 	SharedFrontendManage_AddObject_FullMethodName                     = "/api.shared.frontend.SharedFrontendManage/AddObject"
 	SharedFrontendManage_AddObjectDraft_FullMethodName                = "/api.shared.frontend.SharedFrontendManage/AddObjectDraft"
 	SharedFrontendManage_EditObjectDraft_FullMethodName               = "/api.shared.frontend.SharedFrontendManage/EditObjectDraft"
@@ -63,8 +131,30 @@ const (
 	SharedFrontendManage_DelObjectDraft_FullMethodName                = "/api.shared.frontend.SharedFrontendManage/DelObjectDraft"
 	SharedFrontendManage_DeprecateObjectVersion_FullMethodName        = "/api.shared.frontend.SharedFrontendManage/DeprecateObjectVersion"
 	SharedFrontendManage_ActivateObjectVersion_FullMethodName         = "/api.shared.frontend.SharedFrontendManage/ActivateObjectVersion"
+	SharedFrontendManage_DetailObjectVersion_FullMethodName           = "/api.shared.frontend.SharedFrontendManage/DetailObjectVersion"
+	SharedFrontendManage_MultiObjectVersion_FullMethodName            = "/api.shared.frontend.SharedFrontendManage/MultiObjectVersion"
+	SharedFrontendManage_QueryOneObjectVersion_FullMethodName         = "/api.shared.frontend.SharedFrontendManage/QueryOneObjectVersion"
+	SharedFrontendManage_QueryObjectVersion_FullMethodName            = "/api.shared.frontend.SharedFrontendManage/QueryObjectVersion"
+	SharedFrontendManage_CountObjectVersion_FullMethodName            = "/api.shared.frontend.SharedFrontendManage/CountObjectVersion"
+	SharedFrontendManage_ListObjectVersion_FullMethodName             = "/api.shared.frontend.SharedFrontendManage/ListObjectVersion"
 	SharedFrontendManage_EditObjectVersionMetadata_FullMethodName     = "/api.shared.frontend.SharedFrontendManage/EditObjectVersionMetadata"
+	SharedFrontendManage_DetailSchemaVersion_FullMethodName           = "/api.shared.frontend.SharedFrontendManage/DetailSchemaVersion"
+	SharedFrontendManage_MultiSchemaVersion_FullMethodName            = "/api.shared.frontend.SharedFrontendManage/MultiSchemaVersion"
+	SharedFrontendManage_QueryOneSchemaVersion_FullMethodName         = "/api.shared.frontend.SharedFrontendManage/QueryOneSchemaVersion"
+	SharedFrontendManage_QuerySchemaVersion_FullMethodName            = "/api.shared.frontend.SharedFrontendManage/QuerySchemaVersion"
+	SharedFrontendManage_CountSchemaVersion_FullMethodName            = "/api.shared.frontend.SharedFrontendManage/CountSchemaVersion"
+	SharedFrontendManage_ListSchemaVersion_FullMethodName             = "/api.shared.frontend.SharedFrontendManage/ListSchemaVersion"
 	SharedFrontendManage_EditSchemaVersionMetadata_FullMethodName     = "/api.shared.frontend.SharedFrontendManage/EditSchemaVersionMetadata"
+	SharedFrontendManage_RestoreView_FullMethodName                   = "/api.shared.frontend.SharedFrontendManage/RestoreView"
+	SharedFrontendManage_DetailView_FullMethodName                    = "/api.shared.frontend.SharedFrontendManage/DetailView"
+	SharedFrontendManage_MultiView_FullMethodName                     = "/api.shared.frontend.SharedFrontendManage/MultiView"
+	SharedFrontendManage_DelView_FullMethodName                       = "/api.shared.frontend.SharedFrontendManage/DelView"
+	SharedFrontendManage_QueryOneView_FullMethodName                  = "/api.shared.frontend.SharedFrontendManage/QueryOneView"
+	SharedFrontendManage_QueryView_FullMethodName                     = "/api.shared.frontend.SharedFrontendManage/QueryView"
+	SharedFrontendManage_CountView_FullMethodName                     = "/api.shared.frontend.SharedFrontendManage/CountView"
+	SharedFrontendManage_ListView_FullMethodName                      = "/api.shared.frontend.SharedFrontendManage/ListView"
+	SharedFrontendManage_EnableView_FullMethodName                    = "/api.shared.frontend.SharedFrontendManage/EnableView"
+	SharedFrontendManage_DisableView_FullMethodName                   = "/api.shared.frontend.SharedFrontendManage/DisableView"
 	SharedFrontendManage_AddView_FullMethodName                       = "/api.shared.frontend.SharedFrontendManage/AddView"
 	SharedFrontendManage_AddViewDraft_FullMethodName                  = "/api.shared.frontend.SharedFrontendManage/AddViewDraft"
 	SharedFrontendManage_EditViewDraft_FullMethodName                 = "/api.shared.frontend.SharedFrontendManage/EditViewDraft"
@@ -72,6 +162,12 @@ const (
 	SharedFrontendManage_DelViewDraft_FullMethodName                  = "/api.shared.frontend.SharedFrontendManage/DelViewDraft"
 	SharedFrontendManage_DeprecateViewVersion_FullMethodName          = "/api.shared.frontend.SharedFrontendManage/DeprecateViewVersion"
 	SharedFrontendManage_ActivateViewVersion_FullMethodName           = "/api.shared.frontend.SharedFrontendManage/ActivateViewVersion"
+	SharedFrontendManage_DetailViewVersion_FullMethodName             = "/api.shared.frontend.SharedFrontendManage/DetailViewVersion"
+	SharedFrontendManage_MultiViewVersion_FullMethodName              = "/api.shared.frontend.SharedFrontendManage/MultiViewVersion"
+	SharedFrontendManage_QueryOneViewVersion_FullMethodName           = "/api.shared.frontend.SharedFrontendManage/QueryOneViewVersion"
+	SharedFrontendManage_QueryViewVersion_FullMethodName              = "/api.shared.frontend.SharedFrontendManage/QueryViewVersion"
+	SharedFrontendManage_CountViewVersion_FullMethodName              = "/api.shared.frontend.SharedFrontendManage/CountViewVersion"
+	SharedFrontendManage_ListViewVersion_FullMethodName               = "/api.shared.frontend.SharedFrontendManage/ListViewVersion"
 	SharedFrontendManage_EditViewVersionMetadata_FullMethodName       = "/api.shared.frontend.SharedFrontendManage/EditViewVersionMetadata"
 )
 
@@ -81,6 +177,26 @@ const (
 type SharedFrontendManageClient interface {
 	// 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
+	// 恢复App归档
+	RestoreApp(ctx context.Context, in *RestoreAppRequest, opts ...grpc.CallOption) (*AppDetailReply, error)
+	// 获取App详情
+	DetailApp(ctx context.Context, in *OneAppRequest, opts ...grpc.CallOption) (*AppDetailReply, error)
+	// 获取多个App详情
+	MultiApp(ctx context.Context, in *MultiAppRequest, opts ...grpc.CallOption) (*AppMultiReply, error)
+	// 批量删除App
+	DelApp(ctx context.Context, in *MultiAppRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 查询单个App
+	QueryOneApp(ctx context.Context, in *QueryAppRequest, opts ...grpc.CallOption) (*AppDetailReply, error)
+	// 查询App
+	QueryApp(ctx context.Context, in *QueryAppRequest, opts ...grpc.CallOption) (*AppRowsReply, error)
+	// 查询App数量
+	CountApp(ctx context.Context, in *QueryAppRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取App列表
+	ListApp(ctx context.Context, in *ListAppRequest, opts ...grpc.CallOption) (*AppListReply, error)
+	// 批量启用App
+	EnableApp(ctx context.Context, in *MultiAppRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 批量禁用App
+	DisableApp(ctx context.Context, in *MultiAppRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 创建资源及首个草稿
 	AddApp(ctx context.Context, in *AddAppRequest, opts ...grpc.CallOption) (*AppDetailReply, error)
 	// 创建或克隆新草稿
@@ -95,8 +211,40 @@ type SharedFrontendManageClient interface {
 	DeprecateAppVersion(ctx context.Context, in *OneAppVersionRequest, opts ...grpc.CallOption) (*AppDetailReply, error)
 	// 激活历史发布版本，保留原修订号和当前草稿
 	ActivateAppVersion(ctx context.Context, in *ActivateAppVersionRequest, opts ...grpc.CallOption) (*AppDetailReply, error)
+	// 获取App版本详情
+	DetailAppVersion(ctx context.Context, in *OneAppVersionRequest, opts ...grpc.CallOption) (*AppVersionDetailReply, error)
+	// 获取多个App版本详情
+	MultiAppVersion(ctx context.Context, in *MultiAppVersionRequest, opts ...grpc.CallOption) (*AppVersionMultiReply, error)
+	// 查询单个App版本
+	QueryOneAppVersion(ctx context.Context, in *QueryAppVersionRequest, opts ...grpc.CallOption) (*AppVersionDetailReply, error)
+	// 查询App版本
+	QueryAppVersion(ctx context.Context, in *QueryAppVersionRequest, opts ...grpc.CallOption) (*AppVersionRowsReply, error)
+	// 查询App版本数量
+	CountAppVersion(ctx context.Context, in *QueryAppVersionRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取App版本列表
+	ListAppVersion(ctx context.Context, in *ListAppVersionRequest, opts ...grpc.CallOption) (*AppVersionListReply, error)
 	// 编辑版本控制元数据
 	EditAppVersionMetadata(ctx context.Context, in *EditAppVersionMetadataRequest, opts ...grpc.CallOption) (*AppVersionDetailReply, error)
+	// 恢复数据 Schema归档
+	RestoreDataSchema(ctx context.Context, in *RestoreDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error)
+	// 获取数据 Schema详情
+	DetailDataSchema(ctx context.Context, in *OneDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error)
+	// 获取多个数据 Schema详情
+	MultiDataSchema(ctx context.Context, in *MultiDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaMultiReply, error)
+	// 批量删除数据 Schema
+	DelDataSchema(ctx context.Context, in *MultiDataSchemaRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 查询单个数据 Schema
+	QueryOneDataSchema(ctx context.Context, in *QueryDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error)
+	// 查询数据 Schema
+	QueryDataSchema(ctx context.Context, in *QueryDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaRowsReply, error)
+	// 查询数据 Schema数量
+	CountDataSchema(ctx context.Context, in *QueryDataSchemaRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取数据 Schema列表
+	ListDataSchema(ctx context.Context, in *ListDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaListReply, error)
+	// 批量启用数据 Schema
+	EnableDataSchema(ctx context.Context, in *MultiDataSchemaRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 批量禁用数据 Schema
+	DisableDataSchema(ctx context.Context, in *MultiDataSchemaRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 创建资源及首个草稿
 	AddDataSchema(ctx context.Context, in *AddDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error)
 	// 创建或克隆新草稿
@@ -111,6 +259,26 @@ type SharedFrontendManageClient interface {
 	DeprecateDataSchemaVersion(ctx context.Context, in *OneSchemaVersionRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error)
 	// 激活历史发布版本，保留原修订号和当前草稿
 	ActivateDataSchemaVersion(ctx context.Context, in *ActivateDataSchemaVersionRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error)
+	// 恢复租户字典归档
+	RestoreDictionary(ctx context.Context, in *RestoreDictionaryRequest, opts ...grpc.CallOption) (*DictionaryDetailReply, error)
+	// 获取租户字典详情
+	DetailDictionary(ctx context.Context, in *OneDictionaryRequest, opts ...grpc.CallOption) (*DictionaryDetailReply, error)
+	// 获取多个租户字典详情
+	MultiDictionary(ctx context.Context, in *MultiDictionaryRequest, opts ...grpc.CallOption) (*DictionaryMultiReply, error)
+	// 批量删除租户字典
+	DelDictionary(ctx context.Context, in *MultiDictionaryRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 查询单个租户字典
+	QueryOneDictionary(ctx context.Context, in *QueryDictionaryRequest, opts ...grpc.CallOption) (*DictionaryDetailReply, error)
+	// 查询租户字典
+	QueryDictionary(ctx context.Context, in *QueryDictionaryRequest, opts ...grpc.CallOption) (*DictionaryRowsReply, error)
+	// 查询租户字典数量
+	CountDictionary(ctx context.Context, in *QueryDictionaryRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取租户字典列表
+	ListDictionary(ctx context.Context, in *ListDictionaryRequest, opts ...grpc.CallOption) (*DictionaryListReply, error)
+	// 批量启用租户字典
+	EnableDictionary(ctx context.Context, in *MultiDictionaryRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 批量禁用租户字典
+	DisableDictionary(ctx context.Context, in *MultiDictionaryRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 创建资源及首个草稿
 	AddDictionary(ctx context.Context, in *AddDictionaryRequest, opts ...grpc.CallOption) (*DictionaryDetailReply, error)
 	// 创建或克隆新草稿
@@ -125,8 +293,40 @@ type SharedFrontendManageClient interface {
 	DeprecateDictionaryVersion(ctx context.Context, in *OneDictionaryVersionRequest, opts ...grpc.CallOption) (*DictionaryDetailReply, error)
 	// 激活历史发布版本，保留原修订号和当前草稿
 	ActivateDictionaryVersion(ctx context.Context, in *ActivateDictionaryVersionRequest, opts ...grpc.CallOption) (*DictionaryDetailReply, error)
+	// 获取租户字典版本详情
+	DetailDictionaryVersion(ctx context.Context, in *OneDictionaryVersionRequest, opts ...grpc.CallOption) (*DictionaryVersionDetailReply, error)
+	// 获取多个租户字典版本详情
+	MultiDictionaryVersion(ctx context.Context, in *MultiDictionaryVersionRequest, opts ...grpc.CallOption) (*DictionaryVersionMultiReply, error)
+	// 查询单个租户字典版本
+	QueryOneDictionaryVersion(ctx context.Context, in *QueryDictionaryVersionRequest, opts ...grpc.CallOption) (*DictionaryVersionDetailReply, error)
+	// 查询租户字典版本
+	QueryDictionaryVersion(ctx context.Context, in *QueryDictionaryVersionRequest, opts ...grpc.CallOption) (*DictionaryVersionRowsReply, error)
+	// 查询租户字典版本数量
+	CountDictionaryVersion(ctx context.Context, in *QueryDictionaryVersionRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取租户字典版本列表
+	ListDictionaryVersion(ctx context.Context, in *ListDictionaryVersionRequest, opts ...grpc.CallOption) (*DictionaryVersionListReply, error)
 	// 编辑版本控制元数据
 	EditDictionaryVersionMetadata(ctx context.Context, in *EditDictionaryVersionMetadataRequest, opts ...grpc.CallOption) (*DictionaryVersionDetailReply, error)
+	// 恢复Entity归档
+	RestoreEntity(ctx context.Context, in *RestoreEntityRequest, opts ...grpc.CallOption) (*EntityDetailReply, error)
+	// 获取Entity详情
+	DetailEntity(ctx context.Context, in *OneEntityRequest, opts ...grpc.CallOption) (*EntityDetailReply, error)
+	// 获取多个Entity详情
+	MultiEntity(ctx context.Context, in *MultiEntityRequest, opts ...grpc.CallOption) (*EntityMultiReply, error)
+	// 批量删除Entity
+	DelEntity(ctx context.Context, in *MultiEntityRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 查询单个Entity
+	QueryOneEntity(ctx context.Context, in *QueryEntityRequest, opts ...grpc.CallOption) (*EntityDetailReply, error)
+	// 查询Entity
+	QueryEntity(ctx context.Context, in *QueryEntityRequest, opts ...grpc.CallOption) (*EntityRowsReply, error)
+	// 查询Entity数量
+	CountEntity(ctx context.Context, in *QueryEntityRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取Entity列表
+	ListEntity(ctx context.Context, in *ListEntityRequest, opts ...grpc.CallOption) (*EntityListReply, error)
+	// 批量启用Entity
+	EnableEntity(ctx context.Context, in *MultiEntityRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 批量禁用Entity
+	DisableEntity(ctx context.Context, in *MultiEntityRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 创建资源及首个草稿
 	AddEntity(ctx context.Context, in *AddEntityRequest, opts ...grpc.CallOption) (*EntityDetailReply, error)
 	// 创建或克隆新草稿
@@ -141,8 +341,40 @@ type SharedFrontendManageClient interface {
 	DeprecateEntityVersion(ctx context.Context, in *OneEntityVersionRequest, opts ...grpc.CallOption) (*EntityDetailReply, error)
 	// 激活历史发布版本，保留原修订号和当前草稿
 	ActivateEntityVersion(ctx context.Context, in *ActivateEntityVersionRequest, opts ...grpc.CallOption) (*EntityDetailReply, error)
+	// 获取Entity版本详情
+	DetailEntityVersion(ctx context.Context, in *OneEntityVersionRequest, opts ...grpc.CallOption) (*EntityVersionDetailReply, error)
+	// 获取多个Entity版本详情
+	MultiEntityVersion(ctx context.Context, in *MultiEntityVersionRequest, opts ...grpc.CallOption) (*EntityVersionMultiReply, error)
+	// 查询单个Entity版本
+	QueryOneEntityVersion(ctx context.Context, in *QueryEntityVersionRequest, opts ...grpc.CallOption) (*EntityVersionDetailReply, error)
+	// 查询Entity版本
+	QueryEntityVersion(ctx context.Context, in *QueryEntityVersionRequest, opts ...grpc.CallOption) (*EntityVersionRowsReply, error)
+	// 查询Entity版本数量
+	CountEntityVersion(ctx context.Context, in *QueryEntityVersionRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取Entity版本列表
+	ListEntityVersion(ctx context.Context, in *ListEntityVersionRequest, opts ...grpc.CallOption) (*EntityVersionListReply, error)
 	// 编辑版本控制元数据
 	EditEntityVersionMetadata(ctx context.Context, in *EditEntityVersionMetadataRequest, opts ...grpc.CallOption) (*EntityVersionDetailReply, error)
+	// 恢复数据对象归档
+	RestoreObject(ctx context.Context, in *RestoreObjectRequest, opts ...grpc.CallOption) (*ObjectDetailReply, error)
+	// 获取数据对象详情
+	DetailObject(ctx context.Context, in *OneObjectRequest, opts ...grpc.CallOption) (*ObjectDetailReply, error)
+	// 获取多个数据对象详情
+	MultiObject(ctx context.Context, in *MultiObjectRequest, opts ...grpc.CallOption) (*ObjectMultiReply, error)
+	// 批量删除数据对象
+	DelObject(ctx context.Context, in *MultiObjectRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 查询单个数据对象
+	QueryOneObject(ctx context.Context, in *QueryObjectRequest, opts ...grpc.CallOption) (*ObjectDetailReply, error)
+	// 查询数据对象
+	QueryObject(ctx context.Context, in *QueryObjectRequest, opts ...grpc.CallOption) (*ObjectRowsReply, error)
+	// 查询数据对象数量
+	CountObject(ctx context.Context, in *QueryObjectRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取数据对象列表
+	ListObject(ctx context.Context, in *ListObjectRequest, opts ...grpc.CallOption) (*ObjectListReply, error)
+	// 批量启用数据对象
+	EnableObject(ctx context.Context, in *MultiObjectRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 批量禁用数据对象
+	DisableObject(ctx context.Context, in *MultiObjectRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 创建资源及首个草稿
 	AddObject(ctx context.Context, in *AddObjectRequest, opts ...grpc.CallOption) (*ObjectDetailReply, error)
 	// 创建或克隆新草稿
@@ -157,10 +389,54 @@ type SharedFrontendManageClient interface {
 	DeprecateObjectVersion(ctx context.Context, in *OneObjectVersionRequest, opts ...grpc.CallOption) (*ObjectDetailReply, error)
 	// 激活历史发布版本，保留原修订号和当前草稿
 	ActivateObjectVersion(ctx context.Context, in *ActivateObjectVersionRequest, opts ...grpc.CallOption) (*ObjectDetailReply, error)
+	// 获取数据对象版本详情
+	DetailObjectVersion(ctx context.Context, in *OneObjectVersionRequest, opts ...grpc.CallOption) (*ObjectVersionDetailReply, error)
+	// 获取多个数据对象版本详情
+	MultiObjectVersion(ctx context.Context, in *MultiObjectVersionRequest, opts ...grpc.CallOption) (*ObjectVersionMultiReply, error)
+	// 查询单个数据对象版本
+	QueryOneObjectVersion(ctx context.Context, in *QueryObjectVersionRequest, opts ...grpc.CallOption) (*ObjectVersionDetailReply, error)
+	// 查询数据对象版本
+	QueryObjectVersion(ctx context.Context, in *QueryObjectVersionRequest, opts ...grpc.CallOption) (*ObjectVersionRowsReply, error)
+	// 查询数据对象版本数量
+	CountObjectVersion(ctx context.Context, in *QueryObjectVersionRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取数据对象版本列表
+	ListObjectVersion(ctx context.Context, in *ListObjectVersionRequest, opts ...grpc.CallOption) (*ObjectVersionListReply, error)
 	// 编辑版本控制元数据
 	EditObjectVersionMetadata(ctx context.Context, in *EditObjectVersionMetadataRequest, opts ...grpc.CallOption) (*ObjectVersionDetailReply, error)
+	// 获取Schema 版本详情
+	DetailSchemaVersion(ctx context.Context, in *OneSchemaVersionRequest, opts ...grpc.CallOption) (*SchemaVersionDetailReply, error)
+	// 获取多个Schema 版本详情
+	MultiSchemaVersion(ctx context.Context, in *MultiSchemaVersionRequest, opts ...grpc.CallOption) (*SchemaVersionMultiReply, error)
+	// 查询单个Schema 版本
+	QueryOneSchemaVersion(ctx context.Context, in *QuerySchemaVersionRequest, opts ...grpc.CallOption) (*SchemaVersionDetailReply, error)
+	// 查询Schema 版本
+	QuerySchemaVersion(ctx context.Context, in *QuerySchemaVersionRequest, opts ...grpc.CallOption) (*SchemaVersionRowsReply, error)
+	// 查询Schema 版本数量
+	CountSchemaVersion(ctx context.Context, in *QuerySchemaVersionRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取Schema 版本列表
+	ListSchemaVersion(ctx context.Context, in *ListSchemaVersionRequest, opts ...grpc.CallOption) (*SchemaVersionListReply, error)
 	// 编辑版本控制元数据
 	EditSchemaVersionMetadata(ctx context.Context, in *EditSchemaVersionMetadataRequest, opts ...grpc.CallOption) (*SchemaVersionDetailReply, error)
+	// 恢复View归档
+	RestoreView(ctx context.Context, in *RestoreViewRequest, opts ...grpc.CallOption) (*ViewDetailReply, error)
+	// 获取View详情
+	DetailView(ctx context.Context, in *OneViewRequest, opts ...grpc.CallOption) (*ViewDetailReply, error)
+	// 获取多个View详情
+	MultiView(ctx context.Context, in *MultiViewRequest, opts ...grpc.CallOption) (*ViewMultiReply, error)
+	// 批量删除View
+	DelView(ctx context.Context, in *MultiViewRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 查询单个View
+	QueryOneView(ctx context.Context, in *QueryViewRequest, opts ...grpc.CallOption) (*ViewDetailReply, error)
+	// 查询View
+	QueryView(ctx context.Context, in *QueryViewRequest, opts ...grpc.CallOption) (*ViewRowsReply, error)
+	// 查询View数量
+	CountView(ctx context.Context, in *QueryViewRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取View列表
+	ListView(ctx context.Context, in *ListViewRequest, opts ...grpc.CallOption) (*ViewListReply, error)
+	// 批量启用View
+	EnableView(ctx context.Context, in *MultiViewRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 批量禁用View
+	DisableView(ctx context.Context, in *MultiViewRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 创建资源及首个草稿
 	AddView(ctx context.Context, in *AddViewRequest, opts ...grpc.CallOption) (*ViewDetailReply, error)
 	// 创建或克隆新草稿
@@ -175,6 +451,18 @@ type SharedFrontendManageClient interface {
 	DeprecateViewVersion(ctx context.Context, in *OneViewVersionRequest, opts ...grpc.CallOption) (*ViewDetailReply, error)
 	// 激活历史发布版本，保留原修订号和当前草稿
 	ActivateViewVersion(ctx context.Context, in *ActivateViewVersionRequest, opts ...grpc.CallOption) (*ViewDetailReply, error)
+	// 获取View版本详情
+	DetailViewVersion(ctx context.Context, in *OneViewVersionRequest, opts ...grpc.CallOption) (*ViewVersionDetailReply, error)
+	// 获取多个View版本详情
+	MultiViewVersion(ctx context.Context, in *MultiViewVersionRequest, opts ...grpc.CallOption) (*ViewVersionMultiReply, error)
+	// 查询单个View版本
+	QueryOneViewVersion(ctx context.Context, in *QueryViewVersionRequest, opts ...grpc.CallOption) (*ViewVersionDetailReply, error)
+	// 查询View版本
+	QueryViewVersion(ctx context.Context, in *QueryViewVersionRequest, opts ...grpc.CallOption) (*ViewVersionRowsReply, error)
+	// 查询View版本数量
+	CountViewVersion(ctx context.Context, in *QueryViewVersionRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取View版本列表
+	ListViewVersion(ctx context.Context, in *ListViewVersionRequest, opts ...grpc.CallOption) (*ViewVersionListReply, error)
 	// 编辑版本控制元数据
 	EditViewVersionMetadata(ctx context.Context, in *EditViewVersionMetadataRequest, opts ...grpc.CallOption) (*ViewVersionDetailReply, error)
 }
@@ -191,6 +479,106 @@ func (c *sharedFrontendManageClient) Health(ctx context.Context, in *emptypb.Emp
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.Bool)
 	err := c.cc.Invoke(ctx, SharedFrontendManage_Health_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) RestoreApp(ctx context.Context, in *RestoreAppRequest, opts ...grpc.CallOption) (*AppDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AppDetailReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_RestoreApp_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) DetailApp(ctx context.Context, in *OneAppRequest, opts ...grpc.CallOption) (*AppDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AppDetailReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_DetailApp_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) MultiApp(ctx context.Context, in *MultiAppRequest, opts ...grpc.CallOption) (*AppMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AppMultiReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_MultiApp_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) DelApp(ctx context.Context, in *MultiAppRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_DelApp_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) QueryOneApp(ctx context.Context, in *QueryAppRequest, opts ...grpc.CallOption) (*AppDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AppDetailReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_QueryOneApp_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) QueryApp(ctx context.Context, in *QueryAppRequest, opts ...grpc.CallOption) (*AppRowsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AppRowsReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_QueryApp_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) CountApp(ctx context.Context, in *QueryAppRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_CountApp_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) ListApp(ctx context.Context, in *ListAppRequest, opts ...grpc.CallOption) (*AppListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AppListReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_ListApp_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) EnableApp(ctx context.Context, in *MultiAppRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_EnableApp_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) DisableApp(ctx context.Context, in *MultiAppRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_DisableApp_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -267,10 +655,170 @@ func (c *sharedFrontendManageClient) ActivateAppVersion(ctx context.Context, in 
 	return out, nil
 }
 
+func (c *sharedFrontendManageClient) DetailAppVersion(ctx context.Context, in *OneAppVersionRequest, opts ...grpc.CallOption) (*AppVersionDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AppVersionDetailReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_DetailAppVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) MultiAppVersion(ctx context.Context, in *MultiAppVersionRequest, opts ...grpc.CallOption) (*AppVersionMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AppVersionMultiReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_MultiAppVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) QueryOneAppVersion(ctx context.Context, in *QueryAppVersionRequest, opts ...grpc.CallOption) (*AppVersionDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AppVersionDetailReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_QueryOneAppVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) QueryAppVersion(ctx context.Context, in *QueryAppVersionRequest, opts ...grpc.CallOption) (*AppVersionRowsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AppVersionRowsReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_QueryAppVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) CountAppVersion(ctx context.Context, in *QueryAppVersionRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_CountAppVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) ListAppVersion(ctx context.Context, in *ListAppVersionRequest, opts ...grpc.CallOption) (*AppVersionListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AppVersionListReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_ListAppVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *sharedFrontendManageClient) EditAppVersionMetadata(ctx context.Context, in *EditAppVersionMetadataRequest, opts ...grpc.CallOption) (*AppVersionDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AppVersionDetailReply)
 	err := c.cc.Invoke(ctx, SharedFrontendManage_EditAppVersionMetadata_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) RestoreDataSchema(ctx context.Context, in *RestoreDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DataSchemaDetailReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_RestoreDataSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) DetailDataSchema(ctx context.Context, in *OneDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DataSchemaDetailReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_DetailDataSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) MultiDataSchema(ctx context.Context, in *MultiDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DataSchemaMultiReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_MultiDataSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) DelDataSchema(ctx context.Context, in *MultiDataSchemaRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_DelDataSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) QueryOneDataSchema(ctx context.Context, in *QueryDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DataSchemaDetailReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_QueryOneDataSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) QueryDataSchema(ctx context.Context, in *QueryDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaRowsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DataSchemaRowsReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_QueryDataSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) CountDataSchema(ctx context.Context, in *QueryDataSchemaRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_CountDataSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) ListDataSchema(ctx context.Context, in *ListDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DataSchemaListReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_ListDataSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) EnableDataSchema(ctx context.Context, in *MultiDataSchemaRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_EnableDataSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) DisableDataSchema(ctx context.Context, in *MultiDataSchemaRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_DisableDataSchema_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -347,6 +895,106 @@ func (c *sharedFrontendManageClient) ActivateDataSchemaVersion(ctx context.Conte
 	return out, nil
 }
 
+func (c *sharedFrontendManageClient) RestoreDictionary(ctx context.Context, in *RestoreDictionaryRequest, opts ...grpc.CallOption) (*DictionaryDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DictionaryDetailReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_RestoreDictionary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) DetailDictionary(ctx context.Context, in *OneDictionaryRequest, opts ...grpc.CallOption) (*DictionaryDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DictionaryDetailReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_DetailDictionary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) MultiDictionary(ctx context.Context, in *MultiDictionaryRequest, opts ...grpc.CallOption) (*DictionaryMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DictionaryMultiReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_MultiDictionary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) DelDictionary(ctx context.Context, in *MultiDictionaryRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_DelDictionary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) QueryOneDictionary(ctx context.Context, in *QueryDictionaryRequest, opts ...grpc.CallOption) (*DictionaryDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DictionaryDetailReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_QueryOneDictionary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) QueryDictionary(ctx context.Context, in *QueryDictionaryRequest, opts ...grpc.CallOption) (*DictionaryRowsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DictionaryRowsReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_QueryDictionary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) CountDictionary(ctx context.Context, in *QueryDictionaryRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_CountDictionary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) ListDictionary(ctx context.Context, in *ListDictionaryRequest, opts ...grpc.CallOption) (*DictionaryListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DictionaryListReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_ListDictionary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) EnableDictionary(ctx context.Context, in *MultiDictionaryRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_EnableDictionary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) DisableDictionary(ctx context.Context, in *MultiDictionaryRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_DisableDictionary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *sharedFrontendManageClient) AddDictionary(ctx context.Context, in *AddDictionaryRequest, opts ...grpc.CallOption) (*DictionaryDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(DictionaryDetailReply)
@@ -417,10 +1065,170 @@ func (c *sharedFrontendManageClient) ActivateDictionaryVersion(ctx context.Conte
 	return out, nil
 }
 
+func (c *sharedFrontendManageClient) DetailDictionaryVersion(ctx context.Context, in *OneDictionaryVersionRequest, opts ...grpc.CallOption) (*DictionaryVersionDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DictionaryVersionDetailReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_DetailDictionaryVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) MultiDictionaryVersion(ctx context.Context, in *MultiDictionaryVersionRequest, opts ...grpc.CallOption) (*DictionaryVersionMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DictionaryVersionMultiReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_MultiDictionaryVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) QueryOneDictionaryVersion(ctx context.Context, in *QueryDictionaryVersionRequest, opts ...grpc.CallOption) (*DictionaryVersionDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DictionaryVersionDetailReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_QueryOneDictionaryVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) QueryDictionaryVersion(ctx context.Context, in *QueryDictionaryVersionRequest, opts ...grpc.CallOption) (*DictionaryVersionRowsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DictionaryVersionRowsReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_QueryDictionaryVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) CountDictionaryVersion(ctx context.Context, in *QueryDictionaryVersionRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_CountDictionaryVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) ListDictionaryVersion(ctx context.Context, in *ListDictionaryVersionRequest, opts ...grpc.CallOption) (*DictionaryVersionListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DictionaryVersionListReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_ListDictionaryVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *sharedFrontendManageClient) EditDictionaryVersionMetadata(ctx context.Context, in *EditDictionaryVersionMetadataRequest, opts ...grpc.CallOption) (*DictionaryVersionDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(DictionaryVersionDetailReply)
 	err := c.cc.Invoke(ctx, SharedFrontendManage_EditDictionaryVersionMetadata_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) RestoreEntity(ctx context.Context, in *RestoreEntityRequest, opts ...grpc.CallOption) (*EntityDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EntityDetailReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_RestoreEntity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) DetailEntity(ctx context.Context, in *OneEntityRequest, opts ...grpc.CallOption) (*EntityDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EntityDetailReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_DetailEntity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) MultiEntity(ctx context.Context, in *MultiEntityRequest, opts ...grpc.CallOption) (*EntityMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EntityMultiReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_MultiEntity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) DelEntity(ctx context.Context, in *MultiEntityRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_DelEntity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) QueryOneEntity(ctx context.Context, in *QueryEntityRequest, opts ...grpc.CallOption) (*EntityDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EntityDetailReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_QueryOneEntity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) QueryEntity(ctx context.Context, in *QueryEntityRequest, opts ...grpc.CallOption) (*EntityRowsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EntityRowsReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_QueryEntity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) CountEntity(ctx context.Context, in *QueryEntityRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_CountEntity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) ListEntity(ctx context.Context, in *ListEntityRequest, opts ...grpc.CallOption) (*EntityListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EntityListReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_ListEntity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) EnableEntity(ctx context.Context, in *MultiEntityRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_EnableEntity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) DisableEntity(ctx context.Context, in *MultiEntityRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_DisableEntity_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -497,10 +1305,170 @@ func (c *sharedFrontendManageClient) ActivateEntityVersion(ctx context.Context, 
 	return out, nil
 }
 
+func (c *sharedFrontendManageClient) DetailEntityVersion(ctx context.Context, in *OneEntityVersionRequest, opts ...grpc.CallOption) (*EntityVersionDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EntityVersionDetailReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_DetailEntityVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) MultiEntityVersion(ctx context.Context, in *MultiEntityVersionRequest, opts ...grpc.CallOption) (*EntityVersionMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EntityVersionMultiReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_MultiEntityVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) QueryOneEntityVersion(ctx context.Context, in *QueryEntityVersionRequest, opts ...grpc.CallOption) (*EntityVersionDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EntityVersionDetailReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_QueryOneEntityVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) QueryEntityVersion(ctx context.Context, in *QueryEntityVersionRequest, opts ...grpc.CallOption) (*EntityVersionRowsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EntityVersionRowsReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_QueryEntityVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) CountEntityVersion(ctx context.Context, in *QueryEntityVersionRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_CountEntityVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) ListEntityVersion(ctx context.Context, in *ListEntityVersionRequest, opts ...grpc.CallOption) (*EntityVersionListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EntityVersionListReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_ListEntityVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *sharedFrontendManageClient) EditEntityVersionMetadata(ctx context.Context, in *EditEntityVersionMetadataRequest, opts ...grpc.CallOption) (*EntityVersionDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(EntityVersionDetailReply)
 	err := c.cc.Invoke(ctx, SharedFrontendManage_EditEntityVersionMetadata_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) RestoreObject(ctx context.Context, in *RestoreObjectRequest, opts ...grpc.CallOption) (*ObjectDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ObjectDetailReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_RestoreObject_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) DetailObject(ctx context.Context, in *OneObjectRequest, opts ...grpc.CallOption) (*ObjectDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ObjectDetailReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_DetailObject_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) MultiObject(ctx context.Context, in *MultiObjectRequest, opts ...grpc.CallOption) (*ObjectMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ObjectMultiReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_MultiObject_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) DelObject(ctx context.Context, in *MultiObjectRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_DelObject_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) QueryOneObject(ctx context.Context, in *QueryObjectRequest, opts ...grpc.CallOption) (*ObjectDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ObjectDetailReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_QueryOneObject_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) QueryObject(ctx context.Context, in *QueryObjectRequest, opts ...grpc.CallOption) (*ObjectRowsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ObjectRowsReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_QueryObject_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) CountObject(ctx context.Context, in *QueryObjectRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_CountObject_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) ListObject(ctx context.Context, in *ListObjectRequest, opts ...grpc.CallOption) (*ObjectListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ObjectListReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_ListObject_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) EnableObject(ctx context.Context, in *MultiObjectRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_EnableObject_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) DisableObject(ctx context.Context, in *MultiObjectRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_DisableObject_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -577,6 +1545,66 @@ func (c *sharedFrontendManageClient) ActivateObjectVersion(ctx context.Context, 
 	return out, nil
 }
 
+func (c *sharedFrontendManageClient) DetailObjectVersion(ctx context.Context, in *OneObjectVersionRequest, opts ...grpc.CallOption) (*ObjectVersionDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ObjectVersionDetailReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_DetailObjectVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) MultiObjectVersion(ctx context.Context, in *MultiObjectVersionRequest, opts ...grpc.CallOption) (*ObjectVersionMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ObjectVersionMultiReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_MultiObjectVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) QueryOneObjectVersion(ctx context.Context, in *QueryObjectVersionRequest, opts ...grpc.CallOption) (*ObjectVersionDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ObjectVersionDetailReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_QueryOneObjectVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) QueryObjectVersion(ctx context.Context, in *QueryObjectVersionRequest, opts ...grpc.CallOption) (*ObjectVersionRowsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ObjectVersionRowsReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_QueryObjectVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) CountObjectVersion(ctx context.Context, in *QueryObjectVersionRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_CountObjectVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) ListObjectVersion(ctx context.Context, in *ListObjectVersionRequest, opts ...grpc.CallOption) (*ObjectVersionListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ObjectVersionListReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_ListObjectVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *sharedFrontendManageClient) EditObjectVersionMetadata(ctx context.Context, in *EditObjectVersionMetadataRequest, opts ...grpc.CallOption) (*ObjectVersionDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ObjectVersionDetailReply)
@@ -587,10 +1615,170 @@ func (c *sharedFrontendManageClient) EditObjectVersionMetadata(ctx context.Conte
 	return out, nil
 }
 
+func (c *sharedFrontendManageClient) DetailSchemaVersion(ctx context.Context, in *OneSchemaVersionRequest, opts ...grpc.CallOption) (*SchemaVersionDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SchemaVersionDetailReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_DetailSchemaVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) MultiSchemaVersion(ctx context.Context, in *MultiSchemaVersionRequest, opts ...grpc.CallOption) (*SchemaVersionMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SchemaVersionMultiReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_MultiSchemaVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) QueryOneSchemaVersion(ctx context.Context, in *QuerySchemaVersionRequest, opts ...grpc.CallOption) (*SchemaVersionDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SchemaVersionDetailReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_QueryOneSchemaVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) QuerySchemaVersion(ctx context.Context, in *QuerySchemaVersionRequest, opts ...grpc.CallOption) (*SchemaVersionRowsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SchemaVersionRowsReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_QuerySchemaVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) CountSchemaVersion(ctx context.Context, in *QuerySchemaVersionRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_CountSchemaVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) ListSchemaVersion(ctx context.Context, in *ListSchemaVersionRequest, opts ...grpc.CallOption) (*SchemaVersionListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SchemaVersionListReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_ListSchemaVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *sharedFrontendManageClient) EditSchemaVersionMetadata(ctx context.Context, in *EditSchemaVersionMetadataRequest, opts ...grpc.CallOption) (*SchemaVersionDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SchemaVersionDetailReply)
 	err := c.cc.Invoke(ctx, SharedFrontendManage_EditSchemaVersionMetadata_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) RestoreView(ctx context.Context, in *RestoreViewRequest, opts ...grpc.CallOption) (*ViewDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ViewDetailReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_RestoreView_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) DetailView(ctx context.Context, in *OneViewRequest, opts ...grpc.CallOption) (*ViewDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ViewDetailReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_DetailView_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) MultiView(ctx context.Context, in *MultiViewRequest, opts ...grpc.CallOption) (*ViewMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ViewMultiReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_MultiView_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) DelView(ctx context.Context, in *MultiViewRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_DelView_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) QueryOneView(ctx context.Context, in *QueryViewRequest, opts ...grpc.CallOption) (*ViewDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ViewDetailReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_QueryOneView_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) QueryView(ctx context.Context, in *QueryViewRequest, opts ...grpc.CallOption) (*ViewRowsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ViewRowsReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_QueryView_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) CountView(ctx context.Context, in *QueryViewRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_CountView_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) ListView(ctx context.Context, in *ListViewRequest, opts ...grpc.CallOption) (*ViewListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ViewListReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_ListView_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) EnableView(ctx context.Context, in *MultiViewRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_EnableView_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) DisableView(ctx context.Context, in *MultiViewRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_DisableView_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -667,6 +1855,66 @@ func (c *sharedFrontendManageClient) ActivateViewVersion(ctx context.Context, in
 	return out, nil
 }
 
+func (c *sharedFrontendManageClient) DetailViewVersion(ctx context.Context, in *OneViewVersionRequest, opts ...grpc.CallOption) (*ViewVersionDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ViewVersionDetailReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_DetailViewVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) MultiViewVersion(ctx context.Context, in *MultiViewVersionRequest, opts ...grpc.CallOption) (*ViewVersionMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ViewVersionMultiReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_MultiViewVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) QueryOneViewVersion(ctx context.Context, in *QueryViewVersionRequest, opts ...grpc.CallOption) (*ViewVersionDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ViewVersionDetailReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_QueryOneViewVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) QueryViewVersion(ctx context.Context, in *QueryViewVersionRequest, opts ...grpc.CallOption) (*ViewVersionRowsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ViewVersionRowsReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_QueryViewVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) CountViewVersion(ctx context.Context, in *QueryViewVersionRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_CountViewVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManageClient) ListViewVersion(ctx context.Context, in *ListViewVersionRequest, opts ...grpc.CallOption) (*ViewVersionListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ViewVersionListReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManage_ListViewVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *sharedFrontendManageClient) EditViewVersionMetadata(ctx context.Context, in *EditViewVersionMetadataRequest, opts ...grpc.CallOption) (*ViewVersionDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ViewVersionDetailReply)
@@ -683,6 +1931,26 @@ func (c *sharedFrontendManageClient) EditViewVersionMetadata(ctx context.Context
 type SharedFrontendManageServer interface {
 	// 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
+	// 恢复App归档
+	RestoreApp(context.Context, *RestoreAppRequest) (*AppDetailReply, error)
+	// 获取App详情
+	DetailApp(context.Context, *OneAppRequest) (*AppDetailReply, error)
+	// 获取多个App详情
+	MultiApp(context.Context, *MultiAppRequest) (*AppMultiReply, error)
+	// 批量删除App
+	DelApp(context.Context, *MultiAppRequest) (*v1.BigNum, error)
+	// 查询单个App
+	QueryOneApp(context.Context, *QueryAppRequest) (*AppDetailReply, error)
+	// 查询App
+	QueryApp(context.Context, *QueryAppRequest) (*AppRowsReply, error)
+	// 查询App数量
+	CountApp(context.Context, *QueryAppRequest) (*v1.BigNum, error)
+	// 获取App列表
+	ListApp(context.Context, *ListAppRequest) (*AppListReply, error)
+	// 批量启用App
+	EnableApp(context.Context, *MultiAppRequest) (*v1.BigNum, error)
+	// 批量禁用App
+	DisableApp(context.Context, *MultiAppRequest) (*v1.BigNum, error)
 	// 创建资源及首个草稿
 	AddApp(context.Context, *AddAppRequest) (*AppDetailReply, error)
 	// 创建或克隆新草稿
@@ -697,8 +1965,40 @@ type SharedFrontendManageServer interface {
 	DeprecateAppVersion(context.Context, *OneAppVersionRequest) (*AppDetailReply, error)
 	// 激活历史发布版本，保留原修订号和当前草稿
 	ActivateAppVersion(context.Context, *ActivateAppVersionRequest) (*AppDetailReply, error)
+	// 获取App版本详情
+	DetailAppVersion(context.Context, *OneAppVersionRequest) (*AppVersionDetailReply, error)
+	// 获取多个App版本详情
+	MultiAppVersion(context.Context, *MultiAppVersionRequest) (*AppVersionMultiReply, error)
+	// 查询单个App版本
+	QueryOneAppVersion(context.Context, *QueryAppVersionRequest) (*AppVersionDetailReply, error)
+	// 查询App版本
+	QueryAppVersion(context.Context, *QueryAppVersionRequest) (*AppVersionRowsReply, error)
+	// 查询App版本数量
+	CountAppVersion(context.Context, *QueryAppVersionRequest) (*v1.BigNum, error)
+	// 获取App版本列表
+	ListAppVersion(context.Context, *ListAppVersionRequest) (*AppVersionListReply, error)
 	// 编辑版本控制元数据
 	EditAppVersionMetadata(context.Context, *EditAppVersionMetadataRequest) (*AppVersionDetailReply, error)
+	// 恢复数据 Schema归档
+	RestoreDataSchema(context.Context, *RestoreDataSchemaRequest) (*DataSchemaDetailReply, error)
+	// 获取数据 Schema详情
+	DetailDataSchema(context.Context, *OneDataSchemaRequest) (*DataSchemaDetailReply, error)
+	// 获取多个数据 Schema详情
+	MultiDataSchema(context.Context, *MultiDataSchemaRequest) (*DataSchemaMultiReply, error)
+	// 批量删除数据 Schema
+	DelDataSchema(context.Context, *MultiDataSchemaRequest) (*v1.BigNum, error)
+	// 查询单个数据 Schema
+	QueryOneDataSchema(context.Context, *QueryDataSchemaRequest) (*DataSchemaDetailReply, error)
+	// 查询数据 Schema
+	QueryDataSchema(context.Context, *QueryDataSchemaRequest) (*DataSchemaRowsReply, error)
+	// 查询数据 Schema数量
+	CountDataSchema(context.Context, *QueryDataSchemaRequest) (*v1.BigNum, error)
+	// 获取数据 Schema列表
+	ListDataSchema(context.Context, *ListDataSchemaRequest) (*DataSchemaListReply, error)
+	// 批量启用数据 Schema
+	EnableDataSchema(context.Context, *MultiDataSchemaRequest) (*v1.BigNum, error)
+	// 批量禁用数据 Schema
+	DisableDataSchema(context.Context, *MultiDataSchemaRequest) (*v1.BigNum, error)
 	// 创建资源及首个草稿
 	AddDataSchema(context.Context, *AddDataSchemaRequest) (*DataSchemaDetailReply, error)
 	// 创建或克隆新草稿
@@ -713,6 +2013,26 @@ type SharedFrontendManageServer interface {
 	DeprecateDataSchemaVersion(context.Context, *OneSchemaVersionRequest) (*DataSchemaDetailReply, error)
 	// 激活历史发布版本，保留原修订号和当前草稿
 	ActivateDataSchemaVersion(context.Context, *ActivateDataSchemaVersionRequest) (*DataSchemaDetailReply, error)
+	// 恢复租户字典归档
+	RestoreDictionary(context.Context, *RestoreDictionaryRequest) (*DictionaryDetailReply, error)
+	// 获取租户字典详情
+	DetailDictionary(context.Context, *OneDictionaryRequest) (*DictionaryDetailReply, error)
+	// 获取多个租户字典详情
+	MultiDictionary(context.Context, *MultiDictionaryRequest) (*DictionaryMultiReply, error)
+	// 批量删除租户字典
+	DelDictionary(context.Context, *MultiDictionaryRequest) (*v1.BigNum, error)
+	// 查询单个租户字典
+	QueryOneDictionary(context.Context, *QueryDictionaryRequest) (*DictionaryDetailReply, error)
+	// 查询租户字典
+	QueryDictionary(context.Context, *QueryDictionaryRequest) (*DictionaryRowsReply, error)
+	// 查询租户字典数量
+	CountDictionary(context.Context, *QueryDictionaryRequest) (*v1.BigNum, error)
+	// 获取租户字典列表
+	ListDictionary(context.Context, *ListDictionaryRequest) (*DictionaryListReply, error)
+	// 批量启用租户字典
+	EnableDictionary(context.Context, *MultiDictionaryRequest) (*v1.BigNum, error)
+	// 批量禁用租户字典
+	DisableDictionary(context.Context, *MultiDictionaryRequest) (*v1.BigNum, error)
 	// 创建资源及首个草稿
 	AddDictionary(context.Context, *AddDictionaryRequest) (*DictionaryDetailReply, error)
 	// 创建或克隆新草稿
@@ -727,8 +2047,40 @@ type SharedFrontendManageServer interface {
 	DeprecateDictionaryVersion(context.Context, *OneDictionaryVersionRequest) (*DictionaryDetailReply, error)
 	// 激活历史发布版本，保留原修订号和当前草稿
 	ActivateDictionaryVersion(context.Context, *ActivateDictionaryVersionRequest) (*DictionaryDetailReply, error)
+	// 获取租户字典版本详情
+	DetailDictionaryVersion(context.Context, *OneDictionaryVersionRequest) (*DictionaryVersionDetailReply, error)
+	// 获取多个租户字典版本详情
+	MultiDictionaryVersion(context.Context, *MultiDictionaryVersionRequest) (*DictionaryVersionMultiReply, error)
+	// 查询单个租户字典版本
+	QueryOneDictionaryVersion(context.Context, *QueryDictionaryVersionRequest) (*DictionaryVersionDetailReply, error)
+	// 查询租户字典版本
+	QueryDictionaryVersion(context.Context, *QueryDictionaryVersionRequest) (*DictionaryVersionRowsReply, error)
+	// 查询租户字典版本数量
+	CountDictionaryVersion(context.Context, *QueryDictionaryVersionRequest) (*v1.BigNum, error)
+	// 获取租户字典版本列表
+	ListDictionaryVersion(context.Context, *ListDictionaryVersionRequest) (*DictionaryVersionListReply, error)
 	// 编辑版本控制元数据
 	EditDictionaryVersionMetadata(context.Context, *EditDictionaryVersionMetadataRequest) (*DictionaryVersionDetailReply, error)
+	// 恢复Entity归档
+	RestoreEntity(context.Context, *RestoreEntityRequest) (*EntityDetailReply, error)
+	// 获取Entity详情
+	DetailEntity(context.Context, *OneEntityRequest) (*EntityDetailReply, error)
+	// 获取多个Entity详情
+	MultiEntity(context.Context, *MultiEntityRequest) (*EntityMultiReply, error)
+	// 批量删除Entity
+	DelEntity(context.Context, *MultiEntityRequest) (*v1.BigNum, error)
+	// 查询单个Entity
+	QueryOneEntity(context.Context, *QueryEntityRequest) (*EntityDetailReply, error)
+	// 查询Entity
+	QueryEntity(context.Context, *QueryEntityRequest) (*EntityRowsReply, error)
+	// 查询Entity数量
+	CountEntity(context.Context, *QueryEntityRequest) (*v1.BigNum, error)
+	// 获取Entity列表
+	ListEntity(context.Context, *ListEntityRequest) (*EntityListReply, error)
+	// 批量启用Entity
+	EnableEntity(context.Context, *MultiEntityRequest) (*v1.BigNum, error)
+	// 批量禁用Entity
+	DisableEntity(context.Context, *MultiEntityRequest) (*v1.BigNum, error)
 	// 创建资源及首个草稿
 	AddEntity(context.Context, *AddEntityRequest) (*EntityDetailReply, error)
 	// 创建或克隆新草稿
@@ -743,8 +2095,40 @@ type SharedFrontendManageServer interface {
 	DeprecateEntityVersion(context.Context, *OneEntityVersionRequest) (*EntityDetailReply, error)
 	// 激活历史发布版本，保留原修订号和当前草稿
 	ActivateEntityVersion(context.Context, *ActivateEntityVersionRequest) (*EntityDetailReply, error)
+	// 获取Entity版本详情
+	DetailEntityVersion(context.Context, *OneEntityVersionRequest) (*EntityVersionDetailReply, error)
+	// 获取多个Entity版本详情
+	MultiEntityVersion(context.Context, *MultiEntityVersionRequest) (*EntityVersionMultiReply, error)
+	// 查询单个Entity版本
+	QueryOneEntityVersion(context.Context, *QueryEntityVersionRequest) (*EntityVersionDetailReply, error)
+	// 查询Entity版本
+	QueryEntityVersion(context.Context, *QueryEntityVersionRequest) (*EntityVersionRowsReply, error)
+	// 查询Entity版本数量
+	CountEntityVersion(context.Context, *QueryEntityVersionRequest) (*v1.BigNum, error)
+	// 获取Entity版本列表
+	ListEntityVersion(context.Context, *ListEntityVersionRequest) (*EntityVersionListReply, error)
 	// 编辑版本控制元数据
 	EditEntityVersionMetadata(context.Context, *EditEntityVersionMetadataRequest) (*EntityVersionDetailReply, error)
+	// 恢复数据对象归档
+	RestoreObject(context.Context, *RestoreObjectRequest) (*ObjectDetailReply, error)
+	// 获取数据对象详情
+	DetailObject(context.Context, *OneObjectRequest) (*ObjectDetailReply, error)
+	// 获取多个数据对象详情
+	MultiObject(context.Context, *MultiObjectRequest) (*ObjectMultiReply, error)
+	// 批量删除数据对象
+	DelObject(context.Context, *MultiObjectRequest) (*v1.BigNum, error)
+	// 查询单个数据对象
+	QueryOneObject(context.Context, *QueryObjectRequest) (*ObjectDetailReply, error)
+	// 查询数据对象
+	QueryObject(context.Context, *QueryObjectRequest) (*ObjectRowsReply, error)
+	// 查询数据对象数量
+	CountObject(context.Context, *QueryObjectRequest) (*v1.BigNum, error)
+	// 获取数据对象列表
+	ListObject(context.Context, *ListObjectRequest) (*ObjectListReply, error)
+	// 批量启用数据对象
+	EnableObject(context.Context, *MultiObjectRequest) (*v1.BigNum, error)
+	// 批量禁用数据对象
+	DisableObject(context.Context, *MultiObjectRequest) (*v1.BigNum, error)
 	// 创建资源及首个草稿
 	AddObject(context.Context, *AddObjectRequest) (*ObjectDetailReply, error)
 	// 创建或克隆新草稿
@@ -759,10 +2143,54 @@ type SharedFrontendManageServer interface {
 	DeprecateObjectVersion(context.Context, *OneObjectVersionRequest) (*ObjectDetailReply, error)
 	// 激活历史发布版本，保留原修订号和当前草稿
 	ActivateObjectVersion(context.Context, *ActivateObjectVersionRequest) (*ObjectDetailReply, error)
+	// 获取数据对象版本详情
+	DetailObjectVersion(context.Context, *OneObjectVersionRequest) (*ObjectVersionDetailReply, error)
+	// 获取多个数据对象版本详情
+	MultiObjectVersion(context.Context, *MultiObjectVersionRequest) (*ObjectVersionMultiReply, error)
+	// 查询单个数据对象版本
+	QueryOneObjectVersion(context.Context, *QueryObjectVersionRequest) (*ObjectVersionDetailReply, error)
+	// 查询数据对象版本
+	QueryObjectVersion(context.Context, *QueryObjectVersionRequest) (*ObjectVersionRowsReply, error)
+	// 查询数据对象版本数量
+	CountObjectVersion(context.Context, *QueryObjectVersionRequest) (*v1.BigNum, error)
+	// 获取数据对象版本列表
+	ListObjectVersion(context.Context, *ListObjectVersionRequest) (*ObjectVersionListReply, error)
 	// 编辑版本控制元数据
 	EditObjectVersionMetadata(context.Context, *EditObjectVersionMetadataRequest) (*ObjectVersionDetailReply, error)
+	// 获取Schema 版本详情
+	DetailSchemaVersion(context.Context, *OneSchemaVersionRequest) (*SchemaVersionDetailReply, error)
+	// 获取多个Schema 版本详情
+	MultiSchemaVersion(context.Context, *MultiSchemaVersionRequest) (*SchemaVersionMultiReply, error)
+	// 查询单个Schema 版本
+	QueryOneSchemaVersion(context.Context, *QuerySchemaVersionRequest) (*SchemaVersionDetailReply, error)
+	// 查询Schema 版本
+	QuerySchemaVersion(context.Context, *QuerySchemaVersionRequest) (*SchemaVersionRowsReply, error)
+	// 查询Schema 版本数量
+	CountSchemaVersion(context.Context, *QuerySchemaVersionRequest) (*v1.BigNum, error)
+	// 获取Schema 版本列表
+	ListSchemaVersion(context.Context, *ListSchemaVersionRequest) (*SchemaVersionListReply, error)
 	// 编辑版本控制元数据
 	EditSchemaVersionMetadata(context.Context, *EditSchemaVersionMetadataRequest) (*SchemaVersionDetailReply, error)
+	// 恢复View归档
+	RestoreView(context.Context, *RestoreViewRequest) (*ViewDetailReply, error)
+	// 获取View详情
+	DetailView(context.Context, *OneViewRequest) (*ViewDetailReply, error)
+	// 获取多个View详情
+	MultiView(context.Context, *MultiViewRequest) (*ViewMultiReply, error)
+	// 批量删除View
+	DelView(context.Context, *MultiViewRequest) (*v1.BigNum, error)
+	// 查询单个View
+	QueryOneView(context.Context, *QueryViewRequest) (*ViewDetailReply, error)
+	// 查询View
+	QueryView(context.Context, *QueryViewRequest) (*ViewRowsReply, error)
+	// 查询View数量
+	CountView(context.Context, *QueryViewRequest) (*v1.BigNum, error)
+	// 获取View列表
+	ListView(context.Context, *ListViewRequest) (*ViewListReply, error)
+	// 批量启用View
+	EnableView(context.Context, *MultiViewRequest) (*v1.BigNum, error)
+	// 批量禁用View
+	DisableView(context.Context, *MultiViewRequest) (*v1.BigNum, error)
 	// 创建资源及首个草稿
 	AddView(context.Context, *AddViewRequest) (*ViewDetailReply, error)
 	// 创建或克隆新草稿
@@ -777,6 +2205,18 @@ type SharedFrontendManageServer interface {
 	DeprecateViewVersion(context.Context, *OneViewVersionRequest) (*ViewDetailReply, error)
 	// 激活历史发布版本，保留原修订号和当前草稿
 	ActivateViewVersion(context.Context, *ActivateViewVersionRequest) (*ViewDetailReply, error)
+	// 获取View版本详情
+	DetailViewVersion(context.Context, *OneViewVersionRequest) (*ViewVersionDetailReply, error)
+	// 获取多个View版本详情
+	MultiViewVersion(context.Context, *MultiViewVersionRequest) (*ViewVersionMultiReply, error)
+	// 查询单个View版本
+	QueryOneViewVersion(context.Context, *QueryViewVersionRequest) (*ViewVersionDetailReply, error)
+	// 查询View版本
+	QueryViewVersion(context.Context, *QueryViewVersionRequest) (*ViewVersionRowsReply, error)
+	// 查询View版本数量
+	CountViewVersion(context.Context, *QueryViewVersionRequest) (*v1.BigNum, error)
+	// 获取View版本列表
+	ListViewVersion(context.Context, *ListViewVersionRequest) (*ViewVersionListReply, error)
 	// 编辑版本控制元数据
 	EditViewVersionMetadata(context.Context, *EditViewVersionMetadataRequest) (*ViewVersionDetailReply, error)
 	mustEmbedUnimplementedSharedFrontendManageServer()
@@ -791,6 +2231,36 @@ type UnimplementedSharedFrontendManageServer struct{}
 
 func (UnimplementedSharedFrontendManageServer) Health(context.Context, *emptypb.Empty) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method Health not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) RestoreApp(context.Context, *RestoreAppRequest) (*AppDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreApp not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) DetailApp(context.Context, *OneAppRequest) (*AppDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailApp not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) MultiApp(context.Context, *MultiAppRequest) (*AppMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MultiApp not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) DelApp(context.Context, *MultiAppRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelApp not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) QueryOneApp(context.Context, *QueryAppRequest) (*AppDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryOneApp not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) QueryApp(context.Context, *QueryAppRequest) (*AppRowsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryApp not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) CountApp(context.Context, *QueryAppRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountApp not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) ListApp(context.Context, *ListAppRequest) (*AppListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListApp not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) EnableApp(context.Context, *MultiAppRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method EnableApp not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) DisableApp(context.Context, *MultiAppRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DisableApp not implemented")
 }
 func (UnimplementedSharedFrontendManageServer) AddApp(context.Context, *AddAppRequest) (*AppDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddApp not implemented")
@@ -813,8 +2283,56 @@ func (UnimplementedSharedFrontendManageServer) DeprecateAppVersion(context.Conte
 func (UnimplementedSharedFrontendManageServer) ActivateAppVersion(context.Context, *ActivateAppVersionRequest) (*AppDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ActivateAppVersion not implemented")
 }
+func (UnimplementedSharedFrontendManageServer) DetailAppVersion(context.Context, *OneAppVersionRequest) (*AppVersionDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailAppVersion not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) MultiAppVersion(context.Context, *MultiAppVersionRequest) (*AppVersionMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MultiAppVersion not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) QueryOneAppVersion(context.Context, *QueryAppVersionRequest) (*AppVersionDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryOneAppVersion not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) QueryAppVersion(context.Context, *QueryAppVersionRequest) (*AppVersionRowsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryAppVersion not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) CountAppVersion(context.Context, *QueryAppVersionRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountAppVersion not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) ListAppVersion(context.Context, *ListAppVersionRequest) (*AppVersionListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListAppVersion not implemented")
+}
 func (UnimplementedSharedFrontendManageServer) EditAppVersionMetadata(context.Context, *EditAppVersionMetadataRequest) (*AppVersionDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method EditAppVersionMetadata not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) RestoreDataSchema(context.Context, *RestoreDataSchemaRequest) (*DataSchemaDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreDataSchema not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) DetailDataSchema(context.Context, *OneDataSchemaRequest) (*DataSchemaDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailDataSchema not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) MultiDataSchema(context.Context, *MultiDataSchemaRequest) (*DataSchemaMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MultiDataSchema not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) DelDataSchema(context.Context, *MultiDataSchemaRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelDataSchema not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) QueryOneDataSchema(context.Context, *QueryDataSchemaRequest) (*DataSchemaDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryOneDataSchema not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) QueryDataSchema(context.Context, *QueryDataSchemaRequest) (*DataSchemaRowsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryDataSchema not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) CountDataSchema(context.Context, *QueryDataSchemaRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountDataSchema not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) ListDataSchema(context.Context, *ListDataSchemaRequest) (*DataSchemaListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListDataSchema not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) EnableDataSchema(context.Context, *MultiDataSchemaRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method EnableDataSchema not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) DisableDataSchema(context.Context, *MultiDataSchemaRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DisableDataSchema not implemented")
 }
 func (UnimplementedSharedFrontendManageServer) AddDataSchema(context.Context, *AddDataSchemaRequest) (*DataSchemaDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddDataSchema not implemented")
@@ -837,6 +2355,36 @@ func (UnimplementedSharedFrontendManageServer) DeprecateDataSchemaVersion(contex
 func (UnimplementedSharedFrontendManageServer) ActivateDataSchemaVersion(context.Context, *ActivateDataSchemaVersionRequest) (*DataSchemaDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ActivateDataSchemaVersion not implemented")
 }
+func (UnimplementedSharedFrontendManageServer) RestoreDictionary(context.Context, *RestoreDictionaryRequest) (*DictionaryDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreDictionary not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) DetailDictionary(context.Context, *OneDictionaryRequest) (*DictionaryDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailDictionary not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) MultiDictionary(context.Context, *MultiDictionaryRequest) (*DictionaryMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MultiDictionary not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) DelDictionary(context.Context, *MultiDictionaryRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelDictionary not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) QueryOneDictionary(context.Context, *QueryDictionaryRequest) (*DictionaryDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryOneDictionary not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) QueryDictionary(context.Context, *QueryDictionaryRequest) (*DictionaryRowsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryDictionary not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) CountDictionary(context.Context, *QueryDictionaryRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountDictionary not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) ListDictionary(context.Context, *ListDictionaryRequest) (*DictionaryListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListDictionary not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) EnableDictionary(context.Context, *MultiDictionaryRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method EnableDictionary not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) DisableDictionary(context.Context, *MultiDictionaryRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DisableDictionary not implemented")
+}
 func (UnimplementedSharedFrontendManageServer) AddDictionary(context.Context, *AddDictionaryRequest) (*DictionaryDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddDictionary not implemented")
 }
@@ -858,8 +2406,56 @@ func (UnimplementedSharedFrontendManageServer) DeprecateDictionaryVersion(contex
 func (UnimplementedSharedFrontendManageServer) ActivateDictionaryVersion(context.Context, *ActivateDictionaryVersionRequest) (*DictionaryDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ActivateDictionaryVersion not implemented")
 }
+func (UnimplementedSharedFrontendManageServer) DetailDictionaryVersion(context.Context, *OneDictionaryVersionRequest) (*DictionaryVersionDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailDictionaryVersion not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) MultiDictionaryVersion(context.Context, *MultiDictionaryVersionRequest) (*DictionaryVersionMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MultiDictionaryVersion not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) QueryOneDictionaryVersion(context.Context, *QueryDictionaryVersionRequest) (*DictionaryVersionDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryOneDictionaryVersion not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) QueryDictionaryVersion(context.Context, *QueryDictionaryVersionRequest) (*DictionaryVersionRowsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryDictionaryVersion not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) CountDictionaryVersion(context.Context, *QueryDictionaryVersionRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountDictionaryVersion not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) ListDictionaryVersion(context.Context, *ListDictionaryVersionRequest) (*DictionaryVersionListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListDictionaryVersion not implemented")
+}
 func (UnimplementedSharedFrontendManageServer) EditDictionaryVersionMetadata(context.Context, *EditDictionaryVersionMetadataRequest) (*DictionaryVersionDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method EditDictionaryVersionMetadata not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) RestoreEntity(context.Context, *RestoreEntityRequest) (*EntityDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreEntity not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) DetailEntity(context.Context, *OneEntityRequest) (*EntityDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailEntity not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) MultiEntity(context.Context, *MultiEntityRequest) (*EntityMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MultiEntity not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) DelEntity(context.Context, *MultiEntityRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelEntity not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) QueryOneEntity(context.Context, *QueryEntityRequest) (*EntityDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryOneEntity not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) QueryEntity(context.Context, *QueryEntityRequest) (*EntityRowsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryEntity not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) CountEntity(context.Context, *QueryEntityRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountEntity not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) ListEntity(context.Context, *ListEntityRequest) (*EntityListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListEntity not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) EnableEntity(context.Context, *MultiEntityRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method EnableEntity not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) DisableEntity(context.Context, *MultiEntityRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DisableEntity not implemented")
 }
 func (UnimplementedSharedFrontendManageServer) AddEntity(context.Context, *AddEntityRequest) (*EntityDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddEntity not implemented")
@@ -882,8 +2478,56 @@ func (UnimplementedSharedFrontendManageServer) DeprecateEntityVersion(context.Co
 func (UnimplementedSharedFrontendManageServer) ActivateEntityVersion(context.Context, *ActivateEntityVersionRequest) (*EntityDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ActivateEntityVersion not implemented")
 }
+func (UnimplementedSharedFrontendManageServer) DetailEntityVersion(context.Context, *OneEntityVersionRequest) (*EntityVersionDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailEntityVersion not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) MultiEntityVersion(context.Context, *MultiEntityVersionRequest) (*EntityVersionMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MultiEntityVersion not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) QueryOneEntityVersion(context.Context, *QueryEntityVersionRequest) (*EntityVersionDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryOneEntityVersion not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) QueryEntityVersion(context.Context, *QueryEntityVersionRequest) (*EntityVersionRowsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryEntityVersion not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) CountEntityVersion(context.Context, *QueryEntityVersionRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountEntityVersion not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) ListEntityVersion(context.Context, *ListEntityVersionRequest) (*EntityVersionListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListEntityVersion not implemented")
+}
 func (UnimplementedSharedFrontendManageServer) EditEntityVersionMetadata(context.Context, *EditEntityVersionMetadataRequest) (*EntityVersionDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method EditEntityVersionMetadata not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) RestoreObject(context.Context, *RestoreObjectRequest) (*ObjectDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreObject not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) DetailObject(context.Context, *OneObjectRequest) (*ObjectDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailObject not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) MultiObject(context.Context, *MultiObjectRequest) (*ObjectMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MultiObject not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) DelObject(context.Context, *MultiObjectRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelObject not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) QueryOneObject(context.Context, *QueryObjectRequest) (*ObjectDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryOneObject not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) QueryObject(context.Context, *QueryObjectRequest) (*ObjectRowsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryObject not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) CountObject(context.Context, *QueryObjectRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountObject not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) ListObject(context.Context, *ListObjectRequest) (*ObjectListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListObject not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) EnableObject(context.Context, *MultiObjectRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method EnableObject not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) DisableObject(context.Context, *MultiObjectRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DisableObject not implemented")
 }
 func (UnimplementedSharedFrontendManageServer) AddObject(context.Context, *AddObjectRequest) (*ObjectDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddObject not implemented")
@@ -906,11 +2550,77 @@ func (UnimplementedSharedFrontendManageServer) DeprecateObjectVersion(context.Co
 func (UnimplementedSharedFrontendManageServer) ActivateObjectVersion(context.Context, *ActivateObjectVersionRequest) (*ObjectDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ActivateObjectVersion not implemented")
 }
+func (UnimplementedSharedFrontendManageServer) DetailObjectVersion(context.Context, *OneObjectVersionRequest) (*ObjectVersionDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailObjectVersion not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) MultiObjectVersion(context.Context, *MultiObjectVersionRequest) (*ObjectVersionMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MultiObjectVersion not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) QueryOneObjectVersion(context.Context, *QueryObjectVersionRequest) (*ObjectVersionDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryOneObjectVersion not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) QueryObjectVersion(context.Context, *QueryObjectVersionRequest) (*ObjectVersionRowsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryObjectVersion not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) CountObjectVersion(context.Context, *QueryObjectVersionRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountObjectVersion not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) ListObjectVersion(context.Context, *ListObjectVersionRequest) (*ObjectVersionListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListObjectVersion not implemented")
+}
 func (UnimplementedSharedFrontendManageServer) EditObjectVersionMetadata(context.Context, *EditObjectVersionMetadataRequest) (*ObjectVersionDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method EditObjectVersionMetadata not implemented")
 }
+func (UnimplementedSharedFrontendManageServer) DetailSchemaVersion(context.Context, *OneSchemaVersionRequest) (*SchemaVersionDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailSchemaVersion not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) MultiSchemaVersion(context.Context, *MultiSchemaVersionRequest) (*SchemaVersionMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MultiSchemaVersion not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) QueryOneSchemaVersion(context.Context, *QuerySchemaVersionRequest) (*SchemaVersionDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryOneSchemaVersion not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) QuerySchemaVersion(context.Context, *QuerySchemaVersionRequest) (*SchemaVersionRowsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QuerySchemaVersion not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) CountSchemaVersion(context.Context, *QuerySchemaVersionRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountSchemaVersion not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) ListSchemaVersion(context.Context, *ListSchemaVersionRequest) (*SchemaVersionListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListSchemaVersion not implemented")
+}
 func (UnimplementedSharedFrontendManageServer) EditSchemaVersionMetadata(context.Context, *EditSchemaVersionMetadataRequest) (*SchemaVersionDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method EditSchemaVersionMetadata not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) RestoreView(context.Context, *RestoreViewRequest) (*ViewDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreView not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) DetailView(context.Context, *OneViewRequest) (*ViewDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailView not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) MultiView(context.Context, *MultiViewRequest) (*ViewMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MultiView not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) DelView(context.Context, *MultiViewRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelView not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) QueryOneView(context.Context, *QueryViewRequest) (*ViewDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryOneView not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) QueryView(context.Context, *QueryViewRequest) (*ViewRowsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryView not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) CountView(context.Context, *QueryViewRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountView not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) ListView(context.Context, *ListViewRequest) (*ViewListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListView not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) EnableView(context.Context, *MultiViewRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method EnableView not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) DisableView(context.Context, *MultiViewRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DisableView not implemented")
 }
 func (UnimplementedSharedFrontendManageServer) AddView(context.Context, *AddViewRequest) (*ViewDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddView not implemented")
@@ -932,6 +2642,24 @@ func (UnimplementedSharedFrontendManageServer) DeprecateViewVersion(context.Cont
 }
 func (UnimplementedSharedFrontendManageServer) ActivateViewVersion(context.Context, *ActivateViewVersionRequest) (*ViewDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ActivateViewVersion not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) DetailViewVersion(context.Context, *OneViewVersionRequest) (*ViewVersionDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailViewVersion not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) MultiViewVersion(context.Context, *MultiViewVersionRequest) (*ViewVersionMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MultiViewVersion not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) QueryOneViewVersion(context.Context, *QueryViewVersionRequest) (*ViewVersionDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryOneViewVersion not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) QueryViewVersion(context.Context, *QueryViewVersionRequest) (*ViewVersionRowsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryViewVersion not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) CountViewVersion(context.Context, *QueryViewVersionRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountViewVersion not implemented")
+}
+func (UnimplementedSharedFrontendManageServer) ListViewVersion(context.Context, *ListViewVersionRequest) (*ViewVersionListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListViewVersion not implemented")
 }
 func (UnimplementedSharedFrontendManageServer) EditViewVersionMetadata(context.Context, *EditViewVersionMetadataRequest) (*ViewVersionDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method EditViewVersionMetadata not implemented")
@@ -971,6 +2699,186 @@ func _SharedFrontendManage_Health_Handler(srv interface{}, ctx context.Context, 
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedFrontendManageServer).Health(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_RestoreApp_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreAppRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).RestoreApp(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_RestoreApp_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).RestoreApp(ctx, req.(*RestoreAppRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_DetailApp_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneAppRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).DetailApp(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_DetailApp_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).DetailApp(ctx, req.(*OneAppRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_MultiApp_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiAppRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).MultiApp(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_MultiApp_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).MultiApp(ctx, req.(*MultiAppRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_DelApp_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiAppRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).DelApp(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_DelApp_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).DelApp(ctx, req.(*MultiAppRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_QueryOneApp_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryAppRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).QueryOneApp(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_QueryOneApp_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).QueryOneApp(ctx, req.(*QueryAppRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_QueryApp_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryAppRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).QueryApp(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_QueryApp_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).QueryApp(ctx, req.(*QueryAppRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_CountApp_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryAppRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).CountApp(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_CountApp_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).CountApp(ctx, req.(*QueryAppRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_ListApp_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAppRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).ListApp(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_ListApp_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).ListApp(ctx, req.(*ListAppRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_EnableApp_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiAppRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).EnableApp(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_EnableApp_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).EnableApp(ctx, req.(*MultiAppRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_DisableApp_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiAppRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).DisableApp(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_DisableApp_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).DisableApp(ctx, req.(*MultiAppRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1101,6 +3009,114 @@ func _SharedFrontendManage_ActivateAppVersion_Handler(srv interface{}, ctx conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedFrontendManage_DetailAppVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneAppVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).DetailAppVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_DetailAppVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).DetailAppVersion(ctx, req.(*OneAppVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_MultiAppVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiAppVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).MultiAppVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_MultiAppVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).MultiAppVersion(ctx, req.(*MultiAppVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_QueryOneAppVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryAppVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).QueryOneAppVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_QueryOneAppVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).QueryOneAppVersion(ctx, req.(*QueryAppVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_QueryAppVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryAppVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).QueryAppVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_QueryAppVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).QueryAppVersion(ctx, req.(*QueryAppVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_CountAppVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryAppVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).CountAppVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_CountAppVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).CountAppVersion(ctx, req.(*QueryAppVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_ListAppVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAppVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).ListAppVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_ListAppVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).ListAppVersion(ctx, req.(*ListAppVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SharedFrontendManage_EditAppVersionMetadata_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(EditAppVersionMetadataRequest)
 	if err := dec(in); err != nil {
@@ -1115,6 +3131,186 @@ func _SharedFrontendManage_EditAppVersionMetadata_Handler(srv interface{}, ctx c
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedFrontendManageServer).EditAppVersionMetadata(ctx, req.(*EditAppVersionMetadataRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_RestoreDataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreDataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).RestoreDataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_RestoreDataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).RestoreDataSchema(ctx, req.(*RestoreDataSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_DetailDataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneDataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).DetailDataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_DetailDataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).DetailDataSchema(ctx, req.(*OneDataSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_MultiDataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiDataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).MultiDataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_MultiDataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).MultiDataSchema(ctx, req.(*MultiDataSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_DelDataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiDataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).DelDataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_DelDataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).DelDataSchema(ctx, req.(*MultiDataSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_QueryOneDataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryDataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).QueryOneDataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_QueryOneDataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).QueryOneDataSchema(ctx, req.(*QueryDataSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_QueryDataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryDataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).QueryDataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_QueryDataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).QueryDataSchema(ctx, req.(*QueryDataSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_CountDataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryDataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).CountDataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_CountDataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).CountDataSchema(ctx, req.(*QueryDataSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_ListDataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListDataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).ListDataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_ListDataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).ListDataSchema(ctx, req.(*ListDataSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_EnableDataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiDataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).EnableDataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_EnableDataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).EnableDataSchema(ctx, req.(*MultiDataSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_DisableDataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiDataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).DisableDataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_DisableDataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).DisableDataSchema(ctx, req.(*MultiDataSchemaRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1245,6 +3441,186 @@ func _SharedFrontendManage_ActivateDataSchemaVersion_Handler(srv interface{}, ct
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedFrontendManage_RestoreDictionary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreDictionaryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).RestoreDictionary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_RestoreDictionary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).RestoreDictionary(ctx, req.(*RestoreDictionaryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_DetailDictionary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneDictionaryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).DetailDictionary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_DetailDictionary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).DetailDictionary(ctx, req.(*OneDictionaryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_MultiDictionary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiDictionaryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).MultiDictionary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_MultiDictionary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).MultiDictionary(ctx, req.(*MultiDictionaryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_DelDictionary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiDictionaryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).DelDictionary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_DelDictionary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).DelDictionary(ctx, req.(*MultiDictionaryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_QueryOneDictionary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryDictionaryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).QueryOneDictionary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_QueryOneDictionary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).QueryOneDictionary(ctx, req.(*QueryDictionaryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_QueryDictionary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryDictionaryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).QueryDictionary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_QueryDictionary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).QueryDictionary(ctx, req.(*QueryDictionaryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_CountDictionary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryDictionaryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).CountDictionary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_CountDictionary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).CountDictionary(ctx, req.(*QueryDictionaryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_ListDictionary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListDictionaryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).ListDictionary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_ListDictionary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).ListDictionary(ctx, req.(*ListDictionaryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_EnableDictionary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiDictionaryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).EnableDictionary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_EnableDictionary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).EnableDictionary(ctx, req.(*MultiDictionaryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_DisableDictionary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiDictionaryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).DisableDictionary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_DisableDictionary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).DisableDictionary(ctx, req.(*MultiDictionaryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SharedFrontendManage_AddDictionary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(AddDictionaryRequest)
 	if err := dec(in); err != nil {
@@ -1371,6 +3747,114 @@ func _SharedFrontendManage_ActivateDictionaryVersion_Handler(srv interface{}, ct
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedFrontendManage_DetailDictionaryVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneDictionaryVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).DetailDictionaryVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_DetailDictionaryVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).DetailDictionaryVersion(ctx, req.(*OneDictionaryVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_MultiDictionaryVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiDictionaryVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).MultiDictionaryVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_MultiDictionaryVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).MultiDictionaryVersion(ctx, req.(*MultiDictionaryVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_QueryOneDictionaryVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryDictionaryVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).QueryOneDictionaryVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_QueryOneDictionaryVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).QueryOneDictionaryVersion(ctx, req.(*QueryDictionaryVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_QueryDictionaryVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryDictionaryVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).QueryDictionaryVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_QueryDictionaryVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).QueryDictionaryVersion(ctx, req.(*QueryDictionaryVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_CountDictionaryVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryDictionaryVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).CountDictionaryVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_CountDictionaryVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).CountDictionaryVersion(ctx, req.(*QueryDictionaryVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_ListDictionaryVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListDictionaryVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).ListDictionaryVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_ListDictionaryVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).ListDictionaryVersion(ctx, req.(*ListDictionaryVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SharedFrontendManage_EditDictionaryVersionMetadata_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(EditDictionaryVersionMetadataRequest)
 	if err := dec(in); err != nil {
@@ -1385,6 +3869,186 @@ func _SharedFrontendManage_EditDictionaryVersionMetadata_Handler(srv interface{}
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedFrontendManageServer).EditDictionaryVersionMetadata(ctx, req.(*EditDictionaryVersionMetadataRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_RestoreEntity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreEntityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).RestoreEntity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_RestoreEntity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).RestoreEntity(ctx, req.(*RestoreEntityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_DetailEntity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneEntityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).DetailEntity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_DetailEntity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).DetailEntity(ctx, req.(*OneEntityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_MultiEntity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiEntityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).MultiEntity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_MultiEntity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).MultiEntity(ctx, req.(*MultiEntityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_DelEntity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiEntityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).DelEntity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_DelEntity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).DelEntity(ctx, req.(*MultiEntityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_QueryOneEntity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryEntityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).QueryOneEntity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_QueryOneEntity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).QueryOneEntity(ctx, req.(*QueryEntityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_QueryEntity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryEntityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).QueryEntity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_QueryEntity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).QueryEntity(ctx, req.(*QueryEntityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_CountEntity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryEntityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).CountEntity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_CountEntity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).CountEntity(ctx, req.(*QueryEntityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_ListEntity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListEntityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).ListEntity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_ListEntity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).ListEntity(ctx, req.(*ListEntityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_EnableEntity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiEntityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).EnableEntity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_EnableEntity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).EnableEntity(ctx, req.(*MultiEntityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_DisableEntity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiEntityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).DisableEntity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_DisableEntity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).DisableEntity(ctx, req.(*MultiEntityRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1515,6 +4179,114 @@ func _SharedFrontendManage_ActivateEntityVersion_Handler(srv interface{}, ctx co
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedFrontendManage_DetailEntityVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneEntityVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).DetailEntityVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_DetailEntityVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).DetailEntityVersion(ctx, req.(*OneEntityVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_MultiEntityVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiEntityVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).MultiEntityVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_MultiEntityVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).MultiEntityVersion(ctx, req.(*MultiEntityVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_QueryOneEntityVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryEntityVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).QueryOneEntityVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_QueryOneEntityVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).QueryOneEntityVersion(ctx, req.(*QueryEntityVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_QueryEntityVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryEntityVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).QueryEntityVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_QueryEntityVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).QueryEntityVersion(ctx, req.(*QueryEntityVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_CountEntityVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryEntityVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).CountEntityVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_CountEntityVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).CountEntityVersion(ctx, req.(*QueryEntityVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_ListEntityVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListEntityVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).ListEntityVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_ListEntityVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).ListEntityVersion(ctx, req.(*ListEntityVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SharedFrontendManage_EditEntityVersionMetadata_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(EditEntityVersionMetadataRequest)
 	if err := dec(in); err != nil {
@@ -1529,6 +4301,186 @@ func _SharedFrontendManage_EditEntityVersionMetadata_Handler(srv interface{}, ct
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedFrontendManageServer).EditEntityVersionMetadata(ctx, req.(*EditEntityVersionMetadataRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_RestoreObject_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreObjectRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).RestoreObject(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_RestoreObject_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).RestoreObject(ctx, req.(*RestoreObjectRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_DetailObject_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneObjectRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).DetailObject(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_DetailObject_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).DetailObject(ctx, req.(*OneObjectRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_MultiObject_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiObjectRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).MultiObject(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_MultiObject_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).MultiObject(ctx, req.(*MultiObjectRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_DelObject_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiObjectRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).DelObject(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_DelObject_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).DelObject(ctx, req.(*MultiObjectRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_QueryOneObject_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryObjectRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).QueryOneObject(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_QueryOneObject_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).QueryOneObject(ctx, req.(*QueryObjectRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_QueryObject_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryObjectRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).QueryObject(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_QueryObject_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).QueryObject(ctx, req.(*QueryObjectRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_CountObject_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryObjectRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).CountObject(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_CountObject_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).CountObject(ctx, req.(*QueryObjectRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_ListObject_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListObjectRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).ListObject(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_ListObject_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).ListObject(ctx, req.(*ListObjectRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_EnableObject_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiObjectRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).EnableObject(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_EnableObject_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).EnableObject(ctx, req.(*MultiObjectRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_DisableObject_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiObjectRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).DisableObject(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_DisableObject_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).DisableObject(ctx, req.(*MultiObjectRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1659,6 +4611,114 @@ func _SharedFrontendManage_ActivateObjectVersion_Handler(srv interface{}, ctx co
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedFrontendManage_DetailObjectVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneObjectVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).DetailObjectVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_DetailObjectVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).DetailObjectVersion(ctx, req.(*OneObjectVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_MultiObjectVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiObjectVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).MultiObjectVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_MultiObjectVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).MultiObjectVersion(ctx, req.(*MultiObjectVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_QueryOneObjectVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryObjectVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).QueryOneObjectVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_QueryOneObjectVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).QueryOneObjectVersion(ctx, req.(*QueryObjectVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_QueryObjectVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryObjectVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).QueryObjectVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_QueryObjectVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).QueryObjectVersion(ctx, req.(*QueryObjectVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_CountObjectVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryObjectVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).CountObjectVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_CountObjectVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).CountObjectVersion(ctx, req.(*QueryObjectVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_ListObjectVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListObjectVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).ListObjectVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_ListObjectVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).ListObjectVersion(ctx, req.(*ListObjectVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SharedFrontendManage_EditObjectVersionMetadata_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(EditObjectVersionMetadataRequest)
 	if err := dec(in); err != nil {
@@ -1677,6 +4737,114 @@ func _SharedFrontendManage_EditObjectVersionMetadata_Handler(srv interface{}, ct
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedFrontendManage_DetailSchemaVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneSchemaVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).DetailSchemaVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_DetailSchemaVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).DetailSchemaVersion(ctx, req.(*OneSchemaVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_MultiSchemaVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiSchemaVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).MultiSchemaVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_MultiSchemaVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).MultiSchemaVersion(ctx, req.(*MultiSchemaVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_QueryOneSchemaVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QuerySchemaVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).QueryOneSchemaVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_QueryOneSchemaVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).QueryOneSchemaVersion(ctx, req.(*QuerySchemaVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_QuerySchemaVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QuerySchemaVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).QuerySchemaVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_QuerySchemaVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).QuerySchemaVersion(ctx, req.(*QuerySchemaVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_CountSchemaVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QuerySchemaVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).CountSchemaVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_CountSchemaVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).CountSchemaVersion(ctx, req.(*QuerySchemaVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_ListSchemaVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListSchemaVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).ListSchemaVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_ListSchemaVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).ListSchemaVersion(ctx, req.(*ListSchemaVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SharedFrontendManage_EditSchemaVersionMetadata_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(EditSchemaVersionMetadataRequest)
 	if err := dec(in); err != nil {
@@ -1691,6 +4859,186 @@ func _SharedFrontendManage_EditSchemaVersionMetadata_Handler(srv interface{}, ct
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedFrontendManageServer).EditSchemaVersionMetadata(ctx, req.(*EditSchemaVersionMetadataRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_RestoreView_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreViewRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).RestoreView(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_RestoreView_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).RestoreView(ctx, req.(*RestoreViewRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_DetailView_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneViewRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).DetailView(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_DetailView_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).DetailView(ctx, req.(*OneViewRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_MultiView_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiViewRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).MultiView(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_MultiView_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).MultiView(ctx, req.(*MultiViewRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_DelView_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiViewRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).DelView(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_DelView_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).DelView(ctx, req.(*MultiViewRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_QueryOneView_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryViewRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).QueryOneView(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_QueryOneView_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).QueryOneView(ctx, req.(*QueryViewRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_QueryView_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryViewRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).QueryView(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_QueryView_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).QueryView(ctx, req.(*QueryViewRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_CountView_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryViewRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).CountView(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_CountView_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).CountView(ctx, req.(*QueryViewRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_ListView_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListViewRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).ListView(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_ListView_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).ListView(ctx, req.(*ListViewRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_EnableView_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiViewRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).EnableView(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_EnableView_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).EnableView(ctx, req.(*MultiViewRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_DisableView_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiViewRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).DisableView(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_DisableView_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).DisableView(ctx, req.(*MultiViewRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1821,6 +5169,114 @@ func _SharedFrontendManage_ActivateViewVersion_Handler(srv interface{}, ctx cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedFrontendManage_DetailViewVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneViewVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).DetailViewVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_DetailViewVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).DetailViewVersion(ctx, req.(*OneViewVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_MultiViewVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiViewVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).MultiViewVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_MultiViewVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).MultiViewVersion(ctx, req.(*MultiViewVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_QueryOneViewVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryViewVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).QueryOneViewVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_QueryOneViewVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).QueryOneViewVersion(ctx, req.(*QueryViewVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_QueryViewVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryViewVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).QueryViewVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_QueryViewVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).QueryViewVersion(ctx, req.(*QueryViewVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_CountViewVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryViewVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).CountViewVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_CountViewVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).CountViewVersion(ctx, req.(*QueryViewVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManage_ListViewVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListViewVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManageServer).ListViewVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManage_ListViewVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManageServer).ListViewVersion(ctx, req.(*ListViewVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SharedFrontendManage_EditViewVersionMetadata_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(EditViewVersionMetadataRequest)
 	if err := dec(in); err != nil {
@@ -1851,6 +5307,46 @@ var SharedFrontendManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _SharedFrontendManage_Health_Handler,
 		},
 		{
+			MethodName: "RestoreApp",
+			Handler:    _SharedFrontendManage_RestoreApp_Handler,
+		},
+		{
+			MethodName: "DetailApp",
+			Handler:    _SharedFrontendManage_DetailApp_Handler,
+		},
+		{
+			MethodName: "MultiApp",
+			Handler:    _SharedFrontendManage_MultiApp_Handler,
+		},
+		{
+			MethodName: "DelApp",
+			Handler:    _SharedFrontendManage_DelApp_Handler,
+		},
+		{
+			MethodName: "QueryOneApp",
+			Handler:    _SharedFrontendManage_QueryOneApp_Handler,
+		},
+		{
+			MethodName: "QueryApp",
+			Handler:    _SharedFrontendManage_QueryApp_Handler,
+		},
+		{
+			MethodName: "CountApp",
+			Handler:    _SharedFrontendManage_CountApp_Handler,
+		},
+		{
+			MethodName: "ListApp",
+			Handler:    _SharedFrontendManage_ListApp_Handler,
+		},
+		{
+			MethodName: "EnableApp",
+			Handler:    _SharedFrontendManage_EnableApp_Handler,
+		},
+		{
+			MethodName: "DisableApp",
+			Handler:    _SharedFrontendManage_DisableApp_Handler,
+		},
+		{
 			MethodName: "AddApp",
 			Handler:    _SharedFrontendManage_AddApp_Handler,
 		},
@@ -1879,8 +5375,72 @@ var SharedFrontendManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _SharedFrontendManage_ActivateAppVersion_Handler,
 		},
 		{
+			MethodName: "DetailAppVersion",
+			Handler:    _SharedFrontendManage_DetailAppVersion_Handler,
+		},
+		{
+			MethodName: "MultiAppVersion",
+			Handler:    _SharedFrontendManage_MultiAppVersion_Handler,
+		},
+		{
+			MethodName: "QueryOneAppVersion",
+			Handler:    _SharedFrontendManage_QueryOneAppVersion_Handler,
+		},
+		{
+			MethodName: "QueryAppVersion",
+			Handler:    _SharedFrontendManage_QueryAppVersion_Handler,
+		},
+		{
+			MethodName: "CountAppVersion",
+			Handler:    _SharedFrontendManage_CountAppVersion_Handler,
+		},
+		{
+			MethodName: "ListAppVersion",
+			Handler:    _SharedFrontendManage_ListAppVersion_Handler,
+		},
+		{
 			MethodName: "EditAppVersionMetadata",
 			Handler:    _SharedFrontendManage_EditAppVersionMetadata_Handler,
+		},
+		{
+			MethodName: "RestoreDataSchema",
+			Handler:    _SharedFrontendManage_RestoreDataSchema_Handler,
+		},
+		{
+			MethodName: "DetailDataSchema",
+			Handler:    _SharedFrontendManage_DetailDataSchema_Handler,
+		},
+		{
+			MethodName: "MultiDataSchema",
+			Handler:    _SharedFrontendManage_MultiDataSchema_Handler,
+		},
+		{
+			MethodName: "DelDataSchema",
+			Handler:    _SharedFrontendManage_DelDataSchema_Handler,
+		},
+		{
+			MethodName: "QueryOneDataSchema",
+			Handler:    _SharedFrontendManage_QueryOneDataSchema_Handler,
+		},
+		{
+			MethodName: "QueryDataSchema",
+			Handler:    _SharedFrontendManage_QueryDataSchema_Handler,
+		},
+		{
+			MethodName: "CountDataSchema",
+			Handler:    _SharedFrontendManage_CountDataSchema_Handler,
+		},
+		{
+			MethodName: "ListDataSchema",
+			Handler:    _SharedFrontendManage_ListDataSchema_Handler,
+		},
+		{
+			MethodName: "EnableDataSchema",
+			Handler:    _SharedFrontendManage_EnableDataSchema_Handler,
+		},
+		{
+			MethodName: "DisableDataSchema",
+			Handler:    _SharedFrontendManage_DisableDataSchema_Handler,
 		},
 		{
 			MethodName: "AddDataSchema",
@@ -1911,6 +5471,46 @@ var SharedFrontendManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _SharedFrontendManage_ActivateDataSchemaVersion_Handler,
 		},
 		{
+			MethodName: "RestoreDictionary",
+			Handler:    _SharedFrontendManage_RestoreDictionary_Handler,
+		},
+		{
+			MethodName: "DetailDictionary",
+			Handler:    _SharedFrontendManage_DetailDictionary_Handler,
+		},
+		{
+			MethodName: "MultiDictionary",
+			Handler:    _SharedFrontendManage_MultiDictionary_Handler,
+		},
+		{
+			MethodName: "DelDictionary",
+			Handler:    _SharedFrontendManage_DelDictionary_Handler,
+		},
+		{
+			MethodName: "QueryOneDictionary",
+			Handler:    _SharedFrontendManage_QueryOneDictionary_Handler,
+		},
+		{
+			MethodName: "QueryDictionary",
+			Handler:    _SharedFrontendManage_QueryDictionary_Handler,
+		},
+		{
+			MethodName: "CountDictionary",
+			Handler:    _SharedFrontendManage_CountDictionary_Handler,
+		},
+		{
+			MethodName: "ListDictionary",
+			Handler:    _SharedFrontendManage_ListDictionary_Handler,
+		},
+		{
+			MethodName: "EnableDictionary",
+			Handler:    _SharedFrontendManage_EnableDictionary_Handler,
+		},
+		{
+			MethodName: "DisableDictionary",
+			Handler:    _SharedFrontendManage_DisableDictionary_Handler,
+		},
+		{
 			MethodName: "AddDictionary",
 			Handler:    _SharedFrontendManage_AddDictionary_Handler,
 		},
@@ -1939,8 +5539,72 @@ var SharedFrontendManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _SharedFrontendManage_ActivateDictionaryVersion_Handler,
 		},
 		{
+			MethodName: "DetailDictionaryVersion",
+			Handler:    _SharedFrontendManage_DetailDictionaryVersion_Handler,
+		},
+		{
+			MethodName: "MultiDictionaryVersion",
+			Handler:    _SharedFrontendManage_MultiDictionaryVersion_Handler,
+		},
+		{
+			MethodName: "QueryOneDictionaryVersion",
+			Handler:    _SharedFrontendManage_QueryOneDictionaryVersion_Handler,
+		},
+		{
+			MethodName: "QueryDictionaryVersion",
+			Handler:    _SharedFrontendManage_QueryDictionaryVersion_Handler,
+		},
+		{
+			MethodName: "CountDictionaryVersion",
+			Handler:    _SharedFrontendManage_CountDictionaryVersion_Handler,
+		},
+		{
+			MethodName: "ListDictionaryVersion",
+			Handler:    _SharedFrontendManage_ListDictionaryVersion_Handler,
+		},
+		{
 			MethodName: "EditDictionaryVersionMetadata",
 			Handler:    _SharedFrontendManage_EditDictionaryVersionMetadata_Handler,
+		},
+		{
+			MethodName: "RestoreEntity",
+			Handler:    _SharedFrontendManage_RestoreEntity_Handler,
+		},
+		{
+			MethodName: "DetailEntity",
+			Handler:    _SharedFrontendManage_DetailEntity_Handler,
+		},
+		{
+			MethodName: "MultiEntity",
+			Handler:    _SharedFrontendManage_MultiEntity_Handler,
+		},
+		{
+			MethodName: "DelEntity",
+			Handler:    _SharedFrontendManage_DelEntity_Handler,
+		},
+		{
+			MethodName: "QueryOneEntity",
+			Handler:    _SharedFrontendManage_QueryOneEntity_Handler,
+		},
+		{
+			MethodName: "QueryEntity",
+			Handler:    _SharedFrontendManage_QueryEntity_Handler,
+		},
+		{
+			MethodName: "CountEntity",
+			Handler:    _SharedFrontendManage_CountEntity_Handler,
+		},
+		{
+			MethodName: "ListEntity",
+			Handler:    _SharedFrontendManage_ListEntity_Handler,
+		},
+		{
+			MethodName: "EnableEntity",
+			Handler:    _SharedFrontendManage_EnableEntity_Handler,
+		},
+		{
+			MethodName: "DisableEntity",
+			Handler:    _SharedFrontendManage_DisableEntity_Handler,
 		},
 		{
 			MethodName: "AddEntity",
@@ -1971,8 +5635,72 @@ var SharedFrontendManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _SharedFrontendManage_ActivateEntityVersion_Handler,
 		},
 		{
+			MethodName: "DetailEntityVersion",
+			Handler:    _SharedFrontendManage_DetailEntityVersion_Handler,
+		},
+		{
+			MethodName: "MultiEntityVersion",
+			Handler:    _SharedFrontendManage_MultiEntityVersion_Handler,
+		},
+		{
+			MethodName: "QueryOneEntityVersion",
+			Handler:    _SharedFrontendManage_QueryOneEntityVersion_Handler,
+		},
+		{
+			MethodName: "QueryEntityVersion",
+			Handler:    _SharedFrontendManage_QueryEntityVersion_Handler,
+		},
+		{
+			MethodName: "CountEntityVersion",
+			Handler:    _SharedFrontendManage_CountEntityVersion_Handler,
+		},
+		{
+			MethodName: "ListEntityVersion",
+			Handler:    _SharedFrontendManage_ListEntityVersion_Handler,
+		},
+		{
 			MethodName: "EditEntityVersionMetadata",
 			Handler:    _SharedFrontendManage_EditEntityVersionMetadata_Handler,
+		},
+		{
+			MethodName: "RestoreObject",
+			Handler:    _SharedFrontendManage_RestoreObject_Handler,
+		},
+		{
+			MethodName: "DetailObject",
+			Handler:    _SharedFrontendManage_DetailObject_Handler,
+		},
+		{
+			MethodName: "MultiObject",
+			Handler:    _SharedFrontendManage_MultiObject_Handler,
+		},
+		{
+			MethodName: "DelObject",
+			Handler:    _SharedFrontendManage_DelObject_Handler,
+		},
+		{
+			MethodName: "QueryOneObject",
+			Handler:    _SharedFrontendManage_QueryOneObject_Handler,
+		},
+		{
+			MethodName: "QueryObject",
+			Handler:    _SharedFrontendManage_QueryObject_Handler,
+		},
+		{
+			MethodName: "CountObject",
+			Handler:    _SharedFrontendManage_CountObject_Handler,
+		},
+		{
+			MethodName: "ListObject",
+			Handler:    _SharedFrontendManage_ListObject_Handler,
+		},
+		{
+			MethodName: "EnableObject",
+			Handler:    _SharedFrontendManage_EnableObject_Handler,
+		},
+		{
+			MethodName: "DisableObject",
+			Handler:    _SharedFrontendManage_DisableObject_Handler,
 		},
 		{
 			MethodName: "AddObject",
@@ -2003,12 +5731,100 @@ var SharedFrontendManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _SharedFrontendManage_ActivateObjectVersion_Handler,
 		},
 		{
+			MethodName: "DetailObjectVersion",
+			Handler:    _SharedFrontendManage_DetailObjectVersion_Handler,
+		},
+		{
+			MethodName: "MultiObjectVersion",
+			Handler:    _SharedFrontendManage_MultiObjectVersion_Handler,
+		},
+		{
+			MethodName: "QueryOneObjectVersion",
+			Handler:    _SharedFrontendManage_QueryOneObjectVersion_Handler,
+		},
+		{
+			MethodName: "QueryObjectVersion",
+			Handler:    _SharedFrontendManage_QueryObjectVersion_Handler,
+		},
+		{
+			MethodName: "CountObjectVersion",
+			Handler:    _SharedFrontendManage_CountObjectVersion_Handler,
+		},
+		{
+			MethodName: "ListObjectVersion",
+			Handler:    _SharedFrontendManage_ListObjectVersion_Handler,
+		},
+		{
 			MethodName: "EditObjectVersionMetadata",
 			Handler:    _SharedFrontendManage_EditObjectVersionMetadata_Handler,
 		},
 		{
+			MethodName: "DetailSchemaVersion",
+			Handler:    _SharedFrontendManage_DetailSchemaVersion_Handler,
+		},
+		{
+			MethodName: "MultiSchemaVersion",
+			Handler:    _SharedFrontendManage_MultiSchemaVersion_Handler,
+		},
+		{
+			MethodName: "QueryOneSchemaVersion",
+			Handler:    _SharedFrontendManage_QueryOneSchemaVersion_Handler,
+		},
+		{
+			MethodName: "QuerySchemaVersion",
+			Handler:    _SharedFrontendManage_QuerySchemaVersion_Handler,
+		},
+		{
+			MethodName: "CountSchemaVersion",
+			Handler:    _SharedFrontendManage_CountSchemaVersion_Handler,
+		},
+		{
+			MethodName: "ListSchemaVersion",
+			Handler:    _SharedFrontendManage_ListSchemaVersion_Handler,
+		},
+		{
 			MethodName: "EditSchemaVersionMetadata",
 			Handler:    _SharedFrontendManage_EditSchemaVersionMetadata_Handler,
+		},
+		{
+			MethodName: "RestoreView",
+			Handler:    _SharedFrontendManage_RestoreView_Handler,
+		},
+		{
+			MethodName: "DetailView",
+			Handler:    _SharedFrontendManage_DetailView_Handler,
+		},
+		{
+			MethodName: "MultiView",
+			Handler:    _SharedFrontendManage_MultiView_Handler,
+		},
+		{
+			MethodName: "DelView",
+			Handler:    _SharedFrontendManage_DelView_Handler,
+		},
+		{
+			MethodName: "QueryOneView",
+			Handler:    _SharedFrontendManage_QueryOneView_Handler,
+		},
+		{
+			MethodName: "QueryView",
+			Handler:    _SharedFrontendManage_QueryView_Handler,
+		},
+		{
+			MethodName: "CountView",
+			Handler:    _SharedFrontendManage_CountView_Handler,
+		},
+		{
+			MethodName: "ListView",
+			Handler:    _SharedFrontendManage_ListView_Handler,
+		},
+		{
+			MethodName: "EnableView",
+			Handler:    _SharedFrontendManage_EnableView_Handler,
+		},
+		{
+			MethodName: "DisableView",
+			Handler:    _SharedFrontendManage_DisableView_Handler,
 		},
 		{
 			MethodName: "AddView",
@@ -2037,6 +5853,30 @@ var SharedFrontendManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ActivateViewVersion",
 			Handler:    _SharedFrontendManage_ActivateViewVersion_Handler,
+		},
+		{
+			MethodName: "DetailViewVersion",
+			Handler:    _SharedFrontendManage_DetailViewVersion_Handler,
+		},
+		{
+			MethodName: "MultiViewVersion",
+			Handler:    _SharedFrontendManage_MultiViewVersion_Handler,
+		},
+		{
+			MethodName: "QueryOneViewVersion",
+			Handler:    _SharedFrontendManage_QueryOneViewVersion_Handler,
+		},
+		{
+			MethodName: "QueryViewVersion",
+			Handler:    _SharedFrontendManage_QueryViewVersion_Handler,
+		},
+		{
+			MethodName: "CountViewVersion",
+			Handler:    _SharedFrontendManage_CountViewVersion_Handler,
+		},
+		{
+			MethodName: "ListViewVersion",
+			Handler:    _SharedFrontendManage_ListViewVersion_Handler,
 		},
 		{
 			MethodName: "EditViewVersionMetadata",

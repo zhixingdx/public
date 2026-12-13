@@ -23,7 +23,7 @@ func (Appid) Fields() []ent.Field {
 			Annotations(ann.Field{
 				PbIndex:   205,
 				SassField: true,
-				Validate:  "{max_len:63}",
+				Validate:  "{max_bytes:63}",
 			}),
 	}
 }
@@ -37,12 +37,14 @@ type AppidOnlyPortal struct {
 func (AppidOnlyPortal) Fields() []ent.Field {
 	return []ent.Field{
 		field.String("appid").
+			MaxLen(63).
 			Comment("appid").
 			Immutable().
 			Annotations(ann.Field{
 				PbIndex:        205,
 				SassField:      true,
 				SassOnlyPortal: true,
+				Validate:       "{max_bytes:63}",
 			}),
 	}
 }

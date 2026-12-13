@@ -26,7 +26,6 @@ const OperationBaseWorkflowManagePlusDetailInstanceRuntime = "/api.base.workflow
 const OperationBaseWorkflowManagePlusDetailTaskQueue = "/api.base.workflow.BaseWorkflowManagePlus/DetailTaskQueue"
 const OperationBaseWorkflowManagePlusDetailTemporalWorkflowHistory = "/api.base.workflow.BaseWorkflowManagePlus/DetailTemporalWorkflowHistory"
 const OperationBaseWorkflowManagePlusDetailWorkflowSchedule = "/api.base.workflow.BaseWorkflowManagePlus/DetailWorkflowSchedule"
-const OperationBaseWorkflowManagePlusListInstanceRuntimeEvents = "/api.base.workflow.BaseWorkflowManagePlus/ListInstanceRuntimeEvents"
 const OperationBaseWorkflowManagePlusListTaskQueues = "/api.base.workflow.BaseWorkflowManagePlus/ListTaskQueues"
 const OperationBaseWorkflowManagePlusListTemporalWorkflowExecutions = "/api.base.workflow.BaseWorkflowManagePlus/ListTemporalWorkflowExecutions"
 const OperationBaseWorkflowManagePlusListWorkflowSchedules = "/api.base.workflow.BaseWorkflowManagePlus/ListWorkflowSchedules"
@@ -53,8 +52,6 @@ type BaseWorkflowManagePlusHTTPServer interface {
 	DetailTemporalWorkflowHistory(context.Context, *TemporalWorkflowHistoryRequest) (*TemporalWorkflowHistoryReply, error)
 	// DetailWorkflowSchedule 直接查询 Temporal Schedule。
 	DetailWorkflowSchedule(context.Context, *OneWorkflowScheduleRequest) (*WorkflowScheduleReply, error)
-	// ListInstanceRuntimeEvents 分页查询本地追加式运行事件投影。
-	ListInstanceRuntimeEvents(context.Context, *ListInstanceRuntimeEventsRequest) (*InstanceRuntimeEventListReply, error)
 	// ListTaskQueues 查询节点和定义引用到的 Temporal Task Queue 实时状态。
 	ListTaskQueues(context.Context, *emptypb.Empty) (*TaskQueueListReply, error)
 	// ListTemporalWorkflowExecutions 查询 namespace 内全量 Temporal Workflow
@@ -85,7 +82,6 @@ func RegisterBaseWorkflowManagePlusHTTPServer(s *http.Server, srv BaseWorkflowMa
 	r.Handle("POST", "/api/base/workflow/manage/instance/terminate", _BaseWorkflowManagePlus_TerminateInstance0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/workflow/manage/instance/refresh", _BaseWorkflowManagePlus_RefreshInstance0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/workflow/manage/instance/runtime", _BaseWorkflowManagePlus_DetailInstanceRuntime0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/workflow/manage/instance/events", _BaseWorkflowManagePlus_ListInstanceRuntimeEvents0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/workflow/manage/execution/list", _BaseWorkflowManagePlus_ListTemporalWorkflowExecutions0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/workflow/manage/execution/history", _BaseWorkflowManagePlus_DetailTemporalWorkflowHistory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/workflow/manage/schedule/create", _BaseWorkflowManagePlus_CreateWorkflowSchedule0_HTTP_Handler(srv))
@@ -191,25 +187,6 @@ func _BaseWorkflowManagePlus_DetailInstanceRuntime0_HTTP_Handler(srv BaseWorkflo
 			return err
 		}
 		reply := out.(*InstanceRuntimeReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseWorkflowManagePlus_ListInstanceRuntimeEvents0_HTTP_Handler(srv BaseWorkflowManagePlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListInstanceRuntimeEventsRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseWorkflowManagePlusListInstanceRuntimeEvents)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListInstanceRuntimeEvents(ctx, req.(*ListInstanceRuntimeEventsRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*InstanceRuntimeEventListReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -457,8 +434,6 @@ type BaseWorkflowManagePlusHTTPClient interface {
 	DetailTemporalWorkflowHistory(ctx context.Context, req *TemporalWorkflowHistoryRequest, opts ...http.CallOption) (rsp *TemporalWorkflowHistoryReply, err error)
 	// DetailWorkflowSchedule 直接查询 Temporal Schedule。
 	DetailWorkflowSchedule(ctx context.Context, req *OneWorkflowScheduleRequest, opts ...http.CallOption) (rsp *WorkflowScheduleReply, err error)
-	// ListInstanceRuntimeEvents 分页查询本地追加式运行事件投影。
-	ListInstanceRuntimeEvents(ctx context.Context, req *ListInstanceRuntimeEventsRequest, opts ...http.CallOption) (rsp *InstanceRuntimeEventListReply, err error)
 	// ListTaskQueues 查询节点和定义引用到的 Temporal Task Queue 实时状态。
 	ListTaskQueues(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *TaskQueueListReply, err error)
 	// ListTemporalWorkflowExecutions 查询 namespace 内全量 Temporal Workflow
@@ -606,24 +581,6 @@ func (c *BaseWorkflowManagePlusHTTPClientImpl) DetailWorkflowSchedule(ctx contex
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// ListInstanceRuntimeEvents 分页查询本地追加式运行事件投影。
-func (c *BaseWorkflowManagePlusHTTPClientImpl) ListInstanceRuntimeEvents(ctx context.Context, in *ListInstanceRuntimeEventsRequest, opts ...http.CallOption) (*InstanceRuntimeEventListReply, error) {
-	var out InstanceRuntimeEventListReply
-	pattern := "/api/base/workflow/manage/instance/events"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseWorkflowManagePlusListInstanceRuntimeEvents),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

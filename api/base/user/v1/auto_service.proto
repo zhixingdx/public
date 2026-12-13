@@ -424,6 +424,9 @@ service BaseUserManage {
     };
   }
 
+  // User 不脱敏读（仅 gRPC、无 HTTP，须接审计）
+  rpc DetailUserWithoutMask(OneUserRequest) returns (UserDetailReply) {}
+
   // 获取微信详情
   rpc DetailWechat(OneWechatRequest) returns (WechatDetailReply) {
     option (google.api.http) = {get: "/api/base/user/manage/wechat/detail"};

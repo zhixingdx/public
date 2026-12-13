@@ -43,6 +43,7 @@ const (
 	BaseAnalysisManage_QueryAnalysisModelInvocation_FullMethodName     = "/api.base.analysis.BaseAnalysisManage/QueryAnalysisModelInvocation"
 	BaseAnalysisManage_CountAnalysisModelInvocation_FullMethodName     = "/api.base.analysis.BaseAnalysisManage/CountAnalysisModelInvocation"
 	BaseAnalysisManage_ListAnalysisModelInvocation_FullMethodName      = "/api.base.analysis.BaseAnalysisManage/ListAnalysisModelInvocation"
+	BaseAnalysisManage_AddAnalysisModelProfile_FullMethodName          = "/api.base.analysis.BaseAnalysisManage/AddAnalysisModelProfile"
 	BaseAnalysisManage_DetailAnalysisModelProfile_FullMethodName       = "/api.base.analysis.BaseAnalysisManage/DetailAnalysisModelProfile"
 	BaseAnalysisManage_MultiAnalysisModelProfile_FullMethodName        = "/api.base.analysis.BaseAnalysisManage/MultiAnalysisModelProfile"
 	BaseAnalysisManage_QueryOneAnalysisModelProfile_FullMethodName     = "/api.base.analysis.BaseAnalysisManage/QueryOneAnalysisModelProfile"
@@ -131,6 +132,8 @@ type BaseAnalysisManageClient interface {
 	CountAnalysisModelInvocation(ctx context.Context, in *QueryAnalysisModelInvocationRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取分析模型调用列表
 	ListAnalysisModelInvocation(ctx context.Context, in *ListAnalysisModelInvocationRequest, opts ...grpc.CallOption) (*AnalysisModelInvocationListReply, error)
+	// 添加分析模型配置
+	AddAnalysisModelProfile(ctx context.Context, in *AddAnalysisModelProfileRequest, opts ...grpc.CallOption) (*AnalysisModelProfileDetailReply, error)
 	// 获取分析模型配置详情
 	DetailAnalysisModelProfile(ctx context.Context, in *OneAnalysisModelProfileRequest, opts ...grpc.CallOption) (*AnalysisModelProfileDetailReply, error)
 	// 获取多个分析模型配置详情
@@ -413,6 +416,16 @@ func (c *baseAnalysisManageClient) ListAnalysisModelInvocation(ctx context.Conte
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AnalysisModelInvocationListReply)
 	err := c.cc.Invoke(ctx, BaseAnalysisManage_ListAnalysisModelInvocation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseAnalysisManageClient) AddAnalysisModelProfile(ctx context.Context, in *AddAnalysisModelProfileRequest, opts ...grpc.CallOption) (*AnalysisModelProfileDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnalysisModelProfileDetailReply)
+	err := c.cc.Invoke(ctx, BaseAnalysisManage_AddAnalysisModelProfile_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -901,6 +914,8 @@ type BaseAnalysisManageServer interface {
 	CountAnalysisModelInvocation(context.Context, *QueryAnalysisModelInvocationRequest) (*v1.BigNum, error)
 	// 获取分析模型调用列表
 	ListAnalysisModelInvocation(context.Context, *ListAnalysisModelInvocationRequest) (*AnalysisModelInvocationListReply, error)
+	// 添加分析模型配置
+	AddAnalysisModelProfile(context.Context, *AddAnalysisModelProfileRequest) (*AnalysisModelProfileDetailReply, error)
 	// 获取分析模型配置详情
 	DetailAnalysisModelProfile(context.Context, *OneAnalysisModelProfileRequest) (*AnalysisModelProfileDetailReply, error)
 	// 获取多个分析模型配置详情
@@ -1055,6 +1070,9 @@ func (UnimplementedBaseAnalysisManageServer) CountAnalysisModelInvocation(contex
 }
 func (UnimplementedBaseAnalysisManageServer) ListAnalysisModelInvocation(context.Context, *ListAnalysisModelInvocationRequest) (*AnalysisModelInvocationListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListAnalysisModelInvocation not implemented")
+}
+func (UnimplementedBaseAnalysisManageServer) AddAnalysisModelProfile(context.Context, *AddAnalysisModelProfileRequest) (*AnalysisModelProfileDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddAnalysisModelProfile not implemented")
 }
 func (UnimplementedBaseAnalysisManageServer) DetailAnalysisModelProfile(context.Context, *OneAnalysisModelProfileRequest) (*AnalysisModelProfileDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method DetailAnalysisModelProfile not implemented")
@@ -1547,6 +1565,24 @@ func _BaseAnalysisManage_ListAnalysisModelInvocation_Handler(srv interface{}, ct
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseAnalysisManageServer).ListAnalysisModelInvocation(ctx, req.(*ListAnalysisModelInvocationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseAnalysisManage_AddAnalysisModelProfile_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddAnalysisModelProfileRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseAnalysisManageServer).AddAnalysisModelProfile(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseAnalysisManage_AddAnalysisModelProfile_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseAnalysisManageServer).AddAnalysisModelProfile(ctx, req.(*AddAnalysisModelProfileRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2425,6 +2461,10 @@ var BaseAnalysisManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListAnalysisModelInvocation",
 			Handler:    _BaseAnalysisManage_ListAnalysisModelInvocation_Handler,
+		},
+		{
+			MethodName: "AddAnalysisModelProfile",
+			Handler:    _BaseAnalysisManage_AddAnalysisModelProfile_Handler,
 		},
 		{
 			MethodName: "DetailAnalysisModelProfile",

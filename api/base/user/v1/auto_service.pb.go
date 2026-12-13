@@ -30,7 +30,7 @@ var File_base_user_v1_auto_service_proto protoreflect.FileDescriptor
 
 const file_base_user_v1_auto_service_proto_rawDesc = "" +
 	"\n" +
-	"\x1fbase/user/v1/auto_service.proto\x12\rapi.base.user\x1a\x19apicommon/v1/common.proto\x1a\x1fbase/user/v1/auto_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\xadB\n" +
+	"\x1fbase/user/v1/auto_service.proto\x12\rapi.base.user\x1a\x19apicommon/v1/common.proto\x1a\x1fbase/user/v1/auto_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\x87C\n" +
 	"\x0eBaseUserManage\x12[\n" +
 	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"$\x82\xd3\xe4\x93\x02\x1e\x12\x1c/api/base/user/manage/health\x12o\n" +
 	"\x06AddApp\x12\x1c.api.base.user.AddAppRequest\x1a\x1d.api.base.user.AppDetailReply\"(\x82\xd3\xe4\x93\x02\":\x01*\"\x1d/api/base/user/manage/app/add\x12r\n" +
@@ -90,7 +90,8 @@ const file_base_user_v1_auto_service_proto_rawDesc = "" +
 	"\bListUser\x12\x1e.api.base.user.ListUserRequest\x1a\x1c.api.base.user.UserListReply\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/base/user/manage/user/list\x12r\n" +
 	"\n" +
 	"EnableUser\x12\x1f.api.base.user.MultiUserRequest\x1a\x15.api.apicommon.BigNum\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/base/user/manage/user/enable\x12t\n" +
-	"\vDisableUser\x12\x1f.api.base.user.MultiUserRequest\x1a\x15.api.apicommon.BigNum\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/user/manage/user/disable\x12~\n" +
+	"\vDisableUser\x12\x1f.api.base.user.MultiUserRequest\x1a\x15.api.apicommon.BigNum\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/base/user/manage/user/disable\x12X\n" +
+	"\x15DetailUserWithoutMask\x12\x1d.api.base.user.OneUserRequest\x1a\x1e.api.base.user.UserDetailReply\"\x00\x12~\n" +
 	"\fDetailWechat\x12\x1f.api.base.user.OneWechatRequest\x1a .api.base.user.WechatDetailReply\"+\x82\xd3\xe4\x93\x02%\x12#/api/base/user/manage/wechat/detail\x12}\n" +
 	"\vMultiWechat\x12!.api.base.user.MultiWechatRequest\x1a\x1f.api.base.user.WechatMultiReply\"*\x82\xd3\xe4\x93\x02$\x12\"/api/base/user/manage/wechat/multi\x12\x87\x01\n" +
 	"\x0eQueryOneWechat\x12!.api.base.user.QueryWechatRequest\x1a .api.base.user.WechatDetailReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/user/manage/wechat/queryOne\x12\x80\x01\n" +
@@ -216,76 +217,78 @@ var file_base_user_v1_auto_service_proto_depIdxs = []int32{
 	31, // 53: api.base.user.BaseUserManage.ListUser:input_type -> api.base.user.ListUserRequest
 	29, // 54: api.base.user.BaseUserManage.EnableUser:input_type -> api.base.user.MultiUserRequest
 	29, // 55: api.base.user.BaseUserManage.DisableUser:input_type -> api.base.user.MultiUserRequest
-	32, // 56: api.base.user.BaseUserManage.DetailWechat:input_type -> api.base.user.OneWechatRequest
-	33, // 57: api.base.user.BaseUserManage.MultiWechat:input_type -> api.base.user.MultiWechatRequest
-	34, // 58: api.base.user.BaseUserManage.QueryOneWechat:input_type -> api.base.user.QueryWechatRequest
-	34, // 59: api.base.user.BaseUserManage.QueryWechat:input_type -> api.base.user.QueryWechatRequest
-	34, // 60: api.base.user.BaseUserManage.CountWechat:input_type -> api.base.user.QueryWechatRequest
-	35, // 61: api.base.user.BaseUserManage.ListWechat:input_type -> api.base.user.ListWechatRequest
-	36, // 62: api.base.user.BaseUserManage.Health:output_type -> api.apicommon.Bool
-	37, // 63: api.base.user.BaseUserManage.AddApp:output_type -> api.base.user.AppDetailReply
-	37, // 64: api.base.user.BaseUserManage.EditApp:output_type -> api.base.user.AppDetailReply
-	37, // 65: api.base.user.BaseUserManage.DetailApp:output_type -> api.base.user.AppDetailReply
-	38, // 66: api.base.user.BaseUserManage.MultiApp:output_type -> api.base.user.AppMultiReply
-	39, // 67: api.base.user.BaseUserManage.DelApp:output_type -> api.apicommon.BigNum
-	37, // 68: api.base.user.BaseUserManage.QueryOneApp:output_type -> api.base.user.AppDetailReply
-	38, // 69: api.base.user.BaseUserManage.QueryApp:output_type -> api.base.user.AppMultiReply
-	39, // 70: api.base.user.BaseUserManage.CountApp:output_type -> api.apicommon.BigNum
-	40, // 71: api.base.user.BaseUserManage.ListApp:output_type -> api.base.user.AppListReply
-	39, // 72: api.base.user.BaseUserManage.EnableApp:output_type -> api.apicommon.BigNum
-	39, // 73: api.base.user.BaseUserManage.DisableApp:output_type -> api.apicommon.BigNum
-	37, // 74: api.base.user.BaseUserManage.GetAppCache:output_type -> api.base.user.AppDetailReply
-	36, // 75: api.base.user.BaseUserManage.SetAppCache:output_type -> api.apicommon.Bool
-	38, // 76: api.base.user.BaseUserManage.MGetAppCache:output_type -> api.base.user.AppMultiReply
-	36, // 77: api.base.user.BaseUserManage.MSetAppCache:output_type -> api.apicommon.Bool
-	36, // 78: api.base.user.BaseUserManage.DelAppCache:output_type -> api.apicommon.Bool
-	37, // 79: api.base.user.BaseUserManage.GetAppCacheByDomain:output_type -> api.base.user.AppDetailReply
-	36, // 80: api.base.user.BaseUserManage.SetAppCacheByDomain:output_type -> api.apicommon.Bool
-	38, // 81: api.base.user.BaseUserManage.MGetAppCacheByDomain:output_type -> api.base.user.AppMultiReply
-	36, // 82: api.base.user.BaseUserManage.MSetAppCacheByDomain:output_type -> api.apicommon.Bool
-	36, // 83: api.base.user.BaseUserManage.DelAppCacheByDomain:output_type -> api.apicommon.Bool
-	41, // 84: api.base.user.BaseUserManage.AddAuthThirdOAuth:output_type -> api.base.user.AuthThirdOAuthDetailReply
-	41, // 85: api.base.user.BaseUserManage.EditAuthThirdOAuth:output_type -> api.base.user.AuthThirdOAuthDetailReply
-	41, // 86: api.base.user.BaseUserManage.DetailAuthThirdOAuth:output_type -> api.base.user.AuthThirdOAuthDetailReply
-	42, // 87: api.base.user.BaseUserManage.MultiAuthThirdOAuth:output_type -> api.base.user.AuthThirdOAuthMultiReply
-	39, // 88: api.base.user.BaseUserManage.DelAuthThirdOAuth:output_type -> api.apicommon.BigNum
-	41, // 89: api.base.user.BaseUserManage.QueryOneAuthThirdOAuth:output_type -> api.base.user.AuthThirdOAuthDetailReply
-	43, // 90: api.base.user.BaseUserManage.QueryAuthThirdOAuth:output_type -> api.base.user.AuthThirdOAuthRowsReply
-	39, // 91: api.base.user.BaseUserManage.CountAuthThirdOAuth:output_type -> api.apicommon.BigNum
-	44, // 92: api.base.user.BaseUserManage.ListAuthThirdOAuth:output_type -> api.base.user.AuthThirdOAuthListReply
-	39, // 93: api.base.user.BaseUserManage.EnableAuthThirdOAuth:output_type -> api.apicommon.BigNum
-	39, // 94: api.base.user.BaseUserManage.DisableAuthThirdOAuth:output_type -> api.apicommon.BigNum
-	45, // 95: api.base.user.BaseUserManage.AddThirdAccountSyncItem:output_type -> api.base.user.ThirdAccountSyncItemDetailReply
-	46, // 96: api.base.user.BaseUserManage.BatchAddThirdAccountSyncItem:output_type -> api.base.user.ThirdAccountSyncItemMultiReply
-	47, // 97: api.base.user.BaseUserManage.ListThirdAccountSyncItem:output_type -> api.base.user.ThirdAccountSyncItemListReply
-	48, // 98: api.base.user.BaseUserManage.AddThirdOAuthAccount:output_type -> api.base.user.ThirdOAuthAccountDetailReply
-	49, // 99: api.base.user.BaseUserManage.BatchAddThirdOAuthAccount:output_type -> api.base.user.ThirdOAuthAccountMultiReply
-	48, // 100: api.base.user.BaseUserManage.EditThirdOAuthAccount:output_type -> api.base.user.ThirdOAuthAccountDetailReply
-	48, // 101: api.base.user.BaseUserManage.DetailThirdOAuthAccount:output_type -> api.base.user.ThirdOAuthAccountDetailReply
-	49, // 102: api.base.user.BaseUserManage.QueryThirdOAuthAccount:output_type -> api.base.user.ThirdOAuthAccountMultiReply
-	39, // 103: api.base.user.BaseUserManage.CountThirdOAuthAccount:output_type -> api.apicommon.BigNum
-	50, // 104: api.base.user.BaseUserManage.ListThirdOAuthAccount:output_type -> api.base.user.ThirdOAuthAccountListReply
-	51, // 105: api.base.user.BaseUserManage.AddUser:output_type -> api.base.user.UserDetailReply
-	52, // 106: api.base.user.BaseUserManage.BatchAddUser:output_type -> api.base.user.UserMultiReply
-	51, // 107: api.base.user.BaseUserManage.EditUser:output_type -> api.base.user.UserDetailReply
-	52, // 108: api.base.user.BaseUserManage.BatchEditUser:output_type -> api.base.user.UserMultiReply
-	51, // 109: api.base.user.BaseUserManage.DetailUser:output_type -> api.base.user.UserDetailReply
-	52, // 110: api.base.user.BaseUserManage.MultiUser:output_type -> api.base.user.UserMultiReply
-	39, // 111: api.base.user.BaseUserManage.DelUser:output_type -> api.apicommon.BigNum
-	51, // 112: api.base.user.BaseUserManage.QueryOneUser:output_type -> api.base.user.UserDetailReply
-	52, // 113: api.base.user.BaseUserManage.QueryUser:output_type -> api.base.user.UserMultiReply
-	39, // 114: api.base.user.BaseUserManage.CountUser:output_type -> api.apicommon.BigNum
-	53, // 115: api.base.user.BaseUserManage.ListUser:output_type -> api.base.user.UserListReply
-	39, // 116: api.base.user.BaseUserManage.EnableUser:output_type -> api.apicommon.BigNum
-	39, // 117: api.base.user.BaseUserManage.DisableUser:output_type -> api.apicommon.BigNum
-	54, // 118: api.base.user.BaseUserManage.DetailWechat:output_type -> api.base.user.WechatDetailReply
-	55, // 119: api.base.user.BaseUserManage.MultiWechat:output_type -> api.base.user.WechatMultiReply
-	54, // 120: api.base.user.BaseUserManage.QueryOneWechat:output_type -> api.base.user.WechatDetailReply
-	55, // 121: api.base.user.BaseUserManage.QueryWechat:output_type -> api.base.user.WechatMultiReply
-	39, // 122: api.base.user.BaseUserManage.CountWechat:output_type -> api.apicommon.BigNum
-	56, // 123: api.base.user.BaseUserManage.ListWechat:output_type -> api.base.user.WechatListReply
-	62, // [62:124] is the sub-list for method output_type
-	0,  // [0:62] is the sub-list for method input_type
+	28, // 56: api.base.user.BaseUserManage.DetailUserWithoutMask:input_type -> api.base.user.OneUserRequest
+	32, // 57: api.base.user.BaseUserManage.DetailWechat:input_type -> api.base.user.OneWechatRequest
+	33, // 58: api.base.user.BaseUserManage.MultiWechat:input_type -> api.base.user.MultiWechatRequest
+	34, // 59: api.base.user.BaseUserManage.QueryOneWechat:input_type -> api.base.user.QueryWechatRequest
+	34, // 60: api.base.user.BaseUserManage.QueryWechat:input_type -> api.base.user.QueryWechatRequest
+	34, // 61: api.base.user.BaseUserManage.CountWechat:input_type -> api.base.user.QueryWechatRequest
+	35, // 62: api.base.user.BaseUserManage.ListWechat:input_type -> api.base.user.ListWechatRequest
+	36, // 63: api.base.user.BaseUserManage.Health:output_type -> api.apicommon.Bool
+	37, // 64: api.base.user.BaseUserManage.AddApp:output_type -> api.base.user.AppDetailReply
+	37, // 65: api.base.user.BaseUserManage.EditApp:output_type -> api.base.user.AppDetailReply
+	37, // 66: api.base.user.BaseUserManage.DetailApp:output_type -> api.base.user.AppDetailReply
+	38, // 67: api.base.user.BaseUserManage.MultiApp:output_type -> api.base.user.AppMultiReply
+	39, // 68: api.base.user.BaseUserManage.DelApp:output_type -> api.apicommon.BigNum
+	37, // 69: api.base.user.BaseUserManage.QueryOneApp:output_type -> api.base.user.AppDetailReply
+	38, // 70: api.base.user.BaseUserManage.QueryApp:output_type -> api.base.user.AppMultiReply
+	39, // 71: api.base.user.BaseUserManage.CountApp:output_type -> api.apicommon.BigNum
+	40, // 72: api.base.user.BaseUserManage.ListApp:output_type -> api.base.user.AppListReply
+	39, // 73: api.base.user.BaseUserManage.EnableApp:output_type -> api.apicommon.BigNum
+	39, // 74: api.base.user.BaseUserManage.DisableApp:output_type -> api.apicommon.BigNum
+	37, // 75: api.base.user.BaseUserManage.GetAppCache:output_type -> api.base.user.AppDetailReply
+	36, // 76: api.base.user.BaseUserManage.SetAppCache:output_type -> api.apicommon.Bool
+	38, // 77: api.base.user.BaseUserManage.MGetAppCache:output_type -> api.base.user.AppMultiReply
+	36, // 78: api.base.user.BaseUserManage.MSetAppCache:output_type -> api.apicommon.Bool
+	36, // 79: api.base.user.BaseUserManage.DelAppCache:output_type -> api.apicommon.Bool
+	37, // 80: api.base.user.BaseUserManage.GetAppCacheByDomain:output_type -> api.base.user.AppDetailReply
+	36, // 81: api.base.user.BaseUserManage.SetAppCacheByDomain:output_type -> api.apicommon.Bool
+	38, // 82: api.base.user.BaseUserManage.MGetAppCacheByDomain:output_type -> api.base.user.AppMultiReply
+	36, // 83: api.base.user.BaseUserManage.MSetAppCacheByDomain:output_type -> api.apicommon.Bool
+	36, // 84: api.base.user.BaseUserManage.DelAppCacheByDomain:output_type -> api.apicommon.Bool
+	41, // 85: api.base.user.BaseUserManage.AddAuthThirdOAuth:output_type -> api.base.user.AuthThirdOAuthDetailReply
+	41, // 86: api.base.user.BaseUserManage.EditAuthThirdOAuth:output_type -> api.base.user.AuthThirdOAuthDetailReply
+	41, // 87: api.base.user.BaseUserManage.DetailAuthThirdOAuth:output_type -> api.base.user.AuthThirdOAuthDetailReply
+	42, // 88: api.base.user.BaseUserManage.MultiAuthThirdOAuth:output_type -> api.base.user.AuthThirdOAuthMultiReply
+	39, // 89: api.base.user.BaseUserManage.DelAuthThirdOAuth:output_type -> api.apicommon.BigNum
+	41, // 90: api.base.user.BaseUserManage.QueryOneAuthThirdOAuth:output_type -> api.base.user.AuthThirdOAuthDetailReply
+	43, // 91: api.base.user.BaseUserManage.QueryAuthThirdOAuth:output_type -> api.base.user.AuthThirdOAuthRowsReply
+	39, // 92: api.base.user.BaseUserManage.CountAuthThirdOAuth:output_type -> api.apicommon.BigNum
+	44, // 93: api.base.user.BaseUserManage.ListAuthThirdOAuth:output_type -> api.base.user.AuthThirdOAuthListReply
+	39, // 94: api.base.user.BaseUserManage.EnableAuthThirdOAuth:output_type -> api.apicommon.BigNum
+	39, // 95: api.base.user.BaseUserManage.DisableAuthThirdOAuth:output_type -> api.apicommon.BigNum
+	45, // 96: api.base.user.BaseUserManage.AddThirdAccountSyncItem:output_type -> api.base.user.ThirdAccountSyncItemDetailReply
+	46, // 97: api.base.user.BaseUserManage.BatchAddThirdAccountSyncItem:output_type -> api.base.user.ThirdAccountSyncItemMultiReply
+	47, // 98: api.base.user.BaseUserManage.ListThirdAccountSyncItem:output_type -> api.base.user.ThirdAccountSyncItemListReply
+	48, // 99: api.base.user.BaseUserManage.AddThirdOAuthAccount:output_type -> api.base.user.ThirdOAuthAccountDetailReply
+	49, // 100: api.base.user.BaseUserManage.BatchAddThirdOAuthAccount:output_type -> api.base.user.ThirdOAuthAccountMultiReply
+	48, // 101: api.base.user.BaseUserManage.EditThirdOAuthAccount:output_type -> api.base.user.ThirdOAuthAccountDetailReply
+	48, // 102: api.base.user.BaseUserManage.DetailThirdOAuthAccount:output_type -> api.base.user.ThirdOAuthAccountDetailReply
+	49, // 103: api.base.user.BaseUserManage.QueryThirdOAuthAccount:output_type -> api.base.user.ThirdOAuthAccountMultiReply
+	39, // 104: api.base.user.BaseUserManage.CountThirdOAuthAccount:output_type -> api.apicommon.BigNum
+	50, // 105: api.base.user.BaseUserManage.ListThirdOAuthAccount:output_type -> api.base.user.ThirdOAuthAccountListReply
+	51, // 106: api.base.user.BaseUserManage.AddUser:output_type -> api.base.user.UserDetailReply
+	52, // 107: api.base.user.BaseUserManage.BatchAddUser:output_type -> api.base.user.UserMultiReply
+	51, // 108: api.base.user.BaseUserManage.EditUser:output_type -> api.base.user.UserDetailReply
+	52, // 109: api.base.user.BaseUserManage.BatchEditUser:output_type -> api.base.user.UserMultiReply
+	51, // 110: api.base.user.BaseUserManage.DetailUser:output_type -> api.base.user.UserDetailReply
+	52, // 111: api.base.user.BaseUserManage.MultiUser:output_type -> api.base.user.UserMultiReply
+	39, // 112: api.base.user.BaseUserManage.DelUser:output_type -> api.apicommon.BigNum
+	51, // 113: api.base.user.BaseUserManage.QueryOneUser:output_type -> api.base.user.UserDetailReply
+	52, // 114: api.base.user.BaseUserManage.QueryUser:output_type -> api.base.user.UserMultiReply
+	39, // 115: api.base.user.BaseUserManage.CountUser:output_type -> api.apicommon.BigNum
+	53, // 116: api.base.user.BaseUserManage.ListUser:output_type -> api.base.user.UserListReply
+	39, // 117: api.base.user.BaseUserManage.EnableUser:output_type -> api.apicommon.BigNum
+	39, // 118: api.base.user.BaseUserManage.DisableUser:output_type -> api.apicommon.BigNum
+	51, // 119: api.base.user.BaseUserManage.DetailUserWithoutMask:output_type -> api.base.user.UserDetailReply
+	54, // 120: api.base.user.BaseUserManage.DetailWechat:output_type -> api.base.user.WechatDetailReply
+	55, // 121: api.base.user.BaseUserManage.MultiWechat:output_type -> api.base.user.WechatMultiReply
+	54, // 122: api.base.user.BaseUserManage.QueryOneWechat:output_type -> api.base.user.WechatDetailReply
+	55, // 123: api.base.user.BaseUserManage.QueryWechat:output_type -> api.base.user.WechatMultiReply
+	39, // 124: api.base.user.BaseUserManage.CountWechat:output_type -> api.apicommon.BigNum
+	56, // 125: api.base.user.BaseUserManage.ListWechat:output_type -> api.base.user.WechatListReply
+	63, // [63:126] is the sub-list for method output_type
+	0,  // [0:63] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

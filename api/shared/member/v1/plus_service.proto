@@ -1,0 +1,72 @@
+syntax = "proto3";
+
+package api.shared.member;
+
+option go_package = "github.com/zhixingdx/public/api/shared/member/v1;member";
+option java_multiple_files = true;
+option java_package = "api.shared.member";
+
+import "apicommon/v1/common.proto";
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "shared/member/v1/plus_message.proto";
+
+// SharedMemberManagePlus 提供租户员工扩展管理接口与受信内网 gRPC 服务契约。
+service SharedMemberManagePlus {
+  // 获取本租户认证配置
+  rpc GetAuth(google.protobuf.Empty) returns (AuthSettingReply) {
+    option (google.api.http) = {
+      get : "/api/shared/member/manage/auth/detail"
+    };
+  }
+
+  // 保存本租户认证配置
+  rpc SaveAuth(SaveAuthRequest) returns (AuthSettingReply) {
+    option (google.api.http) = {
+      post : "/api/shared/member/manage/auth/save"
+      body : "*"
+    };
+  }
+
+  // [免权限] 获取管理端密码重置公钥与单次挑战
+  rpc GetManagePasswordKey(PasswordKeyRequest) returns (PasswordKeyReply) {
+    option (google.api.http) = {
+      post : "/api/shared/member/manage/password/key"
+      body : "*"
+    };
+  }
+
+  // 重置指定租户成员登录口令并吊销旧会话
+  rpc ResetMemberPassword(ResetMemberPasswordRequest)
+      returns (api.apicommon.Bool) {
+    option (google.api.http) = {
+      post : "/api/shared/member/manage/member/password/reset"
+      body : "*"
+    };
+  }
+
+  // 经同步审计授权查看成员未脱敏联系方式
+  rpc DetailMemberWithoutMask(DetailMemberWithoutMaskRequest)
+      returns (MemberView) {
+    option (google.api.http) = {
+      post : "/api/shared/member/manage/member/withoutMask"
+      body : "*"
+    };
+  }
+
+  // 内部 gRPC：核验成员会话令牌并按请求身份码或默认身份解析生效身份
+  rpc VerifySession(VerifySessionRequest) returns (MemberAuthReply);
+
+  // 内部 gRPC：批量查询成员指定身份或默认身份的头像昵称展示详情
+  rpc BatchGetIdentityDisplay(BatchGetIdentityDisplayRequest)
+      returns (BatchGetIdentityDisplayReply);
+
+  // 内部 gRPC：业务服务为成员开通或更新业务身份及展示详情
+  rpc GrantIdentity(GrantIdentityRequest) returns (IdentityView);
+
+  // 内部 gRPC：业务服务停用其授予的成员身份
+  rpc DisableIdentity(DisableIdentityRequest) returns (api.apicommon.Bool);
+
+  // 内部 gRPC：按唯一业务键精确查询单个脱敏成员
+  rpc QueryOneMemberByKey(QueryMemberKeyRequest) returns (MemberView);
+}

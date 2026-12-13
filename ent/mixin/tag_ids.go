@@ -3,9 +3,9 @@ package mixin
 
 import (
 	"entgo.io/ent"
-	"entgo.io/ent/schema/field"
 	"entgo.io/ent/schema/mixin"
 	"github.com/zhixingdx/public/ent/ann"
+	"github.com/zhixingdx/public/ent/fieldrule"
 )
 
 const (
@@ -53,13 +53,11 @@ func (m TagIDs) Fields() []ent.Field {
 		annotation.JSONArrQueryType = ""
 		annotation.Query = ann.FieldQuery{Disabled: true}
 	}
-	return []ent.Field{
-		field.JSON("tagIDs", []string{}).
-			Optional().
-			Default([]string{}).
-			Comment("标签").
-			Annotations(annotation),
+	rule := fieldrule.MaxRunes(m.resolveItemMaxLen())
+	if m.Mode == TagModeID || m.Mode == TagModeGroupedID {
+		rule = fieldrule.MaxBytes(m.resolveItemMaxLen())
 	}
+	return []ent.Field{stringList("tagIDs", "标签", rule, annotation)}
 }
 
 func (m TagIDs) resolveItemMaxLen() int {

@@ -7,13 +7,47 @@ package api.shared.resource;
 import "apicommon/v1/common.proto";
 import "google/api/annotations.proto";
 import "google/protobuf/empty.proto";
+import "shared/resource/v1/auto_message.proto";
 
 option go_package = "github.com/zhixingdx/public/api/shared/resource/v1;resource";
 option java_multiple_files = true;
 option java_package = "api.shared.resource";
+
 service SharedResourceManage {
   // 健康检查 Health
   rpc Health(google.protobuf.Empty) returns (api.apicommon.Bool) {
     option (google.api.http) = {get: "/api/shared/resource/manage/health"};
+  }
+
+  // 编辑租户文件
+  rpc EditTenantFile(EditTenantFileRequest) returns (TenantFileDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/resource/manage/tenantFile/edit"
+      body: "*"
+    };
+  }
+
+  // 添加资料分类
+  rpc AddTenantFileCategory(AddTenantFileCategoryRequest) returns (TenantFileCategoryDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/resource/manage/category/add"
+      body: "*"
+    };
+  }
+
+  // 编辑资料分类
+  rpc EditTenantFileCategory(EditTenantFileCategoryRequest) returns (TenantFileCategoryDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/resource/manage/category/edit"
+      body: "*"
+    };
+  }
+
+  // 获取资料分类列表
+  rpc ListTenantFileCategory(ListTenantFileCategoryRequest) returns (TenantFileCategoryListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/resource/manage/category/list"
+      body: "*"
+    };
   }
 }

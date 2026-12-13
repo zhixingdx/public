@@ -28,7 +28,6 @@ const (
 	BaseStaticPortalPlus_DeleteObjects_FullMethodName           = "/api.base.static.BaseStaticPortalPlus/DeleteObjects"
 	BaseStaticPortalPlus_GetPrivateFileAccess_FullMethodName    = "/api.base.static.BaseStaticPortalPlus/GetPrivateFileAccess"
 	BaseStaticPortalPlus_UploadFromURL_FullMethodName           = "/api.base.static.BaseStaticPortalPlus/UploadFromURL"
-	BaseStaticPortalPlus_GetUploadTask_FullMethodName           = "/api.base.static.BaseStaticPortalPlus/GetUploadTask"
 	BaseStaticPortalPlus_CancelUploadTask_FullMethodName        = "/api.base.static.BaseStaticPortalPlus/CancelUploadTask"
 )
 
@@ -52,8 +51,6 @@ type BaseStaticPortalPlusClient interface {
 	GetPrivateFileAccess(ctx context.Context, in *GetPrivateFileAccessRequest, opts ...grpc.CallOption) (*GetPrivateFileAccessReply, error)
 	// [免权限] 从 URL 转存到 S3（仍需登录；异步任务，返回任务 ID）。
 	UploadFromURL(ctx context.Context, in *UploadFromURLRequest, opts ...grpc.CallOption) (*UploadTaskPortalDetailReply, error)
-	// [免权限] 查询当前租户上传任务状态（仍需登录）。
-	GetUploadTask(ctx context.Context, in *OneUploadTaskPortalRequest, opts ...grpc.CallOption) (*UploadTaskPortalDetailReply, error)
 	// [免权限] 取消当前租户上传任务（仍需登录）。
 	CancelUploadTask(ctx context.Context, in *OneUploadTaskPortalRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 }
@@ -146,16 +143,6 @@ func (c *baseStaticPortalPlusClient) UploadFromURL(ctx context.Context, in *Uplo
 	return out, nil
 }
 
-func (c *baseStaticPortalPlusClient) GetUploadTask(ctx context.Context, in *OneUploadTaskPortalRequest, opts ...grpc.CallOption) (*UploadTaskPortalDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(UploadTaskPortalDetailReply)
-	err := c.cc.Invoke(ctx, BaseStaticPortalPlus_GetUploadTask_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *baseStaticPortalPlusClient) CancelUploadTask(ctx context.Context, in *OneUploadTaskPortalRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.Bool)
@@ -186,8 +173,6 @@ type BaseStaticPortalPlusServer interface {
 	GetPrivateFileAccess(context.Context, *GetPrivateFileAccessRequest) (*GetPrivateFileAccessReply, error)
 	// [免权限] 从 URL 转存到 S3（仍需登录；异步任务，返回任务 ID）。
 	UploadFromURL(context.Context, *UploadFromURLRequest) (*UploadTaskPortalDetailReply, error)
-	// [免权限] 查询当前租户上传任务状态（仍需登录）。
-	GetUploadTask(context.Context, *OneUploadTaskPortalRequest) (*UploadTaskPortalDetailReply, error)
 	// [免权限] 取消当前租户上传任务（仍需登录）。
 	CancelUploadTask(context.Context, *OneUploadTaskPortalRequest) (*v1.Bool, error)
 	mustEmbedUnimplementedBaseStaticPortalPlusServer()
@@ -223,9 +208,6 @@ func (UnimplementedBaseStaticPortalPlusServer) GetPrivateFileAccess(context.Cont
 }
 func (UnimplementedBaseStaticPortalPlusServer) UploadFromURL(context.Context, *UploadFromURLRequest) (*UploadTaskPortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method UploadFromURL not implemented")
-}
-func (UnimplementedBaseStaticPortalPlusServer) GetUploadTask(context.Context, *OneUploadTaskPortalRequest) (*UploadTaskPortalDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetUploadTask not implemented")
 }
 func (UnimplementedBaseStaticPortalPlusServer) CancelUploadTask(context.Context, *OneUploadTaskPortalRequest) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method CancelUploadTask not implemented")
@@ -395,24 +377,6 @@ func _BaseStaticPortalPlus_UploadFromURL_Handler(srv interface{}, ctx context.Co
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseStaticPortalPlus_GetUploadTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneUploadTaskPortalRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseStaticPortalPlusServer).GetUploadTask(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseStaticPortalPlus_GetUploadTask_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseStaticPortalPlusServer).GetUploadTask(ctx, req.(*OneUploadTaskPortalRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _BaseStaticPortalPlus_CancelUploadTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(OneUploadTaskPortalRequest)
 	if err := dec(in); err != nil {
@@ -469,10 +433,6 @@ var BaseStaticPortalPlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UploadFromURL",
 			Handler:    _BaseStaticPortalPlus_UploadFromURL_Handler,
-		},
-		{
-			MethodName: "GetUploadTask",
-			Handler:    _BaseStaticPortalPlus_GetUploadTask_Handler,
 		},
 		{
 			MethodName: "CancelUploadTask",

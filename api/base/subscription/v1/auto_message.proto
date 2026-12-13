@@ -64,7 +64,7 @@ message AddPlanRequest {
   // [必填] 套餐编码，全局唯一
   string code = 2 [
     (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 63}
+    (buf.validate.field).string = {max_bytes: 63}
   ];
   // [必填] 套餐名称
   string name = 3 [
@@ -92,7 +92,7 @@ message EditPlanRequest {
   // ID
   string id = 1;
   // 套餐编码，全局唯一
-  optional string code = 2 [(buf.validate.field).string = {max_len: 63}];
+  optional string code = 2 [(buf.validate.field).string = {max_bytes: 63}];
   // 套餐名称
   optional string name = 3 [(buf.validate.field).string = {max_len: 127}];
   // 备注

@@ -27,21 +27,21 @@ message AddMiniprogramPortalRequest {
   // 名称
   optional string name = 2 [(buf.validate.field).string = {max_len: 63}];
   // 类型
-  optional string type = 3 [(buf.validate.field).string = {max_len: 15}];
+  optional string type = 3 [(buf.validate.field).string = {max_bytes: 15}];
   // [必填] 微信小程序 AppID
   string secretID = 211 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 127
+      min_bytes: 1
+      max_bytes: 127
     }
   ];
   // [必填] 认证加密的微信 AppSecret
   string secretKey = 212 [
     (buf.validate.field).required = true,
     (buf.validate.field).string = {
-      min_len: 1
-      max_len: 255
+      min_bytes: 1
+      max_bytes: 255
     }
   ];
 }
@@ -59,16 +59,16 @@ message EditMiniprogramPortalRequest {
   // 名称
   optional string name = 2 [(buf.validate.field).string = {max_len: 63}];
   // 类型
-  optional string type = 3 [(buf.validate.field).string = {max_len: 15}];
+  optional string type = 3 [(buf.validate.field).string = {max_bytes: 15}];
   // 微信小程序 AppID
   optional string secretID = 211 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 127
+    min_bytes: 1
+    max_bytes: 127
   }];
   // 认证加密的微信 AppSecret
   optional string secretKey = 212 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 255
+    min_bytes: 1
+    max_bytes: 255
   }];
   // 启用状态
   optional bool switch = 213;

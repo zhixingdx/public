@@ -46,13 +46,6 @@ service BaseWorkflowManagePlus {
   rpc DetailInstanceRuntime(InstanceActionRequest) returns (InstanceRuntimeReply) {
     option (google.api.http) = {get: "/api/base/workflow/manage/instance/runtime"};
   }
-  // 分页查询本地追加式运行事件投影。
-  rpc ListInstanceRuntimeEvents(ListInstanceRuntimeEventsRequest) returns (InstanceRuntimeEventListReply) {
-    option (google.api.http) = {
-      post: "/api/base/workflow/manage/instance/events"
-      body: "*"
-    };
-  }
   // 查询 namespace 内全量 Temporal Workflow
   // Visibility。
   rpc ListTemporalWorkflowExecutions(ListTemporalWorkflowExecutionsRequest) returns (TemporalWorkflowExecutionListReply) {

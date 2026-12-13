@@ -11,6 +11,7 @@ package resource
 
 import (
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
+	v1 "github.com/zhixingdx/public/api/apicommon/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -36,7 +37,7 @@ type FileDetailReply struct {
 	// 名称
 	Name string `protobuf:"bytes,4,opt,name=name,proto3" json:"name,omitempty"`
 	// 父文件夹标识，空为根目录
-	FolderID string `protobuf:"bytes,5,opt,name=folderID,proto3" json:"folderID,omitempty"`
+	ParentID string `protobuf:"bytes,5,opt,name=parentID,proto3" json:"parentID,omitempty"`
 	// 是否文件夹
 	IsFolder bool `protobuf:"varint,6,opt,name=isFolder,proto3" json:"isFolder,omitempty"`
 	// base-static 稳定对象地址
@@ -119,9 +120,9 @@ func (x *FileDetailReply) GetName() string {
 	return ""
 }
 
-func (x *FileDetailReply) GetFolderID() string {
+func (x *FileDetailReply) GetParentID() string {
 	if x != nil {
-		return x.FolderID
+		return x.ParentID
 	}
 	return ""
 }
@@ -410,641 +411,6 @@ func (x *MultiFileRequest) GetIds() []string {
 	return nil
 }
 
-type LibraryCategoryDetailReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 名称
-	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	// 变更版本
-	Revision int64 `protobuf:"varint,3,opt,name=revision,proto3" json:"revision,omitempty"`
-	// 已归档
-	Trashed bool `protobuf:"varint,4,opt,name=trashed,proto3" json:"trashed,omitempty"`
-	// 同次归档分组，未归档为空
-	TrashBatch string `protobuf:"bytes,5,opt,name=trashBatch,proto3" json:"trashBatch,omitempty"`
-	// 创建时间
-	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
-	// 更新时间
-	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *LibraryCategoryDetailReply) Reset() {
-	*x = LibraryCategoryDetailReply{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[5]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *LibraryCategoryDetailReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*LibraryCategoryDetailReply) ProtoMessage() {}
-
-func (x *LibraryCategoryDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[5]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use LibraryCategoryDetailReply.ProtoReflect.Descriptor instead.
-func (*LibraryCategoryDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{5}
-}
-
-func (x *LibraryCategoryDetailReply) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *LibraryCategoryDetailReply) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-func (x *LibraryCategoryDetailReply) GetRevision() int64 {
-	if x != nil {
-		return x.Revision
-	}
-	return 0
-}
-
-func (x *LibraryCategoryDetailReply) GetTrashed() bool {
-	if x != nil {
-		return x.Trashed
-	}
-	return false
-}
-
-func (x *LibraryCategoryDetailReply) GetTrashBatch() string {
-	if x != nil {
-		return x.TrashBatch
-	}
-	return ""
-}
-
-func (x *LibraryCategoryDetailReply) GetCreateTime() int64 {
-	if x != nil {
-		return x.CreateTime
-	}
-	return 0
-}
-
-func (x *LibraryCategoryDetailReply) GetUpdateTime() int64 {
-	if x != nil {
-		return x.UpdateTime
-	}
-	return 0
-}
-
-type LibraryCategoryMultiReply struct {
-	state         protoimpl.MessageState        `protogen:"open.v1"`
-	Data          []*LibraryCategoryDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *LibraryCategoryMultiReply) Reset() {
-	*x = LibraryCategoryMultiReply{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[6]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *LibraryCategoryMultiReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*LibraryCategoryMultiReply) ProtoMessage() {}
-
-func (x *LibraryCategoryMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[6]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use LibraryCategoryMultiReply.ProtoReflect.Descriptor instead.
-func (*LibraryCategoryMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{6}
-}
-
-func (x *LibraryCategoryMultiReply) GetData() []*LibraryCategoryDetailReply {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type LibraryCategoryListReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 数据
-	Data []*LibraryCategoryDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	// 当前页
-	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
-	// 每页条数
-	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
-	// 总条数
-	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
-	// 总页数
-	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *LibraryCategoryListReply) Reset() {
-	*x = LibraryCategoryListReply{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[7]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *LibraryCategoryListReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*LibraryCategoryListReply) ProtoMessage() {}
-
-func (x *LibraryCategoryListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[7]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use LibraryCategoryListReply.ProtoReflect.Descriptor instead.
-func (*LibraryCategoryListReply) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{7}
-}
-
-func (x *LibraryCategoryListReply) GetData() []*LibraryCategoryDetailReply {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-func (x *LibraryCategoryListReply) GetPage() int32 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *LibraryCategoryListReply) GetPageSize() int32 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *LibraryCategoryListReply) GetCount() int64 {
-	if x != nil {
-		return x.Count
-	}
-	return 0
-}
-
-func (x *LibraryCategoryListReply) GetTotalPages() int32 {
-	if x != nil {
-		return x.TotalPages
-	}
-	return 0
-}
-
-type OneLibraryCategoryRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *OneLibraryCategoryRequest) Reset() {
-	*x = OneLibraryCategoryRequest{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[8]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *OneLibraryCategoryRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*OneLibraryCategoryRequest) ProtoMessage() {}
-
-func (x *OneLibraryCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[8]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use OneLibraryCategoryRequest.ProtoReflect.Descriptor instead.
-func (*OneLibraryCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{8}
-}
-
-func (x *OneLibraryCategoryRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-type MultiLibraryCategoryRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *MultiLibraryCategoryRequest) Reset() {
-	*x = MultiLibraryCategoryRequest{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[9]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *MultiLibraryCategoryRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*MultiLibraryCategoryRequest) ProtoMessage() {}
-
-func (x *MultiLibraryCategoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[9]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use MultiLibraryCategoryRequest.ProtoReflect.Descriptor instead.
-func (*MultiLibraryCategoryRequest) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{9}
-}
-
-func (x *MultiLibraryCategoryRequest) GetIds() []string {
-	if x != nil {
-		return x.Ids
-	}
-	return nil
-}
-
-type LibraryEntryDetailReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 源文件标识
-	SourceFileID string `protobuf:"bytes,2,opt,name=sourceFileID,proto3" json:"sourceFileID,omitempty"`
-	// 资料分类标识
-	CategoryID string `protobuf:"bytes,3,opt,name=categoryID,proto3" json:"categoryID,omitempty"`
-	// 当前发布投稿标识
-	PublicationID string `protobuf:"bytes,4,opt,name=publicationID,proto3" json:"publicationID,omitempty"`
-	// 当前发布版可见
-	Listed bool `protobuf:"varint,5,opt,name=listed,proto3" json:"listed,omitempty"`
-	// 变更版本
-	Revision int64 `protobuf:"varint,6,opt,name=revision,proto3" json:"revision,omitempty"`
-	// 创建时间
-	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
-	// 更新时间
-	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *LibraryEntryDetailReply) Reset() {
-	*x = LibraryEntryDetailReply{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[10]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *LibraryEntryDetailReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*LibraryEntryDetailReply) ProtoMessage() {}
-
-func (x *LibraryEntryDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[10]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use LibraryEntryDetailReply.ProtoReflect.Descriptor instead.
-func (*LibraryEntryDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{10}
-}
-
-func (x *LibraryEntryDetailReply) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *LibraryEntryDetailReply) GetSourceFileID() string {
-	if x != nil {
-		return x.SourceFileID
-	}
-	return ""
-}
-
-func (x *LibraryEntryDetailReply) GetCategoryID() string {
-	if x != nil {
-		return x.CategoryID
-	}
-	return ""
-}
-
-func (x *LibraryEntryDetailReply) GetPublicationID() string {
-	if x != nil {
-		return x.PublicationID
-	}
-	return ""
-}
-
-func (x *LibraryEntryDetailReply) GetListed() bool {
-	if x != nil {
-		return x.Listed
-	}
-	return false
-}
-
-func (x *LibraryEntryDetailReply) GetRevision() int64 {
-	if x != nil {
-		return x.Revision
-	}
-	return 0
-}
-
-func (x *LibraryEntryDetailReply) GetCreateTime() int64 {
-	if x != nil {
-		return x.CreateTime
-	}
-	return 0
-}
-
-func (x *LibraryEntryDetailReply) GetUpdateTime() int64 {
-	if x != nil {
-		return x.UpdateTime
-	}
-	return 0
-}
-
-type LibraryEntryMultiReply struct {
-	state         protoimpl.MessageState     `protogen:"open.v1"`
-	Data          []*LibraryEntryDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *LibraryEntryMultiReply) Reset() {
-	*x = LibraryEntryMultiReply{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[11]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *LibraryEntryMultiReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*LibraryEntryMultiReply) ProtoMessage() {}
-
-func (x *LibraryEntryMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[11]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use LibraryEntryMultiReply.ProtoReflect.Descriptor instead.
-func (*LibraryEntryMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{11}
-}
-
-func (x *LibraryEntryMultiReply) GetData() []*LibraryEntryDetailReply {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type LibraryEntryListReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 数据
-	Data []*LibraryEntryDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	// 当前页
-	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
-	// 每页条数
-	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
-	// 总条数
-	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
-	// 总页数
-	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *LibraryEntryListReply) Reset() {
-	*x = LibraryEntryListReply{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[12]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *LibraryEntryListReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*LibraryEntryListReply) ProtoMessage() {}
-
-func (x *LibraryEntryListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[12]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use LibraryEntryListReply.ProtoReflect.Descriptor instead.
-func (*LibraryEntryListReply) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{12}
-}
-
-func (x *LibraryEntryListReply) GetData() []*LibraryEntryDetailReply {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-func (x *LibraryEntryListReply) GetPage() int32 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *LibraryEntryListReply) GetPageSize() int32 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *LibraryEntryListReply) GetCount() int64 {
-	if x != nil {
-		return x.Count
-	}
-	return 0
-}
-
-func (x *LibraryEntryListReply) GetTotalPages() int32 {
-	if x != nil {
-		return x.TotalPages
-	}
-	return 0
-}
-
-type OneLibraryEntryRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *OneLibraryEntryRequest) Reset() {
-	*x = OneLibraryEntryRequest{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[13]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *OneLibraryEntryRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*OneLibraryEntryRequest) ProtoMessage() {}
-
-func (x *OneLibraryEntryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[13]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use OneLibraryEntryRequest.ProtoReflect.Descriptor instead.
-func (*OneLibraryEntryRequest) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{13}
-}
-
-func (x *OneLibraryEntryRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-type MultiLibraryEntryRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *MultiLibraryEntryRequest) Reset() {
-	*x = MultiLibraryEntryRequest{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[14]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *MultiLibraryEntryRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*MultiLibraryEntryRequest) ProtoMessage() {}
-
-func (x *MultiLibraryEntryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[14]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use MultiLibraryEntryRequest.ProtoReflect.Descriptor instead.
-func (*MultiLibraryEntryRequest) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{14}
-}
-
-func (x *MultiLibraryEntryRequest) GetIds() []string {
-	if x != nil {
-		return x.Ids
-	}
-	return nil
-}
-
 type NoteDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -1081,7 +447,7 @@ type NoteDetailReply struct {
 
 func (x *NoteDetailReply) Reset() {
 	*x = NoteDetailReply{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[15]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1093,7 +459,7 @@ func (x *NoteDetailReply) String() string {
 func (*NoteDetailReply) ProtoMessage() {}
 
 func (x *NoteDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[15]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1106,7 +472,7 @@ func (x *NoteDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NoteDetailReply.ProtoReflect.Descriptor instead.
 func (*NoteDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{15}
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *NoteDetailReply) GetId() string {
@@ -1216,7 +582,7 @@ type NoteMultiReply struct {
 
 func (x *NoteMultiReply) Reset() {
 	*x = NoteMultiReply{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[16]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1228,7 +594,7 @@ func (x *NoteMultiReply) String() string {
 func (*NoteMultiReply) ProtoMessage() {}
 
 func (x *NoteMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[16]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1241,7 +607,7 @@ func (x *NoteMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NoteMultiReply.ProtoReflect.Descriptor instead.
 func (*NoteMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{16}
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *NoteMultiReply) GetData() []*NoteDetailReply {
@@ -1269,7 +635,7 @@ type NoteListReply struct {
 
 func (x *NoteListReply) Reset() {
 	*x = NoteListReply{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[17]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1281,7 +647,7 @@ func (x *NoteListReply) String() string {
 func (*NoteListReply) ProtoMessage() {}
 
 func (x *NoteListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[17]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1294,7 +660,7 @@ func (x *NoteListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NoteListReply.ProtoReflect.Descriptor instead.
 func (*NoteListReply) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{17}
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *NoteListReply) GetData() []*NoteDetailReply {
@@ -1342,7 +708,7 @@ type OneNoteRequest struct {
 
 func (x *OneNoteRequest) Reset() {
 	*x = OneNoteRequest{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[18]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1354,7 +720,7 @@ func (x *OneNoteRequest) String() string {
 func (*OneNoteRequest) ProtoMessage() {}
 
 func (x *OneNoteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[18]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1367,7 +733,7 @@ func (x *OneNoteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneNoteRequest.ProtoReflect.Descriptor instead.
 func (*OneNoteRequest) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{18}
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *OneNoteRequest) GetId() string {
@@ -1386,7 +752,7 @@ type MultiNoteRequest struct {
 
 func (x *MultiNoteRequest) Reset() {
 	*x = MultiNoteRequest{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[19]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1398,7 +764,7 @@ func (x *MultiNoteRequest) String() string {
 func (*MultiNoteRequest) ProtoMessage() {}
 
 func (x *MultiNoteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[19]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1411,7 +777,7 @@ func (x *MultiNoteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiNoteRequest.ProtoReflect.Descriptor instead.
 func (*MultiNoteRequest) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{19}
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *MultiNoteRequest) GetIds() []string {
@@ -1428,7 +794,7 @@ type NoteCommitDetailReply struct {
 	// 笔记标识
 	NoteID string `protobuf:"bytes,2,opt,name=noteID,proto3" json:"noteID,omitempty"`
 	// 协同提交幂等键
-	CommitKey string `protobuf:"bytes,3,opt,name=commitKey,proto3" json:"commitKey,omitempty"`
+	CommitID string `protobuf:"bytes,3,opt,name=commitID,proto3" json:"commitID,omitempty"`
 	// 协同状态摘要
 	StateHash string `protobuf:"bytes,4,opt,name=stateHash,proto3" json:"stateHash,omitempty"`
 	// 变更版本
@@ -1443,7 +809,7 @@ type NoteCommitDetailReply struct {
 
 func (x *NoteCommitDetailReply) Reset() {
 	*x = NoteCommitDetailReply{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[20]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1455,7 +821,7 @@ func (x *NoteCommitDetailReply) String() string {
 func (*NoteCommitDetailReply) ProtoMessage() {}
 
 func (x *NoteCommitDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[20]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1468,7 +834,7 @@ func (x *NoteCommitDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NoteCommitDetailReply.ProtoReflect.Descriptor instead.
 func (*NoteCommitDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{20}
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *NoteCommitDetailReply) GetId() string {
@@ -1485,9 +851,9 @@ func (x *NoteCommitDetailReply) GetNoteID() string {
 	return ""
 }
 
-func (x *NoteCommitDetailReply) GetCommitKey() string {
+func (x *NoteCommitDetailReply) GetCommitID() string {
 	if x != nil {
-		return x.CommitKey
+		return x.CommitID
 	}
 	return ""
 }
@@ -1529,7 +895,7 @@ type NoteCommitMultiReply struct {
 
 func (x *NoteCommitMultiReply) Reset() {
 	*x = NoteCommitMultiReply{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[21]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1541,7 +907,7 @@ func (x *NoteCommitMultiReply) String() string {
 func (*NoteCommitMultiReply) ProtoMessage() {}
 
 func (x *NoteCommitMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[21]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1554,7 +920,7 @@ func (x *NoteCommitMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NoteCommitMultiReply.ProtoReflect.Descriptor instead.
 func (*NoteCommitMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{21}
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *NoteCommitMultiReply) GetData() []*NoteCommitDetailReply {
@@ -1582,7 +948,7 @@ type NoteCommitListReply struct {
 
 func (x *NoteCommitListReply) Reset() {
 	*x = NoteCommitListReply{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[22]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1594,7 +960,7 @@ func (x *NoteCommitListReply) String() string {
 func (*NoteCommitListReply) ProtoMessage() {}
 
 func (x *NoteCommitListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[22]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1607,7 +973,7 @@ func (x *NoteCommitListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NoteCommitListReply.ProtoReflect.Descriptor instead.
 func (*NoteCommitListReply) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{22}
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *NoteCommitListReply) GetData() []*NoteCommitDetailReply {
@@ -1655,7 +1021,7 @@ type OneNoteCommitRequest struct {
 
 func (x *OneNoteCommitRequest) Reset() {
 	*x = OneNoteCommitRequest{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[23]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1667,7 +1033,7 @@ func (x *OneNoteCommitRequest) String() string {
 func (*OneNoteCommitRequest) ProtoMessage() {}
 
 func (x *OneNoteCommitRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[23]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1680,7 +1046,7 @@ func (x *OneNoteCommitRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneNoteCommitRequest.ProtoReflect.Descriptor instead.
 func (*OneNoteCommitRequest) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{23}
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *OneNoteCommitRequest) GetId() string {
@@ -1699,7 +1065,7 @@ type MultiNoteCommitRequest struct {
 
 func (x *MultiNoteCommitRequest) Reset() {
 	*x = MultiNoteCommitRequest{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[24]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1711,7 +1077,7 @@ func (x *MultiNoteCommitRequest) String() string {
 func (*MultiNoteCommitRequest) ProtoMessage() {}
 
 func (x *MultiNoteCommitRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[24]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1724,7 +1090,7 @@ func (x *MultiNoteCommitRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiNoteCommitRequest.ProtoReflect.Descriptor instead.
 func (*MultiNoteCommitRequest) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{24}
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *MultiNoteCommitRequest) GetIds() []string {
@@ -1760,7 +1126,7 @@ type NotebookDetailReply struct {
 
 func (x *NotebookDetailReply) Reset() {
 	*x = NotebookDetailReply{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[25]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1772,7 +1138,7 @@ func (x *NotebookDetailReply) String() string {
 func (*NotebookDetailReply) ProtoMessage() {}
 
 func (x *NotebookDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[25]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1785,7 +1151,7 @@ func (x *NotebookDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NotebookDetailReply.ProtoReflect.Descriptor instead.
 func (*NotebookDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{25}
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *NotebookDetailReply) GetId() string {
@@ -1860,7 +1226,7 @@ type NotebookMultiReply struct {
 
 func (x *NotebookMultiReply) Reset() {
 	*x = NotebookMultiReply{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[26]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1872,7 +1238,7 @@ func (x *NotebookMultiReply) String() string {
 func (*NotebookMultiReply) ProtoMessage() {}
 
 func (x *NotebookMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[26]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1885,7 +1251,7 @@ func (x *NotebookMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NotebookMultiReply.ProtoReflect.Descriptor instead.
 func (*NotebookMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{26}
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *NotebookMultiReply) GetData() []*NotebookDetailReply {
@@ -1913,7 +1279,7 @@ type NotebookListReply struct {
 
 func (x *NotebookListReply) Reset() {
 	*x = NotebookListReply{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[27]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1925,7 +1291,7 @@ func (x *NotebookListReply) String() string {
 func (*NotebookListReply) ProtoMessage() {}
 
 func (x *NotebookListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[27]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1938,7 +1304,7 @@ func (x *NotebookListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NotebookListReply.ProtoReflect.Descriptor instead.
 func (*NotebookListReply) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{27}
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *NotebookListReply) GetData() []*NotebookDetailReply {
@@ -1986,7 +1352,7 @@ type OneNotebookRequest struct {
 
 func (x *OneNotebookRequest) Reset() {
 	*x = OneNotebookRequest{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[28]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1998,7 +1364,7 @@ func (x *OneNotebookRequest) String() string {
 func (*OneNotebookRequest) ProtoMessage() {}
 
 func (x *OneNotebookRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[28]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2011,7 +1377,7 @@ func (x *OneNotebookRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneNotebookRequest.ProtoReflect.Descriptor instead.
 func (*OneNotebookRequest) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{28}
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *OneNotebookRequest) GetId() string {
@@ -2030,7 +1396,7 @@ type MultiNotebookRequest struct {
 
 func (x *MultiNotebookRequest) Reset() {
 	*x = MultiNotebookRequest{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[29]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2042,7 +1408,7 @@ func (x *MultiNotebookRequest) String() string {
 func (*MultiNotebookRequest) ProtoMessage() {}
 
 func (x *MultiNotebookRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[29]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2055,7 +1421,7 @@ func (x *MultiNotebookRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiNotebookRequest.ProtoReflect.Descriptor instead.
 func (*MultiNotebookRequest) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{29}
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *MultiNotebookRequest) GetIds() []string {
@@ -2093,7 +1459,7 @@ type PersonalTagDetailReply struct {
 
 func (x *PersonalTagDetailReply) Reset() {
 	*x = PersonalTagDetailReply{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[30]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2105,7 +1471,7 @@ func (x *PersonalTagDetailReply) String() string {
 func (*PersonalTagDetailReply) ProtoMessage() {}
 
 func (x *PersonalTagDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[30]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2118,7 +1484,7 @@ func (x *PersonalTagDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PersonalTagDetailReply.ProtoReflect.Descriptor instead.
 func (*PersonalTagDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{30}
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *PersonalTagDetailReply) GetId() string {
@@ -2200,7 +1566,7 @@ type PersonalTagMultiReply struct {
 
 func (x *PersonalTagMultiReply) Reset() {
 	*x = PersonalTagMultiReply{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[31]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2212,7 +1578,7 @@ func (x *PersonalTagMultiReply) String() string {
 func (*PersonalTagMultiReply) ProtoMessage() {}
 
 func (x *PersonalTagMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[31]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2225,7 +1591,7 @@ func (x *PersonalTagMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PersonalTagMultiReply.ProtoReflect.Descriptor instead.
 func (*PersonalTagMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{31}
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *PersonalTagMultiReply) GetData() []*PersonalTagDetailReply {
@@ -2253,7 +1619,7 @@ type PersonalTagListReply struct {
 
 func (x *PersonalTagListReply) Reset() {
 	*x = PersonalTagListReply{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[32]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2265,7 +1631,7 @@ func (x *PersonalTagListReply) String() string {
 func (*PersonalTagListReply) ProtoMessage() {}
 
 func (x *PersonalTagListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[32]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2278,7 +1644,7 @@ func (x *PersonalTagListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PersonalTagListReply.ProtoReflect.Descriptor instead.
 func (*PersonalTagListReply) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{32}
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *PersonalTagListReply) GetData() []*PersonalTagDetailReply {
@@ -2326,7 +1692,7 @@ type OnePersonalTagRequest struct {
 
 func (x *OnePersonalTagRequest) Reset() {
 	*x = OnePersonalTagRequest{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[33]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2338,7 +1704,7 @@ func (x *OnePersonalTagRequest) String() string {
 func (*OnePersonalTagRequest) ProtoMessage() {}
 
 func (x *OnePersonalTagRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[33]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2351,7 +1717,7 @@ func (x *OnePersonalTagRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OnePersonalTagRequest.ProtoReflect.Descriptor instead.
 func (*OnePersonalTagRequest) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{33}
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *OnePersonalTagRequest) GetId() string {
@@ -2370,7 +1736,7 @@ type MultiPersonalTagRequest struct {
 
 func (x *MultiPersonalTagRequest) Reset() {
 	*x = MultiPersonalTagRequest{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[34]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2382,7 +1748,7 @@ func (x *MultiPersonalTagRequest) String() string {
 func (*MultiPersonalTagRequest) ProtoMessage() {}
 
 func (x *MultiPersonalTagRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[34]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2395,7 +1761,7 @@ func (x *MultiPersonalTagRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiPersonalTagRequest.ProtoReflect.Descriptor instead.
 func (*MultiPersonalTagRequest) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{34}
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *MultiPersonalTagRequest) GetIds() []string {
@@ -2432,13 +1798,13 @@ type PublicationDetailReply struct {
 	// 审批实例标识
 	InstanceID string `protobuf:"bytes,12,opt,name=instanceID,proto3" json:"instanceID,omitempty"`
 	// 投稿幂等命令键
-	CommandKey string `protobuf:"bytes,13,opt,name=commandKey,proto3" json:"commandKey,omitempty"`
+	CommandID string `protobuf:"bytes,13,opt,name=commandID,proto3" json:"commandID,omitempty"`
 	// 审批流程标识
 	ProcessID string `protobuf:"bytes,14,opt,name=processID,proto3" json:"processID,omitempty"`
 	// 已消费审批序号
 	Sequence int64 `protobuf:"varint,15,opt,name=sequence,proto3" json:"sequence,omitempty"`
 	// 投稿时的组织条目版本
-	BaseRevision int64 `protobuf:"varint,16,opt,name=baseRevision,proto3" json:"baseRevision,omitempty"`
+	EntryRevision int64 `protobuf:"varint,16,opt,name=entryRevision,proto3" json:"entryRevision,omitempty"`
 	// 投稿时的源文件版本
 	FileRevision int64 `protobuf:"varint,17,opt,name=fileRevision,proto3" json:"fileRevision,omitempty"`
 	// 送审渠道
@@ -2453,7 +1819,7 @@ type PublicationDetailReply struct {
 
 func (x *PublicationDetailReply) Reset() {
 	*x = PublicationDetailReply{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[35]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2465,7 +1831,7 @@ func (x *PublicationDetailReply) String() string {
 func (*PublicationDetailReply) ProtoMessage() {}
 
 func (x *PublicationDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[35]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2478,7 +1844,7 @@ func (x *PublicationDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublicationDetailReply.ProtoReflect.Descriptor instead.
 func (*PublicationDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{35}
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *PublicationDetailReply) GetId() string {
@@ -2565,9 +1931,9 @@ func (x *PublicationDetailReply) GetInstanceID() string {
 	return ""
 }
 
-func (x *PublicationDetailReply) GetCommandKey() string {
+func (x *PublicationDetailReply) GetCommandID() string {
 	if x != nil {
-		return x.CommandKey
+		return x.CommandID
 	}
 	return ""
 }
@@ -2586,9 +1952,9 @@ func (x *PublicationDetailReply) GetSequence() int64 {
 	return 0
 }
 
-func (x *PublicationDetailReply) GetBaseRevision() int64 {
+func (x *PublicationDetailReply) GetEntryRevision() int64 {
 	if x != nil {
-		return x.BaseRevision
+		return x.EntryRevision
 	}
 	return 0
 }
@@ -2630,7 +1996,7 @@ type PublicationMultiReply struct {
 
 func (x *PublicationMultiReply) Reset() {
 	*x = PublicationMultiReply{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[36]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2642,7 +2008,7 @@ func (x *PublicationMultiReply) String() string {
 func (*PublicationMultiReply) ProtoMessage() {}
 
 func (x *PublicationMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[36]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2655,7 +2021,7 @@ func (x *PublicationMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublicationMultiReply.ProtoReflect.Descriptor instead.
 func (*PublicationMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{36}
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *PublicationMultiReply) GetData() []*PublicationDetailReply {
@@ -2683,7 +2049,7 @@ type PublicationListReply struct {
 
 func (x *PublicationListReply) Reset() {
 	*x = PublicationListReply{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[37]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2695,7 +2061,7 @@ func (x *PublicationListReply) String() string {
 func (*PublicationListReply) ProtoMessage() {}
 
 func (x *PublicationListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[37]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2708,7 +2074,7 @@ func (x *PublicationListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublicationListReply.ProtoReflect.Descriptor instead.
 func (*PublicationListReply) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{37}
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *PublicationListReply) GetData() []*PublicationDetailReply {
@@ -2756,7 +2122,7 @@ type OnePublicationRequest struct {
 
 func (x *OnePublicationRequest) Reset() {
 	*x = OnePublicationRequest{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[38]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2768,7 +2134,7 @@ func (x *OnePublicationRequest) String() string {
 func (*OnePublicationRequest) ProtoMessage() {}
 
 func (x *OnePublicationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[38]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2781,7 +2147,7 @@ func (x *OnePublicationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OnePublicationRequest.ProtoReflect.Descriptor instead.
 func (*OnePublicationRequest) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{38}
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *OnePublicationRequest) GetId() string {
@@ -2800,7 +2166,7 @@ type MultiPublicationRequest struct {
 
 func (x *MultiPublicationRequest) Reset() {
 	*x = MultiPublicationRequest{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[39]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2812,7 +2178,7 @@ func (x *MultiPublicationRequest) String() string {
 func (*MultiPublicationRequest) ProtoMessage() {}
 
 func (x *MultiPublicationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[39]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2825,12 +2191,1140 @@ func (x *MultiPublicationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiPublicationRequest.ProtoReflect.Descriptor instead.
 func (*MultiPublicationRequest) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{39}
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *MultiPublicationRequest) GetIds() []string {
 	if x != nil {
 		return x.Ids
+	}
+	return nil
+}
+
+type TenantFileDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 源文件标识
+	FileID string `protobuf:"bytes,2,opt,name=fileID,proto3" json:"fileID,omitempty"`
+	// 资料分类标识
+	CategoryID string `protobuf:"bytes,3,opt,name=categoryID,proto3" json:"categoryID,omitempty"`
+	// 当前发布投稿标识
+	PublicationID string `protobuf:"bytes,4,opt,name=publicationID,proto3" json:"publicationID,omitempty"`
+	// 当前发布版可见
+	Listed bool `protobuf:"varint,5,opt,name=listed,proto3" json:"listed,omitempty"`
+	// 变更版本
+	Revision int64 `protobuf:"varint,6,opt,name=revision,proto3" json:"revision,omitempty"`
+	// 组织文件名称
+	Name string `protobuf:"bytes,7,opt,name=name,proto3" json:"name,omitempty"`
+	// 内容类型
+	MimeType string `protobuf:"bytes,9,opt,name=mimeType,proto3" json:"mimeType,omitempty"`
+	// 文件字节数
+	Size int64 `protobuf:"varint,10,opt,name=size,proto3" json:"size,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TenantFileDetailReply) Reset() {
+	*x = TenantFileDetailReply{}
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TenantFileDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TenantFileDetailReply) ProtoMessage() {}
+
+func (x *TenantFileDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TenantFileDetailReply.ProtoReflect.Descriptor instead.
+func (*TenantFileDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *TenantFileDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *TenantFileDetailReply) GetFileID() string {
+	if x != nil {
+		return x.FileID
+	}
+	return ""
+}
+
+func (x *TenantFileDetailReply) GetCategoryID() string {
+	if x != nil {
+		return x.CategoryID
+	}
+	return ""
+}
+
+func (x *TenantFileDetailReply) GetPublicationID() string {
+	if x != nil {
+		return x.PublicationID
+	}
+	return ""
+}
+
+func (x *TenantFileDetailReply) GetListed() bool {
+	if x != nil {
+		return x.Listed
+	}
+	return false
+}
+
+func (x *TenantFileDetailReply) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *TenantFileDetailReply) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *TenantFileDetailReply) GetMimeType() string {
+	if x != nil {
+		return x.MimeType
+	}
+	return ""
+}
+
+func (x *TenantFileDetailReply) GetSize() int64 {
+	if x != nil {
+		return x.Size
+	}
+	return 0
+}
+
+func (x *TenantFileDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *TenantFileDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+type TenantFileMultiReply struct {
+	state         protoimpl.MessageState   `protogen:"open.v1"`
+	Data          []*TenantFileDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TenantFileMultiReply) Reset() {
+	*x = TenantFileMultiReply{}
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TenantFileMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TenantFileMultiReply) ProtoMessage() {}
+
+func (x *TenantFileMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TenantFileMultiReply.ProtoReflect.Descriptor instead.
+func (*TenantFileMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *TenantFileMultiReply) GetData() []*TenantFileDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type TenantFileListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*TenantFileDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TenantFileListReply) Reset() {
+	*x = TenantFileListReply{}
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TenantFileListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TenantFileListReply) ProtoMessage() {}
+
+func (x *TenantFileListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TenantFileListReply.ProtoReflect.Descriptor instead.
+func (*TenantFileListReply) Descriptor() ([]byte, []int) {
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *TenantFileListReply) GetData() []*TenantFileDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *TenantFileListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *TenantFileListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *TenantFileListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *TenantFileListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneTenantFileRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneTenantFileRequest) Reset() {
+	*x = OneTenantFileRequest{}
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneTenantFileRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneTenantFileRequest) ProtoMessage() {}
+
+func (x *OneTenantFileRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneTenantFileRequest.ProtoReflect.Descriptor instead.
+func (*OneTenantFileRequest) Descriptor() ([]byte, []int) {
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *OneTenantFileRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiTenantFileRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiTenantFileRequest) Reset() {
+	*x = MultiTenantFileRequest{}
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiTenantFileRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiTenantFileRequest) ProtoMessage() {}
+
+func (x *MultiTenantFileRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiTenantFileRequest.ProtoReflect.Descriptor instead.
+func (*MultiTenantFileRequest) Descriptor() ([]byte, []int) {
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *MultiTenantFileRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type EditTenantFileRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 组织文件名称
+	Name *string `protobuf:"bytes,7,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 所见组织文件版本
+	ExpectedRevision int64 `protobuf:"varint,11,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	// 用本人已有文件替换内容
+	ReplacementFileID string `protobuf:"bytes,12,opt,name=replacementFileID,proto3" json:"replacementFileID,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *EditTenantFileRequest) Reset() {
+	*x = EditTenantFileRequest{}
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EditTenantFileRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EditTenantFileRequest) ProtoMessage() {}
+
+func (x *EditTenantFileRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EditTenantFileRequest.ProtoReflect.Descriptor instead.
+func (*EditTenantFileRequest) Descriptor() ([]byte, []int) {
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *EditTenantFileRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *EditTenantFileRequest) GetName() string {
+	if x != nil && x.Name != nil {
+		return *x.Name
+	}
+	return ""
+}
+
+func (x *EditTenantFileRequest) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *EditTenantFileRequest) GetReplacementFileID() string {
+	if x != nil {
+		return x.ReplacementFileID
+	}
+	return ""
+}
+
+type TenantFileCategoryDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 名称
+	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// 已归档
+	Trashed bool `protobuf:"varint,4,opt,name=trashed,proto3" json:"trashed,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 变更版本
+	Revision      int64 `protobuf:"varint,3,opt,name=revision,proto3" json:"revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TenantFileCategoryDetailReply) Reset() {
+	*x = TenantFileCategoryDetailReply{}
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TenantFileCategoryDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TenantFileCategoryDetailReply) ProtoMessage() {}
+
+func (x *TenantFileCategoryDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TenantFileCategoryDetailReply.ProtoReflect.Descriptor instead.
+func (*TenantFileCategoryDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *TenantFileCategoryDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *TenantFileCategoryDetailReply) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *TenantFileCategoryDetailReply) GetTrashed() bool {
+	if x != nil {
+		return x.Trashed
+	}
+	return false
+}
+
+func (x *TenantFileCategoryDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *TenantFileCategoryDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+func (x *TenantFileCategoryDetailReply) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+type TenantFileCategoryMultiReply struct {
+	state         protoimpl.MessageState           `protogen:"open.v1"`
+	Data          []*TenantFileCategoryDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TenantFileCategoryMultiReply) Reset() {
+	*x = TenantFileCategoryMultiReply{}
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[37]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TenantFileCategoryMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TenantFileCategoryMultiReply) ProtoMessage() {}
+
+func (x *TenantFileCategoryMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[37]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TenantFileCategoryMultiReply.ProtoReflect.Descriptor instead.
+func (*TenantFileCategoryMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{37}
+}
+
+func (x *TenantFileCategoryMultiReply) GetData() []*TenantFileCategoryDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type TenantFileCategoryListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*TenantFileCategoryDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TenantFileCategoryListReply) Reset() {
+	*x = TenantFileCategoryListReply{}
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[38]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TenantFileCategoryListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TenantFileCategoryListReply) ProtoMessage() {}
+
+func (x *TenantFileCategoryListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[38]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TenantFileCategoryListReply.ProtoReflect.Descriptor instead.
+func (*TenantFileCategoryListReply) Descriptor() ([]byte, []int) {
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{38}
+}
+
+func (x *TenantFileCategoryListReply) GetData() []*TenantFileCategoryDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *TenantFileCategoryListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *TenantFileCategoryListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *TenantFileCategoryListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *TenantFileCategoryListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneTenantFileCategoryRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneTenantFileCategoryRequest) Reset() {
+	*x = OneTenantFileCategoryRequest{}
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[39]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneTenantFileCategoryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneTenantFileCategoryRequest) ProtoMessage() {}
+
+func (x *OneTenantFileCategoryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[39]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneTenantFileCategoryRequest.ProtoReflect.Descriptor instead.
+func (*OneTenantFileCategoryRequest) Descriptor() ([]byte, []int) {
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{39}
+}
+
+func (x *OneTenantFileCategoryRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiTenantFileCategoryRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiTenantFileCategoryRequest) Reset() {
+	*x = MultiTenantFileCategoryRequest{}
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[40]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiTenantFileCategoryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiTenantFileCategoryRequest) ProtoMessage() {}
+
+func (x *MultiTenantFileCategoryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[40]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiTenantFileCategoryRequest.ProtoReflect.Descriptor instead.
+func (*MultiTenantFileCategoryRequest) Descriptor() ([]byte, []int) {
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *MultiTenantFileCategoryRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type AddTenantFileCategoryRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// [必填] 名称
+	Name          string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AddTenantFileCategoryRequest) Reset() {
+	*x = AddTenantFileCategoryRequest{}
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[41]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AddTenantFileCategoryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AddTenantFileCategoryRequest) ProtoMessage() {}
+
+func (x *AddTenantFileCategoryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[41]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AddTenantFileCategoryRequest.ProtoReflect.Descriptor instead.
+func (*AddTenantFileCategoryRequest) Descriptor() ([]byte, []int) {
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{41}
+}
+
+func (x *AddTenantFileCategoryRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+type BatchAddTenantFileCategoryRequest struct {
+	state         protoimpl.MessageState          `protogen:"open.v1"`
+	Data          []*AddTenantFileCategoryRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BatchAddTenantFileCategoryRequest) Reset() {
+	*x = BatchAddTenantFileCategoryRequest{}
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[42]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BatchAddTenantFileCategoryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchAddTenantFileCategoryRequest) ProtoMessage() {}
+
+func (x *BatchAddTenantFileCategoryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[42]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BatchAddTenantFileCategoryRequest.ProtoReflect.Descriptor instead.
+func (*BatchAddTenantFileCategoryRequest) Descriptor() ([]byte, []int) {
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{42}
+}
+
+func (x *BatchAddTenantFileCategoryRequest) GetData() []*AddTenantFileCategoryRequest {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type EditTenantFileCategoryRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 名称
+	Name *string `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 编辑时看到的分类版本
+	ExpectedRevision int64 `protobuf:"varint,6,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *EditTenantFileCategoryRequest) Reset() {
+	*x = EditTenantFileCategoryRequest{}
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[43]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EditTenantFileCategoryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EditTenantFileCategoryRequest) ProtoMessage() {}
+
+func (x *EditTenantFileCategoryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[43]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EditTenantFileCategoryRequest.ProtoReflect.Descriptor instead.
+func (*EditTenantFileCategoryRequest) Descriptor() ([]byte, []int) {
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{43}
+}
+
+func (x *EditTenantFileCategoryRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *EditTenantFileCategoryRequest) GetName() string {
+	if x != nil && x.Name != nil {
+		return *x.Name
+	}
+	return ""
+}
+
+func (x *EditTenantFileCategoryRequest) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+type BatchEditTenantFileCategoryRequest struct {
+	state         protoimpl.MessageState           `protogen:"open.v1"`
+	Data          []*EditTenantFileCategoryRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BatchEditTenantFileCategoryRequest) Reset() {
+	*x = BatchEditTenantFileCategoryRequest{}
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[44]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BatchEditTenantFileCategoryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchEditTenantFileCategoryRequest) ProtoMessage() {}
+
+func (x *BatchEditTenantFileCategoryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[44]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BatchEditTenantFileCategoryRequest.ProtoReflect.Descriptor instead.
+func (*BatchEditTenantFileCategoryRequest) Descriptor() ([]byte, []int) {
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{44}
+}
+
+func (x *BatchEditTenantFileCategoryRequest) GetData() []*EditTenantFileCategoryRequest {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type ListTenantFileCategoryRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 名称
+	Name *string `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 已归档
+	Trashed *bool `protobuf:"varint,4,opt,name=trashed,proto3,oneof" json:"trashed,omitempty"`
+	// 创建时间
+	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// ID 不等于
+	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
+	// ID 包含
+	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
+	// ID 不包含
+	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
+	// 创建时间 大于
+	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
+	// 创建时间 大于等于
+	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
+	// 创建时间 小于
+	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
+	// 创建时间 小于等于
+	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
+	// 更新时间 大于
+	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
+	// 更新时间 大于等于
+	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
+	// 更新时间 小于
+	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
+	// 更新时间 小于等于
+	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
+	// 页码
+	Page *int32 `protobuf:"varint,103,opt,name=page,proto3,oneof" json:"page,omitempty"`
+	// 每页条数
+	PageSize *int32 `protobuf:"varint,104,opt,name=pageSize,proto3,oneof" json:"pageSize,omitempty"`
+	// 排序
+	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListTenantFileCategoryRequest) Reset() {
+	*x = ListTenantFileCategoryRequest{}
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[45]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListTenantFileCategoryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListTenantFileCategoryRequest) ProtoMessage() {}
+
+func (x *ListTenantFileCategoryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[45]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListTenantFileCategoryRequest.ProtoReflect.Descriptor instead.
+func (*ListTenantFileCategoryRequest) Descriptor() ([]byte, []int) {
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{45}
+}
+
+func (x *ListTenantFileCategoryRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *ListTenantFileCategoryRequest) GetName() string {
+	if x != nil && x.Name != nil {
+		return *x.Name
+	}
+	return ""
+}
+
+func (x *ListTenantFileCategoryRequest) GetTrashed() bool {
+	if x != nil && x.Trashed != nil {
+		return *x.Trashed
+	}
+	return false
+}
+
+func (x *ListTenantFileCategoryRequest) GetCreateTime() int64 {
+	if x != nil && x.CreateTime != nil {
+		return *x.CreateTime
+	}
+	return 0
+}
+
+func (x *ListTenantFileCategoryRequest) GetUpdateTime() int64 {
+	if x != nil && x.UpdateTime != nil {
+		return *x.UpdateTime
+	}
+	return 0
+}
+
+func (x *ListTenantFileCategoryRequest) GetIdNot() string {
+	if x != nil && x.IdNot != nil {
+		return *x.IdNot
+	}
+	return ""
+}
+
+func (x *ListTenantFileCategoryRequest) GetIdIn() []string {
+	if x != nil {
+		return x.IdIn
+	}
+	return nil
+}
+
+func (x *ListTenantFileCategoryRequest) GetIdNotIn() []string {
+	if x != nil {
+		return x.IdNotIn
+	}
+	return nil
+}
+
+func (x *ListTenantFileCategoryRequest) GetCreateTimeGt() int64 {
+	if x != nil && x.CreateTimeGt != nil {
+		return *x.CreateTimeGt
+	}
+	return 0
+}
+
+func (x *ListTenantFileCategoryRequest) GetCreateTimeGte() int64 {
+	if x != nil && x.CreateTimeGte != nil {
+		return *x.CreateTimeGte
+	}
+	return 0
+}
+
+func (x *ListTenantFileCategoryRequest) GetCreateTimeLt() int64 {
+	if x != nil && x.CreateTimeLt != nil {
+		return *x.CreateTimeLt
+	}
+	return 0
+}
+
+func (x *ListTenantFileCategoryRequest) GetCreateTimeLte() int64 {
+	if x != nil && x.CreateTimeLte != nil {
+		return *x.CreateTimeLte
+	}
+	return 0
+}
+
+func (x *ListTenantFileCategoryRequest) GetUpdateTimeGt() int64 {
+	if x != nil && x.UpdateTimeGt != nil {
+		return *x.UpdateTimeGt
+	}
+	return 0
+}
+
+func (x *ListTenantFileCategoryRequest) GetUpdateTimeGte() int64 {
+	if x != nil && x.UpdateTimeGte != nil {
+		return *x.UpdateTimeGte
+	}
+	return 0
+}
+
+func (x *ListTenantFileCategoryRequest) GetUpdateTimeLt() int64 {
+	if x != nil && x.UpdateTimeLt != nil {
+		return *x.UpdateTimeLt
+	}
+	return 0
+}
+
+func (x *ListTenantFileCategoryRequest) GetUpdateTimeLte() int64 {
+	if x != nil && x.UpdateTimeLte != nil {
+		return *x.UpdateTimeLte
+	}
+	return 0
+}
+
+func (x *ListTenantFileCategoryRequest) GetPage() int32 {
+	if x != nil && x.Page != nil {
+		return *x.Page
+	}
+	return 0
+}
+
+func (x *ListTenantFileCategoryRequest) GetPageSize() int32 {
+	if x != nil && x.PageSize != nil {
+		return *x.PageSize
+	}
+	return 0
+}
+
+func (x *ListTenantFileCategoryRequest) GetSortOrder() []*v1.SortOrder {
+	if x != nil {
+		return x.SortOrder
 	}
 	return nil
 }
@@ -2863,7 +3357,7 @@ type UploadTicketDetailReply struct {
 
 func (x *UploadTicketDetailReply) Reset() {
 	*x = UploadTicketDetailReply{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[40]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2875,7 +3369,7 @@ func (x *UploadTicketDetailReply) String() string {
 func (*UploadTicketDetailReply) ProtoMessage() {}
 
 func (x *UploadTicketDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[40]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2888,7 +3382,7 @@ func (x *UploadTicketDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UploadTicketDetailReply.ProtoReflect.Descriptor instead.
 func (*UploadTicketDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{40}
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *UploadTicketDetailReply) GetId() string {
@@ -2970,7 +3464,7 @@ type UploadTicketMultiReply struct {
 
 func (x *UploadTicketMultiReply) Reset() {
 	*x = UploadTicketMultiReply{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[41]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2982,7 +3476,7 @@ func (x *UploadTicketMultiReply) String() string {
 func (*UploadTicketMultiReply) ProtoMessage() {}
 
 func (x *UploadTicketMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[41]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2995,7 +3489,7 @@ func (x *UploadTicketMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UploadTicketMultiReply.ProtoReflect.Descriptor instead.
 func (*UploadTicketMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{41}
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *UploadTicketMultiReply) GetData() []*UploadTicketDetailReply {
@@ -3023,7 +3517,7 @@ type UploadTicketListReply struct {
 
 func (x *UploadTicketListReply) Reset() {
 	*x = UploadTicketListReply{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[42]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3035,7 +3529,7 @@ func (x *UploadTicketListReply) String() string {
 func (*UploadTicketListReply) ProtoMessage() {}
 
 func (x *UploadTicketListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[42]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3048,7 +3542,7 @@ func (x *UploadTicketListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UploadTicketListReply.ProtoReflect.Descriptor instead.
 func (*UploadTicketListReply) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{42}
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *UploadTicketListReply) GetData() []*UploadTicketDetailReply {
@@ -3096,7 +3590,7 @@ type OneUploadTicketRequest struct {
 
 func (x *OneUploadTicketRequest) Reset() {
 	*x = OneUploadTicketRequest{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[43]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3108,7 +3602,7 @@ func (x *OneUploadTicketRequest) String() string {
 func (*OneUploadTicketRequest) ProtoMessage() {}
 
 func (x *OneUploadTicketRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[43]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3121,7 +3615,7 @@ func (x *OneUploadTicketRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneUploadTicketRequest.ProtoReflect.Descriptor instead.
 func (*OneUploadTicketRequest) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{43}
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *OneUploadTicketRequest) GetId() string {
@@ -3140,7 +3634,7 @@ type MultiUploadTicketRequest struct {
 
 func (x *MultiUploadTicketRequest) Reset() {
 	*x = MultiUploadTicketRequest{}
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[44]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3152,7 +3646,7 @@ func (x *MultiUploadTicketRequest) String() string {
 func (*MultiUploadTicketRequest) ProtoMessage() {}
 
 func (x *MultiUploadTicketRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[44]
+	mi := &file_shared_resource_v1_auto_message_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3165,7 +3659,7 @@ func (x *MultiUploadTicketRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiUploadTicketRequest.ProtoReflect.Descriptor instead.
 func (*MultiUploadTicketRequest) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{44}
+	return file_shared_resource_v1_auto_message_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *MultiUploadTicketRequest) GetIds() []string {
@@ -3179,13 +3673,13 @@ var File_shared_resource_v1_auto_message_proto protoreflect.FileDescriptor
 
 const file_shared_resource_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
-	"%shared/resource/v1/auto_message.proto\x12\x13api.shared.resource\x1a\x1bbuf/validate/validate.proto\"\xa3\x03\n" +
+	"%shared/resource/v1/auto_message.proto\x12\x13api.shared.resource\x1a\x19apicommon/v1/common.proto\x1a\x1bbuf/validate/validate.proto\"\xa3\x03\n" +
 	"\x0fFileDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1c\n" +
 	"\townerType\x18\x02 \x01(\tR\townerType\x12\x18\n" +
 	"\aownerID\x18\x03 \x01(\tR\aownerID\x12\x12\n" +
 	"\x04name\x18\x04 \x01(\tR\x04name\x12\x1a\n" +
-	"\bfolderID\x18\x05 \x01(\tR\bfolderID\x12\x1a\n" +
+	"\bparentID\x18\x05 \x01(\tR\bparentID\x12\x1a\n" +
 	"\bisFolder\x18\x06 \x01(\bR\bisFolder\x12\x1c\n" +
 	"\tobjectURL\x18\a \x01(\tR\tobjectURL\x12\x1a\n" +
 	"\bmimeType\x18\b \x01(\tR\bmimeType\x12\x12\n" +
@@ -3216,63 +3710,6 @@ const file_shared_resource_v1_auto_message_proto_rawDesc = "" +
 	"\x0eOneFileRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\".\n" +
 	"\x10MultiFileRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xd8\x01\n" +
-	"\x1aLibraryCategoryDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1a\n" +
-	"\brevision\x18\x03 \x01(\x03R\brevision\x12\x18\n" +
-	"\atrashed\x18\x04 \x01(\bR\atrashed\x12\x1e\n" +
-	"\n" +
-	"trashBatch\x18\x05 \x01(\tR\n" +
-	"trashBatch\x12\x1f\n" +
-	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03R\n" +
-	"createTime\x12\x1f\n" +
-	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\"`\n" +
-	"\x19LibraryCategoryMultiReply\x12C\n" +
-	"\x04data\x18\x01 \x03(\v2/.api.shared.resource.LibraryCategoryDetailReplyR\x04data\"\xc5\x01\n" +
-	"\x18LibraryCategoryListReply\x12C\n" +
-	"\x04data\x18\x01 \x03(\v2/.api.shared.resource.LibraryCategoryDetailReplyR\x04data\x12\x12\n" +
-	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
-	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
-	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
-	"\n" +
-	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"4\n" +
-	"\x19OneLibraryCategoryRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"9\n" +
-	"\x1bMultiLibraryCategoryRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x89\x02\n" +
-	"\x17LibraryEntryDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\"\n" +
-	"\fsourceFileID\x18\x02 \x01(\tR\fsourceFileID\x12\x1e\n" +
-	"\n" +
-	"categoryID\x18\x03 \x01(\tR\n" +
-	"categoryID\x12$\n" +
-	"\rpublicationID\x18\x04 \x01(\tR\rpublicationID\x12\x16\n" +
-	"\x06listed\x18\x05 \x01(\bR\x06listed\x12\x1a\n" +
-	"\brevision\x18\x06 \x01(\x03R\brevision\x12\x1f\n" +
-	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03R\n" +
-	"createTime\x12\x1f\n" +
-	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\"Z\n" +
-	"\x16LibraryEntryMultiReply\x12@\n" +
-	"\x04data\x18\x01 \x03(\v2,.api.shared.resource.LibraryEntryDetailReplyR\x04data\"\xbf\x01\n" +
-	"\x15LibraryEntryListReply\x12@\n" +
-	"\x04data\x18\x01 \x03(\v2,.api.shared.resource.LibraryEntryDetailReplyR\x04data\x12\x12\n" +
-	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
-	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
-	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
-	"\n" +
-	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"1\n" +
-	"\x16OneLibraryEntryRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"6\n" +
-	"\x18MultiLibraryEntryRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x9d\x03\n" +
 	"\x0fNoteDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1c\n" +
@@ -3311,11 +3748,11 @@ const file_shared_resource_v1_auto_message_proto_rawDesc = "" +
 	"\x0eOneNoteRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\".\n" +
 	"\x10MultiNoteRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xd9\x01\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xd7\x01\n" +
 	"\x15NoteCommitDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
-	"\x06noteID\x18\x02 \x01(\tR\x06noteID\x12\x1c\n" +
-	"\tcommitKey\x18\x03 \x01(\tR\tcommitKey\x12\x1c\n" +
+	"\x06noteID\x18\x02 \x01(\tR\x06noteID\x12\x1a\n" +
+	"\bcommitID\x18\x03 \x01(\tR\bcommitID\x12\x1c\n" +
 	"\tstateHash\x18\x04 \x01(\tR\tstateHash\x12\x1a\n" +
 	"\brevision\x18\x05 \x01(\x03R\brevision\x12\x1f\n" +
 	"\n" +
@@ -3416,13 +3853,11 @@ const file_shared_resource_v1_auto_message_proto_rawDesc = "" +
 	"\x05state\x18\v \x01(\tR\x05state\x12\x1e\n" +
 	"\n" +
 	"instanceID\x18\f \x01(\tR\n" +
-	"instanceID\x12\x1e\n" +
-	"\n" +
-	"commandKey\x18\r \x01(\tR\n" +
-	"commandKey\x12\x1c\n" +
+	"instanceID\x12\x1c\n" +
+	"\tcommandID\x18\r \x01(\tR\tcommandID\x12\x1c\n" +
 	"\tprocessID\x18\x0e \x01(\tR\tprocessID\x12\x1a\n" +
-	"\bsequence\x18\x0f \x01(\x03R\bsequence\x12\"\n" +
-	"\fbaseRevision\x18\x10 \x01(\x03R\fbaseRevision\x12\"\n" +
+	"\bsequence\x18\x0f \x01(\x03R\bsequence\x12$\n" +
+	"\rentryRevision\x18\x10 \x01(\x03R\rentryRevision\x12\"\n" +
 	"\ffileRevision\x18\x11 \x01(\x03R\ffileRevision\x12\x14\n" +
 	"\x05realm\x18\x12 \x01(\tR\x05realm\x12\x1f\n" +
 	"\n" +
@@ -3444,7 +3879,128 @@ const file_shared_resource_v1_auto_message_proto_rawDesc = "" +
 	"\x15OnePublicationRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"5\n" +
 	"\x17MultiPublicationRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xad\x02\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xbf\x02\n" +
+	"\x15TenantFileDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
+	"\x06fileID\x18\x02 \x01(\tR\x06fileID\x12\x1e\n" +
+	"\n" +
+	"categoryID\x18\x03 \x01(\tR\n" +
+	"categoryID\x12$\n" +
+	"\rpublicationID\x18\x04 \x01(\tR\rpublicationID\x12\x16\n" +
+	"\x06listed\x18\x05 \x01(\bR\x06listed\x12\x1a\n" +
+	"\brevision\x18\x06 \x01(\x03R\brevision\x12\x12\n" +
+	"\x04name\x18\a \x01(\tR\x04name\x12\x1a\n" +
+	"\bmimeType\x18\t \x01(\tR\bmimeType\x12\x12\n" +
+	"\x04size\x18\n" +
+	" \x01(\x03R\x04size\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\"V\n" +
+	"\x14TenantFileMultiReply\x12>\n" +
+	"\x04data\x18\x01 \x03(\v2*.api.shared.resource.TenantFileDetailReplyR\x04data\"\xbb\x01\n" +
+	"\x13TenantFileListReply\x12>\n" +
+	"\x04data\x18\x01 \x03(\v2*.api.shared.resource.TenantFileDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"/\n" +
+	"\x14OneTenantFileRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"4\n" +
+	"\x16MultiTenantFileRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xaf\x01\n" +
+	"\x15EditTenantFileRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12#\n" +
+	"\x04name\x18\a \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xbf\x01H\x00R\x04name\x88\x01\x01\x12*\n" +
+	"\x10expectedRevision\x18\v \x01(\x03R\x10expectedRevision\x12,\n" +
+	"\x11replacementFileID\x18\f \x01(\tR\x11replacementFileIDB\a\n" +
+	"\x05_name\"\xbb\x01\n" +
+	"\x1dTenantFileCategoryDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x18\n" +
+	"\atrashed\x18\x04 \x01(\bR\atrashed\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\x12\x1a\n" +
+	"\brevision\x18\x03 \x01(\x03R\brevision\"f\n" +
+	"\x1cTenantFileCategoryMultiReply\x12F\n" +
+	"\x04data\x18\x01 \x03(\v22.api.shared.resource.TenantFileCategoryDetailReplyR\x04data\"\xcb\x01\n" +
+	"\x1bTenantFileCategoryListReply\x12F\n" +
+	"\x04data\x18\x01 \x03(\v22.api.shared.resource.TenantFileCategoryDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"7\n" +
+	"\x1cOneTenantFileCategoryRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"<\n" +
+	"\x1eMultiTenantFileCategoryRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"A\n" +
+	"\x1cAddTenantFileCategoryRequest\x12!\n" +
+	"\x04name\x18\x02 \x01(\tB\r\xbaH\n" +
+	"\xc8\x01\x01r\x05\x10\x01\x18\xbf\x01R\x04name\"t\n" +
+	"!BatchAddTenantFileCategoryRequest\x12O\n" +
+	"\x04data\x18\x01 \x03(\v21.api.shared.resource.AddTenantFileCategoryRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\x89\x01\n" +
+	"\x1dEditTenantFileCategoryRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12#\n" +
+	"\x04name\x18\x02 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xbf\x01H\x00R\x04name\x88\x01\x01\x12*\n" +
+	"\x10expectedRevision\x18\x06 \x01(\x03R\x10expectedRevisionB\a\n" +
+	"\x05_name\"v\n" +
+	"\"BatchEditTenantFileCategoryRequest\x12P\n" +
+	"\x04data\x18\x01 \x03(\v22.api.shared.resource.EditTenantFileCategoryRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xc9\a\n" +
+	"\x1dListTenantFileCategoryRequest\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
+	"\x04name\x18\x02 \x01(\tH\x01R\x04name\x88\x01\x01\x12\x1d\n" +
+	"\atrashed\x18\x04 \x01(\bH\x02R\atrashed\x88\x01\x01\x12$\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\x03R\n" +
+	"createTime\x88\x01\x01\x12$\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\x04R\n" +
+	"updateTime\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\x05R\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
+	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x06R\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\aR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\bR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\tR\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\n" +
+	"R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\vR\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\fR\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\rR\rupdateTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x0eR\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x0fR\bpageSize\x88\x01\x01\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
+	"\x03_idB\a\n" +
+	"\x05_nameB\n" +
+	"\n" +
+	"\b_trashedB\r\n" +
+	"\v_createTimeB\r\n" +
+	"\v_updateTimeB\b\n" +
+	"\x06_idNotB\x0f\n" +
+	"\r_createTimeGtB\x10\n" +
+	"\x0e_createTimeGteB\x0f\n" +
+	"\r_createTimeLtB\x10\n" +
+	"\x0e_createTimeLteB\x0f\n" +
+	"\r_updateTimeGtB\x10\n" +
+	"\x0e_updateTimeGteB\x0f\n" +
+	"\r_updateTimeLtB\x10\n" +
+	"\x0e_updateTimeLteB\a\n" +
+	"\x05_pageB\v\n" +
+	"\t_pageSize\"\xad\x02\n" +
 	"\x17UploadTicketDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1c\n" +
 	"\townerType\x18\x02 \x01(\tR\townerType\x12\x18\n" +
@@ -3488,78 +4044,88 @@ func file_shared_resource_v1_auto_message_proto_rawDescGZIP() []byte {
 	return file_shared_resource_v1_auto_message_proto_rawDescData
 }
 
-var file_shared_resource_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 45)
+var file_shared_resource_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 51)
 var file_shared_resource_v1_auto_message_proto_goTypes = []any{
-	(*FileDetailReply)(nil),             // 0: api.shared.resource.FileDetailReply
-	(*FileMultiReply)(nil),              // 1: api.shared.resource.FileMultiReply
-	(*FileListReply)(nil),               // 2: api.shared.resource.FileListReply
-	(*OneFileRequest)(nil),              // 3: api.shared.resource.OneFileRequest
-	(*MultiFileRequest)(nil),            // 4: api.shared.resource.MultiFileRequest
-	(*LibraryCategoryDetailReply)(nil),  // 5: api.shared.resource.LibraryCategoryDetailReply
-	(*LibraryCategoryMultiReply)(nil),   // 6: api.shared.resource.LibraryCategoryMultiReply
-	(*LibraryCategoryListReply)(nil),    // 7: api.shared.resource.LibraryCategoryListReply
-	(*OneLibraryCategoryRequest)(nil),   // 8: api.shared.resource.OneLibraryCategoryRequest
-	(*MultiLibraryCategoryRequest)(nil), // 9: api.shared.resource.MultiLibraryCategoryRequest
-	(*LibraryEntryDetailReply)(nil),     // 10: api.shared.resource.LibraryEntryDetailReply
-	(*LibraryEntryMultiReply)(nil),      // 11: api.shared.resource.LibraryEntryMultiReply
-	(*LibraryEntryListReply)(nil),       // 12: api.shared.resource.LibraryEntryListReply
-	(*OneLibraryEntryRequest)(nil),      // 13: api.shared.resource.OneLibraryEntryRequest
-	(*MultiLibraryEntryRequest)(nil),    // 14: api.shared.resource.MultiLibraryEntryRequest
-	(*NoteDetailReply)(nil),             // 15: api.shared.resource.NoteDetailReply
-	(*NoteMultiReply)(nil),              // 16: api.shared.resource.NoteMultiReply
-	(*NoteListReply)(nil),               // 17: api.shared.resource.NoteListReply
-	(*OneNoteRequest)(nil),              // 18: api.shared.resource.OneNoteRequest
-	(*MultiNoteRequest)(nil),            // 19: api.shared.resource.MultiNoteRequest
-	(*NoteCommitDetailReply)(nil),       // 20: api.shared.resource.NoteCommitDetailReply
-	(*NoteCommitMultiReply)(nil),        // 21: api.shared.resource.NoteCommitMultiReply
-	(*NoteCommitListReply)(nil),         // 22: api.shared.resource.NoteCommitListReply
-	(*OneNoteCommitRequest)(nil),        // 23: api.shared.resource.OneNoteCommitRequest
-	(*MultiNoteCommitRequest)(nil),      // 24: api.shared.resource.MultiNoteCommitRequest
-	(*NotebookDetailReply)(nil),         // 25: api.shared.resource.NotebookDetailReply
-	(*NotebookMultiReply)(nil),          // 26: api.shared.resource.NotebookMultiReply
-	(*NotebookListReply)(nil),           // 27: api.shared.resource.NotebookListReply
-	(*OneNotebookRequest)(nil),          // 28: api.shared.resource.OneNotebookRequest
-	(*MultiNotebookRequest)(nil),        // 29: api.shared.resource.MultiNotebookRequest
-	(*PersonalTagDetailReply)(nil),      // 30: api.shared.resource.PersonalTagDetailReply
-	(*PersonalTagMultiReply)(nil),       // 31: api.shared.resource.PersonalTagMultiReply
-	(*PersonalTagListReply)(nil),        // 32: api.shared.resource.PersonalTagListReply
-	(*OnePersonalTagRequest)(nil),       // 33: api.shared.resource.OnePersonalTagRequest
-	(*MultiPersonalTagRequest)(nil),     // 34: api.shared.resource.MultiPersonalTagRequest
-	(*PublicationDetailReply)(nil),      // 35: api.shared.resource.PublicationDetailReply
-	(*PublicationMultiReply)(nil),       // 36: api.shared.resource.PublicationMultiReply
-	(*PublicationListReply)(nil),        // 37: api.shared.resource.PublicationListReply
-	(*OnePublicationRequest)(nil),       // 38: api.shared.resource.OnePublicationRequest
-	(*MultiPublicationRequest)(nil),     // 39: api.shared.resource.MultiPublicationRequest
-	(*UploadTicketDetailReply)(nil),     // 40: api.shared.resource.UploadTicketDetailReply
-	(*UploadTicketMultiReply)(nil),      // 41: api.shared.resource.UploadTicketMultiReply
-	(*UploadTicketListReply)(nil),       // 42: api.shared.resource.UploadTicketListReply
-	(*OneUploadTicketRequest)(nil),      // 43: api.shared.resource.OneUploadTicketRequest
-	(*MultiUploadTicketRequest)(nil),    // 44: api.shared.resource.MultiUploadTicketRequest
+	(*FileDetailReply)(nil),                    // 0: api.shared.resource.FileDetailReply
+	(*FileMultiReply)(nil),                     // 1: api.shared.resource.FileMultiReply
+	(*FileListReply)(nil),                      // 2: api.shared.resource.FileListReply
+	(*OneFileRequest)(nil),                     // 3: api.shared.resource.OneFileRequest
+	(*MultiFileRequest)(nil),                   // 4: api.shared.resource.MultiFileRequest
+	(*NoteDetailReply)(nil),                    // 5: api.shared.resource.NoteDetailReply
+	(*NoteMultiReply)(nil),                     // 6: api.shared.resource.NoteMultiReply
+	(*NoteListReply)(nil),                      // 7: api.shared.resource.NoteListReply
+	(*OneNoteRequest)(nil),                     // 8: api.shared.resource.OneNoteRequest
+	(*MultiNoteRequest)(nil),                   // 9: api.shared.resource.MultiNoteRequest
+	(*NoteCommitDetailReply)(nil),              // 10: api.shared.resource.NoteCommitDetailReply
+	(*NoteCommitMultiReply)(nil),               // 11: api.shared.resource.NoteCommitMultiReply
+	(*NoteCommitListReply)(nil),                // 12: api.shared.resource.NoteCommitListReply
+	(*OneNoteCommitRequest)(nil),               // 13: api.shared.resource.OneNoteCommitRequest
+	(*MultiNoteCommitRequest)(nil),             // 14: api.shared.resource.MultiNoteCommitRequest
+	(*NotebookDetailReply)(nil),                // 15: api.shared.resource.NotebookDetailReply
+	(*NotebookMultiReply)(nil),                 // 16: api.shared.resource.NotebookMultiReply
+	(*NotebookListReply)(nil),                  // 17: api.shared.resource.NotebookListReply
+	(*OneNotebookRequest)(nil),                 // 18: api.shared.resource.OneNotebookRequest
+	(*MultiNotebookRequest)(nil),               // 19: api.shared.resource.MultiNotebookRequest
+	(*PersonalTagDetailReply)(nil),             // 20: api.shared.resource.PersonalTagDetailReply
+	(*PersonalTagMultiReply)(nil),              // 21: api.shared.resource.PersonalTagMultiReply
+	(*PersonalTagListReply)(nil),               // 22: api.shared.resource.PersonalTagListReply
+	(*OnePersonalTagRequest)(nil),              // 23: api.shared.resource.OnePersonalTagRequest
+	(*MultiPersonalTagRequest)(nil),            // 24: api.shared.resource.MultiPersonalTagRequest
+	(*PublicationDetailReply)(nil),             // 25: api.shared.resource.PublicationDetailReply
+	(*PublicationMultiReply)(nil),              // 26: api.shared.resource.PublicationMultiReply
+	(*PublicationListReply)(nil),               // 27: api.shared.resource.PublicationListReply
+	(*OnePublicationRequest)(nil),              // 28: api.shared.resource.OnePublicationRequest
+	(*MultiPublicationRequest)(nil),            // 29: api.shared.resource.MultiPublicationRequest
+	(*TenantFileDetailReply)(nil),              // 30: api.shared.resource.TenantFileDetailReply
+	(*TenantFileMultiReply)(nil),               // 31: api.shared.resource.TenantFileMultiReply
+	(*TenantFileListReply)(nil),                // 32: api.shared.resource.TenantFileListReply
+	(*OneTenantFileRequest)(nil),               // 33: api.shared.resource.OneTenantFileRequest
+	(*MultiTenantFileRequest)(nil),             // 34: api.shared.resource.MultiTenantFileRequest
+	(*EditTenantFileRequest)(nil),              // 35: api.shared.resource.EditTenantFileRequest
+	(*TenantFileCategoryDetailReply)(nil),      // 36: api.shared.resource.TenantFileCategoryDetailReply
+	(*TenantFileCategoryMultiReply)(nil),       // 37: api.shared.resource.TenantFileCategoryMultiReply
+	(*TenantFileCategoryListReply)(nil),        // 38: api.shared.resource.TenantFileCategoryListReply
+	(*OneTenantFileCategoryRequest)(nil),       // 39: api.shared.resource.OneTenantFileCategoryRequest
+	(*MultiTenantFileCategoryRequest)(nil),     // 40: api.shared.resource.MultiTenantFileCategoryRequest
+	(*AddTenantFileCategoryRequest)(nil),       // 41: api.shared.resource.AddTenantFileCategoryRequest
+	(*BatchAddTenantFileCategoryRequest)(nil),  // 42: api.shared.resource.BatchAddTenantFileCategoryRequest
+	(*EditTenantFileCategoryRequest)(nil),      // 43: api.shared.resource.EditTenantFileCategoryRequest
+	(*BatchEditTenantFileCategoryRequest)(nil), // 44: api.shared.resource.BatchEditTenantFileCategoryRequest
+	(*ListTenantFileCategoryRequest)(nil),      // 45: api.shared.resource.ListTenantFileCategoryRequest
+	(*UploadTicketDetailReply)(nil),            // 46: api.shared.resource.UploadTicketDetailReply
+	(*UploadTicketMultiReply)(nil),             // 47: api.shared.resource.UploadTicketMultiReply
+	(*UploadTicketListReply)(nil),              // 48: api.shared.resource.UploadTicketListReply
+	(*OneUploadTicketRequest)(nil),             // 49: api.shared.resource.OneUploadTicketRequest
+	(*MultiUploadTicketRequest)(nil),           // 50: api.shared.resource.MultiUploadTicketRequest
+	(*v1.SortOrder)(nil),                       // 51: api.apicommon.SortOrder
 }
 var file_shared_resource_v1_auto_message_proto_depIdxs = []int32{
 	0,  // 0: api.shared.resource.FileMultiReply.data:type_name -> api.shared.resource.FileDetailReply
 	0,  // 1: api.shared.resource.FileListReply.data:type_name -> api.shared.resource.FileDetailReply
-	5,  // 2: api.shared.resource.LibraryCategoryMultiReply.data:type_name -> api.shared.resource.LibraryCategoryDetailReply
-	5,  // 3: api.shared.resource.LibraryCategoryListReply.data:type_name -> api.shared.resource.LibraryCategoryDetailReply
-	10, // 4: api.shared.resource.LibraryEntryMultiReply.data:type_name -> api.shared.resource.LibraryEntryDetailReply
-	10, // 5: api.shared.resource.LibraryEntryListReply.data:type_name -> api.shared.resource.LibraryEntryDetailReply
-	15, // 6: api.shared.resource.NoteMultiReply.data:type_name -> api.shared.resource.NoteDetailReply
-	15, // 7: api.shared.resource.NoteListReply.data:type_name -> api.shared.resource.NoteDetailReply
-	20, // 8: api.shared.resource.NoteCommitMultiReply.data:type_name -> api.shared.resource.NoteCommitDetailReply
-	20, // 9: api.shared.resource.NoteCommitListReply.data:type_name -> api.shared.resource.NoteCommitDetailReply
-	25, // 10: api.shared.resource.NotebookMultiReply.data:type_name -> api.shared.resource.NotebookDetailReply
-	25, // 11: api.shared.resource.NotebookListReply.data:type_name -> api.shared.resource.NotebookDetailReply
-	30, // 12: api.shared.resource.PersonalTagMultiReply.data:type_name -> api.shared.resource.PersonalTagDetailReply
-	30, // 13: api.shared.resource.PersonalTagListReply.data:type_name -> api.shared.resource.PersonalTagDetailReply
-	35, // 14: api.shared.resource.PublicationMultiReply.data:type_name -> api.shared.resource.PublicationDetailReply
-	35, // 15: api.shared.resource.PublicationListReply.data:type_name -> api.shared.resource.PublicationDetailReply
-	40, // 16: api.shared.resource.UploadTicketMultiReply.data:type_name -> api.shared.resource.UploadTicketDetailReply
-	40, // 17: api.shared.resource.UploadTicketListReply.data:type_name -> api.shared.resource.UploadTicketDetailReply
-	18, // [18:18] is the sub-list for method output_type
-	18, // [18:18] is the sub-list for method input_type
-	18, // [18:18] is the sub-list for extension type_name
-	18, // [18:18] is the sub-list for extension extendee
-	0,  // [0:18] is the sub-list for field type_name
+	5,  // 2: api.shared.resource.NoteMultiReply.data:type_name -> api.shared.resource.NoteDetailReply
+	5,  // 3: api.shared.resource.NoteListReply.data:type_name -> api.shared.resource.NoteDetailReply
+	10, // 4: api.shared.resource.NoteCommitMultiReply.data:type_name -> api.shared.resource.NoteCommitDetailReply
+	10, // 5: api.shared.resource.NoteCommitListReply.data:type_name -> api.shared.resource.NoteCommitDetailReply
+	15, // 6: api.shared.resource.NotebookMultiReply.data:type_name -> api.shared.resource.NotebookDetailReply
+	15, // 7: api.shared.resource.NotebookListReply.data:type_name -> api.shared.resource.NotebookDetailReply
+	20, // 8: api.shared.resource.PersonalTagMultiReply.data:type_name -> api.shared.resource.PersonalTagDetailReply
+	20, // 9: api.shared.resource.PersonalTagListReply.data:type_name -> api.shared.resource.PersonalTagDetailReply
+	25, // 10: api.shared.resource.PublicationMultiReply.data:type_name -> api.shared.resource.PublicationDetailReply
+	25, // 11: api.shared.resource.PublicationListReply.data:type_name -> api.shared.resource.PublicationDetailReply
+	30, // 12: api.shared.resource.TenantFileMultiReply.data:type_name -> api.shared.resource.TenantFileDetailReply
+	30, // 13: api.shared.resource.TenantFileListReply.data:type_name -> api.shared.resource.TenantFileDetailReply
+	36, // 14: api.shared.resource.TenantFileCategoryMultiReply.data:type_name -> api.shared.resource.TenantFileCategoryDetailReply
+	36, // 15: api.shared.resource.TenantFileCategoryListReply.data:type_name -> api.shared.resource.TenantFileCategoryDetailReply
+	41, // 16: api.shared.resource.BatchAddTenantFileCategoryRequest.data:type_name -> api.shared.resource.AddTenantFileCategoryRequest
+	43, // 17: api.shared.resource.BatchEditTenantFileCategoryRequest.data:type_name -> api.shared.resource.EditTenantFileCategoryRequest
+	51, // 18: api.shared.resource.ListTenantFileCategoryRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	46, // 19: api.shared.resource.UploadTicketMultiReply.data:type_name -> api.shared.resource.UploadTicketDetailReply
+	46, // 20: api.shared.resource.UploadTicketListReply.data:type_name -> api.shared.resource.UploadTicketDetailReply
+	21, // [21:21] is the sub-list for method output_type
+	21, // [21:21] is the sub-list for method input_type
+	21, // [21:21] is the sub-list for extension type_name
+	21, // [21:21] is the sub-list for extension extendee
+	0,  // [0:21] is the sub-list for field type_name
 }
 
 func init() { file_shared_resource_v1_auto_message_proto_init() }
@@ -3567,13 +4133,16 @@ func file_shared_resource_v1_auto_message_proto_init() {
 	if File_shared_resource_v1_auto_message_proto != nil {
 		return
 	}
+	file_shared_resource_v1_auto_message_proto_msgTypes[35].OneofWrappers = []any{}
+	file_shared_resource_v1_auto_message_proto_msgTypes[43].OneofWrappers = []any{}
+	file_shared_resource_v1_auto_message_proto_msgTypes[45].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_resource_v1_auto_message_proto_rawDesc), len(file_shared_resource_v1_auto_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   45,
+			NumMessages:   51,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

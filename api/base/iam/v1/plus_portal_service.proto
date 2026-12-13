@@ -313,14 +313,6 @@ service BaseIamPortalPlus {
     };
   }
 
-  // [免权限] 获取当前租户的员工信息列表
-  rpc ListMyStaffs(ListStaffPortalRequest) returns (StaffPortalListReply) {
-    option (google.api.http) = {
-      post : "/api/base/iam/portal/staff/my/list",
-      body : "*",
-    };
-  }
-
   // [免权限] 获取可访问租户的员工公开信息
   rpc QueryAccessibleStaffs(QueryStaffPortalCrossTenantRequest)
       returns (StaffPublicMultiReply) {
