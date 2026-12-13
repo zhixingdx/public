@@ -3,6 +3,7 @@ package api.shared.operations;
 
 import "buf/validate/validate.proto";
 import "google/protobuf/struct.proto";
+import "apicommon/v1/file.proto";
 
 option go_package = "github.com/zhixingdx/public/api/shared/operations/v1;operations";
 option java_multiple_files = true;
@@ -55,4 +56,31 @@ message AnswerView {
 // GuestReceipt 返回本次游客提交的记录编号。
 message GuestReceipt {
   string id = 1;
+}
+
+// AnnouncementPage 员工与成员共用的公告分页，只接受展示筛选条件。
+message AnnouncementPage {
+  int32 page = 1 [(buf.validate.field).int32 = {gte: 0, lte: 10000}];
+  int32 pageSize = 2 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+  string keyword = 3 [(buf.validate.field).string.max_len = 100];
+}
+
+// AnnouncementView 当前发布版的可读字段，列表不返回正文、附件。
+message AnnouncementView {
+  string id = 1;
+  string title = 2;
+  string content = 3;
+  repeated api.apicommon.FileAttachment attachments = 4;
+  bool isTop = 5;
+  int64 revision = 6;
+  int64 publishedTime = 7;
+  string tenantID = 8;
+}
+
+// AnnouncementFeed 在受众过滤后统计的可见公告。
+message AnnouncementFeed {
+  repeated AnnouncementView data = 1;
+  int64 count = 2;
+  int32 page = 3;
+  int32 pageSize = 4;
 }

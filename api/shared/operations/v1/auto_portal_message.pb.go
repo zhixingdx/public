@@ -4350,6 +4350,2347 @@ func (x *ActivitySignupsPortalListReply) GetTotalPages() int32 {
 	return 0
 }
 
+type EditAnnouncementPortalRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 接收租户，含选中的本单位
+	TargetTenantIDs []string `protobuf:"bytes,5,rep,name=targetTenantIDs,proto3" json:"targetTenantIDs,omitempty"`
+	// 接收租户，含选中的本单位 为空时忽略更新
+	TargetTenantIDsIgnoreUpdateIfEmpty bool `protobuf:"varint,601,opt,name=targetTenantIDsIgnoreUpdateIfEmpty,proto3" json:"targetTenantIDsIgnoreUpdateIfEmpty,omitempty"`
+	// 置顶
+	IsTop *bool `protobuf:"varint,6,opt,name=isTop,proto3,oneof" json:"isTop,omitempty"`
+	// 开始展示时间
+	StartDate *int64 `protobuf:"varint,7,opt,name=startDate,proto3,oneof" json:"startDate,omitempty"`
+	// 结束展示时间
+	EndDate *int64 `protobuf:"varint,8,opt,name=endDate,proto3,oneof" json:"endDate,omitempty"`
+	// 本租户员工参与范围 取值:none,internal
+	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *EditAnnouncementPortalRequest) Reset() {
+	*x = EditAnnouncementPortalRequest{}
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EditAnnouncementPortalRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EditAnnouncementPortalRequest) ProtoMessage() {}
+
+func (x *EditAnnouncementPortalRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EditAnnouncementPortalRequest.ProtoReflect.Descriptor instead.
+func (*EditAnnouncementPortalRequest) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *EditAnnouncementPortalRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *EditAnnouncementPortalRequest) GetTargetTenantIDs() []string {
+	if x != nil {
+		return x.TargetTenantIDs
+	}
+	return nil
+}
+
+func (x *EditAnnouncementPortalRequest) GetTargetTenantIDsIgnoreUpdateIfEmpty() bool {
+	if x != nil {
+		return x.TargetTenantIDsIgnoreUpdateIfEmpty
+	}
+	return false
+}
+
+func (x *EditAnnouncementPortalRequest) GetIsTop() bool {
+	if x != nil && x.IsTop != nil {
+		return *x.IsTop
+	}
+	return false
+}
+
+func (x *EditAnnouncementPortalRequest) GetStartDate() int64 {
+	if x != nil && x.StartDate != nil {
+		return *x.StartDate
+	}
+	return 0
+}
+
+func (x *EditAnnouncementPortalRequest) GetEndDate() int64 {
+	if x != nil && x.EndDate != nil {
+		return *x.EndDate
+	}
+	return 0
+}
+
+func (x *EditAnnouncementPortalRequest) GetVisibilityScope() string {
+	if x != nil && x.VisibilityScope != nil {
+		return *x.VisibilityScope
+	}
+	return ""
+}
+
+type QueryAnnouncementPortalRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 当前草稿版本 ID
+	DraftVersionID *string `protobuf:"bytes,2,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前发布版本 ID
+	PublishedVersionID *string `protobuf:"bytes,3,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
+	// 接收租户，含选中的本单位
+	TargetTenantIDs []string `protobuf:"bytes,5,rep,name=targetTenantIDs,proto3" json:"targetTenantIDs,omitempty"`
+	// 置顶
+	IsTop *bool `protobuf:"varint,6,opt,name=isTop,proto3,oneof" json:"isTop,omitempty"`
+	// 开始展示时间
+	StartDate *int64 `protobuf:"varint,7,opt,name=startDate,proto3,oneof" json:"startDate,omitempty"`
+	// 结束展示时间
+	EndDate *int64 `protobuf:"varint,8,opt,name=endDate,proto3,oneof" json:"endDate,omitempty"`
+	// 创建时间
+	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 本租户员工参与范围 取值:none,internal
+	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
+	// ID 不等于
+	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
+	// ID 包含
+	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
+	// ID 不包含
+	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
+	// 当前草稿版本 ID 包含
+	DraftVersionIDIn []string `protobuf:"bytes,541,rep,name=draftVersionIDIn,proto3" json:"draftVersionIDIn,omitempty"`
+	// 当前发布版本 ID 包含
+	PublishedVersionIDIn []string `protobuf:"bytes,561,rep,name=publishedVersionIDIn,proto3" json:"publishedVersionIDIn,omitempty"`
+	// 接收租户，含选中的本单位 包含且
+	TargetTenantIDsAnd []string `protobuf:"bytes,609,rep,name=targetTenantIDsAnd,proto3" json:"targetTenantIDsAnd,omitempty"`
+	// 开始展示时间 大于
+	StartDateGt *int64 `protobuf:"varint,643,opt,name=startDateGt,proto3,oneof" json:"startDateGt,omitempty"`
+	// 开始展示时间 大于等于
+	StartDateGte *int64 `protobuf:"varint,644,opt,name=startDateGte,proto3,oneof" json:"startDateGte,omitempty"`
+	// 开始展示时间 小于
+	StartDateLt *int64 `protobuf:"varint,645,opt,name=startDateLt,proto3,oneof" json:"startDateLt,omitempty"`
+	// 开始展示时间 小于等于
+	StartDateLte *int64 `protobuf:"varint,646,opt,name=startDateLte,proto3,oneof" json:"startDateLte,omitempty"`
+	// 结束展示时间 大于
+	EndDateGt *int64 `protobuf:"varint,663,opt,name=endDateGt,proto3,oneof" json:"endDateGt,omitempty"`
+	// 结束展示时间 大于等于
+	EndDateGte *int64 `protobuf:"varint,664,opt,name=endDateGte,proto3,oneof" json:"endDateGte,omitempty"`
+	// 结束展示时间 小于
+	EndDateLt *int64 `protobuf:"varint,665,opt,name=endDateLt,proto3,oneof" json:"endDateLt,omitempty"`
+	// 结束展示时间 小于等于
+	EndDateLte *int64 `protobuf:"varint,666,opt,name=endDateLte,proto3,oneof" json:"endDateLte,omitempty"`
+	// 创建时间 大于
+	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
+	// 创建时间 大于等于
+	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
+	// 创建时间 小于
+	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
+	// 创建时间 小于等于
+	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
+	// 更新时间 大于
+	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
+	// 更新时间 大于等于
+	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
+	// 更新时间 小于
+	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
+	// 更新时间 小于等于
+	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
+	// 条数
+	Limit *int32 `protobuf:"varint,101,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
+	// 偏移数
+	Offset *int64 `protobuf:"varint,102,opt,name=offset,proto3,oneof" json:"offset,omitempty"`
+	// 排序
+	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QueryAnnouncementPortalRequest) Reset() {
+	*x = QueryAnnouncementPortalRequest{}
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QueryAnnouncementPortalRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueryAnnouncementPortalRequest) ProtoMessage() {}
+
+func (x *QueryAnnouncementPortalRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QueryAnnouncementPortalRequest.ProtoReflect.Descriptor instead.
+func (*QueryAnnouncementPortalRequest) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *QueryAnnouncementPortalRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *QueryAnnouncementPortalRequest) GetDraftVersionID() string {
+	if x != nil && x.DraftVersionID != nil {
+		return *x.DraftVersionID
+	}
+	return ""
+}
+
+func (x *QueryAnnouncementPortalRequest) GetPublishedVersionID() string {
+	if x != nil && x.PublishedVersionID != nil {
+		return *x.PublishedVersionID
+	}
+	return ""
+}
+
+func (x *QueryAnnouncementPortalRequest) GetTargetTenantIDs() []string {
+	if x != nil {
+		return x.TargetTenantIDs
+	}
+	return nil
+}
+
+func (x *QueryAnnouncementPortalRequest) GetIsTop() bool {
+	if x != nil && x.IsTop != nil {
+		return *x.IsTop
+	}
+	return false
+}
+
+func (x *QueryAnnouncementPortalRequest) GetStartDate() int64 {
+	if x != nil && x.StartDate != nil {
+		return *x.StartDate
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementPortalRequest) GetEndDate() int64 {
+	if x != nil && x.EndDate != nil {
+		return *x.EndDate
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementPortalRequest) GetCreateTime() int64 {
+	if x != nil && x.CreateTime != nil {
+		return *x.CreateTime
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementPortalRequest) GetUpdateTime() int64 {
+	if x != nil && x.UpdateTime != nil {
+		return *x.UpdateTime
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementPortalRequest) GetVisibilityScope() string {
+	if x != nil && x.VisibilityScope != nil {
+		return *x.VisibilityScope
+	}
+	return ""
+}
+
+func (x *QueryAnnouncementPortalRequest) GetIdNot() string {
+	if x != nil && x.IdNot != nil {
+		return *x.IdNot
+	}
+	return ""
+}
+
+func (x *QueryAnnouncementPortalRequest) GetIdIn() []string {
+	if x != nil {
+		return x.IdIn
+	}
+	return nil
+}
+
+func (x *QueryAnnouncementPortalRequest) GetIdNotIn() []string {
+	if x != nil {
+		return x.IdNotIn
+	}
+	return nil
+}
+
+func (x *QueryAnnouncementPortalRequest) GetDraftVersionIDIn() []string {
+	if x != nil {
+		return x.DraftVersionIDIn
+	}
+	return nil
+}
+
+func (x *QueryAnnouncementPortalRequest) GetPublishedVersionIDIn() []string {
+	if x != nil {
+		return x.PublishedVersionIDIn
+	}
+	return nil
+}
+
+func (x *QueryAnnouncementPortalRequest) GetTargetTenantIDsAnd() []string {
+	if x != nil {
+		return x.TargetTenantIDsAnd
+	}
+	return nil
+}
+
+func (x *QueryAnnouncementPortalRequest) GetStartDateGt() int64 {
+	if x != nil && x.StartDateGt != nil {
+		return *x.StartDateGt
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementPortalRequest) GetStartDateGte() int64 {
+	if x != nil && x.StartDateGte != nil {
+		return *x.StartDateGte
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementPortalRequest) GetStartDateLt() int64 {
+	if x != nil && x.StartDateLt != nil {
+		return *x.StartDateLt
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementPortalRequest) GetStartDateLte() int64 {
+	if x != nil && x.StartDateLte != nil {
+		return *x.StartDateLte
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementPortalRequest) GetEndDateGt() int64 {
+	if x != nil && x.EndDateGt != nil {
+		return *x.EndDateGt
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementPortalRequest) GetEndDateGte() int64 {
+	if x != nil && x.EndDateGte != nil {
+		return *x.EndDateGte
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementPortalRequest) GetEndDateLt() int64 {
+	if x != nil && x.EndDateLt != nil {
+		return *x.EndDateLt
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementPortalRequest) GetEndDateLte() int64 {
+	if x != nil && x.EndDateLte != nil {
+		return *x.EndDateLte
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementPortalRequest) GetCreateTimeGt() int64 {
+	if x != nil && x.CreateTimeGt != nil {
+		return *x.CreateTimeGt
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementPortalRequest) GetCreateTimeGte() int64 {
+	if x != nil && x.CreateTimeGte != nil {
+		return *x.CreateTimeGte
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementPortalRequest) GetCreateTimeLt() int64 {
+	if x != nil && x.CreateTimeLt != nil {
+		return *x.CreateTimeLt
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementPortalRequest) GetCreateTimeLte() int64 {
+	if x != nil && x.CreateTimeLte != nil {
+		return *x.CreateTimeLte
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementPortalRequest) GetUpdateTimeGt() int64 {
+	if x != nil && x.UpdateTimeGt != nil {
+		return *x.UpdateTimeGt
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementPortalRequest) GetUpdateTimeGte() int64 {
+	if x != nil && x.UpdateTimeGte != nil {
+		return *x.UpdateTimeGte
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementPortalRequest) GetUpdateTimeLt() int64 {
+	if x != nil && x.UpdateTimeLt != nil {
+		return *x.UpdateTimeLt
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementPortalRequest) GetUpdateTimeLte() int64 {
+	if x != nil && x.UpdateTimeLte != nil {
+		return *x.UpdateTimeLte
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementPortalRequest) GetLimit() int32 {
+	if x != nil && x.Limit != nil {
+		return *x.Limit
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementPortalRequest) GetOffset() int64 {
+	if x != nil && x.Offset != nil {
+		return *x.Offset
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementPortalRequest) GetSortOrder() []*v1.SortOrder {
+	if x != nil {
+		return x.SortOrder
+	}
+	return nil
+}
+
+type ListAnnouncementPortalRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	// 当前草稿版本 ID
+	DraftVersionID *string `protobuf:"bytes,2,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前发布版本 ID
+	PublishedVersionID *string `protobuf:"bytes,3,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
+	// 接收租户，含选中的本单位
+	TargetTenantIDs []string `protobuf:"bytes,5,rep,name=targetTenantIDs,proto3" json:"targetTenantIDs,omitempty"`
+	// 置顶
+	IsTop *bool `protobuf:"varint,6,opt,name=isTop,proto3,oneof" json:"isTop,omitempty"`
+	// 开始展示时间
+	StartDate *int64 `protobuf:"varint,7,opt,name=startDate,proto3,oneof" json:"startDate,omitempty"`
+	// 结束展示时间
+	EndDate *int64 `protobuf:"varint,8,opt,name=endDate,proto3,oneof" json:"endDate,omitempty"`
+	// 创建时间
+	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 本租户员工参与范围 取值:none,internal
+	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
+	// ID 不等于
+	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
+	// ID 包含
+	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
+	// ID 不包含
+	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
+	// 当前草稿版本 ID 包含
+	DraftVersionIDIn []string `protobuf:"bytes,541,rep,name=draftVersionIDIn,proto3" json:"draftVersionIDIn,omitempty"`
+	// 当前发布版本 ID 包含
+	PublishedVersionIDIn []string `protobuf:"bytes,561,rep,name=publishedVersionIDIn,proto3" json:"publishedVersionIDIn,omitempty"`
+	// 接收租户，含选中的本单位 包含且
+	TargetTenantIDsAnd []string `protobuf:"bytes,609,rep,name=targetTenantIDsAnd,proto3" json:"targetTenantIDsAnd,omitempty"`
+	// 开始展示时间 大于
+	StartDateGt *int64 `protobuf:"varint,643,opt,name=startDateGt,proto3,oneof" json:"startDateGt,omitempty"`
+	// 开始展示时间 大于等于
+	StartDateGte *int64 `protobuf:"varint,644,opt,name=startDateGte,proto3,oneof" json:"startDateGte,omitempty"`
+	// 开始展示时间 小于
+	StartDateLt *int64 `protobuf:"varint,645,opt,name=startDateLt,proto3,oneof" json:"startDateLt,omitempty"`
+	// 开始展示时间 小于等于
+	StartDateLte *int64 `protobuf:"varint,646,opt,name=startDateLte,proto3,oneof" json:"startDateLte,omitempty"`
+	// 结束展示时间 大于
+	EndDateGt *int64 `protobuf:"varint,663,opt,name=endDateGt,proto3,oneof" json:"endDateGt,omitempty"`
+	// 结束展示时间 大于等于
+	EndDateGte *int64 `protobuf:"varint,664,opt,name=endDateGte,proto3,oneof" json:"endDateGte,omitempty"`
+	// 结束展示时间 小于
+	EndDateLt *int64 `protobuf:"varint,665,opt,name=endDateLt,proto3,oneof" json:"endDateLt,omitempty"`
+	// 结束展示时间 小于等于
+	EndDateLte *int64 `protobuf:"varint,666,opt,name=endDateLte,proto3,oneof" json:"endDateLte,omitempty"`
+	// 创建时间 大于
+	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
+	// 创建时间 大于等于
+	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
+	// 创建时间 小于
+	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
+	// 创建时间 小于等于
+	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
+	// 更新时间 大于
+	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
+	// 更新时间 大于等于
+	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
+	// 更新时间 小于
+	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
+	// 更新时间 小于等于
+	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
+	// 页码
+	Page *int32 `protobuf:"varint,103,opt,name=page,proto3,oneof" json:"page,omitempty"`
+	// 每页条数
+	PageSize *int32 `protobuf:"varint,104,opt,name=pageSize,proto3,oneof" json:"pageSize,omitempty"`
+	// 排序
+	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListAnnouncementPortalRequest) Reset() {
+	*x = ListAnnouncementPortalRequest{}
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListAnnouncementPortalRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListAnnouncementPortalRequest) ProtoMessage() {}
+
+func (x *ListAnnouncementPortalRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListAnnouncementPortalRequest.ProtoReflect.Descriptor instead.
+func (*ListAnnouncementPortalRequest) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *ListAnnouncementPortalRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *ListAnnouncementPortalRequest) GetDraftVersionID() string {
+	if x != nil && x.DraftVersionID != nil {
+		return *x.DraftVersionID
+	}
+	return ""
+}
+
+func (x *ListAnnouncementPortalRequest) GetPublishedVersionID() string {
+	if x != nil && x.PublishedVersionID != nil {
+		return *x.PublishedVersionID
+	}
+	return ""
+}
+
+func (x *ListAnnouncementPortalRequest) GetTargetTenantIDs() []string {
+	if x != nil {
+		return x.TargetTenantIDs
+	}
+	return nil
+}
+
+func (x *ListAnnouncementPortalRequest) GetIsTop() bool {
+	if x != nil && x.IsTop != nil {
+		return *x.IsTop
+	}
+	return false
+}
+
+func (x *ListAnnouncementPortalRequest) GetStartDate() int64 {
+	if x != nil && x.StartDate != nil {
+		return *x.StartDate
+	}
+	return 0
+}
+
+func (x *ListAnnouncementPortalRequest) GetEndDate() int64 {
+	if x != nil && x.EndDate != nil {
+		return *x.EndDate
+	}
+	return 0
+}
+
+func (x *ListAnnouncementPortalRequest) GetCreateTime() int64 {
+	if x != nil && x.CreateTime != nil {
+		return *x.CreateTime
+	}
+	return 0
+}
+
+func (x *ListAnnouncementPortalRequest) GetUpdateTime() int64 {
+	if x != nil && x.UpdateTime != nil {
+		return *x.UpdateTime
+	}
+	return 0
+}
+
+func (x *ListAnnouncementPortalRequest) GetVisibilityScope() string {
+	if x != nil && x.VisibilityScope != nil {
+		return *x.VisibilityScope
+	}
+	return ""
+}
+
+func (x *ListAnnouncementPortalRequest) GetIdNot() string {
+	if x != nil && x.IdNot != nil {
+		return *x.IdNot
+	}
+	return ""
+}
+
+func (x *ListAnnouncementPortalRequest) GetIdIn() []string {
+	if x != nil {
+		return x.IdIn
+	}
+	return nil
+}
+
+func (x *ListAnnouncementPortalRequest) GetIdNotIn() []string {
+	if x != nil {
+		return x.IdNotIn
+	}
+	return nil
+}
+
+func (x *ListAnnouncementPortalRequest) GetDraftVersionIDIn() []string {
+	if x != nil {
+		return x.DraftVersionIDIn
+	}
+	return nil
+}
+
+func (x *ListAnnouncementPortalRequest) GetPublishedVersionIDIn() []string {
+	if x != nil {
+		return x.PublishedVersionIDIn
+	}
+	return nil
+}
+
+func (x *ListAnnouncementPortalRequest) GetTargetTenantIDsAnd() []string {
+	if x != nil {
+		return x.TargetTenantIDsAnd
+	}
+	return nil
+}
+
+func (x *ListAnnouncementPortalRequest) GetStartDateGt() int64 {
+	if x != nil && x.StartDateGt != nil {
+		return *x.StartDateGt
+	}
+	return 0
+}
+
+func (x *ListAnnouncementPortalRequest) GetStartDateGte() int64 {
+	if x != nil && x.StartDateGte != nil {
+		return *x.StartDateGte
+	}
+	return 0
+}
+
+func (x *ListAnnouncementPortalRequest) GetStartDateLt() int64 {
+	if x != nil && x.StartDateLt != nil {
+		return *x.StartDateLt
+	}
+	return 0
+}
+
+func (x *ListAnnouncementPortalRequest) GetStartDateLte() int64 {
+	if x != nil && x.StartDateLte != nil {
+		return *x.StartDateLte
+	}
+	return 0
+}
+
+func (x *ListAnnouncementPortalRequest) GetEndDateGt() int64 {
+	if x != nil && x.EndDateGt != nil {
+		return *x.EndDateGt
+	}
+	return 0
+}
+
+func (x *ListAnnouncementPortalRequest) GetEndDateGte() int64 {
+	if x != nil && x.EndDateGte != nil {
+		return *x.EndDateGte
+	}
+	return 0
+}
+
+func (x *ListAnnouncementPortalRequest) GetEndDateLt() int64 {
+	if x != nil && x.EndDateLt != nil {
+		return *x.EndDateLt
+	}
+	return 0
+}
+
+func (x *ListAnnouncementPortalRequest) GetEndDateLte() int64 {
+	if x != nil && x.EndDateLte != nil {
+		return *x.EndDateLte
+	}
+	return 0
+}
+
+func (x *ListAnnouncementPortalRequest) GetCreateTimeGt() int64 {
+	if x != nil && x.CreateTimeGt != nil {
+		return *x.CreateTimeGt
+	}
+	return 0
+}
+
+func (x *ListAnnouncementPortalRequest) GetCreateTimeGte() int64 {
+	if x != nil && x.CreateTimeGte != nil {
+		return *x.CreateTimeGte
+	}
+	return 0
+}
+
+func (x *ListAnnouncementPortalRequest) GetCreateTimeLt() int64 {
+	if x != nil && x.CreateTimeLt != nil {
+		return *x.CreateTimeLt
+	}
+	return 0
+}
+
+func (x *ListAnnouncementPortalRequest) GetCreateTimeLte() int64 {
+	if x != nil && x.CreateTimeLte != nil {
+		return *x.CreateTimeLte
+	}
+	return 0
+}
+
+func (x *ListAnnouncementPortalRequest) GetUpdateTimeGt() int64 {
+	if x != nil && x.UpdateTimeGt != nil {
+		return *x.UpdateTimeGt
+	}
+	return 0
+}
+
+func (x *ListAnnouncementPortalRequest) GetUpdateTimeGte() int64 {
+	if x != nil && x.UpdateTimeGte != nil {
+		return *x.UpdateTimeGte
+	}
+	return 0
+}
+
+func (x *ListAnnouncementPortalRequest) GetUpdateTimeLt() int64 {
+	if x != nil && x.UpdateTimeLt != nil {
+		return *x.UpdateTimeLt
+	}
+	return 0
+}
+
+func (x *ListAnnouncementPortalRequest) GetUpdateTimeLte() int64 {
+	if x != nil && x.UpdateTimeLte != nil {
+		return *x.UpdateTimeLte
+	}
+	return 0
+}
+
+func (x *ListAnnouncementPortalRequest) GetPage() int32 {
+	if x != nil && x.Page != nil {
+		return *x.Page
+	}
+	return 0
+}
+
+func (x *ListAnnouncementPortalRequest) GetPageSize() int32 {
+	if x != nil && x.PageSize != nil {
+		return *x.PageSize
+	}
+	return 0
+}
+
+func (x *ListAnnouncementPortalRequest) GetSortOrder() []*v1.SortOrder {
+	if x != nil {
+		return x.SortOrder
+	}
+	return nil
+}
+
+type AnnouncementPortalDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 当前草稿版本 ID
+	DraftVersionID *string `protobuf:"bytes,2,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
+	// 当前发布版本 ID
+	PublishedVersionID *string `protobuf:"bytes,3,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
+	// 接收租户，含选中的本单位
+	TargetTenantIDs []string `protobuf:"bytes,5,rep,name=targetTenantIDs,proto3" json:"targetTenantIDs,omitempty"`
+	// 置顶
+	IsTop bool `protobuf:"varint,6,opt,name=isTop,proto3" json:"isTop,omitempty"`
+	// 开始展示时间
+	StartDate *int64 `protobuf:"varint,7,opt,name=startDate,proto3,oneof" json:"startDate,omitempty"`
+	// 结束展示时间
+	EndDate *int64 `protobuf:"varint,8,opt,name=endDate,proto3,oneof" json:"endDate,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 本租户员工参与范围
+	VisibilityScope *string `protobuf:"bytes,231,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *AnnouncementPortalDetailReply) Reset() {
+	*x = AnnouncementPortalDetailReply{}
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnnouncementPortalDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnnouncementPortalDetailReply) ProtoMessage() {}
+
+func (x *AnnouncementPortalDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnnouncementPortalDetailReply.ProtoReflect.Descriptor instead.
+func (*AnnouncementPortalDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *AnnouncementPortalDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *AnnouncementPortalDetailReply) GetDraftVersionID() string {
+	if x != nil && x.DraftVersionID != nil {
+		return *x.DraftVersionID
+	}
+	return ""
+}
+
+func (x *AnnouncementPortalDetailReply) GetPublishedVersionID() string {
+	if x != nil && x.PublishedVersionID != nil {
+		return *x.PublishedVersionID
+	}
+	return ""
+}
+
+func (x *AnnouncementPortalDetailReply) GetTargetTenantIDs() []string {
+	if x != nil {
+		return x.TargetTenantIDs
+	}
+	return nil
+}
+
+func (x *AnnouncementPortalDetailReply) GetIsTop() bool {
+	if x != nil {
+		return x.IsTop
+	}
+	return false
+}
+
+func (x *AnnouncementPortalDetailReply) GetStartDate() int64 {
+	if x != nil && x.StartDate != nil {
+		return *x.StartDate
+	}
+	return 0
+}
+
+func (x *AnnouncementPortalDetailReply) GetEndDate() int64 {
+	if x != nil && x.EndDate != nil {
+		return *x.EndDate
+	}
+	return 0
+}
+
+func (x *AnnouncementPortalDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *AnnouncementPortalDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+func (x *AnnouncementPortalDetailReply) GetVisibilityScope() string {
+	if x != nil && x.VisibilityScope != nil {
+		return *x.VisibilityScope
+	}
+	return ""
+}
+
+type AnnouncementPortalMultiReply struct {
+	state         protoimpl.MessageState           `protogen:"open.v1"`
+	Data          []*AnnouncementPortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AnnouncementPortalMultiReply) Reset() {
+	*x = AnnouncementPortalMultiReply{}
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnnouncementPortalMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnnouncementPortalMultiReply) ProtoMessage() {}
+
+func (x *AnnouncementPortalMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnnouncementPortalMultiReply.ProtoReflect.Descriptor instead.
+func (*AnnouncementPortalMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *AnnouncementPortalMultiReply) GetData() []*AnnouncementPortalDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type AnnouncementPortalListReply struct {
+	state         protoimpl.MessageState           `protogen:"open.v1"`
+	Data          []*AnnouncementPortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Page          int32                            `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                            `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	Count         int64                            `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	TotalPages    int32                            `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AnnouncementPortalListReply) Reset() {
+	*x = AnnouncementPortalListReply{}
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnnouncementPortalListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnnouncementPortalListReply) ProtoMessage() {}
+
+func (x *AnnouncementPortalListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnnouncementPortalListReply.ProtoReflect.Descriptor instead.
+func (*AnnouncementPortalListReply) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *AnnouncementPortalListReply) GetData() []*AnnouncementPortalDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *AnnouncementPortalListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *AnnouncementPortalListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *AnnouncementPortalListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *AnnouncementPortalListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type QueryAnnouncementVersionPortalRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	AnnouncementID *string `protobuf:"bytes,2,opt,name=announcementID,proto3,oneof" json:"announcementID,omitempty"`
+	// 创建时间
+	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 标题
+	Title *string `protobuf:"bytes,219,opt,name=title,proto3,oneof" json:"title,omitempty"`
+	// 资源内单调递增修订号
+	Revision *int64 `protobuf:"varint,239,opt,name=revision,proto3,oneof" json:"revision,omitempty"`
+	// 版本生命周期 取值:draft,published,deprecated
+	Status *string `protobuf:"bytes,240,opt,name=status,proto3,oneof" json:"status,omitempty"`
+	// 完整 payload 规范化 SHA-256
+	ContentHash *string `protobuf:"bytes,241,opt,name=contentHash,proto3,oneof" json:"contentHash,omitempty"`
+	// 发布时间
+	PublishedTime *int64 `protobuf:"varint,242,opt,name=publishedTime,proto3,oneof" json:"publishedTime,omitempty"`
+	// 发布员工 ID
+	PublishedByStaff *string `protobuf:"bytes,243,opt,name=publishedByStaff,proto3,oneof" json:"publishedByStaff,omitempty"`
+	// 国际化标题
+	TitleLocal *string `protobuf:"bytes,304,opt,name=titleLocal,proto3,oneof" json:"titleLocal,omitempty"`
+	// ID 不等于
+	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
+	// ID 包含
+	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
+	// ID 不包含
+	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
+	// 包含
+	AnnouncementIDIn []string `protobuf:"bytes,541,rep,name=announcementIDIn,proto3" json:"announcementIDIn,omitempty"`
+	// 创建时间 大于
+	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
+	// 创建时间 大于等于
+	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
+	// 创建时间 小于
+	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
+	// 创建时间 小于等于
+	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
+	// 更新时间 大于
+	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
+	// 更新时间 大于等于
+	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
+	// 更新时间 小于
+	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
+	// 更新时间 小于等于
+	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
+	// 标题 模糊匹配
+	TitleLike *string `protobuf:"bytes,4887,opt,name=titleLike,proto3,oneof" json:"titleLike,omitempty"`
+	// 标题 模糊不匹配
+	TitleNotLike *string `protobuf:"bytes,4888,opt,name=titleNotLike,proto3,oneof" json:"titleNotLike,omitempty"`
+	// 资源内单调递增修订号 包含
+	RevisionIn []int64 `protobuf:"varint,5281,rep,packed,name=revisionIn,proto3" json:"revisionIn,omitempty"`
+	// 资源内单调递增修订号 不包含
+	RevisionNotIn []int64 `protobuf:"varint,5282,rep,packed,name=revisionNotIn,proto3" json:"revisionNotIn,omitempty"`
+	// 资源内单调递增修订号 大于
+	RevisionGt *int64 `protobuf:"varint,5283,opt,name=revisionGt,proto3,oneof" json:"revisionGt,omitempty"`
+	// 资源内单调递增修订号 大于等于
+	RevisionGte *int64 `protobuf:"varint,5284,opt,name=revisionGte,proto3,oneof" json:"revisionGte,omitempty"`
+	// 资源内单调递增修订号 小于
+	RevisionLt *int64 `protobuf:"varint,5285,opt,name=revisionLt,proto3,oneof" json:"revisionLt,omitempty"`
+	// 资源内单调递增修订号 小于等于
+	RevisionLte *int64 `protobuf:"varint,5286,opt,name=revisionLte,proto3,oneof" json:"revisionLte,omitempty"`
+	// 版本生命周期 包含 单项取值:draft,published,deprecated
+	StatusIn []string `protobuf:"bytes,5301,rep,name=statusIn,proto3" json:"statusIn,omitempty"`
+	// 版本生命周期 不包含 单项取值:draft,published,deprecated
+	StatusNotIn []string `protobuf:"bytes,5302,rep,name=statusNotIn,proto3" json:"statusNotIn,omitempty"`
+	// 完整 payload 规范化 SHA-256 包含
+	ContentHashIn []string `protobuf:"bytes,5321,rep,name=contentHashIn,proto3" json:"contentHashIn,omitempty"`
+	// 发布时间 大于
+	PublishedTimeGt *int64 `protobuf:"varint,5343,opt,name=publishedTimeGt,proto3,oneof" json:"publishedTimeGt,omitempty"`
+	// 发布时间 大于等于
+	PublishedTimeGte *int64 `protobuf:"varint,5344,opt,name=publishedTimeGte,proto3,oneof" json:"publishedTimeGte,omitempty"`
+	// 发布时间 小于
+	PublishedTimeLt *int64 `protobuf:"varint,5345,opt,name=publishedTimeLt,proto3,oneof" json:"publishedTimeLt,omitempty"`
+	// 发布时间 小于等于
+	PublishedTimeLte *int64 `protobuf:"varint,5346,opt,name=publishedTimeLte,proto3,oneof" json:"publishedTimeLte,omitempty"`
+	// 国际化标题 模糊匹配
+	TitleLocalLike string `protobuf:"bytes,6587,opt,name=titleLocalLike,proto3" json:"titleLocalLike,omitempty"`
+	// 国际化标题 模糊不匹配
+	TitleLocalNotLike string `protobuf:"bytes,6588,opt,name=titleLocalNotLike,proto3" json:"titleLocalNotLike,omitempty"`
+	// 条数
+	Limit *int32 `protobuf:"varint,101,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
+	// 偏移数
+	Offset *int64 `protobuf:"varint,102,opt,name=offset,proto3,oneof" json:"offset,omitempty"`
+	// 排序
+	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) Reset() {
+	*x = QueryAnnouncementVersionPortalRequest{}
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QueryAnnouncementVersionPortalRequest) ProtoMessage() {}
+
+func (x *QueryAnnouncementVersionPortalRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QueryAnnouncementVersionPortalRequest.ProtoReflect.Descriptor instead.
+func (*QueryAnnouncementVersionPortalRequest) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetAnnouncementID() string {
+	if x != nil && x.AnnouncementID != nil {
+		return *x.AnnouncementID
+	}
+	return ""
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetCreateTime() int64 {
+	if x != nil && x.CreateTime != nil {
+		return *x.CreateTime
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetUpdateTime() int64 {
+	if x != nil && x.UpdateTime != nil {
+		return *x.UpdateTime
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetTitle() string {
+	if x != nil && x.Title != nil {
+		return *x.Title
+	}
+	return ""
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetRevision() int64 {
+	if x != nil && x.Revision != nil {
+		return *x.Revision
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetStatus() string {
+	if x != nil && x.Status != nil {
+		return *x.Status
+	}
+	return ""
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetContentHash() string {
+	if x != nil && x.ContentHash != nil {
+		return *x.ContentHash
+	}
+	return ""
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetPublishedTime() int64 {
+	if x != nil && x.PublishedTime != nil {
+		return *x.PublishedTime
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetPublishedByStaff() string {
+	if x != nil && x.PublishedByStaff != nil {
+		return *x.PublishedByStaff
+	}
+	return ""
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetTitleLocal() string {
+	if x != nil && x.TitleLocal != nil {
+		return *x.TitleLocal
+	}
+	return ""
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetIdNot() string {
+	if x != nil && x.IdNot != nil {
+		return *x.IdNot
+	}
+	return ""
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetIdIn() []string {
+	if x != nil {
+		return x.IdIn
+	}
+	return nil
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetIdNotIn() []string {
+	if x != nil {
+		return x.IdNotIn
+	}
+	return nil
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetAnnouncementIDIn() []string {
+	if x != nil {
+		return x.AnnouncementIDIn
+	}
+	return nil
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetCreateTimeGt() int64 {
+	if x != nil && x.CreateTimeGt != nil {
+		return *x.CreateTimeGt
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetCreateTimeGte() int64 {
+	if x != nil && x.CreateTimeGte != nil {
+		return *x.CreateTimeGte
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetCreateTimeLt() int64 {
+	if x != nil && x.CreateTimeLt != nil {
+		return *x.CreateTimeLt
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetCreateTimeLte() int64 {
+	if x != nil && x.CreateTimeLte != nil {
+		return *x.CreateTimeLte
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetUpdateTimeGt() int64 {
+	if x != nil && x.UpdateTimeGt != nil {
+		return *x.UpdateTimeGt
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetUpdateTimeGte() int64 {
+	if x != nil && x.UpdateTimeGte != nil {
+		return *x.UpdateTimeGte
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetUpdateTimeLt() int64 {
+	if x != nil && x.UpdateTimeLt != nil {
+		return *x.UpdateTimeLt
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetUpdateTimeLte() int64 {
+	if x != nil && x.UpdateTimeLte != nil {
+		return *x.UpdateTimeLte
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetTitleLike() string {
+	if x != nil && x.TitleLike != nil {
+		return *x.TitleLike
+	}
+	return ""
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetTitleNotLike() string {
+	if x != nil && x.TitleNotLike != nil {
+		return *x.TitleNotLike
+	}
+	return ""
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetRevisionIn() []int64 {
+	if x != nil {
+		return x.RevisionIn
+	}
+	return nil
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetRevisionNotIn() []int64 {
+	if x != nil {
+		return x.RevisionNotIn
+	}
+	return nil
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetRevisionGt() int64 {
+	if x != nil && x.RevisionGt != nil {
+		return *x.RevisionGt
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetRevisionGte() int64 {
+	if x != nil && x.RevisionGte != nil {
+		return *x.RevisionGte
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetRevisionLt() int64 {
+	if x != nil && x.RevisionLt != nil {
+		return *x.RevisionLt
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetRevisionLte() int64 {
+	if x != nil && x.RevisionLte != nil {
+		return *x.RevisionLte
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetStatusIn() []string {
+	if x != nil {
+		return x.StatusIn
+	}
+	return nil
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetStatusNotIn() []string {
+	if x != nil {
+		return x.StatusNotIn
+	}
+	return nil
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetContentHashIn() []string {
+	if x != nil {
+		return x.ContentHashIn
+	}
+	return nil
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetPublishedTimeGt() int64 {
+	if x != nil && x.PublishedTimeGt != nil {
+		return *x.PublishedTimeGt
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetPublishedTimeGte() int64 {
+	if x != nil && x.PublishedTimeGte != nil {
+		return *x.PublishedTimeGte
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetPublishedTimeLt() int64 {
+	if x != nil && x.PublishedTimeLt != nil {
+		return *x.PublishedTimeLt
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetPublishedTimeLte() int64 {
+	if x != nil && x.PublishedTimeLte != nil {
+		return *x.PublishedTimeLte
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetTitleLocalLike() string {
+	if x != nil {
+		return x.TitleLocalLike
+	}
+	return ""
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetTitleLocalNotLike() string {
+	if x != nil {
+		return x.TitleLocalNotLike
+	}
+	return ""
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetLimit() int32 {
+	if x != nil && x.Limit != nil {
+		return *x.Limit
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetOffset() int64 {
+	if x != nil && x.Offset != nil {
+		return *x.Offset
+	}
+	return 0
+}
+
+func (x *QueryAnnouncementVersionPortalRequest) GetSortOrder() []*v1.SortOrder {
+	if x != nil {
+		return x.SortOrder
+	}
+	return nil
+}
+
+type ListAnnouncementVersionPortalRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
+	AnnouncementID *string `protobuf:"bytes,2,opt,name=announcementID,proto3,oneof" json:"announcementID,omitempty"`
+	// 创建时间
+	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	// 标题
+	Title *string `protobuf:"bytes,219,opt,name=title,proto3,oneof" json:"title,omitempty"`
+	// 资源内单调递增修订号
+	Revision *int64 `protobuf:"varint,239,opt,name=revision,proto3,oneof" json:"revision,omitempty"`
+	// 版本生命周期 取值:draft,published,deprecated
+	Status *string `protobuf:"bytes,240,opt,name=status,proto3,oneof" json:"status,omitempty"`
+	// 完整 payload 规范化 SHA-256
+	ContentHash *string `protobuf:"bytes,241,opt,name=contentHash,proto3,oneof" json:"contentHash,omitempty"`
+	// 发布时间
+	PublishedTime *int64 `protobuf:"varint,242,opt,name=publishedTime,proto3,oneof" json:"publishedTime,omitempty"`
+	// 发布员工 ID
+	PublishedByStaff *string `protobuf:"bytes,243,opt,name=publishedByStaff,proto3,oneof" json:"publishedByStaff,omitempty"`
+	// 国际化标题
+	TitleLocal *string `protobuf:"bytes,304,opt,name=titleLocal,proto3,oneof" json:"titleLocal,omitempty"`
+	// ID 不等于
+	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
+	// ID 包含
+	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
+	// ID 不包含
+	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
+	// 包含
+	AnnouncementIDIn []string `protobuf:"bytes,541,rep,name=announcementIDIn,proto3" json:"announcementIDIn,omitempty"`
+	// 创建时间 大于
+	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
+	// 创建时间 大于等于
+	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
+	// 创建时间 小于
+	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
+	// 创建时间 小于等于
+	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
+	// 更新时间 大于
+	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
+	// 更新时间 大于等于
+	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
+	// 更新时间 小于
+	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
+	// 更新时间 小于等于
+	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
+	// 标题 模糊匹配
+	TitleLike *string `protobuf:"bytes,4887,opt,name=titleLike,proto3,oneof" json:"titleLike,omitempty"`
+	// 标题 模糊不匹配
+	TitleNotLike *string `protobuf:"bytes,4888,opt,name=titleNotLike,proto3,oneof" json:"titleNotLike,omitempty"`
+	// 资源内单调递增修订号 包含
+	RevisionIn []int64 `protobuf:"varint,5281,rep,packed,name=revisionIn,proto3" json:"revisionIn,omitempty"`
+	// 资源内单调递增修订号 不包含
+	RevisionNotIn []int64 `protobuf:"varint,5282,rep,packed,name=revisionNotIn,proto3" json:"revisionNotIn,omitempty"`
+	// 资源内单调递增修订号 大于
+	RevisionGt *int64 `protobuf:"varint,5283,opt,name=revisionGt,proto3,oneof" json:"revisionGt,omitempty"`
+	// 资源内单调递增修订号 大于等于
+	RevisionGte *int64 `protobuf:"varint,5284,opt,name=revisionGte,proto3,oneof" json:"revisionGte,omitempty"`
+	// 资源内单调递增修订号 小于
+	RevisionLt *int64 `protobuf:"varint,5285,opt,name=revisionLt,proto3,oneof" json:"revisionLt,omitempty"`
+	// 资源内单调递增修订号 小于等于
+	RevisionLte *int64 `protobuf:"varint,5286,opt,name=revisionLte,proto3,oneof" json:"revisionLte,omitempty"`
+	// 版本生命周期 包含 单项取值:draft,published,deprecated
+	StatusIn []string `protobuf:"bytes,5301,rep,name=statusIn,proto3" json:"statusIn,omitempty"`
+	// 版本生命周期 不包含 单项取值:draft,published,deprecated
+	StatusNotIn []string `protobuf:"bytes,5302,rep,name=statusNotIn,proto3" json:"statusNotIn,omitempty"`
+	// 完整 payload 规范化 SHA-256 包含
+	ContentHashIn []string `protobuf:"bytes,5321,rep,name=contentHashIn,proto3" json:"contentHashIn,omitempty"`
+	// 发布时间 大于
+	PublishedTimeGt *int64 `protobuf:"varint,5343,opt,name=publishedTimeGt,proto3,oneof" json:"publishedTimeGt,omitempty"`
+	// 发布时间 大于等于
+	PublishedTimeGte *int64 `protobuf:"varint,5344,opt,name=publishedTimeGte,proto3,oneof" json:"publishedTimeGte,omitempty"`
+	// 发布时间 小于
+	PublishedTimeLt *int64 `protobuf:"varint,5345,opt,name=publishedTimeLt,proto3,oneof" json:"publishedTimeLt,omitempty"`
+	// 发布时间 小于等于
+	PublishedTimeLte *int64 `protobuf:"varint,5346,opt,name=publishedTimeLte,proto3,oneof" json:"publishedTimeLte,omitempty"`
+	// 国际化标题 模糊匹配
+	TitleLocalLike string `protobuf:"bytes,6587,opt,name=titleLocalLike,proto3" json:"titleLocalLike,omitempty"`
+	// 国际化标题 模糊不匹配
+	TitleLocalNotLike string `protobuf:"bytes,6588,opt,name=titleLocalNotLike,proto3" json:"titleLocalNotLike,omitempty"`
+	// 页码
+	Page *int32 `protobuf:"varint,103,opt,name=page,proto3,oneof" json:"page,omitempty"`
+	// 每页条数
+	PageSize *int32 `protobuf:"varint,104,opt,name=pageSize,proto3,oneof" json:"pageSize,omitempty"`
+	// 排序
+	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListAnnouncementVersionPortalRequest) Reset() {
+	*x = ListAnnouncementVersionPortalRequest{}
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListAnnouncementVersionPortalRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListAnnouncementVersionPortalRequest) ProtoMessage() {}
+
+func (x *ListAnnouncementVersionPortalRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListAnnouncementVersionPortalRequest.ProtoReflect.Descriptor instead.
+func (*ListAnnouncementVersionPortalRequest) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetId() string {
+	if x != nil && x.Id != nil {
+		return *x.Id
+	}
+	return ""
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetAnnouncementID() string {
+	if x != nil && x.AnnouncementID != nil {
+		return *x.AnnouncementID
+	}
+	return ""
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetCreateTime() int64 {
+	if x != nil && x.CreateTime != nil {
+		return *x.CreateTime
+	}
+	return 0
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetUpdateTime() int64 {
+	if x != nil && x.UpdateTime != nil {
+		return *x.UpdateTime
+	}
+	return 0
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetTitle() string {
+	if x != nil && x.Title != nil {
+		return *x.Title
+	}
+	return ""
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetRevision() int64 {
+	if x != nil && x.Revision != nil {
+		return *x.Revision
+	}
+	return 0
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetStatus() string {
+	if x != nil && x.Status != nil {
+		return *x.Status
+	}
+	return ""
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetContentHash() string {
+	if x != nil && x.ContentHash != nil {
+		return *x.ContentHash
+	}
+	return ""
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetPublishedTime() int64 {
+	if x != nil && x.PublishedTime != nil {
+		return *x.PublishedTime
+	}
+	return 0
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetPublishedByStaff() string {
+	if x != nil && x.PublishedByStaff != nil {
+		return *x.PublishedByStaff
+	}
+	return ""
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetTitleLocal() string {
+	if x != nil && x.TitleLocal != nil {
+		return *x.TitleLocal
+	}
+	return ""
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetIdNot() string {
+	if x != nil && x.IdNot != nil {
+		return *x.IdNot
+	}
+	return ""
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetIdIn() []string {
+	if x != nil {
+		return x.IdIn
+	}
+	return nil
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetIdNotIn() []string {
+	if x != nil {
+		return x.IdNotIn
+	}
+	return nil
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetAnnouncementIDIn() []string {
+	if x != nil {
+		return x.AnnouncementIDIn
+	}
+	return nil
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetCreateTimeGt() int64 {
+	if x != nil && x.CreateTimeGt != nil {
+		return *x.CreateTimeGt
+	}
+	return 0
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetCreateTimeGte() int64 {
+	if x != nil && x.CreateTimeGte != nil {
+		return *x.CreateTimeGte
+	}
+	return 0
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetCreateTimeLt() int64 {
+	if x != nil && x.CreateTimeLt != nil {
+		return *x.CreateTimeLt
+	}
+	return 0
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetCreateTimeLte() int64 {
+	if x != nil && x.CreateTimeLte != nil {
+		return *x.CreateTimeLte
+	}
+	return 0
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetUpdateTimeGt() int64 {
+	if x != nil && x.UpdateTimeGt != nil {
+		return *x.UpdateTimeGt
+	}
+	return 0
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetUpdateTimeGte() int64 {
+	if x != nil && x.UpdateTimeGte != nil {
+		return *x.UpdateTimeGte
+	}
+	return 0
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetUpdateTimeLt() int64 {
+	if x != nil && x.UpdateTimeLt != nil {
+		return *x.UpdateTimeLt
+	}
+	return 0
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetUpdateTimeLte() int64 {
+	if x != nil && x.UpdateTimeLte != nil {
+		return *x.UpdateTimeLte
+	}
+	return 0
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetTitleLike() string {
+	if x != nil && x.TitleLike != nil {
+		return *x.TitleLike
+	}
+	return ""
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetTitleNotLike() string {
+	if x != nil && x.TitleNotLike != nil {
+		return *x.TitleNotLike
+	}
+	return ""
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetRevisionIn() []int64 {
+	if x != nil {
+		return x.RevisionIn
+	}
+	return nil
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetRevisionNotIn() []int64 {
+	if x != nil {
+		return x.RevisionNotIn
+	}
+	return nil
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetRevisionGt() int64 {
+	if x != nil && x.RevisionGt != nil {
+		return *x.RevisionGt
+	}
+	return 0
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetRevisionGte() int64 {
+	if x != nil && x.RevisionGte != nil {
+		return *x.RevisionGte
+	}
+	return 0
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetRevisionLt() int64 {
+	if x != nil && x.RevisionLt != nil {
+		return *x.RevisionLt
+	}
+	return 0
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetRevisionLte() int64 {
+	if x != nil && x.RevisionLte != nil {
+		return *x.RevisionLte
+	}
+	return 0
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetStatusIn() []string {
+	if x != nil {
+		return x.StatusIn
+	}
+	return nil
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetStatusNotIn() []string {
+	if x != nil {
+		return x.StatusNotIn
+	}
+	return nil
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetContentHashIn() []string {
+	if x != nil {
+		return x.ContentHashIn
+	}
+	return nil
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetPublishedTimeGt() int64 {
+	if x != nil && x.PublishedTimeGt != nil {
+		return *x.PublishedTimeGt
+	}
+	return 0
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetPublishedTimeGte() int64 {
+	if x != nil && x.PublishedTimeGte != nil {
+		return *x.PublishedTimeGte
+	}
+	return 0
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetPublishedTimeLt() int64 {
+	if x != nil && x.PublishedTimeLt != nil {
+		return *x.PublishedTimeLt
+	}
+	return 0
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetPublishedTimeLte() int64 {
+	if x != nil && x.PublishedTimeLte != nil {
+		return *x.PublishedTimeLte
+	}
+	return 0
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetTitleLocalLike() string {
+	if x != nil {
+		return x.TitleLocalLike
+	}
+	return ""
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetTitleLocalNotLike() string {
+	if x != nil {
+		return x.TitleLocalNotLike
+	}
+	return ""
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetPage() int32 {
+	if x != nil && x.Page != nil {
+		return *x.Page
+	}
+	return 0
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetPageSize() int32 {
+	if x != nil && x.PageSize != nil {
+		return *x.PageSize
+	}
+	return 0
+}
+
+func (x *ListAnnouncementVersionPortalRequest) GetSortOrder() []*v1.SortOrder {
+	if x != nil {
+		return x.SortOrder
+	}
+	return nil
+}
+
+type AnnouncementVersionPortalDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	AnnouncementID string `protobuf:"bytes,2,opt,name=announcementID,proto3" json:"announcementID,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 内容
+	Content *string `protobuf:"bytes,216,opt,name=content,proto3,oneof" json:"content,omitempty"`
+	// 标题
+	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
+	// 附件
+	Attachments []*v1.FileAttachment `protobuf:"bytes,223,rep,name=attachments,proto3" json:"attachments,omitempty"`
+	// 资源内单调递增修订号
+	Revision int64 `protobuf:"varint,239,opt,name=revision,proto3" json:"revision,omitempty"`
+	// 版本生命周期
+	Status string `protobuf:"bytes,240,opt,name=status,proto3" json:"status,omitempty"`
+	// 完整 payload 规范化 SHA-256
+	ContentHash string `protobuf:"bytes,241,opt,name=contentHash,proto3" json:"contentHash,omitempty"`
+	// 发布时间
+	PublishedTime *int64 `protobuf:"varint,242,opt,name=publishedTime,proto3,oneof" json:"publishedTime,omitempty"`
+	// 国际化内容
+	ContentLocal *string `protobuf:"bytes,301,opt,name=contentLocal,proto3,oneof" json:"contentLocal,omitempty"`
+	// 国际化标题
+	TitleLocal string `protobuf:"bytes,304,opt,name=titleLocal,proto3" json:"titleLocal,omitempty"`
+	// 国际化附件
+	AttachmentsLocal []*v1.FileAttachment `protobuf:"bytes,307,rep,name=attachmentsLocal,proto3" json:"attachmentsLocal,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *AnnouncementVersionPortalDetailReply) Reset() {
+	*x = AnnouncementVersionPortalDetailReply{}
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnnouncementVersionPortalDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnnouncementVersionPortalDetailReply) ProtoMessage() {}
+
+func (x *AnnouncementVersionPortalDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnnouncementVersionPortalDetailReply.ProtoReflect.Descriptor instead.
+func (*AnnouncementVersionPortalDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *AnnouncementVersionPortalDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *AnnouncementVersionPortalDetailReply) GetAnnouncementID() string {
+	if x != nil {
+		return x.AnnouncementID
+	}
+	return ""
+}
+
+func (x *AnnouncementVersionPortalDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *AnnouncementVersionPortalDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+func (x *AnnouncementVersionPortalDetailReply) GetContent() string {
+	if x != nil && x.Content != nil {
+		return *x.Content
+	}
+	return ""
+}
+
+func (x *AnnouncementVersionPortalDetailReply) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *AnnouncementVersionPortalDetailReply) GetAttachments() []*v1.FileAttachment {
+	if x != nil {
+		return x.Attachments
+	}
+	return nil
+}
+
+func (x *AnnouncementVersionPortalDetailReply) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *AnnouncementVersionPortalDetailReply) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *AnnouncementVersionPortalDetailReply) GetContentHash() string {
+	if x != nil {
+		return x.ContentHash
+	}
+	return ""
+}
+
+func (x *AnnouncementVersionPortalDetailReply) GetPublishedTime() int64 {
+	if x != nil && x.PublishedTime != nil {
+		return *x.PublishedTime
+	}
+	return 0
+}
+
+func (x *AnnouncementVersionPortalDetailReply) GetContentLocal() string {
+	if x != nil && x.ContentLocal != nil {
+		return *x.ContentLocal
+	}
+	return ""
+}
+
+func (x *AnnouncementVersionPortalDetailReply) GetTitleLocal() string {
+	if x != nil {
+		return x.TitleLocal
+	}
+	return ""
+}
+
+func (x *AnnouncementVersionPortalDetailReply) GetAttachmentsLocal() []*v1.FileAttachment {
+	if x != nil {
+		return x.AttachmentsLocal
+	}
+	return nil
+}
+
+type AnnouncementVersionPortalMultiReply struct {
+	state         protoimpl.MessageState                  `protogen:"open.v1"`
+	Data          []*AnnouncementVersionPortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AnnouncementVersionPortalMultiReply) Reset() {
+	*x = AnnouncementVersionPortalMultiReply{}
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnnouncementVersionPortalMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnnouncementVersionPortalMultiReply) ProtoMessage() {}
+
+func (x *AnnouncementVersionPortalMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnnouncementVersionPortalMultiReply.ProtoReflect.Descriptor instead.
+func (*AnnouncementVersionPortalMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *AnnouncementVersionPortalMultiReply) GetData() []*AnnouncementVersionPortalDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type AnnouncementVersionPortalRowsItem struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	AnnouncementID string `protobuf:"bytes,2,opt,name=announcementID,proto3" json:"announcementID,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 标题
+	Title string `protobuf:"bytes,219,opt,name=title,proto3" json:"title,omitempty"`
+	// 资源内单调递增修订号
+	Revision int64 `protobuf:"varint,239,opt,name=revision,proto3" json:"revision,omitempty"`
+	// 版本生命周期
+	Status string `protobuf:"bytes,240,opt,name=status,proto3" json:"status,omitempty"`
+	// 完整 payload 规范化 SHA-256
+	ContentHash string `protobuf:"bytes,241,opt,name=contentHash,proto3" json:"contentHash,omitempty"`
+	// 发布时间
+	PublishedTime *int64 `protobuf:"varint,242,opt,name=publishedTime,proto3,oneof" json:"publishedTime,omitempty"`
+	// 国际化标题
+	TitleLocal    string `protobuf:"bytes,304,opt,name=titleLocal,proto3" json:"titleLocal,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AnnouncementVersionPortalRowsItem) Reset() {
+	*x = AnnouncementVersionPortalRowsItem{}
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[37]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnnouncementVersionPortalRowsItem) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnnouncementVersionPortalRowsItem) ProtoMessage() {}
+
+func (x *AnnouncementVersionPortalRowsItem) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[37]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnnouncementVersionPortalRowsItem.ProtoReflect.Descriptor instead.
+func (*AnnouncementVersionPortalRowsItem) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{37}
+}
+
+func (x *AnnouncementVersionPortalRowsItem) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *AnnouncementVersionPortalRowsItem) GetAnnouncementID() string {
+	if x != nil {
+		return x.AnnouncementID
+	}
+	return ""
+}
+
+func (x *AnnouncementVersionPortalRowsItem) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *AnnouncementVersionPortalRowsItem) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+func (x *AnnouncementVersionPortalRowsItem) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *AnnouncementVersionPortalRowsItem) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *AnnouncementVersionPortalRowsItem) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *AnnouncementVersionPortalRowsItem) GetContentHash() string {
+	if x != nil {
+		return x.ContentHash
+	}
+	return ""
+}
+
+func (x *AnnouncementVersionPortalRowsItem) GetPublishedTime() int64 {
+	if x != nil && x.PublishedTime != nil {
+		return *x.PublishedTime
+	}
+	return 0
+}
+
+func (x *AnnouncementVersionPortalRowsItem) GetTitleLocal() string {
+	if x != nil {
+		return x.TitleLocal
+	}
+	return ""
+}
+
+type AnnouncementVersionPortalRowsReply struct {
+	state         protoimpl.MessageState               `protogen:"open.v1"`
+	Data          []*AnnouncementVersionPortalRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AnnouncementVersionPortalRowsReply) Reset() {
+	*x = AnnouncementVersionPortalRowsReply{}
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[38]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnnouncementVersionPortalRowsReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnnouncementVersionPortalRowsReply) ProtoMessage() {}
+
+func (x *AnnouncementVersionPortalRowsReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[38]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnnouncementVersionPortalRowsReply.ProtoReflect.Descriptor instead.
+func (*AnnouncementVersionPortalRowsReply) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{38}
+}
+
+func (x *AnnouncementVersionPortalRowsReply) GetData() []*AnnouncementVersionPortalRowsItem {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type AnnouncementVersionPortalListReply struct {
+	state         protoimpl.MessageState               `protogen:"open.v1"`
+	Data          []*AnnouncementVersionPortalRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Page          int32                                `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                                `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	Count         int64                                `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	TotalPages    int32                                `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AnnouncementVersionPortalListReply) Reset() {
+	*x = AnnouncementVersionPortalListReply{}
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[39]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnnouncementVersionPortalListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnnouncementVersionPortalListReply) ProtoMessage() {}
+
+func (x *AnnouncementVersionPortalListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[39]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnnouncementVersionPortalListReply.ProtoReflect.Descriptor instead.
+func (*AnnouncementVersionPortalListReply) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{39}
+}
+
+func (x *AnnouncementVersionPortalListReply) GetData() []*AnnouncementVersionPortalRowsItem {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *AnnouncementVersionPortalListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *AnnouncementVersionPortalListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *AnnouncementVersionPortalListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *AnnouncementVersionPortalListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
 type EditDataSchemaPortalRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -4360,7 +6701,7 @@ type EditDataSchemaPortalRequest struct {
 
 func (x *EditDataSchemaPortalRequest) Reset() {
 	*x = EditDataSchemaPortalRequest{}
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[27]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4372,7 +6713,7 @@ func (x *EditDataSchemaPortalRequest) String() string {
 func (*EditDataSchemaPortalRequest) ProtoMessage() {}
 
 func (x *EditDataSchemaPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[27]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4385,7 +6726,7 @@ func (x *EditDataSchemaPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditDataSchemaPortalRequest.ProtoReflect.Descriptor instead.
 func (*EditDataSchemaPortalRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{27}
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *EditDataSchemaPortalRequest) GetId() string {
@@ -4445,7 +6786,7 @@ type QueryDataSchemaPortalRequest struct {
 
 func (x *QueryDataSchemaPortalRequest) Reset() {
 	*x = QueryDataSchemaPortalRequest{}
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[28]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4457,7 +6798,7 @@ func (x *QueryDataSchemaPortalRequest) String() string {
 func (*QueryDataSchemaPortalRequest) ProtoMessage() {}
 
 func (x *QueryDataSchemaPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[28]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4470,7 +6811,7 @@ func (x *QueryDataSchemaPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryDataSchemaPortalRequest.ProtoReflect.Descriptor instead.
 func (*QueryDataSchemaPortalRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{28}
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *QueryDataSchemaPortalRequest) GetId() string {
@@ -4670,7 +7011,7 @@ type ListDataSchemaPortalRequest struct {
 
 func (x *ListDataSchemaPortalRequest) Reset() {
 	*x = ListDataSchemaPortalRequest{}
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[29]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4682,7 +7023,7 @@ func (x *ListDataSchemaPortalRequest) String() string {
 func (*ListDataSchemaPortalRequest) ProtoMessage() {}
 
 func (x *ListDataSchemaPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[29]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4695,7 +7036,7 @@ func (x *ListDataSchemaPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDataSchemaPortalRequest.ProtoReflect.Descriptor instead.
 func (*ListDataSchemaPortalRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{29}
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *ListDataSchemaPortalRequest) GetId() string {
@@ -4863,7 +7204,7 @@ type DataSchemaPortalDetailReply struct {
 
 func (x *DataSchemaPortalDetailReply) Reset() {
 	*x = DataSchemaPortalDetailReply{}
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[30]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4875,7 +7216,7 @@ func (x *DataSchemaPortalDetailReply) String() string {
 func (*DataSchemaPortalDetailReply) ProtoMessage() {}
 
 func (x *DataSchemaPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[30]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4888,7 +7229,7 @@ func (x *DataSchemaPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DataSchemaPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*DataSchemaPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{30}
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *DataSchemaPortalDetailReply) GetId() string {
@@ -4935,7 +7276,7 @@ type DataSchemaPortalMultiReply struct {
 
 func (x *DataSchemaPortalMultiReply) Reset() {
 	*x = DataSchemaPortalMultiReply{}
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[31]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4947,7 +7288,7 @@ func (x *DataSchemaPortalMultiReply) String() string {
 func (*DataSchemaPortalMultiReply) ProtoMessage() {}
 
 func (x *DataSchemaPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[31]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4960,7 +7301,7 @@ func (x *DataSchemaPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DataSchemaPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*DataSchemaPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{31}
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *DataSchemaPortalMultiReply) GetData() []*DataSchemaPortalDetailReply {
@@ -4983,7 +7324,7 @@ type DataSchemaPortalListReply struct {
 
 func (x *DataSchemaPortalListReply) Reset() {
 	*x = DataSchemaPortalListReply{}
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[32]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4995,7 +7336,7 @@ func (x *DataSchemaPortalListReply) String() string {
 func (*DataSchemaPortalListReply) ProtoMessage() {}
 
 func (x *DataSchemaPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[32]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5008,7 +7349,7 @@ func (x *DataSchemaPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DataSchemaPortalListReply.ProtoReflect.Descriptor instead.
 func (*DataSchemaPortalListReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{32}
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *DataSchemaPortalListReply) GetData() []*DataSchemaPortalDetailReply {
@@ -5084,7 +7425,7 @@ type AddFormConfPortalRequest struct {
 
 func (x *AddFormConfPortalRequest) Reset() {
 	*x = AddFormConfPortalRequest{}
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[33]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5096,7 +7437,7 @@ func (x *AddFormConfPortalRequest) String() string {
 func (*AddFormConfPortalRequest) ProtoMessage() {}
 
 func (x *AddFormConfPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[33]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5109,7 +7450,7 @@ func (x *AddFormConfPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddFormConfPortalRequest.ProtoReflect.Descriptor instead.
 func (*AddFormConfPortalRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{33}
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *AddFormConfPortalRequest) GetName() string {
@@ -5226,7 +7567,7 @@ type BatchAddFormConfPortalRequest struct {
 
 func (x *BatchAddFormConfPortalRequest) Reset() {
 	*x = BatchAddFormConfPortalRequest{}
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[34]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5238,7 +7579,7 @@ func (x *BatchAddFormConfPortalRequest) String() string {
 func (*BatchAddFormConfPortalRequest) ProtoMessage() {}
 
 func (x *BatchAddFormConfPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[34]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5251,7 +7592,7 @@ func (x *BatchAddFormConfPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAddFormConfPortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddFormConfPortalRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{34}
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *BatchAddFormConfPortalRequest) GetData() []*AddFormConfPortalRequest {
@@ -5305,7 +7646,7 @@ type EditFormConfPortalRequest struct {
 
 func (x *EditFormConfPortalRequest) Reset() {
 	*x = EditFormConfPortalRequest{}
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[35]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5317,7 +7658,7 @@ func (x *EditFormConfPortalRequest) String() string {
 func (*EditFormConfPortalRequest) ProtoMessage() {}
 
 func (x *EditFormConfPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[35]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5330,7 +7671,7 @@ func (x *EditFormConfPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditFormConfPortalRequest.ProtoReflect.Descriptor instead.
 func (*EditFormConfPortalRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{35}
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *EditFormConfPortalRequest) GetId() string {
@@ -5468,7 +7809,7 @@ type BatchEditFormConfPortalRequest struct {
 
 func (x *BatchEditFormConfPortalRequest) Reset() {
 	*x = BatchEditFormConfPortalRequest{}
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[36]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5480,7 +7821,7 @@ func (x *BatchEditFormConfPortalRequest) String() string {
 func (*BatchEditFormConfPortalRequest) ProtoMessage() {}
 
 func (x *BatchEditFormConfPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[36]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5493,7 +7834,7 @@ func (x *BatchEditFormConfPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchEditFormConfPortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditFormConfPortalRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{36}
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *BatchEditFormConfPortalRequest) GetData() []*EditFormConfPortalRequest {
@@ -5609,7 +7950,7 @@ type QueryFormConfPortalRequest struct {
 
 func (x *QueryFormConfPortalRequest) Reset() {
 	*x = QueryFormConfPortalRequest{}
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[37]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5621,7 +7962,7 @@ func (x *QueryFormConfPortalRequest) String() string {
 func (*QueryFormConfPortalRequest) ProtoMessage() {}
 
 func (x *QueryFormConfPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[37]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5634,7 +7975,7 @@ func (x *QueryFormConfPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryFormConfPortalRequest.ProtoReflect.Descriptor instead.
 func (*QueryFormConfPortalRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{37}
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *QueryFormConfPortalRequest) GetId() string {
@@ -6086,7 +8427,7 @@ type ListFormConfPortalRequest struct {
 
 func (x *ListFormConfPortalRequest) Reset() {
 	*x = ListFormConfPortalRequest{}
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[38]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6098,7 +8439,7 @@ func (x *ListFormConfPortalRequest) String() string {
 func (*ListFormConfPortalRequest) ProtoMessage() {}
 
 func (x *ListFormConfPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[38]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6111,7 +8452,7 @@ func (x *ListFormConfPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListFormConfPortalRequest.ProtoReflect.Descriptor instead.
 func (*ListFormConfPortalRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{38}
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *ListFormConfPortalRequest) GetId() string {
@@ -6519,7 +8860,7 @@ type FormConfPortalDetailReply struct {
 
 func (x *FormConfPortalDetailReply) Reset() {
 	*x = FormConfPortalDetailReply{}
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[39]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6531,7 +8872,7 @@ func (x *FormConfPortalDetailReply) String() string {
 func (*FormConfPortalDetailReply) ProtoMessage() {}
 
 func (x *FormConfPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[39]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6544,7 +8885,7 @@ func (x *FormConfPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FormConfPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*FormConfPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{39}
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *FormConfPortalDetailReply) GetId() string {
@@ -6745,7 +9086,7 @@ type FormConfPortalMultiReply struct {
 
 func (x *FormConfPortalMultiReply) Reset() {
 	*x = FormConfPortalMultiReply{}
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[40]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6757,7 +9098,7 @@ func (x *FormConfPortalMultiReply) String() string {
 func (*FormConfPortalMultiReply) ProtoMessage() {}
 
 func (x *FormConfPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[40]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6770,7 +9111,7 @@ func (x *FormConfPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FormConfPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*FormConfPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{40}
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *FormConfPortalMultiReply) GetData() []*FormConfPortalDetailReply {
@@ -6834,7 +9175,7 @@ type FormConfPortalRowsItem struct {
 
 func (x *FormConfPortalRowsItem) Reset() {
 	*x = FormConfPortalRowsItem{}
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[41]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6846,7 +9187,7 @@ func (x *FormConfPortalRowsItem) String() string {
 func (*FormConfPortalRowsItem) ProtoMessage() {}
 
 func (x *FormConfPortalRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[41]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6859,7 +9200,7 @@ func (x *FormConfPortalRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FormConfPortalRowsItem.ProtoReflect.Descriptor instead.
 func (*FormConfPortalRowsItem) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{41}
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *FormConfPortalRowsItem) GetId() string {
@@ -7032,7 +9373,7 @@ type FormConfPortalRowsReply struct {
 
 func (x *FormConfPortalRowsReply) Reset() {
 	*x = FormConfPortalRowsReply{}
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[42]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7044,7 +9385,7 @@ func (x *FormConfPortalRowsReply) String() string {
 func (*FormConfPortalRowsReply) ProtoMessage() {}
 
 func (x *FormConfPortalRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[42]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7057,7 +9398,7 @@ func (x *FormConfPortalRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FormConfPortalRowsReply.ProtoReflect.Descriptor instead.
 func (*FormConfPortalRowsReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{42}
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *FormConfPortalRowsReply) GetData() []*FormConfPortalRowsItem {
@@ -7080,7 +9421,7 @@ type FormConfPortalListReply struct {
 
 func (x *FormConfPortalListReply) Reset() {
 	*x = FormConfPortalListReply{}
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[43]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7092,7 +9433,7 @@ func (x *FormConfPortalListReply) String() string {
 func (*FormConfPortalListReply) ProtoMessage() {}
 
 func (x *FormConfPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[43]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7105,7 +9446,7 @@ func (x *FormConfPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FormConfPortalListReply.ProtoReflect.Descriptor instead.
 func (*FormConfPortalListReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{43}
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *FormConfPortalListReply) GetData() []*FormConfPortalRowsItem {
@@ -7195,7 +9536,7 @@ type QueryFormDataPortalRequest struct {
 
 func (x *QueryFormDataPortalRequest) Reset() {
 	*x = QueryFormDataPortalRequest{}
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[44]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7207,7 +9548,7 @@ func (x *QueryFormDataPortalRequest) String() string {
 func (*QueryFormDataPortalRequest) ProtoMessage() {}
 
 func (x *QueryFormDataPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[44]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7220,7 +9561,7 @@ func (x *QueryFormDataPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryFormDataPortalRequest.ProtoReflect.Descriptor instead.
 func (*QueryFormDataPortalRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{44}
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *QueryFormDataPortalRequest) GetId() string {
@@ -7429,7 +9770,7 @@ type ListFormDataPortalRequest struct {
 
 func (x *ListFormDataPortalRequest) Reset() {
 	*x = ListFormDataPortalRequest{}
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[45]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7441,7 +9782,7 @@ func (x *ListFormDataPortalRequest) String() string {
 func (*ListFormDataPortalRequest) ProtoMessage() {}
 
 func (x *ListFormDataPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[45]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7454,7 +9795,7 @@ func (x *ListFormDataPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListFormDataPortalRequest.ProtoReflect.Descriptor instead.
 func (*ListFormDataPortalRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{45}
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *ListFormDataPortalRequest) GetId() string {
@@ -7635,7 +9976,7 @@ type FormDataPortalDetailReply struct {
 
 func (x *FormDataPortalDetailReply) Reset() {
 	*x = FormDataPortalDetailReply{}
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[46]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7647,7 +9988,7 @@ func (x *FormDataPortalDetailReply) String() string {
 func (*FormDataPortalDetailReply) ProtoMessage() {}
 
 func (x *FormDataPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[46]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7660,7 +10001,7 @@ func (x *FormDataPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FormDataPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*FormDataPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{46}
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *FormDataPortalDetailReply) GetId() string {
@@ -7728,7 +10069,7 @@ type FormDataPortalMultiReply struct {
 
 func (x *FormDataPortalMultiReply) Reset() {
 	*x = FormDataPortalMultiReply{}
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[47]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7740,7 +10081,7 @@ func (x *FormDataPortalMultiReply) String() string {
 func (*FormDataPortalMultiReply) ProtoMessage() {}
 
 func (x *FormDataPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[47]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7753,7 +10094,7 @@ func (x *FormDataPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FormDataPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*FormDataPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{47}
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *FormDataPortalMultiReply) GetData() []*FormDataPortalDetailReply {
@@ -7783,7 +10124,7 @@ type FormDataPortalRowsItem struct {
 
 func (x *FormDataPortalRowsItem) Reset() {
 	*x = FormDataPortalRowsItem{}
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[48]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7795,7 +10136,7 @@ func (x *FormDataPortalRowsItem) String() string {
 func (*FormDataPortalRowsItem) ProtoMessage() {}
 
 func (x *FormDataPortalRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[48]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7808,7 +10149,7 @@ func (x *FormDataPortalRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FormDataPortalRowsItem.ProtoReflect.Descriptor instead.
 func (*FormDataPortalRowsItem) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{48}
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *FormDataPortalRowsItem) GetId() string {
@@ -7862,7 +10203,7 @@ type FormDataPortalRowsReply struct {
 
 func (x *FormDataPortalRowsReply) Reset() {
 	*x = FormDataPortalRowsReply{}
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[49]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7874,7 +10215,7 @@ func (x *FormDataPortalRowsReply) String() string {
 func (*FormDataPortalRowsReply) ProtoMessage() {}
 
 func (x *FormDataPortalRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[49]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7887,7 +10228,7 @@ func (x *FormDataPortalRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FormDataPortalRowsReply.ProtoReflect.Descriptor instead.
 func (*FormDataPortalRowsReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{49}
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *FormDataPortalRowsReply) GetData() []*FormDataPortalRowsItem {
@@ -7910,7 +10251,7 @@ type FormDataPortalListReply struct {
 
 func (x *FormDataPortalListReply) Reset() {
 	*x = FormDataPortalListReply{}
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[50]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7922,7 +10263,7 @@ func (x *FormDataPortalListReply) String() string {
 func (*FormDataPortalListReply) ProtoMessage() {}
 
 func (x *FormDataPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[50]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7935,7 +10276,7 @@ func (x *FormDataPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FormDataPortalListReply.ProtoReflect.Descriptor instead.
 func (*FormDataPortalListReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{50}
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *FormDataPortalListReply) GetData() []*FormDataPortalRowsItem {
@@ -8067,7 +10408,7 @@ type QuerySchemaVersionPortalRequest struct {
 
 func (x *QuerySchemaVersionPortalRequest) Reset() {
 	*x = QuerySchemaVersionPortalRequest{}
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[51]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8079,7 +10420,7 @@ func (x *QuerySchemaVersionPortalRequest) String() string {
 func (*QuerySchemaVersionPortalRequest) ProtoMessage() {}
 
 func (x *QuerySchemaVersionPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[51]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8092,7 +10433,7 @@ func (x *QuerySchemaVersionPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuerySchemaVersionPortalRequest.ProtoReflect.Descriptor instead.
 func (*QuerySchemaVersionPortalRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{51}
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *QuerySchemaVersionPortalRequest) GetId() string {
@@ -8490,7 +10831,7 @@ type ListSchemaVersionPortalRequest struct {
 
 func (x *ListSchemaVersionPortalRequest) Reset() {
 	*x = ListSchemaVersionPortalRequest{}
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[52]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8502,7 +10843,7 @@ func (x *ListSchemaVersionPortalRequest) String() string {
 func (*ListSchemaVersionPortalRequest) ProtoMessage() {}
 
 func (x *ListSchemaVersionPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[52]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8515,7 +10856,7 @@ func (x *ListSchemaVersionPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSchemaVersionPortalRequest.ProtoReflect.Descriptor instead.
 func (*ListSchemaVersionPortalRequest) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{52}
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *ListSchemaVersionPortalRequest) GetId() string {
@@ -8849,7 +11190,7 @@ type SchemaVersionPortalDetailReply struct {
 
 func (x *SchemaVersionPortalDetailReply) Reset() {
 	*x = SchemaVersionPortalDetailReply{}
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[53]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8861,7 +11202,7 @@ func (x *SchemaVersionPortalDetailReply) String() string {
 func (*SchemaVersionPortalDetailReply) ProtoMessage() {}
 
 func (x *SchemaVersionPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[53]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8874,7 +11215,7 @@ func (x *SchemaVersionPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SchemaVersionPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*SchemaVersionPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{53}
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *SchemaVersionPortalDetailReply) GetId() string {
@@ -8963,7 +11304,7 @@ type SchemaVersionPortalMultiReply struct {
 
 func (x *SchemaVersionPortalMultiReply) Reset() {
 	*x = SchemaVersionPortalMultiReply{}
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[54]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8975,7 +11316,7 @@ func (x *SchemaVersionPortalMultiReply) String() string {
 func (*SchemaVersionPortalMultiReply) ProtoMessage() {}
 
 func (x *SchemaVersionPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[54]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8988,7 +11329,7 @@ func (x *SchemaVersionPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SchemaVersionPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*SchemaVersionPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{54}
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *SchemaVersionPortalMultiReply) GetData() []*SchemaVersionPortalDetailReply {
@@ -9026,7 +11367,7 @@ type SchemaVersionPortalRowsItem struct {
 
 func (x *SchemaVersionPortalRowsItem) Reset() {
 	*x = SchemaVersionPortalRowsItem{}
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[55]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9038,7 +11379,7 @@ func (x *SchemaVersionPortalRowsItem) String() string {
 func (*SchemaVersionPortalRowsItem) ProtoMessage() {}
 
 func (x *SchemaVersionPortalRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[55]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9051,7 +11392,7 @@ func (x *SchemaVersionPortalRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SchemaVersionPortalRowsItem.ProtoReflect.Descriptor instead.
 func (*SchemaVersionPortalRowsItem) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{55}
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *SchemaVersionPortalRowsItem) GetId() string {
@@ -9133,7 +11474,7 @@ type SchemaVersionPortalRowsReply struct {
 
 func (x *SchemaVersionPortalRowsReply) Reset() {
 	*x = SchemaVersionPortalRowsReply{}
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[56]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9145,7 +11486,7 @@ func (x *SchemaVersionPortalRowsReply) String() string {
 func (*SchemaVersionPortalRowsReply) ProtoMessage() {}
 
 func (x *SchemaVersionPortalRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[56]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9158,7 +11499,7 @@ func (x *SchemaVersionPortalRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SchemaVersionPortalRowsReply.ProtoReflect.Descriptor instead.
 func (*SchemaVersionPortalRowsReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{56}
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *SchemaVersionPortalRowsReply) GetData() []*SchemaVersionPortalRowsItem {
@@ -9181,7 +11522,7 @@ type SchemaVersionPortalListReply struct {
 
 func (x *SchemaVersionPortalListReply) Reset() {
 	*x = SchemaVersionPortalListReply{}
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[57]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9193,7 +11534,7 @@ func (x *SchemaVersionPortalListReply) String() string {
 func (*SchemaVersionPortalListReply) ProtoMessage() {}
 
 func (x *SchemaVersionPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[57]
+	mi := &file_shared_operations_v1_auto_portal_message_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9206,7 +11547,7 @@ func (x *SchemaVersionPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SchemaVersionPortalListReply.ProtoReflect.Descriptor instead.
 func (*SchemaVersionPortalListReply) Descriptor() ([]byte, []int) {
-	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{57}
+	return file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *SchemaVersionPortalListReply) GetData() []*SchemaVersionPortalRowsItem {
@@ -10033,6 +12374,447 @@ const file_shared_operations_v1_auto_portal_message_proto_rawDesc = "" +
 	"\x04data\x18\x01 \x03(\v24.api.shared.operations.ActivitySignupsPortalRowsItemR\x04data\"\xd0\x01\n" +
 	"\x1eActivitySignupsPortalListReply\x12H\n" +
 	"\x04data\x18\x01 \x03(\v24.api.shared.operations.ActivitySignupsPortalRowsItemR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"\x94\x03\n" +
+	"\x1dEditAnnouncementPortalRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x126\n" +
+	"\x0ftargetTenantIDs\x18\x05 \x03(\tB\f\xbaH\t\x92\x01\x06\"\x04r\x02(\x0fR\x0ftargetTenantIDs\x12O\n" +
+	"\"targetTenantIDsIgnoreUpdateIfEmpty\x18\xd9\x04 \x01(\bR\"targetTenantIDsIgnoreUpdateIfEmpty\x12\x19\n" +
+	"\x05isTop\x18\x06 \x01(\bH\x00R\x05isTop\x88\x01\x01\x12!\n" +
+	"\tstartDate\x18\a \x01(\x03H\x01R\tstartDate\x88\x01\x01\x12\x1d\n" +
+	"\aendDate\x18\b \x01(\x03H\x02R\aendDate\x88\x01\x01\x12E\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x15\xbaH\x12r\x10R\x04noneR\binternalH\x03R\x0fvisibilityScope\x88\x01\x01B\b\n" +
+	"\x06_isTopB\f\n" +
+	"\n" +
+	"_startDateB\n" +
+	"\n" +
+	"\b_endDateB\x12\n" +
+	"\x10_visibilityScope\"\xd3\x0e\n" +
+	"\x1eQueryAnnouncementPortalRequest\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12+\n" +
+	"\x0edraftVersionID\x18\x02 \x01(\tH\x01R\x0edraftVersionID\x88\x01\x01\x123\n" +
+	"\x12publishedVersionID\x18\x03 \x01(\tH\x02R\x12publishedVersionID\x88\x01\x01\x12(\n" +
+	"\x0ftargetTenantIDs\x18\x05 \x03(\tR\x0ftargetTenantIDs\x12\x19\n" +
+	"\x05isTop\x18\x06 \x01(\bH\x03R\x05isTop\x88\x01\x01\x12!\n" +
+	"\tstartDate\x18\a \x01(\x03H\x04R\tstartDate\x88\x01\x01\x12\x1d\n" +
+	"\aendDate\x18\b \x01(\x03H\x05R\aendDate\x88\x01\x01\x12$\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\x06R\n" +
+	"createTime\x88\x01\x01\x12$\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\aR\n" +
+	"updateTime\x88\x01\x01\x12E\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x15\xbaH\x12r\x10R\x04noneR\binternalH\bR\x0fvisibilityScope\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\tR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
+	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12+\n" +
+	"\x10draftVersionIDIn\x18\x9d\x04 \x03(\tR\x10draftVersionIDIn\x123\n" +
+	"\x14publishedVersionIDIn\x18\xb1\x04 \x03(\tR\x14publishedVersionIDIn\x12/\n" +
+	"\x12targetTenantIDsAnd\x18\xe1\x04 \x03(\tR\x12targetTenantIDsAnd\x12&\n" +
+	"\vstartDateGt\x18\x83\x05 \x01(\x03H\n" +
+	"R\vstartDateGt\x88\x01\x01\x12(\n" +
+	"\fstartDateGte\x18\x84\x05 \x01(\x03H\vR\fstartDateGte\x88\x01\x01\x12&\n" +
+	"\vstartDateLt\x18\x85\x05 \x01(\x03H\fR\vstartDateLt\x88\x01\x01\x12(\n" +
+	"\fstartDateLte\x18\x86\x05 \x01(\x03H\rR\fstartDateLte\x88\x01\x01\x12\"\n" +
+	"\tendDateGt\x18\x97\x05 \x01(\x03H\x0eR\tendDateGt\x88\x01\x01\x12$\n" +
+	"\n" +
+	"endDateGte\x18\x98\x05 \x01(\x03H\x0fR\n" +
+	"endDateGte\x88\x01\x01\x12\"\n" +
+	"\tendDateLt\x18\x99\x05 \x01(\x03H\x10R\tendDateLt\x88\x01\x01\x12$\n" +
+	"\n" +
+	"endDateLte\x18\x9a\x05 \x01(\x03H\x11R\n" +
+	"endDateLte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x12R\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x13R\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x14R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x15R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x16R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x17R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x18R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x19R\rupdateTimeLte\x88\x01\x01\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1aR\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x1bR\x06offset\x88\x01\x01\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
+	"\x03_idB\x11\n" +
+	"\x0f_draftVersionIDB\x15\n" +
+	"\x13_publishedVersionIDB\b\n" +
+	"\x06_isTopB\f\n" +
+	"\n" +
+	"_startDateB\n" +
+	"\n" +
+	"\b_endDateB\r\n" +
+	"\v_createTimeB\r\n" +
+	"\v_updateTimeB\x12\n" +
+	"\x10_visibilityScopeB\b\n" +
+	"\x06_idNotB\x0e\n" +
+	"\f_startDateGtB\x0f\n" +
+	"\r_startDateGteB\x0e\n" +
+	"\f_startDateLtB\x0f\n" +
+	"\r_startDateLteB\f\n" +
+	"\n" +
+	"_endDateGtB\r\n" +
+	"\v_endDateGteB\f\n" +
+	"\n" +
+	"_endDateLtB\r\n" +
+	"\v_endDateLteB\x0f\n" +
+	"\r_createTimeGtB\x10\n" +
+	"\x0e_createTimeGteB\x0f\n" +
+	"\r_createTimeLtB\x10\n" +
+	"\x0e_createTimeLteB\x0f\n" +
+	"\r_updateTimeGtB\x10\n" +
+	"\x0e_updateTimeGteB\x0f\n" +
+	"\r_updateTimeLtB\x10\n" +
+	"\x0e_updateTimeLteB\b\n" +
+	"\x06_limitB\t\n" +
+	"\a_offset\"\xd5\x0e\n" +
+	"\x1dListAnnouncementPortalRequest\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12+\n" +
+	"\x0edraftVersionID\x18\x02 \x01(\tH\x01R\x0edraftVersionID\x88\x01\x01\x123\n" +
+	"\x12publishedVersionID\x18\x03 \x01(\tH\x02R\x12publishedVersionID\x88\x01\x01\x12(\n" +
+	"\x0ftargetTenantIDs\x18\x05 \x03(\tR\x0ftargetTenantIDs\x12\x19\n" +
+	"\x05isTop\x18\x06 \x01(\bH\x03R\x05isTop\x88\x01\x01\x12!\n" +
+	"\tstartDate\x18\a \x01(\x03H\x04R\tstartDate\x88\x01\x01\x12\x1d\n" +
+	"\aendDate\x18\b \x01(\x03H\x05R\aendDate\x88\x01\x01\x12$\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\x06R\n" +
+	"createTime\x88\x01\x01\x12$\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\aR\n" +
+	"updateTime\x88\x01\x01\x12E\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tB\x15\xbaH\x12r\x10R\x04noneR\binternalH\bR\x0fvisibilityScope\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\tR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
+	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12+\n" +
+	"\x10draftVersionIDIn\x18\x9d\x04 \x03(\tR\x10draftVersionIDIn\x123\n" +
+	"\x14publishedVersionIDIn\x18\xb1\x04 \x03(\tR\x14publishedVersionIDIn\x12/\n" +
+	"\x12targetTenantIDsAnd\x18\xe1\x04 \x03(\tR\x12targetTenantIDsAnd\x12&\n" +
+	"\vstartDateGt\x18\x83\x05 \x01(\x03H\n" +
+	"R\vstartDateGt\x88\x01\x01\x12(\n" +
+	"\fstartDateGte\x18\x84\x05 \x01(\x03H\vR\fstartDateGte\x88\x01\x01\x12&\n" +
+	"\vstartDateLt\x18\x85\x05 \x01(\x03H\fR\vstartDateLt\x88\x01\x01\x12(\n" +
+	"\fstartDateLte\x18\x86\x05 \x01(\x03H\rR\fstartDateLte\x88\x01\x01\x12\"\n" +
+	"\tendDateGt\x18\x97\x05 \x01(\x03H\x0eR\tendDateGt\x88\x01\x01\x12$\n" +
+	"\n" +
+	"endDateGte\x18\x98\x05 \x01(\x03H\x0fR\n" +
+	"endDateGte\x88\x01\x01\x12\"\n" +
+	"\tendDateLt\x18\x99\x05 \x01(\x03H\x10R\tendDateLt\x88\x01\x01\x12$\n" +
+	"\n" +
+	"endDateLte\x18\x9a\x05 \x01(\x03H\x11R\n" +
+	"endDateLte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x12R\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x13R\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x14R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x15R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x16R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x17R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x18R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x19R\rupdateTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x1aR\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1bR\bpageSize\x88\x01\x01\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
+	"\x03_idB\x11\n" +
+	"\x0f_draftVersionIDB\x15\n" +
+	"\x13_publishedVersionIDB\b\n" +
+	"\x06_isTopB\f\n" +
+	"\n" +
+	"_startDateB\n" +
+	"\n" +
+	"\b_endDateB\r\n" +
+	"\v_createTimeB\r\n" +
+	"\v_updateTimeB\x12\n" +
+	"\x10_visibilityScopeB\b\n" +
+	"\x06_idNotB\x0e\n" +
+	"\f_startDateGtB\x0f\n" +
+	"\r_startDateGteB\x0e\n" +
+	"\f_startDateLtB\x0f\n" +
+	"\r_startDateLteB\f\n" +
+	"\n" +
+	"_endDateGtB\r\n" +
+	"\v_endDateGteB\f\n" +
+	"\n" +
+	"_endDateLtB\r\n" +
+	"\v_endDateLteB\x0f\n" +
+	"\r_createTimeGtB\x10\n" +
+	"\x0e_createTimeGteB\x0f\n" +
+	"\r_createTimeLtB\x10\n" +
+	"\x0e_createTimeLteB\x0f\n" +
+	"\r_updateTimeGtB\x10\n" +
+	"\x0e_updateTimeGteB\x0f\n" +
+	"\r_updateTimeLtB\x10\n" +
+	"\x0e_updateTimeLteB\a\n" +
+	"\x05_pageB\v\n" +
+	"\t_pageSize\"\xdd\x03\n" +
+	"\x1dAnnouncementPortalDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12+\n" +
+	"\x0edraftVersionID\x18\x02 \x01(\tH\x00R\x0edraftVersionID\x88\x01\x01\x123\n" +
+	"\x12publishedVersionID\x18\x03 \x01(\tH\x01R\x12publishedVersionID\x88\x01\x01\x12(\n" +
+	"\x0ftargetTenantIDs\x18\x05 \x03(\tR\x0ftargetTenantIDs\x12\x14\n" +
+	"\x05isTop\x18\x06 \x01(\bR\x05isTop\x12!\n" +
+	"\tstartDate\x18\a \x01(\x03H\x02R\tstartDate\x88\x01\x01\x12\x1d\n" +
+	"\aendDate\x18\b \x01(\x03H\x03R\aendDate\x88\x01\x01\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\x12.\n" +
+	"\x0fvisibilityScope\x18\xe7\x01 \x01(\tH\x04R\x0fvisibilityScope\x88\x01\x01B\x11\n" +
+	"\x0f_draftVersionIDB\x15\n" +
+	"\x13_publishedVersionIDB\f\n" +
+	"\n" +
+	"_startDateB\n" +
+	"\n" +
+	"\b_endDateB\x12\n" +
+	"\x10_visibilityScope\"h\n" +
+	"\x1cAnnouncementPortalMultiReply\x12H\n" +
+	"\x04data\x18\x01 \x03(\v24.api.shared.operations.AnnouncementPortalDetailReplyR\x04data\"\xcd\x01\n" +
+	"\x1bAnnouncementPortalListReply\x12H\n" +
+	"\x04data\x18\x01 \x03(\v24.api.shared.operations.AnnouncementPortalDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"\xe7\x11\n" +
+	"%QueryAnnouncementVersionPortalRequest\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12+\n" +
+	"\x0eannouncementID\x18\x02 \x01(\tH\x01R\x0eannouncementID\x88\x01\x01\x12$\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\x02R\n" +
+	"createTime\x88\x01\x01\x12$\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\x03R\n" +
+	"updateTime\x88\x01\x01\x12\x1a\n" +
+	"\x05title\x18\xdb\x01 \x01(\tH\x04R\x05title\x88\x01\x01\x12 \n" +
+	"\brevision\x18\xef\x01 \x01(\x03H\x05R\brevision\x88\x01\x01\x12A\n" +
+	"\x06status\x18\xf0\x01 \x01(\tB#\xbaH r\x1eR\x05draftR\tpublishedR\n" +
+	"deprecatedH\x06R\x06status\x88\x01\x01\x12&\n" +
+	"\vcontentHash\x18\xf1\x01 \x01(\tH\aR\vcontentHash\x88\x01\x01\x12*\n" +
+	"\rpublishedTime\x18\xf2\x01 \x01(\x03H\bR\rpublishedTime\x88\x01\x01\x120\n" +
+	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\tR\x10publishedByStaff\x88\x01\x01\x12$\n" +
+	"\n" +
+	"titleLocal\x18\xb0\x02 \x01(\tH\n" +
+	"R\n" +
+	"titleLocal\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\vR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
+	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12+\n" +
+	"\x10announcementIDIn\x18\x9d\x04 \x03(\tR\x10announcementIDIn\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\fR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\rR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x0eR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x0fR\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x10R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x11R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x12R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x13R\rupdateTimeLte\x88\x01\x01\x12\"\n" +
+	"\ttitleLike\x18\x97& \x01(\tH\x14R\ttitleLike\x88\x01\x01\x12(\n" +
+	"\ftitleNotLike\x18\x98& \x01(\tH\x15R\ftitleNotLike\x88\x01\x01\x12\x1f\n" +
+	"\n" +
+	"revisionIn\x18\xa1) \x03(\x03R\n" +
+	"revisionIn\x12%\n" +
+	"\rrevisionNotIn\x18\xa2) \x03(\x03R\rrevisionNotIn\x12$\n" +
+	"\n" +
+	"revisionGt\x18\xa3) \x01(\x03H\x16R\n" +
+	"revisionGt\x88\x01\x01\x12&\n" +
+	"\vrevisionGte\x18\xa4) \x01(\x03H\x17R\vrevisionGte\x88\x01\x01\x12$\n" +
+	"\n" +
+	"revisionLt\x18\xa5) \x01(\x03H\x18R\n" +
+	"revisionLt\x88\x01\x01\x12&\n" +
+	"\vrevisionLte\x18\xa6) \x01(\x03H\x19R\vrevisionLte\x88\x01\x01\x12\x1b\n" +
+	"\bstatusIn\x18\xb5) \x03(\tR\bstatusIn\x12!\n" +
+	"\vstatusNotIn\x18\xb6) \x03(\tR\vstatusNotIn\x12%\n" +
+	"\rcontentHashIn\x18\xc9) \x03(\tR\rcontentHashIn\x12.\n" +
+	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H\x1aR\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
+	"\x10publishedTimeGte\x18\xe0) \x01(\x03H\x1bR\x10publishedTimeGte\x88\x01\x01\x12.\n" +
+	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H\x1cR\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H\x1dR\x10publishedTimeLte\x88\x01\x01\x12'\n" +
+	"\x0etitleLocalLike\x18\xbb3 \x01(\tR\x0etitleLocalLike\x12-\n" +
+	"\x11titleLocalNotLike\x18\xbc3 \x01(\tR\x11titleLocalNotLike\x12%\n" +
+	"\x05limit\x18e \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1eR\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x1fR\x06offset\x88\x01\x01\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
+	"\x03_idB\x11\n" +
+	"\x0f_announcementIDB\r\n" +
+	"\v_createTimeB\r\n" +
+	"\v_updateTimeB\b\n" +
+	"\x06_titleB\v\n" +
+	"\t_revisionB\t\n" +
+	"\a_statusB\x0e\n" +
+	"\f_contentHashB\x10\n" +
+	"\x0e_publishedTimeB\x13\n" +
+	"\x11_publishedByStaffB\r\n" +
+	"\v_titleLocalB\b\n" +
+	"\x06_idNotB\x0f\n" +
+	"\r_createTimeGtB\x10\n" +
+	"\x0e_createTimeGteB\x0f\n" +
+	"\r_createTimeLtB\x10\n" +
+	"\x0e_createTimeLteB\x0f\n" +
+	"\r_updateTimeGtB\x10\n" +
+	"\x0e_updateTimeGteB\x0f\n" +
+	"\r_updateTimeLtB\x10\n" +
+	"\x0e_updateTimeLteB\f\n" +
+	"\n" +
+	"_titleLikeB\x0f\n" +
+	"\r_titleNotLikeB\r\n" +
+	"\v_revisionGtB\x0e\n" +
+	"\f_revisionGteB\r\n" +
+	"\v_revisionLtB\x0e\n" +
+	"\f_revisionLteB\x12\n" +
+	"\x10_publishedTimeGtB\x13\n" +
+	"\x11_publishedTimeGteB\x12\n" +
+	"\x10_publishedTimeLtB\x13\n" +
+	"\x11_publishedTimeLteB\b\n" +
+	"\x06_limitB\t\n" +
+	"\a_offset\"\xe9\x11\n" +
+	"$ListAnnouncementVersionPortalRequest\x12\x13\n" +
+	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12+\n" +
+	"\x0eannouncementID\x18\x02 \x01(\tH\x01R\x0eannouncementID\x88\x01\x01\x12$\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\x02R\n" +
+	"createTime\x88\x01\x01\x12$\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\x03R\n" +
+	"updateTime\x88\x01\x01\x12\x1a\n" +
+	"\x05title\x18\xdb\x01 \x01(\tH\x04R\x05title\x88\x01\x01\x12 \n" +
+	"\brevision\x18\xef\x01 \x01(\x03H\x05R\brevision\x88\x01\x01\x12A\n" +
+	"\x06status\x18\xf0\x01 \x01(\tB#\xbaH r\x1eR\x05draftR\tpublishedR\n" +
+	"deprecatedH\x06R\x06status\x88\x01\x01\x12&\n" +
+	"\vcontentHash\x18\xf1\x01 \x01(\tH\aR\vcontentHash\x88\x01\x01\x12*\n" +
+	"\rpublishedTime\x18\xf2\x01 \x01(\x03H\bR\rpublishedTime\x88\x01\x01\x120\n" +
+	"\x10publishedByStaff\x18\xf3\x01 \x01(\tH\tR\x10publishedByStaff\x88\x01\x01\x12$\n" +
+	"\n" +
+	"titleLocal\x18\xb0\x02 \x01(\tH\n" +
+	"R\n" +
+	"titleLocal\x88\x01\x01\x12\x1a\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\vR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
+	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12+\n" +
+	"\x10announcementIDIn\x18\x9d\x04 \x03(\tR\x10announcementIDIn\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\fR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\rR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x0eR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x0fR\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x10R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x11R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x12R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x13R\rupdateTimeLte\x88\x01\x01\x12\"\n" +
+	"\ttitleLike\x18\x97& \x01(\tH\x14R\ttitleLike\x88\x01\x01\x12(\n" +
+	"\ftitleNotLike\x18\x98& \x01(\tH\x15R\ftitleNotLike\x88\x01\x01\x12\x1f\n" +
+	"\n" +
+	"revisionIn\x18\xa1) \x03(\x03R\n" +
+	"revisionIn\x12%\n" +
+	"\rrevisionNotIn\x18\xa2) \x03(\x03R\rrevisionNotIn\x12$\n" +
+	"\n" +
+	"revisionGt\x18\xa3) \x01(\x03H\x16R\n" +
+	"revisionGt\x88\x01\x01\x12&\n" +
+	"\vrevisionGte\x18\xa4) \x01(\x03H\x17R\vrevisionGte\x88\x01\x01\x12$\n" +
+	"\n" +
+	"revisionLt\x18\xa5) \x01(\x03H\x18R\n" +
+	"revisionLt\x88\x01\x01\x12&\n" +
+	"\vrevisionLte\x18\xa6) \x01(\x03H\x19R\vrevisionLte\x88\x01\x01\x12\x1b\n" +
+	"\bstatusIn\x18\xb5) \x03(\tR\bstatusIn\x12!\n" +
+	"\vstatusNotIn\x18\xb6) \x03(\tR\vstatusNotIn\x12%\n" +
+	"\rcontentHashIn\x18\xc9) \x03(\tR\rcontentHashIn\x12.\n" +
+	"\x0fpublishedTimeGt\x18\xdf) \x01(\x03H\x1aR\x0fpublishedTimeGt\x88\x01\x01\x120\n" +
+	"\x10publishedTimeGte\x18\xe0) \x01(\x03H\x1bR\x10publishedTimeGte\x88\x01\x01\x12.\n" +
+	"\x0fpublishedTimeLt\x18\xe1) \x01(\x03H\x1cR\x0fpublishedTimeLt\x88\x01\x01\x120\n" +
+	"\x10publishedTimeLte\x18\xe2) \x01(\x03H\x1dR\x10publishedTimeLte\x88\x01\x01\x12'\n" +
+	"\x0etitleLocalLike\x18\xbb3 \x01(\tR\x0etitleLocalLike\x12-\n" +
+	"\x11titleLocalNotLike\x18\xbc3 \x01(\tR\x11titleLocalNotLike\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x1eR\x04page\x88\x01\x01\x12+\n" +
+	"\bpageSize\x18h \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1fR\bpageSize\x88\x01\x01\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
+	"\x03_idB\x11\n" +
+	"\x0f_announcementIDB\r\n" +
+	"\v_createTimeB\r\n" +
+	"\v_updateTimeB\b\n" +
+	"\x06_titleB\v\n" +
+	"\t_revisionB\t\n" +
+	"\a_statusB\x0e\n" +
+	"\f_contentHashB\x10\n" +
+	"\x0e_publishedTimeB\x13\n" +
+	"\x11_publishedByStaffB\r\n" +
+	"\v_titleLocalB\b\n" +
+	"\x06_idNotB\x0f\n" +
+	"\r_createTimeGtB\x10\n" +
+	"\x0e_createTimeGteB\x0f\n" +
+	"\r_createTimeLtB\x10\n" +
+	"\x0e_createTimeLteB\x0f\n" +
+	"\r_updateTimeGtB\x10\n" +
+	"\x0e_updateTimeGteB\x0f\n" +
+	"\r_updateTimeLtB\x10\n" +
+	"\x0e_updateTimeLteB\f\n" +
+	"\n" +
+	"_titleLikeB\x0f\n" +
+	"\r_titleNotLikeB\r\n" +
+	"\v_revisionGtB\x0e\n" +
+	"\f_revisionGteB\r\n" +
+	"\v_revisionLtB\x0e\n" +
+	"\f_revisionLteB\x12\n" +
+	"\x10_publishedTimeGtB\x13\n" +
+	"\x11_publishedTimeGteB\x12\n" +
+	"\x10_publishedTimeLtB\x13\n" +
+	"\x11_publishedTimeLteB\a\n" +
+	"\x05_pageB\v\n" +
+	"\t_pageSize\"\xe4\x04\n" +
+	"$AnnouncementVersionPortalDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12&\n" +
+	"\x0eannouncementID\x18\x02 \x01(\tR\x0eannouncementID\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\x12\x1e\n" +
+	"\acontent\x18\xd8\x01 \x01(\tH\x00R\acontent\x88\x01\x01\x12\x15\n" +
+	"\x05title\x18\xdb\x01 \x01(\tR\x05title\x12@\n" +
+	"\vattachments\x18\xdf\x01 \x03(\v2\x1d.api.apicommon.FileAttachmentR\vattachments\x12\x1b\n" +
+	"\brevision\x18\xef\x01 \x01(\x03R\brevision\x12\x17\n" +
+	"\x06status\x18\xf0\x01 \x01(\tR\x06status\x12!\n" +
+	"\vcontentHash\x18\xf1\x01 \x01(\tR\vcontentHash\x12*\n" +
+	"\rpublishedTime\x18\xf2\x01 \x01(\x03H\x01R\rpublishedTime\x88\x01\x01\x12(\n" +
+	"\fcontentLocal\x18\xad\x02 \x01(\tH\x02R\fcontentLocal\x88\x01\x01\x12\x1f\n" +
+	"\n" +
+	"titleLocal\x18\xb0\x02 \x01(\tR\n" +
+	"titleLocal\x12J\n" +
+	"\x10attachmentsLocal\x18\xb3\x02 \x03(\v2\x1d.api.apicommon.FileAttachmentR\x10attachmentsLocalB\n" +
+	"\n" +
+	"\b_contentB\x10\n" +
+	"\x0e_publishedTimeB\x0f\n" +
+	"\r_contentLocal\"v\n" +
+	"#AnnouncementVersionPortalMultiReply\x12O\n" +
+	"\x04data\x18\x01 \x03(\v2;.api.shared.operations.AnnouncementVersionPortalDetailReplyR\x04data\"\xec\x02\n" +
+	"!AnnouncementVersionPortalRowsItem\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12&\n" +
+	"\x0eannouncementID\x18\x02 \x01(\tR\x0eannouncementID\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\x12\x15\n" +
+	"\x05title\x18\xdb\x01 \x01(\tR\x05title\x12\x1b\n" +
+	"\brevision\x18\xef\x01 \x01(\x03R\brevision\x12\x17\n" +
+	"\x06status\x18\xf0\x01 \x01(\tR\x06status\x12!\n" +
+	"\vcontentHash\x18\xf1\x01 \x01(\tR\vcontentHash\x12*\n" +
+	"\rpublishedTime\x18\xf2\x01 \x01(\x03H\x00R\rpublishedTime\x88\x01\x01\x12\x1f\n" +
+	"\n" +
+	"titleLocal\x18\xb0\x02 \x01(\tR\n" +
+	"titleLocalB\x10\n" +
+	"\x0e_publishedTime\"r\n" +
+	"\"AnnouncementVersionPortalRowsReply\x12L\n" +
+	"\x04data\x18\x01 \x03(\v28.api.shared.operations.AnnouncementVersionPortalRowsItemR\x04data\"\xd8\x01\n" +
+	"\"AnnouncementVersionPortalListReply\x12L\n" +
+	"\x04data\x18\x01 \x03(\v28.api.shared.operations.AnnouncementVersionPortalRowsItemR\x04data\x12\x12\n" +
 	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
 	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
@@ -10943,7 +13725,7 @@ func file_shared_operations_v1_auto_portal_message_proto_rawDescGZIP() []byte {
 	return file_shared_operations_v1_auto_portal_message_proto_rawDescData
 }
 
-var file_shared_operations_v1_auto_portal_message_proto_msgTypes = make([]protoimpl.MessageInfo, 58)
+var file_shared_operations_v1_auto_portal_message_proto_msgTypes = make([]protoimpl.MessageInfo, 71)
 var file_shared_operations_v1_auto_portal_message_proto_goTypes = []any{
 	(*AddActivityPortalRequest)(nil),               // 0: api.shared.operations.AddActivityPortalRequest
 	(*BatchAddActivityPortalRequest)(nil),          // 1: api.shared.operations.BatchAddActivityPortalRequest
@@ -10972,117 +13754,141 @@ var file_shared_operations_v1_auto_portal_message_proto_goTypes = []any{
 	(*ActivitySignupsPortalRowsItem)(nil),          // 24: api.shared.operations.ActivitySignupsPortalRowsItem
 	(*ActivitySignupsPortalRowsReply)(nil),         // 25: api.shared.operations.ActivitySignupsPortalRowsReply
 	(*ActivitySignupsPortalListReply)(nil),         // 26: api.shared.operations.ActivitySignupsPortalListReply
-	(*EditDataSchemaPortalRequest)(nil),            // 27: api.shared.operations.EditDataSchemaPortalRequest
-	(*QueryDataSchemaPortalRequest)(nil),           // 28: api.shared.operations.QueryDataSchemaPortalRequest
-	(*ListDataSchemaPortalRequest)(nil),            // 29: api.shared.operations.ListDataSchemaPortalRequest
-	(*DataSchemaPortalDetailReply)(nil),            // 30: api.shared.operations.DataSchemaPortalDetailReply
-	(*DataSchemaPortalMultiReply)(nil),             // 31: api.shared.operations.DataSchemaPortalMultiReply
-	(*DataSchemaPortalListReply)(nil),              // 32: api.shared.operations.DataSchemaPortalListReply
-	(*AddFormConfPortalRequest)(nil),               // 33: api.shared.operations.AddFormConfPortalRequest
-	(*BatchAddFormConfPortalRequest)(nil),          // 34: api.shared.operations.BatchAddFormConfPortalRequest
-	(*EditFormConfPortalRequest)(nil),              // 35: api.shared.operations.EditFormConfPortalRequest
-	(*BatchEditFormConfPortalRequest)(nil),         // 36: api.shared.operations.BatchEditFormConfPortalRequest
-	(*QueryFormConfPortalRequest)(nil),             // 37: api.shared.operations.QueryFormConfPortalRequest
-	(*ListFormConfPortalRequest)(nil),              // 38: api.shared.operations.ListFormConfPortalRequest
-	(*FormConfPortalDetailReply)(nil),              // 39: api.shared.operations.FormConfPortalDetailReply
-	(*FormConfPortalMultiReply)(nil),               // 40: api.shared.operations.FormConfPortalMultiReply
-	(*FormConfPortalRowsItem)(nil),                 // 41: api.shared.operations.FormConfPortalRowsItem
-	(*FormConfPortalRowsReply)(nil),                // 42: api.shared.operations.FormConfPortalRowsReply
-	(*FormConfPortalListReply)(nil),                // 43: api.shared.operations.FormConfPortalListReply
-	(*QueryFormDataPortalRequest)(nil),             // 44: api.shared.operations.QueryFormDataPortalRequest
-	(*ListFormDataPortalRequest)(nil),              // 45: api.shared.operations.ListFormDataPortalRequest
-	(*FormDataPortalDetailReply)(nil),              // 46: api.shared.operations.FormDataPortalDetailReply
-	(*FormDataPortalMultiReply)(nil),               // 47: api.shared.operations.FormDataPortalMultiReply
-	(*FormDataPortalRowsItem)(nil),                 // 48: api.shared.operations.FormDataPortalRowsItem
-	(*FormDataPortalRowsReply)(nil),                // 49: api.shared.operations.FormDataPortalRowsReply
-	(*FormDataPortalListReply)(nil),                // 50: api.shared.operations.FormDataPortalListReply
-	(*QuerySchemaVersionPortalRequest)(nil),        // 51: api.shared.operations.QuerySchemaVersionPortalRequest
-	(*ListSchemaVersionPortalRequest)(nil),         // 52: api.shared.operations.ListSchemaVersionPortalRequest
-	(*SchemaVersionPortalDetailReply)(nil),         // 53: api.shared.operations.SchemaVersionPortalDetailReply
-	(*SchemaVersionPortalMultiReply)(nil),          // 54: api.shared.operations.SchemaVersionPortalMultiReply
-	(*SchemaVersionPortalRowsItem)(nil),            // 55: api.shared.operations.SchemaVersionPortalRowsItem
-	(*SchemaVersionPortalRowsReply)(nil),           // 56: api.shared.operations.SchemaVersionPortalRowsReply
-	(*SchemaVersionPortalListReply)(nil),           // 57: api.shared.operations.SchemaVersionPortalListReply
-	(*structpb.Struct)(nil),                        // 58: google.protobuf.Struct
-	(*v1.FileAttachment)(nil),                      // 59: api.apicommon.FileAttachment
-	(*v1.SortOrder)(nil),                           // 60: api.apicommon.SortOrder
+	(*EditAnnouncementPortalRequest)(nil),          // 27: api.shared.operations.EditAnnouncementPortalRequest
+	(*QueryAnnouncementPortalRequest)(nil),         // 28: api.shared.operations.QueryAnnouncementPortalRequest
+	(*ListAnnouncementPortalRequest)(nil),          // 29: api.shared.operations.ListAnnouncementPortalRequest
+	(*AnnouncementPortalDetailReply)(nil),          // 30: api.shared.operations.AnnouncementPortalDetailReply
+	(*AnnouncementPortalMultiReply)(nil),           // 31: api.shared.operations.AnnouncementPortalMultiReply
+	(*AnnouncementPortalListReply)(nil),            // 32: api.shared.operations.AnnouncementPortalListReply
+	(*QueryAnnouncementVersionPortalRequest)(nil),  // 33: api.shared.operations.QueryAnnouncementVersionPortalRequest
+	(*ListAnnouncementVersionPortalRequest)(nil),   // 34: api.shared.operations.ListAnnouncementVersionPortalRequest
+	(*AnnouncementVersionPortalDetailReply)(nil),   // 35: api.shared.operations.AnnouncementVersionPortalDetailReply
+	(*AnnouncementVersionPortalMultiReply)(nil),    // 36: api.shared.operations.AnnouncementVersionPortalMultiReply
+	(*AnnouncementVersionPortalRowsItem)(nil),      // 37: api.shared.operations.AnnouncementVersionPortalRowsItem
+	(*AnnouncementVersionPortalRowsReply)(nil),     // 38: api.shared.operations.AnnouncementVersionPortalRowsReply
+	(*AnnouncementVersionPortalListReply)(nil),     // 39: api.shared.operations.AnnouncementVersionPortalListReply
+	(*EditDataSchemaPortalRequest)(nil),            // 40: api.shared.operations.EditDataSchemaPortalRequest
+	(*QueryDataSchemaPortalRequest)(nil),           // 41: api.shared.operations.QueryDataSchemaPortalRequest
+	(*ListDataSchemaPortalRequest)(nil),            // 42: api.shared.operations.ListDataSchemaPortalRequest
+	(*DataSchemaPortalDetailReply)(nil),            // 43: api.shared.operations.DataSchemaPortalDetailReply
+	(*DataSchemaPortalMultiReply)(nil),             // 44: api.shared.operations.DataSchemaPortalMultiReply
+	(*DataSchemaPortalListReply)(nil),              // 45: api.shared.operations.DataSchemaPortalListReply
+	(*AddFormConfPortalRequest)(nil),               // 46: api.shared.operations.AddFormConfPortalRequest
+	(*BatchAddFormConfPortalRequest)(nil),          // 47: api.shared.operations.BatchAddFormConfPortalRequest
+	(*EditFormConfPortalRequest)(nil),              // 48: api.shared.operations.EditFormConfPortalRequest
+	(*BatchEditFormConfPortalRequest)(nil),         // 49: api.shared.operations.BatchEditFormConfPortalRequest
+	(*QueryFormConfPortalRequest)(nil),             // 50: api.shared.operations.QueryFormConfPortalRequest
+	(*ListFormConfPortalRequest)(nil),              // 51: api.shared.operations.ListFormConfPortalRequest
+	(*FormConfPortalDetailReply)(nil),              // 52: api.shared.operations.FormConfPortalDetailReply
+	(*FormConfPortalMultiReply)(nil),               // 53: api.shared.operations.FormConfPortalMultiReply
+	(*FormConfPortalRowsItem)(nil),                 // 54: api.shared.operations.FormConfPortalRowsItem
+	(*FormConfPortalRowsReply)(nil),                // 55: api.shared.operations.FormConfPortalRowsReply
+	(*FormConfPortalListReply)(nil),                // 56: api.shared.operations.FormConfPortalListReply
+	(*QueryFormDataPortalRequest)(nil),             // 57: api.shared.operations.QueryFormDataPortalRequest
+	(*ListFormDataPortalRequest)(nil),              // 58: api.shared.operations.ListFormDataPortalRequest
+	(*FormDataPortalDetailReply)(nil),              // 59: api.shared.operations.FormDataPortalDetailReply
+	(*FormDataPortalMultiReply)(nil),               // 60: api.shared.operations.FormDataPortalMultiReply
+	(*FormDataPortalRowsItem)(nil),                 // 61: api.shared.operations.FormDataPortalRowsItem
+	(*FormDataPortalRowsReply)(nil),                // 62: api.shared.operations.FormDataPortalRowsReply
+	(*FormDataPortalListReply)(nil),                // 63: api.shared.operations.FormDataPortalListReply
+	(*QuerySchemaVersionPortalRequest)(nil),        // 64: api.shared.operations.QuerySchemaVersionPortalRequest
+	(*ListSchemaVersionPortalRequest)(nil),         // 65: api.shared.operations.ListSchemaVersionPortalRequest
+	(*SchemaVersionPortalDetailReply)(nil),         // 66: api.shared.operations.SchemaVersionPortalDetailReply
+	(*SchemaVersionPortalMultiReply)(nil),          // 67: api.shared.operations.SchemaVersionPortalMultiReply
+	(*SchemaVersionPortalRowsItem)(nil),            // 68: api.shared.operations.SchemaVersionPortalRowsItem
+	(*SchemaVersionPortalRowsReply)(nil),           // 69: api.shared.operations.SchemaVersionPortalRowsReply
+	(*SchemaVersionPortalListReply)(nil),           // 70: api.shared.operations.SchemaVersionPortalListReply
+	(*structpb.Struct)(nil),                        // 71: google.protobuf.Struct
+	(*v1.FileAttachment)(nil),                      // 72: api.apicommon.FileAttachment
+	(*v1.SortOrder)(nil),                           // 73: api.apicommon.SortOrder
 }
 var file_shared_operations_v1_auto_portal_message_proto_depIdxs = []int32{
-	58, // 0: api.shared.operations.AddActivityPortalRequest.extra:type_name -> google.protobuf.Struct
-	59, // 1: api.shared.operations.AddActivityPortalRequest.attachments:type_name -> api.apicommon.FileAttachment
+	71, // 0: api.shared.operations.AddActivityPortalRequest.extra:type_name -> google.protobuf.Struct
+	72, // 1: api.shared.operations.AddActivityPortalRequest.attachments:type_name -> api.apicommon.FileAttachment
 	0,  // 2: api.shared.operations.BatchAddActivityPortalRequest.data:type_name -> api.shared.operations.AddActivityPortalRequest
-	58, // 3: api.shared.operations.EditActivityPortalRequest.extra:type_name -> google.protobuf.Struct
-	59, // 4: api.shared.operations.EditActivityPortalRequest.attachments:type_name -> api.apicommon.FileAttachment
+	71, // 3: api.shared.operations.EditActivityPortalRequest.extra:type_name -> google.protobuf.Struct
+	72, // 4: api.shared.operations.EditActivityPortalRequest.attachments:type_name -> api.apicommon.FileAttachment
 	2,  // 5: api.shared.operations.BatchEditActivityPortalRequest.data:type_name -> api.shared.operations.EditActivityPortalRequest
-	60, // 6: api.shared.operations.QueryActivityPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	60, // 7: api.shared.operations.ListActivityPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	58, // 8: api.shared.operations.ActivityPortalDetailReply.extra:type_name -> google.protobuf.Struct
-	59, // 9: api.shared.operations.ActivityPortalDetailReply.attachments:type_name -> api.apicommon.FileAttachment
-	58, // 10: api.shared.operations.ActivityPortalDetailReply.extraLocal:type_name -> google.protobuf.Struct
-	59, // 11: api.shared.operations.ActivityPortalDetailReply.attachmentsLocal:type_name -> api.apicommon.FileAttachment
-	53, // 12: api.shared.operations.ActivityPortalDetailReply.schemaVersion:type_name -> api.shared.operations.SchemaVersionPortalDetailReply
+	73, // 6: api.shared.operations.QueryActivityPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	73, // 7: api.shared.operations.ListActivityPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	71, // 8: api.shared.operations.ActivityPortalDetailReply.extra:type_name -> google.protobuf.Struct
+	72, // 9: api.shared.operations.ActivityPortalDetailReply.attachments:type_name -> api.apicommon.FileAttachment
+	71, // 10: api.shared.operations.ActivityPortalDetailReply.extraLocal:type_name -> google.protobuf.Struct
+	72, // 11: api.shared.operations.ActivityPortalDetailReply.attachmentsLocal:type_name -> api.apicommon.FileAttachment
+	66, // 12: api.shared.operations.ActivityPortalDetailReply.schemaVersion:type_name -> api.shared.operations.SchemaVersionPortalDetailReply
 	6,  // 13: api.shared.operations.ActivityPortalMultiReply.data:type_name -> api.shared.operations.ActivityPortalDetailReply
-	58, // 14: api.shared.operations.ActivityPortalRowsItem.extra:type_name -> google.protobuf.Struct
-	58, // 15: api.shared.operations.ActivityPortalRowsItem.extraLocal:type_name -> google.protobuf.Struct
+	71, // 14: api.shared.operations.ActivityPortalRowsItem.extra:type_name -> google.protobuf.Struct
+	71, // 15: api.shared.operations.ActivityPortalRowsItem.extraLocal:type_name -> google.protobuf.Struct
 	8,  // 16: api.shared.operations.ActivityPortalRowsReply.data:type_name -> api.shared.operations.ActivityPortalRowsItem
 	8,  // 17: api.shared.operations.ActivityPortalListReply.data:type_name -> api.shared.operations.ActivityPortalRowsItem
-	58, // 18: api.shared.operations.AddActivityCategoryPortalRequest.extra:type_name -> google.protobuf.Struct
+	71, // 18: api.shared.operations.AddActivityCategoryPortalRequest.extra:type_name -> google.protobuf.Struct
 	11, // 19: api.shared.operations.BatchAddActivityCategoryPortalRequest.data:type_name -> api.shared.operations.AddActivityCategoryPortalRequest
-	58, // 20: api.shared.operations.EditActivityCategoryPortalRequest.extra:type_name -> google.protobuf.Struct
+	71, // 20: api.shared.operations.EditActivityCategoryPortalRequest.extra:type_name -> google.protobuf.Struct
 	13, // 21: api.shared.operations.BatchEditActivityCategoryPortalRequest.data:type_name -> api.shared.operations.EditActivityCategoryPortalRequest
-	60, // 22: api.shared.operations.QueryActivityCategoryPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	60, // 23: api.shared.operations.ListActivityCategoryPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	58, // 24: api.shared.operations.ActivityCategoryPortalDetailReply.extra:type_name -> google.protobuf.Struct
-	58, // 25: api.shared.operations.ActivityCategoryPortalDetailReply.extraLocal:type_name -> google.protobuf.Struct
+	73, // 22: api.shared.operations.QueryActivityCategoryPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	73, // 23: api.shared.operations.ListActivityCategoryPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	71, // 24: api.shared.operations.ActivityCategoryPortalDetailReply.extra:type_name -> google.protobuf.Struct
+	71, // 25: api.shared.operations.ActivityCategoryPortalDetailReply.extraLocal:type_name -> google.protobuf.Struct
 	17, // 26: api.shared.operations.ActivityCategoryPortalMultiReply.data:type_name -> api.shared.operations.ActivityCategoryPortalDetailReply
 	17, // 27: api.shared.operations.ActivityCategoryPortalListReply.data:type_name -> api.shared.operations.ActivityCategoryPortalDetailReply
-	60, // 28: api.shared.operations.QueryActivitySignupsPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	60, // 29: api.shared.operations.ListActivitySignupsPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	58, // 30: api.shared.operations.ActivitySignupsPortalDetailReply.content:type_name -> google.protobuf.Struct
-	53, // 31: api.shared.operations.ActivitySignupsPortalDetailReply.schemaVersion:type_name -> api.shared.operations.SchemaVersionPortalDetailReply
+	73, // 28: api.shared.operations.QueryActivitySignupsPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	73, // 29: api.shared.operations.ListActivitySignupsPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	71, // 30: api.shared.operations.ActivitySignupsPortalDetailReply.content:type_name -> google.protobuf.Struct
+	66, // 31: api.shared.operations.ActivitySignupsPortalDetailReply.schemaVersion:type_name -> api.shared.operations.SchemaVersionPortalDetailReply
 	22, // 32: api.shared.operations.ActivitySignupsPortalMultiReply.data:type_name -> api.shared.operations.ActivitySignupsPortalDetailReply
 	24, // 33: api.shared.operations.ActivitySignupsPortalRowsReply.data:type_name -> api.shared.operations.ActivitySignupsPortalRowsItem
 	24, // 34: api.shared.operations.ActivitySignupsPortalListReply.data:type_name -> api.shared.operations.ActivitySignupsPortalRowsItem
-	60, // 35: api.shared.operations.QueryDataSchemaPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	60, // 36: api.shared.operations.ListDataSchemaPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	30, // 37: api.shared.operations.DataSchemaPortalMultiReply.data:type_name -> api.shared.operations.DataSchemaPortalDetailReply
-	30, // 38: api.shared.operations.DataSchemaPortalListReply.data:type_name -> api.shared.operations.DataSchemaPortalDetailReply
-	58, // 39: api.shared.operations.AddFormConfPortalRequest.extra:type_name -> google.protobuf.Struct
-	59, // 40: api.shared.operations.AddFormConfPortalRequest.attachments:type_name -> api.apicommon.FileAttachment
-	33, // 41: api.shared.operations.BatchAddFormConfPortalRequest.data:type_name -> api.shared.operations.AddFormConfPortalRequest
-	58, // 42: api.shared.operations.EditFormConfPortalRequest.extra:type_name -> google.protobuf.Struct
-	59, // 43: api.shared.operations.EditFormConfPortalRequest.attachments:type_name -> api.apicommon.FileAttachment
-	35, // 44: api.shared.operations.BatchEditFormConfPortalRequest.data:type_name -> api.shared.operations.EditFormConfPortalRequest
-	60, // 45: api.shared.operations.QueryFormConfPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	60, // 46: api.shared.operations.ListFormConfPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	58, // 47: api.shared.operations.FormConfPortalDetailReply.extra:type_name -> google.protobuf.Struct
-	59, // 48: api.shared.operations.FormConfPortalDetailReply.attachments:type_name -> api.apicommon.FileAttachment
-	58, // 49: api.shared.operations.FormConfPortalDetailReply.extraLocal:type_name -> google.protobuf.Struct
-	59, // 50: api.shared.operations.FormConfPortalDetailReply.attachmentsLocal:type_name -> api.apicommon.FileAttachment
-	53, // 51: api.shared.operations.FormConfPortalDetailReply.schemaVersion:type_name -> api.shared.operations.SchemaVersionPortalDetailReply
-	39, // 52: api.shared.operations.FormConfPortalMultiReply.data:type_name -> api.shared.operations.FormConfPortalDetailReply
-	58, // 53: api.shared.operations.FormConfPortalRowsItem.extra:type_name -> google.protobuf.Struct
-	58, // 54: api.shared.operations.FormConfPortalRowsItem.extraLocal:type_name -> google.protobuf.Struct
-	41, // 55: api.shared.operations.FormConfPortalRowsReply.data:type_name -> api.shared.operations.FormConfPortalRowsItem
-	41, // 56: api.shared.operations.FormConfPortalListReply.data:type_name -> api.shared.operations.FormConfPortalRowsItem
-	60, // 57: api.shared.operations.QueryFormDataPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	60, // 58: api.shared.operations.ListFormDataPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	58, // 59: api.shared.operations.FormDataPortalDetailReply.content:type_name -> google.protobuf.Struct
-	53, // 60: api.shared.operations.FormDataPortalDetailReply.schemaVersion:type_name -> api.shared.operations.SchemaVersionPortalDetailReply
-	46, // 61: api.shared.operations.FormDataPortalMultiReply.data:type_name -> api.shared.operations.FormDataPortalDetailReply
-	48, // 62: api.shared.operations.FormDataPortalRowsReply.data:type_name -> api.shared.operations.FormDataPortalRowsItem
-	48, // 63: api.shared.operations.FormDataPortalListReply.data:type_name -> api.shared.operations.FormDataPortalRowsItem
-	60, // 64: api.shared.operations.QuerySchemaVersionPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	60, // 65: api.shared.operations.ListSchemaVersionPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	58, // 66: api.shared.operations.SchemaVersionPortalDetailReply.schema:type_name -> google.protobuf.Struct
-	53, // 67: api.shared.operations.SchemaVersionPortalMultiReply.data:type_name -> api.shared.operations.SchemaVersionPortalDetailReply
-	55, // 68: api.shared.operations.SchemaVersionPortalRowsReply.data:type_name -> api.shared.operations.SchemaVersionPortalRowsItem
-	55, // 69: api.shared.operations.SchemaVersionPortalListReply.data:type_name -> api.shared.operations.SchemaVersionPortalRowsItem
-	70, // [70:70] is the sub-list for method output_type
-	70, // [70:70] is the sub-list for method input_type
-	70, // [70:70] is the sub-list for extension type_name
-	70, // [70:70] is the sub-list for extension extendee
-	0,  // [0:70] is the sub-list for field type_name
+	73, // 35: api.shared.operations.QueryAnnouncementPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	73, // 36: api.shared.operations.ListAnnouncementPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	30, // 37: api.shared.operations.AnnouncementPortalMultiReply.data:type_name -> api.shared.operations.AnnouncementPortalDetailReply
+	30, // 38: api.shared.operations.AnnouncementPortalListReply.data:type_name -> api.shared.operations.AnnouncementPortalDetailReply
+	73, // 39: api.shared.operations.QueryAnnouncementVersionPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	73, // 40: api.shared.operations.ListAnnouncementVersionPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	72, // 41: api.shared.operations.AnnouncementVersionPortalDetailReply.attachments:type_name -> api.apicommon.FileAttachment
+	72, // 42: api.shared.operations.AnnouncementVersionPortalDetailReply.attachmentsLocal:type_name -> api.apicommon.FileAttachment
+	35, // 43: api.shared.operations.AnnouncementVersionPortalMultiReply.data:type_name -> api.shared.operations.AnnouncementVersionPortalDetailReply
+	37, // 44: api.shared.operations.AnnouncementVersionPortalRowsReply.data:type_name -> api.shared.operations.AnnouncementVersionPortalRowsItem
+	37, // 45: api.shared.operations.AnnouncementVersionPortalListReply.data:type_name -> api.shared.operations.AnnouncementVersionPortalRowsItem
+	73, // 46: api.shared.operations.QueryDataSchemaPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	73, // 47: api.shared.operations.ListDataSchemaPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	43, // 48: api.shared.operations.DataSchemaPortalMultiReply.data:type_name -> api.shared.operations.DataSchemaPortalDetailReply
+	43, // 49: api.shared.operations.DataSchemaPortalListReply.data:type_name -> api.shared.operations.DataSchemaPortalDetailReply
+	71, // 50: api.shared.operations.AddFormConfPortalRequest.extra:type_name -> google.protobuf.Struct
+	72, // 51: api.shared.operations.AddFormConfPortalRequest.attachments:type_name -> api.apicommon.FileAttachment
+	46, // 52: api.shared.operations.BatchAddFormConfPortalRequest.data:type_name -> api.shared.operations.AddFormConfPortalRequest
+	71, // 53: api.shared.operations.EditFormConfPortalRequest.extra:type_name -> google.protobuf.Struct
+	72, // 54: api.shared.operations.EditFormConfPortalRequest.attachments:type_name -> api.apicommon.FileAttachment
+	48, // 55: api.shared.operations.BatchEditFormConfPortalRequest.data:type_name -> api.shared.operations.EditFormConfPortalRequest
+	73, // 56: api.shared.operations.QueryFormConfPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	73, // 57: api.shared.operations.ListFormConfPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	71, // 58: api.shared.operations.FormConfPortalDetailReply.extra:type_name -> google.protobuf.Struct
+	72, // 59: api.shared.operations.FormConfPortalDetailReply.attachments:type_name -> api.apicommon.FileAttachment
+	71, // 60: api.shared.operations.FormConfPortalDetailReply.extraLocal:type_name -> google.protobuf.Struct
+	72, // 61: api.shared.operations.FormConfPortalDetailReply.attachmentsLocal:type_name -> api.apicommon.FileAttachment
+	66, // 62: api.shared.operations.FormConfPortalDetailReply.schemaVersion:type_name -> api.shared.operations.SchemaVersionPortalDetailReply
+	52, // 63: api.shared.operations.FormConfPortalMultiReply.data:type_name -> api.shared.operations.FormConfPortalDetailReply
+	71, // 64: api.shared.operations.FormConfPortalRowsItem.extra:type_name -> google.protobuf.Struct
+	71, // 65: api.shared.operations.FormConfPortalRowsItem.extraLocal:type_name -> google.protobuf.Struct
+	54, // 66: api.shared.operations.FormConfPortalRowsReply.data:type_name -> api.shared.operations.FormConfPortalRowsItem
+	54, // 67: api.shared.operations.FormConfPortalListReply.data:type_name -> api.shared.operations.FormConfPortalRowsItem
+	73, // 68: api.shared.operations.QueryFormDataPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	73, // 69: api.shared.operations.ListFormDataPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	71, // 70: api.shared.operations.FormDataPortalDetailReply.content:type_name -> google.protobuf.Struct
+	66, // 71: api.shared.operations.FormDataPortalDetailReply.schemaVersion:type_name -> api.shared.operations.SchemaVersionPortalDetailReply
+	59, // 72: api.shared.operations.FormDataPortalMultiReply.data:type_name -> api.shared.operations.FormDataPortalDetailReply
+	61, // 73: api.shared.operations.FormDataPortalRowsReply.data:type_name -> api.shared.operations.FormDataPortalRowsItem
+	61, // 74: api.shared.operations.FormDataPortalListReply.data:type_name -> api.shared.operations.FormDataPortalRowsItem
+	73, // 75: api.shared.operations.QuerySchemaVersionPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	73, // 76: api.shared.operations.ListSchemaVersionPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	71, // 77: api.shared.operations.SchemaVersionPortalDetailReply.schema:type_name -> google.protobuf.Struct
+	66, // 78: api.shared.operations.SchemaVersionPortalMultiReply.data:type_name -> api.shared.operations.SchemaVersionPortalDetailReply
+	68, // 79: api.shared.operations.SchemaVersionPortalRowsReply.data:type_name -> api.shared.operations.SchemaVersionPortalRowsItem
+	68, // 80: api.shared.operations.SchemaVersionPortalListReply.data:type_name -> api.shared.operations.SchemaVersionPortalRowsItem
+	81, // [81:81] is the sub-list for method output_type
+	81, // [81:81] is the sub-list for method input_type
+	81, // [81:81] is the sub-list for extension type_name
+	81, // [81:81] is the sub-list for extension extendee
+	0,  // [0:81] is the sub-list for field type_name
 }
 
 func init() { file_shared_operations_v1_auto_portal_message_proto_init() }
@@ -11105,30 +13911,38 @@ func file_shared_operations_v1_auto_portal_message_proto_init() {
 	file_shared_operations_v1_auto_portal_message_proto_msgTypes[21].OneofWrappers = []any{}
 	file_shared_operations_v1_auto_portal_message_proto_msgTypes[22].OneofWrappers = []any{}
 	file_shared_operations_v1_auto_portal_message_proto_msgTypes[24].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_portal_message_proto_msgTypes[27].OneofWrappers = []any{}
 	file_shared_operations_v1_auto_portal_message_proto_msgTypes[28].OneofWrappers = []any{}
 	file_shared_operations_v1_auto_portal_message_proto_msgTypes[29].OneofWrappers = []any{}
 	file_shared_operations_v1_auto_portal_message_proto_msgTypes[30].OneofWrappers = []any{}
 	file_shared_operations_v1_auto_portal_message_proto_msgTypes[33].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_portal_message_proto_msgTypes[34].OneofWrappers = []any{}
 	file_shared_operations_v1_auto_portal_message_proto_msgTypes[35].OneofWrappers = []any{}
 	file_shared_operations_v1_auto_portal_message_proto_msgTypes[37].OneofWrappers = []any{}
-	file_shared_operations_v1_auto_portal_message_proto_msgTypes[38].OneofWrappers = []any{}
-	file_shared_operations_v1_auto_portal_message_proto_msgTypes[39].OneofWrappers = []any{}
 	file_shared_operations_v1_auto_portal_message_proto_msgTypes[41].OneofWrappers = []any{}
-	file_shared_operations_v1_auto_portal_message_proto_msgTypes[44].OneofWrappers = []any{}
-	file_shared_operations_v1_auto_portal_message_proto_msgTypes[45].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_portal_message_proto_msgTypes[42].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_portal_message_proto_msgTypes[43].OneofWrappers = []any{}
 	file_shared_operations_v1_auto_portal_message_proto_msgTypes[46].OneofWrappers = []any{}
 	file_shared_operations_v1_auto_portal_message_proto_msgTypes[48].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_portal_message_proto_msgTypes[50].OneofWrappers = []any{}
 	file_shared_operations_v1_auto_portal_message_proto_msgTypes[51].OneofWrappers = []any{}
 	file_shared_operations_v1_auto_portal_message_proto_msgTypes[52].OneofWrappers = []any{}
-	file_shared_operations_v1_auto_portal_message_proto_msgTypes[53].OneofWrappers = []any{}
-	file_shared_operations_v1_auto_portal_message_proto_msgTypes[55].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_portal_message_proto_msgTypes[54].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_portal_message_proto_msgTypes[57].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_portal_message_proto_msgTypes[58].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_portal_message_proto_msgTypes[59].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_portal_message_proto_msgTypes[61].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_portal_message_proto_msgTypes[64].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_portal_message_proto_msgTypes[65].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_portal_message_proto_msgTypes[66].OneofWrappers = []any{}
+	file_shared_operations_v1_auto_portal_message_proto_msgTypes[68].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_operations_v1_auto_portal_message_proto_rawDesc), len(file_shared_operations_v1_auto_portal_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   58,
+			NumMessages:   71,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

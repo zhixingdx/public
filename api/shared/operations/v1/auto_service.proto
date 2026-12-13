@@ -313,6 +313,194 @@ service SharedOperationsManage {
     };
   }
 
+  // 恢复运营公告归档
+  rpc RestoreAnnouncement(RestoreAnnouncementRequest) returns (AnnouncementDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/announcement/restore"
+      body: "*"
+    };
+  }
+
+  // 编辑运营公告
+  rpc EditAnnouncement(EditAnnouncementRequest) returns (AnnouncementDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/announcement/edit"
+      body: "*"
+    };
+  }
+
+  // 获取运营公告详情
+  rpc DetailAnnouncement(OneAnnouncementRequest) returns (AnnouncementDetailReply) {
+    option (google.api.http) = {get: "/api/shared/operations/manage/announcement/detail"};
+  }
+
+  // 获取多个运营公告详情
+  rpc MultiAnnouncement(MultiAnnouncementRequest) returns (AnnouncementMultiReply) {
+    option (google.api.http) = {get: "/api/shared/operations/manage/announcement/multi"};
+  }
+
+  // 批量删除运营公告
+  rpc DelAnnouncement(MultiAnnouncementRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/announcement/del"
+      body: "*"
+    };
+  }
+
+  // 查询单个运营公告
+  rpc QueryOneAnnouncement(QueryAnnouncementRequest) returns (AnnouncementDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/announcement/queryOne"
+      body: "*"
+    };
+  }
+
+  // 查询运营公告
+  rpc QueryAnnouncement(QueryAnnouncementRequest) returns (AnnouncementRowsReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/announcement/query"
+      body: "*"
+    };
+  }
+
+  // 查询运营公告数量
+  rpc CountAnnouncement(QueryAnnouncementRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/announcement/count"
+      body: "*"
+    };
+  }
+
+  // 获取运营公告列表
+  rpc ListAnnouncement(ListAnnouncementRequest) returns (AnnouncementListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/announcement/list"
+      body: "*"
+    };
+  }
+
+  // 批量启用运营公告
+  rpc EnableAnnouncement(MultiAnnouncementRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/announcement/enable"
+      body: "*"
+    };
+  }
+
+  // 批量禁用运营公告
+  rpc DisableAnnouncement(MultiAnnouncementRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/announcement/disable"
+      body: "*"
+    };
+  }
+
+  // [免权限] 读取可访问的运营公告
+  rpc AccessibleDetailAnnouncement(OneAnnouncementRequest) returns (api.shared.operations.AnnouncementView) {
+    option (google.api.http) = {get: "/api/shared/operations/manage/announcement/accessible/detail"};
+  }
+
+  // [免权限] 读取可访问的运营公告
+  rpc AccessibleListAnnouncement(api.shared.operations.AnnouncementPage) returns (api.shared.operations.AnnouncementFeed) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/announcement/accessible/list"
+      body: "*"
+    };
+  }
+
+  // 创建资源及首个草稿
+  rpc AddAnnouncement(AddAnnouncementRequest) returns (AnnouncementDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/announcement/add"
+      body: "*"
+    };
+  }
+  // 创建或克隆新草稿
+  rpc AddAnnouncementDraft(AddAnnouncementDraftRequest) returns (AnnouncementDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/announcement/addDraft"
+      body: "*"
+    };
+  }
+  // 完整编辑当前草稿
+  rpc EditAnnouncementDraft(EditAnnouncementDraftRequest) returns (AnnouncementDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/announcement/editDraft"
+      body: "*"
+    };
+  }
+  // 发布当前草稿
+  rpc PublishAnnouncementDraft(PublishAnnouncementDraftRequest) returns (AnnouncementDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/announcement/publishDraft"
+      body: "*"
+    };
+  }
+  // 删除当前草稿
+  rpc DelAnnouncementDraft(DelAnnouncementDraftRequest) returns (AnnouncementDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/announcement/delDraft"
+      body: "*"
+    };
+  }
+  // 废弃历史发布版本
+  rpc DeprecateAnnouncementVersion(OneAnnouncementVersionRequest) returns (AnnouncementDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/announcement/deprecateVersion"
+      body: "*"
+    };
+  }
+
+  // 激活历史发布版本，保留原修订号和当前草稿
+  rpc ActivateAnnouncementVersion(ActivateAnnouncementVersionRequest) returns (AnnouncementDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/announcement/activateVersion"
+      body: "*"
+    };
+  }
+
+  // 获取公告版本详情
+  rpc DetailAnnouncementVersion(OneAnnouncementVersionRequest) returns (AnnouncementVersionDetailReply) {
+    option (google.api.http) = {get: "/api/shared/operations/manage/announcementVersion/detail"};
+  }
+
+  // 获取多个公告版本详情
+  rpc MultiAnnouncementVersion(MultiAnnouncementVersionRequest) returns (AnnouncementVersionMultiReply) {
+    option (google.api.http) = {get: "/api/shared/operations/manage/announcementVersion/multi"};
+  }
+
+  // 查询单个公告版本
+  rpc QueryOneAnnouncementVersion(QueryAnnouncementVersionRequest) returns (AnnouncementVersionDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/announcementVersion/queryOne"
+      body: "*"
+    };
+  }
+
+  // 查询公告版本
+  rpc QueryAnnouncementVersion(QueryAnnouncementVersionRequest) returns (AnnouncementVersionRowsReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/announcementVersion/query"
+      body: "*"
+    };
+  }
+
+  // 查询公告版本数量
+  rpc CountAnnouncementVersion(QueryAnnouncementVersionRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/announcementVersion/count"
+      body: "*"
+    };
+  }
+
+  // 获取公告版本列表
+  rpc ListAnnouncementVersion(ListAnnouncementVersionRequest) returns (AnnouncementVersionListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/announcementVersion/list"
+      body: "*"
+    };
+  }
+
   // 编辑数据 Schema
   rpc EditDataSchema(EditDataSchemaRequest) returns (DataSchemaDetailReply) {
     option (google.api.http) = {

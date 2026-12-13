@@ -2,6 +2,7 @@ syntax = "proto3";
 package api.shared.operations;
 
 import "google/api/annotations.proto";
+import "shared/operations/v1/auto_message.proto";
 import "shared/operations/v1/plus_message.proto";
 
 option go_package = "github.com/zhixingdx/public/api/shared/operations/v1;operations";
@@ -10,6 +11,19 @@ option java_package = "api.shared.operations";
 
 // 成员门户提供站点查询、报名和答卷。
 service SharedOperationsPortalPlus {
+  // [免权限] 登录成员按当前身份读取已发布公告
+  rpc AccessibleDetailAnnouncement(OneAnnouncementRequest) returns (AnnouncementView) {
+    option (google.api.http) = {get: "/api/shared/operations/portal/announcement/accessible/detail"};
+  }
+
+  // [免权限] 登录成员按当前身份查询已发布公告
+  rpc AccessibleListAnnouncement(AnnouncementPage) returns (AnnouncementFeed) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/portal/announcement/accessible/list"
+      body: "*"
+    };
+  }
+
   // [免鉴权] 游客活动报名
   rpc GuestAddActivitySignups(AnswerInput) returns (GuestReceipt) {
     option (google.api.http) = {

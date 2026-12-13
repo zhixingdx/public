@@ -8,6 +8,7 @@ package operations
 
 import (
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
+	v1 "github.com/zhixingdx/public/api/apicommon/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	structpb "google.golang.org/protobuf/types/known/structpb"
@@ -312,11 +313,242 @@ func (x *GuestReceipt) GetId() string {
 	return ""
 }
 
+// AnnouncementPage 员工与成员共用的公告分页，只接受展示筛选条件。
+type AnnouncementPage struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Page          int32                  `protobuf:"varint,1,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,2,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	Keyword       string                 `protobuf:"bytes,3,opt,name=keyword,proto3" json:"keyword,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AnnouncementPage) Reset() {
+	*x = AnnouncementPage{}
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnnouncementPage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnnouncementPage) ProtoMessage() {}
+
+func (x *AnnouncementPage) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnnouncementPage.ProtoReflect.Descriptor instead.
+func (*AnnouncementPage) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *AnnouncementPage) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *AnnouncementPage) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *AnnouncementPage) GetKeyword() string {
+	if x != nil {
+		return x.Keyword
+	}
+	return ""
+}
+
+// AnnouncementView 当前发布版的可读字段，列表不返回正文、附件。
+type AnnouncementView struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Title         string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
+	Content       string                 `protobuf:"bytes,3,opt,name=content,proto3" json:"content,omitempty"`
+	Attachments   []*v1.FileAttachment   `protobuf:"bytes,4,rep,name=attachments,proto3" json:"attachments,omitempty"`
+	IsTop         bool                   `protobuf:"varint,5,opt,name=isTop,proto3" json:"isTop,omitempty"`
+	Revision      int64                  `protobuf:"varint,6,opt,name=revision,proto3" json:"revision,omitempty"`
+	PublishedTime int64                  `protobuf:"varint,7,opt,name=publishedTime,proto3" json:"publishedTime,omitempty"`
+	TenantID      string                 `protobuf:"bytes,8,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AnnouncementView) Reset() {
+	*x = AnnouncementView{}
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnnouncementView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnnouncementView) ProtoMessage() {}
+
+func (x *AnnouncementView) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnnouncementView.ProtoReflect.Descriptor instead.
+func (*AnnouncementView) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *AnnouncementView) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *AnnouncementView) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *AnnouncementView) GetContent() string {
+	if x != nil {
+		return x.Content
+	}
+	return ""
+}
+
+func (x *AnnouncementView) GetAttachments() []*v1.FileAttachment {
+	if x != nil {
+		return x.Attachments
+	}
+	return nil
+}
+
+func (x *AnnouncementView) GetIsTop() bool {
+	if x != nil {
+		return x.IsTop
+	}
+	return false
+}
+
+func (x *AnnouncementView) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *AnnouncementView) GetPublishedTime() int64 {
+	if x != nil {
+		return x.PublishedTime
+	}
+	return 0
+}
+
+func (x *AnnouncementView) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+// AnnouncementFeed 在受众过滤后统计的可见公告。
+type AnnouncementFeed struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*AnnouncementView    `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Count         int64                  `protobuf:"varint,2,opt,name=count,proto3" json:"count,omitempty"`
+	Page          int32                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,4,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AnnouncementFeed) Reset() {
+	*x = AnnouncementFeed{}
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnnouncementFeed) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnnouncementFeed) ProtoMessage() {}
+
+func (x *AnnouncementFeed) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnnouncementFeed.ProtoReflect.Descriptor instead.
+func (*AnnouncementFeed) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *AnnouncementFeed) GetData() []*AnnouncementView {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *AnnouncementFeed) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *AnnouncementFeed) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *AnnouncementFeed) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
 var File_shared_operations_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_operations_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
-	"'shared/operations/v1/plus_message.proto\x12\x15api.shared.operations\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\"5\n" +
+	"'shared/operations/v1/plus_message.proto\x12\x15api.shared.operations\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x17apicommon/v1/file.proto\"5\n" +
 	"\x13FormConfNameRequest\x12\x1e\n" +
 	"\x04name\x18\x01 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\x04name\"|\n" +
@@ -341,7 +573,26 @@ const file_shared_operations_v1_plus_message_proto_rawDesc = "" +
 	"\acontent\x18\x04 \x01(\v2\x17.google.protobuf.StructR\acontent\x12/\n" +
 	"\x06schema\x18\x05 \x01(\v2\x17.google.protobuf.StructR\x06schema\"\x1e\n" +
 	"\fGuestReceipt\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02idBZ\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"|\n" +
+	"\x10AnnouncementPage\x12\x1e\n" +
+	"\x04page\x18\x01 \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\x90N(\x00R\x04page\x12%\n" +
+	"\bpageSize\x18\x02 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12!\n" +
+	"\akeyword\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18dR\akeyword\"\x87\x02\n" +
+	"\x10AnnouncementView\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
+	"\x05title\x18\x02 \x01(\tR\x05title\x12\x18\n" +
+	"\acontent\x18\x03 \x01(\tR\acontent\x12?\n" +
+	"\vattachments\x18\x04 \x03(\v2\x1d.api.apicommon.FileAttachmentR\vattachments\x12\x14\n" +
+	"\x05isTop\x18\x05 \x01(\bR\x05isTop\x12\x1a\n" +
+	"\brevision\x18\x06 \x01(\x03R\brevision\x12$\n" +
+	"\rpublishedTime\x18\a \x01(\x03R\rpublishedTime\x12\x1a\n" +
+	"\btenantID\x18\b \x01(\tR\btenantID\"\x95\x01\n" +
+	"\x10AnnouncementFeed\x12;\n" +
+	"\x04data\x18\x01 \x03(\v2'.api.shared.operations.AnnouncementViewR\x04data\x12\x14\n" +
+	"\x05count\x18\x02 \x01(\x03R\x05count\x12\x12\n" +
+	"\x04page\x18\x03 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x04 \x01(\x05R\bpageSizeBZ\n" +
 	"\x15api.shared.operationsP\x01Z?github.com/zhixingdx/public/api/shared/operations/v1;operationsb\x06proto3"
 
 var (
@@ -356,24 +607,30 @@ func file_shared_operations_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_operations_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_operations_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
+var file_shared_operations_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_shared_operations_v1_plus_message_proto_goTypes = []any{
 	(*FormConfNameRequest)(nil), // 0: api.shared.operations.FormConfNameRequest
 	(*EntryPage)(nil),           // 1: api.shared.operations.EntryPage
 	(*AnswerInput)(nil),         // 2: api.shared.operations.AnswerInput
 	(*AnswerView)(nil),          // 3: api.shared.operations.AnswerView
 	(*GuestReceipt)(nil),        // 4: api.shared.operations.GuestReceipt
-	(*structpb.Struct)(nil),     // 5: google.protobuf.Struct
+	(*AnnouncementPage)(nil),    // 5: api.shared.operations.AnnouncementPage
+	(*AnnouncementView)(nil),    // 6: api.shared.operations.AnnouncementView
+	(*AnnouncementFeed)(nil),    // 7: api.shared.operations.AnnouncementFeed
+	(*structpb.Struct)(nil),     // 8: google.protobuf.Struct
+	(*v1.FileAttachment)(nil),   // 9: api.apicommon.FileAttachment
 }
 var file_shared_operations_v1_plus_message_proto_depIdxs = []int32{
-	5, // 0: api.shared.operations.AnswerInput.content:type_name -> google.protobuf.Struct
-	5, // 1: api.shared.operations.AnswerView.content:type_name -> google.protobuf.Struct
-	5, // 2: api.shared.operations.AnswerView.schema:type_name -> google.protobuf.Struct
-	3, // [3:3] is the sub-list for method output_type
-	3, // [3:3] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	8, // 0: api.shared.operations.AnswerInput.content:type_name -> google.protobuf.Struct
+	8, // 1: api.shared.operations.AnswerView.content:type_name -> google.protobuf.Struct
+	8, // 2: api.shared.operations.AnswerView.schema:type_name -> google.protobuf.Struct
+	9, // 3: api.shared.operations.AnnouncementView.attachments:type_name -> api.apicommon.FileAttachment
+	6, // 4: api.shared.operations.AnnouncementFeed.data:type_name -> api.shared.operations.AnnouncementView
+	5, // [5:5] is the sub-list for method output_type
+	5, // [5:5] is the sub-list for method input_type
+	5, // [5:5] is the sub-list for extension type_name
+	5, // [5:5] is the sub-list for extension extendee
+	0, // [0:5] is the sub-list for field type_name
 }
 
 func init() { file_shared_operations_v1_plus_message_proto_init() }
@@ -387,7 +644,7 @@ func file_shared_operations_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_operations_v1_plus_message_proto_rawDesc), len(file_shared_operations_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   5,
+			NumMessages:   8,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

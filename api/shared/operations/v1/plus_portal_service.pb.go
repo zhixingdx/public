@@ -25,23 +25,33 @@ var File_shared_operations_v1_plus_portal_service_proto protoreflect.FileDescrip
 
 const file_shared_operations_v1_plus_portal_service_proto_rawDesc = "" +
 	"\n" +
-	".shared/operations/v1/plus_portal_service.proto\x12\x15api.shared.operations\x1a\x1cgoogle/api/annotations.proto\x1a'shared/operations/v1/plus_message.proto2\xe0\x02\n" +
-	"\x1aSharedOperationsPortalPlus\x12\xa6\x01\n" +
+	".shared/operations/v1/plus_portal_service.proto\x12\x15api.shared.operations\x1a\x1cgoogle/api/annotations.proto\x1a'shared/operations/v1/auto_message.proto\x1a'shared/operations/v1/plus_message.proto2\xd7\x05\n" +
+	"\x1aSharedOperationsPortalPlus\x12\xbc\x01\n" +
+	"\x1cAccessibleDetailAnnouncement\x12-.api.shared.operations.OneAnnouncementRequest\x1a'.api.shared.operations.AnnouncementView\"D\x82\xd3\xe4\x93\x02>\x12</api/shared/operations/portal/announcement/accessible/detail\x12\xb5\x01\n" +
+	"\x1aAccessibleListAnnouncement\x12'.api.shared.operations.AnnouncementPage\x1a'.api.shared.operations.AnnouncementFeed\"E\x82\xd3\xe4\x93\x02?:\x01*\":/api/shared/operations/portal/announcement/accessible/list\x12\xa6\x01\n" +
 	"\x17GuestAddActivitySignups\x12\".api.shared.operations.AnswerInput\x1a#.api.shared.operations.GuestReceipt\"B\x82\xd3\xe4\x93\x02<:\x01*\"7/api/shared/operations/portal/activitySignups/guest/add\x12\x98\x01\n" +
 	"\x10GuestAddFormData\x12\".api.shared.operations.AnswerInput\x1a#.api.shared.operations.GuestReceipt\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/operations/portal/formData/guest/addBZ\n" +
 	"\x15api.shared.operationsP\x01Z?github.com/zhixingdx/public/api/shared/operations/v1;operationsb\x06proto3"
 
 var file_shared_operations_v1_plus_portal_service_proto_goTypes = []any{
-	(*AnswerInput)(nil),  // 0: api.shared.operations.AnswerInput
-	(*GuestReceipt)(nil), // 1: api.shared.operations.GuestReceipt
+	(*OneAnnouncementRequest)(nil), // 0: api.shared.operations.OneAnnouncementRequest
+	(*AnnouncementPage)(nil),       // 1: api.shared.operations.AnnouncementPage
+	(*AnswerInput)(nil),            // 2: api.shared.operations.AnswerInput
+	(*AnnouncementView)(nil),       // 3: api.shared.operations.AnnouncementView
+	(*AnnouncementFeed)(nil),       // 4: api.shared.operations.AnnouncementFeed
+	(*GuestReceipt)(nil),           // 5: api.shared.operations.GuestReceipt
 }
 var file_shared_operations_v1_plus_portal_service_proto_depIdxs = []int32{
-	0, // 0: api.shared.operations.SharedOperationsPortalPlus.GuestAddActivitySignups:input_type -> api.shared.operations.AnswerInput
-	0, // 1: api.shared.operations.SharedOperationsPortalPlus.GuestAddFormData:input_type -> api.shared.operations.AnswerInput
-	1, // 2: api.shared.operations.SharedOperationsPortalPlus.GuestAddActivitySignups:output_type -> api.shared.operations.GuestReceipt
-	1, // 3: api.shared.operations.SharedOperationsPortalPlus.GuestAddFormData:output_type -> api.shared.operations.GuestReceipt
-	2, // [2:4] is the sub-list for method output_type
-	0, // [0:2] is the sub-list for method input_type
+	0, // 0: api.shared.operations.SharedOperationsPortalPlus.AccessibleDetailAnnouncement:input_type -> api.shared.operations.OneAnnouncementRequest
+	1, // 1: api.shared.operations.SharedOperationsPortalPlus.AccessibleListAnnouncement:input_type -> api.shared.operations.AnnouncementPage
+	2, // 2: api.shared.operations.SharedOperationsPortalPlus.GuestAddActivitySignups:input_type -> api.shared.operations.AnswerInput
+	2, // 3: api.shared.operations.SharedOperationsPortalPlus.GuestAddFormData:input_type -> api.shared.operations.AnswerInput
+	3, // 4: api.shared.operations.SharedOperationsPortalPlus.AccessibleDetailAnnouncement:output_type -> api.shared.operations.AnnouncementView
+	4, // 5: api.shared.operations.SharedOperationsPortalPlus.AccessibleListAnnouncement:output_type -> api.shared.operations.AnnouncementFeed
+	5, // 6: api.shared.operations.SharedOperationsPortalPlus.GuestAddActivitySignups:output_type -> api.shared.operations.GuestReceipt
+	5, // 7: api.shared.operations.SharedOperationsPortalPlus.GuestAddFormData:output_type -> api.shared.operations.GuestReceipt
+	4, // [4:8] is the sub-list for method output_type
+	0, // [0:4] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -52,6 +62,7 @@ func file_shared_operations_v1_plus_portal_service_proto_init() {
 	if File_shared_operations_v1_plus_portal_service_proto != nil {
 		return
 	}
+	file_shared_operations_v1_auto_message_proto_init()
 	file_shared_operations_v1_plus_message_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{

@@ -65,6 +65,32 @@ const (
 	SharedOperationsManage_MyListActivitySignups_FullMethodName            = "/api.shared.operations.SharedOperationsManage/MyListActivitySignups"
 	SharedOperationsManage_MyAddActivitySignups_FullMethodName             = "/api.shared.operations.SharedOperationsManage/MyAddActivitySignups"
 	SharedOperationsManage_MyDelActivitySignups_FullMethodName             = "/api.shared.operations.SharedOperationsManage/MyDelActivitySignups"
+	SharedOperationsManage_RestoreAnnouncement_FullMethodName              = "/api.shared.operations.SharedOperationsManage/RestoreAnnouncement"
+	SharedOperationsManage_EditAnnouncement_FullMethodName                 = "/api.shared.operations.SharedOperationsManage/EditAnnouncement"
+	SharedOperationsManage_DetailAnnouncement_FullMethodName               = "/api.shared.operations.SharedOperationsManage/DetailAnnouncement"
+	SharedOperationsManage_MultiAnnouncement_FullMethodName                = "/api.shared.operations.SharedOperationsManage/MultiAnnouncement"
+	SharedOperationsManage_DelAnnouncement_FullMethodName                  = "/api.shared.operations.SharedOperationsManage/DelAnnouncement"
+	SharedOperationsManage_QueryOneAnnouncement_FullMethodName             = "/api.shared.operations.SharedOperationsManage/QueryOneAnnouncement"
+	SharedOperationsManage_QueryAnnouncement_FullMethodName                = "/api.shared.operations.SharedOperationsManage/QueryAnnouncement"
+	SharedOperationsManage_CountAnnouncement_FullMethodName                = "/api.shared.operations.SharedOperationsManage/CountAnnouncement"
+	SharedOperationsManage_ListAnnouncement_FullMethodName                 = "/api.shared.operations.SharedOperationsManage/ListAnnouncement"
+	SharedOperationsManage_EnableAnnouncement_FullMethodName               = "/api.shared.operations.SharedOperationsManage/EnableAnnouncement"
+	SharedOperationsManage_DisableAnnouncement_FullMethodName              = "/api.shared.operations.SharedOperationsManage/DisableAnnouncement"
+	SharedOperationsManage_AccessibleDetailAnnouncement_FullMethodName     = "/api.shared.operations.SharedOperationsManage/AccessibleDetailAnnouncement"
+	SharedOperationsManage_AccessibleListAnnouncement_FullMethodName       = "/api.shared.operations.SharedOperationsManage/AccessibleListAnnouncement"
+	SharedOperationsManage_AddAnnouncement_FullMethodName                  = "/api.shared.operations.SharedOperationsManage/AddAnnouncement"
+	SharedOperationsManage_AddAnnouncementDraft_FullMethodName             = "/api.shared.operations.SharedOperationsManage/AddAnnouncementDraft"
+	SharedOperationsManage_EditAnnouncementDraft_FullMethodName            = "/api.shared.operations.SharedOperationsManage/EditAnnouncementDraft"
+	SharedOperationsManage_PublishAnnouncementDraft_FullMethodName         = "/api.shared.operations.SharedOperationsManage/PublishAnnouncementDraft"
+	SharedOperationsManage_DelAnnouncementDraft_FullMethodName             = "/api.shared.operations.SharedOperationsManage/DelAnnouncementDraft"
+	SharedOperationsManage_DeprecateAnnouncementVersion_FullMethodName     = "/api.shared.operations.SharedOperationsManage/DeprecateAnnouncementVersion"
+	SharedOperationsManage_ActivateAnnouncementVersion_FullMethodName      = "/api.shared.operations.SharedOperationsManage/ActivateAnnouncementVersion"
+	SharedOperationsManage_DetailAnnouncementVersion_FullMethodName        = "/api.shared.operations.SharedOperationsManage/DetailAnnouncementVersion"
+	SharedOperationsManage_MultiAnnouncementVersion_FullMethodName         = "/api.shared.operations.SharedOperationsManage/MultiAnnouncementVersion"
+	SharedOperationsManage_QueryOneAnnouncementVersion_FullMethodName      = "/api.shared.operations.SharedOperationsManage/QueryOneAnnouncementVersion"
+	SharedOperationsManage_QueryAnnouncementVersion_FullMethodName         = "/api.shared.operations.SharedOperationsManage/QueryAnnouncementVersion"
+	SharedOperationsManage_CountAnnouncementVersion_FullMethodName         = "/api.shared.operations.SharedOperationsManage/CountAnnouncementVersion"
+	SharedOperationsManage_ListAnnouncementVersion_FullMethodName          = "/api.shared.operations.SharedOperationsManage/ListAnnouncementVersion"
 	SharedOperationsManage_EditDataSchema_FullMethodName                   = "/api.shared.operations.SharedOperationsManage/EditDataSchema"
 	SharedOperationsManage_DetailDataSchema_FullMethodName                 = "/api.shared.operations.SharedOperationsManage/DetailDataSchema"
 	SharedOperationsManage_MultiDataSchema_FullMethodName                  = "/api.shared.operations.SharedOperationsManage/MultiDataSchema"
@@ -202,6 +228,58 @@ type SharedOperationsManageClient interface {
 	MyAddActivitySignups(ctx context.Context, in *AnswerInput, opts ...grpc.CallOption) (*AnswerView, error)
 	// [免权限] 删除本人的活动报名
 	MyDelActivitySignups(ctx context.Context, in *OneActivitySignupsRequest, opts ...grpc.CallOption) (*v1.Bool, error)
+	// 恢复运营公告归档
+	RestoreAnnouncement(ctx context.Context, in *RestoreAnnouncementRequest, opts ...grpc.CallOption) (*AnnouncementDetailReply, error)
+	// 编辑运营公告
+	EditAnnouncement(ctx context.Context, in *EditAnnouncementRequest, opts ...grpc.CallOption) (*AnnouncementDetailReply, error)
+	// 获取运营公告详情
+	DetailAnnouncement(ctx context.Context, in *OneAnnouncementRequest, opts ...grpc.CallOption) (*AnnouncementDetailReply, error)
+	// 获取多个运营公告详情
+	MultiAnnouncement(ctx context.Context, in *MultiAnnouncementRequest, opts ...grpc.CallOption) (*AnnouncementMultiReply, error)
+	// 批量删除运营公告
+	DelAnnouncement(ctx context.Context, in *MultiAnnouncementRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 查询单个运营公告
+	QueryOneAnnouncement(ctx context.Context, in *QueryAnnouncementRequest, opts ...grpc.CallOption) (*AnnouncementDetailReply, error)
+	// 查询运营公告
+	QueryAnnouncement(ctx context.Context, in *QueryAnnouncementRequest, opts ...grpc.CallOption) (*AnnouncementRowsReply, error)
+	// 查询运营公告数量
+	CountAnnouncement(ctx context.Context, in *QueryAnnouncementRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取运营公告列表
+	ListAnnouncement(ctx context.Context, in *ListAnnouncementRequest, opts ...grpc.CallOption) (*AnnouncementListReply, error)
+	// 批量启用运营公告
+	EnableAnnouncement(ctx context.Context, in *MultiAnnouncementRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 批量禁用运营公告
+	DisableAnnouncement(ctx context.Context, in *MultiAnnouncementRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// [免权限] 读取可访问的运营公告
+	AccessibleDetailAnnouncement(ctx context.Context, in *OneAnnouncementRequest, opts ...grpc.CallOption) (*AnnouncementView, error)
+	// [免权限] 读取可访问的运营公告
+	AccessibleListAnnouncement(ctx context.Context, in *AnnouncementPage, opts ...grpc.CallOption) (*AnnouncementFeed, error)
+	// 创建资源及首个草稿
+	AddAnnouncement(ctx context.Context, in *AddAnnouncementRequest, opts ...grpc.CallOption) (*AnnouncementDetailReply, error)
+	// 创建或克隆新草稿
+	AddAnnouncementDraft(ctx context.Context, in *AddAnnouncementDraftRequest, opts ...grpc.CallOption) (*AnnouncementDetailReply, error)
+	// 完整编辑当前草稿
+	EditAnnouncementDraft(ctx context.Context, in *EditAnnouncementDraftRequest, opts ...grpc.CallOption) (*AnnouncementDetailReply, error)
+	// 发布当前草稿
+	PublishAnnouncementDraft(ctx context.Context, in *PublishAnnouncementDraftRequest, opts ...grpc.CallOption) (*AnnouncementDetailReply, error)
+	// 删除当前草稿
+	DelAnnouncementDraft(ctx context.Context, in *DelAnnouncementDraftRequest, opts ...grpc.CallOption) (*AnnouncementDetailReply, error)
+	// 废弃历史发布版本
+	DeprecateAnnouncementVersion(ctx context.Context, in *OneAnnouncementVersionRequest, opts ...grpc.CallOption) (*AnnouncementDetailReply, error)
+	// 激活历史发布版本，保留原修订号和当前草稿
+	ActivateAnnouncementVersion(ctx context.Context, in *ActivateAnnouncementVersionRequest, opts ...grpc.CallOption) (*AnnouncementDetailReply, error)
+	// 获取公告版本详情
+	DetailAnnouncementVersion(ctx context.Context, in *OneAnnouncementVersionRequest, opts ...grpc.CallOption) (*AnnouncementVersionDetailReply, error)
+	// 获取多个公告版本详情
+	MultiAnnouncementVersion(ctx context.Context, in *MultiAnnouncementVersionRequest, opts ...grpc.CallOption) (*AnnouncementVersionMultiReply, error)
+	// 查询单个公告版本
+	QueryOneAnnouncementVersion(ctx context.Context, in *QueryAnnouncementVersionRequest, opts ...grpc.CallOption) (*AnnouncementVersionDetailReply, error)
+	// 查询公告版本
+	QueryAnnouncementVersion(ctx context.Context, in *QueryAnnouncementVersionRequest, opts ...grpc.CallOption) (*AnnouncementVersionRowsReply, error)
+	// 查询公告版本数量
+	CountAnnouncementVersion(ctx context.Context, in *QueryAnnouncementVersionRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取公告版本列表
+	ListAnnouncementVersion(ctx context.Context, in *ListAnnouncementVersionRequest, opts ...grpc.CallOption) (*AnnouncementVersionListReply, error)
 	// 编辑数据 Schema
 	EditDataSchema(ctx context.Context, in *EditDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error)
 	// 获取数据 Schema详情
@@ -714,6 +792,266 @@ func (c *sharedOperationsManageClient) MyDelActivitySignups(ctx context.Context,
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.Bool)
 	err := c.cc.Invoke(ctx, SharedOperationsManage_MyDelActivitySignups_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) RestoreAnnouncement(ctx context.Context, in *RestoreAnnouncementRequest, opts ...grpc.CallOption) (*AnnouncementDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnnouncementDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_RestoreAnnouncement_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) EditAnnouncement(ctx context.Context, in *EditAnnouncementRequest, opts ...grpc.CallOption) (*AnnouncementDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnnouncementDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_EditAnnouncement_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) DetailAnnouncement(ctx context.Context, in *OneAnnouncementRequest, opts ...grpc.CallOption) (*AnnouncementDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnnouncementDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_DetailAnnouncement_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) MultiAnnouncement(ctx context.Context, in *MultiAnnouncementRequest, opts ...grpc.CallOption) (*AnnouncementMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnnouncementMultiReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_MultiAnnouncement_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) DelAnnouncement(ctx context.Context, in *MultiAnnouncementRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_DelAnnouncement_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) QueryOneAnnouncement(ctx context.Context, in *QueryAnnouncementRequest, opts ...grpc.CallOption) (*AnnouncementDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnnouncementDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_QueryOneAnnouncement_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) QueryAnnouncement(ctx context.Context, in *QueryAnnouncementRequest, opts ...grpc.CallOption) (*AnnouncementRowsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnnouncementRowsReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_QueryAnnouncement_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) CountAnnouncement(ctx context.Context, in *QueryAnnouncementRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_CountAnnouncement_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) ListAnnouncement(ctx context.Context, in *ListAnnouncementRequest, opts ...grpc.CallOption) (*AnnouncementListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnnouncementListReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_ListAnnouncement_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) EnableAnnouncement(ctx context.Context, in *MultiAnnouncementRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_EnableAnnouncement_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) DisableAnnouncement(ctx context.Context, in *MultiAnnouncementRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_DisableAnnouncement_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) AccessibleDetailAnnouncement(ctx context.Context, in *OneAnnouncementRequest, opts ...grpc.CallOption) (*AnnouncementView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnnouncementView)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_AccessibleDetailAnnouncement_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) AccessibleListAnnouncement(ctx context.Context, in *AnnouncementPage, opts ...grpc.CallOption) (*AnnouncementFeed, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnnouncementFeed)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_AccessibleListAnnouncement_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) AddAnnouncement(ctx context.Context, in *AddAnnouncementRequest, opts ...grpc.CallOption) (*AnnouncementDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnnouncementDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_AddAnnouncement_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) AddAnnouncementDraft(ctx context.Context, in *AddAnnouncementDraftRequest, opts ...grpc.CallOption) (*AnnouncementDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnnouncementDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_AddAnnouncementDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) EditAnnouncementDraft(ctx context.Context, in *EditAnnouncementDraftRequest, opts ...grpc.CallOption) (*AnnouncementDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnnouncementDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_EditAnnouncementDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) PublishAnnouncementDraft(ctx context.Context, in *PublishAnnouncementDraftRequest, opts ...grpc.CallOption) (*AnnouncementDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnnouncementDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_PublishAnnouncementDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) DelAnnouncementDraft(ctx context.Context, in *DelAnnouncementDraftRequest, opts ...grpc.CallOption) (*AnnouncementDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnnouncementDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_DelAnnouncementDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) DeprecateAnnouncementVersion(ctx context.Context, in *OneAnnouncementVersionRequest, opts ...grpc.CallOption) (*AnnouncementDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnnouncementDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_DeprecateAnnouncementVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) ActivateAnnouncementVersion(ctx context.Context, in *ActivateAnnouncementVersionRequest, opts ...grpc.CallOption) (*AnnouncementDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnnouncementDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_ActivateAnnouncementVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) DetailAnnouncementVersion(ctx context.Context, in *OneAnnouncementVersionRequest, opts ...grpc.CallOption) (*AnnouncementVersionDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnnouncementVersionDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_DetailAnnouncementVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) MultiAnnouncementVersion(ctx context.Context, in *MultiAnnouncementVersionRequest, opts ...grpc.CallOption) (*AnnouncementVersionMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnnouncementVersionMultiReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_MultiAnnouncementVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) QueryOneAnnouncementVersion(ctx context.Context, in *QueryAnnouncementVersionRequest, opts ...grpc.CallOption) (*AnnouncementVersionDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnnouncementVersionDetailReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_QueryOneAnnouncementVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) QueryAnnouncementVersion(ctx context.Context, in *QueryAnnouncementVersionRequest, opts ...grpc.CallOption) (*AnnouncementVersionRowsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnnouncementVersionRowsReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_QueryAnnouncementVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) CountAnnouncementVersion(ctx context.Context, in *QueryAnnouncementVersionRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_CountAnnouncementVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManageClient) ListAnnouncementVersion(ctx context.Context, in *ListAnnouncementVersionRequest, opts ...grpc.CallOption) (*AnnouncementVersionListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnnouncementVersionListReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManage_ListAnnouncementVersion_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1296,6 +1634,58 @@ type SharedOperationsManageServer interface {
 	MyAddActivitySignups(context.Context, *AnswerInput) (*AnswerView, error)
 	// [免权限] 删除本人的活动报名
 	MyDelActivitySignups(context.Context, *OneActivitySignupsRequest) (*v1.Bool, error)
+	// 恢复运营公告归档
+	RestoreAnnouncement(context.Context, *RestoreAnnouncementRequest) (*AnnouncementDetailReply, error)
+	// 编辑运营公告
+	EditAnnouncement(context.Context, *EditAnnouncementRequest) (*AnnouncementDetailReply, error)
+	// 获取运营公告详情
+	DetailAnnouncement(context.Context, *OneAnnouncementRequest) (*AnnouncementDetailReply, error)
+	// 获取多个运营公告详情
+	MultiAnnouncement(context.Context, *MultiAnnouncementRequest) (*AnnouncementMultiReply, error)
+	// 批量删除运营公告
+	DelAnnouncement(context.Context, *MultiAnnouncementRequest) (*v1.BigNum, error)
+	// 查询单个运营公告
+	QueryOneAnnouncement(context.Context, *QueryAnnouncementRequest) (*AnnouncementDetailReply, error)
+	// 查询运营公告
+	QueryAnnouncement(context.Context, *QueryAnnouncementRequest) (*AnnouncementRowsReply, error)
+	// 查询运营公告数量
+	CountAnnouncement(context.Context, *QueryAnnouncementRequest) (*v1.BigNum, error)
+	// 获取运营公告列表
+	ListAnnouncement(context.Context, *ListAnnouncementRequest) (*AnnouncementListReply, error)
+	// 批量启用运营公告
+	EnableAnnouncement(context.Context, *MultiAnnouncementRequest) (*v1.BigNum, error)
+	// 批量禁用运营公告
+	DisableAnnouncement(context.Context, *MultiAnnouncementRequest) (*v1.BigNum, error)
+	// [免权限] 读取可访问的运营公告
+	AccessibleDetailAnnouncement(context.Context, *OneAnnouncementRequest) (*AnnouncementView, error)
+	// [免权限] 读取可访问的运营公告
+	AccessibleListAnnouncement(context.Context, *AnnouncementPage) (*AnnouncementFeed, error)
+	// 创建资源及首个草稿
+	AddAnnouncement(context.Context, *AddAnnouncementRequest) (*AnnouncementDetailReply, error)
+	// 创建或克隆新草稿
+	AddAnnouncementDraft(context.Context, *AddAnnouncementDraftRequest) (*AnnouncementDetailReply, error)
+	// 完整编辑当前草稿
+	EditAnnouncementDraft(context.Context, *EditAnnouncementDraftRequest) (*AnnouncementDetailReply, error)
+	// 发布当前草稿
+	PublishAnnouncementDraft(context.Context, *PublishAnnouncementDraftRequest) (*AnnouncementDetailReply, error)
+	// 删除当前草稿
+	DelAnnouncementDraft(context.Context, *DelAnnouncementDraftRequest) (*AnnouncementDetailReply, error)
+	// 废弃历史发布版本
+	DeprecateAnnouncementVersion(context.Context, *OneAnnouncementVersionRequest) (*AnnouncementDetailReply, error)
+	// 激活历史发布版本，保留原修订号和当前草稿
+	ActivateAnnouncementVersion(context.Context, *ActivateAnnouncementVersionRequest) (*AnnouncementDetailReply, error)
+	// 获取公告版本详情
+	DetailAnnouncementVersion(context.Context, *OneAnnouncementVersionRequest) (*AnnouncementVersionDetailReply, error)
+	// 获取多个公告版本详情
+	MultiAnnouncementVersion(context.Context, *MultiAnnouncementVersionRequest) (*AnnouncementVersionMultiReply, error)
+	// 查询单个公告版本
+	QueryOneAnnouncementVersion(context.Context, *QueryAnnouncementVersionRequest) (*AnnouncementVersionDetailReply, error)
+	// 查询公告版本
+	QueryAnnouncementVersion(context.Context, *QueryAnnouncementVersionRequest) (*AnnouncementVersionRowsReply, error)
+	// 查询公告版本数量
+	CountAnnouncementVersion(context.Context, *QueryAnnouncementVersionRequest) (*v1.BigNum, error)
+	// 获取公告版本列表
+	ListAnnouncementVersion(context.Context, *ListAnnouncementVersionRequest) (*AnnouncementVersionListReply, error)
 	// 编辑数据 Schema
 	EditDataSchema(context.Context, *EditDataSchemaRequest) (*DataSchemaDetailReply, error)
 	// 获取数据 Schema详情
@@ -1526,6 +1916,84 @@ func (UnimplementedSharedOperationsManageServer) MyAddActivitySignups(context.Co
 }
 func (UnimplementedSharedOperationsManageServer) MyDelActivitySignups(context.Context, *OneActivitySignupsRequest) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method MyDelActivitySignups not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) RestoreAnnouncement(context.Context, *RestoreAnnouncementRequest) (*AnnouncementDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreAnnouncement not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) EditAnnouncement(context.Context, *EditAnnouncementRequest) (*AnnouncementDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditAnnouncement not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) DetailAnnouncement(context.Context, *OneAnnouncementRequest) (*AnnouncementDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailAnnouncement not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) MultiAnnouncement(context.Context, *MultiAnnouncementRequest) (*AnnouncementMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MultiAnnouncement not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) DelAnnouncement(context.Context, *MultiAnnouncementRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelAnnouncement not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) QueryOneAnnouncement(context.Context, *QueryAnnouncementRequest) (*AnnouncementDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryOneAnnouncement not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) QueryAnnouncement(context.Context, *QueryAnnouncementRequest) (*AnnouncementRowsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryAnnouncement not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) CountAnnouncement(context.Context, *QueryAnnouncementRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountAnnouncement not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) ListAnnouncement(context.Context, *ListAnnouncementRequest) (*AnnouncementListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListAnnouncement not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) EnableAnnouncement(context.Context, *MultiAnnouncementRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method EnableAnnouncement not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) DisableAnnouncement(context.Context, *MultiAnnouncementRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DisableAnnouncement not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) AccessibleDetailAnnouncement(context.Context, *OneAnnouncementRequest) (*AnnouncementView, error) {
+	return nil, status.Error(codes.Unimplemented, "method AccessibleDetailAnnouncement not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) AccessibleListAnnouncement(context.Context, *AnnouncementPage) (*AnnouncementFeed, error) {
+	return nil, status.Error(codes.Unimplemented, "method AccessibleListAnnouncement not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) AddAnnouncement(context.Context, *AddAnnouncementRequest) (*AnnouncementDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddAnnouncement not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) AddAnnouncementDraft(context.Context, *AddAnnouncementDraftRequest) (*AnnouncementDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddAnnouncementDraft not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) EditAnnouncementDraft(context.Context, *EditAnnouncementDraftRequest) (*AnnouncementDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditAnnouncementDraft not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) PublishAnnouncementDraft(context.Context, *PublishAnnouncementDraftRequest) (*AnnouncementDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method PublishAnnouncementDraft not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) DelAnnouncementDraft(context.Context, *DelAnnouncementDraftRequest) (*AnnouncementDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelAnnouncementDraft not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) DeprecateAnnouncementVersion(context.Context, *OneAnnouncementVersionRequest) (*AnnouncementDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeprecateAnnouncementVersion not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) ActivateAnnouncementVersion(context.Context, *ActivateAnnouncementVersionRequest) (*AnnouncementDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ActivateAnnouncementVersion not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) DetailAnnouncementVersion(context.Context, *OneAnnouncementVersionRequest) (*AnnouncementVersionDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailAnnouncementVersion not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) MultiAnnouncementVersion(context.Context, *MultiAnnouncementVersionRequest) (*AnnouncementVersionMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MultiAnnouncementVersion not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) QueryOneAnnouncementVersion(context.Context, *QueryAnnouncementVersionRequest) (*AnnouncementVersionDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryOneAnnouncementVersion not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) QueryAnnouncementVersion(context.Context, *QueryAnnouncementVersionRequest) (*AnnouncementVersionRowsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryAnnouncementVersion not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) CountAnnouncementVersion(context.Context, *QueryAnnouncementVersionRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountAnnouncementVersion not implemented")
+}
+func (UnimplementedSharedOperationsManageServer) ListAnnouncementVersion(context.Context, *ListAnnouncementVersionRequest) (*AnnouncementVersionListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListAnnouncementVersion not implemented")
 }
 func (UnimplementedSharedOperationsManageServer) EditDataSchema(context.Context, *EditDataSchemaRequest) (*DataSchemaDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method EditDataSchema not implemented")
@@ -2430,6 +2898,474 @@ func _SharedOperationsManage_MyDelActivitySignups_Handler(srv interface{}, ctx c
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedOperationsManageServer).MyDelActivitySignups(ctx, req.(*OneActivitySignupsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_RestoreAnnouncement_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreAnnouncementRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).RestoreAnnouncement(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_RestoreAnnouncement_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).RestoreAnnouncement(ctx, req.(*RestoreAnnouncementRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_EditAnnouncement_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditAnnouncementRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).EditAnnouncement(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_EditAnnouncement_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).EditAnnouncement(ctx, req.(*EditAnnouncementRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_DetailAnnouncement_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneAnnouncementRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).DetailAnnouncement(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_DetailAnnouncement_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).DetailAnnouncement(ctx, req.(*OneAnnouncementRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_MultiAnnouncement_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiAnnouncementRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).MultiAnnouncement(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_MultiAnnouncement_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).MultiAnnouncement(ctx, req.(*MultiAnnouncementRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_DelAnnouncement_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiAnnouncementRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).DelAnnouncement(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_DelAnnouncement_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).DelAnnouncement(ctx, req.(*MultiAnnouncementRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_QueryOneAnnouncement_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryAnnouncementRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).QueryOneAnnouncement(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_QueryOneAnnouncement_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).QueryOneAnnouncement(ctx, req.(*QueryAnnouncementRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_QueryAnnouncement_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryAnnouncementRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).QueryAnnouncement(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_QueryAnnouncement_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).QueryAnnouncement(ctx, req.(*QueryAnnouncementRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_CountAnnouncement_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryAnnouncementRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).CountAnnouncement(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_CountAnnouncement_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).CountAnnouncement(ctx, req.(*QueryAnnouncementRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_ListAnnouncement_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAnnouncementRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).ListAnnouncement(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_ListAnnouncement_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).ListAnnouncement(ctx, req.(*ListAnnouncementRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_EnableAnnouncement_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiAnnouncementRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).EnableAnnouncement(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_EnableAnnouncement_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).EnableAnnouncement(ctx, req.(*MultiAnnouncementRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_DisableAnnouncement_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiAnnouncementRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).DisableAnnouncement(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_DisableAnnouncement_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).DisableAnnouncement(ctx, req.(*MultiAnnouncementRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_AccessibleDetailAnnouncement_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneAnnouncementRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).AccessibleDetailAnnouncement(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_AccessibleDetailAnnouncement_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).AccessibleDetailAnnouncement(ctx, req.(*OneAnnouncementRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_AccessibleListAnnouncement_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AnnouncementPage)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).AccessibleListAnnouncement(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_AccessibleListAnnouncement_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).AccessibleListAnnouncement(ctx, req.(*AnnouncementPage))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_AddAnnouncement_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddAnnouncementRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).AddAnnouncement(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_AddAnnouncement_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).AddAnnouncement(ctx, req.(*AddAnnouncementRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_AddAnnouncementDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddAnnouncementDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).AddAnnouncementDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_AddAnnouncementDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).AddAnnouncementDraft(ctx, req.(*AddAnnouncementDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_EditAnnouncementDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditAnnouncementDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).EditAnnouncementDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_EditAnnouncementDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).EditAnnouncementDraft(ctx, req.(*EditAnnouncementDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_PublishAnnouncementDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PublishAnnouncementDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).PublishAnnouncementDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_PublishAnnouncementDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).PublishAnnouncementDraft(ctx, req.(*PublishAnnouncementDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_DelAnnouncementDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DelAnnouncementDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).DelAnnouncementDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_DelAnnouncementDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).DelAnnouncementDraft(ctx, req.(*DelAnnouncementDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_DeprecateAnnouncementVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneAnnouncementVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).DeprecateAnnouncementVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_DeprecateAnnouncementVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).DeprecateAnnouncementVersion(ctx, req.(*OneAnnouncementVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_ActivateAnnouncementVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ActivateAnnouncementVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).ActivateAnnouncementVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_ActivateAnnouncementVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).ActivateAnnouncementVersion(ctx, req.(*ActivateAnnouncementVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_DetailAnnouncementVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneAnnouncementVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).DetailAnnouncementVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_DetailAnnouncementVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).DetailAnnouncementVersion(ctx, req.(*OneAnnouncementVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_MultiAnnouncementVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiAnnouncementVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).MultiAnnouncementVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_MultiAnnouncementVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).MultiAnnouncementVersion(ctx, req.(*MultiAnnouncementVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_QueryOneAnnouncementVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryAnnouncementVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).QueryOneAnnouncementVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_QueryOneAnnouncementVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).QueryOneAnnouncementVersion(ctx, req.(*QueryAnnouncementVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_QueryAnnouncementVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryAnnouncementVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).QueryAnnouncementVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_QueryAnnouncementVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).QueryAnnouncementVersion(ctx, req.(*QueryAnnouncementVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_CountAnnouncementVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryAnnouncementVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).CountAnnouncementVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_CountAnnouncementVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).CountAnnouncementVersion(ctx, req.(*QueryAnnouncementVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManage_ListAnnouncementVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAnnouncementVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManageServer).ListAnnouncementVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManage_ListAnnouncementVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManageServer).ListAnnouncementVersion(ctx, req.(*ListAnnouncementVersionRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -3486,6 +4422,110 @@ var SharedOperationsManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "MyDelActivitySignups",
 			Handler:    _SharedOperationsManage_MyDelActivitySignups_Handler,
+		},
+		{
+			MethodName: "RestoreAnnouncement",
+			Handler:    _SharedOperationsManage_RestoreAnnouncement_Handler,
+		},
+		{
+			MethodName: "EditAnnouncement",
+			Handler:    _SharedOperationsManage_EditAnnouncement_Handler,
+		},
+		{
+			MethodName: "DetailAnnouncement",
+			Handler:    _SharedOperationsManage_DetailAnnouncement_Handler,
+		},
+		{
+			MethodName: "MultiAnnouncement",
+			Handler:    _SharedOperationsManage_MultiAnnouncement_Handler,
+		},
+		{
+			MethodName: "DelAnnouncement",
+			Handler:    _SharedOperationsManage_DelAnnouncement_Handler,
+		},
+		{
+			MethodName: "QueryOneAnnouncement",
+			Handler:    _SharedOperationsManage_QueryOneAnnouncement_Handler,
+		},
+		{
+			MethodName: "QueryAnnouncement",
+			Handler:    _SharedOperationsManage_QueryAnnouncement_Handler,
+		},
+		{
+			MethodName: "CountAnnouncement",
+			Handler:    _SharedOperationsManage_CountAnnouncement_Handler,
+		},
+		{
+			MethodName: "ListAnnouncement",
+			Handler:    _SharedOperationsManage_ListAnnouncement_Handler,
+		},
+		{
+			MethodName: "EnableAnnouncement",
+			Handler:    _SharedOperationsManage_EnableAnnouncement_Handler,
+		},
+		{
+			MethodName: "DisableAnnouncement",
+			Handler:    _SharedOperationsManage_DisableAnnouncement_Handler,
+		},
+		{
+			MethodName: "AccessibleDetailAnnouncement",
+			Handler:    _SharedOperationsManage_AccessibleDetailAnnouncement_Handler,
+		},
+		{
+			MethodName: "AccessibleListAnnouncement",
+			Handler:    _SharedOperationsManage_AccessibleListAnnouncement_Handler,
+		},
+		{
+			MethodName: "AddAnnouncement",
+			Handler:    _SharedOperationsManage_AddAnnouncement_Handler,
+		},
+		{
+			MethodName: "AddAnnouncementDraft",
+			Handler:    _SharedOperationsManage_AddAnnouncementDraft_Handler,
+		},
+		{
+			MethodName: "EditAnnouncementDraft",
+			Handler:    _SharedOperationsManage_EditAnnouncementDraft_Handler,
+		},
+		{
+			MethodName: "PublishAnnouncementDraft",
+			Handler:    _SharedOperationsManage_PublishAnnouncementDraft_Handler,
+		},
+		{
+			MethodName: "DelAnnouncementDraft",
+			Handler:    _SharedOperationsManage_DelAnnouncementDraft_Handler,
+		},
+		{
+			MethodName: "DeprecateAnnouncementVersion",
+			Handler:    _SharedOperationsManage_DeprecateAnnouncementVersion_Handler,
+		},
+		{
+			MethodName: "ActivateAnnouncementVersion",
+			Handler:    _SharedOperationsManage_ActivateAnnouncementVersion_Handler,
+		},
+		{
+			MethodName: "DetailAnnouncementVersion",
+			Handler:    _SharedOperationsManage_DetailAnnouncementVersion_Handler,
+		},
+		{
+			MethodName: "MultiAnnouncementVersion",
+			Handler:    _SharedOperationsManage_MultiAnnouncementVersion_Handler,
+		},
+		{
+			MethodName: "QueryOneAnnouncementVersion",
+			Handler:    _SharedOperationsManage_QueryOneAnnouncementVersion_Handler,
+		},
+		{
+			MethodName: "QueryAnnouncementVersion",
+			Handler:    _SharedOperationsManage_QueryAnnouncementVersion_Handler,
+		},
+		{
+			MethodName: "CountAnnouncementVersion",
+			Handler:    _SharedOperationsManage_CountAnnouncementVersion_Handler,
+		},
+		{
+			MethodName: "ListAnnouncementVersion",
+			Handler:    _SharedOperationsManage_ListAnnouncementVersion_Handler,
 		},
 		{
 			MethodName: "EditDataSchema",

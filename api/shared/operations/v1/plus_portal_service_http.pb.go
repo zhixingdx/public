@@ -17,10 +17,16 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
+const OperationSharedOperationsPortalPlusAccessibleDetailAnnouncement = "/api.shared.operations.SharedOperationsPortalPlus/AccessibleDetailAnnouncement"
+const OperationSharedOperationsPortalPlusAccessibleListAnnouncement = "/api.shared.operations.SharedOperationsPortalPlus/AccessibleListAnnouncement"
 const OperationSharedOperationsPortalPlusGuestAddActivitySignups = "/api.shared.operations.SharedOperationsPortalPlus/GuestAddActivitySignups"
 const OperationSharedOperationsPortalPlusGuestAddFormData = "/api.shared.operations.SharedOperationsPortalPlus/GuestAddFormData"
 
 type SharedOperationsPortalPlusHTTPServer interface {
+	// AccessibleDetailAnnouncement [免权限] 登录成员按当前身份读取已发布公告
+	AccessibleDetailAnnouncement(context.Context, *OneAnnouncementRequest) (*AnnouncementView, error)
+	// AccessibleListAnnouncement [免权限] 登录成员按当前身份查询已发布公告
+	AccessibleListAnnouncement(context.Context, *AnnouncementPage) (*AnnouncementFeed, error)
 	// GuestAddActivitySignups [免鉴权] 游客活动报名
 	GuestAddActivitySignups(context.Context, *AnswerInput) (*GuestReceipt, error)
 	// GuestAddFormData [免鉴权] 游客填写表单
@@ -29,8 +35,48 @@ type SharedOperationsPortalPlusHTTPServer interface {
 
 func RegisterSharedOperationsPortalPlusHTTPServer(s *http.Server, srv SharedOperationsPortalPlusHTTPServer) {
 	r := s.Route("/")
+	r.Handle("GET", "/api/shared/operations/portal/announcement/accessible/detail", _SharedOperationsPortalPlus_AccessibleDetailAnnouncement1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/portal/announcement/accessible/list", _SharedOperationsPortalPlus_AccessibleListAnnouncement1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/portal/activitySignups/guest/add", _SharedOperationsPortalPlus_GuestAddActivitySignups0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/portal/formData/guest/add", _SharedOperationsPortalPlus_GuestAddFormData0_HTTP_Handler(srv))
+}
+
+func _SharedOperationsPortalPlus_AccessibleDetailAnnouncement1_HTTP_Handler(srv SharedOperationsPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneAnnouncementRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsPortalPlusAccessibleDetailAnnouncement)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AccessibleDetailAnnouncement(ctx, req.(*OneAnnouncementRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AnnouncementView)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsPortalPlus_AccessibleListAnnouncement1_HTTP_Handler(srv SharedOperationsPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AnnouncementPage
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsPortalPlusAccessibleListAnnouncement)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AccessibleListAnnouncement(ctx, req.(*AnnouncementPage))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AnnouncementFeed)
+		return ctx.Result(200, reply)
+	}
 }
 
 func _SharedOperationsPortalPlus_GuestAddActivitySignups0_HTTP_Handler(srv SharedOperationsPortalPlusHTTPServer) func(ctx http.Context) error {
@@ -72,6 +118,10 @@ func _SharedOperationsPortalPlus_GuestAddFormData0_HTTP_Handler(srv SharedOperat
 }
 
 type SharedOperationsPortalPlusHTTPClient interface {
+	// AccessibleDetailAnnouncement [免权限] 登录成员按当前身份读取已发布公告
+	AccessibleDetailAnnouncement(ctx context.Context, req *OneAnnouncementRequest, opts ...http.CallOption) (rsp *AnnouncementView, err error)
+	// AccessibleListAnnouncement [免权限] 登录成员按当前身份查询已发布公告
+	AccessibleListAnnouncement(ctx context.Context, req *AnnouncementPage, opts ...http.CallOption) (rsp *AnnouncementFeed, err error)
 	// GuestAddActivitySignups [免鉴权] 游客活动报名
 	GuestAddActivitySignups(ctx context.Context, req *AnswerInput, opts ...http.CallOption) (rsp *GuestReceipt, err error)
 	// GuestAddFormData [免鉴权] 游客填写表单
@@ -84,6 +134,41 @@ type SharedOperationsPortalPlusHTTPClientImpl struct {
 
 func NewSharedOperationsPortalPlusHTTPClient(client *http.Client) SharedOperationsPortalPlusHTTPClient {
 	return &SharedOperationsPortalPlusHTTPClientImpl{client}
+}
+
+// AccessibleDetailAnnouncement [免权限] 登录成员按当前身份读取已发布公告
+func (c *SharedOperationsPortalPlusHTTPClientImpl) AccessibleDetailAnnouncement(ctx context.Context, in *OneAnnouncementRequest, opts ...http.CallOption) (*AnnouncementView, error) {
+	var out AnnouncementView
+	pattern := "/api/shared/operations/portal/announcement/accessible/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedOperationsPortalPlusAccessibleDetailAnnouncement),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AccessibleListAnnouncement [免权限] 登录成员按当前身份查询已发布公告
+func (c *SharedOperationsPortalPlusHTTPClientImpl) AccessibleListAnnouncement(ctx context.Context, in *AnnouncementPage, opts ...http.CallOption) (*AnnouncementFeed, error) {
+	var out AnnouncementFeed
+	pattern := "/api/shared/operations/portal/announcement/accessible/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsPortalPlusAccessibleListAnnouncement),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
 }
 
 // GuestAddActivitySignups [免鉴权] 游客活动报名

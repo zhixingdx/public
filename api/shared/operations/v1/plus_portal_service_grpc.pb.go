@@ -19,8 +19,10 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SharedOperationsPortalPlus_GuestAddActivitySignups_FullMethodName = "/api.shared.operations.SharedOperationsPortalPlus/GuestAddActivitySignups"
-	SharedOperationsPortalPlus_GuestAddFormData_FullMethodName        = "/api.shared.operations.SharedOperationsPortalPlus/GuestAddFormData"
+	SharedOperationsPortalPlus_AccessibleDetailAnnouncement_FullMethodName = "/api.shared.operations.SharedOperationsPortalPlus/AccessibleDetailAnnouncement"
+	SharedOperationsPortalPlus_AccessibleListAnnouncement_FullMethodName   = "/api.shared.operations.SharedOperationsPortalPlus/AccessibleListAnnouncement"
+	SharedOperationsPortalPlus_GuestAddActivitySignups_FullMethodName      = "/api.shared.operations.SharedOperationsPortalPlus/GuestAddActivitySignups"
+	SharedOperationsPortalPlus_GuestAddFormData_FullMethodName             = "/api.shared.operations.SharedOperationsPortalPlus/GuestAddFormData"
 )
 
 // SharedOperationsPortalPlusClient is the client API for SharedOperationsPortalPlus service.
@@ -29,6 +31,10 @@ const (
 //
 // 成员门户提供站点查询、报名和答卷。
 type SharedOperationsPortalPlusClient interface {
+	// [免权限] 登录成员按当前身份读取已发布公告
+	AccessibleDetailAnnouncement(ctx context.Context, in *OneAnnouncementRequest, opts ...grpc.CallOption) (*AnnouncementView, error)
+	// [免权限] 登录成员按当前身份查询已发布公告
+	AccessibleListAnnouncement(ctx context.Context, in *AnnouncementPage, opts ...grpc.CallOption) (*AnnouncementFeed, error)
 	// [免鉴权] 游客活动报名
 	GuestAddActivitySignups(ctx context.Context, in *AnswerInput, opts ...grpc.CallOption) (*GuestReceipt, error)
 	// [免鉴权] 游客填写表单
@@ -41,6 +47,26 @@ type sharedOperationsPortalPlusClient struct {
 
 func NewSharedOperationsPortalPlusClient(cc grpc.ClientConnInterface) SharedOperationsPortalPlusClient {
 	return &sharedOperationsPortalPlusClient{cc}
+}
+
+func (c *sharedOperationsPortalPlusClient) AccessibleDetailAnnouncement(ctx context.Context, in *OneAnnouncementRequest, opts ...grpc.CallOption) (*AnnouncementView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnnouncementView)
+	err := c.cc.Invoke(ctx, SharedOperationsPortalPlus_AccessibleDetailAnnouncement_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsPortalPlusClient) AccessibleListAnnouncement(ctx context.Context, in *AnnouncementPage, opts ...grpc.CallOption) (*AnnouncementFeed, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnnouncementFeed)
+	err := c.cc.Invoke(ctx, SharedOperationsPortalPlus_AccessibleListAnnouncement_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *sharedOperationsPortalPlusClient) GuestAddActivitySignups(ctx context.Context, in *AnswerInput, opts ...grpc.CallOption) (*GuestReceipt, error) {
@@ -69,6 +95,10 @@ func (c *sharedOperationsPortalPlusClient) GuestAddFormData(ctx context.Context,
 //
 // 成员门户提供站点查询、报名和答卷。
 type SharedOperationsPortalPlusServer interface {
+	// [免权限] 登录成员按当前身份读取已发布公告
+	AccessibleDetailAnnouncement(context.Context, *OneAnnouncementRequest) (*AnnouncementView, error)
+	// [免权限] 登录成员按当前身份查询已发布公告
+	AccessibleListAnnouncement(context.Context, *AnnouncementPage) (*AnnouncementFeed, error)
 	// [免鉴权] 游客活动报名
 	GuestAddActivitySignups(context.Context, *AnswerInput) (*GuestReceipt, error)
 	// [免鉴权] 游客填写表单
@@ -83,6 +113,12 @@ type SharedOperationsPortalPlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSharedOperationsPortalPlusServer struct{}
 
+func (UnimplementedSharedOperationsPortalPlusServer) AccessibleDetailAnnouncement(context.Context, *OneAnnouncementRequest) (*AnnouncementView, error) {
+	return nil, status.Error(codes.Unimplemented, "method AccessibleDetailAnnouncement not implemented")
+}
+func (UnimplementedSharedOperationsPortalPlusServer) AccessibleListAnnouncement(context.Context, *AnnouncementPage) (*AnnouncementFeed, error) {
+	return nil, status.Error(codes.Unimplemented, "method AccessibleListAnnouncement not implemented")
+}
 func (UnimplementedSharedOperationsPortalPlusServer) GuestAddActivitySignups(context.Context, *AnswerInput) (*GuestReceipt, error) {
 	return nil, status.Error(codes.Unimplemented, "method GuestAddActivitySignups not implemented")
 }
@@ -109,6 +145,42 @@ func RegisterSharedOperationsPortalPlusServer(s grpc.ServiceRegistrar, srv Share
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&SharedOperationsPortalPlus_ServiceDesc, srv)
+}
+
+func _SharedOperationsPortalPlus_AccessibleDetailAnnouncement_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneAnnouncementRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsPortalPlusServer).AccessibleDetailAnnouncement(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsPortalPlus_AccessibleDetailAnnouncement_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsPortalPlusServer).AccessibleDetailAnnouncement(ctx, req.(*OneAnnouncementRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsPortalPlus_AccessibleListAnnouncement_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AnnouncementPage)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsPortalPlusServer).AccessibleListAnnouncement(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsPortalPlus_AccessibleListAnnouncement_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsPortalPlusServer).AccessibleListAnnouncement(ctx, req.(*AnnouncementPage))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _SharedOperationsPortalPlus_GuestAddActivitySignups_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -154,6 +226,14 @@ var SharedOperationsPortalPlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.shared.operations.SharedOperationsPortalPlus",
 	HandlerType: (*SharedOperationsPortalPlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "AccessibleDetailAnnouncement",
+			Handler:    _SharedOperationsPortalPlus_AccessibleDetailAnnouncement_Handler,
+		},
+		{
+			MethodName: "AccessibleListAnnouncement",
+			Handler:    _SharedOperationsPortalPlus_AccessibleListAnnouncement_Handler,
+		},
 		{
 			MethodName: "GuestAddActivitySignups",
 			Handler:    _SharedOperationsPortalPlus_GuestAddActivitySignups_Handler,
