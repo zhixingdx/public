@@ -1,5 +1,6 @@
 """检查 Shared Helm 的服务依赖与员工、成员路由。运行需要 Helm 和 PyYAML。"""
 import json
+import re
 import subprocess
 import unittest
 from pathlib import Path
@@ -77,3 +78,29 @@ class SharedChartTest(unittest.TestCase):
         self.assertNotIn(prefix + "preRegistration/claim", route["uris"])
         self.assertFalse(any(path.startswith(prefix + "terminal/") for path in route["uris"]))
         self.assertFalse(rules["shared-facility-portal"]["enabled"])
+
+
+    def test_resource_employee_routes(self):
+        rendered = subprocess.check_output([
+            "helm", "template", "shared", str(CHART), "-n", "dev-shared",
+            "--set", "services.resource.enabled=true,redis.address=redis:6379",
+            "--set", "gateway.manageHost=manage.test,gateway.portalHost=portal.test",
+        ], text=True)
+        docs = {(doc["kind"], doc["metadata"]["name"]): doc for doc in yaml.safe_load_all(rendered) if doc}
+        ports = docs["Service", "shared-resource"]["spec"]["ports"]
+        self.assertIn({"name": "manage", "port": 11108, "targetPort": "manage"}, ports)
+        config = yaml.safe_load(docs["ConfigMap", "shared-resource-config"]["data"]["config.yaml"])
+        self.assertEqual(config["manageAuth"], {"type": "iam", "addr": config["services"]["base-iam"]})
+        rules = json.loads(docs["ConfigMap", "shared-routes"]["data"]["apply.json"])["rules"]
+        by_id = {rule["id"]: rule for rule in rules}
+        route = by_id["shared-resource-manage"]["value"]
+        self.assertEqual(route["hosts"], ["manage.test"])
+        self.assertEqual(route["upstream"]["nodes"][0]["port"], 11108)
+        self.assertNotIn("regex_uri", route["plugins"]["proxy-rewrite"])
+        self.assertFalse(by_id["shared-resource-portal"]["enabled"])
+        # 当前员工业务契约的路径须完整保留，健康探针由集群单独处理。
+        api = CHART.parents[2] / "backend/api/shared/resource/v1"
+        paths = set()
+        for source in ("auto_service.proto", "plus_service.proto"):
+            paths.update(re.findall(r'(?:get|post|put|delete|patch)\s*:\s*"([^"]+)"', (api / source).read_text()))
+        self.assertEqual(set(route["uris"]), paths - {"/api/shared/resource/manage/health"})

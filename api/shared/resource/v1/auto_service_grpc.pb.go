@@ -24,7 +24,11 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SharedResourceManage_Health_FullMethodName = "/api.shared.resource.SharedResourceManage/Health"
+	SharedResourceManage_Health_FullMethodName                 = "/api.shared.resource.SharedResourceManage/Health"
+	SharedResourceManage_EditTenantFile_FullMethodName         = "/api.shared.resource.SharedResourceManage/EditTenantFile"
+	SharedResourceManage_AddTenantFileCategory_FullMethodName  = "/api.shared.resource.SharedResourceManage/AddTenantFileCategory"
+	SharedResourceManage_EditTenantFileCategory_FullMethodName = "/api.shared.resource.SharedResourceManage/EditTenantFileCategory"
+	SharedResourceManage_ListTenantFileCategory_FullMethodName = "/api.shared.resource.SharedResourceManage/ListTenantFileCategory"
 )
 
 // SharedResourceManageClient is the client API for SharedResourceManage service.
@@ -33,6 +37,14 @@ const (
 type SharedResourceManageClient interface {
 	// 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
+	// 编辑租户文件
+	EditTenantFile(ctx context.Context, in *EditTenantFileRequest, opts ...grpc.CallOption) (*TenantFileDetailReply, error)
+	// 添加资料分类
+	AddTenantFileCategory(ctx context.Context, in *AddTenantFileCategoryRequest, opts ...grpc.CallOption) (*TenantFileCategoryDetailReply, error)
+	// 编辑资料分类
+	EditTenantFileCategory(ctx context.Context, in *EditTenantFileCategoryRequest, opts ...grpc.CallOption) (*TenantFileCategoryDetailReply, error)
+	// 获取资料分类列表
+	ListTenantFileCategory(ctx context.Context, in *ListTenantFileCategoryRequest, opts ...grpc.CallOption) (*TenantFileCategoryListReply, error)
 }
 
 type sharedResourceManageClient struct {
@@ -53,12 +65,60 @@ func (c *sharedResourceManageClient) Health(ctx context.Context, in *emptypb.Emp
 	return out, nil
 }
 
+func (c *sharedResourceManageClient) EditTenantFile(ctx context.Context, in *EditTenantFileRequest, opts ...grpc.CallOption) (*TenantFileDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TenantFileDetailReply)
+	err := c.cc.Invoke(ctx, SharedResourceManage_EditTenantFile_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedResourceManageClient) AddTenantFileCategory(ctx context.Context, in *AddTenantFileCategoryRequest, opts ...grpc.CallOption) (*TenantFileCategoryDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TenantFileCategoryDetailReply)
+	err := c.cc.Invoke(ctx, SharedResourceManage_AddTenantFileCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedResourceManageClient) EditTenantFileCategory(ctx context.Context, in *EditTenantFileCategoryRequest, opts ...grpc.CallOption) (*TenantFileCategoryDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TenantFileCategoryDetailReply)
+	err := c.cc.Invoke(ctx, SharedResourceManage_EditTenantFileCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedResourceManageClient) ListTenantFileCategory(ctx context.Context, in *ListTenantFileCategoryRequest, opts ...grpc.CallOption) (*TenantFileCategoryListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TenantFileCategoryListReply)
+	err := c.cc.Invoke(ctx, SharedResourceManage_ListTenantFileCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedResourceManageServer is the server API for SharedResourceManage service.
 // All implementations must embed UnimplementedSharedResourceManageServer
 // for forward compatibility.
 type SharedResourceManageServer interface {
 	// 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
+	// 编辑租户文件
+	EditTenantFile(context.Context, *EditTenantFileRequest) (*TenantFileDetailReply, error)
+	// 添加资料分类
+	AddTenantFileCategory(context.Context, *AddTenantFileCategoryRequest) (*TenantFileCategoryDetailReply, error)
+	// 编辑资料分类
+	EditTenantFileCategory(context.Context, *EditTenantFileCategoryRequest) (*TenantFileCategoryDetailReply, error)
+	// 获取资料分类列表
+	ListTenantFileCategory(context.Context, *ListTenantFileCategoryRequest) (*TenantFileCategoryListReply, error)
 	mustEmbedUnimplementedSharedResourceManageServer()
 }
 
@@ -71,6 +131,18 @@ type UnimplementedSharedResourceManageServer struct{}
 
 func (UnimplementedSharedResourceManageServer) Health(context.Context, *emptypb.Empty) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method Health not implemented")
+}
+func (UnimplementedSharedResourceManageServer) EditTenantFile(context.Context, *EditTenantFileRequest) (*TenantFileDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditTenantFile not implemented")
+}
+func (UnimplementedSharedResourceManageServer) AddTenantFileCategory(context.Context, *AddTenantFileCategoryRequest) (*TenantFileCategoryDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddTenantFileCategory not implemented")
+}
+func (UnimplementedSharedResourceManageServer) EditTenantFileCategory(context.Context, *EditTenantFileCategoryRequest) (*TenantFileCategoryDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditTenantFileCategory not implemented")
+}
+func (UnimplementedSharedResourceManageServer) ListTenantFileCategory(context.Context, *ListTenantFileCategoryRequest) (*TenantFileCategoryListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListTenantFileCategory not implemented")
 }
 func (UnimplementedSharedResourceManageServer) mustEmbedUnimplementedSharedResourceManageServer() {}
 func (UnimplementedSharedResourceManageServer) testEmbeddedByValue()                              {}
@@ -111,6 +183,78 @@ func _SharedResourceManage_Health_Handler(srv interface{}, ctx context.Context, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedResourceManage_EditTenantFile_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditTenantFileRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedResourceManageServer).EditTenantFile(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedResourceManage_EditTenantFile_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedResourceManageServer).EditTenantFile(ctx, req.(*EditTenantFileRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedResourceManage_AddTenantFileCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddTenantFileCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedResourceManageServer).AddTenantFileCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedResourceManage_AddTenantFileCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedResourceManageServer).AddTenantFileCategory(ctx, req.(*AddTenantFileCategoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedResourceManage_EditTenantFileCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditTenantFileCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedResourceManageServer).EditTenantFileCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedResourceManage_EditTenantFileCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedResourceManageServer).EditTenantFileCategory(ctx, req.(*EditTenantFileCategoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedResourceManage_ListTenantFileCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListTenantFileCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedResourceManageServer).ListTenantFileCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedResourceManage_ListTenantFileCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedResourceManageServer).ListTenantFileCategory(ctx, req.(*ListTenantFileCategoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedResourceManage_ServiceDesc is the grpc.ServiceDesc for SharedResourceManage service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -121,6 +265,22 @@ var SharedResourceManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Health",
 			Handler:    _SharedResourceManage_Health_Handler,
+		},
+		{
+			MethodName: "EditTenantFile",
+			Handler:    _SharedResourceManage_EditTenantFile_Handler,
+		},
+		{
+			MethodName: "AddTenantFileCategory",
+			Handler:    _SharedResourceManage_AddTenantFileCategory_Handler,
+		},
+		{
+			MethodName: "EditTenantFileCategory",
+			Handler:    _SharedResourceManage_EditTenantFileCategory_Handler,
+		},
+		{
+			MethodName: "ListTenantFileCategory",
+			Handler:    _SharedResourceManage_ListTenantFileCategory_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -35,8 +35,6 @@ const (
 	SharedResourceManagePlus_DownloadPersonalFile_FullMethodName   = "/api.shared.resource.SharedResourceManagePlus/DownloadPersonalFile"
 	SharedResourceManagePlus_DownloadFolder_FullMethodName         = "/api.shared.resource.SharedResourceManagePlus/DownloadFolder"
 	SharedResourceManagePlus_OpenNoteSession_FullMethodName        = "/api.shared.resource.SharedResourceManagePlus/OpenNoteSession"
-	SharedResourceManagePlus_ListCategories_FullMethodName         = "/api.shared.resource.SharedResourceManagePlus/ListCategories"
-	SharedResourceManagePlus_SaveCategory_FullMethodName           = "/api.shared.resource.SharedResourceManagePlus/SaveCategory"
 	SharedResourceManagePlus_TrashCategory_FullMethodName          = "/api.shared.resource.SharedResourceManagePlus/TrashCategory"
 	SharedResourceManagePlus_RestoreCategory_FullMethodName        = "/api.shared.resource.SharedResourceManagePlus/RestoreCategory"
 	SharedResourceManagePlus_SubmitFile_FullMethodName             = "/api.shared.resource.SharedResourceManagePlus/SubmitFile"
@@ -85,10 +83,6 @@ type SharedResourceManagePlusClient interface {
 	DownloadFolder(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*DownloadPermit, error)
 	// 签发当前主体的协同会话。
 	OpenNoteSession(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*NoteSession, error)
-	// 分页查阅本租户资料分类。
-	ListCategories(ctx context.Context, in *LibrarySelection, opts ...grpc.CallOption) (*CategoryPage, error)
-	// 管理员维护组织资料分类。
-	SaveCategory(ctx context.Context, in *CategoryInput, opts ...grpc.CallOption) (*CategoryItem, error)
 	// 管理员归档空分类。
 	TrashCategory(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*CommandResult, error)
 	// 管理员找回资料分类。
@@ -279,26 +273,6 @@ func (c *sharedResourceManagePlusClient) OpenNoteSession(ctx context.Context, in
 	return out, nil
 }
 
-func (c *sharedResourceManagePlusClient) ListCategories(ctx context.Context, in *LibrarySelection, opts ...grpc.CallOption) (*CategoryPage, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(CategoryPage)
-	err := c.cc.Invoke(ctx, SharedResourceManagePlus_ListCategories_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedResourceManagePlusClient) SaveCategory(ctx context.Context, in *CategoryInput, opts ...grpc.CallOption) (*CategoryItem, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(CategoryItem)
-	err := c.cc.Invoke(ctx, SharedResourceManagePlus_SaveCategory_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *sharedResourceManagePlusClient) TrashCategory(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*CommandResult, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CommandResult)
@@ -435,10 +409,6 @@ type SharedResourceManagePlusServer interface {
 	DownloadFolder(context.Context, *ResourceKey) (*DownloadPermit, error)
 	// 签发当前主体的协同会话。
 	OpenNoteSession(context.Context, *ResourceKey) (*NoteSession, error)
-	// 分页查阅本租户资料分类。
-	ListCategories(context.Context, *LibrarySelection) (*CategoryPage, error)
-	// 管理员维护组织资料分类。
-	SaveCategory(context.Context, *CategoryInput) (*CategoryItem, error)
 	// 管理员归档空分类。
 	TrashCategory(context.Context, *ResourceKey) (*CommandResult, error)
 	// 管理员找回资料分类。
@@ -516,12 +486,6 @@ func (UnimplementedSharedResourceManagePlusServer) DownloadFolder(context.Contex
 }
 func (UnimplementedSharedResourceManagePlusServer) OpenNoteSession(context.Context, *ResourceKey) (*NoteSession, error) {
 	return nil, status.Error(codes.Unimplemented, "method OpenNoteSession not implemented")
-}
-func (UnimplementedSharedResourceManagePlusServer) ListCategories(context.Context, *LibrarySelection) (*CategoryPage, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListCategories not implemented")
-}
-func (UnimplementedSharedResourceManagePlusServer) SaveCategory(context.Context, *CategoryInput) (*CategoryItem, error) {
-	return nil, status.Error(codes.Unimplemented, "method SaveCategory not implemented")
 }
 func (UnimplementedSharedResourceManagePlusServer) TrashCategory(context.Context, *ResourceKey) (*CommandResult, error) {
 	return nil, status.Error(codes.Unimplemented, "method TrashCategory not implemented")
@@ -863,42 +827,6 @@ func _SharedResourceManagePlus_OpenNoteSession_Handler(srv interface{}, ctx cont
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedResourceManagePlus_ListCategories_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(LibrarySelection)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedResourceManagePlusServer).ListCategories(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedResourceManagePlus_ListCategories_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedResourceManagePlusServer).ListCategories(ctx, req.(*LibrarySelection))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedResourceManagePlus_SaveCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CategoryInput)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedResourceManagePlusServer).SaveCategory(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedResourceManagePlus_SaveCategory_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedResourceManagePlusServer).SaveCategory(ctx, req.(*CategoryInput))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _SharedResourceManagePlus_TrashCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ResourceKey)
 	if err := dec(in); err != nil {
@@ -1149,14 +1077,6 @@ var SharedResourceManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "OpenNoteSession",
 			Handler:    _SharedResourceManagePlus_OpenNoteSession_Handler,
-		},
-		{
-			MethodName: "ListCategories",
-			Handler:    _SharedResourceManagePlus_ListCategories_Handler,
-		},
-		{
-			MethodName: "SaveCategory",
-			Handler:    _SharedResourceManagePlus_SaveCategory_Handler,
 		},
 		{
 			MethodName: "TrashCategory",

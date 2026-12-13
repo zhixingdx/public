@@ -31,7 +31,7 @@ helm upgrade --install shared deploy/k8s/shared -n dev-shared --create-namespace
 | 服务 | 员工 Manage 上游 | 成员入口及待处理事项 |
 | --- | --- | --- |
 | calendar | 日历的员工 Portal 监听器 | 当前个人日历也以员工身份为主体。成员日历需独立定义访问权限。 |
-| resource | 个人文件、资料库等员工接口 | 成员资料库有受信内网 gRPC 契约。对外提供成员读取需要接入 shared-member。 |
+| resource | 27 个员工动作直达 Manage 11108 | 成员资料库有受信内网 gRPC 契约。对外提供成员读取需要接入 shared-member。 |
 | content | 员工域名直达 Manage 11102，站点域名直达 Portal 12102 | 配置完成租户鉴权迁移的镜像后启用。员工 IAM 按当前租户及动作授权。成员可见性依赖 shared-member，互动账号仍依赖 base-user。 |
 | facility | 43 个员工动作直达 Manage 11113 | 设备配对、心跳、终端凭据和终端运行业务通过内网 Service 的同一 Manage 监听器访问。 |
 | ai | 支持租户员工 IAM 的配置和个人业务接口 | 受限令牌调用、A2A 与语音运行入口保留在内网。员工历史与成员历史的归属需按身份区分。 |

@@ -463,13 +463,14 @@ frontend:
       - public/view/entityContent
 resource:
   manage:
-    listener: portal
-    upstreamPrefix: portal
+    listener: manage
+    upstreamPrefix: manage
     paths:
+      - category/add
       - category/archived
+      - category/edit
       - category/list
       - category/restore
-      - category/save
       - category/trash
       - file/confirm
       - file/copy
@@ -482,6 +483,7 @@ resource:
       - library/list
       - library/manage
       - library/withdraw
+      - tenantFile/edit
       - note/session
       - personal/create
       - personal/detail

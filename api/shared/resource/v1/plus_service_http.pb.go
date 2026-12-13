@@ -25,7 +25,6 @@ const OperationSharedResourceManagePlusDownloadPersonalFile = "/api.shared.resou
 const OperationSharedResourceManagePlusEditPersonal = "/api.shared.resource.SharedResourceManagePlus/EditPersonal"
 const OperationSharedResourceManagePlusFinishFileUpload = "/api.shared.resource.SharedResourceManagePlus/FinishFileUpload"
 const OperationSharedResourceManagePlusListArchivedCategories = "/api.shared.resource.SharedResourceManagePlus/ListArchivedCategories"
-const OperationSharedResourceManagePlusListCategories = "/api.shared.resource.SharedResourceManagePlus/ListCategories"
 const OperationSharedResourceManagePlusListLibrary = "/api.shared.resource.SharedResourceManagePlus/ListLibrary"
 const OperationSharedResourceManagePlusListManagedLibrary = "/api.shared.resource.SharedResourceManagePlus/ListManagedLibrary"
 const OperationSharedResourceManagePlusListMySubmissions = "/api.shared.resource.SharedResourceManagePlus/ListMySubmissions"
@@ -35,7 +34,6 @@ const OperationSharedResourceManagePlusReadLibrary = "/api.shared.resource.Share
 const OperationSharedResourceManagePlusReadPersonal = "/api.shared.resource.SharedResourceManagePlus/ReadPersonal"
 const OperationSharedResourceManagePlusRestoreCategory = "/api.shared.resource.SharedResourceManagePlus/RestoreCategory"
 const OperationSharedResourceManagePlusRestorePersonal = "/api.shared.resource.SharedResourceManagePlus/RestorePersonal"
-const OperationSharedResourceManagePlusSaveCategory = "/api.shared.resource.SharedResourceManagePlus/SaveCategory"
 const OperationSharedResourceManagePlusSetPersonalFileTags = "/api.shared.resource.SharedResourceManagePlus/SetPersonalFileTags"
 const OperationSharedResourceManagePlusStartFileUpload = "/api.shared.resource.SharedResourceManagePlus/StartFileUpload"
 const OperationSharedResourceManagePlusSubmitFile = "/api.shared.resource.SharedResourceManagePlus/SubmitFile"
@@ -60,8 +58,6 @@ type SharedResourceManagePlusHTTPServer interface {
 	FinishFileUpload(context.Context, *ResourceKey) (*PersonalItem, error)
 	// ListArchivedCategories 供分类恢复页面选择已归档的分类。
 	ListArchivedCategories(context.Context, *LibrarySelection) (*CategoryPage, error)
-	// ListCategories 分页查阅本租户资料分类。
-	ListCategories(context.Context, *LibrarySelection) (*CategoryPage, error)
 	// ListLibrary 读取显式对员工开放的在架资料。
 	ListLibrary(context.Context, *LibrarySelection) (*LibraryPage, error)
 	// ListManagedLibrary 治理所有受众的已上架资料，需要独立的租户管理权限。
@@ -80,8 +76,6 @@ type SharedResourceManagePlusHTTPServer interface {
 	RestoreCategory(context.Context, *ResourceKey) (*CategoryItem, error)
 	// RestorePersonal 按原归属恢复并校验父资源和名称。
 	RestorePersonal(context.Context, *PersonalKey) (*PersonalItem, error)
-	// SaveCategory 管理员维护组织资料分类。
-	SaveCategory(context.Context, *CategoryInput) (*CategoryItem, error)
 	// SetPersonalFileTags 整批校验本人文件和私有标签。
 	SetPersonalFileTags(context.Context, *FileTagRequest) (*CommandResult, error)
 	// StartFileUpload 创建本人私有上传回执。
@@ -111,8 +105,6 @@ func RegisterSharedResourceManagePlusHTTPServer(s *http.Server, srv SharedResour
 	r.Handle("POST", "/api/shared/resource/manage/file/download", _SharedResourceManagePlus_DownloadPersonalFile0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/resource/manage/folder/download", _SharedResourceManagePlus_DownloadFolder0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/resource/manage/note/session", _SharedResourceManagePlus_OpenNoteSession0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/resource/manage/category/list", _SharedResourceManagePlus_ListCategories0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/resource/manage/category/save", _SharedResourceManagePlus_SaveCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/resource/manage/category/trash", _SharedResourceManagePlus_TrashCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/resource/manage/category/restore", _SharedResourceManagePlus_RestoreCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/resource/manage/submission/submit", _SharedResourceManagePlus_SubmitFile0_HTTP_Handler(srv))
@@ -372,44 +364,6 @@ func _SharedResourceManagePlus_OpenNoteSession0_HTTP_Handler(srv SharedResourceM
 	}
 }
 
-func _SharedResourceManagePlus_ListCategories0_HTTP_Handler(srv SharedResourceManagePlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in LibrarySelection
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedResourceManagePlusListCategories)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListCategories(ctx, req.(*LibrarySelection))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*CategoryPage)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedResourceManagePlus_SaveCategory0_HTTP_Handler(srv SharedResourceManagePlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in CategoryInput
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedResourceManagePlusSaveCategory)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SaveCategory(ctx, req.(*CategoryInput))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*CategoryItem)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _SharedResourceManagePlus_TrashCategory0_HTTP_Handler(srv SharedResourceManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ResourceKey
@@ -617,8 +571,6 @@ type SharedResourceManagePlusHTTPClient interface {
 	FinishFileUpload(ctx context.Context, req *ResourceKey, opts ...http.CallOption) (rsp *PersonalItem, err error)
 	// ListArchivedCategories 供分类恢复页面选择已归档的分类。
 	ListArchivedCategories(ctx context.Context, req *LibrarySelection, opts ...http.CallOption) (rsp *CategoryPage, err error)
-	// ListCategories 分页查阅本租户资料分类。
-	ListCategories(ctx context.Context, req *LibrarySelection, opts ...http.CallOption) (rsp *CategoryPage, err error)
 	// ListLibrary 读取显式对员工开放的在架资料。
 	ListLibrary(ctx context.Context, req *LibrarySelection, opts ...http.CallOption) (rsp *LibraryPage, err error)
 	// ListManagedLibrary 治理所有受众的已上架资料，需要独立的租户管理权限。
@@ -637,8 +589,6 @@ type SharedResourceManagePlusHTTPClient interface {
 	RestoreCategory(ctx context.Context, req *ResourceKey, opts ...http.CallOption) (rsp *CategoryItem, err error)
 	// RestorePersonal 按原归属恢复并校验父资源和名称。
 	RestorePersonal(ctx context.Context, req *PersonalKey, opts ...http.CallOption) (rsp *PersonalItem, err error)
-	// SaveCategory 管理员维护组织资料分类。
-	SaveCategory(ctx context.Context, req *CategoryInput, opts ...http.CallOption) (rsp *CategoryItem, err error)
 	// SetPersonalFileTags 整批校验本人文件和私有标签。
 	SetPersonalFileTags(ctx context.Context, req *FileTagRequest, opts ...http.CallOption) (rsp *CommandResult, err error)
 	// StartFileUpload 创建本人私有上传回执。
@@ -805,24 +755,6 @@ func (c *SharedResourceManagePlusHTTPClientImpl) ListArchivedCategories(ctx cont
 	return &out, nil
 }
 
-// ListCategories 分页查阅本租户资料分类。
-func (c *SharedResourceManagePlusHTTPClientImpl) ListCategories(ctx context.Context, in *LibrarySelection, opts ...http.CallOption) (*CategoryPage, error) {
-	var out CategoryPage
-	pattern := "/api/shared/resource/manage/category/list"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedResourceManagePlusListCategories),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // ListLibrary 读取显式对员工开放的在架资料。
 func (c *SharedResourceManagePlusHTTPClientImpl) ListLibrary(ctx context.Context, in *LibrarySelection, opts ...http.CallOption) (*LibraryPage, error) {
 	var out LibraryPage
@@ -976,24 +908,6 @@ func (c *SharedResourceManagePlusHTTPClientImpl) RestorePersonal(ctx context.Con
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedResourceManagePlusRestorePersonal),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SaveCategory 管理员维护组织资料分类。
-func (c *SharedResourceManagePlusHTTPClientImpl) SaveCategory(ctx context.Context, in *CategoryInput, opts ...http.CallOption) (*CategoryItem, error) {
-	var out CategoryItem
-	pattern := "/api/shared/resource/manage/category/save"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedResourceManagePlusSaveCategory),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

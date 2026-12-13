@@ -150,14 +150,6 @@ message NoteSession {
   int64 expiresAt = 4;
   bool canWrite = 5;
 }
-message CategoryInput {
-  string id = 1 [(buf.validate.field).string.max_bytes = 15];
-  string name = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 191
-  }];
-  int64 expectedRevision = 3 [(buf.validate.field).int64.gte = 0];
-}
 message CategoryItem {
   string id = 1;
   string name = 2;

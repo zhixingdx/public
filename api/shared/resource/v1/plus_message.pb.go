@@ -893,66 +893,6 @@ func (x *NoteSession) GetCanWrite() bool {
 	return false
 }
 
-type CategoryInput struct {
-	state            protoimpl.MessageState `protogen:"open.v1"`
-	Id               string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Name             string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	ExpectedRevision int64                  `protobuf:"varint,3,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
-}
-
-func (x *CategoryInput) Reset() {
-	*x = CategoryInput{}
-	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[13]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CategoryInput) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CategoryInput) ProtoMessage() {}
-
-func (x *CategoryInput) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[13]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CategoryInput.ProtoReflect.Descriptor instead.
-func (*CategoryInput) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_plus_message_proto_rawDescGZIP(), []int{13}
-}
-
-func (x *CategoryInput) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *CategoryInput) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-func (x *CategoryInput) GetExpectedRevision() int64 {
-	if x != nil {
-		return x.ExpectedRevision
-	}
-	return 0
-}
-
 type CategoryItem struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -965,7 +905,7 @@ type CategoryItem struct {
 
 func (x *CategoryItem) Reset() {
 	*x = CategoryItem{}
-	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[14]
+	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -977,7 +917,7 @@ func (x *CategoryItem) String() string {
 func (*CategoryItem) ProtoMessage() {}
 
 func (x *CategoryItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[14]
+	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -990,7 +930,7 @@ func (x *CategoryItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CategoryItem.ProtoReflect.Descriptor instead.
 func (*CategoryItem) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_plus_message_proto_rawDescGZIP(), []int{14}
+	return file_shared_resource_v1_plus_message_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *CategoryItem) GetId() string {
@@ -1031,7 +971,7 @@ type CategoryPage struct {
 
 func (x *CategoryPage) Reset() {
 	*x = CategoryPage{}
-	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[15]
+	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1043,7 +983,7 @@ func (x *CategoryPage) String() string {
 func (*CategoryPage) ProtoMessage() {}
 
 func (x *CategoryPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[15]
+	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1056,7 +996,7 @@ func (x *CategoryPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CategoryPage.ProtoReflect.Descriptor instead.
 func (*CategoryPage) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_plus_message_proto_rawDescGZIP(), []int{15}
+	return file_shared_resource_v1_plus_message_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *CategoryPage) GetItems() []*CategoryItem {
@@ -1083,7 +1023,7 @@ type LibrarySelection struct {
 
 func (x *LibrarySelection) Reset() {
 	*x = LibrarySelection{}
-	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[16]
+	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1095,7 +1035,7 @@ func (x *LibrarySelection) String() string {
 func (*LibrarySelection) ProtoMessage() {}
 
 func (x *LibrarySelection) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[16]
+	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1108,7 +1048,7 @@ func (x *LibrarySelection) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LibrarySelection.ProtoReflect.Descriptor instead.
 func (*LibrarySelection) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_plus_message_proto_rawDescGZIP(), []int{16}
+	return file_shared_resource_v1_plus_message_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *LibrarySelection) GetCategoryID() string {
@@ -1138,7 +1078,7 @@ type SubmitFileRequest struct {
 
 func (x *SubmitFileRequest) Reset() {
 	*x = SubmitFileRequest{}
-	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[17]
+	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1150,7 +1090,7 @@ func (x *SubmitFileRequest) String() string {
 func (*SubmitFileRequest) ProtoMessage() {}
 
 func (x *SubmitFileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[17]
+	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1163,7 +1103,7 @@ func (x *SubmitFileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubmitFileRequest.ProtoReflect.Descriptor instead.
 func (*SubmitFileRequest) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_plus_message_proto_rawDescGZIP(), []int{17}
+	return file_shared_resource_v1_plus_message_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *SubmitFileRequest) GetFileID() string {
@@ -1218,7 +1158,7 @@ type SubmissionItem struct {
 
 func (x *SubmissionItem) Reset() {
 	*x = SubmissionItem{}
-	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[18]
+	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1230,7 +1170,7 @@ func (x *SubmissionItem) String() string {
 func (*SubmissionItem) ProtoMessage() {}
 
 func (x *SubmissionItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[18]
+	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1243,7 +1183,7 @@ func (x *SubmissionItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubmissionItem.ProtoReflect.Descriptor instead.
 func (*SubmissionItem) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_plus_message_proto_rawDescGZIP(), []int{18}
+	return file_shared_resource_v1_plus_message_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *SubmissionItem) GetId() string {
@@ -1319,7 +1259,7 @@ type SubmissionPage struct {
 
 func (x *SubmissionPage) Reset() {
 	*x = SubmissionPage{}
-	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[19]
+	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1331,7 +1271,7 @@ func (x *SubmissionPage) String() string {
 func (*SubmissionPage) ProtoMessage() {}
 
 func (x *SubmissionPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[19]
+	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1344,7 +1284,7 @@ func (x *SubmissionPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubmissionPage.ProtoReflect.Descriptor instead.
 func (*SubmissionPage) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_plus_message_proto_rawDescGZIP(), []int{19}
+	return file_shared_resource_v1_plus_message_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *SubmissionPage) GetItems() []*SubmissionItem {
@@ -1377,7 +1317,7 @@ type LibraryItem struct {
 
 func (x *LibraryItem) Reset() {
 	*x = LibraryItem{}
-	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[20]
+	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1389,7 +1329,7 @@ func (x *LibraryItem) String() string {
 func (*LibraryItem) ProtoMessage() {}
 
 func (x *LibraryItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[20]
+	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1402,7 +1342,7 @@ func (x *LibraryItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LibraryItem.ProtoReflect.Descriptor instead.
 func (*LibraryItem) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_plus_message_proto_rawDescGZIP(), []int{20}
+	return file_shared_resource_v1_plus_message_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *LibraryItem) GetAudience() string {
@@ -1471,7 +1411,7 @@ type LibraryPage struct {
 
 func (x *LibraryPage) Reset() {
 	*x = LibraryPage{}
-	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[21]
+	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1483,7 +1423,7 @@ func (x *LibraryPage) String() string {
 func (*LibraryPage) ProtoMessage() {}
 
 func (x *LibraryPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[21]
+	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1496,7 +1436,7 @@ func (x *LibraryPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LibraryPage.ProtoReflect.Descriptor instead.
 func (*LibraryPage) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_plus_message_proto_rawDescGZIP(), []int{21}
+	return file_shared_resource_v1_plus_message_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *LibraryPage) GetItems() []*LibraryItem {
@@ -1523,7 +1463,7 @@ type WithdrawRequest struct {
 
 func (x *WithdrawRequest) Reset() {
 	*x = WithdrawRequest{}
-	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[22]
+	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1535,7 +1475,7 @@ func (x *WithdrawRequest) String() string {
 func (*WithdrawRequest) ProtoMessage() {}
 
 func (x *WithdrawRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[22]
+	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1548,7 +1488,7 @@ func (x *WithdrawRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WithdrawRequest.ProtoReflect.Descriptor instead.
 func (*WithdrawRequest) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_plus_message_proto_rawDescGZIP(), []int{22}
+	return file_shared_resource_v1_plus_message_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *WithdrawRequest) GetId() string {
@@ -1574,7 +1514,7 @@ type CommandResult struct {
 
 func (x *CommandResult) Reset() {
 	*x = CommandResult{}
-	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[23]
+	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1586,7 +1526,7 @@ func (x *CommandResult) String() string {
 func (*CommandResult) ProtoMessage() {}
 
 func (x *CommandResult) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[23]
+	mi := &file_shared_resource_v1_plus_message_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1599,7 +1539,7 @@ func (x *CommandResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CommandResult.ProtoReflect.Descriptor instead.
 func (*CommandResult) Descriptor() ([]byte, []int) {
-	return file_shared_resource_v1_plus_message_proto_rawDescGZIP(), []int{23}
+	return file_shared_resource_v1_plus_message_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *CommandResult) GetApplied() bool {
@@ -1685,12 +1625,7 @@ const file_shared_resource_v1_plus_message_proto_rawDesc = "" +
 	"\x03url\x18\x02 \x01(\tR\x03url\x12\x14\n" +
 	"\x05token\x18\x03 \x01(\tR\x05token\x12\x1c\n" +
 	"\texpiresAt\x18\x04 \x01(\x03R\texpiresAt\x12\x1a\n" +
-	"\bcanWrite\x18\x05 \x01(\bR\bcanWrite\"}\n" +
-	"\rCategoryInput\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12\x1e\n" +
-	"\x04name\x18\x02 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\xbf\x01R\x04name\x123\n" +
-	"\x10expectedRevision\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x10expectedRevision\"h\n" +
+	"\bcanWrite\x18\x05 \x01(\bR\bcanWrite\"h\n" +
 	"\fCategoryItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1a\n" +
@@ -1763,7 +1698,7 @@ func file_shared_resource_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_resource_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_resource_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 24)
+var file_shared_resource_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
 var file_shared_resource_v1_plus_message_proto_goTypes = []any{
 	(*PersonalKey)(nil),         // 0: api.shared.resource.PersonalKey
 	(*PersonalSelection)(nil),   // 1: api.shared.resource.PersonalSelection
@@ -1778,24 +1713,23 @@ var file_shared_resource_v1_plus_message_proto_goTypes = []any{
 	(*ResourceKey)(nil),         // 10: api.shared.resource.ResourceKey
 	(*DownloadPermit)(nil),      // 11: api.shared.resource.DownloadPermit
 	(*NoteSession)(nil),         // 12: api.shared.resource.NoteSession
-	(*CategoryInput)(nil),       // 13: api.shared.resource.CategoryInput
-	(*CategoryItem)(nil),        // 14: api.shared.resource.CategoryItem
-	(*CategoryPage)(nil),        // 15: api.shared.resource.CategoryPage
-	(*LibrarySelection)(nil),    // 16: api.shared.resource.LibrarySelection
-	(*SubmitFileRequest)(nil),   // 17: api.shared.resource.SubmitFileRequest
-	(*SubmissionItem)(nil),      // 18: api.shared.resource.SubmissionItem
-	(*SubmissionPage)(nil),      // 19: api.shared.resource.SubmissionPage
-	(*LibraryItem)(nil),         // 20: api.shared.resource.LibraryItem
-	(*LibraryPage)(nil),         // 21: api.shared.resource.LibraryPage
-	(*WithdrawRequest)(nil),     // 22: api.shared.resource.WithdrawRequest
-	(*CommandResult)(nil),       // 23: api.shared.resource.CommandResult
+	(*CategoryItem)(nil),        // 13: api.shared.resource.CategoryItem
+	(*CategoryPage)(nil),        // 14: api.shared.resource.CategoryPage
+	(*LibrarySelection)(nil),    // 15: api.shared.resource.LibrarySelection
+	(*SubmitFileRequest)(nil),   // 16: api.shared.resource.SubmitFileRequest
+	(*SubmissionItem)(nil),      // 17: api.shared.resource.SubmissionItem
+	(*SubmissionPage)(nil),      // 18: api.shared.resource.SubmissionPage
+	(*LibraryItem)(nil),         // 19: api.shared.resource.LibraryItem
+	(*LibraryPage)(nil),         // 20: api.shared.resource.LibraryPage
+	(*WithdrawRequest)(nil),     // 21: api.shared.resource.WithdrawRequest
+	(*CommandResult)(nil),       // 22: api.shared.resource.CommandResult
 }
 var file_shared_resource_v1_plus_message_proto_depIdxs = []int32{
 	2,  // 0: api.shared.resource.EditPersonalRequest.value:type_name -> api.shared.resource.PersonalWrite
 	4,  // 1: api.shared.resource.PersonalPage.items:type_name -> api.shared.resource.PersonalItem
-	14, // 2: api.shared.resource.CategoryPage.items:type_name -> api.shared.resource.CategoryItem
-	18, // 3: api.shared.resource.SubmissionPage.items:type_name -> api.shared.resource.SubmissionItem
-	20, // 4: api.shared.resource.LibraryPage.items:type_name -> api.shared.resource.LibraryItem
+	13, // 2: api.shared.resource.CategoryPage.items:type_name -> api.shared.resource.CategoryItem
+	17, // 3: api.shared.resource.SubmissionPage.items:type_name -> api.shared.resource.SubmissionItem
+	19, // 4: api.shared.resource.LibraryPage.items:type_name -> api.shared.resource.LibraryItem
 	5,  // [5:5] is the sub-list for method output_type
 	5,  // [5:5] is the sub-list for method input_type
 	5,  // [5:5] is the sub-list for extension type_name
@@ -1815,7 +1749,7 @@ func file_shared_resource_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_resource_v1_plus_message_proto_rawDesc), len(file_shared_resource_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   24,
+			NumMessages:   23,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

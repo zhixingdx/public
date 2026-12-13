@@ -30,20 +30,39 @@ var File_shared_resource_v1_auto_service_proto protoreflect.FileDescriptor
 
 const file_shared_resource_v1_auto_service_proto_rawDesc = "" +
 	"\n" +
-	"%shared/resource/v1/auto_service.proto\x12\x13api.shared.resource\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2y\n" +
+	"%shared/resource/v1/auto_service.proto\x12\x13api.shared.resource\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a%shared/resource/v1/auto_message.proto2\xc2\x06\n" +
 	"\x14SharedResourceManage\x12a\n" +
-	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"*\x82\xd3\xe4\x93\x02$\x12\"/api/shared/resource/manage/healthBT\n" +
+	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"*\x82\xd3\xe4\x93\x02$\x12\"/api/shared/resource/manage/health\x12\xa0\x01\n" +
+	"\x0eEditTenantFile\x12*.api.shared.resource.EditTenantFileRequest\x1a*.api.shared.resource.TenantFileDetailReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/resource/manage/tenantFile/edit\x12\xb3\x01\n" +
+	"\x15AddTenantFileCategory\x121.api.shared.resource.AddTenantFileCategoryRequest\x1a2.api.shared.resource.TenantFileCategoryDetailReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/resource/manage/category/add\x12\xb6\x01\n" +
+	"\x16EditTenantFileCategory\x122.api.shared.resource.EditTenantFileCategoryRequest\x1a2.api.shared.resource.TenantFileCategoryDetailReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/resource/manage/category/edit\x12\xb4\x01\n" +
+	"\x16ListTenantFileCategory\x122.api.shared.resource.ListTenantFileCategoryRequest\x1a0.api.shared.resource.TenantFileCategoryListReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/resource/manage/category/listBT\n" +
 	"\x13api.shared.resourceP\x01Z;github.com/zhixingdx/public/api/shared/resource/v1;resourceb\x06proto3"
 
 var file_shared_resource_v1_auto_service_proto_goTypes = []any{
-	(*emptypb.Empty)(nil), // 0: google.protobuf.Empty
-	(*v1.Bool)(nil),       // 1: api.apicommon.Bool
+	(*emptypb.Empty)(nil),                 // 0: google.protobuf.Empty
+	(*EditTenantFileRequest)(nil),         // 1: api.shared.resource.EditTenantFileRequest
+	(*AddTenantFileCategoryRequest)(nil),  // 2: api.shared.resource.AddTenantFileCategoryRequest
+	(*EditTenantFileCategoryRequest)(nil), // 3: api.shared.resource.EditTenantFileCategoryRequest
+	(*ListTenantFileCategoryRequest)(nil), // 4: api.shared.resource.ListTenantFileCategoryRequest
+	(*v1.Bool)(nil),                       // 5: api.apicommon.Bool
+	(*TenantFileDetailReply)(nil),         // 6: api.shared.resource.TenantFileDetailReply
+	(*TenantFileCategoryDetailReply)(nil), // 7: api.shared.resource.TenantFileCategoryDetailReply
+	(*TenantFileCategoryListReply)(nil),   // 8: api.shared.resource.TenantFileCategoryListReply
 }
 var file_shared_resource_v1_auto_service_proto_depIdxs = []int32{
 	0, // 0: api.shared.resource.SharedResourceManage.Health:input_type -> google.protobuf.Empty
-	1, // 1: api.shared.resource.SharedResourceManage.Health:output_type -> api.apicommon.Bool
-	1, // [1:2] is the sub-list for method output_type
-	0, // [0:1] is the sub-list for method input_type
+	1, // 1: api.shared.resource.SharedResourceManage.EditTenantFile:input_type -> api.shared.resource.EditTenantFileRequest
+	2, // 2: api.shared.resource.SharedResourceManage.AddTenantFileCategory:input_type -> api.shared.resource.AddTenantFileCategoryRequest
+	3, // 3: api.shared.resource.SharedResourceManage.EditTenantFileCategory:input_type -> api.shared.resource.EditTenantFileCategoryRequest
+	4, // 4: api.shared.resource.SharedResourceManage.ListTenantFileCategory:input_type -> api.shared.resource.ListTenantFileCategoryRequest
+	5, // 5: api.shared.resource.SharedResourceManage.Health:output_type -> api.apicommon.Bool
+	6, // 6: api.shared.resource.SharedResourceManage.EditTenantFile:output_type -> api.shared.resource.TenantFileDetailReply
+	7, // 7: api.shared.resource.SharedResourceManage.AddTenantFileCategory:output_type -> api.shared.resource.TenantFileCategoryDetailReply
+	7, // 8: api.shared.resource.SharedResourceManage.EditTenantFileCategory:output_type -> api.shared.resource.TenantFileCategoryDetailReply
+	8, // 9: api.shared.resource.SharedResourceManage.ListTenantFileCategory:output_type -> api.shared.resource.TenantFileCategoryListReply
+	5, // [5:10] is the sub-list for method output_type
+	0, // [0:5] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -54,6 +73,7 @@ func file_shared_resource_v1_auto_service_proto_init() {
 	if File_shared_resource_v1_auto_service_proto != nil {
 		return
 	}
+	file_shared_resource_v1_auto_message_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

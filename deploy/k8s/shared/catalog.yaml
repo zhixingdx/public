@@ -27,8 +27,8 @@ calendar:
   temporal: true
   dependencies: {base-audit: 10012, base-iam: 10006}
 resource:
-  ports: {grpc: 10108, portal: 12108}
-  employeeListener: portal
+  ports: {grpc: 10108, manage: 11108}
+  employeeListener: manage
   redis: true
   dependencies: {base-iam: 10006, shared-approval: 10106, base-audit: 10012, base-static: 10004}
 content:

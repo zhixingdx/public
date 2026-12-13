@@ -107,20 +107,6 @@ service SharedResourceManagePlus {
       body: "*"
     };
   }
-  // 分页查阅本租户资料分类。
-  rpc ListCategories(LibrarySelection) returns (CategoryPage) {
-    option (google.api.http) = {
-      post: "/api/shared/resource/manage/category/list"
-      body: "*"
-    };
-  }
-  // 管理员维护组织资料分类。
-  rpc SaveCategory(CategoryInput) returns (CategoryItem) {
-    option (google.api.http) = {
-      post: "/api/shared/resource/manage/category/save"
-      body: "*"
-    };
-  }
   // 管理员归档空分类。
   rpc TrashCategory(ResourceKey) returns (CommandResult) {
     option (google.api.http) = {
