@@ -66,4 +66,4 @@ python3 backup.py restore /安全目录/oipivot-backup
 
 ## 维护者打包
 
-需要归档并锁定镜像时，在仓库根目录安装 PyYAML，执行 `python3 deploy/docker/package.py --tag dev --pull`。产物为 `out/oipivot-docker.tar.gz`。省略 `--pull` 会优先使用本机已拉取标签的 SWR digest。流水线可通过 `--output` 指定导出位置。
+需要归档并锁定镜像时，在平台实现仓根目录执行 `make deploy ARGS="pack --tag dev --pull"`。产物为 `out/oipivot-docker.tar.gz`。省略 `--pull` 会优先使用本机已拉取标签的 SWR digest。流水线可通过 `--output` 指定导出位置。

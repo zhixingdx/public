@@ -60,13 +60,13 @@ OIPIVOT_LOCAL_DIR="$PWD/.local-paas-trial" docker compose -p oipivot-paas-trial 
 
 ## 维护国内镜像
 
-上游标签、广州路径和 amd64 manifest digest 记录在 [images.lock](../paas/images.lock)，Compose 按 digest 拉取。升级时核对官方发行版本及平台摘要，在 main 运行「同步本地部署的 PaaS 镜像」，或在已登录目标镜像仓库的机器运行 [sync.sh](../paas/sync.sh)。将目标仓库设为公开后，脚本用匿名身份回读摘要。MySQL、Redis 直接复制 Qiyun 的 amd64 manifest，在基础 Compose 中固定。其他组件先在试验配置验证。[MySQL 发行系列](https://dev.mysql.com/doc/refman/8.4/en/mysql-releases.html) · [Temporal 容器构建](https://github.com/temporalio/docker-builds)
+上游标签、广州路径和 amd64 manifest digest 记录在 [images.lock](../paas/images.lock)，Compose 按 digest 拉取。升级时核对官方发行版本及平台摘要，在 main 运行「同步本地部署的 PaaS 镜像」，或在已登录目标镜像仓库的机器进入平台实现仓运行 `make infra ARGS=sync-paas`。将目标仓库设为公开后，命令用匿名身份回读摘要。MySQL、Redis 直接复制 Qiyun 的 amd64 manifest，在基础 Compose 中固定。其他组件先在试验配置验证。[MySQL 发行系列](https://dev.mysql.com/doc/refman/8.4/en/mysql-releases.html) · [Temporal 容器构建](https://github.com/temporalio/docker-builds)
 
-MinIO 社区版现提供源码。仓内脚本通过 Go 模块校验下载指定发布提交，编译服务端和 `mc`，镜像内附带两份许可证。维护者可以在具备 Go、jq 和 Docker 的机器重建、推送并记录本次 digest。示例使用十月版，四月版将日期改为 `2025-04-22` 并使用相应标签。[构建脚本](../paas/build-minio.sh) · [MinIO 官方源码](https://github.com/minio/minio)
+MinIO 社区版现提供源码。平台工具通过 Go 模块校验下载指定发布提交，编译服务端和 `mc`，镜像内附带两份许可证。维护者可以在具备 Go 和 Docker 的机器重建、推送并记录本次 digest。示例使用十月版，四月版将日期改为 `2025-04-22` 并使用相应标签。[MinIO 官方源码](https://github.com/minio/minio)
 
 ```sh
 image=registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-minio:RELEASE.2025-10-15T17-29-55Z
-deploy/docker/paas/build-minio.sh "$image" 2025-10-15
+go run ./cli/oipivot infra build-minio "$image" 2025-10-15
 docker push "$image"
 crane digest "$image"
 ```
