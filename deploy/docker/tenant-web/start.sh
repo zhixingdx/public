@@ -16,7 +16,8 @@ prepare_local() {
 }
 if [[ $# -eq 0 ]]; then
   prepare_local
-  exec "${compose[@]}" up -d --no-build tenant-web
+  "${compose[@]}" up -d --no-build tenant-web
+  exec ./seed-menus.sh
 fi
 
 if [[ $# -eq 1 && ( $1 == --extended || $1 == all ) ]]; then
@@ -50,3 +51,4 @@ for name in $services; do
   mysql_root < "$folder/setup.sql"
 done
 "${selection[@]}" up -d --no-build "$@"
+exec ./seed-menus.sh

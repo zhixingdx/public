@@ -7,6 +7,7 @@ services:
           policies:
             data:
               - {id: app-console, name: app-console, level: app, service: base-iam, title: 租户管理, root_id: app-console, switch: true}
+              - {name: base-tenant-info, level: menu, service: base-tenant, title: 单位信息, parent_id: app-console, root_id: app-console, path: /system/tenant, sort: 0, switch: true}
               - {name: base-iam-members, level: menu, service: base-iam, title: 员工管理, parent_id: app-console, root_id: app-console, path: /system/organization/members, sort: 10, switch: true}
               - {name: base-iam-roles, level: menu, service: base-iam, title: 角色管理, parent_id: app-console, root_id: app-console, path: /system/organization/roles, sort: 20, switch: true}
               - {name: base-iam-staff-record, level: menu, service: base-iam, title: 员工操作记录, parent_id: app-console, root_id: app-console, path: /system/organization/staff-record, sort: 30, switch: true}
