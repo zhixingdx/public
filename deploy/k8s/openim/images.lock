@@ -1,0 +1,3 @@
+ghcr.io/openimsdk/openim-server:v3.8.3-patch.18 registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-openim-server:v3.8.3-patch.18 sha256:a63ae3481749c13b89e44e0640107e0ddcc2be263ecc079813975f82ff953875
+docker.io/library/mongo:7.0 registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-mongo:7.0-1a9a2788f42f sha256:1a9a2788f42f574f0f937c9c0c981fe84140a2b6bcb2777d9edcb7896ef19b97
+docker.io/apache/kafka:3.9.1 registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-kafka:3.9.1-5862db4a63a6 sha256:5862db4a63a6dd7d46fd14771b10a1b39e069c2c47f17d8e4640f960720a0ead
