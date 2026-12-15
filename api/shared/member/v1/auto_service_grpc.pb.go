@@ -24,50 +24,50 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SharedMemberManage_Health_FullMethodName           = "/api.shared.member.SharedMemberManage/Health"
-	SharedMemberManage_DetailBinding_FullMethodName    = "/api.shared.member.SharedMemberManage/DetailBinding"
-	SharedMemberManage_MultiBinding_FullMethodName     = "/api.shared.member.SharedMemberManage/MultiBinding"
-	SharedMemberManage_DelBinding_FullMethodName       = "/api.shared.member.SharedMemberManage/DelBinding"
-	SharedMemberManage_QueryOneBinding_FullMethodName  = "/api.shared.member.SharedMemberManage/QueryOneBinding"
-	SharedMemberManage_QueryBinding_FullMethodName     = "/api.shared.member.SharedMemberManage/QueryBinding"
-	SharedMemberManage_CountBinding_FullMethodName     = "/api.shared.member.SharedMemberManage/CountBinding"
-	SharedMemberManage_ListBinding_FullMethodName      = "/api.shared.member.SharedMemberManage/ListBinding"
-	SharedMemberManage_AddIdentity_FullMethodName      = "/api.shared.member.SharedMemberManage/AddIdentity"
-	SharedMemberManage_EditIdentity_FullMethodName     = "/api.shared.member.SharedMemberManage/EditIdentity"
-	SharedMemberManage_DetailIdentity_FullMethodName   = "/api.shared.member.SharedMemberManage/DetailIdentity"
-	SharedMemberManage_MultiIdentity_FullMethodName    = "/api.shared.member.SharedMemberManage/MultiIdentity"
-	SharedMemberManage_DelIdentity_FullMethodName      = "/api.shared.member.SharedMemberManage/DelIdentity"
-	SharedMemberManage_QueryOneIdentity_FullMethodName = "/api.shared.member.SharedMemberManage/QueryOneIdentity"
-	SharedMemberManage_QueryIdentity_FullMethodName    = "/api.shared.member.SharedMemberManage/QueryIdentity"
-	SharedMemberManage_CountIdentity_FullMethodName    = "/api.shared.member.SharedMemberManage/CountIdentity"
-	SharedMemberManage_ListIdentity_FullMethodName     = "/api.shared.member.SharedMemberManage/ListIdentity"
-	SharedMemberManage_EnableIdentity_FullMethodName   = "/api.shared.member.SharedMemberManage/EnableIdentity"
-	SharedMemberManage_DisableIdentity_FullMethodName  = "/api.shared.member.SharedMemberManage/DisableIdentity"
-	SharedMemberManage_RestoreMember_FullMethodName    = "/api.shared.member.SharedMemberManage/RestoreMember"
-	SharedMemberManage_AddMember_FullMethodName        = "/api.shared.member.SharedMemberManage/AddMember"
-	SharedMemberManage_BatchAddMember_FullMethodName   = "/api.shared.member.SharedMemberManage/BatchAddMember"
-	SharedMemberManage_EditMember_FullMethodName       = "/api.shared.member.SharedMemberManage/EditMember"
-	SharedMemberManage_BatchEditMember_FullMethodName  = "/api.shared.member.SharedMemberManage/BatchEditMember"
-	SharedMemberManage_DetailMember_FullMethodName     = "/api.shared.member.SharedMemberManage/DetailMember"
-	SharedMemberManage_MultiMember_FullMethodName      = "/api.shared.member.SharedMemberManage/MultiMember"
-	SharedMemberManage_DelMember_FullMethodName        = "/api.shared.member.SharedMemberManage/DelMember"
-	SharedMemberManage_QueryOneMember_FullMethodName   = "/api.shared.member.SharedMemberManage/QueryOneMember"
-	SharedMemberManage_QueryMember_FullMethodName      = "/api.shared.member.SharedMemberManage/QueryMember"
-	SharedMemberManage_CountMember_FullMethodName      = "/api.shared.member.SharedMemberManage/CountMember"
-	SharedMemberManage_ListMember_FullMethodName       = "/api.shared.member.SharedMemberManage/ListMember"
-	SharedMemberManage_EnableMember_FullMethodName     = "/api.shared.member.SharedMemberManage/EnableMember"
-	SharedMemberManage_DisableMember_FullMethodName    = "/api.shared.member.SharedMemberManage/DisableMember"
-	SharedMemberManage_AddProvider_FullMethodName      = "/api.shared.member.SharedMemberManage/AddProvider"
-	SharedMemberManage_EditProvider_FullMethodName     = "/api.shared.member.SharedMemberManage/EditProvider"
-	SharedMemberManage_DetailProvider_FullMethodName   = "/api.shared.member.SharedMemberManage/DetailProvider"
-	SharedMemberManage_MultiProvider_FullMethodName    = "/api.shared.member.SharedMemberManage/MultiProvider"
-	SharedMemberManage_DelProvider_FullMethodName      = "/api.shared.member.SharedMemberManage/DelProvider"
-	SharedMemberManage_QueryOneProvider_FullMethodName = "/api.shared.member.SharedMemberManage/QueryOneProvider"
-	SharedMemberManage_QueryProvider_FullMethodName    = "/api.shared.member.SharedMemberManage/QueryProvider"
-	SharedMemberManage_CountProvider_FullMethodName    = "/api.shared.member.SharedMemberManage/CountProvider"
-	SharedMemberManage_ListProvider_FullMethodName     = "/api.shared.member.SharedMemberManage/ListProvider"
-	SharedMemberManage_EnableProvider_FullMethodName   = "/api.shared.member.SharedMemberManage/EnableProvider"
-	SharedMemberManage_DisableProvider_FullMethodName  = "/api.shared.member.SharedMemberManage/DisableProvider"
+	SharedMemberManage_Health_FullMethodName                    = "/api.shared.member.SharedMemberManage/Health"
+	SharedMemberManage_AddIdentity_FullMethodName               = "/api.shared.member.SharedMemberManage/AddIdentity"
+	SharedMemberManage_EditIdentity_FullMethodName              = "/api.shared.member.SharedMemberManage/EditIdentity"
+	SharedMemberManage_DetailIdentity_FullMethodName            = "/api.shared.member.SharedMemberManage/DetailIdentity"
+	SharedMemberManage_MultiIdentity_FullMethodName             = "/api.shared.member.SharedMemberManage/MultiIdentity"
+	SharedMemberManage_DelIdentity_FullMethodName               = "/api.shared.member.SharedMemberManage/DelIdentity"
+	SharedMemberManage_QueryOneIdentity_FullMethodName          = "/api.shared.member.SharedMemberManage/QueryOneIdentity"
+	SharedMemberManage_QueryIdentity_FullMethodName             = "/api.shared.member.SharedMemberManage/QueryIdentity"
+	SharedMemberManage_CountIdentity_FullMethodName             = "/api.shared.member.SharedMemberManage/CountIdentity"
+	SharedMemberManage_ListIdentity_FullMethodName              = "/api.shared.member.SharedMemberManage/ListIdentity"
+	SharedMemberManage_EnableIdentity_FullMethodName            = "/api.shared.member.SharedMemberManage/EnableIdentity"
+	SharedMemberManage_DisableIdentity_FullMethodName           = "/api.shared.member.SharedMemberManage/DisableIdentity"
+	SharedMemberManage_RestoreMember_FullMethodName             = "/api.shared.member.SharedMemberManage/RestoreMember"
+	SharedMemberManage_AddMember_FullMethodName                 = "/api.shared.member.SharedMemberManage/AddMember"
+	SharedMemberManage_BatchAddMember_FullMethodName            = "/api.shared.member.SharedMemberManage/BatchAddMember"
+	SharedMemberManage_EditMember_FullMethodName                = "/api.shared.member.SharedMemberManage/EditMember"
+	SharedMemberManage_BatchEditMember_FullMethodName           = "/api.shared.member.SharedMemberManage/BatchEditMember"
+	SharedMemberManage_DetailMember_FullMethodName              = "/api.shared.member.SharedMemberManage/DetailMember"
+	SharedMemberManage_MultiMember_FullMethodName               = "/api.shared.member.SharedMemberManage/MultiMember"
+	SharedMemberManage_DelMember_FullMethodName                 = "/api.shared.member.SharedMemberManage/DelMember"
+	SharedMemberManage_QueryOneMember_FullMethodName            = "/api.shared.member.SharedMemberManage/QueryOneMember"
+	SharedMemberManage_QueryMember_FullMethodName               = "/api.shared.member.SharedMemberManage/QueryMember"
+	SharedMemberManage_CountMember_FullMethodName               = "/api.shared.member.SharedMemberManage/CountMember"
+	SharedMemberManage_ListMember_FullMethodName                = "/api.shared.member.SharedMemberManage/ListMember"
+	SharedMemberManage_EnableMember_FullMethodName              = "/api.shared.member.SharedMemberManage/EnableMember"
+	SharedMemberManage_DisableMember_FullMethodName             = "/api.shared.member.SharedMemberManage/DisableMember"
+	SharedMemberManage_DetailThirdAccount_FullMethodName        = "/api.shared.member.SharedMemberManage/DetailThirdAccount"
+	SharedMemberManage_MultiThirdAccount_FullMethodName         = "/api.shared.member.SharedMemberManage/MultiThirdAccount"
+	SharedMemberManage_DelThirdAccount_FullMethodName           = "/api.shared.member.SharedMemberManage/DelThirdAccount"
+	SharedMemberManage_QueryOneThirdAccount_FullMethodName      = "/api.shared.member.SharedMemberManage/QueryOneThirdAccount"
+	SharedMemberManage_QueryThirdAccount_FullMethodName         = "/api.shared.member.SharedMemberManage/QueryThirdAccount"
+	SharedMemberManage_CountThirdAccount_FullMethodName         = "/api.shared.member.SharedMemberManage/CountThirdAccount"
+	SharedMemberManage_ListThirdAccount_FullMethodName          = "/api.shared.member.SharedMemberManage/ListThirdAccount"
+	SharedMemberManage_AddThirdAuthProvider_FullMethodName      = "/api.shared.member.SharedMemberManage/AddThirdAuthProvider"
+	SharedMemberManage_EditThirdAuthProvider_FullMethodName     = "/api.shared.member.SharedMemberManage/EditThirdAuthProvider"
+	SharedMemberManage_DetailThirdAuthProvider_FullMethodName   = "/api.shared.member.SharedMemberManage/DetailThirdAuthProvider"
+	SharedMemberManage_MultiThirdAuthProvider_FullMethodName    = "/api.shared.member.SharedMemberManage/MultiThirdAuthProvider"
+	SharedMemberManage_DelThirdAuthProvider_FullMethodName      = "/api.shared.member.SharedMemberManage/DelThirdAuthProvider"
+	SharedMemberManage_QueryOneThirdAuthProvider_FullMethodName = "/api.shared.member.SharedMemberManage/QueryOneThirdAuthProvider"
+	SharedMemberManage_QueryThirdAuthProvider_FullMethodName    = "/api.shared.member.SharedMemberManage/QueryThirdAuthProvider"
+	SharedMemberManage_CountThirdAuthProvider_FullMethodName    = "/api.shared.member.SharedMemberManage/CountThirdAuthProvider"
+	SharedMemberManage_ListThirdAuthProvider_FullMethodName     = "/api.shared.member.SharedMemberManage/ListThirdAuthProvider"
+	SharedMemberManage_EnableThirdAuthProvider_FullMethodName   = "/api.shared.member.SharedMemberManage/EnableThirdAuthProvider"
+	SharedMemberManage_DisableThirdAuthProvider_FullMethodName  = "/api.shared.member.SharedMemberManage/DisableThirdAuthProvider"
 )
 
 // SharedMemberManageClient is the client API for SharedMemberManage service.
@@ -76,20 +76,6 @@ const (
 type SharedMemberManageClient interface {
 	// 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 获取第三方账号绑定详情
-	DetailBinding(ctx context.Context, in *OneBindingRequest, opts ...grpc.CallOption) (*BindingDetailReply, error)
-	// 获取多个第三方账号绑定详情
-	MultiBinding(ctx context.Context, in *MultiBindingRequest, opts ...grpc.CallOption) (*BindingMultiReply, error)
-	// 批量删除第三方账号绑定
-	DelBinding(ctx context.Context, in *MultiBindingRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 查询单个第三方账号绑定
-	QueryOneBinding(ctx context.Context, in *QueryBindingRequest, opts ...grpc.CallOption) (*BindingDetailReply, error)
-	// 查询第三方账号绑定
-	QueryBinding(ctx context.Context, in *QueryBindingRequest, opts ...grpc.CallOption) (*BindingMultiReply, error)
-	// 查询第三方账号绑定数量
-	CountBinding(ctx context.Context, in *QueryBindingRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 获取第三方账号绑定列表
-	ListBinding(ctx context.Context, in *ListBindingRequest, opts ...grpc.CallOption) (*BindingListReply, error)
 	// 添加成员身份
 	AddIdentity(ctx context.Context, in *AddIdentityRequest, opts ...grpc.CallOption) (*IdentityDetailReply, error)
 	// 编辑成员身份
@@ -140,28 +126,42 @@ type SharedMemberManageClient interface {
 	EnableMember(ctx context.Context, in *MultiMemberRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 批量禁用成员
 	DisableMember(ctx context.Context, in *MultiMemberRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取第三方账号绑定详情
+	DetailThirdAccount(ctx context.Context, in *OneThirdAccountRequest, opts ...grpc.CallOption) (*ThirdAccountDetailReply, error)
+	// 获取多个第三方账号绑定详情
+	MultiThirdAccount(ctx context.Context, in *MultiThirdAccountRequest, opts ...grpc.CallOption) (*ThirdAccountMultiReply, error)
+	// 批量删除第三方账号绑定
+	DelThirdAccount(ctx context.Context, in *MultiThirdAccountRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 查询单个第三方账号绑定
+	QueryOneThirdAccount(ctx context.Context, in *QueryThirdAccountRequest, opts ...grpc.CallOption) (*ThirdAccountDetailReply, error)
+	// 查询第三方账号绑定
+	QueryThirdAccount(ctx context.Context, in *QueryThirdAccountRequest, opts ...grpc.CallOption) (*ThirdAccountMultiReply, error)
+	// 查询第三方账号绑定数量
+	CountThirdAccount(ctx context.Context, in *QueryThirdAccountRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取第三方账号绑定列表
+	ListThirdAccount(ctx context.Context, in *ListThirdAccountRequest, opts ...grpc.CallOption) (*ThirdAccountListReply, error)
 	// 添加第三方认证源
-	AddProvider(ctx context.Context, in *AddProviderRequest, opts ...grpc.CallOption) (*ProviderDetailReply, error)
+	AddThirdAuthProvider(ctx context.Context, in *AddThirdAuthProviderRequest, opts ...grpc.CallOption) (*ThirdAuthProviderDetailReply, error)
 	// 编辑第三方认证源
-	EditProvider(ctx context.Context, in *EditProviderRequest, opts ...grpc.CallOption) (*ProviderDetailReply, error)
+	EditThirdAuthProvider(ctx context.Context, in *EditThirdAuthProviderRequest, opts ...grpc.CallOption) (*ThirdAuthProviderDetailReply, error)
 	// 获取第三方认证源详情
-	DetailProvider(ctx context.Context, in *OneProviderRequest, opts ...grpc.CallOption) (*ProviderDetailReply, error)
+	DetailThirdAuthProvider(ctx context.Context, in *OneThirdAuthProviderRequest, opts ...grpc.CallOption) (*ThirdAuthProviderDetailReply, error)
 	// 获取多个第三方认证源详情
-	MultiProvider(ctx context.Context, in *MultiProviderRequest, opts ...grpc.CallOption) (*ProviderMultiReply, error)
+	MultiThirdAuthProvider(ctx context.Context, in *MultiThirdAuthProviderRequest, opts ...grpc.CallOption) (*ThirdAuthProviderMultiReply, error)
 	// 批量删除第三方认证源
-	DelProvider(ctx context.Context, in *MultiProviderRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	DelThirdAuthProvider(ctx context.Context, in *MultiThirdAuthProviderRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 查询单个第三方认证源
-	QueryOneProvider(ctx context.Context, in *QueryProviderRequest, opts ...grpc.CallOption) (*ProviderDetailReply, error)
+	QueryOneThirdAuthProvider(ctx context.Context, in *QueryThirdAuthProviderRequest, opts ...grpc.CallOption) (*ThirdAuthProviderDetailReply, error)
 	// 查询第三方认证源
-	QueryProvider(ctx context.Context, in *QueryProviderRequest, opts ...grpc.CallOption) (*ProviderRowsReply, error)
+	QueryThirdAuthProvider(ctx context.Context, in *QueryThirdAuthProviderRequest, opts ...grpc.CallOption) (*ThirdAuthProviderRowsReply, error)
 	// 查询第三方认证源数量
-	CountProvider(ctx context.Context, in *QueryProviderRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	CountThirdAuthProvider(ctx context.Context, in *QueryThirdAuthProviderRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取第三方认证源列表
-	ListProvider(ctx context.Context, in *ListProviderRequest, opts ...grpc.CallOption) (*ProviderListReply, error)
+	ListThirdAuthProvider(ctx context.Context, in *ListThirdAuthProviderRequest, opts ...grpc.CallOption) (*ThirdAuthProviderListReply, error)
 	// 批量启用第三方认证源
-	EnableProvider(ctx context.Context, in *MultiProviderRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	EnableThirdAuthProvider(ctx context.Context, in *MultiThirdAuthProviderRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 批量禁用第三方认证源
-	DisableProvider(ctx context.Context, in *MultiProviderRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	DisableThirdAuthProvider(ctx context.Context, in *MultiThirdAuthProviderRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 }
 
 type sharedMemberManageClient struct {
@@ -176,76 +176,6 @@ func (c *sharedMemberManageClient) Health(ctx context.Context, in *emptypb.Empty
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.Bool)
 	err := c.cc.Invoke(ctx, SharedMemberManage_Health_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedMemberManageClient) DetailBinding(ctx context.Context, in *OneBindingRequest, opts ...grpc.CallOption) (*BindingDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(BindingDetailReply)
-	err := c.cc.Invoke(ctx, SharedMemberManage_DetailBinding_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedMemberManageClient) MultiBinding(ctx context.Context, in *MultiBindingRequest, opts ...grpc.CallOption) (*BindingMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(BindingMultiReply)
-	err := c.cc.Invoke(ctx, SharedMemberManage_MultiBinding_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedMemberManageClient) DelBinding(ctx context.Context, in *MultiBindingRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, SharedMemberManage_DelBinding_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedMemberManageClient) QueryOneBinding(ctx context.Context, in *QueryBindingRequest, opts ...grpc.CallOption) (*BindingDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(BindingDetailReply)
-	err := c.cc.Invoke(ctx, SharedMemberManage_QueryOneBinding_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedMemberManageClient) QueryBinding(ctx context.Context, in *QueryBindingRequest, opts ...grpc.CallOption) (*BindingMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(BindingMultiReply)
-	err := c.cc.Invoke(ctx, SharedMemberManage_QueryBinding_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedMemberManageClient) CountBinding(ctx context.Context, in *QueryBindingRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, SharedMemberManage_CountBinding_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedMemberManageClient) ListBinding(ctx context.Context, in *ListBindingRequest, opts ...grpc.CallOption) (*BindingListReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(BindingListReply)
-	err := c.cc.Invoke(ctx, SharedMemberManage_ListBinding_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -502,110 +432,180 @@ func (c *sharedMemberManageClient) DisableMember(ctx context.Context, in *MultiM
 	return out, nil
 }
 
-func (c *sharedMemberManageClient) AddProvider(ctx context.Context, in *AddProviderRequest, opts ...grpc.CallOption) (*ProviderDetailReply, error) {
+func (c *sharedMemberManageClient) DetailThirdAccount(ctx context.Context, in *OneThirdAccountRequest, opts ...grpc.CallOption) (*ThirdAccountDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ProviderDetailReply)
-	err := c.cc.Invoke(ctx, SharedMemberManage_AddProvider_FullMethodName, in, out, cOpts...)
+	out := new(ThirdAccountDetailReply)
+	err := c.cc.Invoke(ctx, SharedMemberManage_DetailThirdAccount_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *sharedMemberManageClient) EditProvider(ctx context.Context, in *EditProviderRequest, opts ...grpc.CallOption) (*ProviderDetailReply, error) {
+func (c *sharedMemberManageClient) MultiThirdAccount(ctx context.Context, in *MultiThirdAccountRequest, opts ...grpc.CallOption) (*ThirdAccountMultiReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ProviderDetailReply)
-	err := c.cc.Invoke(ctx, SharedMemberManage_EditProvider_FullMethodName, in, out, cOpts...)
+	out := new(ThirdAccountMultiReply)
+	err := c.cc.Invoke(ctx, SharedMemberManage_MultiThirdAccount_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *sharedMemberManageClient) DetailProvider(ctx context.Context, in *OneProviderRequest, opts ...grpc.CallOption) (*ProviderDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ProviderDetailReply)
-	err := c.cc.Invoke(ctx, SharedMemberManage_DetailProvider_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedMemberManageClient) MultiProvider(ctx context.Context, in *MultiProviderRequest, opts ...grpc.CallOption) (*ProviderMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ProviderMultiReply)
-	err := c.cc.Invoke(ctx, SharedMemberManage_MultiProvider_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedMemberManageClient) DelProvider(ctx context.Context, in *MultiProviderRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+func (c *sharedMemberManageClient) DelThirdAccount(ctx context.Context, in *MultiThirdAccountRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, SharedMemberManage_DelProvider_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, SharedMemberManage_DelThirdAccount_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *sharedMemberManageClient) QueryOneProvider(ctx context.Context, in *QueryProviderRequest, opts ...grpc.CallOption) (*ProviderDetailReply, error) {
+func (c *sharedMemberManageClient) QueryOneThirdAccount(ctx context.Context, in *QueryThirdAccountRequest, opts ...grpc.CallOption) (*ThirdAccountDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ProviderDetailReply)
-	err := c.cc.Invoke(ctx, SharedMemberManage_QueryOneProvider_FullMethodName, in, out, cOpts...)
+	out := new(ThirdAccountDetailReply)
+	err := c.cc.Invoke(ctx, SharedMemberManage_QueryOneThirdAccount_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *sharedMemberManageClient) QueryProvider(ctx context.Context, in *QueryProviderRequest, opts ...grpc.CallOption) (*ProviderRowsReply, error) {
+func (c *sharedMemberManageClient) QueryThirdAccount(ctx context.Context, in *QueryThirdAccountRequest, opts ...grpc.CallOption) (*ThirdAccountMultiReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ProviderRowsReply)
-	err := c.cc.Invoke(ctx, SharedMemberManage_QueryProvider_FullMethodName, in, out, cOpts...)
+	out := new(ThirdAccountMultiReply)
+	err := c.cc.Invoke(ctx, SharedMemberManage_QueryThirdAccount_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *sharedMemberManageClient) CountProvider(ctx context.Context, in *QueryProviderRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, SharedMemberManage_CountProvider_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedMemberManageClient) ListProvider(ctx context.Context, in *ListProviderRequest, opts ...grpc.CallOption) (*ProviderListReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ProviderListReply)
-	err := c.cc.Invoke(ctx, SharedMemberManage_ListProvider_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedMemberManageClient) EnableProvider(ctx context.Context, in *MultiProviderRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+func (c *sharedMemberManageClient) CountThirdAccount(ctx context.Context, in *QueryThirdAccountRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, SharedMemberManage_EnableProvider_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, SharedMemberManage_CountThirdAccount_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *sharedMemberManageClient) DisableProvider(ctx context.Context, in *MultiProviderRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+func (c *sharedMemberManageClient) ListThirdAccount(ctx context.Context, in *ListThirdAccountRequest, opts ...grpc.CallOption) (*ThirdAccountListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ThirdAccountListReply)
+	err := c.cc.Invoke(ctx, SharedMemberManage_ListThirdAccount_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedMemberManageClient) AddThirdAuthProvider(ctx context.Context, in *AddThirdAuthProviderRequest, opts ...grpc.CallOption) (*ThirdAuthProviderDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ThirdAuthProviderDetailReply)
+	err := c.cc.Invoke(ctx, SharedMemberManage_AddThirdAuthProvider_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedMemberManageClient) EditThirdAuthProvider(ctx context.Context, in *EditThirdAuthProviderRequest, opts ...grpc.CallOption) (*ThirdAuthProviderDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ThirdAuthProviderDetailReply)
+	err := c.cc.Invoke(ctx, SharedMemberManage_EditThirdAuthProvider_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedMemberManageClient) DetailThirdAuthProvider(ctx context.Context, in *OneThirdAuthProviderRequest, opts ...grpc.CallOption) (*ThirdAuthProviderDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ThirdAuthProviderDetailReply)
+	err := c.cc.Invoke(ctx, SharedMemberManage_DetailThirdAuthProvider_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedMemberManageClient) MultiThirdAuthProvider(ctx context.Context, in *MultiThirdAuthProviderRequest, opts ...grpc.CallOption) (*ThirdAuthProviderMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ThirdAuthProviderMultiReply)
+	err := c.cc.Invoke(ctx, SharedMemberManage_MultiThirdAuthProvider_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedMemberManageClient) DelThirdAuthProvider(ctx context.Context, in *MultiThirdAuthProviderRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, SharedMemberManage_DisableProvider_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, SharedMemberManage_DelThirdAuthProvider_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedMemberManageClient) QueryOneThirdAuthProvider(ctx context.Context, in *QueryThirdAuthProviderRequest, opts ...grpc.CallOption) (*ThirdAuthProviderDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ThirdAuthProviderDetailReply)
+	err := c.cc.Invoke(ctx, SharedMemberManage_QueryOneThirdAuthProvider_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedMemberManageClient) QueryThirdAuthProvider(ctx context.Context, in *QueryThirdAuthProviderRequest, opts ...grpc.CallOption) (*ThirdAuthProviderRowsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ThirdAuthProviderRowsReply)
+	err := c.cc.Invoke(ctx, SharedMemberManage_QueryThirdAuthProvider_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedMemberManageClient) CountThirdAuthProvider(ctx context.Context, in *QueryThirdAuthProviderRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedMemberManage_CountThirdAuthProvider_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedMemberManageClient) ListThirdAuthProvider(ctx context.Context, in *ListThirdAuthProviderRequest, opts ...grpc.CallOption) (*ThirdAuthProviderListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ThirdAuthProviderListReply)
+	err := c.cc.Invoke(ctx, SharedMemberManage_ListThirdAuthProvider_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedMemberManageClient) EnableThirdAuthProvider(ctx context.Context, in *MultiThirdAuthProviderRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedMemberManage_EnableThirdAuthProvider_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedMemberManageClient) DisableThirdAuthProvider(ctx context.Context, in *MultiThirdAuthProviderRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedMemberManage_DisableThirdAuthProvider_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -618,20 +618,6 @@ func (c *sharedMemberManageClient) DisableProvider(ctx context.Context, in *Mult
 type SharedMemberManageServer interface {
 	// 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
-	// 获取第三方账号绑定详情
-	DetailBinding(context.Context, *OneBindingRequest) (*BindingDetailReply, error)
-	// 获取多个第三方账号绑定详情
-	MultiBinding(context.Context, *MultiBindingRequest) (*BindingMultiReply, error)
-	// 批量删除第三方账号绑定
-	DelBinding(context.Context, *MultiBindingRequest) (*v1.BigNum, error)
-	// 查询单个第三方账号绑定
-	QueryOneBinding(context.Context, *QueryBindingRequest) (*BindingDetailReply, error)
-	// 查询第三方账号绑定
-	QueryBinding(context.Context, *QueryBindingRequest) (*BindingMultiReply, error)
-	// 查询第三方账号绑定数量
-	CountBinding(context.Context, *QueryBindingRequest) (*v1.BigNum, error)
-	// 获取第三方账号绑定列表
-	ListBinding(context.Context, *ListBindingRequest) (*BindingListReply, error)
 	// 添加成员身份
 	AddIdentity(context.Context, *AddIdentityRequest) (*IdentityDetailReply, error)
 	// 编辑成员身份
@@ -682,28 +668,42 @@ type SharedMemberManageServer interface {
 	EnableMember(context.Context, *MultiMemberRequest) (*v1.BigNum, error)
 	// 批量禁用成员
 	DisableMember(context.Context, *MultiMemberRequest) (*v1.BigNum, error)
+	// 获取第三方账号绑定详情
+	DetailThirdAccount(context.Context, *OneThirdAccountRequest) (*ThirdAccountDetailReply, error)
+	// 获取多个第三方账号绑定详情
+	MultiThirdAccount(context.Context, *MultiThirdAccountRequest) (*ThirdAccountMultiReply, error)
+	// 批量删除第三方账号绑定
+	DelThirdAccount(context.Context, *MultiThirdAccountRequest) (*v1.BigNum, error)
+	// 查询单个第三方账号绑定
+	QueryOneThirdAccount(context.Context, *QueryThirdAccountRequest) (*ThirdAccountDetailReply, error)
+	// 查询第三方账号绑定
+	QueryThirdAccount(context.Context, *QueryThirdAccountRequest) (*ThirdAccountMultiReply, error)
+	// 查询第三方账号绑定数量
+	CountThirdAccount(context.Context, *QueryThirdAccountRequest) (*v1.BigNum, error)
+	// 获取第三方账号绑定列表
+	ListThirdAccount(context.Context, *ListThirdAccountRequest) (*ThirdAccountListReply, error)
 	// 添加第三方认证源
-	AddProvider(context.Context, *AddProviderRequest) (*ProviderDetailReply, error)
+	AddThirdAuthProvider(context.Context, *AddThirdAuthProviderRequest) (*ThirdAuthProviderDetailReply, error)
 	// 编辑第三方认证源
-	EditProvider(context.Context, *EditProviderRequest) (*ProviderDetailReply, error)
+	EditThirdAuthProvider(context.Context, *EditThirdAuthProviderRequest) (*ThirdAuthProviderDetailReply, error)
 	// 获取第三方认证源详情
-	DetailProvider(context.Context, *OneProviderRequest) (*ProviderDetailReply, error)
+	DetailThirdAuthProvider(context.Context, *OneThirdAuthProviderRequest) (*ThirdAuthProviderDetailReply, error)
 	// 获取多个第三方认证源详情
-	MultiProvider(context.Context, *MultiProviderRequest) (*ProviderMultiReply, error)
+	MultiThirdAuthProvider(context.Context, *MultiThirdAuthProviderRequest) (*ThirdAuthProviderMultiReply, error)
 	// 批量删除第三方认证源
-	DelProvider(context.Context, *MultiProviderRequest) (*v1.BigNum, error)
+	DelThirdAuthProvider(context.Context, *MultiThirdAuthProviderRequest) (*v1.BigNum, error)
 	// 查询单个第三方认证源
-	QueryOneProvider(context.Context, *QueryProviderRequest) (*ProviderDetailReply, error)
+	QueryOneThirdAuthProvider(context.Context, *QueryThirdAuthProviderRequest) (*ThirdAuthProviderDetailReply, error)
 	// 查询第三方认证源
-	QueryProvider(context.Context, *QueryProviderRequest) (*ProviderRowsReply, error)
+	QueryThirdAuthProvider(context.Context, *QueryThirdAuthProviderRequest) (*ThirdAuthProviderRowsReply, error)
 	// 查询第三方认证源数量
-	CountProvider(context.Context, *QueryProviderRequest) (*v1.BigNum, error)
+	CountThirdAuthProvider(context.Context, *QueryThirdAuthProviderRequest) (*v1.BigNum, error)
 	// 获取第三方认证源列表
-	ListProvider(context.Context, *ListProviderRequest) (*ProviderListReply, error)
+	ListThirdAuthProvider(context.Context, *ListThirdAuthProviderRequest) (*ThirdAuthProviderListReply, error)
 	// 批量启用第三方认证源
-	EnableProvider(context.Context, *MultiProviderRequest) (*v1.BigNum, error)
+	EnableThirdAuthProvider(context.Context, *MultiThirdAuthProviderRequest) (*v1.BigNum, error)
 	// 批量禁用第三方认证源
-	DisableProvider(context.Context, *MultiProviderRequest) (*v1.BigNum, error)
+	DisableThirdAuthProvider(context.Context, *MultiThirdAuthProviderRequest) (*v1.BigNum, error)
 	mustEmbedUnimplementedSharedMemberManageServer()
 }
 
@@ -716,27 +716,6 @@ type UnimplementedSharedMemberManageServer struct{}
 
 func (UnimplementedSharedMemberManageServer) Health(context.Context, *emptypb.Empty) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method Health not implemented")
-}
-func (UnimplementedSharedMemberManageServer) DetailBinding(context.Context, *OneBindingRequest) (*BindingDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method DetailBinding not implemented")
-}
-func (UnimplementedSharedMemberManageServer) MultiBinding(context.Context, *MultiBindingRequest) (*BindingMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MultiBinding not implemented")
-}
-func (UnimplementedSharedMemberManageServer) DelBinding(context.Context, *MultiBindingRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelBinding not implemented")
-}
-func (UnimplementedSharedMemberManageServer) QueryOneBinding(context.Context, *QueryBindingRequest) (*BindingDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryOneBinding not implemented")
-}
-func (UnimplementedSharedMemberManageServer) QueryBinding(context.Context, *QueryBindingRequest) (*BindingMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryBinding not implemented")
-}
-func (UnimplementedSharedMemberManageServer) CountBinding(context.Context, *QueryBindingRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method CountBinding not implemented")
-}
-func (UnimplementedSharedMemberManageServer) ListBinding(context.Context, *ListBindingRequest) (*BindingListReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListBinding not implemented")
 }
 func (UnimplementedSharedMemberManageServer) AddIdentity(context.Context, *AddIdentityRequest) (*IdentityDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddIdentity not implemented")
@@ -813,38 +792,59 @@ func (UnimplementedSharedMemberManageServer) EnableMember(context.Context, *Mult
 func (UnimplementedSharedMemberManageServer) DisableMember(context.Context, *MultiMemberRequest) (*v1.BigNum, error) {
 	return nil, status.Error(codes.Unimplemented, "method DisableMember not implemented")
 }
-func (UnimplementedSharedMemberManageServer) AddProvider(context.Context, *AddProviderRequest) (*ProviderDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method AddProvider not implemented")
+func (UnimplementedSharedMemberManageServer) DetailThirdAccount(context.Context, *OneThirdAccountRequest) (*ThirdAccountDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailThirdAccount not implemented")
 }
-func (UnimplementedSharedMemberManageServer) EditProvider(context.Context, *EditProviderRequest) (*ProviderDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method EditProvider not implemented")
+func (UnimplementedSharedMemberManageServer) MultiThirdAccount(context.Context, *MultiThirdAccountRequest) (*ThirdAccountMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MultiThirdAccount not implemented")
 }
-func (UnimplementedSharedMemberManageServer) DetailProvider(context.Context, *OneProviderRequest) (*ProviderDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method DetailProvider not implemented")
+func (UnimplementedSharedMemberManageServer) DelThirdAccount(context.Context, *MultiThirdAccountRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelThirdAccount not implemented")
 }
-func (UnimplementedSharedMemberManageServer) MultiProvider(context.Context, *MultiProviderRequest) (*ProviderMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MultiProvider not implemented")
+func (UnimplementedSharedMemberManageServer) QueryOneThirdAccount(context.Context, *QueryThirdAccountRequest) (*ThirdAccountDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryOneThirdAccount not implemented")
 }
-func (UnimplementedSharedMemberManageServer) DelProvider(context.Context, *MultiProviderRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelProvider not implemented")
+func (UnimplementedSharedMemberManageServer) QueryThirdAccount(context.Context, *QueryThirdAccountRequest) (*ThirdAccountMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryThirdAccount not implemented")
 }
-func (UnimplementedSharedMemberManageServer) QueryOneProvider(context.Context, *QueryProviderRequest) (*ProviderDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryOneProvider not implemented")
+func (UnimplementedSharedMemberManageServer) CountThirdAccount(context.Context, *QueryThirdAccountRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountThirdAccount not implemented")
 }
-func (UnimplementedSharedMemberManageServer) QueryProvider(context.Context, *QueryProviderRequest) (*ProviderRowsReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryProvider not implemented")
+func (UnimplementedSharedMemberManageServer) ListThirdAccount(context.Context, *ListThirdAccountRequest) (*ThirdAccountListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListThirdAccount not implemented")
 }
-func (UnimplementedSharedMemberManageServer) CountProvider(context.Context, *QueryProviderRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method CountProvider not implemented")
+func (UnimplementedSharedMemberManageServer) AddThirdAuthProvider(context.Context, *AddThirdAuthProviderRequest) (*ThirdAuthProviderDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddThirdAuthProvider not implemented")
 }
-func (UnimplementedSharedMemberManageServer) ListProvider(context.Context, *ListProviderRequest) (*ProviderListReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListProvider not implemented")
+func (UnimplementedSharedMemberManageServer) EditThirdAuthProvider(context.Context, *EditThirdAuthProviderRequest) (*ThirdAuthProviderDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditThirdAuthProvider not implemented")
 }
-func (UnimplementedSharedMemberManageServer) EnableProvider(context.Context, *MultiProviderRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method EnableProvider not implemented")
+func (UnimplementedSharedMemberManageServer) DetailThirdAuthProvider(context.Context, *OneThirdAuthProviderRequest) (*ThirdAuthProviderDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailThirdAuthProvider not implemented")
 }
-func (UnimplementedSharedMemberManageServer) DisableProvider(context.Context, *MultiProviderRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method DisableProvider not implemented")
+func (UnimplementedSharedMemberManageServer) MultiThirdAuthProvider(context.Context, *MultiThirdAuthProviderRequest) (*ThirdAuthProviderMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MultiThirdAuthProvider not implemented")
+}
+func (UnimplementedSharedMemberManageServer) DelThirdAuthProvider(context.Context, *MultiThirdAuthProviderRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelThirdAuthProvider not implemented")
+}
+func (UnimplementedSharedMemberManageServer) QueryOneThirdAuthProvider(context.Context, *QueryThirdAuthProviderRequest) (*ThirdAuthProviderDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryOneThirdAuthProvider not implemented")
+}
+func (UnimplementedSharedMemberManageServer) QueryThirdAuthProvider(context.Context, *QueryThirdAuthProviderRequest) (*ThirdAuthProviderRowsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryThirdAuthProvider not implemented")
+}
+func (UnimplementedSharedMemberManageServer) CountThirdAuthProvider(context.Context, *QueryThirdAuthProviderRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountThirdAuthProvider not implemented")
+}
+func (UnimplementedSharedMemberManageServer) ListThirdAuthProvider(context.Context, *ListThirdAuthProviderRequest) (*ThirdAuthProviderListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListThirdAuthProvider not implemented")
+}
+func (UnimplementedSharedMemberManageServer) EnableThirdAuthProvider(context.Context, *MultiThirdAuthProviderRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method EnableThirdAuthProvider not implemented")
+}
+func (UnimplementedSharedMemberManageServer) DisableThirdAuthProvider(context.Context, *MultiThirdAuthProviderRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DisableThirdAuthProvider not implemented")
 }
 func (UnimplementedSharedMemberManageServer) mustEmbedUnimplementedSharedMemberManageServer() {}
 func (UnimplementedSharedMemberManageServer) testEmbeddedByValue()                            {}
@@ -881,132 +881,6 @@ func _SharedMemberManage_Health_Handler(srv interface{}, ctx context.Context, de
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedMemberManageServer).Health(ctx, req.(*emptypb.Empty))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedMemberManage_DetailBinding_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneBindingRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedMemberManageServer).DetailBinding(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedMemberManage_DetailBinding_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedMemberManageServer).DetailBinding(ctx, req.(*OneBindingRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedMemberManage_MultiBinding_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiBindingRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedMemberManageServer).MultiBinding(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedMemberManage_MultiBinding_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedMemberManageServer).MultiBinding(ctx, req.(*MultiBindingRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedMemberManage_DelBinding_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiBindingRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedMemberManageServer).DelBinding(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedMemberManage_DelBinding_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedMemberManageServer).DelBinding(ctx, req.(*MultiBindingRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedMemberManage_QueryOneBinding_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryBindingRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedMemberManageServer).QueryOneBinding(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedMemberManage_QueryOneBinding_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedMemberManageServer).QueryOneBinding(ctx, req.(*QueryBindingRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedMemberManage_QueryBinding_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryBindingRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedMemberManageServer).QueryBinding(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedMemberManage_QueryBinding_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedMemberManageServer).QueryBinding(ctx, req.(*QueryBindingRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedMemberManage_CountBinding_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryBindingRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedMemberManageServer).CountBinding(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedMemberManage_CountBinding_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedMemberManageServer).CountBinding(ctx, req.(*QueryBindingRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedMemberManage_ListBinding_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListBindingRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedMemberManageServer).ListBinding(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedMemberManage_ListBinding_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedMemberManageServer).ListBinding(ctx, req.(*ListBindingRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1461,200 +1335,326 @@ func _SharedMemberManage_DisableMember_Handler(srv interface{}, ctx context.Cont
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedMemberManage_AddProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(AddProviderRequest)
+func _SharedMemberManage_DetailThirdAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneThirdAccountRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SharedMemberManageServer).AddProvider(ctx, in)
+		return srv.(SharedMemberManageServer).DetailThirdAccount(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SharedMemberManage_AddProvider_FullMethodName,
+		FullMethod: SharedMemberManage_DetailThirdAccount_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedMemberManageServer).AddProvider(ctx, req.(*AddProviderRequest))
+		return srv.(SharedMemberManageServer).DetailThirdAccount(ctx, req.(*OneThirdAccountRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedMemberManage_EditProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(EditProviderRequest)
+func _SharedMemberManage_MultiThirdAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiThirdAccountRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SharedMemberManageServer).EditProvider(ctx, in)
+		return srv.(SharedMemberManageServer).MultiThirdAccount(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SharedMemberManage_EditProvider_FullMethodName,
+		FullMethod: SharedMemberManage_MultiThirdAccount_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedMemberManageServer).EditProvider(ctx, req.(*EditProviderRequest))
+		return srv.(SharedMemberManageServer).MultiThirdAccount(ctx, req.(*MultiThirdAccountRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedMemberManage_DetailProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneProviderRequest)
+func _SharedMemberManage_DelThirdAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiThirdAccountRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SharedMemberManageServer).DetailProvider(ctx, in)
+		return srv.(SharedMemberManageServer).DelThirdAccount(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SharedMemberManage_DetailProvider_FullMethodName,
+		FullMethod: SharedMemberManage_DelThirdAccount_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedMemberManageServer).DetailProvider(ctx, req.(*OneProviderRequest))
+		return srv.(SharedMemberManageServer).DelThirdAccount(ctx, req.(*MultiThirdAccountRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedMemberManage_MultiProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiProviderRequest)
+func _SharedMemberManage_QueryOneThirdAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryThirdAccountRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SharedMemberManageServer).MultiProvider(ctx, in)
+		return srv.(SharedMemberManageServer).QueryOneThirdAccount(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SharedMemberManage_MultiProvider_FullMethodName,
+		FullMethod: SharedMemberManage_QueryOneThirdAccount_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedMemberManageServer).MultiProvider(ctx, req.(*MultiProviderRequest))
+		return srv.(SharedMemberManageServer).QueryOneThirdAccount(ctx, req.(*QueryThirdAccountRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedMemberManage_DelProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiProviderRequest)
+func _SharedMemberManage_QueryThirdAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryThirdAccountRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SharedMemberManageServer).DelProvider(ctx, in)
+		return srv.(SharedMemberManageServer).QueryThirdAccount(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SharedMemberManage_DelProvider_FullMethodName,
+		FullMethod: SharedMemberManage_QueryThirdAccount_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedMemberManageServer).DelProvider(ctx, req.(*MultiProviderRequest))
+		return srv.(SharedMemberManageServer).QueryThirdAccount(ctx, req.(*QueryThirdAccountRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedMemberManage_QueryOneProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryProviderRequest)
+func _SharedMemberManage_CountThirdAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryThirdAccountRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SharedMemberManageServer).QueryOneProvider(ctx, in)
+		return srv.(SharedMemberManageServer).CountThirdAccount(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SharedMemberManage_QueryOneProvider_FullMethodName,
+		FullMethod: SharedMemberManage_CountThirdAccount_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedMemberManageServer).QueryOneProvider(ctx, req.(*QueryProviderRequest))
+		return srv.(SharedMemberManageServer).CountThirdAccount(ctx, req.(*QueryThirdAccountRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedMemberManage_QueryProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryProviderRequest)
+func _SharedMemberManage_ListThirdAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListThirdAccountRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SharedMemberManageServer).QueryProvider(ctx, in)
+		return srv.(SharedMemberManageServer).ListThirdAccount(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SharedMemberManage_QueryProvider_FullMethodName,
+		FullMethod: SharedMemberManage_ListThirdAccount_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedMemberManageServer).QueryProvider(ctx, req.(*QueryProviderRequest))
+		return srv.(SharedMemberManageServer).ListThirdAccount(ctx, req.(*ListThirdAccountRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedMemberManage_CountProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryProviderRequest)
+func _SharedMemberManage_AddThirdAuthProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddThirdAuthProviderRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SharedMemberManageServer).CountProvider(ctx, in)
+		return srv.(SharedMemberManageServer).AddThirdAuthProvider(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SharedMemberManage_CountProvider_FullMethodName,
+		FullMethod: SharedMemberManage_AddThirdAuthProvider_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedMemberManageServer).CountProvider(ctx, req.(*QueryProviderRequest))
+		return srv.(SharedMemberManageServer).AddThirdAuthProvider(ctx, req.(*AddThirdAuthProviderRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedMemberManage_ListProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListProviderRequest)
+func _SharedMemberManage_EditThirdAuthProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditThirdAuthProviderRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SharedMemberManageServer).ListProvider(ctx, in)
+		return srv.(SharedMemberManageServer).EditThirdAuthProvider(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SharedMemberManage_ListProvider_FullMethodName,
+		FullMethod: SharedMemberManage_EditThirdAuthProvider_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedMemberManageServer).ListProvider(ctx, req.(*ListProviderRequest))
+		return srv.(SharedMemberManageServer).EditThirdAuthProvider(ctx, req.(*EditThirdAuthProviderRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedMemberManage_EnableProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiProviderRequest)
+func _SharedMemberManage_DetailThirdAuthProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneThirdAuthProviderRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SharedMemberManageServer).EnableProvider(ctx, in)
+		return srv.(SharedMemberManageServer).DetailThirdAuthProvider(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SharedMemberManage_EnableProvider_FullMethodName,
+		FullMethod: SharedMemberManage_DetailThirdAuthProvider_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedMemberManageServer).EnableProvider(ctx, req.(*MultiProviderRequest))
+		return srv.(SharedMemberManageServer).DetailThirdAuthProvider(ctx, req.(*OneThirdAuthProviderRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedMemberManage_DisableProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiProviderRequest)
+func _SharedMemberManage_MultiThirdAuthProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiThirdAuthProviderRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SharedMemberManageServer).DisableProvider(ctx, in)
+		return srv.(SharedMemberManageServer).MultiThirdAuthProvider(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SharedMemberManage_DisableProvider_FullMethodName,
+		FullMethod: SharedMemberManage_MultiThirdAuthProvider_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedMemberManageServer).DisableProvider(ctx, req.(*MultiProviderRequest))
+		return srv.(SharedMemberManageServer).MultiThirdAuthProvider(ctx, req.(*MultiThirdAuthProviderRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedMemberManage_DelThirdAuthProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiThirdAuthProviderRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedMemberManageServer).DelThirdAuthProvider(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedMemberManage_DelThirdAuthProvider_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedMemberManageServer).DelThirdAuthProvider(ctx, req.(*MultiThirdAuthProviderRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedMemberManage_QueryOneThirdAuthProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryThirdAuthProviderRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedMemberManageServer).QueryOneThirdAuthProvider(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedMemberManage_QueryOneThirdAuthProvider_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedMemberManageServer).QueryOneThirdAuthProvider(ctx, req.(*QueryThirdAuthProviderRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedMemberManage_QueryThirdAuthProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryThirdAuthProviderRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedMemberManageServer).QueryThirdAuthProvider(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedMemberManage_QueryThirdAuthProvider_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedMemberManageServer).QueryThirdAuthProvider(ctx, req.(*QueryThirdAuthProviderRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedMemberManage_CountThirdAuthProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryThirdAuthProviderRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedMemberManageServer).CountThirdAuthProvider(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedMemberManage_CountThirdAuthProvider_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedMemberManageServer).CountThirdAuthProvider(ctx, req.(*QueryThirdAuthProviderRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedMemberManage_ListThirdAuthProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListThirdAuthProviderRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedMemberManageServer).ListThirdAuthProvider(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedMemberManage_ListThirdAuthProvider_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedMemberManageServer).ListThirdAuthProvider(ctx, req.(*ListThirdAuthProviderRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedMemberManage_EnableThirdAuthProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiThirdAuthProviderRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedMemberManageServer).EnableThirdAuthProvider(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedMemberManage_EnableThirdAuthProvider_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedMemberManageServer).EnableThirdAuthProvider(ctx, req.(*MultiThirdAuthProviderRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedMemberManage_DisableThirdAuthProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiThirdAuthProviderRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedMemberManageServer).DisableThirdAuthProvider(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedMemberManage_DisableThirdAuthProvider_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedMemberManageServer).DisableThirdAuthProvider(ctx, req.(*MultiThirdAuthProviderRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1669,34 +1669,6 @@ var SharedMemberManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Health",
 			Handler:    _SharedMemberManage_Health_Handler,
-		},
-		{
-			MethodName: "DetailBinding",
-			Handler:    _SharedMemberManage_DetailBinding_Handler,
-		},
-		{
-			MethodName: "MultiBinding",
-			Handler:    _SharedMemberManage_MultiBinding_Handler,
-		},
-		{
-			MethodName: "DelBinding",
-			Handler:    _SharedMemberManage_DelBinding_Handler,
-		},
-		{
-			MethodName: "QueryOneBinding",
-			Handler:    _SharedMemberManage_QueryOneBinding_Handler,
-		},
-		{
-			MethodName: "QueryBinding",
-			Handler:    _SharedMemberManage_QueryBinding_Handler,
-		},
-		{
-			MethodName: "CountBinding",
-			Handler:    _SharedMemberManage_CountBinding_Handler,
-		},
-		{
-			MethodName: "ListBinding",
-			Handler:    _SharedMemberManage_ListBinding_Handler,
 		},
 		{
 			MethodName: "AddIdentity",
@@ -1799,48 +1771,76 @@ var SharedMemberManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _SharedMemberManage_DisableMember_Handler,
 		},
 		{
-			MethodName: "AddProvider",
-			Handler:    _SharedMemberManage_AddProvider_Handler,
+			MethodName: "DetailThirdAccount",
+			Handler:    _SharedMemberManage_DetailThirdAccount_Handler,
 		},
 		{
-			MethodName: "EditProvider",
-			Handler:    _SharedMemberManage_EditProvider_Handler,
+			MethodName: "MultiThirdAccount",
+			Handler:    _SharedMemberManage_MultiThirdAccount_Handler,
 		},
 		{
-			MethodName: "DetailProvider",
-			Handler:    _SharedMemberManage_DetailProvider_Handler,
+			MethodName: "DelThirdAccount",
+			Handler:    _SharedMemberManage_DelThirdAccount_Handler,
 		},
 		{
-			MethodName: "MultiProvider",
-			Handler:    _SharedMemberManage_MultiProvider_Handler,
+			MethodName: "QueryOneThirdAccount",
+			Handler:    _SharedMemberManage_QueryOneThirdAccount_Handler,
 		},
 		{
-			MethodName: "DelProvider",
-			Handler:    _SharedMemberManage_DelProvider_Handler,
+			MethodName: "QueryThirdAccount",
+			Handler:    _SharedMemberManage_QueryThirdAccount_Handler,
 		},
 		{
-			MethodName: "QueryOneProvider",
-			Handler:    _SharedMemberManage_QueryOneProvider_Handler,
+			MethodName: "CountThirdAccount",
+			Handler:    _SharedMemberManage_CountThirdAccount_Handler,
 		},
 		{
-			MethodName: "QueryProvider",
-			Handler:    _SharedMemberManage_QueryProvider_Handler,
+			MethodName: "ListThirdAccount",
+			Handler:    _SharedMemberManage_ListThirdAccount_Handler,
 		},
 		{
-			MethodName: "CountProvider",
-			Handler:    _SharedMemberManage_CountProvider_Handler,
+			MethodName: "AddThirdAuthProvider",
+			Handler:    _SharedMemberManage_AddThirdAuthProvider_Handler,
 		},
 		{
-			MethodName: "ListProvider",
-			Handler:    _SharedMemberManage_ListProvider_Handler,
+			MethodName: "EditThirdAuthProvider",
+			Handler:    _SharedMemberManage_EditThirdAuthProvider_Handler,
 		},
 		{
-			MethodName: "EnableProvider",
-			Handler:    _SharedMemberManage_EnableProvider_Handler,
+			MethodName: "DetailThirdAuthProvider",
+			Handler:    _SharedMemberManage_DetailThirdAuthProvider_Handler,
 		},
 		{
-			MethodName: "DisableProvider",
-			Handler:    _SharedMemberManage_DisableProvider_Handler,
+			MethodName: "MultiThirdAuthProvider",
+			Handler:    _SharedMemberManage_MultiThirdAuthProvider_Handler,
+		},
+		{
+			MethodName: "DelThirdAuthProvider",
+			Handler:    _SharedMemberManage_DelThirdAuthProvider_Handler,
+		},
+		{
+			MethodName: "QueryOneThirdAuthProvider",
+			Handler:    _SharedMemberManage_QueryOneThirdAuthProvider_Handler,
+		},
+		{
+			MethodName: "QueryThirdAuthProvider",
+			Handler:    _SharedMemberManage_QueryThirdAuthProvider_Handler,
+		},
+		{
+			MethodName: "CountThirdAuthProvider",
+			Handler:    _SharedMemberManage_CountThirdAuthProvider_Handler,
+		},
+		{
+			MethodName: "ListThirdAuthProvider",
+			Handler:    _SharedMemberManage_ListThirdAuthProvider_Handler,
+		},
+		{
+			MethodName: "EnableThirdAuthProvider",
+			Handler:    _SharedMemberManage_EnableThirdAuthProvider_Handler,
+		},
+		{
+			MethodName: "DisableThirdAuthProvider",
+			Handler:    _SharedMemberManage_DisableThirdAuthProvider_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

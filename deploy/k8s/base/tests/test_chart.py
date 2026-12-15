@@ -86,6 +86,9 @@ class BaseChartTest(unittest.TestCase):
         nginx = (ROOT / "deploy/docker/base/nginx.conf").read_text()
         expected = set(re.findall(r'"(GET|POST|DELETE|PUT):(/api/[^"]+/manage/[^"]+)" ', nginx))
         self.assertEqual(expected, {key for key in matches if "/manage/" in key[1]})
+        for method, action in [("GET", "settings"), ("POST", "edit")]:
+            site = matches[method, "/api/base/tenant/manage/site/" + action]
+            self.assertEqual(site["upstream"]["nodes"][0]["host"], "base-tenant.dev-base.svc.cluster.local")
         for prefix, service in [("/api/platform/base/iam", "platform-base-iam"), ("/api/base/iam", "base-iam")]:
             for role, method, suffix in [("portal", "POST", "id/create"), ("manage", "GET", "role/detail")]:
                 route = matches[method, f"{prefix}/{role}/{suffix}"]

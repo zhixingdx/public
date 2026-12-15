@@ -464,3 +464,48 @@ message InitTenantRequest {
   // 仅检查固定 ID 与渠道归属，返回是否需要创建。
   bool validate_only = 3;
 }
+
+// 员工站点公开投影，名称和品牌按本次请求语言计算。
+message SitePublicReply {
+  string tenantID = 1;
+  string realm = 2;
+  string name = 3;
+  SiteBrand brand = 4;
+}
+
+message SiteBrand {
+  string title = 1;
+  string logo = 2;
+  google.protobuf.Struct theme = 3;
+}
+
+// 平台管理端仅允许维护目标租户品牌。
+message ManageSiteRequest {
+  string tenantID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 15}];
+}
+message EditManagedSiteRequest {
+  string tenantID = 1 [(buf.validate.field).string = {min_len: 1, max_len: 15}];
+  EditSiteSettingsRequest settings = 2 [(buf.validate.field).required = true];
+}
+
+message SiteSettingsReply {
+  string defaultDomain = 1;
+  SiteBrand overrides = 2;
+  SiteBrand effective = 3;
+  repeated string customDomains = 4;
+  SiteBrand inherited = 5;
+}
+
+// 省略保留原值，空字符串恢复继承。显式提供 domains 时整体替换，空列表清除登记。
+message EditSiteSettingsRequest {
+  optional string title = 1 [(buf.validate.field).string.max_len = 128];
+  optional string logo = 2 [(buf.validate.field).string.max_bytes = 1023];
+  reserved 3, 4;
+  // 整体替换主题覆盖项，空对象恢复渠道主题。
+  google.protobuf.Struct theme = 6;
+  SiteDomains domains = 5;
+}
+
+message SiteDomains {
+  repeated string names = 1 [(buf.validate.field).repeated = {max_items: 32, items: {string: {max_bytes: 254}}}];
+}

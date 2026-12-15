@@ -118,8 +118,8 @@ func RegisterSharedMemberPortalPlusHTTPServer(s *http.Server, srv SharedMemberPo
 	r.Handle("POST", "/api/shared/member/portal/login/passport", _SharedMemberPortalPlus_LoginByPassport0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/member/portal/login/wechat/mini", _SharedMemberPortalPlus_LoginByWechatMini0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/member/portal/login/wechat/mini/phone", _SharedMemberPortalPlus_LoginByWechatMiniPhone0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/member/portal/login/third/url", _SharedMemberPortalPlus_GetThirdAuthURL0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/member/portal/login/third/code", _SharedMemberPortalPlus_LoginByThirdCode0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/member/portal/oauth/third/authorize", _SharedMemberPortalPlus_GetThirdAuthURL0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/member/portal/oauth/third/loginByCode", _SharedMemberPortalPlus_LoginByThirdCode0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/shared/member/portal/my/info", _SharedMemberPortalPlus_GetMyInfo0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/member/portal/my/logout", _SharedMemberPortalPlus_Logout0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/member/portal/my/identity/edit", _SharedMemberPortalPlus_UpdateMyIdentity0_HTTP_Handler(srv))
@@ -893,7 +893,7 @@ func (c *SharedMemberPortalPlusHTTPClientImpl) GetPasswordKey(ctx context.Contex
 // GetThirdAuthURL [免鉴权] 获取第三方认证授权跳转地址
 func (c *SharedMemberPortalPlusHTTPClientImpl) GetThirdAuthURL(ctx context.Context, in *GetThirdAuthURLRequest, opts ...http.CallOption) (*GetThirdAuthURLReply, error) {
 	var out GetThirdAuthURLReply
-	pattern := "/api/shared/member/portal/login/third/url"
+	pattern := "/api/shared/member/portal/oauth/third/authorize"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
@@ -1000,7 +1000,7 @@ func (c *SharedMemberPortalPlusHTTPClientImpl) LoginByPassword(ctx context.Conte
 // LoginByThirdCode [免鉴权] 第三方授权码回调登录
 func (c *SharedMemberPortalPlusHTTPClientImpl) LoginByThirdCode(ctx context.Context, in *LoginByThirdCodeRequest, opts ...http.CallOption) (*ThirdLoginReply, error) {
 	var out ThirdLoginReply
-	pattern := "/api/shared/member/portal/login/third/code"
+	pattern := "/api/shared/member/portal/oauth/third/loginByCode"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),

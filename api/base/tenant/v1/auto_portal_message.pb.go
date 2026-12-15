@@ -6702,6 +6702,332 @@ func (x *RealmVersionPortalListReply) GetTotalPages() int32 {
 	return 0
 }
 
+type OneSitePortalRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneSitePortalRequest) Reset() {
+	*x = OneSitePortalRequest{}
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[44]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneSitePortalRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneSitePortalRequest) ProtoMessage() {}
+
+func (x *OneSitePortalRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[44]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneSitePortalRequest.ProtoReflect.Descriptor instead.
+func (*OneSitePortalRequest) Descriptor() ([]byte, []int) {
+	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{44}
+}
+
+func (x *OneSitePortalRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiSitePortalRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiSitePortalRequest) Reset() {
+	*x = MultiSitePortalRequest{}
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[45]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiSitePortalRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiSitePortalRequest) ProtoMessage() {}
+
+func (x *MultiSitePortalRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[45]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiSitePortalRequest.ProtoReflect.Descriptor instead.
+func (*MultiSitePortalRequest) Descriptor() ([]byte, []int) {
+	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{45}
+}
+
+func (x *MultiSitePortalRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type SitePortalDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 站点标题
+	Title string `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
+	// 站点 Logo
+	Logo string `protobuf:"bytes,3,opt,name=logo,proto3" json:"logo,omitempty"`
+	// 仅登记的自有域名
+	CustomDomains []string `protobuf:"bytes,6,rep,name=customDomains,proto3" json:"customDomains,omitempty"`
+	// 继承单位名称
+	InheritTitle bool `protobuf:"varint,7,opt,name=inheritTitle,proto3" json:"inheritTitle,omitempty"`
+	// 继承单位 Logo
+	InheritLogo bool `protobuf:"varint,8,opt,name=inheritLogo,proto3" json:"inheritLogo,omitempty"`
+	// 站点 Web 主题覆盖项
+	Theme *structpb.Struct `protobuf:"bytes,9,opt,name=theme,proto3" json:"theme,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SitePortalDetailReply) Reset() {
+	*x = SitePortalDetailReply{}
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[46]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SitePortalDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SitePortalDetailReply) ProtoMessage() {}
+
+func (x *SitePortalDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[46]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SitePortalDetailReply.ProtoReflect.Descriptor instead.
+func (*SitePortalDetailReply) Descriptor() ([]byte, []int) {
+	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{46}
+}
+
+func (x *SitePortalDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *SitePortalDetailReply) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *SitePortalDetailReply) GetLogo() string {
+	if x != nil {
+		return x.Logo
+	}
+	return ""
+}
+
+func (x *SitePortalDetailReply) GetCustomDomains() []string {
+	if x != nil {
+		return x.CustomDomains
+	}
+	return nil
+}
+
+func (x *SitePortalDetailReply) GetInheritTitle() bool {
+	if x != nil {
+		return x.InheritTitle
+	}
+	return false
+}
+
+func (x *SitePortalDetailReply) GetInheritLogo() bool {
+	if x != nil {
+		return x.InheritLogo
+	}
+	return false
+}
+
+func (x *SitePortalDetailReply) GetTheme() *structpb.Struct {
+	if x != nil {
+		return x.Theme
+	}
+	return nil
+}
+
+func (x *SitePortalDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *SitePortalDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+type SitePortalMultiReply struct {
+	state         protoimpl.MessageState   `protogen:"open.v1"`
+	Data          []*SitePortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SitePortalMultiReply) Reset() {
+	*x = SitePortalMultiReply{}
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[47]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SitePortalMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SitePortalMultiReply) ProtoMessage() {}
+
+func (x *SitePortalMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[47]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SitePortalMultiReply.ProtoReflect.Descriptor instead.
+func (*SitePortalMultiReply) Descriptor() ([]byte, []int) {
+	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{47}
+}
+
+func (x *SitePortalMultiReply) GetData() []*SitePortalDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type SitePortalListReply struct {
+	state         protoimpl.MessageState   `protogen:"open.v1"`
+	Data          []*SitePortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Page          int32                    `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                    `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	Count         int64                    `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	TotalPages    int32                    `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SitePortalListReply) Reset() {
+	*x = SitePortalListReply{}
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[48]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SitePortalListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SitePortalListReply) ProtoMessage() {}
+
+func (x *SitePortalListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[48]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SitePortalListReply.ProtoReflect.Descriptor instead.
+func (*SitePortalListReply) Descriptor() ([]byte, []int) {
+	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{48}
+}
+
+func (x *SitePortalListReply) GetData() []*SitePortalDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *SitePortalListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *SitePortalListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *SitePortalListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *SitePortalListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
 type OneSupplierPortalRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -6712,7 +7038,7 @@ type OneSupplierPortalRequest struct {
 
 func (x *OneSupplierPortalRequest) Reset() {
 	*x = OneSupplierPortalRequest{}
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[44]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6724,7 +7050,7 @@ func (x *OneSupplierPortalRequest) String() string {
 func (*OneSupplierPortalRequest) ProtoMessage() {}
 
 func (x *OneSupplierPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[44]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6737,7 +7063,7 @@ func (x *OneSupplierPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneSupplierPortalRequest.ProtoReflect.Descriptor instead.
 func (*OneSupplierPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{44}
+	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *OneSupplierPortalRequest) GetId() string {
@@ -6756,7 +7082,7 @@ type MultiSupplierPortalRequest struct {
 
 func (x *MultiSupplierPortalRequest) Reset() {
 	*x = MultiSupplierPortalRequest{}
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[45]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6768,7 +7094,7 @@ func (x *MultiSupplierPortalRequest) String() string {
 func (*MultiSupplierPortalRequest) ProtoMessage() {}
 
 func (x *MultiSupplierPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[45]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6781,7 +7107,7 @@ func (x *MultiSupplierPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiSupplierPortalRequest.ProtoReflect.Descriptor instead.
 func (*MultiSupplierPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{45}
+	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *MultiSupplierPortalRequest) GetIds() []string {
@@ -6805,7 +7131,7 @@ type AddSupplierPortalRequest struct {
 
 func (x *AddSupplierPortalRequest) Reset() {
 	*x = AddSupplierPortalRequest{}
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[46]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6817,7 +7143,7 @@ func (x *AddSupplierPortalRequest) String() string {
 func (*AddSupplierPortalRequest) ProtoMessage() {}
 
 func (x *AddSupplierPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[46]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6830,7 +7156,7 @@ func (x *AddSupplierPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddSupplierPortalRequest.ProtoReflect.Descriptor instead.
 func (*AddSupplierPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{46}
+	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *AddSupplierPortalRequest) GetCode() string {
@@ -6870,7 +7196,7 @@ type EditSupplierPortalRequest struct {
 
 func (x *EditSupplierPortalRequest) Reset() {
 	*x = EditSupplierPortalRequest{}
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[47]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6882,7 +7208,7 @@ func (x *EditSupplierPortalRequest) String() string {
 func (*EditSupplierPortalRequest) ProtoMessage() {}
 
 func (x *EditSupplierPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[47]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6895,7 +7221,7 @@ func (x *EditSupplierPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditSupplierPortalRequest.ProtoReflect.Descriptor instead.
 func (*EditSupplierPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{47}
+	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *EditSupplierPortalRequest) GetId() string {
@@ -6976,7 +7302,7 @@ type QuerySupplierPortalRequest struct {
 
 func (x *QuerySupplierPortalRequest) Reset() {
 	*x = QuerySupplierPortalRequest{}
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[48]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6988,7 +7314,7 @@ func (x *QuerySupplierPortalRequest) String() string {
 func (*QuerySupplierPortalRequest) ProtoMessage() {}
 
 func (x *QuerySupplierPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[48]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7001,7 +7327,7 @@ func (x *QuerySupplierPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuerySupplierPortalRequest.ProtoReflect.Descriptor instead.
 func (*QuerySupplierPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{48}
+	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *QuerySupplierPortalRequest) GetId() string {
@@ -7201,7 +7527,7 @@ type ListSupplierPortalRequest struct {
 
 func (x *ListSupplierPortalRequest) Reset() {
 	*x = ListSupplierPortalRequest{}
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[49]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7213,7 +7539,7 @@ func (x *ListSupplierPortalRequest) String() string {
 func (*ListSupplierPortalRequest) ProtoMessage() {}
 
 func (x *ListSupplierPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[49]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7226,7 +7552,7 @@ func (x *ListSupplierPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSupplierPortalRequest.ProtoReflect.Descriptor instead.
 func (*ListSupplierPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{49}
+	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *ListSupplierPortalRequest) GetId() string {
@@ -7396,7 +7722,7 @@ type SupplierPortalDetailReply struct {
 
 func (x *SupplierPortalDetailReply) Reset() {
 	*x = SupplierPortalDetailReply{}
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[50]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7408,7 +7734,7 @@ func (x *SupplierPortalDetailReply) String() string {
 func (*SupplierPortalDetailReply) ProtoMessage() {}
 
 func (x *SupplierPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[50]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7421,7 +7747,7 @@ func (x *SupplierPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SupplierPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*SupplierPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{50}
+	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *SupplierPortalDetailReply) GetId() string {
@@ -7475,7 +7801,7 @@ type SupplierPortalMultiReply struct {
 
 func (x *SupplierPortalMultiReply) Reset() {
 	*x = SupplierPortalMultiReply{}
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[51]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7487,7 +7813,7 @@ func (x *SupplierPortalMultiReply) String() string {
 func (*SupplierPortalMultiReply) ProtoMessage() {}
 
 func (x *SupplierPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[51]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7500,7 +7826,7 @@ func (x *SupplierPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SupplierPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*SupplierPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{51}
+	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *SupplierPortalMultiReply) GetData() []*SupplierPortalDetailReply {
@@ -7523,7 +7849,7 @@ type SupplierPortalListReply struct {
 
 func (x *SupplierPortalListReply) Reset() {
 	*x = SupplierPortalListReply{}
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[52]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7535,7 +7861,7 @@ func (x *SupplierPortalListReply) String() string {
 func (*SupplierPortalListReply) ProtoMessage() {}
 
 func (x *SupplierPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[52]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7548,7 +7874,7 @@ func (x *SupplierPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SupplierPortalListReply.ProtoReflect.Descriptor instead.
 func (*SupplierPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{52}
+	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *SupplierPortalListReply) GetData() []*SupplierPortalDetailReply {
@@ -7640,7 +7966,7 @@ type AddTenantPortalRequest struct {
 
 func (x *AddTenantPortalRequest) Reset() {
 	*x = AddTenantPortalRequest{}
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[53]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7652,7 +7978,7 @@ func (x *AddTenantPortalRequest) String() string {
 func (*AddTenantPortalRequest) ProtoMessage() {}
 
 func (x *AddTenantPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[53]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7665,7 +7991,7 @@ func (x *AddTenantPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddTenantPortalRequest.ProtoReflect.Descriptor instead.
 func (*AddTenantPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{53}
+	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *AddTenantPortalRequest) GetName() string {
@@ -7838,7 +8164,7 @@ type BatchAddTenantPortalRequest struct {
 
 func (x *BatchAddTenantPortalRequest) Reset() {
 	*x = BatchAddTenantPortalRequest{}
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[54]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7850,7 +8176,7 @@ func (x *BatchAddTenantPortalRequest) String() string {
 func (*BatchAddTenantPortalRequest) ProtoMessage() {}
 
 func (x *BatchAddTenantPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[54]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7863,7 +8189,7 @@ func (x *BatchAddTenantPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAddTenantPortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddTenantPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{54}
+	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *BatchAddTenantPortalRequest) GetData() []*AddTenantPortalRequest {
@@ -7957,7 +8283,7 @@ type EditTenantPortalRequest struct {
 
 func (x *EditTenantPortalRequest) Reset() {
 	*x = EditTenantPortalRequest{}
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[55]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7969,7 +8295,7 @@ func (x *EditTenantPortalRequest) String() string {
 func (*EditTenantPortalRequest) ProtoMessage() {}
 
 func (x *EditTenantPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[55]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7982,7 +8308,7 @@ func (x *EditTenantPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditTenantPortalRequest.ProtoReflect.Descriptor instead.
 func (*EditTenantPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{55}
+	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *EditTenantPortalRequest) GetId() string {
@@ -8260,7 +8586,7 @@ type BatchEditTenantPortalRequest struct {
 
 func (x *BatchEditTenantPortalRequest) Reset() {
 	*x = BatchEditTenantPortalRequest{}
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[56]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8272,7 +8598,7 @@ func (x *BatchEditTenantPortalRequest) String() string {
 func (*BatchEditTenantPortalRequest) ProtoMessage() {}
 
 func (x *BatchEditTenantPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[56]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8285,7 +8611,7 @@ func (x *BatchEditTenantPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchEditTenantPortalRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditTenantPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{56}
+	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *BatchEditTenantPortalRequest) GetData() []*EditTenantPortalRequest {
@@ -8463,7 +8789,7 @@ type QueryTenantPortalRequest struct {
 
 func (x *QueryTenantPortalRequest) Reset() {
 	*x = QueryTenantPortalRequest{}
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[57]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8475,7 +8801,7 @@ func (x *QueryTenantPortalRequest) String() string {
 func (*QueryTenantPortalRequest) ProtoMessage() {}
 
 func (x *QueryTenantPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[57]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8488,7 +8814,7 @@ func (x *QueryTenantPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryTenantPortalRequest.ProtoReflect.Descriptor instead.
 func (*QueryTenantPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{57}
+	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *QueryTenantPortalRequest) GetId() string {
@@ -9219,7 +9545,7 @@ type ListTenantPortalRequest struct {
 
 func (x *ListTenantPortalRequest) Reset() {
 	*x = ListTenantPortalRequest{}
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[58]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9231,7 +9557,7 @@ func (x *ListTenantPortalRequest) String() string {
 func (*ListTenantPortalRequest) ProtoMessage() {}
 
 func (x *ListTenantPortalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[58]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9244,7 +9570,7 @@ func (x *ListTenantPortalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTenantPortalRequest.ProtoReflect.Descriptor instead.
 func (*ListTenantPortalRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{58}
+	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *ListTenantPortalRequest) GetId() string {
@@ -9892,14 +10218,16 @@ type TenantPortalDetailReply struct {
 	// 国际化简介
 	SummaryLocal *string `protobuf:"bytes,302,opt,name=summaryLocal,proto3,oneof" json:"summaryLocal,omitempty"`
 	// 国际化简介
-	SummaryI18N   map[string]string `protobuf:"bytes,310,rep,name=summaryI18n,proto3" json:"summaryI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	SummaryI18N map[string]string `protobuf:"bytes,310,rep,name=summaryI18n,proto3" json:"summaryI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 员工入口生效的站点主题
+	SiteTheme     *structpb.Struct `protobuf:"bytes,60,opt,name=siteTheme,proto3" json:"siteTheme,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *TenantPortalDetailReply) Reset() {
 	*x = TenantPortalDetailReply{}
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[59]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9911,7 +10239,7 @@ func (x *TenantPortalDetailReply) String() string {
 func (*TenantPortalDetailReply) ProtoMessage() {}
 
 func (x *TenantPortalDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[59]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9924,7 +10252,7 @@ func (x *TenantPortalDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TenantPortalDetailReply.ProtoReflect.Descriptor instead.
 func (*TenantPortalDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{59}
+	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *TenantPortalDetailReply) GetId() string {
@@ -10221,6 +10549,13 @@ func (x *TenantPortalDetailReply) GetSummaryI18N() map[string]string {
 	return nil
 }
 
+func (x *TenantPortalDetailReply) GetSiteTheme() *structpb.Struct {
+	if x != nil {
+		return x.SiteTheme
+	}
+	return nil
+}
+
 type TenantPortalMultiReply struct {
 	state         protoimpl.MessageState     `protogen:"open.v1"`
 	Data          []*TenantPortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
@@ -10230,7 +10565,7 @@ type TenantPortalMultiReply struct {
 
 func (x *TenantPortalMultiReply) Reset() {
 	*x = TenantPortalMultiReply{}
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[60]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10242,7 +10577,7 @@ func (x *TenantPortalMultiReply) String() string {
 func (*TenantPortalMultiReply) ProtoMessage() {}
 
 func (x *TenantPortalMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[60]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10255,7 +10590,7 @@ func (x *TenantPortalMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TenantPortalMultiReply.ProtoReflect.Descriptor instead.
 func (*TenantPortalMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{60}
+	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *TenantPortalMultiReply) GetData() []*TenantPortalDetailReply {
@@ -10341,7 +10676,7 @@ type TenantPortalRowsItem struct {
 
 func (x *TenantPortalRowsItem) Reset() {
 	*x = TenantPortalRowsItem{}
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[61]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10353,7 +10688,7 @@ func (x *TenantPortalRowsItem) String() string {
 func (*TenantPortalRowsItem) ProtoMessage() {}
 
 func (x *TenantPortalRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[61]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10366,7 +10701,7 @@ func (x *TenantPortalRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TenantPortalRowsItem.ProtoReflect.Descriptor instead.
 func (*TenantPortalRowsItem) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{61}
+	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *TenantPortalRowsItem) GetId() string {
@@ -10616,7 +10951,7 @@ type TenantPortalRowsReply struct {
 
 func (x *TenantPortalRowsReply) Reset() {
 	*x = TenantPortalRowsReply{}
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[62]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10628,7 +10963,7 @@ func (x *TenantPortalRowsReply) String() string {
 func (*TenantPortalRowsReply) ProtoMessage() {}
 
 func (x *TenantPortalRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[62]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10641,7 +10976,7 @@ func (x *TenantPortalRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TenantPortalRowsReply.ProtoReflect.Descriptor instead.
 func (*TenantPortalRowsReply) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{62}
+	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *TenantPortalRowsReply) GetData() []*TenantPortalRowsItem {
@@ -10664,7 +10999,7 @@ type TenantPortalListReply struct {
 
 func (x *TenantPortalListReply) Reset() {
 	*x = TenantPortalListReply{}
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[63]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10676,7 +11011,7 @@ func (x *TenantPortalListReply) String() string {
 func (*TenantPortalListReply) ProtoMessage() {}
 
 func (x *TenantPortalListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[63]
+	mi := &file_base_tenant_v1_auto_portal_message_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10689,7 +11024,7 @@ func (x *TenantPortalListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TenantPortalListReply.ProtoReflect.Descriptor instead.
 func (*TenantPortalListReply) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{63}
+	return file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *TenantPortalListReply) GetData() []*TenantPortalRowsItem {
@@ -11879,6 +12214,34 @@ const file_base_tenant_v1_auto_portal_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"/\n" +
+	"\x14OneSitePortalRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"4\n" +
+	"\x16MultiSitePortalRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xae\x02\n" +
+	"\x15SitePortalDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
+	"\x05title\x18\x02 \x01(\tR\x05title\x12\x12\n" +
+	"\x04logo\x18\x03 \x01(\tR\x04logo\x12$\n" +
+	"\rcustomDomains\x18\x06 \x03(\tR\rcustomDomains\x12\"\n" +
+	"\finheritTitle\x18\a \x01(\bR\finheritTitle\x12 \n" +
+	"\vinheritLogo\x18\b \x01(\bR\vinheritLogo\x12-\n" +
+	"\x05theme\x18\t \x01(\v2\x17.google.protobuf.StructR\x05theme\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\"R\n" +
+	"\x14SitePortalMultiReply\x12:\n" +
+	"\x04data\x18\x01 \x03(\v2&.api.base.tenant.SitePortalDetailReplyR\x04data\"\xb7\x01\n" +
+	"\x13SitePortalListReply\x12:\n" +
+	"\x04data\x18\x01 \x03(\v2&.api.base.tenant.SitePortalDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
 	"totalPages\"3\n" +
 	"\x18OneSupplierPortalRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"8\n" +
@@ -12444,7 +12807,7 @@ const file_base_tenant_v1_auto_portal_message_proto_rawDesc = "" +
 	"\x0f_phonePrefixNotB\v\n" +
 	"\t_phoneNotB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xcb\x13\n" +
+	"\t_pageSize\"\x82\x14\n" +
 	"\x17TenantPortalDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x14\n" +
@@ -12499,7 +12862,8 @@ const file_base_tenant_v1_auto_portal_message_proto_rawDesc = "" +
 	"extraLocal\x12V\n" +
 	"\textraI18n\x18\xb4\x02 \x03(\v27.api.base.tenant.TenantPortalDetailReply.ExtraI18nEntryR\textraI18n\x12(\n" +
 	"\fsummaryLocal\x18\xae\x02 \x01(\tH\x14R\fsummaryLocal\x88\x01\x01\x12\\\n" +
-	"\vsummaryI18n\x18\xb6\x02 \x03(\v29.api.base.tenant.TenantPortalDetailReply.SummaryI18nEntryR\vsummaryI18n\x1a;\n" +
+	"\vsummaryI18n\x18\xb6\x02 \x03(\v29.api.base.tenant.TenantPortalDetailReply.SummaryI18nEntryR\vsummaryI18n\x125\n" +
+	"\tsiteTheme\x18< \x01(\v2\x17.google.protobuf.StructR\tsiteTheme\x1a;\n" +
 	"\rNameI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a>\n" +
@@ -12643,7 +13007,7 @@ func file_base_tenant_v1_auto_portal_message_proto_rawDescGZIP() []byte {
 	return file_base_tenant_v1_auto_portal_message_proto_rawDescData
 }
 
-var file_base_tenant_v1_auto_portal_message_proto_msgTypes = make([]protoimpl.MessageInfo, 76)
+var file_base_tenant_v1_auto_portal_message_proto_msgTypes = make([]protoimpl.MessageInfo, 81)
 var file_base_tenant_v1_auto_portal_message_proto_goTypes = []any{
 	(*CoopRelationPortalDetailReply)(nil),          // 0: api.base.tenant.CoopRelationPortalDetailReply
 	(*CoopRelationPortalMultiReply)(nil),           // 1: api.base.tenant.CoopRelationPortalMultiReply
@@ -12689,116 +13053,125 @@ var file_base_tenant_v1_auto_portal_message_proto_goTypes = []any{
 	(*RealmVersionPortalRowsItem)(nil),             // 41: api.base.tenant.RealmVersionPortalRowsItem
 	(*RealmVersionPortalRowsReply)(nil),            // 42: api.base.tenant.RealmVersionPortalRowsReply
 	(*RealmVersionPortalListReply)(nil),            // 43: api.base.tenant.RealmVersionPortalListReply
-	(*OneSupplierPortalRequest)(nil),               // 44: api.base.tenant.OneSupplierPortalRequest
-	(*MultiSupplierPortalRequest)(nil),             // 45: api.base.tenant.MultiSupplierPortalRequest
-	(*AddSupplierPortalRequest)(nil),               // 46: api.base.tenant.AddSupplierPortalRequest
-	(*EditSupplierPortalRequest)(nil),              // 47: api.base.tenant.EditSupplierPortalRequest
-	(*QuerySupplierPortalRequest)(nil),             // 48: api.base.tenant.QuerySupplierPortalRequest
-	(*ListSupplierPortalRequest)(nil),              // 49: api.base.tenant.ListSupplierPortalRequest
-	(*SupplierPortalDetailReply)(nil),              // 50: api.base.tenant.SupplierPortalDetailReply
-	(*SupplierPortalMultiReply)(nil),               // 51: api.base.tenant.SupplierPortalMultiReply
-	(*SupplierPortalListReply)(nil),                // 52: api.base.tenant.SupplierPortalListReply
-	(*AddTenantPortalRequest)(nil),                 // 53: api.base.tenant.AddTenantPortalRequest
-	(*BatchAddTenantPortalRequest)(nil),            // 54: api.base.tenant.BatchAddTenantPortalRequest
-	(*EditTenantPortalRequest)(nil),                // 55: api.base.tenant.EditTenantPortalRequest
-	(*BatchEditTenantPortalRequest)(nil),           // 56: api.base.tenant.BatchEditTenantPortalRequest
-	(*QueryTenantPortalRequest)(nil),               // 57: api.base.tenant.QueryTenantPortalRequest
-	(*ListTenantPortalRequest)(nil),                // 58: api.base.tenant.ListTenantPortalRequest
-	(*TenantPortalDetailReply)(nil),                // 59: api.base.tenant.TenantPortalDetailReply
-	(*TenantPortalMultiReply)(nil),                 // 60: api.base.tenant.TenantPortalMultiReply
-	(*TenantPortalRowsItem)(nil),                   // 61: api.base.tenant.TenantPortalRowsItem
-	(*TenantPortalRowsReply)(nil),                  // 62: api.base.tenant.TenantPortalRowsReply
-	(*TenantPortalListReply)(nil),                  // 63: api.base.tenant.TenantPortalListReply
-	nil,                                            // 64: api.base.tenant.EditTenantPortalRequest.NameI18nEntry
-	nil,                                            // 65: api.base.tenant.EditTenantPortalRequest.CompanyI18nEntry
-	nil,                                            // 66: api.base.tenant.EditTenantPortalRequest.AddressI18nEntry
-	nil,                                            // 67: api.base.tenant.EditTenantPortalRequest.ContactI18nEntry
-	nil,                                            // 68: api.base.tenant.EditTenantPortalRequest.ExtraI18nEntry
-	nil,                                            // 69: api.base.tenant.EditTenantPortalRequest.SummaryI18nEntry
-	nil,                                            // 70: api.base.tenant.TenantPortalDetailReply.NameI18nEntry
-	nil,                                            // 71: api.base.tenant.TenantPortalDetailReply.CompanyI18nEntry
-	nil,                                            // 72: api.base.tenant.TenantPortalDetailReply.AddressI18nEntry
-	nil,                                            // 73: api.base.tenant.TenantPortalDetailReply.ContactI18nEntry
-	nil,                                            // 74: api.base.tenant.TenantPortalDetailReply.ExtraI18nEntry
-	nil,                                            // 75: api.base.tenant.TenantPortalDetailReply.SummaryI18nEntry
-	(*v1.SortOrder)(nil),                           // 76: api.apicommon.SortOrder
-	(*structpb.Struct)(nil),                        // 77: google.protobuf.Struct
+	(*OneSitePortalRequest)(nil),                   // 44: api.base.tenant.OneSitePortalRequest
+	(*MultiSitePortalRequest)(nil),                 // 45: api.base.tenant.MultiSitePortalRequest
+	(*SitePortalDetailReply)(nil),                  // 46: api.base.tenant.SitePortalDetailReply
+	(*SitePortalMultiReply)(nil),                   // 47: api.base.tenant.SitePortalMultiReply
+	(*SitePortalListReply)(nil),                    // 48: api.base.tenant.SitePortalListReply
+	(*OneSupplierPortalRequest)(nil),               // 49: api.base.tenant.OneSupplierPortalRequest
+	(*MultiSupplierPortalRequest)(nil),             // 50: api.base.tenant.MultiSupplierPortalRequest
+	(*AddSupplierPortalRequest)(nil),               // 51: api.base.tenant.AddSupplierPortalRequest
+	(*EditSupplierPortalRequest)(nil),              // 52: api.base.tenant.EditSupplierPortalRequest
+	(*QuerySupplierPortalRequest)(nil),             // 53: api.base.tenant.QuerySupplierPortalRequest
+	(*ListSupplierPortalRequest)(nil),              // 54: api.base.tenant.ListSupplierPortalRequest
+	(*SupplierPortalDetailReply)(nil),              // 55: api.base.tenant.SupplierPortalDetailReply
+	(*SupplierPortalMultiReply)(nil),               // 56: api.base.tenant.SupplierPortalMultiReply
+	(*SupplierPortalListReply)(nil),                // 57: api.base.tenant.SupplierPortalListReply
+	(*AddTenantPortalRequest)(nil),                 // 58: api.base.tenant.AddTenantPortalRequest
+	(*BatchAddTenantPortalRequest)(nil),            // 59: api.base.tenant.BatchAddTenantPortalRequest
+	(*EditTenantPortalRequest)(nil),                // 60: api.base.tenant.EditTenantPortalRequest
+	(*BatchEditTenantPortalRequest)(nil),           // 61: api.base.tenant.BatchEditTenantPortalRequest
+	(*QueryTenantPortalRequest)(nil),               // 62: api.base.tenant.QueryTenantPortalRequest
+	(*ListTenantPortalRequest)(nil),                // 63: api.base.tenant.ListTenantPortalRequest
+	(*TenantPortalDetailReply)(nil),                // 64: api.base.tenant.TenantPortalDetailReply
+	(*TenantPortalMultiReply)(nil),                 // 65: api.base.tenant.TenantPortalMultiReply
+	(*TenantPortalRowsItem)(nil),                   // 66: api.base.tenant.TenantPortalRowsItem
+	(*TenantPortalRowsReply)(nil),                  // 67: api.base.tenant.TenantPortalRowsReply
+	(*TenantPortalListReply)(nil),                  // 68: api.base.tenant.TenantPortalListReply
+	nil,                                            // 69: api.base.tenant.EditTenantPortalRequest.NameI18nEntry
+	nil,                                            // 70: api.base.tenant.EditTenantPortalRequest.CompanyI18nEntry
+	nil,                                            // 71: api.base.tenant.EditTenantPortalRequest.AddressI18nEntry
+	nil,                                            // 72: api.base.tenant.EditTenantPortalRequest.ContactI18nEntry
+	nil,                                            // 73: api.base.tenant.EditTenantPortalRequest.ExtraI18nEntry
+	nil,                                            // 74: api.base.tenant.EditTenantPortalRequest.SummaryI18nEntry
+	nil,                                            // 75: api.base.tenant.TenantPortalDetailReply.NameI18nEntry
+	nil,                                            // 76: api.base.tenant.TenantPortalDetailReply.CompanyI18nEntry
+	nil,                                            // 77: api.base.tenant.TenantPortalDetailReply.AddressI18nEntry
+	nil,                                            // 78: api.base.tenant.TenantPortalDetailReply.ContactI18nEntry
+	nil,                                            // 79: api.base.tenant.TenantPortalDetailReply.ExtraI18nEntry
+	nil,                                            // 80: api.base.tenant.TenantPortalDetailReply.SummaryI18nEntry
+	(*v1.SortOrder)(nil),                           // 81: api.apicommon.SortOrder
+	(*structpb.Struct)(nil),                        // 82: google.protobuf.Struct
 }
 var file_base_tenant_v1_auto_portal_message_proto_depIdxs = []int32{
 	0,  // 0: api.base.tenant.CoopRelationPortalMultiReply.data:type_name -> api.base.tenant.CoopRelationPortalDetailReply
 	0,  // 1: api.base.tenant.CoopRelationPortalListReply.data:type_name -> api.base.tenant.CoopRelationPortalDetailReply
-	76, // 2: api.base.tenant.QueryCoopRelationApprovalPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	76, // 3: api.base.tenant.ListCoopRelationApprovalPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	81, // 2: api.base.tenant.QueryCoopRelationApprovalPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	81, // 3: api.base.tenant.ListCoopRelationApprovalPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
 	5,  // 4: api.base.tenant.CoopRelationApprovalPortalMultiReply.data:type_name -> api.base.tenant.CoopRelationApprovalPortalDetailReply
 	7,  // 5: api.base.tenant.CoopRelationApprovalPortalRowsReply.data:type_name -> api.base.tenant.CoopRelationApprovalPortalRowsItem
 	7,  // 6: api.base.tenant.CoopRelationApprovalPortalListReply.data:type_name -> api.base.tenant.CoopRelationApprovalPortalRowsItem
-	76, // 7: api.base.tenant.QueryCoopRelationRequestPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	76, // 8: api.base.tenant.ListCoopRelationRequestPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	81, // 7: api.base.tenant.QueryCoopRelationRequestPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	81, // 8: api.base.tenant.ListCoopRelationRequestPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
 	12, // 9: api.base.tenant.CoopRelationRequestPortalMultiReply.data:type_name -> api.base.tenant.CoopRelationRequestPortalDetailReply
 	14, // 10: api.base.tenant.CoopRelationRequestPortalRowsReply.data:type_name -> api.base.tenant.CoopRelationRequestPortalRowsItem
 	14, // 11: api.base.tenant.CoopRelationRequestPortalListReply.data:type_name -> api.base.tenant.CoopRelationRequestPortalRowsItem
-	76, // 12: api.base.tenant.QueryHierarchyPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	76, // 13: api.base.tenant.ListHierarchyPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	81, // 12: api.base.tenant.QueryHierarchyPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	81, // 13: api.base.tenant.ListHierarchyPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
 	19, // 14: api.base.tenant.HierarchyPortalMultiReply.data:type_name -> api.base.tenant.HierarchyPortalDetailReply
 	19, // 15: api.base.tenant.HierarchyPortalListReply.data:type_name -> api.base.tenant.HierarchyPortalDetailReply
-	77, // 16: api.base.tenant.EditJoinPortalRequest.extra:type_name -> google.protobuf.Struct
+	82, // 16: api.base.tenant.EditJoinPortalRequest.extra:type_name -> google.protobuf.Struct
 	22, // 17: api.base.tenant.BatchEditJoinPortalRequest.data:type_name -> api.base.tenant.EditJoinPortalRequest
-	76, // 18: api.base.tenant.QueryJoinPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	76, // 19: api.base.tenant.ListJoinPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	77, // 20: api.base.tenant.JoinPortalDetailReply.extra:type_name -> google.protobuf.Struct
+	81, // 18: api.base.tenant.QueryJoinPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	81, // 19: api.base.tenant.ListJoinPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	82, // 20: api.base.tenant.JoinPortalDetailReply.extra:type_name -> google.protobuf.Struct
 	26, // 21: api.base.tenant.JoinPortalMultiReply.data:type_name -> api.base.tenant.JoinPortalDetailReply
 	26, // 22: api.base.tenant.JoinPortalListReply.data:type_name -> api.base.tenant.JoinPortalDetailReply
 	29, // 23: api.base.tenant.JoinPortalPublicMultiReply.data:type_name -> api.base.tenant.JoinPortalPublicDetailReply
 	29, // 24: api.base.tenant.JoinPortalPublicListReply.data:type_name -> api.base.tenant.JoinPortalPublicDetailReply
-	76, // 25: api.base.tenant.QueryRealmPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	76, // 26: api.base.tenant.ListRealmPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	81, // 25: api.base.tenant.QueryRealmPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	81, // 26: api.base.tenant.ListRealmPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
 	34, // 27: api.base.tenant.RealmPortalMultiReply.data:type_name -> api.base.tenant.RealmPortalDetailReply
 	34, // 28: api.base.tenant.RealmPortalListReply.data:type_name -> api.base.tenant.RealmPortalDetailReply
-	76, // 29: api.base.tenant.QueryRealmVersionPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	76, // 30: api.base.tenant.ListRealmVersionPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	77, // 31: api.base.tenant.RealmVersionPortalDetailReply.webProfile:type_name -> google.protobuf.Struct
+	81, // 29: api.base.tenant.QueryRealmVersionPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	81, // 30: api.base.tenant.ListRealmVersionPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	82, // 31: api.base.tenant.RealmVersionPortalDetailReply.webProfile:type_name -> google.protobuf.Struct
 	39, // 32: api.base.tenant.RealmVersionPortalMultiReply.data:type_name -> api.base.tenant.RealmVersionPortalDetailReply
 	41, // 33: api.base.tenant.RealmVersionPortalRowsReply.data:type_name -> api.base.tenant.RealmVersionPortalRowsItem
 	41, // 34: api.base.tenant.RealmVersionPortalListReply.data:type_name -> api.base.tenant.RealmVersionPortalRowsItem
-	77, // 35: api.base.tenant.AddSupplierPortalRequest.extra:type_name -> google.protobuf.Struct
-	77, // 36: api.base.tenant.EditSupplierPortalRequest.extra:type_name -> google.protobuf.Struct
-	76, // 37: api.base.tenant.QuerySupplierPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	76, // 38: api.base.tenant.ListSupplierPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	77, // 39: api.base.tenant.SupplierPortalDetailReply.extra:type_name -> google.protobuf.Struct
-	50, // 40: api.base.tenant.SupplierPortalMultiReply.data:type_name -> api.base.tenant.SupplierPortalDetailReply
-	50, // 41: api.base.tenant.SupplierPortalListReply.data:type_name -> api.base.tenant.SupplierPortalDetailReply
-	77, // 42: api.base.tenant.AddTenantPortalRequest.extra:type_name -> google.protobuf.Struct
-	53, // 43: api.base.tenant.BatchAddTenantPortalRequest.data:type_name -> api.base.tenant.AddTenantPortalRequest
-	64, // 44: api.base.tenant.EditTenantPortalRequest.nameI18n:type_name -> api.base.tenant.EditTenantPortalRequest.NameI18nEntry
-	65, // 45: api.base.tenant.EditTenantPortalRequest.companyI18n:type_name -> api.base.tenant.EditTenantPortalRequest.CompanyI18nEntry
-	66, // 46: api.base.tenant.EditTenantPortalRequest.addressI18n:type_name -> api.base.tenant.EditTenantPortalRequest.AddressI18nEntry
-	67, // 47: api.base.tenant.EditTenantPortalRequest.contactI18n:type_name -> api.base.tenant.EditTenantPortalRequest.ContactI18nEntry
-	77, // 48: api.base.tenant.EditTenantPortalRequest.extra:type_name -> google.protobuf.Struct
-	68, // 49: api.base.tenant.EditTenantPortalRequest.extraI18n:type_name -> api.base.tenant.EditTenantPortalRequest.ExtraI18nEntry
-	69, // 50: api.base.tenant.EditTenantPortalRequest.summaryI18n:type_name -> api.base.tenant.EditTenantPortalRequest.SummaryI18nEntry
-	55, // 51: api.base.tenant.BatchEditTenantPortalRequest.data:type_name -> api.base.tenant.EditTenantPortalRequest
-	76, // 52: api.base.tenant.QueryTenantPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	76, // 53: api.base.tenant.ListTenantPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	70, // 54: api.base.tenant.TenantPortalDetailReply.nameI18n:type_name -> api.base.tenant.TenantPortalDetailReply.NameI18nEntry
-	71, // 55: api.base.tenant.TenantPortalDetailReply.companyI18n:type_name -> api.base.tenant.TenantPortalDetailReply.CompanyI18nEntry
-	72, // 56: api.base.tenant.TenantPortalDetailReply.addressI18n:type_name -> api.base.tenant.TenantPortalDetailReply.AddressI18nEntry
-	73, // 57: api.base.tenant.TenantPortalDetailReply.contactI18n:type_name -> api.base.tenant.TenantPortalDetailReply.ContactI18nEntry
-	77, // 58: api.base.tenant.TenantPortalDetailReply.extra:type_name -> google.protobuf.Struct
-	77, // 59: api.base.tenant.TenantPortalDetailReply.extraLocal:type_name -> google.protobuf.Struct
-	74, // 60: api.base.tenant.TenantPortalDetailReply.extraI18n:type_name -> api.base.tenant.TenantPortalDetailReply.ExtraI18nEntry
-	75, // 61: api.base.tenant.TenantPortalDetailReply.summaryI18n:type_name -> api.base.tenant.TenantPortalDetailReply.SummaryI18nEntry
-	59, // 62: api.base.tenant.TenantPortalMultiReply.data:type_name -> api.base.tenant.TenantPortalDetailReply
-	77, // 63: api.base.tenant.TenantPortalRowsItem.extra:type_name -> google.protobuf.Struct
-	77, // 64: api.base.tenant.TenantPortalRowsItem.extraLocal:type_name -> google.protobuf.Struct
-	61, // 65: api.base.tenant.TenantPortalRowsReply.data:type_name -> api.base.tenant.TenantPortalRowsItem
-	61, // 66: api.base.tenant.TenantPortalListReply.data:type_name -> api.base.tenant.TenantPortalRowsItem
-	77, // 67: api.base.tenant.EditTenantPortalRequest.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	77, // 68: api.base.tenant.TenantPortalDetailReply.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	69, // [69:69] is the sub-list for method output_type
-	69, // [69:69] is the sub-list for method input_type
-	69, // [69:69] is the sub-list for extension type_name
-	69, // [69:69] is the sub-list for extension extendee
-	0,  // [0:69] is the sub-list for field type_name
+	82, // 35: api.base.tenant.SitePortalDetailReply.theme:type_name -> google.protobuf.Struct
+	46, // 36: api.base.tenant.SitePortalMultiReply.data:type_name -> api.base.tenant.SitePortalDetailReply
+	46, // 37: api.base.tenant.SitePortalListReply.data:type_name -> api.base.tenant.SitePortalDetailReply
+	82, // 38: api.base.tenant.AddSupplierPortalRequest.extra:type_name -> google.protobuf.Struct
+	82, // 39: api.base.tenant.EditSupplierPortalRequest.extra:type_name -> google.protobuf.Struct
+	81, // 40: api.base.tenant.QuerySupplierPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	81, // 41: api.base.tenant.ListSupplierPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	82, // 42: api.base.tenant.SupplierPortalDetailReply.extra:type_name -> google.protobuf.Struct
+	55, // 43: api.base.tenant.SupplierPortalMultiReply.data:type_name -> api.base.tenant.SupplierPortalDetailReply
+	55, // 44: api.base.tenant.SupplierPortalListReply.data:type_name -> api.base.tenant.SupplierPortalDetailReply
+	82, // 45: api.base.tenant.AddTenantPortalRequest.extra:type_name -> google.protobuf.Struct
+	58, // 46: api.base.tenant.BatchAddTenantPortalRequest.data:type_name -> api.base.tenant.AddTenantPortalRequest
+	69, // 47: api.base.tenant.EditTenantPortalRequest.nameI18n:type_name -> api.base.tenant.EditTenantPortalRequest.NameI18nEntry
+	70, // 48: api.base.tenant.EditTenantPortalRequest.companyI18n:type_name -> api.base.tenant.EditTenantPortalRequest.CompanyI18nEntry
+	71, // 49: api.base.tenant.EditTenantPortalRequest.addressI18n:type_name -> api.base.tenant.EditTenantPortalRequest.AddressI18nEntry
+	72, // 50: api.base.tenant.EditTenantPortalRequest.contactI18n:type_name -> api.base.tenant.EditTenantPortalRequest.ContactI18nEntry
+	82, // 51: api.base.tenant.EditTenantPortalRequest.extra:type_name -> google.protobuf.Struct
+	73, // 52: api.base.tenant.EditTenantPortalRequest.extraI18n:type_name -> api.base.tenant.EditTenantPortalRequest.ExtraI18nEntry
+	74, // 53: api.base.tenant.EditTenantPortalRequest.summaryI18n:type_name -> api.base.tenant.EditTenantPortalRequest.SummaryI18nEntry
+	60, // 54: api.base.tenant.BatchEditTenantPortalRequest.data:type_name -> api.base.tenant.EditTenantPortalRequest
+	81, // 55: api.base.tenant.QueryTenantPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	81, // 56: api.base.tenant.ListTenantPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	75, // 57: api.base.tenant.TenantPortalDetailReply.nameI18n:type_name -> api.base.tenant.TenantPortalDetailReply.NameI18nEntry
+	76, // 58: api.base.tenant.TenantPortalDetailReply.companyI18n:type_name -> api.base.tenant.TenantPortalDetailReply.CompanyI18nEntry
+	77, // 59: api.base.tenant.TenantPortalDetailReply.addressI18n:type_name -> api.base.tenant.TenantPortalDetailReply.AddressI18nEntry
+	78, // 60: api.base.tenant.TenantPortalDetailReply.contactI18n:type_name -> api.base.tenant.TenantPortalDetailReply.ContactI18nEntry
+	82, // 61: api.base.tenant.TenantPortalDetailReply.extra:type_name -> google.protobuf.Struct
+	82, // 62: api.base.tenant.TenantPortalDetailReply.extraLocal:type_name -> google.protobuf.Struct
+	79, // 63: api.base.tenant.TenantPortalDetailReply.extraI18n:type_name -> api.base.tenant.TenantPortalDetailReply.ExtraI18nEntry
+	80, // 64: api.base.tenant.TenantPortalDetailReply.summaryI18n:type_name -> api.base.tenant.TenantPortalDetailReply.SummaryI18nEntry
+	82, // 65: api.base.tenant.TenantPortalDetailReply.siteTheme:type_name -> google.protobuf.Struct
+	64, // 66: api.base.tenant.TenantPortalMultiReply.data:type_name -> api.base.tenant.TenantPortalDetailReply
+	82, // 67: api.base.tenant.TenantPortalRowsItem.extra:type_name -> google.protobuf.Struct
+	82, // 68: api.base.tenant.TenantPortalRowsItem.extraLocal:type_name -> google.protobuf.Struct
+	66, // 69: api.base.tenant.TenantPortalRowsReply.data:type_name -> api.base.tenant.TenantPortalRowsItem
+	66, // 70: api.base.tenant.TenantPortalListReply.data:type_name -> api.base.tenant.TenantPortalRowsItem
+	82, // 71: api.base.tenant.EditTenantPortalRequest.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	82, // 72: api.base.tenant.TenantPortalDetailReply.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	73, // [73:73] is the sub-list for method output_type
+	73, // [73:73] is the sub-list for method input_type
+	73, // [73:73] is the sub-list for extension type_name
+	73, // [73:73] is the sub-list for extension extendee
+	0,  // [0:73] is the sub-list for field type_name
 }
 
 func init() { file_base_tenant_v1_auto_portal_message_proto_init() }
@@ -12829,22 +13202,22 @@ func file_base_tenant_v1_auto_portal_message_proto_init() {
 	file_base_tenant_v1_auto_portal_message_proto_msgTypes[38].OneofWrappers = []any{}
 	file_base_tenant_v1_auto_portal_message_proto_msgTypes[39].OneofWrappers = []any{}
 	file_base_tenant_v1_auto_portal_message_proto_msgTypes[41].OneofWrappers = []any{}
-	file_base_tenant_v1_auto_portal_message_proto_msgTypes[47].OneofWrappers = []any{}
-	file_base_tenant_v1_auto_portal_message_proto_msgTypes[48].OneofWrappers = []any{}
-	file_base_tenant_v1_auto_portal_message_proto_msgTypes[49].OneofWrappers = []any{}
+	file_base_tenant_v1_auto_portal_message_proto_msgTypes[52].OneofWrappers = []any{}
 	file_base_tenant_v1_auto_portal_message_proto_msgTypes[53].OneofWrappers = []any{}
-	file_base_tenant_v1_auto_portal_message_proto_msgTypes[55].OneofWrappers = []any{}
-	file_base_tenant_v1_auto_portal_message_proto_msgTypes[57].OneofWrappers = []any{}
+	file_base_tenant_v1_auto_portal_message_proto_msgTypes[54].OneofWrappers = []any{}
 	file_base_tenant_v1_auto_portal_message_proto_msgTypes[58].OneofWrappers = []any{}
-	file_base_tenant_v1_auto_portal_message_proto_msgTypes[59].OneofWrappers = []any{}
-	file_base_tenant_v1_auto_portal_message_proto_msgTypes[61].OneofWrappers = []any{}
+	file_base_tenant_v1_auto_portal_message_proto_msgTypes[60].OneofWrappers = []any{}
+	file_base_tenant_v1_auto_portal_message_proto_msgTypes[62].OneofWrappers = []any{}
+	file_base_tenant_v1_auto_portal_message_proto_msgTypes[63].OneofWrappers = []any{}
+	file_base_tenant_v1_auto_portal_message_proto_msgTypes[64].OneofWrappers = []any{}
+	file_base_tenant_v1_auto_portal_message_proto_msgTypes[66].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_tenant_v1_auto_portal_message_proto_rawDesc), len(file_base_tenant_v1_auto_portal_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   76,
+			NumMessages:   81,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -30,7 +30,7 @@ var File_base_iam_v1_auto_service_proto protoreflect.FileDescriptor
 
 const file_base_iam_v1_auto_service_proto_rawDesc = "" +
 	"\n" +
-	"\x1ebase/iam/v1/auto_service.proto\x12\fapi.base.iam\x1a\x19apicommon/v1/common.proto\x1a\x1ebase/iam/v1/auto_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\x96v\n" +
+	"\x1ebase/iam/v1/auto_service.proto\x12\fapi.base.iam\x1a\x19apicommon/v1/common.proto\x1a\x1ebase/iam/v1/auto_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\x80u\n" +
 	"\rBaseIamManage\x12Z\n" +
 	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"#\x82\xd3\xe4\x93\x02\x1d\x12\x1b/api/base/iam/manage/health\x12\x94\x01\n" +
 	"\x11RestoreDepartment\x12&.api.base.iam.RestoreDepartmentRequest\x1a#.api.base.iam.DepartmentDetailReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/iam/manage/department/restore\x12\x88\x01\n" +
@@ -149,117 +149,117 @@ const file_base_iam_v1_auto_service_proto_rawDesc = "" +
 	"\rGetStaffCache\x12\x1d.api.base.iam.OneStaffRequest\x1a\x1e.api.base.iam.StaffDetailReply\"+\x82\xd3\xe4\x93\x02%\x12#/api/base/iam/manage/staff/getCache\x12\x8a\x01\n" +
 	"\x11PublicDetailStaff\x12\x1d.api.base.iam.OneStaffRequest\x1a$.api.base.iam.StaffPublicDetailReply\"0\x82\xd3\xe4\x93\x02*\x12(/api/base/iam/manage/staff/public/detail\x12\x89\x01\n" +
 	"\x10PublicMultiStaff\x12\x1f.api.base.iam.MultiStaffRequest\x1a#.api.base.iam.StaffPublicMultiReply\"/\x82\xd3\xe4\x93\x02)\x12'/api/base/iam/manage/staff/public/multi\x12}\n" +
-	"\vSearchStaff\x12 .api.base.iam.SearchStaffRequest\x1a\x1e.api.base.iam.SearchStaffReply\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/base/iam/manage/staff/search\x12\xbb\x01\n" +
-	"\x1cDetailThirdOAuthStaffAccount\x12..api.base.iam.OneThirdOAuthStaffAccountRequest\x1a/.api.base.iam.ThirdOAuthStaffAccountDetailReply\":\x82\xd3\xe4\x93\x024\x122/api/base/iam/manage/thirdOAuthStaffAccount/detail\x12\xbd\x01\n" +
-	"\x1bQueryThirdOAuthStaffAccount\x120.api.base.iam.QueryThirdOAuthStaffAccountRequest\x1a..api.base.iam.ThirdOAuthStaffAccountMultiReply\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/base/iam/manage/thirdOAuthStaffAccount/query\x12\xa4\x01\n" +
-	"\x1bCountThirdOAuthStaffAccount\x120.api.base.iam.QueryThirdOAuthStaffAccountRequest\x1a\x15.api.apicommon.BigNum\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/base/iam/manage/thirdOAuthStaffAccount/count\x12\xb9\x01\n" +
-	"\x1aListThirdOAuthStaffAccount\x12/.api.base.iam.ListThirdOAuthStaffAccountRequest\x1a-.api.base.iam.ThirdOAuthStaffAccountListReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/base/iam/manage/thirdOAuthStaffAccount/listBA\n" +
+	"\vSearchStaff\x12 .api.base.iam.SearchStaffRequest\x1a\x1e.api.base.iam.SearchStaffReply\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/base/iam/manage/staff/search\x12\x93\x01\n" +
+	"\x12DetailThirdAccount\x12$.api.base.iam.OneThirdAccountRequest\x1a%.api.base.iam.ThirdAccountDetailReply\"0\x82\xd3\xe4\x93\x02*\x12(/api/base/iam/manage/thirdAccount/detail\x12\x95\x01\n" +
+	"\x11QueryThirdAccount\x12&.api.base.iam.QueryThirdAccountRequest\x1a$.api.base.iam.ThirdAccountMultiReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/iam/manage/thirdAccount/query\x12\x86\x01\n" +
+	"\x11CountThirdAccount\x12&.api.base.iam.QueryThirdAccountRequest\x1a\x15.api.apicommon.BigNum\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/iam/manage/thirdAccount/count\x12\x91\x01\n" +
+	"\x10ListThirdAccount\x12%.api.base.iam.ListThirdAccountRequest\x1a#.api.base.iam.ThirdAccountListReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/iam/manage/thirdAccount/listBA\n" +
 	"\fapi.base.iamP\x01Z/github.com/zhixingdx/public/api/base/iam/v1;iamb\x06proto3"
 
 var file_base_iam_v1_auto_service_proto_goTypes = []any{
-	(*emptypb.Empty)(nil),                      // 0: google.protobuf.Empty
-	(*RestoreDepartmentRequest)(nil),           // 1: api.base.iam.RestoreDepartmentRequest
-	(*AddDepartmentRequest)(nil),               // 2: api.base.iam.AddDepartmentRequest
-	(*EditDepartmentRequest)(nil),              // 3: api.base.iam.EditDepartmentRequest
-	(*OneDepartmentRequest)(nil),               // 4: api.base.iam.OneDepartmentRequest
-	(*MultiDepartmentRequest)(nil),             // 5: api.base.iam.MultiDepartmentRequest
-	(*QueryDepartmentRequest)(nil),             // 6: api.base.iam.QueryDepartmentRequest
-	(*ListDepartmentRequest)(nil),              // 7: api.base.iam.ListDepartmentRequest
-	(*RestoreGroupRequest)(nil),                // 8: api.base.iam.RestoreGroupRequest
-	(*AddGroupRequest)(nil),                    // 9: api.base.iam.AddGroupRequest
-	(*EditGroupRequest)(nil),                   // 10: api.base.iam.EditGroupRequest
-	(*OneGroupRequest)(nil),                    // 11: api.base.iam.OneGroupRequest
-	(*MultiGroupRequest)(nil),                  // 12: api.base.iam.MultiGroupRequest
-	(*QueryGroupRequest)(nil),                  // 13: api.base.iam.QueryGroupRequest
-	(*ListGroupRequest)(nil),                   // 14: api.base.iam.ListGroupRequest
-	(*AddGroupRelRequest)(nil),                 // 15: api.base.iam.AddGroupRelRequest
-	(*EditGroupRelRequest)(nil),                // 16: api.base.iam.EditGroupRelRequest
-	(*OneGroupRelRequest)(nil),                 // 17: api.base.iam.OneGroupRelRequest
-	(*MultiGroupRelRequest)(nil),               // 18: api.base.iam.MultiGroupRelRequest
-	(*QueryGroupRelRequest)(nil),               // 19: api.base.iam.QueryGroupRelRequest
-	(*ListGroupRelRequest)(nil),                // 20: api.base.iam.ListGroupRelRequest
-	(*AddOperationRequest)(nil),                // 21: api.base.iam.AddOperationRequest
-	(*EditOperationRequest)(nil),               // 22: api.base.iam.EditOperationRequest
-	(*BatchEditOperationRequest)(nil),          // 23: api.base.iam.BatchEditOperationRequest
-	(*OneOperationRequest)(nil),                // 24: api.base.iam.OneOperationRequest
-	(*MultiOperationRequest)(nil),              // 25: api.base.iam.MultiOperationRequest
-	(*QueryOperationRequest)(nil),              // 26: api.base.iam.QueryOperationRequest
-	(*ListOperationRequest)(nil),               // 27: api.base.iam.ListOperationRequest
-	(*AllOperationRequest)(nil),                // 28: api.base.iam.AllOperationRequest
-	(*AddPoliciesRequest)(nil),                 // 29: api.base.iam.AddPoliciesRequest
-	(*EditPoliciesRequest)(nil),                // 30: api.base.iam.EditPoliciesRequest
-	(*OnePoliciesRequest)(nil),                 // 31: api.base.iam.OnePoliciesRequest
-	(*MultiPoliciesRequest)(nil),               // 32: api.base.iam.MultiPoliciesRequest
-	(*QueryPoliciesRequest)(nil),               // 33: api.base.iam.QueryPoliciesRequest
-	(*ListPoliciesRequest)(nil),                // 34: api.base.iam.ListPoliciesRequest
-	(*AllPoliciesRequest)(nil),                 // 35: api.base.iam.AllPoliciesRequest
-	(*TreePoliciesRequest)(nil),                // 36: api.base.iam.TreePoliciesRequest
-	(*MovePoliciesTreeNodeRequest)(nil),        // 37: api.base.iam.MovePoliciesTreeNodeRequest
-	(*AddPrivateRoleRequest)(nil),              // 38: api.base.iam.AddPrivateRoleRequest
-	(*EditPrivateRoleRequest)(nil),             // 39: api.base.iam.EditPrivateRoleRequest
-	(*OnePrivateRoleRequest)(nil),              // 40: api.base.iam.OnePrivateRoleRequest
-	(*MultiPrivateRoleRequest)(nil),            // 41: api.base.iam.MultiPrivateRoleRequest
-	(*QueryPrivateRoleRequest)(nil),            // 42: api.base.iam.QueryPrivateRoleRequest
-	(*ListPrivateRoleRequest)(nil),             // 43: api.base.iam.ListPrivateRoleRequest
-	(*AddRoleRequest)(nil),                     // 44: api.base.iam.AddRoleRequest
-	(*BatchAddRoleRequest)(nil),                // 45: api.base.iam.BatchAddRoleRequest
-	(*EditRoleRequest)(nil),                    // 46: api.base.iam.EditRoleRequest
-	(*BatchEditRoleRequest)(nil),               // 47: api.base.iam.BatchEditRoleRequest
-	(*OneRoleRequest)(nil),                     // 48: api.base.iam.OneRoleRequest
-	(*MultiRoleRequest)(nil),                   // 49: api.base.iam.MultiRoleRequest
-	(*QueryRoleRequest)(nil),                   // 50: api.base.iam.QueryRoleRequest
-	(*ListRoleRequest)(nil),                    // 51: api.base.iam.ListRoleRequest
-	(*AllRoleRequest)(nil),                     // 52: api.base.iam.AllRoleRequest
-	(*TreeRoleRequest)(nil),                    // 53: api.base.iam.TreeRoleRequest
-	(*RestoreStaffRequest)(nil),                // 54: api.base.iam.RestoreStaffRequest
-	(*AddStaffRequest)(nil),                    // 55: api.base.iam.AddStaffRequest
-	(*BatchAddStaffRequest)(nil),               // 56: api.base.iam.BatchAddStaffRequest
-	(*EditStaffRequest)(nil),                   // 57: api.base.iam.EditStaffRequest
-	(*OneStaffRequest)(nil),                    // 58: api.base.iam.OneStaffRequest
-	(*MultiStaffRequest)(nil),                  // 59: api.base.iam.MultiStaffRequest
-	(*QueryStaffRequest)(nil),                  // 60: api.base.iam.QueryStaffRequest
-	(*ListStaffRequest)(nil),                   // 61: api.base.iam.ListStaffRequest
-	(*SearchStaffRequest)(nil),                 // 62: api.base.iam.SearchStaffRequest
-	(*OneThirdOAuthStaffAccountRequest)(nil),   // 63: api.base.iam.OneThirdOAuthStaffAccountRequest
-	(*QueryThirdOAuthStaffAccountRequest)(nil), // 64: api.base.iam.QueryThirdOAuthStaffAccountRequest
-	(*ListThirdOAuthStaffAccountRequest)(nil),  // 65: api.base.iam.ListThirdOAuthStaffAccountRequest
-	(*v1.Bool)(nil),                            // 66: api.apicommon.Bool
-	(*DepartmentDetailReply)(nil),              // 67: api.base.iam.DepartmentDetailReply
-	(*DepartmentMultiReply)(nil),               // 68: api.base.iam.DepartmentMultiReply
-	(*v1.BigNum)(nil),                          // 69: api.apicommon.BigNum
-	(*DepartmentListReply)(nil),                // 70: api.base.iam.DepartmentListReply
-	(*DepartmentPublicMultiReply)(nil),         // 71: api.base.iam.DepartmentPublicMultiReply
-	(*DepartmentPublicListReply)(nil),          // 72: api.base.iam.DepartmentPublicListReply
-	(*GroupDetailReply)(nil),                   // 73: api.base.iam.GroupDetailReply
-	(*GroupMultiReply)(nil),                    // 74: api.base.iam.GroupMultiReply
-	(*GroupListReply)(nil),                     // 75: api.base.iam.GroupListReply
-	(*GroupRelDetailReply)(nil),                // 76: api.base.iam.GroupRelDetailReply
-	(*GroupRelMultiReply)(nil),                 // 77: api.base.iam.GroupRelMultiReply
-	(*GroupRelListReply)(nil),                  // 78: api.base.iam.GroupRelListReply
-	(*OperationDetailReply)(nil),               // 79: api.base.iam.OperationDetailReply
-	(*OperationMultiReply)(nil),                // 80: api.base.iam.OperationMultiReply
-	(*OperationListReply)(nil),                 // 81: api.base.iam.OperationListReply
-	(*PoliciesDetailReply)(nil),                // 82: api.base.iam.PoliciesDetailReply
-	(*PoliciesMultiReply)(nil),                 // 83: api.base.iam.PoliciesMultiReply
-	(*PoliciesListReply)(nil),                  // 84: api.base.iam.PoliciesListReply
-	(*PoliciesTreeReply)(nil),                  // 85: api.base.iam.PoliciesTreeReply
-	(*PrivateRoleDetailReply)(nil),             // 86: api.base.iam.PrivateRoleDetailReply
-	(*PrivateRoleMultiReply)(nil),              // 87: api.base.iam.PrivateRoleMultiReply
-	(*PrivateRoleListReply)(nil),               // 88: api.base.iam.PrivateRoleListReply
-	(*RoleDetailReply)(nil),                    // 89: api.base.iam.RoleDetailReply
-	(*RoleMultiReply)(nil),                     // 90: api.base.iam.RoleMultiReply
-	(*RoleListReply)(nil),                      // 91: api.base.iam.RoleListReply
-	(*RoleTreeReply)(nil),                      // 92: api.base.iam.RoleTreeReply
-	(*StaffDetailReply)(nil),                   // 93: api.base.iam.StaffDetailReply
-	(*StaffMultiReply)(nil),                    // 94: api.base.iam.StaffMultiReply
-	(*StaffRowsReply)(nil),                     // 95: api.base.iam.StaffRowsReply
-	(*StaffListReply)(nil),                     // 96: api.base.iam.StaffListReply
-	(*StaffPublicDetailReply)(nil),             // 97: api.base.iam.StaffPublicDetailReply
-	(*StaffPublicMultiReply)(nil),              // 98: api.base.iam.StaffPublicMultiReply
-	(*SearchStaffReply)(nil),                   // 99: api.base.iam.SearchStaffReply
-	(*ThirdOAuthStaffAccountDetailReply)(nil),  // 100: api.base.iam.ThirdOAuthStaffAccountDetailReply
-	(*ThirdOAuthStaffAccountMultiReply)(nil),   // 101: api.base.iam.ThirdOAuthStaffAccountMultiReply
-	(*ThirdOAuthStaffAccountListReply)(nil),    // 102: api.base.iam.ThirdOAuthStaffAccountListReply
+	(*emptypb.Empty)(nil),               // 0: google.protobuf.Empty
+	(*RestoreDepartmentRequest)(nil),    // 1: api.base.iam.RestoreDepartmentRequest
+	(*AddDepartmentRequest)(nil),        // 2: api.base.iam.AddDepartmentRequest
+	(*EditDepartmentRequest)(nil),       // 3: api.base.iam.EditDepartmentRequest
+	(*OneDepartmentRequest)(nil),        // 4: api.base.iam.OneDepartmentRequest
+	(*MultiDepartmentRequest)(nil),      // 5: api.base.iam.MultiDepartmentRequest
+	(*QueryDepartmentRequest)(nil),      // 6: api.base.iam.QueryDepartmentRequest
+	(*ListDepartmentRequest)(nil),       // 7: api.base.iam.ListDepartmentRequest
+	(*RestoreGroupRequest)(nil),         // 8: api.base.iam.RestoreGroupRequest
+	(*AddGroupRequest)(nil),             // 9: api.base.iam.AddGroupRequest
+	(*EditGroupRequest)(nil),            // 10: api.base.iam.EditGroupRequest
+	(*OneGroupRequest)(nil),             // 11: api.base.iam.OneGroupRequest
+	(*MultiGroupRequest)(nil),           // 12: api.base.iam.MultiGroupRequest
+	(*QueryGroupRequest)(nil),           // 13: api.base.iam.QueryGroupRequest
+	(*ListGroupRequest)(nil),            // 14: api.base.iam.ListGroupRequest
+	(*AddGroupRelRequest)(nil),          // 15: api.base.iam.AddGroupRelRequest
+	(*EditGroupRelRequest)(nil),         // 16: api.base.iam.EditGroupRelRequest
+	(*OneGroupRelRequest)(nil),          // 17: api.base.iam.OneGroupRelRequest
+	(*MultiGroupRelRequest)(nil),        // 18: api.base.iam.MultiGroupRelRequest
+	(*QueryGroupRelRequest)(nil),        // 19: api.base.iam.QueryGroupRelRequest
+	(*ListGroupRelRequest)(nil),         // 20: api.base.iam.ListGroupRelRequest
+	(*AddOperationRequest)(nil),         // 21: api.base.iam.AddOperationRequest
+	(*EditOperationRequest)(nil),        // 22: api.base.iam.EditOperationRequest
+	(*BatchEditOperationRequest)(nil),   // 23: api.base.iam.BatchEditOperationRequest
+	(*OneOperationRequest)(nil),         // 24: api.base.iam.OneOperationRequest
+	(*MultiOperationRequest)(nil),       // 25: api.base.iam.MultiOperationRequest
+	(*QueryOperationRequest)(nil),       // 26: api.base.iam.QueryOperationRequest
+	(*ListOperationRequest)(nil),        // 27: api.base.iam.ListOperationRequest
+	(*AllOperationRequest)(nil),         // 28: api.base.iam.AllOperationRequest
+	(*AddPoliciesRequest)(nil),          // 29: api.base.iam.AddPoliciesRequest
+	(*EditPoliciesRequest)(nil),         // 30: api.base.iam.EditPoliciesRequest
+	(*OnePoliciesRequest)(nil),          // 31: api.base.iam.OnePoliciesRequest
+	(*MultiPoliciesRequest)(nil),        // 32: api.base.iam.MultiPoliciesRequest
+	(*QueryPoliciesRequest)(nil),        // 33: api.base.iam.QueryPoliciesRequest
+	(*ListPoliciesRequest)(nil),         // 34: api.base.iam.ListPoliciesRequest
+	(*AllPoliciesRequest)(nil),          // 35: api.base.iam.AllPoliciesRequest
+	(*TreePoliciesRequest)(nil),         // 36: api.base.iam.TreePoliciesRequest
+	(*MovePoliciesTreeNodeRequest)(nil), // 37: api.base.iam.MovePoliciesTreeNodeRequest
+	(*AddPrivateRoleRequest)(nil),       // 38: api.base.iam.AddPrivateRoleRequest
+	(*EditPrivateRoleRequest)(nil),      // 39: api.base.iam.EditPrivateRoleRequest
+	(*OnePrivateRoleRequest)(nil),       // 40: api.base.iam.OnePrivateRoleRequest
+	(*MultiPrivateRoleRequest)(nil),     // 41: api.base.iam.MultiPrivateRoleRequest
+	(*QueryPrivateRoleRequest)(nil),     // 42: api.base.iam.QueryPrivateRoleRequest
+	(*ListPrivateRoleRequest)(nil),      // 43: api.base.iam.ListPrivateRoleRequest
+	(*AddRoleRequest)(nil),              // 44: api.base.iam.AddRoleRequest
+	(*BatchAddRoleRequest)(nil),         // 45: api.base.iam.BatchAddRoleRequest
+	(*EditRoleRequest)(nil),             // 46: api.base.iam.EditRoleRequest
+	(*BatchEditRoleRequest)(nil),        // 47: api.base.iam.BatchEditRoleRequest
+	(*OneRoleRequest)(nil),              // 48: api.base.iam.OneRoleRequest
+	(*MultiRoleRequest)(nil),            // 49: api.base.iam.MultiRoleRequest
+	(*QueryRoleRequest)(nil),            // 50: api.base.iam.QueryRoleRequest
+	(*ListRoleRequest)(nil),             // 51: api.base.iam.ListRoleRequest
+	(*AllRoleRequest)(nil),              // 52: api.base.iam.AllRoleRequest
+	(*TreeRoleRequest)(nil),             // 53: api.base.iam.TreeRoleRequest
+	(*RestoreStaffRequest)(nil),         // 54: api.base.iam.RestoreStaffRequest
+	(*AddStaffRequest)(nil),             // 55: api.base.iam.AddStaffRequest
+	(*BatchAddStaffRequest)(nil),        // 56: api.base.iam.BatchAddStaffRequest
+	(*EditStaffRequest)(nil),            // 57: api.base.iam.EditStaffRequest
+	(*OneStaffRequest)(nil),             // 58: api.base.iam.OneStaffRequest
+	(*MultiStaffRequest)(nil),           // 59: api.base.iam.MultiStaffRequest
+	(*QueryStaffRequest)(nil),           // 60: api.base.iam.QueryStaffRequest
+	(*ListStaffRequest)(nil),            // 61: api.base.iam.ListStaffRequest
+	(*SearchStaffRequest)(nil),          // 62: api.base.iam.SearchStaffRequest
+	(*OneThirdAccountRequest)(nil),      // 63: api.base.iam.OneThirdAccountRequest
+	(*QueryThirdAccountRequest)(nil),    // 64: api.base.iam.QueryThirdAccountRequest
+	(*ListThirdAccountRequest)(nil),     // 65: api.base.iam.ListThirdAccountRequest
+	(*v1.Bool)(nil),                     // 66: api.apicommon.Bool
+	(*DepartmentDetailReply)(nil),       // 67: api.base.iam.DepartmentDetailReply
+	(*DepartmentMultiReply)(nil),        // 68: api.base.iam.DepartmentMultiReply
+	(*v1.BigNum)(nil),                   // 69: api.apicommon.BigNum
+	(*DepartmentListReply)(nil),         // 70: api.base.iam.DepartmentListReply
+	(*DepartmentPublicMultiReply)(nil),  // 71: api.base.iam.DepartmentPublicMultiReply
+	(*DepartmentPublicListReply)(nil),   // 72: api.base.iam.DepartmentPublicListReply
+	(*GroupDetailReply)(nil),            // 73: api.base.iam.GroupDetailReply
+	(*GroupMultiReply)(nil),             // 74: api.base.iam.GroupMultiReply
+	(*GroupListReply)(nil),              // 75: api.base.iam.GroupListReply
+	(*GroupRelDetailReply)(nil),         // 76: api.base.iam.GroupRelDetailReply
+	(*GroupRelMultiReply)(nil),          // 77: api.base.iam.GroupRelMultiReply
+	(*GroupRelListReply)(nil),           // 78: api.base.iam.GroupRelListReply
+	(*OperationDetailReply)(nil),        // 79: api.base.iam.OperationDetailReply
+	(*OperationMultiReply)(nil),         // 80: api.base.iam.OperationMultiReply
+	(*OperationListReply)(nil),          // 81: api.base.iam.OperationListReply
+	(*PoliciesDetailReply)(nil),         // 82: api.base.iam.PoliciesDetailReply
+	(*PoliciesMultiReply)(nil),          // 83: api.base.iam.PoliciesMultiReply
+	(*PoliciesListReply)(nil),           // 84: api.base.iam.PoliciesListReply
+	(*PoliciesTreeReply)(nil),           // 85: api.base.iam.PoliciesTreeReply
+	(*PrivateRoleDetailReply)(nil),      // 86: api.base.iam.PrivateRoleDetailReply
+	(*PrivateRoleMultiReply)(nil),       // 87: api.base.iam.PrivateRoleMultiReply
+	(*PrivateRoleListReply)(nil),        // 88: api.base.iam.PrivateRoleListReply
+	(*RoleDetailReply)(nil),             // 89: api.base.iam.RoleDetailReply
+	(*RoleMultiReply)(nil),              // 90: api.base.iam.RoleMultiReply
+	(*RoleListReply)(nil),               // 91: api.base.iam.RoleListReply
+	(*RoleTreeReply)(nil),               // 92: api.base.iam.RoleTreeReply
+	(*StaffDetailReply)(nil),            // 93: api.base.iam.StaffDetailReply
+	(*StaffMultiReply)(nil),             // 94: api.base.iam.StaffMultiReply
+	(*StaffRowsReply)(nil),              // 95: api.base.iam.StaffRowsReply
+	(*StaffListReply)(nil),              // 96: api.base.iam.StaffListReply
+	(*StaffPublicDetailReply)(nil),      // 97: api.base.iam.StaffPublicDetailReply
+	(*StaffPublicMultiReply)(nil),       // 98: api.base.iam.StaffPublicMultiReply
+	(*SearchStaffReply)(nil),            // 99: api.base.iam.SearchStaffReply
+	(*ThirdAccountDetailReply)(nil),     // 100: api.base.iam.ThirdAccountDetailReply
+	(*ThirdAccountMultiReply)(nil),      // 101: api.base.iam.ThirdAccountMultiReply
+	(*ThirdAccountListReply)(nil),       // 102: api.base.iam.ThirdAccountListReply
 }
 var file_base_iam_v1_auto_service_proto_depIdxs = []int32{
 	0,   // 0: api.base.iam.BaseIamManage.Health:input_type -> google.protobuf.Empty
@@ -373,10 +373,10 @@ var file_base_iam_v1_auto_service_proto_depIdxs = []int32{
 	58,  // 108: api.base.iam.BaseIamManage.PublicDetailStaff:input_type -> api.base.iam.OneStaffRequest
 	59,  // 109: api.base.iam.BaseIamManage.PublicMultiStaff:input_type -> api.base.iam.MultiStaffRequest
 	62,  // 110: api.base.iam.BaseIamManage.SearchStaff:input_type -> api.base.iam.SearchStaffRequest
-	63,  // 111: api.base.iam.BaseIamManage.DetailThirdOAuthStaffAccount:input_type -> api.base.iam.OneThirdOAuthStaffAccountRequest
-	64,  // 112: api.base.iam.BaseIamManage.QueryThirdOAuthStaffAccount:input_type -> api.base.iam.QueryThirdOAuthStaffAccountRequest
-	64,  // 113: api.base.iam.BaseIamManage.CountThirdOAuthStaffAccount:input_type -> api.base.iam.QueryThirdOAuthStaffAccountRequest
-	65,  // 114: api.base.iam.BaseIamManage.ListThirdOAuthStaffAccount:input_type -> api.base.iam.ListThirdOAuthStaffAccountRequest
+	63,  // 111: api.base.iam.BaseIamManage.DetailThirdAccount:input_type -> api.base.iam.OneThirdAccountRequest
+	64,  // 112: api.base.iam.BaseIamManage.QueryThirdAccount:input_type -> api.base.iam.QueryThirdAccountRequest
+	64,  // 113: api.base.iam.BaseIamManage.CountThirdAccount:input_type -> api.base.iam.QueryThirdAccountRequest
+	65,  // 114: api.base.iam.BaseIamManage.ListThirdAccount:input_type -> api.base.iam.ListThirdAccountRequest
 	66,  // 115: api.base.iam.BaseIamManage.Health:output_type -> api.apicommon.Bool
 	67,  // 116: api.base.iam.BaseIamManage.RestoreDepartment:output_type -> api.base.iam.DepartmentDetailReply
 	67,  // 117: api.base.iam.BaseIamManage.AddDepartment:output_type -> api.base.iam.DepartmentDetailReply
@@ -488,10 +488,10 @@ var file_base_iam_v1_auto_service_proto_depIdxs = []int32{
 	97,  // 223: api.base.iam.BaseIamManage.PublicDetailStaff:output_type -> api.base.iam.StaffPublicDetailReply
 	98,  // 224: api.base.iam.BaseIamManage.PublicMultiStaff:output_type -> api.base.iam.StaffPublicMultiReply
 	99,  // 225: api.base.iam.BaseIamManage.SearchStaff:output_type -> api.base.iam.SearchStaffReply
-	100, // 226: api.base.iam.BaseIamManage.DetailThirdOAuthStaffAccount:output_type -> api.base.iam.ThirdOAuthStaffAccountDetailReply
-	101, // 227: api.base.iam.BaseIamManage.QueryThirdOAuthStaffAccount:output_type -> api.base.iam.ThirdOAuthStaffAccountMultiReply
-	69,  // 228: api.base.iam.BaseIamManage.CountThirdOAuthStaffAccount:output_type -> api.apicommon.BigNum
-	102, // 229: api.base.iam.BaseIamManage.ListThirdOAuthStaffAccount:output_type -> api.base.iam.ThirdOAuthStaffAccountListReply
+	100, // 226: api.base.iam.BaseIamManage.DetailThirdAccount:output_type -> api.base.iam.ThirdAccountDetailReply
+	101, // 227: api.base.iam.BaseIamManage.QueryThirdAccount:output_type -> api.base.iam.ThirdAccountMultiReply
+	69,  // 228: api.base.iam.BaseIamManage.CountThirdAccount:output_type -> api.apicommon.BigNum
+	102, // 229: api.base.iam.BaseIamManage.ListThirdAccount:output_type -> api.base.iam.ThirdAccountListReply
 	115, // [115:230] is the sub-list for method output_type
 	0,   // [0:115] is the sub-list for method input_type
 	0,   // [0:0] is the sub-list for extension type_name

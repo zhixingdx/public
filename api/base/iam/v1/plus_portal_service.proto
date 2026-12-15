@@ -17,6 +17,11 @@ import "apicommon/v1/common.proto";
 import "google/protobuf/struct.proto";
 
 service BaseIamPortalPlus {
+  // [免鉴权] 发起第三方登录，生成绑定设备和身份域的单次授权地址
+  rpc GetThirdAuthURL(GetThirdAuthURLRequest) returns (GetThirdAuthURLReply) {
+    option (google.api.http) = { post: "/api/base/iam/portal/oauth/third/authorize" body: "*" };
+  }
+
   // [免鉴权] 员工口令信封，IAM 单独签发一次性挑战。
   rpc GetPasswordKey(api.base.user.PasswordKeyRequest) returns (api.base.user.PasswordKeyReply) {
     option (google.api.http) = { post: "/api/base/iam/portal/password/key" body: "*" };
@@ -348,6 +353,16 @@ service BaseIamPortalPlus {
       post : "/api/base/iam/portal/oauth/user/tenants",
       body : "*",
     };
+  }
+
+  // 查询本单位员工登录应用设置，不返回密钥
+  rpc GetThirdAuthProviderSettings(google.protobuf.Empty) returns (ThirdAuthProviderSettingsReply) {
+    option (google.api.http) = { get: "/api/base/iam/portal/thirdAuthProvider/settings" };
+  }
+
+  // 配置本单位员工登录应用，支持启停和密钥轮换
+  rpc SaveThirdAuthProvider(SaveThirdAuthProviderRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = { post: "/api/base/iam/portal/thirdAuthProvider/save" body: "*" };
   }
 
   // [免鉴权] 获取当前租户可用的第三方 OAuth 员工登录项

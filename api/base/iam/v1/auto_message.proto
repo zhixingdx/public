@@ -5,6 +5,7 @@ syntax = "proto3";
 package api.base.iam;
 
 import "apicommon/v1/common.proto";
+import "base/iam/v1/plus_message.proto";
 import "base/tenant/v1/plus_message.proto";
 import "buf/validate/validate.proto";
 import "google/protobuf/struct.proto";
@@ -3612,7 +3613,7 @@ message StaffSearchItem {
   optional string idCard = 249;
 }
 
-message ThirdOAuthStaffAccountDetailReply {
+message ThirdAccountDetailReply {
   // ID
   string id = 1;
   // 提供商
@@ -3639,6 +3640,10 @@ message ThirdOAuthStaffAccountDetailReply {
   optional string organizationName = 12;
   // 最后登录时间
   int64 lastLoginTime = 13;
+  // 已验证的身份发行方
+  optional string issuer = 18;
+  // 外部稳定主体
+  optional string subject = 19;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -3659,13 +3664,13 @@ message ThirdOAuthStaffAccountDetailReply {
   // 边
 }
 
-message ThirdOAuthStaffAccountMultiReply {
-  repeated ThirdOAuthStaffAccountDetailReply data = 1;
+message ThirdAccountMultiReply {
+  repeated ThirdAccountDetailReply data = 1;
 }
 
-message ThirdOAuthStaffAccountListReply {
+message ThirdAccountListReply {
   // 数据
-  repeated ThirdOAuthStaffAccountDetailReply data = 1;
+  repeated ThirdAccountDetailReply data = 1;
   // 当前页
   int32 page = 2;
   // 每页条数
@@ -3676,18 +3681,18 @@ message ThirdOAuthStaffAccountListReply {
   int32 totalPages = 5;
 }
 
-message OneThirdOAuthStaffAccountRequest {
+message OneThirdAccountRequest {
   // ID
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
   string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
-message MultiThirdOAuthStaffAccountRequest {
+message MultiThirdAccountRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
   string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
-message QueryThirdOAuthStaffAccountRequest {
+message QueryThirdAccountRequest {
   // ID
   optional string id = 1;
   // 提供商
@@ -3714,6 +3719,10 @@ message QueryThirdOAuthStaffAccountRequest {
   optional string organizationName = 12;
   // 最后登录时间
   optional int64 lastLoginTime = 13;
+  // 已验证的身份发行方
+  optional string issuer = 18;
+  // 外部稳定主体
+  optional string subject = 19;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
@@ -3819,7 +3828,7 @@ message QueryThirdOAuthStaffAccountRequest {
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
-message ListThirdOAuthStaffAccountRequest {
+message ListThirdAccountRequest {
   // ID
   optional string id = 1;
   // 提供商
@@ -3846,6 +3855,10 @@ message ListThirdOAuthStaffAccountRequest {
   optional string organizationName = 12;
   // 最后登录时间
   optional int64 lastLoginTime = 13;
+  // 已验证的身份发行方
+  optional string issuer = 18;
+  // 外部稳定主体
+  optional string subject = 19;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
@@ -3949,4 +3962,63 @@ message ListThirdOAuthStaffAccountRequest {
   }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message ThirdAuthProviderDetailReply {
+  // ID
+  string id = 1;
+  // 服务商
+  string provider = 2;
+  // 服务商连接参数
+  ThirdAuthProviderOptions options = 3;
+  // 应用标识
+  string clientID = 4;
+  // 启用登录
+  bool switch = 6;
+  // 登录按钮名称
+  string name = 7;
+  // 认证协议
+  string protocol = 15;
+  // 身份发行方
+  optional string issuer = 16;
+  // 允许首次登录创建账号
+  bool autoCreate = 17;
+  // 信任本单位专属连接
+  bool tenantExclusive = 18;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // 边
+}
+
+message ThirdAuthProviderMultiReply {
+  repeated ThirdAuthProviderDetailReply data = 1;
+}
+
+message ThirdAuthProviderListReply {
+  // 数据
+  repeated ThirdAuthProviderDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneThirdAuthProviderRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiThirdAuthProviderRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }

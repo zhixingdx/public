@@ -228,6 +228,8 @@ extra:
         - {"name": "/api.base.tenant.BaseTenantManage/DisableRealm", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "DisableRealm"}
         - {"name": "/tenant/api.base.iam.BaseIamManagePlus/GetModules", "package": "api.base.iam", "service": "TenantBaseIamManagePlus", "title": "业务 GetModules"}
         - {"name": "/api.base.tenant.BaseTenantManagePlus/GetKindsMap", "package": "api.base.tenant", "service": "BaseTenantManagePlus", "title": "GetKindsMap"}
+        - {"name": "/api.base.tenant.BaseTenantManagePlus/GetManagedSite", "package": "api.base.tenant", "service": "BaseTenantManagePlus", "title": "读取单位站点品牌"}
+        - {"name": "/api.base.tenant.BaseTenantManagePlus/EditManagedSite", "package": "api.base.tenant", "service": "BaseTenantManagePlus", "title": "编辑单位站点品牌"}
         - {"name": "/api.base.tenant.BaseTenantManage/ListTenant", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "ListTenant"}
         - {"name": "/api.base.tenant.BaseTenantManage/AddTenant", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "AddTenant"}
         - {"name": "/api.base.tenant.BaseTenantManage/EditTenant", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "EditTenant"}
@@ -260,11 +262,11 @@ extra:
         - {"name": "/api.base.user.BaseUserManage/CountUser", "package": "api.base.user", "service": "BaseUserManage", "title": "CountUser"}
         - {"name": "/api.base.user.BaseUserManage/EnableUser", "package": "api.base.user", "service": "BaseUserManage", "title": "EnableUser"}
         - {"name": "/api.base.user.BaseUserManage/DisableUser", "package": "api.base.user", "service": "BaseUserManage", "title": "DisableUser"}
-        - {"name": "/api.base.user.BaseUserManage/AddThirdOAuthAccount", "package": "api.base.user", "service": "BaseUserManage", "title": "AddThirdOAuthAccount"}
-        - {"name": "/api.base.user.BaseUserManage/EditThirdOAuthAccount", "package": "api.base.user", "service": "BaseUserManage", "title": "EditThirdOAuthAccount"}
-        - {"name": "/api.base.user.BaseUserManage/ListThirdOAuthAccount", "package": "api.base.user", "service": "BaseUserManage", "title": "ListThirdOAuthAccount"}
-        - {"name": "/api.base.user.BaseUserManage/DetailThirdOAuthAccount", "package": "api.base.user", "service": "BaseUserManage", "title": "DetailThirdOAuthAccount"}
-        - {"name": "/api.base.user.BaseUserManage/QueryThirdOAuthAccount", "package": "api.base.user", "service": "BaseUserManage", "title": "QueryThirdOAuthAccount"}
+        - {"name": "/api.base.user.BaseUserManage/AddThirdAccount", "package": "api.base.user", "service": "BaseUserManage", "title": "AddThirdAccount"}
+        - {"name": "/api.base.user.BaseUserManage/EditThirdAccount", "package": "api.base.user", "service": "BaseUserManage", "title": "EditThirdAccount"}
+        - {"name": "/api.base.user.BaseUserManage/ListThirdAccount", "package": "api.base.user", "service": "BaseUserManage", "title": "ListThirdAccount"}
+        - {"name": "/api.base.user.BaseUserManage/DetailThirdAccount", "package": "api.base.user", "service": "BaseUserManage", "title": "DetailThirdAccount"}
+        - {"name": "/api.base.user.BaseUserManage/QueryThirdAccount", "package": "api.base.user", "service": "BaseUserManage", "title": "QueryThirdAccount"}
         - {"name": "/api.base.user.BaseUserManage/AddApp", "package": "api.base.user", "service": "BaseUserManage", "title": "AddApp"}
         - {"name": "/api.base.user.BaseUserManage/EditApp", "package": "api.base.user", "service": "BaseUserManage", "title": "EditApp"}
         - {"name": "/api.base.user.BaseUserManage/DetailApp", "package": "api.base.user", "service": "BaseUserManage", "title": "DetailApp"}
@@ -286,13 +288,13 @@ extra:
         - {"name": "/api.base.user.BaseUserManage/MGetAppCacheByDomain", "package": "api.base.user", "service": "BaseUserManage", "title": "MGetAppCacheByDomain"}
         - {"name": "/api.base.user.BaseUserManage/MSetAppCacheByDomain", "package": "api.base.user", "service": "BaseUserManage", "title": "MSetAppCacheByDomain"}
         - {"name": "/api.base.user.BaseUserManage/DelAppCacheByDomain", "package": "api.base.user", "service": "BaseUserManage", "title": "DelAppCacheByDomain"}
-        - {"name": "/api.base.user.BaseUserManage/AddAuthThirdOAuth", "package": "api.base.user", "service": "BaseUserManage", "title": "AddAuthThirdOAuth"}
-        - {"name": "/api.base.user.BaseUserManage/EditAuthThirdOAuth", "package": "api.base.user", "service": "BaseUserManage", "title": "EditAuthThirdOAuth"}
-        - {"name": "/api.base.user.BaseUserManage/DetailAuthThirdOAuth", "package": "api.base.user", "service": "BaseUserManage", "title": "DetailAuthThirdOAuth"}
-        - {"name": "/api.base.user.BaseUserManage/DelAuthThirdOAuth", "package": "api.base.user", "service": "BaseUserManage", "title": "DelAuthThirdOAuth"}
-        - {"name": "/api.base.user.BaseUserManage/ListAuthThirdOAuth", "package": "api.base.user", "service": "BaseUserManage", "title": "ListAuthThirdOAuth"}
-        - {"name": "/api.base.user.BaseUserManage/EnableAuthThirdOAuth", "package": "api.base.user", "service": "BaseUserManage", "title": "EnableAuthThirdOAuth"}
-        - {"name": "/api.base.user.BaseUserManage/DisableAuthThirdOAuth", "package": "api.base.user", "service": "BaseUserManage", "title": "DisableAuthThirdOAuth"}
+        - {"name": "/api.base.user.BaseUserManage/AddThirdAuthProvider", "package": "api.base.user", "service": "BaseUserManage", "title": "AddThirdAuthProvider"}
+        - {"name": "/api.base.user.BaseUserManage/EditThirdAuthProvider", "package": "api.base.user", "service": "BaseUserManage", "title": "EditThirdAuthProvider"}
+        - {"name": "/api.base.user.BaseUserManage/DetailThirdAuthProvider", "package": "api.base.user", "service": "BaseUserManage", "title": "DetailThirdAuthProvider"}
+        - {"name": "/api.base.user.BaseUserManage/DelThirdAuthProvider", "package": "api.base.user", "service": "BaseUserManage", "title": "DelThirdAuthProvider"}
+        - {"name": "/api.base.user.BaseUserManage/ListThirdAuthProvider", "package": "api.base.user", "service": "BaseUserManage", "title": "ListThirdAuthProvider"}
+        - {"name": "/api.base.user.BaseUserManage/EnableThirdAuthProvider", "package": "api.base.user", "service": "BaseUserManage", "title": "EnableThirdAuthProvider"}
+        - {"name": "/api.base.user.BaseUserManage/DisableThirdAuthProvider", "package": "api.base.user", "service": "BaseUserManage", "title": "DisableThirdAuthProvider"}
         - {"name": "/api.base.artifact.BaseArtifactManage/ListArtifactStorageProfile", "package": "api.base.artifact", "service": "BaseArtifactManage", "title": "ListArtifactStorageProfile"}
         - {"name": "/api.base.artifact.BaseArtifactManage/AddArtifactStorageProfile", "package": "api.base.artifact", "service": "BaseArtifactManage", "title": "AddArtifactStorageProfile"}
         - {"name": "/api.base.artifact.BaseArtifactManage/EditArtifactStorageProfile", "package": "api.base.artifact", "service": "BaseArtifactManage", "title": "EditArtifactStorageProfile"}

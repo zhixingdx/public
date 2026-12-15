@@ -63,7 +63,7 @@ message OAuthEndpoints {
 
 // OAuthFieldMap 定义第三方用户信息 JSON 字段到绑定快照的提取键名。
 message OAuthFieldMap {
-  string openID = 1 [ (buf.validate.field).string = {max_bytes : 63} ];
+  string subject = 1 [ (buf.validate.field).string = {max_bytes : 63} ];
   string unionID = 2 [ (buf.validate.field).string = {max_bytes : 63} ];
   string nickname = 3 [ (buf.validate.field).string = {max_len : 63} ];
   string avatar = 4 [ (buf.validate.field).string = {max_len : 63} ];
@@ -78,8 +78,8 @@ message OAuthConfig {
 
 // PublicProviderView 是登录页可见的脱敏第三方认证源信息（不含任何密钥、授权范围、回调白名单与内部端点）。
 message PublicProviderView {
-  string type = 1;
-  string appID = 2;
+  string provider = 1;
+  string clientID = 2;
   string name = 3;
   string logo = 4;
 }
@@ -241,7 +241,7 @@ message LoginByPassportRequest {
 
 // LoginByWechatMiniRequest 使用微信小程序 jsCode 登录。
 message LoginByWechatMiniRequest {
-  string appID = 1
+  string clientID = 1
       [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
   string jsCode = 2
       [ (buf.validate.field).string = {min_len : 1, max_len : 255} ];
@@ -249,7 +249,7 @@ message LoginByWechatMiniRequest {
 
 // LoginByWechatMiniPhoneRequest 使用微信小程序手机号授权码快捷登录。
 message LoginByWechatMiniPhoneRequest {
-  string appID = 1
+  string clientID = 1
       [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
   string code = 2
       [ (buf.validate.field).string = {min_len : 1, max_len : 255} ];
@@ -258,9 +258,9 @@ message LoginByWechatMiniPhoneRequest {
 
 // GetThirdAuthURLRequest 构造第三方 OAuth 授权跳转链接。
 message GetThirdAuthURLRequest {
-  string type = 1
+  string provider = 1
       [ (buf.validate.field).string = {min_len : 1, max_len : 31} ];
-  string appID = 2
+  string clientID = 2
       [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
   string redirectURI = 3
       [ (buf.validate.field).string = {min_len : 1, max_len : 1023} ];
@@ -276,9 +276,9 @@ message GetThirdAuthURLReply {
 
 // LoginByThirdCodeRequest 使用第三方授权回调 code 与 state 登录。
 message LoginByThirdCodeRequest {
-  string type = 1
+  string provider = 1
       [ (buf.validate.field).string = {min_len : 1, max_len : 31} ];
-  string appID = 2
+  string clientID = 2
       [ (buf.validate.field).string = {min_bytes : 1, max_bytes : 63} ];
   string code = 3
       [ (buf.validate.field).string = {min_len : 1, max_len : 1024} ];
@@ -345,8 +345,8 @@ message BindMyPassportRequest {
 // MyBindingView 返回本人已绑定第三方账号的脱敏视图。
 message MyBindingView {
   string id = 1;
-  string type = 2;
-  string appID = 3;
+  string provider = 2;
+  string clientID = 3;
   string nickname = 4;
   string avatar = 5;
   google.protobuf.Timestamp lastLoginTime = 6;
@@ -359,8 +359,8 @@ message ListMyBindingsReply { repeated MyBindingView data = 1; }
 // BindMyThirdRequest 在已登录状态下绑定第三方账号（支持 bindTicket、微信小程序 jsCode 或 OAuth code）。
 message BindMyThirdRequest {
   string bindTicket = 1 [ (buf.validate.field).string = {max_len : 127} ];
-  string type = 2 [ (buf.validate.field).string = {max_len : 31} ];
-  string appID = 3 [ (buf.validate.field).string = {max_bytes : 63} ];
+  string provider = 2 [ (buf.validate.field).string = {max_len : 31} ];
+  string clientID = 3 [ (buf.validate.field).string = {max_bytes : 63} ];
   string code = 4 [ (buf.validate.field).string = {max_len : 1024} ];
   string state = 5 [ (buf.validate.field).string = {max_len : 255} ];
   string redirectURI = 6 [ (buf.validate.field).string = {max_len : 1023} ];

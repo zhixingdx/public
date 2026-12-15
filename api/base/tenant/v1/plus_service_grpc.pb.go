@@ -21,6 +21,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	BaseTenantManagePlus_GetManagedSite_FullMethodName             = "/api.base.tenant.BaseTenantManagePlus/GetManagedSite"
+	BaseTenantManagePlus_EditManagedSite_FullMethodName            = "/api.base.tenant.BaseTenantManagePlus/EditManagedSite"
 	BaseTenantManagePlus_EnsureInitTenant_FullMethodName           = "/api.base.tenant.BaseTenantManagePlus/EnsureInitTenant"
 	BaseTenantManagePlus_ListJoinOpenings_FullMethodName           = "/api.base.tenant.BaseTenantManagePlus/ListJoinOpenings"
 	BaseTenantManagePlus_ConfirmJoinOpening_FullMethodName         = "/api.base.tenant.BaseTenantManagePlus/ConfirmJoinOpening"
@@ -39,6 +41,10 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseTenantManagePlusClient interface {
+	// 获取单位站点品牌
+	GetManagedSite(ctx context.Context, in *ManageSiteRequest, opts ...grpc.CallOption) (*SiteSettingsReply, error)
+	// 编辑单位站点品牌
+	EditManagedSite(ctx context.Context, in *EditManagedSiteRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	// 部署初始化专用 gRPC。固定 ID 已存在时复用，保留线上资料与启停状态。
 	EnsureInitTenant(ctx context.Context, in *InitTenantRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 	// IAM 开通执行器专用 gRPC，按申请 ID 分页读取已批准、尚未完成的任务。
@@ -71,6 +77,26 @@ type baseTenantManagePlusClient struct {
 
 func NewBaseTenantManagePlusClient(cc grpc.ClientConnInterface) BaseTenantManagePlusClient {
 	return &baseTenantManagePlusClient{cc}
+}
+
+func (c *baseTenantManagePlusClient) GetManagedSite(ctx context.Context, in *ManageSiteRequest, opts ...grpc.CallOption) (*SiteSettingsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SiteSettingsReply)
+	err := c.cc.Invoke(ctx, BaseTenantManagePlus_GetManagedSite_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseTenantManagePlusClient) EditManagedSite(ctx context.Context, in *EditManagedSiteRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, BaseTenantManagePlus_EditManagedSite_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *baseTenantManagePlusClient) EnsureInitTenant(ctx context.Context, in *InitTenantRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
@@ -197,6 +223,10 @@ func (c *baseTenantManagePlusClient) GetSupplierOptions(ctx context.Context, in 
 // All implementations must embed UnimplementedBaseTenantManagePlusServer
 // for forward compatibility.
 type BaseTenantManagePlusServer interface {
+	// 获取单位站点品牌
+	GetManagedSite(context.Context, *ManageSiteRequest) (*SiteSettingsReply, error)
+	// 编辑单位站点品牌
+	EditManagedSite(context.Context, *EditManagedSiteRequest) (*emptypb.Empty, error)
 	// 部署初始化专用 gRPC。固定 ID 已存在时复用，保留线上资料与启停状态。
 	EnsureInitTenant(context.Context, *InitTenantRequest) (*v1.Bool, error)
 	// IAM 开通执行器专用 gRPC，按申请 ID 分页读取已批准、尚未完成的任务。
@@ -231,6 +261,12 @@ type BaseTenantManagePlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedBaseTenantManagePlusServer struct{}
 
+func (UnimplementedBaseTenantManagePlusServer) GetManagedSite(context.Context, *ManageSiteRequest) (*SiteSettingsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetManagedSite not implemented")
+}
+func (UnimplementedBaseTenantManagePlusServer) EditManagedSite(context.Context, *EditManagedSiteRequest) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditManagedSite not implemented")
+}
 func (UnimplementedBaseTenantManagePlusServer) EnsureInitTenant(context.Context, *InitTenantRequest) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method EnsureInitTenant not implemented")
 }
@@ -286,6 +322,42 @@ func RegisterBaseTenantManagePlusServer(s grpc.ServiceRegistrar, srv BaseTenantM
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&BaseTenantManagePlus_ServiceDesc, srv)
+}
+
+func _BaseTenantManagePlus_GetManagedSite_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ManageSiteRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseTenantManagePlusServer).GetManagedSite(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseTenantManagePlus_GetManagedSite_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseTenantManagePlusServer).GetManagedSite(ctx, req.(*ManageSiteRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseTenantManagePlus_EditManagedSite_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditManagedSiteRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseTenantManagePlusServer).EditManagedSite(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseTenantManagePlus_EditManagedSite_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseTenantManagePlusServer).EditManagedSite(ctx, req.(*EditManagedSiteRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _BaseTenantManagePlus_EnsureInitTenant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -511,6 +583,14 @@ var BaseTenantManagePlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.base.tenant.BaseTenantManagePlus",
 	HandlerType: (*BaseTenantManagePlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "GetManagedSite",
+			Handler:    _BaseTenantManagePlus_GetManagedSite_Handler,
+		},
+		{
+			MethodName: "EditManagedSite",
+			Handler:    _BaseTenantManagePlus_EditManagedSite_Handler,
+		},
 		{
 			MethodName: "EnsureInitTenant",
 			Handler:    _BaseTenantManagePlus_EnsureInitTenant_Handler,

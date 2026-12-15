@@ -3407,6 +3407,119 @@ func (x *AppSupplierAccessReply) GetAllowedSupplierCodes() []string {
 	return nil
 }
 
+// 使用当前站点登记的回调地址发起第三方授权。
+type GetThirdAuthURLRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Provider      string                 `protobuf:"bytes,1,opt,name=provider,proto3" json:"provider,omitempty"`
+	ClientID      string                 `protobuf:"bytes,2,opt,name=clientID,proto3" json:"clientID,omitempty"`
+	RedirectURI   string                 `protobuf:"bytes,3,opt,name=redirectURI,proto3" json:"redirectURI,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetThirdAuthURLRequest) Reset() {
+	*x = GetThirdAuthURLRequest{}
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[49]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetThirdAuthURLRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetThirdAuthURLRequest) ProtoMessage() {}
+
+func (x *GetThirdAuthURLRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[49]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetThirdAuthURLRequest.ProtoReflect.Descriptor instead.
+func (*GetThirdAuthURLRequest) Descriptor() ([]byte, []int) {
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{49}
+}
+
+func (x *GetThirdAuthURLRequest) GetProvider() string {
+	if x != nil {
+		return x.Provider
+	}
+	return ""
+}
+
+func (x *GetThirdAuthURLRequest) GetClientID() string {
+	if x != nil {
+		return x.ClientID
+	}
+	return ""
+}
+
+func (x *GetThirdAuthURLRequest) GetRedirectURI() string {
+	if x != nil {
+		return x.RedirectURI
+	}
+	return ""
+}
+
+type GetThirdAuthURLReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AuthorizeURL  string                 `protobuf:"bytes,1,opt,name=authorizeURL,proto3" json:"authorizeURL,omitempty"`
+	State         string                 `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetThirdAuthURLReply) Reset() {
+	*x = GetThirdAuthURLReply{}
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[50]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetThirdAuthURLReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetThirdAuthURLReply) ProtoMessage() {}
+
+func (x *GetThirdAuthURLReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_user_v1_plus_message_proto_msgTypes[50]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetThirdAuthURLReply.ProtoReflect.Descriptor instead.
+func (*GetThirdAuthURLReply) Descriptor() ([]byte, []int) {
+	return file_base_user_v1_plus_message_proto_rawDescGZIP(), []int{50}
+}
+
+func (x *GetThirdAuthURLReply) GetAuthorizeURL() string {
+	if x != nil {
+		return x.AuthorizeURL
+	}
+	return ""
+}
+
+func (x *GetThirdAuthURLReply) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
 var File_base_user_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_base_user_v1_plus_message_proto_rawDesc = "" +
@@ -3744,7 +3857,15 @@ const file_base_user_v1_plus_message_proto_rawDesc = "" +
 	"\x06userID\x18\x01 \x01(\tR\x06userID\x122\n" +
 	"\x14allowedSupplierCodes\x18\x02 \x03(\tR\x14allowedSupplierCodes\"L\n" +
 	"\x16AppSupplierAccessReply\x122\n" +
-	"\x14allowedSupplierCodes\x18\x01 \x03(\tR\x14allowedSupplierCodesBD\n" +
+	"\x14allowedSupplierCodes\x18\x01 \x03(\tR\x14allowedSupplierCodes\"\x94\x01\n" +
+	"\x16GetThirdAuthURLRequest\x12%\n" +
+	"\bprovider\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x1fR\bprovider\x12%\n" +
+	"\bclientID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\bclientID\x12,\n" +
+	"\vredirectURI\x18\x03 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\aR\vredirectURI\"P\n" +
+	"\x14GetThirdAuthURLReply\x12\"\n" +
+	"\fauthorizeURL\x18\x01 \x01(\tR\fauthorizeURL\x12\x14\n" +
+	"\x05state\x18\x02 \x01(\tR\x05stateBD\n" +
 	"\rapi.base.userP\x01Z1github.com/zhixingdx/public/api/base/user/v1;userb\x06proto3"
 
 var (
@@ -3759,7 +3880,7 @@ func file_base_user_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_base_user_v1_plus_message_proto_rawDescData
 }
 
-var file_base_user_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 50)
+var file_base_user_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 52)
 var file_base_user_v1_plus_message_proto_goTypes = []any{
 	(*RestoreUserRequest)(nil),            // 0: api.base.user.RestoreUserRequest
 	(*RestoreAppRequest)(nil),             // 1: api.base.user.RestoreAppRequest
@@ -3810,8 +3931,10 @@ var file_base_user_v1_plus_message_proto_goTypes = []any{
 	(*AppDisplayReply)(nil),               // 46: api.base.user.AppDisplayReply
 	(*OAuthAccessReply)(nil),              // 47: api.base.user.OAuthAccessReply
 	(*AppSupplierAccessReply)(nil),        // 48: api.base.user.AppSupplierAccessReply
-	nil,                                   // 49: api.base.user.ProfileBackfillReply.ProblemReasonsEntry
-	(*structpb.Struct)(nil),               // 50: google.protobuf.Struct
+	(*GetThirdAuthURLRequest)(nil),        // 49: api.base.user.GetThirdAuthURLRequest
+	(*GetThirdAuthURLReply)(nil),          // 50: api.base.user.GetThirdAuthURLReply
+	nil,                                   // 51: api.base.user.ProfileBackfillReply.ProblemReasonsEntry
+	(*structpb.Struct)(nil),               // 52: google.protobuf.Struct
 }
 var file_base_user_v1_plus_message_proto_depIdxs = []int32{
 	3,  // 0: api.base.user.EditAuthRequest.join:type_name -> api.base.user.JoinConfig
@@ -3819,8 +3942,8 @@ var file_base_user_v1_plus_message_proto_depIdxs = []int32{
 	3,  // 2: api.base.user.AuthConfigReply.join:type_name -> api.base.user.JoinConfig
 	4,  // 3: api.base.user.AuthConfigReply.login:type_name -> api.base.user.LoginConfig
 	7,  // 4: api.base.user.AuthConfigReply.oauth2:type_name -> api.base.user.ThirdOAuthProviderItem
-	49, // 5: api.base.user.ProfileBackfillReply.problemReasons:type_name -> api.base.user.ProfileBackfillReply.ProblemReasonsEntry
-	50, // 6: api.base.user.AppDisplayReply.theme:type_name -> google.protobuf.Struct
+	51, // 5: api.base.user.ProfileBackfillReply.problemReasons:type_name -> api.base.user.ProfileBackfillReply.ProblemReasonsEntry
+	52, // 6: api.base.user.AppDisplayReply.theme:type_name -> google.protobuf.Struct
 	7,  // [7:7] is the sub-list for method output_type
 	7,  // [7:7] is the sub-list for method input_type
 	7,  // [7:7] is the sub-list for extension type_name
@@ -3861,7 +3984,7 @@ func file_base_user_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_user_v1_plus_message_proto_rawDesc), len(file_base_user_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   50,
+			NumMessages:   52,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

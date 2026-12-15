@@ -21,47 +21,47 @@ const _ = http.SupportPackageIsVersion3
 
 const OperationSharedMemberManageAddIdentity = "/api.shared.member.SharedMemberManage/AddIdentity"
 const OperationSharedMemberManageAddMember = "/api.shared.member.SharedMemberManage/AddMember"
-const OperationSharedMemberManageAddProvider = "/api.shared.member.SharedMemberManage/AddProvider"
+const OperationSharedMemberManageAddThirdAuthProvider = "/api.shared.member.SharedMemberManage/AddThirdAuthProvider"
 const OperationSharedMemberManageBatchAddMember = "/api.shared.member.SharedMemberManage/BatchAddMember"
 const OperationSharedMemberManageBatchEditMember = "/api.shared.member.SharedMemberManage/BatchEditMember"
-const OperationSharedMemberManageCountBinding = "/api.shared.member.SharedMemberManage/CountBinding"
 const OperationSharedMemberManageCountIdentity = "/api.shared.member.SharedMemberManage/CountIdentity"
 const OperationSharedMemberManageCountMember = "/api.shared.member.SharedMemberManage/CountMember"
-const OperationSharedMemberManageCountProvider = "/api.shared.member.SharedMemberManage/CountProvider"
-const OperationSharedMemberManageDelBinding = "/api.shared.member.SharedMemberManage/DelBinding"
+const OperationSharedMemberManageCountThirdAccount = "/api.shared.member.SharedMemberManage/CountThirdAccount"
+const OperationSharedMemberManageCountThirdAuthProvider = "/api.shared.member.SharedMemberManage/CountThirdAuthProvider"
 const OperationSharedMemberManageDelIdentity = "/api.shared.member.SharedMemberManage/DelIdentity"
 const OperationSharedMemberManageDelMember = "/api.shared.member.SharedMemberManage/DelMember"
-const OperationSharedMemberManageDelProvider = "/api.shared.member.SharedMemberManage/DelProvider"
-const OperationSharedMemberManageDetailBinding = "/api.shared.member.SharedMemberManage/DetailBinding"
+const OperationSharedMemberManageDelThirdAccount = "/api.shared.member.SharedMemberManage/DelThirdAccount"
+const OperationSharedMemberManageDelThirdAuthProvider = "/api.shared.member.SharedMemberManage/DelThirdAuthProvider"
 const OperationSharedMemberManageDetailIdentity = "/api.shared.member.SharedMemberManage/DetailIdentity"
 const OperationSharedMemberManageDetailMember = "/api.shared.member.SharedMemberManage/DetailMember"
-const OperationSharedMemberManageDetailProvider = "/api.shared.member.SharedMemberManage/DetailProvider"
+const OperationSharedMemberManageDetailThirdAccount = "/api.shared.member.SharedMemberManage/DetailThirdAccount"
+const OperationSharedMemberManageDetailThirdAuthProvider = "/api.shared.member.SharedMemberManage/DetailThirdAuthProvider"
 const OperationSharedMemberManageDisableIdentity = "/api.shared.member.SharedMemberManage/DisableIdentity"
 const OperationSharedMemberManageDisableMember = "/api.shared.member.SharedMemberManage/DisableMember"
-const OperationSharedMemberManageDisableProvider = "/api.shared.member.SharedMemberManage/DisableProvider"
+const OperationSharedMemberManageDisableThirdAuthProvider = "/api.shared.member.SharedMemberManage/DisableThirdAuthProvider"
 const OperationSharedMemberManageEditIdentity = "/api.shared.member.SharedMemberManage/EditIdentity"
 const OperationSharedMemberManageEditMember = "/api.shared.member.SharedMemberManage/EditMember"
-const OperationSharedMemberManageEditProvider = "/api.shared.member.SharedMemberManage/EditProvider"
+const OperationSharedMemberManageEditThirdAuthProvider = "/api.shared.member.SharedMemberManage/EditThirdAuthProvider"
 const OperationSharedMemberManageEnableIdentity = "/api.shared.member.SharedMemberManage/EnableIdentity"
 const OperationSharedMemberManageEnableMember = "/api.shared.member.SharedMemberManage/EnableMember"
-const OperationSharedMemberManageEnableProvider = "/api.shared.member.SharedMemberManage/EnableProvider"
+const OperationSharedMemberManageEnableThirdAuthProvider = "/api.shared.member.SharedMemberManage/EnableThirdAuthProvider"
 const OperationSharedMemberManageHealth = "/api.shared.member.SharedMemberManage/Health"
-const OperationSharedMemberManageListBinding = "/api.shared.member.SharedMemberManage/ListBinding"
 const OperationSharedMemberManageListIdentity = "/api.shared.member.SharedMemberManage/ListIdentity"
 const OperationSharedMemberManageListMember = "/api.shared.member.SharedMemberManage/ListMember"
-const OperationSharedMemberManageListProvider = "/api.shared.member.SharedMemberManage/ListProvider"
-const OperationSharedMemberManageMultiBinding = "/api.shared.member.SharedMemberManage/MultiBinding"
+const OperationSharedMemberManageListThirdAccount = "/api.shared.member.SharedMemberManage/ListThirdAccount"
+const OperationSharedMemberManageListThirdAuthProvider = "/api.shared.member.SharedMemberManage/ListThirdAuthProvider"
 const OperationSharedMemberManageMultiIdentity = "/api.shared.member.SharedMemberManage/MultiIdentity"
 const OperationSharedMemberManageMultiMember = "/api.shared.member.SharedMemberManage/MultiMember"
-const OperationSharedMemberManageMultiProvider = "/api.shared.member.SharedMemberManage/MultiProvider"
-const OperationSharedMemberManageQueryBinding = "/api.shared.member.SharedMemberManage/QueryBinding"
+const OperationSharedMemberManageMultiThirdAccount = "/api.shared.member.SharedMemberManage/MultiThirdAccount"
+const OperationSharedMemberManageMultiThirdAuthProvider = "/api.shared.member.SharedMemberManage/MultiThirdAuthProvider"
 const OperationSharedMemberManageQueryIdentity = "/api.shared.member.SharedMemberManage/QueryIdentity"
 const OperationSharedMemberManageQueryMember = "/api.shared.member.SharedMemberManage/QueryMember"
-const OperationSharedMemberManageQueryOneBinding = "/api.shared.member.SharedMemberManage/QueryOneBinding"
 const OperationSharedMemberManageQueryOneIdentity = "/api.shared.member.SharedMemberManage/QueryOneIdentity"
 const OperationSharedMemberManageQueryOneMember = "/api.shared.member.SharedMemberManage/QueryOneMember"
-const OperationSharedMemberManageQueryOneProvider = "/api.shared.member.SharedMemberManage/QueryOneProvider"
-const OperationSharedMemberManageQueryProvider = "/api.shared.member.SharedMemberManage/QueryProvider"
+const OperationSharedMemberManageQueryOneThirdAccount = "/api.shared.member.SharedMemberManage/QueryOneThirdAccount"
+const OperationSharedMemberManageQueryOneThirdAuthProvider = "/api.shared.member.SharedMemberManage/QueryOneThirdAuthProvider"
+const OperationSharedMemberManageQueryThirdAccount = "/api.shared.member.SharedMemberManage/QueryThirdAccount"
+const OperationSharedMemberManageQueryThirdAuthProvider = "/api.shared.member.SharedMemberManage/QueryThirdAuthProvider"
 const OperationSharedMemberManageRestoreMember = "/api.shared.member.SharedMemberManage/RestoreMember"
 
 type SharedMemberManageHTTPServer interface {
@@ -69,88 +69,88 @@ type SharedMemberManageHTTPServer interface {
 	AddIdentity(context.Context, *AddIdentityRequest) (*IdentityDetailReply, error)
 	// AddMember 添加成员
 	AddMember(context.Context, *AddMemberRequest) (*MemberDetailReply, error)
-	// AddProvider 添加第三方认证源
-	AddProvider(context.Context, *AddProviderRequest) (*ProviderDetailReply, error)
+	// AddThirdAuthProvider 添加第三方认证源
+	AddThirdAuthProvider(context.Context, *AddThirdAuthProviderRequest) (*ThirdAuthProviderDetailReply, error)
 	// BatchAddMember 批量添加成员
 	BatchAddMember(context.Context, *BatchAddMemberRequest) (*MemberMultiReply, error)
 	// BatchEditMember 批量编辑成员
 	BatchEditMember(context.Context, *BatchEditMemberRequest) (*MemberMultiReply, error)
-	// CountBinding 查询第三方账号绑定数量
-	CountBinding(context.Context, *QueryBindingRequest) (*v1.BigNum, error)
 	// CountIdentity 查询成员身份数量
 	CountIdentity(context.Context, *QueryIdentityRequest) (*v1.BigNum, error)
 	// CountMember 查询成员数量
 	CountMember(context.Context, *QueryMemberRequest) (*v1.BigNum, error)
-	// CountProvider 查询第三方认证源数量
-	CountProvider(context.Context, *QueryProviderRequest) (*v1.BigNum, error)
-	// DelBinding 批量删除第三方账号绑定
-	DelBinding(context.Context, *MultiBindingRequest) (*v1.BigNum, error)
+	// CountThirdAccount 查询第三方账号绑定数量
+	CountThirdAccount(context.Context, *QueryThirdAccountRequest) (*v1.BigNum, error)
+	// CountThirdAuthProvider 查询第三方认证源数量
+	CountThirdAuthProvider(context.Context, *QueryThirdAuthProviderRequest) (*v1.BigNum, error)
 	// DelIdentity 批量删除成员身份
 	DelIdentity(context.Context, *MultiIdentityRequest) (*v1.BigNum, error)
 	// DelMember 批量删除成员
 	DelMember(context.Context, *MultiMemberRequest) (*v1.BigNum, error)
-	// DelProvider 批量删除第三方认证源
-	DelProvider(context.Context, *MultiProviderRequest) (*v1.BigNum, error)
-	// DetailBinding 获取第三方账号绑定详情
-	DetailBinding(context.Context, *OneBindingRequest) (*BindingDetailReply, error)
+	// DelThirdAccount 批量删除第三方账号绑定
+	DelThirdAccount(context.Context, *MultiThirdAccountRequest) (*v1.BigNum, error)
+	// DelThirdAuthProvider 批量删除第三方认证源
+	DelThirdAuthProvider(context.Context, *MultiThirdAuthProviderRequest) (*v1.BigNum, error)
 	// DetailIdentity 获取成员身份详情
 	DetailIdentity(context.Context, *OneIdentityRequest) (*IdentityDetailReply, error)
 	// DetailMember 获取成员详情
 	DetailMember(context.Context, *OneMemberRequest) (*MemberDetailReply, error)
-	// DetailProvider 获取第三方认证源详情
-	DetailProvider(context.Context, *OneProviderRequest) (*ProviderDetailReply, error)
+	// DetailThirdAccount 获取第三方账号绑定详情
+	DetailThirdAccount(context.Context, *OneThirdAccountRequest) (*ThirdAccountDetailReply, error)
+	// DetailThirdAuthProvider 获取第三方认证源详情
+	DetailThirdAuthProvider(context.Context, *OneThirdAuthProviderRequest) (*ThirdAuthProviderDetailReply, error)
 	// DisableIdentity 批量禁用成员身份
 	DisableIdentity(context.Context, *MultiIdentityRequest) (*v1.BigNum, error)
 	// DisableMember 批量禁用成员
 	DisableMember(context.Context, *MultiMemberRequest) (*v1.BigNum, error)
-	// DisableProvider 批量禁用第三方认证源
-	DisableProvider(context.Context, *MultiProviderRequest) (*v1.BigNum, error)
+	// DisableThirdAuthProvider 批量禁用第三方认证源
+	DisableThirdAuthProvider(context.Context, *MultiThirdAuthProviderRequest) (*v1.BigNum, error)
 	// EditIdentity 编辑成员身份
 	EditIdentity(context.Context, *EditIdentityRequest) (*IdentityDetailReply, error)
 	// EditMember 编辑成员
 	EditMember(context.Context, *EditMemberRequest) (*MemberDetailReply, error)
-	// EditProvider 编辑第三方认证源
-	EditProvider(context.Context, *EditProviderRequest) (*ProviderDetailReply, error)
+	// EditThirdAuthProvider 编辑第三方认证源
+	EditThirdAuthProvider(context.Context, *EditThirdAuthProviderRequest) (*ThirdAuthProviderDetailReply, error)
 	// EnableIdentity 批量启用成员身份
 	EnableIdentity(context.Context, *MultiIdentityRequest) (*v1.BigNum, error)
 	// EnableMember 批量启用成员
 	EnableMember(context.Context, *MultiMemberRequest) (*v1.BigNum, error)
-	// EnableProvider 批量启用第三方认证源
-	EnableProvider(context.Context, *MultiProviderRequest) (*v1.BigNum, error)
+	// EnableThirdAuthProvider 批量启用第三方认证源
+	EnableThirdAuthProvider(context.Context, *MultiThirdAuthProviderRequest) (*v1.BigNum, error)
 	// Health 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
-	// ListBinding 获取第三方账号绑定列表
-	ListBinding(context.Context, *ListBindingRequest) (*BindingListReply, error)
 	// ListIdentity 获取成员身份列表
 	ListIdentity(context.Context, *ListIdentityRequest) (*IdentityListReply, error)
 	// ListMember 获取成员列表
 	ListMember(context.Context, *ListMemberRequest) (*MemberListReply, error)
-	// ListProvider 获取第三方认证源列表
-	ListProvider(context.Context, *ListProviderRequest) (*ProviderListReply, error)
-	// MultiBinding 获取多个第三方账号绑定详情
-	MultiBinding(context.Context, *MultiBindingRequest) (*BindingMultiReply, error)
+	// ListThirdAccount 获取第三方账号绑定列表
+	ListThirdAccount(context.Context, *ListThirdAccountRequest) (*ThirdAccountListReply, error)
+	// ListThirdAuthProvider 获取第三方认证源列表
+	ListThirdAuthProvider(context.Context, *ListThirdAuthProviderRequest) (*ThirdAuthProviderListReply, error)
 	// MultiIdentity 获取多个成员身份详情
 	MultiIdentity(context.Context, *MultiIdentityRequest) (*IdentityMultiReply, error)
 	// MultiMember 获取多个成员详情
 	MultiMember(context.Context, *MultiMemberRequest) (*MemberMultiReply, error)
-	// MultiProvider 获取多个第三方认证源详情
-	MultiProvider(context.Context, *MultiProviderRequest) (*ProviderMultiReply, error)
-	// QueryBinding 查询第三方账号绑定
-	QueryBinding(context.Context, *QueryBindingRequest) (*BindingMultiReply, error)
+	// MultiThirdAccount 获取多个第三方账号绑定详情
+	MultiThirdAccount(context.Context, *MultiThirdAccountRequest) (*ThirdAccountMultiReply, error)
+	// MultiThirdAuthProvider 获取多个第三方认证源详情
+	MultiThirdAuthProvider(context.Context, *MultiThirdAuthProviderRequest) (*ThirdAuthProviderMultiReply, error)
 	// QueryIdentity 查询成员身份
 	QueryIdentity(context.Context, *QueryIdentityRequest) (*IdentityMultiReply, error)
 	// QueryMember 查询成员
 	QueryMember(context.Context, *QueryMemberRequest) (*MemberMultiReply, error)
-	// QueryOneBinding 查询单个第三方账号绑定
-	QueryOneBinding(context.Context, *QueryBindingRequest) (*BindingDetailReply, error)
 	// QueryOneIdentity 查询单个成员身份
 	QueryOneIdentity(context.Context, *QueryIdentityRequest) (*IdentityDetailReply, error)
 	// QueryOneMember 查询单个成员
 	QueryOneMember(context.Context, *QueryMemberRequest) (*MemberDetailReply, error)
-	// QueryOneProvider 查询单个第三方认证源
-	QueryOneProvider(context.Context, *QueryProviderRequest) (*ProviderDetailReply, error)
-	// QueryProvider 查询第三方认证源
-	QueryProvider(context.Context, *QueryProviderRequest) (*ProviderRowsReply, error)
+	// QueryOneThirdAccount 查询单个第三方账号绑定
+	QueryOneThirdAccount(context.Context, *QueryThirdAccountRequest) (*ThirdAccountDetailReply, error)
+	// QueryOneThirdAuthProvider 查询单个第三方认证源
+	QueryOneThirdAuthProvider(context.Context, *QueryThirdAuthProviderRequest) (*ThirdAuthProviderDetailReply, error)
+	// QueryThirdAccount 查询第三方账号绑定
+	QueryThirdAccount(context.Context, *QueryThirdAccountRequest) (*ThirdAccountMultiReply, error)
+	// QueryThirdAuthProvider 查询第三方认证源
+	QueryThirdAuthProvider(context.Context, *QueryThirdAuthProviderRequest) (*ThirdAuthProviderRowsReply, error)
 	// RestoreMember 恢复成员归档
 	RestoreMember(context.Context, *RestoreMemberRequest) (*MemberDetailReply, error)
 }
@@ -158,13 +158,6 @@ type SharedMemberManageHTTPServer interface {
 func RegisterSharedMemberManageHTTPServer(s *http.Server, srv SharedMemberManageHTTPServer) {
 	r := s.Route("/")
 	r.Handle("GET", "/api/shared/member/manage/health", _SharedMemberManage_Health1_HTTP_Handler(srv))
-	r.Handle("GET", "/api/shared/member/manage/binding/detail", _SharedMemberManage_DetailBinding0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/shared/member/manage/binding/multi", _SharedMemberManage_MultiBinding0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/member/manage/binding/del", _SharedMemberManage_DelBinding0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/member/manage/binding/queryOne", _SharedMemberManage_QueryOneBinding0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/member/manage/binding/query", _SharedMemberManage_QueryBinding0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/member/manage/binding/count", _SharedMemberManage_CountBinding0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/member/manage/binding/list", _SharedMemberManage_ListBinding0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/member/manage/identity/add", _SharedMemberManage_AddIdentity0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/member/manage/identity/edit", _SharedMemberManage_EditIdentity0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/shared/member/manage/identity/detail", _SharedMemberManage_DetailIdentity0_HTTP_Handler(srv))
@@ -190,17 +183,24 @@ func RegisterSharedMemberManageHTTPServer(s *http.Server, srv SharedMemberManage
 	r.Handle("POST", "/api/shared/member/manage/member/list", _SharedMemberManage_ListMember0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/member/manage/member/enable", _SharedMemberManage_EnableMember0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/member/manage/member/disable", _SharedMemberManage_DisableMember0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/member/manage/provider/add", _SharedMemberManage_AddProvider0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/member/manage/provider/edit", _SharedMemberManage_EditProvider0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/shared/member/manage/provider/detail", _SharedMemberManage_DetailProvider0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/shared/member/manage/provider/multi", _SharedMemberManage_MultiProvider0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/member/manage/provider/del", _SharedMemberManage_DelProvider0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/member/manage/provider/queryOne", _SharedMemberManage_QueryOneProvider0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/member/manage/provider/query", _SharedMemberManage_QueryProvider0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/member/manage/provider/count", _SharedMemberManage_CountProvider0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/member/manage/provider/list", _SharedMemberManage_ListProvider0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/member/manage/provider/enable", _SharedMemberManage_EnableProvider0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/member/manage/provider/disable", _SharedMemberManage_DisableProvider0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/member/manage/thirdAccount/detail", _SharedMemberManage_DetailThirdAccount0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/member/manage/thirdAccount/multi", _SharedMemberManage_MultiThirdAccount0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/member/manage/thirdAccount/del", _SharedMemberManage_DelThirdAccount0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/member/manage/thirdAccount/queryOne", _SharedMemberManage_QueryOneThirdAccount0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/member/manage/thirdAccount/query", _SharedMemberManage_QueryThirdAccount0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/member/manage/thirdAccount/count", _SharedMemberManage_CountThirdAccount0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/member/manage/thirdAccount/list", _SharedMemberManage_ListThirdAccount0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/member/manage/thirdAuthProvider/add", _SharedMemberManage_AddThirdAuthProvider0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/member/manage/thirdAuthProvider/edit", _SharedMemberManage_EditThirdAuthProvider0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/member/manage/thirdAuthProvider/detail", _SharedMemberManage_DetailThirdAuthProvider0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/member/manage/thirdAuthProvider/multi", _SharedMemberManage_MultiThirdAuthProvider0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/member/manage/thirdAuthProvider/del", _SharedMemberManage_DelThirdAuthProvider0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/member/manage/thirdAuthProvider/queryOne", _SharedMemberManage_QueryOneThirdAuthProvider0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/member/manage/thirdAuthProvider/query", _SharedMemberManage_QueryThirdAuthProvider0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/member/manage/thirdAuthProvider/count", _SharedMemberManage_CountThirdAuthProvider0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/member/manage/thirdAuthProvider/list", _SharedMemberManage_ListThirdAuthProvider0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/member/manage/thirdAuthProvider/enable", _SharedMemberManage_EnableThirdAuthProvider0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/member/manage/thirdAuthProvider/disable", _SharedMemberManage_DisableThirdAuthProvider0_HTTP_Handler(srv))
 }
 
 func _SharedMemberManage_Health1_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
@@ -218,139 +218,6 @@ func _SharedMemberManage_Health1_HTTP_Handler(srv SharedMemberManageHTTPServer) 
 			return err
 		}
 		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedMemberManage_DetailBinding0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneBindingRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedMemberManageDetailBinding)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DetailBinding(ctx, req.(*OneBindingRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*BindingDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedMemberManage_MultiBinding0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiBindingRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedMemberManageMultiBinding)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MultiBinding(ctx, req.(*MultiBindingRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*BindingMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedMemberManage_DelBinding0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiBindingRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedMemberManageDelBinding)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelBinding(ctx, req.(*MultiBindingRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedMemberManage_QueryOneBinding0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryBindingRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedMemberManageQueryOneBinding)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryOneBinding(ctx, req.(*QueryBindingRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*BindingDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedMemberManage_QueryBinding0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryBindingRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedMemberManageQueryBinding)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryBinding(ctx, req.(*QueryBindingRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*BindingMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedMemberManage_CountBinding0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryBindingRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedMemberManageCountBinding)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.CountBinding(ctx, req.(*QueryBindingRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedMemberManage_ListBinding0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListBindingRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedMemberManageListBinding)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListBinding(ctx, req.(*ListBindingRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*BindingListReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -830,148 +697,53 @@ func _SharedMemberManage_DisableMember0_HTTP_Handler(srv SharedMemberManageHTTPS
 	}
 }
 
-func _SharedMemberManage_AddProvider0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
+func _SharedMemberManage_DetailThirdAccount0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in AddProviderRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedMemberManageAddProvider)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AddProvider(ctx, req.(*AddProviderRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ProviderDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedMemberManage_EditProvider0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in EditProviderRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedMemberManageEditProvider)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EditProvider(ctx, req.(*EditProviderRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ProviderDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedMemberManage_DetailProvider0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneProviderRequest
+		var in OneThirdAccountRequest
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedMemberManageDetailProvider)
+		http.SetOperation(ctx, OperationSharedMemberManageDetailThirdAccount)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DetailProvider(ctx, req.(*OneProviderRequest))
+			return srv.DetailThirdAccount(ctx, req.(*OneThirdAccountRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*ProviderDetailReply)
+		reply := out.(*ThirdAccountDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _SharedMemberManage_MultiProvider0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
+func _SharedMemberManage_MultiThirdAccount0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in MultiProviderRequest
+		var in MultiThirdAccountRequest
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedMemberManageMultiProvider)
+		http.SetOperation(ctx, OperationSharedMemberManageMultiThirdAccount)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MultiProvider(ctx, req.(*MultiProviderRequest))
+			return srv.MultiThirdAccount(ctx, req.(*MultiThirdAccountRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*ProviderMultiReply)
+		reply := out.(*ThirdAccountMultiReply)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _SharedMemberManage_DelProvider0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
+func _SharedMemberManage_DelThirdAccount0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in MultiProviderRequest
+		var in MultiThirdAccountRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedMemberManageDelProvider)
+		http.SetOperation(ctx, OperationSharedMemberManageDelThirdAccount)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelProvider(ctx, req.(*MultiProviderRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedMemberManage_QueryOneProvider0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryProviderRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedMemberManageQueryOneProvider)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryOneProvider(ctx, req.(*QueryProviderRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ProviderDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedMemberManage_QueryProvider0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryProviderRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedMemberManageQueryProvider)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryProvider(ctx, req.(*QueryProviderRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ProviderRowsReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedMemberManage_CountProvider0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryProviderRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedMemberManageCountProvider)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.CountProvider(ctx, req.(*QueryProviderRequest))
+			return srv.DelThirdAccount(ctx, req.(*MultiThirdAccountRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -982,34 +754,53 @@ func _SharedMemberManage_CountProvider0_HTTP_Handler(srv SharedMemberManageHTTPS
 	}
 }
 
-func _SharedMemberManage_ListProvider0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
+func _SharedMemberManage_QueryOneThirdAccount0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in ListProviderRequest
+		var in QueryThirdAccountRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedMemberManageListProvider)
+		http.SetOperation(ctx, OperationSharedMemberManageQueryOneThirdAccount)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListProvider(ctx, req.(*ListProviderRequest))
+			return srv.QueryOneThirdAccount(ctx, req.(*QueryThirdAccountRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*ProviderListReply)
+		reply := out.(*ThirdAccountDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _SharedMemberManage_EnableProvider0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
+func _SharedMemberManage_QueryThirdAccount0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in MultiProviderRequest
+		var in QueryThirdAccountRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedMemberManageEnableProvider)
+		http.SetOperation(ctx, OperationSharedMemberManageQueryThirdAccount)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EnableProvider(ctx, req.(*MultiProviderRequest))
+			return srv.QueryThirdAccount(ctx, req.(*QueryThirdAccountRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ThirdAccountMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedMemberManage_CountThirdAccount0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryThirdAccountRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedMemberManageCountThirdAccount)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CountThirdAccount(ctx, req.(*QueryThirdAccountRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -1020,15 +811,224 @@ func _SharedMemberManage_EnableProvider0_HTTP_Handler(srv SharedMemberManageHTTP
 	}
 }
 
-func _SharedMemberManage_DisableProvider0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
+func _SharedMemberManage_ListThirdAccount0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in MultiProviderRequest
+		var in ListThirdAccountRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedMemberManageDisableProvider)
+		http.SetOperation(ctx, OperationSharedMemberManageListThirdAccount)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DisableProvider(ctx, req.(*MultiProviderRequest))
+			return srv.ListThirdAccount(ctx, req.(*ListThirdAccountRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ThirdAccountListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedMemberManage_AddThirdAuthProvider0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddThirdAuthProviderRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedMemberManageAddThirdAuthProvider)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddThirdAuthProvider(ctx, req.(*AddThirdAuthProviderRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ThirdAuthProviderDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedMemberManage_EditThirdAuthProvider0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditThirdAuthProviderRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedMemberManageEditThirdAuthProvider)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditThirdAuthProvider(ctx, req.(*EditThirdAuthProviderRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ThirdAuthProviderDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedMemberManage_DetailThirdAuthProvider0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneThirdAuthProviderRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedMemberManageDetailThirdAuthProvider)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailThirdAuthProvider(ctx, req.(*OneThirdAuthProviderRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ThirdAuthProviderDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedMemberManage_MultiThirdAuthProvider0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiThirdAuthProviderRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedMemberManageMultiThirdAuthProvider)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MultiThirdAuthProvider(ctx, req.(*MultiThirdAuthProviderRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ThirdAuthProviderMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedMemberManage_DelThirdAuthProvider0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiThirdAuthProviderRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedMemberManageDelThirdAuthProvider)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelThirdAuthProvider(ctx, req.(*MultiThirdAuthProviderRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedMemberManage_QueryOneThirdAuthProvider0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryThirdAuthProviderRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedMemberManageQueryOneThirdAuthProvider)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryOneThirdAuthProvider(ctx, req.(*QueryThirdAuthProviderRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ThirdAuthProviderDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedMemberManage_QueryThirdAuthProvider0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryThirdAuthProviderRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedMemberManageQueryThirdAuthProvider)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryThirdAuthProvider(ctx, req.(*QueryThirdAuthProviderRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ThirdAuthProviderRowsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedMemberManage_CountThirdAuthProvider0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryThirdAuthProviderRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedMemberManageCountThirdAuthProvider)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CountThirdAuthProvider(ctx, req.(*QueryThirdAuthProviderRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedMemberManage_ListThirdAuthProvider0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListThirdAuthProviderRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedMemberManageListThirdAuthProvider)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListThirdAuthProvider(ctx, req.(*ListThirdAuthProviderRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ThirdAuthProviderListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedMemberManage_EnableThirdAuthProvider0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiThirdAuthProviderRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedMemberManageEnableThirdAuthProvider)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EnableThirdAuthProvider(ctx, req.(*MultiThirdAuthProviderRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedMemberManage_DisableThirdAuthProvider0_HTTP_Handler(srv SharedMemberManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiThirdAuthProviderRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedMemberManageDisableThirdAuthProvider)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DisableThirdAuthProvider(ctx, req.(*MultiThirdAuthProviderRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -1044,88 +1044,88 @@ type SharedMemberManageHTTPClient interface {
 	AddIdentity(ctx context.Context, req *AddIdentityRequest, opts ...http.CallOption) (rsp *IdentityDetailReply, err error)
 	// AddMember 添加成员
 	AddMember(ctx context.Context, req *AddMemberRequest, opts ...http.CallOption) (rsp *MemberDetailReply, err error)
-	// AddProvider 添加第三方认证源
-	AddProvider(ctx context.Context, req *AddProviderRequest, opts ...http.CallOption) (rsp *ProviderDetailReply, err error)
+	// AddThirdAuthProvider 添加第三方认证源
+	AddThirdAuthProvider(ctx context.Context, req *AddThirdAuthProviderRequest, opts ...http.CallOption) (rsp *ThirdAuthProviderDetailReply, err error)
 	// BatchAddMember 批量添加成员
 	BatchAddMember(ctx context.Context, req *BatchAddMemberRequest, opts ...http.CallOption) (rsp *MemberMultiReply, err error)
 	// BatchEditMember 批量编辑成员
 	BatchEditMember(ctx context.Context, req *BatchEditMemberRequest, opts ...http.CallOption) (rsp *MemberMultiReply, err error)
-	// CountBinding 查询第三方账号绑定数量
-	CountBinding(ctx context.Context, req *QueryBindingRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// CountIdentity 查询成员身份数量
 	CountIdentity(ctx context.Context, req *QueryIdentityRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// CountMember 查询成员数量
 	CountMember(ctx context.Context, req *QueryMemberRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// CountProvider 查询第三方认证源数量
-	CountProvider(ctx context.Context, req *QueryProviderRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelBinding 批量删除第三方账号绑定
-	DelBinding(ctx context.Context, req *MultiBindingRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// CountThirdAccount 查询第三方账号绑定数量
+	CountThirdAccount(ctx context.Context, req *QueryThirdAccountRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// CountThirdAuthProvider 查询第三方认证源数量
+	CountThirdAuthProvider(ctx context.Context, req *QueryThirdAuthProviderRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// DelIdentity 批量删除成员身份
 	DelIdentity(ctx context.Context, req *MultiIdentityRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// DelMember 批量删除成员
 	DelMember(ctx context.Context, req *MultiMemberRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelProvider 批量删除第三方认证源
-	DelProvider(ctx context.Context, req *MultiProviderRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DetailBinding 获取第三方账号绑定详情
-	DetailBinding(ctx context.Context, req *OneBindingRequest, opts ...http.CallOption) (rsp *BindingDetailReply, err error)
+	// DelThirdAccount 批量删除第三方账号绑定
+	DelThirdAccount(ctx context.Context, req *MultiThirdAccountRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DelThirdAuthProvider 批量删除第三方认证源
+	DelThirdAuthProvider(ctx context.Context, req *MultiThirdAuthProviderRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// DetailIdentity 获取成员身份详情
 	DetailIdentity(ctx context.Context, req *OneIdentityRequest, opts ...http.CallOption) (rsp *IdentityDetailReply, err error)
 	// DetailMember 获取成员详情
 	DetailMember(ctx context.Context, req *OneMemberRequest, opts ...http.CallOption) (rsp *MemberDetailReply, err error)
-	// DetailProvider 获取第三方认证源详情
-	DetailProvider(ctx context.Context, req *OneProviderRequest, opts ...http.CallOption) (rsp *ProviderDetailReply, err error)
+	// DetailThirdAccount 获取第三方账号绑定详情
+	DetailThirdAccount(ctx context.Context, req *OneThirdAccountRequest, opts ...http.CallOption) (rsp *ThirdAccountDetailReply, err error)
+	// DetailThirdAuthProvider 获取第三方认证源详情
+	DetailThirdAuthProvider(ctx context.Context, req *OneThirdAuthProviderRequest, opts ...http.CallOption) (rsp *ThirdAuthProviderDetailReply, err error)
 	// DisableIdentity 批量禁用成员身份
 	DisableIdentity(ctx context.Context, req *MultiIdentityRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// DisableMember 批量禁用成员
 	DisableMember(ctx context.Context, req *MultiMemberRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DisableProvider 批量禁用第三方认证源
-	DisableProvider(ctx context.Context, req *MultiProviderRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DisableThirdAuthProvider 批量禁用第三方认证源
+	DisableThirdAuthProvider(ctx context.Context, req *MultiThirdAuthProviderRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// EditIdentity 编辑成员身份
 	EditIdentity(ctx context.Context, req *EditIdentityRequest, opts ...http.CallOption) (rsp *IdentityDetailReply, err error)
 	// EditMember 编辑成员
 	EditMember(ctx context.Context, req *EditMemberRequest, opts ...http.CallOption) (rsp *MemberDetailReply, err error)
-	// EditProvider 编辑第三方认证源
-	EditProvider(ctx context.Context, req *EditProviderRequest, opts ...http.CallOption) (rsp *ProviderDetailReply, err error)
+	// EditThirdAuthProvider 编辑第三方认证源
+	EditThirdAuthProvider(ctx context.Context, req *EditThirdAuthProviderRequest, opts ...http.CallOption) (rsp *ThirdAuthProviderDetailReply, err error)
 	// EnableIdentity 批量启用成员身份
 	EnableIdentity(ctx context.Context, req *MultiIdentityRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// EnableMember 批量启用成员
 	EnableMember(ctx context.Context, req *MultiMemberRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// EnableProvider 批量启用第三方认证源
-	EnableProvider(ctx context.Context, req *MultiProviderRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// EnableThirdAuthProvider 批量启用第三方认证源
+	EnableThirdAuthProvider(ctx context.Context, req *MultiThirdAuthProviderRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// Health 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// ListBinding 获取第三方账号绑定列表
-	ListBinding(ctx context.Context, req *ListBindingRequest, opts ...http.CallOption) (rsp *BindingListReply, err error)
 	// ListIdentity 获取成员身份列表
 	ListIdentity(ctx context.Context, req *ListIdentityRequest, opts ...http.CallOption) (rsp *IdentityListReply, err error)
 	// ListMember 获取成员列表
 	ListMember(ctx context.Context, req *ListMemberRequest, opts ...http.CallOption) (rsp *MemberListReply, err error)
-	// ListProvider 获取第三方认证源列表
-	ListProvider(ctx context.Context, req *ListProviderRequest, opts ...http.CallOption) (rsp *ProviderListReply, err error)
-	// MultiBinding 获取多个第三方账号绑定详情
-	MultiBinding(ctx context.Context, req *MultiBindingRequest, opts ...http.CallOption) (rsp *BindingMultiReply, err error)
+	// ListThirdAccount 获取第三方账号绑定列表
+	ListThirdAccount(ctx context.Context, req *ListThirdAccountRequest, opts ...http.CallOption) (rsp *ThirdAccountListReply, err error)
+	// ListThirdAuthProvider 获取第三方认证源列表
+	ListThirdAuthProvider(ctx context.Context, req *ListThirdAuthProviderRequest, opts ...http.CallOption) (rsp *ThirdAuthProviderListReply, err error)
 	// MultiIdentity 获取多个成员身份详情
 	MultiIdentity(ctx context.Context, req *MultiIdentityRequest, opts ...http.CallOption) (rsp *IdentityMultiReply, err error)
 	// MultiMember 获取多个成员详情
 	MultiMember(ctx context.Context, req *MultiMemberRequest, opts ...http.CallOption) (rsp *MemberMultiReply, err error)
-	// MultiProvider 获取多个第三方认证源详情
-	MultiProvider(ctx context.Context, req *MultiProviderRequest, opts ...http.CallOption) (rsp *ProviderMultiReply, err error)
-	// QueryBinding 查询第三方账号绑定
-	QueryBinding(ctx context.Context, req *QueryBindingRequest, opts ...http.CallOption) (rsp *BindingMultiReply, err error)
+	// MultiThirdAccount 获取多个第三方账号绑定详情
+	MultiThirdAccount(ctx context.Context, req *MultiThirdAccountRequest, opts ...http.CallOption) (rsp *ThirdAccountMultiReply, err error)
+	// MultiThirdAuthProvider 获取多个第三方认证源详情
+	MultiThirdAuthProvider(ctx context.Context, req *MultiThirdAuthProviderRequest, opts ...http.CallOption) (rsp *ThirdAuthProviderMultiReply, err error)
 	// QueryIdentity 查询成员身份
 	QueryIdentity(ctx context.Context, req *QueryIdentityRequest, opts ...http.CallOption) (rsp *IdentityMultiReply, err error)
 	// QueryMember 查询成员
 	QueryMember(ctx context.Context, req *QueryMemberRequest, opts ...http.CallOption) (rsp *MemberMultiReply, err error)
-	// QueryOneBinding 查询单个第三方账号绑定
-	QueryOneBinding(ctx context.Context, req *QueryBindingRequest, opts ...http.CallOption) (rsp *BindingDetailReply, err error)
 	// QueryOneIdentity 查询单个成员身份
 	QueryOneIdentity(ctx context.Context, req *QueryIdentityRequest, opts ...http.CallOption) (rsp *IdentityDetailReply, err error)
 	// QueryOneMember 查询单个成员
 	QueryOneMember(ctx context.Context, req *QueryMemberRequest, opts ...http.CallOption) (rsp *MemberDetailReply, err error)
-	// QueryOneProvider 查询单个第三方认证源
-	QueryOneProvider(ctx context.Context, req *QueryProviderRequest, opts ...http.CallOption) (rsp *ProviderDetailReply, err error)
-	// QueryProvider 查询第三方认证源
-	QueryProvider(ctx context.Context, req *QueryProviderRequest, opts ...http.CallOption) (rsp *ProviderRowsReply, err error)
+	// QueryOneThirdAccount 查询单个第三方账号绑定
+	QueryOneThirdAccount(ctx context.Context, req *QueryThirdAccountRequest, opts ...http.CallOption) (rsp *ThirdAccountDetailReply, err error)
+	// QueryOneThirdAuthProvider 查询单个第三方认证源
+	QueryOneThirdAuthProvider(ctx context.Context, req *QueryThirdAuthProviderRequest, opts ...http.CallOption) (rsp *ThirdAuthProviderDetailReply, err error)
+	// QueryThirdAccount 查询第三方账号绑定
+	QueryThirdAccount(ctx context.Context, req *QueryThirdAccountRequest, opts ...http.CallOption) (rsp *ThirdAccountMultiReply, err error)
+	// QueryThirdAuthProvider 查询第三方认证源
+	QueryThirdAuthProvider(ctx context.Context, req *QueryThirdAuthProviderRequest, opts ...http.CallOption) (rsp *ThirdAuthProviderRowsReply, err error)
 	// RestoreMember 恢复成员归档
 	RestoreMember(ctx context.Context, req *RestoreMemberRequest, opts ...http.CallOption) (rsp *MemberDetailReply, err error)
 }
@@ -1174,15 +1174,15 @@ func (c *SharedMemberManageHTTPClientImpl) AddMember(ctx context.Context, in *Ad
 	return &out, nil
 }
 
-// AddProvider 添加第三方认证源
-func (c *SharedMemberManageHTTPClientImpl) AddProvider(ctx context.Context, in *AddProviderRequest, opts ...http.CallOption) (*ProviderDetailReply, error) {
-	var out ProviderDetailReply
-	pattern := "/api/shared/member/manage/provider/add"
+// AddThirdAuthProvider 添加第三方认证源
+func (c *SharedMemberManageHTTPClientImpl) AddThirdAuthProvider(ctx context.Context, in *AddThirdAuthProviderRequest, opts ...http.CallOption) (*ThirdAuthProviderDetailReply, error) {
+	var out ThirdAuthProviderDetailReply
+	pattern := "/api/shared/member/manage/thirdAuthProvider/add"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedMemberManageAddProvider),
+		http.Operation(OperationSharedMemberManageAddThirdAuthProvider),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1228,24 +1228,6 @@ func (c *SharedMemberManageHTTPClientImpl) BatchEditMember(ctx context.Context, 
 	return &out, nil
 }
 
-// CountBinding 查询第三方账号绑定数量
-func (c *SharedMemberManageHTTPClientImpl) CountBinding(ctx context.Context, in *QueryBindingRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/shared/member/manage/binding/count"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedMemberManageCountBinding),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // CountIdentity 查询成员身份数量
 func (c *SharedMemberManageHTTPClientImpl) CountIdentity(ctx context.Context, in *QueryIdentityRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
@@ -1282,15 +1264,15 @@ func (c *SharedMemberManageHTTPClientImpl) CountMember(ctx context.Context, in *
 	return &out, nil
 }
 
-// CountProvider 查询第三方认证源数量
-func (c *SharedMemberManageHTTPClientImpl) CountProvider(ctx context.Context, in *QueryProviderRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+// CountThirdAccount 查询第三方账号绑定数量
+func (c *SharedMemberManageHTTPClientImpl) CountThirdAccount(ctx context.Context, in *QueryThirdAccountRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
-	pattern := "/api/shared/member/manage/provider/count"
+	pattern := "/api/shared/member/manage/thirdAccount/count"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedMemberManageCountProvider),
+		http.Operation(OperationSharedMemberManageCountThirdAccount),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1300,15 +1282,15 @@ func (c *SharedMemberManageHTTPClientImpl) CountProvider(ctx context.Context, in
 	return &out, nil
 }
 
-// DelBinding 批量删除第三方账号绑定
-func (c *SharedMemberManageHTTPClientImpl) DelBinding(ctx context.Context, in *MultiBindingRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+// CountThirdAuthProvider 查询第三方认证源数量
+func (c *SharedMemberManageHTTPClientImpl) CountThirdAuthProvider(ctx context.Context, in *QueryThirdAuthProviderRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
-	pattern := "/api/shared/member/manage/binding/del"
+	pattern := "/api/shared/member/manage/thirdAuthProvider/count"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedMemberManageDelBinding),
+		http.Operation(OperationSharedMemberManageCountThirdAuthProvider),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1354,15 +1336,15 @@ func (c *SharedMemberManageHTTPClientImpl) DelMember(ctx context.Context, in *Mu
 	return &out, nil
 }
 
-// DelProvider 批量删除第三方认证源
-func (c *SharedMemberManageHTTPClientImpl) DelProvider(ctx context.Context, in *MultiProviderRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+// DelThirdAccount 批量删除第三方账号绑定
+func (c *SharedMemberManageHTTPClientImpl) DelThirdAccount(ctx context.Context, in *MultiThirdAccountRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
-	pattern := "/api/shared/member/manage/provider/del"
+	pattern := "/api/shared/member/manage/thirdAccount/del"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedMemberManageDelProvider),
+		http.Operation(OperationSharedMemberManageDelThirdAccount),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1372,17 +1354,18 @@ func (c *SharedMemberManageHTTPClientImpl) DelProvider(ctx context.Context, in *
 	return &out, nil
 }
 
-// DetailBinding 获取第三方账号绑定详情
-func (c *SharedMemberManageHTTPClientImpl) DetailBinding(ctx context.Context, in *OneBindingRequest, opts ...http.CallOption) (*BindingDetailReply, error) {
-	var out BindingDetailReply
-	pattern := "/api/shared/member/manage/binding/detail"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
+// DelThirdAuthProvider 批量删除第三方认证源
+func (c *SharedMemberManageHTTPClientImpl) DelThirdAuthProvider(ctx context.Context, in *MultiThirdAuthProviderRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/member/manage/thirdAuthProvider/del"
+	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
-		http.Operation(OperationSharedMemberManageDetailBinding),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedMemberManageDelThirdAuthProvider),
 		http.PathTemplate(pattern),
 	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1423,14 +1406,31 @@ func (c *SharedMemberManageHTTPClientImpl) DetailMember(ctx context.Context, in 
 	return &out, nil
 }
 
-// DetailProvider 获取第三方认证源详情
-func (c *SharedMemberManageHTTPClientImpl) DetailProvider(ctx context.Context, in *OneProviderRequest, opts ...http.CallOption) (*ProviderDetailReply, error) {
-	var out ProviderDetailReply
-	pattern := "/api/shared/member/manage/provider/detail"
+// DetailThirdAccount 获取第三方账号绑定详情
+func (c *SharedMemberManageHTTPClientImpl) DetailThirdAccount(ctx context.Context, in *OneThirdAccountRequest, opts ...http.CallOption) (*ThirdAccountDetailReply, error) {
+	var out ThirdAccountDetailReply
+	pattern := "/api/shared/member/manage/thirdAccount/detail"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
-		http.Operation(OperationSharedMemberManageDetailProvider),
+		http.Operation(OperationSharedMemberManageDetailThirdAccount),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailThirdAuthProvider 获取第三方认证源详情
+func (c *SharedMemberManageHTTPClientImpl) DetailThirdAuthProvider(ctx context.Context, in *OneThirdAuthProviderRequest, opts ...http.CallOption) (*ThirdAuthProviderDetailReply, error) {
+	var out ThirdAuthProviderDetailReply
+	pattern := "/api/shared/member/manage/thirdAuthProvider/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedMemberManageDetailThirdAuthProvider),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -1476,15 +1476,15 @@ func (c *SharedMemberManageHTTPClientImpl) DisableMember(ctx context.Context, in
 	return &out, nil
 }
 
-// DisableProvider 批量禁用第三方认证源
-func (c *SharedMemberManageHTTPClientImpl) DisableProvider(ctx context.Context, in *MultiProviderRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+// DisableThirdAuthProvider 批量禁用第三方认证源
+func (c *SharedMemberManageHTTPClientImpl) DisableThirdAuthProvider(ctx context.Context, in *MultiThirdAuthProviderRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
-	pattern := "/api/shared/member/manage/provider/disable"
+	pattern := "/api/shared/member/manage/thirdAuthProvider/disable"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedMemberManageDisableProvider),
+		http.Operation(OperationSharedMemberManageDisableThirdAuthProvider),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1530,15 +1530,15 @@ func (c *SharedMemberManageHTTPClientImpl) EditMember(ctx context.Context, in *E
 	return &out, nil
 }
 
-// EditProvider 编辑第三方认证源
-func (c *SharedMemberManageHTTPClientImpl) EditProvider(ctx context.Context, in *EditProviderRequest, opts ...http.CallOption) (*ProviderDetailReply, error) {
-	var out ProviderDetailReply
-	pattern := "/api/shared/member/manage/provider/edit"
+// EditThirdAuthProvider 编辑第三方认证源
+func (c *SharedMemberManageHTTPClientImpl) EditThirdAuthProvider(ctx context.Context, in *EditThirdAuthProviderRequest, opts ...http.CallOption) (*ThirdAuthProviderDetailReply, error) {
+	var out ThirdAuthProviderDetailReply
+	pattern := "/api/shared/member/manage/thirdAuthProvider/edit"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedMemberManageEditProvider),
+		http.Operation(OperationSharedMemberManageEditThirdAuthProvider),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1584,15 +1584,15 @@ func (c *SharedMemberManageHTTPClientImpl) EnableMember(ctx context.Context, in 
 	return &out, nil
 }
 
-// EnableProvider 批量启用第三方认证源
-func (c *SharedMemberManageHTTPClientImpl) EnableProvider(ctx context.Context, in *MultiProviderRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+// EnableThirdAuthProvider 批量启用第三方认证源
+func (c *SharedMemberManageHTTPClientImpl) EnableThirdAuthProvider(ctx context.Context, in *MultiThirdAuthProviderRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
-	pattern := "/api/shared/member/manage/provider/enable"
+	pattern := "/api/shared/member/manage/thirdAuthProvider/enable"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedMemberManageEnableProvider),
+		http.Operation(OperationSharedMemberManageEnableThirdAuthProvider),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1613,24 +1613,6 @@ func (c *SharedMemberManageHTTPClientImpl) Health(ctx context.Context, in *empty
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// ListBinding 获取第三方账号绑定列表
-func (c *SharedMemberManageHTTPClientImpl) ListBinding(ctx context.Context, in *ListBindingRequest, opts ...http.CallOption) (*BindingListReply, error) {
-	var out BindingListReply
-	pattern := "/api/shared/member/manage/binding/list"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedMemberManageListBinding),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1673,15 +1655,15 @@ func (c *SharedMemberManageHTTPClientImpl) ListMember(ctx context.Context, in *L
 	return &out, nil
 }
 
-// ListProvider 获取第三方认证源列表
-func (c *SharedMemberManageHTTPClientImpl) ListProvider(ctx context.Context, in *ListProviderRequest, opts ...http.CallOption) (*ProviderListReply, error) {
-	var out ProviderListReply
-	pattern := "/api/shared/member/manage/provider/list"
+// ListThirdAccount 获取第三方账号绑定列表
+func (c *SharedMemberManageHTTPClientImpl) ListThirdAccount(ctx context.Context, in *ListThirdAccountRequest, opts ...http.CallOption) (*ThirdAccountListReply, error) {
+	var out ThirdAccountListReply
+	pattern := "/api/shared/member/manage/thirdAccount/list"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedMemberManageListProvider),
+		http.Operation(OperationSharedMemberManageListThirdAccount),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1691,17 +1673,18 @@ func (c *SharedMemberManageHTTPClientImpl) ListProvider(ctx context.Context, in 
 	return &out, nil
 }
 
-// MultiBinding 获取多个第三方账号绑定详情
-func (c *SharedMemberManageHTTPClientImpl) MultiBinding(ctx context.Context, in *MultiBindingRequest, opts ...http.CallOption) (*BindingMultiReply, error) {
-	var out BindingMultiReply
-	pattern := "/api/shared/member/manage/binding/multi"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
+// ListThirdAuthProvider 获取第三方认证源列表
+func (c *SharedMemberManageHTTPClientImpl) ListThirdAuthProvider(ctx context.Context, in *ListThirdAuthProviderRequest, opts ...http.CallOption) (*ThirdAuthProviderListReply, error) {
+	var out ThirdAuthProviderListReply
+	pattern := "/api/shared/member/manage/thirdAuthProvider/list"
+	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
-		http.Operation(OperationSharedMemberManageMultiBinding),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedMemberManageListThirdAuthProvider),
 		http.PathTemplate(pattern),
 	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1742,14 +1725,14 @@ func (c *SharedMemberManageHTTPClientImpl) MultiMember(ctx context.Context, in *
 	return &out, nil
 }
 
-// MultiProvider 获取多个第三方认证源详情
-func (c *SharedMemberManageHTTPClientImpl) MultiProvider(ctx context.Context, in *MultiProviderRequest, opts ...http.CallOption) (*ProviderMultiReply, error) {
-	var out ProviderMultiReply
-	pattern := "/api/shared/member/manage/provider/multi"
+// MultiThirdAccount 获取多个第三方账号绑定详情
+func (c *SharedMemberManageHTTPClientImpl) MultiThirdAccount(ctx context.Context, in *MultiThirdAccountRequest, opts ...http.CallOption) (*ThirdAccountMultiReply, error) {
+	var out ThirdAccountMultiReply
+	pattern := "/api/shared/member/manage/thirdAccount/multi"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
-		http.Operation(OperationSharedMemberManageMultiProvider),
+		http.Operation(OperationSharedMemberManageMultiThirdAccount),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -1759,18 +1742,17 @@ func (c *SharedMemberManageHTTPClientImpl) MultiProvider(ctx context.Context, in
 	return &out, nil
 }
 
-// QueryBinding 查询第三方账号绑定
-func (c *SharedMemberManageHTTPClientImpl) QueryBinding(ctx context.Context, in *QueryBindingRequest, opts ...http.CallOption) (*BindingMultiReply, error) {
-	var out BindingMultiReply
-	pattern := "/api/shared/member/manage/binding/query"
-	path := http.BuildPath(pattern, in)
+// MultiThirdAuthProvider 获取多个第三方认证源详情
+func (c *SharedMemberManageHTTPClientImpl) MultiThirdAuthProvider(ctx context.Context, in *MultiThirdAuthProviderRequest, opts ...http.CallOption) (*ThirdAuthProviderMultiReply, error) {
+	var out ThirdAuthProviderMultiReply
+	pattern := "/api/shared/member/manage/thirdAuthProvider/multi"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedMemberManageQueryBinding),
+		http.Operation(OperationSharedMemberManageMultiThirdAuthProvider),
 		http.PathTemplate(pattern),
 	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1804,24 +1786,6 @@ func (c *SharedMemberManageHTTPClientImpl) QueryMember(ctx context.Context, in *
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedMemberManageQueryMember),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// QueryOneBinding 查询单个第三方账号绑定
-func (c *SharedMemberManageHTTPClientImpl) QueryOneBinding(ctx context.Context, in *QueryBindingRequest, opts ...http.CallOption) (*BindingDetailReply, error) {
-	var out BindingDetailReply
-	pattern := "/api/shared/member/manage/binding/queryOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedMemberManageQueryOneBinding),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1867,15 +1831,15 @@ func (c *SharedMemberManageHTTPClientImpl) QueryOneMember(ctx context.Context, i
 	return &out, nil
 }
 
-// QueryOneProvider 查询单个第三方认证源
-func (c *SharedMemberManageHTTPClientImpl) QueryOneProvider(ctx context.Context, in *QueryProviderRequest, opts ...http.CallOption) (*ProviderDetailReply, error) {
-	var out ProviderDetailReply
-	pattern := "/api/shared/member/manage/provider/queryOne"
+// QueryOneThirdAccount 查询单个第三方账号绑定
+func (c *SharedMemberManageHTTPClientImpl) QueryOneThirdAccount(ctx context.Context, in *QueryThirdAccountRequest, opts ...http.CallOption) (*ThirdAccountDetailReply, error) {
+	var out ThirdAccountDetailReply
+	pattern := "/api/shared/member/manage/thirdAccount/queryOne"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedMemberManageQueryOneProvider),
+		http.Operation(OperationSharedMemberManageQueryOneThirdAccount),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1885,15 +1849,51 @@ func (c *SharedMemberManageHTTPClientImpl) QueryOneProvider(ctx context.Context,
 	return &out, nil
 }
 
-// QueryProvider 查询第三方认证源
-func (c *SharedMemberManageHTTPClientImpl) QueryProvider(ctx context.Context, in *QueryProviderRequest, opts ...http.CallOption) (*ProviderRowsReply, error) {
-	var out ProviderRowsReply
-	pattern := "/api/shared/member/manage/provider/query"
+// QueryOneThirdAuthProvider 查询单个第三方认证源
+func (c *SharedMemberManageHTTPClientImpl) QueryOneThirdAuthProvider(ctx context.Context, in *QueryThirdAuthProviderRequest, opts ...http.CallOption) (*ThirdAuthProviderDetailReply, error) {
+	var out ThirdAuthProviderDetailReply
+	pattern := "/api/shared/member/manage/thirdAuthProvider/queryOne"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedMemberManageQueryProvider),
+		http.Operation(OperationSharedMemberManageQueryOneThirdAuthProvider),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryThirdAccount 查询第三方账号绑定
+func (c *SharedMemberManageHTTPClientImpl) QueryThirdAccount(ctx context.Context, in *QueryThirdAccountRequest, opts ...http.CallOption) (*ThirdAccountMultiReply, error) {
+	var out ThirdAccountMultiReply
+	pattern := "/api/shared/member/manage/thirdAccount/query"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedMemberManageQueryThirdAccount),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryThirdAuthProvider 查询第三方认证源
+func (c *SharedMemberManageHTTPClientImpl) QueryThirdAuthProvider(ctx context.Context, in *QueryThirdAuthProviderRequest, opts ...http.CallOption) (*ThirdAuthProviderRowsReply, error) {
+	var out ThirdAuthProviderRowsReply
+	pattern := "/api/shared/member/manage/thirdAuthProvider/query"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedMemberManageQueryThirdAuthProvider),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

@@ -25,6 +25,7 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	BaseIamPortalPlus_GetThirdAuthURL_FullMethodName                 = "/api.base.iam.BaseIamPortalPlus/GetThirdAuthURL"
 	BaseIamPortalPlus_GetPasswordKey_FullMethodName                  = "/api.base.iam.BaseIamPortalPlus/GetPasswordKey"
 	BaseIamPortalPlus_GetUserBindStaffs_FullMethodName               = "/api.base.iam.BaseIamPortalPlus/GetUserBindStaffs"
 	BaseIamPortalPlus_AutoCreateStaffForPlatformUser_FullMethodName  = "/api.base.iam.BaseIamPortalPlus/AutoCreateStaffForPlatformUser"
@@ -65,6 +66,8 @@ const (
 	BaseIamPortalPlus_QueryAccessibleStaffs_FullMethodName           = "/api.base.iam.BaseIamPortalPlus/QueryAccessibleStaffs"
 	BaseIamPortalPlus_ListStaffRecords_FullMethodName                = "/api.base.iam.BaseIamPortalPlus/ListStaffRecords"
 	BaseIamPortalPlus_OAuthGetUserTenants_FullMethodName             = "/api.base.iam.BaseIamPortalPlus/OAuthGetUserTenants"
+	BaseIamPortalPlus_GetThirdAuthProviderSettings_FullMethodName    = "/api.base.iam.BaseIamPortalPlus/GetThirdAuthProviderSettings"
+	BaseIamPortalPlus_SaveThirdAuthProvider_FullMethodName           = "/api.base.iam.BaseIamPortalPlus/SaveThirdAuthProvider"
 	BaseIamPortalPlus_ListThirdOAuthProviders_FullMethodName         = "/api.base.iam.BaseIamPortalPlus/ListThirdOAuthProviders"
 	BaseIamPortalPlus_ThirdOAuthAccessToken_FullMethodName           = "/api.base.iam.BaseIamPortalPlus/ThirdOAuthAccessToken"
 	BaseIamPortalPlus_ThirdOAuthRefreshToken_FullMethodName          = "/api.base.iam.BaseIamPortalPlus/ThirdOAuthRefreshToken"
@@ -76,6 +79,8 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseIamPortalPlusClient interface {
+	// [免鉴权] 发起第三方登录，生成绑定设备和身份域的单次授权地址
+	GetThirdAuthURL(ctx context.Context, in *GetThirdAuthURLRequest, opts ...grpc.CallOption) (*GetThirdAuthURLReply, error)
 	// [免鉴权] 员工口令信封，IAM 单独签发一次性挑战。
 	GetPasswordKey(ctx context.Context, in *v1.PasswordKeyRequest, opts ...grpc.CallOption) (*v1.PasswordKeyReply, error)
 	// [免鉴权]
@@ -158,6 +163,10 @@ type BaseIamPortalPlusClient interface {
 	ListStaffRecords(ctx context.Context, in *ListStaffPortalCrossTenantRequest, opts ...grpc.CallOption) (*ListStaffRecordsReply, error)
 	// [免鉴权] OAuth 通过 access token 获取用户绑定的租户员工信息 包含权限
 	OAuthGetUserTenants(ctx context.Context, in *OAuthAccessTokenParamsRequest, opts ...grpc.CallOption) (*OAuthGetUserTenantsReply, error)
+	// 查询本单位员工登录应用设置，不返回密钥
+	GetThirdAuthProviderSettings(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*ThirdAuthProviderSettingsReply, error)
+	// 配置本单位员工登录应用，支持启停和密钥轮换
+	SaveThirdAuthProvider(ctx context.Context, in *SaveThirdAuthProviderRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	// [免鉴权] 获取当前租户可用的第三方 OAuth 员工登录项
 	ListThirdOAuthProviders(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*ThirdOAuthProviderListReply, error)
 	// [免鉴权] 第三方 OAuth 通过 code 获取 access token
@@ -176,6 +185,16 @@ type baseIamPortalPlusClient struct {
 
 func NewBaseIamPortalPlusClient(cc grpc.ClientConnInterface) BaseIamPortalPlusClient {
 	return &baseIamPortalPlusClient{cc}
+}
+
+func (c *baseIamPortalPlusClient) GetThirdAuthURL(ctx context.Context, in *GetThirdAuthURLRequest, opts ...grpc.CallOption) (*GetThirdAuthURLReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetThirdAuthURLReply)
+	err := c.cc.Invoke(ctx, BaseIamPortalPlus_GetThirdAuthURL_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *baseIamPortalPlusClient) GetPasswordKey(ctx context.Context, in *v1.PasswordKeyRequest, opts ...grpc.CallOption) (*v1.PasswordKeyReply, error) {
@@ -578,6 +597,26 @@ func (c *baseIamPortalPlusClient) OAuthGetUserTenants(ctx context.Context, in *O
 	return out, nil
 }
 
+func (c *baseIamPortalPlusClient) GetThirdAuthProviderSettings(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*ThirdAuthProviderSettingsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ThirdAuthProviderSettingsReply)
+	err := c.cc.Invoke(ctx, BaseIamPortalPlus_GetThirdAuthProviderSettings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseIamPortalPlusClient) SaveThirdAuthProvider(ctx context.Context, in *SaveThirdAuthProviderRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, BaseIamPortalPlus_SaveThirdAuthProvider_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *baseIamPortalPlusClient) ListThirdOAuthProviders(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*ThirdOAuthProviderListReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ThirdOAuthProviderListReply)
@@ -632,6 +671,8 @@ func (c *baseIamPortalPlusClient) ThirdOAuthStaffLoginByCode(ctx context.Context
 // All implementations must embed UnimplementedBaseIamPortalPlusServer
 // for forward compatibility.
 type BaseIamPortalPlusServer interface {
+	// [免鉴权] 发起第三方登录，生成绑定设备和身份域的单次授权地址
+	GetThirdAuthURL(context.Context, *GetThirdAuthURLRequest) (*GetThirdAuthURLReply, error)
 	// [免鉴权] 员工口令信封，IAM 单独签发一次性挑战。
 	GetPasswordKey(context.Context, *v1.PasswordKeyRequest) (*v1.PasswordKeyReply, error)
 	// [免鉴权]
@@ -714,6 +755,10 @@ type BaseIamPortalPlusServer interface {
 	ListStaffRecords(context.Context, *ListStaffPortalCrossTenantRequest) (*ListStaffRecordsReply, error)
 	// [免鉴权] OAuth 通过 access token 获取用户绑定的租户员工信息 包含权限
 	OAuthGetUserTenants(context.Context, *OAuthAccessTokenParamsRequest) (*OAuthGetUserTenantsReply, error)
+	// 查询本单位员工登录应用设置，不返回密钥
+	GetThirdAuthProviderSettings(context.Context, *emptypb.Empty) (*ThirdAuthProviderSettingsReply, error)
+	// 配置本单位员工登录应用，支持启停和密钥轮换
+	SaveThirdAuthProvider(context.Context, *SaveThirdAuthProviderRequest) (*emptypb.Empty, error)
 	// [免鉴权] 获取当前租户可用的第三方 OAuth 员工登录项
 	ListThirdOAuthProviders(context.Context, *emptypb.Empty) (*ThirdOAuthProviderListReply, error)
 	// [免鉴权] 第三方 OAuth 通过 code 获取 access token
@@ -734,6 +779,9 @@ type BaseIamPortalPlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedBaseIamPortalPlusServer struct{}
 
+func (UnimplementedBaseIamPortalPlusServer) GetThirdAuthURL(context.Context, *GetThirdAuthURLRequest) (*GetThirdAuthURLReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetThirdAuthURL not implemented")
+}
 func (UnimplementedBaseIamPortalPlusServer) GetPasswordKey(context.Context, *v1.PasswordKeyRequest) (*v1.PasswordKeyReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetPasswordKey not implemented")
 }
@@ -854,6 +902,12 @@ func (UnimplementedBaseIamPortalPlusServer) ListStaffRecords(context.Context, *L
 func (UnimplementedBaseIamPortalPlusServer) OAuthGetUserTenants(context.Context, *OAuthAccessTokenParamsRequest) (*OAuthGetUserTenantsReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method OAuthGetUserTenants not implemented")
 }
+func (UnimplementedBaseIamPortalPlusServer) GetThirdAuthProviderSettings(context.Context, *emptypb.Empty) (*ThirdAuthProviderSettingsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetThirdAuthProviderSettings not implemented")
+}
+func (UnimplementedBaseIamPortalPlusServer) SaveThirdAuthProvider(context.Context, *SaveThirdAuthProviderRequest) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method SaveThirdAuthProvider not implemented")
+}
 func (UnimplementedBaseIamPortalPlusServer) ListThirdOAuthProviders(context.Context, *emptypb.Empty) (*ThirdOAuthProviderListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListThirdOAuthProviders not implemented")
 }
@@ -888,6 +942,24 @@ func RegisterBaseIamPortalPlusServer(s grpc.ServiceRegistrar, srv BaseIamPortalP
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&BaseIamPortalPlus_ServiceDesc, srv)
+}
+
+func _BaseIamPortalPlus_GetThirdAuthURL_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetThirdAuthURLRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseIamPortalPlusServer).GetThirdAuthURL(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseIamPortalPlus_GetThirdAuthURL_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseIamPortalPlusServer).GetThirdAuthURL(ctx, req.(*GetThirdAuthURLRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _BaseIamPortalPlus_GetPasswordKey_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -1610,6 +1682,42 @@ func _BaseIamPortalPlus_OAuthGetUserTenants_Handler(srv interface{}, ctx context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseIamPortalPlus_GetThirdAuthProviderSettings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(emptypb.Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseIamPortalPlusServer).GetThirdAuthProviderSettings(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseIamPortalPlus_GetThirdAuthProviderSettings_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseIamPortalPlusServer).GetThirdAuthProviderSettings(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseIamPortalPlus_SaveThirdAuthProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SaveThirdAuthProviderRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseIamPortalPlusServer).SaveThirdAuthProvider(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseIamPortalPlus_SaveThirdAuthProvider_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseIamPortalPlusServer).SaveThirdAuthProvider(ctx, req.(*SaveThirdAuthProviderRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BaseIamPortalPlus_ListThirdOAuthProviders_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(emptypb.Empty)
 	if err := dec(in); err != nil {
@@ -1707,6 +1815,10 @@ var BaseIamPortalPlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.base.iam.BaseIamPortalPlus",
 	HandlerType: (*BaseIamPortalPlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "GetThirdAuthURL",
+			Handler:    _BaseIamPortalPlus_GetThirdAuthURL_Handler,
+		},
 		{
 			MethodName: "GetPasswordKey",
 			Handler:    _BaseIamPortalPlus_GetPasswordKey_Handler,
@@ -1866,6 +1978,14 @@ var BaseIamPortalPlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "OAuthGetUserTenants",
 			Handler:    _BaseIamPortalPlus_OAuthGetUserTenants_Handler,
+		},
+		{
+			MethodName: "GetThirdAuthProviderSettings",
+			Handler:    _BaseIamPortalPlus_GetThirdAuthProviderSettings_Handler,
+		},
+		{
+			MethodName: "SaveThirdAuthProvider",
+			Handler:    _BaseIamPortalPlus_SaveThirdAuthProvider_Handler,
 		},
 		{
 			MethodName: "ListThirdOAuthProviders",

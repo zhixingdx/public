@@ -30,17 +30,9 @@ var File_shared_member_v1_auto_service_proto protoreflect.FileDescriptor
 
 const file_shared_member_v1_auto_service_proto_rawDesc = "" +
 	"\n" +
-	"#shared/member/v1/auto_service.proto\x12\x11api.shared.member\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a#shared/member/v1/auto_message.proto2\xed0\n" +
+	"#shared/member/v1/auto_service.proto\x12\x11api.shared.member\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a#shared/member/v1/auto_message.proto2\xd84\n" +
 	"\x12SharedMemberManage\x12_\n" +
-	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"(\x82\xd3\xe4\x93\x02\"\x12 /api/shared/member/manage/health\x12\x8e\x01\n" +
-	"\rDetailBinding\x12$.api.shared.member.OneBindingRequest\x1a%.api.shared.member.BindingDetailReply\"0\x82\xd3\xe4\x93\x02*\x12(/api/shared/member/manage/binding/detail\x12\x8d\x01\n" +
-	"\fMultiBinding\x12&.api.shared.member.MultiBindingRequest\x1a$.api.shared.member.BindingMultiReply\"/\x82\xd3\xe4\x93\x02)\x12'/api/shared/member/manage/binding/multi\x12}\n" +
-	"\n" +
-	"DelBinding\x12&.api.shared.member.MultiBindingRequest\x1a\x15.api.apicommon.BigNum\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/shared/member/manage/binding/del\x12\x97\x01\n" +
-	"\x0fQueryOneBinding\x12&.api.shared.member.QueryBindingRequest\x1a%.api.shared.member.BindingDetailReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/member/manage/binding/queryOne\x12\x90\x01\n" +
-	"\fQueryBinding\x12&.api.shared.member.QueryBindingRequest\x1a$.api.shared.member.BindingMultiReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/member/manage/binding/query\x12\x81\x01\n" +
-	"\fCountBinding\x12&.api.shared.member.QueryBindingRequest\x1a\x15.api.apicommon.BigNum\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/member/manage/binding/count\x12\x8c\x01\n" +
-	"\vListBinding\x12%.api.shared.member.ListBindingRequest\x1a#.api.shared.member.BindingListReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/shared/member/manage/binding/list\x12\x8f\x01\n" +
+	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"(\x82\xd3\xe4\x93\x02\"\x12 /api/shared/member/manage/health\x12\x8f\x01\n" +
 	"\vAddIdentity\x12%.api.shared.member.AddIdentityRequest\x1a&.api.shared.member.IdentityDetailReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/shared/member/manage/identity/add\x12\x92\x01\n" +
 	"\fEditIdentity\x12&.api.shared.member.EditIdentityRequest\x1a&.api.shared.member.IdentityDetailReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/member/manage/identity/edit\x12\x92\x01\n" +
 	"\x0eDetailIdentity\x12%.api.shared.member.OneIdentityRequest\x1a&.api.shared.member.IdentityDetailReply\"1\x82\xd3\xe4\x93\x02+\x12)/api/shared/member/manage/identity/detail\x12\x91\x01\n" +
@@ -67,152 +59,159 @@ const file_shared_member_v1_auto_service_proto_rawDesc = "" +
 	"\n" +
 	"ListMember\x12$.api.shared.member.ListMemberRequest\x1a\".api.shared.member.MemberListReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/shared/member/manage/member/list\x12\x80\x01\n" +
 	"\fEnableMember\x12%.api.shared.member.MultiMemberRequest\x1a\x15.api.apicommon.BigNum\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/member/manage/member/enable\x12\x82\x01\n" +
-	"\rDisableMember\x12%.api.shared.member.MultiMemberRequest\x1a\x15.api.apicommon.BigNum\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/member/manage/member/disable\x12\x8f\x01\n" +
-	"\vAddProvider\x12%.api.shared.member.AddProviderRequest\x1a&.api.shared.member.ProviderDetailReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/shared/member/manage/provider/add\x12\x92\x01\n" +
-	"\fEditProvider\x12&.api.shared.member.EditProviderRequest\x1a&.api.shared.member.ProviderDetailReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/member/manage/provider/edit\x12\x92\x01\n" +
-	"\x0eDetailProvider\x12%.api.shared.member.OneProviderRequest\x1a&.api.shared.member.ProviderDetailReply\"1\x82\xd3\xe4\x93\x02+\x12)/api/shared/member/manage/provider/detail\x12\x91\x01\n" +
-	"\rMultiProvider\x12'.api.shared.member.MultiProviderRequest\x1a%.api.shared.member.ProviderMultiReply\"0\x82\xd3\xe4\x93\x02*\x12(/api/shared/member/manage/provider/multi\x12\x80\x01\n" +
-	"\vDelProvider\x12'.api.shared.member.MultiProviderRequest\x1a\x15.api.apicommon.BigNum\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/shared/member/manage/provider/del\x12\x9b\x01\n" +
-	"\x10QueryOneProvider\x12'.api.shared.member.QueryProviderRequest\x1a&.api.shared.member.ProviderDetailReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/member/manage/provider/queryOne\x12\x93\x01\n" +
-	"\rQueryProvider\x12'.api.shared.member.QueryProviderRequest\x1a$.api.shared.member.ProviderRowsReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/member/manage/provider/query\x12\x84\x01\n" +
-	"\rCountProvider\x12'.api.shared.member.QueryProviderRequest\x1a\x15.api.apicommon.BigNum\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/member/manage/provider/count\x12\x90\x01\n" +
-	"\fListProvider\x12&.api.shared.member.ListProviderRequest\x1a$.api.shared.member.ProviderListReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/member/manage/provider/list\x12\x86\x01\n" +
-	"\x0eEnableProvider\x12'.api.shared.member.MultiProviderRequest\x1a\x15.api.apicommon.BigNum\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/member/manage/provider/enable\x12\x88\x01\n" +
-	"\x0fDisableProvider\x12'.api.shared.member.MultiProviderRequest\x1a\x15.api.apicommon.BigNum\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/member/manage/provider/disableBN\n" +
+	"\rDisableMember\x12%.api.shared.member.MultiMemberRequest\x1a\x15.api.apicommon.BigNum\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/member/manage/member/disable\x12\xa2\x01\n" +
+	"\x12DetailThirdAccount\x12).api.shared.member.OneThirdAccountRequest\x1a*.api.shared.member.ThirdAccountDetailReply\"5\x82\xd3\xe4\x93\x02/\x12-/api/shared/member/manage/thirdAccount/detail\x12\xa1\x01\n" +
+	"\x11MultiThirdAccount\x12+.api.shared.member.MultiThirdAccountRequest\x1a).api.shared.member.ThirdAccountMultiReply\"4\x82\xd3\xe4\x93\x02.\x12,/api/shared/member/manage/thirdAccount/multi\x12\x8c\x01\n" +
+	"\x0fDelThirdAccount\x12+.api.shared.member.MultiThirdAccountRequest\x1a\x15.api.apicommon.BigNum\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/member/manage/thirdAccount/del\x12\xab\x01\n" +
+	"\x14QueryOneThirdAccount\x12+.api.shared.member.QueryThirdAccountRequest\x1a*.api.shared.member.ThirdAccountDetailReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/member/manage/thirdAccount/queryOne\x12\xa4\x01\n" +
+	"\x11QueryThirdAccount\x12+.api.shared.member.QueryThirdAccountRequest\x1a).api.shared.member.ThirdAccountMultiReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/member/manage/thirdAccount/query\x12\x90\x01\n" +
+	"\x11CountThirdAccount\x12+.api.shared.member.QueryThirdAccountRequest\x1a\x15.api.apicommon.BigNum\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/member/manage/thirdAccount/count\x12\xa0\x01\n" +
+	"\x10ListThirdAccount\x12*.api.shared.member.ListThirdAccountRequest\x1a(.api.shared.member.ThirdAccountListReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/member/manage/thirdAccount/list\x12\xb3\x01\n" +
+	"\x14AddThirdAuthProvider\x12..api.shared.member.AddThirdAuthProviderRequest\x1a/.api.shared.member.ThirdAuthProviderDetailReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/member/manage/thirdAuthProvider/add\x12\xb6\x01\n" +
+	"\x15EditThirdAuthProvider\x12/.api.shared.member.EditThirdAuthProviderRequest\x1a/.api.shared.member.ThirdAuthProviderDetailReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/member/manage/thirdAuthProvider/edit\x12\xb6\x01\n" +
+	"\x17DetailThirdAuthProvider\x12..api.shared.member.OneThirdAuthProviderRequest\x1a/.api.shared.member.ThirdAuthProviderDetailReply\":\x82\xd3\xe4\x93\x024\x122/api/shared/member/manage/thirdAuthProvider/detail\x12\xb5\x01\n" +
+	"\x16MultiThirdAuthProvider\x120.api.shared.member.MultiThirdAuthProviderRequest\x1a..api.shared.member.ThirdAuthProviderMultiReply\"9\x82\xd3\xe4\x93\x023\x121/api/shared/member/manage/thirdAuthProvider/multi\x12\x9b\x01\n" +
+	"\x14DelThirdAuthProvider\x120.api.shared.member.MultiThirdAuthProviderRequest\x1a\x15.api.apicommon.BigNum\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/member/manage/thirdAuthProvider/del\x12\xbf\x01\n" +
+	"\x19QueryOneThirdAuthProvider\x120.api.shared.member.QueryThirdAuthProviderRequest\x1a/.api.shared.member.ThirdAuthProviderDetailReply\"?\x82\xd3\xe4\x93\x029:\x01*\"4/api/shared/member/manage/thirdAuthProvider/queryOne\x12\xb7\x01\n" +
+	"\x16QueryThirdAuthProvider\x120.api.shared.member.QueryThirdAuthProviderRequest\x1a-.api.shared.member.ThirdAuthProviderRowsReply\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/member/manage/thirdAuthProvider/query\x12\x9f\x01\n" +
+	"\x16CountThirdAuthProvider\x120.api.shared.member.QueryThirdAuthProviderRequest\x1a\x15.api.apicommon.BigNum\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/member/manage/thirdAuthProvider/count\x12\xb4\x01\n" +
+	"\x15ListThirdAuthProvider\x12/.api.shared.member.ListThirdAuthProviderRequest\x1a-.api.shared.member.ThirdAuthProviderListReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/member/manage/thirdAuthProvider/list\x12\xa1\x01\n" +
+	"\x17EnableThirdAuthProvider\x120.api.shared.member.MultiThirdAuthProviderRequest\x1a\x15.api.apicommon.BigNum\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/member/manage/thirdAuthProvider/enable\x12\xa3\x01\n" +
+	"\x18DisableThirdAuthProvider\x120.api.shared.member.MultiThirdAuthProviderRequest\x1a\x15.api.apicommon.BigNum\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/member/manage/thirdAuthProvider/disableBN\n" +
 	"\x11api.shared.memberP\x01Z7github.com/zhixingdx/public/api/shared/member/v1;memberb\x06proto3"
 
 var file_shared_member_v1_auto_service_proto_goTypes = []any{
-	(*emptypb.Empty)(nil),          // 0: google.protobuf.Empty
-	(*OneBindingRequest)(nil),      // 1: api.shared.member.OneBindingRequest
-	(*MultiBindingRequest)(nil),    // 2: api.shared.member.MultiBindingRequest
-	(*QueryBindingRequest)(nil),    // 3: api.shared.member.QueryBindingRequest
-	(*ListBindingRequest)(nil),     // 4: api.shared.member.ListBindingRequest
-	(*AddIdentityRequest)(nil),     // 5: api.shared.member.AddIdentityRequest
-	(*EditIdentityRequest)(nil),    // 6: api.shared.member.EditIdentityRequest
-	(*OneIdentityRequest)(nil),     // 7: api.shared.member.OneIdentityRequest
-	(*MultiIdentityRequest)(nil),   // 8: api.shared.member.MultiIdentityRequest
-	(*QueryIdentityRequest)(nil),   // 9: api.shared.member.QueryIdentityRequest
-	(*ListIdentityRequest)(nil),    // 10: api.shared.member.ListIdentityRequest
-	(*RestoreMemberRequest)(nil),   // 11: api.shared.member.RestoreMemberRequest
-	(*AddMemberRequest)(nil),       // 12: api.shared.member.AddMemberRequest
-	(*BatchAddMemberRequest)(nil),  // 13: api.shared.member.BatchAddMemberRequest
-	(*EditMemberRequest)(nil),      // 14: api.shared.member.EditMemberRequest
-	(*BatchEditMemberRequest)(nil), // 15: api.shared.member.BatchEditMemberRequest
-	(*OneMemberRequest)(nil),       // 16: api.shared.member.OneMemberRequest
-	(*MultiMemberRequest)(nil),     // 17: api.shared.member.MultiMemberRequest
-	(*QueryMemberRequest)(nil),     // 18: api.shared.member.QueryMemberRequest
-	(*ListMemberRequest)(nil),      // 19: api.shared.member.ListMemberRequest
-	(*AddProviderRequest)(nil),     // 20: api.shared.member.AddProviderRequest
-	(*EditProviderRequest)(nil),    // 21: api.shared.member.EditProviderRequest
-	(*OneProviderRequest)(nil),     // 22: api.shared.member.OneProviderRequest
-	(*MultiProviderRequest)(nil),   // 23: api.shared.member.MultiProviderRequest
-	(*QueryProviderRequest)(nil),   // 24: api.shared.member.QueryProviderRequest
-	(*ListProviderRequest)(nil),    // 25: api.shared.member.ListProviderRequest
-	(*v1.Bool)(nil),                // 26: api.apicommon.Bool
-	(*BindingDetailReply)(nil),     // 27: api.shared.member.BindingDetailReply
-	(*BindingMultiReply)(nil),      // 28: api.shared.member.BindingMultiReply
-	(*v1.BigNum)(nil),              // 29: api.apicommon.BigNum
-	(*BindingListReply)(nil),       // 30: api.shared.member.BindingListReply
-	(*IdentityDetailReply)(nil),    // 31: api.shared.member.IdentityDetailReply
-	(*IdentityMultiReply)(nil),     // 32: api.shared.member.IdentityMultiReply
-	(*IdentityListReply)(nil),      // 33: api.shared.member.IdentityListReply
-	(*MemberDetailReply)(nil),      // 34: api.shared.member.MemberDetailReply
-	(*MemberMultiReply)(nil),       // 35: api.shared.member.MemberMultiReply
-	(*MemberListReply)(nil),        // 36: api.shared.member.MemberListReply
-	(*ProviderDetailReply)(nil),    // 37: api.shared.member.ProviderDetailReply
-	(*ProviderMultiReply)(nil),     // 38: api.shared.member.ProviderMultiReply
-	(*ProviderRowsReply)(nil),      // 39: api.shared.member.ProviderRowsReply
-	(*ProviderListReply)(nil),      // 40: api.shared.member.ProviderListReply
+	(*emptypb.Empty)(nil),                 // 0: google.protobuf.Empty
+	(*AddIdentityRequest)(nil),            // 1: api.shared.member.AddIdentityRequest
+	(*EditIdentityRequest)(nil),           // 2: api.shared.member.EditIdentityRequest
+	(*OneIdentityRequest)(nil),            // 3: api.shared.member.OneIdentityRequest
+	(*MultiIdentityRequest)(nil),          // 4: api.shared.member.MultiIdentityRequest
+	(*QueryIdentityRequest)(nil),          // 5: api.shared.member.QueryIdentityRequest
+	(*ListIdentityRequest)(nil),           // 6: api.shared.member.ListIdentityRequest
+	(*RestoreMemberRequest)(nil),          // 7: api.shared.member.RestoreMemberRequest
+	(*AddMemberRequest)(nil),              // 8: api.shared.member.AddMemberRequest
+	(*BatchAddMemberRequest)(nil),         // 9: api.shared.member.BatchAddMemberRequest
+	(*EditMemberRequest)(nil),             // 10: api.shared.member.EditMemberRequest
+	(*BatchEditMemberRequest)(nil),        // 11: api.shared.member.BatchEditMemberRequest
+	(*OneMemberRequest)(nil),              // 12: api.shared.member.OneMemberRequest
+	(*MultiMemberRequest)(nil),            // 13: api.shared.member.MultiMemberRequest
+	(*QueryMemberRequest)(nil),            // 14: api.shared.member.QueryMemberRequest
+	(*ListMemberRequest)(nil),             // 15: api.shared.member.ListMemberRequest
+	(*OneThirdAccountRequest)(nil),        // 16: api.shared.member.OneThirdAccountRequest
+	(*MultiThirdAccountRequest)(nil),      // 17: api.shared.member.MultiThirdAccountRequest
+	(*QueryThirdAccountRequest)(nil),      // 18: api.shared.member.QueryThirdAccountRequest
+	(*ListThirdAccountRequest)(nil),       // 19: api.shared.member.ListThirdAccountRequest
+	(*AddThirdAuthProviderRequest)(nil),   // 20: api.shared.member.AddThirdAuthProviderRequest
+	(*EditThirdAuthProviderRequest)(nil),  // 21: api.shared.member.EditThirdAuthProviderRequest
+	(*OneThirdAuthProviderRequest)(nil),   // 22: api.shared.member.OneThirdAuthProviderRequest
+	(*MultiThirdAuthProviderRequest)(nil), // 23: api.shared.member.MultiThirdAuthProviderRequest
+	(*QueryThirdAuthProviderRequest)(nil), // 24: api.shared.member.QueryThirdAuthProviderRequest
+	(*ListThirdAuthProviderRequest)(nil),  // 25: api.shared.member.ListThirdAuthProviderRequest
+	(*v1.Bool)(nil),                       // 26: api.apicommon.Bool
+	(*IdentityDetailReply)(nil),           // 27: api.shared.member.IdentityDetailReply
+	(*IdentityMultiReply)(nil),            // 28: api.shared.member.IdentityMultiReply
+	(*v1.BigNum)(nil),                     // 29: api.apicommon.BigNum
+	(*IdentityListReply)(nil),             // 30: api.shared.member.IdentityListReply
+	(*MemberDetailReply)(nil),             // 31: api.shared.member.MemberDetailReply
+	(*MemberMultiReply)(nil),              // 32: api.shared.member.MemberMultiReply
+	(*MemberListReply)(nil),               // 33: api.shared.member.MemberListReply
+	(*ThirdAccountDetailReply)(nil),       // 34: api.shared.member.ThirdAccountDetailReply
+	(*ThirdAccountMultiReply)(nil),        // 35: api.shared.member.ThirdAccountMultiReply
+	(*ThirdAccountListReply)(nil),         // 36: api.shared.member.ThirdAccountListReply
+	(*ThirdAuthProviderDetailReply)(nil),  // 37: api.shared.member.ThirdAuthProviderDetailReply
+	(*ThirdAuthProviderMultiReply)(nil),   // 38: api.shared.member.ThirdAuthProviderMultiReply
+	(*ThirdAuthProviderRowsReply)(nil),    // 39: api.shared.member.ThirdAuthProviderRowsReply
+	(*ThirdAuthProviderListReply)(nil),    // 40: api.shared.member.ThirdAuthProviderListReply
 }
 var file_shared_member_v1_auto_service_proto_depIdxs = []int32{
 	0,  // 0: api.shared.member.SharedMemberManage.Health:input_type -> google.protobuf.Empty
-	1,  // 1: api.shared.member.SharedMemberManage.DetailBinding:input_type -> api.shared.member.OneBindingRequest
-	2,  // 2: api.shared.member.SharedMemberManage.MultiBinding:input_type -> api.shared.member.MultiBindingRequest
-	2,  // 3: api.shared.member.SharedMemberManage.DelBinding:input_type -> api.shared.member.MultiBindingRequest
-	3,  // 4: api.shared.member.SharedMemberManage.QueryOneBinding:input_type -> api.shared.member.QueryBindingRequest
-	3,  // 5: api.shared.member.SharedMemberManage.QueryBinding:input_type -> api.shared.member.QueryBindingRequest
-	3,  // 6: api.shared.member.SharedMemberManage.CountBinding:input_type -> api.shared.member.QueryBindingRequest
-	4,  // 7: api.shared.member.SharedMemberManage.ListBinding:input_type -> api.shared.member.ListBindingRequest
-	5,  // 8: api.shared.member.SharedMemberManage.AddIdentity:input_type -> api.shared.member.AddIdentityRequest
-	6,  // 9: api.shared.member.SharedMemberManage.EditIdentity:input_type -> api.shared.member.EditIdentityRequest
-	7,  // 10: api.shared.member.SharedMemberManage.DetailIdentity:input_type -> api.shared.member.OneIdentityRequest
-	8,  // 11: api.shared.member.SharedMemberManage.MultiIdentity:input_type -> api.shared.member.MultiIdentityRequest
-	8,  // 12: api.shared.member.SharedMemberManage.DelIdentity:input_type -> api.shared.member.MultiIdentityRequest
-	9,  // 13: api.shared.member.SharedMemberManage.QueryOneIdentity:input_type -> api.shared.member.QueryIdentityRequest
-	9,  // 14: api.shared.member.SharedMemberManage.QueryIdentity:input_type -> api.shared.member.QueryIdentityRequest
-	9,  // 15: api.shared.member.SharedMemberManage.CountIdentity:input_type -> api.shared.member.QueryIdentityRequest
-	10, // 16: api.shared.member.SharedMemberManage.ListIdentity:input_type -> api.shared.member.ListIdentityRequest
-	8,  // 17: api.shared.member.SharedMemberManage.EnableIdentity:input_type -> api.shared.member.MultiIdentityRequest
-	8,  // 18: api.shared.member.SharedMemberManage.DisableIdentity:input_type -> api.shared.member.MultiIdentityRequest
-	11, // 19: api.shared.member.SharedMemberManage.RestoreMember:input_type -> api.shared.member.RestoreMemberRequest
-	12, // 20: api.shared.member.SharedMemberManage.AddMember:input_type -> api.shared.member.AddMemberRequest
-	13, // 21: api.shared.member.SharedMemberManage.BatchAddMember:input_type -> api.shared.member.BatchAddMemberRequest
-	14, // 22: api.shared.member.SharedMemberManage.EditMember:input_type -> api.shared.member.EditMemberRequest
-	15, // 23: api.shared.member.SharedMemberManage.BatchEditMember:input_type -> api.shared.member.BatchEditMemberRequest
-	16, // 24: api.shared.member.SharedMemberManage.DetailMember:input_type -> api.shared.member.OneMemberRequest
-	17, // 25: api.shared.member.SharedMemberManage.MultiMember:input_type -> api.shared.member.MultiMemberRequest
-	17, // 26: api.shared.member.SharedMemberManage.DelMember:input_type -> api.shared.member.MultiMemberRequest
-	18, // 27: api.shared.member.SharedMemberManage.QueryOneMember:input_type -> api.shared.member.QueryMemberRequest
-	18, // 28: api.shared.member.SharedMemberManage.QueryMember:input_type -> api.shared.member.QueryMemberRequest
-	18, // 29: api.shared.member.SharedMemberManage.CountMember:input_type -> api.shared.member.QueryMemberRequest
-	19, // 30: api.shared.member.SharedMemberManage.ListMember:input_type -> api.shared.member.ListMemberRequest
-	17, // 31: api.shared.member.SharedMemberManage.EnableMember:input_type -> api.shared.member.MultiMemberRequest
-	17, // 32: api.shared.member.SharedMemberManage.DisableMember:input_type -> api.shared.member.MultiMemberRequest
-	20, // 33: api.shared.member.SharedMemberManage.AddProvider:input_type -> api.shared.member.AddProviderRequest
-	21, // 34: api.shared.member.SharedMemberManage.EditProvider:input_type -> api.shared.member.EditProviderRequest
-	22, // 35: api.shared.member.SharedMemberManage.DetailProvider:input_type -> api.shared.member.OneProviderRequest
-	23, // 36: api.shared.member.SharedMemberManage.MultiProvider:input_type -> api.shared.member.MultiProviderRequest
-	23, // 37: api.shared.member.SharedMemberManage.DelProvider:input_type -> api.shared.member.MultiProviderRequest
-	24, // 38: api.shared.member.SharedMemberManage.QueryOneProvider:input_type -> api.shared.member.QueryProviderRequest
-	24, // 39: api.shared.member.SharedMemberManage.QueryProvider:input_type -> api.shared.member.QueryProviderRequest
-	24, // 40: api.shared.member.SharedMemberManage.CountProvider:input_type -> api.shared.member.QueryProviderRequest
-	25, // 41: api.shared.member.SharedMemberManage.ListProvider:input_type -> api.shared.member.ListProviderRequest
-	23, // 42: api.shared.member.SharedMemberManage.EnableProvider:input_type -> api.shared.member.MultiProviderRequest
-	23, // 43: api.shared.member.SharedMemberManage.DisableProvider:input_type -> api.shared.member.MultiProviderRequest
+	1,  // 1: api.shared.member.SharedMemberManage.AddIdentity:input_type -> api.shared.member.AddIdentityRequest
+	2,  // 2: api.shared.member.SharedMemberManage.EditIdentity:input_type -> api.shared.member.EditIdentityRequest
+	3,  // 3: api.shared.member.SharedMemberManage.DetailIdentity:input_type -> api.shared.member.OneIdentityRequest
+	4,  // 4: api.shared.member.SharedMemberManage.MultiIdentity:input_type -> api.shared.member.MultiIdentityRequest
+	4,  // 5: api.shared.member.SharedMemberManage.DelIdentity:input_type -> api.shared.member.MultiIdentityRequest
+	5,  // 6: api.shared.member.SharedMemberManage.QueryOneIdentity:input_type -> api.shared.member.QueryIdentityRequest
+	5,  // 7: api.shared.member.SharedMemberManage.QueryIdentity:input_type -> api.shared.member.QueryIdentityRequest
+	5,  // 8: api.shared.member.SharedMemberManage.CountIdentity:input_type -> api.shared.member.QueryIdentityRequest
+	6,  // 9: api.shared.member.SharedMemberManage.ListIdentity:input_type -> api.shared.member.ListIdentityRequest
+	4,  // 10: api.shared.member.SharedMemberManage.EnableIdentity:input_type -> api.shared.member.MultiIdentityRequest
+	4,  // 11: api.shared.member.SharedMemberManage.DisableIdentity:input_type -> api.shared.member.MultiIdentityRequest
+	7,  // 12: api.shared.member.SharedMemberManage.RestoreMember:input_type -> api.shared.member.RestoreMemberRequest
+	8,  // 13: api.shared.member.SharedMemberManage.AddMember:input_type -> api.shared.member.AddMemberRequest
+	9,  // 14: api.shared.member.SharedMemberManage.BatchAddMember:input_type -> api.shared.member.BatchAddMemberRequest
+	10, // 15: api.shared.member.SharedMemberManage.EditMember:input_type -> api.shared.member.EditMemberRequest
+	11, // 16: api.shared.member.SharedMemberManage.BatchEditMember:input_type -> api.shared.member.BatchEditMemberRequest
+	12, // 17: api.shared.member.SharedMemberManage.DetailMember:input_type -> api.shared.member.OneMemberRequest
+	13, // 18: api.shared.member.SharedMemberManage.MultiMember:input_type -> api.shared.member.MultiMemberRequest
+	13, // 19: api.shared.member.SharedMemberManage.DelMember:input_type -> api.shared.member.MultiMemberRequest
+	14, // 20: api.shared.member.SharedMemberManage.QueryOneMember:input_type -> api.shared.member.QueryMemberRequest
+	14, // 21: api.shared.member.SharedMemberManage.QueryMember:input_type -> api.shared.member.QueryMemberRequest
+	14, // 22: api.shared.member.SharedMemberManage.CountMember:input_type -> api.shared.member.QueryMemberRequest
+	15, // 23: api.shared.member.SharedMemberManage.ListMember:input_type -> api.shared.member.ListMemberRequest
+	13, // 24: api.shared.member.SharedMemberManage.EnableMember:input_type -> api.shared.member.MultiMemberRequest
+	13, // 25: api.shared.member.SharedMemberManage.DisableMember:input_type -> api.shared.member.MultiMemberRequest
+	16, // 26: api.shared.member.SharedMemberManage.DetailThirdAccount:input_type -> api.shared.member.OneThirdAccountRequest
+	17, // 27: api.shared.member.SharedMemberManage.MultiThirdAccount:input_type -> api.shared.member.MultiThirdAccountRequest
+	17, // 28: api.shared.member.SharedMemberManage.DelThirdAccount:input_type -> api.shared.member.MultiThirdAccountRequest
+	18, // 29: api.shared.member.SharedMemberManage.QueryOneThirdAccount:input_type -> api.shared.member.QueryThirdAccountRequest
+	18, // 30: api.shared.member.SharedMemberManage.QueryThirdAccount:input_type -> api.shared.member.QueryThirdAccountRequest
+	18, // 31: api.shared.member.SharedMemberManage.CountThirdAccount:input_type -> api.shared.member.QueryThirdAccountRequest
+	19, // 32: api.shared.member.SharedMemberManage.ListThirdAccount:input_type -> api.shared.member.ListThirdAccountRequest
+	20, // 33: api.shared.member.SharedMemberManage.AddThirdAuthProvider:input_type -> api.shared.member.AddThirdAuthProviderRequest
+	21, // 34: api.shared.member.SharedMemberManage.EditThirdAuthProvider:input_type -> api.shared.member.EditThirdAuthProviderRequest
+	22, // 35: api.shared.member.SharedMemberManage.DetailThirdAuthProvider:input_type -> api.shared.member.OneThirdAuthProviderRequest
+	23, // 36: api.shared.member.SharedMemberManage.MultiThirdAuthProvider:input_type -> api.shared.member.MultiThirdAuthProviderRequest
+	23, // 37: api.shared.member.SharedMemberManage.DelThirdAuthProvider:input_type -> api.shared.member.MultiThirdAuthProviderRequest
+	24, // 38: api.shared.member.SharedMemberManage.QueryOneThirdAuthProvider:input_type -> api.shared.member.QueryThirdAuthProviderRequest
+	24, // 39: api.shared.member.SharedMemberManage.QueryThirdAuthProvider:input_type -> api.shared.member.QueryThirdAuthProviderRequest
+	24, // 40: api.shared.member.SharedMemberManage.CountThirdAuthProvider:input_type -> api.shared.member.QueryThirdAuthProviderRequest
+	25, // 41: api.shared.member.SharedMemberManage.ListThirdAuthProvider:input_type -> api.shared.member.ListThirdAuthProviderRequest
+	23, // 42: api.shared.member.SharedMemberManage.EnableThirdAuthProvider:input_type -> api.shared.member.MultiThirdAuthProviderRequest
+	23, // 43: api.shared.member.SharedMemberManage.DisableThirdAuthProvider:input_type -> api.shared.member.MultiThirdAuthProviderRequest
 	26, // 44: api.shared.member.SharedMemberManage.Health:output_type -> api.apicommon.Bool
-	27, // 45: api.shared.member.SharedMemberManage.DetailBinding:output_type -> api.shared.member.BindingDetailReply
-	28, // 46: api.shared.member.SharedMemberManage.MultiBinding:output_type -> api.shared.member.BindingMultiReply
-	29, // 47: api.shared.member.SharedMemberManage.DelBinding:output_type -> api.apicommon.BigNum
-	27, // 48: api.shared.member.SharedMemberManage.QueryOneBinding:output_type -> api.shared.member.BindingDetailReply
-	28, // 49: api.shared.member.SharedMemberManage.QueryBinding:output_type -> api.shared.member.BindingMultiReply
-	29, // 50: api.shared.member.SharedMemberManage.CountBinding:output_type -> api.apicommon.BigNum
-	30, // 51: api.shared.member.SharedMemberManage.ListBinding:output_type -> api.shared.member.BindingListReply
-	31, // 52: api.shared.member.SharedMemberManage.AddIdentity:output_type -> api.shared.member.IdentityDetailReply
-	31, // 53: api.shared.member.SharedMemberManage.EditIdentity:output_type -> api.shared.member.IdentityDetailReply
-	31, // 54: api.shared.member.SharedMemberManage.DetailIdentity:output_type -> api.shared.member.IdentityDetailReply
-	32, // 55: api.shared.member.SharedMemberManage.MultiIdentity:output_type -> api.shared.member.IdentityMultiReply
-	29, // 56: api.shared.member.SharedMemberManage.DelIdentity:output_type -> api.apicommon.BigNum
-	31, // 57: api.shared.member.SharedMemberManage.QueryOneIdentity:output_type -> api.shared.member.IdentityDetailReply
-	32, // 58: api.shared.member.SharedMemberManage.QueryIdentity:output_type -> api.shared.member.IdentityMultiReply
-	29, // 59: api.shared.member.SharedMemberManage.CountIdentity:output_type -> api.apicommon.BigNum
-	33, // 60: api.shared.member.SharedMemberManage.ListIdentity:output_type -> api.shared.member.IdentityListReply
-	29, // 61: api.shared.member.SharedMemberManage.EnableIdentity:output_type -> api.apicommon.BigNum
-	29, // 62: api.shared.member.SharedMemberManage.DisableIdentity:output_type -> api.apicommon.BigNum
-	34, // 63: api.shared.member.SharedMemberManage.RestoreMember:output_type -> api.shared.member.MemberDetailReply
-	34, // 64: api.shared.member.SharedMemberManage.AddMember:output_type -> api.shared.member.MemberDetailReply
-	35, // 65: api.shared.member.SharedMemberManage.BatchAddMember:output_type -> api.shared.member.MemberMultiReply
-	34, // 66: api.shared.member.SharedMemberManage.EditMember:output_type -> api.shared.member.MemberDetailReply
-	35, // 67: api.shared.member.SharedMemberManage.BatchEditMember:output_type -> api.shared.member.MemberMultiReply
-	34, // 68: api.shared.member.SharedMemberManage.DetailMember:output_type -> api.shared.member.MemberDetailReply
-	35, // 69: api.shared.member.SharedMemberManage.MultiMember:output_type -> api.shared.member.MemberMultiReply
-	29, // 70: api.shared.member.SharedMemberManage.DelMember:output_type -> api.apicommon.BigNum
-	34, // 71: api.shared.member.SharedMemberManage.QueryOneMember:output_type -> api.shared.member.MemberDetailReply
-	35, // 72: api.shared.member.SharedMemberManage.QueryMember:output_type -> api.shared.member.MemberMultiReply
-	29, // 73: api.shared.member.SharedMemberManage.CountMember:output_type -> api.apicommon.BigNum
-	36, // 74: api.shared.member.SharedMemberManage.ListMember:output_type -> api.shared.member.MemberListReply
-	29, // 75: api.shared.member.SharedMemberManage.EnableMember:output_type -> api.apicommon.BigNum
-	29, // 76: api.shared.member.SharedMemberManage.DisableMember:output_type -> api.apicommon.BigNum
-	37, // 77: api.shared.member.SharedMemberManage.AddProvider:output_type -> api.shared.member.ProviderDetailReply
-	37, // 78: api.shared.member.SharedMemberManage.EditProvider:output_type -> api.shared.member.ProviderDetailReply
-	37, // 79: api.shared.member.SharedMemberManage.DetailProvider:output_type -> api.shared.member.ProviderDetailReply
-	38, // 80: api.shared.member.SharedMemberManage.MultiProvider:output_type -> api.shared.member.ProviderMultiReply
-	29, // 81: api.shared.member.SharedMemberManage.DelProvider:output_type -> api.apicommon.BigNum
-	37, // 82: api.shared.member.SharedMemberManage.QueryOneProvider:output_type -> api.shared.member.ProviderDetailReply
-	39, // 83: api.shared.member.SharedMemberManage.QueryProvider:output_type -> api.shared.member.ProviderRowsReply
-	29, // 84: api.shared.member.SharedMemberManage.CountProvider:output_type -> api.apicommon.BigNum
-	40, // 85: api.shared.member.SharedMemberManage.ListProvider:output_type -> api.shared.member.ProviderListReply
-	29, // 86: api.shared.member.SharedMemberManage.EnableProvider:output_type -> api.apicommon.BigNum
-	29, // 87: api.shared.member.SharedMemberManage.DisableProvider:output_type -> api.apicommon.BigNum
+	27, // 45: api.shared.member.SharedMemberManage.AddIdentity:output_type -> api.shared.member.IdentityDetailReply
+	27, // 46: api.shared.member.SharedMemberManage.EditIdentity:output_type -> api.shared.member.IdentityDetailReply
+	27, // 47: api.shared.member.SharedMemberManage.DetailIdentity:output_type -> api.shared.member.IdentityDetailReply
+	28, // 48: api.shared.member.SharedMemberManage.MultiIdentity:output_type -> api.shared.member.IdentityMultiReply
+	29, // 49: api.shared.member.SharedMemberManage.DelIdentity:output_type -> api.apicommon.BigNum
+	27, // 50: api.shared.member.SharedMemberManage.QueryOneIdentity:output_type -> api.shared.member.IdentityDetailReply
+	28, // 51: api.shared.member.SharedMemberManage.QueryIdentity:output_type -> api.shared.member.IdentityMultiReply
+	29, // 52: api.shared.member.SharedMemberManage.CountIdentity:output_type -> api.apicommon.BigNum
+	30, // 53: api.shared.member.SharedMemberManage.ListIdentity:output_type -> api.shared.member.IdentityListReply
+	29, // 54: api.shared.member.SharedMemberManage.EnableIdentity:output_type -> api.apicommon.BigNum
+	29, // 55: api.shared.member.SharedMemberManage.DisableIdentity:output_type -> api.apicommon.BigNum
+	31, // 56: api.shared.member.SharedMemberManage.RestoreMember:output_type -> api.shared.member.MemberDetailReply
+	31, // 57: api.shared.member.SharedMemberManage.AddMember:output_type -> api.shared.member.MemberDetailReply
+	32, // 58: api.shared.member.SharedMemberManage.BatchAddMember:output_type -> api.shared.member.MemberMultiReply
+	31, // 59: api.shared.member.SharedMemberManage.EditMember:output_type -> api.shared.member.MemberDetailReply
+	32, // 60: api.shared.member.SharedMemberManage.BatchEditMember:output_type -> api.shared.member.MemberMultiReply
+	31, // 61: api.shared.member.SharedMemberManage.DetailMember:output_type -> api.shared.member.MemberDetailReply
+	32, // 62: api.shared.member.SharedMemberManage.MultiMember:output_type -> api.shared.member.MemberMultiReply
+	29, // 63: api.shared.member.SharedMemberManage.DelMember:output_type -> api.apicommon.BigNum
+	31, // 64: api.shared.member.SharedMemberManage.QueryOneMember:output_type -> api.shared.member.MemberDetailReply
+	32, // 65: api.shared.member.SharedMemberManage.QueryMember:output_type -> api.shared.member.MemberMultiReply
+	29, // 66: api.shared.member.SharedMemberManage.CountMember:output_type -> api.apicommon.BigNum
+	33, // 67: api.shared.member.SharedMemberManage.ListMember:output_type -> api.shared.member.MemberListReply
+	29, // 68: api.shared.member.SharedMemberManage.EnableMember:output_type -> api.apicommon.BigNum
+	29, // 69: api.shared.member.SharedMemberManage.DisableMember:output_type -> api.apicommon.BigNum
+	34, // 70: api.shared.member.SharedMemberManage.DetailThirdAccount:output_type -> api.shared.member.ThirdAccountDetailReply
+	35, // 71: api.shared.member.SharedMemberManage.MultiThirdAccount:output_type -> api.shared.member.ThirdAccountMultiReply
+	29, // 72: api.shared.member.SharedMemberManage.DelThirdAccount:output_type -> api.apicommon.BigNum
+	34, // 73: api.shared.member.SharedMemberManage.QueryOneThirdAccount:output_type -> api.shared.member.ThirdAccountDetailReply
+	35, // 74: api.shared.member.SharedMemberManage.QueryThirdAccount:output_type -> api.shared.member.ThirdAccountMultiReply
+	29, // 75: api.shared.member.SharedMemberManage.CountThirdAccount:output_type -> api.apicommon.BigNum
+	36, // 76: api.shared.member.SharedMemberManage.ListThirdAccount:output_type -> api.shared.member.ThirdAccountListReply
+	37, // 77: api.shared.member.SharedMemberManage.AddThirdAuthProvider:output_type -> api.shared.member.ThirdAuthProviderDetailReply
+	37, // 78: api.shared.member.SharedMemberManage.EditThirdAuthProvider:output_type -> api.shared.member.ThirdAuthProviderDetailReply
+	37, // 79: api.shared.member.SharedMemberManage.DetailThirdAuthProvider:output_type -> api.shared.member.ThirdAuthProviderDetailReply
+	38, // 80: api.shared.member.SharedMemberManage.MultiThirdAuthProvider:output_type -> api.shared.member.ThirdAuthProviderMultiReply
+	29, // 81: api.shared.member.SharedMemberManage.DelThirdAuthProvider:output_type -> api.apicommon.BigNum
+	37, // 82: api.shared.member.SharedMemberManage.QueryOneThirdAuthProvider:output_type -> api.shared.member.ThirdAuthProviderDetailReply
+	39, // 83: api.shared.member.SharedMemberManage.QueryThirdAuthProvider:output_type -> api.shared.member.ThirdAuthProviderRowsReply
+	29, // 84: api.shared.member.SharedMemberManage.CountThirdAuthProvider:output_type -> api.apicommon.BigNum
+	40, // 85: api.shared.member.SharedMemberManage.ListThirdAuthProvider:output_type -> api.shared.member.ThirdAuthProviderListReply
+	29, // 86: api.shared.member.SharedMemberManage.EnableThirdAuthProvider:output_type -> api.apicommon.BigNum
+	29, // 87: api.shared.member.SharedMemberManage.DisableThirdAuthProvider:output_type -> api.apicommon.BigNum
 	44, // [44:88] is the sub-list for method output_type
 	0,  // [0:44] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name

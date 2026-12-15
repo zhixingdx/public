@@ -2025,6 +2025,63 @@ message EditRealmVersionMetadataRequest {
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
 }
 
+message SiteDetailReply {
+  // ID
+  string id = 1;
+  // 站点标题
+  string title = 2;
+  // 站点 Logo
+  string logo = 3;
+  // 仅登记的自有域名
+  repeated string customDomains = 6;
+  // 继承单位名称
+  bool inheritTitle = 7;
+  // 继承单位 Logo
+  bool inheritLogo = 8;
+  // 站点 Web 主题覆盖项
+  google.protobuf.Struct theme = 9;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // 边
+}
+
+message SiteMultiReply {
+  repeated SiteDetailReply data = 1;
+}
+
+message SiteListReply {
+  // 数据
+  repeated SiteDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneSiteRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiSiteRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
+}
+
 message SupplierDetailReply {
   // ID
   string id = 1;

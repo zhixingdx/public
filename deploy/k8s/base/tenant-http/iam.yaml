@@ -1,5 +1,6 @@
 staff:
   GET:
+  - thirdAuthProvider/settings
   - my/menu
   - privateRole/policies
   - role/mergedTree
@@ -21,6 +22,7 @@ staff:
   - department/edit
   - department/query
   - id/create
+  - thirdAuthProvider/save
   - logout
   - password/key
   - privateRole/add

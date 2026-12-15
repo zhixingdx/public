@@ -421,7 +421,7 @@ func (x *OAuthEndpoints) GetUserInfoMethod() string {
 // OAuthFieldMap 定义第三方用户信息 JSON 字段到绑定快照的提取键名。
 type OAuthFieldMap struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	OpenID        string                 `protobuf:"bytes,1,opt,name=openID,proto3" json:"openID,omitempty"`
+	Subject       string                 `protobuf:"bytes,1,opt,name=subject,proto3" json:"subject,omitempty"`
 	UnionID       string                 `protobuf:"bytes,2,opt,name=unionID,proto3" json:"unionID,omitempty"`
 	Nickname      string                 `protobuf:"bytes,3,opt,name=nickname,proto3" json:"nickname,omitempty"`
 	Avatar        string                 `protobuf:"bytes,4,opt,name=avatar,proto3" json:"avatar,omitempty"`
@@ -459,9 +459,9 @@ func (*OAuthFieldMap) Descriptor() ([]byte, []int) {
 	return file_shared_member_v1_plus_message_proto_rawDescGZIP(), []int{5}
 }
 
-func (x *OAuthFieldMap) GetOpenID() string {
+func (x *OAuthFieldMap) GetSubject() string {
 	if x != nil {
-		return x.OpenID
+		return x.Subject
 	}
 	return ""
 }
@@ -551,8 +551,8 @@ func (x *OAuthConfig) GetFieldMap() *OAuthFieldMap {
 // PublicProviderView 是登录页可见的脱敏第三方认证源信息（不含任何密钥、授权范围、回调白名单与内部端点）。
 type PublicProviderView struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Type          string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
-	AppID         string                 `protobuf:"bytes,2,opt,name=appID,proto3" json:"appID,omitempty"`
+	Provider      string                 `protobuf:"bytes,1,opt,name=provider,proto3" json:"provider,omitempty"`
+	ClientID      string                 `protobuf:"bytes,2,opt,name=clientID,proto3" json:"clientID,omitempty"`
 	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
 	Logo          string                 `protobuf:"bytes,4,opt,name=logo,proto3" json:"logo,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -589,16 +589,16 @@ func (*PublicProviderView) Descriptor() ([]byte, []int) {
 	return file_shared_member_v1_plus_message_proto_rawDescGZIP(), []int{7}
 }
 
-func (x *PublicProviderView) GetType() string {
+func (x *PublicProviderView) GetProvider() string {
 	if x != nil {
-		return x.Type
+		return x.Provider
 	}
 	return ""
 }
 
-func (x *PublicProviderView) GetAppID() string {
+func (x *PublicProviderView) GetClientID() string {
 	if x != nil {
-		return x.AppID
+		return x.ClientID
 	}
 	return ""
 }
@@ -1816,7 +1816,7 @@ func (x *LoginByPassportRequest) GetPassportToken() string {
 // LoginByWechatMiniRequest 使用微信小程序 jsCode 登录。
 type LoginByWechatMiniRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	AppID         string                 `protobuf:"bytes,1,opt,name=appID,proto3" json:"appID,omitempty"`
+	ClientID      string                 `protobuf:"bytes,1,opt,name=clientID,proto3" json:"clientID,omitempty"`
 	JsCode        string                 `protobuf:"bytes,2,opt,name=jsCode,proto3" json:"jsCode,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -1852,9 +1852,9 @@ func (*LoginByWechatMiniRequest) Descriptor() ([]byte, []int) {
 	return file_shared_member_v1_plus_message_proto_rawDescGZIP(), []int{23}
 }
 
-func (x *LoginByWechatMiniRequest) GetAppID() string {
+func (x *LoginByWechatMiniRequest) GetClientID() string {
 	if x != nil {
-		return x.AppID
+		return x.ClientID
 	}
 	return ""
 }
@@ -1869,7 +1869,7 @@ func (x *LoginByWechatMiniRequest) GetJsCode() string {
 // LoginByWechatMiniPhoneRequest 使用微信小程序手机号授权码快捷登录。
 type LoginByWechatMiniPhoneRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	AppID         string                 `protobuf:"bytes,1,opt,name=appID,proto3" json:"appID,omitempty"`
+	ClientID      string                 `protobuf:"bytes,1,opt,name=clientID,proto3" json:"clientID,omitempty"`
 	Code          string                 `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
 	BindTicket    string                 `protobuf:"bytes,3,opt,name=bindTicket,proto3" json:"bindTicket,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -1906,9 +1906,9 @@ func (*LoginByWechatMiniPhoneRequest) Descriptor() ([]byte, []int) {
 	return file_shared_member_v1_plus_message_proto_rawDescGZIP(), []int{24}
 }
 
-func (x *LoginByWechatMiniPhoneRequest) GetAppID() string {
+func (x *LoginByWechatMiniPhoneRequest) GetClientID() string {
 	if x != nil {
-		return x.AppID
+		return x.ClientID
 	}
 	return ""
 }
@@ -1930,8 +1930,8 @@ func (x *LoginByWechatMiniPhoneRequest) GetBindTicket() string {
 // GetThirdAuthURLRequest 构造第三方 OAuth 授权跳转链接。
 type GetThirdAuthURLRequest struct {
 	state       protoimpl.MessageState `protogen:"open.v1"`
-	Type        string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
-	AppID       string                 `protobuf:"bytes,2,opt,name=appID,proto3" json:"appID,omitempty"`
+	Provider    string                 `protobuf:"bytes,1,opt,name=provider,proto3" json:"provider,omitempty"`
+	ClientID    string                 `protobuf:"bytes,2,opt,name=clientID,proto3" json:"clientID,omitempty"`
 	RedirectURI string                 `protobuf:"bytes,3,opt,name=redirectURI,proto3" json:"redirectURI,omitempty"`
 	// purpose 取值：login | bind。
 	Purpose       string `protobuf:"bytes,4,opt,name=purpose,proto3" json:"purpose,omitempty"`
@@ -1969,16 +1969,16 @@ func (*GetThirdAuthURLRequest) Descriptor() ([]byte, []int) {
 	return file_shared_member_v1_plus_message_proto_rawDescGZIP(), []int{25}
 }
 
-func (x *GetThirdAuthURLRequest) GetType() string {
+func (x *GetThirdAuthURLRequest) GetProvider() string {
 	if x != nil {
-		return x.Type
+		return x.Provider
 	}
 	return ""
 }
 
-func (x *GetThirdAuthURLRequest) GetAppID() string {
+func (x *GetThirdAuthURLRequest) GetClientID() string {
 	if x != nil {
-		return x.AppID
+		return x.ClientID
 	}
 	return ""
 }
@@ -2053,8 +2053,8 @@ func (x *GetThirdAuthURLReply) GetState() string {
 // LoginByThirdCodeRequest 使用第三方授权回调 code 与 state 登录。
 type LoginByThirdCodeRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Type          string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
-	AppID         string                 `protobuf:"bytes,2,opt,name=appID,proto3" json:"appID,omitempty"`
+	Provider      string                 `protobuf:"bytes,1,opt,name=provider,proto3" json:"provider,omitempty"`
+	ClientID      string                 `protobuf:"bytes,2,opt,name=clientID,proto3" json:"clientID,omitempty"`
 	Code          string                 `protobuf:"bytes,3,opt,name=code,proto3" json:"code,omitempty"`
 	State         string                 `protobuf:"bytes,4,opt,name=state,proto3" json:"state,omitempty"`
 	RedirectURI   string                 `protobuf:"bytes,5,opt,name=redirectURI,proto3" json:"redirectURI,omitempty"`
@@ -2092,16 +2092,16 @@ func (*LoginByThirdCodeRequest) Descriptor() ([]byte, []int) {
 	return file_shared_member_v1_plus_message_proto_rawDescGZIP(), []int{27}
 }
 
-func (x *LoginByThirdCodeRequest) GetType() string {
+func (x *LoginByThirdCodeRequest) GetProvider() string {
 	if x != nil {
-		return x.Type
+		return x.Provider
 	}
 	return ""
 }
 
-func (x *LoginByThirdCodeRequest) GetAppID() string {
+func (x *LoginByThirdCodeRequest) GetClientID() string {
 	if x != nil {
-		return x.AppID
+		return x.ClientID
 	}
 	return ""
 }
@@ -2558,8 +2558,8 @@ func (x *BindMyPassportRequest) GetPassportToken() string {
 type MyBindingView struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Type          string                 `protobuf:"bytes,2,opt,name=type,proto3" json:"type,omitempty"`
-	AppID         string                 `protobuf:"bytes,3,opt,name=appID,proto3" json:"appID,omitempty"`
+	Provider      string                 `protobuf:"bytes,2,opt,name=provider,proto3" json:"provider,omitempty"`
+	ClientID      string                 `protobuf:"bytes,3,opt,name=clientID,proto3" json:"clientID,omitempty"`
 	Nickname      string                 `protobuf:"bytes,4,opt,name=nickname,proto3" json:"nickname,omitempty"`
 	Avatar        string                 `protobuf:"bytes,5,opt,name=avatar,proto3" json:"avatar,omitempty"`
 	LastLoginTime *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=lastLoginTime,proto3" json:"lastLoginTime,omitempty"`
@@ -2605,16 +2605,16 @@ func (x *MyBindingView) GetId() string {
 	return ""
 }
 
-func (x *MyBindingView) GetType() string {
+func (x *MyBindingView) GetProvider() string {
 	if x != nil {
-		return x.Type
+		return x.Provider
 	}
 	return ""
 }
 
-func (x *MyBindingView) GetAppID() string {
+func (x *MyBindingView) GetClientID() string {
 	if x != nil {
-		return x.AppID
+		return x.ClientID
 	}
 	return ""
 }
@@ -2696,8 +2696,8 @@ func (x *ListMyBindingsReply) GetData() []*MyBindingView {
 type BindMyThirdRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	BindTicket    string                 `protobuf:"bytes,1,opt,name=bindTicket,proto3" json:"bindTicket,omitempty"`
-	Type          string                 `protobuf:"bytes,2,opt,name=type,proto3" json:"type,omitempty"`
-	AppID         string                 `protobuf:"bytes,3,opt,name=appID,proto3" json:"appID,omitempty"`
+	Provider      string                 `protobuf:"bytes,2,opt,name=provider,proto3" json:"provider,omitempty"`
+	ClientID      string                 `protobuf:"bytes,3,opt,name=clientID,proto3" json:"clientID,omitempty"`
 	Code          string                 `protobuf:"bytes,4,opt,name=code,proto3" json:"code,omitempty"`
 	State         string                 `protobuf:"bytes,5,opt,name=state,proto3" json:"state,omitempty"`
 	RedirectURI   string                 `protobuf:"bytes,6,opt,name=redirectURI,proto3" json:"redirectURI,omitempty"`
@@ -2742,16 +2742,16 @@ func (x *BindMyThirdRequest) GetBindTicket() string {
 	return ""
 }
 
-func (x *BindMyThirdRequest) GetType() string {
+func (x *BindMyThirdRequest) GetProvider() string {
 	if x != nil {
-		return x.Type
+		return x.Provider
 	}
 	return ""
 }
 
-func (x *BindMyThirdRequest) GetAppID() string {
+func (x *BindMyThirdRequest) GetClientID() string {
 	if x != nil {
-		return x.AppID
+		return x.ClientID
 	}
 	return ""
 }
@@ -3399,19 +3399,19 @@ const file_shared_member_v1_plus_message_proto_rawDesc = "" +
 	"\btokenURL\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aR\btokenURL\x12*\n" +
 	"\vuserInfoURL\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aR\vuserInfoURL\x12)\n" +
 	"\vtokenMethod\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x0fR\vtokenMethod\x12/\n" +
-	"\x0euserInfoMethod\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18\x0fR\x0euserInfoMethod\"\x99\x01\n" +
-	"\rOAuthFieldMap\x12\x1f\n" +
-	"\x06openID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\x06openID\x12!\n" +
+	"\x0euserInfoMethod\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18\x0fR\x0euserInfoMethod\"\x9b\x01\n" +
+	"\rOAuthFieldMap\x12!\n" +
+	"\asubject\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\asubject\x12!\n" +
 	"\aunionID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(?R\aunionID\x12#\n" +
 	"\bnickname\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18?R\bnickname\x12\x1f\n" +
 	"\x06avatar\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18?R\x06avatar\"\xb0\x01\n" +
 	"\vOAuthConfig\x12\"\n" +
 	"\abaseURL\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aR\abaseURL\x12?\n" +
 	"\tendpoints\x18\x02 \x01(\v2!.api.shared.member.OAuthEndpointsR\tendpoints\x12<\n" +
-	"\bfieldMap\x18\x03 \x01(\v2 .api.shared.member.OAuthFieldMapR\bfieldMap\"f\n" +
-	"\x12PublicProviderView\x12\x12\n" +
-	"\x04type\x18\x01 \x01(\tR\x04type\x12\x14\n" +
-	"\x05appID\x18\x02 \x01(\tR\x05appID\x12\x12\n" +
+	"\bfieldMap\x18\x03 \x01(\v2 .api.shared.member.OAuthFieldMapR\bfieldMap\"t\n" +
+	"\x12PublicProviderView\x12\x1a\n" +
+	"\bprovider\x18\x01 \x01(\tR\bprovider\x12\x1a\n" +
+	"\bclientID\x18\x02 \x01(\tR\bclientID\x12\x12\n" +
 	"\x04name\x18\x03 \x01(\tR\x04name\x12\x12\n" +
 	"\x04logo\x18\x04 \x01(\tR\x04logo\"\xd1\x01\n" +
 	"\x15PublicAuthConfigReply\x12=\n" +
@@ -3529,30 +3529,30 @@ const file_shared_member_v1_plus_message_proto_rawDesc = "" +
 	"\xbaH\ar\x05\x10\x01\x18\x80 R\bpassword\"J\n" +
 	"\x16LoginByPassportRequest\x120\n" +
 	"\rpassportToken\x18\x01 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\x80 R\rpassportToken\"_\n" +
-	"\x18LoginByWechatMiniRequest\x12\x1f\n" +
-	"\x05appID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x05appID\x12\"\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80 R\rpassportToken\"e\n" +
+	"\x18LoginByWechatMiniRequest\x12%\n" +
+	"\bclientID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\bclientID\x12\"\n" +
 	"\x06jsCode\x18\x02 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\x06jsCode\"\x89\x01\n" +
-	"\x1dLoginByWechatMiniPhoneRequest\x12\x1f\n" +
-	"\x05appID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x05appID\x12\x1e\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\x06jsCode\"\x8f\x01\n" +
+	"\x1dLoginByWechatMiniPhoneRequest\x12%\n" +
+	"\bclientID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\bclientID\x12\x1e\n" +
 	"\x04code\x18\x02 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\x04code\x12'\n" +
 	"\n" +
 	"bindTicket\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\n" +
-	"bindTicket\"\xa9\x01\n" +
-	"\x16GetThirdAuthURLRequest\x12\x1d\n" +
-	"\x04type\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x1fR\x04type\x12\x1f\n" +
-	"\x05appID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x05appID\x12,\n" +
+	"bindTicket\"\xb7\x01\n" +
+	"\x16GetThirdAuthURLRequest\x12%\n" +
+	"\bprovider\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x1fR\bprovider\x12%\n" +
+	"\bclientID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\bclientID\x12,\n" +
 	"\vredirectURI\x18\x03 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\xff\aR\vredirectURI\x12!\n" +
 	"\apurpose\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x0fR\apurpose\"P\n" +
 	"\x14GetThirdAuthURLReply\x12\"\n" +
 	"\fauthorizeURL\x18\x01 \x01(\tR\fauthorizeURL\x12\x14\n" +
-	"\x05state\x18\x02 \x01(\tR\x05state\"\xc7\x01\n" +
-	"\x17LoginByThirdCodeRequest\x12\x1d\n" +
-	"\x04type\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x1fR\x04type\x12\x1f\n" +
-	"\x05appID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x05appID\x12\x1e\n" +
+	"\x05state\x18\x02 \x01(\tR\x05state\"\xd5\x01\n" +
+	"\x17LoginByThirdCodeRequest\x12%\n" +
+	"\bprovider\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x1fR\bprovider\x12%\n" +
+	"\bclientID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\bclientID\x12\x1e\n" +
 	"\x04code\x18\x03 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\x80\bR\x04code\x12 \n" +
 	"\x05state\x18\x04 \x01(\tB\n" +
@@ -3595,11 +3595,11 @@ const file_shared_member_v1_plus_message_proto_rawDesc = "" +
 	"\x04code\x18\x05 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x10R\x04code\"I\n" +
 	"\x15BindMyPassportRequest\x120\n" +
 	"\rpassportToken\x18\x01 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\x80 R\rpassportToken\"\xfb\x01\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80 R\rpassportToken\"\x89\x02\n" +
 	"\rMyBindingView\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
-	"\x04type\x18\x02 \x01(\tR\x04type\x12\x14\n" +
-	"\x05appID\x18\x03 \x01(\tR\x05appID\x12\x1a\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
+	"\bprovider\x18\x02 \x01(\tR\bprovider\x12\x1a\n" +
+	"\bclientID\x18\x03 \x01(\tR\bclientID\x12\x1a\n" +
 	"\bnickname\x18\x04 \x01(\tR\bnickname\x12\x16\n" +
 	"\x06avatar\x18\x05 \x01(\tR\x06avatar\x12@\n" +
 	"\rlastLoginTime\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\rlastLoginTime\x12:\n" +
@@ -3607,13 +3607,13 @@ const file_shared_member_v1_plus_message_proto_rawDesc = "" +
 	"createTime\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"createTime\"K\n" +
 	"\x13ListMyBindingsReply\x124\n" +
-	"\x04data\x18\x01 \x03(\v2 .api.shared.member.MyBindingViewR\x04data\"\xe3\x01\n" +
+	"\x04data\x18\x01 \x03(\v2 .api.shared.member.MyBindingViewR\x04data\"\xf1\x01\n" +
 	"\x12BindMyThirdRequest\x12'\n" +
 	"\n" +
 	"bindTicket\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\n" +
-	"bindTicket\x12\x1b\n" +
-	"\x04type\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x1fR\x04type\x12\x1d\n" +
-	"\x05appID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(?R\x05appID\x12\x1c\n" +
+	"bindTicket\x12#\n" +
+	"\bprovider\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x1fR\bprovider\x12#\n" +
+	"\bclientID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(?R\bclientID\x12\x1c\n" +
 	"\x04code\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\x80\bR\x04code\x12\x1e\n" +
 	"\x05state\x18\x05 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\x05state\x12*\n" +
 	"\vredirectURI\x18\x06 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aR\vredirectURI\"1\n" +

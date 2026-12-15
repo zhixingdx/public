@@ -11,6 +11,16 @@ import "google/api/annotations.proto";
 import "apicommon/v1/common.proto";
 
 service BaseTenantManagePlus {
+  // 获取单位站点品牌
+  rpc GetManagedSite(ManageSiteRequest) returns (SiteSettingsReply) {
+    option (google.api.http) = {get: "/api/base/tenant/manage/site/settings"};
+  }
+
+  // 编辑单位站点品牌
+  rpc EditManagedSite(EditManagedSiteRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {post: "/api/base/tenant/manage/site/edit" body: "*"};
+  }
+
   // 部署初始化专用 gRPC。固定 ID 已存在时复用，保留线上资料与启停状态。
   rpc EnsureInitTenant(InitTenantRequest) returns (api.apicommon.Bool);
 

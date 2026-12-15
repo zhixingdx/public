@@ -496,3 +496,58 @@ message AssignedTenantAdmin {
   string staffID = 1;
   string username = 2;
 }
+
+// 员工登录应用的管理投影。回调地址由部署模板生成。
+message ThirdAuthProviderSettings {
+  string provider = 1;
+  string name = 2;
+  ThirdAuthProviderOptions options = 3;
+  string clientID = 4;
+  bool configured = 5;
+  bool switch = 6;
+  repeated string redirectURLs = 7;
+  string id = 8;
+  string protocol = 9;
+  string issuer = 10;
+  bool autoCreate = 11;
+  bool tenantExclusive = 12;
+}
+
+// 服务商连接参数只存公开标识，端点和字段映射由 IAM 维护。
+message ThirdAuthProviderOptions {
+  ThirdAuthProviderAnyCross anyCross = 1;
+  map<string, string> userFields = 2;
+}
+
+message ThirdAuthProviderAnyCross {
+  string connectionID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 128}];
+}
+
+message ThirdAuthProviderSettingsReply { repeated ThirdAuthProviderSettings data = 1; }
+
+// 新建时不传 id，编辑时连接和应用身份不可变，密钥留空保留。
+message SaveThirdAuthProviderRequest {
+  string provider = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 31}];
+  ThirdAuthProviderOptions options = 2 [(buf.validate.field).required = true];
+  string clientID = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
+  string clientSecret = 4 [(buf.validate.field).string = {max_bytes: 2047}];
+  bool switch = 5;
+  string id = 6 [(buf.validate.field).string = {max_bytes: 63}];
+  string protocol = 8;
+  string issuer = 9 [(buf.validate.field).string = {max_bytes: 400}];
+  bool autoCreate = 10;
+  bool tenantExclusive = 11;
+  string name = 7 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 128}];
+}
+
+// 使用当前站点登记的回调地址发起第三方授权。
+message GetThirdAuthURLRequest {
+  string provider = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 31}];
+  string clientID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
+  string redirectURI = 3 [(buf.validate.field).string = {min_len: 1, max_len: 1023}];
+}
+
+message GetThirdAuthURLReply {
+  string authorizeURL = 1;
+  string state = 2;
+}

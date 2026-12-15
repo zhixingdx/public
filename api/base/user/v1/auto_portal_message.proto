@@ -529,7 +529,21 @@ message AuthPortalListReply {
   int32 totalPages = 5;
 }
 
-message AddAuthThirdOAuthPortalRequest {
+// 添加字段相同 使用 AddThirdAccountRequest
+
+// 编辑字段相同 使用 ThirdAccountEditRequest
+
+// 查询字段相同 使用 ThirdAccountQueryRequest
+
+// 查询字段相同 使用 ListThirdAccountRequest
+
+// 添加字段相同 使用 AddThirdAccountSyncItemRequest
+
+// 查询字段相同 使用 ThirdAccountSyncItemQueryRequest
+
+// 查询字段相同 使用 ListThirdAccountSyncItemRequest
+
+message AddThirdAuthProviderPortalRequest {
   // [必填] 提供商
   string provider = 2 [
     (buf.validate.field).required = true,
@@ -563,13 +577,19 @@ message AddAuthThirdOAuthPortalRequest {
   ThirdOAuthUserFields userFields = 13;
   // 第三方账号自动关联字段（按顺序，仅支持 idCard、phone、mail）
   repeated string autoLinkFields = 14;
+  // 认证协议
+  string protocol = 15;
+  // 身份发行方
+  optional string issuer = 16;
+  // 允许首次登录创建账号
+  bool autoCreate = 17;
 }
 
-message BatchAddAuthThirdOAuthPortalRequest {
-  repeated AddAuthThirdOAuthPortalRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
+message BatchAddThirdAuthProviderPortalRequest {
+  repeated AddThirdAuthProviderPortalRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
-message EditAuthThirdOAuthPortalRequest {
+message EditThirdAuthProviderPortalRequest {
   // ID
   string id = 1;
   // 提供商
@@ -600,13 +620,19 @@ message EditAuthThirdOAuthPortalRequest {
   repeated string autoLinkFields = 14;
   // 第三方账号自动关联字段（按顺序，仅支持 idCard、phone、mail） 为空时忽略更新
   bool autoLinkFieldsIgnoreUpdateIfEmpty = 781;
+  // 认证协议
+  optional string protocol = 15;
+  // 身份发行方
+  optional string issuer = 16;
+  // 允许首次登录创建账号
+  optional bool autoCreate = 17;
 }
 
-message BatchEditAuthThirdOAuthPortalRequest {
-  repeated EditAuthThirdOAuthPortalRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
+message BatchEditThirdAuthProviderPortalRequest {
+  repeated EditThirdAuthProviderPortalRequest data = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
-message QueryAuthThirdOAuthPortalRequest {
+message QueryThirdAuthProviderPortalRequest {
   // ID
   optional string id = 1;
   // 提供商
@@ -615,6 +641,12 @@ message QueryAuthThirdOAuthPortalRequest {
   optional string clientID = 3;
   // 登录入口名称
   optional string name = 6;
+  // 认证协议
+  optional string protocol = 15;
+  // 身份发行方
+  optional string issuer = 16;
+  // 允许首次登录创建账号
+  optional bool autoCreate = 17;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
@@ -656,7 +688,7 @@ message QueryAuthThirdOAuthPortalRequest {
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
-message ListAuthThirdOAuthPortalRequest {
+message ListThirdAuthProviderPortalRequest {
   // ID
   optional string id = 1;
   // 提供商
@@ -665,6 +697,12 @@ message ListAuthThirdOAuthPortalRequest {
   optional string clientID = 3;
   // 登录入口名称
   optional string name = 6;
+  // 认证协议
+  optional string protocol = 15;
+  // 身份发行方
+  optional string issuer = 16;
+  // 允许首次登录创建账号
+  optional bool autoCreate = 17;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
@@ -706,7 +744,7 @@ message ListAuthThirdOAuthPortalRequest {
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
-message AuthThirdOAuthPortalDetailReply {
+message ThirdAuthProviderPortalDetailReply {
   // ID
   string id = 1;
   // 提供商
@@ -733,6 +771,12 @@ message AuthThirdOAuthPortalDetailReply {
   ThirdOAuthUserFields userFields = 13;
   // 第三方账号自动关联字段（按顺序，仅支持 idCard、phone、mail）
   repeated string autoLinkFields = 14;
+  // 认证协议
+  string protocol = 15;
+  // 身份发行方
+  optional string issuer = 16;
+  // 允许首次登录创建账号
+  bool autoCreate = 17;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -741,11 +785,11 @@ message AuthThirdOAuthPortalDetailReply {
   // 边
 }
 
-message AuthThirdOAuthPortalMultiReply {
-  repeated AuthThirdOAuthPortalDetailReply data = 1;
+message ThirdAuthProviderPortalMultiReply {
+  repeated ThirdAuthProviderPortalDetailReply data = 1;
 }
 
-message AuthThirdOAuthPortalRowsItem {
+message ThirdAuthProviderPortalRowsItem {
   // ID
   string id = 1;
   // 提供商
@@ -762,6 +806,12 @@ message AuthThirdOAuthPortalRowsItem {
   optional string scope = 8;
   // 允许的回调地址
   repeated string redirectURLs = 9;
+  // 认证协议
+  string protocol = 15;
+  // 身份发行方
+  optional string issuer = 16;
+  // 允许首次登录创建账号
+  bool autoCreate = 17;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -770,31 +820,17 @@ message AuthThirdOAuthPortalRowsItem {
   // 边
 }
 
-message AuthThirdOAuthPortalRowsReply {
-  repeated AuthThirdOAuthPortalRowsItem data = 1;
+message ThirdAuthProviderPortalRowsReply {
+  repeated ThirdAuthProviderPortalRowsItem data = 1;
 }
 
-message AuthThirdOAuthPortalListReply {
-  repeated AuthThirdOAuthPortalRowsItem data = 1;
+message ThirdAuthProviderPortalListReply {
+  repeated ThirdAuthProviderPortalRowsItem data = 1;
   int32 page = 2;
   int32 pageSize = 3;
   int64 count = 4;
   int32 totalPages = 5;
 }
-
-// 添加字段相同 使用 AddThirdAccountSyncItemRequest
-
-// 查询字段相同 使用 ThirdAccountSyncItemQueryRequest
-
-// 查询字段相同 使用 ListThirdAccountSyncItemRequest
-
-// 添加字段相同 使用 AddThirdOAuthAccountRequest
-
-// 编辑字段相同 使用 ThirdOAuthAccountEditRequest
-
-// 查询字段相同 使用 ThirdOAuthAccountQueryRequest
-
-// 查询字段相同 使用 ListThirdOAuthAccountRequest
 
 message AddUserPortalRequest {
   // 名称

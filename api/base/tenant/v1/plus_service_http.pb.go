@@ -21,7 +21,9 @@ const _ = http.SupportPackageIsVersion3
 
 const OperationBaseTenantManagePlusApproveJoin = "/api.base.tenant.BaseTenantManagePlus/ApproveJoin"
 const OperationBaseTenantManagePlusCancelJoinOpening = "/api.base.tenant.BaseTenantManagePlus/CancelJoinOpening"
+const OperationBaseTenantManagePlusEditManagedSite = "/api.base.tenant.BaseTenantManagePlus/EditManagedSite"
 const OperationBaseTenantManagePlusGetKindsMap = "/api.base.tenant.BaseTenantManagePlus/GetKindsMap"
+const OperationBaseTenantManagePlusGetManagedSite = "/api.base.tenant.BaseTenantManagePlus/GetManagedSite"
 const OperationBaseTenantManagePlusGetSelectableParentTenants = "/api.base.tenant.BaseTenantManagePlus/GetSelectableParentTenants"
 const OperationBaseTenantManagePlusGetSupplierOptions = "/api.base.tenant.BaseTenantManagePlus/GetSupplierOptions"
 const OperationBaseTenantManagePlusRetryJoinOpening = "/api.base.tenant.BaseTenantManagePlus/RetryJoinOpening"
@@ -31,8 +33,12 @@ type BaseTenantManagePlusHTTPServer interface {
 	ApproveJoin(context.Context, *ApproveJoinRequest) (*v1.Bool, error)
 	// CancelJoinOpening 取消尚未授予管理员的开通，保留申请历史和停用租户。
 	CancelJoinOpening(context.Context, *ChangeJoinOpeningRequest) (*v1.Bool, error)
+	// EditManagedSite 编辑单位站点品牌
+	EditManagedSite(context.Context, *EditManagedSiteRequest) (*emptypb.Empty, error)
 	// GetKindsMap [免权限] 获取租户类型
 	GetKindsMap(context.Context, *emptypb.Empty) (*v1.StrMap, error)
+	// GetManagedSite 获取单位站点品牌
+	GetManagedSite(context.Context, *ManageSiteRequest) (*SiteSettingsReply, error)
 	// GetSelectableParentTenants 查询可选择的上级单位
 	GetSelectableParentTenants(context.Context, *SelectableParentTenantsRequest) (*TenantRelationBriefMultiReply, error)
 	// GetSupplierOptions 获取供应商绑定的值选项
@@ -43,12 +49,52 @@ type BaseTenantManagePlusHTTPServer interface {
 
 func RegisterBaseTenantManagePlusHTTPServer(s *http.Server, srv BaseTenantManagePlusHTTPServer) {
 	r := s.Route("/")
+	r.Handle("GET", "/api/base/tenant/manage/site/settings", _BaseTenantManagePlus_GetManagedSite0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/tenant/manage/site/edit", _BaseTenantManagePlus_EditManagedSite0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/tenant/manage/kinds", _BaseTenantManagePlus_GetKindsMap1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/tenant/manage/tenant/join/approve", _BaseTenantManagePlus_ApproveJoin0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/tenant/manage/tenant/join/retryOpening", _BaseTenantManagePlus_RetryJoinOpening0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/tenant/manage/tenant/join/cancelOpening", _BaseTenantManagePlus_CancelJoinOpening0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/tenant/manage/tenant/selectableParents", _BaseTenantManagePlus_GetSelectableParentTenants0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/tenant/manage/supplier/options", _BaseTenantManagePlus_GetSupplierOptions0_HTTP_Handler(srv))
+}
+
+func _BaseTenantManagePlus_GetManagedSite0_HTTP_Handler(srv BaseTenantManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ManageSiteRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseTenantManagePlusGetManagedSite)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetManagedSite(ctx, req.(*ManageSiteRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SiteSettingsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseTenantManagePlus_EditManagedSite0_HTTP_Handler(srv BaseTenantManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditManagedSiteRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseTenantManagePlusEditManagedSite)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditManagedSite(ctx, req.(*EditManagedSiteRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*emptypb.Empty)
+		return ctx.Result(200, reply)
+	}
 }
 
 func _BaseTenantManagePlus_GetKindsMap1_HTTP_Handler(srv BaseTenantManagePlusHTTPServer) func(ctx http.Context) error {
@@ -170,8 +216,12 @@ type BaseTenantManagePlusHTTPClient interface {
 	ApproveJoin(ctx context.Context, req *ApproveJoinRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// CancelJoinOpening 取消尚未授予管理员的开通，保留申请历史和停用租户。
 	CancelJoinOpening(ctx context.Context, req *ChangeJoinOpeningRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	// EditManagedSite 编辑单位站点品牌
+	EditManagedSite(ctx context.Context, req *EditManagedSiteRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	// GetKindsMap [免权限] 获取租户类型
 	GetKindsMap(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.StrMap, err error)
+	// GetManagedSite 获取单位站点品牌
+	GetManagedSite(ctx context.Context, req *ManageSiteRequest, opts ...http.CallOption) (rsp *SiteSettingsReply, err error)
 	// GetSelectableParentTenants 查询可选择的上级单位
 	GetSelectableParentTenants(ctx context.Context, req *SelectableParentTenantsRequest, opts ...http.CallOption) (rsp *TenantRelationBriefMultiReply, err error)
 	// GetSupplierOptions 获取供应商绑定的值选项
@@ -224,6 +274,24 @@ func (c *BaseTenantManagePlusHTTPClientImpl) CancelJoinOpening(ctx context.Conte
 	return &out, nil
 }
 
+// EditManagedSite 编辑单位站点品牌
+func (c *BaseTenantManagePlusHTTPClientImpl) EditManagedSite(ctx context.Context, in *EditManagedSiteRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
+	var out emptypb.Empty
+	pattern := "/api/base/tenant/manage/site/edit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseTenantManagePlusEditManagedSite),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // GetKindsMap [免权限] 获取租户类型
 func (c *BaseTenantManagePlusHTTPClientImpl) GetKindsMap(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.StrMap, error) {
 	var out v1.StrMap
@@ -232,6 +300,23 @@ func (c *BaseTenantManagePlusHTTPClientImpl) GetKindsMap(ctx context.Context, in
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationBaseTenantManagePlusGetKindsMap),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetManagedSite 获取单位站点品牌
+func (c *BaseTenantManagePlusHTTPClientImpl) GetManagedSite(ctx context.Context, in *ManageSiteRequest, opts ...http.CallOption) (*SiteSettingsReply, error) {
+	var out SiteSettingsReply
+	pattern := "/api/base/tenant/manage/site/settings"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationBaseTenantManagePlusGetManagedSite),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)

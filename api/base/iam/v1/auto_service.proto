@@ -815,30 +815,30 @@ service BaseIamManage {
   }
 
   // 获取第三方 OAuth 员工账号绑定详情
-  rpc DetailThirdOAuthStaffAccount(OneThirdOAuthStaffAccountRequest) returns (ThirdOAuthStaffAccountDetailReply) {
-    option (google.api.http) = {get: "/api/base/iam/manage/thirdOAuthStaffAccount/detail"};
+  rpc DetailThirdAccount(OneThirdAccountRequest) returns (ThirdAccountDetailReply) {
+    option (google.api.http) = {get: "/api/base/iam/manage/thirdAccount/detail"};
   }
 
   // 查询第三方 OAuth 员工账号绑定
-  rpc QueryThirdOAuthStaffAccount(QueryThirdOAuthStaffAccountRequest) returns (ThirdOAuthStaffAccountMultiReply) {
+  rpc QueryThirdAccount(QueryThirdAccountRequest) returns (ThirdAccountMultiReply) {
     option (google.api.http) = {
-      post: "/api/base/iam/manage/thirdOAuthStaffAccount/query"
+      post: "/api/base/iam/manage/thirdAccount/query"
       body: "*"
     };
   }
 
   // 查询第三方 OAuth 员工账号绑定数量
-  rpc CountThirdOAuthStaffAccount(QueryThirdOAuthStaffAccountRequest) returns (api.apicommon.BigNum) {
+  rpc CountThirdAccount(QueryThirdAccountRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
-      post: "/api/base/iam/manage/thirdOAuthStaffAccount/count"
+      post: "/api/base/iam/manage/thirdAccount/count"
       body: "*"
     };
   }
 
   // 获取第三方 OAuth 员工账号绑定列表
-  rpc ListThirdOAuthStaffAccount(ListThirdOAuthStaffAccountRequest) returns (ThirdOAuthStaffAccountListReply) {
+  rpc ListThirdAccount(ListThirdAccountRequest) returns (ThirdAccountListReply) {
     option (google.api.http) = {
-      post: "/api/base/iam/manage/thirdOAuthStaffAccount/list"
+      post: "/api/base/iam/manage/thirdAccount/list"
       body: "*"
     };
   }

@@ -30,7 +30,7 @@ var File_base_user_v1_auto_service_proto protoreflect.FileDescriptor
 
 const file_base_user_v1_auto_service_proto_rawDesc = "" +
 	"\n" +
-	"\x1fbase/user/v1/auto_service.proto\x12\rapi.base.user\x1a\x19apicommon/v1/common.proto\x1a\x1fbase/user/v1/auto_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\x87C\n" +
+	"\x1fbase/user/v1/auto_service.proto\x12\rapi.base.user\x1a\x19apicommon/v1/common.proto\x1a\x1fbase/user/v1/auto_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\xf8B\n" +
 	"\x0eBaseUserManage\x12[\n" +
 	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"$\x82\xd3\xe4\x93\x02\x1e\x12\x1c/api/base/user/manage/health\x12o\n" +
 	"\x06AddApp\x12\x1c.api.base.user.AddAppRequest\x1a\x1d.api.base.user.AppDetailReply\"(\x82\xd3\xe4\x93\x02\":\x01*\"\x1d/api/base/user/manage/app/add\x12r\n" +
@@ -54,28 +54,28 @@ const file_base_user_v1_auto_service_proto_rawDesc = "" +
 	"\x13SetAppCacheByDomain\x12$.api.base.user.OneAppByDomainRequest\x1a\x13.api.apicommon.Bool\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/user/manage/app/setCacheByDomain\x12\x94\x01\n" +
 	"\x14MGetAppCacheByDomain\x12&.api.base.user.MultiAppByDomainRequest\x1a\x1c.api.base.user.AppMultiReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/user/manage/app/mGetCacheByDomain\x12\x8b\x01\n" +
 	"\x14MSetAppCacheByDomain\x12&.api.base.user.MultiAppByDomainRequest\x1a\x13.api.apicommon.Bool\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/user/manage/app/mSetCacheByDomain\x12\x89\x01\n" +
-	"\x13DelAppCacheByDomain\x12&.api.base.user.MultiAppByDomainRequest\x1a\x13.api.apicommon.Bool\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/user/manage/app/delCacheByDomain\x12\x9b\x01\n" +
-	"\x11AddAuthThirdOAuth\x12'.api.base.user.AddAuthThirdOAuthRequest\x1a(.api.base.user.AuthThirdOAuthDetailReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/user/manage/authThirdOAuth/add\x12\x9e\x01\n" +
-	"\x12EditAuthThirdOAuth\x12(.api.base.user.EditAuthThirdOAuthRequest\x1a(.api.base.user.AuthThirdOAuthDetailReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/user/manage/authThirdOAuth/edit\x12\x9e\x01\n" +
-	"\x14DetailAuthThirdOAuth\x12'.api.base.user.OneAuthThirdOAuthRequest\x1a(.api.base.user.AuthThirdOAuthDetailReply\"3\x82\xd3\xe4\x93\x02-\x12+/api/base/user/manage/authThirdOAuth/detail\x12\x9d\x01\n" +
-	"\x13MultiAuthThirdOAuth\x12).api.base.user.MultiAuthThirdOAuthRequest\x1a'.api.base.user.AuthThirdOAuthMultiReply\"2\x82\xd3\xe4\x93\x02,\x12*/api/base/user/manage/authThirdOAuth/multi\x12\x8a\x01\n" +
-	"\x11DelAuthThirdOAuth\x12).api.base.user.MultiAuthThirdOAuthRequest\x1a\x15.api.apicommon.BigNum\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/user/manage/authThirdOAuth/del\x12\xa7\x01\n" +
-	"\x16QueryOneAuthThirdOAuth\x12).api.base.user.QueryAuthThirdOAuthRequest\x1a(.api.base.user.AuthThirdOAuthDetailReply\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/base/user/manage/authThirdOAuth/queryOne\x12\x9f\x01\n" +
-	"\x13QueryAuthThirdOAuth\x12).api.base.user.QueryAuthThirdOAuthRequest\x1a&.api.base.user.AuthThirdOAuthRowsReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/user/manage/authThirdOAuth/query\x12\x8e\x01\n" +
-	"\x13CountAuthThirdOAuth\x12).api.base.user.QueryAuthThirdOAuthRequest\x1a\x15.api.apicommon.BigNum\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/user/manage/authThirdOAuth/count\x12\x9c\x01\n" +
-	"\x12ListAuthThirdOAuth\x12(.api.base.user.ListAuthThirdOAuthRequest\x1a&.api.base.user.AuthThirdOAuthListReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/user/manage/authThirdOAuth/list\x12\x90\x01\n" +
-	"\x14EnableAuthThirdOAuth\x12).api.base.user.MultiAuthThirdOAuthRequest\x1a\x15.api.apicommon.BigNum\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/user/manage/authThirdOAuth/enable\x12\x92\x01\n" +
-	"\x15DisableAuthThirdOAuth\x12).api.base.user.MultiAuthThirdOAuthRequest\x1a\x15.api.apicommon.BigNum\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/base/user/manage/authThirdOAuth/disable\x12\xb3\x01\n" +
+	"\x13DelAppCacheByDomain\x12&.api.base.user.MultiAppByDomainRequest\x1a\x13.api.apicommon.Bool\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/user/manage/app/delCacheByDomain\x12\x93\x01\n" +
+	"\x0fAddThirdAccount\x12%.api.base.user.AddThirdAccountRequest\x1a&.api.base.user.ThirdAccountDetailReply\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/base/user/manage/thirdAccount/add\x12\xa1\x01\n" +
+	"\x14BatchAddThirdAccount\x12*.api.base.user.BatchAddThirdAccountRequest\x1a%.api.base.user.ThirdAccountMultiReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/user/manage/thirdAccount/batchAdd\x12\x96\x01\n" +
+	"\x10EditThirdAccount\x12&.api.base.user.EditThirdAccountRequest\x1a&.api.base.user.ThirdAccountDetailReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/user/manage/thirdAccount/edit\x12\x96\x01\n" +
+	"\x12DetailThirdAccount\x12%.api.base.user.OneThirdAccountRequest\x1a&.api.base.user.ThirdAccountDetailReply\"1\x82\xd3\xe4\x93\x02+\x12)/api/base/user/manage/thirdAccount/detail\x12\x98\x01\n" +
+	"\x11QueryThirdAccount\x12'.api.base.user.QueryThirdAccountRequest\x1a%.api.base.user.ThirdAccountMultiReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/user/manage/thirdAccount/query\x12\x88\x01\n" +
+	"\x11CountThirdAccount\x12'.api.base.user.QueryThirdAccountRequest\x1a\x15.api.apicommon.BigNum\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/user/manage/thirdAccount/count\x12\x94\x01\n" +
+	"\x10ListThirdAccount\x12&.api.base.user.ListThirdAccountRequest\x1a$.api.base.user.ThirdAccountListReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/user/manage/thirdAccount/list\x12\xb3\x01\n" +
 	"\x17AddThirdAccountSyncItem\x12-.api.base.user.AddThirdAccountSyncItemRequest\x1a..api.base.user.ThirdAccountSyncItemDetailReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/base/user/manage/thirdAccountSyncItem/add\x12\xc1\x01\n" +
 	"\x1cBatchAddThirdAccountSyncItem\x122.api.base.user.BatchAddThirdAccountSyncItemRequest\x1a-.api.base.user.ThirdAccountSyncItemMultiReply\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/base/user/manage/thirdAccountSyncItem/batchAdd\x12\xb4\x01\n" +
 	"\x18ListThirdAccountSyncItem\x12..api.base.user.ListThirdAccountSyncItemRequest\x1a,.api.base.user.ThirdAccountSyncItemListReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/base/user/manage/thirdAccountSyncItem/list\x12\xa7\x01\n" +
-	"\x14AddThirdOAuthAccount\x12*.api.base.user.AddThirdOAuthAccountRequest\x1a+.api.base.user.ThirdOAuthAccountDetailReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/user/manage/thirdOAuthAccount/add\x12\xb5\x01\n" +
-	"\x19BatchAddThirdOAuthAccount\x12/.api.base.user.BatchAddThirdOAuthAccountRequest\x1a*.api.base.user.ThirdOAuthAccountMultiReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/base/user/manage/thirdOAuthAccount/batchAdd\x12\xaa\x01\n" +
-	"\x15EditThirdOAuthAccount\x12+.api.base.user.EditThirdOAuthAccountRequest\x1a+.api.base.user.ThirdOAuthAccountDetailReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/base/user/manage/thirdOAuthAccount/edit\x12\xaa\x01\n" +
-	"\x17DetailThirdOAuthAccount\x12*.api.base.user.OneThirdOAuthAccountRequest\x1a+.api.base.user.ThirdOAuthAccountDetailReply\"6\x82\xd3\xe4\x93\x020\x12./api/base/user/manage/thirdOAuthAccount/detail\x12\xac\x01\n" +
-	"\x16QueryThirdOAuthAccount\x12,.api.base.user.QueryThirdOAuthAccountRequest\x1a*.api.base.user.ThirdOAuthAccountMultiReply\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/base/user/manage/thirdOAuthAccount/query\x12\x97\x01\n" +
-	"\x16CountThirdOAuthAccount\x12,.api.base.user.QueryThirdOAuthAccountRequest\x1a\x15.api.apicommon.BigNum\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/base/user/manage/thirdOAuthAccount/count\x12\xa8\x01\n" +
-	"\x15ListThirdOAuthAccount\x12+.api.base.user.ListThirdOAuthAccountRequest\x1a).api.base.user.ThirdOAuthAccountListReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/base/user/manage/thirdOAuthAccount/list\x12s\n" +
+	"\x14AddThirdAuthProvider\x12*.api.base.user.AddThirdAuthProviderRequest\x1a+.api.base.user.ThirdAuthProviderDetailReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/user/manage/thirdAuthProvider/add\x12\xaa\x01\n" +
+	"\x15EditThirdAuthProvider\x12+.api.base.user.EditThirdAuthProviderRequest\x1a+.api.base.user.ThirdAuthProviderDetailReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/base/user/manage/thirdAuthProvider/edit\x12\xaa\x01\n" +
+	"\x17DetailThirdAuthProvider\x12*.api.base.user.OneThirdAuthProviderRequest\x1a+.api.base.user.ThirdAuthProviderDetailReply\"6\x82\xd3\xe4\x93\x020\x12./api/base/user/manage/thirdAuthProvider/detail\x12\xa9\x01\n" +
+	"\x16MultiThirdAuthProvider\x12,.api.base.user.MultiThirdAuthProviderRequest\x1a*.api.base.user.ThirdAuthProviderMultiReply\"5\x82\xd3\xe4\x93\x02/\x12-/api/base/user/manage/thirdAuthProvider/multi\x12\x93\x01\n" +
+	"\x14DelThirdAuthProvider\x12,.api.base.user.MultiThirdAuthProviderRequest\x1a\x15.api.apicommon.BigNum\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/user/manage/thirdAuthProvider/del\x12\xb3\x01\n" +
+	"\x19QueryOneThirdAuthProvider\x12,.api.base.user.QueryThirdAuthProviderRequest\x1a+.api.base.user.ThirdAuthProviderDetailReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/base/user/manage/thirdAuthProvider/queryOne\x12\xab\x01\n" +
+	"\x16QueryThirdAuthProvider\x12,.api.base.user.QueryThirdAuthProviderRequest\x1a).api.base.user.ThirdAuthProviderRowsReply\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/base/user/manage/thirdAuthProvider/query\x12\x97\x01\n" +
+	"\x16CountThirdAuthProvider\x12,.api.base.user.QueryThirdAuthProviderRequest\x1a\x15.api.apicommon.BigNum\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/base/user/manage/thirdAuthProvider/count\x12\xa8\x01\n" +
+	"\x15ListThirdAuthProvider\x12+.api.base.user.ListThirdAuthProviderRequest\x1a).api.base.user.ThirdAuthProviderListReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/base/user/manage/thirdAuthProvider/list\x12\x99\x01\n" +
+	"\x17EnableThirdAuthProvider\x12,.api.base.user.MultiThirdAuthProviderRequest\x1a\x15.api.apicommon.BigNum\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/base/user/manage/thirdAuthProvider/enable\x12\x9b\x01\n" +
+	"\x18DisableThirdAuthProvider\x12,.api.base.user.MultiThirdAuthProviderRequest\x1a\x15.api.apicommon.BigNum\":\x82\xd3\xe4\x93\x024:\x01*\"//api/base/user/manage/thirdAuthProvider/disable\x12s\n" +
 	"\aAddUser\x12\x1d.api.base.user.AddUserRequest\x1a\x1e.api.base.user.UserDetailReply\")\x82\xd3\xe4\x93\x02#:\x01*\"\x1e/api/base/user/manage/user/add\x12\x81\x01\n" +
 	"\fBatchAddUser\x12\".api.base.user.BatchAddUserRequest\x1a\x1d.api.base.user.UserMultiReply\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/user/manage/user/batchAdd\x12v\n" +
 	"\bEditUser\x12\x1e.api.base.user.EditUserRequest\x1a\x1e.api.base.user.UserDetailReply\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/base/user/manage/user/edit\x12\x84\x01\n" +
@@ -111,21 +111,21 @@ var file_base_user_v1_auto_service_proto_goTypes = []any{
 	(*ListAppRequest)(nil),                      // 6: api.base.user.ListAppRequest
 	(*OneAppByDomainRequest)(nil),               // 7: api.base.user.OneAppByDomainRequest
 	(*MultiAppByDomainRequest)(nil),             // 8: api.base.user.MultiAppByDomainRequest
-	(*AddAuthThirdOAuthRequest)(nil),            // 9: api.base.user.AddAuthThirdOAuthRequest
-	(*EditAuthThirdOAuthRequest)(nil),           // 10: api.base.user.EditAuthThirdOAuthRequest
-	(*OneAuthThirdOAuthRequest)(nil),            // 11: api.base.user.OneAuthThirdOAuthRequest
-	(*MultiAuthThirdOAuthRequest)(nil),          // 12: api.base.user.MultiAuthThirdOAuthRequest
-	(*QueryAuthThirdOAuthRequest)(nil),          // 13: api.base.user.QueryAuthThirdOAuthRequest
-	(*ListAuthThirdOAuthRequest)(nil),           // 14: api.base.user.ListAuthThirdOAuthRequest
+	(*AddThirdAccountRequest)(nil),              // 9: api.base.user.AddThirdAccountRequest
+	(*BatchAddThirdAccountRequest)(nil),         // 10: api.base.user.BatchAddThirdAccountRequest
+	(*EditThirdAccountRequest)(nil),             // 11: api.base.user.EditThirdAccountRequest
+	(*OneThirdAccountRequest)(nil),              // 12: api.base.user.OneThirdAccountRequest
+	(*QueryThirdAccountRequest)(nil),            // 13: api.base.user.QueryThirdAccountRequest
+	(*ListThirdAccountRequest)(nil),             // 14: api.base.user.ListThirdAccountRequest
 	(*AddThirdAccountSyncItemRequest)(nil),      // 15: api.base.user.AddThirdAccountSyncItemRequest
 	(*BatchAddThirdAccountSyncItemRequest)(nil), // 16: api.base.user.BatchAddThirdAccountSyncItemRequest
 	(*ListThirdAccountSyncItemRequest)(nil),     // 17: api.base.user.ListThirdAccountSyncItemRequest
-	(*AddThirdOAuthAccountRequest)(nil),         // 18: api.base.user.AddThirdOAuthAccountRequest
-	(*BatchAddThirdOAuthAccountRequest)(nil),    // 19: api.base.user.BatchAddThirdOAuthAccountRequest
-	(*EditThirdOAuthAccountRequest)(nil),        // 20: api.base.user.EditThirdOAuthAccountRequest
-	(*OneThirdOAuthAccountRequest)(nil),         // 21: api.base.user.OneThirdOAuthAccountRequest
-	(*QueryThirdOAuthAccountRequest)(nil),       // 22: api.base.user.QueryThirdOAuthAccountRequest
-	(*ListThirdOAuthAccountRequest)(nil),        // 23: api.base.user.ListThirdOAuthAccountRequest
+	(*AddThirdAuthProviderRequest)(nil),         // 18: api.base.user.AddThirdAuthProviderRequest
+	(*EditThirdAuthProviderRequest)(nil),        // 19: api.base.user.EditThirdAuthProviderRequest
+	(*OneThirdAuthProviderRequest)(nil),         // 20: api.base.user.OneThirdAuthProviderRequest
+	(*MultiThirdAuthProviderRequest)(nil),       // 21: api.base.user.MultiThirdAuthProviderRequest
+	(*QueryThirdAuthProviderRequest)(nil),       // 22: api.base.user.QueryThirdAuthProviderRequest
+	(*ListThirdAuthProviderRequest)(nil),        // 23: api.base.user.ListThirdAuthProviderRequest
 	(*AddUserRequest)(nil),                      // 24: api.base.user.AddUserRequest
 	(*BatchAddUserRequest)(nil),                 // 25: api.base.user.BatchAddUserRequest
 	(*EditUserRequest)(nil),                     // 26: api.base.user.EditUserRequest
@@ -143,16 +143,16 @@ var file_base_user_v1_auto_service_proto_goTypes = []any{
 	(*AppMultiReply)(nil),                       // 38: api.base.user.AppMultiReply
 	(*v1.BigNum)(nil),                           // 39: api.apicommon.BigNum
 	(*AppListReply)(nil),                        // 40: api.base.user.AppListReply
-	(*AuthThirdOAuthDetailReply)(nil),           // 41: api.base.user.AuthThirdOAuthDetailReply
-	(*AuthThirdOAuthMultiReply)(nil),            // 42: api.base.user.AuthThirdOAuthMultiReply
-	(*AuthThirdOAuthRowsReply)(nil),             // 43: api.base.user.AuthThirdOAuthRowsReply
-	(*AuthThirdOAuthListReply)(nil),             // 44: api.base.user.AuthThirdOAuthListReply
-	(*ThirdAccountSyncItemDetailReply)(nil),     // 45: api.base.user.ThirdAccountSyncItemDetailReply
-	(*ThirdAccountSyncItemMultiReply)(nil),      // 46: api.base.user.ThirdAccountSyncItemMultiReply
-	(*ThirdAccountSyncItemListReply)(nil),       // 47: api.base.user.ThirdAccountSyncItemListReply
-	(*ThirdOAuthAccountDetailReply)(nil),        // 48: api.base.user.ThirdOAuthAccountDetailReply
-	(*ThirdOAuthAccountMultiReply)(nil),         // 49: api.base.user.ThirdOAuthAccountMultiReply
-	(*ThirdOAuthAccountListReply)(nil),          // 50: api.base.user.ThirdOAuthAccountListReply
+	(*ThirdAccountDetailReply)(nil),             // 41: api.base.user.ThirdAccountDetailReply
+	(*ThirdAccountMultiReply)(nil),              // 42: api.base.user.ThirdAccountMultiReply
+	(*ThirdAccountListReply)(nil),               // 43: api.base.user.ThirdAccountListReply
+	(*ThirdAccountSyncItemDetailReply)(nil),     // 44: api.base.user.ThirdAccountSyncItemDetailReply
+	(*ThirdAccountSyncItemMultiReply)(nil),      // 45: api.base.user.ThirdAccountSyncItemMultiReply
+	(*ThirdAccountSyncItemListReply)(nil),       // 46: api.base.user.ThirdAccountSyncItemListReply
+	(*ThirdAuthProviderDetailReply)(nil),        // 47: api.base.user.ThirdAuthProviderDetailReply
+	(*ThirdAuthProviderMultiReply)(nil),         // 48: api.base.user.ThirdAuthProviderMultiReply
+	(*ThirdAuthProviderRowsReply)(nil),          // 49: api.base.user.ThirdAuthProviderRowsReply
+	(*ThirdAuthProviderListReply)(nil),          // 50: api.base.user.ThirdAuthProviderListReply
 	(*UserDetailReply)(nil),                     // 51: api.base.user.UserDetailReply
 	(*UserMultiReply)(nil),                      // 52: api.base.user.UserMultiReply
 	(*UserListReply)(nil),                       // 53: api.base.user.UserListReply
@@ -183,27 +183,27 @@ var file_base_user_v1_auto_service_proto_depIdxs = []int32{
 	8,  // 19: api.base.user.BaseUserManage.MGetAppCacheByDomain:input_type -> api.base.user.MultiAppByDomainRequest
 	8,  // 20: api.base.user.BaseUserManage.MSetAppCacheByDomain:input_type -> api.base.user.MultiAppByDomainRequest
 	8,  // 21: api.base.user.BaseUserManage.DelAppCacheByDomain:input_type -> api.base.user.MultiAppByDomainRequest
-	9,  // 22: api.base.user.BaseUserManage.AddAuthThirdOAuth:input_type -> api.base.user.AddAuthThirdOAuthRequest
-	10, // 23: api.base.user.BaseUserManage.EditAuthThirdOAuth:input_type -> api.base.user.EditAuthThirdOAuthRequest
-	11, // 24: api.base.user.BaseUserManage.DetailAuthThirdOAuth:input_type -> api.base.user.OneAuthThirdOAuthRequest
-	12, // 25: api.base.user.BaseUserManage.MultiAuthThirdOAuth:input_type -> api.base.user.MultiAuthThirdOAuthRequest
-	12, // 26: api.base.user.BaseUserManage.DelAuthThirdOAuth:input_type -> api.base.user.MultiAuthThirdOAuthRequest
-	13, // 27: api.base.user.BaseUserManage.QueryOneAuthThirdOAuth:input_type -> api.base.user.QueryAuthThirdOAuthRequest
-	13, // 28: api.base.user.BaseUserManage.QueryAuthThirdOAuth:input_type -> api.base.user.QueryAuthThirdOAuthRequest
-	13, // 29: api.base.user.BaseUserManage.CountAuthThirdOAuth:input_type -> api.base.user.QueryAuthThirdOAuthRequest
-	14, // 30: api.base.user.BaseUserManage.ListAuthThirdOAuth:input_type -> api.base.user.ListAuthThirdOAuthRequest
-	12, // 31: api.base.user.BaseUserManage.EnableAuthThirdOAuth:input_type -> api.base.user.MultiAuthThirdOAuthRequest
-	12, // 32: api.base.user.BaseUserManage.DisableAuthThirdOAuth:input_type -> api.base.user.MultiAuthThirdOAuthRequest
-	15, // 33: api.base.user.BaseUserManage.AddThirdAccountSyncItem:input_type -> api.base.user.AddThirdAccountSyncItemRequest
-	16, // 34: api.base.user.BaseUserManage.BatchAddThirdAccountSyncItem:input_type -> api.base.user.BatchAddThirdAccountSyncItemRequest
-	17, // 35: api.base.user.BaseUserManage.ListThirdAccountSyncItem:input_type -> api.base.user.ListThirdAccountSyncItemRequest
-	18, // 36: api.base.user.BaseUserManage.AddThirdOAuthAccount:input_type -> api.base.user.AddThirdOAuthAccountRequest
-	19, // 37: api.base.user.BaseUserManage.BatchAddThirdOAuthAccount:input_type -> api.base.user.BatchAddThirdOAuthAccountRequest
-	20, // 38: api.base.user.BaseUserManage.EditThirdOAuthAccount:input_type -> api.base.user.EditThirdOAuthAccountRequest
-	21, // 39: api.base.user.BaseUserManage.DetailThirdOAuthAccount:input_type -> api.base.user.OneThirdOAuthAccountRequest
-	22, // 40: api.base.user.BaseUserManage.QueryThirdOAuthAccount:input_type -> api.base.user.QueryThirdOAuthAccountRequest
-	22, // 41: api.base.user.BaseUserManage.CountThirdOAuthAccount:input_type -> api.base.user.QueryThirdOAuthAccountRequest
-	23, // 42: api.base.user.BaseUserManage.ListThirdOAuthAccount:input_type -> api.base.user.ListThirdOAuthAccountRequest
+	9,  // 22: api.base.user.BaseUserManage.AddThirdAccount:input_type -> api.base.user.AddThirdAccountRequest
+	10, // 23: api.base.user.BaseUserManage.BatchAddThirdAccount:input_type -> api.base.user.BatchAddThirdAccountRequest
+	11, // 24: api.base.user.BaseUserManage.EditThirdAccount:input_type -> api.base.user.EditThirdAccountRequest
+	12, // 25: api.base.user.BaseUserManage.DetailThirdAccount:input_type -> api.base.user.OneThirdAccountRequest
+	13, // 26: api.base.user.BaseUserManage.QueryThirdAccount:input_type -> api.base.user.QueryThirdAccountRequest
+	13, // 27: api.base.user.BaseUserManage.CountThirdAccount:input_type -> api.base.user.QueryThirdAccountRequest
+	14, // 28: api.base.user.BaseUserManage.ListThirdAccount:input_type -> api.base.user.ListThirdAccountRequest
+	15, // 29: api.base.user.BaseUserManage.AddThirdAccountSyncItem:input_type -> api.base.user.AddThirdAccountSyncItemRequest
+	16, // 30: api.base.user.BaseUserManage.BatchAddThirdAccountSyncItem:input_type -> api.base.user.BatchAddThirdAccountSyncItemRequest
+	17, // 31: api.base.user.BaseUserManage.ListThirdAccountSyncItem:input_type -> api.base.user.ListThirdAccountSyncItemRequest
+	18, // 32: api.base.user.BaseUserManage.AddThirdAuthProvider:input_type -> api.base.user.AddThirdAuthProviderRequest
+	19, // 33: api.base.user.BaseUserManage.EditThirdAuthProvider:input_type -> api.base.user.EditThirdAuthProviderRequest
+	20, // 34: api.base.user.BaseUserManage.DetailThirdAuthProvider:input_type -> api.base.user.OneThirdAuthProviderRequest
+	21, // 35: api.base.user.BaseUserManage.MultiThirdAuthProvider:input_type -> api.base.user.MultiThirdAuthProviderRequest
+	21, // 36: api.base.user.BaseUserManage.DelThirdAuthProvider:input_type -> api.base.user.MultiThirdAuthProviderRequest
+	22, // 37: api.base.user.BaseUserManage.QueryOneThirdAuthProvider:input_type -> api.base.user.QueryThirdAuthProviderRequest
+	22, // 38: api.base.user.BaseUserManage.QueryThirdAuthProvider:input_type -> api.base.user.QueryThirdAuthProviderRequest
+	22, // 39: api.base.user.BaseUserManage.CountThirdAuthProvider:input_type -> api.base.user.QueryThirdAuthProviderRequest
+	23, // 40: api.base.user.BaseUserManage.ListThirdAuthProvider:input_type -> api.base.user.ListThirdAuthProviderRequest
+	21, // 41: api.base.user.BaseUserManage.EnableThirdAuthProvider:input_type -> api.base.user.MultiThirdAuthProviderRequest
+	21, // 42: api.base.user.BaseUserManage.DisableThirdAuthProvider:input_type -> api.base.user.MultiThirdAuthProviderRequest
 	24, // 43: api.base.user.BaseUserManage.AddUser:input_type -> api.base.user.AddUserRequest
 	25, // 44: api.base.user.BaseUserManage.BatchAddUser:input_type -> api.base.user.BatchAddUserRequest
 	26, // 45: api.base.user.BaseUserManage.EditUser:input_type -> api.base.user.EditUserRequest
@@ -246,27 +246,27 @@ var file_base_user_v1_auto_service_proto_depIdxs = []int32{
 	38, // 82: api.base.user.BaseUserManage.MGetAppCacheByDomain:output_type -> api.base.user.AppMultiReply
 	36, // 83: api.base.user.BaseUserManage.MSetAppCacheByDomain:output_type -> api.apicommon.Bool
 	36, // 84: api.base.user.BaseUserManage.DelAppCacheByDomain:output_type -> api.apicommon.Bool
-	41, // 85: api.base.user.BaseUserManage.AddAuthThirdOAuth:output_type -> api.base.user.AuthThirdOAuthDetailReply
-	41, // 86: api.base.user.BaseUserManage.EditAuthThirdOAuth:output_type -> api.base.user.AuthThirdOAuthDetailReply
-	41, // 87: api.base.user.BaseUserManage.DetailAuthThirdOAuth:output_type -> api.base.user.AuthThirdOAuthDetailReply
-	42, // 88: api.base.user.BaseUserManage.MultiAuthThirdOAuth:output_type -> api.base.user.AuthThirdOAuthMultiReply
-	39, // 89: api.base.user.BaseUserManage.DelAuthThirdOAuth:output_type -> api.apicommon.BigNum
-	41, // 90: api.base.user.BaseUserManage.QueryOneAuthThirdOAuth:output_type -> api.base.user.AuthThirdOAuthDetailReply
-	43, // 91: api.base.user.BaseUserManage.QueryAuthThirdOAuth:output_type -> api.base.user.AuthThirdOAuthRowsReply
-	39, // 92: api.base.user.BaseUserManage.CountAuthThirdOAuth:output_type -> api.apicommon.BigNum
-	44, // 93: api.base.user.BaseUserManage.ListAuthThirdOAuth:output_type -> api.base.user.AuthThirdOAuthListReply
-	39, // 94: api.base.user.BaseUserManage.EnableAuthThirdOAuth:output_type -> api.apicommon.BigNum
-	39, // 95: api.base.user.BaseUserManage.DisableAuthThirdOAuth:output_type -> api.apicommon.BigNum
-	45, // 96: api.base.user.BaseUserManage.AddThirdAccountSyncItem:output_type -> api.base.user.ThirdAccountSyncItemDetailReply
-	46, // 97: api.base.user.BaseUserManage.BatchAddThirdAccountSyncItem:output_type -> api.base.user.ThirdAccountSyncItemMultiReply
-	47, // 98: api.base.user.BaseUserManage.ListThirdAccountSyncItem:output_type -> api.base.user.ThirdAccountSyncItemListReply
-	48, // 99: api.base.user.BaseUserManage.AddThirdOAuthAccount:output_type -> api.base.user.ThirdOAuthAccountDetailReply
-	49, // 100: api.base.user.BaseUserManage.BatchAddThirdOAuthAccount:output_type -> api.base.user.ThirdOAuthAccountMultiReply
-	48, // 101: api.base.user.BaseUserManage.EditThirdOAuthAccount:output_type -> api.base.user.ThirdOAuthAccountDetailReply
-	48, // 102: api.base.user.BaseUserManage.DetailThirdOAuthAccount:output_type -> api.base.user.ThirdOAuthAccountDetailReply
-	49, // 103: api.base.user.BaseUserManage.QueryThirdOAuthAccount:output_type -> api.base.user.ThirdOAuthAccountMultiReply
-	39, // 104: api.base.user.BaseUserManage.CountThirdOAuthAccount:output_type -> api.apicommon.BigNum
-	50, // 105: api.base.user.BaseUserManage.ListThirdOAuthAccount:output_type -> api.base.user.ThirdOAuthAccountListReply
+	41, // 85: api.base.user.BaseUserManage.AddThirdAccount:output_type -> api.base.user.ThirdAccountDetailReply
+	42, // 86: api.base.user.BaseUserManage.BatchAddThirdAccount:output_type -> api.base.user.ThirdAccountMultiReply
+	41, // 87: api.base.user.BaseUserManage.EditThirdAccount:output_type -> api.base.user.ThirdAccountDetailReply
+	41, // 88: api.base.user.BaseUserManage.DetailThirdAccount:output_type -> api.base.user.ThirdAccountDetailReply
+	42, // 89: api.base.user.BaseUserManage.QueryThirdAccount:output_type -> api.base.user.ThirdAccountMultiReply
+	39, // 90: api.base.user.BaseUserManage.CountThirdAccount:output_type -> api.apicommon.BigNum
+	43, // 91: api.base.user.BaseUserManage.ListThirdAccount:output_type -> api.base.user.ThirdAccountListReply
+	44, // 92: api.base.user.BaseUserManage.AddThirdAccountSyncItem:output_type -> api.base.user.ThirdAccountSyncItemDetailReply
+	45, // 93: api.base.user.BaseUserManage.BatchAddThirdAccountSyncItem:output_type -> api.base.user.ThirdAccountSyncItemMultiReply
+	46, // 94: api.base.user.BaseUserManage.ListThirdAccountSyncItem:output_type -> api.base.user.ThirdAccountSyncItemListReply
+	47, // 95: api.base.user.BaseUserManage.AddThirdAuthProvider:output_type -> api.base.user.ThirdAuthProviderDetailReply
+	47, // 96: api.base.user.BaseUserManage.EditThirdAuthProvider:output_type -> api.base.user.ThirdAuthProviderDetailReply
+	47, // 97: api.base.user.BaseUserManage.DetailThirdAuthProvider:output_type -> api.base.user.ThirdAuthProviderDetailReply
+	48, // 98: api.base.user.BaseUserManage.MultiThirdAuthProvider:output_type -> api.base.user.ThirdAuthProviderMultiReply
+	39, // 99: api.base.user.BaseUserManage.DelThirdAuthProvider:output_type -> api.apicommon.BigNum
+	47, // 100: api.base.user.BaseUserManage.QueryOneThirdAuthProvider:output_type -> api.base.user.ThirdAuthProviderDetailReply
+	49, // 101: api.base.user.BaseUserManage.QueryThirdAuthProvider:output_type -> api.base.user.ThirdAuthProviderRowsReply
+	39, // 102: api.base.user.BaseUserManage.CountThirdAuthProvider:output_type -> api.apicommon.BigNum
+	50, // 103: api.base.user.BaseUserManage.ListThirdAuthProvider:output_type -> api.base.user.ThirdAuthProviderListReply
+	39, // 104: api.base.user.BaseUserManage.EnableThirdAuthProvider:output_type -> api.apicommon.BigNum
+	39, // 105: api.base.user.BaseUserManage.DisableThirdAuthProvider:output_type -> api.apicommon.BigNum
 	51, // 106: api.base.user.BaseUserManage.AddUser:output_type -> api.base.user.UserDetailReply
 	52, // 107: api.base.user.BaseUserManage.BatchAddUser:output_type -> api.base.user.UserMultiReply
 	51, // 108: api.base.user.BaseUserManage.EditUser:output_type -> api.base.user.UserDetailReply

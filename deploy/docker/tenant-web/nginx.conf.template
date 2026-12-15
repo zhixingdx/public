@@ -39,7 +39,7 @@ map $uri $resource_tenant {
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_tenantid;
     ~^/api/shared/(?:approval|calendar|content|facility|frontend|operations|resource|task)/manage/ $http_x_md_global_tenantid;
     ~^/api/shared/(?:ai|payment|content|member|operations)/portal/ $http_x_md_global_tenantid;
-    ~^/api/base/(?:iam/portal/|tenant/portal/tenant/|(?:dataset|stat|static|audit|im|notify|ontology|rag|subscription|wechat)/portal/) $http_x_md_global_tenantid;
+    ~^/api/base/(?:iam/portal/|tenant/portal/(?:tenant|site)/|(?:dataset|stat|static|audit|im|notify|ontology|rag|subscription|wechat)/portal/) $http_x_md_global_tenantid;
 }
 # 渠道读取使用部署的站点身份，宿主可显式读取 default 作为回退。
 map $arg_name $profile_realm {
@@ -53,7 +53,7 @@ map $uri $resource_realm {
     default default;
     /api/base/tenant/portal/realm/current $profile_realm;
     # 单位目录只使用部署站点的渠道，不接受浏览器指定查询渠道。
-    ~^/api/base/tenant/portal/(?:tenant/(?:accessible/all|children|partner|my/directParents)|crossTenant/query|coop.*)$ "${TENANT_WEB_REALM}";
+    ~^/api/base/tenant/portal/(?:site/(?:settings|edit)|tenant/(?:accessible/all|children|partner|my/directParents)|crossTenant/query|coop.*)$ "${TENANT_WEB_REALM}";
     /api/base/stat/portal/statQuery/exec "${TENANT_WEB_REALM}";
     ~^/api/base/(?:dataset|static|audit|im|notify|ontology|rag|subscription|wechat)/portal/ $http_x_md_global_realm;
 }
@@ -101,7 +101,7 @@ server {
     }
     location @empty_modules { default_type application/json; return 200 '{}'; }
     location = /healthz { return 200 "ok\n"; }
-    location ~ ^/api/base/user/portal/(?:auth/config|id/create|password/key|login(?:/phone)?|captcha/(?:image|phone)|my/(?:info|captcha/phone|password/update)|oauth/third/loginByCode|logout)$ {
+    location ~ ^/api/base/user/portal/(?:auth/config|id/create|password/key|login(?:/phone)?|captcha/(?:image|phone)|my/(?:info|captcha/phone|password/update)|oauth/third/(?:authorize|loginByCode)|logout)$ {
         set $service base-user:12007;
         proxy_pass http://$service;
     }
@@ -109,11 +109,11 @@ server {
         set $service base-iam:12006;
         proxy_pass http://$service;
     }
-    location ~ ^/api/base/iam/portal/(?:id/create|password/key|department/(?:query|all|accessible/query|add|edit|del)|staff/(?:list|public/list|query|all|accessible/query|listRecords|getAllCache|detail|add|batchAdd|edit|enable|disable|policies|role(?:/update)?|createInviteLink|password/reset)|role/(?:mergedTree|policies|staff(?:/add|/del|/update)?)|privateRole/(?:add|edit|del|policies(?:/add|/del)?)|tenant/policies(?:/tree)?)$ {
+    location ~ ^/api/base/iam/portal/(?:id/create|password/key|thirdAuthProvider/(?:settings|save)|department/(?:query|all|accessible/query|add|edit|del)|staff/(?:list|public/list|query|all|accessible/query|listRecords|getAllCache|detail|add|batchAdd|edit|enable|disable|policies|role(?:/update)?|createInviteLink|password/reset)|role/(?:mergedTree|policies|staff(?:/add|/del|/update)?)|privateRole/(?:add|edit|del|policies(?:/add|/del)?)|tenant/policies(?:/tree)?)$ {
         set $service base-iam:12006;
         proxy_pass http://$service;
     }
-    location ~ ^/api/base/tenant/portal/(?:realm/current|tenant/(?:info|accessible/all|children|partner|my/directParents)|crossTenant/query)$ {
+    location ~ ^/api/base/tenant/portal/(?:site/(?:settings|edit)|realm/current|tenant/(?:info|accessible/all|children|partner|my/directParents)|crossTenant/query)$ {
         set $service base-tenant:12017;
         proxy_pass http://$service;
     }
@@ -212,7 +212,7 @@ server {
         set $service shared-operations:11103;
         proxy_pass http://$service;
     }
-    location ~ ^/api/shared/member/portal/(?:id/create|password/key|login/password|my/logout)$ {
+    location ~ ^/api/shared/member/portal/(?:id/create|password/key|login/password|oauth/third/(?:authorize|loginByCode)|my/logout)$ {
         set $service shared-member:12114;
         proxy_pass http://$service;
     }

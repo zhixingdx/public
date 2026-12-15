@@ -1,4 +1,25 @@
 realm:
   GET: [realm/current]
 staff:
-  GET: [tenant/info, tenant/accessible/all, tenant/children]
+  GET: [tenant/info]
+site:
+  GET:
+    - tenant/accessible/all
+    - tenant/children
+    - tenant/partner
+    - tenant/my/directParents
+    - site/settings
+    - coop/relation/getTenants
+    - coop/relation/selectableTenants
+    - coop/relation/request/detail
+    - coop/relation/approval/detail
+  POST:
+    - crossTenant/query
+    - site/edit
+    - coop/relation/request/initiate
+    - coop/relation/request/withdraw
+    - coop/relation/request/approve
+    - coopRelationRequest/list
+    - coopRelationRequest/count
+    - coopRelationApproval/list
+    - coopRelationApproval/count

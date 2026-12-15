@@ -42,7 +42,7 @@ const OperationBaseIamManageCountPolicies = "/api.base.iam.BaseIamManage/CountPo
 const OperationBaseIamManageCountPrivateRole = "/api.base.iam.BaseIamManage/CountPrivateRole"
 const OperationBaseIamManageCountRole = "/api.base.iam.BaseIamManage/CountRole"
 const OperationBaseIamManageCountStaff = "/api.base.iam.BaseIamManage/CountStaff"
-const OperationBaseIamManageCountThirdOAuthStaffAccount = "/api.base.iam.BaseIamManage/CountThirdOAuthStaffAccount"
+const OperationBaseIamManageCountThirdAccount = "/api.base.iam.BaseIamManage/CountThirdAccount"
 const OperationBaseIamManageDelDepartment = "/api.base.iam.BaseIamManage/DelDepartment"
 const OperationBaseIamManageDelGroup = "/api.base.iam.BaseIamManage/DelGroup"
 const OperationBaseIamManageDelGroupRel = "/api.base.iam.BaseIamManage/DelGroupRel"
@@ -63,7 +63,7 @@ const OperationBaseIamManageDetailPolicies = "/api.base.iam.BaseIamManage/Detail
 const OperationBaseIamManageDetailPrivateRole = "/api.base.iam.BaseIamManage/DetailPrivateRole"
 const OperationBaseIamManageDetailRole = "/api.base.iam.BaseIamManage/DetailRole"
 const OperationBaseIamManageDetailStaff = "/api.base.iam.BaseIamManage/DetailStaff"
-const OperationBaseIamManageDetailThirdOAuthStaffAccount = "/api.base.iam.BaseIamManage/DetailThirdOAuthStaffAccount"
+const OperationBaseIamManageDetailThirdAccount = "/api.base.iam.BaseIamManage/DetailThirdAccount"
 const OperationBaseIamManageDisablePolicies = "/api.base.iam.BaseIamManage/DisablePolicies"
 const OperationBaseIamManageEditDepartment = "/api.base.iam.BaseIamManage/EditDepartment"
 const OperationBaseIamManageEditGroup = "/api.base.iam.BaseIamManage/EditGroup"
@@ -88,7 +88,7 @@ const OperationBaseIamManageListPolicies = "/api.base.iam.BaseIamManage/ListPoli
 const OperationBaseIamManageListPrivateRole = "/api.base.iam.BaseIamManage/ListPrivateRole"
 const OperationBaseIamManageListRole = "/api.base.iam.BaseIamManage/ListRole"
 const OperationBaseIamManageListStaff = "/api.base.iam.BaseIamManage/ListStaff"
-const OperationBaseIamManageListThirdOAuthStaffAccount = "/api.base.iam.BaseIamManage/ListThirdOAuthStaffAccount"
+const OperationBaseIamManageListThirdAccount = "/api.base.iam.BaseIamManage/ListThirdAccount"
 const OperationBaseIamManageMGetRoleCache = "/api.base.iam.BaseIamManage/MGetRoleCache"
 const OperationBaseIamManageMSetRoleCache = "/api.base.iam.BaseIamManage/MSetRoleCache"
 const OperationBaseIamManageMovePoliciesTreeNode = "/api.base.iam.BaseIamManage/MovePoliciesTreeNode"
@@ -120,7 +120,7 @@ const OperationBaseIamManageQueryPolicies = "/api.base.iam.BaseIamManage/QueryPo
 const OperationBaseIamManageQueryPrivateRole = "/api.base.iam.BaseIamManage/QueryPrivateRole"
 const OperationBaseIamManageQueryRole = "/api.base.iam.BaseIamManage/QueryRole"
 const OperationBaseIamManageQueryStaff = "/api.base.iam.BaseIamManage/QueryStaff"
-const OperationBaseIamManageQueryThirdOAuthStaffAccount = "/api.base.iam.BaseIamManage/QueryThirdOAuthStaffAccount"
+const OperationBaseIamManageQueryThirdAccount = "/api.base.iam.BaseIamManage/QueryThirdAccount"
 const OperationBaseIamManageRepairPoliciesTreeRootID = "/api.base.iam.BaseIamManage/RepairPoliciesTreeRootID"
 const OperationBaseIamManageRestoreDepartment = "/api.base.iam.BaseIamManage/RestoreDepartment"
 const OperationBaseIamManageRestoreGroup = "/api.base.iam.BaseIamManage/RestoreGroup"
@@ -182,8 +182,8 @@ type BaseIamManageHTTPServer interface {
 	CountRole(context.Context, *QueryRoleRequest) (*v1.BigNum, error)
 	// CountStaff 查询人员数量
 	CountStaff(context.Context, *QueryStaffRequest) (*v1.BigNum, error)
-	// CountThirdOAuthStaffAccount 查询第三方 OAuth 员工账号绑定数量
-	CountThirdOAuthStaffAccount(context.Context, *QueryThirdOAuthStaffAccountRequest) (*v1.BigNum, error)
+	// CountThirdAccount 查询第三方 OAuth 员工账号绑定数量
+	CountThirdAccount(context.Context, *QueryThirdAccountRequest) (*v1.BigNum, error)
 	// DelDepartment 批量删除部门
 	DelDepartment(context.Context, *MultiDepartmentRequest) (*v1.BigNum, error)
 	// DelGroup 批量删除员工组
@@ -224,8 +224,8 @@ type BaseIamManageHTTPServer interface {
 	DetailRole(context.Context, *OneRoleRequest) (*RoleDetailReply, error)
 	// DetailStaff 获取人员详情
 	DetailStaff(context.Context, *OneStaffRequest) (*StaffDetailReply, error)
-	// DetailThirdOAuthStaffAccount 获取第三方 OAuth 员工账号绑定详情
-	DetailThirdOAuthStaffAccount(context.Context, *OneThirdOAuthStaffAccountRequest) (*ThirdOAuthStaffAccountDetailReply, error)
+	// DetailThirdAccount 获取第三方 OAuth 员工账号绑定详情
+	DetailThirdAccount(context.Context, *OneThirdAccountRequest) (*ThirdAccountDetailReply, error)
 	// DisablePolicies 批量禁用策略
 	DisablePolicies(context.Context, *MultiPoliciesRequest) (*v1.BigNum, error)
 	// EditDepartment 编辑部门
@@ -274,8 +274,8 @@ type BaseIamManageHTTPServer interface {
 	ListRole(context.Context, *ListRoleRequest) (*RoleListReply, error)
 	// ListStaff 获取人员列表
 	ListStaff(context.Context, *ListStaffRequest) (*StaffListReply, error)
-	// ListThirdOAuthStaffAccount 获取第三方 OAuth 员工账号绑定列表
-	ListThirdOAuthStaffAccount(context.Context, *ListThirdOAuthStaffAccountRequest) (*ThirdOAuthStaffAccountListReply, error)
+	// ListThirdAccount 获取第三方 OAuth 员工账号绑定列表
+	ListThirdAccount(context.Context, *ListThirdAccountRequest) (*ThirdAccountListReply, error)
 	// MGetRoleCache 批量获取系统角色详情缓存
 	MGetRoleCache(context.Context, *MultiRoleRequest) (*RoleMultiReply, error)
 	// MSetRoleCache 批量设置系统角色详情缓存
@@ -338,8 +338,8 @@ type BaseIamManageHTTPServer interface {
 	QueryRole(context.Context, *QueryRoleRequest) (*RoleMultiReply, error)
 	// QueryStaff 查询人员
 	QueryStaff(context.Context, *QueryStaffRequest) (*StaffRowsReply, error)
-	// QueryThirdOAuthStaffAccount 查询第三方 OAuth 员工账号绑定
-	QueryThirdOAuthStaffAccount(context.Context, *QueryThirdOAuthStaffAccountRequest) (*ThirdOAuthStaffAccountMultiReply, error)
+	// QueryThirdAccount 查询第三方 OAuth 员工账号绑定
+	QueryThirdAccount(context.Context, *QueryThirdAccountRequest) (*ThirdAccountMultiReply, error)
 	// RepairPoliciesTreeRootID 修复策略树根ID
 	RepairPoliciesTreeRootID(context.Context, *emptypb.Empty) (*v1.BigNum, error)
 	// RestoreDepartment 恢复部门归档
@@ -481,10 +481,10 @@ func RegisterBaseIamManageHTTPServer(s *http.Server, srv BaseIamManageHTTPServer
 	r.Handle("GET", "/api/base/iam/manage/staff/public/detail", _BaseIamManage_PublicDetailStaff1_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/manage/staff/public/multi", _BaseIamManage_PublicMultiStaff1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/staff/search", _BaseIamManage_SearchStaff0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/iam/manage/thirdOAuthStaffAccount/detail", _BaseIamManage_DetailThirdOAuthStaffAccount0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/thirdOAuthStaffAccount/query", _BaseIamManage_QueryThirdOAuthStaffAccount0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/thirdOAuthStaffAccount/count", _BaseIamManage_CountThirdOAuthStaffAccount0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/iam/manage/thirdOAuthStaffAccount/list", _BaseIamManage_ListThirdOAuthStaffAccount0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/iam/manage/thirdAccount/detail", _BaseIamManage_DetailThirdAccount0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/manage/thirdAccount/query", _BaseIamManage_QueryThirdAccount0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/manage/thirdAccount/count", _BaseIamManage_CountThirdAccount0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/manage/thirdAccount/list", _BaseIamManage_ListThirdAccount0_HTTP_Handler(srv))
 }
 
 func _BaseIamManage_Health1_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
@@ -2596,53 +2596,53 @@ func _BaseIamManage_SearchStaff0_HTTP_Handler(srv BaseIamManageHTTPServer) func(
 	}
 }
 
-func _BaseIamManage_DetailThirdOAuthStaffAccount0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
+func _BaseIamManage_DetailThirdAccount0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in OneThirdOAuthStaffAccountRequest
+		var in OneThirdAccountRequest
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseIamManageDetailThirdOAuthStaffAccount)
+		http.SetOperation(ctx, OperationBaseIamManageDetailThirdAccount)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DetailThirdOAuthStaffAccount(ctx, req.(*OneThirdOAuthStaffAccountRequest))
+			return srv.DetailThirdAccount(ctx, req.(*OneThirdAccountRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*ThirdOAuthStaffAccountDetailReply)
+		reply := out.(*ThirdAccountDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _BaseIamManage_QueryThirdOAuthStaffAccount0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
+func _BaseIamManage_QueryThirdAccount0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in QueryThirdOAuthStaffAccountRequest
+		var in QueryThirdAccountRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseIamManageQueryThirdOAuthStaffAccount)
+		http.SetOperation(ctx, OperationBaseIamManageQueryThirdAccount)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryThirdOAuthStaffAccount(ctx, req.(*QueryThirdOAuthStaffAccountRequest))
+			return srv.QueryThirdAccount(ctx, req.(*QueryThirdAccountRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*ThirdOAuthStaffAccountMultiReply)
+		reply := out.(*ThirdAccountMultiReply)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _BaseIamManage_CountThirdOAuthStaffAccount0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
+func _BaseIamManage_CountThirdAccount0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in QueryThirdOAuthStaffAccountRequest
+		var in QueryThirdAccountRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseIamManageCountThirdOAuthStaffAccount)
+		http.SetOperation(ctx, OperationBaseIamManageCountThirdAccount)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.CountThirdOAuthStaffAccount(ctx, req.(*QueryThirdOAuthStaffAccountRequest))
+			return srv.CountThirdAccount(ctx, req.(*QueryThirdAccountRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -2653,21 +2653,21 @@ func _BaseIamManage_CountThirdOAuthStaffAccount0_HTTP_Handler(srv BaseIamManageH
 	}
 }
 
-func _BaseIamManage_ListThirdOAuthStaffAccount0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
+func _BaseIamManage_ListThirdAccount0_HTTP_Handler(srv BaseIamManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in ListThirdOAuthStaffAccountRequest
+		var in ListThirdAccountRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseIamManageListThirdOAuthStaffAccount)
+		http.SetOperation(ctx, OperationBaseIamManageListThirdAccount)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListThirdOAuthStaffAccount(ctx, req.(*ListThirdOAuthStaffAccountRequest))
+			return srv.ListThirdAccount(ctx, req.(*ListThirdAccountRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*ThirdOAuthStaffAccountListReply)
+		reply := out.(*ThirdAccountListReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -2719,8 +2719,8 @@ type BaseIamManageHTTPClient interface {
 	CountRole(ctx context.Context, req *QueryRoleRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// CountStaff 查询人员数量
 	CountStaff(ctx context.Context, req *QueryStaffRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// CountThirdOAuthStaffAccount 查询第三方 OAuth 员工账号绑定数量
-	CountThirdOAuthStaffAccount(ctx context.Context, req *QueryThirdOAuthStaffAccountRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// CountThirdAccount 查询第三方 OAuth 员工账号绑定数量
+	CountThirdAccount(ctx context.Context, req *QueryThirdAccountRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// DelDepartment 批量删除部门
 	DelDepartment(ctx context.Context, req *MultiDepartmentRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// DelGroup 批量删除员工组
@@ -2761,8 +2761,8 @@ type BaseIamManageHTTPClient interface {
 	DetailRole(ctx context.Context, req *OneRoleRequest, opts ...http.CallOption) (rsp *RoleDetailReply, err error)
 	// DetailStaff 获取人员详情
 	DetailStaff(ctx context.Context, req *OneStaffRequest, opts ...http.CallOption) (rsp *StaffDetailReply, err error)
-	// DetailThirdOAuthStaffAccount 获取第三方 OAuth 员工账号绑定详情
-	DetailThirdOAuthStaffAccount(ctx context.Context, req *OneThirdOAuthStaffAccountRequest, opts ...http.CallOption) (rsp *ThirdOAuthStaffAccountDetailReply, err error)
+	// DetailThirdAccount 获取第三方 OAuth 员工账号绑定详情
+	DetailThirdAccount(ctx context.Context, req *OneThirdAccountRequest, opts ...http.CallOption) (rsp *ThirdAccountDetailReply, err error)
 	// DisablePolicies 批量禁用策略
 	DisablePolicies(ctx context.Context, req *MultiPoliciesRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// EditDepartment 编辑部门
@@ -2811,8 +2811,8 @@ type BaseIamManageHTTPClient interface {
 	ListRole(ctx context.Context, req *ListRoleRequest, opts ...http.CallOption) (rsp *RoleListReply, err error)
 	// ListStaff 获取人员列表
 	ListStaff(ctx context.Context, req *ListStaffRequest, opts ...http.CallOption) (rsp *StaffListReply, err error)
-	// ListThirdOAuthStaffAccount 获取第三方 OAuth 员工账号绑定列表
-	ListThirdOAuthStaffAccount(ctx context.Context, req *ListThirdOAuthStaffAccountRequest, opts ...http.CallOption) (rsp *ThirdOAuthStaffAccountListReply, err error)
+	// ListThirdAccount 获取第三方 OAuth 员工账号绑定列表
+	ListThirdAccount(ctx context.Context, req *ListThirdAccountRequest, opts ...http.CallOption) (rsp *ThirdAccountListReply, err error)
 	// MGetRoleCache 批量获取系统角色详情缓存
 	MGetRoleCache(ctx context.Context, req *MultiRoleRequest, opts ...http.CallOption) (rsp *RoleMultiReply, err error)
 	// MSetRoleCache 批量设置系统角色详情缓存
@@ -2875,8 +2875,8 @@ type BaseIamManageHTTPClient interface {
 	QueryRole(ctx context.Context, req *QueryRoleRequest, opts ...http.CallOption) (rsp *RoleMultiReply, err error)
 	// QueryStaff 查询人员
 	QueryStaff(ctx context.Context, req *QueryStaffRequest, opts ...http.CallOption) (rsp *StaffRowsReply, err error)
-	// QueryThirdOAuthStaffAccount 查询第三方 OAuth 员工账号绑定
-	QueryThirdOAuthStaffAccount(ctx context.Context, req *QueryThirdOAuthStaffAccountRequest, opts ...http.CallOption) (rsp *ThirdOAuthStaffAccountMultiReply, err error)
+	// QueryThirdAccount 查询第三方 OAuth 员工账号绑定
+	QueryThirdAccount(ctx context.Context, req *QueryThirdAccountRequest, opts ...http.CallOption) (rsp *ThirdAccountMultiReply, err error)
 	// RepairPoliciesTreeRootID 修复策略树根ID
 	RepairPoliciesTreeRootID(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// RestoreDepartment 恢复部门归档
@@ -3327,15 +3327,15 @@ func (c *BaseIamManageHTTPClientImpl) CountStaff(ctx context.Context, in *QueryS
 	return &out, nil
 }
 
-// CountThirdOAuthStaffAccount 查询第三方 OAuth 员工账号绑定数量
-func (c *BaseIamManageHTTPClientImpl) CountThirdOAuthStaffAccount(ctx context.Context, in *QueryThirdOAuthStaffAccountRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+// CountThirdAccount 查询第三方 OAuth 员工账号绑定数量
+func (c *BaseIamManageHTTPClientImpl) CountThirdAccount(ctx context.Context, in *QueryThirdAccountRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
-	pattern := "/api/base/iam/manage/thirdOAuthStaffAccount/count"
+	pattern := "/api/base/iam/manage/thirdAccount/count"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageCountThirdOAuthStaffAccount),
+		http.Operation(OperationBaseIamManageCountThirdAccount),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -3697,14 +3697,14 @@ func (c *BaseIamManageHTTPClientImpl) DetailStaff(ctx context.Context, in *OneSt
 	return &out, nil
 }
 
-// DetailThirdOAuthStaffAccount 获取第三方 OAuth 员工账号绑定详情
-func (c *BaseIamManageHTTPClientImpl) DetailThirdOAuthStaffAccount(ctx context.Context, in *OneThirdOAuthStaffAccountRequest, opts ...http.CallOption) (*ThirdOAuthStaffAccountDetailReply, error) {
-	var out ThirdOAuthStaffAccountDetailReply
-	pattern := "/api/base/iam/manage/thirdOAuthStaffAccount/detail"
+// DetailThirdAccount 获取第三方 OAuth 员工账号绑定详情
+func (c *BaseIamManageHTTPClientImpl) DetailThirdAccount(ctx context.Context, in *OneThirdAccountRequest, opts ...http.CallOption) (*ThirdAccountDetailReply, error) {
+	var out ThirdAccountDetailReply
+	pattern := "/api/base/iam/manage/thirdAccount/detail"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
-		http.Operation(OperationBaseIamManageDetailThirdOAuthStaffAccount),
+		http.Operation(OperationBaseIamManageDetailThirdAccount),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -4140,15 +4140,15 @@ func (c *BaseIamManageHTTPClientImpl) ListStaff(ctx context.Context, in *ListSta
 	return &out, nil
 }
 
-// ListThirdOAuthStaffAccount 获取第三方 OAuth 员工账号绑定列表
-func (c *BaseIamManageHTTPClientImpl) ListThirdOAuthStaffAccount(ctx context.Context, in *ListThirdOAuthStaffAccountRequest, opts ...http.CallOption) (*ThirdOAuthStaffAccountListReply, error) {
-	var out ThirdOAuthStaffAccountListReply
-	pattern := "/api/base/iam/manage/thirdOAuthStaffAccount/list"
+// ListThirdAccount 获取第三方 OAuth 员工账号绑定列表
+func (c *BaseIamManageHTTPClientImpl) ListThirdAccount(ctx context.Context, in *ListThirdAccountRequest, opts ...http.CallOption) (*ThirdAccountListReply, error) {
+	var out ThirdAccountListReply
+	pattern := "/api/base/iam/manage/thirdAccount/list"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageListThirdOAuthStaffAccount),
+		http.Operation(OperationBaseIamManageListThirdAccount),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -4706,15 +4706,15 @@ func (c *BaseIamManageHTTPClientImpl) QueryStaff(ctx context.Context, in *QueryS
 	return &out, nil
 }
 
-// QueryThirdOAuthStaffAccount 查询第三方 OAuth 员工账号绑定
-func (c *BaseIamManageHTTPClientImpl) QueryThirdOAuthStaffAccount(ctx context.Context, in *QueryThirdOAuthStaffAccountRequest, opts ...http.CallOption) (*ThirdOAuthStaffAccountMultiReply, error) {
-	var out ThirdOAuthStaffAccountMultiReply
-	pattern := "/api/base/iam/manage/thirdOAuthStaffAccount/query"
+// QueryThirdAccount 查询第三方 OAuth 员工账号绑定
+func (c *BaseIamManageHTTPClientImpl) QueryThirdAccount(ctx context.Context, in *QueryThirdAccountRequest, opts ...http.CallOption) (*ThirdAccountMultiReply, error) {
+	var out ThirdAccountMultiReply
+	pattern := "/api/base/iam/manage/thirdAccount/query"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseIamManageQueryThirdOAuthStaffAccount),
+		http.Operation(OperationBaseIamManageQueryThirdAccount),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

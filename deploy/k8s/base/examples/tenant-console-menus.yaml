@@ -19,6 +19,8 @@ services:
               - {name: base-wechat-miniprograms, level: menu, service: base-wechat, title: 微信小程序, parent_id: app-console, root_id: app-console, path: /system/wechat/miniprograms, sort: 80, switch: true}
               - {name: base-ontology-catalog, level: menu, service: base-ontology, title: 本体目录, parent_id: app-console, root_id: app-console, path: /system/ontology/catalog, sort: 90, switch: true}
               - {name: base-rag-catalog, level: menu, service: base-rag, title: 知识库目录, parent_id: app-console, root_id: app-console, path: /system/rag/catalog, sort: 100, switch: true}
+              - {name: base-iam-third-auth-provider, level: menu, service: base-iam, title: 员工登录, parent_id: app-console, root_id: app-console, path: /system/third-auth-provider, sort: 106, switch: true}
+              - {name: base-tenant-site, level: menu, service: base-tenant, title: 站点配置, parent_id: app-console, root_id: app-console, path: /system/site, sort: 105, switch: true}
               # 先发布对目标租户可见的统计模板，再填写 extra.statTemplateCode 并启用此菜单。
               - {name: base-stat-count, level: menu, service: base-stat, title: 统计查询, parent_id: app-console, root_id: app-console, path: /system/stat/count, sort: 110, switch: false}
               - {id: app-workspace, name: app-workspace, level: app, service: base-iam, title: 员工工作台, root_id: app-workspace, switch: true}

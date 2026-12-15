@@ -1880,7 +1880,7 @@ func (x *AuthPortalListReply) GetTotalPages() int32 {
 	return 0
 }
 
-type AddAuthThirdOAuthPortalRequest struct {
+type AddThirdAuthProviderPortalRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// [必填] 提供商
 	Provider string `protobuf:"bytes,2,opt,name=provider,proto3" json:"provider,omitempty"`
@@ -1906,24 +1906,30 @@ type AddAuthThirdOAuthPortalRequest struct {
 	UserFields *ThirdOAuthUserFields `protobuf:"bytes,13,opt,name=userFields,proto3" json:"userFields,omitempty"`
 	// 第三方账号自动关联字段（按顺序，仅支持 idCard、phone、mail）
 	AutoLinkFields []string `protobuf:"bytes,14,rep,name=autoLinkFields,proto3" json:"autoLinkFields,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// 认证协议
+	Protocol string `protobuf:"bytes,15,opt,name=protocol,proto3" json:"protocol,omitempty"`
+	// 身份发行方
+	Issuer *string `protobuf:"bytes,16,opt,name=issuer,proto3,oneof" json:"issuer,omitempty"`
+	// 允许首次登录创建账号
+	AutoCreate    bool `protobuf:"varint,17,opt,name=autoCreate,proto3" json:"autoCreate,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
-func (x *AddAuthThirdOAuthPortalRequest) Reset() {
-	*x = AddAuthThirdOAuthPortalRequest{}
+func (x *AddThirdAuthProviderPortalRequest) Reset() {
+	*x = AddThirdAuthProviderPortalRequest{}
 	mi := &file_base_user_v1_auto_portal_message_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *AddAuthThirdOAuthPortalRequest) String() string {
+func (x *AddThirdAuthProviderPortalRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*AddAuthThirdOAuthPortalRequest) ProtoMessage() {}
+func (*AddThirdAuthProviderPortalRequest) ProtoMessage() {}
 
-func (x *AddAuthThirdOAuthPortalRequest) ProtoReflect() protoreflect.Message {
+func (x *AddThirdAuthProviderPortalRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_base_user_v1_auto_portal_message_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -1935,116 +1941,137 @@ func (x *AddAuthThirdOAuthPortalRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use AddAuthThirdOAuthPortalRequest.ProtoReflect.Descriptor instead.
-func (*AddAuthThirdOAuthPortalRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use AddThirdAuthProviderPortalRequest.ProtoReflect.Descriptor instead.
+func (*AddThirdAuthProviderPortalRequest) Descriptor() ([]byte, []int) {
 	return file_base_user_v1_auto_portal_message_proto_rawDescGZIP(), []int{14}
 }
 
-func (x *AddAuthThirdOAuthPortalRequest) GetProvider() string {
+func (x *AddThirdAuthProviderPortalRequest) GetProvider() string {
 	if x != nil {
 		return x.Provider
 	}
 	return ""
 }
 
-func (x *AddAuthThirdOAuthPortalRequest) GetClientID() string {
+func (x *AddThirdAuthProviderPortalRequest) GetClientID() string {
 	if x != nil {
 		return x.ClientID
 	}
 	return ""
 }
 
-func (x *AddAuthThirdOAuthPortalRequest) GetBaseURL() string {
+func (x *AddThirdAuthProviderPortalRequest) GetBaseURL() string {
 	if x != nil {
 		return x.BaseURL
 	}
 	return ""
 }
 
-func (x *AddAuthThirdOAuthPortalRequest) GetName() string {
+func (x *AddThirdAuthProviderPortalRequest) GetName() string {
 	if x != nil && x.Name != nil {
 		return *x.Name
 	}
 	return ""
 }
 
-func (x *AddAuthThirdOAuthPortalRequest) GetLogo() string {
+func (x *AddThirdAuthProviderPortalRequest) GetLogo() string {
 	if x != nil && x.Logo != nil {
 		return *x.Logo
 	}
 	return ""
 }
 
-func (x *AddAuthThirdOAuthPortalRequest) GetScope() string {
+func (x *AddThirdAuthProviderPortalRequest) GetScope() string {
 	if x != nil && x.Scope != nil {
 		return *x.Scope
 	}
 	return ""
 }
 
-func (x *AddAuthThirdOAuthPortalRequest) GetRedirectURLs() []string {
+func (x *AddThirdAuthProviderPortalRequest) GetRedirectURLs() []string {
 	if x != nil {
 		return x.RedirectURLs
 	}
 	return nil
 }
 
-func (x *AddAuthThirdOAuthPortalRequest) GetPaths() *ThirdOAuthPaths {
+func (x *AddThirdAuthProviderPortalRequest) GetPaths() *ThirdOAuthPaths {
 	if x != nil {
 		return x.Paths
 	}
 	return nil
 }
 
-func (x *AddAuthThirdOAuthPortalRequest) GetMethods() *ThirdOAuthPaths {
+func (x *AddThirdAuthProviderPortalRequest) GetMethods() *ThirdOAuthPaths {
 	if x != nil {
 		return x.Methods
 	}
 	return nil
 }
 
-func (x *AddAuthThirdOAuthPortalRequest) GetSpecialHandling() *ThirdOAuthPaths {
+func (x *AddThirdAuthProviderPortalRequest) GetSpecialHandling() *ThirdOAuthPaths {
 	if x != nil {
 		return x.SpecialHandling
 	}
 	return nil
 }
 
-func (x *AddAuthThirdOAuthPortalRequest) GetUserFields() *ThirdOAuthUserFields {
+func (x *AddThirdAuthProviderPortalRequest) GetUserFields() *ThirdOAuthUserFields {
 	if x != nil {
 		return x.UserFields
 	}
 	return nil
 }
 
-func (x *AddAuthThirdOAuthPortalRequest) GetAutoLinkFields() []string {
+func (x *AddThirdAuthProviderPortalRequest) GetAutoLinkFields() []string {
 	if x != nil {
 		return x.AutoLinkFields
 	}
 	return nil
 }
 
-type BatchAddAuthThirdOAuthPortalRequest struct {
-	state         protoimpl.MessageState            `protogen:"open.v1"`
-	Data          []*AddAuthThirdOAuthPortalRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+func (x *AddThirdAuthProviderPortalRequest) GetProtocol() string {
+	if x != nil {
+		return x.Protocol
+	}
+	return ""
+}
+
+func (x *AddThirdAuthProviderPortalRequest) GetIssuer() string {
+	if x != nil && x.Issuer != nil {
+		return *x.Issuer
+	}
+	return ""
+}
+
+func (x *AddThirdAuthProviderPortalRequest) GetAutoCreate() bool {
+	if x != nil {
+		return x.AutoCreate
+	}
+	return false
+}
+
+type BatchAddThirdAuthProviderPortalRequest struct {
+	state         protoimpl.MessageState               `protogen:"open.v1"`
+	Data          []*AddThirdAuthProviderPortalRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *BatchAddAuthThirdOAuthPortalRequest) Reset() {
-	*x = BatchAddAuthThirdOAuthPortalRequest{}
+func (x *BatchAddThirdAuthProviderPortalRequest) Reset() {
+	*x = BatchAddThirdAuthProviderPortalRequest{}
 	mi := &file_base_user_v1_auto_portal_message_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *BatchAddAuthThirdOAuthPortalRequest) String() string {
+func (x *BatchAddThirdAuthProviderPortalRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*BatchAddAuthThirdOAuthPortalRequest) ProtoMessage() {}
+func (*BatchAddThirdAuthProviderPortalRequest) ProtoMessage() {}
 
-func (x *BatchAddAuthThirdOAuthPortalRequest) ProtoReflect() protoreflect.Message {
+func (x *BatchAddThirdAuthProviderPortalRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_base_user_v1_auto_portal_message_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -2056,19 +2083,19 @@ func (x *BatchAddAuthThirdOAuthPortalRequest) ProtoReflect() protoreflect.Messag
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use BatchAddAuthThirdOAuthPortalRequest.ProtoReflect.Descriptor instead.
-func (*BatchAddAuthThirdOAuthPortalRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use BatchAddThirdAuthProviderPortalRequest.ProtoReflect.Descriptor instead.
+func (*BatchAddThirdAuthProviderPortalRequest) Descriptor() ([]byte, []int) {
 	return file_base_user_v1_auto_portal_message_proto_rawDescGZIP(), []int{15}
 }
 
-func (x *BatchAddAuthThirdOAuthPortalRequest) GetData() []*AddAuthThirdOAuthPortalRequest {
+func (x *BatchAddThirdAuthProviderPortalRequest) GetData() []*AddThirdAuthProviderPortalRequest {
 	if x != nil {
 		return x.Data
 	}
 	return nil
 }
 
-type EditAuthThirdOAuthPortalRequest struct {
+type EditThirdAuthProviderPortalRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -2100,24 +2127,30 @@ type EditAuthThirdOAuthPortalRequest struct {
 	AutoLinkFields []string `protobuf:"bytes,14,rep,name=autoLinkFields,proto3" json:"autoLinkFields,omitempty"`
 	// 第三方账号自动关联字段（按顺序，仅支持 idCard、phone、mail） 为空时忽略更新
 	AutoLinkFieldsIgnoreUpdateIfEmpty bool `protobuf:"varint,781,opt,name=autoLinkFieldsIgnoreUpdateIfEmpty,proto3" json:"autoLinkFieldsIgnoreUpdateIfEmpty,omitempty"`
-	unknownFields                     protoimpl.UnknownFields
-	sizeCache                         protoimpl.SizeCache
+	// 认证协议
+	Protocol *string `protobuf:"bytes,15,opt,name=protocol,proto3,oneof" json:"protocol,omitempty"`
+	// 身份发行方
+	Issuer *string `protobuf:"bytes,16,opt,name=issuer,proto3,oneof" json:"issuer,omitempty"`
+	// 允许首次登录创建账号
+	AutoCreate    *bool `protobuf:"varint,17,opt,name=autoCreate,proto3,oneof" json:"autoCreate,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
-func (x *EditAuthThirdOAuthPortalRequest) Reset() {
-	*x = EditAuthThirdOAuthPortalRequest{}
+func (x *EditThirdAuthProviderPortalRequest) Reset() {
+	*x = EditThirdAuthProviderPortalRequest{}
 	mi := &file_base_user_v1_auto_portal_message_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *EditAuthThirdOAuthPortalRequest) String() string {
+func (x *EditThirdAuthProviderPortalRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*EditAuthThirdOAuthPortalRequest) ProtoMessage() {}
+func (*EditThirdAuthProviderPortalRequest) ProtoMessage() {}
 
-func (x *EditAuthThirdOAuthPortalRequest) ProtoReflect() protoreflect.Message {
+func (x *EditThirdAuthProviderPortalRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_base_user_v1_auto_portal_message_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -2129,137 +2162,158 @@ func (x *EditAuthThirdOAuthPortalRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use EditAuthThirdOAuthPortalRequest.ProtoReflect.Descriptor instead.
-func (*EditAuthThirdOAuthPortalRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use EditThirdAuthProviderPortalRequest.ProtoReflect.Descriptor instead.
+func (*EditThirdAuthProviderPortalRequest) Descriptor() ([]byte, []int) {
 	return file_base_user_v1_auto_portal_message_proto_rawDescGZIP(), []int{16}
 }
 
-func (x *EditAuthThirdOAuthPortalRequest) GetId() string {
+func (x *EditThirdAuthProviderPortalRequest) GetId() string {
 	if x != nil {
 		return x.Id
 	}
 	return ""
 }
 
-func (x *EditAuthThirdOAuthPortalRequest) GetProvider() string {
+func (x *EditThirdAuthProviderPortalRequest) GetProvider() string {
 	if x != nil && x.Provider != nil {
 		return *x.Provider
 	}
 	return ""
 }
 
-func (x *EditAuthThirdOAuthPortalRequest) GetClientID() string {
+func (x *EditThirdAuthProviderPortalRequest) GetClientID() string {
 	if x != nil && x.ClientID != nil {
 		return *x.ClientID
 	}
 	return ""
 }
 
-func (x *EditAuthThirdOAuthPortalRequest) GetBaseURL() string {
+func (x *EditThirdAuthProviderPortalRequest) GetBaseURL() string {
 	if x != nil && x.BaseURL != nil {
 		return *x.BaseURL
 	}
 	return ""
 }
 
-func (x *EditAuthThirdOAuthPortalRequest) GetName() string {
+func (x *EditThirdAuthProviderPortalRequest) GetName() string {
 	if x != nil && x.Name != nil {
 		return *x.Name
 	}
 	return ""
 }
 
-func (x *EditAuthThirdOAuthPortalRequest) GetLogo() string {
+func (x *EditThirdAuthProviderPortalRequest) GetLogo() string {
 	if x != nil && x.Logo != nil {
 		return *x.Logo
 	}
 	return ""
 }
 
-func (x *EditAuthThirdOAuthPortalRequest) GetScope() string {
+func (x *EditThirdAuthProviderPortalRequest) GetScope() string {
 	if x != nil && x.Scope != nil {
 		return *x.Scope
 	}
 	return ""
 }
 
-func (x *EditAuthThirdOAuthPortalRequest) GetRedirectURLs() []string {
+func (x *EditThirdAuthProviderPortalRequest) GetRedirectURLs() []string {
 	if x != nil {
 		return x.RedirectURLs
 	}
 	return nil
 }
 
-func (x *EditAuthThirdOAuthPortalRequest) GetRedirectURLsIgnoreUpdateIfEmpty() bool {
+func (x *EditThirdAuthProviderPortalRequest) GetRedirectURLsIgnoreUpdateIfEmpty() bool {
 	if x != nil {
 		return x.RedirectURLsIgnoreUpdateIfEmpty
 	}
 	return false
 }
 
-func (x *EditAuthThirdOAuthPortalRequest) GetPaths() *ThirdOAuthPaths {
+func (x *EditThirdAuthProviderPortalRequest) GetPaths() *ThirdOAuthPaths {
 	if x != nil {
 		return x.Paths
 	}
 	return nil
 }
 
-func (x *EditAuthThirdOAuthPortalRequest) GetMethods() *ThirdOAuthPaths {
+func (x *EditThirdAuthProviderPortalRequest) GetMethods() *ThirdOAuthPaths {
 	if x != nil {
 		return x.Methods
 	}
 	return nil
 }
 
-func (x *EditAuthThirdOAuthPortalRequest) GetSpecialHandling() *ThirdOAuthPaths {
+func (x *EditThirdAuthProviderPortalRequest) GetSpecialHandling() *ThirdOAuthPaths {
 	if x != nil {
 		return x.SpecialHandling
 	}
 	return nil
 }
 
-func (x *EditAuthThirdOAuthPortalRequest) GetUserFields() *ThirdOAuthUserFields {
+func (x *EditThirdAuthProviderPortalRequest) GetUserFields() *ThirdOAuthUserFields {
 	if x != nil {
 		return x.UserFields
 	}
 	return nil
 }
 
-func (x *EditAuthThirdOAuthPortalRequest) GetAutoLinkFields() []string {
+func (x *EditThirdAuthProviderPortalRequest) GetAutoLinkFields() []string {
 	if x != nil {
 		return x.AutoLinkFields
 	}
 	return nil
 }
 
-func (x *EditAuthThirdOAuthPortalRequest) GetAutoLinkFieldsIgnoreUpdateIfEmpty() bool {
+func (x *EditThirdAuthProviderPortalRequest) GetAutoLinkFieldsIgnoreUpdateIfEmpty() bool {
 	if x != nil {
 		return x.AutoLinkFieldsIgnoreUpdateIfEmpty
 	}
 	return false
 }
 
-type BatchEditAuthThirdOAuthPortalRequest struct {
-	state         protoimpl.MessageState             `protogen:"open.v1"`
-	Data          []*EditAuthThirdOAuthPortalRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+func (x *EditThirdAuthProviderPortalRequest) GetProtocol() string {
+	if x != nil && x.Protocol != nil {
+		return *x.Protocol
+	}
+	return ""
+}
+
+func (x *EditThirdAuthProviderPortalRequest) GetIssuer() string {
+	if x != nil && x.Issuer != nil {
+		return *x.Issuer
+	}
+	return ""
+}
+
+func (x *EditThirdAuthProviderPortalRequest) GetAutoCreate() bool {
+	if x != nil && x.AutoCreate != nil {
+		return *x.AutoCreate
+	}
+	return false
+}
+
+type BatchEditThirdAuthProviderPortalRequest struct {
+	state         protoimpl.MessageState                `protogen:"open.v1"`
+	Data          []*EditThirdAuthProviderPortalRequest `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *BatchEditAuthThirdOAuthPortalRequest) Reset() {
-	*x = BatchEditAuthThirdOAuthPortalRequest{}
+func (x *BatchEditThirdAuthProviderPortalRequest) Reset() {
+	*x = BatchEditThirdAuthProviderPortalRequest{}
 	mi := &file_base_user_v1_auto_portal_message_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *BatchEditAuthThirdOAuthPortalRequest) String() string {
+func (x *BatchEditThirdAuthProviderPortalRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*BatchEditAuthThirdOAuthPortalRequest) ProtoMessage() {}
+func (*BatchEditThirdAuthProviderPortalRequest) ProtoMessage() {}
 
-func (x *BatchEditAuthThirdOAuthPortalRequest) ProtoReflect() protoreflect.Message {
+func (x *BatchEditThirdAuthProviderPortalRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_base_user_v1_auto_portal_message_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -2271,19 +2325,19 @@ func (x *BatchEditAuthThirdOAuthPortalRequest) ProtoReflect() protoreflect.Messa
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use BatchEditAuthThirdOAuthPortalRequest.ProtoReflect.Descriptor instead.
-func (*BatchEditAuthThirdOAuthPortalRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use BatchEditThirdAuthProviderPortalRequest.ProtoReflect.Descriptor instead.
+func (*BatchEditThirdAuthProviderPortalRequest) Descriptor() ([]byte, []int) {
 	return file_base_user_v1_auto_portal_message_proto_rawDescGZIP(), []int{17}
 }
 
-func (x *BatchEditAuthThirdOAuthPortalRequest) GetData() []*EditAuthThirdOAuthPortalRequest {
+func (x *BatchEditThirdAuthProviderPortalRequest) GetData() []*EditThirdAuthProviderPortalRequest {
 	if x != nil {
 		return x.Data
 	}
 	return nil
 }
 
-type QueryAuthThirdOAuthPortalRequest struct {
+type QueryThirdAuthProviderPortalRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
@@ -2293,6 +2347,12 @@ type QueryAuthThirdOAuthPortalRequest struct {
 	ClientID *string `protobuf:"bytes,3,opt,name=clientID,proto3,oneof" json:"clientID,omitempty"`
 	// 登录入口名称
 	Name *string `protobuf:"bytes,6,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 认证协议
+	Protocol *string `protobuf:"bytes,15,opt,name=protocol,proto3,oneof" json:"protocol,omitempty"`
+	// 身份发行方
+	Issuer *string `protobuf:"bytes,16,opt,name=issuer,proto3,oneof" json:"issuer,omitempty"`
+	// 允许首次登录创建账号
+	AutoCreate *bool `protobuf:"varint,17,opt,name=autoCreate,proto3,oneof" json:"autoCreate,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
@@ -2331,20 +2391,20 @@ type QueryAuthThirdOAuthPortalRequest struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *QueryAuthThirdOAuthPortalRequest) Reset() {
-	*x = QueryAuthThirdOAuthPortalRequest{}
+func (x *QueryThirdAuthProviderPortalRequest) Reset() {
+	*x = QueryThirdAuthProviderPortalRequest{}
 	mi := &file_base_user_v1_auto_portal_message_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *QueryAuthThirdOAuthPortalRequest) String() string {
+func (x *QueryThirdAuthProviderPortalRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*QueryAuthThirdOAuthPortalRequest) ProtoMessage() {}
+func (*QueryThirdAuthProviderPortalRequest) ProtoMessage() {}
 
-func (x *QueryAuthThirdOAuthPortalRequest) ProtoReflect() protoreflect.Message {
+func (x *QueryThirdAuthProviderPortalRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_base_user_v1_auto_portal_message_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -2356,159 +2416,180 @@ func (x *QueryAuthThirdOAuthPortalRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use QueryAuthThirdOAuthPortalRequest.ProtoReflect.Descriptor instead.
-func (*QueryAuthThirdOAuthPortalRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use QueryThirdAuthProviderPortalRequest.ProtoReflect.Descriptor instead.
+func (*QueryThirdAuthProviderPortalRequest) Descriptor() ([]byte, []int) {
 	return file_base_user_v1_auto_portal_message_proto_rawDescGZIP(), []int{18}
 }
 
-func (x *QueryAuthThirdOAuthPortalRequest) GetId() string {
+func (x *QueryThirdAuthProviderPortalRequest) GetId() string {
 	if x != nil && x.Id != nil {
 		return *x.Id
 	}
 	return ""
 }
 
-func (x *QueryAuthThirdOAuthPortalRequest) GetProvider() string {
+func (x *QueryThirdAuthProviderPortalRequest) GetProvider() string {
 	if x != nil && x.Provider != nil {
 		return *x.Provider
 	}
 	return ""
 }
 
-func (x *QueryAuthThirdOAuthPortalRequest) GetClientID() string {
+func (x *QueryThirdAuthProviderPortalRequest) GetClientID() string {
 	if x != nil && x.ClientID != nil {
 		return *x.ClientID
 	}
 	return ""
 }
 
-func (x *QueryAuthThirdOAuthPortalRequest) GetName() string {
+func (x *QueryThirdAuthProviderPortalRequest) GetName() string {
 	if x != nil && x.Name != nil {
 		return *x.Name
 	}
 	return ""
 }
 
-func (x *QueryAuthThirdOAuthPortalRequest) GetCreateTime() int64 {
+func (x *QueryThirdAuthProviderPortalRequest) GetProtocol() string {
+	if x != nil && x.Protocol != nil {
+		return *x.Protocol
+	}
+	return ""
+}
+
+func (x *QueryThirdAuthProviderPortalRequest) GetIssuer() string {
+	if x != nil && x.Issuer != nil {
+		return *x.Issuer
+	}
+	return ""
+}
+
+func (x *QueryThirdAuthProviderPortalRequest) GetAutoCreate() bool {
+	if x != nil && x.AutoCreate != nil {
+		return *x.AutoCreate
+	}
+	return false
+}
+
+func (x *QueryThirdAuthProviderPortalRequest) GetCreateTime() int64 {
 	if x != nil && x.CreateTime != nil {
 		return *x.CreateTime
 	}
 	return 0
 }
 
-func (x *QueryAuthThirdOAuthPortalRequest) GetUpdateTime() int64 {
+func (x *QueryThirdAuthProviderPortalRequest) GetUpdateTime() int64 {
 	if x != nil && x.UpdateTime != nil {
 		return *x.UpdateTime
 	}
 	return 0
 }
 
-func (x *QueryAuthThirdOAuthPortalRequest) GetIdNot() string {
+func (x *QueryThirdAuthProviderPortalRequest) GetIdNot() string {
 	if x != nil && x.IdNot != nil {
 		return *x.IdNot
 	}
 	return ""
 }
 
-func (x *QueryAuthThirdOAuthPortalRequest) GetIdIn() []string {
+func (x *QueryThirdAuthProviderPortalRequest) GetIdIn() []string {
 	if x != nil {
 		return x.IdIn
 	}
 	return nil
 }
 
-func (x *QueryAuthThirdOAuthPortalRequest) GetIdNotIn() []string {
+func (x *QueryThirdAuthProviderPortalRequest) GetIdNotIn() []string {
 	if x != nil {
 		return x.IdNotIn
 	}
 	return nil
 }
 
-func (x *QueryAuthThirdOAuthPortalRequest) GetProviderIn() []string {
+func (x *QueryThirdAuthProviderPortalRequest) GetProviderIn() []string {
 	if x != nil {
 		return x.ProviderIn
 	}
 	return nil
 }
 
-func (x *QueryAuthThirdOAuthPortalRequest) GetCreateTimeGt() int64 {
+func (x *QueryThirdAuthProviderPortalRequest) GetCreateTimeGt() int64 {
 	if x != nil && x.CreateTimeGt != nil {
 		return *x.CreateTimeGt
 	}
 	return 0
 }
 
-func (x *QueryAuthThirdOAuthPortalRequest) GetCreateTimeGte() int64 {
+func (x *QueryThirdAuthProviderPortalRequest) GetCreateTimeGte() int64 {
 	if x != nil && x.CreateTimeGte != nil {
 		return *x.CreateTimeGte
 	}
 	return 0
 }
 
-func (x *QueryAuthThirdOAuthPortalRequest) GetCreateTimeLt() int64 {
+func (x *QueryThirdAuthProviderPortalRequest) GetCreateTimeLt() int64 {
 	if x != nil && x.CreateTimeLt != nil {
 		return *x.CreateTimeLt
 	}
 	return 0
 }
 
-func (x *QueryAuthThirdOAuthPortalRequest) GetCreateTimeLte() int64 {
+func (x *QueryThirdAuthProviderPortalRequest) GetCreateTimeLte() int64 {
 	if x != nil && x.CreateTimeLte != nil {
 		return *x.CreateTimeLte
 	}
 	return 0
 }
 
-func (x *QueryAuthThirdOAuthPortalRequest) GetUpdateTimeGt() int64 {
+func (x *QueryThirdAuthProviderPortalRequest) GetUpdateTimeGt() int64 {
 	if x != nil && x.UpdateTimeGt != nil {
 		return *x.UpdateTimeGt
 	}
 	return 0
 }
 
-func (x *QueryAuthThirdOAuthPortalRequest) GetUpdateTimeGte() int64 {
+func (x *QueryThirdAuthProviderPortalRequest) GetUpdateTimeGte() int64 {
 	if x != nil && x.UpdateTimeGte != nil {
 		return *x.UpdateTimeGte
 	}
 	return 0
 }
 
-func (x *QueryAuthThirdOAuthPortalRequest) GetUpdateTimeLt() int64 {
+func (x *QueryThirdAuthProviderPortalRequest) GetUpdateTimeLt() int64 {
 	if x != nil && x.UpdateTimeLt != nil {
 		return *x.UpdateTimeLt
 	}
 	return 0
 }
 
-func (x *QueryAuthThirdOAuthPortalRequest) GetUpdateTimeLte() int64 {
+func (x *QueryThirdAuthProviderPortalRequest) GetUpdateTimeLte() int64 {
 	if x != nil && x.UpdateTimeLte != nil {
 		return *x.UpdateTimeLte
 	}
 	return 0
 }
 
-func (x *QueryAuthThirdOAuthPortalRequest) GetLimit() int32 {
+func (x *QueryThirdAuthProviderPortalRequest) GetLimit() int32 {
 	if x != nil && x.Limit != nil {
 		return *x.Limit
 	}
 	return 0
 }
 
-func (x *QueryAuthThirdOAuthPortalRequest) GetOffset() int64 {
+func (x *QueryThirdAuthProviderPortalRequest) GetOffset() int64 {
 	if x != nil && x.Offset != nil {
 		return *x.Offset
 	}
 	return 0
 }
 
-func (x *QueryAuthThirdOAuthPortalRequest) GetSortOrder() []*v1.SortOrder {
+func (x *QueryThirdAuthProviderPortalRequest) GetSortOrder() []*v1.SortOrder {
 	if x != nil {
 		return x.SortOrder
 	}
 	return nil
 }
 
-type ListAuthThirdOAuthPortalRequest struct {
+type ListThirdAuthProviderPortalRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
@@ -2518,6 +2599,12 @@ type ListAuthThirdOAuthPortalRequest struct {
 	ClientID *string `protobuf:"bytes,3,opt,name=clientID,proto3,oneof" json:"clientID,omitempty"`
 	// 登录入口名称
 	Name *string `protobuf:"bytes,6,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	// 认证协议
+	Protocol *string `protobuf:"bytes,15,opt,name=protocol,proto3,oneof" json:"protocol,omitempty"`
+	// 身份发行方
+	Issuer *string `protobuf:"bytes,16,opt,name=issuer,proto3,oneof" json:"issuer,omitempty"`
+	// 允许首次登录创建账号
+	AutoCreate *bool `protobuf:"varint,17,opt,name=autoCreate,proto3,oneof" json:"autoCreate,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
@@ -2556,20 +2643,20 @@ type ListAuthThirdOAuthPortalRequest struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ListAuthThirdOAuthPortalRequest) Reset() {
-	*x = ListAuthThirdOAuthPortalRequest{}
+func (x *ListThirdAuthProviderPortalRequest) Reset() {
+	*x = ListThirdAuthProviderPortalRequest{}
 	mi := &file_base_user_v1_auto_portal_message_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *ListAuthThirdOAuthPortalRequest) String() string {
+func (x *ListThirdAuthProviderPortalRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ListAuthThirdOAuthPortalRequest) ProtoMessage() {}
+func (*ListThirdAuthProviderPortalRequest) ProtoMessage() {}
 
-func (x *ListAuthThirdOAuthPortalRequest) ProtoReflect() protoreflect.Message {
+func (x *ListThirdAuthProviderPortalRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_base_user_v1_auto_portal_message_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -2581,159 +2668,180 @@ func (x *ListAuthThirdOAuthPortalRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ListAuthThirdOAuthPortalRequest.ProtoReflect.Descriptor instead.
-func (*ListAuthThirdOAuthPortalRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use ListThirdAuthProviderPortalRequest.ProtoReflect.Descriptor instead.
+func (*ListThirdAuthProviderPortalRequest) Descriptor() ([]byte, []int) {
 	return file_base_user_v1_auto_portal_message_proto_rawDescGZIP(), []int{19}
 }
 
-func (x *ListAuthThirdOAuthPortalRequest) GetId() string {
+func (x *ListThirdAuthProviderPortalRequest) GetId() string {
 	if x != nil && x.Id != nil {
 		return *x.Id
 	}
 	return ""
 }
 
-func (x *ListAuthThirdOAuthPortalRequest) GetProvider() string {
+func (x *ListThirdAuthProviderPortalRequest) GetProvider() string {
 	if x != nil && x.Provider != nil {
 		return *x.Provider
 	}
 	return ""
 }
 
-func (x *ListAuthThirdOAuthPortalRequest) GetClientID() string {
+func (x *ListThirdAuthProviderPortalRequest) GetClientID() string {
 	if x != nil && x.ClientID != nil {
 		return *x.ClientID
 	}
 	return ""
 }
 
-func (x *ListAuthThirdOAuthPortalRequest) GetName() string {
+func (x *ListThirdAuthProviderPortalRequest) GetName() string {
 	if x != nil && x.Name != nil {
 		return *x.Name
 	}
 	return ""
 }
 
-func (x *ListAuthThirdOAuthPortalRequest) GetCreateTime() int64 {
+func (x *ListThirdAuthProviderPortalRequest) GetProtocol() string {
+	if x != nil && x.Protocol != nil {
+		return *x.Protocol
+	}
+	return ""
+}
+
+func (x *ListThirdAuthProviderPortalRequest) GetIssuer() string {
+	if x != nil && x.Issuer != nil {
+		return *x.Issuer
+	}
+	return ""
+}
+
+func (x *ListThirdAuthProviderPortalRequest) GetAutoCreate() bool {
+	if x != nil && x.AutoCreate != nil {
+		return *x.AutoCreate
+	}
+	return false
+}
+
+func (x *ListThirdAuthProviderPortalRequest) GetCreateTime() int64 {
 	if x != nil && x.CreateTime != nil {
 		return *x.CreateTime
 	}
 	return 0
 }
 
-func (x *ListAuthThirdOAuthPortalRequest) GetUpdateTime() int64 {
+func (x *ListThirdAuthProviderPortalRequest) GetUpdateTime() int64 {
 	if x != nil && x.UpdateTime != nil {
 		return *x.UpdateTime
 	}
 	return 0
 }
 
-func (x *ListAuthThirdOAuthPortalRequest) GetIdNot() string {
+func (x *ListThirdAuthProviderPortalRequest) GetIdNot() string {
 	if x != nil && x.IdNot != nil {
 		return *x.IdNot
 	}
 	return ""
 }
 
-func (x *ListAuthThirdOAuthPortalRequest) GetIdIn() []string {
+func (x *ListThirdAuthProviderPortalRequest) GetIdIn() []string {
 	if x != nil {
 		return x.IdIn
 	}
 	return nil
 }
 
-func (x *ListAuthThirdOAuthPortalRequest) GetIdNotIn() []string {
+func (x *ListThirdAuthProviderPortalRequest) GetIdNotIn() []string {
 	if x != nil {
 		return x.IdNotIn
 	}
 	return nil
 }
 
-func (x *ListAuthThirdOAuthPortalRequest) GetProviderIn() []string {
+func (x *ListThirdAuthProviderPortalRequest) GetProviderIn() []string {
 	if x != nil {
 		return x.ProviderIn
 	}
 	return nil
 }
 
-func (x *ListAuthThirdOAuthPortalRequest) GetCreateTimeGt() int64 {
+func (x *ListThirdAuthProviderPortalRequest) GetCreateTimeGt() int64 {
 	if x != nil && x.CreateTimeGt != nil {
 		return *x.CreateTimeGt
 	}
 	return 0
 }
 
-func (x *ListAuthThirdOAuthPortalRequest) GetCreateTimeGte() int64 {
+func (x *ListThirdAuthProviderPortalRequest) GetCreateTimeGte() int64 {
 	if x != nil && x.CreateTimeGte != nil {
 		return *x.CreateTimeGte
 	}
 	return 0
 }
 
-func (x *ListAuthThirdOAuthPortalRequest) GetCreateTimeLt() int64 {
+func (x *ListThirdAuthProviderPortalRequest) GetCreateTimeLt() int64 {
 	if x != nil && x.CreateTimeLt != nil {
 		return *x.CreateTimeLt
 	}
 	return 0
 }
 
-func (x *ListAuthThirdOAuthPortalRequest) GetCreateTimeLte() int64 {
+func (x *ListThirdAuthProviderPortalRequest) GetCreateTimeLte() int64 {
 	if x != nil && x.CreateTimeLte != nil {
 		return *x.CreateTimeLte
 	}
 	return 0
 }
 
-func (x *ListAuthThirdOAuthPortalRequest) GetUpdateTimeGt() int64 {
+func (x *ListThirdAuthProviderPortalRequest) GetUpdateTimeGt() int64 {
 	if x != nil && x.UpdateTimeGt != nil {
 		return *x.UpdateTimeGt
 	}
 	return 0
 }
 
-func (x *ListAuthThirdOAuthPortalRequest) GetUpdateTimeGte() int64 {
+func (x *ListThirdAuthProviderPortalRequest) GetUpdateTimeGte() int64 {
 	if x != nil && x.UpdateTimeGte != nil {
 		return *x.UpdateTimeGte
 	}
 	return 0
 }
 
-func (x *ListAuthThirdOAuthPortalRequest) GetUpdateTimeLt() int64 {
+func (x *ListThirdAuthProviderPortalRequest) GetUpdateTimeLt() int64 {
 	if x != nil && x.UpdateTimeLt != nil {
 		return *x.UpdateTimeLt
 	}
 	return 0
 }
 
-func (x *ListAuthThirdOAuthPortalRequest) GetUpdateTimeLte() int64 {
+func (x *ListThirdAuthProviderPortalRequest) GetUpdateTimeLte() int64 {
 	if x != nil && x.UpdateTimeLte != nil {
 		return *x.UpdateTimeLte
 	}
 	return 0
 }
 
-func (x *ListAuthThirdOAuthPortalRequest) GetPage() int32 {
+func (x *ListThirdAuthProviderPortalRequest) GetPage() int32 {
 	if x != nil && x.Page != nil {
 		return *x.Page
 	}
 	return 0
 }
 
-func (x *ListAuthThirdOAuthPortalRequest) GetPageSize() int32 {
+func (x *ListThirdAuthProviderPortalRequest) GetPageSize() int32 {
 	if x != nil && x.PageSize != nil {
 		return *x.PageSize
 	}
 	return 0
 }
 
-func (x *ListAuthThirdOAuthPortalRequest) GetSortOrder() []*v1.SortOrder {
+func (x *ListThirdAuthProviderPortalRequest) GetSortOrder() []*v1.SortOrder {
 	if x != nil {
 		return x.SortOrder
 	}
 	return nil
 }
 
-type AuthThirdOAuthPortalDetailReply struct {
+type ThirdAuthProviderPortalDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -2761,6 +2869,12 @@ type AuthThirdOAuthPortalDetailReply struct {
 	UserFields *ThirdOAuthUserFields `protobuf:"bytes,13,opt,name=userFields,proto3" json:"userFields,omitempty"`
 	// 第三方账号自动关联字段（按顺序，仅支持 idCard、phone、mail）
 	AutoLinkFields []string `protobuf:"bytes,14,rep,name=autoLinkFields,proto3" json:"autoLinkFields,omitempty"`
+	// 认证协议
+	Protocol string `protobuf:"bytes,15,opt,name=protocol,proto3" json:"protocol,omitempty"`
+	// 身份发行方
+	Issuer *string `protobuf:"bytes,16,opt,name=issuer,proto3,oneof" json:"issuer,omitempty"`
+	// 允许首次登录创建账号
+	AutoCreate bool `protobuf:"varint,17,opt,name=autoCreate,proto3" json:"autoCreate,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
@@ -2769,20 +2883,20 @@ type AuthThirdOAuthPortalDetailReply struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *AuthThirdOAuthPortalDetailReply) Reset() {
-	*x = AuthThirdOAuthPortalDetailReply{}
+func (x *ThirdAuthProviderPortalDetailReply) Reset() {
+	*x = ThirdAuthProviderPortalDetailReply{}
 	mi := &file_base_user_v1_auto_portal_message_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *AuthThirdOAuthPortalDetailReply) String() string {
+func (x *ThirdAuthProviderPortalDetailReply) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*AuthThirdOAuthPortalDetailReply) ProtoMessage() {}
+func (*ThirdAuthProviderPortalDetailReply) ProtoMessage() {}
 
-func (x *AuthThirdOAuthPortalDetailReply) ProtoReflect() protoreflect.Message {
+func (x *ThirdAuthProviderPortalDetailReply) ProtoReflect() protoreflect.Message {
 	mi := &file_base_user_v1_auto_portal_message_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -2794,137 +2908,158 @@ func (x *AuthThirdOAuthPortalDetailReply) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use AuthThirdOAuthPortalDetailReply.ProtoReflect.Descriptor instead.
-func (*AuthThirdOAuthPortalDetailReply) Descriptor() ([]byte, []int) {
+// Deprecated: Use ThirdAuthProviderPortalDetailReply.ProtoReflect.Descriptor instead.
+func (*ThirdAuthProviderPortalDetailReply) Descriptor() ([]byte, []int) {
 	return file_base_user_v1_auto_portal_message_proto_rawDescGZIP(), []int{20}
 }
 
-func (x *AuthThirdOAuthPortalDetailReply) GetId() string {
+func (x *ThirdAuthProviderPortalDetailReply) GetId() string {
 	if x != nil {
 		return x.Id
 	}
 	return ""
 }
 
-func (x *AuthThirdOAuthPortalDetailReply) GetProvider() string {
+func (x *ThirdAuthProviderPortalDetailReply) GetProvider() string {
 	if x != nil {
 		return x.Provider
 	}
 	return ""
 }
 
-func (x *AuthThirdOAuthPortalDetailReply) GetClientID() string {
+func (x *ThirdAuthProviderPortalDetailReply) GetClientID() string {
 	if x != nil {
 		return x.ClientID
 	}
 	return ""
 }
 
-func (x *AuthThirdOAuthPortalDetailReply) GetBaseURL() string {
+func (x *ThirdAuthProviderPortalDetailReply) GetBaseURL() string {
 	if x != nil {
 		return x.BaseURL
 	}
 	return ""
 }
 
-func (x *AuthThirdOAuthPortalDetailReply) GetName() string {
+func (x *ThirdAuthProviderPortalDetailReply) GetName() string {
 	if x != nil && x.Name != nil {
 		return *x.Name
 	}
 	return ""
 }
 
-func (x *AuthThirdOAuthPortalDetailReply) GetLogo() string {
+func (x *ThirdAuthProviderPortalDetailReply) GetLogo() string {
 	if x != nil && x.Logo != nil {
 		return *x.Logo
 	}
 	return ""
 }
 
-func (x *AuthThirdOAuthPortalDetailReply) GetScope() string {
+func (x *ThirdAuthProviderPortalDetailReply) GetScope() string {
 	if x != nil && x.Scope != nil {
 		return *x.Scope
 	}
 	return ""
 }
 
-func (x *AuthThirdOAuthPortalDetailReply) GetRedirectURLs() []string {
+func (x *ThirdAuthProviderPortalDetailReply) GetRedirectURLs() []string {
 	if x != nil {
 		return x.RedirectURLs
 	}
 	return nil
 }
 
-func (x *AuthThirdOAuthPortalDetailReply) GetPaths() *ThirdOAuthPaths {
+func (x *ThirdAuthProviderPortalDetailReply) GetPaths() *ThirdOAuthPaths {
 	if x != nil {
 		return x.Paths
 	}
 	return nil
 }
 
-func (x *AuthThirdOAuthPortalDetailReply) GetMethods() *ThirdOAuthPaths {
+func (x *ThirdAuthProviderPortalDetailReply) GetMethods() *ThirdOAuthPaths {
 	if x != nil {
 		return x.Methods
 	}
 	return nil
 }
 
-func (x *AuthThirdOAuthPortalDetailReply) GetSpecialHandling() *ThirdOAuthPaths {
+func (x *ThirdAuthProviderPortalDetailReply) GetSpecialHandling() *ThirdOAuthPaths {
 	if x != nil {
 		return x.SpecialHandling
 	}
 	return nil
 }
 
-func (x *AuthThirdOAuthPortalDetailReply) GetUserFields() *ThirdOAuthUserFields {
+func (x *ThirdAuthProviderPortalDetailReply) GetUserFields() *ThirdOAuthUserFields {
 	if x != nil {
 		return x.UserFields
 	}
 	return nil
 }
 
-func (x *AuthThirdOAuthPortalDetailReply) GetAutoLinkFields() []string {
+func (x *ThirdAuthProviderPortalDetailReply) GetAutoLinkFields() []string {
 	if x != nil {
 		return x.AutoLinkFields
 	}
 	return nil
 }
 
-func (x *AuthThirdOAuthPortalDetailReply) GetCreateTime() int64 {
+func (x *ThirdAuthProviderPortalDetailReply) GetProtocol() string {
+	if x != nil {
+		return x.Protocol
+	}
+	return ""
+}
+
+func (x *ThirdAuthProviderPortalDetailReply) GetIssuer() string {
+	if x != nil && x.Issuer != nil {
+		return *x.Issuer
+	}
+	return ""
+}
+
+func (x *ThirdAuthProviderPortalDetailReply) GetAutoCreate() bool {
+	if x != nil {
+		return x.AutoCreate
+	}
+	return false
+}
+
+func (x *ThirdAuthProviderPortalDetailReply) GetCreateTime() int64 {
 	if x != nil {
 		return x.CreateTime
 	}
 	return 0
 }
 
-func (x *AuthThirdOAuthPortalDetailReply) GetUpdateTime() int64 {
+func (x *ThirdAuthProviderPortalDetailReply) GetUpdateTime() int64 {
 	if x != nil {
 		return x.UpdateTime
 	}
 	return 0
 }
 
-type AuthThirdOAuthPortalMultiReply struct {
-	state         protoimpl.MessageState             `protogen:"open.v1"`
-	Data          []*AuthThirdOAuthPortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+type ThirdAuthProviderPortalMultiReply struct {
+	state         protoimpl.MessageState                `protogen:"open.v1"`
+	Data          []*ThirdAuthProviderPortalDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *AuthThirdOAuthPortalMultiReply) Reset() {
-	*x = AuthThirdOAuthPortalMultiReply{}
+func (x *ThirdAuthProviderPortalMultiReply) Reset() {
+	*x = ThirdAuthProviderPortalMultiReply{}
 	mi := &file_base_user_v1_auto_portal_message_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *AuthThirdOAuthPortalMultiReply) String() string {
+func (x *ThirdAuthProviderPortalMultiReply) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*AuthThirdOAuthPortalMultiReply) ProtoMessage() {}
+func (*ThirdAuthProviderPortalMultiReply) ProtoMessage() {}
 
-func (x *AuthThirdOAuthPortalMultiReply) ProtoReflect() protoreflect.Message {
+func (x *ThirdAuthProviderPortalMultiReply) ProtoReflect() protoreflect.Message {
 	mi := &file_base_user_v1_auto_portal_message_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -2936,19 +3071,19 @@ func (x *AuthThirdOAuthPortalMultiReply) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use AuthThirdOAuthPortalMultiReply.ProtoReflect.Descriptor instead.
-func (*AuthThirdOAuthPortalMultiReply) Descriptor() ([]byte, []int) {
+// Deprecated: Use ThirdAuthProviderPortalMultiReply.ProtoReflect.Descriptor instead.
+func (*ThirdAuthProviderPortalMultiReply) Descriptor() ([]byte, []int) {
 	return file_base_user_v1_auto_portal_message_proto_rawDescGZIP(), []int{21}
 }
 
-func (x *AuthThirdOAuthPortalMultiReply) GetData() []*AuthThirdOAuthPortalDetailReply {
+func (x *ThirdAuthProviderPortalMultiReply) GetData() []*ThirdAuthProviderPortalDetailReply {
 	if x != nil {
 		return x.Data
 	}
 	return nil
 }
 
-type AuthThirdOAuthPortalRowsItem struct {
+type ThirdAuthProviderPortalRowsItem struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -2966,6 +3101,12 @@ type AuthThirdOAuthPortalRowsItem struct {
 	Scope *string `protobuf:"bytes,8,opt,name=scope,proto3,oneof" json:"scope,omitempty"`
 	// 允许的回调地址
 	RedirectURLs []string `protobuf:"bytes,9,rep,name=redirectURLs,proto3" json:"redirectURLs,omitempty"`
+	// 认证协议
+	Protocol string `protobuf:"bytes,15,opt,name=protocol,proto3" json:"protocol,omitempty"`
+	// 身份发行方
+	Issuer *string `protobuf:"bytes,16,opt,name=issuer,proto3,oneof" json:"issuer,omitempty"`
+	// 允许首次登录创建账号
+	AutoCreate bool `protobuf:"varint,17,opt,name=autoCreate,proto3" json:"autoCreate,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
@@ -2974,20 +3115,20 @@ type AuthThirdOAuthPortalRowsItem struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *AuthThirdOAuthPortalRowsItem) Reset() {
-	*x = AuthThirdOAuthPortalRowsItem{}
+func (x *ThirdAuthProviderPortalRowsItem) Reset() {
+	*x = ThirdAuthProviderPortalRowsItem{}
 	mi := &file_base_user_v1_auto_portal_message_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *AuthThirdOAuthPortalRowsItem) String() string {
+func (x *ThirdAuthProviderPortalRowsItem) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*AuthThirdOAuthPortalRowsItem) ProtoMessage() {}
+func (*ThirdAuthProviderPortalRowsItem) ProtoMessage() {}
 
-func (x *AuthThirdOAuthPortalRowsItem) ProtoReflect() protoreflect.Message {
+func (x *ThirdAuthProviderPortalRowsItem) ProtoReflect() protoreflect.Message {
 	mi := &file_base_user_v1_auto_portal_message_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -2999,102 +3140,123 @@ func (x *AuthThirdOAuthPortalRowsItem) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use AuthThirdOAuthPortalRowsItem.ProtoReflect.Descriptor instead.
-func (*AuthThirdOAuthPortalRowsItem) Descriptor() ([]byte, []int) {
+// Deprecated: Use ThirdAuthProviderPortalRowsItem.ProtoReflect.Descriptor instead.
+func (*ThirdAuthProviderPortalRowsItem) Descriptor() ([]byte, []int) {
 	return file_base_user_v1_auto_portal_message_proto_rawDescGZIP(), []int{22}
 }
 
-func (x *AuthThirdOAuthPortalRowsItem) GetId() string {
+func (x *ThirdAuthProviderPortalRowsItem) GetId() string {
 	if x != nil {
 		return x.Id
 	}
 	return ""
 }
 
-func (x *AuthThirdOAuthPortalRowsItem) GetProvider() string {
+func (x *ThirdAuthProviderPortalRowsItem) GetProvider() string {
 	if x != nil {
 		return x.Provider
 	}
 	return ""
 }
 
-func (x *AuthThirdOAuthPortalRowsItem) GetClientID() string {
+func (x *ThirdAuthProviderPortalRowsItem) GetClientID() string {
 	if x != nil {
 		return x.ClientID
 	}
 	return ""
 }
 
-func (x *AuthThirdOAuthPortalRowsItem) GetBaseURL() string {
+func (x *ThirdAuthProviderPortalRowsItem) GetBaseURL() string {
 	if x != nil {
 		return x.BaseURL
 	}
 	return ""
 }
 
-func (x *AuthThirdOAuthPortalRowsItem) GetName() string {
+func (x *ThirdAuthProviderPortalRowsItem) GetName() string {
 	if x != nil && x.Name != nil {
 		return *x.Name
 	}
 	return ""
 }
 
-func (x *AuthThirdOAuthPortalRowsItem) GetLogo() string {
+func (x *ThirdAuthProviderPortalRowsItem) GetLogo() string {
 	if x != nil && x.Logo != nil {
 		return *x.Logo
 	}
 	return ""
 }
 
-func (x *AuthThirdOAuthPortalRowsItem) GetScope() string {
+func (x *ThirdAuthProviderPortalRowsItem) GetScope() string {
 	if x != nil && x.Scope != nil {
 		return *x.Scope
 	}
 	return ""
 }
 
-func (x *AuthThirdOAuthPortalRowsItem) GetRedirectURLs() []string {
+func (x *ThirdAuthProviderPortalRowsItem) GetRedirectURLs() []string {
 	if x != nil {
 		return x.RedirectURLs
 	}
 	return nil
 }
 
-func (x *AuthThirdOAuthPortalRowsItem) GetCreateTime() int64 {
+func (x *ThirdAuthProviderPortalRowsItem) GetProtocol() string {
+	if x != nil {
+		return x.Protocol
+	}
+	return ""
+}
+
+func (x *ThirdAuthProviderPortalRowsItem) GetIssuer() string {
+	if x != nil && x.Issuer != nil {
+		return *x.Issuer
+	}
+	return ""
+}
+
+func (x *ThirdAuthProviderPortalRowsItem) GetAutoCreate() bool {
+	if x != nil {
+		return x.AutoCreate
+	}
+	return false
+}
+
+func (x *ThirdAuthProviderPortalRowsItem) GetCreateTime() int64 {
 	if x != nil {
 		return x.CreateTime
 	}
 	return 0
 }
 
-func (x *AuthThirdOAuthPortalRowsItem) GetUpdateTime() int64 {
+func (x *ThirdAuthProviderPortalRowsItem) GetUpdateTime() int64 {
 	if x != nil {
 		return x.UpdateTime
 	}
 	return 0
 }
 
-type AuthThirdOAuthPortalRowsReply struct {
-	state         protoimpl.MessageState          `protogen:"open.v1"`
-	Data          []*AuthThirdOAuthPortalRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+type ThirdAuthProviderPortalRowsReply struct {
+	state         protoimpl.MessageState             `protogen:"open.v1"`
+	Data          []*ThirdAuthProviderPortalRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *AuthThirdOAuthPortalRowsReply) Reset() {
-	*x = AuthThirdOAuthPortalRowsReply{}
+func (x *ThirdAuthProviderPortalRowsReply) Reset() {
+	*x = ThirdAuthProviderPortalRowsReply{}
 	mi := &file_base_user_v1_auto_portal_message_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *AuthThirdOAuthPortalRowsReply) String() string {
+func (x *ThirdAuthProviderPortalRowsReply) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*AuthThirdOAuthPortalRowsReply) ProtoMessage() {}
+func (*ThirdAuthProviderPortalRowsReply) ProtoMessage() {}
 
-func (x *AuthThirdOAuthPortalRowsReply) ProtoReflect() protoreflect.Message {
+func (x *ThirdAuthProviderPortalRowsReply) ProtoReflect() protoreflect.Message {
 	mi := &file_base_user_v1_auto_portal_message_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -3106,43 +3268,43 @@ func (x *AuthThirdOAuthPortalRowsReply) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use AuthThirdOAuthPortalRowsReply.ProtoReflect.Descriptor instead.
-func (*AuthThirdOAuthPortalRowsReply) Descriptor() ([]byte, []int) {
+// Deprecated: Use ThirdAuthProviderPortalRowsReply.ProtoReflect.Descriptor instead.
+func (*ThirdAuthProviderPortalRowsReply) Descriptor() ([]byte, []int) {
 	return file_base_user_v1_auto_portal_message_proto_rawDescGZIP(), []int{23}
 }
 
-func (x *AuthThirdOAuthPortalRowsReply) GetData() []*AuthThirdOAuthPortalRowsItem {
+func (x *ThirdAuthProviderPortalRowsReply) GetData() []*ThirdAuthProviderPortalRowsItem {
 	if x != nil {
 		return x.Data
 	}
 	return nil
 }
 
-type AuthThirdOAuthPortalListReply struct {
-	state         protoimpl.MessageState          `protogen:"open.v1"`
-	Data          []*AuthThirdOAuthPortalRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	Page          int32                           `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
-	PageSize      int32                           `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
-	Count         int64                           `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
-	TotalPages    int32                           `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+type ThirdAuthProviderPortalListReply struct {
+	state         protoimpl.MessageState             `protogen:"open.v1"`
+	Data          []*ThirdAuthProviderPortalRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Page          int32                              `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                              `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	Count         int64                              `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	TotalPages    int32                              `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *AuthThirdOAuthPortalListReply) Reset() {
-	*x = AuthThirdOAuthPortalListReply{}
+func (x *ThirdAuthProviderPortalListReply) Reset() {
+	*x = ThirdAuthProviderPortalListReply{}
 	mi := &file_base_user_v1_auto_portal_message_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *AuthThirdOAuthPortalListReply) String() string {
+func (x *ThirdAuthProviderPortalListReply) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*AuthThirdOAuthPortalListReply) ProtoMessage() {}
+func (*ThirdAuthProviderPortalListReply) ProtoMessage() {}
 
-func (x *AuthThirdOAuthPortalListReply) ProtoReflect() protoreflect.Message {
+func (x *ThirdAuthProviderPortalListReply) ProtoReflect() protoreflect.Message {
 	mi := &file_base_user_v1_auto_portal_message_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -3154,40 +3316,40 @@ func (x *AuthThirdOAuthPortalListReply) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use AuthThirdOAuthPortalListReply.ProtoReflect.Descriptor instead.
-func (*AuthThirdOAuthPortalListReply) Descriptor() ([]byte, []int) {
+// Deprecated: Use ThirdAuthProviderPortalListReply.ProtoReflect.Descriptor instead.
+func (*ThirdAuthProviderPortalListReply) Descriptor() ([]byte, []int) {
 	return file_base_user_v1_auto_portal_message_proto_rawDescGZIP(), []int{24}
 }
 
-func (x *AuthThirdOAuthPortalListReply) GetData() []*AuthThirdOAuthPortalRowsItem {
+func (x *ThirdAuthProviderPortalListReply) GetData() []*ThirdAuthProviderPortalRowsItem {
 	if x != nil {
 		return x.Data
 	}
 	return nil
 }
 
-func (x *AuthThirdOAuthPortalListReply) GetPage() int32 {
+func (x *ThirdAuthProviderPortalListReply) GetPage() int32 {
 	if x != nil {
 		return x.Page
 	}
 	return 0
 }
 
-func (x *AuthThirdOAuthPortalListReply) GetPageSize() int32 {
+func (x *ThirdAuthProviderPortalListReply) GetPageSize() int32 {
 	if x != nil {
 		return x.PageSize
 	}
 	return 0
 }
 
-func (x *AuthThirdOAuthPortalListReply) GetCount() int64 {
+func (x *ThirdAuthProviderPortalListReply) GetCount() int64 {
 	if x != nil {
 		return x.Count
 	}
 	return 0
 }
 
-func (x *AuthThirdOAuthPortalListReply) GetTotalPages() int32 {
+func (x *ThirdAuthProviderPortalListReply) GetTotalPages() int32 {
 	if x != nil {
 		return x.TotalPages
 	}
@@ -5160,8 +5322,8 @@ const file_base_user_v1_auto_portal_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"\xe8\x04\n" +
-	"\x1eAddAuthThirdOAuthPortalRequest\x12&\n" +
+	"totalPages\"\xcf\x05\n" +
+	"!AddThirdAuthProviderPortalRequest\x12&\n" +
 	"\bprovider\x18\x02 \x01(\tB\n" +
 	"\xbaH\a\xc8\x01\x01r\x02(\x1fR\bprovider\x12&\n" +
 	"\bclientID\x18\x03 \x01(\tB\n" +
@@ -5178,13 +5340,19 @@ const file_base_user_v1_auto_portal_message_proto_rawDesc = "" +
 	"\n" +
 	"userFields\x18\r \x01(\v2#.api.base.user.ThirdOAuthUserFieldsR\n" +
 	"userFields\x12&\n" +
-	"\x0eautoLinkFields\x18\x0e \x03(\tR\x0eautoLinkFieldsB\a\n" +
+	"\x0eautoLinkFields\x18\x0e \x03(\tR\x0eautoLinkFields\x12\x1a\n" +
+	"\bprotocol\x18\x0f \x01(\tR\bprotocol\x12\x1b\n" +
+	"\x06issuer\x18\x10 \x01(\tH\x03R\x06issuer\x88\x01\x01\x12\x1e\n" +
+	"\n" +
+	"autoCreate\x18\x11 \x01(\bR\n" +
+	"autoCreateB\a\n" +
 	"\x05_nameB\a\n" +
 	"\x05_logoB\b\n" +
-	"\x06_scope\"r\n" +
-	"#BatchAddAuthThirdOAuthPortalRequest\x12K\n" +
-	"\x04data\x18\x01 \x03(\v2-.api.base.user.AddAuthThirdOAuthPortalRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xbf\x06\n" +
-	"\x1fEditAuthThirdOAuthPortalRequest\x12\x0e\n" +
+	"\x06_scopeB\t\n" +
+	"\a_issuer\"x\n" +
+	"&BatchAddThirdAuthProviderPortalRequest\x12N\n" +
+	"\x04data\x18\x01 \x03(\v20.api.base.user.AddThirdAuthProviderPortalRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xcc\a\n" +
+	"\"EditThirdAuthProviderPortalRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12(\n" +
 	"\bprovider\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x1fH\x00R\bprovider\x88\x01\x01\x12(\n" +
 	"\bclientID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(?H\x01R\bclientID\x88\x01\x01\x12'\n" +
@@ -5202,50 +5370,66 @@ const file_base_user_v1_auto_portal_message_proto_rawDesc = "" +
 	"userFields\x18\r \x01(\v2#.api.base.user.ThirdOAuthUserFieldsR\n" +
 	"userFields\x12&\n" +
 	"\x0eautoLinkFields\x18\x0e \x03(\tR\x0eautoLinkFields\x12M\n" +
-	"!autoLinkFieldsIgnoreUpdateIfEmpty\x18\x8d\x06 \x01(\bR!autoLinkFieldsIgnoreUpdateIfEmptyB\v\n" +
+	"!autoLinkFieldsIgnoreUpdateIfEmpty\x18\x8d\x06 \x01(\bR!autoLinkFieldsIgnoreUpdateIfEmpty\x12\x1f\n" +
+	"\bprotocol\x18\x0f \x01(\tH\x06R\bprotocol\x88\x01\x01\x12\x1b\n" +
+	"\x06issuer\x18\x10 \x01(\tH\aR\x06issuer\x88\x01\x01\x12#\n" +
+	"\n" +
+	"autoCreate\x18\x11 \x01(\bH\bR\n" +
+	"autoCreate\x88\x01\x01B\v\n" +
 	"\t_providerB\v\n" +
 	"\t_clientIDB\n" +
 	"\n" +
 	"\b_baseURLB\a\n" +
 	"\x05_nameB\a\n" +
 	"\x05_logoB\b\n" +
-	"\x06_scope\"t\n" +
-	"$BatchEditAuthThirdOAuthPortalRequest\x12L\n" +
-	"\x04data\x18\x01 \x03(\v2..api.base.user.EditAuthThirdOAuthPortalRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\x9b\b\n" +
-	" QueryAuthThirdOAuthPortalRequest\x12\x13\n" +
+	"\x06_scopeB\v\n" +
+	"\t_protocolB\t\n" +
+	"\a_issuerB\r\n" +
+	"\v_autoCreate\"z\n" +
+	"'BatchEditThirdAuthProviderPortalRequest\x12O\n" +
+	"\x04data\x18\x01 \x03(\v21.api.base.user.EditThirdAuthProviderPortalRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xa8\t\n" +
+	"#QueryThirdAuthProviderPortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
 	"\bprovider\x18\x02 \x01(\tH\x01R\bprovider\x88\x01\x01\x12\x1f\n" +
 	"\bclientID\x18\x03 \x01(\tH\x02R\bclientID\x88\x01\x01\x12\x17\n" +
-	"\x04name\x18\x06 \x01(\tH\x03R\x04name\x88\x01\x01\x12$\n" +
+	"\x04name\x18\x06 \x01(\tH\x03R\x04name\x88\x01\x01\x12\x1f\n" +
+	"\bprotocol\x18\x0f \x01(\tH\x04R\bprotocol\x88\x01\x01\x12\x1b\n" +
+	"\x06issuer\x18\x10 \x01(\tH\x05R\x06issuer\x88\x01\x01\x12#\n" +
 	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\x04R\n" +
+	"autoCreate\x18\x11 \x01(\bH\x06R\n" +
+	"autoCreate\x88\x01\x01\x12$\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\aR\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03H\x05R\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\bR\n" +
 	"updateTime\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\x06R\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\tR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12\x1f\n" +
 	"\n" +
 	"providerIn\x18\x9d\x04 \x03(\tR\n" +
 	"providerIn\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\aR\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\bR\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\tR\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\n" +
-	"R\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\vR\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\fR\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\rR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x0eR\rupdateTimeLte\x88\x01\x01\x12%\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\n" +
+	"R\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\vR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\fR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\rR\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x0eR\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x0fR\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x10R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x11R\rupdateTimeLte\x88\x01\x01\x12%\n" +
 	"\x05limit\x18e \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x0fR\x05limit\x88\x01\x01\x12$\n" +
-	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x10R\x06offset\x88\x01\x01\x126\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x12R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x13R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\v\n" +
 	"\t_providerB\v\n" +
 	"\t_clientIDB\a\n" +
-	"\x05_nameB\r\n" +
+	"\x05_nameB\v\n" +
+	"\t_protocolB\t\n" +
+	"\a_issuerB\r\n" +
+	"\v_autoCreateB\r\n" +
 	"\v_createTimeB\r\n" +
 	"\v_updateTimeB\b\n" +
 	"\x06_idNotB\x0f\n" +
@@ -5258,41 +5442,49 @@ const file_base_user_v1_auto_portal_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\x9d\b\n" +
-	"\x1fListAuthThirdOAuthPortalRequest\x12\x13\n" +
+	"\a_offset\"\xaa\t\n" +
+	"\"ListThirdAuthProviderPortalRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1f\n" +
 	"\bprovider\x18\x02 \x01(\tH\x01R\bprovider\x88\x01\x01\x12\x1f\n" +
 	"\bclientID\x18\x03 \x01(\tH\x02R\bclientID\x88\x01\x01\x12\x17\n" +
-	"\x04name\x18\x06 \x01(\tH\x03R\x04name\x88\x01\x01\x12$\n" +
+	"\x04name\x18\x06 \x01(\tH\x03R\x04name\x88\x01\x01\x12\x1f\n" +
+	"\bprotocol\x18\x0f \x01(\tH\x04R\bprotocol\x88\x01\x01\x12\x1b\n" +
+	"\x06issuer\x18\x10 \x01(\tH\x05R\x06issuer\x88\x01\x01\x12#\n" +
 	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\x04R\n" +
+	"autoCreate\x18\x11 \x01(\bH\x06R\n" +
+	"autoCreate\x88\x01\x01\x12$\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\aR\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03H\x05R\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\bR\n" +
 	"updateTime\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\x06R\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\tR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12\x1f\n" +
 	"\n" +
 	"providerIn\x18\x9d\x04 \x03(\tR\n" +
 	"providerIn\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\aR\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\bR\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\tR\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\n" +
-	"R\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\vR\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\fR\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\rR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x0eR\rupdateTimeLte\x88\x01\x01\x12 \n" +
-	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x0fR\x04page\x88\x01\x01\x12+\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\n" +
+	"R\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\vR\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\fR\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\rR\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x0eR\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x0fR\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x10R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x11R\rupdateTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x12R\x04page\x88\x01\x01\x12+\n" +
 	"\bpageSize\x18h \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x10R\bpageSize\x88\x01\x01\x126\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x13R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\v\n" +
 	"\t_providerB\v\n" +
 	"\t_clientIDB\a\n" +
-	"\x05_nameB\r\n" +
+	"\x05_nameB\v\n" +
+	"\t_protocolB\t\n" +
+	"\a_issuerB\r\n" +
+	"\v_autoCreateB\r\n" +
 	"\v_createTimeB\r\n" +
 	"\v_updateTimeB\b\n" +
 	"\x06_idNotB\x0f\n" +
@@ -5305,8 +5497,8 @@ const file_base_user_v1_auto_portal_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xf9\x04\n" +
-	"\x1fAuthThirdOAuthPortalDetailReply\x12\x0e\n" +
+	"\t_pageSize\"\xe0\x05\n" +
+	"\"ThirdAuthProviderPortalDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
 	"\bprovider\x18\x02 \x01(\tR\bprovider\x12\x1a\n" +
 	"\bclientID\x18\x03 \x01(\tR\bclientID\x12\x18\n" +
@@ -5322,7 +5514,12 @@ const file_base_user_v1_auto_portal_message_proto_rawDesc = "" +
 	"\n" +
 	"userFields\x18\r \x01(\v2#.api.base.user.ThirdOAuthUserFieldsR\n" +
 	"userFields\x12&\n" +
-	"\x0eautoLinkFields\x18\x0e \x03(\tR\x0eautoLinkFields\x12\x1f\n" +
+	"\x0eautoLinkFields\x18\x0e \x03(\tR\x0eautoLinkFields\x12\x1a\n" +
+	"\bprotocol\x18\x0f \x01(\tR\bprotocol\x12\x1b\n" +
+	"\x06issuer\x18\x10 \x01(\tH\x03R\x06issuer\x88\x01\x01\x12\x1e\n" +
+	"\n" +
+	"autoCreate\x18\x11 \x01(\bR\n" +
+	"autoCreate\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
@@ -5331,10 +5528,11 @@ const file_base_user_v1_auto_portal_message_proto_rawDesc = "" +
 	"updateTimeB\a\n" +
 	"\x05_nameB\a\n" +
 	"\x05_logoB\b\n" +
-	"\x06_scope\"d\n" +
-	"\x1eAuthThirdOAuthPortalMultiReply\x12B\n" +
-	"\x04data\x18\x01 \x03(\v2..api.base.user.AuthThirdOAuthPortalDetailReplyR\x04data\"\xcf\x02\n" +
-	"\x1cAuthThirdOAuthPortalRowsItem\x12\x0e\n" +
+	"\x06_scopeB\t\n" +
+	"\a_issuer\"j\n" +
+	"!ThirdAuthProviderPortalMultiReply\x12E\n" +
+	"\x04data\x18\x01 \x03(\v21.api.base.user.ThirdAuthProviderPortalDetailReplyR\x04data\"\xb6\x03\n" +
+	"\x1fThirdAuthProviderPortalRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
 	"\bprovider\x18\x02 \x01(\tR\bprovider\x12\x1a\n" +
 	"\bclientID\x18\x03 \x01(\tR\bclientID\x12\x18\n" +
@@ -5342,7 +5540,12 @@ const file_base_user_v1_auto_portal_message_proto_rawDesc = "" +
 	"\x04name\x18\x06 \x01(\tH\x00R\x04name\x88\x01\x01\x12\x17\n" +
 	"\x04logo\x18\a \x01(\tH\x01R\x04logo\x88\x01\x01\x12\x19\n" +
 	"\x05scope\x18\b \x01(\tH\x02R\x05scope\x88\x01\x01\x12\"\n" +
-	"\fredirectURLs\x18\t \x03(\tR\fredirectURLs\x12\x1f\n" +
+	"\fredirectURLs\x18\t \x03(\tR\fredirectURLs\x12\x1a\n" +
+	"\bprotocol\x18\x0f \x01(\tR\bprotocol\x12\x1b\n" +
+	"\x06issuer\x18\x10 \x01(\tH\x03R\x06issuer\x88\x01\x01\x12\x1e\n" +
+	"\n" +
+	"autoCreate\x18\x11 \x01(\bR\n" +
+	"autoCreate\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
@@ -5351,11 +5554,12 @@ const file_base_user_v1_auto_portal_message_proto_rawDesc = "" +
 	"updateTimeB\a\n" +
 	"\x05_nameB\a\n" +
 	"\x05_logoB\b\n" +
-	"\x06_scope\"`\n" +
-	"\x1dAuthThirdOAuthPortalRowsReply\x12?\n" +
-	"\x04data\x18\x01 \x03(\v2+.api.base.user.AuthThirdOAuthPortalRowsItemR\x04data\"\xc6\x01\n" +
-	"\x1dAuthThirdOAuthPortalListReply\x12?\n" +
-	"\x04data\x18\x01 \x03(\v2+.api.base.user.AuthThirdOAuthPortalRowsItemR\x04data\x12\x12\n" +
+	"\x06_scopeB\t\n" +
+	"\a_issuer\"f\n" +
+	" ThirdAuthProviderPortalRowsReply\x12B\n" +
+	"\x04data\x18\x01 \x03(\v2..api.base.user.ThirdAuthProviderPortalRowsItemR\x04data\"\xcc\x01\n" +
+	" ThirdAuthProviderPortalListReply\x12B\n" +
+	"\x04data\x18\x01 \x03(\v2..api.base.user.ThirdAuthProviderPortalRowsItemR\x04data\x12\x12\n" +
 	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
 	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
@@ -5657,49 +5861,49 @@ func file_base_user_v1_auto_portal_message_proto_rawDescGZIP() []byte {
 
 var file_base_user_v1_auto_portal_message_proto_msgTypes = make([]protoimpl.MessageInfo, 37)
 var file_base_user_v1_auto_portal_message_proto_goTypes = []any{
-	(*AddAppPortalRequest)(nil),                  // 0: api.base.user.AddAppPortalRequest
-	(*EditAppPortalRequest)(nil),                 // 1: api.base.user.EditAppPortalRequest
-	(*BatchEditAppPortalRequest)(nil),            // 2: api.base.user.BatchEditAppPortalRequest
-	(*QueryAppPortalRequest)(nil),                // 3: api.base.user.QueryAppPortalRequest
-	(*ListAppPortalRequest)(nil),                 // 4: api.base.user.ListAppPortalRequest
-	(*AppPortalDetailReply)(nil),                 // 5: api.base.user.AppPortalDetailReply
-	(*AppPortalMultiReply)(nil),                  // 6: api.base.user.AppPortalMultiReply
-	(*AppPortalListReply)(nil),                   // 7: api.base.user.AppPortalListReply
-	(*AppPortalPublicDetailReply)(nil),           // 8: api.base.user.AppPortalPublicDetailReply
-	(*AppPortalPublicMultiReply)(nil),            // 9: api.base.user.AppPortalPublicMultiReply
-	(*AppPortalPublicListReply)(nil),             // 10: api.base.user.AppPortalPublicListReply
-	(*AuthPortalDetailReply)(nil),                // 11: api.base.user.AuthPortalDetailReply
-	(*AuthPortalMultiReply)(nil),                 // 12: api.base.user.AuthPortalMultiReply
-	(*AuthPortalListReply)(nil),                  // 13: api.base.user.AuthPortalListReply
-	(*AddAuthThirdOAuthPortalRequest)(nil),       // 14: api.base.user.AddAuthThirdOAuthPortalRequest
-	(*BatchAddAuthThirdOAuthPortalRequest)(nil),  // 15: api.base.user.BatchAddAuthThirdOAuthPortalRequest
-	(*EditAuthThirdOAuthPortalRequest)(nil),      // 16: api.base.user.EditAuthThirdOAuthPortalRequest
-	(*BatchEditAuthThirdOAuthPortalRequest)(nil), // 17: api.base.user.BatchEditAuthThirdOAuthPortalRequest
-	(*QueryAuthThirdOAuthPortalRequest)(nil),     // 18: api.base.user.QueryAuthThirdOAuthPortalRequest
-	(*ListAuthThirdOAuthPortalRequest)(nil),      // 19: api.base.user.ListAuthThirdOAuthPortalRequest
-	(*AuthThirdOAuthPortalDetailReply)(nil),      // 20: api.base.user.AuthThirdOAuthPortalDetailReply
-	(*AuthThirdOAuthPortalMultiReply)(nil),       // 21: api.base.user.AuthThirdOAuthPortalMultiReply
-	(*AuthThirdOAuthPortalRowsItem)(nil),         // 22: api.base.user.AuthThirdOAuthPortalRowsItem
-	(*AuthThirdOAuthPortalRowsReply)(nil),        // 23: api.base.user.AuthThirdOAuthPortalRowsReply
-	(*AuthThirdOAuthPortalListReply)(nil),        // 24: api.base.user.AuthThirdOAuthPortalListReply
-	(*AddUserPortalRequest)(nil),                 // 25: api.base.user.AddUserPortalRequest
-	(*BatchAddUserPortalRequest)(nil),            // 26: api.base.user.BatchAddUserPortalRequest
-	(*EditUserPortalRequest)(nil),                // 27: api.base.user.EditUserPortalRequest
-	(*BatchEditUserPortalRequest)(nil),           // 28: api.base.user.BatchEditUserPortalRequest
-	(*QueryUserPortalRequest)(nil),               // 29: api.base.user.QueryUserPortalRequest
-	(*ListUserPortalRequest)(nil),                // 30: api.base.user.ListUserPortalRequest
-	(*UserPortalDetailReply)(nil),                // 31: api.base.user.UserPortalDetailReply
-	(*UserPortalMultiReply)(nil),                 // 32: api.base.user.UserPortalMultiReply
-	(*UserPortalListReply)(nil),                  // 33: api.base.user.UserPortalListReply
-	(*UserPortalPublicDetailReply)(nil),          // 34: api.base.user.UserPortalPublicDetailReply
-	(*UserPortalPublicMultiReply)(nil),           // 35: api.base.user.UserPortalPublicMultiReply
-	(*UserPortalPublicListReply)(nil),            // 36: api.base.user.UserPortalPublicListReply
-	(*structpb.Struct)(nil),                      // 37: google.protobuf.Struct
-	(*v1.SortOrder)(nil),                         // 38: api.apicommon.SortOrder
-	(*JoinConfig)(nil),                           // 39: api.base.user.JoinConfig
-	(*LoginConfig)(nil),                          // 40: api.base.user.LoginConfig
-	(*ThirdOAuthPaths)(nil),                      // 41: api.base.user.ThirdOAuthPaths
-	(*ThirdOAuthUserFields)(nil),                 // 42: api.base.user.ThirdOAuthUserFields
+	(*AddAppPortalRequest)(nil),                     // 0: api.base.user.AddAppPortalRequest
+	(*EditAppPortalRequest)(nil),                    // 1: api.base.user.EditAppPortalRequest
+	(*BatchEditAppPortalRequest)(nil),               // 2: api.base.user.BatchEditAppPortalRequest
+	(*QueryAppPortalRequest)(nil),                   // 3: api.base.user.QueryAppPortalRequest
+	(*ListAppPortalRequest)(nil),                    // 4: api.base.user.ListAppPortalRequest
+	(*AppPortalDetailReply)(nil),                    // 5: api.base.user.AppPortalDetailReply
+	(*AppPortalMultiReply)(nil),                     // 6: api.base.user.AppPortalMultiReply
+	(*AppPortalListReply)(nil),                      // 7: api.base.user.AppPortalListReply
+	(*AppPortalPublicDetailReply)(nil),              // 8: api.base.user.AppPortalPublicDetailReply
+	(*AppPortalPublicMultiReply)(nil),               // 9: api.base.user.AppPortalPublicMultiReply
+	(*AppPortalPublicListReply)(nil),                // 10: api.base.user.AppPortalPublicListReply
+	(*AuthPortalDetailReply)(nil),                   // 11: api.base.user.AuthPortalDetailReply
+	(*AuthPortalMultiReply)(nil),                    // 12: api.base.user.AuthPortalMultiReply
+	(*AuthPortalListReply)(nil),                     // 13: api.base.user.AuthPortalListReply
+	(*AddThirdAuthProviderPortalRequest)(nil),       // 14: api.base.user.AddThirdAuthProviderPortalRequest
+	(*BatchAddThirdAuthProviderPortalRequest)(nil),  // 15: api.base.user.BatchAddThirdAuthProviderPortalRequest
+	(*EditThirdAuthProviderPortalRequest)(nil),      // 16: api.base.user.EditThirdAuthProviderPortalRequest
+	(*BatchEditThirdAuthProviderPortalRequest)(nil), // 17: api.base.user.BatchEditThirdAuthProviderPortalRequest
+	(*QueryThirdAuthProviderPortalRequest)(nil),     // 18: api.base.user.QueryThirdAuthProviderPortalRequest
+	(*ListThirdAuthProviderPortalRequest)(nil),      // 19: api.base.user.ListThirdAuthProviderPortalRequest
+	(*ThirdAuthProviderPortalDetailReply)(nil),      // 20: api.base.user.ThirdAuthProviderPortalDetailReply
+	(*ThirdAuthProviderPortalMultiReply)(nil),       // 21: api.base.user.ThirdAuthProviderPortalMultiReply
+	(*ThirdAuthProviderPortalRowsItem)(nil),         // 22: api.base.user.ThirdAuthProviderPortalRowsItem
+	(*ThirdAuthProviderPortalRowsReply)(nil),        // 23: api.base.user.ThirdAuthProviderPortalRowsReply
+	(*ThirdAuthProviderPortalListReply)(nil),        // 24: api.base.user.ThirdAuthProviderPortalListReply
+	(*AddUserPortalRequest)(nil),                    // 25: api.base.user.AddUserPortalRequest
+	(*BatchAddUserPortalRequest)(nil),               // 26: api.base.user.BatchAddUserPortalRequest
+	(*EditUserPortalRequest)(nil),                   // 27: api.base.user.EditUserPortalRequest
+	(*BatchEditUserPortalRequest)(nil),              // 28: api.base.user.BatchEditUserPortalRequest
+	(*QueryUserPortalRequest)(nil),                  // 29: api.base.user.QueryUserPortalRequest
+	(*ListUserPortalRequest)(nil),                   // 30: api.base.user.ListUserPortalRequest
+	(*UserPortalDetailReply)(nil),                   // 31: api.base.user.UserPortalDetailReply
+	(*UserPortalMultiReply)(nil),                    // 32: api.base.user.UserPortalMultiReply
+	(*UserPortalListReply)(nil),                     // 33: api.base.user.UserPortalListReply
+	(*UserPortalPublicDetailReply)(nil),             // 34: api.base.user.UserPortalPublicDetailReply
+	(*UserPortalPublicMultiReply)(nil),              // 35: api.base.user.UserPortalPublicMultiReply
+	(*UserPortalPublicListReply)(nil),               // 36: api.base.user.UserPortalPublicListReply
+	(*structpb.Struct)(nil),                         // 37: google.protobuf.Struct
+	(*v1.SortOrder)(nil),                            // 38: api.apicommon.SortOrder
+	(*JoinConfig)(nil),                              // 39: api.base.user.JoinConfig
+	(*LoginConfig)(nil),                             // 40: api.base.user.LoginConfig
+	(*ThirdOAuthPaths)(nil),                         // 41: api.base.user.ThirdOAuthPaths
+	(*ThirdOAuthUserFields)(nil),                    // 42: api.base.user.ThirdOAuthUserFields
 }
 var file_base_user_v1_auto_portal_message_proto_depIdxs = []int32{
 	37, // 0: api.base.user.AddAppPortalRequest.theme:type_name -> google.protobuf.Struct
@@ -5720,25 +5924,25 @@ var file_base_user_v1_auto_portal_message_proto_depIdxs = []int32{
 	40, // 15: api.base.user.AuthPortalDetailReply.login:type_name -> api.base.user.LoginConfig
 	11, // 16: api.base.user.AuthPortalMultiReply.data:type_name -> api.base.user.AuthPortalDetailReply
 	11, // 17: api.base.user.AuthPortalListReply.data:type_name -> api.base.user.AuthPortalDetailReply
-	41, // 18: api.base.user.AddAuthThirdOAuthPortalRequest.paths:type_name -> api.base.user.ThirdOAuthPaths
-	41, // 19: api.base.user.AddAuthThirdOAuthPortalRequest.methods:type_name -> api.base.user.ThirdOAuthPaths
-	41, // 20: api.base.user.AddAuthThirdOAuthPortalRequest.specialHandling:type_name -> api.base.user.ThirdOAuthPaths
-	42, // 21: api.base.user.AddAuthThirdOAuthPortalRequest.userFields:type_name -> api.base.user.ThirdOAuthUserFields
-	14, // 22: api.base.user.BatchAddAuthThirdOAuthPortalRequest.data:type_name -> api.base.user.AddAuthThirdOAuthPortalRequest
-	41, // 23: api.base.user.EditAuthThirdOAuthPortalRequest.paths:type_name -> api.base.user.ThirdOAuthPaths
-	41, // 24: api.base.user.EditAuthThirdOAuthPortalRequest.methods:type_name -> api.base.user.ThirdOAuthPaths
-	41, // 25: api.base.user.EditAuthThirdOAuthPortalRequest.specialHandling:type_name -> api.base.user.ThirdOAuthPaths
-	42, // 26: api.base.user.EditAuthThirdOAuthPortalRequest.userFields:type_name -> api.base.user.ThirdOAuthUserFields
-	16, // 27: api.base.user.BatchEditAuthThirdOAuthPortalRequest.data:type_name -> api.base.user.EditAuthThirdOAuthPortalRequest
-	38, // 28: api.base.user.QueryAuthThirdOAuthPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	38, // 29: api.base.user.ListAuthThirdOAuthPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	41, // 30: api.base.user.AuthThirdOAuthPortalDetailReply.paths:type_name -> api.base.user.ThirdOAuthPaths
-	41, // 31: api.base.user.AuthThirdOAuthPortalDetailReply.methods:type_name -> api.base.user.ThirdOAuthPaths
-	41, // 32: api.base.user.AuthThirdOAuthPortalDetailReply.specialHandling:type_name -> api.base.user.ThirdOAuthPaths
-	42, // 33: api.base.user.AuthThirdOAuthPortalDetailReply.userFields:type_name -> api.base.user.ThirdOAuthUserFields
-	20, // 34: api.base.user.AuthThirdOAuthPortalMultiReply.data:type_name -> api.base.user.AuthThirdOAuthPortalDetailReply
-	22, // 35: api.base.user.AuthThirdOAuthPortalRowsReply.data:type_name -> api.base.user.AuthThirdOAuthPortalRowsItem
-	22, // 36: api.base.user.AuthThirdOAuthPortalListReply.data:type_name -> api.base.user.AuthThirdOAuthPortalRowsItem
+	41, // 18: api.base.user.AddThirdAuthProviderPortalRequest.paths:type_name -> api.base.user.ThirdOAuthPaths
+	41, // 19: api.base.user.AddThirdAuthProviderPortalRequest.methods:type_name -> api.base.user.ThirdOAuthPaths
+	41, // 20: api.base.user.AddThirdAuthProviderPortalRequest.specialHandling:type_name -> api.base.user.ThirdOAuthPaths
+	42, // 21: api.base.user.AddThirdAuthProviderPortalRequest.userFields:type_name -> api.base.user.ThirdOAuthUserFields
+	14, // 22: api.base.user.BatchAddThirdAuthProviderPortalRequest.data:type_name -> api.base.user.AddThirdAuthProviderPortalRequest
+	41, // 23: api.base.user.EditThirdAuthProviderPortalRequest.paths:type_name -> api.base.user.ThirdOAuthPaths
+	41, // 24: api.base.user.EditThirdAuthProviderPortalRequest.methods:type_name -> api.base.user.ThirdOAuthPaths
+	41, // 25: api.base.user.EditThirdAuthProviderPortalRequest.specialHandling:type_name -> api.base.user.ThirdOAuthPaths
+	42, // 26: api.base.user.EditThirdAuthProviderPortalRequest.userFields:type_name -> api.base.user.ThirdOAuthUserFields
+	16, // 27: api.base.user.BatchEditThirdAuthProviderPortalRequest.data:type_name -> api.base.user.EditThirdAuthProviderPortalRequest
+	38, // 28: api.base.user.QueryThirdAuthProviderPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	38, // 29: api.base.user.ListThirdAuthProviderPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	41, // 30: api.base.user.ThirdAuthProviderPortalDetailReply.paths:type_name -> api.base.user.ThirdOAuthPaths
+	41, // 31: api.base.user.ThirdAuthProviderPortalDetailReply.methods:type_name -> api.base.user.ThirdOAuthPaths
+	41, // 32: api.base.user.ThirdAuthProviderPortalDetailReply.specialHandling:type_name -> api.base.user.ThirdOAuthPaths
+	42, // 33: api.base.user.ThirdAuthProviderPortalDetailReply.userFields:type_name -> api.base.user.ThirdOAuthUserFields
+	20, // 34: api.base.user.ThirdAuthProviderPortalMultiReply.data:type_name -> api.base.user.ThirdAuthProviderPortalDetailReply
+	22, // 35: api.base.user.ThirdAuthProviderPortalRowsReply.data:type_name -> api.base.user.ThirdAuthProviderPortalRowsItem
+	22, // 36: api.base.user.ThirdAuthProviderPortalListReply.data:type_name -> api.base.user.ThirdAuthProviderPortalRowsItem
 	25, // 37: api.base.user.BatchAddUserPortalRequest.data:type_name -> api.base.user.AddUserPortalRequest
 	27, // 38: api.base.user.BatchEditUserPortalRequest.data:type_name -> api.base.user.EditUserPortalRequest
 	38, // 39: api.base.user.QueryUserPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder

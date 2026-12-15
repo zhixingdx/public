@@ -13,6 +13,21 @@ import "google/api/annotations.proto";
 import "apicommon/v1/common.proto";
 
 service BaseTenantPortalPlus {
+  // [免鉴权] 按已绑定的默认域名初始化并读取员工站点公开品牌
+  rpc CurrentSite(google.protobuf.Empty) returns (SitePublicReply) {
+    option (google.api.http) = { get: "/api/base/tenant/portal/site/current" };
+  }
+
+  // 读取本单位员工站点设置和域名登记
+  rpc GetSiteSettings(google.protobuf.Empty) returns (SiteSettingsReply) {
+    option (google.api.http) = { get: "/api/base/tenant/portal/site/settings" };
+  }
+
+  // 修改本单位员工站点设置和域名登记
+  rpc EditSiteSettings(EditSiteSettingsRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = { post: "/api/base/tenant/portal/site/edit" body: "*" };
+  }
+
   // [仅内部 gRPC] 依据可信来源租户检查目标的业务动作与字段管理范围。
   rpc CheckTenantAccess(TenantAccessRequest) returns (TenantAccessDecision);
 

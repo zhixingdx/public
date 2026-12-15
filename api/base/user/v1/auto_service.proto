@@ -167,84 +167,55 @@ service BaseUserManage {
     };
   }
 
-  // 添加第三方 OAuth 认证配置
-  rpc AddAuthThirdOAuth(AddAuthThirdOAuthRequest) returns (AuthThirdOAuthDetailReply) {
+  // 添加第三方 OAuth 账号绑定
+  rpc AddThirdAccount(AddThirdAccountRequest) returns (ThirdAccountDetailReply) {
     option (google.api.http) = {
-      post: "/api/base/user/manage/authThirdOAuth/add"
+      post: "/api/base/user/manage/thirdAccount/add"
       body: "*"
     };
   }
 
-  // 编辑第三方 OAuth 认证配置
-  rpc EditAuthThirdOAuth(EditAuthThirdOAuthRequest) returns (AuthThirdOAuthDetailReply) {
+  // 批量添加第三方 OAuth 账号绑定
+  rpc BatchAddThirdAccount(BatchAddThirdAccountRequest) returns (ThirdAccountMultiReply) {
     option (google.api.http) = {
-      post: "/api/base/user/manage/authThirdOAuth/edit"
+      post: "/api/base/user/manage/thirdAccount/batchAdd"
       body: "*"
     };
   }
 
-  // 获取第三方 OAuth 认证配置详情
-  rpc DetailAuthThirdOAuth(OneAuthThirdOAuthRequest) returns (AuthThirdOAuthDetailReply) {
-    option (google.api.http) = {get: "/api/base/user/manage/authThirdOAuth/detail"};
-  }
-
-  // 获取多个第三方 OAuth 认证配置详情
-  rpc MultiAuthThirdOAuth(MultiAuthThirdOAuthRequest) returns (AuthThirdOAuthMultiReply) {
-    option (google.api.http) = {get: "/api/base/user/manage/authThirdOAuth/multi"};
-  }
-
-  // 批量删除第三方 OAuth 认证配置
-  rpc DelAuthThirdOAuth(MultiAuthThirdOAuthRequest) returns (api.apicommon.BigNum) {
+  // 编辑第三方 OAuth 账号绑定
+  rpc EditThirdAccount(EditThirdAccountRequest) returns (ThirdAccountDetailReply) {
     option (google.api.http) = {
-      post: "/api/base/user/manage/authThirdOAuth/del"
+      post: "/api/base/user/manage/thirdAccount/edit"
       body: "*"
     };
   }
 
-  // 查询单个第三方 OAuth 认证配置
-  rpc QueryOneAuthThirdOAuth(QueryAuthThirdOAuthRequest) returns (AuthThirdOAuthDetailReply) {
+  // 获取第三方 OAuth 账号绑定详情
+  rpc DetailThirdAccount(OneThirdAccountRequest) returns (ThirdAccountDetailReply) {
+    option (google.api.http) = {get: "/api/base/user/manage/thirdAccount/detail"};
+  }
+
+  // 查询第三方 OAuth 账号绑定
+  rpc QueryThirdAccount(QueryThirdAccountRequest) returns (ThirdAccountMultiReply) {
     option (google.api.http) = {
-      post: "/api/base/user/manage/authThirdOAuth/queryOne"
+      post: "/api/base/user/manage/thirdAccount/query"
       body: "*"
     };
   }
 
-  // 查询第三方 OAuth 认证配置
-  rpc QueryAuthThirdOAuth(QueryAuthThirdOAuthRequest) returns (AuthThirdOAuthRowsReply) {
+  // 查询第三方 OAuth 账号绑定数量
+  rpc CountThirdAccount(QueryThirdAccountRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
-      post: "/api/base/user/manage/authThirdOAuth/query"
+      post: "/api/base/user/manage/thirdAccount/count"
       body: "*"
     };
   }
 
-  // 查询第三方 OAuth 认证配置数量
-  rpc CountAuthThirdOAuth(QueryAuthThirdOAuthRequest) returns (api.apicommon.BigNum) {
+  // 获取第三方 OAuth 账号绑定列表
+  rpc ListThirdAccount(ListThirdAccountRequest) returns (ThirdAccountListReply) {
     option (google.api.http) = {
-      post: "/api/base/user/manage/authThirdOAuth/count"
-      body: "*"
-    };
-  }
-
-  // 获取第三方 OAuth 认证配置列表
-  rpc ListAuthThirdOAuth(ListAuthThirdOAuthRequest) returns (AuthThirdOAuthListReply) {
-    option (google.api.http) = {
-      post: "/api/base/user/manage/authThirdOAuth/list"
-      body: "*"
-    };
-  }
-
-  // 批量启用第三方 OAuth 认证配置
-  rpc EnableAuthThirdOAuth(MultiAuthThirdOAuthRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/user/manage/authThirdOAuth/enable"
-      body: "*"
-    };
-  }
-
-  // 批量禁用第三方 OAuth 认证配置
-  rpc DisableAuthThirdOAuth(MultiAuthThirdOAuthRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/user/manage/authThirdOAuth/disable"
+      post: "/api/base/user/manage/thirdAccount/list"
       body: "*"
     };
   }
@@ -273,55 +244,84 @@ service BaseUserManage {
     };
   }
 
-  // 添加第三方 OAuth 账号绑定
-  rpc AddThirdOAuthAccount(AddThirdOAuthAccountRequest) returns (ThirdOAuthAccountDetailReply) {
+  // 添加第三方 OAuth 认证配置
+  rpc AddThirdAuthProvider(AddThirdAuthProviderRequest) returns (ThirdAuthProviderDetailReply) {
     option (google.api.http) = {
-      post: "/api/base/user/manage/thirdOAuthAccount/add"
+      post: "/api/base/user/manage/thirdAuthProvider/add"
       body: "*"
     };
   }
 
-  // 批量添加第三方 OAuth 账号绑定
-  rpc BatchAddThirdOAuthAccount(BatchAddThirdOAuthAccountRequest) returns (ThirdOAuthAccountMultiReply) {
+  // 编辑第三方 OAuth 认证配置
+  rpc EditThirdAuthProvider(EditThirdAuthProviderRequest) returns (ThirdAuthProviderDetailReply) {
     option (google.api.http) = {
-      post: "/api/base/user/manage/thirdOAuthAccount/batchAdd"
+      post: "/api/base/user/manage/thirdAuthProvider/edit"
       body: "*"
     };
   }
 
-  // 编辑第三方 OAuth 账号绑定
-  rpc EditThirdOAuthAccount(EditThirdOAuthAccountRequest) returns (ThirdOAuthAccountDetailReply) {
+  // 获取第三方 OAuth 认证配置详情
+  rpc DetailThirdAuthProvider(OneThirdAuthProviderRequest) returns (ThirdAuthProviderDetailReply) {
+    option (google.api.http) = {get: "/api/base/user/manage/thirdAuthProvider/detail"};
+  }
+
+  // 获取多个第三方 OAuth 认证配置详情
+  rpc MultiThirdAuthProvider(MultiThirdAuthProviderRequest) returns (ThirdAuthProviderMultiReply) {
+    option (google.api.http) = {get: "/api/base/user/manage/thirdAuthProvider/multi"};
+  }
+
+  // 批量删除第三方 OAuth 认证配置
+  rpc DelThirdAuthProvider(MultiThirdAuthProviderRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
-      post: "/api/base/user/manage/thirdOAuthAccount/edit"
+      post: "/api/base/user/manage/thirdAuthProvider/del"
       body: "*"
     };
   }
 
-  // 获取第三方 OAuth 账号绑定详情
-  rpc DetailThirdOAuthAccount(OneThirdOAuthAccountRequest) returns (ThirdOAuthAccountDetailReply) {
-    option (google.api.http) = {get: "/api/base/user/manage/thirdOAuthAccount/detail"};
-  }
-
-  // 查询第三方 OAuth 账号绑定
-  rpc QueryThirdOAuthAccount(QueryThirdOAuthAccountRequest) returns (ThirdOAuthAccountMultiReply) {
+  // 查询单个第三方 OAuth 认证配置
+  rpc QueryOneThirdAuthProvider(QueryThirdAuthProviderRequest) returns (ThirdAuthProviderDetailReply) {
     option (google.api.http) = {
-      post: "/api/base/user/manage/thirdOAuthAccount/query"
+      post: "/api/base/user/manage/thirdAuthProvider/queryOne"
       body: "*"
     };
   }
 
-  // 查询第三方 OAuth 账号绑定数量
-  rpc CountThirdOAuthAccount(QueryThirdOAuthAccountRequest) returns (api.apicommon.BigNum) {
+  // 查询第三方 OAuth 认证配置
+  rpc QueryThirdAuthProvider(QueryThirdAuthProviderRequest) returns (ThirdAuthProviderRowsReply) {
     option (google.api.http) = {
-      post: "/api/base/user/manage/thirdOAuthAccount/count"
+      post: "/api/base/user/manage/thirdAuthProvider/query"
       body: "*"
     };
   }
 
-  // 获取第三方 OAuth 账号绑定列表
-  rpc ListThirdOAuthAccount(ListThirdOAuthAccountRequest) returns (ThirdOAuthAccountListReply) {
+  // 查询第三方 OAuth 认证配置数量
+  rpc CountThirdAuthProvider(QueryThirdAuthProviderRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
-      post: "/api/base/user/manage/thirdOAuthAccount/list"
+      post: "/api/base/user/manage/thirdAuthProvider/count"
+      body: "*"
+    };
+  }
+
+  // 获取第三方 OAuth 认证配置列表
+  rpc ListThirdAuthProvider(ListThirdAuthProviderRequest) returns (ThirdAuthProviderListReply) {
+    option (google.api.http) = {
+      post: "/api/base/user/manage/thirdAuthProvider/list"
+      body: "*"
+    };
+  }
+
+  // 批量启用第三方 OAuth 认证配置
+  rpc EnableThirdAuthProvider(MultiThirdAuthProviderRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/base/user/manage/thirdAuthProvider/enable"
+      body: "*"
+    };
+  }
+
+  // 批量禁用第三方 OAuth 认证配置
+  rpc DisableThirdAuthProvider(MultiThirdAuthProviderRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/base/user/manage/thirdAuthProvider/disable"
       body: "*"
     };
   }

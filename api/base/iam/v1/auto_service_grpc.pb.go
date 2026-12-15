@@ -24,121 +24,121 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	BaseIamManage_Health_FullMethodName                       = "/api.base.iam.BaseIamManage/Health"
-	BaseIamManage_RestoreDepartment_FullMethodName            = "/api.base.iam.BaseIamManage/RestoreDepartment"
-	BaseIamManage_AddDepartment_FullMethodName                = "/api.base.iam.BaseIamManage/AddDepartment"
-	BaseIamManage_EditDepartment_FullMethodName               = "/api.base.iam.BaseIamManage/EditDepartment"
-	BaseIamManage_DetailDepartment_FullMethodName             = "/api.base.iam.BaseIamManage/DetailDepartment"
-	BaseIamManage_MultiDepartment_FullMethodName              = "/api.base.iam.BaseIamManage/MultiDepartment"
-	BaseIamManage_DelDepartment_FullMethodName                = "/api.base.iam.BaseIamManage/DelDepartment"
-	BaseIamManage_QueryOneDepartment_FullMethodName           = "/api.base.iam.BaseIamManage/QueryOneDepartment"
-	BaseIamManage_QueryDepartment_FullMethodName              = "/api.base.iam.BaseIamManage/QueryDepartment"
-	BaseIamManage_CountDepartment_FullMethodName              = "/api.base.iam.BaseIamManage/CountDepartment"
-	BaseIamManage_ListDepartment_FullMethodName               = "/api.base.iam.BaseIamManage/ListDepartment"
-	BaseIamManage_PublicQueryDepartment_FullMethodName        = "/api.base.iam.BaseIamManage/PublicQueryDepartment"
-	BaseIamManage_PublicListDepartment_FullMethodName         = "/api.base.iam.BaseIamManage/PublicListDepartment"
-	BaseIamManage_RestoreGroup_FullMethodName                 = "/api.base.iam.BaseIamManage/RestoreGroup"
-	BaseIamManage_AddGroup_FullMethodName                     = "/api.base.iam.BaseIamManage/AddGroup"
-	BaseIamManage_EditGroup_FullMethodName                    = "/api.base.iam.BaseIamManage/EditGroup"
-	BaseIamManage_DetailGroup_FullMethodName                  = "/api.base.iam.BaseIamManage/DetailGroup"
-	BaseIamManage_MultiGroup_FullMethodName                   = "/api.base.iam.BaseIamManage/MultiGroup"
-	BaseIamManage_DelGroup_FullMethodName                     = "/api.base.iam.BaseIamManage/DelGroup"
-	BaseIamManage_QueryOneGroup_FullMethodName                = "/api.base.iam.BaseIamManage/QueryOneGroup"
-	BaseIamManage_QueryGroup_FullMethodName                   = "/api.base.iam.BaseIamManage/QueryGroup"
-	BaseIamManage_CountGroup_FullMethodName                   = "/api.base.iam.BaseIamManage/CountGroup"
-	BaseIamManage_ListGroup_FullMethodName                    = "/api.base.iam.BaseIamManage/ListGroup"
-	BaseIamManage_AddGroupRel_FullMethodName                  = "/api.base.iam.BaseIamManage/AddGroupRel"
-	BaseIamManage_EditGroupRel_FullMethodName                 = "/api.base.iam.BaseIamManage/EditGroupRel"
-	BaseIamManage_DetailGroupRel_FullMethodName               = "/api.base.iam.BaseIamManage/DetailGroupRel"
-	BaseIamManage_MultiGroupRel_FullMethodName                = "/api.base.iam.BaseIamManage/MultiGroupRel"
-	BaseIamManage_DelGroupRel_FullMethodName                  = "/api.base.iam.BaseIamManage/DelGroupRel"
-	BaseIamManage_QueryOneGroupRel_FullMethodName             = "/api.base.iam.BaseIamManage/QueryOneGroupRel"
-	BaseIamManage_QueryGroupRel_FullMethodName                = "/api.base.iam.BaseIamManage/QueryGroupRel"
-	BaseIamManage_CountGroupRel_FullMethodName                = "/api.base.iam.BaseIamManage/CountGroupRel"
-	BaseIamManage_ListGroupRel_FullMethodName                 = "/api.base.iam.BaseIamManage/ListGroupRel"
-	BaseIamManage_AddOperation_FullMethodName                 = "/api.base.iam.BaseIamManage/AddOperation"
-	BaseIamManage_EditOperation_FullMethodName                = "/api.base.iam.BaseIamManage/EditOperation"
-	BaseIamManage_BatchEditOperation_FullMethodName           = "/api.base.iam.BaseIamManage/BatchEditOperation"
-	BaseIamManage_DetailOperation_FullMethodName              = "/api.base.iam.BaseIamManage/DetailOperation"
-	BaseIamManage_MultiOperation_FullMethodName               = "/api.base.iam.BaseIamManage/MultiOperation"
-	BaseIamManage_DelOperation_FullMethodName                 = "/api.base.iam.BaseIamManage/DelOperation"
-	BaseIamManage_QueryOneOperation_FullMethodName            = "/api.base.iam.BaseIamManage/QueryOneOperation"
-	BaseIamManage_QueryOperation_FullMethodName               = "/api.base.iam.BaseIamManage/QueryOperation"
-	BaseIamManage_CountOperation_FullMethodName               = "/api.base.iam.BaseIamManage/CountOperation"
-	BaseIamManage_ListOperation_FullMethodName                = "/api.base.iam.BaseIamManage/ListOperation"
-	BaseIamManage_AllOperation_FullMethodName                 = "/api.base.iam.BaseIamManage/AllOperation"
-	BaseIamManage_GetOperationAllCache_FullMethodName         = "/api.base.iam.BaseIamManage/GetOperationAllCache"
-	BaseIamManage_SetOperationAllCache_FullMethodName         = "/api.base.iam.BaseIamManage/SetOperationAllCache"
-	BaseIamManage_DelOperationAllCache_FullMethodName         = "/api.base.iam.BaseIamManage/DelOperationAllCache"
-	BaseIamManage_AddPolicies_FullMethodName                  = "/api.base.iam.BaseIamManage/AddPolicies"
-	BaseIamManage_EditPolicies_FullMethodName                 = "/api.base.iam.BaseIamManage/EditPolicies"
-	BaseIamManage_DetailPolicies_FullMethodName               = "/api.base.iam.BaseIamManage/DetailPolicies"
-	BaseIamManage_MultiPolicies_FullMethodName                = "/api.base.iam.BaseIamManage/MultiPolicies"
-	BaseIamManage_DelPolicies_FullMethodName                  = "/api.base.iam.BaseIamManage/DelPolicies"
-	BaseIamManage_QueryOnePolicies_FullMethodName             = "/api.base.iam.BaseIamManage/QueryOnePolicies"
-	BaseIamManage_QueryPolicies_FullMethodName                = "/api.base.iam.BaseIamManage/QueryPolicies"
-	BaseIamManage_CountPolicies_FullMethodName                = "/api.base.iam.BaseIamManage/CountPolicies"
-	BaseIamManage_ListPolicies_FullMethodName                 = "/api.base.iam.BaseIamManage/ListPolicies"
-	BaseIamManage_AllPolicies_FullMethodName                  = "/api.base.iam.BaseIamManage/AllPolicies"
-	BaseIamManage_TreePolicies_FullMethodName                 = "/api.base.iam.BaseIamManage/TreePolicies"
-	BaseIamManage_TreeCachePolicies_FullMethodName            = "/api.base.iam.BaseIamManage/TreeCachePolicies"
-	BaseIamManage_MovePoliciesTreeNode_FullMethodName         = "/api.base.iam.BaseIamManage/MovePoliciesTreeNode"
-	BaseIamManage_RepairPoliciesTreeRootID_FullMethodName     = "/api.base.iam.BaseIamManage/RepairPoliciesTreeRootID"
-	BaseIamManage_EnablePolicies_FullMethodName               = "/api.base.iam.BaseIamManage/EnablePolicies"
-	BaseIamManage_DisablePolicies_FullMethodName              = "/api.base.iam.BaseIamManage/DisablePolicies"
-	BaseIamManage_GetPoliciesAllCache_FullMethodName          = "/api.base.iam.BaseIamManage/GetPoliciesAllCache"
-	BaseIamManage_SetPoliciesAllCache_FullMethodName          = "/api.base.iam.BaseIamManage/SetPoliciesAllCache"
-	BaseIamManage_DelPoliciesAllCache_FullMethodName          = "/api.base.iam.BaseIamManage/DelPoliciesAllCache"
-	BaseIamManage_AddPrivateRole_FullMethodName               = "/api.base.iam.BaseIamManage/AddPrivateRole"
-	BaseIamManage_EditPrivateRole_FullMethodName              = "/api.base.iam.BaseIamManage/EditPrivateRole"
-	BaseIamManage_DetailPrivateRole_FullMethodName            = "/api.base.iam.BaseIamManage/DetailPrivateRole"
-	BaseIamManage_MultiPrivateRole_FullMethodName             = "/api.base.iam.BaseIamManage/MultiPrivateRole"
-	BaseIamManage_DelPrivateRole_FullMethodName               = "/api.base.iam.BaseIamManage/DelPrivateRole"
-	BaseIamManage_QueryOnePrivateRole_FullMethodName          = "/api.base.iam.BaseIamManage/QueryOnePrivateRole"
-	BaseIamManage_QueryPrivateRole_FullMethodName             = "/api.base.iam.BaseIamManage/QueryPrivateRole"
-	BaseIamManage_CountPrivateRole_FullMethodName             = "/api.base.iam.BaseIamManage/CountPrivateRole"
-	BaseIamManage_ListPrivateRole_FullMethodName              = "/api.base.iam.BaseIamManage/ListPrivateRole"
-	BaseIamManage_AddRole_FullMethodName                      = "/api.base.iam.BaseIamManage/AddRole"
-	BaseIamManage_BatchAddRole_FullMethodName                 = "/api.base.iam.BaseIamManage/BatchAddRole"
-	BaseIamManage_EditRole_FullMethodName                     = "/api.base.iam.BaseIamManage/EditRole"
-	BaseIamManage_BatchEditRole_FullMethodName                = "/api.base.iam.BaseIamManage/BatchEditRole"
-	BaseIamManage_DetailRole_FullMethodName                   = "/api.base.iam.BaseIamManage/DetailRole"
-	BaseIamManage_MultiRole_FullMethodName                    = "/api.base.iam.BaseIamManage/MultiRole"
-	BaseIamManage_DelRole_FullMethodName                      = "/api.base.iam.BaseIamManage/DelRole"
-	BaseIamManage_QueryOneRole_FullMethodName                 = "/api.base.iam.BaseIamManage/QueryOneRole"
-	BaseIamManage_QueryRole_FullMethodName                    = "/api.base.iam.BaseIamManage/QueryRole"
-	BaseIamManage_CountRole_FullMethodName                    = "/api.base.iam.BaseIamManage/CountRole"
-	BaseIamManage_ListRole_FullMethodName                     = "/api.base.iam.BaseIamManage/ListRole"
-	BaseIamManage_AllRole_FullMethodName                      = "/api.base.iam.BaseIamManage/AllRole"
-	BaseIamManage_TreeRole_FullMethodName                     = "/api.base.iam.BaseIamManage/TreeRole"
-	BaseIamManage_TreeCacheRole_FullMethodName                = "/api.base.iam.BaseIamManage/TreeCacheRole"
-	BaseIamManage_GetRoleCache_FullMethodName                 = "/api.base.iam.BaseIamManage/GetRoleCache"
-	BaseIamManage_SetRoleCache_FullMethodName                 = "/api.base.iam.BaseIamManage/SetRoleCache"
-	BaseIamManage_MGetRoleCache_FullMethodName                = "/api.base.iam.BaseIamManage/MGetRoleCache"
-	BaseIamManage_MSetRoleCache_FullMethodName                = "/api.base.iam.BaseIamManage/MSetRoleCache"
-	BaseIamManage_DelRoleCache_FullMethodName                 = "/api.base.iam.BaseIamManage/DelRoleCache"
-	BaseIamManage_GetRoleAllCache_FullMethodName              = "/api.base.iam.BaseIamManage/GetRoleAllCache"
-	BaseIamManage_SetRoleAllCache_FullMethodName              = "/api.base.iam.BaseIamManage/SetRoleAllCache"
-	BaseIamManage_DelRoleAllCache_FullMethodName              = "/api.base.iam.BaseIamManage/DelRoleAllCache"
-	BaseIamManage_RestoreStaff_FullMethodName                 = "/api.base.iam.BaseIamManage/RestoreStaff"
-	BaseIamManage_AddStaff_FullMethodName                     = "/api.base.iam.BaseIamManage/AddStaff"
-	BaseIamManage_BatchAddStaff_FullMethodName                = "/api.base.iam.BaseIamManage/BatchAddStaff"
-	BaseIamManage_EditStaff_FullMethodName                    = "/api.base.iam.BaseIamManage/EditStaff"
-	BaseIamManage_DetailStaff_FullMethodName                  = "/api.base.iam.BaseIamManage/DetailStaff"
-	BaseIamManage_MultiStaff_FullMethodName                   = "/api.base.iam.BaseIamManage/MultiStaff"
-	BaseIamManage_DelStaff_FullMethodName                     = "/api.base.iam.BaseIamManage/DelStaff"
-	BaseIamManage_QueryOneStaff_FullMethodName                = "/api.base.iam.BaseIamManage/QueryOneStaff"
-	BaseIamManage_QueryStaff_FullMethodName                   = "/api.base.iam.BaseIamManage/QueryStaff"
-	BaseIamManage_CountStaff_FullMethodName                   = "/api.base.iam.BaseIamManage/CountStaff"
-	BaseIamManage_ListStaff_FullMethodName                    = "/api.base.iam.BaseIamManage/ListStaff"
-	BaseIamManage_GetStaffCache_FullMethodName                = "/api.base.iam.BaseIamManage/GetStaffCache"
-	BaseIamManage_PublicDetailStaff_FullMethodName            = "/api.base.iam.BaseIamManage/PublicDetailStaff"
-	BaseIamManage_PublicMultiStaff_FullMethodName             = "/api.base.iam.BaseIamManage/PublicMultiStaff"
-	BaseIamManage_SearchStaff_FullMethodName                  = "/api.base.iam.BaseIamManage/SearchStaff"
-	BaseIamManage_DetailThirdOAuthStaffAccount_FullMethodName = "/api.base.iam.BaseIamManage/DetailThirdOAuthStaffAccount"
-	BaseIamManage_QueryThirdOAuthStaffAccount_FullMethodName  = "/api.base.iam.BaseIamManage/QueryThirdOAuthStaffAccount"
-	BaseIamManage_CountThirdOAuthStaffAccount_FullMethodName  = "/api.base.iam.BaseIamManage/CountThirdOAuthStaffAccount"
-	BaseIamManage_ListThirdOAuthStaffAccount_FullMethodName   = "/api.base.iam.BaseIamManage/ListThirdOAuthStaffAccount"
+	BaseIamManage_Health_FullMethodName                   = "/api.base.iam.BaseIamManage/Health"
+	BaseIamManage_RestoreDepartment_FullMethodName        = "/api.base.iam.BaseIamManage/RestoreDepartment"
+	BaseIamManage_AddDepartment_FullMethodName            = "/api.base.iam.BaseIamManage/AddDepartment"
+	BaseIamManage_EditDepartment_FullMethodName           = "/api.base.iam.BaseIamManage/EditDepartment"
+	BaseIamManage_DetailDepartment_FullMethodName         = "/api.base.iam.BaseIamManage/DetailDepartment"
+	BaseIamManage_MultiDepartment_FullMethodName          = "/api.base.iam.BaseIamManage/MultiDepartment"
+	BaseIamManage_DelDepartment_FullMethodName            = "/api.base.iam.BaseIamManage/DelDepartment"
+	BaseIamManage_QueryOneDepartment_FullMethodName       = "/api.base.iam.BaseIamManage/QueryOneDepartment"
+	BaseIamManage_QueryDepartment_FullMethodName          = "/api.base.iam.BaseIamManage/QueryDepartment"
+	BaseIamManage_CountDepartment_FullMethodName          = "/api.base.iam.BaseIamManage/CountDepartment"
+	BaseIamManage_ListDepartment_FullMethodName           = "/api.base.iam.BaseIamManage/ListDepartment"
+	BaseIamManage_PublicQueryDepartment_FullMethodName    = "/api.base.iam.BaseIamManage/PublicQueryDepartment"
+	BaseIamManage_PublicListDepartment_FullMethodName     = "/api.base.iam.BaseIamManage/PublicListDepartment"
+	BaseIamManage_RestoreGroup_FullMethodName             = "/api.base.iam.BaseIamManage/RestoreGroup"
+	BaseIamManage_AddGroup_FullMethodName                 = "/api.base.iam.BaseIamManage/AddGroup"
+	BaseIamManage_EditGroup_FullMethodName                = "/api.base.iam.BaseIamManage/EditGroup"
+	BaseIamManage_DetailGroup_FullMethodName              = "/api.base.iam.BaseIamManage/DetailGroup"
+	BaseIamManage_MultiGroup_FullMethodName               = "/api.base.iam.BaseIamManage/MultiGroup"
+	BaseIamManage_DelGroup_FullMethodName                 = "/api.base.iam.BaseIamManage/DelGroup"
+	BaseIamManage_QueryOneGroup_FullMethodName            = "/api.base.iam.BaseIamManage/QueryOneGroup"
+	BaseIamManage_QueryGroup_FullMethodName               = "/api.base.iam.BaseIamManage/QueryGroup"
+	BaseIamManage_CountGroup_FullMethodName               = "/api.base.iam.BaseIamManage/CountGroup"
+	BaseIamManage_ListGroup_FullMethodName                = "/api.base.iam.BaseIamManage/ListGroup"
+	BaseIamManage_AddGroupRel_FullMethodName              = "/api.base.iam.BaseIamManage/AddGroupRel"
+	BaseIamManage_EditGroupRel_FullMethodName             = "/api.base.iam.BaseIamManage/EditGroupRel"
+	BaseIamManage_DetailGroupRel_FullMethodName           = "/api.base.iam.BaseIamManage/DetailGroupRel"
+	BaseIamManage_MultiGroupRel_FullMethodName            = "/api.base.iam.BaseIamManage/MultiGroupRel"
+	BaseIamManage_DelGroupRel_FullMethodName              = "/api.base.iam.BaseIamManage/DelGroupRel"
+	BaseIamManage_QueryOneGroupRel_FullMethodName         = "/api.base.iam.BaseIamManage/QueryOneGroupRel"
+	BaseIamManage_QueryGroupRel_FullMethodName            = "/api.base.iam.BaseIamManage/QueryGroupRel"
+	BaseIamManage_CountGroupRel_FullMethodName            = "/api.base.iam.BaseIamManage/CountGroupRel"
+	BaseIamManage_ListGroupRel_FullMethodName             = "/api.base.iam.BaseIamManage/ListGroupRel"
+	BaseIamManage_AddOperation_FullMethodName             = "/api.base.iam.BaseIamManage/AddOperation"
+	BaseIamManage_EditOperation_FullMethodName            = "/api.base.iam.BaseIamManage/EditOperation"
+	BaseIamManage_BatchEditOperation_FullMethodName       = "/api.base.iam.BaseIamManage/BatchEditOperation"
+	BaseIamManage_DetailOperation_FullMethodName          = "/api.base.iam.BaseIamManage/DetailOperation"
+	BaseIamManage_MultiOperation_FullMethodName           = "/api.base.iam.BaseIamManage/MultiOperation"
+	BaseIamManage_DelOperation_FullMethodName             = "/api.base.iam.BaseIamManage/DelOperation"
+	BaseIamManage_QueryOneOperation_FullMethodName        = "/api.base.iam.BaseIamManage/QueryOneOperation"
+	BaseIamManage_QueryOperation_FullMethodName           = "/api.base.iam.BaseIamManage/QueryOperation"
+	BaseIamManage_CountOperation_FullMethodName           = "/api.base.iam.BaseIamManage/CountOperation"
+	BaseIamManage_ListOperation_FullMethodName            = "/api.base.iam.BaseIamManage/ListOperation"
+	BaseIamManage_AllOperation_FullMethodName             = "/api.base.iam.BaseIamManage/AllOperation"
+	BaseIamManage_GetOperationAllCache_FullMethodName     = "/api.base.iam.BaseIamManage/GetOperationAllCache"
+	BaseIamManage_SetOperationAllCache_FullMethodName     = "/api.base.iam.BaseIamManage/SetOperationAllCache"
+	BaseIamManage_DelOperationAllCache_FullMethodName     = "/api.base.iam.BaseIamManage/DelOperationAllCache"
+	BaseIamManage_AddPolicies_FullMethodName              = "/api.base.iam.BaseIamManage/AddPolicies"
+	BaseIamManage_EditPolicies_FullMethodName             = "/api.base.iam.BaseIamManage/EditPolicies"
+	BaseIamManage_DetailPolicies_FullMethodName           = "/api.base.iam.BaseIamManage/DetailPolicies"
+	BaseIamManage_MultiPolicies_FullMethodName            = "/api.base.iam.BaseIamManage/MultiPolicies"
+	BaseIamManage_DelPolicies_FullMethodName              = "/api.base.iam.BaseIamManage/DelPolicies"
+	BaseIamManage_QueryOnePolicies_FullMethodName         = "/api.base.iam.BaseIamManage/QueryOnePolicies"
+	BaseIamManage_QueryPolicies_FullMethodName            = "/api.base.iam.BaseIamManage/QueryPolicies"
+	BaseIamManage_CountPolicies_FullMethodName            = "/api.base.iam.BaseIamManage/CountPolicies"
+	BaseIamManage_ListPolicies_FullMethodName             = "/api.base.iam.BaseIamManage/ListPolicies"
+	BaseIamManage_AllPolicies_FullMethodName              = "/api.base.iam.BaseIamManage/AllPolicies"
+	BaseIamManage_TreePolicies_FullMethodName             = "/api.base.iam.BaseIamManage/TreePolicies"
+	BaseIamManage_TreeCachePolicies_FullMethodName        = "/api.base.iam.BaseIamManage/TreeCachePolicies"
+	BaseIamManage_MovePoliciesTreeNode_FullMethodName     = "/api.base.iam.BaseIamManage/MovePoliciesTreeNode"
+	BaseIamManage_RepairPoliciesTreeRootID_FullMethodName = "/api.base.iam.BaseIamManage/RepairPoliciesTreeRootID"
+	BaseIamManage_EnablePolicies_FullMethodName           = "/api.base.iam.BaseIamManage/EnablePolicies"
+	BaseIamManage_DisablePolicies_FullMethodName          = "/api.base.iam.BaseIamManage/DisablePolicies"
+	BaseIamManage_GetPoliciesAllCache_FullMethodName      = "/api.base.iam.BaseIamManage/GetPoliciesAllCache"
+	BaseIamManage_SetPoliciesAllCache_FullMethodName      = "/api.base.iam.BaseIamManage/SetPoliciesAllCache"
+	BaseIamManage_DelPoliciesAllCache_FullMethodName      = "/api.base.iam.BaseIamManage/DelPoliciesAllCache"
+	BaseIamManage_AddPrivateRole_FullMethodName           = "/api.base.iam.BaseIamManage/AddPrivateRole"
+	BaseIamManage_EditPrivateRole_FullMethodName          = "/api.base.iam.BaseIamManage/EditPrivateRole"
+	BaseIamManage_DetailPrivateRole_FullMethodName        = "/api.base.iam.BaseIamManage/DetailPrivateRole"
+	BaseIamManage_MultiPrivateRole_FullMethodName         = "/api.base.iam.BaseIamManage/MultiPrivateRole"
+	BaseIamManage_DelPrivateRole_FullMethodName           = "/api.base.iam.BaseIamManage/DelPrivateRole"
+	BaseIamManage_QueryOnePrivateRole_FullMethodName      = "/api.base.iam.BaseIamManage/QueryOnePrivateRole"
+	BaseIamManage_QueryPrivateRole_FullMethodName         = "/api.base.iam.BaseIamManage/QueryPrivateRole"
+	BaseIamManage_CountPrivateRole_FullMethodName         = "/api.base.iam.BaseIamManage/CountPrivateRole"
+	BaseIamManage_ListPrivateRole_FullMethodName          = "/api.base.iam.BaseIamManage/ListPrivateRole"
+	BaseIamManage_AddRole_FullMethodName                  = "/api.base.iam.BaseIamManage/AddRole"
+	BaseIamManage_BatchAddRole_FullMethodName             = "/api.base.iam.BaseIamManage/BatchAddRole"
+	BaseIamManage_EditRole_FullMethodName                 = "/api.base.iam.BaseIamManage/EditRole"
+	BaseIamManage_BatchEditRole_FullMethodName            = "/api.base.iam.BaseIamManage/BatchEditRole"
+	BaseIamManage_DetailRole_FullMethodName               = "/api.base.iam.BaseIamManage/DetailRole"
+	BaseIamManage_MultiRole_FullMethodName                = "/api.base.iam.BaseIamManage/MultiRole"
+	BaseIamManage_DelRole_FullMethodName                  = "/api.base.iam.BaseIamManage/DelRole"
+	BaseIamManage_QueryOneRole_FullMethodName             = "/api.base.iam.BaseIamManage/QueryOneRole"
+	BaseIamManage_QueryRole_FullMethodName                = "/api.base.iam.BaseIamManage/QueryRole"
+	BaseIamManage_CountRole_FullMethodName                = "/api.base.iam.BaseIamManage/CountRole"
+	BaseIamManage_ListRole_FullMethodName                 = "/api.base.iam.BaseIamManage/ListRole"
+	BaseIamManage_AllRole_FullMethodName                  = "/api.base.iam.BaseIamManage/AllRole"
+	BaseIamManage_TreeRole_FullMethodName                 = "/api.base.iam.BaseIamManage/TreeRole"
+	BaseIamManage_TreeCacheRole_FullMethodName            = "/api.base.iam.BaseIamManage/TreeCacheRole"
+	BaseIamManage_GetRoleCache_FullMethodName             = "/api.base.iam.BaseIamManage/GetRoleCache"
+	BaseIamManage_SetRoleCache_FullMethodName             = "/api.base.iam.BaseIamManage/SetRoleCache"
+	BaseIamManage_MGetRoleCache_FullMethodName            = "/api.base.iam.BaseIamManage/MGetRoleCache"
+	BaseIamManage_MSetRoleCache_FullMethodName            = "/api.base.iam.BaseIamManage/MSetRoleCache"
+	BaseIamManage_DelRoleCache_FullMethodName             = "/api.base.iam.BaseIamManage/DelRoleCache"
+	BaseIamManage_GetRoleAllCache_FullMethodName          = "/api.base.iam.BaseIamManage/GetRoleAllCache"
+	BaseIamManage_SetRoleAllCache_FullMethodName          = "/api.base.iam.BaseIamManage/SetRoleAllCache"
+	BaseIamManage_DelRoleAllCache_FullMethodName          = "/api.base.iam.BaseIamManage/DelRoleAllCache"
+	BaseIamManage_RestoreStaff_FullMethodName             = "/api.base.iam.BaseIamManage/RestoreStaff"
+	BaseIamManage_AddStaff_FullMethodName                 = "/api.base.iam.BaseIamManage/AddStaff"
+	BaseIamManage_BatchAddStaff_FullMethodName            = "/api.base.iam.BaseIamManage/BatchAddStaff"
+	BaseIamManage_EditStaff_FullMethodName                = "/api.base.iam.BaseIamManage/EditStaff"
+	BaseIamManage_DetailStaff_FullMethodName              = "/api.base.iam.BaseIamManage/DetailStaff"
+	BaseIamManage_MultiStaff_FullMethodName               = "/api.base.iam.BaseIamManage/MultiStaff"
+	BaseIamManage_DelStaff_FullMethodName                 = "/api.base.iam.BaseIamManage/DelStaff"
+	BaseIamManage_QueryOneStaff_FullMethodName            = "/api.base.iam.BaseIamManage/QueryOneStaff"
+	BaseIamManage_QueryStaff_FullMethodName               = "/api.base.iam.BaseIamManage/QueryStaff"
+	BaseIamManage_CountStaff_FullMethodName               = "/api.base.iam.BaseIamManage/CountStaff"
+	BaseIamManage_ListStaff_FullMethodName                = "/api.base.iam.BaseIamManage/ListStaff"
+	BaseIamManage_GetStaffCache_FullMethodName            = "/api.base.iam.BaseIamManage/GetStaffCache"
+	BaseIamManage_PublicDetailStaff_FullMethodName        = "/api.base.iam.BaseIamManage/PublicDetailStaff"
+	BaseIamManage_PublicMultiStaff_FullMethodName         = "/api.base.iam.BaseIamManage/PublicMultiStaff"
+	BaseIamManage_SearchStaff_FullMethodName              = "/api.base.iam.BaseIamManage/SearchStaff"
+	BaseIamManage_DetailThirdAccount_FullMethodName       = "/api.base.iam.BaseIamManage/DetailThirdAccount"
+	BaseIamManage_QueryThirdAccount_FullMethodName        = "/api.base.iam.BaseIamManage/QueryThirdAccount"
+	BaseIamManage_CountThirdAccount_FullMethodName        = "/api.base.iam.BaseIamManage/CountThirdAccount"
+	BaseIamManage_ListThirdAccount_FullMethodName         = "/api.base.iam.BaseIamManage/ListThirdAccount"
 )
 
 // BaseIamManageClient is the client API for BaseIamManage service.
@@ -368,13 +368,13 @@ type BaseIamManageClient interface {
 	// 搜索Staff
 	SearchStaff(ctx context.Context, in *SearchStaffRequest, opts ...grpc.CallOption) (*SearchStaffReply, error)
 	// 获取第三方 OAuth 员工账号绑定详情
-	DetailThirdOAuthStaffAccount(ctx context.Context, in *OneThirdOAuthStaffAccountRequest, opts ...grpc.CallOption) (*ThirdOAuthStaffAccountDetailReply, error)
+	DetailThirdAccount(ctx context.Context, in *OneThirdAccountRequest, opts ...grpc.CallOption) (*ThirdAccountDetailReply, error)
 	// 查询第三方 OAuth 员工账号绑定
-	QueryThirdOAuthStaffAccount(ctx context.Context, in *QueryThirdOAuthStaffAccountRequest, opts ...grpc.CallOption) (*ThirdOAuthStaffAccountMultiReply, error)
+	QueryThirdAccount(ctx context.Context, in *QueryThirdAccountRequest, opts ...grpc.CallOption) (*ThirdAccountMultiReply, error)
 	// 查询第三方 OAuth 员工账号绑定数量
-	CountThirdOAuthStaffAccount(ctx context.Context, in *QueryThirdOAuthStaffAccountRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	CountThirdAccount(ctx context.Context, in *QueryThirdAccountRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取第三方 OAuth 员工账号绑定列表
-	ListThirdOAuthStaffAccount(ctx context.Context, in *ListThirdOAuthStaffAccountRequest, opts ...grpc.CallOption) (*ThirdOAuthStaffAccountListReply, error)
+	ListThirdAccount(ctx context.Context, in *ListThirdAccountRequest, opts ...grpc.CallOption) (*ThirdAccountListReply, error)
 }
 
 type baseIamManageClient struct {
@@ -1495,40 +1495,40 @@ func (c *baseIamManageClient) SearchStaff(ctx context.Context, in *SearchStaffRe
 	return out, nil
 }
 
-func (c *baseIamManageClient) DetailThirdOAuthStaffAccount(ctx context.Context, in *OneThirdOAuthStaffAccountRequest, opts ...grpc.CallOption) (*ThirdOAuthStaffAccountDetailReply, error) {
+func (c *baseIamManageClient) DetailThirdAccount(ctx context.Context, in *OneThirdAccountRequest, opts ...grpc.CallOption) (*ThirdAccountDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ThirdOAuthStaffAccountDetailReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_DetailThirdOAuthStaffAccount_FullMethodName, in, out, cOpts...)
+	out := new(ThirdAccountDetailReply)
+	err := c.cc.Invoke(ctx, BaseIamManage_DetailThirdAccount_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *baseIamManageClient) QueryThirdOAuthStaffAccount(ctx context.Context, in *QueryThirdOAuthStaffAccountRequest, opts ...grpc.CallOption) (*ThirdOAuthStaffAccountMultiReply, error) {
+func (c *baseIamManageClient) QueryThirdAccount(ctx context.Context, in *QueryThirdAccountRequest, opts ...grpc.CallOption) (*ThirdAccountMultiReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ThirdOAuthStaffAccountMultiReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_QueryThirdOAuthStaffAccount_FullMethodName, in, out, cOpts...)
+	out := new(ThirdAccountMultiReply)
+	err := c.cc.Invoke(ctx, BaseIamManage_QueryThirdAccount_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *baseIamManageClient) CountThirdOAuthStaffAccount(ctx context.Context, in *QueryThirdOAuthStaffAccountRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+func (c *baseIamManageClient) CountThirdAccount(ctx context.Context, in *QueryThirdAccountRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseIamManage_CountThirdOAuthStaffAccount_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, BaseIamManage_CountThirdAccount_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *baseIamManageClient) ListThirdOAuthStaffAccount(ctx context.Context, in *ListThirdOAuthStaffAccountRequest, opts ...grpc.CallOption) (*ThirdOAuthStaffAccountListReply, error) {
+func (c *baseIamManageClient) ListThirdAccount(ctx context.Context, in *ListThirdAccountRequest, opts ...grpc.CallOption) (*ThirdAccountListReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ThirdOAuthStaffAccountListReply)
-	err := c.cc.Invoke(ctx, BaseIamManage_ListThirdOAuthStaffAccount_FullMethodName, in, out, cOpts...)
+	out := new(ThirdAccountListReply)
+	err := c.cc.Invoke(ctx, BaseIamManage_ListThirdAccount_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1762,13 +1762,13 @@ type BaseIamManageServer interface {
 	// 搜索Staff
 	SearchStaff(context.Context, *SearchStaffRequest) (*SearchStaffReply, error)
 	// 获取第三方 OAuth 员工账号绑定详情
-	DetailThirdOAuthStaffAccount(context.Context, *OneThirdOAuthStaffAccountRequest) (*ThirdOAuthStaffAccountDetailReply, error)
+	DetailThirdAccount(context.Context, *OneThirdAccountRequest) (*ThirdAccountDetailReply, error)
 	// 查询第三方 OAuth 员工账号绑定
-	QueryThirdOAuthStaffAccount(context.Context, *QueryThirdOAuthStaffAccountRequest) (*ThirdOAuthStaffAccountMultiReply, error)
+	QueryThirdAccount(context.Context, *QueryThirdAccountRequest) (*ThirdAccountMultiReply, error)
 	// 查询第三方 OAuth 员工账号绑定数量
-	CountThirdOAuthStaffAccount(context.Context, *QueryThirdOAuthStaffAccountRequest) (*v1.BigNum, error)
+	CountThirdAccount(context.Context, *QueryThirdAccountRequest) (*v1.BigNum, error)
 	// 获取第三方 OAuth 员工账号绑定列表
-	ListThirdOAuthStaffAccount(context.Context, *ListThirdOAuthStaffAccountRequest) (*ThirdOAuthStaffAccountListReply, error)
+	ListThirdAccount(context.Context, *ListThirdAccountRequest) (*ThirdAccountListReply, error)
 	mustEmbedUnimplementedBaseIamManageServer()
 }
 
@@ -2112,17 +2112,17 @@ func (UnimplementedBaseIamManageServer) PublicMultiStaff(context.Context, *Multi
 func (UnimplementedBaseIamManageServer) SearchStaff(context.Context, *SearchStaffRequest) (*SearchStaffReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method SearchStaff not implemented")
 }
-func (UnimplementedBaseIamManageServer) DetailThirdOAuthStaffAccount(context.Context, *OneThirdOAuthStaffAccountRequest) (*ThirdOAuthStaffAccountDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method DetailThirdOAuthStaffAccount not implemented")
+func (UnimplementedBaseIamManageServer) DetailThirdAccount(context.Context, *OneThirdAccountRequest) (*ThirdAccountDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailThirdAccount not implemented")
 }
-func (UnimplementedBaseIamManageServer) QueryThirdOAuthStaffAccount(context.Context, *QueryThirdOAuthStaffAccountRequest) (*ThirdOAuthStaffAccountMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryThirdOAuthStaffAccount not implemented")
+func (UnimplementedBaseIamManageServer) QueryThirdAccount(context.Context, *QueryThirdAccountRequest) (*ThirdAccountMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryThirdAccount not implemented")
 }
-func (UnimplementedBaseIamManageServer) CountThirdOAuthStaffAccount(context.Context, *QueryThirdOAuthStaffAccountRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method CountThirdOAuthStaffAccount not implemented")
+func (UnimplementedBaseIamManageServer) CountThirdAccount(context.Context, *QueryThirdAccountRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountThirdAccount not implemented")
 }
-func (UnimplementedBaseIamManageServer) ListThirdOAuthStaffAccount(context.Context, *ListThirdOAuthStaffAccountRequest) (*ThirdOAuthStaffAccountListReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListThirdOAuthStaffAccount not implemented")
+func (UnimplementedBaseIamManageServer) ListThirdAccount(context.Context, *ListThirdAccountRequest) (*ThirdAccountListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListThirdAccount not implemented")
 }
 func (UnimplementedBaseIamManageServer) mustEmbedUnimplementedBaseIamManageServer() {}
 func (UnimplementedBaseIamManageServer) testEmbeddedByValue()                       {}
@@ -4143,74 +4143,74 @@ func _BaseIamManage_SearchStaff_Handler(srv interface{}, ctx context.Context, de
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseIamManage_DetailThirdOAuthStaffAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneThirdOAuthStaffAccountRequest)
+func _BaseIamManage_DetailThirdAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneThirdAccountRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseIamManageServer).DetailThirdOAuthStaffAccount(ctx, in)
+		return srv.(BaseIamManageServer).DetailThirdAccount(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseIamManage_DetailThirdOAuthStaffAccount_FullMethodName,
+		FullMethod: BaseIamManage_DetailThirdAccount_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).DetailThirdOAuthStaffAccount(ctx, req.(*OneThirdOAuthStaffAccountRequest))
+		return srv.(BaseIamManageServer).DetailThirdAccount(ctx, req.(*OneThirdAccountRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseIamManage_QueryThirdOAuthStaffAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryThirdOAuthStaffAccountRequest)
+func _BaseIamManage_QueryThirdAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryThirdAccountRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseIamManageServer).QueryThirdOAuthStaffAccount(ctx, in)
+		return srv.(BaseIamManageServer).QueryThirdAccount(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseIamManage_QueryThirdOAuthStaffAccount_FullMethodName,
+		FullMethod: BaseIamManage_QueryThirdAccount_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).QueryThirdOAuthStaffAccount(ctx, req.(*QueryThirdOAuthStaffAccountRequest))
+		return srv.(BaseIamManageServer).QueryThirdAccount(ctx, req.(*QueryThirdAccountRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseIamManage_CountThirdOAuthStaffAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryThirdOAuthStaffAccountRequest)
+func _BaseIamManage_CountThirdAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryThirdAccountRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseIamManageServer).CountThirdOAuthStaffAccount(ctx, in)
+		return srv.(BaseIamManageServer).CountThirdAccount(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseIamManage_CountThirdOAuthStaffAccount_FullMethodName,
+		FullMethod: BaseIamManage_CountThirdAccount_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).CountThirdOAuthStaffAccount(ctx, req.(*QueryThirdOAuthStaffAccountRequest))
+		return srv.(BaseIamManageServer).CountThirdAccount(ctx, req.(*QueryThirdAccountRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseIamManage_ListThirdOAuthStaffAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListThirdOAuthStaffAccountRequest)
+func _BaseIamManage_ListThirdAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListThirdAccountRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseIamManageServer).ListThirdOAuthStaffAccount(ctx, in)
+		return srv.(BaseIamManageServer).ListThirdAccount(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseIamManage_ListThirdOAuthStaffAccount_FullMethodName,
+		FullMethod: BaseIamManage_ListThirdAccount_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseIamManageServer).ListThirdOAuthStaffAccount(ctx, req.(*ListThirdOAuthStaffAccountRequest))
+		return srv.(BaseIamManageServer).ListThirdAccount(ctx, req.(*ListThirdAccountRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -4667,20 +4667,20 @@ var BaseIamManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseIamManage_SearchStaff_Handler,
 		},
 		{
-			MethodName: "DetailThirdOAuthStaffAccount",
-			Handler:    _BaseIamManage_DetailThirdOAuthStaffAccount_Handler,
+			MethodName: "DetailThirdAccount",
+			Handler:    _BaseIamManage_DetailThirdAccount_Handler,
 		},
 		{
-			MethodName: "QueryThirdOAuthStaffAccount",
-			Handler:    _BaseIamManage_QueryThirdOAuthStaffAccount_Handler,
+			MethodName: "QueryThirdAccount",
+			Handler:    _BaseIamManage_QueryThirdAccount_Handler,
 		},
 		{
-			MethodName: "CountThirdOAuthStaffAccount",
-			Handler:    _BaseIamManage_CountThirdOAuthStaffAccount_Handler,
+			MethodName: "CountThirdAccount",
+			Handler:    _BaseIamManage_CountThirdAccount_Handler,
 		},
 		{
-			MethodName: "ListThirdOAuthStaffAccount",
-			Handler:    _BaseIamManage_ListThirdOAuthStaffAccount_Handler,
+			MethodName: "ListThirdAccount",
+			Handler:    _BaseIamManage_ListThirdAccount_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

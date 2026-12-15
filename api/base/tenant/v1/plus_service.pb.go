@@ -27,9 +27,10 @@ var File_base_tenant_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_base_tenant_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"!base/tenant/v1/plus_service.proto\x12\x0fapi.base.tenant\x1a!base/tenant/v1/auto_message.proto\x1a!base/tenant/v1/plus_message.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x19apicommon/v1/common.proto2\xe1\n" +
-	"\n" +
-	"\x14BaseTenantManagePlus\x12K\n" +
+	"!base/tenant/v1/plus_service.proto\x12\x0fapi.base.tenant\x1a!base/tenant/v1/auto_message.proto\x1a!base/tenant/v1/plus_message.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x19apicommon/v1/common.proto2\xee\f\n" +
+	"\x14BaseTenantManagePlus\x12\x87\x01\n" +
+	"\x0eGetManagedSite\x12\".api.base.tenant.ManageSiteRequest\x1a\".api.base.tenant.SiteSettingsReply\"-\x82\xd3\xe4\x93\x02'\x12%/api/base/tenant/manage/site/settings\x12\x80\x01\n" +
+	"\x0fEditManagedSite\x12'.api.base.tenant.EditManagedSiteRequest\x1a\x16.google.protobuf.Empty\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/base/tenant/manage/site/edit\x12K\n" +
 	"\x10EnsureInitTenant\x12\".api.base.tenant.InitTenantRequest\x1a\x13.api.apicommon.Bool\x12d\n" +
 	"\x10ListJoinOpenings\x12(.api.base.tenant.ListJoinOpeningsRequest\x1a&.api.base.tenant.ListJoinOpeningsReply\x12U\n" +
 	"\x12ConfirmJoinOpening\x12*.api.base.tenant.ConfirmJoinOpeningRequest\x1a\x13.api.apicommon.Bool\x12O\n" +
@@ -45,51 +46,58 @@ const file_base_tenant_v1_plus_service_proto_rawDesc = "" +
 	"\x0fapi.base.tenantP\x01Z5github.com/zhixingdx/public/api/base/tenant/v1;tenantb\x06proto3"
 
 var file_base_tenant_v1_plus_service_proto_goTypes = []any{
-	(*InitTenantRequest)(nil),              // 0: api.base.tenant.InitTenantRequest
-	(*ListJoinOpeningsRequest)(nil),        // 1: api.base.tenant.ListJoinOpeningsRequest
-	(*ConfirmJoinOpeningRequest)(nil),      // 2: api.base.tenant.ConfirmJoinOpeningRequest
-	(*FailJoinOpeningRequest)(nil),         // 3: api.base.tenant.FailJoinOpeningRequest
-	(*ActiveTenantPageRequest)(nil),        // 4: api.base.tenant.ActiveTenantPageRequest
-	(*OneTenantRequest)(nil),               // 5: api.base.tenant.OneTenantRequest
-	(*emptypb.Empty)(nil),                  // 6: google.protobuf.Empty
-	(*ApproveJoinRequest)(nil),             // 7: api.base.tenant.ApproveJoinRequest
-	(*ChangeJoinOpeningRequest)(nil),       // 8: api.base.tenant.ChangeJoinOpeningRequest
-	(*SelectableParentTenantsRequest)(nil), // 9: api.base.tenant.SelectableParentTenantsRequest
-	(*v1.Str)(nil),                         // 10: api.apicommon.Str
-	(*v1.Bool)(nil),                        // 11: api.apicommon.Bool
-	(*ListJoinOpeningsReply)(nil),          // 12: api.base.tenant.ListJoinOpeningsReply
-	(*ActiveTenantPage)(nil),               // 13: api.base.tenant.ActiveTenantPage
-	(*v1.StrMap)(nil),                      // 14: api.apicommon.StrMap
-	(*TenantRelationBriefMultiReply)(nil),  // 15: api.base.tenant.TenantRelationBriefMultiReply
-	(*OptionsReply)(nil),                   // 16: api.base.tenant.OptionsReply
+	(*ManageSiteRequest)(nil),              // 0: api.base.tenant.ManageSiteRequest
+	(*EditManagedSiteRequest)(nil),         // 1: api.base.tenant.EditManagedSiteRequest
+	(*InitTenantRequest)(nil),              // 2: api.base.tenant.InitTenantRequest
+	(*ListJoinOpeningsRequest)(nil),        // 3: api.base.tenant.ListJoinOpeningsRequest
+	(*ConfirmJoinOpeningRequest)(nil),      // 4: api.base.tenant.ConfirmJoinOpeningRequest
+	(*FailJoinOpeningRequest)(nil),         // 5: api.base.tenant.FailJoinOpeningRequest
+	(*ActiveTenantPageRequest)(nil),        // 6: api.base.tenant.ActiveTenantPageRequest
+	(*OneTenantRequest)(nil),               // 7: api.base.tenant.OneTenantRequest
+	(*emptypb.Empty)(nil),                  // 8: google.protobuf.Empty
+	(*ApproveJoinRequest)(nil),             // 9: api.base.tenant.ApproveJoinRequest
+	(*ChangeJoinOpeningRequest)(nil),       // 10: api.base.tenant.ChangeJoinOpeningRequest
+	(*SelectableParentTenantsRequest)(nil), // 11: api.base.tenant.SelectableParentTenantsRequest
+	(*v1.Str)(nil),                         // 12: api.apicommon.Str
+	(*SiteSettingsReply)(nil),              // 13: api.base.tenant.SiteSettingsReply
+	(*v1.Bool)(nil),                        // 14: api.apicommon.Bool
+	(*ListJoinOpeningsReply)(nil),          // 15: api.base.tenant.ListJoinOpeningsReply
+	(*ActiveTenantPage)(nil),               // 16: api.base.tenant.ActiveTenantPage
+	(*v1.StrMap)(nil),                      // 17: api.apicommon.StrMap
+	(*TenantRelationBriefMultiReply)(nil),  // 18: api.base.tenant.TenantRelationBriefMultiReply
+	(*OptionsReply)(nil),                   // 19: api.base.tenant.OptionsReply
 }
 var file_base_tenant_v1_plus_service_proto_depIdxs = []int32{
-	0,  // 0: api.base.tenant.BaseTenantManagePlus.EnsureInitTenant:input_type -> api.base.tenant.InitTenantRequest
-	1,  // 1: api.base.tenant.BaseTenantManagePlus.ListJoinOpenings:input_type -> api.base.tenant.ListJoinOpeningsRequest
-	2,  // 2: api.base.tenant.BaseTenantManagePlus.ConfirmJoinOpening:input_type -> api.base.tenant.ConfirmJoinOpeningRequest
-	3,  // 3: api.base.tenant.BaseTenantManagePlus.FailJoinOpening:input_type -> api.base.tenant.FailJoinOpeningRequest
-	4,  // 4: api.base.tenant.BaseTenantManagePlus.ListActiveTenants:input_type -> api.base.tenant.ActiveTenantPageRequest
-	5,  // 5: api.base.tenant.BaseTenantManagePlus.ResolveTenantRealm:input_type -> api.base.tenant.OneTenantRequest
-	6,  // 6: api.base.tenant.BaseTenantManagePlus.GetKindsMap:input_type -> google.protobuf.Empty
-	7,  // 7: api.base.tenant.BaseTenantManagePlus.ApproveJoin:input_type -> api.base.tenant.ApproveJoinRequest
-	8,  // 8: api.base.tenant.BaseTenantManagePlus.RetryJoinOpening:input_type -> api.base.tenant.ChangeJoinOpeningRequest
-	8,  // 9: api.base.tenant.BaseTenantManagePlus.CancelJoinOpening:input_type -> api.base.tenant.ChangeJoinOpeningRequest
-	9,  // 10: api.base.tenant.BaseTenantManagePlus.GetSelectableParentTenants:input_type -> api.base.tenant.SelectableParentTenantsRequest
-	10, // 11: api.base.tenant.BaseTenantManagePlus.GetSupplierOptions:input_type -> api.apicommon.Str
-	11, // 12: api.base.tenant.BaseTenantManagePlus.EnsureInitTenant:output_type -> api.apicommon.Bool
-	12, // 13: api.base.tenant.BaseTenantManagePlus.ListJoinOpenings:output_type -> api.base.tenant.ListJoinOpeningsReply
-	11, // 14: api.base.tenant.BaseTenantManagePlus.ConfirmJoinOpening:output_type -> api.apicommon.Bool
-	11, // 15: api.base.tenant.BaseTenantManagePlus.FailJoinOpening:output_type -> api.apicommon.Bool
-	13, // 16: api.base.tenant.BaseTenantManagePlus.ListActiveTenants:output_type -> api.base.tenant.ActiveTenantPage
-	10, // 17: api.base.tenant.BaseTenantManagePlus.ResolveTenantRealm:output_type -> api.apicommon.Str
-	14, // 18: api.base.tenant.BaseTenantManagePlus.GetKindsMap:output_type -> api.apicommon.StrMap
-	11, // 19: api.base.tenant.BaseTenantManagePlus.ApproveJoin:output_type -> api.apicommon.Bool
-	11, // 20: api.base.tenant.BaseTenantManagePlus.RetryJoinOpening:output_type -> api.apicommon.Bool
-	11, // 21: api.base.tenant.BaseTenantManagePlus.CancelJoinOpening:output_type -> api.apicommon.Bool
-	15, // 22: api.base.tenant.BaseTenantManagePlus.GetSelectableParentTenants:output_type -> api.base.tenant.TenantRelationBriefMultiReply
-	16, // 23: api.base.tenant.BaseTenantManagePlus.GetSupplierOptions:output_type -> api.base.tenant.OptionsReply
-	12, // [12:24] is the sub-list for method output_type
-	0,  // [0:12] is the sub-list for method input_type
+	0,  // 0: api.base.tenant.BaseTenantManagePlus.GetManagedSite:input_type -> api.base.tenant.ManageSiteRequest
+	1,  // 1: api.base.tenant.BaseTenantManagePlus.EditManagedSite:input_type -> api.base.tenant.EditManagedSiteRequest
+	2,  // 2: api.base.tenant.BaseTenantManagePlus.EnsureInitTenant:input_type -> api.base.tenant.InitTenantRequest
+	3,  // 3: api.base.tenant.BaseTenantManagePlus.ListJoinOpenings:input_type -> api.base.tenant.ListJoinOpeningsRequest
+	4,  // 4: api.base.tenant.BaseTenantManagePlus.ConfirmJoinOpening:input_type -> api.base.tenant.ConfirmJoinOpeningRequest
+	5,  // 5: api.base.tenant.BaseTenantManagePlus.FailJoinOpening:input_type -> api.base.tenant.FailJoinOpeningRequest
+	6,  // 6: api.base.tenant.BaseTenantManagePlus.ListActiveTenants:input_type -> api.base.tenant.ActiveTenantPageRequest
+	7,  // 7: api.base.tenant.BaseTenantManagePlus.ResolveTenantRealm:input_type -> api.base.tenant.OneTenantRequest
+	8,  // 8: api.base.tenant.BaseTenantManagePlus.GetKindsMap:input_type -> google.protobuf.Empty
+	9,  // 9: api.base.tenant.BaseTenantManagePlus.ApproveJoin:input_type -> api.base.tenant.ApproveJoinRequest
+	10, // 10: api.base.tenant.BaseTenantManagePlus.RetryJoinOpening:input_type -> api.base.tenant.ChangeJoinOpeningRequest
+	10, // 11: api.base.tenant.BaseTenantManagePlus.CancelJoinOpening:input_type -> api.base.tenant.ChangeJoinOpeningRequest
+	11, // 12: api.base.tenant.BaseTenantManagePlus.GetSelectableParentTenants:input_type -> api.base.tenant.SelectableParentTenantsRequest
+	12, // 13: api.base.tenant.BaseTenantManagePlus.GetSupplierOptions:input_type -> api.apicommon.Str
+	13, // 14: api.base.tenant.BaseTenantManagePlus.GetManagedSite:output_type -> api.base.tenant.SiteSettingsReply
+	8,  // 15: api.base.tenant.BaseTenantManagePlus.EditManagedSite:output_type -> google.protobuf.Empty
+	14, // 16: api.base.tenant.BaseTenantManagePlus.EnsureInitTenant:output_type -> api.apicommon.Bool
+	15, // 17: api.base.tenant.BaseTenantManagePlus.ListJoinOpenings:output_type -> api.base.tenant.ListJoinOpeningsReply
+	14, // 18: api.base.tenant.BaseTenantManagePlus.ConfirmJoinOpening:output_type -> api.apicommon.Bool
+	14, // 19: api.base.tenant.BaseTenantManagePlus.FailJoinOpening:output_type -> api.apicommon.Bool
+	16, // 20: api.base.tenant.BaseTenantManagePlus.ListActiveTenants:output_type -> api.base.tenant.ActiveTenantPage
+	12, // 21: api.base.tenant.BaseTenantManagePlus.ResolveTenantRealm:output_type -> api.apicommon.Str
+	17, // 22: api.base.tenant.BaseTenantManagePlus.GetKindsMap:output_type -> api.apicommon.StrMap
+	14, // 23: api.base.tenant.BaseTenantManagePlus.ApproveJoin:output_type -> api.apicommon.Bool
+	14, // 24: api.base.tenant.BaseTenantManagePlus.RetryJoinOpening:output_type -> api.apicommon.Bool
+	14, // 25: api.base.tenant.BaseTenantManagePlus.CancelJoinOpening:output_type -> api.apicommon.Bool
+	18, // 26: api.base.tenant.BaseTenantManagePlus.GetSelectableParentTenants:output_type -> api.base.tenant.TenantRelationBriefMultiReply
+	19, // 27: api.base.tenant.BaseTenantManagePlus.GetSupplierOptions:output_type -> api.base.tenant.OptionsReply
+	14, // [14:28] is the sub-list for method output_type
+	0,  // [0:14] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

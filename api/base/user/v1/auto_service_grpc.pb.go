@@ -46,27 +46,27 @@ const (
 	BaseUserManage_MGetAppCacheByDomain_FullMethodName         = "/api.base.user.BaseUserManage/MGetAppCacheByDomain"
 	BaseUserManage_MSetAppCacheByDomain_FullMethodName         = "/api.base.user.BaseUserManage/MSetAppCacheByDomain"
 	BaseUserManage_DelAppCacheByDomain_FullMethodName          = "/api.base.user.BaseUserManage/DelAppCacheByDomain"
-	BaseUserManage_AddAuthThirdOAuth_FullMethodName            = "/api.base.user.BaseUserManage/AddAuthThirdOAuth"
-	BaseUserManage_EditAuthThirdOAuth_FullMethodName           = "/api.base.user.BaseUserManage/EditAuthThirdOAuth"
-	BaseUserManage_DetailAuthThirdOAuth_FullMethodName         = "/api.base.user.BaseUserManage/DetailAuthThirdOAuth"
-	BaseUserManage_MultiAuthThirdOAuth_FullMethodName          = "/api.base.user.BaseUserManage/MultiAuthThirdOAuth"
-	BaseUserManage_DelAuthThirdOAuth_FullMethodName            = "/api.base.user.BaseUserManage/DelAuthThirdOAuth"
-	BaseUserManage_QueryOneAuthThirdOAuth_FullMethodName       = "/api.base.user.BaseUserManage/QueryOneAuthThirdOAuth"
-	BaseUserManage_QueryAuthThirdOAuth_FullMethodName          = "/api.base.user.BaseUserManage/QueryAuthThirdOAuth"
-	BaseUserManage_CountAuthThirdOAuth_FullMethodName          = "/api.base.user.BaseUserManage/CountAuthThirdOAuth"
-	BaseUserManage_ListAuthThirdOAuth_FullMethodName           = "/api.base.user.BaseUserManage/ListAuthThirdOAuth"
-	BaseUserManage_EnableAuthThirdOAuth_FullMethodName         = "/api.base.user.BaseUserManage/EnableAuthThirdOAuth"
-	BaseUserManage_DisableAuthThirdOAuth_FullMethodName        = "/api.base.user.BaseUserManage/DisableAuthThirdOAuth"
+	BaseUserManage_AddThirdAccount_FullMethodName              = "/api.base.user.BaseUserManage/AddThirdAccount"
+	BaseUserManage_BatchAddThirdAccount_FullMethodName         = "/api.base.user.BaseUserManage/BatchAddThirdAccount"
+	BaseUserManage_EditThirdAccount_FullMethodName             = "/api.base.user.BaseUserManage/EditThirdAccount"
+	BaseUserManage_DetailThirdAccount_FullMethodName           = "/api.base.user.BaseUserManage/DetailThirdAccount"
+	BaseUserManage_QueryThirdAccount_FullMethodName            = "/api.base.user.BaseUserManage/QueryThirdAccount"
+	BaseUserManage_CountThirdAccount_FullMethodName            = "/api.base.user.BaseUserManage/CountThirdAccount"
+	BaseUserManage_ListThirdAccount_FullMethodName             = "/api.base.user.BaseUserManage/ListThirdAccount"
 	BaseUserManage_AddThirdAccountSyncItem_FullMethodName      = "/api.base.user.BaseUserManage/AddThirdAccountSyncItem"
 	BaseUserManage_BatchAddThirdAccountSyncItem_FullMethodName = "/api.base.user.BaseUserManage/BatchAddThirdAccountSyncItem"
 	BaseUserManage_ListThirdAccountSyncItem_FullMethodName     = "/api.base.user.BaseUserManage/ListThirdAccountSyncItem"
-	BaseUserManage_AddThirdOAuthAccount_FullMethodName         = "/api.base.user.BaseUserManage/AddThirdOAuthAccount"
-	BaseUserManage_BatchAddThirdOAuthAccount_FullMethodName    = "/api.base.user.BaseUserManage/BatchAddThirdOAuthAccount"
-	BaseUserManage_EditThirdOAuthAccount_FullMethodName        = "/api.base.user.BaseUserManage/EditThirdOAuthAccount"
-	BaseUserManage_DetailThirdOAuthAccount_FullMethodName      = "/api.base.user.BaseUserManage/DetailThirdOAuthAccount"
-	BaseUserManage_QueryThirdOAuthAccount_FullMethodName       = "/api.base.user.BaseUserManage/QueryThirdOAuthAccount"
-	BaseUserManage_CountThirdOAuthAccount_FullMethodName       = "/api.base.user.BaseUserManage/CountThirdOAuthAccount"
-	BaseUserManage_ListThirdOAuthAccount_FullMethodName        = "/api.base.user.BaseUserManage/ListThirdOAuthAccount"
+	BaseUserManage_AddThirdAuthProvider_FullMethodName         = "/api.base.user.BaseUserManage/AddThirdAuthProvider"
+	BaseUserManage_EditThirdAuthProvider_FullMethodName        = "/api.base.user.BaseUserManage/EditThirdAuthProvider"
+	BaseUserManage_DetailThirdAuthProvider_FullMethodName      = "/api.base.user.BaseUserManage/DetailThirdAuthProvider"
+	BaseUserManage_MultiThirdAuthProvider_FullMethodName       = "/api.base.user.BaseUserManage/MultiThirdAuthProvider"
+	BaseUserManage_DelThirdAuthProvider_FullMethodName         = "/api.base.user.BaseUserManage/DelThirdAuthProvider"
+	BaseUserManage_QueryOneThirdAuthProvider_FullMethodName    = "/api.base.user.BaseUserManage/QueryOneThirdAuthProvider"
+	BaseUserManage_QueryThirdAuthProvider_FullMethodName       = "/api.base.user.BaseUserManage/QueryThirdAuthProvider"
+	BaseUserManage_CountThirdAuthProvider_FullMethodName       = "/api.base.user.BaseUserManage/CountThirdAuthProvider"
+	BaseUserManage_ListThirdAuthProvider_FullMethodName        = "/api.base.user.BaseUserManage/ListThirdAuthProvider"
+	BaseUserManage_EnableThirdAuthProvider_FullMethodName      = "/api.base.user.BaseUserManage/EnableThirdAuthProvider"
+	BaseUserManage_DisableThirdAuthProvider_FullMethodName     = "/api.base.user.BaseUserManage/DisableThirdAuthProvider"
 	BaseUserManage_AddUser_FullMethodName                      = "/api.base.user.BaseUserManage/AddUser"
 	BaseUserManage_BatchAddUser_FullMethodName                 = "/api.base.user.BaseUserManage/BatchAddUser"
 	BaseUserManage_EditUser_FullMethodName                     = "/api.base.user.BaseUserManage/EditUser"
@@ -137,48 +137,48 @@ type BaseUserManageClient interface {
 	MSetAppCacheByDomain(ctx context.Context, in *MultiAppByDomainRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 通过访问域名批量删除应用详情缓存
 	DelAppCacheByDomain(ctx context.Context, in *MultiAppByDomainRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 添加第三方 OAuth 认证配置
-	AddAuthThirdOAuth(ctx context.Context, in *AddAuthThirdOAuthRequest, opts ...grpc.CallOption) (*AuthThirdOAuthDetailReply, error)
-	// 编辑第三方 OAuth 认证配置
-	EditAuthThirdOAuth(ctx context.Context, in *EditAuthThirdOAuthRequest, opts ...grpc.CallOption) (*AuthThirdOAuthDetailReply, error)
-	// 获取第三方 OAuth 认证配置详情
-	DetailAuthThirdOAuth(ctx context.Context, in *OneAuthThirdOAuthRequest, opts ...grpc.CallOption) (*AuthThirdOAuthDetailReply, error)
-	// 获取多个第三方 OAuth 认证配置详情
-	MultiAuthThirdOAuth(ctx context.Context, in *MultiAuthThirdOAuthRequest, opts ...grpc.CallOption) (*AuthThirdOAuthMultiReply, error)
-	// 批量删除第三方 OAuth 认证配置
-	DelAuthThirdOAuth(ctx context.Context, in *MultiAuthThirdOAuthRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 查询单个第三方 OAuth 认证配置
-	QueryOneAuthThirdOAuth(ctx context.Context, in *QueryAuthThirdOAuthRequest, opts ...grpc.CallOption) (*AuthThirdOAuthDetailReply, error)
-	// 查询第三方 OAuth 认证配置
-	QueryAuthThirdOAuth(ctx context.Context, in *QueryAuthThirdOAuthRequest, opts ...grpc.CallOption) (*AuthThirdOAuthRowsReply, error)
-	// 查询第三方 OAuth 认证配置数量
-	CountAuthThirdOAuth(ctx context.Context, in *QueryAuthThirdOAuthRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 获取第三方 OAuth 认证配置列表
-	ListAuthThirdOAuth(ctx context.Context, in *ListAuthThirdOAuthRequest, opts ...grpc.CallOption) (*AuthThirdOAuthListReply, error)
-	// 批量启用第三方 OAuth 认证配置
-	EnableAuthThirdOAuth(ctx context.Context, in *MultiAuthThirdOAuthRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 批量禁用第三方 OAuth 认证配置
-	DisableAuthThirdOAuth(ctx context.Context, in *MultiAuthThirdOAuthRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 添加第三方 OAuth 账号绑定
+	AddThirdAccount(ctx context.Context, in *AddThirdAccountRequest, opts ...grpc.CallOption) (*ThirdAccountDetailReply, error)
+	// 批量添加第三方 OAuth 账号绑定
+	BatchAddThirdAccount(ctx context.Context, in *BatchAddThirdAccountRequest, opts ...grpc.CallOption) (*ThirdAccountMultiReply, error)
+	// 编辑第三方 OAuth 账号绑定
+	EditThirdAccount(ctx context.Context, in *EditThirdAccountRequest, opts ...grpc.CallOption) (*ThirdAccountDetailReply, error)
+	// 获取第三方 OAuth 账号绑定详情
+	DetailThirdAccount(ctx context.Context, in *OneThirdAccountRequest, opts ...grpc.CallOption) (*ThirdAccountDetailReply, error)
+	// 查询第三方 OAuth 账号绑定
+	QueryThirdAccount(ctx context.Context, in *QueryThirdAccountRequest, opts ...grpc.CallOption) (*ThirdAccountMultiReply, error)
+	// 查询第三方 OAuth 账号绑定数量
+	CountThirdAccount(ctx context.Context, in *QueryThirdAccountRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取第三方 OAuth 账号绑定列表
+	ListThirdAccount(ctx context.Context, in *ListThirdAccountRequest, opts ...grpc.CallOption) (*ThirdAccountListReply, error)
 	// 添加第三方账号同步暂存
 	AddThirdAccountSyncItem(ctx context.Context, in *AddThirdAccountSyncItemRequest, opts ...grpc.CallOption) (*ThirdAccountSyncItemDetailReply, error)
 	// 批量添加第三方账号同步暂存
 	BatchAddThirdAccountSyncItem(ctx context.Context, in *BatchAddThirdAccountSyncItemRequest, opts ...grpc.CallOption) (*ThirdAccountSyncItemMultiReply, error)
 	// 获取第三方账号同步暂存列表
 	ListThirdAccountSyncItem(ctx context.Context, in *ListThirdAccountSyncItemRequest, opts ...grpc.CallOption) (*ThirdAccountSyncItemListReply, error)
-	// 添加第三方 OAuth 账号绑定
-	AddThirdOAuthAccount(ctx context.Context, in *AddThirdOAuthAccountRequest, opts ...grpc.CallOption) (*ThirdOAuthAccountDetailReply, error)
-	// 批量添加第三方 OAuth 账号绑定
-	BatchAddThirdOAuthAccount(ctx context.Context, in *BatchAddThirdOAuthAccountRequest, opts ...grpc.CallOption) (*ThirdOAuthAccountMultiReply, error)
-	// 编辑第三方 OAuth 账号绑定
-	EditThirdOAuthAccount(ctx context.Context, in *EditThirdOAuthAccountRequest, opts ...grpc.CallOption) (*ThirdOAuthAccountDetailReply, error)
-	// 获取第三方 OAuth 账号绑定详情
-	DetailThirdOAuthAccount(ctx context.Context, in *OneThirdOAuthAccountRequest, opts ...grpc.CallOption) (*ThirdOAuthAccountDetailReply, error)
-	// 查询第三方 OAuth 账号绑定
-	QueryThirdOAuthAccount(ctx context.Context, in *QueryThirdOAuthAccountRequest, opts ...grpc.CallOption) (*ThirdOAuthAccountMultiReply, error)
-	// 查询第三方 OAuth 账号绑定数量
-	CountThirdOAuthAccount(ctx context.Context, in *QueryThirdOAuthAccountRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 获取第三方 OAuth 账号绑定列表
-	ListThirdOAuthAccount(ctx context.Context, in *ListThirdOAuthAccountRequest, opts ...grpc.CallOption) (*ThirdOAuthAccountListReply, error)
+	// 添加第三方 OAuth 认证配置
+	AddThirdAuthProvider(ctx context.Context, in *AddThirdAuthProviderRequest, opts ...grpc.CallOption) (*ThirdAuthProviderDetailReply, error)
+	// 编辑第三方 OAuth 认证配置
+	EditThirdAuthProvider(ctx context.Context, in *EditThirdAuthProviderRequest, opts ...grpc.CallOption) (*ThirdAuthProviderDetailReply, error)
+	// 获取第三方 OAuth 认证配置详情
+	DetailThirdAuthProvider(ctx context.Context, in *OneThirdAuthProviderRequest, opts ...grpc.CallOption) (*ThirdAuthProviderDetailReply, error)
+	// 获取多个第三方 OAuth 认证配置详情
+	MultiThirdAuthProvider(ctx context.Context, in *MultiThirdAuthProviderRequest, opts ...grpc.CallOption) (*ThirdAuthProviderMultiReply, error)
+	// 批量删除第三方 OAuth 认证配置
+	DelThirdAuthProvider(ctx context.Context, in *MultiThirdAuthProviderRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 查询单个第三方 OAuth 认证配置
+	QueryOneThirdAuthProvider(ctx context.Context, in *QueryThirdAuthProviderRequest, opts ...grpc.CallOption) (*ThirdAuthProviderDetailReply, error)
+	// 查询第三方 OAuth 认证配置
+	QueryThirdAuthProvider(ctx context.Context, in *QueryThirdAuthProviderRequest, opts ...grpc.CallOption) (*ThirdAuthProviderRowsReply, error)
+	// 查询第三方 OAuth 认证配置数量
+	CountThirdAuthProvider(ctx context.Context, in *QueryThirdAuthProviderRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取第三方 OAuth 认证配置列表
+	ListThirdAuthProvider(ctx context.Context, in *ListThirdAuthProviderRequest, opts ...grpc.CallOption) (*ThirdAuthProviderListReply, error)
+	// 批量启用第三方 OAuth 认证配置
+	EnableThirdAuthProvider(ctx context.Context, in *MultiThirdAuthProviderRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 批量禁用第三方 OAuth 认证配置
+	DisableThirdAuthProvider(ctx context.Context, in *MultiThirdAuthProviderRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 添加用户
 	AddUser(ctx context.Context, in *AddUserRequest, opts ...grpc.CallOption) (*UserDetailReply, error)
 	// 批量添加用户
@@ -449,110 +449,70 @@ func (c *baseUserManageClient) DelAppCacheByDomain(ctx context.Context, in *Mult
 	return out, nil
 }
 
-func (c *baseUserManageClient) AddAuthThirdOAuth(ctx context.Context, in *AddAuthThirdOAuthRequest, opts ...grpc.CallOption) (*AuthThirdOAuthDetailReply, error) {
+func (c *baseUserManageClient) AddThirdAccount(ctx context.Context, in *AddThirdAccountRequest, opts ...grpc.CallOption) (*ThirdAccountDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AuthThirdOAuthDetailReply)
-	err := c.cc.Invoke(ctx, BaseUserManage_AddAuthThirdOAuth_FullMethodName, in, out, cOpts...)
+	out := new(ThirdAccountDetailReply)
+	err := c.cc.Invoke(ctx, BaseUserManage_AddThirdAccount_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *baseUserManageClient) EditAuthThirdOAuth(ctx context.Context, in *EditAuthThirdOAuthRequest, opts ...grpc.CallOption) (*AuthThirdOAuthDetailReply, error) {
+func (c *baseUserManageClient) BatchAddThirdAccount(ctx context.Context, in *BatchAddThirdAccountRequest, opts ...grpc.CallOption) (*ThirdAccountMultiReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AuthThirdOAuthDetailReply)
-	err := c.cc.Invoke(ctx, BaseUserManage_EditAuthThirdOAuth_FullMethodName, in, out, cOpts...)
+	out := new(ThirdAccountMultiReply)
+	err := c.cc.Invoke(ctx, BaseUserManage_BatchAddThirdAccount_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *baseUserManageClient) DetailAuthThirdOAuth(ctx context.Context, in *OneAuthThirdOAuthRequest, opts ...grpc.CallOption) (*AuthThirdOAuthDetailReply, error) {
+func (c *baseUserManageClient) EditThirdAccount(ctx context.Context, in *EditThirdAccountRequest, opts ...grpc.CallOption) (*ThirdAccountDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AuthThirdOAuthDetailReply)
-	err := c.cc.Invoke(ctx, BaseUserManage_DetailAuthThirdOAuth_FullMethodName, in, out, cOpts...)
+	out := new(ThirdAccountDetailReply)
+	err := c.cc.Invoke(ctx, BaseUserManage_EditThirdAccount_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *baseUserManageClient) MultiAuthThirdOAuth(ctx context.Context, in *MultiAuthThirdOAuthRequest, opts ...grpc.CallOption) (*AuthThirdOAuthMultiReply, error) {
+func (c *baseUserManageClient) DetailThirdAccount(ctx context.Context, in *OneThirdAccountRequest, opts ...grpc.CallOption) (*ThirdAccountDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AuthThirdOAuthMultiReply)
-	err := c.cc.Invoke(ctx, BaseUserManage_MultiAuthThirdOAuth_FullMethodName, in, out, cOpts...)
+	out := new(ThirdAccountDetailReply)
+	err := c.cc.Invoke(ctx, BaseUserManage_DetailThirdAccount_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *baseUserManageClient) DelAuthThirdOAuth(ctx context.Context, in *MultiAuthThirdOAuthRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+func (c *baseUserManageClient) QueryThirdAccount(ctx context.Context, in *QueryThirdAccountRequest, opts ...grpc.CallOption) (*ThirdAccountMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ThirdAccountMultiReply)
+	err := c.cc.Invoke(ctx, BaseUserManage_QueryThirdAccount_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseUserManageClient) CountThirdAccount(ctx context.Context, in *QueryThirdAccountRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseUserManage_DelAuthThirdOAuth_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, BaseUserManage_CountThirdAccount_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *baseUserManageClient) QueryOneAuthThirdOAuth(ctx context.Context, in *QueryAuthThirdOAuthRequest, opts ...grpc.CallOption) (*AuthThirdOAuthDetailReply, error) {
+func (c *baseUserManageClient) ListThirdAccount(ctx context.Context, in *ListThirdAccountRequest, opts ...grpc.CallOption) (*ThirdAccountListReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AuthThirdOAuthDetailReply)
-	err := c.cc.Invoke(ctx, BaseUserManage_QueryOneAuthThirdOAuth_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseUserManageClient) QueryAuthThirdOAuth(ctx context.Context, in *QueryAuthThirdOAuthRequest, opts ...grpc.CallOption) (*AuthThirdOAuthRowsReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AuthThirdOAuthRowsReply)
-	err := c.cc.Invoke(ctx, BaseUserManage_QueryAuthThirdOAuth_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseUserManageClient) CountAuthThirdOAuth(ctx context.Context, in *QueryAuthThirdOAuthRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseUserManage_CountAuthThirdOAuth_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseUserManageClient) ListAuthThirdOAuth(ctx context.Context, in *ListAuthThirdOAuthRequest, opts ...grpc.CallOption) (*AuthThirdOAuthListReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AuthThirdOAuthListReply)
-	err := c.cc.Invoke(ctx, BaseUserManage_ListAuthThirdOAuth_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseUserManageClient) EnableAuthThirdOAuth(ctx context.Context, in *MultiAuthThirdOAuthRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseUserManage_EnableAuthThirdOAuth_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseUserManageClient) DisableAuthThirdOAuth(ctx context.Context, in *MultiAuthThirdOAuthRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseUserManage_DisableAuthThirdOAuth_FullMethodName, in, out, cOpts...)
+	out := new(ThirdAccountListReply)
+	err := c.cc.Invoke(ctx, BaseUserManage_ListThirdAccount_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -589,70 +549,110 @@ func (c *baseUserManageClient) ListThirdAccountSyncItem(ctx context.Context, in 
 	return out, nil
 }
 
-func (c *baseUserManageClient) AddThirdOAuthAccount(ctx context.Context, in *AddThirdOAuthAccountRequest, opts ...grpc.CallOption) (*ThirdOAuthAccountDetailReply, error) {
+func (c *baseUserManageClient) AddThirdAuthProvider(ctx context.Context, in *AddThirdAuthProviderRequest, opts ...grpc.CallOption) (*ThirdAuthProviderDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ThirdOAuthAccountDetailReply)
-	err := c.cc.Invoke(ctx, BaseUserManage_AddThirdOAuthAccount_FullMethodName, in, out, cOpts...)
+	out := new(ThirdAuthProviderDetailReply)
+	err := c.cc.Invoke(ctx, BaseUserManage_AddThirdAuthProvider_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *baseUserManageClient) BatchAddThirdOAuthAccount(ctx context.Context, in *BatchAddThirdOAuthAccountRequest, opts ...grpc.CallOption) (*ThirdOAuthAccountMultiReply, error) {
+func (c *baseUserManageClient) EditThirdAuthProvider(ctx context.Context, in *EditThirdAuthProviderRequest, opts ...grpc.CallOption) (*ThirdAuthProviderDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ThirdOAuthAccountMultiReply)
-	err := c.cc.Invoke(ctx, BaseUserManage_BatchAddThirdOAuthAccount_FullMethodName, in, out, cOpts...)
+	out := new(ThirdAuthProviderDetailReply)
+	err := c.cc.Invoke(ctx, BaseUserManage_EditThirdAuthProvider_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *baseUserManageClient) EditThirdOAuthAccount(ctx context.Context, in *EditThirdOAuthAccountRequest, opts ...grpc.CallOption) (*ThirdOAuthAccountDetailReply, error) {
+func (c *baseUserManageClient) DetailThirdAuthProvider(ctx context.Context, in *OneThirdAuthProviderRequest, opts ...grpc.CallOption) (*ThirdAuthProviderDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ThirdOAuthAccountDetailReply)
-	err := c.cc.Invoke(ctx, BaseUserManage_EditThirdOAuthAccount_FullMethodName, in, out, cOpts...)
+	out := new(ThirdAuthProviderDetailReply)
+	err := c.cc.Invoke(ctx, BaseUserManage_DetailThirdAuthProvider_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *baseUserManageClient) DetailThirdOAuthAccount(ctx context.Context, in *OneThirdOAuthAccountRequest, opts ...grpc.CallOption) (*ThirdOAuthAccountDetailReply, error) {
+func (c *baseUserManageClient) MultiThirdAuthProvider(ctx context.Context, in *MultiThirdAuthProviderRequest, opts ...grpc.CallOption) (*ThirdAuthProviderMultiReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ThirdOAuthAccountDetailReply)
-	err := c.cc.Invoke(ctx, BaseUserManage_DetailThirdOAuthAccount_FullMethodName, in, out, cOpts...)
+	out := new(ThirdAuthProviderMultiReply)
+	err := c.cc.Invoke(ctx, BaseUserManage_MultiThirdAuthProvider_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *baseUserManageClient) QueryThirdOAuthAccount(ctx context.Context, in *QueryThirdOAuthAccountRequest, opts ...grpc.CallOption) (*ThirdOAuthAccountMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ThirdOAuthAccountMultiReply)
-	err := c.cc.Invoke(ctx, BaseUserManage_QueryThirdOAuthAccount_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseUserManageClient) CountThirdOAuthAccount(ctx context.Context, in *QueryThirdOAuthAccountRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+func (c *baseUserManageClient) DelThirdAuthProvider(ctx context.Context, in *MultiThirdAuthProviderRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseUserManage_CountThirdOAuthAccount_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, BaseUserManage_DelThirdAuthProvider_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *baseUserManageClient) ListThirdOAuthAccount(ctx context.Context, in *ListThirdOAuthAccountRequest, opts ...grpc.CallOption) (*ThirdOAuthAccountListReply, error) {
+func (c *baseUserManageClient) QueryOneThirdAuthProvider(ctx context.Context, in *QueryThirdAuthProviderRequest, opts ...grpc.CallOption) (*ThirdAuthProviderDetailReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ThirdOAuthAccountListReply)
-	err := c.cc.Invoke(ctx, BaseUserManage_ListThirdOAuthAccount_FullMethodName, in, out, cOpts...)
+	out := new(ThirdAuthProviderDetailReply)
+	err := c.cc.Invoke(ctx, BaseUserManage_QueryOneThirdAuthProvider_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseUserManageClient) QueryThirdAuthProvider(ctx context.Context, in *QueryThirdAuthProviderRequest, opts ...grpc.CallOption) (*ThirdAuthProviderRowsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ThirdAuthProviderRowsReply)
+	err := c.cc.Invoke(ctx, BaseUserManage_QueryThirdAuthProvider_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseUserManageClient) CountThirdAuthProvider(ctx context.Context, in *QueryThirdAuthProviderRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, BaseUserManage_CountThirdAuthProvider_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseUserManageClient) ListThirdAuthProvider(ctx context.Context, in *ListThirdAuthProviderRequest, opts ...grpc.CallOption) (*ThirdAuthProviderListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ThirdAuthProviderListReply)
+	err := c.cc.Invoke(ctx, BaseUserManage_ListThirdAuthProvider_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseUserManageClient) EnableThirdAuthProvider(ctx context.Context, in *MultiThirdAuthProviderRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, BaseUserManage_EnableThirdAuthProvider_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseUserManageClient) DisableThirdAuthProvider(ctx context.Context, in *MultiThirdAuthProviderRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, BaseUserManage_DisableThirdAuthProvider_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -907,48 +907,48 @@ type BaseUserManageServer interface {
 	MSetAppCacheByDomain(context.Context, *MultiAppByDomainRequest) (*v1.Bool, error)
 	// 通过访问域名批量删除应用详情缓存
 	DelAppCacheByDomain(context.Context, *MultiAppByDomainRequest) (*v1.Bool, error)
-	// 添加第三方 OAuth 认证配置
-	AddAuthThirdOAuth(context.Context, *AddAuthThirdOAuthRequest) (*AuthThirdOAuthDetailReply, error)
-	// 编辑第三方 OAuth 认证配置
-	EditAuthThirdOAuth(context.Context, *EditAuthThirdOAuthRequest) (*AuthThirdOAuthDetailReply, error)
-	// 获取第三方 OAuth 认证配置详情
-	DetailAuthThirdOAuth(context.Context, *OneAuthThirdOAuthRequest) (*AuthThirdOAuthDetailReply, error)
-	// 获取多个第三方 OAuth 认证配置详情
-	MultiAuthThirdOAuth(context.Context, *MultiAuthThirdOAuthRequest) (*AuthThirdOAuthMultiReply, error)
-	// 批量删除第三方 OAuth 认证配置
-	DelAuthThirdOAuth(context.Context, *MultiAuthThirdOAuthRequest) (*v1.BigNum, error)
-	// 查询单个第三方 OAuth 认证配置
-	QueryOneAuthThirdOAuth(context.Context, *QueryAuthThirdOAuthRequest) (*AuthThirdOAuthDetailReply, error)
-	// 查询第三方 OAuth 认证配置
-	QueryAuthThirdOAuth(context.Context, *QueryAuthThirdOAuthRequest) (*AuthThirdOAuthRowsReply, error)
-	// 查询第三方 OAuth 认证配置数量
-	CountAuthThirdOAuth(context.Context, *QueryAuthThirdOAuthRequest) (*v1.BigNum, error)
-	// 获取第三方 OAuth 认证配置列表
-	ListAuthThirdOAuth(context.Context, *ListAuthThirdOAuthRequest) (*AuthThirdOAuthListReply, error)
-	// 批量启用第三方 OAuth 认证配置
-	EnableAuthThirdOAuth(context.Context, *MultiAuthThirdOAuthRequest) (*v1.BigNum, error)
-	// 批量禁用第三方 OAuth 认证配置
-	DisableAuthThirdOAuth(context.Context, *MultiAuthThirdOAuthRequest) (*v1.BigNum, error)
+	// 添加第三方 OAuth 账号绑定
+	AddThirdAccount(context.Context, *AddThirdAccountRequest) (*ThirdAccountDetailReply, error)
+	// 批量添加第三方 OAuth 账号绑定
+	BatchAddThirdAccount(context.Context, *BatchAddThirdAccountRequest) (*ThirdAccountMultiReply, error)
+	// 编辑第三方 OAuth 账号绑定
+	EditThirdAccount(context.Context, *EditThirdAccountRequest) (*ThirdAccountDetailReply, error)
+	// 获取第三方 OAuth 账号绑定详情
+	DetailThirdAccount(context.Context, *OneThirdAccountRequest) (*ThirdAccountDetailReply, error)
+	// 查询第三方 OAuth 账号绑定
+	QueryThirdAccount(context.Context, *QueryThirdAccountRequest) (*ThirdAccountMultiReply, error)
+	// 查询第三方 OAuth 账号绑定数量
+	CountThirdAccount(context.Context, *QueryThirdAccountRequest) (*v1.BigNum, error)
+	// 获取第三方 OAuth 账号绑定列表
+	ListThirdAccount(context.Context, *ListThirdAccountRequest) (*ThirdAccountListReply, error)
 	// 添加第三方账号同步暂存
 	AddThirdAccountSyncItem(context.Context, *AddThirdAccountSyncItemRequest) (*ThirdAccountSyncItemDetailReply, error)
 	// 批量添加第三方账号同步暂存
 	BatchAddThirdAccountSyncItem(context.Context, *BatchAddThirdAccountSyncItemRequest) (*ThirdAccountSyncItemMultiReply, error)
 	// 获取第三方账号同步暂存列表
 	ListThirdAccountSyncItem(context.Context, *ListThirdAccountSyncItemRequest) (*ThirdAccountSyncItemListReply, error)
-	// 添加第三方 OAuth 账号绑定
-	AddThirdOAuthAccount(context.Context, *AddThirdOAuthAccountRequest) (*ThirdOAuthAccountDetailReply, error)
-	// 批量添加第三方 OAuth 账号绑定
-	BatchAddThirdOAuthAccount(context.Context, *BatchAddThirdOAuthAccountRequest) (*ThirdOAuthAccountMultiReply, error)
-	// 编辑第三方 OAuth 账号绑定
-	EditThirdOAuthAccount(context.Context, *EditThirdOAuthAccountRequest) (*ThirdOAuthAccountDetailReply, error)
-	// 获取第三方 OAuth 账号绑定详情
-	DetailThirdOAuthAccount(context.Context, *OneThirdOAuthAccountRequest) (*ThirdOAuthAccountDetailReply, error)
-	// 查询第三方 OAuth 账号绑定
-	QueryThirdOAuthAccount(context.Context, *QueryThirdOAuthAccountRequest) (*ThirdOAuthAccountMultiReply, error)
-	// 查询第三方 OAuth 账号绑定数量
-	CountThirdOAuthAccount(context.Context, *QueryThirdOAuthAccountRequest) (*v1.BigNum, error)
-	// 获取第三方 OAuth 账号绑定列表
-	ListThirdOAuthAccount(context.Context, *ListThirdOAuthAccountRequest) (*ThirdOAuthAccountListReply, error)
+	// 添加第三方 OAuth 认证配置
+	AddThirdAuthProvider(context.Context, *AddThirdAuthProviderRequest) (*ThirdAuthProviderDetailReply, error)
+	// 编辑第三方 OAuth 认证配置
+	EditThirdAuthProvider(context.Context, *EditThirdAuthProviderRequest) (*ThirdAuthProviderDetailReply, error)
+	// 获取第三方 OAuth 认证配置详情
+	DetailThirdAuthProvider(context.Context, *OneThirdAuthProviderRequest) (*ThirdAuthProviderDetailReply, error)
+	// 获取多个第三方 OAuth 认证配置详情
+	MultiThirdAuthProvider(context.Context, *MultiThirdAuthProviderRequest) (*ThirdAuthProviderMultiReply, error)
+	// 批量删除第三方 OAuth 认证配置
+	DelThirdAuthProvider(context.Context, *MultiThirdAuthProviderRequest) (*v1.BigNum, error)
+	// 查询单个第三方 OAuth 认证配置
+	QueryOneThirdAuthProvider(context.Context, *QueryThirdAuthProviderRequest) (*ThirdAuthProviderDetailReply, error)
+	// 查询第三方 OAuth 认证配置
+	QueryThirdAuthProvider(context.Context, *QueryThirdAuthProviderRequest) (*ThirdAuthProviderRowsReply, error)
+	// 查询第三方 OAuth 认证配置数量
+	CountThirdAuthProvider(context.Context, *QueryThirdAuthProviderRequest) (*v1.BigNum, error)
+	// 获取第三方 OAuth 认证配置列表
+	ListThirdAuthProvider(context.Context, *ListThirdAuthProviderRequest) (*ThirdAuthProviderListReply, error)
+	// 批量启用第三方 OAuth 认证配置
+	EnableThirdAuthProvider(context.Context, *MultiThirdAuthProviderRequest) (*v1.BigNum, error)
+	// 批量禁用第三方 OAuth 认证配置
+	DisableThirdAuthProvider(context.Context, *MultiThirdAuthProviderRequest) (*v1.BigNum, error)
 	// 添加用户
 	AddUser(context.Context, *AddUserRequest) (*UserDetailReply, error)
 	// 批量添加用户
@@ -1065,38 +1065,26 @@ func (UnimplementedBaseUserManageServer) MSetAppCacheByDomain(context.Context, *
 func (UnimplementedBaseUserManageServer) DelAppCacheByDomain(context.Context, *MultiAppByDomainRequest) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method DelAppCacheByDomain not implemented")
 }
-func (UnimplementedBaseUserManageServer) AddAuthThirdOAuth(context.Context, *AddAuthThirdOAuthRequest) (*AuthThirdOAuthDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method AddAuthThirdOAuth not implemented")
+func (UnimplementedBaseUserManageServer) AddThirdAccount(context.Context, *AddThirdAccountRequest) (*ThirdAccountDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddThirdAccount not implemented")
 }
-func (UnimplementedBaseUserManageServer) EditAuthThirdOAuth(context.Context, *EditAuthThirdOAuthRequest) (*AuthThirdOAuthDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method EditAuthThirdOAuth not implemented")
+func (UnimplementedBaseUserManageServer) BatchAddThirdAccount(context.Context, *BatchAddThirdAccountRequest) (*ThirdAccountMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchAddThirdAccount not implemented")
 }
-func (UnimplementedBaseUserManageServer) DetailAuthThirdOAuth(context.Context, *OneAuthThirdOAuthRequest) (*AuthThirdOAuthDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method DetailAuthThirdOAuth not implemented")
+func (UnimplementedBaseUserManageServer) EditThirdAccount(context.Context, *EditThirdAccountRequest) (*ThirdAccountDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditThirdAccount not implemented")
 }
-func (UnimplementedBaseUserManageServer) MultiAuthThirdOAuth(context.Context, *MultiAuthThirdOAuthRequest) (*AuthThirdOAuthMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MultiAuthThirdOAuth not implemented")
+func (UnimplementedBaseUserManageServer) DetailThirdAccount(context.Context, *OneThirdAccountRequest) (*ThirdAccountDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailThirdAccount not implemented")
 }
-func (UnimplementedBaseUserManageServer) DelAuthThirdOAuth(context.Context, *MultiAuthThirdOAuthRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method DelAuthThirdOAuth not implemented")
+func (UnimplementedBaseUserManageServer) QueryThirdAccount(context.Context, *QueryThirdAccountRequest) (*ThirdAccountMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryThirdAccount not implemented")
 }
-func (UnimplementedBaseUserManageServer) QueryOneAuthThirdOAuth(context.Context, *QueryAuthThirdOAuthRequest) (*AuthThirdOAuthDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryOneAuthThirdOAuth not implemented")
+func (UnimplementedBaseUserManageServer) CountThirdAccount(context.Context, *QueryThirdAccountRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountThirdAccount not implemented")
 }
-func (UnimplementedBaseUserManageServer) QueryAuthThirdOAuth(context.Context, *QueryAuthThirdOAuthRequest) (*AuthThirdOAuthRowsReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryAuthThirdOAuth not implemented")
-}
-func (UnimplementedBaseUserManageServer) CountAuthThirdOAuth(context.Context, *QueryAuthThirdOAuthRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method CountAuthThirdOAuth not implemented")
-}
-func (UnimplementedBaseUserManageServer) ListAuthThirdOAuth(context.Context, *ListAuthThirdOAuthRequest) (*AuthThirdOAuthListReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListAuthThirdOAuth not implemented")
-}
-func (UnimplementedBaseUserManageServer) EnableAuthThirdOAuth(context.Context, *MultiAuthThirdOAuthRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method EnableAuthThirdOAuth not implemented")
-}
-func (UnimplementedBaseUserManageServer) DisableAuthThirdOAuth(context.Context, *MultiAuthThirdOAuthRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method DisableAuthThirdOAuth not implemented")
+func (UnimplementedBaseUserManageServer) ListThirdAccount(context.Context, *ListThirdAccountRequest) (*ThirdAccountListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListThirdAccount not implemented")
 }
 func (UnimplementedBaseUserManageServer) AddThirdAccountSyncItem(context.Context, *AddThirdAccountSyncItemRequest) (*ThirdAccountSyncItemDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddThirdAccountSyncItem not implemented")
@@ -1107,26 +1095,38 @@ func (UnimplementedBaseUserManageServer) BatchAddThirdAccountSyncItem(context.Co
 func (UnimplementedBaseUserManageServer) ListThirdAccountSyncItem(context.Context, *ListThirdAccountSyncItemRequest) (*ThirdAccountSyncItemListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListThirdAccountSyncItem not implemented")
 }
-func (UnimplementedBaseUserManageServer) AddThirdOAuthAccount(context.Context, *AddThirdOAuthAccountRequest) (*ThirdOAuthAccountDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method AddThirdOAuthAccount not implemented")
+func (UnimplementedBaseUserManageServer) AddThirdAuthProvider(context.Context, *AddThirdAuthProviderRequest) (*ThirdAuthProviderDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddThirdAuthProvider not implemented")
 }
-func (UnimplementedBaseUserManageServer) BatchAddThirdOAuthAccount(context.Context, *BatchAddThirdOAuthAccountRequest) (*ThirdOAuthAccountMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method BatchAddThirdOAuthAccount not implemented")
+func (UnimplementedBaseUserManageServer) EditThirdAuthProvider(context.Context, *EditThirdAuthProviderRequest) (*ThirdAuthProviderDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditThirdAuthProvider not implemented")
 }
-func (UnimplementedBaseUserManageServer) EditThirdOAuthAccount(context.Context, *EditThirdOAuthAccountRequest) (*ThirdOAuthAccountDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method EditThirdOAuthAccount not implemented")
+func (UnimplementedBaseUserManageServer) DetailThirdAuthProvider(context.Context, *OneThirdAuthProviderRequest) (*ThirdAuthProviderDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailThirdAuthProvider not implemented")
 }
-func (UnimplementedBaseUserManageServer) DetailThirdOAuthAccount(context.Context, *OneThirdOAuthAccountRequest) (*ThirdOAuthAccountDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method DetailThirdOAuthAccount not implemented")
+func (UnimplementedBaseUserManageServer) MultiThirdAuthProvider(context.Context, *MultiThirdAuthProviderRequest) (*ThirdAuthProviderMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MultiThirdAuthProvider not implemented")
 }
-func (UnimplementedBaseUserManageServer) QueryThirdOAuthAccount(context.Context, *QueryThirdOAuthAccountRequest) (*ThirdOAuthAccountMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryThirdOAuthAccount not implemented")
+func (UnimplementedBaseUserManageServer) DelThirdAuthProvider(context.Context, *MultiThirdAuthProviderRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelThirdAuthProvider not implemented")
 }
-func (UnimplementedBaseUserManageServer) CountThirdOAuthAccount(context.Context, *QueryThirdOAuthAccountRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method CountThirdOAuthAccount not implemented")
+func (UnimplementedBaseUserManageServer) QueryOneThirdAuthProvider(context.Context, *QueryThirdAuthProviderRequest) (*ThirdAuthProviderDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryOneThirdAuthProvider not implemented")
 }
-func (UnimplementedBaseUserManageServer) ListThirdOAuthAccount(context.Context, *ListThirdOAuthAccountRequest) (*ThirdOAuthAccountListReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListThirdOAuthAccount not implemented")
+func (UnimplementedBaseUserManageServer) QueryThirdAuthProvider(context.Context, *QueryThirdAuthProviderRequest) (*ThirdAuthProviderRowsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryThirdAuthProvider not implemented")
+}
+func (UnimplementedBaseUserManageServer) CountThirdAuthProvider(context.Context, *QueryThirdAuthProviderRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountThirdAuthProvider not implemented")
+}
+func (UnimplementedBaseUserManageServer) ListThirdAuthProvider(context.Context, *ListThirdAuthProviderRequest) (*ThirdAuthProviderListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListThirdAuthProvider not implemented")
+}
+func (UnimplementedBaseUserManageServer) EnableThirdAuthProvider(context.Context, *MultiThirdAuthProviderRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method EnableThirdAuthProvider not implemented")
+}
+func (UnimplementedBaseUserManageServer) DisableThirdAuthProvider(context.Context, *MultiThirdAuthProviderRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DisableThirdAuthProvider not implemented")
 }
 func (UnimplementedBaseUserManageServer) AddUser(context.Context, *AddUserRequest) (*UserDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddUser not implemented")
@@ -1605,200 +1605,128 @@ func _BaseUserManage_DelAppCacheByDomain_Handler(srv interface{}, ctx context.Co
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseUserManage_AddAuthThirdOAuth_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(AddAuthThirdOAuthRequest)
+func _BaseUserManage_AddThirdAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddThirdAccountRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseUserManageServer).AddAuthThirdOAuth(ctx, in)
+		return srv.(BaseUserManageServer).AddThirdAccount(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseUserManage_AddAuthThirdOAuth_FullMethodName,
+		FullMethod: BaseUserManage_AddThirdAccount_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).AddAuthThirdOAuth(ctx, req.(*AddAuthThirdOAuthRequest))
+		return srv.(BaseUserManageServer).AddThirdAccount(ctx, req.(*AddThirdAccountRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseUserManage_EditAuthThirdOAuth_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(EditAuthThirdOAuthRequest)
+func _BaseUserManage_BatchAddThirdAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BatchAddThirdAccountRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseUserManageServer).EditAuthThirdOAuth(ctx, in)
+		return srv.(BaseUserManageServer).BatchAddThirdAccount(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseUserManage_EditAuthThirdOAuth_FullMethodName,
+		FullMethod: BaseUserManage_BatchAddThirdAccount_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).EditAuthThirdOAuth(ctx, req.(*EditAuthThirdOAuthRequest))
+		return srv.(BaseUserManageServer).BatchAddThirdAccount(ctx, req.(*BatchAddThirdAccountRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseUserManage_DetailAuthThirdOAuth_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneAuthThirdOAuthRequest)
+func _BaseUserManage_EditThirdAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditThirdAccountRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseUserManageServer).DetailAuthThirdOAuth(ctx, in)
+		return srv.(BaseUserManageServer).EditThirdAccount(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseUserManage_DetailAuthThirdOAuth_FullMethodName,
+		FullMethod: BaseUserManage_EditThirdAccount_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).DetailAuthThirdOAuth(ctx, req.(*OneAuthThirdOAuthRequest))
+		return srv.(BaseUserManageServer).EditThirdAccount(ctx, req.(*EditThirdAccountRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseUserManage_MultiAuthThirdOAuth_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiAuthThirdOAuthRequest)
+func _BaseUserManage_DetailThirdAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneThirdAccountRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseUserManageServer).MultiAuthThirdOAuth(ctx, in)
+		return srv.(BaseUserManageServer).DetailThirdAccount(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseUserManage_MultiAuthThirdOAuth_FullMethodName,
+		FullMethod: BaseUserManage_DetailThirdAccount_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).MultiAuthThirdOAuth(ctx, req.(*MultiAuthThirdOAuthRequest))
+		return srv.(BaseUserManageServer).DetailThirdAccount(ctx, req.(*OneThirdAccountRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseUserManage_DelAuthThirdOAuth_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiAuthThirdOAuthRequest)
+func _BaseUserManage_QueryThirdAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryThirdAccountRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseUserManageServer).DelAuthThirdOAuth(ctx, in)
+		return srv.(BaseUserManageServer).QueryThirdAccount(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseUserManage_DelAuthThirdOAuth_FullMethodName,
+		FullMethod: BaseUserManage_QueryThirdAccount_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).DelAuthThirdOAuth(ctx, req.(*MultiAuthThirdOAuthRequest))
+		return srv.(BaseUserManageServer).QueryThirdAccount(ctx, req.(*QueryThirdAccountRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseUserManage_QueryOneAuthThirdOAuth_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryAuthThirdOAuthRequest)
+func _BaseUserManage_CountThirdAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryThirdAccountRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseUserManageServer).QueryOneAuthThirdOAuth(ctx, in)
+		return srv.(BaseUserManageServer).CountThirdAccount(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseUserManage_QueryOneAuthThirdOAuth_FullMethodName,
+		FullMethod: BaseUserManage_CountThirdAccount_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).QueryOneAuthThirdOAuth(ctx, req.(*QueryAuthThirdOAuthRequest))
+		return srv.(BaseUserManageServer).CountThirdAccount(ctx, req.(*QueryThirdAccountRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseUserManage_QueryAuthThirdOAuth_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryAuthThirdOAuthRequest)
+func _BaseUserManage_ListThirdAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListThirdAccountRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseUserManageServer).QueryAuthThirdOAuth(ctx, in)
+		return srv.(BaseUserManageServer).ListThirdAccount(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseUserManage_QueryAuthThirdOAuth_FullMethodName,
+		FullMethod: BaseUserManage_ListThirdAccount_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).QueryAuthThirdOAuth(ctx, req.(*QueryAuthThirdOAuthRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseUserManage_CountAuthThirdOAuth_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryAuthThirdOAuthRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseUserManageServer).CountAuthThirdOAuth(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseUserManage_CountAuthThirdOAuth_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).CountAuthThirdOAuth(ctx, req.(*QueryAuthThirdOAuthRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseUserManage_ListAuthThirdOAuth_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListAuthThirdOAuthRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseUserManageServer).ListAuthThirdOAuth(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseUserManage_ListAuthThirdOAuth_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).ListAuthThirdOAuth(ctx, req.(*ListAuthThirdOAuthRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseUserManage_EnableAuthThirdOAuth_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiAuthThirdOAuthRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseUserManageServer).EnableAuthThirdOAuth(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseUserManage_EnableAuthThirdOAuth_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).EnableAuthThirdOAuth(ctx, req.(*MultiAuthThirdOAuthRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseUserManage_DisableAuthThirdOAuth_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiAuthThirdOAuthRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseUserManageServer).DisableAuthThirdOAuth(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseUserManage_DisableAuthThirdOAuth_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).DisableAuthThirdOAuth(ctx, req.(*MultiAuthThirdOAuthRequest))
+		return srv.(BaseUserManageServer).ListThirdAccount(ctx, req.(*ListThirdAccountRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1857,128 +1785,200 @@ func _BaseUserManage_ListThirdAccountSyncItem_Handler(srv interface{}, ctx conte
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseUserManage_AddThirdOAuthAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(AddThirdOAuthAccountRequest)
+func _BaseUserManage_AddThirdAuthProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddThirdAuthProviderRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseUserManageServer).AddThirdOAuthAccount(ctx, in)
+		return srv.(BaseUserManageServer).AddThirdAuthProvider(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseUserManage_AddThirdOAuthAccount_FullMethodName,
+		FullMethod: BaseUserManage_AddThirdAuthProvider_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).AddThirdOAuthAccount(ctx, req.(*AddThirdOAuthAccountRequest))
+		return srv.(BaseUserManageServer).AddThirdAuthProvider(ctx, req.(*AddThirdAuthProviderRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseUserManage_BatchAddThirdOAuthAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(BatchAddThirdOAuthAccountRequest)
+func _BaseUserManage_EditThirdAuthProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditThirdAuthProviderRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseUserManageServer).BatchAddThirdOAuthAccount(ctx, in)
+		return srv.(BaseUserManageServer).EditThirdAuthProvider(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseUserManage_BatchAddThirdOAuthAccount_FullMethodName,
+		FullMethod: BaseUserManage_EditThirdAuthProvider_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).BatchAddThirdOAuthAccount(ctx, req.(*BatchAddThirdOAuthAccountRequest))
+		return srv.(BaseUserManageServer).EditThirdAuthProvider(ctx, req.(*EditThirdAuthProviderRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseUserManage_EditThirdOAuthAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(EditThirdOAuthAccountRequest)
+func _BaseUserManage_DetailThirdAuthProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneThirdAuthProviderRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseUserManageServer).EditThirdOAuthAccount(ctx, in)
+		return srv.(BaseUserManageServer).DetailThirdAuthProvider(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseUserManage_EditThirdOAuthAccount_FullMethodName,
+		FullMethod: BaseUserManage_DetailThirdAuthProvider_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).EditThirdOAuthAccount(ctx, req.(*EditThirdOAuthAccountRequest))
+		return srv.(BaseUserManageServer).DetailThirdAuthProvider(ctx, req.(*OneThirdAuthProviderRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseUserManage_DetailThirdOAuthAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneThirdOAuthAccountRequest)
+func _BaseUserManage_MultiThirdAuthProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiThirdAuthProviderRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseUserManageServer).DetailThirdOAuthAccount(ctx, in)
+		return srv.(BaseUserManageServer).MultiThirdAuthProvider(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseUserManage_DetailThirdOAuthAccount_FullMethodName,
+		FullMethod: BaseUserManage_MultiThirdAuthProvider_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).DetailThirdOAuthAccount(ctx, req.(*OneThirdOAuthAccountRequest))
+		return srv.(BaseUserManageServer).MultiThirdAuthProvider(ctx, req.(*MultiThirdAuthProviderRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseUserManage_QueryThirdOAuthAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryThirdOAuthAccountRequest)
+func _BaseUserManage_DelThirdAuthProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiThirdAuthProviderRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseUserManageServer).QueryThirdOAuthAccount(ctx, in)
+		return srv.(BaseUserManageServer).DelThirdAuthProvider(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseUserManage_QueryThirdOAuthAccount_FullMethodName,
+		FullMethod: BaseUserManage_DelThirdAuthProvider_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).QueryThirdOAuthAccount(ctx, req.(*QueryThirdOAuthAccountRequest))
+		return srv.(BaseUserManageServer).DelThirdAuthProvider(ctx, req.(*MultiThirdAuthProviderRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseUserManage_CountThirdOAuthAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryThirdOAuthAccountRequest)
+func _BaseUserManage_QueryOneThirdAuthProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryThirdAuthProviderRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseUserManageServer).CountThirdOAuthAccount(ctx, in)
+		return srv.(BaseUserManageServer).QueryOneThirdAuthProvider(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseUserManage_CountThirdOAuthAccount_FullMethodName,
+		FullMethod: BaseUserManage_QueryOneThirdAuthProvider_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).CountThirdOAuthAccount(ctx, req.(*QueryThirdOAuthAccountRequest))
+		return srv.(BaseUserManageServer).QueryOneThirdAuthProvider(ctx, req.(*QueryThirdAuthProviderRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseUserManage_ListThirdOAuthAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListThirdOAuthAccountRequest)
+func _BaseUserManage_QueryThirdAuthProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryThirdAuthProviderRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseUserManageServer).ListThirdOAuthAccount(ctx, in)
+		return srv.(BaseUserManageServer).QueryThirdAuthProvider(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseUserManage_ListThirdOAuthAccount_FullMethodName,
+		FullMethod: BaseUserManage_QueryThirdAuthProvider_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserManageServer).ListThirdOAuthAccount(ctx, req.(*ListThirdOAuthAccountRequest))
+		return srv.(BaseUserManageServer).QueryThirdAuthProvider(ctx, req.(*QueryThirdAuthProviderRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseUserManage_CountThirdAuthProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryThirdAuthProviderRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseUserManageServer).CountThirdAuthProvider(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseUserManage_CountThirdAuthProvider_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseUserManageServer).CountThirdAuthProvider(ctx, req.(*QueryThirdAuthProviderRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseUserManage_ListThirdAuthProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListThirdAuthProviderRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseUserManageServer).ListThirdAuthProvider(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseUserManage_ListThirdAuthProvider_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseUserManageServer).ListThirdAuthProvider(ctx, req.(*ListThirdAuthProviderRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseUserManage_EnableThirdAuthProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiThirdAuthProviderRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseUserManageServer).EnableThirdAuthProvider(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseUserManage_EnableThirdAuthProvider_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseUserManageServer).EnableThirdAuthProvider(ctx, req.(*MultiThirdAuthProviderRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseUserManage_DisableThirdAuthProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiThirdAuthProviderRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseUserManageServer).DisableThirdAuthProvider(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseUserManage_DisableThirdAuthProvider_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseUserManageServer).DisableThirdAuthProvider(ctx, req.(*MultiThirdAuthProviderRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2439,48 +2439,32 @@ var BaseUserManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseUserManage_DelAppCacheByDomain_Handler,
 		},
 		{
-			MethodName: "AddAuthThirdOAuth",
-			Handler:    _BaseUserManage_AddAuthThirdOAuth_Handler,
+			MethodName: "AddThirdAccount",
+			Handler:    _BaseUserManage_AddThirdAccount_Handler,
 		},
 		{
-			MethodName: "EditAuthThirdOAuth",
-			Handler:    _BaseUserManage_EditAuthThirdOAuth_Handler,
+			MethodName: "BatchAddThirdAccount",
+			Handler:    _BaseUserManage_BatchAddThirdAccount_Handler,
 		},
 		{
-			MethodName: "DetailAuthThirdOAuth",
-			Handler:    _BaseUserManage_DetailAuthThirdOAuth_Handler,
+			MethodName: "EditThirdAccount",
+			Handler:    _BaseUserManage_EditThirdAccount_Handler,
 		},
 		{
-			MethodName: "MultiAuthThirdOAuth",
-			Handler:    _BaseUserManage_MultiAuthThirdOAuth_Handler,
+			MethodName: "DetailThirdAccount",
+			Handler:    _BaseUserManage_DetailThirdAccount_Handler,
 		},
 		{
-			MethodName: "DelAuthThirdOAuth",
-			Handler:    _BaseUserManage_DelAuthThirdOAuth_Handler,
+			MethodName: "QueryThirdAccount",
+			Handler:    _BaseUserManage_QueryThirdAccount_Handler,
 		},
 		{
-			MethodName: "QueryOneAuthThirdOAuth",
-			Handler:    _BaseUserManage_QueryOneAuthThirdOAuth_Handler,
+			MethodName: "CountThirdAccount",
+			Handler:    _BaseUserManage_CountThirdAccount_Handler,
 		},
 		{
-			MethodName: "QueryAuthThirdOAuth",
-			Handler:    _BaseUserManage_QueryAuthThirdOAuth_Handler,
-		},
-		{
-			MethodName: "CountAuthThirdOAuth",
-			Handler:    _BaseUserManage_CountAuthThirdOAuth_Handler,
-		},
-		{
-			MethodName: "ListAuthThirdOAuth",
-			Handler:    _BaseUserManage_ListAuthThirdOAuth_Handler,
-		},
-		{
-			MethodName: "EnableAuthThirdOAuth",
-			Handler:    _BaseUserManage_EnableAuthThirdOAuth_Handler,
-		},
-		{
-			MethodName: "DisableAuthThirdOAuth",
-			Handler:    _BaseUserManage_DisableAuthThirdOAuth_Handler,
+			MethodName: "ListThirdAccount",
+			Handler:    _BaseUserManage_ListThirdAccount_Handler,
 		},
 		{
 			MethodName: "AddThirdAccountSyncItem",
@@ -2495,32 +2479,48 @@ var BaseUserManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseUserManage_ListThirdAccountSyncItem_Handler,
 		},
 		{
-			MethodName: "AddThirdOAuthAccount",
-			Handler:    _BaseUserManage_AddThirdOAuthAccount_Handler,
+			MethodName: "AddThirdAuthProvider",
+			Handler:    _BaseUserManage_AddThirdAuthProvider_Handler,
 		},
 		{
-			MethodName: "BatchAddThirdOAuthAccount",
-			Handler:    _BaseUserManage_BatchAddThirdOAuthAccount_Handler,
+			MethodName: "EditThirdAuthProvider",
+			Handler:    _BaseUserManage_EditThirdAuthProvider_Handler,
 		},
 		{
-			MethodName: "EditThirdOAuthAccount",
-			Handler:    _BaseUserManage_EditThirdOAuthAccount_Handler,
+			MethodName: "DetailThirdAuthProvider",
+			Handler:    _BaseUserManage_DetailThirdAuthProvider_Handler,
 		},
 		{
-			MethodName: "DetailThirdOAuthAccount",
-			Handler:    _BaseUserManage_DetailThirdOAuthAccount_Handler,
+			MethodName: "MultiThirdAuthProvider",
+			Handler:    _BaseUserManage_MultiThirdAuthProvider_Handler,
 		},
 		{
-			MethodName: "QueryThirdOAuthAccount",
-			Handler:    _BaseUserManage_QueryThirdOAuthAccount_Handler,
+			MethodName: "DelThirdAuthProvider",
+			Handler:    _BaseUserManage_DelThirdAuthProvider_Handler,
 		},
 		{
-			MethodName: "CountThirdOAuthAccount",
-			Handler:    _BaseUserManage_CountThirdOAuthAccount_Handler,
+			MethodName: "QueryOneThirdAuthProvider",
+			Handler:    _BaseUserManage_QueryOneThirdAuthProvider_Handler,
 		},
 		{
-			MethodName: "ListThirdOAuthAccount",
-			Handler:    _BaseUserManage_ListThirdOAuthAccount_Handler,
+			MethodName: "QueryThirdAuthProvider",
+			Handler:    _BaseUserManage_QueryThirdAuthProvider_Handler,
+		},
+		{
+			MethodName: "CountThirdAuthProvider",
+			Handler:    _BaseUserManage_CountThirdAuthProvider_Handler,
+		},
+		{
+			MethodName: "ListThirdAuthProvider",
+			Handler:    _BaseUserManage_ListThirdAuthProvider_Handler,
+		},
+		{
+			MethodName: "EnableThirdAuthProvider",
+			Handler:    _BaseUserManage_EnableThirdAuthProvider_Handler,
+		},
+		{
+			MethodName: "DisableThirdAuthProvider",
+			Handler:    _BaseUserManage_DisableThirdAuthProvider_Handler,
 		},
 		{
 			MethodName: "AddUser",

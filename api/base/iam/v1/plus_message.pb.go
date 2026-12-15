@@ -3392,6 +3392,518 @@ func (x *AssignedTenantAdmin) GetUsername() string {
 	return ""
 }
 
+// 员工登录应用的管理投影。回调地址由部署模板生成。
+type ThirdAuthProviderSettings struct {
+	state           protoimpl.MessageState    `protogen:"open.v1"`
+	Provider        string                    `protobuf:"bytes,1,opt,name=provider,proto3" json:"provider,omitempty"`
+	Name            string                    `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Options         *ThirdAuthProviderOptions `protobuf:"bytes,3,opt,name=options,proto3" json:"options,omitempty"`
+	ClientID        string                    `protobuf:"bytes,4,opt,name=clientID,proto3" json:"clientID,omitempty"`
+	Configured      bool                      `protobuf:"varint,5,opt,name=configured,proto3" json:"configured,omitempty"`
+	Switch          bool                      `protobuf:"varint,6,opt,name=switch,proto3" json:"switch,omitempty"`
+	RedirectURLs    []string                  `protobuf:"bytes,7,rep,name=redirectURLs,proto3" json:"redirectURLs,omitempty"`
+	Id              string                    `protobuf:"bytes,8,opt,name=id,proto3" json:"id,omitempty"`
+	Protocol        string                    `protobuf:"bytes,9,opt,name=protocol,proto3" json:"protocol,omitempty"`
+	Issuer          string                    `protobuf:"bytes,10,opt,name=issuer,proto3" json:"issuer,omitempty"`
+	AutoCreate      bool                      `protobuf:"varint,11,opt,name=autoCreate,proto3" json:"autoCreate,omitempty"`
+	TenantExclusive bool                      `protobuf:"varint,12,opt,name=tenantExclusive,proto3" json:"tenantExclusive,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *ThirdAuthProviderSettings) Reset() {
+	*x = ThirdAuthProviderSettings{}
+	mi := &file_base_iam_v1_plus_message_proto_msgTypes[54]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ThirdAuthProviderSettings) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ThirdAuthProviderSettings) ProtoMessage() {}
+
+func (x *ThirdAuthProviderSettings) ProtoReflect() protoreflect.Message {
+	mi := &file_base_iam_v1_plus_message_proto_msgTypes[54]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ThirdAuthProviderSettings.ProtoReflect.Descriptor instead.
+func (*ThirdAuthProviderSettings) Descriptor() ([]byte, []int) {
+	return file_base_iam_v1_plus_message_proto_rawDescGZIP(), []int{54}
+}
+
+func (x *ThirdAuthProviderSettings) GetProvider() string {
+	if x != nil {
+		return x.Provider
+	}
+	return ""
+}
+
+func (x *ThirdAuthProviderSettings) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ThirdAuthProviderSettings) GetOptions() *ThirdAuthProviderOptions {
+	if x != nil {
+		return x.Options
+	}
+	return nil
+}
+
+func (x *ThirdAuthProviderSettings) GetClientID() string {
+	if x != nil {
+		return x.ClientID
+	}
+	return ""
+}
+
+func (x *ThirdAuthProviderSettings) GetConfigured() bool {
+	if x != nil {
+		return x.Configured
+	}
+	return false
+}
+
+func (x *ThirdAuthProviderSettings) GetSwitch() bool {
+	if x != nil {
+		return x.Switch
+	}
+	return false
+}
+
+func (x *ThirdAuthProviderSettings) GetRedirectURLs() []string {
+	if x != nil {
+		return x.RedirectURLs
+	}
+	return nil
+}
+
+func (x *ThirdAuthProviderSettings) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ThirdAuthProviderSettings) GetProtocol() string {
+	if x != nil {
+		return x.Protocol
+	}
+	return ""
+}
+
+func (x *ThirdAuthProviderSettings) GetIssuer() string {
+	if x != nil {
+		return x.Issuer
+	}
+	return ""
+}
+
+func (x *ThirdAuthProviderSettings) GetAutoCreate() bool {
+	if x != nil {
+		return x.AutoCreate
+	}
+	return false
+}
+
+func (x *ThirdAuthProviderSettings) GetTenantExclusive() bool {
+	if x != nil {
+		return x.TenantExclusive
+	}
+	return false
+}
+
+// 服务商连接参数只存公开标识，端点和字段映射由 IAM 维护。
+type ThirdAuthProviderOptions struct {
+	state         protoimpl.MessageState     `protogen:"open.v1"`
+	AnyCross      *ThirdAuthProviderAnyCross `protobuf:"bytes,1,opt,name=anyCross,proto3" json:"anyCross,omitempty"`
+	UserFields    map[string]string          `protobuf:"bytes,2,rep,name=userFields,proto3" json:"userFields,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ThirdAuthProviderOptions) Reset() {
+	*x = ThirdAuthProviderOptions{}
+	mi := &file_base_iam_v1_plus_message_proto_msgTypes[55]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ThirdAuthProviderOptions) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ThirdAuthProviderOptions) ProtoMessage() {}
+
+func (x *ThirdAuthProviderOptions) ProtoReflect() protoreflect.Message {
+	mi := &file_base_iam_v1_plus_message_proto_msgTypes[55]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ThirdAuthProviderOptions.ProtoReflect.Descriptor instead.
+func (*ThirdAuthProviderOptions) Descriptor() ([]byte, []int) {
+	return file_base_iam_v1_plus_message_proto_rawDescGZIP(), []int{55}
+}
+
+func (x *ThirdAuthProviderOptions) GetAnyCross() *ThirdAuthProviderAnyCross {
+	if x != nil {
+		return x.AnyCross
+	}
+	return nil
+}
+
+func (x *ThirdAuthProviderOptions) GetUserFields() map[string]string {
+	if x != nil {
+		return x.UserFields
+	}
+	return nil
+}
+
+type ThirdAuthProviderAnyCross struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ConnectionID  string                 `protobuf:"bytes,1,opt,name=connectionID,proto3" json:"connectionID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ThirdAuthProviderAnyCross) Reset() {
+	*x = ThirdAuthProviderAnyCross{}
+	mi := &file_base_iam_v1_plus_message_proto_msgTypes[56]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ThirdAuthProviderAnyCross) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ThirdAuthProviderAnyCross) ProtoMessage() {}
+
+func (x *ThirdAuthProviderAnyCross) ProtoReflect() protoreflect.Message {
+	mi := &file_base_iam_v1_plus_message_proto_msgTypes[56]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ThirdAuthProviderAnyCross.ProtoReflect.Descriptor instead.
+func (*ThirdAuthProviderAnyCross) Descriptor() ([]byte, []int) {
+	return file_base_iam_v1_plus_message_proto_rawDescGZIP(), []int{56}
+}
+
+func (x *ThirdAuthProviderAnyCross) GetConnectionID() string {
+	if x != nil {
+		return x.ConnectionID
+	}
+	return ""
+}
+
+type ThirdAuthProviderSettingsReply struct {
+	state         protoimpl.MessageState       `protogen:"open.v1"`
+	Data          []*ThirdAuthProviderSettings `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ThirdAuthProviderSettingsReply) Reset() {
+	*x = ThirdAuthProviderSettingsReply{}
+	mi := &file_base_iam_v1_plus_message_proto_msgTypes[57]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ThirdAuthProviderSettingsReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ThirdAuthProviderSettingsReply) ProtoMessage() {}
+
+func (x *ThirdAuthProviderSettingsReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_iam_v1_plus_message_proto_msgTypes[57]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ThirdAuthProviderSettingsReply.ProtoReflect.Descriptor instead.
+func (*ThirdAuthProviderSettingsReply) Descriptor() ([]byte, []int) {
+	return file_base_iam_v1_plus_message_proto_rawDescGZIP(), []int{57}
+}
+
+func (x *ThirdAuthProviderSettingsReply) GetData() []*ThirdAuthProviderSettings {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+// 新建时不传 id，编辑时连接和应用身份不可变，密钥留空保留。
+type SaveThirdAuthProviderRequest struct {
+	state           protoimpl.MessageState    `protogen:"open.v1"`
+	Provider        string                    `protobuf:"bytes,1,opt,name=provider,proto3" json:"provider,omitempty"`
+	Options         *ThirdAuthProviderOptions `protobuf:"bytes,2,opt,name=options,proto3" json:"options,omitempty"`
+	ClientID        string                    `protobuf:"bytes,3,opt,name=clientID,proto3" json:"clientID,omitempty"`
+	ClientSecret    string                    `protobuf:"bytes,4,opt,name=clientSecret,proto3" json:"clientSecret,omitempty"`
+	Switch          bool                      `protobuf:"varint,5,opt,name=switch,proto3" json:"switch,omitempty"`
+	Id              string                    `protobuf:"bytes,6,opt,name=id,proto3" json:"id,omitempty"`
+	Protocol        string                    `protobuf:"bytes,8,opt,name=protocol,proto3" json:"protocol,omitempty"`
+	Issuer          string                    `protobuf:"bytes,9,opt,name=issuer,proto3" json:"issuer,omitempty"`
+	AutoCreate      bool                      `protobuf:"varint,10,opt,name=autoCreate,proto3" json:"autoCreate,omitempty"`
+	TenantExclusive bool                      `protobuf:"varint,11,opt,name=tenantExclusive,proto3" json:"tenantExclusive,omitempty"`
+	Name            string                    `protobuf:"bytes,7,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *SaveThirdAuthProviderRequest) Reset() {
+	*x = SaveThirdAuthProviderRequest{}
+	mi := &file_base_iam_v1_plus_message_proto_msgTypes[58]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SaveThirdAuthProviderRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SaveThirdAuthProviderRequest) ProtoMessage() {}
+
+func (x *SaveThirdAuthProviderRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_iam_v1_plus_message_proto_msgTypes[58]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SaveThirdAuthProviderRequest.ProtoReflect.Descriptor instead.
+func (*SaveThirdAuthProviderRequest) Descriptor() ([]byte, []int) {
+	return file_base_iam_v1_plus_message_proto_rawDescGZIP(), []int{58}
+}
+
+func (x *SaveThirdAuthProviderRequest) GetProvider() string {
+	if x != nil {
+		return x.Provider
+	}
+	return ""
+}
+
+func (x *SaveThirdAuthProviderRequest) GetOptions() *ThirdAuthProviderOptions {
+	if x != nil {
+		return x.Options
+	}
+	return nil
+}
+
+func (x *SaveThirdAuthProviderRequest) GetClientID() string {
+	if x != nil {
+		return x.ClientID
+	}
+	return ""
+}
+
+func (x *SaveThirdAuthProviderRequest) GetClientSecret() string {
+	if x != nil {
+		return x.ClientSecret
+	}
+	return ""
+}
+
+func (x *SaveThirdAuthProviderRequest) GetSwitch() bool {
+	if x != nil {
+		return x.Switch
+	}
+	return false
+}
+
+func (x *SaveThirdAuthProviderRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *SaveThirdAuthProviderRequest) GetProtocol() string {
+	if x != nil {
+		return x.Protocol
+	}
+	return ""
+}
+
+func (x *SaveThirdAuthProviderRequest) GetIssuer() string {
+	if x != nil {
+		return x.Issuer
+	}
+	return ""
+}
+
+func (x *SaveThirdAuthProviderRequest) GetAutoCreate() bool {
+	if x != nil {
+		return x.AutoCreate
+	}
+	return false
+}
+
+func (x *SaveThirdAuthProviderRequest) GetTenantExclusive() bool {
+	if x != nil {
+		return x.TenantExclusive
+	}
+	return false
+}
+
+func (x *SaveThirdAuthProviderRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+// 使用当前站点登记的回调地址发起第三方授权。
+type GetThirdAuthURLRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Provider      string                 `protobuf:"bytes,1,opt,name=provider,proto3" json:"provider,omitempty"`
+	ClientID      string                 `protobuf:"bytes,2,opt,name=clientID,proto3" json:"clientID,omitempty"`
+	RedirectURI   string                 `protobuf:"bytes,3,opt,name=redirectURI,proto3" json:"redirectURI,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetThirdAuthURLRequest) Reset() {
+	*x = GetThirdAuthURLRequest{}
+	mi := &file_base_iam_v1_plus_message_proto_msgTypes[59]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetThirdAuthURLRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetThirdAuthURLRequest) ProtoMessage() {}
+
+func (x *GetThirdAuthURLRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_iam_v1_plus_message_proto_msgTypes[59]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetThirdAuthURLRequest.ProtoReflect.Descriptor instead.
+func (*GetThirdAuthURLRequest) Descriptor() ([]byte, []int) {
+	return file_base_iam_v1_plus_message_proto_rawDescGZIP(), []int{59}
+}
+
+func (x *GetThirdAuthURLRequest) GetProvider() string {
+	if x != nil {
+		return x.Provider
+	}
+	return ""
+}
+
+func (x *GetThirdAuthURLRequest) GetClientID() string {
+	if x != nil {
+		return x.ClientID
+	}
+	return ""
+}
+
+func (x *GetThirdAuthURLRequest) GetRedirectURI() string {
+	if x != nil {
+		return x.RedirectURI
+	}
+	return ""
+}
+
+type GetThirdAuthURLReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AuthorizeURL  string                 `protobuf:"bytes,1,opt,name=authorizeURL,proto3" json:"authorizeURL,omitempty"`
+	State         string                 `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetThirdAuthURLReply) Reset() {
+	*x = GetThirdAuthURLReply{}
+	mi := &file_base_iam_v1_plus_message_proto_msgTypes[60]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetThirdAuthURLReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetThirdAuthURLReply) ProtoMessage() {}
+
+func (x *GetThirdAuthURLReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_iam_v1_plus_message_proto_msgTypes[60]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetThirdAuthURLReply.ProtoReflect.Descriptor instead.
+func (*GetThirdAuthURLReply) Descriptor() ([]byte, []int) {
+	return file_base_iam_v1_plus_message_proto_rawDescGZIP(), []int{60}
+}
+
+func (x *GetThirdAuthURLReply) GetAuthorizeURL() string {
+	if x != nil {
+		return x.AuthorizeURL
+	}
+	return ""
+}
+
+func (x *GetThirdAuthURLReply) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
 var File_base_iam_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_base_iam_v1_plus_message_proto_rawDesc = "" +
@@ -3692,7 +4204,62 @@ const file_base_iam_v1_plus_message_proto_rawDesc = "" +
 	"\x05phone\x18\x03 \x01(\tB\x13\xbaH\x10r\x0e\x10\x01\x18\x0f2\b^[0-9]+$R\x05phone\"K\n" +
 	"\x13AssignedTenantAdmin\x12\x18\n" +
 	"\astaffID\x18\x01 \x01(\tR\astaffID\x12\x1a\n" +
-	"\busername\x18\x02 \x01(\tR\busernameBA\n" +
+	"\busername\x18\x02 \x01(\tR\busername\"\x93\x03\n" +
+	"\x19ThirdAuthProviderSettings\x12\x1a\n" +
+	"\bprovider\x18\x01 \x01(\tR\bprovider\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12@\n" +
+	"\aoptions\x18\x03 \x01(\v2&.api.base.iam.ThirdAuthProviderOptionsR\aoptions\x12\x1a\n" +
+	"\bclientID\x18\x04 \x01(\tR\bclientID\x12\x1e\n" +
+	"\n" +
+	"configured\x18\x05 \x01(\bR\n" +
+	"configured\x12\x16\n" +
+	"\x06switch\x18\x06 \x01(\bR\x06switch\x12\"\n" +
+	"\fredirectURLs\x18\a \x03(\tR\fredirectURLs\x12\x0e\n" +
+	"\x02id\x18\b \x01(\tR\x02id\x12\x1a\n" +
+	"\bprotocol\x18\t \x01(\tR\bprotocol\x12\x16\n" +
+	"\x06issuer\x18\n" +
+	" \x01(\tR\x06issuer\x12\x1e\n" +
+	"\n" +
+	"autoCreate\x18\v \x01(\bR\n" +
+	"autoCreate\x12(\n" +
+	"\x0ftenantExclusive\x18\f \x01(\bR\x0ftenantExclusive\"\xf6\x01\n" +
+	"\x18ThirdAuthProviderOptions\x12C\n" +
+	"\banyCross\x18\x01 \x01(\v2'.api.base.iam.ThirdAuthProviderAnyCrossR\banyCross\x12V\n" +
+	"\n" +
+	"userFields\x18\x02 \x03(\v26.api.base.iam.ThirdAuthProviderOptions.UserFieldsEntryR\n" +
+	"userFields\x1a=\n" +
+	"\x0fUserFieldsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"K\n" +
+	"\x19ThirdAuthProviderAnyCross\x12.\n" +
+	"\fconnectionID\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05 \x01(\x80\x01R\fconnectionID\"]\n" +
+	"\x1eThirdAuthProviderSettingsReply\x12;\n" +
+	"\x04data\x18\x01 \x03(\v2'.api.base.iam.ThirdAuthProviderSettingsR\x04data\"\xbd\x03\n" +
+	"\x1cSaveThirdAuthProviderRequest\x12%\n" +
+	"\bprovider\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x1fR\bprovider\x12H\n" +
+	"\aoptions\x18\x02 \x01(\v2&.api.base.iam.ThirdAuthProviderOptionsB\x06\xbaH\x03\xc8\x01\x01R\aoptions\x12%\n" +
+	"\bclientID\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\bclientID\x12,\n" +
+	"\fclientSecret\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fR\fclientSecret\x12\x16\n" +
+	"\x06switch\x18\x05 \x01(\bR\x06switch\x12\x17\n" +
+	"\x02id\x18\x06 \x01(\tB\a\xbaH\x04r\x02(?R\x02id\x12\x1a\n" +
+	"\bprotocol\x18\b \x01(\tR\bprotocol\x12 \n" +
+	"\x06issuer\x18\t \x01(\tB\b\xbaH\x05r\x03(\x90\x03R\x06issuer\x12\x1e\n" +
+	"\n" +
+	"autoCreate\x18\n" +
+	" \x01(\bR\n" +
+	"autoCreate\x12(\n" +
+	"\x0ftenantExclusive\x18\v \x01(\bR\x0ftenantExclusive\x12\x1e\n" +
+	"\x04name\x18\a \x01(\tB\n" +
+	"\xbaH\ar\x05 \x01(\x80\x01R\x04name\"\x94\x01\n" +
+	"\x16GetThirdAuthURLRequest\x12%\n" +
+	"\bprovider\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x1fR\bprovider\x12%\n" +
+	"\bclientID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\bclientID\x12,\n" +
+	"\vredirectURI\x18\x03 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\aR\vredirectURI\"P\n" +
+	"\x14GetThirdAuthURLReply\x12\"\n" +
+	"\fauthorizeURL\x18\x01 \x01(\tR\fauthorizeURL\x12\x14\n" +
+	"\x05state\x18\x02 \x01(\tR\x05stateBA\n" +
 	"\fapi.base.iamP\x01Z/github.com/zhixingdx/public/api/base/iam/v1;iamb\x06proto3"
 
 var (
@@ -3707,7 +4274,7 @@ func file_base_iam_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_base_iam_v1_plus_message_proto_rawDescData
 }
 
-var file_base_iam_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 56)
+var file_base_iam_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 64)
 var file_base_iam_v1_plus_message_proto_goTypes = []any{
 	(*TaskRecipientsRequest)(nil),              // 0: api.base.iam.TaskRecipientsRequest
 	(*TenantRequest)(nil),                      // 1: api.base.iam.TenantRequest
@@ -3763,15 +4330,23 @@ var file_base_iam_v1_plus_message_proto_goTypes = []any{
 	(*ChildTenantScopeRequest)(nil),            // 51: api.base.iam.ChildTenantScopeRequest
 	(*AssignTenantAdminRequest)(nil),           // 52: api.base.iam.AssignTenantAdminRequest
 	(*AssignedTenantAdmin)(nil),                // 53: api.base.iam.AssignedTenantAdmin
-	nil,                                        // 54: api.base.iam.StaffProfileBackfillReply.ProblemReasonsEntry
-	nil,                                        // 55: api.base.iam.UpsertOperationByNameItem.TitleI18nEntry
-	(*v1.CrossTenantStaffRequest)(nil),         // 56: api.apicommon.CrossTenantStaffRequest
-	(*structpb.Struct)(nil),                    // 57: google.protobuf.Struct
+	(*ThirdAuthProviderSettings)(nil),          // 54: api.base.iam.ThirdAuthProviderSettings
+	(*ThirdAuthProviderOptions)(nil),           // 55: api.base.iam.ThirdAuthProviderOptions
+	(*ThirdAuthProviderAnyCross)(nil),          // 56: api.base.iam.ThirdAuthProviderAnyCross
+	(*ThirdAuthProviderSettingsReply)(nil),     // 57: api.base.iam.ThirdAuthProviderSettingsReply
+	(*SaveThirdAuthProviderRequest)(nil),       // 58: api.base.iam.SaveThirdAuthProviderRequest
+	(*GetThirdAuthURLRequest)(nil),             // 59: api.base.iam.GetThirdAuthURLRequest
+	(*GetThirdAuthURLReply)(nil),               // 60: api.base.iam.GetThirdAuthURLReply
+	nil,                                        // 61: api.base.iam.StaffProfileBackfillReply.ProblemReasonsEntry
+	nil,                                        // 62: api.base.iam.UpsertOperationByNameItem.TitleI18nEntry
+	nil,                                        // 63: api.base.iam.ThirdAuthProviderOptions.UserFieldsEntry
+	(*v1.CrossTenantStaffRequest)(nil),         // 64: api.apicommon.CrossTenantStaffRequest
+	(*structpb.Struct)(nil),                    // 65: google.protobuf.Struct
 }
 var file_base_iam_v1_plus_message_proto_depIdxs = []int32{
-	56, // 0: api.base.iam.TaskRecipientsRequest.recipients:type_name -> api.apicommon.CrossTenantStaffRequest
+	64, // 0: api.base.iam.TaskRecipientsRequest.recipients:type_name -> api.apicommon.CrossTenantStaffRequest
 	27, // 1: api.base.iam.MenuItem.children:type_name -> api.base.iam.MenuItem
-	57, // 2: api.base.iam.MenuItem.extra:type_name -> google.protobuf.Struct
+	65, // 2: api.base.iam.MenuItem.extra:type_name -> google.protobuf.Struct
 	27, // 3: api.base.iam.MenusReply.data:type_name -> api.base.iam.MenuItem
 	32, // 4: api.base.iam.ListStaffRecordsReply.data:type_name -> api.base.iam.ListStaffRecordsItem
 	34, // 5: api.base.iam.OAuthGetUserTenant.suppliers:type_name -> api.base.iam.OAuthGetUserSupplier
@@ -3780,14 +4355,19 @@ var file_base_iam_v1_plus_message_proto_depIdxs = []int32{
 	44, // 8: api.base.iam.SyncRBACReply.operations:type_name -> api.base.iam.SyncEntityStats
 	44, // 9: api.base.iam.SyncRBACReply.policies:type_name -> api.base.iam.SyncEntityStats
 	44, // 10: api.base.iam.SyncRBACReply.casbinPolicies:type_name -> api.base.iam.SyncEntityStats
-	54, // 11: api.base.iam.StaffProfileBackfillReply.problemReasons:type_name -> api.base.iam.StaffProfileBackfillReply.ProblemReasonsEntry
-	55, // 12: api.base.iam.UpsertOperationByNameItem.titleI18n:type_name -> api.base.iam.UpsertOperationByNameItem.TitleI18nEntry
+	61, // 11: api.base.iam.StaffProfileBackfillReply.problemReasons:type_name -> api.base.iam.StaffProfileBackfillReply.ProblemReasonsEntry
+	62, // 12: api.base.iam.UpsertOperationByNameItem.titleI18n:type_name -> api.base.iam.UpsertOperationByNameItem.TitleI18nEntry
 	48, // 13: api.base.iam.BatchUpsertOperationByNameRequest.data:type_name -> api.base.iam.UpsertOperationByNameItem
-	14, // [14:14] is the sub-list for method output_type
-	14, // [14:14] is the sub-list for method input_type
-	14, // [14:14] is the sub-list for extension type_name
-	14, // [14:14] is the sub-list for extension extendee
-	0,  // [0:14] is the sub-list for field type_name
+	55, // 14: api.base.iam.ThirdAuthProviderSettings.options:type_name -> api.base.iam.ThirdAuthProviderOptions
+	56, // 15: api.base.iam.ThirdAuthProviderOptions.anyCross:type_name -> api.base.iam.ThirdAuthProviderAnyCross
+	63, // 16: api.base.iam.ThirdAuthProviderOptions.userFields:type_name -> api.base.iam.ThirdAuthProviderOptions.UserFieldsEntry
+	54, // 17: api.base.iam.ThirdAuthProviderSettingsReply.data:type_name -> api.base.iam.ThirdAuthProviderSettings
+	55, // 18: api.base.iam.SaveThirdAuthProviderRequest.options:type_name -> api.base.iam.ThirdAuthProviderOptions
+	19, // [19:19] is the sub-list for method output_type
+	19, // [19:19] is the sub-list for method input_type
+	19, // [19:19] is the sub-list for extension type_name
+	19, // [19:19] is the sub-list for extension extendee
+	0,  // [0:19] is the sub-list for field type_name
 }
 
 func init() { file_base_iam_v1_plus_message_proto_init() }
@@ -3814,7 +4394,7 @@ func file_base_iam_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_iam_v1_plus_message_proto_rawDesc), len(file_base_iam_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   56,
+			NumMessages:   64,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

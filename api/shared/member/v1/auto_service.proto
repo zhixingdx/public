@@ -19,56 +19,6 @@ service SharedMemberManage {
     option (google.api.http) = {get: "/api/shared/member/manage/health"};
   }
 
-  // 获取第三方账号绑定详情
-  rpc DetailBinding(OneBindingRequest) returns (BindingDetailReply) {
-    option (google.api.http) = {get: "/api/shared/member/manage/binding/detail"};
-  }
-
-  // 获取多个第三方账号绑定详情
-  rpc MultiBinding(MultiBindingRequest) returns (BindingMultiReply) {
-    option (google.api.http) = {get: "/api/shared/member/manage/binding/multi"};
-  }
-
-  // 批量删除第三方账号绑定
-  rpc DelBinding(MultiBindingRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/shared/member/manage/binding/del"
-      body: "*"
-    };
-  }
-
-  // 查询单个第三方账号绑定
-  rpc QueryOneBinding(QueryBindingRequest) returns (BindingDetailReply) {
-    option (google.api.http) = {
-      post: "/api/shared/member/manage/binding/queryOne"
-      body: "*"
-    };
-  }
-
-  // 查询第三方账号绑定
-  rpc QueryBinding(QueryBindingRequest) returns (BindingMultiReply) {
-    option (google.api.http) = {
-      post: "/api/shared/member/manage/binding/query"
-      body: "*"
-    };
-  }
-
-  // 查询第三方账号绑定数量
-  rpc CountBinding(QueryBindingRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/shared/member/manage/binding/count"
-      body: "*"
-    };
-  }
-
-  // 获取第三方账号绑定列表
-  rpc ListBinding(ListBindingRequest) returns (BindingListReply) {
-    option (google.api.http) = {
-      post: "/api/shared/member/manage/binding/list"
-      body: "*"
-    };
-  }
-
   // 添加成员身份
   rpc AddIdentity(AddIdentityRequest) returns (IdentityDetailReply) {
     option (google.api.http) = {
@@ -257,84 +207,134 @@ service SharedMemberManage {
     };
   }
 
-  // 添加第三方认证源
-  rpc AddProvider(AddProviderRequest) returns (ProviderDetailReply) {
+  // 获取第三方账号绑定详情
+  rpc DetailThirdAccount(OneThirdAccountRequest) returns (ThirdAccountDetailReply) {
+    option (google.api.http) = {get: "/api/shared/member/manage/thirdAccount/detail"};
+  }
+
+  // 获取多个第三方账号绑定详情
+  rpc MultiThirdAccount(MultiThirdAccountRequest) returns (ThirdAccountMultiReply) {
+    option (google.api.http) = {get: "/api/shared/member/manage/thirdAccount/multi"};
+  }
+
+  // 批量删除第三方账号绑定
+  rpc DelThirdAccount(MultiThirdAccountRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
-      post: "/api/shared/member/manage/provider/add"
+      post: "/api/shared/member/manage/thirdAccount/del"
+      body: "*"
+    };
+  }
+
+  // 查询单个第三方账号绑定
+  rpc QueryOneThirdAccount(QueryThirdAccountRequest) returns (ThirdAccountDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/member/manage/thirdAccount/queryOne"
+      body: "*"
+    };
+  }
+
+  // 查询第三方账号绑定
+  rpc QueryThirdAccount(QueryThirdAccountRequest) returns (ThirdAccountMultiReply) {
+    option (google.api.http) = {
+      post: "/api/shared/member/manage/thirdAccount/query"
+      body: "*"
+    };
+  }
+
+  // 查询第三方账号绑定数量
+  rpc CountThirdAccount(QueryThirdAccountRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/member/manage/thirdAccount/count"
+      body: "*"
+    };
+  }
+
+  // 获取第三方账号绑定列表
+  rpc ListThirdAccount(ListThirdAccountRequest) returns (ThirdAccountListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/member/manage/thirdAccount/list"
+      body: "*"
+    };
+  }
+
+  // 添加第三方认证源
+  rpc AddThirdAuthProvider(AddThirdAuthProviderRequest) returns (ThirdAuthProviderDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/member/manage/thirdAuthProvider/add"
       body: "*"
     };
   }
 
   // 编辑第三方认证源
-  rpc EditProvider(EditProviderRequest) returns (ProviderDetailReply) {
+  rpc EditThirdAuthProvider(EditThirdAuthProviderRequest) returns (ThirdAuthProviderDetailReply) {
     option (google.api.http) = {
-      post: "/api/shared/member/manage/provider/edit"
+      post: "/api/shared/member/manage/thirdAuthProvider/edit"
       body: "*"
     };
   }
 
   // 获取第三方认证源详情
-  rpc DetailProvider(OneProviderRequest) returns (ProviderDetailReply) {
-    option (google.api.http) = {get: "/api/shared/member/manage/provider/detail"};
+  rpc DetailThirdAuthProvider(OneThirdAuthProviderRequest) returns (ThirdAuthProviderDetailReply) {
+    option (google.api.http) = {get: "/api/shared/member/manage/thirdAuthProvider/detail"};
   }
 
   // 获取多个第三方认证源详情
-  rpc MultiProvider(MultiProviderRequest) returns (ProviderMultiReply) {
-    option (google.api.http) = {get: "/api/shared/member/manage/provider/multi"};
+  rpc MultiThirdAuthProvider(MultiThirdAuthProviderRequest) returns (ThirdAuthProviderMultiReply) {
+    option (google.api.http) = {get: "/api/shared/member/manage/thirdAuthProvider/multi"};
   }
 
   // 批量删除第三方认证源
-  rpc DelProvider(MultiProviderRequest) returns (api.apicommon.BigNum) {
+  rpc DelThirdAuthProvider(MultiThirdAuthProviderRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
-      post: "/api/shared/member/manage/provider/del"
+      post: "/api/shared/member/manage/thirdAuthProvider/del"
       body: "*"
     };
   }
 
   // 查询单个第三方认证源
-  rpc QueryOneProvider(QueryProviderRequest) returns (ProviderDetailReply) {
+  rpc QueryOneThirdAuthProvider(QueryThirdAuthProviderRequest) returns (ThirdAuthProviderDetailReply) {
     option (google.api.http) = {
-      post: "/api/shared/member/manage/provider/queryOne"
+      post: "/api/shared/member/manage/thirdAuthProvider/queryOne"
       body: "*"
     };
   }
 
   // 查询第三方认证源
-  rpc QueryProvider(QueryProviderRequest) returns (ProviderRowsReply) {
+  rpc QueryThirdAuthProvider(QueryThirdAuthProviderRequest) returns (ThirdAuthProviderRowsReply) {
     option (google.api.http) = {
-      post: "/api/shared/member/manage/provider/query"
+      post: "/api/shared/member/manage/thirdAuthProvider/query"
       body: "*"
     };
   }
 
   // 查询第三方认证源数量
-  rpc CountProvider(QueryProviderRequest) returns (api.apicommon.BigNum) {
+  rpc CountThirdAuthProvider(QueryThirdAuthProviderRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
-      post: "/api/shared/member/manage/provider/count"
+      post: "/api/shared/member/manage/thirdAuthProvider/count"
       body: "*"
     };
   }
 
   // 获取第三方认证源列表
-  rpc ListProvider(ListProviderRequest) returns (ProviderListReply) {
+  rpc ListThirdAuthProvider(ListThirdAuthProviderRequest) returns (ThirdAuthProviderListReply) {
     option (google.api.http) = {
-      post: "/api/shared/member/manage/provider/list"
+      post: "/api/shared/member/manage/thirdAuthProvider/list"
       body: "*"
     };
   }
 
   // 批量启用第三方认证源
-  rpc EnableProvider(MultiProviderRequest) returns (api.apicommon.BigNum) {
+  rpc EnableThirdAuthProvider(MultiThirdAuthProviderRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
-      post: "/api/shared/member/manage/provider/enable"
+      post: "/api/shared/member/manage/thirdAuthProvider/enable"
       body: "*"
     };
   }
 
   // 批量禁用第三方认证源
-  rpc DisableProvider(MultiProviderRequest) returns (api.apicommon.BigNum) {
+  rpc DisableThirdAuthProvider(MultiThirdAuthProviderRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
-      post: "/api/shared/member/manage/provider/disable"
+      post: "/api/shared/member/manage/thirdAuthProvider/disable"
       body: "*"
     };
   }

@@ -20,46 +20,46 @@ var _ = new(context.Context)
 const _ = http.SupportPackageIsVersion3
 
 const OperationBaseUserManageAddApp = "/api.base.user.BaseUserManage/AddApp"
-const OperationBaseUserManageAddAuthThirdOAuth = "/api.base.user.BaseUserManage/AddAuthThirdOAuth"
+const OperationBaseUserManageAddThirdAccount = "/api.base.user.BaseUserManage/AddThirdAccount"
 const OperationBaseUserManageAddThirdAccountSyncItem = "/api.base.user.BaseUserManage/AddThirdAccountSyncItem"
-const OperationBaseUserManageAddThirdOAuthAccount = "/api.base.user.BaseUserManage/AddThirdOAuthAccount"
+const OperationBaseUserManageAddThirdAuthProvider = "/api.base.user.BaseUserManage/AddThirdAuthProvider"
 const OperationBaseUserManageAddUser = "/api.base.user.BaseUserManage/AddUser"
+const OperationBaseUserManageBatchAddThirdAccount = "/api.base.user.BaseUserManage/BatchAddThirdAccount"
 const OperationBaseUserManageBatchAddThirdAccountSyncItem = "/api.base.user.BaseUserManage/BatchAddThirdAccountSyncItem"
-const OperationBaseUserManageBatchAddThirdOAuthAccount = "/api.base.user.BaseUserManage/BatchAddThirdOAuthAccount"
 const OperationBaseUserManageBatchAddUser = "/api.base.user.BaseUserManage/BatchAddUser"
 const OperationBaseUserManageBatchEditUser = "/api.base.user.BaseUserManage/BatchEditUser"
 const OperationBaseUserManageCountApp = "/api.base.user.BaseUserManage/CountApp"
-const OperationBaseUserManageCountAuthThirdOAuth = "/api.base.user.BaseUserManage/CountAuthThirdOAuth"
-const OperationBaseUserManageCountThirdOAuthAccount = "/api.base.user.BaseUserManage/CountThirdOAuthAccount"
+const OperationBaseUserManageCountThirdAccount = "/api.base.user.BaseUserManage/CountThirdAccount"
+const OperationBaseUserManageCountThirdAuthProvider = "/api.base.user.BaseUserManage/CountThirdAuthProvider"
 const OperationBaseUserManageCountUser = "/api.base.user.BaseUserManage/CountUser"
 const OperationBaseUserManageCountWechat = "/api.base.user.BaseUserManage/CountWechat"
 const OperationBaseUserManageDelApp = "/api.base.user.BaseUserManage/DelApp"
 const OperationBaseUserManageDelAppCache = "/api.base.user.BaseUserManage/DelAppCache"
 const OperationBaseUserManageDelAppCacheByDomain = "/api.base.user.BaseUserManage/DelAppCacheByDomain"
-const OperationBaseUserManageDelAuthThirdOAuth = "/api.base.user.BaseUserManage/DelAuthThirdOAuth"
+const OperationBaseUserManageDelThirdAuthProvider = "/api.base.user.BaseUserManage/DelThirdAuthProvider"
 const OperationBaseUserManageDelUser = "/api.base.user.BaseUserManage/DelUser"
 const OperationBaseUserManageDetailApp = "/api.base.user.BaseUserManage/DetailApp"
-const OperationBaseUserManageDetailAuthThirdOAuth = "/api.base.user.BaseUserManage/DetailAuthThirdOAuth"
-const OperationBaseUserManageDetailThirdOAuthAccount = "/api.base.user.BaseUserManage/DetailThirdOAuthAccount"
+const OperationBaseUserManageDetailThirdAccount = "/api.base.user.BaseUserManage/DetailThirdAccount"
+const OperationBaseUserManageDetailThirdAuthProvider = "/api.base.user.BaseUserManage/DetailThirdAuthProvider"
 const OperationBaseUserManageDetailUser = "/api.base.user.BaseUserManage/DetailUser"
 const OperationBaseUserManageDetailWechat = "/api.base.user.BaseUserManage/DetailWechat"
 const OperationBaseUserManageDisableApp = "/api.base.user.BaseUserManage/DisableApp"
-const OperationBaseUserManageDisableAuthThirdOAuth = "/api.base.user.BaseUserManage/DisableAuthThirdOAuth"
+const OperationBaseUserManageDisableThirdAuthProvider = "/api.base.user.BaseUserManage/DisableThirdAuthProvider"
 const OperationBaseUserManageDisableUser = "/api.base.user.BaseUserManage/DisableUser"
 const OperationBaseUserManageEditApp = "/api.base.user.BaseUserManage/EditApp"
-const OperationBaseUserManageEditAuthThirdOAuth = "/api.base.user.BaseUserManage/EditAuthThirdOAuth"
-const OperationBaseUserManageEditThirdOAuthAccount = "/api.base.user.BaseUserManage/EditThirdOAuthAccount"
+const OperationBaseUserManageEditThirdAccount = "/api.base.user.BaseUserManage/EditThirdAccount"
+const OperationBaseUserManageEditThirdAuthProvider = "/api.base.user.BaseUserManage/EditThirdAuthProvider"
 const OperationBaseUserManageEditUser = "/api.base.user.BaseUserManage/EditUser"
 const OperationBaseUserManageEnableApp = "/api.base.user.BaseUserManage/EnableApp"
-const OperationBaseUserManageEnableAuthThirdOAuth = "/api.base.user.BaseUserManage/EnableAuthThirdOAuth"
+const OperationBaseUserManageEnableThirdAuthProvider = "/api.base.user.BaseUserManage/EnableThirdAuthProvider"
 const OperationBaseUserManageEnableUser = "/api.base.user.BaseUserManage/EnableUser"
 const OperationBaseUserManageGetAppCache = "/api.base.user.BaseUserManage/GetAppCache"
 const OperationBaseUserManageGetAppCacheByDomain = "/api.base.user.BaseUserManage/GetAppCacheByDomain"
 const OperationBaseUserManageHealth = "/api.base.user.BaseUserManage/Health"
 const OperationBaseUserManageListApp = "/api.base.user.BaseUserManage/ListApp"
-const OperationBaseUserManageListAuthThirdOAuth = "/api.base.user.BaseUserManage/ListAuthThirdOAuth"
+const OperationBaseUserManageListThirdAccount = "/api.base.user.BaseUserManage/ListThirdAccount"
 const OperationBaseUserManageListThirdAccountSyncItem = "/api.base.user.BaseUserManage/ListThirdAccountSyncItem"
-const OperationBaseUserManageListThirdOAuthAccount = "/api.base.user.BaseUserManage/ListThirdOAuthAccount"
+const OperationBaseUserManageListThirdAuthProvider = "/api.base.user.BaseUserManage/ListThirdAuthProvider"
 const OperationBaseUserManageListUser = "/api.base.user.BaseUserManage/ListUser"
 const OperationBaseUserManageListWechat = "/api.base.user.BaseUserManage/ListWechat"
 const OperationBaseUserManageMGetAppCache = "/api.base.user.BaseUserManage/MGetAppCache"
@@ -67,16 +67,16 @@ const OperationBaseUserManageMGetAppCacheByDomain = "/api.base.user.BaseUserMana
 const OperationBaseUserManageMSetAppCache = "/api.base.user.BaseUserManage/MSetAppCache"
 const OperationBaseUserManageMSetAppCacheByDomain = "/api.base.user.BaseUserManage/MSetAppCacheByDomain"
 const OperationBaseUserManageMultiApp = "/api.base.user.BaseUserManage/MultiApp"
-const OperationBaseUserManageMultiAuthThirdOAuth = "/api.base.user.BaseUserManage/MultiAuthThirdOAuth"
+const OperationBaseUserManageMultiThirdAuthProvider = "/api.base.user.BaseUserManage/MultiThirdAuthProvider"
 const OperationBaseUserManageMultiUser = "/api.base.user.BaseUserManage/MultiUser"
 const OperationBaseUserManageMultiWechat = "/api.base.user.BaseUserManage/MultiWechat"
 const OperationBaseUserManageQueryApp = "/api.base.user.BaseUserManage/QueryApp"
-const OperationBaseUserManageQueryAuthThirdOAuth = "/api.base.user.BaseUserManage/QueryAuthThirdOAuth"
 const OperationBaseUserManageQueryOneApp = "/api.base.user.BaseUserManage/QueryOneApp"
-const OperationBaseUserManageQueryOneAuthThirdOAuth = "/api.base.user.BaseUserManage/QueryOneAuthThirdOAuth"
+const OperationBaseUserManageQueryOneThirdAuthProvider = "/api.base.user.BaseUserManage/QueryOneThirdAuthProvider"
 const OperationBaseUserManageQueryOneUser = "/api.base.user.BaseUserManage/QueryOneUser"
 const OperationBaseUserManageQueryOneWechat = "/api.base.user.BaseUserManage/QueryOneWechat"
-const OperationBaseUserManageQueryThirdOAuthAccount = "/api.base.user.BaseUserManage/QueryThirdOAuthAccount"
+const OperationBaseUserManageQueryThirdAccount = "/api.base.user.BaseUserManage/QueryThirdAccount"
+const OperationBaseUserManageQueryThirdAuthProvider = "/api.base.user.BaseUserManage/QueryThirdAuthProvider"
 const OperationBaseUserManageQueryUser = "/api.base.user.BaseUserManage/QueryUser"
 const OperationBaseUserManageQueryWechat = "/api.base.user.BaseUserManage/QueryWechat"
 const OperationBaseUserManageSetAppCache = "/api.base.user.BaseUserManage/SetAppCache"
@@ -85,28 +85,28 @@ const OperationBaseUserManageSetAppCacheByDomain = "/api.base.user.BaseUserManag
 type BaseUserManageHTTPServer interface {
 	// AddApp 添加应用
 	AddApp(context.Context, *AddAppRequest) (*AppDetailReply, error)
-	// AddAuthThirdOAuth 添加第三方 OAuth 认证配置
-	AddAuthThirdOAuth(context.Context, *AddAuthThirdOAuthRequest) (*AuthThirdOAuthDetailReply, error)
+	// AddThirdAccount 添加第三方 OAuth 账号绑定
+	AddThirdAccount(context.Context, *AddThirdAccountRequest) (*ThirdAccountDetailReply, error)
 	// AddThirdAccountSyncItem 添加第三方账号同步暂存
 	AddThirdAccountSyncItem(context.Context, *AddThirdAccountSyncItemRequest) (*ThirdAccountSyncItemDetailReply, error)
-	// AddThirdOAuthAccount 添加第三方 OAuth 账号绑定
-	AddThirdOAuthAccount(context.Context, *AddThirdOAuthAccountRequest) (*ThirdOAuthAccountDetailReply, error)
+	// AddThirdAuthProvider 添加第三方 OAuth 认证配置
+	AddThirdAuthProvider(context.Context, *AddThirdAuthProviderRequest) (*ThirdAuthProviderDetailReply, error)
 	// AddUser 添加用户
 	AddUser(context.Context, *AddUserRequest) (*UserDetailReply, error)
+	// BatchAddThirdAccount 批量添加第三方 OAuth 账号绑定
+	BatchAddThirdAccount(context.Context, *BatchAddThirdAccountRequest) (*ThirdAccountMultiReply, error)
 	// BatchAddThirdAccountSyncItem 批量添加第三方账号同步暂存
 	BatchAddThirdAccountSyncItem(context.Context, *BatchAddThirdAccountSyncItemRequest) (*ThirdAccountSyncItemMultiReply, error)
-	// BatchAddThirdOAuthAccount 批量添加第三方 OAuth 账号绑定
-	BatchAddThirdOAuthAccount(context.Context, *BatchAddThirdOAuthAccountRequest) (*ThirdOAuthAccountMultiReply, error)
 	// BatchAddUser 批量添加用户
 	BatchAddUser(context.Context, *BatchAddUserRequest) (*UserMultiReply, error)
 	// BatchEditUser 批量编辑用户
 	BatchEditUser(context.Context, *BatchEditUserRequest) (*UserMultiReply, error)
 	// CountApp 查询应用数量
 	CountApp(context.Context, *QueryAppRequest) (*v1.BigNum, error)
-	// CountAuthThirdOAuth 查询第三方 OAuth 认证配置数量
-	CountAuthThirdOAuth(context.Context, *QueryAuthThirdOAuthRequest) (*v1.BigNum, error)
-	// CountThirdOAuthAccount 查询第三方 OAuth 账号绑定数量
-	CountThirdOAuthAccount(context.Context, *QueryThirdOAuthAccountRequest) (*v1.BigNum, error)
+	// CountThirdAccount 查询第三方 OAuth 账号绑定数量
+	CountThirdAccount(context.Context, *QueryThirdAccountRequest) (*v1.BigNum, error)
+	// CountThirdAuthProvider 查询第三方 OAuth 认证配置数量
+	CountThirdAuthProvider(context.Context, *QueryThirdAuthProviderRequest) (*v1.BigNum, error)
 	// CountUser 查询用户数量
 	CountUser(context.Context, *QueryUserRequest) (*v1.BigNum, error)
 	// CountWechat 查询微信数量
@@ -117,38 +117,38 @@ type BaseUserManageHTTPServer interface {
 	DelAppCache(context.Context, *MultiAppRequest) (*v1.Bool, error)
 	// DelAppCacheByDomain 通过访问域名批量删除应用详情缓存
 	DelAppCacheByDomain(context.Context, *MultiAppByDomainRequest) (*v1.Bool, error)
-	// DelAuthThirdOAuth 批量删除第三方 OAuth 认证配置
-	DelAuthThirdOAuth(context.Context, *MultiAuthThirdOAuthRequest) (*v1.BigNum, error)
+	// DelThirdAuthProvider 批量删除第三方 OAuth 认证配置
+	DelThirdAuthProvider(context.Context, *MultiThirdAuthProviderRequest) (*v1.BigNum, error)
 	// DelUser 批量删除用户
 	DelUser(context.Context, *MultiUserRequest) (*v1.BigNum, error)
 	// DetailApp 获取应用详情
 	DetailApp(context.Context, *OneAppRequest) (*AppDetailReply, error)
-	// DetailAuthThirdOAuth 获取第三方 OAuth 认证配置详情
-	DetailAuthThirdOAuth(context.Context, *OneAuthThirdOAuthRequest) (*AuthThirdOAuthDetailReply, error)
-	// DetailThirdOAuthAccount 获取第三方 OAuth 账号绑定详情
-	DetailThirdOAuthAccount(context.Context, *OneThirdOAuthAccountRequest) (*ThirdOAuthAccountDetailReply, error)
+	// DetailThirdAccount 获取第三方 OAuth 账号绑定详情
+	DetailThirdAccount(context.Context, *OneThirdAccountRequest) (*ThirdAccountDetailReply, error)
+	// DetailThirdAuthProvider 获取第三方 OAuth 认证配置详情
+	DetailThirdAuthProvider(context.Context, *OneThirdAuthProviderRequest) (*ThirdAuthProviderDetailReply, error)
 	// DetailUser 获取用户详情
 	DetailUser(context.Context, *OneUserRequest) (*UserDetailReply, error)
 	// DetailWechat 获取微信详情
 	DetailWechat(context.Context, *OneWechatRequest) (*WechatDetailReply, error)
 	// DisableApp 批量禁用应用
 	DisableApp(context.Context, *MultiAppRequest) (*v1.BigNum, error)
-	// DisableAuthThirdOAuth 批量禁用第三方 OAuth 认证配置
-	DisableAuthThirdOAuth(context.Context, *MultiAuthThirdOAuthRequest) (*v1.BigNum, error)
+	// DisableThirdAuthProvider 批量禁用第三方 OAuth 认证配置
+	DisableThirdAuthProvider(context.Context, *MultiThirdAuthProviderRequest) (*v1.BigNum, error)
 	// DisableUser 批量禁用用户
 	DisableUser(context.Context, *MultiUserRequest) (*v1.BigNum, error)
 	// EditApp 编辑应用
 	EditApp(context.Context, *EditAppRequest) (*AppDetailReply, error)
-	// EditAuthThirdOAuth 编辑第三方 OAuth 认证配置
-	EditAuthThirdOAuth(context.Context, *EditAuthThirdOAuthRequest) (*AuthThirdOAuthDetailReply, error)
-	// EditThirdOAuthAccount 编辑第三方 OAuth 账号绑定
-	EditThirdOAuthAccount(context.Context, *EditThirdOAuthAccountRequest) (*ThirdOAuthAccountDetailReply, error)
+	// EditThirdAccount 编辑第三方 OAuth 账号绑定
+	EditThirdAccount(context.Context, *EditThirdAccountRequest) (*ThirdAccountDetailReply, error)
+	// EditThirdAuthProvider 编辑第三方 OAuth 认证配置
+	EditThirdAuthProvider(context.Context, *EditThirdAuthProviderRequest) (*ThirdAuthProviderDetailReply, error)
 	// EditUser 编辑用户
 	EditUser(context.Context, *EditUserRequest) (*UserDetailReply, error)
 	// EnableApp 批量启用应用
 	EnableApp(context.Context, *MultiAppRequest) (*v1.BigNum, error)
-	// EnableAuthThirdOAuth 批量启用第三方 OAuth 认证配置
-	EnableAuthThirdOAuth(context.Context, *MultiAuthThirdOAuthRequest) (*v1.BigNum, error)
+	// EnableThirdAuthProvider 批量启用第三方 OAuth 认证配置
+	EnableThirdAuthProvider(context.Context, *MultiThirdAuthProviderRequest) (*v1.BigNum, error)
 	// EnableUser 批量启用用户
 	EnableUser(context.Context, *MultiUserRequest) (*v1.BigNum, error)
 	// GetAppCache 获取应用详情缓存
@@ -159,12 +159,12 @@ type BaseUserManageHTTPServer interface {
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListApp 获取应用列表
 	ListApp(context.Context, *ListAppRequest) (*AppListReply, error)
-	// ListAuthThirdOAuth 获取第三方 OAuth 认证配置列表
-	ListAuthThirdOAuth(context.Context, *ListAuthThirdOAuthRequest) (*AuthThirdOAuthListReply, error)
+	// ListThirdAccount 获取第三方 OAuth 账号绑定列表
+	ListThirdAccount(context.Context, *ListThirdAccountRequest) (*ThirdAccountListReply, error)
 	// ListThirdAccountSyncItem 获取第三方账号同步暂存列表
 	ListThirdAccountSyncItem(context.Context, *ListThirdAccountSyncItemRequest) (*ThirdAccountSyncItemListReply, error)
-	// ListThirdOAuthAccount 获取第三方 OAuth 账号绑定列表
-	ListThirdOAuthAccount(context.Context, *ListThirdOAuthAccountRequest) (*ThirdOAuthAccountListReply, error)
+	// ListThirdAuthProvider 获取第三方 OAuth 认证配置列表
+	ListThirdAuthProvider(context.Context, *ListThirdAuthProviderRequest) (*ThirdAuthProviderListReply, error)
 	// ListUser 获取用户列表
 	ListUser(context.Context, *ListUserRequest) (*UserListReply, error)
 	// ListWechat 获取微信列表
@@ -179,26 +179,26 @@ type BaseUserManageHTTPServer interface {
 	MSetAppCacheByDomain(context.Context, *MultiAppByDomainRequest) (*v1.Bool, error)
 	// MultiApp 获取多个应用详情
 	MultiApp(context.Context, *MultiAppRequest) (*AppMultiReply, error)
-	// MultiAuthThirdOAuth 获取多个第三方 OAuth 认证配置详情
-	MultiAuthThirdOAuth(context.Context, *MultiAuthThirdOAuthRequest) (*AuthThirdOAuthMultiReply, error)
+	// MultiThirdAuthProvider 获取多个第三方 OAuth 认证配置详情
+	MultiThirdAuthProvider(context.Context, *MultiThirdAuthProviderRequest) (*ThirdAuthProviderMultiReply, error)
 	// MultiUser 获取多个用户详情
 	MultiUser(context.Context, *MultiUserRequest) (*UserMultiReply, error)
 	// MultiWechat 获取多个微信详情
 	MultiWechat(context.Context, *MultiWechatRequest) (*WechatMultiReply, error)
 	// QueryApp 查询应用
 	QueryApp(context.Context, *QueryAppRequest) (*AppMultiReply, error)
-	// QueryAuthThirdOAuth 查询第三方 OAuth 认证配置
-	QueryAuthThirdOAuth(context.Context, *QueryAuthThirdOAuthRequest) (*AuthThirdOAuthRowsReply, error)
 	// QueryOneApp 查询单个应用
 	QueryOneApp(context.Context, *QueryAppRequest) (*AppDetailReply, error)
-	// QueryOneAuthThirdOAuth 查询单个第三方 OAuth 认证配置
-	QueryOneAuthThirdOAuth(context.Context, *QueryAuthThirdOAuthRequest) (*AuthThirdOAuthDetailReply, error)
+	// QueryOneThirdAuthProvider 查询单个第三方 OAuth 认证配置
+	QueryOneThirdAuthProvider(context.Context, *QueryThirdAuthProviderRequest) (*ThirdAuthProviderDetailReply, error)
 	// QueryOneUser 查询单个用户
 	QueryOneUser(context.Context, *QueryUserRequest) (*UserDetailReply, error)
 	// QueryOneWechat 查询单个微信
 	QueryOneWechat(context.Context, *QueryWechatRequest) (*WechatDetailReply, error)
-	// QueryThirdOAuthAccount 查询第三方 OAuth 账号绑定
-	QueryThirdOAuthAccount(context.Context, *QueryThirdOAuthAccountRequest) (*ThirdOAuthAccountMultiReply, error)
+	// QueryThirdAccount 查询第三方 OAuth 账号绑定
+	QueryThirdAccount(context.Context, *QueryThirdAccountRequest) (*ThirdAccountMultiReply, error)
+	// QueryThirdAuthProvider 查询第三方 OAuth 认证配置
+	QueryThirdAuthProvider(context.Context, *QueryThirdAuthProviderRequest) (*ThirdAuthProviderRowsReply, error)
 	// QueryUser 查询用户
 	QueryUser(context.Context, *QueryUserRequest) (*UserMultiReply, error)
 	// QueryWechat 查询微信
@@ -233,27 +233,27 @@ func RegisterBaseUserManageHTTPServer(s *http.Server, srv BaseUserManageHTTPServ
 	r.Handle("POST", "/api/base/user/manage/app/mGetCacheByDomain", _BaseUserManage_MGetAppCacheByDomain0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/app/mSetCacheByDomain", _BaseUserManage_MSetAppCacheByDomain0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/app/delCacheByDomain", _BaseUserManage_DelAppCacheByDomain0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/authThirdOAuth/add", _BaseUserManage_AddAuthThirdOAuth0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/authThirdOAuth/edit", _BaseUserManage_EditAuthThirdOAuth0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/user/manage/authThirdOAuth/detail", _BaseUserManage_DetailAuthThirdOAuth0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/user/manage/authThirdOAuth/multi", _BaseUserManage_MultiAuthThirdOAuth0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/authThirdOAuth/del", _BaseUserManage_DelAuthThirdOAuth0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/authThirdOAuth/queryOne", _BaseUserManage_QueryOneAuthThirdOAuth0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/authThirdOAuth/query", _BaseUserManage_QueryAuthThirdOAuth0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/authThirdOAuth/count", _BaseUserManage_CountAuthThirdOAuth0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/authThirdOAuth/list", _BaseUserManage_ListAuthThirdOAuth0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/authThirdOAuth/enable", _BaseUserManage_EnableAuthThirdOAuth0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/authThirdOAuth/disable", _BaseUserManage_DisableAuthThirdOAuth0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/user/manage/thirdAccount/add", _BaseUserManage_AddThirdAccount0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/user/manage/thirdAccount/batchAdd", _BaseUserManage_BatchAddThirdAccount0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/user/manage/thirdAccount/edit", _BaseUserManage_EditThirdAccount0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/user/manage/thirdAccount/detail", _BaseUserManage_DetailThirdAccount0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/user/manage/thirdAccount/query", _BaseUserManage_QueryThirdAccount0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/user/manage/thirdAccount/count", _BaseUserManage_CountThirdAccount0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/user/manage/thirdAccount/list", _BaseUserManage_ListThirdAccount0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/thirdAccountSyncItem/add", _BaseUserManage_AddThirdAccountSyncItem0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/thirdAccountSyncItem/batchAdd", _BaseUserManage_BatchAddThirdAccountSyncItem0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/thirdAccountSyncItem/list", _BaseUserManage_ListThirdAccountSyncItem0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/thirdOAuthAccount/add", _BaseUserManage_AddThirdOAuthAccount0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/thirdOAuthAccount/batchAdd", _BaseUserManage_BatchAddThirdOAuthAccount0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/thirdOAuthAccount/edit", _BaseUserManage_EditThirdOAuthAccount0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/user/manage/thirdOAuthAccount/detail", _BaseUserManage_DetailThirdOAuthAccount0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/thirdOAuthAccount/query", _BaseUserManage_QueryThirdOAuthAccount0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/thirdOAuthAccount/count", _BaseUserManage_CountThirdOAuthAccount0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/user/manage/thirdOAuthAccount/list", _BaseUserManage_ListThirdOAuthAccount0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/user/manage/thirdAuthProvider/add", _BaseUserManage_AddThirdAuthProvider0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/user/manage/thirdAuthProvider/edit", _BaseUserManage_EditThirdAuthProvider0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/user/manage/thirdAuthProvider/detail", _BaseUserManage_DetailThirdAuthProvider0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/user/manage/thirdAuthProvider/multi", _BaseUserManage_MultiThirdAuthProvider0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/user/manage/thirdAuthProvider/del", _BaseUserManage_DelThirdAuthProvider0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/user/manage/thirdAuthProvider/queryOne", _BaseUserManage_QueryOneThirdAuthProvider0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/user/manage/thirdAuthProvider/query", _BaseUserManage_QueryThirdAuthProvider0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/user/manage/thirdAuthProvider/count", _BaseUserManage_CountThirdAuthProvider0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/user/manage/thirdAuthProvider/list", _BaseUserManage_ListThirdAuthProvider0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/user/manage/thirdAuthProvider/enable", _BaseUserManage_EnableThirdAuthProvider0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/user/manage/thirdAuthProvider/disable", _BaseUserManage_DisableThirdAuthProvider0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/user/add", _BaseUserManage_AddUser0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/user/batchAdd", _BaseUserManage_BatchAddUser0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/user/manage/user/edit", _BaseUserManage_EditUser0_HTTP_Handler(srv))
@@ -693,91 +693,110 @@ func _BaseUserManage_DelAppCacheByDomain0_HTTP_Handler(srv BaseUserManageHTTPSer
 	}
 }
 
-func _BaseUserManage_AddAuthThirdOAuth0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
+func _BaseUserManage_AddThirdAccount0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in AddAuthThirdOAuthRequest
+		var in AddThirdAccountRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseUserManageAddAuthThirdOAuth)
+		http.SetOperation(ctx, OperationBaseUserManageAddThirdAccount)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AddAuthThirdOAuth(ctx, req.(*AddAuthThirdOAuthRequest))
+			return srv.AddThirdAccount(ctx, req.(*AddThirdAccountRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*AuthThirdOAuthDetailReply)
+		reply := out.(*ThirdAccountDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _BaseUserManage_EditAuthThirdOAuth0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
+func _BaseUserManage_BatchAddThirdAccount0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in EditAuthThirdOAuthRequest
+		var in BatchAddThirdAccountRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseUserManageEditAuthThirdOAuth)
+		http.SetOperation(ctx, OperationBaseUserManageBatchAddThirdAccount)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EditAuthThirdOAuth(ctx, req.(*EditAuthThirdOAuthRequest))
+			return srv.BatchAddThirdAccount(ctx, req.(*BatchAddThirdAccountRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*AuthThirdOAuthDetailReply)
+		reply := out.(*ThirdAccountMultiReply)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _BaseUserManage_DetailAuthThirdOAuth0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
+func _BaseUserManage_EditThirdAccount0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in OneAuthThirdOAuthRequest
+		var in EditThirdAccountRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseUserManageEditThirdAccount)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditThirdAccount(ctx, req.(*EditThirdAccountRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ThirdAccountDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseUserManage_DetailThirdAccount0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneThirdAccountRequest
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseUserManageDetailAuthThirdOAuth)
+		http.SetOperation(ctx, OperationBaseUserManageDetailThirdAccount)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DetailAuthThirdOAuth(ctx, req.(*OneAuthThirdOAuthRequest))
+			return srv.DetailThirdAccount(ctx, req.(*OneThirdAccountRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*AuthThirdOAuthDetailReply)
+		reply := out.(*ThirdAccountDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _BaseUserManage_MultiAuthThirdOAuth0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
+func _BaseUserManage_QueryThirdAccount0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in MultiAuthThirdOAuthRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageMultiAuthThirdOAuth)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MultiAuthThirdOAuth(ctx, req.(*MultiAuthThirdOAuthRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*AuthThirdOAuthMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseUserManage_DelAuthThirdOAuth0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiAuthThirdOAuthRequest
+		var in QueryThirdAccountRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseUserManageDelAuthThirdOAuth)
+		http.SetOperation(ctx, OperationBaseUserManageQueryThirdAccount)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelAuthThirdOAuth(ctx, req.(*MultiAuthThirdOAuthRequest))
+			return srv.QueryThirdAccount(ctx, req.(*QueryThirdAccountRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ThirdAccountMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseUserManage_CountThirdAccount0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryThirdAccountRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseUserManageCountThirdAccount)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CountThirdAccount(ctx, req.(*QueryThirdAccountRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -788,116 +807,21 @@ func _BaseUserManage_DelAuthThirdOAuth0_HTTP_Handler(srv BaseUserManageHTTPServe
 	}
 }
 
-func _BaseUserManage_QueryOneAuthThirdOAuth0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
+func _BaseUserManage_ListThirdAccount0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in QueryAuthThirdOAuthRequest
+		var in ListThirdAccountRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseUserManageQueryOneAuthThirdOAuth)
+		http.SetOperation(ctx, OperationBaseUserManageListThirdAccount)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryOneAuthThirdOAuth(ctx, req.(*QueryAuthThirdOAuthRequest))
+			return srv.ListThirdAccount(ctx, req.(*ListThirdAccountRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*AuthThirdOAuthDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseUserManage_QueryAuthThirdOAuth0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryAuthThirdOAuthRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageQueryAuthThirdOAuth)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryAuthThirdOAuth(ctx, req.(*QueryAuthThirdOAuthRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*AuthThirdOAuthRowsReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseUserManage_CountAuthThirdOAuth0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryAuthThirdOAuthRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageCountAuthThirdOAuth)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.CountAuthThirdOAuth(ctx, req.(*QueryAuthThirdOAuthRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseUserManage_ListAuthThirdOAuth0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListAuthThirdOAuthRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageListAuthThirdOAuth)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListAuthThirdOAuth(ctx, req.(*ListAuthThirdOAuthRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*AuthThirdOAuthListReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseUserManage_EnableAuthThirdOAuth0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiAuthThirdOAuthRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageEnableAuthThirdOAuth)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EnableAuthThirdOAuth(ctx, req.(*MultiAuthThirdOAuthRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseUserManage_DisableAuthThirdOAuth0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiAuthThirdOAuthRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageDisableAuthThirdOAuth)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DisableAuthThirdOAuth(ctx, req.(*MultiAuthThirdOAuthRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
+		reply := out.(*ThirdAccountListReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -959,110 +883,91 @@ func _BaseUserManage_ListThirdAccountSyncItem0_HTTP_Handler(srv BaseUserManageHT
 	}
 }
 
-func _BaseUserManage_AddThirdOAuthAccount0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
+func _BaseUserManage_AddThirdAuthProvider0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in AddThirdOAuthAccountRequest
+		var in AddThirdAuthProviderRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseUserManageAddThirdOAuthAccount)
+		http.SetOperation(ctx, OperationBaseUserManageAddThirdAuthProvider)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AddThirdOAuthAccount(ctx, req.(*AddThirdOAuthAccountRequest))
+			return srv.AddThirdAuthProvider(ctx, req.(*AddThirdAuthProviderRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*ThirdOAuthAccountDetailReply)
+		reply := out.(*ThirdAuthProviderDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _BaseUserManage_BatchAddThirdOAuthAccount0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
+func _BaseUserManage_EditThirdAuthProvider0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in BatchAddThirdOAuthAccountRequest
+		var in EditThirdAuthProviderRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseUserManageBatchAddThirdOAuthAccount)
+		http.SetOperation(ctx, OperationBaseUserManageEditThirdAuthProvider)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.BatchAddThirdOAuthAccount(ctx, req.(*BatchAddThirdOAuthAccountRequest))
+			return srv.EditThirdAuthProvider(ctx, req.(*EditThirdAuthProviderRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*ThirdOAuthAccountMultiReply)
+		reply := out.(*ThirdAuthProviderDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _BaseUserManage_EditThirdOAuthAccount0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
+func _BaseUserManage_DetailThirdAuthProvider0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in EditThirdOAuthAccountRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseUserManageEditThirdOAuthAccount)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EditThirdOAuthAccount(ctx, req.(*EditThirdOAuthAccountRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ThirdOAuthAccountDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseUserManage_DetailThirdOAuthAccount0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneThirdOAuthAccountRequest
+		var in OneThirdAuthProviderRequest
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseUserManageDetailThirdOAuthAccount)
+		http.SetOperation(ctx, OperationBaseUserManageDetailThirdAuthProvider)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DetailThirdOAuthAccount(ctx, req.(*OneThirdOAuthAccountRequest))
+			return srv.DetailThirdAuthProvider(ctx, req.(*OneThirdAuthProviderRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*ThirdOAuthAccountDetailReply)
+		reply := out.(*ThirdAuthProviderDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _BaseUserManage_QueryThirdOAuthAccount0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
+func _BaseUserManage_MultiThirdAuthProvider0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in QueryThirdOAuthAccountRequest
-		if err := ctx.Bind(&in); err != nil {
+		var in MultiThirdAuthProviderRequest
+		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseUserManageQueryThirdOAuthAccount)
+		http.SetOperation(ctx, OperationBaseUserManageMultiThirdAuthProvider)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryThirdOAuthAccount(ctx, req.(*QueryThirdOAuthAccountRequest))
+			return srv.MultiThirdAuthProvider(ctx, req.(*MultiThirdAuthProviderRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*ThirdOAuthAccountMultiReply)
+		reply := out.(*ThirdAuthProviderMultiReply)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _BaseUserManage_CountThirdOAuthAccount0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
+func _BaseUserManage_DelThirdAuthProvider0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in QueryThirdOAuthAccountRequest
+		var in MultiThirdAuthProviderRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseUserManageCountThirdOAuthAccount)
+		http.SetOperation(ctx, OperationBaseUserManageDelThirdAuthProvider)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.CountThirdOAuthAccount(ctx, req.(*QueryThirdOAuthAccountRequest))
+			return srv.DelThirdAuthProvider(ctx, req.(*MultiThirdAuthProviderRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -1073,21 +978,116 @@ func _BaseUserManage_CountThirdOAuthAccount0_HTTP_Handler(srv BaseUserManageHTTP
 	}
 }
 
-func _BaseUserManage_ListThirdOAuthAccount0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
+func _BaseUserManage_QueryOneThirdAuthProvider0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in ListThirdOAuthAccountRequest
+		var in QueryThirdAuthProviderRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseUserManageListThirdOAuthAccount)
+		http.SetOperation(ctx, OperationBaseUserManageQueryOneThirdAuthProvider)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListThirdOAuthAccount(ctx, req.(*ListThirdOAuthAccountRequest))
+			return srv.QueryOneThirdAuthProvider(ctx, req.(*QueryThirdAuthProviderRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*ThirdOAuthAccountListReply)
+		reply := out.(*ThirdAuthProviderDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseUserManage_QueryThirdAuthProvider0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryThirdAuthProviderRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseUserManageQueryThirdAuthProvider)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryThirdAuthProvider(ctx, req.(*QueryThirdAuthProviderRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ThirdAuthProviderRowsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseUserManage_CountThirdAuthProvider0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryThirdAuthProviderRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseUserManageCountThirdAuthProvider)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CountThirdAuthProvider(ctx, req.(*QueryThirdAuthProviderRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseUserManage_ListThirdAuthProvider0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListThirdAuthProviderRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseUserManageListThirdAuthProvider)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListThirdAuthProvider(ctx, req.(*ListThirdAuthProviderRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ThirdAuthProviderListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseUserManage_EnableThirdAuthProvider0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiThirdAuthProviderRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseUserManageEnableThirdAuthProvider)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EnableThirdAuthProvider(ctx, req.(*MultiThirdAuthProviderRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseUserManage_DisableThirdAuthProvider0_HTTP_Handler(srv BaseUserManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiThirdAuthProviderRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseUserManageDisableThirdAuthProvider)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DisableThirdAuthProvider(ctx, req.(*MultiThirdAuthProviderRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1456,28 +1456,28 @@ func _BaseUserManage_ListWechat0_HTTP_Handler(srv BaseUserManageHTTPServer) func
 type BaseUserManageHTTPClient interface {
 	// AddApp 添加应用
 	AddApp(ctx context.Context, req *AddAppRequest, opts ...http.CallOption) (rsp *AppDetailReply, err error)
-	// AddAuthThirdOAuth 添加第三方 OAuth 认证配置
-	AddAuthThirdOAuth(ctx context.Context, req *AddAuthThirdOAuthRequest, opts ...http.CallOption) (rsp *AuthThirdOAuthDetailReply, err error)
+	// AddThirdAccount 添加第三方 OAuth 账号绑定
+	AddThirdAccount(ctx context.Context, req *AddThirdAccountRequest, opts ...http.CallOption) (rsp *ThirdAccountDetailReply, err error)
 	// AddThirdAccountSyncItem 添加第三方账号同步暂存
 	AddThirdAccountSyncItem(ctx context.Context, req *AddThirdAccountSyncItemRequest, opts ...http.CallOption) (rsp *ThirdAccountSyncItemDetailReply, err error)
-	// AddThirdOAuthAccount 添加第三方 OAuth 账号绑定
-	AddThirdOAuthAccount(ctx context.Context, req *AddThirdOAuthAccountRequest, opts ...http.CallOption) (rsp *ThirdOAuthAccountDetailReply, err error)
+	// AddThirdAuthProvider 添加第三方 OAuth 认证配置
+	AddThirdAuthProvider(ctx context.Context, req *AddThirdAuthProviderRequest, opts ...http.CallOption) (rsp *ThirdAuthProviderDetailReply, err error)
 	// AddUser 添加用户
 	AddUser(ctx context.Context, req *AddUserRequest, opts ...http.CallOption) (rsp *UserDetailReply, err error)
+	// BatchAddThirdAccount 批量添加第三方 OAuth 账号绑定
+	BatchAddThirdAccount(ctx context.Context, req *BatchAddThirdAccountRequest, opts ...http.CallOption) (rsp *ThirdAccountMultiReply, err error)
 	// BatchAddThirdAccountSyncItem 批量添加第三方账号同步暂存
 	BatchAddThirdAccountSyncItem(ctx context.Context, req *BatchAddThirdAccountSyncItemRequest, opts ...http.CallOption) (rsp *ThirdAccountSyncItemMultiReply, err error)
-	// BatchAddThirdOAuthAccount 批量添加第三方 OAuth 账号绑定
-	BatchAddThirdOAuthAccount(ctx context.Context, req *BatchAddThirdOAuthAccountRequest, opts ...http.CallOption) (rsp *ThirdOAuthAccountMultiReply, err error)
 	// BatchAddUser 批量添加用户
 	BatchAddUser(ctx context.Context, req *BatchAddUserRequest, opts ...http.CallOption) (rsp *UserMultiReply, err error)
 	// BatchEditUser 批量编辑用户
 	BatchEditUser(ctx context.Context, req *BatchEditUserRequest, opts ...http.CallOption) (rsp *UserMultiReply, err error)
 	// CountApp 查询应用数量
 	CountApp(ctx context.Context, req *QueryAppRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// CountAuthThirdOAuth 查询第三方 OAuth 认证配置数量
-	CountAuthThirdOAuth(ctx context.Context, req *QueryAuthThirdOAuthRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// CountThirdOAuthAccount 查询第三方 OAuth 账号绑定数量
-	CountThirdOAuthAccount(ctx context.Context, req *QueryThirdOAuthAccountRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// CountThirdAccount 查询第三方 OAuth 账号绑定数量
+	CountThirdAccount(ctx context.Context, req *QueryThirdAccountRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// CountThirdAuthProvider 查询第三方 OAuth 认证配置数量
+	CountThirdAuthProvider(ctx context.Context, req *QueryThirdAuthProviderRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// CountUser 查询用户数量
 	CountUser(ctx context.Context, req *QueryUserRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// CountWechat 查询微信数量
@@ -1488,38 +1488,38 @@ type BaseUserManageHTTPClient interface {
 	DelAppCache(ctx context.Context, req *MultiAppRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// DelAppCacheByDomain 通过访问域名批量删除应用详情缓存
 	DelAppCacheByDomain(ctx context.Context, req *MultiAppByDomainRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// DelAuthThirdOAuth 批量删除第三方 OAuth 认证配置
-	DelAuthThirdOAuth(ctx context.Context, req *MultiAuthThirdOAuthRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DelThirdAuthProvider 批量删除第三方 OAuth 认证配置
+	DelThirdAuthProvider(ctx context.Context, req *MultiThirdAuthProviderRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// DelUser 批量删除用户
 	DelUser(ctx context.Context, req *MultiUserRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// DetailApp 获取应用详情
 	DetailApp(ctx context.Context, req *OneAppRequest, opts ...http.CallOption) (rsp *AppDetailReply, err error)
-	// DetailAuthThirdOAuth 获取第三方 OAuth 认证配置详情
-	DetailAuthThirdOAuth(ctx context.Context, req *OneAuthThirdOAuthRequest, opts ...http.CallOption) (rsp *AuthThirdOAuthDetailReply, err error)
-	// DetailThirdOAuthAccount 获取第三方 OAuth 账号绑定详情
-	DetailThirdOAuthAccount(ctx context.Context, req *OneThirdOAuthAccountRequest, opts ...http.CallOption) (rsp *ThirdOAuthAccountDetailReply, err error)
+	// DetailThirdAccount 获取第三方 OAuth 账号绑定详情
+	DetailThirdAccount(ctx context.Context, req *OneThirdAccountRequest, opts ...http.CallOption) (rsp *ThirdAccountDetailReply, err error)
+	// DetailThirdAuthProvider 获取第三方 OAuth 认证配置详情
+	DetailThirdAuthProvider(ctx context.Context, req *OneThirdAuthProviderRequest, opts ...http.CallOption) (rsp *ThirdAuthProviderDetailReply, err error)
 	// DetailUser 获取用户详情
 	DetailUser(ctx context.Context, req *OneUserRequest, opts ...http.CallOption) (rsp *UserDetailReply, err error)
 	// DetailWechat 获取微信详情
 	DetailWechat(ctx context.Context, req *OneWechatRequest, opts ...http.CallOption) (rsp *WechatDetailReply, err error)
 	// DisableApp 批量禁用应用
 	DisableApp(ctx context.Context, req *MultiAppRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DisableAuthThirdOAuth 批量禁用第三方 OAuth 认证配置
-	DisableAuthThirdOAuth(ctx context.Context, req *MultiAuthThirdOAuthRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DisableThirdAuthProvider 批量禁用第三方 OAuth 认证配置
+	DisableThirdAuthProvider(ctx context.Context, req *MultiThirdAuthProviderRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// DisableUser 批量禁用用户
 	DisableUser(ctx context.Context, req *MultiUserRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// EditApp 编辑应用
 	EditApp(ctx context.Context, req *EditAppRequest, opts ...http.CallOption) (rsp *AppDetailReply, err error)
-	// EditAuthThirdOAuth 编辑第三方 OAuth 认证配置
-	EditAuthThirdOAuth(ctx context.Context, req *EditAuthThirdOAuthRequest, opts ...http.CallOption) (rsp *AuthThirdOAuthDetailReply, err error)
-	// EditThirdOAuthAccount 编辑第三方 OAuth 账号绑定
-	EditThirdOAuthAccount(ctx context.Context, req *EditThirdOAuthAccountRequest, opts ...http.CallOption) (rsp *ThirdOAuthAccountDetailReply, err error)
+	// EditThirdAccount 编辑第三方 OAuth 账号绑定
+	EditThirdAccount(ctx context.Context, req *EditThirdAccountRequest, opts ...http.CallOption) (rsp *ThirdAccountDetailReply, err error)
+	// EditThirdAuthProvider 编辑第三方 OAuth 认证配置
+	EditThirdAuthProvider(ctx context.Context, req *EditThirdAuthProviderRequest, opts ...http.CallOption) (rsp *ThirdAuthProviderDetailReply, err error)
 	// EditUser 编辑用户
 	EditUser(ctx context.Context, req *EditUserRequest, opts ...http.CallOption) (rsp *UserDetailReply, err error)
 	// EnableApp 批量启用应用
 	EnableApp(ctx context.Context, req *MultiAppRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// EnableAuthThirdOAuth 批量启用第三方 OAuth 认证配置
-	EnableAuthThirdOAuth(ctx context.Context, req *MultiAuthThirdOAuthRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// EnableThirdAuthProvider 批量启用第三方 OAuth 认证配置
+	EnableThirdAuthProvider(ctx context.Context, req *MultiThirdAuthProviderRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// EnableUser 批量启用用户
 	EnableUser(ctx context.Context, req *MultiUserRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// GetAppCache 获取应用详情缓存
@@ -1530,12 +1530,12 @@ type BaseUserManageHTTPClient interface {
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListApp 获取应用列表
 	ListApp(ctx context.Context, req *ListAppRequest, opts ...http.CallOption) (rsp *AppListReply, err error)
-	// ListAuthThirdOAuth 获取第三方 OAuth 认证配置列表
-	ListAuthThirdOAuth(ctx context.Context, req *ListAuthThirdOAuthRequest, opts ...http.CallOption) (rsp *AuthThirdOAuthListReply, err error)
+	// ListThirdAccount 获取第三方 OAuth 账号绑定列表
+	ListThirdAccount(ctx context.Context, req *ListThirdAccountRequest, opts ...http.CallOption) (rsp *ThirdAccountListReply, err error)
 	// ListThirdAccountSyncItem 获取第三方账号同步暂存列表
 	ListThirdAccountSyncItem(ctx context.Context, req *ListThirdAccountSyncItemRequest, opts ...http.CallOption) (rsp *ThirdAccountSyncItemListReply, err error)
-	// ListThirdOAuthAccount 获取第三方 OAuth 账号绑定列表
-	ListThirdOAuthAccount(ctx context.Context, req *ListThirdOAuthAccountRequest, opts ...http.CallOption) (rsp *ThirdOAuthAccountListReply, err error)
+	// ListThirdAuthProvider 获取第三方 OAuth 认证配置列表
+	ListThirdAuthProvider(ctx context.Context, req *ListThirdAuthProviderRequest, opts ...http.CallOption) (rsp *ThirdAuthProviderListReply, err error)
 	// ListUser 获取用户列表
 	ListUser(ctx context.Context, req *ListUserRequest, opts ...http.CallOption) (rsp *UserListReply, err error)
 	// ListWechat 获取微信列表
@@ -1550,26 +1550,26 @@ type BaseUserManageHTTPClient interface {
 	MSetAppCacheByDomain(ctx context.Context, req *MultiAppByDomainRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// MultiApp 获取多个应用详情
 	MultiApp(ctx context.Context, req *MultiAppRequest, opts ...http.CallOption) (rsp *AppMultiReply, err error)
-	// MultiAuthThirdOAuth 获取多个第三方 OAuth 认证配置详情
-	MultiAuthThirdOAuth(ctx context.Context, req *MultiAuthThirdOAuthRequest, opts ...http.CallOption) (rsp *AuthThirdOAuthMultiReply, err error)
+	// MultiThirdAuthProvider 获取多个第三方 OAuth 认证配置详情
+	MultiThirdAuthProvider(ctx context.Context, req *MultiThirdAuthProviderRequest, opts ...http.CallOption) (rsp *ThirdAuthProviderMultiReply, err error)
 	// MultiUser 获取多个用户详情
 	MultiUser(ctx context.Context, req *MultiUserRequest, opts ...http.CallOption) (rsp *UserMultiReply, err error)
 	// MultiWechat 获取多个微信详情
 	MultiWechat(ctx context.Context, req *MultiWechatRequest, opts ...http.CallOption) (rsp *WechatMultiReply, err error)
 	// QueryApp 查询应用
 	QueryApp(ctx context.Context, req *QueryAppRequest, opts ...http.CallOption) (rsp *AppMultiReply, err error)
-	// QueryAuthThirdOAuth 查询第三方 OAuth 认证配置
-	QueryAuthThirdOAuth(ctx context.Context, req *QueryAuthThirdOAuthRequest, opts ...http.CallOption) (rsp *AuthThirdOAuthRowsReply, err error)
 	// QueryOneApp 查询单个应用
 	QueryOneApp(ctx context.Context, req *QueryAppRequest, opts ...http.CallOption) (rsp *AppDetailReply, err error)
-	// QueryOneAuthThirdOAuth 查询单个第三方 OAuth 认证配置
-	QueryOneAuthThirdOAuth(ctx context.Context, req *QueryAuthThirdOAuthRequest, opts ...http.CallOption) (rsp *AuthThirdOAuthDetailReply, err error)
+	// QueryOneThirdAuthProvider 查询单个第三方 OAuth 认证配置
+	QueryOneThirdAuthProvider(ctx context.Context, req *QueryThirdAuthProviderRequest, opts ...http.CallOption) (rsp *ThirdAuthProviderDetailReply, err error)
 	// QueryOneUser 查询单个用户
 	QueryOneUser(ctx context.Context, req *QueryUserRequest, opts ...http.CallOption) (rsp *UserDetailReply, err error)
 	// QueryOneWechat 查询单个微信
 	QueryOneWechat(ctx context.Context, req *QueryWechatRequest, opts ...http.CallOption) (rsp *WechatDetailReply, err error)
-	// QueryThirdOAuthAccount 查询第三方 OAuth 账号绑定
-	QueryThirdOAuthAccount(ctx context.Context, req *QueryThirdOAuthAccountRequest, opts ...http.CallOption) (rsp *ThirdOAuthAccountMultiReply, err error)
+	// QueryThirdAccount 查询第三方 OAuth 账号绑定
+	QueryThirdAccount(ctx context.Context, req *QueryThirdAccountRequest, opts ...http.CallOption) (rsp *ThirdAccountMultiReply, err error)
+	// QueryThirdAuthProvider 查询第三方 OAuth 认证配置
+	QueryThirdAuthProvider(ctx context.Context, req *QueryThirdAuthProviderRequest, opts ...http.CallOption) (rsp *ThirdAuthProviderRowsReply, err error)
 	// QueryUser 查询用户
 	QueryUser(ctx context.Context, req *QueryUserRequest, opts ...http.CallOption) (rsp *UserMultiReply, err error)
 	// QueryWechat 查询微信
@@ -1606,15 +1606,15 @@ func (c *BaseUserManageHTTPClientImpl) AddApp(ctx context.Context, in *AddAppReq
 	return &out, nil
 }
 
-// AddAuthThirdOAuth 添加第三方 OAuth 认证配置
-func (c *BaseUserManageHTTPClientImpl) AddAuthThirdOAuth(ctx context.Context, in *AddAuthThirdOAuthRequest, opts ...http.CallOption) (*AuthThirdOAuthDetailReply, error) {
-	var out AuthThirdOAuthDetailReply
-	pattern := "/api/base/user/manage/authThirdOAuth/add"
+// AddThirdAccount 添加第三方 OAuth 账号绑定
+func (c *BaseUserManageHTTPClientImpl) AddThirdAccount(ctx context.Context, in *AddThirdAccountRequest, opts ...http.CallOption) (*ThirdAccountDetailReply, error) {
+	var out ThirdAccountDetailReply
+	pattern := "/api/base/user/manage/thirdAccount/add"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageAddAuthThirdOAuth),
+		http.Operation(OperationBaseUserManageAddThirdAccount),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1642,15 +1642,15 @@ func (c *BaseUserManageHTTPClientImpl) AddThirdAccountSyncItem(ctx context.Conte
 	return &out, nil
 }
 
-// AddThirdOAuthAccount 添加第三方 OAuth 账号绑定
-func (c *BaseUserManageHTTPClientImpl) AddThirdOAuthAccount(ctx context.Context, in *AddThirdOAuthAccountRequest, opts ...http.CallOption) (*ThirdOAuthAccountDetailReply, error) {
-	var out ThirdOAuthAccountDetailReply
-	pattern := "/api/base/user/manage/thirdOAuthAccount/add"
+// AddThirdAuthProvider 添加第三方 OAuth 认证配置
+func (c *BaseUserManageHTTPClientImpl) AddThirdAuthProvider(ctx context.Context, in *AddThirdAuthProviderRequest, opts ...http.CallOption) (*ThirdAuthProviderDetailReply, error) {
+	var out ThirdAuthProviderDetailReply
+	pattern := "/api/base/user/manage/thirdAuthProvider/add"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageAddThirdOAuthAccount),
+		http.Operation(OperationBaseUserManageAddThirdAuthProvider),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1678,15 +1678,15 @@ func (c *BaseUserManageHTTPClientImpl) AddUser(ctx context.Context, in *AddUserR
 	return &out, nil
 }
 
-// BatchAddThirdAccountSyncItem 批量添加第三方账号同步暂存
-func (c *BaseUserManageHTTPClientImpl) BatchAddThirdAccountSyncItem(ctx context.Context, in *BatchAddThirdAccountSyncItemRequest, opts ...http.CallOption) (*ThirdAccountSyncItemMultiReply, error) {
-	var out ThirdAccountSyncItemMultiReply
-	pattern := "/api/base/user/manage/thirdAccountSyncItem/batchAdd"
+// BatchAddThirdAccount 批量添加第三方 OAuth 账号绑定
+func (c *BaseUserManageHTTPClientImpl) BatchAddThirdAccount(ctx context.Context, in *BatchAddThirdAccountRequest, opts ...http.CallOption) (*ThirdAccountMultiReply, error) {
+	var out ThirdAccountMultiReply
+	pattern := "/api/base/user/manage/thirdAccount/batchAdd"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageBatchAddThirdAccountSyncItem),
+		http.Operation(OperationBaseUserManageBatchAddThirdAccount),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1696,15 +1696,15 @@ func (c *BaseUserManageHTTPClientImpl) BatchAddThirdAccountSyncItem(ctx context.
 	return &out, nil
 }
 
-// BatchAddThirdOAuthAccount 批量添加第三方 OAuth 账号绑定
-func (c *BaseUserManageHTTPClientImpl) BatchAddThirdOAuthAccount(ctx context.Context, in *BatchAddThirdOAuthAccountRequest, opts ...http.CallOption) (*ThirdOAuthAccountMultiReply, error) {
-	var out ThirdOAuthAccountMultiReply
-	pattern := "/api/base/user/manage/thirdOAuthAccount/batchAdd"
+// BatchAddThirdAccountSyncItem 批量添加第三方账号同步暂存
+func (c *BaseUserManageHTTPClientImpl) BatchAddThirdAccountSyncItem(ctx context.Context, in *BatchAddThirdAccountSyncItemRequest, opts ...http.CallOption) (*ThirdAccountSyncItemMultiReply, error) {
+	var out ThirdAccountSyncItemMultiReply
+	pattern := "/api/base/user/manage/thirdAccountSyncItem/batchAdd"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageBatchAddThirdOAuthAccount),
+		http.Operation(OperationBaseUserManageBatchAddThirdAccountSyncItem),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1768,15 +1768,15 @@ func (c *BaseUserManageHTTPClientImpl) CountApp(ctx context.Context, in *QueryAp
 	return &out, nil
 }
 
-// CountAuthThirdOAuth 查询第三方 OAuth 认证配置数量
-func (c *BaseUserManageHTTPClientImpl) CountAuthThirdOAuth(ctx context.Context, in *QueryAuthThirdOAuthRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+// CountThirdAccount 查询第三方 OAuth 账号绑定数量
+func (c *BaseUserManageHTTPClientImpl) CountThirdAccount(ctx context.Context, in *QueryThirdAccountRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
-	pattern := "/api/base/user/manage/authThirdOAuth/count"
+	pattern := "/api/base/user/manage/thirdAccount/count"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageCountAuthThirdOAuth),
+		http.Operation(OperationBaseUserManageCountThirdAccount),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1786,15 +1786,15 @@ func (c *BaseUserManageHTTPClientImpl) CountAuthThirdOAuth(ctx context.Context, 
 	return &out, nil
 }
 
-// CountThirdOAuthAccount 查询第三方 OAuth 账号绑定数量
-func (c *BaseUserManageHTTPClientImpl) CountThirdOAuthAccount(ctx context.Context, in *QueryThirdOAuthAccountRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+// CountThirdAuthProvider 查询第三方 OAuth 认证配置数量
+func (c *BaseUserManageHTTPClientImpl) CountThirdAuthProvider(ctx context.Context, in *QueryThirdAuthProviderRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
-	pattern := "/api/base/user/manage/thirdOAuthAccount/count"
+	pattern := "/api/base/user/manage/thirdAuthProvider/count"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageCountThirdOAuthAccount),
+		http.Operation(OperationBaseUserManageCountThirdAuthProvider),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1894,15 +1894,15 @@ func (c *BaseUserManageHTTPClientImpl) DelAppCacheByDomain(ctx context.Context, 
 	return &out, nil
 }
 
-// DelAuthThirdOAuth 批量删除第三方 OAuth 认证配置
-func (c *BaseUserManageHTTPClientImpl) DelAuthThirdOAuth(ctx context.Context, in *MultiAuthThirdOAuthRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+// DelThirdAuthProvider 批量删除第三方 OAuth 认证配置
+func (c *BaseUserManageHTTPClientImpl) DelThirdAuthProvider(ctx context.Context, in *MultiThirdAuthProviderRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
-	pattern := "/api/base/user/manage/authThirdOAuth/del"
+	pattern := "/api/base/user/manage/thirdAuthProvider/del"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageDelAuthThirdOAuth),
+		http.Operation(OperationBaseUserManageDelThirdAuthProvider),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1947,14 +1947,14 @@ func (c *BaseUserManageHTTPClientImpl) DetailApp(ctx context.Context, in *OneApp
 	return &out, nil
 }
 
-// DetailAuthThirdOAuth 获取第三方 OAuth 认证配置详情
-func (c *BaseUserManageHTTPClientImpl) DetailAuthThirdOAuth(ctx context.Context, in *OneAuthThirdOAuthRequest, opts ...http.CallOption) (*AuthThirdOAuthDetailReply, error) {
-	var out AuthThirdOAuthDetailReply
-	pattern := "/api/base/user/manage/authThirdOAuth/detail"
+// DetailThirdAccount 获取第三方 OAuth 账号绑定详情
+func (c *BaseUserManageHTTPClientImpl) DetailThirdAccount(ctx context.Context, in *OneThirdAccountRequest, opts ...http.CallOption) (*ThirdAccountDetailReply, error) {
+	var out ThirdAccountDetailReply
+	pattern := "/api/base/user/manage/thirdAccount/detail"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
-		http.Operation(OperationBaseUserManageDetailAuthThirdOAuth),
+		http.Operation(OperationBaseUserManageDetailThirdAccount),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -1964,14 +1964,14 @@ func (c *BaseUserManageHTTPClientImpl) DetailAuthThirdOAuth(ctx context.Context,
 	return &out, nil
 }
 
-// DetailThirdOAuthAccount 获取第三方 OAuth 账号绑定详情
-func (c *BaseUserManageHTTPClientImpl) DetailThirdOAuthAccount(ctx context.Context, in *OneThirdOAuthAccountRequest, opts ...http.CallOption) (*ThirdOAuthAccountDetailReply, error) {
-	var out ThirdOAuthAccountDetailReply
-	pattern := "/api/base/user/manage/thirdOAuthAccount/detail"
+// DetailThirdAuthProvider 获取第三方 OAuth 认证配置详情
+func (c *BaseUserManageHTTPClientImpl) DetailThirdAuthProvider(ctx context.Context, in *OneThirdAuthProviderRequest, opts ...http.CallOption) (*ThirdAuthProviderDetailReply, error) {
+	var out ThirdAuthProviderDetailReply
+	pattern := "/api/base/user/manage/thirdAuthProvider/detail"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
-		http.Operation(OperationBaseUserManageDetailThirdOAuthAccount),
+		http.Operation(OperationBaseUserManageDetailThirdAuthProvider),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -2033,15 +2033,15 @@ func (c *BaseUserManageHTTPClientImpl) DisableApp(ctx context.Context, in *Multi
 	return &out, nil
 }
 
-// DisableAuthThirdOAuth 批量禁用第三方 OAuth 认证配置
-func (c *BaseUserManageHTTPClientImpl) DisableAuthThirdOAuth(ctx context.Context, in *MultiAuthThirdOAuthRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+// DisableThirdAuthProvider 批量禁用第三方 OAuth 认证配置
+func (c *BaseUserManageHTTPClientImpl) DisableThirdAuthProvider(ctx context.Context, in *MultiThirdAuthProviderRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
-	pattern := "/api/base/user/manage/authThirdOAuth/disable"
+	pattern := "/api/base/user/manage/thirdAuthProvider/disable"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageDisableAuthThirdOAuth),
+		http.Operation(OperationBaseUserManageDisableThirdAuthProvider),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -2087,15 +2087,15 @@ func (c *BaseUserManageHTTPClientImpl) EditApp(ctx context.Context, in *EditAppR
 	return &out, nil
 }
 
-// EditAuthThirdOAuth 编辑第三方 OAuth 认证配置
-func (c *BaseUserManageHTTPClientImpl) EditAuthThirdOAuth(ctx context.Context, in *EditAuthThirdOAuthRequest, opts ...http.CallOption) (*AuthThirdOAuthDetailReply, error) {
-	var out AuthThirdOAuthDetailReply
-	pattern := "/api/base/user/manage/authThirdOAuth/edit"
+// EditThirdAccount 编辑第三方 OAuth 账号绑定
+func (c *BaseUserManageHTTPClientImpl) EditThirdAccount(ctx context.Context, in *EditThirdAccountRequest, opts ...http.CallOption) (*ThirdAccountDetailReply, error) {
+	var out ThirdAccountDetailReply
+	pattern := "/api/base/user/manage/thirdAccount/edit"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageEditAuthThirdOAuth),
+		http.Operation(OperationBaseUserManageEditThirdAccount),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -2105,15 +2105,15 @@ func (c *BaseUserManageHTTPClientImpl) EditAuthThirdOAuth(ctx context.Context, i
 	return &out, nil
 }
 
-// EditThirdOAuthAccount 编辑第三方 OAuth 账号绑定
-func (c *BaseUserManageHTTPClientImpl) EditThirdOAuthAccount(ctx context.Context, in *EditThirdOAuthAccountRequest, opts ...http.CallOption) (*ThirdOAuthAccountDetailReply, error) {
-	var out ThirdOAuthAccountDetailReply
-	pattern := "/api/base/user/manage/thirdOAuthAccount/edit"
+// EditThirdAuthProvider 编辑第三方 OAuth 认证配置
+func (c *BaseUserManageHTTPClientImpl) EditThirdAuthProvider(ctx context.Context, in *EditThirdAuthProviderRequest, opts ...http.CallOption) (*ThirdAuthProviderDetailReply, error) {
+	var out ThirdAuthProviderDetailReply
+	pattern := "/api/base/user/manage/thirdAuthProvider/edit"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageEditThirdOAuthAccount),
+		http.Operation(OperationBaseUserManageEditThirdAuthProvider),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -2159,15 +2159,15 @@ func (c *BaseUserManageHTTPClientImpl) EnableApp(ctx context.Context, in *MultiA
 	return &out, nil
 }
 
-// EnableAuthThirdOAuth 批量启用第三方 OAuth 认证配置
-func (c *BaseUserManageHTTPClientImpl) EnableAuthThirdOAuth(ctx context.Context, in *MultiAuthThirdOAuthRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+// EnableThirdAuthProvider 批量启用第三方 OAuth 认证配置
+func (c *BaseUserManageHTTPClientImpl) EnableThirdAuthProvider(ctx context.Context, in *MultiThirdAuthProviderRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
-	pattern := "/api/base/user/manage/authThirdOAuth/enable"
+	pattern := "/api/base/user/manage/thirdAuthProvider/enable"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageEnableAuthThirdOAuth),
+		http.Operation(OperationBaseUserManageEnableThirdAuthProvider),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -2264,15 +2264,15 @@ func (c *BaseUserManageHTTPClientImpl) ListApp(ctx context.Context, in *ListAppR
 	return &out, nil
 }
 
-// ListAuthThirdOAuth 获取第三方 OAuth 认证配置列表
-func (c *BaseUserManageHTTPClientImpl) ListAuthThirdOAuth(ctx context.Context, in *ListAuthThirdOAuthRequest, opts ...http.CallOption) (*AuthThirdOAuthListReply, error) {
-	var out AuthThirdOAuthListReply
-	pattern := "/api/base/user/manage/authThirdOAuth/list"
+// ListThirdAccount 获取第三方 OAuth 账号绑定列表
+func (c *BaseUserManageHTTPClientImpl) ListThirdAccount(ctx context.Context, in *ListThirdAccountRequest, opts ...http.CallOption) (*ThirdAccountListReply, error) {
+	var out ThirdAccountListReply
+	pattern := "/api/base/user/manage/thirdAccount/list"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageListAuthThirdOAuth),
+		http.Operation(OperationBaseUserManageListThirdAccount),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -2300,15 +2300,15 @@ func (c *BaseUserManageHTTPClientImpl) ListThirdAccountSyncItem(ctx context.Cont
 	return &out, nil
 }
 
-// ListThirdOAuthAccount 获取第三方 OAuth 账号绑定列表
-func (c *BaseUserManageHTTPClientImpl) ListThirdOAuthAccount(ctx context.Context, in *ListThirdOAuthAccountRequest, opts ...http.CallOption) (*ThirdOAuthAccountListReply, error) {
-	var out ThirdOAuthAccountListReply
-	pattern := "/api/base/user/manage/thirdOAuthAccount/list"
+// ListThirdAuthProvider 获取第三方 OAuth 认证配置列表
+func (c *BaseUserManageHTTPClientImpl) ListThirdAuthProvider(ctx context.Context, in *ListThirdAuthProviderRequest, opts ...http.CallOption) (*ThirdAuthProviderListReply, error) {
+	var out ThirdAuthProviderListReply
+	pattern := "/api/base/user/manage/thirdAuthProvider/list"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageListThirdOAuthAccount),
+		http.Operation(OperationBaseUserManageListThirdAuthProvider),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -2443,14 +2443,14 @@ func (c *BaseUserManageHTTPClientImpl) MultiApp(ctx context.Context, in *MultiAp
 	return &out, nil
 }
 
-// MultiAuthThirdOAuth 获取多个第三方 OAuth 认证配置详情
-func (c *BaseUserManageHTTPClientImpl) MultiAuthThirdOAuth(ctx context.Context, in *MultiAuthThirdOAuthRequest, opts ...http.CallOption) (*AuthThirdOAuthMultiReply, error) {
-	var out AuthThirdOAuthMultiReply
-	pattern := "/api/base/user/manage/authThirdOAuth/multi"
+// MultiThirdAuthProvider 获取多个第三方 OAuth 认证配置详情
+func (c *BaseUserManageHTTPClientImpl) MultiThirdAuthProvider(ctx context.Context, in *MultiThirdAuthProviderRequest, opts ...http.CallOption) (*ThirdAuthProviderMultiReply, error) {
+	var out ThirdAuthProviderMultiReply
+	pattern := "/api/base/user/manage/thirdAuthProvider/multi"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
-		http.Operation(OperationBaseUserManageMultiAuthThirdOAuth),
+		http.Operation(OperationBaseUserManageMultiThirdAuthProvider),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -2512,24 +2512,6 @@ func (c *BaseUserManageHTTPClientImpl) QueryApp(ctx context.Context, in *QueryAp
 	return &out, nil
 }
 
-// QueryAuthThirdOAuth 查询第三方 OAuth 认证配置
-func (c *BaseUserManageHTTPClientImpl) QueryAuthThirdOAuth(ctx context.Context, in *QueryAuthThirdOAuthRequest, opts ...http.CallOption) (*AuthThirdOAuthRowsReply, error) {
-	var out AuthThirdOAuthRowsReply
-	pattern := "/api/base/user/manage/authThirdOAuth/query"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageQueryAuthThirdOAuth),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // QueryOneApp 查询单个应用
 func (c *BaseUserManageHTTPClientImpl) QueryOneApp(ctx context.Context, in *QueryAppRequest, opts ...http.CallOption) (*AppDetailReply, error) {
 	var out AppDetailReply
@@ -2548,15 +2530,15 @@ func (c *BaseUserManageHTTPClientImpl) QueryOneApp(ctx context.Context, in *Quer
 	return &out, nil
 }
 
-// QueryOneAuthThirdOAuth 查询单个第三方 OAuth 认证配置
-func (c *BaseUserManageHTTPClientImpl) QueryOneAuthThirdOAuth(ctx context.Context, in *QueryAuthThirdOAuthRequest, opts ...http.CallOption) (*AuthThirdOAuthDetailReply, error) {
-	var out AuthThirdOAuthDetailReply
-	pattern := "/api/base/user/manage/authThirdOAuth/queryOne"
+// QueryOneThirdAuthProvider 查询单个第三方 OAuth 认证配置
+func (c *BaseUserManageHTTPClientImpl) QueryOneThirdAuthProvider(ctx context.Context, in *QueryThirdAuthProviderRequest, opts ...http.CallOption) (*ThirdAuthProviderDetailReply, error) {
+	var out ThirdAuthProviderDetailReply
+	pattern := "/api/base/user/manage/thirdAuthProvider/queryOne"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageQueryOneAuthThirdOAuth),
+		http.Operation(OperationBaseUserManageQueryOneThirdAuthProvider),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -2602,15 +2584,33 @@ func (c *BaseUserManageHTTPClientImpl) QueryOneWechat(ctx context.Context, in *Q
 	return &out, nil
 }
 
-// QueryThirdOAuthAccount 查询第三方 OAuth 账号绑定
-func (c *BaseUserManageHTTPClientImpl) QueryThirdOAuthAccount(ctx context.Context, in *QueryThirdOAuthAccountRequest, opts ...http.CallOption) (*ThirdOAuthAccountMultiReply, error) {
-	var out ThirdOAuthAccountMultiReply
-	pattern := "/api/base/user/manage/thirdOAuthAccount/query"
+// QueryThirdAccount 查询第三方 OAuth 账号绑定
+func (c *BaseUserManageHTTPClientImpl) QueryThirdAccount(ctx context.Context, in *QueryThirdAccountRequest, opts ...http.CallOption) (*ThirdAccountMultiReply, error) {
+	var out ThirdAccountMultiReply
+	pattern := "/api/base/user/manage/thirdAccount/query"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseUserManageQueryThirdOAuthAccount),
+		http.Operation(OperationBaseUserManageQueryThirdAccount),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryThirdAuthProvider 查询第三方 OAuth 认证配置
+func (c *BaseUserManageHTTPClientImpl) QueryThirdAuthProvider(ctx context.Context, in *QueryThirdAuthProviderRequest, opts ...http.CallOption) (*ThirdAuthProviderRowsReply, error) {
+	var out ThirdAuthProviderRowsReply
+	pattern := "/api/base/user/manage/thirdAuthProvider/query"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseUserManageQueryThirdAuthProvider),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

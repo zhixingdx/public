@@ -22,7 +22,7 @@ extra:
           authorize: /sso/YOUR_ANYCROSS_CONNECTION/oauth2/auth?client_id=%s&redirect_uri=%s&response_type=code&scope=%s&state=%s
           access_token: /sso/YOUR_ANYCROSS_CONNECTION/oauth2/token?grant_type=authorization_code&client_id=%s&redirect_uri=%s&client_secret=%s&code=%s
           refresh_token: /sso/YOUR_ANYCROSS_CONNECTION/oauth2/token?grant_type=refresh_token&client_id=%s&refresh_token=%s&client_secret=%s&scope=%s
-          user: /sso/YOUR_ANYCROSS_CONNECTION/oauth2/userinfo?access_token=%s
+          user: /sso/YOUR_ANYCROSS_CONNECTION/oauth2/userinfo
         methods:
           access_token: POST
           refresh_token: POST

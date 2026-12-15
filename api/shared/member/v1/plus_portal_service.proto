@@ -111,7 +111,7 @@ service SharedMemberPortalPlus {
   // [免鉴权] 获取第三方认证授权跳转地址
   rpc GetThirdAuthURL(GetThirdAuthURLRequest) returns (GetThirdAuthURLReply) {
     option (google.api.http) = {
-      post : "/api/shared/member/portal/login/third/url"
+      post : "/api/shared/member/portal/oauth/third/authorize"
       body : "*"
     };
   }
@@ -119,7 +119,7 @@ service SharedMemberPortalPlus {
   // [免鉴权] 第三方授权码回调登录
   rpc LoginByThirdCode(LoginByThirdCodeRequest) returns (ThirdLoginReply) {
     option (google.api.http) = {
-      post : "/api/shared/member/portal/login/third/code"
+      post : "/api/shared/member/portal/oauth/third/loginByCode"
       body : "*"
     };
   }

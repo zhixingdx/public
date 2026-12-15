@@ -11,5 +11,6 @@ global:
   - logout
   - my/captcha/phone
   - my/password/update
+  - oauth/third/authorize
   - oauth/third/loginByCode
   - password/key

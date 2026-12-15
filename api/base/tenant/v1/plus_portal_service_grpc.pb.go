@@ -21,6 +21,9 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	BaseTenantPortalPlus_CurrentSite_FullMethodName                   = "/api.base.tenant.BaseTenantPortalPlus/CurrentSite"
+	BaseTenantPortalPlus_GetSiteSettings_FullMethodName               = "/api.base.tenant.BaseTenantPortalPlus/GetSiteSettings"
+	BaseTenantPortalPlus_EditSiteSettings_FullMethodName              = "/api.base.tenant.BaseTenantPortalPlus/EditSiteSettings"
 	BaseTenantPortalPlus_CheckTenantAccess_FullMethodName             = "/api.base.tenant.BaseTenantPortalPlus/CheckTenantAccess"
 	BaseTenantPortalPlus_BatchCheckTenantAccess_FullMethodName        = "/api.base.tenant.BaseTenantPortalPlus/BatchCheckTenantAccess"
 	BaseTenantPortalPlus_ListMyHierarchy_FullMethodName               = "/api.base.tenant.BaseTenantPortalPlus/ListMyHierarchy"
@@ -62,6 +65,12 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseTenantPortalPlusClient interface {
+	// [免鉴权] 按已绑定的默认域名初始化并读取员工站点公开品牌
+	CurrentSite(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*SitePublicReply, error)
+	// 读取本单位员工站点设置和域名登记
+	GetSiteSettings(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*SiteSettingsReply, error)
+	// 修改本单位员工站点设置和域名登记
+	EditSiteSettings(ctx context.Context, in *EditSiteSettingsRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	// [仅内部 gRPC] 依据可信来源租户检查目标的业务动作与字段管理范围。
 	CheckTenantAccess(ctx context.Context, in *TenantAccessRequest, opts ...grpc.CallOption) (*TenantAccessDecision, error)
 	// [仅内部 gRPC] 用固定查询批量判断，禁止调用方逐人展开下级集合。
@@ -141,6 +150,36 @@ type baseTenantPortalPlusClient struct {
 
 func NewBaseTenantPortalPlusClient(cc grpc.ClientConnInterface) BaseTenantPortalPlusClient {
 	return &baseTenantPortalPlusClient{cc}
+}
+
+func (c *baseTenantPortalPlusClient) CurrentSite(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*SitePublicReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SitePublicReply)
+	err := c.cc.Invoke(ctx, BaseTenantPortalPlus_CurrentSite_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseTenantPortalPlusClient) GetSiteSettings(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*SiteSettingsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SiteSettingsReply)
+	err := c.cc.Invoke(ctx, BaseTenantPortalPlus_GetSiteSettings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseTenantPortalPlusClient) EditSiteSettings(ctx context.Context, in *EditSiteSettingsRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, BaseTenantPortalPlus_EditSiteSettings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *baseTenantPortalPlusClient) CheckTenantAccess(ctx context.Context, in *TenantAccessRequest, opts ...grpc.CallOption) (*TenantAccessDecision, error) {
@@ -497,6 +536,12 @@ func (c *baseTenantPortalPlusClient) LookupSupplierBindings(ctx context.Context,
 // All implementations must embed UnimplementedBaseTenantPortalPlusServer
 // for forward compatibility.
 type BaseTenantPortalPlusServer interface {
+	// [免鉴权] 按已绑定的默认域名初始化并读取员工站点公开品牌
+	CurrentSite(context.Context, *emptypb.Empty) (*SitePublicReply, error)
+	// 读取本单位员工站点设置和域名登记
+	GetSiteSettings(context.Context, *emptypb.Empty) (*SiteSettingsReply, error)
+	// 修改本单位员工站点设置和域名登记
+	EditSiteSettings(context.Context, *EditSiteSettingsRequest) (*emptypb.Empty, error)
 	// [仅内部 gRPC] 依据可信来源租户检查目标的业务动作与字段管理范围。
 	CheckTenantAccess(context.Context, *TenantAccessRequest) (*TenantAccessDecision, error)
 	// [仅内部 gRPC] 用固定查询批量判断，禁止调用方逐人展开下级集合。
@@ -578,6 +623,15 @@ type BaseTenantPortalPlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedBaseTenantPortalPlusServer struct{}
 
+func (UnimplementedBaseTenantPortalPlusServer) CurrentSite(context.Context, *emptypb.Empty) (*SitePublicReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method CurrentSite not implemented")
+}
+func (UnimplementedBaseTenantPortalPlusServer) GetSiteSettings(context.Context, *emptypb.Empty) (*SiteSettingsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetSiteSettings not implemented")
+}
+func (UnimplementedBaseTenantPortalPlusServer) EditSiteSettings(context.Context, *EditSiteSettingsRequest) (*emptypb.Empty, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditSiteSettings not implemented")
+}
 func (UnimplementedBaseTenantPortalPlusServer) CheckTenantAccess(context.Context, *TenantAccessRequest) (*TenantAccessDecision, error) {
 	return nil, status.Error(codes.Unimplemented, "method CheckTenantAccess not implemented")
 }
@@ -702,6 +756,60 @@ func RegisterBaseTenantPortalPlusServer(s grpc.ServiceRegistrar, srv BaseTenantP
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&BaseTenantPortalPlus_ServiceDesc, srv)
+}
+
+func _BaseTenantPortalPlus_CurrentSite_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(emptypb.Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseTenantPortalPlusServer).CurrentSite(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseTenantPortalPlus_CurrentSite_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseTenantPortalPlusServer).CurrentSite(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseTenantPortalPlus_GetSiteSettings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(emptypb.Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseTenantPortalPlusServer).GetSiteSettings(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseTenantPortalPlus_GetSiteSettings_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseTenantPortalPlusServer).GetSiteSettings(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseTenantPortalPlus_EditSiteSettings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditSiteSettingsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseTenantPortalPlusServer).EditSiteSettings(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseTenantPortalPlus_EditSiteSettings_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseTenantPortalPlusServer).EditSiteSettings(ctx, req.(*EditSiteSettingsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _BaseTenantPortalPlus_CheckTenantAccess_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -1341,6 +1449,18 @@ var BaseTenantPortalPlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.base.tenant.BaseTenantPortalPlus",
 	HandlerType: (*BaseTenantPortalPlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "CurrentSite",
+			Handler:    _BaseTenantPortalPlus_CurrentSite_Handler,
+		},
+		{
+			MethodName: "GetSiteSettings",
+			Handler:    _BaseTenantPortalPlus_GetSiteSettings_Handler,
+		},
+		{
+			MethodName: "EditSiteSettings",
+			Handler:    _BaseTenantPortalPlus_EditSiteSettings_Handler,
+		},
 		{
 			MethodName: "CheckTenantAccess",
 			Handler:    _BaseTenantPortalPlus_CheckTenantAccess_Handler,

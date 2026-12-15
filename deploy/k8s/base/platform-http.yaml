@@ -361,6 +361,7 @@ platform-iam:
       - id/create
       - login
       - logout
+      - oauth/third/authorize
       - oauth/third/loginByCode
       - password/change
       - password/key
@@ -493,6 +494,7 @@ tenant:
       - kinds
       - realm/detail
       - realmVersion/detail
+      - site/settings
       - supplier/options
       - tenant/detail
       - tenant/getCache
@@ -516,6 +518,7 @@ tenant:
       - realm/query
       - realmVersion/editMetadata
       - realmVersion/list
+      - site/edit
       - supplier/add
       - supplier/all
       - supplier/del
@@ -548,8 +551,8 @@ user:
       - app/multi
       - auth/detail
       - auth/getCache
-      - authThirdOAuth/detail
-      - thirdOAuthAccount/detail
+      - thirdAuthProvider/detail
+      - thirdAccount/detail
       - user/detail
       - user/multi
       - wechat/detail
@@ -574,17 +577,17 @@ user:
       - auth/delCache
       - auth/edit
       - auth/setCache
-      - authThirdOAuth/add
-      - authThirdOAuth/del
-      - authThirdOAuth/disable
-      - authThirdOAuth/edit
-      - authThirdOAuth/enable
-      - authThirdOAuth/list
+      - thirdAuthProvider/add
+      - thirdAuthProvider/del
+      - thirdAuthProvider/disable
+      - thirdAuthProvider/edit
+      - thirdAuthProvider/enable
+      - thirdAuthProvider/list
       - thirdAccountSyncItem/list
-      - thirdOAuthAccount/add
-      - thirdOAuthAccount/edit
-      - thirdOAuthAccount/list
-      - thirdOAuthAccount/query
+      - thirdAccount/add
+      - thirdAccount/edit
+      - thirdAccount/list
+      - thirdAccount/query
       - user/add
       - user/count
       - user/del

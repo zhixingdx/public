@@ -9887,6 +9887,380 @@ func (x *EditRealmVersionMetadataRequest) GetRemark() string {
 	return ""
 }
 
+type SiteDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 站点标题
+	Title string `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
+	// 站点 Logo
+	Logo string `protobuf:"bytes,3,opt,name=logo,proto3" json:"logo,omitempty"`
+	// 仅登记的自有域名
+	CustomDomains []string `protobuf:"bytes,6,rep,name=customDomains,proto3" json:"customDomains,omitempty"`
+	// 继承单位名称
+	InheritTitle bool `protobuf:"varint,7,opt,name=inheritTitle,proto3" json:"inheritTitle,omitempty"`
+	// 继承单位 Logo
+	InheritLogo bool `protobuf:"varint,8,opt,name=inheritLogo,proto3" json:"inheritLogo,omitempty"`
+	// 站点 Web 主题覆盖项
+	Theme *structpb.Struct `protobuf:"bytes,9,opt,name=theme,proto3" json:"theme,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 租户 ID
+	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *SiteDetailReply) Reset() {
+	*x = SiteDetailReply{}
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[72]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SiteDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SiteDetailReply) ProtoMessage() {}
+
+func (x *SiteDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[72]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SiteDetailReply.ProtoReflect.Descriptor instead.
+func (*SiteDetailReply) Descriptor() ([]byte, []int) {
+	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{72}
+}
+
+func (x *SiteDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *SiteDetailReply) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *SiteDetailReply) GetLogo() string {
+	if x != nil {
+		return x.Logo
+	}
+	return ""
+}
+
+func (x *SiteDetailReply) GetCustomDomains() []string {
+	if x != nil {
+		return x.CustomDomains
+	}
+	return nil
+}
+
+func (x *SiteDetailReply) GetInheritTitle() bool {
+	if x != nil {
+		return x.InheritTitle
+	}
+	return false
+}
+
+func (x *SiteDetailReply) GetInheritLogo() bool {
+	if x != nil {
+		return x.InheritLogo
+	}
+	return false
+}
+
+func (x *SiteDetailReply) GetTheme() *structpb.Struct {
+	if x != nil {
+		return x.Theme
+	}
+	return nil
+}
+
+func (x *SiteDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *SiteDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+func (x *SiteDetailReply) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *SiteDetailReply) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+func (x *SiteDetailReply) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
+	}
+	return ""
+}
+
+type SiteMultiReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*SiteDetailReply     `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SiteMultiReply) Reset() {
+	*x = SiteMultiReply{}
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[73]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SiteMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SiteMultiReply) ProtoMessage() {}
+
+func (x *SiteMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[73]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SiteMultiReply.ProtoReflect.Descriptor instead.
+func (*SiteMultiReply) Descriptor() ([]byte, []int) {
+	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{73}
+}
+
+func (x *SiteMultiReply) GetData() []*SiteDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type SiteListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*SiteDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SiteListReply) Reset() {
+	*x = SiteListReply{}
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[74]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SiteListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SiteListReply) ProtoMessage() {}
+
+func (x *SiteListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[74]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SiteListReply.ProtoReflect.Descriptor instead.
+func (*SiteListReply) Descriptor() ([]byte, []int) {
+	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{74}
+}
+
+func (x *SiteListReply) GetData() []*SiteDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *SiteListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *SiteListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *SiteListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *SiteListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneSiteRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneSiteRequest) Reset() {
+	*x = OneSiteRequest{}
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[75]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneSiteRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneSiteRequest) ProtoMessage() {}
+
+func (x *OneSiteRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[75]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneSiteRequest.ProtoReflect.Descriptor instead.
+func (*OneSiteRequest) Descriptor() ([]byte, []int) {
+	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{75}
+}
+
+func (x *OneSiteRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *OneSiteRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+type MultiSiteRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiSiteRequest) Reset() {
+	*x = MultiSiteRequest{}
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[76]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiSiteRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiSiteRequest) ProtoMessage() {}
+
+func (x *MultiSiteRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[76]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiSiteRequest.ProtoReflect.Descriptor instead.
+func (*MultiSiteRequest) Descriptor() ([]byte, []int) {
+	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{76}
+}
+
+func (x *MultiSiteRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+func (x *MultiSiteRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
 type SupplierDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -9911,7 +10285,7 @@ type SupplierDetailReply struct {
 
 func (x *SupplierDetailReply) Reset() {
 	*x = SupplierDetailReply{}
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[72]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9923,7 +10297,7 @@ func (x *SupplierDetailReply) String() string {
 func (*SupplierDetailReply) ProtoMessage() {}
 
 func (x *SupplierDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[72]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9936,7 +10310,7 @@ func (x *SupplierDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SupplierDetailReply.ProtoReflect.Descriptor instead.
 func (*SupplierDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{72}
+	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *SupplierDetailReply) GetId() string {
@@ -10004,7 +10378,7 @@ type SupplierMultiReply struct {
 
 func (x *SupplierMultiReply) Reset() {
 	*x = SupplierMultiReply{}
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[73]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10016,7 +10390,7 @@ func (x *SupplierMultiReply) String() string {
 func (*SupplierMultiReply) ProtoMessage() {}
 
 func (x *SupplierMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[73]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10029,7 +10403,7 @@ func (x *SupplierMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SupplierMultiReply.ProtoReflect.Descriptor instead.
 func (*SupplierMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{73}
+	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *SupplierMultiReply) GetData() []*SupplierDetailReply {
@@ -10057,7 +10431,7 @@ type SupplierListReply struct {
 
 func (x *SupplierListReply) Reset() {
 	*x = SupplierListReply{}
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[74]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10069,7 +10443,7 @@ func (x *SupplierListReply) String() string {
 func (*SupplierListReply) ProtoMessage() {}
 
 func (x *SupplierListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[74]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10082,7 +10456,7 @@ func (x *SupplierListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SupplierListReply.ProtoReflect.Descriptor instead.
 func (*SupplierListReply) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{74}
+	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *SupplierListReply) GetData() []*SupplierDetailReply {
@@ -10131,7 +10505,7 @@ type OneSupplierRequest struct {
 
 func (x *OneSupplierRequest) Reset() {
 	*x = OneSupplierRequest{}
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[75]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10143,7 +10517,7 @@ func (x *OneSupplierRequest) String() string {
 func (*OneSupplierRequest) ProtoMessage() {}
 
 func (x *OneSupplierRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[75]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10156,7 +10530,7 @@ func (x *OneSupplierRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneSupplierRequest.ProtoReflect.Descriptor instead.
 func (*OneSupplierRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{75}
+	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *OneSupplierRequest) GetId() string {
@@ -10183,7 +10557,7 @@ type MultiSupplierRequest struct {
 
 func (x *MultiSupplierRequest) Reset() {
 	*x = MultiSupplierRequest{}
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[76]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10195,7 +10569,7 @@ func (x *MultiSupplierRequest) String() string {
 func (*MultiSupplierRequest) ProtoMessage() {}
 
 func (x *MultiSupplierRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[76]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10208,7 +10582,7 @@ func (x *MultiSupplierRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiSupplierRequest.ProtoReflect.Descriptor instead.
 func (*MultiSupplierRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{76}
+	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *MultiSupplierRequest) GetIds() []string {
@@ -10243,7 +10617,7 @@ type AddSupplierRequest struct {
 
 func (x *AddSupplierRequest) Reset() {
 	*x = AddSupplierRequest{}
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[77]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10255,7 +10629,7 @@ func (x *AddSupplierRequest) String() string {
 func (*AddSupplierRequest) ProtoMessage() {}
 
 func (x *AddSupplierRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[77]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10268,7 +10642,7 @@ func (x *AddSupplierRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddSupplierRequest.ProtoReflect.Descriptor instead.
 func (*AddSupplierRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{77}
+	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *AddSupplierRequest) GetCode() string {
@@ -10326,7 +10700,7 @@ type EditSupplierRequest struct {
 
 func (x *EditSupplierRequest) Reset() {
 	*x = EditSupplierRequest{}
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[78]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10338,7 +10712,7 @@ func (x *EditSupplierRequest) String() string {
 func (*EditSupplierRequest) ProtoMessage() {}
 
 func (x *EditSupplierRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[78]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10351,7 +10725,7 @@ func (x *EditSupplierRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditSupplierRequest.ProtoReflect.Descriptor instead.
 func (*EditSupplierRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{78}
+	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *EditSupplierRequest) GetId() string {
@@ -10452,7 +10826,7 @@ type QuerySupplierRequest struct {
 
 func (x *QuerySupplierRequest) Reset() {
 	*x = QuerySupplierRequest{}
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[79]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10464,7 +10838,7 @@ func (x *QuerySupplierRequest) String() string {
 func (*QuerySupplierRequest) ProtoMessage() {}
 
 func (x *QuerySupplierRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[79]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10477,7 +10851,7 @@ func (x *QuerySupplierRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuerySupplierRequest.ProtoReflect.Descriptor instead.
 func (*QuerySupplierRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{79}
+	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *QuerySupplierRequest) GetId() string {
@@ -10704,7 +11078,7 @@ type ListSupplierRequest struct {
 
 func (x *ListSupplierRequest) Reset() {
 	*x = ListSupplierRequest{}
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[80]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10716,7 +11090,7 @@ func (x *ListSupplierRequest) String() string {
 func (*ListSupplierRequest) ProtoMessage() {}
 
 func (x *ListSupplierRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[80]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10729,7 +11103,7 @@ func (x *ListSupplierRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSupplierRequest.ProtoReflect.Descriptor instead.
 func (*ListSupplierRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{80}
+	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *ListSupplierRequest) GetId() string {
@@ -10952,7 +11326,7 @@ type AllSupplierRequest struct {
 
 func (x *AllSupplierRequest) Reset() {
 	*x = AllSupplierRequest{}
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[81]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10964,7 +11338,7 @@ func (x *AllSupplierRequest) String() string {
 func (*AllSupplierRequest) ProtoMessage() {}
 
 func (x *AllSupplierRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[81]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10977,7 +11351,7 @@ func (x *AllSupplierRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AllSupplierRequest.ProtoReflect.Descriptor instead.
 func (*AllSupplierRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{81}
+	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *AllSupplierRequest) GetId() string {
@@ -11149,7 +11523,7 @@ type RestoreTenantRequest struct {
 
 func (x *RestoreTenantRequest) Reset() {
 	*x = RestoreTenantRequest{}
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[82]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11161,7 +11535,7 @@ func (x *RestoreTenantRequest) String() string {
 func (*RestoreTenantRequest) ProtoMessage() {}
 
 func (x *RestoreTenantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[82]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11174,7 +11548,7 @@ func (x *RestoreTenantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestoreTenantRequest.ProtoReflect.Descriptor instead.
 func (*RestoreTenantRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{82}
+	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *RestoreTenantRequest) GetRecordID() string {
@@ -11286,7 +11660,7 @@ type TenantDetailReply struct {
 
 func (x *TenantDetailReply) Reset() {
 	*x = TenantDetailReply{}
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[83]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11298,7 +11672,7 @@ func (x *TenantDetailReply) String() string {
 func (*TenantDetailReply) ProtoMessage() {}
 
 func (x *TenantDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[83]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11311,7 +11685,7 @@ func (x *TenantDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TenantDetailReply.ProtoReflect.Descriptor instead.
 func (*TenantDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{83}
+	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *TenantDetailReply) GetId() string {
@@ -11603,7 +11977,7 @@ type TenantMultiReply struct {
 
 func (x *TenantMultiReply) Reset() {
 	*x = TenantMultiReply{}
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[84]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11615,7 +11989,7 @@ func (x *TenantMultiReply) String() string {
 func (*TenantMultiReply) ProtoMessage() {}
 
 func (x *TenantMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[84]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11628,7 +12002,7 @@ func (x *TenantMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TenantMultiReply.ProtoReflect.Descriptor instead.
 func (*TenantMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{84}
+	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *TenantMultiReply) GetData() []*TenantDetailReply {
@@ -11656,7 +12030,7 @@ type TenantListReply struct {
 
 func (x *TenantListReply) Reset() {
 	*x = TenantListReply{}
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[85]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11668,7 +12042,7 @@ func (x *TenantListReply) String() string {
 func (*TenantListReply) ProtoMessage() {}
 
 func (x *TenantListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[85]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11681,7 +12055,7 @@ func (x *TenantListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TenantListReply.ProtoReflect.Descriptor instead.
 func (*TenantListReply) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{85}
+	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *TenantListReply) GetData() []*TenantDetailReply {
@@ -11729,7 +12103,7 @@ type OneTenantRequest struct {
 
 func (x *OneTenantRequest) Reset() {
 	*x = OneTenantRequest{}
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[86]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11741,7 +12115,7 @@ func (x *OneTenantRequest) String() string {
 func (*OneTenantRequest) ProtoMessage() {}
 
 func (x *OneTenantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[86]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11754,7 +12128,7 @@ func (x *OneTenantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneTenantRequest.ProtoReflect.Descriptor instead.
 func (*OneTenantRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{86}
+	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *OneTenantRequest) GetId() string {
@@ -11773,7 +12147,7 @@ type MultiTenantRequest struct {
 
 func (x *MultiTenantRequest) Reset() {
 	*x = MultiTenantRequest{}
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[87]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11785,7 +12159,7 @@ func (x *MultiTenantRequest) String() string {
 func (*MultiTenantRequest) ProtoMessage() {}
 
 func (x *MultiTenantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[87]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11798,7 +12172,7 @@ func (x *MultiTenantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiTenantRequest.ProtoReflect.Descriptor instead.
 func (*MultiTenantRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{87}
+	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *MultiTenantRequest) GetIds() []string {
@@ -11886,7 +12260,7 @@ type AddTenantRequest struct {
 
 func (x *AddTenantRequest) Reset() {
 	*x = AddTenantRequest{}
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[88]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11898,7 +12272,7 @@ func (x *AddTenantRequest) String() string {
 func (*AddTenantRequest) ProtoMessage() {}
 
 func (x *AddTenantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[88]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11911,7 +12285,7 @@ func (x *AddTenantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddTenantRequest.ProtoReflect.Descriptor instead.
 func (*AddTenantRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{88}
+	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *AddTenantRequest) GetName() string {
@@ -12168,7 +12542,7 @@ type BatchAddTenantRequest struct {
 
 func (x *BatchAddTenantRequest) Reset() {
 	*x = BatchAddTenantRequest{}
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[89]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12180,7 +12554,7 @@ func (x *BatchAddTenantRequest) String() string {
 func (*BatchAddTenantRequest) ProtoMessage() {}
 
 func (x *BatchAddTenantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[89]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12193,7 +12567,7 @@ func (x *BatchAddTenantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAddTenantRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddTenantRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{89}
+	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *BatchAddTenantRequest) GetData() []*AddTenantRequest {
@@ -12299,7 +12673,7 @@ type EditTenantRequest struct {
 
 func (x *EditTenantRequest) Reset() {
 	*x = EditTenantRequest{}
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[90]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12311,7 +12685,7 @@ func (x *EditTenantRequest) String() string {
 func (*EditTenantRequest) ProtoMessage() {}
 
 func (x *EditTenantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[90]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12324,7 +12698,7 @@ func (x *EditTenantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditTenantRequest.ProtoReflect.Descriptor instead.
 func (*EditTenantRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{90}
+	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *EditTenantRequest) GetId() string {
@@ -12644,7 +13018,7 @@ type BatchEditTenantRequest struct {
 
 func (x *BatchEditTenantRequest) Reset() {
 	*x = BatchEditTenantRequest{}
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[91]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12656,7 +13030,7 @@ func (x *BatchEditTenantRequest) String() string {
 func (*BatchEditTenantRequest) ProtoMessage() {}
 
 func (x *BatchEditTenantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[91]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12669,7 +13043,7 @@ func (x *BatchEditTenantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchEditTenantRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditTenantRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{91}
+	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *BatchEditTenantRequest) GetData() []*EditTenantRequest {
@@ -12871,7 +13245,7 @@ type QueryTenantRequest struct {
 
 func (x *QueryTenantRequest) Reset() {
 	*x = QueryTenantRequest{}
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[92]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12883,7 +13257,7 @@ func (x *QueryTenantRequest) String() string {
 func (*QueryTenantRequest) ProtoMessage() {}
 
 func (x *QueryTenantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[92]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12896,7 +13270,7 @@ func (x *QueryTenantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryTenantRequest.ProtoReflect.Descriptor instead.
 func (*QueryTenantRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{92}
+	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *QueryTenantRequest) GetId() string {
@@ -13735,7 +14109,7 @@ type ListTenantRequest struct {
 
 func (x *ListTenantRequest) Reset() {
 	*x = ListTenantRequest{}
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[93]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13747,7 +14121,7 @@ func (x *ListTenantRequest) String() string {
 func (*ListTenantRequest) ProtoMessage() {}
 
 func (x *ListTenantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[93]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13760,7 +14134,7 @@ func (x *ListTenantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTenantRequest.ProtoReflect.Descriptor instead.
 func (*ListTenantRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{93}
+	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *ListTenantRequest) GetId() string {
@@ -14600,7 +14974,7 @@ type SearchTenantRequest struct {
 
 func (x *SearchTenantRequest) Reset() {
 	*x = SearchTenantRequest{}
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[94]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14612,7 +14986,7 @@ func (x *SearchTenantRequest) String() string {
 func (*SearchTenantRequest) ProtoMessage() {}
 
 func (x *SearchTenantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[94]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14625,7 +14999,7 @@ func (x *SearchTenantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SearchTenantRequest.ProtoReflect.Descriptor instead.
 func (*SearchTenantRequest) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{94}
+	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *SearchTenantRequest) GetId() string {
@@ -15284,7 +15658,7 @@ type SearchTenantReply struct {
 
 func (x *SearchTenantReply) Reset() {
 	*x = SearchTenantReply{}
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[95]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15296,7 +15670,7 @@ func (x *SearchTenantReply) String() string {
 func (*SearchTenantReply) ProtoMessage() {}
 
 func (x *SearchTenantReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[95]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15309,7 +15683,7 @@ func (x *SearchTenantReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SearchTenantReply.ProtoReflect.Descriptor instead.
 func (*SearchTenantReply) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{95}
+	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *SearchTenantReply) GetTotal() int64 {
@@ -15420,7 +15794,7 @@ type TenantSearchItem struct {
 
 func (x *TenantSearchItem) Reset() {
 	*x = TenantSearchItem{}
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[96]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15432,7 +15806,7 @@ func (x *TenantSearchItem) String() string {
 func (*TenantSearchItem) ProtoMessage() {}
 
 func (x *TenantSearchItem) ProtoReflect() protoreflect.Message {
-	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[96]
+	mi := &file_base_tenant_v1_auto_message_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15445,7 +15819,7 @@ func (x *TenantSearchItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TenantSearchItem.ProtoReflect.Descriptor instead.
 func (*TenantSearchItem) Descriptor() ([]byte, []int) {
-	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{96}
+	return file_base_tenant_v1_auto_message_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *TenantSearchItem) GetId() string {
@@ -17323,7 +17697,42 @@ const file_base_tenant_v1_auto_message_proto_rawDesc = "" +
 	"\x1fEditRealmVersionMetadataRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x00R\x06remark\x88\x01\x01B\t\n" +
-	"\a_remark\"\x87\x02\n" +
+	"\a_remark\"\xc7\x03\n" +
+	"\x0fSiteDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
+	"\x05title\x18\x02 \x01(\tR\x05title\x12\x12\n" +
+	"\x04logo\x18\x03 \x01(\tR\x04logo\x12$\n" +
+	"\rcustomDomains\x18\x06 \x03(\tR\rcustomDomains\x12\"\n" +
+	"\finheritTitle\x18\a \x01(\bR\finheritTitle\x12 \n" +
+	"\vinheritLogo\x18\b \x01(\bR\vinheritLogo\x12-\n" +
+	"\x05theme\x18\t \x01(\v2\x17.google.protobuf.StructR\x05theme\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x00R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x01R\x0eupdaterByStaff\x88\x01\x01B\x11\n" +
+	"\x0f_creatorByStaffB\x11\n" +
+	"\x0f_updaterByStaff\"F\n" +
+	"\x0eSiteMultiReply\x124\n" +
+	"\x04data\x18\x01 \x03(\v2 .api.base.tenant.SiteDetailReplyR\x04data\"\xab\x01\n" +
+	"\rSiteListReply\x124\n" +
+	"\x04data\x18\x01 \x03(\v2 .api.base.tenant.SiteDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"O\n" +
+	"\x0eOneSiteRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"T\n" +
+	"\x10MultiSiteRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\x87\x02\n" +
 	"\x13SupplierDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04code\x18\x02 \x01(\tR\x04code\x12\x14\n" +
@@ -18537,7 +18946,7 @@ func file_base_tenant_v1_auto_message_proto_rawDescGZIP() []byte {
 	return file_base_tenant_v1_auto_message_proto_rawDescData
 }
 
-var file_base_tenant_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 166)
+var file_base_tenant_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 171)
 var file_base_tenant_v1_auto_message_proto_goTypes = []any{
 	(*CoopRelationDetailReply)(nil),          // 0: api.base.tenant.CoopRelationDetailReply
 	(*CoopRelationMultiReply)(nil),           // 1: api.base.tenant.CoopRelationMultiReply
@@ -18611,130 +19020,135 @@ var file_base_tenant_v1_auto_message_proto_goTypes = []any{
 	(*QueryRealmVersionRequest)(nil),         // 69: api.base.tenant.QueryRealmVersionRequest
 	(*ListRealmVersionRequest)(nil),          // 70: api.base.tenant.ListRealmVersionRequest
 	(*EditRealmVersionMetadataRequest)(nil),  // 71: api.base.tenant.EditRealmVersionMetadataRequest
-	(*SupplierDetailReply)(nil),              // 72: api.base.tenant.SupplierDetailReply
-	(*SupplierMultiReply)(nil),               // 73: api.base.tenant.SupplierMultiReply
-	(*SupplierListReply)(nil),                // 74: api.base.tenant.SupplierListReply
-	(*OneSupplierRequest)(nil),               // 75: api.base.tenant.OneSupplierRequest
-	(*MultiSupplierRequest)(nil),             // 76: api.base.tenant.MultiSupplierRequest
-	(*AddSupplierRequest)(nil),               // 77: api.base.tenant.AddSupplierRequest
-	(*EditSupplierRequest)(nil),              // 78: api.base.tenant.EditSupplierRequest
-	(*QuerySupplierRequest)(nil),             // 79: api.base.tenant.QuerySupplierRequest
-	(*ListSupplierRequest)(nil),              // 80: api.base.tenant.ListSupplierRequest
-	(*AllSupplierRequest)(nil),               // 81: api.base.tenant.AllSupplierRequest
-	(*RestoreTenantRequest)(nil),             // 82: api.base.tenant.RestoreTenantRequest
-	(*TenantDetailReply)(nil),                // 83: api.base.tenant.TenantDetailReply
-	(*TenantMultiReply)(nil),                 // 84: api.base.tenant.TenantMultiReply
-	(*TenantListReply)(nil),                  // 85: api.base.tenant.TenantListReply
-	(*OneTenantRequest)(nil),                 // 86: api.base.tenant.OneTenantRequest
-	(*MultiTenantRequest)(nil),               // 87: api.base.tenant.MultiTenantRequest
-	(*AddTenantRequest)(nil),                 // 88: api.base.tenant.AddTenantRequest
-	(*BatchAddTenantRequest)(nil),            // 89: api.base.tenant.BatchAddTenantRequest
-	(*EditTenantRequest)(nil),                // 90: api.base.tenant.EditTenantRequest
-	(*BatchEditTenantRequest)(nil),           // 91: api.base.tenant.BatchEditTenantRequest
-	(*QueryTenantRequest)(nil),               // 92: api.base.tenant.QueryTenantRequest
-	(*ListTenantRequest)(nil),                // 93: api.base.tenant.ListTenantRequest
-	(*SearchTenantRequest)(nil),              // 94: api.base.tenant.SearchTenantRequest
-	(*SearchTenantReply)(nil),                // 95: api.base.tenant.SearchTenantReply
-	(*TenantSearchItem)(nil),                 // 96: api.base.tenant.TenantSearchItem
-	nil,                                      // 97: api.base.tenant.RealmDraftInput.TitleI18nEntry
-	nil,                                      // 98: api.base.tenant.RealmVersionDetailReply.TitleI18nEntry
-	nil,                                      // 99: api.base.tenant.RealmVersionRowsItem.TitleI18nEntry
-	nil,                                      // 100: api.base.tenant.QueryRealmVersionRequest.TitleI18nEntry
-	nil,                                      // 101: api.base.tenant.QueryRealmVersionRequest.TitleI18nLikeEntry
-	nil,                                      // 102: api.base.tenant.QueryRealmVersionRequest.TitleI18nNotLikeEntry
-	nil,                                      // 103: api.base.tenant.ListRealmVersionRequest.TitleI18nEntry
-	nil,                                      // 104: api.base.tenant.ListRealmVersionRequest.TitleI18nLikeEntry
-	nil,                                      // 105: api.base.tenant.ListRealmVersionRequest.TitleI18nNotLikeEntry
-	nil,                                      // 106: api.base.tenant.TenantDetailReply.NameI18nEntry
-	nil,                                      // 107: api.base.tenant.TenantDetailReply.CompanyI18nEntry
-	nil,                                      // 108: api.base.tenant.TenantDetailReply.AddressI18nEntry
-	nil,                                      // 109: api.base.tenant.TenantDetailReply.ContactI18nEntry
-	nil,                                      // 110: api.base.tenant.TenantDetailReply.ExtraI18nEntry
-	nil,                                      // 111: api.base.tenant.TenantDetailReply.SummaryI18nEntry
-	nil,                                      // 112: api.base.tenant.AddTenantRequest.NameI18nEntry
-	nil,                                      // 113: api.base.tenant.AddTenantRequest.CompanyI18nEntry
-	nil,                                      // 114: api.base.tenant.AddTenantRequest.AddressI18nEntry
-	nil,                                      // 115: api.base.tenant.AddTenantRequest.ContactI18nEntry
-	nil,                                      // 116: api.base.tenant.AddTenantRequest.ExtraI18nEntry
-	nil,                                      // 117: api.base.tenant.AddTenantRequest.SummaryI18nEntry
-	nil,                                      // 118: api.base.tenant.EditTenantRequest.NameI18nEntry
-	nil,                                      // 119: api.base.tenant.EditTenantRequest.CompanyI18nEntry
-	nil,                                      // 120: api.base.tenant.EditTenantRequest.AddressI18nEntry
-	nil,                                      // 121: api.base.tenant.EditTenantRequest.ContactI18nEntry
-	nil,                                      // 122: api.base.tenant.EditTenantRequest.ExtraI18nEntry
-	nil,                                      // 123: api.base.tenant.EditTenantRequest.SummaryI18nEntry
-	nil,                                      // 124: api.base.tenant.QueryTenantRequest.NameI18nEntry
-	nil,                                      // 125: api.base.tenant.QueryTenantRequest.CompanyI18nEntry
-	nil,                                      // 126: api.base.tenant.QueryTenantRequest.AddressI18nEntry
-	nil,                                      // 127: api.base.tenant.QueryTenantRequest.ContactI18nEntry
-	nil,                                      // 128: api.base.tenant.QueryTenantRequest.NameI18nLikeEntry
-	nil,                                      // 129: api.base.tenant.QueryTenantRequest.NameI18nNotLikeEntry
-	nil,                                      // 130: api.base.tenant.QueryTenantRequest.CompanyI18nLikeEntry
-	nil,                                      // 131: api.base.tenant.QueryTenantRequest.CompanyI18nNotLikeEntry
-	nil,                                      // 132: api.base.tenant.QueryTenantRequest.AddressI18nLikeEntry
-	nil,                                      // 133: api.base.tenant.QueryTenantRequest.AddressI18nNotLikeEntry
-	nil,                                      // 134: api.base.tenant.QueryTenantRequest.ContactI18nLikeEntry
-	nil,                                      // 135: api.base.tenant.QueryTenantRequest.ContactI18nNotLikeEntry
-	nil,                                      // 136: api.base.tenant.ListTenantRequest.NameI18nEntry
-	nil,                                      // 137: api.base.tenant.ListTenantRequest.CompanyI18nEntry
-	nil,                                      // 138: api.base.tenant.ListTenantRequest.AddressI18nEntry
-	nil,                                      // 139: api.base.tenant.ListTenantRequest.ContactI18nEntry
-	nil,                                      // 140: api.base.tenant.ListTenantRequest.NameI18nLikeEntry
-	nil,                                      // 141: api.base.tenant.ListTenantRequest.NameI18nNotLikeEntry
-	nil,                                      // 142: api.base.tenant.ListTenantRequest.CompanyI18nLikeEntry
-	nil,                                      // 143: api.base.tenant.ListTenantRequest.CompanyI18nNotLikeEntry
-	nil,                                      // 144: api.base.tenant.ListTenantRequest.AddressI18nLikeEntry
-	nil,                                      // 145: api.base.tenant.ListTenantRequest.AddressI18nNotLikeEntry
-	nil,                                      // 146: api.base.tenant.ListTenantRequest.ContactI18nLikeEntry
-	nil,                                      // 147: api.base.tenant.ListTenantRequest.ContactI18nNotLikeEntry
-	nil,                                      // 148: api.base.tenant.SearchTenantRequest.NameI18nEntry
-	nil,                                      // 149: api.base.tenant.SearchTenantRequest.CompanyI18nEntry
-	nil,                                      // 150: api.base.tenant.SearchTenantRequest.AddressI18nEntry
-	nil,                                      // 151: api.base.tenant.SearchTenantRequest.ContactI18nEntry
-	nil,                                      // 152: api.base.tenant.SearchTenantRequest.NameI18nLikeEntry
-	nil,                                      // 153: api.base.tenant.SearchTenantRequest.NameI18nNotLikeEntry
-	nil,                                      // 154: api.base.tenant.SearchTenantRequest.CompanyI18nLikeEntry
-	nil,                                      // 155: api.base.tenant.SearchTenantRequest.CompanyI18nNotLikeEntry
-	nil,                                      // 156: api.base.tenant.SearchTenantRequest.AddressI18nLikeEntry
-	nil,                                      // 157: api.base.tenant.SearchTenantRequest.AddressI18nNotLikeEntry
-	nil,                                      // 158: api.base.tenant.SearchTenantRequest.ContactI18nLikeEntry
-	nil,                                      // 159: api.base.tenant.SearchTenantRequest.ContactI18nNotLikeEntry
-	nil,                                      // 160: api.base.tenant.TenantSearchItem.NameI18nEntry
-	nil,                                      // 161: api.base.tenant.TenantSearchItem.CompanyI18nEntry
-	nil,                                      // 162: api.base.tenant.TenantSearchItem.AddressI18nEntry
-	nil,                                      // 163: api.base.tenant.TenantSearchItem.ContactI18nEntry
-	nil,                                      // 164: api.base.tenant.TenantSearchItem.ExtraI18nEntry
-	nil,                                      // 165: api.base.tenant.TenantSearchItem.SummaryI18nEntry
-	(*v1.SortOrder)(nil),                     // 166: api.apicommon.SortOrder
-	(*structpb.Struct)(nil),                  // 167: google.protobuf.Struct
+	(*SiteDetailReply)(nil),                  // 72: api.base.tenant.SiteDetailReply
+	(*SiteMultiReply)(nil),                   // 73: api.base.tenant.SiteMultiReply
+	(*SiteListReply)(nil),                    // 74: api.base.tenant.SiteListReply
+	(*OneSiteRequest)(nil),                   // 75: api.base.tenant.OneSiteRequest
+	(*MultiSiteRequest)(nil),                 // 76: api.base.tenant.MultiSiteRequest
+	(*SupplierDetailReply)(nil),              // 77: api.base.tenant.SupplierDetailReply
+	(*SupplierMultiReply)(nil),               // 78: api.base.tenant.SupplierMultiReply
+	(*SupplierListReply)(nil),                // 79: api.base.tenant.SupplierListReply
+	(*OneSupplierRequest)(nil),               // 80: api.base.tenant.OneSupplierRequest
+	(*MultiSupplierRequest)(nil),             // 81: api.base.tenant.MultiSupplierRequest
+	(*AddSupplierRequest)(nil),               // 82: api.base.tenant.AddSupplierRequest
+	(*EditSupplierRequest)(nil),              // 83: api.base.tenant.EditSupplierRequest
+	(*QuerySupplierRequest)(nil),             // 84: api.base.tenant.QuerySupplierRequest
+	(*ListSupplierRequest)(nil),              // 85: api.base.tenant.ListSupplierRequest
+	(*AllSupplierRequest)(nil),               // 86: api.base.tenant.AllSupplierRequest
+	(*RestoreTenantRequest)(nil),             // 87: api.base.tenant.RestoreTenantRequest
+	(*TenantDetailReply)(nil),                // 88: api.base.tenant.TenantDetailReply
+	(*TenantMultiReply)(nil),                 // 89: api.base.tenant.TenantMultiReply
+	(*TenantListReply)(nil),                  // 90: api.base.tenant.TenantListReply
+	(*OneTenantRequest)(nil),                 // 91: api.base.tenant.OneTenantRequest
+	(*MultiTenantRequest)(nil),               // 92: api.base.tenant.MultiTenantRequest
+	(*AddTenantRequest)(nil),                 // 93: api.base.tenant.AddTenantRequest
+	(*BatchAddTenantRequest)(nil),            // 94: api.base.tenant.BatchAddTenantRequest
+	(*EditTenantRequest)(nil),                // 95: api.base.tenant.EditTenantRequest
+	(*BatchEditTenantRequest)(nil),           // 96: api.base.tenant.BatchEditTenantRequest
+	(*QueryTenantRequest)(nil),               // 97: api.base.tenant.QueryTenantRequest
+	(*ListTenantRequest)(nil),                // 98: api.base.tenant.ListTenantRequest
+	(*SearchTenantRequest)(nil),              // 99: api.base.tenant.SearchTenantRequest
+	(*SearchTenantReply)(nil),                // 100: api.base.tenant.SearchTenantReply
+	(*TenantSearchItem)(nil),                 // 101: api.base.tenant.TenantSearchItem
+	nil,                                      // 102: api.base.tenant.RealmDraftInput.TitleI18nEntry
+	nil,                                      // 103: api.base.tenant.RealmVersionDetailReply.TitleI18nEntry
+	nil,                                      // 104: api.base.tenant.RealmVersionRowsItem.TitleI18nEntry
+	nil,                                      // 105: api.base.tenant.QueryRealmVersionRequest.TitleI18nEntry
+	nil,                                      // 106: api.base.tenant.QueryRealmVersionRequest.TitleI18nLikeEntry
+	nil,                                      // 107: api.base.tenant.QueryRealmVersionRequest.TitleI18nNotLikeEntry
+	nil,                                      // 108: api.base.tenant.ListRealmVersionRequest.TitleI18nEntry
+	nil,                                      // 109: api.base.tenant.ListRealmVersionRequest.TitleI18nLikeEntry
+	nil,                                      // 110: api.base.tenant.ListRealmVersionRequest.TitleI18nNotLikeEntry
+	nil,                                      // 111: api.base.tenant.TenantDetailReply.NameI18nEntry
+	nil,                                      // 112: api.base.tenant.TenantDetailReply.CompanyI18nEntry
+	nil,                                      // 113: api.base.tenant.TenantDetailReply.AddressI18nEntry
+	nil,                                      // 114: api.base.tenant.TenantDetailReply.ContactI18nEntry
+	nil,                                      // 115: api.base.tenant.TenantDetailReply.ExtraI18nEntry
+	nil,                                      // 116: api.base.tenant.TenantDetailReply.SummaryI18nEntry
+	nil,                                      // 117: api.base.tenant.AddTenantRequest.NameI18nEntry
+	nil,                                      // 118: api.base.tenant.AddTenantRequest.CompanyI18nEntry
+	nil,                                      // 119: api.base.tenant.AddTenantRequest.AddressI18nEntry
+	nil,                                      // 120: api.base.tenant.AddTenantRequest.ContactI18nEntry
+	nil,                                      // 121: api.base.tenant.AddTenantRequest.ExtraI18nEntry
+	nil,                                      // 122: api.base.tenant.AddTenantRequest.SummaryI18nEntry
+	nil,                                      // 123: api.base.tenant.EditTenantRequest.NameI18nEntry
+	nil,                                      // 124: api.base.tenant.EditTenantRequest.CompanyI18nEntry
+	nil,                                      // 125: api.base.tenant.EditTenantRequest.AddressI18nEntry
+	nil,                                      // 126: api.base.tenant.EditTenantRequest.ContactI18nEntry
+	nil,                                      // 127: api.base.tenant.EditTenantRequest.ExtraI18nEntry
+	nil,                                      // 128: api.base.tenant.EditTenantRequest.SummaryI18nEntry
+	nil,                                      // 129: api.base.tenant.QueryTenantRequest.NameI18nEntry
+	nil,                                      // 130: api.base.tenant.QueryTenantRequest.CompanyI18nEntry
+	nil,                                      // 131: api.base.tenant.QueryTenantRequest.AddressI18nEntry
+	nil,                                      // 132: api.base.tenant.QueryTenantRequest.ContactI18nEntry
+	nil,                                      // 133: api.base.tenant.QueryTenantRequest.NameI18nLikeEntry
+	nil,                                      // 134: api.base.tenant.QueryTenantRequest.NameI18nNotLikeEntry
+	nil,                                      // 135: api.base.tenant.QueryTenantRequest.CompanyI18nLikeEntry
+	nil,                                      // 136: api.base.tenant.QueryTenantRequest.CompanyI18nNotLikeEntry
+	nil,                                      // 137: api.base.tenant.QueryTenantRequest.AddressI18nLikeEntry
+	nil,                                      // 138: api.base.tenant.QueryTenantRequest.AddressI18nNotLikeEntry
+	nil,                                      // 139: api.base.tenant.QueryTenantRequest.ContactI18nLikeEntry
+	nil,                                      // 140: api.base.tenant.QueryTenantRequest.ContactI18nNotLikeEntry
+	nil,                                      // 141: api.base.tenant.ListTenantRequest.NameI18nEntry
+	nil,                                      // 142: api.base.tenant.ListTenantRequest.CompanyI18nEntry
+	nil,                                      // 143: api.base.tenant.ListTenantRequest.AddressI18nEntry
+	nil,                                      // 144: api.base.tenant.ListTenantRequest.ContactI18nEntry
+	nil,                                      // 145: api.base.tenant.ListTenantRequest.NameI18nLikeEntry
+	nil,                                      // 146: api.base.tenant.ListTenantRequest.NameI18nNotLikeEntry
+	nil,                                      // 147: api.base.tenant.ListTenantRequest.CompanyI18nLikeEntry
+	nil,                                      // 148: api.base.tenant.ListTenantRequest.CompanyI18nNotLikeEntry
+	nil,                                      // 149: api.base.tenant.ListTenantRequest.AddressI18nLikeEntry
+	nil,                                      // 150: api.base.tenant.ListTenantRequest.AddressI18nNotLikeEntry
+	nil,                                      // 151: api.base.tenant.ListTenantRequest.ContactI18nLikeEntry
+	nil,                                      // 152: api.base.tenant.ListTenantRequest.ContactI18nNotLikeEntry
+	nil,                                      // 153: api.base.tenant.SearchTenantRequest.NameI18nEntry
+	nil,                                      // 154: api.base.tenant.SearchTenantRequest.CompanyI18nEntry
+	nil,                                      // 155: api.base.tenant.SearchTenantRequest.AddressI18nEntry
+	nil,                                      // 156: api.base.tenant.SearchTenantRequest.ContactI18nEntry
+	nil,                                      // 157: api.base.tenant.SearchTenantRequest.NameI18nLikeEntry
+	nil,                                      // 158: api.base.tenant.SearchTenantRequest.NameI18nNotLikeEntry
+	nil,                                      // 159: api.base.tenant.SearchTenantRequest.CompanyI18nLikeEntry
+	nil,                                      // 160: api.base.tenant.SearchTenantRequest.CompanyI18nNotLikeEntry
+	nil,                                      // 161: api.base.tenant.SearchTenantRequest.AddressI18nLikeEntry
+	nil,                                      // 162: api.base.tenant.SearchTenantRequest.AddressI18nNotLikeEntry
+	nil,                                      // 163: api.base.tenant.SearchTenantRequest.ContactI18nLikeEntry
+	nil,                                      // 164: api.base.tenant.SearchTenantRequest.ContactI18nNotLikeEntry
+	nil,                                      // 165: api.base.tenant.TenantSearchItem.NameI18nEntry
+	nil,                                      // 166: api.base.tenant.TenantSearchItem.CompanyI18nEntry
+	nil,                                      // 167: api.base.tenant.TenantSearchItem.AddressI18nEntry
+	nil,                                      // 168: api.base.tenant.TenantSearchItem.ContactI18nEntry
+	nil,                                      // 169: api.base.tenant.TenantSearchItem.ExtraI18nEntry
+	nil,                                      // 170: api.base.tenant.TenantSearchItem.SummaryI18nEntry
+	(*v1.SortOrder)(nil),                     // 171: api.apicommon.SortOrder
+	(*structpb.Struct)(nil),                  // 172: google.protobuf.Struct
 }
 var file_base_tenant_v1_auto_message_proto_depIdxs = []int32{
 	0,   // 0: api.base.tenant.CoopRelationMultiReply.data:type_name -> api.base.tenant.CoopRelationDetailReply
 	0,   // 1: api.base.tenant.CoopRelationListReply.data:type_name -> api.base.tenant.CoopRelationDetailReply
 	5,   // 2: api.base.tenant.CoopRelationApprovalMultiReply.data:type_name -> api.base.tenant.CoopRelationApprovalDetailReply
 	5,   // 3: api.base.tenant.CoopRelationApprovalListReply.data:type_name -> api.base.tenant.CoopRelationApprovalDetailReply
-	166, // 4: api.base.tenant.QueryCoopRelationApprovalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	166, // 5: api.base.tenant.ListCoopRelationApprovalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	171, // 4: api.base.tenant.QueryCoopRelationApprovalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	171, // 5: api.base.tenant.ListCoopRelationApprovalRequest.sortOrder:type_name -> api.apicommon.SortOrder
 	12,  // 6: api.base.tenant.CoopRelationRequestMultiReply.data:type_name -> api.base.tenant.CoopRelationRequestDetailReply
 	12,  // 7: api.base.tenant.CoopRelationRequestListReply.data:type_name -> api.base.tenant.CoopRelationRequestDetailReply
-	166, // 8: api.base.tenant.QueryCoopRelationRequestRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	166, // 9: api.base.tenant.ListCoopRelationRequestRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	171, // 8: api.base.tenant.QueryCoopRelationRequestRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	171, // 9: api.base.tenant.ListCoopRelationRequestRequest.sortOrder:type_name -> api.apicommon.SortOrder
 	19,  // 10: api.base.tenant.HierarchyMultiReply.data:type_name -> api.base.tenant.HierarchyDetailReply
 	19,  // 11: api.base.tenant.HierarchyListReply.data:type_name -> api.base.tenant.HierarchyDetailReply
-	166, // 12: api.base.tenant.QueryHierarchyRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	166, // 13: api.base.tenant.ListHierarchyRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	166, // 14: api.base.tenant.AllHierarchyRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	171, // 12: api.base.tenant.QueryHierarchyRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	171, // 13: api.base.tenant.ListHierarchyRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	171, // 14: api.base.tenant.AllHierarchyRequest.sortOrder:type_name -> api.apicommon.SortOrder
 	28,  // 15: api.base.tenant.HierarchyIndexMultiReply.data:type_name -> api.base.tenant.HierarchyIndexDetailReply
 	28,  // 16: api.base.tenant.HierarchyIndexListReply.data:type_name -> api.base.tenant.HierarchyIndexDetailReply
-	167, // 17: api.base.tenant.JoinDetailReply.extra:type_name -> google.protobuf.Struct
+	172, // 17: api.base.tenant.JoinDetailReply.extra:type_name -> google.protobuf.Struct
 	34,  // 18: api.base.tenant.JoinMultiReply.data:type_name -> api.base.tenant.JoinDetailReply
 	34,  // 19: api.base.tenant.JoinListReply.data:type_name -> api.base.tenant.JoinDetailReply
 	37,  // 20: api.base.tenant.JoinPublicMultiReply.data:type_name -> api.base.tenant.JoinPublicDetailReply
 	37,  // 21: api.base.tenant.JoinPublicListReply.data:type_name -> api.base.tenant.JoinPublicDetailReply
-	167, // 22: api.base.tenant.EditJoinRequest.extra:type_name -> google.protobuf.Struct
+	172, // 22: api.base.tenant.EditJoinRequest.extra:type_name -> google.protobuf.Struct
 	42,  // 23: api.base.tenant.BatchEditJoinRequest.data:type_name -> api.base.tenant.EditJoinRequest
-	166, // 24: api.base.tenant.QueryJoinRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	166, // 25: api.base.tenant.ListJoinRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	171, // 24: api.base.tenant.QueryJoinRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	171, // 25: api.base.tenant.ListJoinRequest.sortOrder:type_name -> api.apicommon.SortOrder
 	62,  // 26: api.base.tenant.RealmDetailReply.draftVersion:type_name -> api.base.tenant.RealmVersionDetailReply
 	62,  // 27: api.base.tenant.RealmDetailReply.publishedVersion:type_name -> api.base.tenant.RealmVersionDetailReply
 	46,  // 28: api.base.tenant.RealmMultiReply.data:type_name -> api.base.tenant.RealmDetailReply
@@ -18742,116 +19156,119 @@ var file_base_tenant_v1_auto_message_proto_depIdxs = []int32{
 	64,  // 30: api.base.tenant.RealmRowsItem.publishedVersion:type_name -> api.base.tenant.RealmVersionRowsItem
 	48,  // 31: api.base.tenant.RealmRowsReply.data:type_name -> api.base.tenant.RealmRowsItem
 	48,  // 32: api.base.tenant.RealmListReply.data:type_name -> api.base.tenant.RealmRowsItem
-	166, // 33: api.base.tenant.QueryRealmRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	166, // 34: api.base.tenant.ListRealmRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	166, // 35: api.base.tenant.AllRealmRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	97,  // 36: api.base.tenant.RealmDraftInput.titleI18n:type_name -> api.base.tenant.RealmDraftInput.TitleI18nEntry
-	167, // 37: api.base.tenant.RealmDraftInput.webProfile:type_name -> google.protobuf.Struct
+	171, // 33: api.base.tenant.QueryRealmRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	171, // 34: api.base.tenant.ListRealmRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	171, // 35: api.base.tenant.AllRealmRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	102, // 36: api.base.tenant.RealmDraftInput.titleI18n:type_name -> api.base.tenant.RealmDraftInput.TitleI18nEntry
+	172, // 37: api.base.tenant.RealmDraftInput.webProfile:type_name -> google.protobuf.Struct
 	56,  // 38: api.base.tenant.AddRealmRequest.draft:type_name -> api.base.tenant.RealmDraftInput
 	56,  // 39: api.base.tenant.AddRealmDraftRequest.draft:type_name -> api.base.tenant.RealmDraftInput
 	56,  // 40: api.base.tenant.EditRealmDraftRequest.draft:type_name -> api.base.tenant.RealmDraftInput
-	167, // 41: api.base.tenant.RealmVersionDetailReply.webProfile:type_name -> google.protobuf.Struct
-	98,  // 42: api.base.tenant.RealmVersionDetailReply.titleI18n:type_name -> api.base.tenant.RealmVersionDetailReply.TitleI18nEntry
+	172, // 41: api.base.tenant.RealmVersionDetailReply.webProfile:type_name -> google.protobuf.Struct
+	103, // 42: api.base.tenant.RealmVersionDetailReply.titleI18n:type_name -> api.base.tenant.RealmVersionDetailReply.TitleI18nEntry
 	62,  // 43: api.base.tenant.RealmVersionMultiReply.data:type_name -> api.base.tenant.RealmVersionDetailReply
-	99,  // 44: api.base.tenant.RealmVersionRowsItem.titleI18n:type_name -> api.base.tenant.RealmVersionRowsItem.TitleI18nEntry
+	104, // 44: api.base.tenant.RealmVersionRowsItem.titleI18n:type_name -> api.base.tenant.RealmVersionRowsItem.TitleI18nEntry
 	64,  // 45: api.base.tenant.RealmVersionRowsReply.data:type_name -> api.base.tenant.RealmVersionRowsItem
 	64,  // 46: api.base.tenant.RealmVersionListReply.data:type_name -> api.base.tenant.RealmVersionRowsItem
-	100, // 47: api.base.tenant.QueryRealmVersionRequest.titleI18n:type_name -> api.base.tenant.QueryRealmVersionRequest.TitleI18nEntry
-	101, // 48: api.base.tenant.QueryRealmVersionRequest.titleI18nLike:type_name -> api.base.tenant.QueryRealmVersionRequest.TitleI18nLikeEntry
-	102, // 49: api.base.tenant.QueryRealmVersionRequest.titleI18nNotLike:type_name -> api.base.tenant.QueryRealmVersionRequest.TitleI18nNotLikeEntry
-	166, // 50: api.base.tenant.QueryRealmVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	103, // 51: api.base.tenant.ListRealmVersionRequest.titleI18n:type_name -> api.base.tenant.ListRealmVersionRequest.TitleI18nEntry
-	104, // 52: api.base.tenant.ListRealmVersionRequest.titleI18nLike:type_name -> api.base.tenant.ListRealmVersionRequest.TitleI18nLikeEntry
-	105, // 53: api.base.tenant.ListRealmVersionRequest.titleI18nNotLike:type_name -> api.base.tenant.ListRealmVersionRequest.TitleI18nNotLikeEntry
-	166, // 54: api.base.tenant.ListRealmVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	167, // 55: api.base.tenant.SupplierDetailReply.extra:type_name -> google.protobuf.Struct
-	72,  // 56: api.base.tenant.SupplierMultiReply.data:type_name -> api.base.tenant.SupplierDetailReply
-	72,  // 57: api.base.tenant.SupplierListReply.data:type_name -> api.base.tenant.SupplierDetailReply
-	167, // 58: api.base.tenant.AddSupplierRequest.extra:type_name -> google.protobuf.Struct
-	167, // 59: api.base.tenant.EditSupplierRequest.extra:type_name -> google.protobuf.Struct
-	166, // 60: api.base.tenant.QuerySupplierRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	166, // 61: api.base.tenant.ListSupplierRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	166, // 62: api.base.tenant.AllSupplierRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	106, // 63: api.base.tenant.TenantDetailReply.nameI18n:type_name -> api.base.tenant.TenantDetailReply.NameI18nEntry
-	107, // 64: api.base.tenant.TenantDetailReply.companyI18n:type_name -> api.base.tenant.TenantDetailReply.CompanyI18nEntry
-	108, // 65: api.base.tenant.TenantDetailReply.addressI18n:type_name -> api.base.tenant.TenantDetailReply.AddressI18nEntry
-	109, // 66: api.base.tenant.TenantDetailReply.contactI18n:type_name -> api.base.tenant.TenantDetailReply.ContactI18nEntry
-	167, // 67: api.base.tenant.TenantDetailReply.extra:type_name -> google.protobuf.Struct
-	110, // 68: api.base.tenant.TenantDetailReply.extraI18n:type_name -> api.base.tenant.TenantDetailReply.ExtraI18nEntry
-	111, // 69: api.base.tenant.TenantDetailReply.summaryI18n:type_name -> api.base.tenant.TenantDetailReply.SummaryI18nEntry
-	83,  // 70: api.base.tenant.TenantMultiReply.data:type_name -> api.base.tenant.TenantDetailReply
-	83,  // 71: api.base.tenant.TenantListReply.data:type_name -> api.base.tenant.TenantDetailReply
-	112, // 72: api.base.tenant.AddTenantRequest.nameI18n:type_name -> api.base.tenant.AddTenantRequest.NameI18nEntry
-	113, // 73: api.base.tenant.AddTenantRequest.companyI18n:type_name -> api.base.tenant.AddTenantRequest.CompanyI18nEntry
-	114, // 74: api.base.tenant.AddTenantRequest.addressI18n:type_name -> api.base.tenant.AddTenantRequest.AddressI18nEntry
-	115, // 75: api.base.tenant.AddTenantRequest.contactI18n:type_name -> api.base.tenant.AddTenantRequest.ContactI18nEntry
-	167, // 76: api.base.tenant.AddTenantRequest.extra:type_name -> google.protobuf.Struct
-	116, // 77: api.base.tenant.AddTenantRequest.extraI18n:type_name -> api.base.tenant.AddTenantRequest.ExtraI18nEntry
-	117, // 78: api.base.tenant.AddTenantRequest.summaryI18n:type_name -> api.base.tenant.AddTenantRequest.SummaryI18nEntry
-	88,  // 79: api.base.tenant.BatchAddTenantRequest.data:type_name -> api.base.tenant.AddTenantRequest
-	118, // 80: api.base.tenant.EditTenantRequest.nameI18n:type_name -> api.base.tenant.EditTenantRequest.NameI18nEntry
-	119, // 81: api.base.tenant.EditTenantRequest.companyI18n:type_name -> api.base.tenant.EditTenantRequest.CompanyI18nEntry
-	120, // 82: api.base.tenant.EditTenantRequest.addressI18n:type_name -> api.base.tenant.EditTenantRequest.AddressI18nEntry
-	121, // 83: api.base.tenant.EditTenantRequest.contactI18n:type_name -> api.base.tenant.EditTenantRequest.ContactI18nEntry
-	167, // 84: api.base.tenant.EditTenantRequest.extra:type_name -> google.protobuf.Struct
-	122, // 85: api.base.tenant.EditTenantRequest.extraI18n:type_name -> api.base.tenant.EditTenantRequest.ExtraI18nEntry
-	123, // 86: api.base.tenant.EditTenantRequest.summaryI18n:type_name -> api.base.tenant.EditTenantRequest.SummaryI18nEntry
-	90,  // 87: api.base.tenant.BatchEditTenantRequest.data:type_name -> api.base.tenant.EditTenantRequest
-	124, // 88: api.base.tenant.QueryTenantRequest.nameI18n:type_name -> api.base.tenant.QueryTenantRequest.NameI18nEntry
-	125, // 89: api.base.tenant.QueryTenantRequest.companyI18n:type_name -> api.base.tenant.QueryTenantRequest.CompanyI18nEntry
-	126, // 90: api.base.tenant.QueryTenantRequest.addressI18n:type_name -> api.base.tenant.QueryTenantRequest.AddressI18nEntry
-	127, // 91: api.base.tenant.QueryTenantRequest.contactI18n:type_name -> api.base.tenant.QueryTenantRequest.ContactI18nEntry
-	128, // 92: api.base.tenant.QueryTenantRequest.nameI18nLike:type_name -> api.base.tenant.QueryTenantRequest.NameI18nLikeEntry
-	129, // 93: api.base.tenant.QueryTenantRequest.nameI18nNotLike:type_name -> api.base.tenant.QueryTenantRequest.NameI18nNotLikeEntry
-	130, // 94: api.base.tenant.QueryTenantRequest.companyI18nLike:type_name -> api.base.tenant.QueryTenantRequest.CompanyI18nLikeEntry
-	131, // 95: api.base.tenant.QueryTenantRequest.companyI18nNotLike:type_name -> api.base.tenant.QueryTenantRequest.CompanyI18nNotLikeEntry
-	132, // 96: api.base.tenant.QueryTenantRequest.addressI18nLike:type_name -> api.base.tenant.QueryTenantRequest.AddressI18nLikeEntry
-	133, // 97: api.base.tenant.QueryTenantRequest.addressI18nNotLike:type_name -> api.base.tenant.QueryTenantRequest.AddressI18nNotLikeEntry
-	134, // 98: api.base.tenant.QueryTenantRequest.contactI18nLike:type_name -> api.base.tenant.QueryTenantRequest.ContactI18nLikeEntry
-	135, // 99: api.base.tenant.QueryTenantRequest.contactI18nNotLike:type_name -> api.base.tenant.QueryTenantRequest.ContactI18nNotLikeEntry
-	166, // 100: api.base.tenant.QueryTenantRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	136, // 101: api.base.tenant.ListTenantRequest.nameI18n:type_name -> api.base.tenant.ListTenantRequest.NameI18nEntry
-	137, // 102: api.base.tenant.ListTenantRequest.companyI18n:type_name -> api.base.tenant.ListTenantRequest.CompanyI18nEntry
-	138, // 103: api.base.tenant.ListTenantRequest.addressI18n:type_name -> api.base.tenant.ListTenantRequest.AddressI18nEntry
-	139, // 104: api.base.tenant.ListTenantRequest.contactI18n:type_name -> api.base.tenant.ListTenantRequest.ContactI18nEntry
-	140, // 105: api.base.tenant.ListTenantRequest.nameI18nLike:type_name -> api.base.tenant.ListTenantRequest.NameI18nLikeEntry
-	141, // 106: api.base.tenant.ListTenantRequest.nameI18nNotLike:type_name -> api.base.tenant.ListTenantRequest.NameI18nNotLikeEntry
-	142, // 107: api.base.tenant.ListTenantRequest.companyI18nLike:type_name -> api.base.tenant.ListTenantRequest.CompanyI18nLikeEntry
-	143, // 108: api.base.tenant.ListTenantRequest.companyI18nNotLike:type_name -> api.base.tenant.ListTenantRequest.CompanyI18nNotLikeEntry
-	144, // 109: api.base.tenant.ListTenantRequest.addressI18nLike:type_name -> api.base.tenant.ListTenantRequest.AddressI18nLikeEntry
-	145, // 110: api.base.tenant.ListTenantRequest.addressI18nNotLike:type_name -> api.base.tenant.ListTenantRequest.AddressI18nNotLikeEntry
-	146, // 111: api.base.tenant.ListTenantRequest.contactI18nLike:type_name -> api.base.tenant.ListTenantRequest.ContactI18nLikeEntry
-	147, // 112: api.base.tenant.ListTenantRequest.contactI18nNotLike:type_name -> api.base.tenant.ListTenantRequest.ContactI18nNotLikeEntry
-	166, // 113: api.base.tenant.ListTenantRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	148, // 114: api.base.tenant.SearchTenantRequest.nameI18n:type_name -> api.base.tenant.SearchTenantRequest.NameI18nEntry
-	149, // 115: api.base.tenant.SearchTenantRequest.companyI18n:type_name -> api.base.tenant.SearchTenantRequest.CompanyI18nEntry
-	150, // 116: api.base.tenant.SearchTenantRequest.addressI18n:type_name -> api.base.tenant.SearchTenantRequest.AddressI18nEntry
-	151, // 117: api.base.tenant.SearchTenantRequest.contactI18n:type_name -> api.base.tenant.SearchTenantRequest.ContactI18nEntry
-	152, // 118: api.base.tenant.SearchTenantRequest.nameI18nLike:type_name -> api.base.tenant.SearchTenantRequest.NameI18nLikeEntry
-	153, // 119: api.base.tenant.SearchTenantRequest.nameI18nNotLike:type_name -> api.base.tenant.SearchTenantRequest.NameI18nNotLikeEntry
-	154, // 120: api.base.tenant.SearchTenantRequest.companyI18nLike:type_name -> api.base.tenant.SearchTenantRequest.CompanyI18nLikeEntry
-	155, // 121: api.base.tenant.SearchTenantRequest.companyI18nNotLike:type_name -> api.base.tenant.SearchTenantRequest.CompanyI18nNotLikeEntry
-	156, // 122: api.base.tenant.SearchTenantRequest.addressI18nLike:type_name -> api.base.tenant.SearchTenantRequest.AddressI18nLikeEntry
-	157, // 123: api.base.tenant.SearchTenantRequest.addressI18nNotLike:type_name -> api.base.tenant.SearchTenantRequest.AddressI18nNotLikeEntry
-	158, // 124: api.base.tenant.SearchTenantRequest.contactI18nLike:type_name -> api.base.tenant.SearchTenantRequest.ContactI18nLikeEntry
-	159, // 125: api.base.tenant.SearchTenantRequest.contactI18nNotLike:type_name -> api.base.tenant.SearchTenantRequest.ContactI18nNotLikeEntry
-	96,  // 126: api.base.tenant.SearchTenantReply.data:type_name -> api.base.tenant.TenantSearchItem
-	160, // 127: api.base.tenant.TenantSearchItem.nameI18n:type_name -> api.base.tenant.TenantSearchItem.NameI18nEntry
-	161, // 128: api.base.tenant.TenantSearchItem.companyI18n:type_name -> api.base.tenant.TenantSearchItem.CompanyI18nEntry
-	162, // 129: api.base.tenant.TenantSearchItem.addressI18n:type_name -> api.base.tenant.TenantSearchItem.AddressI18nEntry
-	163, // 130: api.base.tenant.TenantSearchItem.contactI18n:type_name -> api.base.tenant.TenantSearchItem.ContactI18nEntry
-	167, // 131: api.base.tenant.TenantSearchItem.extra:type_name -> google.protobuf.Struct
-	164, // 132: api.base.tenant.TenantSearchItem.extraI18n:type_name -> api.base.tenant.TenantSearchItem.ExtraI18nEntry
-	165, // 133: api.base.tenant.TenantSearchItem.summaryI18n:type_name -> api.base.tenant.TenantSearchItem.SummaryI18nEntry
-	167, // 134: api.base.tenant.TenantDetailReply.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	167, // 135: api.base.tenant.AddTenantRequest.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	167, // 136: api.base.tenant.EditTenantRequest.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	167, // 137: api.base.tenant.TenantSearchItem.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	138, // [138:138] is the sub-list for method output_type
-	138, // [138:138] is the sub-list for method input_type
-	138, // [138:138] is the sub-list for extension type_name
-	138, // [138:138] is the sub-list for extension extendee
-	0,   // [0:138] is the sub-list for field type_name
+	105, // 47: api.base.tenant.QueryRealmVersionRequest.titleI18n:type_name -> api.base.tenant.QueryRealmVersionRequest.TitleI18nEntry
+	106, // 48: api.base.tenant.QueryRealmVersionRequest.titleI18nLike:type_name -> api.base.tenant.QueryRealmVersionRequest.TitleI18nLikeEntry
+	107, // 49: api.base.tenant.QueryRealmVersionRequest.titleI18nNotLike:type_name -> api.base.tenant.QueryRealmVersionRequest.TitleI18nNotLikeEntry
+	171, // 50: api.base.tenant.QueryRealmVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	108, // 51: api.base.tenant.ListRealmVersionRequest.titleI18n:type_name -> api.base.tenant.ListRealmVersionRequest.TitleI18nEntry
+	109, // 52: api.base.tenant.ListRealmVersionRequest.titleI18nLike:type_name -> api.base.tenant.ListRealmVersionRequest.TitleI18nLikeEntry
+	110, // 53: api.base.tenant.ListRealmVersionRequest.titleI18nNotLike:type_name -> api.base.tenant.ListRealmVersionRequest.TitleI18nNotLikeEntry
+	171, // 54: api.base.tenant.ListRealmVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	172, // 55: api.base.tenant.SiteDetailReply.theme:type_name -> google.protobuf.Struct
+	72,  // 56: api.base.tenant.SiteMultiReply.data:type_name -> api.base.tenant.SiteDetailReply
+	72,  // 57: api.base.tenant.SiteListReply.data:type_name -> api.base.tenant.SiteDetailReply
+	172, // 58: api.base.tenant.SupplierDetailReply.extra:type_name -> google.protobuf.Struct
+	77,  // 59: api.base.tenant.SupplierMultiReply.data:type_name -> api.base.tenant.SupplierDetailReply
+	77,  // 60: api.base.tenant.SupplierListReply.data:type_name -> api.base.tenant.SupplierDetailReply
+	172, // 61: api.base.tenant.AddSupplierRequest.extra:type_name -> google.protobuf.Struct
+	172, // 62: api.base.tenant.EditSupplierRequest.extra:type_name -> google.protobuf.Struct
+	171, // 63: api.base.tenant.QuerySupplierRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	171, // 64: api.base.tenant.ListSupplierRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	171, // 65: api.base.tenant.AllSupplierRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	111, // 66: api.base.tenant.TenantDetailReply.nameI18n:type_name -> api.base.tenant.TenantDetailReply.NameI18nEntry
+	112, // 67: api.base.tenant.TenantDetailReply.companyI18n:type_name -> api.base.tenant.TenantDetailReply.CompanyI18nEntry
+	113, // 68: api.base.tenant.TenantDetailReply.addressI18n:type_name -> api.base.tenant.TenantDetailReply.AddressI18nEntry
+	114, // 69: api.base.tenant.TenantDetailReply.contactI18n:type_name -> api.base.tenant.TenantDetailReply.ContactI18nEntry
+	172, // 70: api.base.tenant.TenantDetailReply.extra:type_name -> google.protobuf.Struct
+	115, // 71: api.base.tenant.TenantDetailReply.extraI18n:type_name -> api.base.tenant.TenantDetailReply.ExtraI18nEntry
+	116, // 72: api.base.tenant.TenantDetailReply.summaryI18n:type_name -> api.base.tenant.TenantDetailReply.SummaryI18nEntry
+	88,  // 73: api.base.tenant.TenantMultiReply.data:type_name -> api.base.tenant.TenantDetailReply
+	88,  // 74: api.base.tenant.TenantListReply.data:type_name -> api.base.tenant.TenantDetailReply
+	117, // 75: api.base.tenant.AddTenantRequest.nameI18n:type_name -> api.base.tenant.AddTenantRequest.NameI18nEntry
+	118, // 76: api.base.tenant.AddTenantRequest.companyI18n:type_name -> api.base.tenant.AddTenantRequest.CompanyI18nEntry
+	119, // 77: api.base.tenant.AddTenantRequest.addressI18n:type_name -> api.base.tenant.AddTenantRequest.AddressI18nEntry
+	120, // 78: api.base.tenant.AddTenantRequest.contactI18n:type_name -> api.base.tenant.AddTenantRequest.ContactI18nEntry
+	172, // 79: api.base.tenant.AddTenantRequest.extra:type_name -> google.protobuf.Struct
+	121, // 80: api.base.tenant.AddTenantRequest.extraI18n:type_name -> api.base.tenant.AddTenantRequest.ExtraI18nEntry
+	122, // 81: api.base.tenant.AddTenantRequest.summaryI18n:type_name -> api.base.tenant.AddTenantRequest.SummaryI18nEntry
+	93,  // 82: api.base.tenant.BatchAddTenantRequest.data:type_name -> api.base.tenant.AddTenantRequest
+	123, // 83: api.base.tenant.EditTenantRequest.nameI18n:type_name -> api.base.tenant.EditTenantRequest.NameI18nEntry
+	124, // 84: api.base.tenant.EditTenantRequest.companyI18n:type_name -> api.base.tenant.EditTenantRequest.CompanyI18nEntry
+	125, // 85: api.base.tenant.EditTenantRequest.addressI18n:type_name -> api.base.tenant.EditTenantRequest.AddressI18nEntry
+	126, // 86: api.base.tenant.EditTenantRequest.contactI18n:type_name -> api.base.tenant.EditTenantRequest.ContactI18nEntry
+	172, // 87: api.base.tenant.EditTenantRequest.extra:type_name -> google.protobuf.Struct
+	127, // 88: api.base.tenant.EditTenantRequest.extraI18n:type_name -> api.base.tenant.EditTenantRequest.ExtraI18nEntry
+	128, // 89: api.base.tenant.EditTenantRequest.summaryI18n:type_name -> api.base.tenant.EditTenantRequest.SummaryI18nEntry
+	95,  // 90: api.base.tenant.BatchEditTenantRequest.data:type_name -> api.base.tenant.EditTenantRequest
+	129, // 91: api.base.tenant.QueryTenantRequest.nameI18n:type_name -> api.base.tenant.QueryTenantRequest.NameI18nEntry
+	130, // 92: api.base.tenant.QueryTenantRequest.companyI18n:type_name -> api.base.tenant.QueryTenantRequest.CompanyI18nEntry
+	131, // 93: api.base.tenant.QueryTenantRequest.addressI18n:type_name -> api.base.tenant.QueryTenantRequest.AddressI18nEntry
+	132, // 94: api.base.tenant.QueryTenantRequest.contactI18n:type_name -> api.base.tenant.QueryTenantRequest.ContactI18nEntry
+	133, // 95: api.base.tenant.QueryTenantRequest.nameI18nLike:type_name -> api.base.tenant.QueryTenantRequest.NameI18nLikeEntry
+	134, // 96: api.base.tenant.QueryTenantRequest.nameI18nNotLike:type_name -> api.base.tenant.QueryTenantRequest.NameI18nNotLikeEntry
+	135, // 97: api.base.tenant.QueryTenantRequest.companyI18nLike:type_name -> api.base.tenant.QueryTenantRequest.CompanyI18nLikeEntry
+	136, // 98: api.base.tenant.QueryTenantRequest.companyI18nNotLike:type_name -> api.base.tenant.QueryTenantRequest.CompanyI18nNotLikeEntry
+	137, // 99: api.base.tenant.QueryTenantRequest.addressI18nLike:type_name -> api.base.tenant.QueryTenantRequest.AddressI18nLikeEntry
+	138, // 100: api.base.tenant.QueryTenantRequest.addressI18nNotLike:type_name -> api.base.tenant.QueryTenantRequest.AddressI18nNotLikeEntry
+	139, // 101: api.base.tenant.QueryTenantRequest.contactI18nLike:type_name -> api.base.tenant.QueryTenantRequest.ContactI18nLikeEntry
+	140, // 102: api.base.tenant.QueryTenantRequest.contactI18nNotLike:type_name -> api.base.tenant.QueryTenantRequest.ContactI18nNotLikeEntry
+	171, // 103: api.base.tenant.QueryTenantRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	141, // 104: api.base.tenant.ListTenantRequest.nameI18n:type_name -> api.base.tenant.ListTenantRequest.NameI18nEntry
+	142, // 105: api.base.tenant.ListTenantRequest.companyI18n:type_name -> api.base.tenant.ListTenantRequest.CompanyI18nEntry
+	143, // 106: api.base.tenant.ListTenantRequest.addressI18n:type_name -> api.base.tenant.ListTenantRequest.AddressI18nEntry
+	144, // 107: api.base.tenant.ListTenantRequest.contactI18n:type_name -> api.base.tenant.ListTenantRequest.ContactI18nEntry
+	145, // 108: api.base.tenant.ListTenantRequest.nameI18nLike:type_name -> api.base.tenant.ListTenantRequest.NameI18nLikeEntry
+	146, // 109: api.base.tenant.ListTenantRequest.nameI18nNotLike:type_name -> api.base.tenant.ListTenantRequest.NameI18nNotLikeEntry
+	147, // 110: api.base.tenant.ListTenantRequest.companyI18nLike:type_name -> api.base.tenant.ListTenantRequest.CompanyI18nLikeEntry
+	148, // 111: api.base.tenant.ListTenantRequest.companyI18nNotLike:type_name -> api.base.tenant.ListTenantRequest.CompanyI18nNotLikeEntry
+	149, // 112: api.base.tenant.ListTenantRequest.addressI18nLike:type_name -> api.base.tenant.ListTenantRequest.AddressI18nLikeEntry
+	150, // 113: api.base.tenant.ListTenantRequest.addressI18nNotLike:type_name -> api.base.tenant.ListTenantRequest.AddressI18nNotLikeEntry
+	151, // 114: api.base.tenant.ListTenantRequest.contactI18nLike:type_name -> api.base.tenant.ListTenantRequest.ContactI18nLikeEntry
+	152, // 115: api.base.tenant.ListTenantRequest.contactI18nNotLike:type_name -> api.base.tenant.ListTenantRequest.ContactI18nNotLikeEntry
+	171, // 116: api.base.tenant.ListTenantRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	153, // 117: api.base.tenant.SearchTenantRequest.nameI18n:type_name -> api.base.tenant.SearchTenantRequest.NameI18nEntry
+	154, // 118: api.base.tenant.SearchTenantRequest.companyI18n:type_name -> api.base.tenant.SearchTenantRequest.CompanyI18nEntry
+	155, // 119: api.base.tenant.SearchTenantRequest.addressI18n:type_name -> api.base.tenant.SearchTenantRequest.AddressI18nEntry
+	156, // 120: api.base.tenant.SearchTenantRequest.contactI18n:type_name -> api.base.tenant.SearchTenantRequest.ContactI18nEntry
+	157, // 121: api.base.tenant.SearchTenantRequest.nameI18nLike:type_name -> api.base.tenant.SearchTenantRequest.NameI18nLikeEntry
+	158, // 122: api.base.tenant.SearchTenantRequest.nameI18nNotLike:type_name -> api.base.tenant.SearchTenantRequest.NameI18nNotLikeEntry
+	159, // 123: api.base.tenant.SearchTenantRequest.companyI18nLike:type_name -> api.base.tenant.SearchTenantRequest.CompanyI18nLikeEntry
+	160, // 124: api.base.tenant.SearchTenantRequest.companyI18nNotLike:type_name -> api.base.tenant.SearchTenantRequest.CompanyI18nNotLikeEntry
+	161, // 125: api.base.tenant.SearchTenantRequest.addressI18nLike:type_name -> api.base.tenant.SearchTenantRequest.AddressI18nLikeEntry
+	162, // 126: api.base.tenant.SearchTenantRequest.addressI18nNotLike:type_name -> api.base.tenant.SearchTenantRequest.AddressI18nNotLikeEntry
+	163, // 127: api.base.tenant.SearchTenantRequest.contactI18nLike:type_name -> api.base.tenant.SearchTenantRequest.ContactI18nLikeEntry
+	164, // 128: api.base.tenant.SearchTenantRequest.contactI18nNotLike:type_name -> api.base.tenant.SearchTenantRequest.ContactI18nNotLikeEntry
+	101, // 129: api.base.tenant.SearchTenantReply.data:type_name -> api.base.tenant.TenantSearchItem
+	165, // 130: api.base.tenant.TenantSearchItem.nameI18n:type_name -> api.base.tenant.TenantSearchItem.NameI18nEntry
+	166, // 131: api.base.tenant.TenantSearchItem.companyI18n:type_name -> api.base.tenant.TenantSearchItem.CompanyI18nEntry
+	167, // 132: api.base.tenant.TenantSearchItem.addressI18n:type_name -> api.base.tenant.TenantSearchItem.AddressI18nEntry
+	168, // 133: api.base.tenant.TenantSearchItem.contactI18n:type_name -> api.base.tenant.TenantSearchItem.ContactI18nEntry
+	172, // 134: api.base.tenant.TenantSearchItem.extra:type_name -> google.protobuf.Struct
+	169, // 135: api.base.tenant.TenantSearchItem.extraI18n:type_name -> api.base.tenant.TenantSearchItem.ExtraI18nEntry
+	170, // 136: api.base.tenant.TenantSearchItem.summaryI18n:type_name -> api.base.tenant.TenantSearchItem.SummaryI18nEntry
+	172, // 137: api.base.tenant.TenantDetailReply.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	172, // 138: api.base.tenant.AddTenantRequest.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	172, // 139: api.base.tenant.EditTenantRequest.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	172, // 140: api.base.tenant.TenantSearchItem.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	141, // [141:141] is the sub-list for method output_type
+	141, // [141:141] is the sub-list for method input_type
+	141, // [141:141] is the sub-list for extension type_name
+	141, // [141:141] is the sub-list for extension extendee
+	0,   // [0:141] is the sub-list for field type_name
 }
 
 func init() { file_base_tenant_v1_auto_message_proto_init() }
@@ -18890,24 +19307,25 @@ func file_base_tenant_v1_auto_message_proto_init() {
 	file_base_tenant_v1_auto_message_proto_msgTypes[71].OneofWrappers = []any{}
 	file_base_tenant_v1_auto_message_proto_msgTypes[72].OneofWrappers = []any{}
 	file_base_tenant_v1_auto_message_proto_msgTypes[77].OneofWrappers = []any{}
-	file_base_tenant_v1_auto_message_proto_msgTypes[78].OneofWrappers = []any{}
-	file_base_tenant_v1_auto_message_proto_msgTypes[79].OneofWrappers = []any{}
-	file_base_tenant_v1_auto_message_proto_msgTypes[80].OneofWrappers = []any{}
-	file_base_tenant_v1_auto_message_proto_msgTypes[81].OneofWrappers = []any{}
+	file_base_tenant_v1_auto_message_proto_msgTypes[82].OneofWrappers = []any{}
 	file_base_tenant_v1_auto_message_proto_msgTypes[83].OneofWrappers = []any{}
+	file_base_tenant_v1_auto_message_proto_msgTypes[84].OneofWrappers = []any{}
+	file_base_tenant_v1_auto_message_proto_msgTypes[85].OneofWrappers = []any{}
+	file_base_tenant_v1_auto_message_proto_msgTypes[86].OneofWrappers = []any{}
 	file_base_tenant_v1_auto_message_proto_msgTypes[88].OneofWrappers = []any{}
-	file_base_tenant_v1_auto_message_proto_msgTypes[90].OneofWrappers = []any{}
-	file_base_tenant_v1_auto_message_proto_msgTypes[92].OneofWrappers = []any{}
 	file_base_tenant_v1_auto_message_proto_msgTypes[93].OneofWrappers = []any{}
-	file_base_tenant_v1_auto_message_proto_msgTypes[94].OneofWrappers = []any{}
-	file_base_tenant_v1_auto_message_proto_msgTypes[96].OneofWrappers = []any{}
+	file_base_tenant_v1_auto_message_proto_msgTypes[95].OneofWrappers = []any{}
+	file_base_tenant_v1_auto_message_proto_msgTypes[97].OneofWrappers = []any{}
+	file_base_tenant_v1_auto_message_proto_msgTypes[98].OneofWrappers = []any{}
+	file_base_tenant_v1_auto_message_proto_msgTypes[99].OneofWrappers = []any{}
+	file_base_tenant_v1_auto_message_proto_msgTypes[101].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_tenant_v1_auto_message_proto_rawDesc), len(file_base_tenant_v1_auto_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   166,
+			NumMessages:   171,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

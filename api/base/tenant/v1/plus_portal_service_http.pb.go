@@ -21,12 +21,14 @@ const _ = http.SupportPackageIsVersion3
 
 const OperationBaseTenantPortalPlusAddJoin = "/api.base.tenant.BaseTenantPortalPlus/AddJoin"
 const OperationBaseTenantPortalPlusApproveCoopRelation = "/api.base.tenant.BaseTenantPortalPlus/ApproveCoopRelation"
+const OperationBaseTenantPortalPlusCurrentSite = "/api.base.tenant.BaseTenantPortalPlus/CurrentSite"
 const OperationBaseTenantPortalPlusDelJoin = "/api.base.tenant.BaseTenantPortalPlus/DelJoin"
 const OperationBaseTenantPortalPlusDetailJoin = "/api.base.tenant.BaseTenantPortalPlus/DetailJoin"
 const OperationBaseTenantPortalPlusDetailMyCoopRelationApproval = "/api.base.tenant.BaseTenantPortalPlus/DetailMyCoopRelationApproval"
 const OperationBaseTenantPortalPlusDetailMyInitiatedCoopRelation = "/api.base.tenant.BaseTenantPortalPlus/DetailMyInitiatedCoopRelation"
 const OperationBaseTenantPortalPlusDetailTenantProfile = "/api.base.tenant.BaseTenantPortalPlus/DetailTenantProfile"
 const OperationBaseTenantPortalPlusEditJoin = "/api.base.tenant.BaseTenantPortalPlus/EditJoin"
+const OperationBaseTenantPortalPlusEditSiteSettings = "/api.base.tenant.BaseTenantPortalPlus/EditSiteSettings"
 const OperationBaseTenantPortalPlusEditTenantInfo = "/api.base.tenant.BaseTenantPortalPlus/EditTenantInfo"
 const OperationBaseTenantPortalPlusGetAccessibleTenants = "/api.base.tenant.BaseTenantPortalPlus/GetAccessibleTenants"
 const OperationBaseTenantPortalPlusGetAllowTenants = "/api.base.tenant.BaseTenantPortalPlus/GetAllowTenants"
@@ -35,6 +37,7 @@ const OperationBaseTenantPortalPlusGetKindsMap = "/api.base.tenant.BaseTenantPor
 const OperationBaseTenantPortalPlusGetMyDirectParentTenants = "/api.base.tenant.BaseTenantPortalPlus/GetMyDirectParentTenants"
 const OperationBaseTenantPortalPlusGetPartnerTenants = "/api.base.tenant.BaseTenantPortalPlus/GetPartnerTenants"
 const OperationBaseTenantPortalPlusGetSelectableCoopTenants = "/api.base.tenant.BaseTenantPortalPlus/GetSelectableCoopTenants"
+const OperationBaseTenantPortalPlusGetSiteSettings = "/api.base.tenant.BaseTenantPortalPlus/GetSiteSettings"
 const OperationBaseTenantPortalPlusGetTenantInfo = "/api.base.tenant.BaseTenantPortalPlus/GetTenantInfo"
 const OperationBaseTenantPortalPlusInitiateCoopRelation = "/api.base.tenant.BaseTenantPortalPlus/InitiateCoopRelation"
 const OperationBaseTenantPortalPlusListCrossTenant = "/api.base.tenant.BaseTenantPortalPlus/ListCrossTenant"
@@ -51,6 +54,8 @@ type BaseTenantPortalPlusHTTPServer interface {
 	AddJoin(context.Context, *AddTenantPortalRequest) (*JoinPortalDetailReply, error)
 	// ApproveCoopRelation 审批协作关系申请
 	ApproveCoopRelation(context.Context, *ApproveCoopRelationRequest) (*v1.Bool, error)
+	// CurrentSite [免鉴权] 按已绑定的默认域名初始化并读取员工站点公开品牌
+	CurrentSite(context.Context, *emptypb.Empty) (*SitePublicReply, error)
 	// DelJoin [免鉴权] 按 ID 集合归档删除本人申请，返回实际删除数
 	DelJoin(context.Context, *MultiJoinRequest) (*v1.BigNum, error)
 	// DetailJoin [免鉴权] 获取租户注册信息
@@ -63,6 +68,8 @@ type BaseTenantPortalPlusHTTPServer interface {
 	DetailTenantProfile(context.Context, *OneTenantRequest) (*TenantProfileDetailReply, error)
 	// EditJoin [免鉴权] 编辑租户注册信息
 	EditJoin(context.Context, *EditJoinPortalRequest) (*JoinPortalDetailReply, error)
+	// EditSiteSettings 修改本单位员工站点设置和域名登记
+	EditSiteSettings(context.Context, *EditSiteSettingsRequest) (*emptypb.Empty, error)
 	// EditTenantInfo 修改租户信息
 	EditTenantInfo(context.Context, *EditTenantPortalRequest) (*TenantPortalDetailReply, error)
 	// GetAccessibleTenants [免权限] 获取所有可访问的租户公开信息
@@ -80,6 +87,8 @@ type BaseTenantPortalPlusHTTPServer interface {
 	GetPartnerTenants(context.Context, *QueryTenantRangeRequest) (*QueryTenantRangeResponse, error)
 	// GetSelectableCoopTenants 查询当前租户可选择的协作单位
 	GetSelectableCoopTenants(context.Context, *emptypb.Empty) (*SelectableCoopTenantMultiReply, error)
+	// GetSiteSettings 读取本单位员工站点设置和域名登记
+	GetSiteSettings(context.Context, *emptypb.Empty) (*SiteSettingsReply, error)
 	// GetTenantInfo [免权限] 获取当前租户的普通资料，联系方式只返回掩码。
 	GetTenantInfo(context.Context, *emptypb.Empty) (*TenantPortalDetailReply, error)
 	// InitiateCoopRelation 发起建立或解除协作关系申请
@@ -104,6 +113,9 @@ type BaseTenantPortalPlusHTTPServer interface {
 
 func RegisterBaseTenantPortalPlusHTTPServer(s *http.Server, srv BaseTenantPortalPlusHTTPServer) {
 	r := s.Route("/")
+	r.Handle("GET", "/api/base/tenant/portal/site/current", _BaseTenantPortalPlus_CurrentSite0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/tenant/portal/site/settings", _BaseTenantPortalPlus_GetSiteSettings0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/tenant/portal/site/edit", _BaseTenantPortalPlus_EditSiteSettings0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/tenant/portal/tenant/hierarchy/list", _BaseTenantPortalPlus_ListMyHierarchy0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/tenant/portal/kinds", _BaseTenantPortalPlus_GetKindsMap0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/tenant/portal/tenant/profile/detail", _BaseTenantPortalPlus_DetailTenantProfile0_HTTP_Handler(srv))
@@ -130,6 +142,63 @@ func RegisterBaseTenantPortalPlusHTTPServer(s *http.Server, srv BaseTenantPortal
 	r.Handle("POST", "/api/base/tenant/portal/coop/relation/request/withdraw", _BaseTenantPortalPlus_WithdrawCoopRelation0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/tenant/portal/coop/relation/request/detail", _BaseTenantPortalPlus_DetailMyInitiatedCoopRelation0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/tenant/portal/coop/relation/approval/detail", _BaseTenantPortalPlus_DetailMyCoopRelationApproval0_HTTP_Handler(srv))
+}
+
+func _BaseTenantPortalPlus_CurrentSite0_HTTP_Handler(srv BaseTenantPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in emptypb.Empty
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseTenantPortalPlusCurrentSite)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CurrentSite(ctx, req.(*emptypb.Empty))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SitePublicReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseTenantPortalPlus_GetSiteSettings0_HTTP_Handler(srv BaseTenantPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in emptypb.Empty
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseTenantPortalPlusGetSiteSettings)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetSiteSettings(ctx, req.(*emptypb.Empty))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SiteSettingsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseTenantPortalPlus_EditSiteSettings0_HTTP_Handler(srv BaseTenantPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditSiteSettingsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseTenantPortalPlusEditSiteSettings)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditSiteSettings(ctx, req.(*EditSiteSettingsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*emptypb.Empty)
+		return ctx.Result(200, reply)
+	}
 }
 
 func _BaseTenantPortalPlus_ListMyHierarchy0_HTTP_Handler(srv BaseTenantPortalPlusHTTPServer) func(ctx http.Context) error {
@@ -631,6 +700,8 @@ type BaseTenantPortalPlusHTTPClient interface {
 	AddJoin(ctx context.Context, req *AddTenantPortalRequest, opts ...http.CallOption) (rsp *JoinPortalDetailReply, err error)
 	// ApproveCoopRelation 审批协作关系申请
 	ApproveCoopRelation(ctx context.Context, req *ApproveCoopRelationRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	// CurrentSite [免鉴权] 按已绑定的默认域名初始化并读取员工站点公开品牌
+	CurrentSite(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *SitePublicReply, err error)
 	// DelJoin [免鉴权] 按 ID 集合归档删除本人申请，返回实际删除数
 	DelJoin(ctx context.Context, req *MultiJoinRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// DetailJoin [免鉴权] 获取租户注册信息
@@ -643,6 +714,8 @@ type BaseTenantPortalPlusHTTPClient interface {
 	DetailTenantProfile(ctx context.Context, req *OneTenantRequest, opts ...http.CallOption) (rsp *TenantProfileDetailReply, err error)
 	// EditJoin [免鉴权] 编辑租户注册信息
 	EditJoin(ctx context.Context, req *EditJoinPortalRequest, opts ...http.CallOption) (rsp *JoinPortalDetailReply, err error)
+	// EditSiteSettings 修改本单位员工站点设置和域名登记
+	EditSiteSettings(ctx context.Context, req *EditSiteSettingsRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	// EditTenantInfo 修改租户信息
 	EditTenantInfo(ctx context.Context, req *EditTenantPortalRequest, opts ...http.CallOption) (rsp *TenantPortalDetailReply, err error)
 	// GetAccessibleTenants [免权限] 获取所有可访问的租户公开信息
@@ -660,6 +733,8 @@ type BaseTenantPortalPlusHTTPClient interface {
 	GetPartnerTenants(ctx context.Context, req *QueryTenantRangeRequest, opts ...http.CallOption) (rsp *QueryTenantRangeResponse, err error)
 	// GetSelectableCoopTenants 查询当前租户可选择的协作单位
 	GetSelectableCoopTenants(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *SelectableCoopTenantMultiReply, err error)
+	// GetSiteSettings 读取本单位员工站点设置和域名登记
+	GetSiteSettings(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *SiteSettingsReply, err error)
 	// GetTenantInfo [免权限] 获取当前租户的普通资料，联系方式只返回掩码。
 	GetTenantInfo(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *TenantPortalDetailReply, err error)
 	// InitiateCoopRelation 发起建立或解除协作关系申请
@@ -720,6 +795,23 @@ func (c *BaseTenantPortalPlusHTTPClientImpl) ApproveCoopRelation(ctx context.Con
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CurrentSite [免鉴权] 按已绑定的默认域名初始化并读取员工站点公开品牌
+func (c *BaseTenantPortalPlusHTTPClientImpl) CurrentSite(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*SitePublicReply, error) {
+	var out SitePublicReply
+	pattern := "/api/base/tenant/portal/site/current"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationBaseTenantPortalPlusCurrentSite),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -821,6 +913,24 @@ func (c *BaseTenantPortalPlusHTTPClientImpl) EditJoin(ctx context.Context, in *E
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseTenantPortalPlusEditJoin),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditSiteSettings 修改本单位员工站点设置和域名登记
+func (c *BaseTenantPortalPlusHTTPClientImpl) EditSiteSettings(ctx context.Context, in *EditSiteSettingsRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
+	var out emptypb.Empty
+	pattern := "/api/base/tenant/portal/site/edit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseTenantPortalPlusEditSiteSettings),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -959,6 +1069,23 @@ func (c *BaseTenantPortalPlusHTTPClientImpl) GetSelectableCoopTenants(ctx contex
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationBaseTenantPortalPlusGetSelectableCoopTenants),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetSiteSettings 读取本单位员工站点设置和域名登记
+func (c *BaseTenantPortalPlusHTTPClientImpl) GetSiteSettings(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*SiteSettingsReply, error) {
+	var out SiteSettingsReply
+	pattern := "/api/base/tenant/portal/site/settings"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationBaseTenantPortalPlusGetSiteSettings),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)

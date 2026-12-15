@@ -67,7 +67,11 @@ def prepare(root, image):
                     f"GRANT ALL ON {service}.* TO '{service}'@'%';", f"USE {service};"])
         extra = {"project": "oipivot-local", "auditProducer": {"unscopedTenant": "1000"}}
         if service == "tenant":
-            extra["initRealms"] = {"data": [{"name": "default", "payload": {"title": "OIPivot", "webProfile": {"theme": {"name": "oipivot"}}}}]}
+            extra["initRealms"] = {"data": [{"name": "default", "payload": {"title": "OIPivot", "webProfile": {
+                "kind": "realm-web-profile", "version": 1, "brand": {}, "theme": {}, "assetManifest": [], "documentMeta": {},
+                "homepage": {"kind": "yimoka.designable.runtime-document", "version": 1,
+                             "metadata": {"scenarioId": "website"}, "schema": {"type": "object", "properties": {}}},
+            }}}]}
         if service == "iam":
             extra.update(allow_password_login=True, staff_token_strong=True, disable_join_openings=True)
         if service == "audit":

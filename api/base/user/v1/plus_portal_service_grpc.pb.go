@@ -25,58 +25,61 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	BaseUserPortalPlus_QueryThirdOAuthAccountWithoutMask_FullMethodName = "/api.base.user.BaseUserPortalPlus/QueryThirdOAuthAccountWithoutMask"
-	BaseUserPortalPlus_QueryOneUser_FullMethodName                      = "/api.base.user.BaseUserPortalPlus/QueryOneUser"
-	BaseUserPortalPlus_ResolveOAuthAccess_FullMethodName                = "/api.base.user.BaseUserPortalPlus/ResolveOAuthAccess"
-	BaseUserPortalPlus_GetAppCache_FullMethodName                       = "/api.base.user.BaseUserPortalPlus/GetAppCache"
-	BaseUserPortalPlus_GetAppDisplay_FullMethodName                     = "/api.base.user.BaseUserPortalPlus/GetAppDisplay"
-	BaseUserPortalPlus_GetTimestamp_FullMethodName                      = "/api.base.user.BaseUserPortalPlus/GetTimestamp"
-	BaseUserPortalPlus_CreateID_FullMethodName                          = "/api.base.user.BaseUserPortalPlus/CreateID"
-	BaseUserPortalPlus_GetPasswordKey_FullMethodName                    = "/api.base.user.BaseUserPortalPlus/GetPasswordKey"
-	BaseUserPortalPlus_GetUploadCredential_FullMethodName               = "/api.base.user.BaseUserPortalPlus/GetUploadCredential"
-	BaseUserPortalPlus_GetImageCaptcha_FullMethodName                   = "/api.base.user.BaseUserPortalPlus/GetImageCaptcha"
-	BaseUserPortalPlus_GetAuthConfig_FullMethodName                     = "/api.base.user.BaseUserPortalPlus/GetAuthConfig"
-	BaseUserPortalPlus_GetAuthCache_FullMethodName                      = "/api.base.user.BaseUserPortalPlus/GetAuthCache"
-	BaseUserPortalPlus_Login_FullMethodName                             = "/api.base.user.BaseUserPortalPlus/Login"
-	BaseUserPortalPlus_Join_FullMethodName                              = "/api.base.user.BaseUserPortalPlus/Join"
-	BaseUserPortalPlus_Logout_FullMethodName                            = "/api.base.user.BaseUserPortalPlus/Logout"
-	BaseUserPortalPlus_GetMyInfo_FullMethodName                         = "/api.base.user.BaseUserPortalPlus/GetMyInfo"
-	BaseUserPortalPlus_GetPhoneCaptcha_FullMethodName                   = "/api.base.user.BaseUserPortalPlus/GetPhoneCaptcha"
-	BaseUserPortalPlus_GetMyPhoneCaptcha_FullMethodName                 = "/api.base.user.BaseUserPortalPlus/GetMyPhoneCaptcha"
-	BaseUserPortalPlus_VerifyMyPhoneCaptcha_FullMethodName              = "/api.base.user.BaseUserPortalPlus/VerifyMyPhoneCaptcha"
-	BaseUserPortalPlus_LoginByPhone_FullMethodName                      = "/api.base.user.BaseUserPortalPlus/LoginByPhone"
-	BaseUserPortalPlus_GetMailCaptcha_FullMethodName                    = "/api.base.user.BaseUserPortalPlus/GetMailCaptcha"
-	BaseUserPortalPlus_LoginByMail_FullMethodName                       = "/api.base.user.BaseUserPortalPlus/LoginByMail"
-	BaseUserPortalPlus_LoginByWechatMiniCode_FullMethodName             = "/api.base.user.BaseUserPortalPlus/LoginByWechatMiniCode"
-	BaseUserPortalPlus_LoginByWechatMiniPhone_FullMethodName            = "/api.base.user.BaseUserPortalPlus/LoginByWechatMiniPhone"
-	BaseUserPortalPlus_BindPhone_FullMethodName                         = "/api.base.user.BaseUserPortalPlus/BindPhone"
-	BaseUserPortalPlus_BindPhoneByWechat_FullMethodName                 = "/api.base.user.BaseUserPortalPlus/BindPhoneByWechat"
-	BaseUserPortalPlus_BindWechatMini_FullMethodName                    = "/api.base.user.BaseUserPortalPlus/BindWechatMini"
-	BaseUserPortalPlus_IsBind_FullMethodName                            = "/api.base.user.BaseUserPortalPlus/IsBind"
-	BaseUserPortalPlus_Destroy_FullMethodName                           = "/api.base.user.BaseUserPortalPlus/Destroy"
-	BaseUserPortalPlus_UpdateMyAvatar_FullMethodName                    = "/api.base.user.BaseUserPortalPlus/UpdateMyAvatar"
-	BaseUserPortalPlus_UpdateMyInfo_FullMethodName                      = "/api.base.user.BaseUserPortalPlus/UpdateMyInfo"
-	BaseUserPortalPlus_InitPassword_FullMethodName                      = "/api.base.user.BaseUserPortalPlus/InitPassword"
-	BaseUserPortalPlus_UpdatePassword_FullMethodName                    = "/api.base.user.BaseUserPortalPlus/UpdatePassword"
-	BaseUserPortalPlus_ResetPassword_FullMethodName                     = "/api.base.user.BaseUserPortalPlus/ResetPassword"
-	BaseUserPortalPlus_OAuthAcceptLogin_FullMethodName                  = "/api.base.user.BaseUserPortalPlus/OAuthAcceptLogin"
-	BaseUserPortalPlus_OAuthAcceptConsent_FullMethodName                = "/api.base.user.BaseUserPortalPlus/OAuthAcceptConsent"
-	BaseUserPortalPlus_OAuthGetUserToken_FullMethodName                 = "/api.base.user.BaseUserPortalPlus/OAuthGetUserToken"
-	BaseUserPortalPlus_OAuthAcceptLogout_FullMethodName                 = "/api.base.user.BaseUserPortalPlus/OAuthAcceptLogout"
-	BaseUserPortalPlus_ThirdOAuthAccessToken_FullMethodName             = "/api.base.user.BaseUserPortalPlus/ThirdOAuthAccessToken"
-	BaseUserPortalPlus_ThirdOAuthRefreshToken_FullMethodName            = "/api.base.user.BaseUserPortalPlus/ThirdOAuthRefreshToken"
-	BaseUserPortalPlus_ThirdOAuthUser_FullMethodName                    = "/api.base.user.BaseUserPortalPlus/ThirdOAuthUser"
-	BaseUserPortalPlus_ThirdOAuthLoginByCode_FullMethodName             = "/api.base.user.BaseUserPortalPlus/ThirdOAuthLoginByCode"
-	BaseUserPortalPlus_OAuthGetAccessToken_FullMethodName               = "/api.base.user.BaseUserPortalPlus/OAuthGetAccessToken"
-	BaseUserPortalPlus_OAuthGetUserInfo_FullMethodName                  = "/api.base.user.BaseUserPortalPlus/OAuthGetUserInfo"
+	BaseUserPortalPlus_GetThirdAuthURL_FullMethodName              = "/api.base.user.BaseUserPortalPlus/GetThirdAuthURL"
+	BaseUserPortalPlus_QueryThirdAccountWithoutMask_FullMethodName = "/api.base.user.BaseUserPortalPlus/QueryThirdAccountWithoutMask"
+	BaseUserPortalPlus_QueryOneUser_FullMethodName                 = "/api.base.user.BaseUserPortalPlus/QueryOneUser"
+	BaseUserPortalPlus_ResolveOAuthAccess_FullMethodName           = "/api.base.user.BaseUserPortalPlus/ResolveOAuthAccess"
+	BaseUserPortalPlus_GetAppCache_FullMethodName                  = "/api.base.user.BaseUserPortalPlus/GetAppCache"
+	BaseUserPortalPlus_GetAppDisplay_FullMethodName                = "/api.base.user.BaseUserPortalPlus/GetAppDisplay"
+	BaseUserPortalPlus_GetTimestamp_FullMethodName                 = "/api.base.user.BaseUserPortalPlus/GetTimestamp"
+	BaseUserPortalPlus_CreateID_FullMethodName                     = "/api.base.user.BaseUserPortalPlus/CreateID"
+	BaseUserPortalPlus_GetPasswordKey_FullMethodName               = "/api.base.user.BaseUserPortalPlus/GetPasswordKey"
+	BaseUserPortalPlus_GetUploadCredential_FullMethodName          = "/api.base.user.BaseUserPortalPlus/GetUploadCredential"
+	BaseUserPortalPlus_GetImageCaptcha_FullMethodName              = "/api.base.user.BaseUserPortalPlus/GetImageCaptcha"
+	BaseUserPortalPlus_GetAuthConfig_FullMethodName                = "/api.base.user.BaseUserPortalPlus/GetAuthConfig"
+	BaseUserPortalPlus_GetAuthCache_FullMethodName                 = "/api.base.user.BaseUserPortalPlus/GetAuthCache"
+	BaseUserPortalPlus_Login_FullMethodName                        = "/api.base.user.BaseUserPortalPlus/Login"
+	BaseUserPortalPlus_Join_FullMethodName                         = "/api.base.user.BaseUserPortalPlus/Join"
+	BaseUserPortalPlus_Logout_FullMethodName                       = "/api.base.user.BaseUserPortalPlus/Logout"
+	BaseUserPortalPlus_GetMyInfo_FullMethodName                    = "/api.base.user.BaseUserPortalPlus/GetMyInfo"
+	BaseUserPortalPlus_GetPhoneCaptcha_FullMethodName              = "/api.base.user.BaseUserPortalPlus/GetPhoneCaptcha"
+	BaseUserPortalPlus_GetMyPhoneCaptcha_FullMethodName            = "/api.base.user.BaseUserPortalPlus/GetMyPhoneCaptcha"
+	BaseUserPortalPlus_VerifyMyPhoneCaptcha_FullMethodName         = "/api.base.user.BaseUserPortalPlus/VerifyMyPhoneCaptcha"
+	BaseUserPortalPlus_LoginByPhone_FullMethodName                 = "/api.base.user.BaseUserPortalPlus/LoginByPhone"
+	BaseUserPortalPlus_GetMailCaptcha_FullMethodName               = "/api.base.user.BaseUserPortalPlus/GetMailCaptcha"
+	BaseUserPortalPlus_LoginByMail_FullMethodName                  = "/api.base.user.BaseUserPortalPlus/LoginByMail"
+	BaseUserPortalPlus_LoginByWechatMiniCode_FullMethodName        = "/api.base.user.BaseUserPortalPlus/LoginByWechatMiniCode"
+	BaseUserPortalPlus_LoginByWechatMiniPhone_FullMethodName       = "/api.base.user.BaseUserPortalPlus/LoginByWechatMiniPhone"
+	BaseUserPortalPlus_BindPhone_FullMethodName                    = "/api.base.user.BaseUserPortalPlus/BindPhone"
+	BaseUserPortalPlus_BindPhoneByWechat_FullMethodName            = "/api.base.user.BaseUserPortalPlus/BindPhoneByWechat"
+	BaseUserPortalPlus_BindWechatMini_FullMethodName               = "/api.base.user.BaseUserPortalPlus/BindWechatMini"
+	BaseUserPortalPlus_IsBind_FullMethodName                       = "/api.base.user.BaseUserPortalPlus/IsBind"
+	BaseUserPortalPlus_Destroy_FullMethodName                      = "/api.base.user.BaseUserPortalPlus/Destroy"
+	BaseUserPortalPlus_UpdateMyAvatar_FullMethodName               = "/api.base.user.BaseUserPortalPlus/UpdateMyAvatar"
+	BaseUserPortalPlus_UpdateMyInfo_FullMethodName                 = "/api.base.user.BaseUserPortalPlus/UpdateMyInfo"
+	BaseUserPortalPlus_InitPassword_FullMethodName                 = "/api.base.user.BaseUserPortalPlus/InitPassword"
+	BaseUserPortalPlus_UpdatePassword_FullMethodName               = "/api.base.user.BaseUserPortalPlus/UpdatePassword"
+	BaseUserPortalPlus_ResetPassword_FullMethodName                = "/api.base.user.BaseUserPortalPlus/ResetPassword"
+	BaseUserPortalPlus_OAuthAcceptLogin_FullMethodName             = "/api.base.user.BaseUserPortalPlus/OAuthAcceptLogin"
+	BaseUserPortalPlus_OAuthAcceptConsent_FullMethodName           = "/api.base.user.BaseUserPortalPlus/OAuthAcceptConsent"
+	BaseUserPortalPlus_OAuthGetUserToken_FullMethodName            = "/api.base.user.BaseUserPortalPlus/OAuthGetUserToken"
+	BaseUserPortalPlus_OAuthAcceptLogout_FullMethodName            = "/api.base.user.BaseUserPortalPlus/OAuthAcceptLogout"
+	BaseUserPortalPlus_ThirdOAuthAccessToken_FullMethodName        = "/api.base.user.BaseUserPortalPlus/ThirdOAuthAccessToken"
+	BaseUserPortalPlus_ThirdOAuthRefreshToken_FullMethodName       = "/api.base.user.BaseUserPortalPlus/ThirdOAuthRefreshToken"
+	BaseUserPortalPlus_ThirdOAuthUser_FullMethodName               = "/api.base.user.BaseUserPortalPlus/ThirdOAuthUser"
+	BaseUserPortalPlus_ThirdOAuthLoginByCode_FullMethodName        = "/api.base.user.BaseUserPortalPlus/ThirdOAuthLoginByCode"
+	BaseUserPortalPlus_OAuthGetAccessToken_FullMethodName          = "/api.base.user.BaseUserPortalPlus/OAuthGetAccessToken"
+	BaseUserPortalPlus_OAuthGetUserInfo_FullMethodName             = "/api.base.user.BaseUserPortalPlus/OAuthGetUserInfo"
 )
 
 // BaseUserPortalPlusClient is the client API for BaseUserPortalPlus service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseUserPortalPlusClient interface {
+	// [免鉴权] 发起第三方登录，生成绑定设备和身份域的单次授权地址
+	GetThirdAuthURL(ctx context.Context, in *GetThirdAuthURLRequest, opts ...grpc.CallOption) (*GetThirdAuthURLReply, error)
 	// 供受信业务服务通过内部 gRPC 查询未脱敏第三方账号绑定。
-	QueryThirdOAuthAccountWithoutMask(ctx context.Context, in *AccountLookupRequest, opts ...grpc.CallOption) (*ThirdOAuthAccountMultiReply, error)
+	QueryThirdAccountWithoutMask(ctx context.Context, in *AccountLookupRequest, opts ...grpc.CallOption) (*ThirdAccountMultiReply, error)
 	// 供受信业务服务通过内部 gRPC 按精确条件查询单个用户。
 	QueryOneUser(ctx context.Context, in *UserLookupRequest, opts ...grpc.CallOption) (*UserDetailReply, error)
 	// 内部租户选择器凭用户令牌取应用的供应商范围。
@@ -176,10 +179,20 @@ func NewBaseUserPortalPlusClient(cc grpc.ClientConnInterface) BaseUserPortalPlus
 	return &baseUserPortalPlusClient{cc}
 }
 
-func (c *baseUserPortalPlusClient) QueryThirdOAuthAccountWithoutMask(ctx context.Context, in *AccountLookupRequest, opts ...grpc.CallOption) (*ThirdOAuthAccountMultiReply, error) {
+func (c *baseUserPortalPlusClient) GetThirdAuthURL(ctx context.Context, in *GetThirdAuthURLRequest, opts ...grpc.CallOption) (*GetThirdAuthURLReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ThirdOAuthAccountMultiReply)
-	err := c.cc.Invoke(ctx, BaseUserPortalPlus_QueryThirdOAuthAccountWithoutMask_FullMethodName, in, out, cOpts...)
+	out := new(GetThirdAuthURLReply)
+	err := c.cc.Invoke(ctx, BaseUserPortalPlus_GetThirdAuthURL_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseUserPortalPlusClient) QueryThirdAccountWithoutMask(ctx context.Context, in *AccountLookupRequest, opts ...grpc.CallOption) (*ThirdAccountMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ThirdAccountMultiReply)
+	err := c.cc.Invoke(ctx, BaseUserPortalPlus_QueryThirdAccountWithoutMask_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -620,8 +633,10 @@ func (c *baseUserPortalPlusClient) OAuthGetUserInfo(ctx context.Context, in *OAu
 // All implementations must embed UnimplementedBaseUserPortalPlusServer
 // for forward compatibility.
 type BaseUserPortalPlusServer interface {
+	// [免鉴权] 发起第三方登录，生成绑定设备和身份域的单次授权地址
+	GetThirdAuthURL(context.Context, *GetThirdAuthURLRequest) (*GetThirdAuthURLReply, error)
 	// 供受信业务服务通过内部 gRPC 查询未脱敏第三方账号绑定。
-	QueryThirdOAuthAccountWithoutMask(context.Context, *AccountLookupRequest) (*ThirdOAuthAccountMultiReply, error)
+	QueryThirdAccountWithoutMask(context.Context, *AccountLookupRequest) (*ThirdAccountMultiReply, error)
 	// 供受信业务服务通过内部 gRPC 按精确条件查询单个用户。
 	QueryOneUser(context.Context, *UserLookupRequest) (*UserDetailReply, error)
 	// 内部租户选择器凭用户令牌取应用的供应商范围。
@@ -721,8 +736,11 @@ type BaseUserPortalPlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedBaseUserPortalPlusServer struct{}
 
-func (UnimplementedBaseUserPortalPlusServer) QueryThirdOAuthAccountWithoutMask(context.Context, *AccountLookupRequest) (*ThirdOAuthAccountMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryThirdOAuthAccountWithoutMask not implemented")
+func (UnimplementedBaseUserPortalPlusServer) GetThirdAuthURL(context.Context, *GetThirdAuthURLRequest) (*GetThirdAuthURLReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetThirdAuthURL not implemented")
+}
+func (UnimplementedBaseUserPortalPlusServer) QueryThirdAccountWithoutMask(context.Context, *AccountLookupRequest) (*ThirdAccountMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryThirdAccountWithoutMask not implemented")
 }
 func (UnimplementedBaseUserPortalPlusServer) QueryOneUser(context.Context, *UserLookupRequest) (*UserDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method QueryOneUser not implemented")
@@ -874,20 +892,38 @@ func RegisterBaseUserPortalPlusServer(s grpc.ServiceRegistrar, srv BaseUserPorta
 	s.RegisterService(&BaseUserPortalPlus_ServiceDesc, srv)
 }
 
-func _BaseUserPortalPlus_QueryThirdOAuthAccountWithoutMask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _BaseUserPortalPlus_GetThirdAuthURL_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetThirdAuthURLRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseUserPortalPlusServer).GetThirdAuthURL(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseUserPortalPlus_GetThirdAuthURL_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseUserPortalPlusServer).GetThirdAuthURL(ctx, req.(*GetThirdAuthURLRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseUserPortalPlus_QueryThirdAccountWithoutMask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(AccountLookupRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseUserPortalPlusServer).QueryThirdOAuthAccountWithoutMask(ctx, in)
+		return srv.(BaseUserPortalPlusServer).QueryThirdAccountWithoutMask(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseUserPortalPlus_QueryThirdOAuthAccountWithoutMask_FullMethodName,
+		FullMethod: BaseUserPortalPlus_QueryThirdAccountWithoutMask_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseUserPortalPlusServer).QueryThirdOAuthAccountWithoutMask(ctx, req.(*AccountLookupRequest))
+		return srv.(BaseUserPortalPlusServer).QueryThirdAccountWithoutMask(ctx, req.(*AccountLookupRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1674,8 +1710,12 @@ var BaseUserPortalPlus_ServiceDesc = grpc.ServiceDesc{
 	HandlerType: (*BaseUserPortalPlusServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
-			MethodName: "QueryThirdOAuthAccountWithoutMask",
-			Handler:    _BaseUserPortalPlus_QueryThirdOAuthAccountWithoutMask_Handler,
+			MethodName: "GetThirdAuthURL",
+			Handler:    _BaseUserPortalPlus_GetThirdAuthURL_Handler,
+		},
+		{
+			MethodName: "QueryThirdAccountWithoutMask",
+			Handler:    _BaseUserPortalPlus_QueryThirdAccountWithoutMask_Handler,
 		},
 		{
 			MethodName: "QueryOneUser",

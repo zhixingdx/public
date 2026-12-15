@@ -3566,6 +3566,422 @@ func (x *InitTenantRequest) GetValidateOnly() bool {
 	return false
 }
 
+// 员工站点公开投影，名称和品牌按本次请求语言计算。
+type SitePublicReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantID      string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Realm         string                 `protobuf:"bytes,2,opt,name=realm,proto3" json:"realm,omitempty"`
+	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	Brand         *SiteBrand             `protobuf:"bytes,4,opt,name=brand,proto3" json:"brand,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SitePublicReply) Reset() {
+	*x = SitePublicReply{}
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[47]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SitePublicReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SitePublicReply) ProtoMessage() {}
+
+func (x *SitePublicReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[47]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SitePublicReply.ProtoReflect.Descriptor instead.
+func (*SitePublicReply) Descriptor() ([]byte, []int) {
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{47}
+}
+
+func (x *SitePublicReply) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *SitePublicReply) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *SitePublicReply) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *SitePublicReply) GetBrand() *SiteBrand {
+	if x != nil {
+		return x.Brand
+	}
+	return nil
+}
+
+type SiteBrand struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Title         string                 `protobuf:"bytes,1,opt,name=title,proto3" json:"title,omitempty"`
+	Logo          string                 `protobuf:"bytes,2,opt,name=logo,proto3" json:"logo,omitempty"`
+	Theme         *structpb.Struct       `protobuf:"bytes,3,opt,name=theme,proto3" json:"theme,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SiteBrand) Reset() {
+	*x = SiteBrand{}
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[48]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SiteBrand) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SiteBrand) ProtoMessage() {}
+
+func (x *SiteBrand) ProtoReflect() protoreflect.Message {
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[48]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SiteBrand.ProtoReflect.Descriptor instead.
+func (*SiteBrand) Descriptor() ([]byte, []int) {
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{48}
+}
+
+func (x *SiteBrand) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *SiteBrand) GetLogo() string {
+	if x != nil {
+		return x.Logo
+	}
+	return ""
+}
+
+func (x *SiteBrand) GetTheme() *structpb.Struct {
+	if x != nil {
+		return x.Theme
+	}
+	return nil
+}
+
+// 平台管理端仅允许维护目标租户品牌。
+type ManageSiteRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantID      string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ManageSiteRequest) Reset() {
+	*x = ManageSiteRequest{}
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[49]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ManageSiteRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ManageSiteRequest) ProtoMessage() {}
+
+func (x *ManageSiteRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[49]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ManageSiteRequest.ProtoReflect.Descriptor instead.
+func (*ManageSiteRequest) Descriptor() ([]byte, []int) {
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{49}
+}
+
+func (x *ManageSiteRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+type EditManagedSiteRequest struct {
+	state         protoimpl.MessageState   `protogen:"open.v1"`
+	TenantID      string                   `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Settings      *EditSiteSettingsRequest `protobuf:"bytes,2,opt,name=settings,proto3" json:"settings,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EditManagedSiteRequest) Reset() {
+	*x = EditManagedSiteRequest{}
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[50]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EditManagedSiteRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EditManagedSiteRequest) ProtoMessage() {}
+
+func (x *EditManagedSiteRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[50]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EditManagedSiteRequest.ProtoReflect.Descriptor instead.
+func (*EditManagedSiteRequest) Descriptor() ([]byte, []int) {
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{50}
+}
+
+func (x *EditManagedSiteRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *EditManagedSiteRequest) GetSettings() *EditSiteSettingsRequest {
+	if x != nil {
+		return x.Settings
+	}
+	return nil
+}
+
+type SiteSettingsReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	DefaultDomain string                 `protobuf:"bytes,1,opt,name=defaultDomain,proto3" json:"defaultDomain,omitempty"`
+	Overrides     *SiteBrand             `protobuf:"bytes,2,opt,name=overrides,proto3" json:"overrides,omitempty"`
+	Effective     *SiteBrand             `protobuf:"bytes,3,opt,name=effective,proto3" json:"effective,omitempty"`
+	CustomDomains []string               `protobuf:"bytes,4,rep,name=customDomains,proto3" json:"customDomains,omitempty"`
+	Inherited     *SiteBrand             `protobuf:"bytes,5,opt,name=inherited,proto3" json:"inherited,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SiteSettingsReply) Reset() {
+	*x = SiteSettingsReply{}
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[51]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SiteSettingsReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SiteSettingsReply) ProtoMessage() {}
+
+func (x *SiteSettingsReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[51]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SiteSettingsReply.ProtoReflect.Descriptor instead.
+func (*SiteSettingsReply) Descriptor() ([]byte, []int) {
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{51}
+}
+
+func (x *SiteSettingsReply) GetDefaultDomain() string {
+	if x != nil {
+		return x.DefaultDomain
+	}
+	return ""
+}
+
+func (x *SiteSettingsReply) GetOverrides() *SiteBrand {
+	if x != nil {
+		return x.Overrides
+	}
+	return nil
+}
+
+func (x *SiteSettingsReply) GetEffective() *SiteBrand {
+	if x != nil {
+		return x.Effective
+	}
+	return nil
+}
+
+func (x *SiteSettingsReply) GetCustomDomains() []string {
+	if x != nil {
+		return x.CustomDomains
+	}
+	return nil
+}
+
+func (x *SiteSettingsReply) GetInherited() *SiteBrand {
+	if x != nil {
+		return x.Inherited
+	}
+	return nil
+}
+
+// 省略保留原值，空字符串恢复继承。显式提供 domains 时整体替换，空列表清除登记。
+type EditSiteSettingsRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Title *string                `protobuf:"bytes,1,opt,name=title,proto3,oneof" json:"title,omitempty"`
+	Logo  *string                `protobuf:"bytes,2,opt,name=logo,proto3,oneof" json:"logo,omitempty"`
+	// 整体替换主题覆盖项，空对象恢复渠道主题。
+	Theme         *structpb.Struct `protobuf:"bytes,6,opt,name=theme,proto3" json:"theme,omitempty"`
+	Domains       *SiteDomains     `protobuf:"bytes,5,opt,name=domains,proto3" json:"domains,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EditSiteSettingsRequest) Reset() {
+	*x = EditSiteSettingsRequest{}
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[52]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EditSiteSettingsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EditSiteSettingsRequest) ProtoMessage() {}
+
+func (x *EditSiteSettingsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[52]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EditSiteSettingsRequest.ProtoReflect.Descriptor instead.
+func (*EditSiteSettingsRequest) Descriptor() ([]byte, []int) {
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{52}
+}
+
+func (x *EditSiteSettingsRequest) GetTitle() string {
+	if x != nil && x.Title != nil {
+		return *x.Title
+	}
+	return ""
+}
+
+func (x *EditSiteSettingsRequest) GetLogo() string {
+	if x != nil && x.Logo != nil {
+		return *x.Logo
+	}
+	return ""
+}
+
+func (x *EditSiteSettingsRequest) GetTheme() *structpb.Struct {
+	if x != nil {
+		return x.Theme
+	}
+	return nil
+}
+
+func (x *EditSiteSettingsRequest) GetDomains() *SiteDomains {
+	if x != nil {
+		return x.Domains
+	}
+	return nil
+}
+
+type SiteDomains struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Names         []string               `protobuf:"bytes,1,rep,name=names,proto3" json:"names,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SiteDomains) Reset() {
+	*x = SiteDomains{}
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[53]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SiteDomains) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SiteDomains) ProtoMessage() {}
+
+func (x *SiteDomains) ProtoReflect() protoreflect.Message {
+	mi := &file_base_tenant_v1_plus_message_proto_msgTypes[53]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SiteDomains.ProtoReflect.Descriptor instead.
+func (*SiteDomains) Descriptor() ([]byte, []int) {
+	return file_base_tenant_v1_plus_message_proto_rawDescGZIP(), []int{53}
+}
+
+func (x *SiteDomains) GetNames() []string {
+	if x != nil {
+		return x.Names
+	}
+	return nil
+}
+
 var File_base_tenant_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_base_tenant_v1_plus_message_proto_rawDesc = "" +
@@ -3971,7 +4387,36 @@ const file_base_tenant_v1_plus_message_proto_rawDesc = "" +
 	"\x11InitTenantRequest\x12\x19\n" +
 	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\x12A\n" +
 	"\x06tenant\x18\x02 \x01(\v2!.api.base.tenant.AddTenantRequestB\x06\xbaH\x03\xc8\x01\x01R\x06tenant\x12#\n" +
-	"\rvalidate_only\x18\x03 \x01(\bR\fvalidateOnlyBJ\n" +
+	"\rvalidate_only\x18\x03 \x01(\bR\fvalidateOnly\"\x89\x01\n" +
+	"\x0fSitePublicReply\x12\x1a\n" +
+	"\btenantID\x18\x01 \x01(\tR\btenantID\x12\x14\n" +
+	"\x05realm\x18\x02 \x01(\tR\x05realm\x12\x12\n" +
+	"\x04name\x18\x03 \x01(\tR\x04name\x120\n" +
+	"\x05brand\x18\x04 \x01(\v2\x1a.api.base.tenant.SiteBrandR\x05brand\"d\n" +
+	"\tSiteBrand\x12\x14\n" +
+	"\x05title\x18\x01 \x01(\tR\x05title\x12\x12\n" +
+	"\x04logo\x18\x02 \x01(\tR\x04logo\x12-\n" +
+	"\x05theme\x18\x03 \x01(\v2\x17.google.protobuf.StructR\x05theme\":\n" +
+	"\x11ManageSiteRequest\x12%\n" +
+	"\btenantID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\btenantID\"\x8d\x01\n" +
+	"\x16EditManagedSiteRequest\x12%\n" +
+	"\btenantID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x0fR\btenantID\x12L\n" +
+	"\bsettings\x18\x02 \x01(\v2(.api.base.tenant.EditSiteSettingsRequestB\x06\xbaH\x03\xc8\x01\x01R\bsettings\"\x8d\x02\n" +
+	"\x11SiteSettingsReply\x12$\n" +
+	"\rdefaultDomain\x18\x01 \x01(\tR\rdefaultDomain\x128\n" +
+	"\toverrides\x18\x02 \x01(\v2\x1a.api.base.tenant.SiteBrandR\toverrides\x128\n" +
+	"\teffective\x18\x03 \x01(\v2\x1a.api.base.tenant.SiteBrandR\teffective\x12$\n" +
+	"\rcustomDomains\x18\x04 \x03(\tR\rcustomDomains\x128\n" +
+	"\tinherited\x18\x05 \x01(\v2\x1a.api.base.tenant.SiteBrandR\tinherited\"\xe7\x01\n" +
+	"\x17EditSiteSettingsRequest\x12#\n" +
+	"\x05title\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01H\x00R\x05title\x88\x01\x01\x12!\n" +
+	"\x04logo\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\xff\aH\x01R\x04logo\x88\x01\x01\x12-\n" +
+	"\x05theme\x18\x06 \x01(\v2\x17.google.protobuf.StructR\x05theme\x126\n" +
+	"\adomains\x18\x05 \x01(\v2\x1c.api.base.tenant.SiteDomainsR\adomainsB\b\n" +
+	"\x06_titleB\a\n" +
+	"\x05_logoJ\x04\b\x03\x10\x04J\x04\b\x04\x10\x05\"4\n" +
+	"\vSiteDomains\x12%\n" +
+	"\x05names\x18\x01 \x03(\tB\x0f\xbaH\f\x92\x01\t\x10 \"\x05r\x03(\xfe\x01R\x05namesBJ\n" +
 	"\x0fapi.base.tenantP\x01Z5github.com/zhixingdx/public/api/base/tenant/v1;tenantb\x06proto3"
 
 var (
@@ -3986,7 +4431,7 @@ func file_base_tenant_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_base_tenant_v1_plus_message_proto_rawDescData
 }
 
-var file_base_tenant_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 50)
+var file_base_tenant_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 57)
 var file_base_tenant_v1_plus_message_proto_goTypes = []any{
 	(*SearchTenantsRequest)(nil),               // 0: api.base.tenant.SearchTenantsRequest
 	(*TenantSearchResult)(nil),                 // 1: api.base.tenant.TenantSearchResult
@@ -4035,23 +4480,30 @@ var file_base_tenant_v1_plus_message_proto_goTypes = []any{
 	(*ActiveTenantPage)(nil),                   // 44: api.base.tenant.ActiveTenantPage
 	(*LookupSupplierBindingsRequest)(nil),      // 45: api.base.tenant.LookupSupplierBindingsRequest
 	(*InitTenantRequest)(nil),                  // 46: api.base.tenant.InitTenantRequest
-	nil,                                        // 47: api.base.tenant.TenantRelationBrief.NameI18nEntry
-	nil,                                        // 48: api.base.tenant.TenantCrossListRow.NameI18nEntry
-	nil,                                        // 49: api.base.tenant.ActiveTenant.NameI18nEntry
-	(*structpb.Struct)(nil),                    // 50: google.protobuf.Struct
-	(*v1.SortOrder)(nil),                       // 51: api.apicommon.SortOrder
-	(*AddTenantRequest)(nil),                   // 52: api.base.tenant.AddTenantRequest
+	(*SitePublicReply)(nil),                    // 47: api.base.tenant.SitePublicReply
+	(*SiteBrand)(nil),                          // 48: api.base.tenant.SiteBrand
+	(*ManageSiteRequest)(nil),                  // 49: api.base.tenant.ManageSiteRequest
+	(*EditManagedSiteRequest)(nil),             // 50: api.base.tenant.EditManagedSiteRequest
+	(*SiteSettingsReply)(nil),                  // 51: api.base.tenant.SiteSettingsReply
+	(*EditSiteSettingsRequest)(nil),            // 52: api.base.tenant.EditSiteSettingsRequest
+	(*SiteDomains)(nil),                        // 53: api.base.tenant.SiteDomains
+	nil,                                        // 54: api.base.tenant.TenantRelationBrief.NameI18nEntry
+	nil,                                        // 55: api.base.tenant.TenantCrossListRow.NameI18nEntry
+	nil,                                        // 56: api.base.tenant.ActiveTenant.NameI18nEntry
+	(*structpb.Struct)(nil),                    // 57: google.protobuf.Struct
+	(*v1.SortOrder)(nil),                       // 58: api.apicommon.SortOrder
+	(*AddTenantRequest)(nil),                   // 59: api.base.tenant.AddTenantRequest
 }
 var file_base_tenant_v1_plus_message_proto_depIdxs = []int32{
 	1,  // 0: api.base.tenant.SearchTenantsReply.data:type_name -> api.base.tenant.TenantSearchResult
 	3,  // 1: api.base.tenant.AccessibleTenantsReply.data:type_name -> api.base.tenant.AccessibleTenant
 	6,  // 2: api.base.tenant.ListJoinOpeningsReply.data:type_name -> api.base.tenant.JoinOpening
 	9,  // 3: api.base.tenant.FailJoinOpeningRequest.opening:type_name -> api.base.tenant.ConfirmJoinOpeningRequest
-	50, // 4: api.base.tenant.Option.extra:type_name -> google.protobuf.Struct
+	57, // 4: api.base.tenant.Option.extra:type_name -> google.protobuf.Struct
 	13, // 5: api.base.tenant.Option.children:type_name -> api.base.tenant.Option
 	13, // 6: api.base.tenant.OptionsReply.data:type_name -> api.base.tenant.Option
 	17, // 7: api.base.tenant.QueryTenantRangeResponse.tenantDetails:type_name -> api.base.tenant.TenantBriefDetail
-	47, // 8: api.base.tenant.TenantRelationBrief.nameI18n:type_name -> api.base.tenant.TenantRelationBrief.NameI18nEntry
+	54, // 8: api.base.tenant.TenantRelationBrief.nameI18n:type_name -> api.base.tenant.TenantRelationBrief.NameI18nEntry
 	19, // 9: api.base.tenant.TenantRelationBriefMultiReply.data:type_name -> api.base.tenant.TenantRelationBrief
 	21, // 10: api.base.tenant.SelectableCoopTenantMultiReply.data:type_name -> api.base.tenant.SelectableCoopTenant
 	26, // 11: api.base.tenant.CoopRelationApprovalChain.steps:type_name -> api.base.tenant.CoopRelationApprovalStep
@@ -4062,17 +4514,25 @@ var file_base_tenant_v1_plus_message_proto_depIdxs = []int32{
 	31, // 16: api.base.tenant.BatchTenantAccessRequest.data:type_name -> api.base.tenant.TenantAccessRequest
 	32, // 17: api.base.tenant.BatchTenantAccessReply.data:type_name -> api.base.tenant.TenantAccessDecision
 	36, // 18: api.base.tenant.HierarchyReply.data:type_name -> api.base.tenant.HierarchyNode
-	48, // 19: api.base.tenant.TenantCrossListRow.nameI18n:type_name -> api.base.tenant.TenantCrossListRow.NameI18nEntry
-	51, // 20: api.base.tenant.QueryCrossTenantPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	51, // 21: api.base.tenant.ListCrossTenantPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	49, // 22: api.base.tenant.ActiveTenant.nameI18n:type_name -> api.base.tenant.ActiveTenant.NameI18nEntry
+	55, // 19: api.base.tenant.TenantCrossListRow.nameI18n:type_name -> api.base.tenant.TenantCrossListRow.NameI18nEntry
+	58, // 20: api.base.tenant.QueryCrossTenantPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	58, // 21: api.base.tenant.ListCrossTenantPortalRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	56, // 22: api.base.tenant.ActiveTenant.nameI18n:type_name -> api.base.tenant.ActiveTenant.NameI18nEntry
 	43, // 23: api.base.tenant.ActiveTenantPage.data:type_name -> api.base.tenant.ActiveTenant
-	52, // 24: api.base.tenant.InitTenantRequest.tenant:type_name -> api.base.tenant.AddTenantRequest
-	25, // [25:25] is the sub-list for method output_type
-	25, // [25:25] is the sub-list for method input_type
-	25, // [25:25] is the sub-list for extension type_name
-	25, // [25:25] is the sub-list for extension extendee
-	0,  // [0:25] is the sub-list for field type_name
+	59, // 24: api.base.tenant.InitTenantRequest.tenant:type_name -> api.base.tenant.AddTenantRequest
+	48, // 25: api.base.tenant.SitePublicReply.brand:type_name -> api.base.tenant.SiteBrand
+	57, // 26: api.base.tenant.SiteBrand.theme:type_name -> google.protobuf.Struct
+	52, // 27: api.base.tenant.EditManagedSiteRequest.settings:type_name -> api.base.tenant.EditSiteSettingsRequest
+	48, // 28: api.base.tenant.SiteSettingsReply.overrides:type_name -> api.base.tenant.SiteBrand
+	48, // 29: api.base.tenant.SiteSettingsReply.effective:type_name -> api.base.tenant.SiteBrand
+	48, // 30: api.base.tenant.SiteSettingsReply.inherited:type_name -> api.base.tenant.SiteBrand
+	57, // 31: api.base.tenant.EditSiteSettingsRequest.theme:type_name -> google.protobuf.Struct
+	53, // 32: api.base.tenant.EditSiteSettingsRequest.domains:type_name -> api.base.tenant.SiteDomains
+	33, // [33:33] is the sub-list for method output_type
+	33, // [33:33] is the sub-list for method input_type
+	33, // [33:33] is the sub-list for extension type_name
+	33, // [33:33] is the sub-list for extension extendee
+	0,  // [0:33] is the sub-list for field type_name
 }
 
 func init() { file_base_tenant_v1_plus_message_proto_init() }
@@ -4093,13 +4553,14 @@ func file_base_tenant_v1_plus_message_proto_init() {
 	file_base_tenant_v1_plus_message_proto_msgTypes[40].OneofWrappers = []any{}
 	file_base_tenant_v1_plus_message_proto_msgTypes[41].OneofWrappers = []any{}
 	file_base_tenant_v1_plus_message_proto_msgTypes[45].OneofWrappers = []any{}
+	file_base_tenant_v1_plus_message_proto_msgTypes[52].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_tenant_v1_plus_message_proto_rawDesc), len(file_base_tenant_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   50,
+			NumMessages:   57,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -47,6 +47,8 @@ const OperationBaseIamPortalPlusGetStaffPolicies = "/api.base.iam.BaseIamPortalP
 const OperationBaseIamPortalPlusGetStaffRole = "/api.base.iam.BaseIamPortalPlus/GetStaffRole"
 const OperationBaseIamPortalPlusGetTenantPolicies = "/api.base.iam.BaseIamPortalPlus/GetTenantPolicies"
 const OperationBaseIamPortalPlusGetTenantPoliciesTree = "/api.base.iam.BaseIamPortalPlus/GetTenantPoliciesTree"
+const OperationBaseIamPortalPlusGetThirdAuthProviderSettings = "/api.base.iam.BaseIamPortalPlus/GetThirdAuthProviderSettings"
+const OperationBaseIamPortalPlusGetThirdAuthURL = "/api.base.iam.BaseIamPortalPlus/GetThirdAuthURL"
 const OperationBaseIamPortalPlusGetTimestamp = "/api.base.iam.BaseIamPortalPlus/GetTimestamp"
 const OperationBaseIamPortalPlusGetUploadCredential = "/api.base.iam.BaseIamPortalPlus/GetUploadCredential"
 const OperationBaseIamPortalPlusGetUserBindStaffs = "/api.base.iam.BaseIamPortalPlus/GetUserBindStaffs"
@@ -61,6 +63,7 @@ const OperationBaseIamPortalPlusOAuthGetUserTenants = "/api.base.iam.BaseIamPort
 const OperationBaseIamPortalPlusQueryAccessibleDepartments = "/api.base.iam.BaseIamPortalPlus/QueryAccessibleDepartments"
 const OperationBaseIamPortalPlusQueryAccessibleStaffs = "/api.base.iam.BaseIamPortalPlus/QueryAccessibleStaffs"
 const OperationBaseIamPortalPlusResetStaffPassword = "/api.base.iam.BaseIamPortalPlus/ResetStaffPassword"
+const OperationBaseIamPortalPlusSaveThirdAuthProvider = "/api.base.iam.BaseIamPortalPlus/SaveThirdAuthProvider"
 const OperationBaseIamPortalPlusThirdOAuthAccessToken = "/api.base.iam.BaseIamPortalPlus/ThirdOAuthAccessToken"
 const OperationBaseIamPortalPlusThirdOAuthProviderAccount = "/api.base.iam.BaseIamPortalPlus/ThirdOAuthProviderAccount"
 const OperationBaseIamPortalPlusThirdOAuthRefreshToken = "/api.base.iam.BaseIamPortalPlus/ThirdOAuthRefreshToken"
@@ -118,6 +121,10 @@ type BaseIamPortalPlusHTTPServer interface {
 	GetTenantPolicies(context.Context, *emptypb.Empty) (*PoliciesMultiReply, error)
 	// GetTenantPoliciesTree 获取租户的权限策略树（受已购模块限制，保留命中节点的祖先链路）
 	GetTenantPoliciesTree(context.Context, *ChildTenantScopeRequest) (*PoliciesTreeReply, error)
+	// GetThirdAuthProviderSettings 查询本单位员工登录应用设置，不返回密钥
+	GetThirdAuthProviderSettings(context.Context, *emptypb.Empty) (*ThirdAuthProviderSettingsReply, error)
+	// GetThirdAuthURL [免鉴权] 发起第三方登录，生成绑定设备和身份域的单次授权地址
+	GetThirdAuthURL(context.Context, *GetThirdAuthURLRequest) (*GetThirdAuthURLReply, error)
 	// GetTimestamp [免鉴权] 获取当前时间戳 秒
 	GetTimestamp(context.Context, *emptypb.Empty) (*v12.Str, error)
 	// GetUploadCredential [免权限] 获取上传凭证
@@ -148,6 +155,8 @@ type BaseIamPortalPlusHTTPServer interface {
 	QueryAccessibleStaffs(context.Context, *QueryStaffPortalCrossTenantRequest) (*StaffPublicMultiReply, error)
 	// ResetStaffPassword 重置本级或受控下级单位员工密码（需管理员操作权限，使用单次 JWE 口令信封）
 	ResetStaffPassword(context.Context, *ResetStaffPasswordRequest) (*v12.Bool, error)
+	// SaveThirdAuthProvider 配置本单位员工登录应用，支持启停和密钥轮换
+	SaveThirdAuthProvider(context.Context, *SaveThirdAuthProviderRequest) (*emptypb.Empty, error)
 	// ThirdOAuthAccessToken [免鉴权] 第三方 OAuth 通过 code 获取 access token
 	ThirdOAuthAccessToken(context.Context, *ThirdOAuthAccessTokenRequest) (*ThirdOAuthTokenResponse, error)
 	// ThirdOAuthProviderAccount [免鉴权] 第三方 OAuth 获取账号信息
@@ -166,6 +175,7 @@ type BaseIamPortalPlusHTTPServer interface {
 
 func RegisterBaseIamPortalPlusHTTPServer(s *http.Server, srv BaseIamPortalPlusHTTPServer) {
 	r := s.Route("/")
+	r.Handle("POST", "/api/base/iam/portal/oauth/third/authorize", _BaseIamPortalPlus_GetThirdAuthURL0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/password/key", _BaseIamPortalPlus_GetPasswordKey0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/portal/staff/userBind", _BaseIamPortalPlus_GetUserBindStaffs0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/staff/platformUser/autoCreate", _BaseIamPortalPlus_AutoCreateStaffForPlatformUser0_HTTP_Handler(srv))
@@ -206,11 +216,32 @@ func RegisterBaseIamPortalPlusHTTPServer(s *http.Server, srv BaseIamPortalPlusHT
 	r.Handle("POST", "/api/base/iam/portal/staff/accessible/query", _BaseIamPortalPlus_QueryAccessibleStaffs0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/staff/listRecords", _BaseIamPortalPlus_ListStaffRecords0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/oauth/user/tenants", _BaseIamPortalPlus_OAuthGetUserTenants0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/iam/portal/thirdAuthProvider/settings", _BaseIamPortalPlus_GetThirdAuthProviderSettings0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/iam/portal/thirdAuthProvider/save", _BaseIamPortalPlus_SaveThirdAuthProvider0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/portal/oauth/third/providers", _BaseIamPortalPlus_ListThirdOAuthProviders0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/oauth/third/accessToken", _BaseIamPortalPlus_ThirdOAuthAccessToken0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/oauth/third/refreshToken", _BaseIamPortalPlus_ThirdOAuthRefreshToken0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/oauth/third/account", _BaseIamPortalPlus_ThirdOAuthProviderAccount0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/portal/oauth/third/loginByCode", _BaseIamPortalPlus_ThirdOAuthStaffLoginByCode0_HTTP_Handler(srv))
+}
+
+func _BaseIamPortalPlus_GetThirdAuthURL0_HTTP_Handler(srv BaseIamPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GetThirdAuthURLRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseIamPortalPlusGetThirdAuthURL)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetThirdAuthURL(ctx, req.(*GetThirdAuthURLRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GetThirdAuthURLReply)
+		return ctx.Result(200, reply)
+	}
 }
 
 func _BaseIamPortalPlus_GetPasswordKey0_HTTP_Handler(srv BaseIamPortalPlusHTTPServer) func(ctx http.Context) error {
@@ -973,6 +1004,44 @@ func _BaseIamPortalPlus_OAuthGetUserTenants0_HTTP_Handler(srv BaseIamPortalPlusH
 	}
 }
 
+func _BaseIamPortalPlus_GetThirdAuthProviderSettings0_HTTP_Handler(srv BaseIamPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in emptypb.Empty
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseIamPortalPlusGetThirdAuthProviderSettings)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetThirdAuthProviderSettings(ctx, req.(*emptypb.Empty))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ThirdAuthProviderSettingsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseIamPortalPlus_SaveThirdAuthProvider0_HTTP_Handler(srv BaseIamPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in SaveThirdAuthProviderRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseIamPortalPlusSaveThirdAuthProvider)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SaveThirdAuthProvider(ctx, req.(*SaveThirdAuthProviderRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*emptypb.Empty)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _BaseIamPortalPlus_ListThirdOAuthProviders0_HTTP_Handler(srv BaseIamPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in emptypb.Empty
@@ -1117,6 +1186,10 @@ type BaseIamPortalPlusHTTPClient interface {
 	GetTenantPolicies(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *PoliciesMultiReply, err error)
 	// GetTenantPoliciesTree 获取租户的权限策略树（受已购模块限制，保留命中节点的祖先链路）
 	GetTenantPoliciesTree(ctx context.Context, req *ChildTenantScopeRequest, opts ...http.CallOption) (rsp *PoliciesTreeReply, err error)
+	// GetThirdAuthProviderSettings 查询本单位员工登录应用设置，不返回密钥
+	GetThirdAuthProviderSettings(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *ThirdAuthProviderSettingsReply, err error)
+	// GetThirdAuthURL [免鉴权] 发起第三方登录，生成绑定设备和身份域的单次授权地址
+	GetThirdAuthURL(ctx context.Context, req *GetThirdAuthURLRequest, opts ...http.CallOption) (rsp *GetThirdAuthURLReply, err error)
 	// GetTimestamp [免鉴权] 获取当前时间戳 秒
 	GetTimestamp(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v12.Str, err error)
 	// GetUploadCredential [免权限] 获取上传凭证
@@ -1147,6 +1220,8 @@ type BaseIamPortalPlusHTTPClient interface {
 	QueryAccessibleStaffs(ctx context.Context, req *QueryStaffPortalCrossTenantRequest, opts ...http.CallOption) (rsp *StaffPublicMultiReply, err error)
 	// ResetStaffPassword 重置本级或受控下级单位员工密码（需管理员操作权限，使用单次 JWE 口令信封）
 	ResetStaffPassword(ctx context.Context, req *ResetStaffPasswordRequest, opts ...http.CallOption) (rsp *v12.Bool, err error)
+	// SaveThirdAuthProvider 配置本单位员工登录应用，支持启停和密钥轮换
+	SaveThirdAuthProvider(ctx context.Context, req *SaveThirdAuthProviderRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	// ThirdOAuthAccessToken [免鉴权] 第三方 OAuth 通过 code 获取 access token
 	ThirdOAuthAccessToken(ctx context.Context, req *ThirdOAuthAccessTokenRequest, opts ...http.CallOption) (rsp *ThirdOAuthTokenResponse, err error)
 	// ThirdOAuthProviderAccount [免鉴权] 第三方 OAuth 获取账号信息
@@ -1589,6 +1664,41 @@ func (c *BaseIamPortalPlusHTTPClientImpl) GetTenantPoliciesTree(ctx context.Cont
 	return &out, nil
 }
 
+// GetThirdAuthProviderSettings 查询本单位员工登录应用设置，不返回密钥
+func (c *BaseIamPortalPlusHTTPClientImpl) GetThirdAuthProviderSettings(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*ThirdAuthProviderSettingsReply, error) {
+	var out ThirdAuthProviderSettingsReply
+	pattern := "/api/base/iam/portal/thirdAuthProvider/settings"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationBaseIamPortalPlusGetThirdAuthProviderSettings),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetThirdAuthURL [免鉴权] 发起第三方登录，生成绑定设备和身份域的单次授权地址
+func (c *BaseIamPortalPlusHTTPClientImpl) GetThirdAuthURL(ctx context.Context, in *GetThirdAuthURLRequest, opts ...http.CallOption) (*GetThirdAuthURLReply, error) {
+	var out GetThirdAuthURLReply
+	pattern := "/api/base/iam/portal/oauth/third/authorize"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseIamPortalPlusGetThirdAuthURL),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // GetTimestamp [免鉴权] 获取当前时间戳 秒
 func (c *BaseIamPortalPlusHTTPClientImpl) GetTimestamp(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v12.Str, error) {
 	var out v12.Str
@@ -1829,6 +1939,24 @@ func (c *BaseIamPortalPlusHTTPClientImpl) ResetStaffPassword(ctx context.Context
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseIamPortalPlusResetStaffPassword),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SaveThirdAuthProvider 配置本单位员工登录应用，支持启停和密钥轮换
+func (c *BaseIamPortalPlusHTTPClientImpl) SaveThirdAuthProvider(ctx context.Context, in *SaveThirdAuthProviderRequest, opts ...http.CallOption) (*emptypb.Empty, error) {
+	var out emptypb.Empty
+	pattern := "/api/base/iam/portal/thirdAuthProvider/save"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseIamPortalPlusSaveThirdAuthProvider),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
