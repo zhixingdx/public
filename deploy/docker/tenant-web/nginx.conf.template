@@ -64,6 +64,7 @@ map $uri $member_identity {
 }
 map $http_x_md_global_app $menu_app {
     default workspace;
+    workspace-app workspace-app;
     personal personal;
     console console;
 }

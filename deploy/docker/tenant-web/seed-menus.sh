@@ -2,6 +2,11 @@
 # 只操作当前本地 Compose 项目的普通租户 IAM，保留平台 IAM 与行业项目授权。
 set -euo pipefail
 cd "$(dirname "$0")"
+case ${1:-web} in
+  web) catalog=menus.sql ;;
+  workspace-app) catalog=../tenant-app/menus.sql ;;
+  *) echo "未知租户菜单类型" >&2; exit 2 ;;
+esac
 compose=(docker compose --env-file ../base/.env.local --env-file .env.local -f ../base/compose.yaml -f compose.yaml --profile extended)
 services=$("${compose[@]}" ps --status running --services | paste -sd, -)
 [[ $services =~ ^[a-zA-Z0-9_,.-]+$ && ,$services, == *,base-iam,* ]] || {
@@ -21,7 +26,7 @@ wait_for_iam() {
 wait_for_iam
 result=$({
   printf "SET @services='%s';\n" "$services"
-  cat menus.sql
+  cat "$catalog"
 } | "${compose[@]}" exec -T identity-mysql sh -ec 'MYSQL_PWD="$(cat /run/db-root)" exec mysql -N -B --default-character-set=utf8mb4 -uroot iam')
 [[ $result =~ ^[0-9]+$ ]] || { echo "租户菜单初始化失败，$result" >&2; exit 1; }
 if [[ $result != 0 ]]; then
