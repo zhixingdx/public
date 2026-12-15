@@ -11,6 +11,7 @@ services:
               - {name: base-iam-members, level: menu, service: base-iam, title: 员工管理, parent_id: app-console, root_id: app-console, path: /system/organization/members, sort: 10, switch: true}
               - {name: base-iam-roles, level: menu, service: base-iam, title: 角色管理, parent_id: app-console, root_id: app-console, path: /system/organization/roles, sort: 20, switch: true}
               - {name: base-iam-staff-record, level: menu, service: base-iam, title: 员工操作记录, parent_id: app-console, root_id: app-console, path: /system/organization/staff-record, sort: 30, switch: true}
+              - {name: base-tenant-relations, level: menu, service: base-tenant, title: 关联单位, parent_id: app-console, root_id: app-console, path: /system/relation/tenant, sort: 35, switch: true}
               - {name: base-static-usage, level: menu, service: base-static, title: 存储用量, parent_id: app-console, root_id: app-console, path: /system/storage/usage, sort: 40, switch: true}
               - {name: base-audit-records, level: menu, service: base-audit, title: 审计记录, parent_id: app-console, root_id: app-console, path: /system/audit/records, sort: 50, switch: true}
               - {name: base-notify-records, level: menu, service: base-notify, title: 通知记录, parent_id: app-console, root_id: app-console, path: /system/notify/records, sort: 60, switch: true}

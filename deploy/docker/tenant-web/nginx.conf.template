@@ -31,6 +31,7 @@ map $uri $content_accept_language {
 }
 map $uri $resource_tenant {
     /api/base/tenant/portal/crossTenant/query $http_x_md_global_tenantid;
+    ~^/api/base/tenant/portal/coop $http_x_md_global_tenantid;
     default "";
     # 员工态业务接口转发当前单位；平台用户与选单位前入口不注入租户标识。
     ~^/api/base/iam/portal/(?:staff/userBind|staff/platformUser/autoCreate|loginByUser)$ "";
@@ -52,7 +53,7 @@ map $uri $resource_realm {
     default default;
     /api/base/tenant/portal/realm/current $profile_realm;
     # 单位目录只使用部署站点的渠道，不接受浏览器指定查询渠道。
-    ~^/api/base/tenant/portal/(?:tenant/(?:accessible/all|children|partner)|crossTenant/query)$ "${TENANT_WEB_REALM}";
+    ~^/api/base/tenant/portal/(?:tenant/(?:accessible/all|children|partner|my/directParents)|crossTenant/query|coop.*)$ "${TENANT_WEB_REALM}";
     /api/base/stat/portal/statQuery/exec "${TENANT_WEB_REALM}";
     ~^/api/base/(?:dataset|static|audit|im|notify|ontology|rag|subscription|wechat)/portal/ $http_x_md_global_realm;
 }
@@ -112,7 +113,11 @@ server {
         set $service base-iam:12006;
         proxy_pass http://$service;
     }
-    location ~ ^/api/base/tenant/portal/(?:realm/current|tenant/(?:info|accessible/all|children|partner)|crossTenant/query)$ {
+    location ~ ^/api/base/tenant/portal/(?:realm/current|tenant/(?:info|accessible/all|children|partner|my/directParents)|crossTenant/query)$ {
+        set $service base-tenant:12017;
+        proxy_pass http://$service;
+    }
+    location ~ ^/api/base/tenant/portal/(?:coop/relation/(?:getTenants|selectableTenants|request/(?:detail|initiate|withdraw|approve)|approval/detail)|coopRelation(?:Request|Approval)/(?:list|count))$ {
         set $service base-tenant:12017;
         proxy_pass http://$service;
     }
