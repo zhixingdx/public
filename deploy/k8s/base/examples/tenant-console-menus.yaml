@@ -8,15 +8,15 @@ services:
             data:
               - {id: app-console, name: app-console, level: app, service: base-iam, title: 租户管理, root_id: app-console, switch: true}
               - {name: base-tenant-info, level: menu, service: base-tenant, title: 单位信息, parent_id: app-console, root_id: app-console, path: /system/tenant, sort: 0, switch: true}
-              - {name: base-iam-members, level: menu, service: base-iam, title: 员工管理, parent_id: app-console, root_id: app-console, path: /system/organization/members, sort: 10, switch: true}
+              - {name: base-iam-members, level: menu, service: base-iam, title: 成员管理, parent_id: app-console, root_id: app-console, path: /system/organization/members, sort: 10, switch: true}
               - {name: base-iam-roles, level: menu, service: base-iam, title: 角色管理, parent_id: app-console, root_id: app-console, path: /system/organization/roles, sort: 20, switch: true}
-              - {name: base-iam-staff-record, level: menu, service: base-iam, title: 员工操作记录, parent_id: app-console, root_id: app-console, path: /system/organization/staff-record, sort: 30, switch: true}
+              - {name: base-iam-staff-record, level: menu, service: base-iam, title: 档案记录, parent_id: app-console, root_id: app-console, path: /system/organization/staff-record, sort: 30, switch: true}
               - {name: base-tenant-relations, level: menu, service: base-tenant, title: 关联单位, parent_id: app-console, root_id: app-console, path: /system/relation/tenant, sort: 35, switch: true}
-              - {name: base-static-usage, level: menu, service: base-static, title: 存储用量, parent_id: app-console, root_id: app-console, path: /system/storage/usage, sort: 40, switch: true}
               - {name: base-audit-records, level: menu, service: base-audit, title: 审计记录, parent_id: app-console, root_id: app-console, path: /system/audit/records, sort: 50, switch: true}
               - {name: base-notify-records, level: menu, service: base-notify, title: 通知记录, parent_id: app-console, root_id: app-console, path: /system/notify/records, sort: 60, switch: true}
-              - {name: base-subscription-overview, level: menu, service: base-subscription, title: 订阅概览, parent_id: app-console, root_id: app-console, path: /system/subscription/overview, sort: 70, switch: true}
-              - {name: base-wechat-miniprograms, level: menu, service: base-wechat, title: 微信小程序, parent_id: app-console, root_id: app-console, path: /system/wechat/miniprograms, sort: 80, switch: true}
+              - {name: base-subscription-overview, level: menu, service: base-subscription, title: 服务概览, parent_id: app-console, root_id: app-console, path: /system/subscription/overview, sort: 70, switch: true}
+              - {name: base-static-usage, level: menu, service: base-static, title: 存储服务, parent_id: app-console, root_id: app-console, path: /system/storage/usage, sort: 75, switch: true}
+              - {name: base-wechat-miniprograms, level: menu, service: base-wechat, title: 接入服务, parent_id: app-console, root_id: app-console, path: /system/wechat/miniprograms, sort: 80, switch: true}
               - {name: base-ontology-catalog, level: menu, service: base-ontology, title: 本体管理, parent_id: app-console, root_id: app-console, path: /system/ontology/catalog, sort: 90, switch: true}
               - {name: base-rag-catalog, level: menu, service: base-rag, title: 检索配置, parent_id: app-console, root_id: app-console, path: /system/rag/catalog, sort: 100, switch: true}
               - {name: base-iam-third-auth-provider, level: menu, service: base-iam, title: 员工登录, parent_id: app-console, root_id: app-console, path: /system/third-auth-provider, sort: 106, switch: true}
