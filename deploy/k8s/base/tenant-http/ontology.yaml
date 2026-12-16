@@ -1,7 +1,15 @@
 scoped:
   GET:
   - action/read/detail
+  - privateCatalog/detail
+  - privateDomain/detail
   POST:
   - action/read/discover
   - action/read/execute
   - agentScope/list
+  - privateCatalog/add
+  - privateCatalog/edit
+  - privateCatalog/list
+  - privateDomain/add
+  - privateDomain/edit
+  - privateDomain/list

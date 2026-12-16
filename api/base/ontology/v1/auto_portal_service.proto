@@ -5,15 +5,76 @@ syntax = "proto3";
 package api.base.ontology;
 
 import "apicommon/v1/common.proto";
+import "base/ontology/v1/auto_message.proto";
+import "base/ontology/v1/auto_portal_message.proto";
 import "google/api/annotations.proto";
 import "google/protobuf/empty.proto";
 
 option go_package = "github.com/zhixingdx/public/api/base/ontology/v1;ontology";
 option java_multiple_files = true;
 option java_package = "api.base.ontology";
+
 service BaseOntologyPortal {
   // 健康检查 Health
   rpc Health(google.protobuf.Empty) returns (api.apicommon.Bool) {
     option (google.api.http) = {get: "/api/base/ontology/portal/health"};
+  }
+
+  // 添加私有本体目录
+  rpc AddPrivateCatalog(AddPrivateCatalogRequest) returns (PrivateCatalogPortalDetailReply) {
+    option (google.api.http) = {
+      post: "/api/base/ontology/portal/privateCatalog/add"
+      body: "*"
+    };
+  }
+
+  // 编辑私有本体目录
+  rpc EditPrivateCatalog(EditPrivateCatalogRequest) returns (PrivateCatalogPortalDetailReply) {
+    option (google.api.http) = {
+      post: "/api/base/ontology/portal/privateCatalog/edit"
+      body: "*"
+    };
+  }
+
+  // 获取私有本体目录详情
+  rpc DetailPrivateCatalog(OnePrivateCatalogRequest) returns (PrivateCatalogPortalDetailReply) {
+    option (google.api.http) = {get: "/api/base/ontology/portal/privateCatalog/detail"};
+  }
+
+  // 获取私有本体目录列表
+  rpc ListPrivateCatalog(ListPrivateCatalogPortalRequest) returns (PrivateCatalogPortalListReply) {
+    option (google.api.http) = {
+      post: "/api/base/ontology/portal/privateCatalog/list"
+      body: "*"
+    };
+  }
+
+  // 添加私有本体领域
+  rpc AddPrivateDomain(AddPrivateDomainRequest) returns (PrivateDomainPortalDetailReply) {
+    option (google.api.http) = {
+      post: "/api/base/ontology/portal/privateDomain/add"
+      body: "*"
+    };
+  }
+
+  // 编辑私有本体领域
+  rpc EditPrivateDomain(EditPrivateDomainRequest) returns (PrivateDomainPortalDetailReply) {
+    option (google.api.http) = {
+      post: "/api/base/ontology/portal/privateDomain/edit"
+      body: "*"
+    };
+  }
+
+  // 获取私有本体领域详情
+  rpc DetailPrivateDomain(OnePrivateDomainRequest) returns (PrivateDomainPortalDetailReply) {
+    option (google.api.http) = {get: "/api/base/ontology/portal/privateDomain/detail"};
+  }
+
+  // 获取私有本体领域列表
+  rpc ListPrivateDomain(ListPrivateDomainPortalRequest) returns (PrivateDomainPortalListReply) {
+    option (google.api.http) = {
+      post: "/api/base/ontology/portal/privateDomain/list"
+      body: "*"
+    };
   }
 }

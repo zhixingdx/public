@@ -19,16 +19,48 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
+const OperationBaseOntologyPortalAddPrivateCatalog = "/api.base.ontology.BaseOntologyPortal/AddPrivateCatalog"
+const OperationBaseOntologyPortalAddPrivateDomain = "/api.base.ontology.BaseOntologyPortal/AddPrivateDomain"
+const OperationBaseOntologyPortalDetailPrivateCatalog = "/api.base.ontology.BaseOntologyPortal/DetailPrivateCatalog"
+const OperationBaseOntologyPortalDetailPrivateDomain = "/api.base.ontology.BaseOntologyPortal/DetailPrivateDomain"
+const OperationBaseOntologyPortalEditPrivateCatalog = "/api.base.ontology.BaseOntologyPortal/EditPrivateCatalog"
+const OperationBaseOntologyPortalEditPrivateDomain = "/api.base.ontology.BaseOntologyPortal/EditPrivateDomain"
 const OperationBaseOntologyPortalHealth = "/api.base.ontology.BaseOntologyPortal/Health"
+const OperationBaseOntologyPortalListPrivateCatalog = "/api.base.ontology.BaseOntologyPortal/ListPrivateCatalog"
+const OperationBaseOntologyPortalListPrivateDomain = "/api.base.ontology.BaseOntologyPortal/ListPrivateDomain"
 
 type BaseOntologyPortalHTTPServer interface {
+	// AddPrivateCatalog 添加私有本体目录
+	AddPrivateCatalog(context.Context, *AddPrivateCatalogRequest) (*PrivateCatalogPortalDetailReply, error)
+	// AddPrivateDomain 添加私有本体领域
+	AddPrivateDomain(context.Context, *AddPrivateDomainRequest) (*PrivateDomainPortalDetailReply, error)
+	// DetailPrivateCatalog 获取私有本体目录详情
+	DetailPrivateCatalog(context.Context, *OnePrivateCatalogRequest) (*PrivateCatalogPortalDetailReply, error)
+	// DetailPrivateDomain 获取私有本体领域详情
+	DetailPrivateDomain(context.Context, *OnePrivateDomainRequest) (*PrivateDomainPortalDetailReply, error)
+	// EditPrivateCatalog 编辑私有本体目录
+	EditPrivateCatalog(context.Context, *EditPrivateCatalogRequest) (*PrivateCatalogPortalDetailReply, error)
+	// EditPrivateDomain 编辑私有本体领域
+	EditPrivateDomain(context.Context, *EditPrivateDomainRequest) (*PrivateDomainPortalDetailReply, error)
 	// Health 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
+	// ListPrivateCatalog 获取私有本体目录列表
+	ListPrivateCatalog(context.Context, *ListPrivateCatalogPortalRequest) (*PrivateCatalogPortalListReply, error)
+	// ListPrivateDomain 获取私有本体领域列表
+	ListPrivateDomain(context.Context, *ListPrivateDomainPortalRequest) (*PrivateDomainPortalListReply, error)
 }
 
 func RegisterBaseOntologyPortalHTTPServer(s *http.Server, srv BaseOntologyPortalHTTPServer) {
 	r := s.Route("/")
 	r.Handle("GET", "/api/base/ontology/portal/health", _BaseOntologyPortal_Health0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/ontology/portal/privateCatalog/add", _BaseOntologyPortal_AddPrivateCatalog0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/ontology/portal/privateCatalog/edit", _BaseOntologyPortal_EditPrivateCatalog0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/ontology/portal/privateCatalog/detail", _BaseOntologyPortal_DetailPrivateCatalog0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/ontology/portal/privateCatalog/list", _BaseOntologyPortal_ListPrivateCatalog0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/ontology/portal/privateDomain/add", _BaseOntologyPortal_AddPrivateDomain0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/ontology/portal/privateDomain/edit", _BaseOntologyPortal_EditPrivateDomain0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/ontology/portal/privateDomain/detail", _BaseOntologyPortal_DetailPrivateDomain0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/ontology/portal/privateDomain/list", _BaseOntologyPortal_ListPrivateDomain0_HTTP_Handler(srv))
 }
 
 func _BaseOntologyPortal_Health0_HTTP_Handler(srv BaseOntologyPortalHTTPServer) func(ctx http.Context) error {
@@ -50,9 +82,177 @@ func _BaseOntologyPortal_Health0_HTTP_Handler(srv BaseOntologyPortalHTTPServer) 
 	}
 }
 
+func _BaseOntologyPortal_AddPrivateCatalog0_HTTP_Handler(srv BaseOntologyPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddPrivateCatalogRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseOntologyPortalAddPrivateCatalog)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddPrivateCatalog(ctx, req.(*AddPrivateCatalogRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PrivateCatalogPortalDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseOntologyPortal_EditPrivateCatalog0_HTTP_Handler(srv BaseOntologyPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditPrivateCatalogRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseOntologyPortalEditPrivateCatalog)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditPrivateCatalog(ctx, req.(*EditPrivateCatalogRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PrivateCatalogPortalDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseOntologyPortal_DetailPrivateCatalog0_HTTP_Handler(srv BaseOntologyPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OnePrivateCatalogRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseOntologyPortalDetailPrivateCatalog)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailPrivateCatalog(ctx, req.(*OnePrivateCatalogRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PrivateCatalogPortalDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseOntologyPortal_ListPrivateCatalog0_HTTP_Handler(srv BaseOntologyPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListPrivateCatalogPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseOntologyPortalListPrivateCatalog)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListPrivateCatalog(ctx, req.(*ListPrivateCatalogPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PrivateCatalogPortalListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseOntologyPortal_AddPrivateDomain0_HTTP_Handler(srv BaseOntologyPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddPrivateDomainRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseOntologyPortalAddPrivateDomain)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddPrivateDomain(ctx, req.(*AddPrivateDomainRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PrivateDomainPortalDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseOntologyPortal_EditPrivateDomain0_HTTP_Handler(srv BaseOntologyPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditPrivateDomainRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseOntologyPortalEditPrivateDomain)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditPrivateDomain(ctx, req.(*EditPrivateDomainRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PrivateDomainPortalDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseOntologyPortal_DetailPrivateDomain0_HTTP_Handler(srv BaseOntologyPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OnePrivateDomainRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseOntologyPortalDetailPrivateDomain)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailPrivateDomain(ctx, req.(*OnePrivateDomainRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PrivateDomainPortalDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseOntologyPortal_ListPrivateDomain0_HTTP_Handler(srv BaseOntologyPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListPrivateDomainPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseOntologyPortalListPrivateDomain)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListPrivateDomain(ctx, req.(*ListPrivateDomainPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PrivateDomainPortalListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
 type BaseOntologyPortalHTTPClient interface {
+	// AddPrivateCatalog 添加私有本体目录
+	AddPrivateCatalog(ctx context.Context, req *AddPrivateCatalogRequest, opts ...http.CallOption) (rsp *PrivateCatalogPortalDetailReply, err error)
+	// AddPrivateDomain 添加私有本体领域
+	AddPrivateDomain(ctx context.Context, req *AddPrivateDomainRequest, opts ...http.CallOption) (rsp *PrivateDomainPortalDetailReply, err error)
+	// DetailPrivateCatalog 获取私有本体目录详情
+	DetailPrivateCatalog(ctx context.Context, req *OnePrivateCatalogRequest, opts ...http.CallOption) (rsp *PrivateCatalogPortalDetailReply, err error)
+	// DetailPrivateDomain 获取私有本体领域详情
+	DetailPrivateDomain(ctx context.Context, req *OnePrivateDomainRequest, opts ...http.CallOption) (rsp *PrivateDomainPortalDetailReply, err error)
+	// EditPrivateCatalog 编辑私有本体目录
+	EditPrivateCatalog(ctx context.Context, req *EditPrivateCatalogRequest, opts ...http.CallOption) (rsp *PrivateCatalogPortalDetailReply, err error)
+	// EditPrivateDomain 编辑私有本体领域
+	EditPrivateDomain(ctx context.Context, req *EditPrivateDomainRequest, opts ...http.CallOption) (rsp *PrivateDomainPortalDetailReply, err error)
 	// Health 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	// ListPrivateCatalog 获取私有本体目录列表
+	ListPrivateCatalog(ctx context.Context, req *ListPrivateCatalogPortalRequest, opts ...http.CallOption) (rsp *PrivateCatalogPortalListReply, err error)
+	// ListPrivateDomain 获取私有本体领域列表
+	ListPrivateDomain(ctx context.Context, req *ListPrivateDomainPortalRequest, opts ...http.CallOption) (rsp *PrivateDomainPortalListReply, err error)
 }
 
 type BaseOntologyPortalHTTPClientImpl struct {
@@ -61,6 +261,112 @@ type BaseOntologyPortalHTTPClientImpl struct {
 
 func NewBaseOntologyPortalHTTPClient(client *http.Client) BaseOntologyPortalHTTPClient {
 	return &BaseOntologyPortalHTTPClientImpl{client}
+}
+
+// AddPrivateCatalog 添加私有本体目录
+func (c *BaseOntologyPortalHTTPClientImpl) AddPrivateCatalog(ctx context.Context, in *AddPrivateCatalogRequest, opts ...http.CallOption) (*PrivateCatalogPortalDetailReply, error) {
+	var out PrivateCatalogPortalDetailReply
+	pattern := "/api/base/ontology/portal/privateCatalog/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseOntologyPortalAddPrivateCatalog),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddPrivateDomain 添加私有本体领域
+func (c *BaseOntologyPortalHTTPClientImpl) AddPrivateDomain(ctx context.Context, in *AddPrivateDomainRequest, opts ...http.CallOption) (*PrivateDomainPortalDetailReply, error) {
+	var out PrivateDomainPortalDetailReply
+	pattern := "/api/base/ontology/portal/privateDomain/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseOntologyPortalAddPrivateDomain),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailPrivateCatalog 获取私有本体目录详情
+func (c *BaseOntologyPortalHTTPClientImpl) DetailPrivateCatalog(ctx context.Context, in *OnePrivateCatalogRequest, opts ...http.CallOption) (*PrivateCatalogPortalDetailReply, error) {
+	var out PrivateCatalogPortalDetailReply
+	pattern := "/api/base/ontology/portal/privateCatalog/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationBaseOntologyPortalDetailPrivateCatalog),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailPrivateDomain 获取私有本体领域详情
+func (c *BaseOntologyPortalHTTPClientImpl) DetailPrivateDomain(ctx context.Context, in *OnePrivateDomainRequest, opts ...http.CallOption) (*PrivateDomainPortalDetailReply, error) {
+	var out PrivateDomainPortalDetailReply
+	pattern := "/api/base/ontology/portal/privateDomain/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationBaseOntologyPortalDetailPrivateDomain),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditPrivateCatalog 编辑私有本体目录
+func (c *BaseOntologyPortalHTTPClientImpl) EditPrivateCatalog(ctx context.Context, in *EditPrivateCatalogRequest, opts ...http.CallOption) (*PrivateCatalogPortalDetailReply, error) {
+	var out PrivateCatalogPortalDetailReply
+	pattern := "/api/base/ontology/portal/privateCatalog/edit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseOntologyPortalEditPrivateCatalog),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditPrivateDomain 编辑私有本体领域
+func (c *BaseOntologyPortalHTTPClientImpl) EditPrivateDomain(ctx context.Context, in *EditPrivateDomainRequest, opts ...http.CallOption) (*PrivateDomainPortalDetailReply, error) {
+	var out PrivateDomainPortalDetailReply
+	pattern := "/api/base/ontology/portal/privateDomain/edit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseOntologyPortalEditPrivateDomain),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
 }
 
 // Health 健康检查 Health
@@ -74,6 +380,42 @@ func (c *BaseOntologyPortalHTTPClientImpl) Health(ctx context.Context, in *empty
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListPrivateCatalog 获取私有本体目录列表
+func (c *BaseOntologyPortalHTTPClientImpl) ListPrivateCatalog(ctx context.Context, in *ListPrivateCatalogPortalRequest, opts ...http.CallOption) (*PrivateCatalogPortalListReply, error) {
+	var out PrivateCatalogPortalListReply
+	pattern := "/api/base/ontology/portal/privateCatalog/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseOntologyPortalListPrivateCatalog),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListPrivateDomain 获取私有本体领域列表
+func (c *BaseOntologyPortalHTTPClientImpl) ListPrivateDomain(ctx context.Context, in *ListPrivateDomainPortalRequest, opts ...http.CallOption) (*PrivateDomainPortalListReply, error) {
+	var out PrivateDomainPortalListReply
+	pattern := "/api/base/ontology/portal/privateDomain/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseOntologyPortalListPrivateDomain),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

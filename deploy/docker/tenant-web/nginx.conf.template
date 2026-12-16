@@ -158,7 +158,7 @@ server {
         set $service base-subscription:12011;
         proxy_pass http://$service;
     }
-    location ~ ^/api/base/ontology/portal/(?:action/read/detail|action/read/discover|action/read/execute|agentScope/list)$ {
+    location ~ ^/api/base/ontology/portal/(?:action/read/detail|action/read/discover|action/read/execute|agentScope/list|private(?:Catalog|Domain)/(?:list|detail|add|edit))$ {
         set $service base-ontology:12016;
         proxy_pass http://$service;
     }

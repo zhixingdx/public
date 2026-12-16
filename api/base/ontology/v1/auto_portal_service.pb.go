@@ -30,23 +30,59 @@ var File_base_ontology_v1_auto_portal_service_proto protoreflect.FileDescriptor
 
 const file_base_ontology_v1_auto_portal_service_proto_rawDesc = "" +
 	"\n" +
-	"*base/ontology/v1/auto_portal_service.proto\x12\x11api.base.ontology\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2u\n" +
+	"*base/ontology/v1/auto_portal_service.proto\x12\x11api.base.ontology\x1a\x19apicommon/v1/common.proto\x1a#base/ontology/v1/auto_message.proto\x1a*base/ontology/v1/auto_portal_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\xff\v\n" +
 	"\x12BaseOntologyPortal\x12_\n" +
-	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"(\x82\xd3\xe4\x93\x02\"\x12 /api/base/ontology/portal/healthBP\n" +
+	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"(\x82\xd3\xe4\x93\x02\"\x12 /api/base/ontology/portal/health\x12\xad\x01\n" +
+	"\x11AddPrivateCatalog\x12+.api.base.ontology.AddPrivateCatalogRequest\x1a2.api.base.ontology.PrivateCatalogPortalDetailReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/base/ontology/portal/privateCatalog/add\x12\xb0\x01\n" +
+	"\x12EditPrivateCatalog\x12,.api.base.ontology.EditPrivateCatalogRequest\x1a2.api.base.ontology.PrivateCatalogPortalDetailReply\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/base/ontology/portal/privateCatalog/edit\x12\xb0\x01\n" +
+	"\x14DetailPrivateCatalog\x12+.api.base.ontology.OnePrivateCatalogRequest\x1a2.api.base.ontology.PrivateCatalogPortalDetailReply\"7\x82\xd3\xe4\x93\x021\x12//api/base/ontology/portal/privateCatalog/detail\x12\xb4\x01\n" +
+	"\x12ListPrivateCatalog\x122.api.base.ontology.ListPrivateCatalogPortalRequest\x1a0.api.base.ontology.PrivateCatalogPortalListReply\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/base/ontology/portal/privateCatalog/list\x12\xa9\x01\n" +
+	"\x10AddPrivateDomain\x12*.api.base.ontology.AddPrivateDomainRequest\x1a1.api.base.ontology.PrivateDomainPortalDetailReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/ontology/portal/privateDomain/add\x12\xac\x01\n" +
+	"\x11EditPrivateDomain\x12+.api.base.ontology.EditPrivateDomainRequest\x1a1.api.base.ontology.PrivateDomainPortalDetailReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/base/ontology/portal/privateDomain/edit\x12\xac\x01\n" +
+	"\x13DetailPrivateDomain\x12*.api.base.ontology.OnePrivateDomainRequest\x1a1.api.base.ontology.PrivateDomainPortalDetailReply\"6\x82\xd3\xe4\x93\x020\x12./api/base/ontology/portal/privateDomain/detail\x12\xb0\x01\n" +
+	"\x11ListPrivateDomain\x121.api.base.ontology.ListPrivateDomainPortalRequest\x1a/.api.base.ontology.PrivateDomainPortalListReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/base/ontology/portal/privateDomain/listBP\n" +
 	"\x11api.base.ontologyP\x01Z9github.com/zhixingdx/public/api/base/ontology/v1;ontologyb\x06proto3"
 
 var file_base_ontology_v1_auto_portal_service_proto_goTypes = []any{
-	(*emptypb.Empty)(nil), // 0: google.protobuf.Empty
-	(*v1.Bool)(nil),       // 1: api.apicommon.Bool
+	(*emptypb.Empty)(nil),                   // 0: google.protobuf.Empty
+	(*AddPrivateCatalogRequest)(nil),        // 1: api.base.ontology.AddPrivateCatalogRequest
+	(*EditPrivateCatalogRequest)(nil),       // 2: api.base.ontology.EditPrivateCatalogRequest
+	(*OnePrivateCatalogRequest)(nil),        // 3: api.base.ontology.OnePrivateCatalogRequest
+	(*ListPrivateCatalogPortalRequest)(nil), // 4: api.base.ontology.ListPrivateCatalogPortalRequest
+	(*AddPrivateDomainRequest)(nil),         // 5: api.base.ontology.AddPrivateDomainRequest
+	(*EditPrivateDomainRequest)(nil),        // 6: api.base.ontology.EditPrivateDomainRequest
+	(*OnePrivateDomainRequest)(nil),         // 7: api.base.ontology.OnePrivateDomainRequest
+	(*ListPrivateDomainPortalRequest)(nil),  // 8: api.base.ontology.ListPrivateDomainPortalRequest
+	(*v1.Bool)(nil),                         // 9: api.apicommon.Bool
+	(*PrivateCatalogPortalDetailReply)(nil), // 10: api.base.ontology.PrivateCatalogPortalDetailReply
+	(*PrivateCatalogPortalListReply)(nil),   // 11: api.base.ontology.PrivateCatalogPortalListReply
+	(*PrivateDomainPortalDetailReply)(nil),  // 12: api.base.ontology.PrivateDomainPortalDetailReply
+	(*PrivateDomainPortalListReply)(nil),    // 13: api.base.ontology.PrivateDomainPortalListReply
 }
 var file_base_ontology_v1_auto_portal_service_proto_depIdxs = []int32{
-	0, // 0: api.base.ontology.BaseOntologyPortal.Health:input_type -> google.protobuf.Empty
-	1, // 1: api.base.ontology.BaseOntologyPortal.Health:output_type -> api.apicommon.Bool
-	1, // [1:2] is the sub-list for method output_type
-	0, // [0:1] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	0,  // 0: api.base.ontology.BaseOntologyPortal.Health:input_type -> google.protobuf.Empty
+	1,  // 1: api.base.ontology.BaseOntologyPortal.AddPrivateCatalog:input_type -> api.base.ontology.AddPrivateCatalogRequest
+	2,  // 2: api.base.ontology.BaseOntologyPortal.EditPrivateCatalog:input_type -> api.base.ontology.EditPrivateCatalogRequest
+	3,  // 3: api.base.ontology.BaseOntologyPortal.DetailPrivateCatalog:input_type -> api.base.ontology.OnePrivateCatalogRequest
+	4,  // 4: api.base.ontology.BaseOntologyPortal.ListPrivateCatalog:input_type -> api.base.ontology.ListPrivateCatalogPortalRequest
+	5,  // 5: api.base.ontology.BaseOntologyPortal.AddPrivateDomain:input_type -> api.base.ontology.AddPrivateDomainRequest
+	6,  // 6: api.base.ontology.BaseOntologyPortal.EditPrivateDomain:input_type -> api.base.ontology.EditPrivateDomainRequest
+	7,  // 7: api.base.ontology.BaseOntologyPortal.DetailPrivateDomain:input_type -> api.base.ontology.OnePrivateDomainRequest
+	8,  // 8: api.base.ontology.BaseOntologyPortal.ListPrivateDomain:input_type -> api.base.ontology.ListPrivateDomainPortalRequest
+	9,  // 9: api.base.ontology.BaseOntologyPortal.Health:output_type -> api.apicommon.Bool
+	10, // 10: api.base.ontology.BaseOntologyPortal.AddPrivateCatalog:output_type -> api.base.ontology.PrivateCatalogPortalDetailReply
+	10, // 11: api.base.ontology.BaseOntologyPortal.EditPrivateCatalog:output_type -> api.base.ontology.PrivateCatalogPortalDetailReply
+	10, // 12: api.base.ontology.BaseOntologyPortal.DetailPrivateCatalog:output_type -> api.base.ontology.PrivateCatalogPortalDetailReply
+	11, // 13: api.base.ontology.BaseOntologyPortal.ListPrivateCatalog:output_type -> api.base.ontology.PrivateCatalogPortalListReply
+	12, // 14: api.base.ontology.BaseOntologyPortal.AddPrivateDomain:output_type -> api.base.ontology.PrivateDomainPortalDetailReply
+	12, // 15: api.base.ontology.BaseOntologyPortal.EditPrivateDomain:output_type -> api.base.ontology.PrivateDomainPortalDetailReply
+	12, // 16: api.base.ontology.BaseOntologyPortal.DetailPrivateDomain:output_type -> api.base.ontology.PrivateDomainPortalDetailReply
+	13, // 17: api.base.ontology.BaseOntologyPortal.ListPrivateDomain:output_type -> api.base.ontology.PrivateDomainPortalListReply
+	9,  // [9:18] is the sub-list for method output_type
+	0,  // [0:9] is the sub-list for method input_type
+	0,  // [0:0] is the sub-list for extension type_name
+	0,  // [0:0] is the sub-list for extension extendee
+	0,  // [0:0] is the sub-list for field type_name
 }
 
 func init() { file_base_ontology_v1_auto_portal_service_proto_init() }
@@ -54,6 +90,8 @@ func file_base_ontology_v1_auto_portal_service_proto_init() {
 	if File_base_ontology_v1_auto_portal_service_proto != nil {
 		return
 	}
+	file_base_ontology_v1_auto_message_proto_init()
+	file_base_ontology_v1_auto_portal_message_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

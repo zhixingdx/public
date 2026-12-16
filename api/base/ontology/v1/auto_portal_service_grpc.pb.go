@@ -24,7 +24,15 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	BaseOntologyPortal_Health_FullMethodName = "/api.base.ontology.BaseOntologyPortal/Health"
+	BaseOntologyPortal_Health_FullMethodName               = "/api.base.ontology.BaseOntologyPortal/Health"
+	BaseOntologyPortal_AddPrivateCatalog_FullMethodName    = "/api.base.ontology.BaseOntologyPortal/AddPrivateCatalog"
+	BaseOntologyPortal_EditPrivateCatalog_FullMethodName   = "/api.base.ontology.BaseOntologyPortal/EditPrivateCatalog"
+	BaseOntologyPortal_DetailPrivateCatalog_FullMethodName = "/api.base.ontology.BaseOntologyPortal/DetailPrivateCatalog"
+	BaseOntologyPortal_ListPrivateCatalog_FullMethodName   = "/api.base.ontology.BaseOntologyPortal/ListPrivateCatalog"
+	BaseOntologyPortal_AddPrivateDomain_FullMethodName     = "/api.base.ontology.BaseOntologyPortal/AddPrivateDomain"
+	BaseOntologyPortal_EditPrivateDomain_FullMethodName    = "/api.base.ontology.BaseOntologyPortal/EditPrivateDomain"
+	BaseOntologyPortal_DetailPrivateDomain_FullMethodName  = "/api.base.ontology.BaseOntologyPortal/DetailPrivateDomain"
+	BaseOntologyPortal_ListPrivateDomain_FullMethodName    = "/api.base.ontology.BaseOntologyPortal/ListPrivateDomain"
 )
 
 // BaseOntologyPortalClient is the client API for BaseOntologyPortal service.
@@ -33,6 +41,22 @@ const (
 type BaseOntologyPortalClient interface {
 	// 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
+	// 添加私有本体目录
+	AddPrivateCatalog(ctx context.Context, in *AddPrivateCatalogRequest, opts ...grpc.CallOption) (*PrivateCatalogPortalDetailReply, error)
+	// 编辑私有本体目录
+	EditPrivateCatalog(ctx context.Context, in *EditPrivateCatalogRequest, opts ...grpc.CallOption) (*PrivateCatalogPortalDetailReply, error)
+	// 获取私有本体目录详情
+	DetailPrivateCatalog(ctx context.Context, in *OnePrivateCatalogRequest, opts ...grpc.CallOption) (*PrivateCatalogPortalDetailReply, error)
+	// 获取私有本体目录列表
+	ListPrivateCatalog(ctx context.Context, in *ListPrivateCatalogPortalRequest, opts ...grpc.CallOption) (*PrivateCatalogPortalListReply, error)
+	// 添加私有本体领域
+	AddPrivateDomain(ctx context.Context, in *AddPrivateDomainRequest, opts ...grpc.CallOption) (*PrivateDomainPortalDetailReply, error)
+	// 编辑私有本体领域
+	EditPrivateDomain(ctx context.Context, in *EditPrivateDomainRequest, opts ...grpc.CallOption) (*PrivateDomainPortalDetailReply, error)
+	// 获取私有本体领域详情
+	DetailPrivateDomain(ctx context.Context, in *OnePrivateDomainRequest, opts ...grpc.CallOption) (*PrivateDomainPortalDetailReply, error)
+	// 获取私有本体领域列表
+	ListPrivateDomain(ctx context.Context, in *ListPrivateDomainPortalRequest, opts ...grpc.CallOption) (*PrivateDomainPortalListReply, error)
 }
 
 type baseOntologyPortalClient struct {
@@ -53,12 +77,108 @@ func (c *baseOntologyPortalClient) Health(ctx context.Context, in *emptypb.Empty
 	return out, nil
 }
 
+func (c *baseOntologyPortalClient) AddPrivateCatalog(ctx context.Context, in *AddPrivateCatalogRequest, opts ...grpc.CallOption) (*PrivateCatalogPortalDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PrivateCatalogPortalDetailReply)
+	err := c.cc.Invoke(ctx, BaseOntologyPortal_AddPrivateCatalog_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseOntologyPortalClient) EditPrivateCatalog(ctx context.Context, in *EditPrivateCatalogRequest, opts ...grpc.CallOption) (*PrivateCatalogPortalDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PrivateCatalogPortalDetailReply)
+	err := c.cc.Invoke(ctx, BaseOntologyPortal_EditPrivateCatalog_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseOntologyPortalClient) DetailPrivateCatalog(ctx context.Context, in *OnePrivateCatalogRequest, opts ...grpc.CallOption) (*PrivateCatalogPortalDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PrivateCatalogPortalDetailReply)
+	err := c.cc.Invoke(ctx, BaseOntologyPortal_DetailPrivateCatalog_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseOntologyPortalClient) ListPrivateCatalog(ctx context.Context, in *ListPrivateCatalogPortalRequest, opts ...grpc.CallOption) (*PrivateCatalogPortalListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PrivateCatalogPortalListReply)
+	err := c.cc.Invoke(ctx, BaseOntologyPortal_ListPrivateCatalog_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseOntologyPortalClient) AddPrivateDomain(ctx context.Context, in *AddPrivateDomainRequest, opts ...grpc.CallOption) (*PrivateDomainPortalDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PrivateDomainPortalDetailReply)
+	err := c.cc.Invoke(ctx, BaseOntologyPortal_AddPrivateDomain_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseOntologyPortalClient) EditPrivateDomain(ctx context.Context, in *EditPrivateDomainRequest, opts ...grpc.CallOption) (*PrivateDomainPortalDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PrivateDomainPortalDetailReply)
+	err := c.cc.Invoke(ctx, BaseOntologyPortal_EditPrivateDomain_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseOntologyPortalClient) DetailPrivateDomain(ctx context.Context, in *OnePrivateDomainRequest, opts ...grpc.CallOption) (*PrivateDomainPortalDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PrivateDomainPortalDetailReply)
+	err := c.cc.Invoke(ctx, BaseOntologyPortal_DetailPrivateDomain_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseOntologyPortalClient) ListPrivateDomain(ctx context.Context, in *ListPrivateDomainPortalRequest, opts ...grpc.CallOption) (*PrivateDomainPortalListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PrivateDomainPortalListReply)
+	err := c.cc.Invoke(ctx, BaseOntologyPortal_ListPrivateDomain_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // BaseOntologyPortalServer is the server API for BaseOntologyPortal service.
 // All implementations must embed UnimplementedBaseOntologyPortalServer
 // for forward compatibility.
 type BaseOntologyPortalServer interface {
 	// 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
+	// 添加私有本体目录
+	AddPrivateCatalog(context.Context, *AddPrivateCatalogRequest) (*PrivateCatalogPortalDetailReply, error)
+	// 编辑私有本体目录
+	EditPrivateCatalog(context.Context, *EditPrivateCatalogRequest) (*PrivateCatalogPortalDetailReply, error)
+	// 获取私有本体目录详情
+	DetailPrivateCatalog(context.Context, *OnePrivateCatalogRequest) (*PrivateCatalogPortalDetailReply, error)
+	// 获取私有本体目录列表
+	ListPrivateCatalog(context.Context, *ListPrivateCatalogPortalRequest) (*PrivateCatalogPortalListReply, error)
+	// 添加私有本体领域
+	AddPrivateDomain(context.Context, *AddPrivateDomainRequest) (*PrivateDomainPortalDetailReply, error)
+	// 编辑私有本体领域
+	EditPrivateDomain(context.Context, *EditPrivateDomainRequest) (*PrivateDomainPortalDetailReply, error)
+	// 获取私有本体领域详情
+	DetailPrivateDomain(context.Context, *OnePrivateDomainRequest) (*PrivateDomainPortalDetailReply, error)
+	// 获取私有本体领域列表
+	ListPrivateDomain(context.Context, *ListPrivateDomainPortalRequest) (*PrivateDomainPortalListReply, error)
 	mustEmbedUnimplementedBaseOntologyPortalServer()
 }
 
@@ -71,6 +191,30 @@ type UnimplementedBaseOntologyPortalServer struct{}
 
 func (UnimplementedBaseOntologyPortalServer) Health(context.Context, *emptypb.Empty) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method Health not implemented")
+}
+func (UnimplementedBaseOntologyPortalServer) AddPrivateCatalog(context.Context, *AddPrivateCatalogRequest) (*PrivateCatalogPortalDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddPrivateCatalog not implemented")
+}
+func (UnimplementedBaseOntologyPortalServer) EditPrivateCatalog(context.Context, *EditPrivateCatalogRequest) (*PrivateCatalogPortalDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditPrivateCatalog not implemented")
+}
+func (UnimplementedBaseOntologyPortalServer) DetailPrivateCatalog(context.Context, *OnePrivateCatalogRequest) (*PrivateCatalogPortalDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailPrivateCatalog not implemented")
+}
+func (UnimplementedBaseOntologyPortalServer) ListPrivateCatalog(context.Context, *ListPrivateCatalogPortalRequest) (*PrivateCatalogPortalListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListPrivateCatalog not implemented")
+}
+func (UnimplementedBaseOntologyPortalServer) AddPrivateDomain(context.Context, *AddPrivateDomainRequest) (*PrivateDomainPortalDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddPrivateDomain not implemented")
+}
+func (UnimplementedBaseOntologyPortalServer) EditPrivateDomain(context.Context, *EditPrivateDomainRequest) (*PrivateDomainPortalDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditPrivateDomain not implemented")
+}
+func (UnimplementedBaseOntologyPortalServer) DetailPrivateDomain(context.Context, *OnePrivateDomainRequest) (*PrivateDomainPortalDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailPrivateDomain not implemented")
+}
+func (UnimplementedBaseOntologyPortalServer) ListPrivateDomain(context.Context, *ListPrivateDomainPortalRequest) (*PrivateDomainPortalListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListPrivateDomain not implemented")
 }
 func (UnimplementedBaseOntologyPortalServer) mustEmbedUnimplementedBaseOntologyPortalServer() {}
 func (UnimplementedBaseOntologyPortalServer) testEmbeddedByValue()                            {}
@@ -111,6 +255,150 @@ func _BaseOntologyPortal_Health_Handler(srv interface{}, ctx context.Context, de
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseOntologyPortal_AddPrivateCatalog_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddPrivateCatalogRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseOntologyPortalServer).AddPrivateCatalog(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseOntologyPortal_AddPrivateCatalog_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseOntologyPortalServer).AddPrivateCatalog(ctx, req.(*AddPrivateCatalogRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseOntologyPortal_EditPrivateCatalog_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditPrivateCatalogRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseOntologyPortalServer).EditPrivateCatalog(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseOntologyPortal_EditPrivateCatalog_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseOntologyPortalServer).EditPrivateCatalog(ctx, req.(*EditPrivateCatalogRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseOntologyPortal_DetailPrivateCatalog_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OnePrivateCatalogRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseOntologyPortalServer).DetailPrivateCatalog(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseOntologyPortal_DetailPrivateCatalog_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseOntologyPortalServer).DetailPrivateCatalog(ctx, req.(*OnePrivateCatalogRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseOntologyPortal_ListPrivateCatalog_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListPrivateCatalogPortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseOntologyPortalServer).ListPrivateCatalog(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseOntologyPortal_ListPrivateCatalog_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseOntologyPortalServer).ListPrivateCatalog(ctx, req.(*ListPrivateCatalogPortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseOntologyPortal_AddPrivateDomain_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddPrivateDomainRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseOntologyPortalServer).AddPrivateDomain(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseOntologyPortal_AddPrivateDomain_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseOntologyPortalServer).AddPrivateDomain(ctx, req.(*AddPrivateDomainRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseOntologyPortal_EditPrivateDomain_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditPrivateDomainRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseOntologyPortalServer).EditPrivateDomain(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseOntologyPortal_EditPrivateDomain_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseOntologyPortalServer).EditPrivateDomain(ctx, req.(*EditPrivateDomainRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseOntologyPortal_DetailPrivateDomain_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OnePrivateDomainRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseOntologyPortalServer).DetailPrivateDomain(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseOntologyPortal_DetailPrivateDomain_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseOntologyPortalServer).DetailPrivateDomain(ctx, req.(*OnePrivateDomainRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseOntologyPortal_ListPrivateDomain_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListPrivateDomainPortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseOntologyPortalServer).ListPrivateDomain(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseOntologyPortal_ListPrivateDomain_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseOntologyPortalServer).ListPrivateDomain(ctx, req.(*ListPrivateDomainPortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // BaseOntologyPortal_ServiceDesc is the grpc.ServiceDesc for BaseOntologyPortal service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -121,6 +409,38 @@ var BaseOntologyPortal_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Health",
 			Handler:    _BaseOntologyPortal_Health_Handler,
+		},
+		{
+			MethodName: "AddPrivateCatalog",
+			Handler:    _BaseOntologyPortal_AddPrivateCatalog_Handler,
+		},
+		{
+			MethodName: "EditPrivateCatalog",
+			Handler:    _BaseOntologyPortal_EditPrivateCatalog_Handler,
+		},
+		{
+			MethodName: "DetailPrivateCatalog",
+			Handler:    _BaseOntologyPortal_DetailPrivateCatalog_Handler,
+		},
+		{
+			MethodName: "ListPrivateCatalog",
+			Handler:    _BaseOntologyPortal_ListPrivateCatalog_Handler,
+		},
+		{
+			MethodName: "AddPrivateDomain",
+			Handler:    _BaseOntologyPortal_AddPrivateDomain_Handler,
+		},
+		{
+			MethodName: "EditPrivateDomain",
+			Handler:    _BaseOntologyPortal_EditPrivateDomain_Handler,
+		},
+		{
+			MethodName: "DetailPrivateDomain",
+			Handler:    _BaseOntologyPortal_DetailPrivateDomain_Handler,
+		},
+		{
+			MethodName: "ListPrivateDomain",
+			Handler:    _BaseOntologyPortal_ListPrivateDomain_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
