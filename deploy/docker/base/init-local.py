@@ -127,6 +127,41 @@ def prepare_tenant_identity(root):
     write(root / "init.sql", "\n".join(sql) + "\n")
 
 
+def configure_official_tenant(root, phone=""):
+    """为新旧工作台的业务 IAM 补齐官方单位。口令独立，重启不覆盖部署者的种子。"""
+    path = root / "tenant-identity/iam/config.local.yaml"
+    content = path.read_text()
+    if not content.lstrip().startswith("{"):
+        return  # 自定义 YAML 由部署者维护。
+    config = json.loads(content)
+    extra = config["extra"]
+    seeds = extra.setdefault("initTenants", {"data": []})
+    if not isinstance(seeds, dict) or set(seeds) != {"data"}:
+        return
+    for item in seeds["data"]:
+        if str(item.get("id")) == "10000":
+            if item.get("kind") != "official" or item.get("realm", "default") != "default":
+                raise SystemExit("业务 IAM 租户 10000 已配置为其他类型或渠道，无法初始化官方单位。")
+            return
+    if not phone:
+        login = (root / "iam/login.local.yaml").read_text()
+        match = re.search(r"""(?m)^\s*adminPhone:\s*['"]?([0-9]{6,15})['"]?\s*$""", login)
+        if not match:
+            return  # 等待首次配置管理员手机号。
+        phone = match[1]
+    if not re.fullmatch(r"[0-9]{6,15}", phone):
+        raise SystemExit("OIPIVOT_OFFICIAL_ADMIN_PHONE 需填写 6 至 15 位数字。")
+    seeds["data"].append({
+        "id": "10000", "name": "官方单位", "realm": "default", "kind": "official",
+        "timezone": "Asia/Shanghai", "adminPhone": phone, "adminPassword": secrets.token_urlsafe(24),
+        "tenantModules": ["admin"], "staffRoles": ["admin"],
+    })
+    with tempfile.TemporaryDirectory(dir=path.parent) as staging:
+        tmp = Path(staging) / path.name
+        write(tmp, json.dumps(config, ensure_ascii=False, indent=2), path.stat().st_mode & 0o777)
+        tmp.replace(path)
+
+
 def prepare_management(root):
     """扩展现有本机项目时只补齐这些服务的独立库和密钥。"""
     passwords = {name: secrets.token_hex(24) for name in ("artifact", "static", "hydra", "temporal")}
@@ -315,6 +350,7 @@ def main():
             root.mkdir()
             prepare_tenant_identity(root)
             root.rename(tenant_identity)
+    configure_official_tenant(target, os.getenv("OIPIVOT_OFFICIAL_ADMIN_PHONE", ""))
     if not (target / "management").exists():
         os.umask(0o077)
         with tempfile.TemporaryDirectory(dir=target) as staging:

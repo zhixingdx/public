@@ -30,6 +30,8 @@ deploy/docker/base/start.sh all
 
 扩展服务的覆盖配置位于 `.local/extended/<服务>/config.yaml`（`base-*` 使用短名如 `device`，`shared-*` 使用部署名如 `shared-ai`）。各数据库账号和微信字段密钥首次随机生成并保留。`base-device` 仅开放内网 gRPC（`:10020`）并默认允许 `shared-facility` 调用，租户终端台账与在线统计经由 `shared-facility`（员工与设备均使用 Manage `:11113`）提供。CRDT 默认沿用文档归属服务名 `shared-resource:10108`，同时放行平台与租户本机来源。RTC 音视频、OpenIM、微信、短信、设备云、支付渠道、模型推理、向量检索及统计查询源，按对应功能填写自己的服务地址与授权。媒体处理任务还需在 Artifact 登记处理器及限于 `base-analysis` 前缀的调用策略。编辑后从相同入口重新启动，必要时执行 `docker compose restart <服务>` 以重新加载配置。
 
+业务 IAM 通过 `.local/tenant-identity/iam/config.local.yaml` 的 `extra.initTenants.data` 初始化官方单位 `10000`（`kind=official`、`realm=default`），与平台租户 `1000` 分开。首次初始化可通过环境变量 `OIPIVOT_OFFICIAL_ADMIN_PHONE` 指定管理员手机号，未设置时使用 `.local/iam/login.local.yaml` 中已配置的管理员手机号，口令独立生成。再次运行保留已有种子。已有本机部署重新运行初始化并重启 `base-iam` 后生效。使用自定义 YAML 或外部租户种子时请在对应来源维护官方单位。
+
 新建平台租户的时区默认为 `Asia/Shanghai`。升级现有部署时，检查 `.local/iam/login.local.yaml` 的 `extra.initTenants.data[].timezone` 是否已填写该单位的 IANA 时区。
 
 `shared-ai` 的外部 HTTP 请求默认只允许公网目标。需要访问私有服务时，在 `.local/extended/shared-ai/config.yaml` 的 `extra.privateTargets` 中，以该服务的完整域名为键、允许的私网 CIDR 列表为值。旧版生成的 `{"object-store": ["9000"]}` 需删除或替换为实际部署值。

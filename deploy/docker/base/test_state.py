@@ -68,6 +68,39 @@ def create_minimal_core_material(root):
     write("dataset/config.local.yaml", db_config("dataset"))
 
 
+class OfficialTenantTest(unittest.TestCase):
+    def test_business_iam_upgrade(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            login = root / "iam/login.local.yaml"
+            login.parent.mkdir()
+            login.write_text(INIT_LOCAL.login_template("platform-password"))
+            config = root / "tenant-identity/iam/config.local.yaml"
+            config.parent.mkdir(parents=True)
+            original = {"extra": {"initTenants": {"data": [{"id": "existing"}]}}, "data": {"secret": "existing"}}
+            config.write_text(json.dumps(original))
+            config.chmod(0o444)
+            INIT_LOCAL.configure_official_tenant(root)
+            self.assertEqual(json.loads(config.read_text()), original)
+            configure_login(login, login.read_text(), "13800000000")
+            INIT_LOCAL.configure_official_tenant(root)
+            result = json.loads(config.read_text())
+            self.assertEqual(result["data"], original["data"])
+            existing, official = result["extra"]["initTenants"]["data"]
+            self.assertEqual(existing, {"id": "existing"})
+            self.assertEqual((official["id"], official["kind"], official["realm"]), ("10000", "official", "default"))
+            self.assertEqual(official["adminPhone"], "13800000000")
+            self.assertNotEqual(official["adminPassword"], "platform-password")
+            INIT_LOCAL.configure_official_tenant(root, "13900000000")
+            self.assertEqual(json.loads(config.read_text()), result)
+            self.assertNotIn("10000", login.read_text())
+            official["kind"] = "normal"
+            config.chmod(0o600)
+            config.write_text(json.dumps(result))
+            with self.assertRaises(SystemExit):
+                INIT_LOCAL.configure_official_tenant(root)
+
+
 class LoginPermissionsTest(unittest.TestCase):
     def test_generated_and_legacy_login_remain_readable_to_container(self):
         template = INIT_LOCAL.login_template("fixture-password")
