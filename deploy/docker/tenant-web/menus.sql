@@ -20,7 +20,8 @@ INSERT INTO menu_seed VALUES
   ('base-ontology-catalog', '本体管理', 'base-ontology', 'app-console', '/system/ontology/catalog', 110, 1),
   ('base-rag-catalog', '检索配置', 'base-rag', 'app-console', '/system/rag/catalog', 120, 1),
   ('base-stat-count', '统计查询', 'base-stat', 'app-console', '/system/stat/count', 130, 0),
-  ('shared-resource-library', '资源管理', 'shared-resource', 'app-console', '/system/resources', 140, 1),
+  -- 资源服务只登记授权分组，管理端页面由行业项目提供。
+  ('shared-resource-library', '资源管理', 'shared-resource', 'app-console', NULL, 140, 1),
   ('shared-facility-buildings', '场地管理', 'shared-facility', 'app-console', '/system/assets/buildings', 150, 1),
   ('shared-facility-equipments', '普通设备', 'shared-facility', 'app-console', '/system/assets/equipments', 160, 1),
   ('shared-facility-registration', '预注册', 'shared-facility', 'app-console', '/system/assets/device-pre-reg', 170, 1),
@@ -722,7 +723,8 @@ SET @conflict = (
       LEFT JOIN policies other ON other.root_id=r.id AND other.id<>m.id
         AND (other.path=s.path OR (s.path LIKE '/system/%' AND other.path=CONCAT('/admin',s.path)))
     WHERE m.level<>'menu' OR m.service<>s.service OR NOT(m.root_id <=> r.id) OR NOT(m.parent_id <=> r.id)
-       OR NOT (m.path <=> s.path OR (s.path LIKE '/system/%' AND m.path <=> CONCAT('/admin',s.path)))
+       OR NOT (m.path <=> s.path OR (s.name='shared-resource-library' AND m.path IN ('/system/resources','/admin/system/resources'))
+         OR (COALESCE(s.path,'') LIKE '/system/%' AND m.path <=> CONCAT('/admin',s.path)))
        OR other.id IS NOT NULL
     UNION ALL
     SELECT a.policy FROM action_seed a JOIN policies m ON m.name=a.menu
