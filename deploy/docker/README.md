@@ -1,5 +1,7 @@
 # OIPivot Docker 部署包
 
+工作台通知依赖 base-im 和 [本地 OpenIM](openim/README.md)。
+
 业务方可在公共仓的 `deploy/docker/` 直接运行以下命令，或在固定版本的部署包中运行。需要 Docker（支持 linux/amd64）、支持 `config --no-env-resolution` 的 Docker Compose、Bash、Python 3.9 或以上版本、OpenSSL、mkcert 和 curl，并能通过 HTTPS 从默认镜像仓库 `registry.cn-gdgz1.ctyun.cn` 拉取镜像。首次启动前执行 `mkcert -install`，让本机浏览器信任本地证书。平台与租户页面使用已编译的公开镜像。MySQL 初始化只分配库和账号，各后端启动时创建自己的表、索引并读取业务种子。
 
 ```sh

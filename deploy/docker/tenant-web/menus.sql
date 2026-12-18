@@ -51,6 +51,7 @@ INSERT INTO menu_seed VALUES
   ('shared-ai-libraries', '知识库管理', 'shared-ai', 'app-console', '/system/ai/libraries', 420, 1),
   ('shared-ai-speech', '语音与数字人', 'shared-ai', 'app-console', '/system/ai/speech', 430, 1),
   ('base-user-account', '账号安全', 'base-user', 'app-personal', '/workspace/account', 10, 1),
+  ('personal-approval', '审批中心', 'shared-approval', 'app-personal', '/workspace/audit', 15, 1),
   ('personal-console', '单位管理台', 'base-iam', 'app-personal', '/admin', 20, 1),
   ('personal-switch-tenant', '切换单位', 'base-iam', 'app-personal', '_action:switch-tenant', 30, 1),
   ('personal-logout', '退出登录', 'base-iam', 'app-personal', '_action:logout', 40, 1);

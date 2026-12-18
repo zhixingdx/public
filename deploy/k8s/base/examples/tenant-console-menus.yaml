@@ -28,3 +28,4 @@ services:
               - {name: base-tenant-profile, level: menu, service: base-tenant, title: 租户资料, parent_id: app-workspace, root_id: app-workspace, path: /workspace/tenant/profile, sort: 20, switch: true}
               - {id: app-personal, name: app-personal, level: app, service: base-iam, title: 个人菜单, root_id: app-personal, switch: true}
               - {name: base-user-account, level: menu, service: base-user, title: 账号安全, parent_id: app-personal, root_id: app-personal, path: /workspace/account, sort: 10, switch: true}
+              - {name: personal-approval, level: menu, service: shared-approval, title: 审批中心, parent_id: app-personal, root_id: app-personal, path: /workspace/audit, sort: 15, switch: true}

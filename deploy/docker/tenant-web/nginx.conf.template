@@ -96,6 +96,29 @@ server {
     proxy_set_header X-Md-Global-Identity $member_identity;
     proxy_hide_header Set-Cookie;
     location = /env.json { alias /tmp/oipivot-web-env.json; }
+    # 工作台只开放 SDK 同步和已读所需的接口。管理员授权、注册与系统发信由 base-im 通过内网完成。
+    location ~ ^/openim/api/(?:user/get_users_info|friend/get_(?:incremental_friends|full_friend_user_ids)|group/get_(?:incremental_join_groups|full_join_group_ids|incremental_group_members_batch|full_group_member_user_ids)|conversation/get_(?:incremental_conversations|not_notify_conversation_ids|conversations_has_read_and_max_seq)|jssdk/get_(?:active_)?conversations|msg/mark_conversation_as_read)$ {
+        limit_except POST { deny all; }
+        set $im_api openim-api:10002;
+        rewrite ^/openim/api/(.*)$ /$1 break;
+        proxy_set_header Content-Type $http_content_type;
+        proxy_set_header token $http_token;
+        proxy_set_header operationID $http_operationid;
+        proxy_pass http://$im_api;
+    }
+    location = /openim/ws {
+        # 网关不可用时，默认的 upstream 错误日志会包含握手令牌。
+        error_log /dev/stderr crit;
+        set $im_gateway openim-msggateway:10001;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Sec-WebSocket-Key $http_sec_websocket_key;
+        proxy_set_header Sec-WebSocket-Version $http_sec_websocket_version;
+        proxy_read_timeout 90s;
+        proxy_pass http://$im_gateway/$is_args$args;
+    }
+    location /openim/ { return 404; }
     location = /modules.json {
         root /etc/oipivot;
         try_files $uri @empty_modules;

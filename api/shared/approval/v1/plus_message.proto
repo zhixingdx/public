@@ -72,6 +72,10 @@ message ApprovalListRequest {
   }];
   string processID = 4 [(buf.validate.field).string = {max_bytes: 63}];
   string state = 5 [(buf.validate.field).string = {max_len: 31}];
+  // 标题子串；申请时间为毫秒，含两端。
+  string titleLike = 6 [(buf.validate.field).string = {max_len: 511}];
+  optional int64 createTimeGte = 7;
+  optional int64 createTimeLte = 8;
 }
 
 message ApprovalDetailRequest {
@@ -93,12 +97,20 @@ message ApprovalView {
   int64 createdAt = 9;
   repeated string allowedActions = 10;
   google.protobuf.Struct values = 11;
+  string applicantName = 12;
+  string applicantAvatar = 13;
+  int64 updateTime = 14;
+  // 仅用于实时资料缺失时回显，历史单据可能为空。
+  string applicantNameSnap = 15;
+  string applicantAvatarSnap = 16;
 }
 
 message ApprovalListReply {
   repeated ApprovalView data = 1;
   map<string, google.protobuf.Struct> schemas = 2;
   bool hasMore = 3;
+  // 当前员工在查询条件下的总条数，分页前统计。
+  int64 count = 4;
 }
 
 message ApprovalRecordView {
@@ -111,12 +123,26 @@ message ApprovalRecordView {
   int64 occurredAt = 7;
   int64 round = 8;
   int64 sequence = 9;
+  string operatorName = 10;
+  string operatorAvatar = 11;
+  string operatorNameSnap = 12;
+  string operatorAvatarSnap = 13;
+}
+
+// 审批流程中仅展示员工身份与头像，不外发 IAM 联系资料或角色。
+message ApprovalApprover {
+  string id = 1;
+  string name = 2;
+  string realName = 3;
+  string avatar = 4;
 }
 
 message ApprovalDetailView {
   ApprovalView approval = 1;
   google.protobuf.Struct schema = 2;
   repeated ApprovalRecordView records = 3;
+  // 仅待审核的详情返回，动作提交仍须实时鉴权。
+  repeated ApprovalApprover authorizedApprovers = 4;
 }
 
 message SourceApprovalRequest {

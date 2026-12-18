@@ -1,0 +1,189 @@
+name: oipivot-openim
+
+# 存储和内部 RPC 使用独立网络，不发布任何宿主机端口。
+x-server: &server
+  image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-openim-server@sha256:a63ae3481749c13b89e44e0640107e0ddcc2be263ecc079813975f82ff953875
+  platform: linux/amd64
+  user: "65532"
+  restart: unless-stopped
+  cap_drop: [ALL]
+  environment: &config
+    GOMAXPROCS: "2"
+    IMENV_MONGODB_ADDRESS: openim-mongo:27017
+    IMENV_MONGODB_DATABASE: local-openim
+    IMENV_MONGODB_AUTHSOURCE: local-openim
+    IMENV_MONGODB_USERNAME: openim
+    IMENV_MONGODB_PASSWORD: ${OPENIM_MONGO_PASSWORD:?}
+    IMENV_REDIS_ADDRESS: openim-redis:6379
+    IMENV_REDIS_PASSWORD: ${OPENIM_REDIS_PASSWORD:?}
+    IMENV_KAFKA_ADDRESS: openim-kafka:9092
+    IMENV_DISCOVERY_ETCD_ADDRESS: openim-etcd:2379
+    IMENV_SHARE_SECRET: ${OPENIM_SECRET:?}
+    IMENV_LOG_ISSTDOUT: "true"
+    IMENV_LOG_REMAINLOGLEVEL: "3"
+    IMENV_LOG_STORAGELOCATION: /tmp/openim
+    IMENV_WEBHOOKS_URL: http://base-im:13018/callbacks/openim
+    IMENV_WEBHOOKS_BEFORESENDSINGLEMSG_ENABLE: "true"
+    IMENV_WEBHOOKS_BEFORESENDSINGLEMSG_FAILEDCONTINUE: "false"
+    IMENV_WEBHOOKS_BEFORESENDGROUPMSG_ENABLE: "true"
+    IMENV_WEBHOOKS_BEFORESENDGROUPMSG_FAILEDCONTINUE: "false"
+    IMENV_WEBHOOKS_BEFOREMSGMODIFY_ENABLE: "true"
+    IMENV_WEBHOOKS_BEFOREMSGMODIFY_FAILEDCONTINUE: "false"
+  depends_on:
+    openim-mongo: {condition: service_healthy}
+    openim-kafka: {condition: service_healthy}
+    openim-etcd: {condition: service_started}
+    openim-redis: {condition: service_started}
+
+x-bridge: &bridge
+  default: {gw_priority: 1}
+  base: {}
+
+services:
+  openim-mongo:
+    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-mongo@sha256:1a9a2788f42f574f0f937c9c0c981fe84140a2b6bcb2777d9edcb7896ef19b97
+    platform: linux/amd64
+    restart: unless-stopped
+    command: [mongod, --bind_ip_all, --wiredTigerCacheSizeGB, "0.25"]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: ${OPENIM_MONGO_ROOT:?}
+      OPENIM_MONGO_PASSWORD: ${OPENIM_MONGO_PASSWORD:?}
+      MONGO_INITDB_DATABASE: local-openim
+    volumes:
+      - mongo:/data/db
+      - ./mongo-init.js:/docker-entrypoint-initdb.d/openim.js:ro
+    healthcheck:
+      test: [CMD-SHELL, 'mongosh --quiet --eval "db.adminCommand({ping:1}).ok" --host openim-mongo >/dev/null']
+      interval: 10s
+      timeout: 8s
+      retries: 20
+
+  openim-redis:
+    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-redis:7.4.2@sha256:6c62fe34d420b3f0e72f912b50f99c3e99d6ec8c8ac6bfe1015b3535d301e7b8
+    platform: linux/amd64
+    restart: unless-stopped
+    command: [redis-server, --appendonly, "yes", --requirepass, "${OPENIM_REDIS_PASSWORD:?}"]
+    volumes: [redis:/data]
+
+  openim-etcd:
+    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-etcd@sha256:10547c8120e9d954bb992e59cc33466c23321ec284096be87538a431bcc629ff
+    platform: linux/amd64
+    restart: unless-stopped
+    entrypoint: [/usr/local/bin/etcd]
+    command: [--name=node, --data-dir=/volume/data, --listen-client-urls=http://0.0.0.0:2379, --advertise-client-urls=http://openim-etcd:2379, --auto-compaction-retention=1h]
+    volumes: [etcd:/volume]
+
+  openim-kafka:
+    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-kafka@sha256:5862db4a63a6dd7d46fd14771b10a1b39e069c2c47f17d8e4640f960720a0ead
+    platform: linux/amd64
+    restart: unless-stopped
+    environment:
+      KAFKA_NODE_ID: "1"
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://openim-kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "1"
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_LOG_RETENTION_HOURS: "168"
+      KAFKA_LOG_RETENTION_BYTES: "536870912"
+      KAFKA_LOG_SEGMENT_BYTES: "67108864"
+      KAFKA_HEAP_OPTS: -Xmx384m -Xms128m
+    volumes: [kafka:/var/lib/kafka/data]
+    healthcheck:
+      test: [CMD-SHELL, 'bash -ec "true > /dev/tcp/localhost/9092"']
+      interval: 5s
+      retries: 40
+
+  openim-minio:
+    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-minio:RELEASE.2025-04-22T22-12-26Z@sha256:b76e28ad674bf58d312a11c4a60572f0fb243b42203e2a3a267b53b4e68f563e
+    platform: linux/amd64
+    command: [server, /data]
+    restart: unless-stopped
+    environment:
+      MINIO_ROOT_USER: openim
+      MINIO_ROOT_PASSWORD: ${OPENIM_MINIO_PASSWORD:?}
+    volumes: [objects:/data]
+
+  openim-api:
+    <<: *server
+    entrypoint: [/openim-server/_output/bin/platforms/linux/amd64/openim-api]
+    command: [-c, /openim-server/config]
+    networks: *bridge
+
+  openim-crontask:
+    <<: *server
+    entrypoint: [/openim-server/_output/bin/platforms/linux/amd64/openim-crontask]
+    command: [-c, /openim-server/config]
+
+  openim-msggateway:
+    <<: *server
+    entrypoint: [/openim-server/_output/bin/platforms/linux/amd64/openim-msggateway]
+    command: [-c, /openim-server/config]
+    networks: *bridge
+
+  openim-msgtransfer:
+    <<: *server
+    entrypoint: [/openim-server/_output/bin/platforms/linux/amd64/openim-msgtransfer]
+    command: [-c, /openim-server/config]
+
+  openim-push:
+    <<: *server
+    entrypoint: [/openim-server/_output/bin/platforms/linux/amd64/openim-push]
+    command: [-c, /openim-server/config]
+
+  openim-rpc-auth:
+    <<: *server
+    entrypoint: [/openim-server/_output/bin/platforms/linux/amd64/openim-rpc-auth]
+    command: [-c, /openim-server/config]
+
+  openim-rpc-conversation:
+    <<: *server
+    entrypoint: [/openim-server/_output/bin/platforms/linux/amd64/openim-rpc-conversation]
+    command: [-c, /openim-server/config]
+
+  openim-rpc-friend:
+    <<: *server
+    entrypoint: [/openim-server/_output/bin/platforms/linux/amd64/openim-rpc-friend]
+    command: [-c, /openim-server/config]
+
+  openim-rpc-group:
+    <<: *server
+    entrypoint: [/openim-server/_output/bin/platforms/linux/amd64/openim-rpc-group]
+    command: [-c, /openim-server/config]
+
+  openim-rpc-msg:
+    <<: *server
+    entrypoint: [/openim-server/_output/bin/platforms/linux/amd64/openim-rpc-msg]
+    command: [-c, /openim-server/config]
+    networks: *bridge
+
+  openim-rpc-third:
+    <<: *server
+    entrypoint: [/openim-server/_output/bin/platforms/linux/amd64/openim-rpc-third]
+    command: [-c, /openim-server/config]
+    environment:
+      <<: *config
+      IMENV_MINIO_INTERNALADDRESS: openim-minio:9000
+      IMENV_MINIO_EXTERNALADDRESS: http://openim-minio:9000
+      IMENV_MINIO_ACCESSKEYID: openim
+      IMENV_MINIO_SECRETACCESSKEY: ${OPENIM_MINIO_PASSWORD:?}
+
+  openim-rpc-user:
+    <<: *server
+    entrypoint: [/openim-server/_output/bin/platforms/linux/amd64/openim-rpc-user]
+    command: [-c, /openim-server/config]
+
+networks:
+  base: {external: true, name: "${OIPIVOT_NETWORK:-oipivot-base_default}"}
+volumes:
+  mongo:
+  kafka:
+  etcd:
+  redis:
+  objects:
