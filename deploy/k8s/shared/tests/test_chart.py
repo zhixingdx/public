@@ -28,6 +28,20 @@ class SharedChartTest(unittest.TestCase):
                 self.assertEqual(services["shared-member"], "shared-member.dev-shared.svc.cluster.local:10114")
 
 
+    def test_elearning_has_only_internal_grpc(self):
+        rendered = subprocess.check_output([
+            "helm", "template", "shared", str(CHART), "-n", "dev-shared",
+            "--set", "services.elearning.enabled=true",
+            "--set", "services.elearning.config.extra.ownerService=test-bff",
+            "--set", "gateway.managed=false",
+        ], text=True)
+        docs = {d["metadata"]["name"]: d for d in yaml.safe_load_all(rendered) if d}
+        cfg = yaml.safe_load(docs["shared-elearning-config"]["data"]["config.yaml"])
+        self.assertEqual(cfg["extra"]["ownerService"], "test-bff")
+        self.assertEqual(cfg["services"]["base-tenant"], "base-tenant.dev-base.svc.cluster.local:10017")
+        service = next(doc for doc in yaml.safe_load_all(rendered) if doc and doc["kind"] == "Service")
+        self.assertEqual([p["port"] for p in service["spec"]["ports"]], [10206])
+
     def test_content_tenant_routes(self):
         rendered = subprocess.check_output([
             "helm", "template", "shared", str(CHART), "-n", "dev-shared",

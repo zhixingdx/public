@@ -24,7 +24,7 @@ deploy/docker/base/start.sh all
 | --- | --- |
 | 指定 `base-*`、`shared-*` 或 `platform-base-iam` | 所选服务与 Compose 声明的依赖 |
 | 无参数 | 平台管理门户、audit、safe、user、tenant、iam、dataset、static、artifact |
-| `all` | 工作台及全部 32 个后端。扩展 `base-*` 为 analysis、crdt、device、im、notify、ontology、rag、rtc、stat、subscription、wechat、workflow；扩展 `shared-*` 为 ai、approval、calendar、comment、content、facility、frontend、member、operations、payment、resource、task |
+| `all` | 工作台及全部 33 个后端。扩展 `base-*` 为 analysis、crdt、device、im、notify、ontology、rag、rtc、stat、subscription、wechat、workflow。扩展 `shared-*` 为 ai、approval、calendar、comment、content、elearning、facility、frontend、member、operations、payment、resource、task |
 
 `deploy/docker/base/.env.local` 可设置 `OIPIVOT_TAG`、`OIPIVOT_REGISTRY` 和 `PLATFORM_PORT`。使用与目标镜像版本对应的仓库配置和迁移。单个服务的 release 标签仅对该服务有效。开发机只向回环地址发布工作台端口，其他服务可从同一 Compose 网络按服务名及各自 README 中的端口访问。管理和租户 HTTP 接口需要对应的 IAM，在单服务联调时按需同时启动工作台或通过 `deploy/docker/tenant-web/start.sh [--extended | all | base-* | shared-* ...]` 一并拉起租户宿主。
 

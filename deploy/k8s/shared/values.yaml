@@ -39,6 +39,10 @@ services:
     enabled: false
     image: "" # 使用已拆分 Manage 和 Portal 监听器的运营镜像
     config: {}
+  elearning:
+    enabled: false
+    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/shared-elearning:dev
+    config: {extra: {ownerService: edu-bff}}
   content:
     enabled: false
     image: "" # 使用已拆分员工 Manage 与消费 Portal 的内容服务镜像

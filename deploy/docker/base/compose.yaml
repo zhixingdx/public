@@ -272,6 +272,16 @@ services:
       temporal: {condition: service_healthy}
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-comment/config.yaml:/etc/oipivot/comment/zz.local.yaml:ro
+  shared-elearning:
+    <<: *service
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-elearning:${OIPIVOT_TAG:-dev}
+    depends_on:
+      base-audit: {condition: service_started}
+      base-tenant: {condition: service_started}
+      base-im: {condition: service_started}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-elearning/config.yaml:/etc/oipivot/elearning/zz.local.yaml:ro
   shared-content:
     <<: *service
     profiles: [extended]

@@ -1,0 +1,81 @@
+syntax = "proto3";
+
+package api.shared.elearning;
+
+import "shared/elearning/v1/plus_message.proto";
+
+option go_package = "github.com/zhixingdx/public/api/shared/elearning/v1;elearning";
+option java_multiple_files = true;
+option java_package = "api.shared.elearning";
+
+// 仅允许已授权的行业服务通过内网 gRPC 调用。由调用方完成员工操作权限校验，
+// 当前租户与员工取自可信 metadata。作品与个人操作在服务内独立校验归属。
+// 课程及课次的业务扩展封装在 attributes 中，浏览者不接收共享名单。
+service SharedElearningManagePlus {
+  // 查询已授权的课程与直播。
+  rpc ListAccessibleCourse(CourseFilter) returns (CoursePage);
+  // 查看已授权课程并登记浏览。
+  rpc DetailAccessibleCourse(ResourceKey) returns (Course);
+  // 刷新课程播放信息，不重复计次。
+  rpc RefreshAccessibleCourse(ResourceKey) returns (Course);
+  // 获取直播中的授权播放地址。
+  rpc GetLessonStreams(ResourceKey) returns (StreamList);
+  // 分页查询可见的课次留言。
+  rpc ListAccessibleComment(CommentFilter) returns (CommentPage);
+  // 收藏已授权课程。
+  rpc FavoriteCourse(ResourceKey) returns (ActionReply);
+  // 取消本人收藏。
+  rpc UnfavoriteCourse(ResourceKey) returns (ActionReply);
+  // 以当前员工身份提交课次留言。
+  rpc AddMyLessonComment(AddCommentRequest) returns (Comment);
+  // 启动课次观看计时。
+  rpc OpenAccessibleLessonEngagement(OpenSessionRequest) returns (Session);
+  // 验证序列并累计有效观看时长。
+  rpc ReportAccessibleLessonEngagement(SignalRequest) returns (Receipt);
+  // 幂等关闭当前观看会话。
+  rpc CloseAccessibleLessonEngagement(CloseSessionRequest) returns (Receipt);
+  // 查询本人的可见收藏。
+  rpc ListMyFavoriteCourse(CourseFilter) returns (CoursePage);
+  // 查询当前单位可管理课程。
+  rpc ListCourseCrossTenant(CourseFilter) returns (CoursePage);
+  // 读取当前单位管理详情与共享范围。
+  rpc DetailCourseCrossTenant(ResourceKey) returns (Course);
+  // 批量读取归属单位的课程。
+  rpc MultiCourse(CourseKeys) returns (Courses);
+  // 获取本单位管理课次。
+  rpc DetailLesson(ResourceKey) returns (Lesson);
+  // 查询归属单位的课次参与名册。
+  rpc ListLessonEngagement(ParticipantFilter) returns (ParticipantPage);
+  // 汇总课次观看统计。
+  rpc GetLessonEngagementStatistics(LessonKey) returns (EngagementStatistics);
+  // 查询课次留言或授权的群讨论记录。
+  rpc GetLessonDiscussion(DiscussionFilter) returns (DiscussionPage);
+  // 记录审计后导出课次参与记录。
+  rpc ExportLessonEngagement(ExportRequest) returns (ExportReply);
+  // 创建当前单位课程及有序课次。
+  rpc AddCourse(WriteCourseRequest) returns (Course);
+  // 维护本单位课程、课次和共享范围。
+  rpc EditCourse(WriteCourseRequest) returns (Course);
+  // 重新校验受众并启用课程。
+  rpc EnableCourse(CourseKeys) returns (AffectedReply);
+  // 停用课程并收回访问。
+  rpc DisableCourse(CourseKeys) returns (AffectedReply);
+  // 维护本单位课次。
+  rpc EditLesson(LessonInput) returns (Lesson);
+  // 恢复本单位课次留言。
+  rpc EnableOneComment(ResourceKey) returns (Comment);
+  // 隐藏本单位课次留言。
+  rpc DisableOneComment(ResourceKey) returns (Comment);
+  // 保存本人员工草稿。
+  rpc AddMyCourseDraft(WriteCourseRequest) returns (Course);
+  // 修改本人草稿。
+  rpc EditMyCourseDraft(WriteCourseRequest) returns (Course);
+  // 发布本人草稿或向已发布课程追加本人资料。
+  rpc PublishMyCourseDraft(PublishDraftRequest) returns (ActionReply);
+  // 查询本人的已发布作品。
+  rpc QueryMyCourse(CourseFilter) returns (Courses);
+  // 校验课次访问并返回归属和业务扩展。
+  rpc ResolveAccessibleLesson(ResourceKey) returns (LessonContext);
+  // 校验课次管理权并返回归属和业务扩展。
+  rpc ResolveManagedLesson(ResourceKey) returns (LessonContext);
+}

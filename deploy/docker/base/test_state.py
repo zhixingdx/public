@@ -211,6 +211,15 @@ class LocalServiceConfigTest(unittest.TestCase):
             self.assertEqual(path.read_text(), original)
 
 
+    def test_elearning_owner_is_bound_at_first_setup(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            with patch.dict("os.environ", ELEARNING_OWNER_SERVICE="client-bff"):
+                INIT_LOCAL.initialize_extended(root, ("shared-elearning",))
+            INIT_LOCAL.initialize_extended(root, ("shared-elearning",))
+            cfg = json.loads((root / "extended/shared-elearning/config.yaml").read_text())
+            self.assertEqual(cfg["extra"]["ownerService"], "client-bff")
+
 class ExtendedServicesUpgradeTest(unittest.TestCase):
     def test_fresh_initialize_extended_generates_all_device_and_shared_services(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -291,7 +300,7 @@ class ExtendedServicesUpgradeTest(unittest.TestCase):
             self.assertEqual(custom_ontology.read_text(), custom_yaml)
 
             for added in ("device", "shared-ai", "shared-approval", "shared-calendar", "shared-comment",
-                          "shared-content", "shared-facility", "shared-frontend", "shared-member", "shared-operations",
+                          "shared-content", "shared-elearning", "shared-facility", "shared-frontend", "shared-member", "shared-operations",
                           "shared-payment", "shared-resource", "shared-task"):
                 self.assertTrue((root / "extended" / added / "config.yaml").is_file(), added)
 

@@ -241,6 +241,8 @@ def prepare_extended(folder, name):
         extra = {"auditProducer": {"unscopedTenant": "1000"}}
         if name in PROJECT_EXTENDED_SERVICES:
             extra["project"] = "oipivot-local"
+        if name == "shared-elearning":
+            extra["ownerService"] = os.getenv("ELEARNING_OWNER_SERVICE", "edu-bff")
         if name == "analysis":
             extra["artifact"] = {"targetProfileCode": "platform-files", "targetKeyPrefix": "base-analysis"}
         if name == "device":
