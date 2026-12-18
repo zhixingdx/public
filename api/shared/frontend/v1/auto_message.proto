@@ -543,6 +543,53 @@ message ActivateAppVersionRequest {
   string expectedPublishedVersionID = 2 [(buf.validate.field).string = {min_len: 1}];
 }
 
+message AppDomainDetailReply {
+  // ID
+  string id = 1;
+  // 所属应用
+  string appID = 16;
+  // 归一化访问域名
+  string domain = 17;
+  // 固定主域名
+  bool primaryDomain = 18;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // 边
+}
+
+message AppDomainMultiReply {
+  repeated AppDomainDetailReply data = 1;
+}
+
+message AppDomainListReply {
+  // 数据
+  repeated AppDomainDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneAppDomainRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiAppDomainRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
 message AppVersionDetailReply {
   // ID
   string id = 1;

@@ -2157,6 +2157,328 @@ func (x *ActivateAppVersionRequest) GetExpectedPublishedVersionID() string {
 	return ""
 }
 
+type AppDomainDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 所属应用
+	AppID string `protobuf:"bytes,16,opt,name=appID,proto3" json:"appID,omitempty"`
+	// 归一化访问域名
+	Domain string `protobuf:"bytes,17,opt,name=domain,proto3" json:"domain,omitempty"`
+	// 固定主域名
+	PrimaryDomain bool `protobuf:"varint,18,opt,name=primaryDomain,proto3" json:"primaryDomain,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	// 创建人
+	CreatorByStaff *string `protobuf:"bytes,220,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
+	// 更新人
+	UpdaterByStaff *string `protobuf:"bytes,221,opt,name=updaterByStaff,proto3,oneof" json:"updaterByStaff,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *AppDomainDetailReply) Reset() {
+	*x = AppDomainDetailReply{}
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AppDomainDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AppDomainDetailReply) ProtoMessage() {}
+
+func (x *AppDomainDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AppDomainDetailReply.ProtoReflect.Descriptor instead.
+func (*AppDomainDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *AppDomainDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *AppDomainDetailReply) GetAppID() string {
+	if x != nil {
+		return x.AppID
+	}
+	return ""
+}
+
+func (x *AppDomainDetailReply) GetDomain() string {
+	if x != nil {
+		return x.Domain
+	}
+	return ""
+}
+
+func (x *AppDomainDetailReply) GetPrimaryDomain() bool {
+	if x != nil {
+		return x.PrimaryDomain
+	}
+	return false
+}
+
+func (x *AppDomainDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *AppDomainDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+func (x *AppDomainDetailReply) GetCreatorByStaff() string {
+	if x != nil && x.CreatorByStaff != nil {
+		return *x.CreatorByStaff
+	}
+	return ""
+}
+
+func (x *AppDomainDetailReply) GetUpdaterByStaff() string {
+	if x != nil && x.UpdaterByStaff != nil {
+		return *x.UpdaterByStaff
+	}
+	return ""
+}
+
+type AppDomainMultiReply struct {
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	Data          []*AppDomainDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AppDomainMultiReply) Reset() {
+	*x = AppDomainMultiReply{}
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AppDomainMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AppDomainMultiReply) ProtoMessage() {}
+
+func (x *AppDomainMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AppDomainMultiReply.ProtoReflect.Descriptor instead.
+func (*AppDomainMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *AppDomainMultiReply) GetData() []*AppDomainDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type AppDomainListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*AppDomainDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AppDomainListReply) Reset() {
+	*x = AppDomainListReply{}
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AppDomainListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AppDomainListReply) ProtoMessage() {}
+
+func (x *AppDomainListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AppDomainListReply.ProtoReflect.Descriptor instead.
+func (*AppDomainListReply) Descriptor() ([]byte, []int) {
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *AppDomainListReply) GetData() []*AppDomainDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *AppDomainListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *AppDomainListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *AppDomainListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *AppDomainListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneAppDomainRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneAppDomainRequest) Reset() {
+	*x = OneAppDomainRequest{}
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneAppDomainRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneAppDomainRequest) ProtoMessage() {}
+
+func (x *OneAppDomainRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneAppDomainRequest.ProtoReflect.Descriptor instead.
+func (*OneAppDomainRequest) Descriptor() ([]byte, []int) {
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *OneAppDomainRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiAppDomainRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiAppDomainRequest) Reset() {
+	*x = MultiAppDomainRequest{}
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiAppDomainRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiAppDomainRequest) ProtoMessage() {}
+
+func (x *MultiAppDomainRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiAppDomainRequest.ProtoReflect.Descriptor instead.
+func (*MultiAppDomainRequest) Descriptor() ([]byte, []int) {
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *MultiAppDomainRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
 type AppVersionDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -2217,7 +2539,7 @@ type AppVersionDetailReply struct {
 
 func (x *AppVersionDetailReply) Reset() {
 	*x = AppVersionDetailReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[17]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2229,7 +2551,7 @@ func (x *AppVersionDetailReply) String() string {
 func (*AppVersionDetailReply) ProtoMessage() {}
 
 func (x *AppVersionDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[17]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2242,7 +2564,7 @@ func (x *AppVersionDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppVersionDetailReply.ProtoReflect.Descriptor instead.
 func (*AppVersionDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{17}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *AppVersionDetailReply) GetId() string {
@@ -2436,7 +2758,7 @@ type AppVersionMultiReply struct {
 
 func (x *AppVersionMultiReply) Reset() {
 	*x = AppVersionMultiReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[18]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2448,7 +2770,7 @@ func (x *AppVersionMultiReply) String() string {
 func (*AppVersionMultiReply) ProtoMessage() {}
 
 func (x *AppVersionMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[18]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2461,7 +2783,7 @@ func (x *AppVersionMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppVersionMultiReply.ProtoReflect.Descriptor instead.
 func (*AppVersionMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{18}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *AppVersionMultiReply) GetData() []*AppVersionDetailReply {
@@ -2525,7 +2847,7 @@ type AppVersionRowsItem struct {
 
 func (x *AppVersionRowsItem) Reset() {
 	*x = AppVersionRowsItem{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[19]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2537,7 +2859,7 @@ func (x *AppVersionRowsItem) String() string {
 func (*AppVersionRowsItem) ProtoMessage() {}
 
 func (x *AppVersionRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[19]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2550,7 +2872,7 @@ func (x *AppVersionRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppVersionRowsItem.ProtoReflect.Descriptor instead.
 func (*AppVersionRowsItem) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{19}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *AppVersionRowsItem) GetId() string {
@@ -2723,7 +3045,7 @@ type AppVersionRowsReply struct {
 
 func (x *AppVersionRowsReply) Reset() {
 	*x = AppVersionRowsReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[20]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2735,7 +3057,7 @@ func (x *AppVersionRowsReply) String() string {
 func (*AppVersionRowsReply) ProtoMessage() {}
 
 func (x *AppVersionRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[20]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2748,7 +3070,7 @@ func (x *AppVersionRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppVersionRowsReply.ProtoReflect.Descriptor instead.
 func (*AppVersionRowsReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{20}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *AppVersionRowsReply) GetData() []*AppVersionRowsItem {
@@ -2776,7 +3098,7 @@ type AppVersionListReply struct {
 
 func (x *AppVersionListReply) Reset() {
 	*x = AppVersionListReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[21]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2788,7 +3110,7 @@ func (x *AppVersionListReply) String() string {
 func (*AppVersionListReply) ProtoMessage() {}
 
 func (x *AppVersionListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[21]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2801,7 +3123,7 @@ func (x *AppVersionListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppVersionListReply.ProtoReflect.Descriptor instead.
 func (*AppVersionListReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{21}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *AppVersionListReply) GetData() []*AppVersionRowsItem {
@@ -2853,7 +3175,7 @@ type AppVersionPublicDetailReply struct {
 
 func (x *AppVersionPublicDetailReply) Reset() {
 	*x = AppVersionPublicDetailReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[22]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2865,7 +3187,7 @@ func (x *AppVersionPublicDetailReply) String() string {
 func (*AppVersionPublicDetailReply) ProtoMessage() {}
 
 func (x *AppVersionPublicDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[22]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2878,7 +3200,7 @@ func (x *AppVersionPublicDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppVersionPublicDetailReply.ProtoReflect.Descriptor instead.
 func (*AppVersionPublicDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{22}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *AppVersionPublicDetailReply) GetLogo() string {
@@ -2911,7 +3233,7 @@ type AppVersionPublicMultiReply struct {
 
 func (x *AppVersionPublicMultiReply) Reset() {
 	*x = AppVersionPublicMultiReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[23]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2923,7 +3245,7 @@ func (x *AppVersionPublicMultiReply) String() string {
 func (*AppVersionPublicMultiReply) ProtoMessage() {}
 
 func (x *AppVersionPublicMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[23]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2936,7 +3258,7 @@ func (x *AppVersionPublicMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppVersionPublicMultiReply.ProtoReflect.Descriptor instead.
 func (*AppVersionPublicMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{23}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *AppVersionPublicMultiReply) GetData() []*AppVersionPublicDetailReply {
@@ -2959,7 +3281,7 @@ type AppVersionPublicListReply struct {
 
 func (x *AppVersionPublicListReply) Reset() {
 	*x = AppVersionPublicListReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[24]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2971,7 +3293,7 @@ func (x *AppVersionPublicListReply) String() string {
 func (*AppVersionPublicListReply) ProtoMessage() {}
 
 func (x *AppVersionPublicListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[24]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2984,7 +3306,7 @@ func (x *AppVersionPublicListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppVersionPublicListReply.ProtoReflect.Descriptor instead.
 func (*AppVersionPublicListReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{24}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *AppVersionPublicListReply) GetData() []*AppVersionPublicDetailReply {
@@ -3032,7 +3354,7 @@ type OneAppVersionRequest struct {
 
 func (x *OneAppVersionRequest) Reset() {
 	*x = OneAppVersionRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[25]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3044,7 +3366,7 @@ func (x *OneAppVersionRequest) String() string {
 func (*OneAppVersionRequest) ProtoMessage() {}
 
 func (x *OneAppVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[25]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3057,7 +3379,7 @@ func (x *OneAppVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneAppVersionRequest.ProtoReflect.Descriptor instead.
 func (*OneAppVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{25}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *OneAppVersionRequest) GetId() string {
@@ -3076,7 +3398,7 @@ type MultiAppVersionRequest struct {
 
 func (x *MultiAppVersionRequest) Reset() {
 	*x = MultiAppVersionRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[26]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3088,7 +3410,7 @@ func (x *MultiAppVersionRequest) String() string {
 func (*MultiAppVersionRequest) ProtoMessage() {}
 
 func (x *MultiAppVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[26]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3101,7 +3423,7 @@ func (x *MultiAppVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiAppVersionRequest.ProtoReflect.Descriptor instead.
 func (*MultiAppVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{26}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *MultiAppVersionRequest) GetIds() []string {
@@ -3235,7 +3557,7 @@ type QueryAppVersionRequest struct {
 
 func (x *QueryAppVersionRequest) Reset() {
 	*x = QueryAppVersionRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[27]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3247,7 +3569,7 @@ func (x *QueryAppVersionRequest) String() string {
 func (*QueryAppVersionRequest) ProtoMessage() {}
 
 func (x *QueryAppVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[27]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3260,7 +3582,7 @@ func (x *QueryAppVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryAppVersionRequest.ProtoReflect.Descriptor instead.
 func (*QueryAppVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{27}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *QueryAppVersionRequest) GetId() string {
@@ -3793,7 +4115,7 @@ type ListAppVersionRequest struct {
 
 func (x *ListAppVersionRequest) Reset() {
 	*x = ListAppVersionRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[28]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3805,7 +4127,7 @@ func (x *ListAppVersionRequest) String() string {
 func (*ListAppVersionRequest) ProtoMessage() {}
 
 func (x *ListAppVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[28]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3818,7 +4140,7 @@ func (x *ListAppVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAppVersionRequest.ProtoReflect.Descriptor instead.
 func (*ListAppVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{28}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *ListAppVersionRequest) GetId() string {
@@ -4239,7 +4561,7 @@ type EditAppVersionMetadataRequest struct {
 
 func (x *EditAppVersionMetadataRequest) Reset() {
 	*x = EditAppVersionMetadataRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[29]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4251,7 +4573,7 @@ func (x *EditAppVersionMetadataRequest) String() string {
 func (*EditAppVersionMetadataRequest) ProtoMessage() {}
 
 func (x *EditAppVersionMetadataRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[29]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4264,7 +4586,7 @@ func (x *EditAppVersionMetadataRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditAppVersionMetadataRequest.ProtoReflect.Descriptor instead.
 func (*EditAppVersionMetadataRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{29}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *EditAppVersionMetadataRequest) GetId() string {
@@ -4294,7 +4616,7 @@ type RestoreDataSchemaRequest struct {
 
 func (x *RestoreDataSchemaRequest) Reset() {
 	*x = RestoreDataSchemaRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[30]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4306,7 +4628,7 @@ func (x *RestoreDataSchemaRequest) String() string {
 func (*RestoreDataSchemaRequest) ProtoMessage() {}
 
 func (x *RestoreDataSchemaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[30]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4319,7 +4641,7 @@ func (x *RestoreDataSchemaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestoreDataSchemaRequest.ProtoReflect.Descriptor instead.
 func (*RestoreDataSchemaRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{30}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *RestoreDataSchemaRequest) GetRecordID() string {
@@ -4364,7 +4686,7 @@ type DataSchemaDetailReply struct {
 
 func (x *DataSchemaDetailReply) Reset() {
 	*x = DataSchemaDetailReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[31]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4376,7 +4698,7 @@ func (x *DataSchemaDetailReply) String() string {
 func (*DataSchemaDetailReply) ProtoMessage() {}
 
 func (x *DataSchemaDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[31]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4389,7 +4711,7 @@ func (x *DataSchemaDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DataSchemaDetailReply.ProtoReflect.Descriptor instead.
 func (*DataSchemaDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{31}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *DataSchemaDetailReply) GetId() string {
@@ -4471,7 +4793,7 @@ type DataSchemaMultiReply struct {
 
 func (x *DataSchemaMultiReply) Reset() {
 	*x = DataSchemaMultiReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[32]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4483,7 +4805,7 @@ func (x *DataSchemaMultiReply) String() string {
 func (*DataSchemaMultiReply) ProtoMessage() {}
 
 func (x *DataSchemaMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[32]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4496,7 +4818,7 @@ func (x *DataSchemaMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DataSchemaMultiReply.ProtoReflect.Descriptor instead.
 func (*DataSchemaMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{32}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *DataSchemaMultiReply) GetData() []*DataSchemaDetailReply {
@@ -4534,7 +4856,7 @@ type DataSchemaRowsItem struct {
 
 func (x *DataSchemaRowsItem) Reset() {
 	*x = DataSchemaRowsItem{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[33]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4546,7 +4868,7 @@ func (x *DataSchemaRowsItem) String() string {
 func (*DataSchemaRowsItem) ProtoMessage() {}
 
 func (x *DataSchemaRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[33]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4559,7 +4881,7 @@ func (x *DataSchemaRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DataSchemaRowsItem.ProtoReflect.Descriptor instead.
 func (*DataSchemaRowsItem) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{33}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *DataSchemaRowsItem) GetId() string {
@@ -4641,7 +4963,7 @@ type DataSchemaRowsReply struct {
 
 func (x *DataSchemaRowsReply) Reset() {
 	*x = DataSchemaRowsReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[34]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4653,7 +4975,7 @@ func (x *DataSchemaRowsReply) String() string {
 func (*DataSchemaRowsReply) ProtoMessage() {}
 
 func (x *DataSchemaRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[34]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4666,7 +4988,7 @@ func (x *DataSchemaRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DataSchemaRowsReply.ProtoReflect.Descriptor instead.
 func (*DataSchemaRowsReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{34}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *DataSchemaRowsReply) GetData() []*DataSchemaRowsItem {
@@ -4694,7 +5016,7 @@ type DataSchemaListReply struct {
 
 func (x *DataSchemaListReply) Reset() {
 	*x = DataSchemaListReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[35]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4706,7 +5028,7 @@ func (x *DataSchemaListReply) String() string {
 func (*DataSchemaListReply) ProtoMessage() {}
 
 func (x *DataSchemaListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[35]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4719,7 +5041,7 @@ func (x *DataSchemaListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DataSchemaListReply.ProtoReflect.Descriptor instead.
 func (*DataSchemaListReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{35}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *DataSchemaListReply) GetData() []*DataSchemaRowsItem {
@@ -4767,7 +5089,7 @@ type OneDataSchemaRequest struct {
 
 func (x *OneDataSchemaRequest) Reset() {
 	*x = OneDataSchemaRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[36]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4779,7 +5101,7 @@ func (x *OneDataSchemaRequest) String() string {
 func (*OneDataSchemaRequest) ProtoMessage() {}
 
 func (x *OneDataSchemaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[36]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4792,7 +5114,7 @@ func (x *OneDataSchemaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneDataSchemaRequest.ProtoReflect.Descriptor instead.
 func (*OneDataSchemaRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{36}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *OneDataSchemaRequest) GetId() string {
@@ -4811,7 +5133,7 @@ type MultiDataSchemaRequest struct {
 
 func (x *MultiDataSchemaRequest) Reset() {
 	*x = MultiDataSchemaRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[37]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4823,7 +5145,7 @@ func (x *MultiDataSchemaRequest) String() string {
 func (*MultiDataSchemaRequest) ProtoMessage() {}
 
 func (x *MultiDataSchemaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[37]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4836,7 +5158,7 @@ func (x *MultiDataSchemaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiDataSchemaRequest.ProtoReflect.Descriptor instead.
 func (*MultiDataSchemaRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{37}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *MultiDataSchemaRequest) GetIds() []string {
@@ -4914,7 +5236,7 @@ type QueryDataSchemaRequest struct {
 
 func (x *QueryDataSchemaRequest) Reset() {
 	*x = QueryDataSchemaRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[38]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4926,7 +5248,7 @@ func (x *QueryDataSchemaRequest) String() string {
 func (*QueryDataSchemaRequest) ProtoMessage() {}
 
 func (x *QueryDataSchemaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[38]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4939,7 +5261,7 @@ func (x *QueryDataSchemaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryDataSchemaRequest.ProtoReflect.Descriptor instead.
 func (*QueryDataSchemaRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{38}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *QueryDataSchemaRequest) GetId() string {
@@ -5220,7 +5542,7 @@ type ListDataSchemaRequest struct {
 
 func (x *ListDataSchemaRequest) Reset() {
 	*x = ListDataSchemaRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[39]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5232,7 +5554,7 @@ func (x *ListDataSchemaRequest) String() string {
 func (*ListDataSchemaRequest) ProtoMessage() {}
 
 func (x *ListDataSchemaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[39]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5245,7 +5567,7 @@ func (x *ListDataSchemaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDataSchemaRequest.ProtoReflect.Descriptor instead.
 func (*ListDataSchemaRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{39}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *ListDataSchemaRequest) GetId() string {
@@ -5472,7 +5794,7 @@ type DataSchemaDraftInput struct {
 
 func (x *DataSchemaDraftInput) Reset() {
 	*x = DataSchemaDraftInput{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[40]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5484,7 +5806,7 @@ func (x *DataSchemaDraftInput) String() string {
 func (*DataSchemaDraftInput) ProtoMessage() {}
 
 func (x *DataSchemaDraftInput) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[40]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5497,7 +5819,7 @@ func (x *DataSchemaDraftInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DataSchemaDraftInput.ProtoReflect.Descriptor instead.
 func (*DataSchemaDraftInput) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{40}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *DataSchemaDraftInput) GetSchema() *structpb.Struct {
@@ -5535,7 +5857,7 @@ type AddDataSchemaRequest struct {
 
 func (x *AddDataSchemaRequest) Reset() {
 	*x = AddDataSchemaRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[41]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5547,7 +5869,7 @@ func (x *AddDataSchemaRequest) String() string {
 func (*AddDataSchemaRequest) ProtoMessage() {}
 
 func (x *AddDataSchemaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[41]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5560,7 +5882,7 @@ func (x *AddDataSchemaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddDataSchemaRequest.ProtoReflect.Descriptor instead.
 func (*AddDataSchemaRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{41}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *AddDataSchemaRequest) GetSwitch() bool {
@@ -5597,7 +5919,7 @@ type AddDataSchemaDraftRequest struct {
 
 func (x *AddDataSchemaDraftRequest) Reset() {
 	*x = AddDataSchemaDraftRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[42]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5609,7 +5931,7 @@ func (x *AddDataSchemaDraftRequest) String() string {
 func (*AddDataSchemaDraftRequest) ProtoMessage() {}
 
 func (x *AddDataSchemaDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[42]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5622,7 +5944,7 @@ func (x *AddDataSchemaDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddDataSchemaDraftRequest.ProtoReflect.Descriptor instead.
 func (*AddDataSchemaDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{42}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *AddDataSchemaDraftRequest) GetId() string {
@@ -5666,7 +5988,7 @@ type EditDataSchemaDraftRequest struct {
 
 func (x *EditDataSchemaDraftRequest) Reset() {
 	*x = EditDataSchemaDraftRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[43]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5678,7 +6000,7 @@ func (x *EditDataSchemaDraftRequest) String() string {
 func (*EditDataSchemaDraftRequest) ProtoMessage() {}
 
 func (x *EditDataSchemaDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[43]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5691,7 +6013,7 @@ func (x *EditDataSchemaDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditDataSchemaDraftRequest.ProtoReflect.Descriptor instead.
 func (*EditDataSchemaDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{43}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *EditDataSchemaDraftRequest) GetId() string {
@@ -5732,7 +6054,7 @@ type PublishDataSchemaDraftRequest struct {
 
 func (x *PublishDataSchemaDraftRequest) Reset() {
 	*x = PublishDataSchemaDraftRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[44]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5744,7 +6066,7 @@ func (x *PublishDataSchemaDraftRequest) String() string {
 func (*PublishDataSchemaDraftRequest) ProtoMessage() {}
 
 func (x *PublishDataSchemaDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[44]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5757,7 +6079,7 @@ func (x *PublishDataSchemaDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublishDataSchemaDraftRequest.ProtoReflect.Descriptor instead.
 func (*PublishDataSchemaDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{44}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *PublishDataSchemaDraftRequest) GetId() string {
@@ -5784,7 +6106,7 @@ type DelDataSchemaDraftRequest struct {
 
 func (x *DelDataSchemaDraftRequest) Reset() {
 	*x = DelDataSchemaDraftRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[45]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5796,7 +6118,7 @@ func (x *DelDataSchemaDraftRequest) String() string {
 func (*DelDataSchemaDraftRequest) ProtoMessage() {}
 
 func (x *DelDataSchemaDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[45]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5809,7 +6131,7 @@ func (x *DelDataSchemaDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DelDataSchemaDraftRequest.ProtoReflect.Descriptor instead.
 func (*DelDataSchemaDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{45}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *DelDataSchemaDraftRequest) GetId() string {
@@ -5838,7 +6160,7 @@ type ActivateDataSchemaVersionRequest struct {
 
 func (x *ActivateDataSchemaVersionRequest) Reset() {
 	*x = ActivateDataSchemaVersionRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[46]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5850,7 +6172,7 @@ func (x *ActivateDataSchemaVersionRequest) String() string {
 func (*ActivateDataSchemaVersionRequest) ProtoMessage() {}
 
 func (x *ActivateDataSchemaVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[46]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5863,7 +6185,7 @@ func (x *ActivateDataSchemaVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivateDataSchemaVersionRequest.ProtoReflect.Descriptor instead.
 func (*ActivateDataSchemaVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{46}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *ActivateDataSchemaVersionRequest) GetId() string {
@@ -5893,7 +6215,7 @@ type RestoreDictionaryRequest struct {
 
 func (x *RestoreDictionaryRequest) Reset() {
 	*x = RestoreDictionaryRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[47]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5905,7 +6227,7 @@ func (x *RestoreDictionaryRequest) String() string {
 func (*RestoreDictionaryRequest) ProtoMessage() {}
 
 func (x *RestoreDictionaryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[47]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5918,7 +6240,7 @@ func (x *RestoreDictionaryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestoreDictionaryRequest.ProtoReflect.Descriptor instead.
 func (*RestoreDictionaryRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{47}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *RestoreDictionaryRequest) GetRecordID() string {
@@ -5973,7 +6295,7 @@ type DictionaryDetailReply struct {
 
 func (x *DictionaryDetailReply) Reset() {
 	*x = DictionaryDetailReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[48]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5985,7 +6307,7 @@ func (x *DictionaryDetailReply) String() string {
 func (*DictionaryDetailReply) ProtoMessage() {}
 
 func (x *DictionaryDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[48]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5998,7 +6320,7 @@ func (x *DictionaryDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DictionaryDetailReply.ProtoReflect.Descriptor instead.
 func (*DictionaryDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{48}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *DictionaryDetailReply) GetId() string {
@@ -6115,7 +6437,7 @@ type DictionaryMultiReply struct {
 
 func (x *DictionaryMultiReply) Reset() {
 	*x = DictionaryMultiReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[49]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6127,7 +6449,7 @@ func (x *DictionaryMultiReply) String() string {
 func (*DictionaryMultiReply) ProtoMessage() {}
 
 func (x *DictionaryMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[49]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6140,7 +6462,7 @@ func (x *DictionaryMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DictionaryMultiReply.ProtoReflect.Descriptor instead.
 func (*DictionaryMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{49}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *DictionaryMultiReply) GetData() []*DictionaryDetailReply {
@@ -6188,7 +6510,7 @@ type DictionaryRowsItem struct {
 
 func (x *DictionaryRowsItem) Reset() {
 	*x = DictionaryRowsItem{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[50]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6200,7 +6522,7 @@ func (x *DictionaryRowsItem) String() string {
 func (*DictionaryRowsItem) ProtoMessage() {}
 
 func (x *DictionaryRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[50]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6213,7 +6535,7 @@ func (x *DictionaryRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DictionaryRowsItem.ProtoReflect.Descriptor instead.
 func (*DictionaryRowsItem) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{50}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *DictionaryRowsItem) GetId() string {
@@ -6330,7 +6652,7 @@ type DictionaryRowsReply struct {
 
 func (x *DictionaryRowsReply) Reset() {
 	*x = DictionaryRowsReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[51]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6342,7 +6664,7 @@ func (x *DictionaryRowsReply) String() string {
 func (*DictionaryRowsReply) ProtoMessage() {}
 
 func (x *DictionaryRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[51]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6355,7 +6677,7 @@ func (x *DictionaryRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DictionaryRowsReply.ProtoReflect.Descriptor instead.
 func (*DictionaryRowsReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{51}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *DictionaryRowsReply) GetData() []*DictionaryRowsItem {
@@ -6383,7 +6705,7 @@ type DictionaryListReply struct {
 
 func (x *DictionaryListReply) Reset() {
 	*x = DictionaryListReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[52]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6395,7 +6717,7 @@ func (x *DictionaryListReply) String() string {
 func (*DictionaryListReply) ProtoMessage() {}
 
 func (x *DictionaryListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[52]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6408,7 +6730,7 @@ func (x *DictionaryListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DictionaryListReply.ProtoReflect.Descriptor instead.
 func (*DictionaryListReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{52}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *DictionaryListReply) GetData() []*DictionaryRowsItem {
@@ -6456,7 +6778,7 @@ type OneDictionaryRequest struct {
 
 func (x *OneDictionaryRequest) Reset() {
 	*x = OneDictionaryRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[53]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6468,7 +6790,7 @@ func (x *OneDictionaryRequest) String() string {
 func (*OneDictionaryRequest) ProtoMessage() {}
 
 func (x *OneDictionaryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[53]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6481,7 +6803,7 @@ func (x *OneDictionaryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneDictionaryRequest.ProtoReflect.Descriptor instead.
 func (*OneDictionaryRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{53}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *OneDictionaryRequest) GetId() string {
@@ -6500,7 +6822,7 @@ type MultiDictionaryRequest struct {
 
 func (x *MultiDictionaryRequest) Reset() {
 	*x = MultiDictionaryRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[54]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6512,7 +6834,7 @@ func (x *MultiDictionaryRequest) String() string {
 func (*MultiDictionaryRequest) ProtoMessage() {}
 
 func (x *MultiDictionaryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[54]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6525,7 +6847,7 @@ func (x *MultiDictionaryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiDictionaryRequest.ProtoReflect.Descriptor instead.
 func (*MultiDictionaryRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{54}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *MultiDictionaryRequest) GetIds() []string {
@@ -6623,7 +6945,7 @@ type QueryDictionaryRequest struct {
 
 func (x *QueryDictionaryRequest) Reset() {
 	*x = QueryDictionaryRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[55]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6635,7 +6957,7 @@ func (x *QueryDictionaryRequest) String() string {
 func (*QueryDictionaryRequest) ProtoMessage() {}
 
 func (x *QueryDictionaryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[55]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6648,7 +6970,7 @@ func (x *QueryDictionaryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryDictionaryRequest.ProtoReflect.Descriptor instead.
 func (*QueryDictionaryRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{55}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *QueryDictionaryRequest) GetId() string {
@@ -7019,7 +7341,7 @@ type ListDictionaryRequest struct {
 
 func (x *ListDictionaryRequest) Reset() {
 	*x = ListDictionaryRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[56]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7031,7 +7353,7 @@ func (x *ListDictionaryRequest) String() string {
 func (*ListDictionaryRequest) ProtoMessage() {}
 
 func (x *ListDictionaryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[56]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7044,7 +7366,7 @@ func (x *ListDictionaryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDictionaryRequest.ProtoReflect.Descriptor instead.
 func (*ListDictionaryRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{56}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *ListDictionaryRequest) GetId() string {
@@ -7343,7 +7665,7 @@ type DictionaryDraftInput struct {
 
 func (x *DictionaryDraftInput) Reset() {
 	*x = DictionaryDraftInput{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[57]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7355,7 +7677,7 @@ func (x *DictionaryDraftInput) String() string {
 func (*DictionaryDraftInput) ProtoMessage() {}
 
 func (x *DictionaryDraftInput) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[57]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7368,7 +7690,7 @@ func (x *DictionaryDraftInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DictionaryDraftInput.ProtoReflect.Descriptor instead.
 func (*DictionaryDraftInput) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{57}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *DictionaryDraftInput) GetOptions() []*structpb.Struct {
@@ -7423,7 +7745,7 @@ type AddDictionaryRequest struct {
 
 func (x *AddDictionaryRequest) Reset() {
 	*x = AddDictionaryRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[58]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7435,7 +7757,7 @@ func (x *AddDictionaryRequest) String() string {
 func (*AddDictionaryRequest) ProtoMessage() {}
 
 func (x *AddDictionaryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[58]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7448,7 +7770,7 @@ func (x *AddDictionaryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddDictionaryRequest.ProtoReflect.Descriptor instead.
 func (*AddDictionaryRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{58}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *AddDictionaryRequest) GetName() string {
@@ -7520,7 +7842,7 @@ type AddDictionaryDraftRequest struct {
 
 func (x *AddDictionaryDraftRequest) Reset() {
 	*x = AddDictionaryDraftRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[59]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7532,7 +7854,7 @@ func (x *AddDictionaryDraftRequest) String() string {
 func (*AddDictionaryDraftRequest) ProtoMessage() {}
 
 func (x *AddDictionaryDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[59]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7545,7 +7867,7 @@ func (x *AddDictionaryDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddDictionaryDraftRequest.ProtoReflect.Descriptor instead.
 func (*AddDictionaryDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{59}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *AddDictionaryDraftRequest) GetId() string {
@@ -7589,7 +7911,7 @@ type EditDictionaryDraftRequest struct {
 
 func (x *EditDictionaryDraftRequest) Reset() {
 	*x = EditDictionaryDraftRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[60]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7601,7 +7923,7 @@ func (x *EditDictionaryDraftRequest) String() string {
 func (*EditDictionaryDraftRequest) ProtoMessage() {}
 
 func (x *EditDictionaryDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[60]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7614,7 +7936,7 @@ func (x *EditDictionaryDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditDictionaryDraftRequest.ProtoReflect.Descriptor instead.
 func (*EditDictionaryDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{60}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *EditDictionaryDraftRequest) GetId() string {
@@ -7655,7 +7977,7 @@ type PublishDictionaryDraftRequest struct {
 
 func (x *PublishDictionaryDraftRequest) Reset() {
 	*x = PublishDictionaryDraftRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[61]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7667,7 +7989,7 @@ func (x *PublishDictionaryDraftRequest) String() string {
 func (*PublishDictionaryDraftRequest) ProtoMessage() {}
 
 func (x *PublishDictionaryDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[61]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7680,7 +8002,7 @@ func (x *PublishDictionaryDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublishDictionaryDraftRequest.ProtoReflect.Descriptor instead.
 func (*PublishDictionaryDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{61}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *PublishDictionaryDraftRequest) GetId() string {
@@ -7707,7 +8029,7 @@ type DelDictionaryDraftRequest struct {
 
 func (x *DelDictionaryDraftRequest) Reset() {
 	*x = DelDictionaryDraftRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[62]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7719,7 +8041,7 @@ func (x *DelDictionaryDraftRequest) String() string {
 func (*DelDictionaryDraftRequest) ProtoMessage() {}
 
 func (x *DelDictionaryDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[62]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7732,7 +8054,7 @@ func (x *DelDictionaryDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DelDictionaryDraftRequest.ProtoReflect.Descriptor instead.
 func (*DelDictionaryDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{62}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *DelDictionaryDraftRequest) GetId() string {
@@ -7761,7 +8083,7 @@ type ActivateDictionaryVersionRequest struct {
 
 func (x *ActivateDictionaryVersionRequest) Reset() {
 	*x = ActivateDictionaryVersionRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[63]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7773,7 +8095,7 @@ func (x *ActivateDictionaryVersionRequest) String() string {
 func (*ActivateDictionaryVersionRequest) ProtoMessage() {}
 
 func (x *ActivateDictionaryVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[63]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7786,7 +8108,7 @@ func (x *ActivateDictionaryVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivateDictionaryVersionRequest.ProtoReflect.Descriptor instead.
 func (*ActivateDictionaryVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{63}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *ActivateDictionaryVersionRequest) GetId() string {
@@ -7843,7 +8165,7 @@ type DictionaryVersionDetailReply struct {
 
 func (x *DictionaryVersionDetailReply) Reset() {
 	*x = DictionaryVersionDetailReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[64]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7855,7 +8177,7 @@ func (x *DictionaryVersionDetailReply) String() string {
 func (*DictionaryVersionDetailReply) ProtoMessage() {}
 
 func (x *DictionaryVersionDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[64]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7868,7 +8190,7 @@ func (x *DictionaryVersionDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DictionaryVersionDetailReply.ProtoReflect.Descriptor instead.
 func (*DictionaryVersionDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{64}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *DictionaryVersionDetailReply) GetId() string {
@@ -7992,7 +8314,7 @@ type DictionaryVersionMultiReply struct {
 
 func (x *DictionaryVersionMultiReply) Reset() {
 	*x = DictionaryVersionMultiReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[65]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8004,7 +8326,7 @@ func (x *DictionaryVersionMultiReply) String() string {
 func (*DictionaryVersionMultiReply) ProtoMessage() {}
 
 func (x *DictionaryVersionMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[65]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8017,7 +8339,7 @@ func (x *DictionaryVersionMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DictionaryVersionMultiReply.ProtoReflect.Descriptor instead.
 func (*DictionaryVersionMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{65}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *DictionaryVersionMultiReply) GetData() []*DictionaryVersionDetailReply {
@@ -8063,7 +8385,7 @@ type DictionaryVersionRowsItem struct {
 
 func (x *DictionaryVersionRowsItem) Reset() {
 	*x = DictionaryVersionRowsItem{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[66]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8075,7 +8397,7 @@ func (x *DictionaryVersionRowsItem) String() string {
 func (*DictionaryVersionRowsItem) ProtoMessage() {}
 
 func (x *DictionaryVersionRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[66]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8088,7 +8410,7 @@ func (x *DictionaryVersionRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DictionaryVersionRowsItem.ProtoReflect.Descriptor instead.
 func (*DictionaryVersionRowsItem) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{66}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *DictionaryVersionRowsItem) GetId() string {
@@ -8198,7 +8520,7 @@ type DictionaryVersionRowsReply struct {
 
 func (x *DictionaryVersionRowsReply) Reset() {
 	*x = DictionaryVersionRowsReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[67]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8210,7 +8532,7 @@ func (x *DictionaryVersionRowsReply) String() string {
 func (*DictionaryVersionRowsReply) ProtoMessage() {}
 
 func (x *DictionaryVersionRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[67]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8223,7 +8545,7 @@ func (x *DictionaryVersionRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DictionaryVersionRowsReply.ProtoReflect.Descriptor instead.
 func (*DictionaryVersionRowsReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{67}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *DictionaryVersionRowsReply) GetData() []*DictionaryVersionRowsItem {
@@ -8251,7 +8573,7 @@ type DictionaryVersionListReply struct {
 
 func (x *DictionaryVersionListReply) Reset() {
 	*x = DictionaryVersionListReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[68]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8263,7 +8585,7 @@ func (x *DictionaryVersionListReply) String() string {
 func (*DictionaryVersionListReply) ProtoMessage() {}
 
 func (x *DictionaryVersionListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[68]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8276,7 +8598,7 @@ func (x *DictionaryVersionListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DictionaryVersionListReply.ProtoReflect.Descriptor instead.
 func (*DictionaryVersionListReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{68}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *DictionaryVersionListReply) GetData() []*DictionaryVersionRowsItem {
@@ -8324,7 +8646,7 @@ type OneDictionaryVersionRequest struct {
 
 func (x *OneDictionaryVersionRequest) Reset() {
 	*x = OneDictionaryVersionRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[69]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8336,7 +8658,7 @@ func (x *OneDictionaryVersionRequest) String() string {
 func (*OneDictionaryVersionRequest) ProtoMessage() {}
 
 func (x *OneDictionaryVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[69]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8349,7 +8671,7 @@ func (x *OneDictionaryVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneDictionaryVersionRequest.ProtoReflect.Descriptor instead.
 func (*OneDictionaryVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{69}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *OneDictionaryVersionRequest) GetId() string {
@@ -8368,7 +8690,7 @@ type MultiDictionaryVersionRequest struct {
 
 func (x *MultiDictionaryVersionRequest) Reset() {
 	*x = MultiDictionaryVersionRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[70]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8380,7 +8702,7 @@ func (x *MultiDictionaryVersionRequest) String() string {
 func (*MultiDictionaryVersionRequest) ProtoMessage() {}
 
 func (x *MultiDictionaryVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[70]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8393,7 +8715,7 @@ func (x *MultiDictionaryVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiDictionaryVersionRequest.ProtoReflect.Descriptor instead.
 func (*MultiDictionaryVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{70}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *MultiDictionaryVersionRequest) GetIds() []string {
@@ -8517,7 +8839,7 @@ type QueryDictionaryVersionRequest struct {
 
 func (x *QueryDictionaryVersionRequest) Reset() {
 	*x = QueryDictionaryVersionRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[71]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8529,7 +8851,7 @@ func (x *QueryDictionaryVersionRequest) String() string {
 func (*QueryDictionaryVersionRequest) ProtoMessage() {}
 
 func (x *QueryDictionaryVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[71]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8542,7 +8864,7 @@ func (x *QueryDictionaryVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryDictionaryVersionRequest.ProtoReflect.Descriptor instead.
 func (*QueryDictionaryVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{71}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *QueryDictionaryVersionRequest) GetId() string {
@@ -9030,7 +9352,7 @@ type ListDictionaryVersionRequest struct {
 
 func (x *ListDictionaryVersionRequest) Reset() {
 	*x = ListDictionaryVersionRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[72]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9042,7 +9364,7 @@ func (x *ListDictionaryVersionRequest) String() string {
 func (*ListDictionaryVersionRequest) ProtoMessage() {}
 
 func (x *ListDictionaryVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[72]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9055,7 +9377,7 @@ func (x *ListDictionaryVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDictionaryVersionRequest.ProtoReflect.Descriptor instead.
 func (*ListDictionaryVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{72}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *ListDictionaryVersionRequest) GetId() string {
@@ -9441,7 +9763,7 @@ type EditDictionaryVersionMetadataRequest struct {
 
 func (x *EditDictionaryVersionMetadataRequest) Reset() {
 	*x = EditDictionaryVersionMetadataRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[73]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9453,7 +9775,7 @@ func (x *EditDictionaryVersionMetadataRequest) String() string {
 func (*EditDictionaryVersionMetadataRequest) ProtoMessage() {}
 
 func (x *EditDictionaryVersionMetadataRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[73]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9466,7 +9788,7 @@ func (x *EditDictionaryVersionMetadataRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use EditDictionaryVersionMetadataRequest.ProtoReflect.Descriptor instead.
 func (*EditDictionaryVersionMetadataRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{73}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *EditDictionaryVersionMetadataRequest) GetId() string {
@@ -9496,7 +9818,7 @@ type RestoreEntityRequest struct {
 
 func (x *RestoreEntityRequest) Reset() {
 	*x = RestoreEntityRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[74]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9508,7 +9830,7 @@ func (x *RestoreEntityRequest) String() string {
 func (*RestoreEntityRequest) ProtoMessage() {}
 
 func (x *RestoreEntityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[74]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9521,7 +9843,7 @@ func (x *RestoreEntityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestoreEntityRequest.ProtoReflect.Descriptor instead.
 func (*RestoreEntityRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{74}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *RestoreEntityRequest) GetRecordID() string {
@@ -9568,7 +9890,7 @@ type EntityDetailReply struct {
 
 func (x *EntityDetailReply) Reset() {
 	*x = EntityDetailReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[75]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9580,7 +9902,7 @@ func (x *EntityDetailReply) String() string {
 func (*EntityDetailReply) ProtoMessage() {}
 
 func (x *EntityDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[75]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9593,7 +9915,7 @@ func (x *EntityDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EntityDetailReply.ProtoReflect.Descriptor instead.
 func (*EntityDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{75}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *EntityDetailReply) GetId() string {
@@ -9682,7 +10004,7 @@ type EntityMultiReply struct {
 
 func (x *EntityMultiReply) Reset() {
 	*x = EntityMultiReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[76]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9694,7 +10016,7 @@ func (x *EntityMultiReply) String() string {
 func (*EntityMultiReply) ProtoMessage() {}
 
 func (x *EntityMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[76]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9707,7 +10029,7 @@ func (x *EntityMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EntityMultiReply.ProtoReflect.Descriptor instead.
 func (*EntityMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{76}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *EntityMultiReply) GetData() []*EntityDetailReply {
@@ -9747,7 +10069,7 @@ type EntityRowsItem struct {
 
 func (x *EntityRowsItem) Reset() {
 	*x = EntityRowsItem{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[77]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9759,7 +10081,7 @@ func (x *EntityRowsItem) String() string {
 func (*EntityRowsItem) ProtoMessage() {}
 
 func (x *EntityRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[77]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9772,7 +10094,7 @@ func (x *EntityRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EntityRowsItem.ProtoReflect.Descriptor instead.
 func (*EntityRowsItem) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{77}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *EntityRowsItem) GetId() string {
@@ -9861,7 +10183,7 @@ type EntityRowsReply struct {
 
 func (x *EntityRowsReply) Reset() {
 	*x = EntityRowsReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[78]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9873,7 +10195,7 @@ func (x *EntityRowsReply) String() string {
 func (*EntityRowsReply) ProtoMessage() {}
 
 func (x *EntityRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[78]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9886,7 +10208,7 @@ func (x *EntityRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EntityRowsReply.ProtoReflect.Descriptor instead.
 func (*EntityRowsReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{78}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *EntityRowsReply) GetData() []*EntityRowsItem {
@@ -9914,7 +10236,7 @@ type EntityListReply struct {
 
 func (x *EntityListReply) Reset() {
 	*x = EntityListReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[79]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9926,7 +10248,7 @@ func (x *EntityListReply) String() string {
 func (*EntityListReply) ProtoMessage() {}
 
 func (x *EntityListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[79]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9939,7 +10261,7 @@ func (x *EntityListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EntityListReply.ProtoReflect.Descriptor instead.
 func (*EntityListReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{79}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *EntityListReply) GetData() []*EntityRowsItem {
@@ -9987,7 +10309,7 @@ type OneEntityRequest struct {
 
 func (x *OneEntityRequest) Reset() {
 	*x = OneEntityRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[80]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9999,7 +10321,7 @@ func (x *OneEntityRequest) String() string {
 func (*OneEntityRequest) ProtoMessage() {}
 
 func (x *OneEntityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[80]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10012,7 +10334,7 @@ func (x *OneEntityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneEntityRequest.ProtoReflect.Descriptor instead.
 func (*OneEntityRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{80}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *OneEntityRequest) GetId() string {
@@ -10031,7 +10353,7 @@ type MultiEntityRequest struct {
 
 func (x *MultiEntityRequest) Reset() {
 	*x = MultiEntityRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[81]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10043,7 +10365,7 @@ func (x *MultiEntityRequest) String() string {
 func (*MultiEntityRequest) ProtoMessage() {}
 
 func (x *MultiEntityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[81]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10056,7 +10378,7 @@ func (x *MultiEntityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiEntityRequest.ProtoReflect.Descriptor instead.
 func (*MultiEntityRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{81}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *MultiEntityRequest) GetIds() []string {
@@ -10138,7 +10460,7 @@ type QueryEntityRequest struct {
 
 func (x *QueryEntityRequest) Reset() {
 	*x = QueryEntityRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[82]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10150,7 +10472,7 @@ func (x *QueryEntityRequest) String() string {
 func (*QueryEntityRequest) ProtoMessage() {}
 
 func (x *QueryEntityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[82]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10163,7 +10485,7 @@ func (x *QueryEntityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryEntityRequest.ProtoReflect.Descriptor instead.
 func (*QueryEntityRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{82}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *QueryEntityRequest) GetId() string {
@@ -10462,7 +10784,7 @@ type ListEntityRequest struct {
 
 func (x *ListEntityRequest) Reset() {
 	*x = ListEntityRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[83]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10474,7 +10796,7 @@ func (x *ListEntityRequest) String() string {
 func (*ListEntityRequest) ProtoMessage() {}
 
 func (x *ListEntityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[83]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10487,7 +10809,7 @@ func (x *ListEntityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListEntityRequest.ProtoReflect.Descriptor instead.
 func (*ListEntityRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{83}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *ListEntityRequest) GetId() string {
@@ -10756,7 +11078,7 @@ type EntityDraftInput struct {
 
 func (x *EntityDraftInput) Reset() {
 	*x = EntityDraftInput{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[84]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10768,7 +11090,7 @@ func (x *EntityDraftInput) String() string {
 func (*EntityDraftInput) ProtoMessage() {}
 
 func (x *EntityDraftInput) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[84]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10781,7 +11103,7 @@ func (x *EntityDraftInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EntityDraftInput.ProtoReflect.Descriptor instead.
 func (*EntityDraftInput) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{84}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *EntityDraftInput) GetApi() map[string]*APIRequestConfig {
@@ -10919,7 +11241,7 @@ type AddEntityRequest struct {
 
 func (x *AddEntityRequest) Reset() {
 	*x = AddEntityRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[85]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10931,7 +11253,7 @@ func (x *AddEntityRequest) String() string {
 func (*AddEntityRequest) ProtoMessage() {}
 
 func (x *AddEntityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[85]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10944,7 +11266,7 @@ func (x *AddEntityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddEntityRequest.ProtoReflect.Descriptor instead.
 func (*AddEntityRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{85}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *AddEntityRequest) GetName() string {
@@ -10988,7 +11310,7 @@ type AddEntityDraftRequest struct {
 
 func (x *AddEntityDraftRequest) Reset() {
 	*x = AddEntityDraftRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[86]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11000,7 +11322,7 @@ func (x *AddEntityDraftRequest) String() string {
 func (*AddEntityDraftRequest) ProtoMessage() {}
 
 func (x *AddEntityDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[86]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11013,7 +11335,7 @@ func (x *AddEntityDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddEntityDraftRequest.ProtoReflect.Descriptor instead.
 func (*AddEntityDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{86}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *AddEntityDraftRequest) GetId() string {
@@ -11057,7 +11379,7 @@ type EditEntityDraftRequest struct {
 
 func (x *EditEntityDraftRequest) Reset() {
 	*x = EditEntityDraftRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[87]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11069,7 +11391,7 @@ func (x *EditEntityDraftRequest) String() string {
 func (*EditEntityDraftRequest) ProtoMessage() {}
 
 func (x *EditEntityDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[87]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11082,7 +11404,7 @@ func (x *EditEntityDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditEntityDraftRequest.ProtoReflect.Descriptor instead.
 func (*EditEntityDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{87}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *EditEntityDraftRequest) GetId() string {
@@ -11123,7 +11445,7 @@ type PublishEntityDraftRequest struct {
 
 func (x *PublishEntityDraftRequest) Reset() {
 	*x = PublishEntityDraftRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[88]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11135,7 +11457,7 @@ func (x *PublishEntityDraftRequest) String() string {
 func (*PublishEntityDraftRequest) ProtoMessage() {}
 
 func (x *PublishEntityDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[88]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11148,7 +11470,7 @@ func (x *PublishEntityDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublishEntityDraftRequest.ProtoReflect.Descriptor instead.
 func (*PublishEntityDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{88}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *PublishEntityDraftRequest) GetId() string {
@@ -11175,7 +11497,7 @@ type DelEntityDraftRequest struct {
 
 func (x *DelEntityDraftRequest) Reset() {
 	*x = DelEntityDraftRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[89]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11187,7 +11509,7 @@ func (x *DelEntityDraftRequest) String() string {
 func (*DelEntityDraftRequest) ProtoMessage() {}
 
 func (x *DelEntityDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[89]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11200,7 +11522,7 @@ func (x *DelEntityDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DelEntityDraftRequest.ProtoReflect.Descriptor instead.
 func (*DelEntityDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{89}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *DelEntityDraftRequest) GetId() string {
@@ -11229,7 +11551,7 @@ type ActivateEntityVersionRequest struct {
 
 func (x *ActivateEntityVersionRequest) Reset() {
 	*x = ActivateEntityVersionRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[90]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11241,7 +11563,7 @@ func (x *ActivateEntityVersionRequest) String() string {
 func (*ActivateEntityVersionRequest) ProtoMessage() {}
 
 func (x *ActivateEntityVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[90]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11254,7 +11576,7 @@ func (x *ActivateEntityVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivateEntityVersionRequest.ProtoReflect.Descriptor instead.
 func (*ActivateEntityVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{90}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *ActivateEntityVersionRequest) GetId() string {
@@ -11337,7 +11659,7 @@ type EntityVersionDetailReply struct {
 
 func (x *EntityVersionDetailReply) Reset() {
 	*x = EntityVersionDetailReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[91]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11349,7 +11671,7 @@ func (x *EntityVersionDetailReply) String() string {
 func (*EntityVersionDetailReply) ProtoMessage() {}
 
 func (x *EntityVersionDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[91]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11362,7 +11684,7 @@ func (x *EntityVersionDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EntityVersionDetailReply.ProtoReflect.Descriptor instead.
 func (*EntityVersionDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{91}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *EntityVersionDetailReply) GetId() string {
@@ -11577,7 +11899,7 @@ type EntityVersionMultiReply struct {
 
 func (x *EntityVersionMultiReply) Reset() {
 	*x = EntityVersionMultiReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[92]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11589,7 +11911,7 @@ func (x *EntityVersionMultiReply) String() string {
 func (*EntityVersionMultiReply) ProtoMessage() {}
 
 func (x *EntityVersionMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[92]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11602,7 +11924,7 @@ func (x *EntityVersionMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EntityVersionMultiReply.ProtoReflect.Descriptor instead.
 func (*EntityVersionMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{92}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *EntityVersionMultiReply) GetData() []*EntityVersionDetailReply {
@@ -11656,7 +11978,7 @@ type EntityVersionRowsItem struct {
 
 func (x *EntityVersionRowsItem) Reset() {
 	*x = EntityVersionRowsItem{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[93]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11668,7 +11990,7 @@ func (x *EntityVersionRowsItem) String() string {
 func (*EntityVersionRowsItem) ProtoMessage() {}
 
 func (x *EntityVersionRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[93]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11681,7 +12003,7 @@ func (x *EntityVersionRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EntityVersionRowsItem.ProtoReflect.Descriptor instead.
 func (*EntityVersionRowsItem) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{93}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *EntityVersionRowsItem) GetId() string {
@@ -11819,7 +12141,7 @@ type EntityVersionRowsReply struct {
 
 func (x *EntityVersionRowsReply) Reset() {
 	*x = EntityVersionRowsReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[94]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11831,7 +12153,7 @@ func (x *EntityVersionRowsReply) String() string {
 func (*EntityVersionRowsReply) ProtoMessage() {}
 
 func (x *EntityVersionRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[94]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11844,7 +12166,7 @@ func (x *EntityVersionRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EntityVersionRowsReply.ProtoReflect.Descriptor instead.
 func (*EntityVersionRowsReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{94}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *EntityVersionRowsReply) GetData() []*EntityVersionRowsItem {
@@ -11872,7 +12194,7 @@ type EntityVersionListReply struct {
 
 func (x *EntityVersionListReply) Reset() {
 	*x = EntityVersionListReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[95]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11884,7 +12206,7 @@ func (x *EntityVersionListReply) String() string {
 func (*EntityVersionListReply) ProtoMessage() {}
 
 func (x *EntityVersionListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[95]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11897,7 +12219,7 @@ func (x *EntityVersionListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EntityVersionListReply.ProtoReflect.Descriptor instead.
 func (*EntityVersionListReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{95}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *EntityVersionListReply) GetData() []*EntityVersionRowsItem {
@@ -11945,7 +12267,7 @@ type OneEntityVersionRequest struct {
 
 func (x *OneEntityVersionRequest) Reset() {
 	*x = OneEntityVersionRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[96]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11957,7 +12279,7 @@ func (x *OneEntityVersionRequest) String() string {
 func (*OneEntityVersionRequest) ProtoMessage() {}
 
 func (x *OneEntityVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[96]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11970,7 +12292,7 @@ func (x *OneEntityVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneEntityVersionRequest.ProtoReflect.Descriptor instead.
 func (*OneEntityVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{96}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *OneEntityVersionRequest) GetId() string {
@@ -11989,7 +12311,7 @@ type MultiEntityVersionRequest struct {
 
 func (x *MultiEntityVersionRequest) Reset() {
 	*x = MultiEntityVersionRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[97]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12001,7 +12323,7 @@ func (x *MultiEntityVersionRequest) String() string {
 func (*MultiEntityVersionRequest) ProtoMessage() {}
 
 func (x *MultiEntityVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[97]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12014,7 +12336,7 @@ func (x *MultiEntityVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiEntityVersionRequest.ProtoReflect.Descriptor instead.
 func (*MultiEntityVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{97}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *MultiEntityVersionRequest) GetIds() []string {
@@ -12134,7 +12456,7 @@ type QueryEntityVersionRequest struct {
 
 func (x *QueryEntityVersionRequest) Reset() {
 	*x = QueryEntityVersionRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[98]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12146,7 +12468,7 @@ func (x *QueryEntityVersionRequest) String() string {
 func (*QueryEntityVersionRequest) ProtoMessage() {}
 
 func (x *QueryEntityVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[98]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12159,7 +12481,7 @@ func (x *QueryEntityVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryEntityVersionRequest.ProtoReflect.Descriptor instead.
 func (*QueryEntityVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{98}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *QueryEntityVersionRequest) GetId() string {
@@ -12629,7 +12951,7 @@ type ListEntityVersionRequest struct {
 
 func (x *ListEntityVersionRequest) Reset() {
 	*x = ListEntityVersionRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[99]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12641,7 +12963,7 @@ func (x *ListEntityVersionRequest) String() string {
 func (*ListEntityVersionRequest) ProtoMessage() {}
 
 func (x *ListEntityVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[99]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12654,7 +12976,7 @@ func (x *ListEntityVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListEntityVersionRequest.ProtoReflect.Descriptor instead.
 func (*ListEntityVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{99}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *ListEntityVersionRequest) GetId() string {
@@ -13026,7 +13348,7 @@ type EditEntityVersionMetadataRequest struct {
 
 func (x *EditEntityVersionMetadataRequest) Reset() {
 	*x = EditEntityVersionMetadataRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[100]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13038,7 +13360,7 @@ func (x *EditEntityVersionMetadataRequest) String() string {
 func (*EditEntityVersionMetadataRequest) ProtoMessage() {}
 
 func (x *EditEntityVersionMetadataRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[100]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13051,7 +13373,7 @@ func (x *EditEntityVersionMetadataRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditEntityVersionMetadataRequest.ProtoReflect.Descriptor instead.
 func (*EditEntityVersionMetadataRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{100}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *EditEntityVersionMetadataRequest) GetId() string {
@@ -13081,7 +13403,7 @@ type RestoreObjectRequest struct {
 
 func (x *RestoreObjectRequest) Reset() {
 	*x = RestoreObjectRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[101]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13093,7 +13415,7 @@ func (x *RestoreObjectRequest) String() string {
 func (*RestoreObjectRequest) ProtoMessage() {}
 
 func (x *RestoreObjectRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[101]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13106,7 +13428,7 @@ func (x *RestoreObjectRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestoreObjectRequest.ProtoReflect.Descriptor instead.
 func (*RestoreObjectRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{101}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{106}
 }
 
 func (x *RestoreObjectRequest) GetRecordID() string {
@@ -13161,7 +13483,7 @@ type ObjectDetailReply struct {
 
 func (x *ObjectDetailReply) Reset() {
 	*x = ObjectDetailReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[102]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13173,7 +13495,7 @@ func (x *ObjectDetailReply) String() string {
 func (*ObjectDetailReply) ProtoMessage() {}
 
 func (x *ObjectDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[102]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13186,7 +13508,7 @@ func (x *ObjectDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ObjectDetailReply.ProtoReflect.Descriptor instead.
 func (*ObjectDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{102}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *ObjectDetailReply) GetId() string {
@@ -13303,7 +13625,7 @@ type ObjectMultiReply struct {
 
 func (x *ObjectMultiReply) Reset() {
 	*x = ObjectMultiReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[103]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13315,7 +13637,7 @@ func (x *ObjectMultiReply) String() string {
 func (*ObjectMultiReply) ProtoMessage() {}
 
 func (x *ObjectMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[103]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13328,7 +13650,7 @@ func (x *ObjectMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ObjectMultiReply.ProtoReflect.Descriptor instead.
 func (*ObjectMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{103}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *ObjectMultiReply) GetData() []*ObjectDetailReply {
@@ -13376,7 +13698,7 @@ type ObjectRowsItem struct {
 
 func (x *ObjectRowsItem) Reset() {
 	*x = ObjectRowsItem{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[104]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13388,7 +13710,7 @@ func (x *ObjectRowsItem) String() string {
 func (*ObjectRowsItem) ProtoMessage() {}
 
 func (x *ObjectRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[104]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13401,7 +13723,7 @@ func (x *ObjectRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ObjectRowsItem.ProtoReflect.Descriptor instead.
 func (*ObjectRowsItem) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{104}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *ObjectRowsItem) GetId() string {
@@ -13518,7 +13840,7 @@ type ObjectRowsReply struct {
 
 func (x *ObjectRowsReply) Reset() {
 	*x = ObjectRowsReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[105]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13530,7 +13852,7 @@ func (x *ObjectRowsReply) String() string {
 func (*ObjectRowsReply) ProtoMessage() {}
 
 func (x *ObjectRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[105]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13543,7 +13865,7 @@ func (x *ObjectRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ObjectRowsReply.ProtoReflect.Descriptor instead.
 func (*ObjectRowsReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{105}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *ObjectRowsReply) GetData() []*ObjectRowsItem {
@@ -13571,7 +13893,7 @@ type ObjectListReply struct {
 
 func (x *ObjectListReply) Reset() {
 	*x = ObjectListReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[106]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13583,7 +13905,7 @@ func (x *ObjectListReply) String() string {
 func (*ObjectListReply) ProtoMessage() {}
 
 func (x *ObjectListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[106]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13596,7 +13918,7 @@ func (x *ObjectListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ObjectListReply.ProtoReflect.Descriptor instead.
 func (*ObjectListReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{106}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *ObjectListReply) GetData() []*ObjectRowsItem {
@@ -13644,7 +13966,7 @@ type OneObjectRequest struct {
 
 func (x *OneObjectRequest) Reset() {
 	*x = OneObjectRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[107]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13656,7 +13978,7 @@ func (x *OneObjectRequest) String() string {
 func (*OneObjectRequest) ProtoMessage() {}
 
 func (x *OneObjectRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[107]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13669,7 +13991,7 @@ func (x *OneObjectRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneObjectRequest.ProtoReflect.Descriptor instead.
 func (*OneObjectRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{107}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *OneObjectRequest) GetId() string {
@@ -13688,7 +14010,7 @@ type MultiObjectRequest struct {
 
 func (x *MultiObjectRequest) Reset() {
 	*x = MultiObjectRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[108]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13700,7 +14022,7 @@ func (x *MultiObjectRequest) String() string {
 func (*MultiObjectRequest) ProtoMessage() {}
 
 func (x *MultiObjectRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[108]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13713,7 +14035,7 @@ func (x *MultiObjectRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiObjectRequest.ProtoReflect.Descriptor instead.
 func (*MultiObjectRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{108}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *MultiObjectRequest) GetIds() []string {
@@ -13811,7 +14133,7 @@ type QueryObjectRequest struct {
 
 func (x *QueryObjectRequest) Reset() {
 	*x = QueryObjectRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[109]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13823,7 +14145,7 @@ func (x *QueryObjectRequest) String() string {
 func (*QueryObjectRequest) ProtoMessage() {}
 
 func (x *QueryObjectRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[109]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13836,7 +14158,7 @@ func (x *QueryObjectRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryObjectRequest.ProtoReflect.Descriptor instead.
 func (*QueryObjectRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{109}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{114}
 }
 
 func (x *QueryObjectRequest) GetId() string {
@@ -14207,7 +14529,7 @@ type ListObjectRequest struct {
 
 func (x *ListObjectRequest) Reset() {
 	*x = ListObjectRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[110]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14219,7 +14541,7 @@ func (x *ListObjectRequest) String() string {
 func (*ListObjectRequest) ProtoMessage() {}
 
 func (x *ListObjectRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[110]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14232,7 +14554,7 @@ func (x *ListObjectRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListObjectRequest.ProtoReflect.Descriptor instead.
 func (*ListObjectRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{110}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *ListObjectRequest) GetId() string {
@@ -14537,7 +14859,7 @@ type ObjectDraftInput struct {
 
 func (x *ObjectDraftInput) Reset() {
 	*x = ObjectDraftInput{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[111]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14549,7 +14871,7 @@ func (x *ObjectDraftInput) String() string {
 func (*ObjectDraftInput) ProtoMessage() {}
 
 func (x *ObjectDraftInput) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[111]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14562,7 +14884,7 @@ func (x *ObjectDraftInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ObjectDraftInput.ProtoReflect.Descriptor instead.
 func (*ObjectDraftInput) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{111}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *ObjectDraftInput) GetConfig() *structpb.Struct {
@@ -14638,7 +14960,7 @@ type AddObjectRequest struct {
 
 func (x *AddObjectRequest) Reset() {
 	*x = AddObjectRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[112]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14650,7 +14972,7 @@ func (x *AddObjectRequest) String() string {
 func (*AddObjectRequest) ProtoMessage() {}
 
 func (x *AddObjectRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[112]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14663,7 +14985,7 @@ func (x *AddObjectRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddObjectRequest.ProtoReflect.Descriptor instead.
 func (*AddObjectRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{112}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *AddObjectRequest) GetName() string {
@@ -14735,7 +15057,7 @@ type AddObjectDraftRequest struct {
 
 func (x *AddObjectDraftRequest) Reset() {
 	*x = AddObjectDraftRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[113]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14747,7 +15069,7 @@ func (x *AddObjectDraftRequest) String() string {
 func (*AddObjectDraftRequest) ProtoMessage() {}
 
 func (x *AddObjectDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[113]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14760,7 +15082,7 @@ func (x *AddObjectDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddObjectDraftRequest.ProtoReflect.Descriptor instead.
 func (*AddObjectDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{113}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{118}
 }
 
 func (x *AddObjectDraftRequest) GetId() string {
@@ -14804,7 +15126,7 @@ type EditObjectDraftRequest struct {
 
 func (x *EditObjectDraftRequest) Reset() {
 	*x = EditObjectDraftRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[114]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14816,7 +15138,7 @@ func (x *EditObjectDraftRequest) String() string {
 func (*EditObjectDraftRequest) ProtoMessage() {}
 
 func (x *EditObjectDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[114]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14829,7 +15151,7 @@ func (x *EditObjectDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditObjectDraftRequest.ProtoReflect.Descriptor instead.
 func (*EditObjectDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{114}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{119}
 }
 
 func (x *EditObjectDraftRequest) GetId() string {
@@ -14870,7 +15192,7 @@ type PublishObjectDraftRequest struct {
 
 func (x *PublishObjectDraftRequest) Reset() {
 	*x = PublishObjectDraftRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[115]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14882,7 +15204,7 @@ func (x *PublishObjectDraftRequest) String() string {
 func (*PublishObjectDraftRequest) ProtoMessage() {}
 
 func (x *PublishObjectDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[115]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14895,7 +15217,7 @@ func (x *PublishObjectDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublishObjectDraftRequest.ProtoReflect.Descriptor instead.
 func (*PublishObjectDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{115}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{120}
 }
 
 func (x *PublishObjectDraftRequest) GetId() string {
@@ -14922,7 +15244,7 @@ type DelObjectDraftRequest struct {
 
 func (x *DelObjectDraftRequest) Reset() {
 	*x = DelObjectDraftRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[116]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14934,7 +15256,7 @@ func (x *DelObjectDraftRequest) String() string {
 func (*DelObjectDraftRequest) ProtoMessage() {}
 
 func (x *DelObjectDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[116]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14947,7 +15269,7 @@ func (x *DelObjectDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DelObjectDraftRequest.ProtoReflect.Descriptor instead.
 func (*DelObjectDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{116}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{121}
 }
 
 func (x *DelObjectDraftRequest) GetId() string {
@@ -14976,7 +15298,7 @@ type ActivateObjectVersionRequest struct {
 
 func (x *ActivateObjectVersionRequest) Reset() {
 	*x = ActivateObjectVersionRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[117]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14988,7 +15310,7 @@ func (x *ActivateObjectVersionRequest) String() string {
 func (*ActivateObjectVersionRequest) ProtoMessage() {}
 
 func (x *ActivateObjectVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[117]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15001,7 +15323,7 @@ func (x *ActivateObjectVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivateObjectVersionRequest.ProtoReflect.Descriptor instead.
 func (*ActivateObjectVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{117}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{122}
 }
 
 func (x *ActivateObjectVersionRequest) GetId() string {
@@ -15064,7 +15386,7 @@ type ObjectVersionDetailReply struct {
 
 func (x *ObjectVersionDetailReply) Reset() {
 	*x = ObjectVersionDetailReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[118]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15076,7 +15398,7 @@ func (x *ObjectVersionDetailReply) String() string {
 func (*ObjectVersionDetailReply) ProtoMessage() {}
 
 func (x *ObjectVersionDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[118]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15089,7 +15411,7 @@ func (x *ObjectVersionDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ObjectVersionDetailReply.ProtoReflect.Descriptor instead.
 func (*ObjectVersionDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{118}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{123}
 }
 
 func (x *ObjectVersionDetailReply) GetId() string {
@@ -15234,7 +15556,7 @@ type ObjectVersionMultiReply struct {
 
 func (x *ObjectVersionMultiReply) Reset() {
 	*x = ObjectVersionMultiReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[119]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15246,7 +15568,7 @@ func (x *ObjectVersionMultiReply) String() string {
 func (*ObjectVersionMultiReply) ProtoMessage() {}
 
 func (x *ObjectVersionMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[119]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15259,7 +15581,7 @@ func (x *ObjectVersionMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ObjectVersionMultiReply.ProtoReflect.Descriptor instead.
 func (*ObjectVersionMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{119}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{124}
 }
 
 func (x *ObjectVersionMultiReply) GetData() []*ObjectVersionDetailReply {
@@ -15309,7 +15631,7 @@ type ObjectVersionRowsItem struct {
 
 func (x *ObjectVersionRowsItem) Reset() {
 	*x = ObjectVersionRowsItem{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[120]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15321,7 +15643,7 @@ func (x *ObjectVersionRowsItem) String() string {
 func (*ObjectVersionRowsItem) ProtoMessage() {}
 
 func (x *ObjectVersionRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[120]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15334,7 +15656,7 @@ func (x *ObjectVersionRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ObjectVersionRowsItem.ProtoReflect.Descriptor instead.
 func (*ObjectVersionRowsItem) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{120}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{125}
 }
 
 func (x *ObjectVersionRowsItem) GetId() string {
@@ -15458,7 +15780,7 @@ type ObjectVersionRowsReply struct {
 
 func (x *ObjectVersionRowsReply) Reset() {
 	*x = ObjectVersionRowsReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[121]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15470,7 +15792,7 @@ func (x *ObjectVersionRowsReply) String() string {
 func (*ObjectVersionRowsReply) ProtoMessage() {}
 
 func (x *ObjectVersionRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[121]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15483,7 +15805,7 @@ func (x *ObjectVersionRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ObjectVersionRowsReply.ProtoReflect.Descriptor instead.
 func (*ObjectVersionRowsReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{121}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{126}
 }
 
 func (x *ObjectVersionRowsReply) GetData() []*ObjectVersionRowsItem {
@@ -15511,7 +15833,7 @@ type ObjectVersionListReply struct {
 
 func (x *ObjectVersionListReply) Reset() {
 	*x = ObjectVersionListReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[122]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15523,7 +15845,7 @@ func (x *ObjectVersionListReply) String() string {
 func (*ObjectVersionListReply) ProtoMessage() {}
 
 func (x *ObjectVersionListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[122]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15536,7 +15858,7 @@ func (x *ObjectVersionListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ObjectVersionListReply.ProtoReflect.Descriptor instead.
 func (*ObjectVersionListReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{122}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{127}
 }
 
 func (x *ObjectVersionListReply) GetData() []*ObjectVersionRowsItem {
@@ -15584,7 +15906,7 @@ type OneObjectVersionRequest struct {
 
 func (x *OneObjectVersionRequest) Reset() {
 	*x = OneObjectVersionRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[123]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15596,7 +15918,7 @@ func (x *OneObjectVersionRequest) String() string {
 func (*OneObjectVersionRequest) ProtoMessage() {}
 
 func (x *OneObjectVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[123]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15609,7 +15931,7 @@ func (x *OneObjectVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneObjectVersionRequest.ProtoReflect.Descriptor instead.
 func (*OneObjectVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{123}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{128}
 }
 
 func (x *OneObjectVersionRequest) GetId() string {
@@ -15628,7 +15950,7 @@ type MultiObjectVersionRequest struct {
 
 func (x *MultiObjectVersionRequest) Reset() {
 	*x = MultiObjectVersionRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[124]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15640,7 +15962,7 @@ func (x *MultiObjectVersionRequest) String() string {
 func (*MultiObjectVersionRequest) ProtoMessage() {}
 
 func (x *MultiObjectVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[124]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15653,7 +15975,7 @@ func (x *MultiObjectVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiObjectVersionRequest.ProtoReflect.Descriptor instead.
 func (*MultiObjectVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{124}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{129}
 }
 
 func (x *MultiObjectVersionRequest) GetIds() []string {
@@ -15783,7 +16105,7 @@ type QueryObjectVersionRequest struct {
 
 func (x *QueryObjectVersionRequest) Reset() {
 	*x = QueryObjectVersionRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[125]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[130]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15795,7 +16117,7 @@ func (x *QueryObjectVersionRequest) String() string {
 func (*QueryObjectVersionRequest) ProtoMessage() {}
 
 func (x *QueryObjectVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[125]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[130]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15808,7 +16130,7 @@ func (x *QueryObjectVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryObjectVersionRequest.ProtoReflect.Descriptor instead.
 func (*QueryObjectVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{125}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{130}
 }
 
 func (x *QueryObjectVersionRequest) GetId() string {
@@ -16323,7 +16645,7 @@ type ListObjectVersionRequest struct {
 
 func (x *ListObjectVersionRequest) Reset() {
 	*x = ListObjectVersionRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[126]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[131]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16335,7 +16657,7 @@ func (x *ListObjectVersionRequest) String() string {
 func (*ListObjectVersionRequest) ProtoMessage() {}
 
 func (x *ListObjectVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[126]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[131]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16348,7 +16670,7 @@ func (x *ListObjectVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListObjectVersionRequest.ProtoReflect.Descriptor instead.
 func (*ListObjectVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{126}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{131}
 }
 
 func (x *ListObjectVersionRequest) GetId() string {
@@ -16755,7 +17077,7 @@ type EditObjectVersionMetadataRequest struct {
 
 func (x *EditObjectVersionMetadataRequest) Reset() {
 	*x = EditObjectVersionMetadataRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[127]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[132]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16767,7 +17089,7 @@ func (x *EditObjectVersionMetadataRequest) String() string {
 func (*EditObjectVersionMetadataRequest) ProtoMessage() {}
 
 func (x *EditObjectVersionMetadataRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[127]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[132]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16780,7 +17102,7 @@ func (x *EditObjectVersionMetadataRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditObjectVersionMetadataRequest.ProtoReflect.Descriptor instead.
 func (*EditObjectVersionMetadataRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{127}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{132}
 }
 
 func (x *EditObjectVersionMetadataRequest) GetId() string {
@@ -16835,7 +17157,7 @@ type SchemaVersionDetailReply struct {
 
 func (x *SchemaVersionDetailReply) Reset() {
 	*x = SchemaVersionDetailReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[128]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[133]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16847,7 +17169,7 @@ func (x *SchemaVersionDetailReply) String() string {
 func (*SchemaVersionDetailReply) ProtoMessage() {}
 
 func (x *SchemaVersionDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[128]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[133]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16860,7 +17182,7 @@ func (x *SchemaVersionDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SchemaVersionDetailReply.ProtoReflect.Descriptor instead.
 func (*SchemaVersionDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{128}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{133}
 }
 
 func (x *SchemaVersionDetailReply) GetId() string {
@@ -16977,7 +17299,7 @@ type SchemaVersionMultiReply struct {
 
 func (x *SchemaVersionMultiReply) Reset() {
 	*x = SchemaVersionMultiReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[129]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[134]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16989,7 +17311,7 @@ func (x *SchemaVersionMultiReply) String() string {
 func (*SchemaVersionMultiReply) ProtoMessage() {}
 
 func (x *SchemaVersionMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[129]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[134]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17002,7 +17324,7 @@ func (x *SchemaVersionMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SchemaVersionMultiReply.ProtoReflect.Descriptor instead.
 func (*SchemaVersionMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{129}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{134}
 }
 
 func (x *SchemaVersionMultiReply) GetData() []*SchemaVersionDetailReply {
@@ -17048,7 +17370,7 @@ type SchemaVersionRowsItem struct {
 
 func (x *SchemaVersionRowsItem) Reset() {
 	*x = SchemaVersionRowsItem{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[130]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[135]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17060,7 +17382,7 @@ func (x *SchemaVersionRowsItem) String() string {
 func (*SchemaVersionRowsItem) ProtoMessage() {}
 
 func (x *SchemaVersionRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[130]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[135]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17073,7 +17395,7 @@ func (x *SchemaVersionRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SchemaVersionRowsItem.ProtoReflect.Descriptor instead.
 func (*SchemaVersionRowsItem) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{130}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{135}
 }
 
 func (x *SchemaVersionRowsItem) GetId() string {
@@ -17183,7 +17505,7 @@ type SchemaVersionRowsReply struct {
 
 func (x *SchemaVersionRowsReply) Reset() {
 	*x = SchemaVersionRowsReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[131]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[136]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17195,7 +17517,7 @@ func (x *SchemaVersionRowsReply) String() string {
 func (*SchemaVersionRowsReply) ProtoMessage() {}
 
 func (x *SchemaVersionRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[131]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[136]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17208,7 +17530,7 @@ func (x *SchemaVersionRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SchemaVersionRowsReply.ProtoReflect.Descriptor instead.
 func (*SchemaVersionRowsReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{131}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{136}
 }
 
 func (x *SchemaVersionRowsReply) GetData() []*SchemaVersionRowsItem {
@@ -17236,7 +17558,7 @@ type SchemaVersionListReply struct {
 
 func (x *SchemaVersionListReply) Reset() {
 	*x = SchemaVersionListReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[132]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[137]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17248,7 +17570,7 @@ func (x *SchemaVersionListReply) String() string {
 func (*SchemaVersionListReply) ProtoMessage() {}
 
 func (x *SchemaVersionListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[132]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[137]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17261,7 +17583,7 @@ func (x *SchemaVersionListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SchemaVersionListReply.ProtoReflect.Descriptor instead.
 func (*SchemaVersionListReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{132}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{137}
 }
 
 func (x *SchemaVersionListReply) GetData() []*SchemaVersionRowsItem {
@@ -17309,7 +17631,7 @@ type OneSchemaVersionRequest struct {
 
 func (x *OneSchemaVersionRequest) Reset() {
 	*x = OneSchemaVersionRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[133]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[138]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17321,7 +17643,7 @@ func (x *OneSchemaVersionRequest) String() string {
 func (*OneSchemaVersionRequest) ProtoMessage() {}
 
 func (x *OneSchemaVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[133]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[138]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17334,7 +17656,7 @@ func (x *OneSchemaVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneSchemaVersionRequest.ProtoReflect.Descriptor instead.
 func (*OneSchemaVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{133}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{138}
 }
 
 func (x *OneSchemaVersionRequest) GetId() string {
@@ -17353,7 +17675,7 @@ type MultiSchemaVersionRequest struct {
 
 func (x *MultiSchemaVersionRequest) Reset() {
 	*x = MultiSchemaVersionRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[134]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[139]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17365,7 +17687,7 @@ func (x *MultiSchemaVersionRequest) String() string {
 func (*MultiSchemaVersionRequest) ProtoMessage() {}
 
 func (x *MultiSchemaVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[134]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[139]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17378,7 +17700,7 @@ func (x *MultiSchemaVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiSchemaVersionRequest.ProtoReflect.Descriptor instead.
 func (*MultiSchemaVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{134}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{139}
 }
 
 func (x *MultiSchemaVersionRequest) GetIds() []string {
@@ -17502,7 +17824,7 @@ type QuerySchemaVersionRequest struct {
 
 func (x *QuerySchemaVersionRequest) Reset() {
 	*x = QuerySchemaVersionRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[135]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[140]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17514,7 +17836,7 @@ func (x *QuerySchemaVersionRequest) String() string {
 func (*QuerySchemaVersionRequest) ProtoMessage() {}
 
 func (x *QuerySchemaVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[135]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[140]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17527,7 +17849,7 @@ func (x *QuerySchemaVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuerySchemaVersionRequest.ProtoReflect.Descriptor instead.
 func (*QuerySchemaVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{135}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{140}
 }
 
 func (x *QuerySchemaVersionRequest) GetId() string {
@@ -18015,7 +18337,7 @@ type ListSchemaVersionRequest struct {
 
 func (x *ListSchemaVersionRequest) Reset() {
 	*x = ListSchemaVersionRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[136]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[141]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18027,7 +18349,7 @@ func (x *ListSchemaVersionRequest) String() string {
 func (*ListSchemaVersionRequest) ProtoMessage() {}
 
 func (x *ListSchemaVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[136]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[141]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18040,7 +18362,7 @@ func (x *ListSchemaVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSchemaVersionRequest.ProtoReflect.Descriptor instead.
 func (*ListSchemaVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{136}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{141}
 }
 
 func (x *ListSchemaVersionRequest) GetId() string {
@@ -18426,7 +18748,7 @@ type EditSchemaVersionMetadataRequest struct {
 
 func (x *EditSchemaVersionMetadataRequest) Reset() {
 	*x = EditSchemaVersionMetadataRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[137]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[142]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18438,7 +18760,7 @@ func (x *EditSchemaVersionMetadataRequest) String() string {
 func (*EditSchemaVersionMetadataRequest) ProtoMessage() {}
 
 func (x *EditSchemaVersionMetadataRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[137]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[142]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18451,7 +18773,7 @@ func (x *EditSchemaVersionMetadataRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditSchemaVersionMetadataRequest.ProtoReflect.Descriptor instead.
 func (*EditSchemaVersionMetadataRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{137}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{142}
 }
 
 func (x *EditSchemaVersionMetadataRequest) GetId() string {
@@ -18481,7 +18803,7 @@ type RestoreViewRequest struct {
 
 func (x *RestoreViewRequest) Reset() {
 	*x = RestoreViewRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[138]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[143]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18493,7 +18815,7 @@ func (x *RestoreViewRequest) String() string {
 func (*RestoreViewRequest) ProtoMessage() {}
 
 func (x *RestoreViewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[138]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[143]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18506,7 +18828,7 @@ func (x *RestoreViewRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestoreViewRequest.ProtoReflect.Descriptor instead.
 func (*RestoreViewRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{138}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{143}
 }
 
 func (x *RestoreViewRequest) GetRecordID() string {
@@ -18563,7 +18885,7 @@ type ViewDetailReply struct {
 
 func (x *ViewDetailReply) Reset() {
 	*x = ViewDetailReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[139]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[144]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18575,7 +18897,7 @@ func (x *ViewDetailReply) String() string {
 func (*ViewDetailReply) ProtoMessage() {}
 
 func (x *ViewDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[139]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[144]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18588,7 +18910,7 @@ func (x *ViewDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ViewDetailReply.ProtoReflect.Descriptor instead.
 func (*ViewDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{139}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{144}
 }
 
 func (x *ViewDetailReply) GetId() string {
@@ -18712,7 +19034,7 @@ type ViewMultiReply struct {
 
 func (x *ViewMultiReply) Reset() {
 	*x = ViewMultiReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[140]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[145]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18724,7 +19046,7 @@ func (x *ViewMultiReply) String() string {
 func (*ViewMultiReply) ProtoMessage() {}
 
 func (x *ViewMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[140]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[145]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18737,7 +19059,7 @@ func (x *ViewMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ViewMultiReply.ProtoReflect.Descriptor instead.
 func (*ViewMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{140}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{145}
 }
 
 func (x *ViewMultiReply) GetData() []*ViewDetailReply {
@@ -18787,7 +19109,7 @@ type ViewRowsItem struct {
 
 func (x *ViewRowsItem) Reset() {
 	*x = ViewRowsItem{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[141]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[146]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18799,7 +19121,7 @@ func (x *ViewRowsItem) String() string {
 func (*ViewRowsItem) ProtoMessage() {}
 
 func (x *ViewRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[141]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[146]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18812,7 +19134,7 @@ func (x *ViewRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ViewRowsItem.ProtoReflect.Descriptor instead.
 func (*ViewRowsItem) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{141}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{146}
 }
 
 func (x *ViewRowsItem) GetId() string {
@@ -18936,7 +19258,7 @@ type ViewRowsReply struct {
 
 func (x *ViewRowsReply) Reset() {
 	*x = ViewRowsReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[142]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[147]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18948,7 +19270,7 @@ func (x *ViewRowsReply) String() string {
 func (*ViewRowsReply) ProtoMessage() {}
 
 func (x *ViewRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[142]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[147]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18961,7 +19283,7 @@ func (x *ViewRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ViewRowsReply.ProtoReflect.Descriptor instead.
 func (*ViewRowsReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{142}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{147}
 }
 
 func (x *ViewRowsReply) GetData() []*ViewRowsItem {
@@ -18989,7 +19311,7 @@ type ViewListReply struct {
 
 func (x *ViewListReply) Reset() {
 	*x = ViewListReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[143]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[148]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19001,7 +19323,7 @@ func (x *ViewListReply) String() string {
 func (*ViewListReply) ProtoMessage() {}
 
 func (x *ViewListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[143]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[148]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19014,7 +19336,7 @@ func (x *ViewListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ViewListReply.ProtoReflect.Descriptor instead.
 func (*ViewListReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{143}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{148}
 }
 
 func (x *ViewListReply) GetData() []*ViewRowsItem {
@@ -19062,7 +19384,7 @@ type OneViewRequest struct {
 
 func (x *OneViewRequest) Reset() {
 	*x = OneViewRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[144]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[149]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19074,7 +19396,7 @@ func (x *OneViewRequest) String() string {
 func (*OneViewRequest) ProtoMessage() {}
 
 func (x *OneViewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[144]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[149]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19087,7 +19409,7 @@ func (x *OneViewRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneViewRequest.ProtoReflect.Descriptor instead.
 func (*OneViewRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{144}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{149}
 }
 
 func (x *OneViewRequest) GetId() string {
@@ -19106,7 +19428,7 @@ type MultiViewRequest struct {
 
 func (x *MultiViewRequest) Reset() {
 	*x = MultiViewRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[145]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[150]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19118,7 +19440,7 @@ func (x *MultiViewRequest) String() string {
 func (*MultiViewRequest) ProtoMessage() {}
 
 func (x *MultiViewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[145]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[150]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19131,7 +19453,7 @@ func (x *MultiViewRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiViewRequest.ProtoReflect.Descriptor instead.
 func (*MultiViewRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{145}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{150}
 }
 
 func (x *MultiViewRequest) GetIds() []string {
@@ -19237,7 +19559,7 @@ type QueryViewRequest struct {
 
 func (x *QueryViewRequest) Reset() {
 	*x = QueryViewRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[146]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[151]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19249,7 +19571,7 @@ func (x *QueryViewRequest) String() string {
 func (*QueryViewRequest) ProtoMessage() {}
 
 func (x *QueryViewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[146]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[151]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19262,7 +19584,7 @@ func (x *QueryViewRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryViewRequest.ProtoReflect.Descriptor instead.
 func (*QueryViewRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{146}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{151}
 }
 
 func (x *QueryViewRequest) GetId() string {
@@ -19669,7 +19991,7 @@ type ListViewRequest struct {
 
 func (x *ListViewRequest) Reset() {
 	*x = ListViewRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[147]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[152]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19681,7 +20003,7 @@ func (x *ListViewRequest) String() string {
 func (*ListViewRequest) ProtoMessage() {}
 
 func (x *ListViewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[147]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[152]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19694,7 +20016,7 @@ func (x *ListViewRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListViewRequest.ProtoReflect.Descriptor instead.
 func (*ListViewRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{147}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{152}
 }
 
 func (x *ListViewRequest) GetId() string {
@@ -20045,7 +20367,7 @@ type ViewDraftInput struct {
 
 func (x *ViewDraftInput) Reset() {
 	*x = ViewDraftInput{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[148]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[153]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20057,7 +20379,7 @@ func (x *ViewDraftInput) String() string {
 func (*ViewDraftInput) ProtoMessage() {}
 
 func (x *ViewDraftInput) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[148]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[153]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20070,7 +20392,7 @@ func (x *ViewDraftInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ViewDraftInput.ProtoReflect.Descriptor instead.
 func (*ViewDraftInput) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{148}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{153}
 }
 
 func (x *ViewDraftInput) GetDefaultValues() *structpb.Struct {
@@ -20211,7 +20533,7 @@ type AddViewRequest struct {
 
 func (x *AddViewRequest) Reset() {
 	*x = AddViewRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[149]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[154]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20223,7 +20545,7 @@ func (x *AddViewRequest) String() string {
 func (*AddViewRequest) ProtoMessage() {}
 
 func (x *AddViewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[149]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[154]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20236,7 +20558,7 @@ func (x *AddViewRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddViewRequest.ProtoReflect.Descriptor instead.
 func (*AddViewRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{149}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{154}
 }
 
 func (x *AddViewRequest) GetPath() string {
@@ -20315,7 +20637,7 @@ type AddViewDraftRequest struct {
 
 func (x *AddViewDraftRequest) Reset() {
 	*x = AddViewDraftRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[150]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[155]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20327,7 +20649,7 @@ func (x *AddViewDraftRequest) String() string {
 func (*AddViewDraftRequest) ProtoMessage() {}
 
 func (x *AddViewDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[150]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[155]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20340,7 +20662,7 @@ func (x *AddViewDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddViewDraftRequest.ProtoReflect.Descriptor instead.
 func (*AddViewDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{150}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{155}
 }
 
 func (x *AddViewDraftRequest) GetId() string {
@@ -20384,7 +20706,7 @@ type EditViewDraftRequest struct {
 
 func (x *EditViewDraftRequest) Reset() {
 	*x = EditViewDraftRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[151]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[156]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20396,7 +20718,7 @@ func (x *EditViewDraftRequest) String() string {
 func (*EditViewDraftRequest) ProtoMessage() {}
 
 func (x *EditViewDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[151]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[156]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20409,7 +20731,7 @@ func (x *EditViewDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditViewDraftRequest.ProtoReflect.Descriptor instead.
 func (*EditViewDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{151}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{156}
 }
 
 func (x *EditViewDraftRequest) GetId() string {
@@ -20450,7 +20772,7 @@ type PublishViewDraftRequest struct {
 
 func (x *PublishViewDraftRequest) Reset() {
 	*x = PublishViewDraftRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[152]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[157]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20462,7 +20784,7 @@ func (x *PublishViewDraftRequest) String() string {
 func (*PublishViewDraftRequest) ProtoMessage() {}
 
 func (x *PublishViewDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[152]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[157]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20475,7 +20797,7 @@ func (x *PublishViewDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublishViewDraftRequest.ProtoReflect.Descriptor instead.
 func (*PublishViewDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{152}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{157}
 }
 
 func (x *PublishViewDraftRequest) GetId() string {
@@ -20502,7 +20824,7 @@ type DelViewDraftRequest struct {
 
 func (x *DelViewDraftRequest) Reset() {
 	*x = DelViewDraftRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[153]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[158]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20514,7 +20836,7 @@ func (x *DelViewDraftRequest) String() string {
 func (*DelViewDraftRequest) ProtoMessage() {}
 
 func (x *DelViewDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[153]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[158]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20527,7 +20849,7 @@ func (x *DelViewDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DelViewDraftRequest.ProtoReflect.Descriptor instead.
 func (*DelViewDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{153}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{158}
 }
 
 func (x *DelViewDraftRequest) GetId() string {
@@ -20556,7 +20878,7 @@ type ActivateViewVersionRequest struct {
 
 func (x *ActivateViewVersionRequest) Reset() {
 	*x = ActivateViewVersionRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[154]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[159]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20568,7 +20890,7 @@ func (x *ActivateViewVersionRequest) String() string {
 func (*ActivateViewVersionRequest) ProtoMessage() {}
 
 func (x *ActivateViewVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[154]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[159]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20581,7 +20903,7 @@ func (x *ActivateViewVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivateViewVersionRequest.ProtoReflect.Descriptor instead.
 func (*ActivateViewVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{154}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{159}
 }
 
 func (x *ActivateViewVersionRequest) GetId() string {
@@ -20662,7 +20984,7 @@ type ViewVersionDetailReply struct {
 
 func (x *ViewVersionDetailReply) Reset() {
 	*x = ViewVersionDetailReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[155]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[160]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20674,7 +20996,7 @@ func (x *ViewVersionDetailReply) String() string {
 func (*ViewVersionDetailReply) ProtoMessage() {}
 
 func (x *ViewVersionDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[155]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[160]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20687,7 +21009,7 @@ func (x *ViewVersionDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ViewVersionDetailReply.ProtoReflect.Descriptor instead.
 func (*ViewVersionDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{155}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{160}
 }
 
 func (x *ViewVersionDetailReply) GetId() string {
@@ -20895,7 +21217,7 @@ type ViewVersionMultiReply struct {
 
 func (x *ViewVersionMultiReply) Reset() {
 	*x = ViewVersionMultiReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[156]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[161]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20907,7 +21229,7 @@ func (x *ViewVersionMultiReply) String() string {
 func (*ViewVersionMultiReply) ProtoMessage() {}
 
 func (x *ViewVersionMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[156]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[161]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20920,7 +21242,7 @@ func (x *ViewVersionMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ViewVersionMultiReply.ProtoReflect.Descriptor instead.
 func (*ViewVersionMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{156}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{161}
 }
 
 func (x *ViewVersionMultiReply) GetData() []*ViewVersionDetailReply {
@@ -20980,7 +21302,7 @@ type ViewVersionRowsItem struct {
 
 func (x *ViewVersionRowsItem) Reset() {
 	*x = ViewVersionRowsItem{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[157]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[162]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -20992,7 +21314,7 @@ func (x *ViewVersionRowsItem) String() string {
 func (*ViewVersionRowsItem) ProtoMessage() {}
 
 func (x *ViewVersionRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[157]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[162]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21005,7 +21327,7 @@ func (x *ViewVersionRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ViewVersionRowsItem.ProtoReflect.Descriptor instead.
 func (*ViewVersionRowsItem) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{157}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{162}
 }
 
 func (x *ViewVersionRowsItem) GetId() string {
@@ -21164,7 +21486,7 @@ type ViewVersionRowsReply struct {
 
 func (x *ViewVersionRowsReply) Reset() {
 	*x = ViewVersionRowsReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[158]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[163]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21176,7 +21498,7 @@ func (x *ViewVersionRowsReply) String() string {
 func (*ViewVersionRowsReply) ProtoMessage() {}
 
 func (x *ViewVersionRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[158]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[163]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21189,7 +21511,7 @@ func (x *ViewVersionRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ViewVersionRowsReply.ProtoReflect.Descriptor instead.
 func (*ViewVersionRowsReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{158}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{163}
 }
 
 func (x *ViewVersionRowsReply) GetData() []*ViewVersionRowsItem {
@@ -21217,7 +21539,7 @@ type ViewVersionListReply struct {
 
 func (x *ViewVersionListReply) Reset() {
 	*x = ViewVersionListReply{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[159]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[164]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21229,7 +21551,7 @@ func (x *ViewVersionListReply) String() string {
 func (*ViewVersionListReply) ProtoMessage() {}
 
 func (x *ViewVersionListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[159]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[164]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21242,7 +21564,7 @@ func (x *ViewVersionListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ViewVersionListReply.ProtoReflect.Descriptor instead.
 func (*ViewVersionListReply) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{159}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{164}
 }
 
 func (x *ViewVersionListReply) GetData() []*ViewVersionRowsItem {
@@ -21290,7 +21612,7 @@ type OneViewVersionRequest struct {
 
 func (x *OneViewVersionRequest) Reset() {
 	*x = OneViewVersionRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[160]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[165]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21302,7 +21624,7 @@ func (x *OneViewVersionRequest) String() string {
 func (*OneViewVersionRequest) ProtoMessage() {}
 
 func (x *OneViewVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[160]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[165]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21315,7 +21637,7 @@ func (x *OneViewVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneViewVersionRequest.ProtoReflect.Descriptor instead.
 func (*OneViewVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{160}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{165}
 }
 
 func (x *OneViewVersionRequest) GetId() string {
@@ -21334,7 +21656,7 @@ type MultiViewVersionRequest struct {
 
 func (x *MultiViewVersionRequest) Reset() {
 	*x = MultiViewVersionRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[161]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[166]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21346,7 +21668,7 @@ func (x *MultiViewVersionRequest) String() string {
 func (*MultiViewVersionRequest) ProtoMessage() {}
 
 func (x *MultiViewVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[161]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[166]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21359,7 +21681,7 @@ func (x *MultiViewVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiViewVersionRequest.ProtoReflect.Descriptor instead.
 func (*MultiViewVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{161}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{166}
 }
 
 func (x *MultiViewVersionRequest) GetIds() []string {
@@ -21499,7 +21821,7 @@ type QueryViewVersionRequest struct {
 
 func (x *QueryViewVersionRequest) Reset() {
 	*x = QueryViewVersionRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[162]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[167]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -21511,7 +21833,7 @@ func (x *QueryViewVersionRequest) String() string {
 func (*QueryViewVersionRequest) ProtoMessage() {}
 
 func (x *QueryViewVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[162]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[167]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -21524,7 +21846,7 @@ func (x *QueryViewVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryViewVersionRequest.ProtoReflect.Descriptor instead.
 func (*QueryViewVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{162}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{167}
 }
 
 func (x *QueryViewVersionRequest) GetId() string {
@@ -22084,7 +22406,7 @@ type ListViewVersionRequest struct {
 
 func (x *ListViewVersionRequest) Reset() {
 	*x = ListViewVersionRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[163]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[168]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22096,7 +22418,7 @@ func (x *ListViewVersionRequest) String() string {
 func (*ListViewVersionRequest) ProtoMessage() {}
 
 func (x *ListViewVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[163]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[168]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22109,7 +22431,7 @@ func (x *ListViewVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListViewVersionRequest.ProtoReflect.Descriptor instead.
 func (*ListViewVersionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{163}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{168}
 }
 
 func (x *ListViewVersionRequest) GetId() string {
@@ -22551,7 +22873,7 @@ type EditViewVersionMetadataRequest struct {
 
 func (x *EditViewVersionMetadataRequest) Reset() {
 	*x = EditViewVersionMetadataRequest{}
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[164]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[169]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -22563,7 +22885,7 @@ func (x *EditViewVersionMetadataRequest) String() string {
 func (*EditViewVersionMetadataRequest) ProtoMessage() {}
 
 func (x *EditViewVersionMetadataRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[164]
+	mi := &file_shared_frontend_v1_auto_message_proto_msgTypes[169]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -22576,7 +22898,7 @@ func (x *EditViewVersionMetadataRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditViewVersionMetadataRequest.ProtoReflect.Descriptor instead.
 func (*EditViewVersionMetadataRequest) Descriptor() ([]byte, []int) {
-	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{164}
+	return file_shared_frontend_v1_auto_message_proto_rawDescGZIP(), []int{169}
 }
 
 func (x *EditViewVersionMetadataRequest) GetId() string {
@@ -22908,7 +23230,36 @@ const file_shared_frontend_v1_auto_message_proto_rawDesc = "" +
 	"\x13expectedContentHash\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\x13expectedContentHash\"}\n" +
 	"\x19ActivateAppVersionRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12G\n" +
-	"\x1aexpectedPublishedVersionID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x1aexpectedPublishedVersionID\"\xd7\n" +
+	"\x1aexpectedPublishedVersionID\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x1aexpectedPublishedVersionID\"\xbe\x02\n" +
+	"\x14AppDomainDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
+	"\x05appID\x18\x10 \x01(\tR\x05appID\x12\x16\n" +
+	"\x06domain\x18\x11 \x01(\tR\x06domain\x12$\n" +
+	"\rprimaryDomain\x18\x12 \x01(\bR\rprimaryDomain\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\x12,\n" +
+	"\x0ecreatorByStaff\x18\xdc\x01 \x01(\tH\x00R\x0ecreatorByStaff\x88\x01\x01\x12,\n" +
+	"\x0eupdaterByStaff\x18\xdd\x01 \x01(\tH\x01R\x0eupdaterByStaff\x88\x01\x01B\x11\n" +
+	"\x0f_creatorByStaffB\x11\n" +
+	"\x0f_updaterByStaff\"T\n" +
+	"\x13AppDomainMultiReply\x12=\n" +
+	"\x04data\x18\x01 \x03(\v2).api.shared.frontend.AppDomainDetailReplyR\x04data\"\xb9\x01\n" +
+	"\x12AppDomainListReply\x12=\n" +
+	"\x04data\x18\x01 \x03(\v2).api.shared.frontend.AppDomainDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\".\n" +
+	"\x13OneAppDomainRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"3\n" +
+	"\x15MultiAppDomainRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xd7\n" +
 	"\n" +
 	"\x15AppVersionDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
@@ -26288,7 +26639,7 @@ func file_shared_frontend_v1_auto_message_proto_rawDescGZIP() []byte {
 	return file_shared_frontend_v1_auto_message_proto_rawDescData
 }
 
-var file_shared_frontend_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 231)
+var file_shared_frontend_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 236)
 var file_shared_frontend_v1_auto_message_proto_goTypes = []any{
 	(*RestoreAppRequest)(nil),                    // 0: api.shared.frontend.RestoreAppRequest
 	(*AppDetailReply)(nil),                       // 1: api.shared.frontend.AppDetailReply
@@ -26307,465 +26658,472 @@ var file_shared_frontend_v1_auto_message_proto_goTypes = []any{
 	(*PublishAppDraftRequest)(nil),               // 14: api.shared.frontend.PublishAppDraftRequest
 	(*DelAppDraftRequest)(nil),                   // 15: api.shared.frontend.DelAppDraftRequest
 	(*ActivateAppVersionRequest)(nil),            // 16: api.shared.frontend.ActivateAppVersionRequest
-	(*AppVersionDetailReply)(nil),                // 17: api.shared.frontend.AppVersionDetailReply
-	(*AppVersionMultiReply)(nil),                 // 18: api.shared.frontend.AppVersionMultiReply
-	(*AppVersionRowsItem)(nil),                   // 19: api.shared.frontend.AppVersionRowsItem
-	(*AppVersionRowsReply)(nil),                  // 20: api.shared.frontend.AppVersionRowsReply
-	(*AppVersionListReply)(nil),                  // 21: api.shared.frontend.AppVersionListReply
-	(*AppVersionPublicDetailReply)(nil),          // 22: api.shared.frontend.AppVersionPublicDetailReply
-	(*AppVersionPublicMultiReply)(nil),           // 23: api.shared.frontend.AppVersionPublicMultiReply
-	(*AppVersionPublicListReply)(nil),            // 24: api.shared.frontend.AppVersionPublicListReply
-	(*OneAppVersionRequest)(nil),                 // 25: api.shared.frontend.OneAppVersionRequest
-	(*MultiAppVersionRequest)(nil),               // 26: api.shared.frontend.MultiAppVersionRequest
-	(*QueryAppVersionRequest)(nil),               // 27: api.shared.frontend.QueryAppVersionRequest
-	(*ListAppVersionRequest)(nil),                // 28: api.shared.frontend.ListAppVersionRequest
-	(*EditAppVersionMetadataRequest)(nil),        // 29: api.shared.frontend.EditAppVersionMetadataRequest
-	(*RestoreDataSchemaRequest)(nil),             // 30: api.shared.frontend.RestoreDataSchemaRequest
-	(*DataSchemaDetailReply)(nil),                // 31: api.shared.frontend.DataSchemaDetailReply
-	(*DataSchemaMultiReply)(nil),                 // 32: api.shared.frontend.DataSchemaMultiReply
-	(*DataSchemaRowsItem)(nil),                   // 33: api.shared.frontend.DataSchemaRowsItem
-	(*DataSchemaRowsReply)(nil),                  // 34: api.shared.frontend.DataSchemaRowsReply
-	(*DataSchemaListReply)(nil),                  // 35: api.shared.frontend.DataSchemaListReply
-	(*OneDataSchemaRequest)(nil),                 // 36: api.shared.frontend.OneDataSchemaRequest
-	(*MultiDataSchemaRequest)(nil),               // 37: api.shared.frontend.MultiDataSchemaRequest
-	(*QueryDataSchemaRequest)(nil),               // 38: api.shared.frontend.QueryDataSchemaRequest
-	(*ListDataSchemaRequest)(nil),                // 39: api.shared.frontend.ListDataSchemaRequest
-	(*DataSchemaDraftInput)(nil),                 // 40: api.shared.frontend.DataSchemaDraftInput
-	(*AddDataSchemaRequest)(nil),                 // 41: api.shared.frontend.AddDataSchemaRequest
-	(*AddDataSchemaDraftRequest)(nil),            // 42: api.shared.frontend.AddDataSchemaDraftRequest
-	(*EditDataSchemaDraftRequest)(nil),           // 43: api.shared.frontend.EditDataSchemaDraftRequest
-	(*PublishDataSchemaDraftRequest)(nil),        // 44: api.shared.frontend.PublishDataSchemaDraftRequest
-	(*DelDataSchemaDraftRequest)(nil),            // 45: api.shared.frontend.DelDataSchemaDraftRequest
-	(*ActivateDataSchemaVersionRequest)(nil),     // 46: api.shared.frontend.ActivateDataSchemaVersionRequest
-	(*RestoreDictionaryRequest)(nil),             // 47: api.shared.frontend.RestoreDictionaryRequest
-	(*DictionaryDetailReply)(nil),                // 48: api.shared.frontend.DictionaryDetailReply
-	(*DictionaryMultiReply)(nil),                 // 49: api.shared.frontend.DictionaryMultiReply
-	(*DictionaryRowsItem)(nil),                   // 50: api.shared.frontend.DictionaryRowsItem
-	(*DictionaryRowsReply)(nil),                  // 51: api.shared.frontend.DictionaryRowsReply
-	(*DictionaryListReply)(nil),                  // 52: api.shared.frontend.DictionaryListReply
-	(*OneDictionaryRequest)(nil),                 // 53: api.shared.frontend.OneDictionaryRequest
-	(*MultiDictionaryRequest)(nil),               // 54: api.shared.frontend.MultiDictionaryRequest
-	(*QueryDictionaryRequest)(nil),               // 55: api.shared.frontend.QueryDictionaryRequest
-	(*ListDictionaryRequest)(nil),                // 56: api.shared.frontend.ListDictionaryRequest
-	(*DictionaryDraftInput)(nil),                 // 57: api.shared.frontend.DictionaryDraftInput
-	(*AddDictionaryRequest)(nil),                 // 58: api.shared.frontend.AddDictionaryRequest
-	(*AddDictionaryDraftRequest)(nil),            // 59: api.shared.frontend.AddDictionaryDraftRequest
-	(*EditDictionaryDraftRequest)(nil),           // 60: api.shared.frontend.EditDictionaryDraftRequest
-	(*PublishDictionaryDraftRequest)(nil),        // 61: api.shared.frontend.PublishDictionaryDraftRequest
-	(*DelDictionaryDraftRequest)(nil),            // 62: api.shared.frontend.DelDictionaryDraftRequest
-	(*ActivateDictionaryVersionRequest)(nil),     // 63: api.shared.frontend.ActivateDictionaryVersionRequest
-	(*DictionaryVersionDetailReply)(nil),         // 64: api.shared.frontend.DictionaryVersionDetailReply
-	(*DictionaryVersionMultiReply)(nil),          // 65: api.shared.frontend.DictionaryVersionMultiReply
-	(*DictionaryVersionRowsItem)(nil),            // 66: api.shared.frontend.DictionaryVersionRowsItem
-	(*DictionaryVersionRowsReply)(nil),           // 67: api.shared.frontend.DictionaryVersionRowsReply
-	(*DictionaryVersionListReply)(nil),           // 68: api.shared.frontend.DictionaryVersionListReply
-	(*OneDictionaryVersionRequest)(nil),          // 69: api.shared.frontend.OneDictionaryVersionRequest
-	(*MultiDictionaryVersionRequest)(nil),        // 70: api.shared.frontend.MultiDictionaryVersionRequest
-	(*QueryDictionaryVersionRequest)(nil),        // 71: api.shared.frontend.QueryDictionaryVersionRequest
-	(*ListDictionaryVersionRequest)(nil),         // 72: api.shared.frontend.ListDictionaryVersionRequest
-	(*EditDictionaryVersionMetadataRequest)(nil), // 73: api.shared.frontend.EditDictionaryVersionMetadataRequest
-	(*RestoreEntityRequest)(nil),                 // 74: api.shared.frontend.RestoreEntityRequest
-	(*EntityDetailReply)(nil),                    // 75: api.shared.frontend.EntityDetailReply
-	(*EntityMultiReply)(nil),                     // 76: api.shared.frontend.EntityMultiReply
-	(*EntityRowsItem)(nil),                       // 77: api.shared.frontend.EntityRowsItem
-	(*EntityRowsReply)(nil),                      // 78: api.shared.frontend.EntityRowsReply
-	(*EntityListReply)(nil),                      // 79: api.shared.frontend.EntityListReply
-	(*OneEntityRequest)(nil),                     // 80: api.shared.frontend.OneEntityRequest
-	(*MultiEntityRequest)(nil),                   // 81: api.shared.frontend.MultiEntityRequest
-	(*QueryEntityRequest)(nil),                   // 82: api.shared.frontend.QueryEntityRequest
-	(*ListEntityRequest)(nil),                    // 83: api.shared.frontend.ListEntityRequest
-	(*EntityDraftInput)(nil),                     // 84: api.shared.frontend.EntityDraftInput
-	(*AddEntityRequest)(nil),                     // 85: api.shared.frontend.AddEntityRequest
-	(*AddEntityDraftRequest)(nil),                // 86: api.shared.frontend.AddEntityDraftRequest
-	(*EditEntityDraftRequest)(nil),               // 87: api.shared.frontend.EditEntityDraftRequest
-	(*PublishEntityDraftRequest)(nil),            // 88: api.shared.frontend.PublishEntityDraftRequest
-	(*DelEntityDraftRequest)(nil),                // 89: api.shared.frontend.DelEntityDraftRequest
-	(*ActivateEntityVersionRequest)(nil),         // 90: api.shared.frontend.ActivateEntityVersionRequest
-	(*EntityVersionDetailReply)(nil),             // 91: api.shared.frontend.EntityVersionDetailReply
-	(*EntityVersionMultiReply)(nil),              // 92: api.shared.frontend.EntityVersionMultiReply
-	(*EntityVersionRowsItem)(nil),                // 93: api.shared.frontend.EntityVersionRowsItem
-	(*EntityVersionRowsReply)(nil),               // 94: api.shared.frontend.EntityVersionRowsReply
-	(*EntityVersionListReply)(nil),               // 95: api.shared.frontend.EntityVersionListReply
-	(*OneEntityVersionRequest)(nil),              // 96: api.shared.frontend.OneEntityVersionRequest
-	(*MultiEntityVersionRequest)(nil),            // 97: api.shared.frontend.MultiEntityVersionRequest
-	(*QueryEntityVersionRequest)(nil),            // 98: api.shared.frontend.QueryEntityVersionRequest
-	(*ListEntityVersionRequest)(nil),             // 99: api.shared.frontend.ListEntityVersionRequest
-	(*EditEntityVersionMetadataRequest)(nil),     // 100: api.shared.frontend.EditEntityVersionMetadataRequest
-	(*RestoreObjectRequest)(nil),                 // 101: api.shared.frontend.RestoreObjectRequest
-	(*ObjectDetailReply)(nil),                    // 102: api.shared.frontend.ObjectDetailReply
-	(*ObjectMultiReply)(nil),                     // 103: api.shared.frontend.ObjectMultiReply
-	(*ObjectRowsItem)(nil),                       // 104: api.shared.frontend.ObjectRowsItem
-	(*ObjectRowsReply)(nil),                      // 105: api.shared.frontend.ObjectRowsReply
-	(*ObjectListReply)(nil),                      // 106: api.shared.frontend.ObjectListReply
-	(*OneObjectRequest)(nil),                     // 107: api.shared.frontend.OneObjectRequest
-	(*MultiObjectRequest)(nil),                   // 108: api.shared.frontend.MultiObjectRequest
-	(*QueryObjectRequest)(nil),                   // 109: api.shared.frontend.QueryObjectRequest
-	(*ListObjectRequest)(nil),                    // 110: api.shared.frontend.ListObjectRequest
-	(*ObjectDraftInput)(nil),                     // 111: api.shared.frontend.ObjectDraftInput
-	(*AddObjectRequest)(nil),                     // 112: api.shared.frontend.AddObjectRequest
-	(*AddObjectDraftRequest)(nil),                // 113: api.shared.frontend.AddObjectDraftRequest
-	(*EditObjectDraftRequest)(nil),               // 114: api.shared.frontend.EditObjectDraftRequest
-	(*PublishObjectDraftRequest)(nil),            // 115: api.shared.frontend.PublishObjectDraftRequest
-	(*DelObjectDraftRequest)(nil),                // 116: api.shared.frontend.DelObjectDraftRequest
-	(*ActivateObjectVersionRequest)(nil),         // 117: api.shared.frontend.ActivateObjectVersionRequest
-	(*ObjectVersionDetailReply)(nil),             // 118: api.shared.frontend.ObjectVersionDetailReply
-	(*ObjectVersionMultiReply)(nil),              // 119: api.shared.frontend.ObjectVersionMultiReply
-	(*ObjectVersionRowsItem)(nil),                // 120: api.shared.frontend.ObjectVersionRowsItem
-	(*ObjectVersionRowsReply)(nil),               // 121: api.shared.frontend.ObjectVersionRowsReply
-	(*ObjectVersionListReply)(nil),               // 122: api.shared.frontend.ObjectVersionListReply
-	(*OneObjectVersionRequest)(nil),              // 123: api.shared.frontend.OneObjectVersionRequest
-	(*MultiObjectVersionRequest)(nil),            // 124: api.shared.frontend.MultiObjectVersionRequest
-	(*QueryObjectVersionRequest)(nil),            // 125: api.shared.frontend.QueryObjectVersionRequest
-	(*ListObjectVersionRequest)(nil),             // 126: api.shared.frontend.ListObjectVersionRequest
-	(*EditObjectVersionMetadataRequest)(nil),     // 127: api.shared.frontend.EditObjectVersionMetadataRequest
-	(*SchemaVersionDetailReply)(nil),             // 128: api.shared.frontend.SchemaVersionDetailReply
-	(*SchemaVersionMultiReply)(nil),              // 129: api.shared.frontend.SchemaVersionMultiReply
-	(*SchemaVersionRowsItem)(nil),                // 130: api.shared.frontend.SchemaVersionRowsItem
-	(*SchemaVersionRowsReply)(nil),               // 131: api.shared.frontend.SchemaVersionRowsReply
-	(*SchemaVersionListReply)(nil),               // 132: api.shared.frontend.SchemaVersionListReply
-	(*OneSchemaVersionRequest)(nil),              // 133: api.shared.frontend.OneSchemaVersionRequest
-	(*MultiSchemaVersionRequest)(nil),            // 134: api.shared.frontend.MultiSchemaVersionRequest
-	(*QuerySchemaVersionRequest)(nil),            // 135: api.shared.frontend.QuerySchemaVersionRequest
-	(*ListSchemaVersionRequest)(nil),             // 136: api.shared.frontend.ListSchemaVersionRequest
-	(*EditSchemaVersionMetadataRequest)(nil),     // 137: api.shared.frontend.EditSchemaVersionMetadataRequest
-	(*RestoreViewRequest)(nil),                   // 138: api.shared.frontend.RestoreViewRequest
-	(*ViewDetailReply)(nil),                      // 139: api.shared.frontend.ViewDetailReply
-	(*ViewMultiReply)(nil),                       // 140: api.shared.frontend.ViewMultiReply
-	(*ViewRowsItem)(nil),                         // 141: api.shared.frontend.ViewRowsItem
-	(*ViewRowsReply)(nil),                        // 142: api.shared.frontend.ViewRowsReply
-	(*ViewListReply)(nil),                        // 143: api.shared.frontend.ViewListReply
-	(*OneViewRequest)(nil),                       // 144: api.shared.frontend.OneViewRequest
-	(*MultiViewRequest)(nil),                     // 145: api.shared.frontend.MultiViewRequest
-	(*QueryViewRequest)(nil),                     // 146: api.shared.frontend.QueryViewRequest
-	(*ListViewRequest)(nil),                      // 147: api.shared.frontend.ListViewRequest
-	(*ViewDraftInput)(nil),                       // 148: api.shared.frontend.ViewDraftInput
-	(*AddViewRequest)(nil),                       // 149: api.shared.frontend.AddViewRequest
-	(*AddViewDraftRequest)(nil),                  // 150: api.shared.frontend.AddViewDraftRequest
-	(*EditViewDraftRequest)(nil),                 // 151: api.shared.frontend.EditViewDraftRequest
-	(*PublishViewDraftRequest)(nil),              // 152: api.shared.frontend.PublishViewDraftRequest
-	(*DelViewDraftRequest)(nil),                  // 153: api.shared.frontend.DelViewDraftRequest
-	(*ActivateViewVersionRequest)(nil),           // 154: api.shared.frontend.ActivateViewVersionRequest
-	(*ViewVersionDetailReply)(nil),               // 155: api.shared.frontend.ViewVersionDetailReply
-	(*ViewVersionMultiReply)(nil),                // 156: api.shared.frontend.ViewVersionMultiReply
-	(*ViewVersionRowsItem)(nil),                  // 157: api.shared.frontend.ViewVersionRowsItem
-	(*ViewVersionRowsReply)(nil),                 // 158: api.shared.frontend.ViewVersionRowsReply
-	(*ViewVersionListReply)(nil),                 // 159: api.shared.frontend.ViewVersionListReply
-	(*OneViewVersionRequest)(nil),                // 160: api.shared.frontend.OneViewVersionRequest
-	(*MultiViewVersionRequest)(nil),              // 161: api.shared.frontend.MultiViewVersionRequest
-	(*QueryViewVersionRequest)(nil),              // 162: api.shared.frontend.QueryViewVersionRequest
-	(*ListViewVersionRequest)(nil),               // 163: api.shared.frontend.ListViewVersionRequest
-	(*EditViewVersionMetadataRequest)(nil),       // 164: api.shared.frontend.EditViewVersionMetadataRequest
-	nil,                                          // 165: api.shared.frontend.AppDraftInput.ExtraI18nEntry
-	nil,                                          // 166: api.shared.frontend.AppDraftInput.TitleI18nEntry
-	nil,                                          // 167: api.shared.frontend.AppVersionDetailReply.ExtraI18nEntry
-	nil,                                          // 168: api.shared.frontend.AppVersionDetailReply.TitleI18nEntry
-	nil,                                          // 169: api.shared.frontend.AppVersionRowsItem.ExtraI18nEntry
-	nil,                                          // 170: api.shared.frontend.AppVersionRowsItem.TitleI18nEntry
-	nil,                                          // 171: api.shared.frontend.QueryAppVersionRequest.TitleI18nEntry
-	nil,                                          // 172: api.shared.frontend.QueryAppVersionRequest.TitleI18nLikeEntry
-	nil,                                          // 173: api.shared.frontend.QueryAppVersionRequest.TitleI18nNotLikeEntry
-	nil,                                          // 174: api.shared.frontend.ListAppVersionRequest.TitleI18nEntry
-	nil,                                          // 175: api.shared.frontend.ListAppVersionRequest.TitleI18nLikeEntry
-	nil,                                          // 176: api.shared.frontend.ListAppVersionRequest.TitleI18nNotLikeEntry
-	nil,                                          // 177: api.shared.frontend.DataSchemaDraftInput.TitleI18nEntry
-	nil,                                          // 178: api.shared.frontend.DictionaryDraftInput.TitleI18nEntry
-	nil,                                          // 179: api.shared.frontend.DictionaryVersionDetailReply.TitleI18nEntry
-	nil,                                          // 180: api.shared.frontend.DictionaryVersionRowsItem.TitleI18nEntry
-	nil,                                          // 181: api.shared.frontend.QueryDictionaryVersionRequest.TitleI18nEntry
-	nil,                                          // 182: api.shared.frontend.QueryDictionaryVersionRequest.TitleI18nLikeEntry
-	nil,                                          // 183: api.shared.frontend.QueryDictionaryVersionRequest.TitleI18nNotLikeEntry
-	nil,                                          // 184: api.shared.frontend.ListDictionaryVersionRequest.TitleI18nEntry
-	nil,                                          // 185: api.shared.frontend.ListDictionaryVersionRequest.TitleI18nLikeEntry
-	nil,                                          // 186: api.shared.frontend.ListDictionaryVersionRequest.TitleI18nNotLikeEntry
-	nil,                                          // 187: api.shared.frontend.EntityDraftInput.ApiEntry
-	nil,                                          // 188: api.shared.frontend.EntityDraftInput.ExtraI18nEntry
-	nil,                                          // 189: api.shared.frontend.EntityDraftInput.FieldsConfigEntry
-	nil,                                          // 190: api.shared.frontend.EntityDraftInput.I18nFieldMapEntry
-	nil,                                          // 191: api.shared.frontend.EntityDraftInput.NameI18nEntry
-	nil,                                          // 192: api.shared.frontend.EntityDraftInput.PathEntry
-	nil,                                          // 193: api.shared.frontend.EntityVersionDetailReply.PathEntry
-	nil,                                          // 194: api.shared.frontend.EntityVersionDetailReply.FieldsConfigEntry
-	nil,                                          // 195: api.shared.frontend.EntityVersionDetailReply.ApiEntry
-	nil,                                          // 196: api.shared.frontend.EntityVersionDetailReply.I18nFieldMapEntry
-	nil,                                          // 197: api.shared.frontend.EntityVersionDetailReply.NameI18nEntry
-	nil,                                          // 198: api.shared.frontend.EntityVersionDetailReply.ExtraI18nEntry
-	nil,                                          // 199: api.shared.frontend.EntityVersionRowsItem.ExtraI18nEntry
-	nil,                                          // 200: api.shared.frontend.ObjectDraftInput.ContentI18nEntry
-	nil,                                          // 201: api.shared.frontend.ObjectDraftInput.TitleI18nEntry
-	nil,                                          // 202: api.shared.frontend.ObjectVersionDetailReply.ContentI18nEntry
-	nil,                                          // 203: api.shared.frontend.ObjectVersionDetailReply.TitleI18nEntry
-	nil,                                          // 204: api.shared.frontend.ObjectVersionRowsItem.TitleI18nEntry
-	nil,                                          // 205: api.shared.frontend.QueryObjectVersionRequest.TitleI18nEntry
-	nil,                                          // 206: api.shared.frontend.QueryObjectVersionRequest.TitleI18nLikeEntry
-	nil,                                          // 207: api.shared.frontend.QueryObjectVersionRequest.TitleI18nNotLikeEntry
-	nil,                                          // 208: api.shared.frontend.ListObjectVersionRequest.TitleI18nEntry
-	nil,                                          // 209: api.shared.frontend.ListObjectVersionRequest.TitleI18nLikeEntry
-	nil,                                          // 210: api.shared.frontend.ListObjectVersionRequest.TitleI18nNotLikeEntry
-	nil,                                          // 211: api.shared.frontend.SchemaVersionDetailReply.TitleI18nEntry
-	nil,                                          // 212: api.shared.frontend.SchemaVersionRowsItem.TitleI18nEntry
-	nil,                                          // 213: api.shared.frontend.QuerySchemaVersionRequest.TitleI18nEntry
-	nil,                                          // 214: api.shared.frontend.QuerySchemaVersionRequest.TitleI18nLikeEntry
-	nil,                                          // 215: api.shared.frontend.QuerySchemaVersionRequest.TitleI18nNotLikeEntry
-	nil,                                          // 216: api.shared.frontend.ListSchemaVersionRequest.TitleI18nEntry
-	nil,                                          // 217: api.shared.frontend.ListSchemaVersionRequest.TitleI18nLikeEntry
-	nil,                                          // 218: api.shared.frontend.ListSchemaVersionRequest.TitleI18nNotLikeEntry
-	nil,                                          // 219: api.shared.frontend.ViewDraftInput.ExtraI18nEntry
-	nil,                                          // 220: api.shared.frontend.ViewDraftInput.TitleI18nEntry
-	nil,                                          // 221: api.shared.frontend.ViewVersionDetailReply.ExtraI18nEntry
-	nil,                                          // 222: api.shared.frontend.ViewVersionDetailReply.TitleI18nEntry
-	nil,                                          // 223: api.shared.frontend.ViewVersionRowsItem.ExtraI18nEntry
-	nil,                                          // 224: api.shared.frontend.ViewVersionRowsItem.TitleI18nEntry
-	nil,                                          // 225: api.shared.frontend.QueryViewVersionRequest.TitleI18nEntry
-	nil,                                          // 226: api.shared.frontend.QueryViewVersionRequest.TitleI18nLikeEntry
-	nil,                                          // 227: api.shared.frontend.QueryViewVersionRequest.TitleI18nNotLikeEntry
-	nil,                                          // 228: api.shared.frontend.ListViewVersionRequest.TitleI18nEntry
-	nil,                                          // 229: api.shared.frontend.ListViewVersionRequest.TitleI18nLikeEntry
-	nil,                                          // 230: api.shared.frontend.ListViewVersionRequest.TitleI18nNotLikeEntry
-	(*v1.SortOrder)(nil),                         // 231: api.apicommon.SortOrder
-	(*structpb.Struct)(nil),                      // 232: google.protobuf.Struct
-	(*BreadcrumbItem)(nil),                       // 233: api.shared.frontend.BreadcrumbItem
-	(*APIRequestConfig)(nil),                     // 234: api.shared.frontend.APIRequestConfig
+	(*AppDomainDetailReply)(nil),                 // 17: api.shared.frontend.AppDomainDetailReply
+	(*AppDomainMultiReply)(nil),                  // 18: api.shared.frontend.AppDomainMultiReply
+	(*AppDomainListReply)(nil),                   // 19: api.shared.frontend.AppDomainListReply
+	(*OneAppDomainRequest)(nil),                  // 20: api.shared.frontend.OneAppDomainRequest
+	(*MultiAppDomainRequest)(nil),                // 21: api.shared.frontend.MultiAppDomainRequest
+	(*AppVersionDetailReply)(nil),                // 22: api.shared.frontend.AppVersionDetailReply
+	(*AppVersionMultiReply)(nil),                 // 23: api.shared.frontend.AppVersionMultiReply
+	(*AppVersionRowsItem)(nil),                   // 24: api.shared.frontend.AppVersionRowsItem
+	(*AppVersionRowsReply)(nil),                  // 25: api.shared.frontend.AppVersionRowsReply
+	(*AppVersionListReply)(nil),                  // 26: api.shared.frontend.AppVersionListReply
+	(*AppVersionPublicDetailReply)(nil),          // 27: api.shared.frontend.AppVersionPublicDetailReply
+	(*AppVersionPublicMultiReply)(nil),           // 28: api.shared.frontend.AppVersionPublicMultiReply
+	(*AppVersionPublicListReply)(nil),            // 29: api.shared.frontend.AppVersionPublicListReply
+	(*OneAppVersionRequest)(nil),                 // 30: api.shared.frontend.OneAppVersionRequest
+	(*MultiAppVersionRequest)(nil),               // 31: api.shared.frontend.MultiAppVersionRequest
+	(*QueryAppVersionRequest)(nil),               // 32: api.shared.frontend.QueryAppVersionRequest
+	(*ListAppVersionRequest)(nil),                // 33: api.shared.frontend.ListAppVersionRequest
+	(*EditAppVersionMetadataRequest)(nil),        // 34: api.shared.frontend.EditAppVersionMetadataRequest
+	(*RestoreDataSchemaRequest)(nil),             // 35: api.shared.frontend.RestoreDataSchemaRequest
+	(*DataSchemaDetailReply)(nil),                // 36: api.shared.frontend.DataSchemaDetailReply
+	(*DataSchemaMultiReply)(nil),                 // 37: api.shared.frontend.DataSchemaMultiReply
+	(*DataSchemaRowsItem)(nil),                   // 38: api.shared.frontend.DataSchemaRowsItem
+	(*DataSchemaRowsReply)(nil),                  // 39: api.shared.frontend.DataSchemaRowsReply
+	(*DataSchemaListReply)(nil),                  // 40: api.shared.frontend.DataSchemaListReply
+	(*OneDataSchemaRequest)(nil),                 // 41: api.shared.frontend.OneDataSchemaRequest
+	(*MultiDataSchemaRequest)(nil),               // 42: api.shared.frontend.MultiDataSchemaRequest
+	(*QueryDataSchemaRequest)(nil),               // 43: api.shared.frontend.QueryDataSchemaRequest
+	(*ListDataSchemaRequest)(nil),                // 44: api.shared.frontend.ListDataSchemaRequest
+	(*DataSchemaDraftInput)(nil),                 // 45: api.shared.frontend.DataSchemaDraftInput
+	(*AddDataSchemaRequest)(nil),                 // 46: api.shared.frontend.AddDataSchemaRequest
+	(*AddDataSchemaDraftRequest)(nil),            // 47: api.shared.frontend.AddDataSchemaDraftRequest
+	(*EditDataSchemaDraftRequest)(nil),           // 48: api.shared.frontend.EditDataSchemaDraftRequest
+	(*PublishDataSchemaDraftRequest)(nil),        // 49: api.shared.frontend.PublishDataSchemaDraftRequest
+	(*DelDataSchemaDraftRequest)(nil),            // 50: api.shared.frontend.DelDataSchemaDraftRequest
+	(*ActivateDataSchemaVersionRequest)(nil),     // 51: api.shared.frontend.ActivateDataSchemaVersionRequest
+	(*RestoreDictionaryRequest)(nil),             // 52: api.shared.frontend.RestoreDictionaryRequest
+	(*DictionaryDetailReply)(nil),                // 53: api.shared.frontend.DictionaryDetailReply
+	(*DictionaryMultiReply)(nil),                 // 54: api.shared.frontend.DictionaryMultiReply
+	(*DictionaryRowsItem)(nil),                   // 55: api.shared.frontend.DictionaryRowsItem
+	(*DictionaryRowsReply)(nil),                  // 56: api.shared.frontend.DictionaryRowsReply
+	(*DictionaryListReply)(nil),                  // 57: api.shared.frontend.DictionaryListReply
+	(*OneDictionaryRequest)(nil),                 // 58: api.shared.frontend.OneDictionaryRequest
+	(*MultiDictionaryRequest)(nil),               // 59: api.shared.frontend.MultiDictionaryRequest
+	(*QueryDictionaryRequest)(nil),               // 60: api.shared.frontend.QueryDictionaryRequest
+	(*ListDictionaryRequest)(nil),                // 61: api.shared.frontend.ListDictionaryRequest
+	(*DictionaryDraftInput)(nil),                 // 62: api.shared.frontend.DictionaryDraftInput
+	(*AddDictionaryRequest)(nil),                 // 63: api.shared.frontend.AddDictionaryRequest
+	(*AddDictionaryDraftRequest)(nil),            // 64: api.shared.frontend.AddDictionaryDraftRequest
+	(*EditDictionaryDraftRequest)(nil),           // 65: api.shared.frontend.EditDictionaryDraftRequest
+	(*PublishDictionaryDraftRequest)(nil),        // 66: api.shared.frontend.PublishDictionaryDraftRequest
+	(*DelDictionaryDraftRequest)(nil),            // 67: api.shared.frontend.DelDictionaryDraftRequest
+	(*ActivateDictionaryVersionRequest)(nil),     // 68: api.shared.frontend.ActivateDictionaryVersionRequest
+	(*DictionaryVersionDetailReply)(nil),         // 69: api.shared.frontend.DictionaryVersionDetailReply
+	(*DictionaryVersionMultiReply)(nil),          // 70: api.shared.frontend.DictionaryVersionMultiReply
+	(*DictionaryVersionRowsItem)(nil),            // 71: api.shared.frontend.DictionaryVersionRowsItem
+	(*DictionaryVersionRowsReply)(nil),           // 72: api.shared.frontend.DictionaryVersionRowsReply
+	(*DictionaryVersionListReply)(nil),           // 73: api.shared.frontend.DictionaryVersionListReply
+	(*OneDictionaryVersionRequest)(nil),          // 74: api.shared.frontend.OneDictionaryVersionRequest
+	(*MultiDictionaryVersionRequest)(nil),        // 75: api.shared.frontend.MultiDictionaryVersionRequest
+	(*QueryDictionaryVersionRequest)(nil),        // 76: api.shared.frontend.QueryDictionaryVersionRequest
+	(*ListDictionaryVersionRequest)(nil),         // 77: api.shared.frontend.ListDictionaryVersionRequest
+	(*EditDictionaryVersionMetadataRequest)(nil), // 78: api.shared.frontend.EditDictionaryVersionMetadataRequest
+	(*RestoreEntityRequest)(nil),                 // 79: api.shared.frontend.RestoreEntityRequest
+	(*EntityDetailReply)(nil),                    // 80: api.shared.frontend.EntityDetailReply
+	(*EntityMultiReply)(nil),                     // 81: api.shared.frontend.EntityMultiReply
+	(*EntityRowsItem)(nil),                       // 82: api.shared.frontend.EntityRowsItem
+	(*EntityRowsReply)(nil),                      // 83: api.shared.frontend.EntityRowsReply
+	(*EntityListReply)(nil),                      // 84: api.shared.frontend.EntityListReply
+	(*OneEntityRequest)(nil),                     // 85: api.shared.frontend.OneEntityRequest
+	(*MultiEntityRequest)(nil),                   // 86: api.shared.frontend.MultiEntityRequest
+	(*QueryEntityRequest)(nil),                   // 87: api.shared.frontend.QueryEntityRequest
+	(*ListEntityRequest)(nil),                    // 88: api.shared.frontend.ListEntityRequest
+	(*EntityDraftInput)(nil),                     // 89: api.shared.frontend.EntityDraftInput
+	(*AddEntityRequest)(nil),                     // 90: api.shared.frontend.AddEntityRequest
+	(*AddEntityDraftRequest)(nil),                // 91: api.shared.frontend.AddEntityDraftRequest
+	(*EditEntityDraftRequest)(nil),               // 92: api.shared.frontend.EditEntityDraftRequest
+	(*PublishEntityDraftRequest)(nil),            // 93: api.shared.frontend.PublishEntityDraftRequest
+	(*DelEntityDraftRequest)(nil),                // 94: api.shared.frontend.DelEntityDraftRequest
+	(*ActivateEntityVersionRequest)(nil),         // 95: api.shared.frontend.ActivateEntityVersionRequest
+	(*EntityVersionDetailReply)(nil),             // 96: api.shared.frontend.EntityVersionDetailReply
+	(*EntityVersionMultiReply)(nil),              // 97: api.shared.frontend.EntityVersionMultiReply
+	(*EntityVersionRowsItem)(nil),                // 98: api.shared.frontend.EntityVersionRowsItem
+	(*EntityVersionRowsReply)(nil),               // 99: api.shared.frontend.EntityVersionRowsReply
+	(*EntityVersionListReply)(nil),               // 100: api.shared.frontend.EntityVersionListReply
+	(*OneEntityVersionRequest)(nil),              // 101: api.shared.frontend.OneEntityVersionRequest
+	(*MultiEntityVersionRequest)(nil),            // 102: api.shared.frontend.MultiEntityVersionRequest
+	(*QueryEntityVersionRequest)(nil),            // 103: api.shared.frontend.QueryEntityVersionRequest
+	(*ListEntityVersionRequest)(nil),             // 104: api.shared.frontend.ListEntityVersionRequest
+	(*EditEntityVersionMetadataRequest)(nil),     // 105: api.shared.frontend.EditEntityVersionMetadataRequest
+	(*RestoreObjectRequest)(nil),                 // 106: api.shared.frontend.RestoreObjectRequest
+	(*ObjectDetailReply)(nil),                    // 107: api.shared.frontend.ObjectDetailReply
+	(*ObjectMultiReply)(nil),                     // 108: api.shared.frontend.ObjectMultiReply
+	(*ObjectRowsItem)(nil),                       // 109: api.shared.frontend.ObjectRowsItem
+	(*ObjectRowsReply)(nil),                      // 110: api.shared.frontend.ObjectRowsReply
+	(*ObjectListReply)(nil),                      // 111: api.shared.frontend.ObjectListReply
+	(*OneObjectRequest)(nil),                     // 112: api.shared.frontend.OneObjectRequest
+	(*MultiObjectRequest)(nil),                   // 113: api.shared.frontend.MultiObjectRequest
+	(*QueryObjectRequest)(nil),                   // 114: api.shared.frontend.QueryObjectRequest
+	(*ListObjectRequest)(nil),                    // 115: api.shared.frontend.ListObjectRequest
+	(*ObjectDraftInput)(nil),                     // 116: api.shared.frontend.ObjectDraftInput
+	(*AddObjectRequest)(nil),                     // 117: api.shared.frontend.AddObjectRequest
+	(*AddObjectDraftRequest)(nil),                // 118: api.shared.frontend.AddObjectDraftRequest
+	(*EditObjectDraftRequest)(nil),               // 119: api.shared.frontend.EditObjectDraftRequest
+	(*PublishObjectDraftRequest)(nil),            // 120: api.shared.frontend.PublishObjectDraftRequest
+	(*DelObjectDraftRequest)(nil),                // 121: api.shared.frontend.DelObjectDraftRequest
+	(*ActivateObjectVersionRequest)(nil),         // 122: api.shared.frontend.ActivateObjectVersionRequest
+	(*ObjectVersionDetailReply)(nil),             // 123: api.shared.frontend.ObjectVersionDetailReply
+	(*ObjectVersionMultiReply)(nil),              // 124: api.shared.frontend.ObjectVersionMultiReply
+	(*ObjectVersionRowsItem)(nil),                // 125: api.shared.frontend.ObjectVersionRowsItem
+	(*ObjectVersionRowsReply)(nil),               // 126: api.shared.frontend.ObjectVersionRowsReply
+	(*ObjectVersionListReply)(nil),               // 127: api.shared.frontend.ObjectVersionListReply
+	(*OneObjectVersionRequest)(nil),              // 128: api.shared.frontend.OneObjectVersionRequest
+	(*MultiObjectVersionRequest)(nil),            // 129: api.shared.frontend.MultiObjectVersionRequest
+	(*QueryObjectVersionRequest)(nil),            // 130: api.shared.frontend.QueryObjectVersionRequest
+	(*ListObjectVersionRequest)(nil),             // 131: api.shared.frontend.ListObjectVersionRequest
+	(*EditObjectVersionMetadataRequest)(nil),     // 132: api.shared.frontend.EditObjectVersionMetadataRequest
+	(*SchemaVersionDetailReply)(nil),             // 133: api.shared.frontend.SchemaVersionDetailReply
+	(*SchemaVersionMultiReply)(nil),              // 134: api.shared.frontend.SchemaVersionMultiReply
+	(*SchemaVersionRowsItem)(nil),                // 135: api.shared.frontend.SchemaVersionRowsItem
+	(*SchemaVersionRowsReply)(nil),               // 136: api.shared.frontend.SchemaVersionRowsReply
+	(*SchemaVersionListReply)(nil),               // 137: api.shared.frontend.SchemaVersionListReply
+	(*OneSchemaVersionRequest)(nil),              // 138: api.shared.frontend.OneSchemaVersionRequest
+	(*MultiSchemaVersionRequest)(nil),            // 139: api.shared.frontend.MultiSchemaVersionRequest
+	(*QuerySchemaVersionRequest)(nil),            // 140: api.shared.frontend.QuerySchemaVersionRequest
+	(*ListSchemaVersionRequest)(nil),             // 141: api.shared.frontend.ListSchemaVersionRequest
+	(*EditSchemaVersionMetadataRequest)(nil),     // 142: api.shared.frontend.EditSchemaVersionMetadataRequest
+	(*RestoreViewRequest)(nil),                   // 143: api.shared.frontend.RestoreViewRequest
+	(*ViewDetailReply)(nil),                      // 144: api.shared.frontend.ViewDetailReply
+	(*ViewMultiReply)(nil),                       // 145: api.shared.frontend.ViewMultiReply
+	(*ViewRowsItem)(nil),                         // 146: api.shared.frontend.ViewRowsItem
+	(*ViewRowsReply)(nil),                        // 147: api.shared.frontend.ViewRowsReply
+	(*ViewListReply)(nil),                        // 148: api.shared.frontend.ViewListReply
+	(*OneViewRequest)(nil),                       // 149: api.shared.frontend.OneViewRequest
+	(*MultiViewRequest)(nil),                     // 150: api.shared.frontend.MultiViewRequest
+	(*QueryViewRequest)(nil),                     // 151: api.shared.frontend.QueryViewRequest
+	(*ListViewRequest)(nil),                      // 152: api.shared.frontend.ListViewRequest
+	(*ViewDraftInput)(nil),                       // 153: api.shared.frontend.ViewDraftInput
+	(*AddViewRequest)(nil),                       // 154: api.shared.frontend.AddViewRequest
+	(*AddViewDraftRequest)(nil),                  // 155: api.shared.frontend.AddViewDraftRequest
+	(*EditViewDraftRequest)(nil),                 // 156: api.shared.frontend.EditViewDraftRequest
+	(*PublishViewDraftRequest)(nil),              // 157: api.shared.frontend.PublishViewDraftRequest
+	(*DelViewDraftRequest)(nil),                  // 158: api.shared.frontend.DelViewDraftRequest
+	(*ActivateViewVersionRequest)(nil),           // 159: api.shared.frontend.ActivateViewVersionRequest
+	(*ViewVersionDetailReply)(nil),               // 160: api.shared.frontend.ViewVersionDetailReply
+	(*ViewVersionMultiReply)(nil),                // 161: api.shared.frontend.ViewVersionMultiReply
+	(*ViewVersionRowsItem)(nil),                  // 162: api.shared.frontend.ViewVersionRowsItem
+	(*ViewVersionRowsReply)(nil),                 // 163: api.shared.frontend.ViewVersionRowsReply
+	(*ViewVersionListReply)(nil),                 // 164: api.shared.frontend.ViewVersionListReply
+	(*OneViewVersionRequest)(nil),                // 165: api.shared.frontend.OneViewVersionRequest
+	(*MultiViewVersionRequest)(nil),              // 166: api.shared.frontend.MultiViewVersionRequest
+	(*QueryViewVersionRequest)(nil),              // 167: api.shared.frontend.QueryViewVersionRequest
+	(*ListViewVersionRequest)(nil),               // 168: api.shared.frontend.ListViewVersionRequest
+	(*EditViewVersionMetadataRequest)(nil),       // 169: api.shared.frontend.EditViewVersionMetadataRequest
+	nil,                                          // 170: api.shared.frontend.AppDraftInput.ExtraI18nEntry
+	nil,                                          // 171: api.shared.frontend.AppDraftInput.TitleI18nEntry
+	nil,                                          // 172: api.shared.frontend.AppVersionDetailReply.ExtraI18nEntry
+	nil,                                          // 173: api.shared.frontend.AppVersionDetailReply.TitleI18nEntry
+	nil,                                          // 174: api.shared.frontend.AppVersionRowsItem.ExtraI18nEntry
+	nil,                                          // 175: api.shared.frontend.AppVersionRowsItem.TitleI18nEntry
+	nil,                                          // 176: api.shared.frontend.QueryAppVersionRequest.TitleI18nEntry
+	nil,                                          // 177: api.shared.frontend.QueryAppVersionRequest.TitleI18nLikeEntry
+	nil,                                          // 178: api.shared.frontend.QueryAppVersionRequest.TitleI18nNotLikeEntry
+	nil,                                          // 179: api.shared.frontend.ListAppVersionRequest.TitleI18nEntry
+	nil,                                          // 180: api.shared.frontend.ListAppVersionRequest.TitleI18nLikeEntry
+	nil,                                          // 181: api.shared.frontend.ListAppVersionRequest.TitleI18nNotLikeEntry
+	nil,                                          // 182: api.shared.frontend.DataSchemaDraftInput.TitleI18nEntry
+	nil,                                          // 183: api.shared.frontend.DictionaryDraftInput.TitleI18nEntry
+	nil,                                          // 184: api.shared.frontend.DictionaryVersionDetailReply.TitleI18nEntry
+	nil,                                          // 185: api.shared.frontend.DictionaryVersionRowsItem.TitleI18nEntry
+	nil,                                          // 186: api.shared.frontend.QueryDictionaryVersionRequest.TitleI18nEntry
+	nil,                                          // 187: api.shared.frontend.QueryDictionaryVersionRequest.TitleI18nLikeEntry
+	nil,                                          // 188: api.shared.frontend.QueryDictionaryVersionRequest.TitleI18nNotLikeEntry
+	nil,                                          // 189: api.shared.frontend.ListDictionaryVersionRequest.TitleI18nEntry
+	nil,                                          // 190: api.shared.frontend.ListDictionaryVersionRequest.TitleI18nLikeEntry
+	nil,                                          // 191: api.shared.frontend.ListDictionaryVersionRequest.TitleI18nNotLikeEntry
+	nil,                                          // 192: api.shared.frontend.EntityDraftInput.ApiEntry
+	nil,                                          // 193: api.shared.frontend.EntityDraftInput.ExtraI18nEntry
+	nil,                                          // 194: api.shared.frontend.EntityDraftInput.FieldsConfigEntry
+	nil,                                          // 195: api.shared.frontend.EntityDraftInput.I18nFieldMapEntry
+	nil,                                          // 196: api.shared.frontend.EntityDraftInput.NameI18nEntry
+	nil,                                          // 197: api.shared.frontend.EntityDraftInput.PathEntry
+	nil,                                          // 198: api.shared.frontend.EntityVersionDetailReply.PathEntry
+	nil,                                          // 199: api.shared.frontend.EntityVersionDetailReply.FieldsConfigEntry
+	nil,                                          // 200: api.shared.frontend.EntityVersionDetailReply.ApiEntry
+	nil,                                          // 201: api.shared.frontend.EntityVersionDetailReply.I18nFieldMapEntry
+	nil,                                          // 202: api.shared.frontend.EntityVersionDetailReply.NameI18nEntry
+	nil,                                          // 203: api.shared.frontend.EntityVersionDetailReply.ExtraI18nEntry
+	nil,                                          // 204: api.shared.frontend.EntityVersionRowsItem.ExtraI18nEntry
+	nil,                                          // 205: api.shared.frontend.ObjectDraftInput.ContentI18nEntry
+	nil,                                          // 206: api.shared.frontend.ObjectDraftInput.TitleI18nEntry
+	nil,                                          // 207: api.shared.frontend.ObjectVersionDetailReply.ContentI18nEntry
+	nil,                                          // 208: api.shared.frontend.ObjectVersionDetailReply.TitleI18nEntry
+	nil,                                          // 209: api.shared.frontend.ObjectVersionRowsItem.TitleI18nEntry
+	nil,                                          // 210: api.shared.frontend.QueryObjectVersionRequest.TitleI18nEntry
+	nil,                                          // 211: api.shared.frontend.QueryObjectVersionRequest.TitleI18nLikeEntry
+	nil,                                          // 212: api.shared.frontend.QueryObjectVersionRequest.TitleI18nNotLikeEntry
+	nil,                                          // 213: api.shared.frontend.ListObjectVersionRequest.TitleI18nEntry
+	nil,                                          // 214: api.shared.frontend.ListObjectVersionRequest.TitleI18nLikeEntry
+	nil,                                          // 215: api.shared.frontend.ListObjectVersionRequest.TitleI18nNotLikeEntry
+	nil,                                          // 216: api.shared.frontend.SchemaVersionDetailReply.TitleI18nEntry
+	nil,                                          // 217: api.shared.frontend.SchemaVersionRowsItem.TitleI18nEntry
+	nil,                                          // 218: api.shared.frontend.QuerySchemaVersionRequest.TitleI18nEntry
+	nil,                                          // 219: api.shared.frontend.QuerySchemaVersionRequest.TitleI18nLikeEntry
+	nil,                                          // 220: api.shared.frontend.QuerySchemaVersionRequest.TitleI18nNotLikeEntry
+	nil,                                          // 221: api.shared.frontend.ListSchemaVersionRequest.TitleI18nEntry
+	nil,                                          // 222: api.shared.frontend.ListSchemaVersionRequest.TitleI18nLikeEntry
+	nil,                                          // 223: api.shared.frontend.ListSchemaVersionRequest.TitleI18nNotLikeEntry
+	nil,                                          // 224: api.shared.frontend.ViewDraftInput.ExtraI18nEntry
+	nil,                                          // 225: api.shared.frontend.ViewDraftInput.TitleI18nEntry
+	nil,                                          // 226: api.shared.frontend.ViewVersionDetailReply.ExtraI18nEntry
+	nil,                                          // 227: api.shared.frontend.ViewVersionDetailReply.TitleI18nEntry
+	nil,                                          // 228: api.shared.frontend.ViewVersionRowsItem.ExtraI18nEntry
+	nil,                                          // 229: api.shared.frontend.ViewVersionRowsItem.TitleI18nEntry
+	nil,                                          // 230: api.shared.frontend.QueryViewVersionRequest.TitleI18nEntry
+	nil,                                          // 231: api.shared.frontend.QueryViewVersionRequest.TitleI18nLikeEntry
+	nil,                                          // 232: api.shared.frontend.QueryViewVersionRequest.TitleI18nNotLikeEntry
+	nil,                                          // 233: api.shared.frontend.ListViewVersionRequest.TitleI18nEntry
+	nil,                                          // 234: api.shared.frontend.ListViewVersionRequest.TitleI18nLikeEntry
+	nil,                                          // 235: api.shared.frontend.ListViewVersionRequest.TitleI18nNotLikeEntry
+	(*v1.SortOrder)(nil),                         // 236: api.apicommon.SortOrder
+	(*structpb.Struct)(nil),                      // 237: google.protobuf.Struct
+	(*BreadcrumbItem)(nil),                       // 238: api.shared.frontend.BreadcrumbItem
+	(*APIRequestConfig)(nil),                     // 239: api.shared.frontend.APIRequestConfig
 }
 var file_shared_frontend_v1_auto_message_proto_depIdxs = []int32{
-	17,  // 0: api.shared.frontend.AppDetailReply.draftVersion:type_name -> api.shared.frontend.AppVersionDetailReply
-	17,  // 1: api.shared.frontend.AppDetailReply.publishedVersion:type_name -> api.shared.frontend.AppVersionDetailReply
+	22,  // 0: api.shared.frontend.AppDetailReply.draftVersion:type_name -> api.shared.frontend.AppVersionDetailReply
+	22,  // 1: api.shared.frontend.AppDetailReply.publishedVersion:type_name -> api.shared.frontend.AppVersionDetailReply
 	1,   // 2: api.shared.frontend.AppMultiReply.data:type_name -> api.shared.frontend.AppDetailReply
-	19,  // 3: api.shared.frontend.AppRowsItem.draftVersion:type_name -> api.shared.frontend.AppVersionRowsItem
-	19,  // 4: api.shared.frontend.AppRowsItem.publishedVersion:type_name -> api.shared.frontend.AppVersionRowsItem
+	24,  // 3: api.shared.frontend.AppRowsItem.draftVersion:type_name -> api.shared.frontend.AppVersionRowsItem
+	24,  // 4: api.shared.frontend.AppRowsItem.publishedVersion:type_name -> api.shared.frontend.AppVersionRowsItem
 	3,   // 5: api.shared.frontend.AppRowsReply.data:type_name -> api.shared.frontend.AppRowsItem
 	3,   // 6: api.shared.frontend.AppListReply.data:type_name -> api.shared.frontend.AppRowsItem
-	231, // 7: api.shared.frontend.QueryAppRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	231, // 8: api.shared.frontend.ListAppRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	232, // 9: api.shared.frontend.AppDraftInput.components:type_name -> google.protobuf.Struct
-	232, // 10: api.shared.frontend.AppDraftInput.extra:type_name -> google.protobuf.Struct
-	165, // 11: api.shared.frontend.AppDraftInput.extraI18n:type_name -> api.shared.frontend.AppDraftInput.ExtraI18nEntry
-	232, // 12: api.shared.frontend.AppDraftInput.layout:type_name -> google.protobuf.Struct
-	232, // 13: api.shared.frontend.AppDraftInput.theme:type_name -> google.protobuf.Struct
-	166, // 14: api.shared.frontend.AppDraftInput.titleI18n:type_name -> api.shared.frontend.AppDraftInput.TitleI18nEntry
+	236, // 7: api.shared.frontend.QueryAppRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	236, // 8: api.shared.frontend.ListAppRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	237, // 9: api.shared.frontend.AppDraftInput.components:type_name -> google.protobuf.Struct
+	237, // 10: api.shared.frontend.AppDraftInput.extra:type_name -> google.protobuf.Struct
+	170, // 11: api.shared.frontend.AppDraftInput.extraI18n:type_name -> api.shared.frontend.AppDraftInput.ExtraI18nEntry
+	237, // 12: api.shared.frontend.AppDraftInput.layout:type_name -> google.protobuf.Struct
+	237, // 13: api.shared.frontend.AppDraftInput.theme:type_name -> google.protobuf.Struct
+	171, // 14: api.shared.frontend.AppDraftInput.titleI18n:type_name -> api.shared.frontend.AppDraftInput.TitleI18nEntry
 	10,  // 15: api.shared.frontend.AddAppRequest.draft:type_name -> api.shared.frontend.AppDraftInput
 	10,  // 16: api.shared.frontend.AddAppDraftRequest.draft:type_name -> api.shared.frontend.AppDraftInput
 	10,  // 17: api.shared.frontend.EditAppDraftRequest.draft:type_name -> api.shared.frontend.AppDraftInput
-	232, // 18: api.shared.frontend.AppVersionDetailReply.theme:type_name -> google.protobuf.Struct
-	232, // 19: api.shared.frontend.AppVersionDetailReply.components:type_name -> google.protobuf.Struct
-	232, // 20: api.shared.frontend.AppVersionDetailReply.layout:type_name -> google.protobuf.Struct
-	232, // 21: api.shared.frontend.AppVersionDetailReply.extra:type_name -> google.protobuf.Struct
-	167, // 22: api.shared.frontend.AppVersionDetailReply.extraI18n:type_name -> api.shared.frontend.AppVersionDetailReply.ExtraI18nEntry
-	168, // 23: api.shared.frontend.AppVersionDetailReply.titleI18n:type_name -> api.shared.frontend.AppVersionDetailReply.TitleI18nEntry
-	17,  // 24: api.shared.frontend.AppVersionMultiReply.data:type_name -> api.shared.frontend.AppVersionDetailReply
-	232, // 25: api.shared.frontend.AppVersionRowsItem.extra:type_name -> google.protobuf.Struct
-	169, // 26: api.shared.frontend.AppVersionRowsItem.extraI18n:type_name -> api.shared.frontend.AppVersionRowsItem.ExtraI18nEntry
-	170, // 27: api.shared.frontend.AppVersionRowsItem.titleI18n:type_name -> api.shared.frontend.AppVersionRowsItem.TitleI18nEntry
-	19,  // 28: api.shared.frontend.AppVersionRowsReply.data:type_name -> api.shared.frontend.AppVersionRowsItem
-	19,  // 29: api.shared.frontend.AppVersionListReply.data:type_name -> api.shared.frontend.AppVersionRowsItem
-	22,  // 30: api.shared.frontend.AppVersionPublicMultiReply.data:type_name -> api.shared.frontend.AppVersionPublicDetailReply
-	22,  // 31: api.shared.frontend.AppVersionPublicListReply.data:type_name -> api.shared.frontend.AppVersionPublicDetailReply
-	171, // 32: api.shared.frontend.QueryAppVersionRequest.titleI18n:type_name -> api.shared.frontend.QueryAppVersionRequest.TitleI18nEntry
-	172, // 33: api.shared.frontend.QueryAppVersionRequest.titleI18nLike:type_name -> api.shared.frontend.QueryAppVersionRequest.TitleI18nLikeEntry
-	173, // 34: api.shared.frontend.QueryAppVersionRequest.titleI18nNotLike:type_name -> api.shared.frontend.QueryAppVersionRequest.TitleI18nNotLikeEntry
-	231, // 35: api.shared.frontend.QueryAppVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	174, // 36: api.shared.frontend.ListAppVersionRequest.titleI18n:type_name -> api.shared.frontend.ListAppVersionRequest.TitleI18nEntry
-	175, // 37: api.shared.frontend.ListAppVersionRequest.titleI18nLike:type_name -> api.shared.frontend.ListAppVersionRequest.TitleI18nLikeEntry
-	176, // 38: api.shared.frontend.ListAppVersionRequest.titleI18nNotLike:type_name -> api.shared.frontend.ListAppVersionRequest.TitleI18nNotLikeEntry
-	231, // 39: api.shared.frontend.ListAppVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	128, // 40: api.shared.frontend.DataSchemaDetailReply.draftVersion:type_name -> api.shared.frontend.SchemaVersionDetailReply
-	128, // 41: api.shared.frontend.DataSchemaDetailReply.publishedVersion:type_name -> api.shared.frontend.SchemaVersionDetailReply
-	31,  // 42: api.shared.frontend.DataSchemaMultiReply.data:type_name -> api.shared.frontend.DataSchemaDetailReply
-	130, // 43: api.shared.frontend.DataSchemaRowsItem.draftVersion:type_name -> api.shared.frontend.SchemaVersionRowsItem
-	130, // 44: api.shared.frontend.DataSchemaRowsItem.publishedVersion:type_name -> api.shared.frontend.SchemaVersionRowsItem
-	33,  // 45: api.shared.frontend.DataSchemaRowsReply.data:type_name -> api.shared.frontend.DataSchemaRowsItem
-	33,  // 46: api.shared.frontend.DataSchemaListReply.data:type_name -> api.shared.frontend.DataSchemaRowsItem
-	231, // 47: api.shared.frontend.QueryDataSchemaRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	231, // 48: api.shared.frontend.ListDataSchemaRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	232, // 49: api.shared.frontend.DataSchemaDraftInput.schema:type_name -> google.protobuf.Struct
-	177, // 50: api.shared.frontend.DataSchemaDraftInput.titleI18n:type_name -> api.shared.frontend.DataSchemaDraftInput.TitleI18nEntry
-	40,  // 51: api.shared.frontend.AddDataSchemaRequest.draft:type_name -> api.shared.frontend.DataSchemaDraftInput
-	40,  // 52: api.shared.frontend.AddDataSchemaDraftRequest.draft:type_name -> api.shared.frontend.DataSchemaDraftInput
-	40,  // 53: api.shared.frontend.EditDataSchemaDraftRequest.draft:type_name -> api.shared.frontend.DataSchemaDraftInput
-	64,  // 54: api.shared.frontend.DictionaryDetailReply.draftVersion:type_name -> api.shared.frontend.DictionaryVersionDetailReply
-	64,  // 55: api.shared.frontend.DictionaryDetailReply.publishedVersion:type_name -> api.shared.frontend.DictionaryVersionDetailReply
-	48,  // 56: api.shared.frontend.DictionaryMultiReply.data:type_name -> api.shared.frontend.DictionaryDetailReply
-	66,  // 57: api.shared.frontend.DictionaryRowsItem.draftVersion:type_name -> api.shared.frontend.DictionaryVersionRowsItem
-	66,  // 58: api.shared.frontend.DictionaryRowsItem.publishedVersion:type_name -> api.shared.frontend.DictionaryVersionRowsItem
-	50,  // 59: api.shared.frontend.DictionaryRowsReply.data:type_name -> api.shared.frontend.DictionaryRowsItem
-	50,  // 60: api.shared.frontend.DictionaryListReply.data:type_name -> api.shared.frontend.DictionaryRowsItem
-	231, // 61: api.shared.frontend.QueryDictionaryRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	231, // 62: api.shared.frontend.ListDictionaryRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	232, // 63: api.shared.frontend.DictionaryDraftInput.options:type_name -> google.protobuf.Struct
-	232, // 64: api.shared.frontend.DictionaryDraftInput.optionsI18n:type_name -> google.protobuf.Struct
-	178, // 65: api.shared.frontend.DictionaryDraftInput.titleI18n:type_name -> api.shared.frontend.DictionaryDraftInput.TitleI18nEntry
-	57,  // 66: api.shared.frontend.AddDictionaryRequest.draft:type_name -> api.shared.frontend.DictionaryDraftInput
-	57,  // 67: api.shared.frontend.AddDictionaryDraftRequest.draft:type_name -> api.shared.frontend.DictionaryDraftInput
-	57,  // 68: api.shared.frontend.EditDictionaryDraftRequest.draft:type_name -> api.shared.frontend.DictionaryDraftInput
-	232, // 69: api.shared.frontend.DictionaryVersionDetailReply.options:type_name -> google.protobuf.Struct
-	232, // 70: api.shared.frontend.DictionaryVersionDetailReply.optionsI18n:type_name -> google.protobuf.Struct
-	179, // 71: api.shared.frontend.DictionaryVersionDetailReply.titleI18n:type_name -> api.shared.frontend.DictionaryVersionDetailReply.TitleI18nEntry
-	64,  // 72: api.shared.frontend.DictionaryVersionMultiReply.data:type_name -> api.shared.frontend.DictionaryVersionDetailReply
-	180, // 73: api.shared.frontend.DictionaryVersionRowsItem.titleI18n:type_name -> api.shared.frontend.DictionaryVersionRowsItem.TitleI18nEntry
-	66,  // 74: api.shared.frontend.DictionaryVersionRowsReply.data:type_name -> api.shared.frontend.DictionaryVersionRowsItem
-	66,  // 75: api.shared.frontend.DictionaryVersionListReply.data:type_name -> api.shared.frontend.DictionaryVersionRowsItem
-	181, // 76: api.shared.frontend.QueryDictionaryVersionRequest.titleI18n:type_name -> api.shared.frontend.QueryDictionaryVersionRequest.TitleI18nEntry
-	182, // 77: api.shared.frontend.QueryDictionaryVersionRequest.titleI18nLike:type_name -> api.shared.frontend.QueryDictionaryVersionRequest.TitleI18nLikeEntry
-	183, // 78: api.shared.frontend.QueryDictionaryVersionRequest.titleI18nNotLike:type_name -> api.shared.frontend.QueryDictionaryVersionRequest.TitleI18nNotLikeEntry
-	231, // 79: api.shared.frontend.QueryDictionaryVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	184, // 80: api.shared.frontend.ListDictionaryVersionRequest.titleI18n:type_name -> api.shared.frontend.ListDictionaryVersionRequest.TitleI18nEntry
-	185, // 81: api.shared.frontend.ListDictionaryVersionRequest.titleI18nLike:type_name -> api.shared.frontend.ListDictionaryVersionRequest.TitleI18nLikeEntry
-	186, // 82: api.shared.frontend.ListDictionaryVersionRequest.titleI18nNotLike:type_name -> api.shared.frontend.ListDictionaryVersionRequest.TitleI18nNotLikeEntry
-	231, // 83: api.shared.frontend.ListDictionaryVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	91,  // 84: api.shared.frontend.EntityDetailReply.draftVersion:type_name -> api.shared.frontend.EntityVersionDetailReply
-	91,  // 85: api.shared.frontend.EntityDetailReply.publishedVersion:type_name -> api.shared.frontend.EntityVersionDetailReply
-	75,  // 86: api.shared.frontend.EntityMultiReply.data:type_name -> api.shared.frontend.EntityDetailReply
-	93,  // 87: api.shared.frontend.EntityRowsItem.draftVersion:type_name -> api.shared.frontend.EntityVersionRowsItem
-	93,  // 88: api.shared.frontend.EntityRowsItem.publishedVersion:type_name -> api.shared.frontend.EntityVersionRowsItem
-	77,  // 89: api.shared.frontend.EntityRowsReply.data:type_name -> api.shared.frontend.EntityRowsItem
-	77,  // 90: api.shared.frontend.EntityListReply.data:type_name -> api.shared.frontend.EntityRowsItem
-	231, // 91: api.shared.frontend.QueryEntityRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	231, // 92: api.shared.frontend.ListEntityRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	187, // 93: api.shared.frontend.EntityDraftInput.api:type_name -> api.shared.frontend.EntityDraftInput.ApiEntry
-	233, // 94: api.shared.frontend.EntityDraftInput.breadcrumb:type_name -> api.shared.frontend.BreadcrumbItem
-	232, // 95: api.shared.frontend.EntityDraftInput.defaultDetailValues:type_name -> google.protobuf.Struct
-	232, // 96: api.shared.frontend.EntityDraftInput.defaultFormValues:type_name -> google.protobuf.Struct
-	232, // 97: api.shared.frontend.EntityDraftInput.defaultQueryValues:type_name -> google.protobuf.Struct
-	232, // 98: api.shared.frontend.EntityDraftInput.extra:type_name -> google.protobuf.Struct
-	188, // 99: api.shared.frontend.EntityDraftInput.extraI18n:type_name -> api.shared.frontend.EntityDraftInput.ExtraI18nEntry
-	189, // 100: api.shared.frontend.EntityDraftInput.fieldsConfig:type_name -> api.shared.frontend.EntityDraftInput.FieldsConfigEntry
-	190, // 101: api.shared.frontend.EntityDraftInput.i18nFieldMap:type_name -> api.shared.frontend.EntityDraftInput.I18nFieldMapEntry
-	232, // 102: api.shared.frontend.EntityDraftInput.i18nInSchema:type_name -> google.protobuf.Struct
-	232, // 103: api.shared.frontend.EntityDraftInput.i18nOutSchema:type_name -> google.protobuf.Struct
-	191, // 104: api.shared.frontend.EntityDraftInput.nameI18n:type_name -> api.shared.frontend.EntityDraftInput.NameI18nEntry
-	192, // 105: api.shared.frontend.EntityDraftInput.path:type_name -> api.shared.frontend.EntityDraftInput.PathEntry
-	84,  // 106: api.shared.frontend.AddEntityRequest.draft:type_name -> api.shared.frontend.EntityDraftInput
-	84,  // 107: api.shared.frontend.AddEntityDraftRequest.draft:type_name -> api.shared.frontend.EntityDraftInput
-	84,  // 108: api.shared.frontend.EditEntityDraftRequest.draft:type_name -> api.shared.frontend.EntityDraftInput
-	193, // 109: api.shared.frontend.EntityVersionDetailReply.path:type_name -> api.shared.frontend.EntityVersionDetailReply.PathEntry
-	233, // 110: api.shared.frontend.EntityVersionDetailReply.breadcrumb:type_name -> api.shared.frontend.BreadcrumbItem
-	194, // 111: api.shared.frontend.EntityVersionDetailReply.fieldsConfig:type_name -> api.shared.frontend.EntityVersionDetailReply.FieldsConfigEntry
-	195, // 112: api.shared.frontend.EntityVersionDetailReply.api:type_name -> api.shared.frontend.EntityVersionDetailReply.ApiEntry
-	232, // 113: api.shared.frontend.EntityVersionDetailReply.defaultFormValues:type_name -> google.protobuf.Struct
-	232, // 114: api.shared.frontend.EntityVersionDetailReply.defaultQueryValues:type_name -> google.protobuf.Struct
-	232, // 115: api.shared.frontend.EntityVersionDetailReply.defaultDetailValues:type_name -> google.protobuf.Struct
-	196, // 116: api.shared.frontend.EntityVersionDetailReply.i18nFieldMap:type_name -> api.shared.frontend.EntityVersionDetailReply.I18nFieldMapEntry
-	232, // 117: api.shared.frontend.EntityVersionDetailReply.i18nInSchema:type_name -> google.protobuf.Struct
-	232, // 118: api.shared.frontend.EntityVersionDetailReply.i18nOutSchema:type_name -> google.protobuf.Struct
-	197, // 119: api.shared.frontend.EntityVersionDetailReply.nameI18n:type_name -> api.shared.frontend.EntityVersionDetailReply.NameI18nEntry
-	232, // 120: api.shared.frontend.EntityVersionDetailReply.extra:type_name -> google.protobuf.Struct
-	198, // 121: api.shared.frontend.EntityVersionDetailReply.extraI18n:type_name -> api.shared.frontend.EntityVersionDetailReply.ExtraI18nEntry
-	91,  // 122: api.shared.frontend.EntityVersionMultiReply.data:type_name -> api.shared.frontend.EntityVersionDetailReply
-	232, // 123: api.shared.frontend.EntityVersionRowsItem.extra:type_name -> google.protobuf.Struct
-	199, // 124: api.shared.frontend.EntityVersionRowsItem.extraI18n:type_name -> api.shared.frontend.EntityVersionRowsItem.ExtraI18nEntry
-	93,  // 125: api.shared.frontend.EntityVersionRowsReply.data:type_name -> api.shared.frontend.EntityVersionRowsItem
-	93,  // 126: api.shared.frontend.EntityVersionListReply.data:type_name -> api.shared.frontend.EntityVersionRowsItem
-	231, // 127: api.shared.frontend.QueryEntityVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	231, // 128: api.shared.frontend.ListEntityVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	118, // 129: api.shared.frontend.ObjectDetailReply.draftVersion:type_name -> api.shared.frontend.ObjectVersionDetailReply
-	118, // 130: api.shared.frontend.ObjectDetailReply.publishedVersion:type_name -> api.shared.frontend.ObjectVersionDetailReply
-	102, // 131: api.shared.frontend.ObjectMultiReply.data:type_name -> api.shared.frontend.ObjectDetailReply
-	120, // 132: api.shared.frontend.ObjectRowsItem.draftVersion:type_name -> api.shared.frontend.ObjectVersionRowsItem
-	120, // 133: api.shared.frontend.ObjectRowsItem.publishedVersion:type_name -> api.shared.frontend.ObjectVersionRowsItem
-	104, // 134: api.shared.frontend.ObjectRowsReply.data:type_name -> api.shared.frontend.ObjectRowsItem
-	104, // 135: api.shared.frontend.ObjectListReply.data:type_name -> api.shared.frontend.ObjectRowsItem
-	231, // 136: api.shared.frontend.QueryObjectRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	231, // 137: api.shared.frontend.ListObjectRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	232, // 138: api.shared.frontend.ObjectDraftInput.config:type_name -> google.protobuf.Struct
-	232, // 139: api.shared.frontend.ObjectDraftInput.content:type_name -> google.protobuf.Struct
-	200, // 140: api.shared.frontend.ObjectDraftInput.contentI18n:type_name -> api.shared.frontend.ObjectDraftInput.ContentI18nEntry
-	201, // 141: api.shared.frontend.ObjectDraftInput.titleI18n:type_name -> api.shared.frontend.ObjectDraftInput.TitleI18nEntry
-	111, // 142: api.shared.frontend.AddObjectRequest.draft:type_name -> api.shared.frontend.ObjectDraftInput
-	111, // 143: api.shared.frontend.AddObjectDraftRequest.draft:type_name -> api.shared.frontend.ObjectDraftInput
-	111, // 144: api.shared.frontend.EditObjectDraftRequest.draft:type_name -> api.shared.frontend.ObjectDraftInput
-	232, // 145: api.shared.frontend.ObjectVersionDetailReply.config:type_name -> google.protobuf.Struct
-	232, // 146: api.shared.frontend.ObjectVersionDetailReply.content:type_name -> google.protobuf.Struct
-	202, // 147: api.shared.frontend.ObjectVersionDetailReply.contentI18n:type_name -> api.shared.frontend.ObjectVersionDetailReply.ContentI18nEntry
-	203, // 148: api.shared.frontend.ObjectVersionDetailReply.titleI18n:type_name -> api.shared.frontend.ObjectVersionDetailReply.TitleI18nEntry
-	118, // 149: api.shared.frontend.ObjectVersionMultiReply.data:type_name -> api.shared.frontend.ObjectVersionDetailReply
-	204, // 150: api.shared.frontend.ObjectVersionRowsItem.titleI18n:type_name -> api.shared.frontend.ObjectVersionRowsItem.TitleI18nEntry
-	120, // 151: api.shared.frontend.ObjectVersionRowsReply.data:type_name -> api.shared.frontend.ObjectVersionRowsItem
-	120, // 152: api.shared.frontend.ObjectVersionListReply.data:type_name -> api.shared.frontend.ObjectVersionRowsItem
-	205, // 153: api.shared.frontend.QueryObjectVersionRequest.titleI18n:type_name -> api.shared.frontend.QueryObjectVersionRequest.TitleI18nEntry
-	206, // 154: api.shared.frontend.QueryObjectVersionRequest.titleI18nLike:type_name -> api.shared.frontend.QueryObjectVersionRequest.TitleI18nLikeEntry
-	207, // 155: api.shared.frontend.QueryObjectVersionRequest.titleI18nNotLike:type_name -> api.shared.frontend.QueryObjectVersionRequest.TitleI18nNotLikeEntry
-	231, // 156: api.shared.frontend.QueryObjectVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	208, // 157: api.shared.frontend.ListObjectVersionRequest.titleI18n:type_name -> api.shared.frontend.ListObjectVersionRequest.TitleI18nEntry
-	209, // 158: api.shared.frontend.ListObjectVersionRequest.titleI18nLike:type_name -> api.shared.frontend.ListObjectVersionRequest.TitleI18nLikeEntry
-	210, // 159: api.shared.frontend.ListObjectVersionRequest.titleI18nNotLike:type_name -> api.shared.frontend.ListObjectVersionRequest.TitleI18nNotLikeEntry
-	231, // 160: api.shared.frontend.ListObjectVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	232, // 161: api.shared.frontend.SchemaVersionDetailReply.schema:type_name -> google.protobuf.Struct
-	211, // 162: api.shared.frontend.SchemaVersionDetailReply.titleI18n:type_name -> api.shared.frontend.SchemaVersionDetailReply.TitleI18nEntry
-	128, // 163: api.shared.frontend.SchemaVersionMultiReply.data:type_name -> api.shared.frontend.SchemaVersionDetailReply
-	212, // 164: api.shared.frontend.SchemaVersionRowsItem.titleI18n:type_name -> api.shared.frontend.SchemaVersionRowsItem.TitleI18nEntry
-	130, // 165: api.shared.frontend.SchemaVersionRowsReply.data:type_name -> api.shared.frontend.SchemaVersionRowsItem
-	130, // 166: api.shared.frontend.SchemaVersionListReply.data:type_name -> api.shared.frontend.SchemaVersionRowsItem
-	213, // 167: api.shared.frontend.QuerySchemaVersionRequest.titleI18n:type_name -> api.shared.frontend.QuerySchemaVersionRequest.TitleI18nEntry
-	214, // 168: api.shared.frontend.QuerySchemaVersionRequest.titleI18nLike:type_name -> api.shared.frontend.QuerySchemaVersionRequest.TitleI18nLikeEntry
-	215, // 169: api.shared.frontend.QuerySchemaVersionRequest.titleI18nNotLike:type_name -> api.shared.frontend.QuerySchemaVersionRequest.TitleI18nNotLikeEntry
-	231, // 170: api.shared.frontend.QuerySchemaVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	216, // 171: api.shared.frontend.ListSchemaVersionRequest.titleI18n:type_name -> api.shared.frontend.ListSchemaVersionRequest.TitleI18nEntry
-	217, // 172: api.shared.frontend.ListSchemaVersionRequest.titleI18nLike:type_name -> api.shared.frontend.ListSchemaVersionRequest.TitleI18nLikeEntry
-	218, // 173: api.shared.frontend.ListSchemaVersionRequest.titleI18nNotLike:type_name -> api.shared.frontend.ListSchemaVersionRequest.TitleI18nNotLikeEntry
-	231, // 174: api.shared.frontend.ListSchemaVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	155, // 175: api.shared.frontend.ViewDetailReply.draftVersion:type_name -> api.shared.frontend.ViewVersionDetailReply
-	155, // 176: api.shared.frontend.ViewDetailReply.publishedVersion:type_name -> api.shared.frontend.ViewVersionDetailReply
-	139, // 177: api.shared.frontend.ViewMultiReply.data:type_name -> api.shared.frontend.ViewDetailReply
-	157, // 178: api.shared.frontend.ViewRowsItem.draftVersion:type_name -> api.shared.frontend.ViewVersionRowsItem
-	157, // 179: api.shared.frontend.ViewRowsItem.publishedVersion:type_name -> api.shared.frontend.ViewVersionRowsItem
-	141, // 180: api.shared.frontend.ViewRowsReply.data:type_name -> api.shared.frontend.ViewRowsItem
-	141, // 181: api.shared.frontend.ViewListReply.data:type_name -> api.shared.frontend.ViewRowsItem
-	231, // 182: api.shared.frontend.QueryViewRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	231, // 183: api.shared.frontend.ListViewRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	232, // 184: api.shared.frontend.ViewDraftInput.defaultValues:type_name -> google.protobuf.Struct
-	232, // 185: api.shared.frontend.ViewDraftInput.detailStore:type_name -> google.protobuf.Struct
-	232, // 186: api.shared.frontend.ViewDraftInput.extra:type_name -> google.protobuf.Struct
-	219, // 187: api.shared.frontend.ViewDraftInput.extraI18n:type_name -> api.shared.frontend.ViewDraftInput.ExtraI18nEntry
-	232, // 188: api.shared.frontend.ViewDraftInput.schema:type_name -> google.protobuf.Struct
-	232, // 189: api.shared.frontend.ViewDraftInput.scope:type_name -> google.protobuf.Struct
-	232, // 190: api.shared.frontend.ViewDraftInput.store:type_name -> google.protobuf.Struct
-	220, // 191: api.shared.frontend.ViewDraftInput.titleI18n:type_name -> api.shared.frontend.ViewDraftInput.TitleI18nEntry
-	232, // 192: api.shared.frontend.ViewDraftInput.values:type_name -> google.protobuf.Struct
-	148, // 193: api.shared.frontend.AddViewRequest.draft:type_name -> api.shared.frontend.ViewDraftInput
-	148, // 194: api.shared.frontend.AddViewDraftRequest.draft:type_name -> api.shared.frontend.ViewDraftInput
-	148, // 195: api.shared.frontend.EditViewDraftRequest.draft:type_name -> api.shared.frontend.ViewDraftInput
-	232, // 196: api.shared.frontend.ViewVersionDetailReply.schema:type_name -> google.protobuf.Struct
-	232, // 197: api.shared.frontend.ViewVersionDetailReply.store:type_name -> google.protobuf.Struct
-	232, // 198: api.shared.frontend.ViewVersionDetailReply.scope:type_name -> google.protobuf.Struct
-	232, // 199: api.shared.frontend.ViewVersionDetailReply.defaultValues:type_name -> google.protobuf.Struct
-	232, // 200: api.shared.frontend.ViewVersionDetailReply.detailStore:type_name -> google.protobuf.Struct
-	232, // 201: api.shared.frontend.ViewVersionDetailReply.values:type_name -> google.protobuf.Struct
-	232, // 202: api.shared.frontend.ViewVersionDetailReply.extra:type_name -> google.protobuf.Struct
-	221, // 203: api.shared.frontend.ViewVersionDetailReply.extraI18n:type_name -> api.shared.frontend.ViewVersionDetailReply.ExtraI18nEntry
-	222, // 204: api.shared.frontend.ViewVersionDetailReply.titleI18n:type_name -> api.shared.frontend.ViewVersionDetailReply.TitleI18nEntry
-	155, // 205: api.shared.frontend.ViewVersionMultiReply.data:type_name -> api.shared.frontend.ViewVersionDetailReply
-	232, // 206: api.shared.frontend.ViewVersionRowsItem.extra:type_name -> google.protobuf.Struct
-	223, // 207: api.shared.frontend.ViewVersionRowsItem.extraI18n:type_name -> api.shared.frontend.ViewVersionRowsItem.ExtraI18nEntry
-	224, // 208: api.shared.frontend.ViewVersionRowsItem.titleI18n:type_name -> api.shared.frontend.ViewVersionRowsItem.TitleI18nEntry
-	157, // 209: api.shared.frontend.ViewVersionRowsReply.data:type_name -> api.shared.frontend.ViewVersionRowsItem
-	157, // 210: api.shared.frontend.ViewVersionListReply.data:type_name -> api.shared.frontend.ViewVersionRowsItem
-	225, // 211: api.shared.frontend.QueryViewVersionRequest.titleI18n:type_name -> api.shared.frontend.QueryViewVersionRequest.TitleI18nEntry
-	226, // 212: api.shared.frontend.QueryViewVersionRequest.titleI18nLike:type_name -> api.shared.frontend.QueryViewVersionRequest.TitleI18nLikeEntry
-	227, // 213: api.shared.frontend.QueryViewVersionRequest.titleI18nNotLike:type_name -> api.shared.frontend.QueryViewVersionRequest.TitleI18nNotLikeEntry
-	231, // 214: api.shared.frontend.QueryViewVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	228, // 215: api.shared.frontend.ListViewVersionRequest.titleI18n:type_name -> api.shared.frontend.ListViewVersionRequest.TitleI18nEntry
-	229, // 216: api.shared.frontend.ListViewVersionRequest.titleI18nLike:type_name -> api.shared.frontend.ListViewVersionRequest.TitleI18nLikeEntry
-	230, // 217: api.shared.frontend.ListViewVersionRequest.titleI18nNotLike:type_name -> api.shared.frontend.ListViewVersionRequest.TitleI18nNotLikeEntry
-	231, // 218: api.shared.frontend.ListViewVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	232, // 219: api.shared.frontend.AppDraftInput.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	232, // 220: api.shared.frontend.AppVersionDetailReply.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	232, // 221: api.shared.frontend.AppVersionRowsItem.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	234, // 222: api.shared.frontend.EntityDraftInput.ApiEntry.value:type_name -> api.shared.frontend.APIRequestConfig
-	232, // 223: api.shared.frontend.EntityDraftInput.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	232, // 224: api.shared.frontend.EntityDraftInput.FieldsConfigEntry.value:type_name -> google.protobuf.Struct
-	232, // 225: api.shared.frontend.EntityVersionDetailReply.FieldsConfigEntry.value:type_name -> google.protobuf.Struct
-	234, // 226: api.shared.frontend.EntityVersionDetailReply.ApiEntry.value:type_name -> api.shared.frontend.APIRequestConfig
-	232, // 227: api.shared.frontend.EntityVersionDetailReply.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	232, // 228: api.shared.frontend.EntityVersionRowsItem.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	232, // 229: api.shared.frontend.ObjectDraftInput.ContentI18nEntry.value:type_name -> google.protobuf.Struct
-	232, // 230: api.shared.frontend.ObjectVersionDetailReply.ContentI18nEntry.value:type_name -> google.protobuf.Struct
-	232, // 231: api.shared.frontend.ViewDraftInput.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	232, // 232: api.shared.frontend.ViewVersionDetailReply.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	232, // 233: api.shared.frontend.ViewVersionRowsItem.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	234, // [234:234] is the sub-list for method output_type
-	234, // [234:234] is the sub-list for method input_type
-	234, // [234:234] is the sub-list for extension type_name
-	234, // [234:234] is the sub-list for extension extendee
-	0,   // [0:234] is the sub-list for field type_name
+	17,  // 18: api.shared.frontend.AppDomainMultiReply.data:type_name -> api.shared.frontend.AppDomainDetailReply
+	17,  // 19: api.shared.frontend.AppDomainListReply.data:type_name -> api.shared.frontend.AppDomainDetailReply
+	237, // 20: api.shared.frontend.AppVersionDetailReply.theme:type_name -> google.protobuf.Struct
+	237, // 21: api.shared.frontend.AppVersionDetailReply.components:type_name -> google.protobuf.Struct
+	237, // 22: api.shared.frontend.AppVersionDetailReply.layout:type_name -> google.protobuf.Struct
+	237, // 23: api.shared.frontend.AppVersionDetailReply.extra:type_name -> google.protobuf.Struct
+	172, // 24: api.shared.frontend.AppVersionDetailReply.extraI18n:type_name -> api.shared.frontend.AppVersionDetailReply.ExtraI18nEntry
+	173, // 25: api.shared.frontend.AppVersionDetailReply.titleI18n:type_name -> api.shared.frontend.AppVersionDetailReply.TitleI18nEntry
+	22,  // 26: api.shared.frontend.AppVersionMultiReply.data:type_name -> api.shared.frontend.AppVersionDetailReply
+	237, // 27: api.shared.frontend.AppVersionRowsItem.extra:type_name -> google.protobuf.Struct
+	174, // 28: api.shared.frontend.AppVersionRowsItem.extraI18n:type_name -> api.shared.frontend.AppVersionRowsItem.ExtraI18nEntry
+	175, // 29: api.shared.frontend.AppVersionRowsItem.titleI18n:type_name -> api.shared.frontend.AppVersionRowsItem.TitleI18nEntry
+	24,  // 30: api.shared.frontend.AppVersionRowsReply.data:type_name -> api.shared.frontend.AppVersionRowsItem
+	24,  // 31: api.shared.frontend.AppVersionListReply.data:type_name -> api.shared.frontend.AppVersionRowsItem
+	27,  // 32: api.shared.frontend.AppVersionPublicMultiReply.data:type_name -> api.shared.frontend.AppVersionPublicDetailReply
+	27,  // 33: api.shared.frontend.AppVersionPublicListReply.data:type_name -> api.shared.frontend.AppVersionPublicDetailReply
+	176, // 34: api.shared.frontend.QueryAppVersionRequest.titleI18n:type_name -> api.shared.frontend.QueryAppVersionRequest.TitleI18nEntry
+	177, // 35: api.shared.frontend.QueryAppVersionRequest.titleI18nLike:type_name -> api.shared.frontend.QueryAppVersionRequest.TitleI18nLikeEntry
+	178, // 36: api.shared.frontend.QueryAppVersionRequest.titleI18nNotLike:type_name -> api.shared.frontend.QueryAppVersionRequest.TitleI18nNotLikeEntry
+	236, // 37: api.shared.frontend.QueryAppVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	179, // 38: api.shared.frontend.ListAppVersionRequest.titleI18n:type_name -> api.shared.frontend.ListAppVersionRequest.TitleI18nEntry
+	180, // 39: api.shared.frontend.ListAppVersionRequest.titleI18nLike:type_name -> api.shared.frontend.ListAppVersionRequest.TitleI18nLikeEntry
+	181, // 40: api.shared.frontend.ListAppVersionRequest.titleI18nNotLike:type_name -> api.shared.frontend.ListAppVersionRequest.TitleI18nNotLikeEntry
+	236, // 41: api.shared.frontend.ListAppVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	133, // 42: api.shared.frontend.DataSchemaDetailReply.draftVersion:type_name -> api.shared.frontend.SchemaVersionDetailReply
+	133, // 43: api.shared.frontend.DataSchemaDetailReply.publishedVersion:type_name -> api.shared.frontend.SchemaVersionDetailReply
+	36,  // 44: api.shared.frontend.DataSchemaMultiReply.data:type_name -> api.shared.frontend.DataSchemaDetailReply
+	135, // 45: api.shared.frontend.DataSchemaRowsItem.draftVersion:type_name -> api.shared.frontend.SchemaVersionRowsItem
+	135, // 46: api.shared.frontend.DataSchemaRowsItem.publishedVersion:type_name -> api.shared.frontend.SchemaVersionRowsItem
+	38,  // 47: api.shared.frontend.DataSchemaRowsReply.data:type_name -> api.shared.frontend.DataSchemaRowsItem
+	38,  // 48: api.shared.frontend.DataSchemaListReply.data:type_name -> api.shared.frontend.DataSchemaRowsItem
+	236, // 49: api.shared.frontend.QueryDataSchemaRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	236, // 50: api.shared.frontend.ListDataSchemaRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	237, // 51: api.shared.frontend.DataSchemaDraftInput.schema:type_name -> google.protobuf.Struct
+	182, // 52: api.shared.frontend.DataSchemaDraftInput.titleI18n:type_name -> api.shared.frontend.DataSchemaDraftInput.TitleI18nEntry
+	45,  // 53: api.shared.frontend.AddDataSchemaRequest.draft:type_name -> api.shared.frontend.DataSchemaDraftInput
+	45,  // 54: api.shared.frontend.AddDataSchemaDraftRequest.draft:type_name -> api.shared.frontend.DataSchemaDraftInput
+	45,  // 55: api.shared.frontend.EditDataSchemaDraftRequest.draft:type_name -> api.shared.frontend.DataSchemaDraftInput
+	69,  // 56: api.shared.frontend.DictionaryDetailReply.draftVersion:type_name -> api.shared.frontend.DictionaryVersionDetailReply
+	69,  // 57: api.shared.frontend.DictionaryDetailReply.publishedVersion:type_name -> api.shared.frontend.DictionaryVersionDetailReply
+	53,  // 58: api.shared.frontend.DictionaryMultiReply.data:type_name -> api.shared.frontend.DictionaryDetailReply
+	71,  // 59: api.shared.frontend.DictionaryRowsItem.draftVersion:type_name -> api.shared.frontend.DictionaryVersionRowsItem
+	71,  // 60: api.shared.frontend.DictionaryRowsItem.publishedVersion:type_name -> api.shared.frontend.DictionaryVersionRowsItem
+	55,  // 61: api.shared.frontend.DictionaryRowsReply.data:type_name -> api.shared.frontend.DictionaryRowsItem
+	55,  // 62: api.shared.frontend.DictionaryListReply.data:type_name -> api.shared.frontend.DictionaryRowsItem
+	236, // 63: api.shared.frontend.QueryDictionaryRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	236, // 64: api.shared.frontend.ListDictionaryRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	237, // 65: api.shared.frontend.DictionaryDraftInput.options:type_name -> google.protobuf.Struct
+	237, // 66: api.shared.frontend.DictionaryDraftInput.optionsI18n:type_name -> google.protobuf.Struct
+	183, // 67: api.shared.frontend.DictionaryDraftInput.titleI18n:type_name -> api.shared.frontend.DictionaryDraftInput.TitleI18nEntry
+	62,  // 68: api.shared.frontend.AddDictionaryRequest.draft:type_name -> api.shared.frontend.DictionaryDraftInput
+	62,  // 69: api.shared.frontend.AddDictionaryDraftRequest.draft:type_name -> api.shared.frontend.DictionaryDraftInput
+	62,  // 70: api.shared.frontend.EditDictionaryDraftRequest.draft:type_name -> api.shared.frontend.DictionaryDraftInput
+	237, // 71: api.shared.frontend.DictionaryVersionDetailReply.options:type_name -> google.protobuf.Struct
+	237, // 72: api.shared.frontend.DictionaryVersionDetailReply.optionsI18n:type_name -> google.protobuf.Struct
+	184, // 73: api.shared.frontend.DictionaryVersionDetailReply.titleI18n:type_name -> api.shared.frontend.DictionaryVersionDetailReply.TitleI18nEntry
+	69,  // 74: api.shared.frontend.DictionaryVersionMultiReply.data:type_name -> api.shared.frontend.DictionaryVersionDetailReply
+	185, // 75: api.shared.frontend.DictionaryVersionRowsItem.titleI18n:type_name -> api.shared.frontend.DictionaryVersionRowsItem.TitleI18nEntry
+	71,  // 76: api.shared.frontend.DictionaryVersionRowsReply.data:type_name -> api.shared.frontend.DictionaryVersionRowsItem
+	71,  // 77: api.shared.frontend.DictionaryVersionListReply.data:type_name -> api.shared.frontend.DictionaryVersionRowsItem
+	186, // 78: api.shared.frontend.QueryDictionaryVersionRequest.titleI18n:type_name -> api.shared.frontend.QueryDictionaryVersionRequest.TitleI18nEntry
+	187, // 79: api.shared.frontend.QueryDictionaryVersionRequest.titleI18nLike:type_name -> api.shared.frontend.QueryDictionaryVersionRequest.TitleI18nLikeEntry
+	188, // 80: api.shared.frontend.QueryDictionaryVersionRequest.titleI18nNotLike:type_name -> api.shared.frontend.QueryDictionaryVersionRequest.TitleI18nNotLikeEntry
+	236, // 81: api.shared.frontend.QueryDictionaryVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	189, // 82: api.shared.frontend.ListDictionaryVersionRequest.titleI18n:type_name -> api.shared.frontend.ListDictionaryVersionRequest.TitleI18nEntry
+	190, // 83: api.shared.frontend.ListDictionaryVersionRequest.titleI18nLike:type_name -> api.shared.frontend.ListDictionaryVersionRequest.TitleI18nLikeEntry
+	191, // 84: api.shared.frontend.ListDictionaryVersionRequest.titleI18nNotLike:type_name -> api.shared.frontend.ListDictionaryVersionRequest.TitleI18nNotLikeEntry
+	236, // 85: api.shared.frontend.ListDictionaryVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	96,  // 86: api.shared.frontend.EntityDetailReply.draftVersion:type_name -> api.shared.frontend.EntityVersionDetailReply
+	96,  // 87: api.shared.frontend.EntityDetailReply.publishedVersion:type_name -> api.shared.frontend.EntityVersionDetailReply
+	80,  // 88: api.shared.frontend.EntityMultiReply.data:type_name -> api.shared.frontend.EntityDetailReply
+	98,  // 89: api.shared.frontend.EntityRowsItem.draftVersion:type_name -> api.shared.frontend.EntityVersionRowsItem
+	98,  // 90: api.shared.frontend.EntityRowsItem.publishedVersion:type_name -> api.shared.frontend.EntityVersionRowsItem
+	82,  // 91: api.shared.frontend.EntityRowsReply.data:type_name -> api.shared.frontend.EntityRowsItem
+	82,  // 92: api.shared.frontend.EntityListReply.data:type_name -> api.shared.frontend.EntityRowsItem
+	236, // 93: api.shared.frontend.QueryEntityRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	236, // 94: api.shared.frontend.ListEntityRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	192, // 95: api.shared.frontend.EntityDraftInput.api:type_name -> api.shared.frontend.EntityDraftInput.ApiEntry
+	238, // 96: api.shared.frontend.EntityDraftInput.breadcrumb:type_name -> api.shared.frontend.BreadcrumbItem
+	237, // 97: api.shared.frontend.EntityDraftInput.defaultDetailValues:type_name -> google.protobuf.Struct
+	237, // 98: api.shared.frontend.EntityDraftInput.defaultFormValues:type_name -> google.protobuf.Struct
+	237, // 99: api.shared.frontend.EntityDraftInput.defaultQueryValues:type_name -> google.protobuf.Struct
+	237, // 100: api.shared.frontend.EntityDraftInput.extra:type_name -> google.protobuf.Struct
+	193, // 101: api.shared.frontend.EntityDraftInput.extraI18n:type_name -> api.shared.frontend.EntityDraftInput.ExtraI18nEntry
+	194, // 102: api.shared.frontend.EntityDraftInput.fieldsConfig:type_name -> api.shared.frontend.EntityDraftInput.FieldsConfigEntry
+	195, // 103: api.shared.frontend.EntityDraftInput.i18nFieldMap:type_name -> api.shared.frontend.EntityDraftInput.I18nFieldMapEntry
+	237, // 104: api.shared.frontend.EntityDraftInput.i18nInSchema:type_name -> google.protobuf.Struct
+	237, // 105: api.shared.frontend.EntityDraftInput.i18nOutSchema:type_name -> google.protobuf.Struct
+	196, // 106: api.shared.frontend.EntityDraftInput.nameI18n:type_name -> api.shared.frontend.EntityDraftInput.NameI18nEntry
+	197, // 107: api.shared.frontend.EntityDraftInput.path:type_name -> api.shared.frontend.EntityDraftInput.PathEntry
+	89,  // 108: api.shared.frontend.AddEntityRequest.draft:type_name -> api.shared.frontend.EntityDraftInput
+	89,  // 109: api.shared.frontend.AddEntityDraftRequest.draft:type_name -> api.shared.frontend.EntityDraftInput
+	89,  // 110: api.shared.frontend.EditEntityDraftRequest.draft:type_name -> api.shared.frontend.EntityDraftInput
+	198, // 111: api.shared.frontend.EntityVersionDetailReply.path:type_name -> api.shared.frontend.EntityVersionDetailReply.PathEntry
+	238, // 112: api.shared.frontend.EntityVersionDetailReply.breadcrumb:type_name -> api.shared.frontend.BreadcrumbItem
+	199, // 113: api.shared.frontend.EntityVersionDetailReply.fieldsConfig:type_name -> api.shared.frontend.EntityVersionDetailReply.FieldsConfigEntry
+	200, // 114: api.shared.frontend.EntityVersionDetailReply.api:type_name -> api.shared.frontend.EntityVersionDetailReply.ApiEntry
+	237, // 115: api.shared.frontend.EntityVersionDetailReply.defaultFormValues:type_name -> google.protobuf.Struct
+	237, // 116: api.shared.frontend.EntityVersionDetailReply.defaultQueryValues:type_name -> google.protobuf.Struct
+	237, // 117: api.shared.frontend.EntityVersionDetailReply.defaultDetailValues:type_name -> google.protobuf.Struct
+	201, // 118: api.shared.frontend.EntityVersionDetailReply.i18nFieldMap:type_name -> api.shared.frontend.EntityVersionDetailReply.I18nFieldMapEntry
+	237, // 119: api.shared.frontend.EntityVersionDetailReply.i18nInSchema:type_name -> google.protobuf.Struct
+	237, // 120: api.shared.frontend.EntityVersionDetailReply.i18nOutSchema:type_name -> google.protobuf.Struct
+	202, // 121: api.shared.frontend.EntityVersionDetailReply.nameI18n:type_name -> api.shared.frontend.EntityVersionDetailReply.NameI18nEntry
+	237, // 122: api.shared.frontend.EntityVersionDetailReply.extra:type_name -> google.protobuf.Struct
+	203, // 123: api.shared.frontend.EntityVersionDetailReply.extraI18n:type_name -> api.shared.frontend.EntityVersionDetailReply.ExtraI18nEntry
+	96,  // 124: api.shared.frontend.EntityVersionMultiReply.data:type_name -> api.shared.frontend.EntityVersionDetailReply
+	237, // 125: api.shared.frontend.EntityVersionRowsItem.extra:type_name -> google.protobuf.Struct
+	204, // 126: api.shared.frontend.EntityVersionRowsItem.extraI18n:type_name -> api.shared.frontend.EntityVersionRowsItem.ExtraI18nEntry
+	98,  // 127: api.shared.frontend.EntityVersionRowsReply.data:type_name -> api.shared.frontend.EntityVersionRowsItem
+	98,  // 128: api.shared.frontend.EntityVersionListReply.data:type_name -> api.shared.frontend.EntityVersionRowsItem
+	236, // 129: api.shared.frontend.QueryEntityVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	236, // 130: api.shared.frontend.ListEntityVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	123, // 131: api.shared.frontend.ObjectDetailReply.draftVersion:type_name -> api.shared.frontend.ObjectVersionDetailReply
+	123, // 132: api.shared.frontend.ObjectDetailReply.publishedVersion:type_name -> api.shared.frontend.ObjectVersionDetailReply
+	107, // 133: api.shared.frontend.ObjectMultiReply.data:type_name -> api.shared.frontend.ObjectDetailReply
+	125, // 134: api.shared.frontend.ObjectRowsItem.draftVersion:type_name -> api.shared.frontend.ObjectVersionRowsItem
+	125, // 135: api.shared.frontend.ObjectRowsItem.publishedVersion:type_name -> api.shared.frontend.ObjectVersionRowsItem
+	109, // 136: api.shared.frontend.ObjectRowsReply.data:type_name -> api.shared.frontend.ObjectRowsItem
+	109, // 137: api.shared.frontend.ObjectListReply.data:type_name -> api.shared.frontend.ObjectRowsItem
+	236, // 138: api.shared.frontend.QueryObjectRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	236, // 139: api.shared.frontend.ListObjectRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	237, // 140: api.shared.frontend.ObjectDraftInput.config:type_name -> google.protobuf.Struct
+	237, // 141: api.shared.frontend.ObjectDraftInput.content:type_name -> google.protobuf.Struct
+	205, // 142: api.shared.frontend.ObjectDraftInput.contentI18n:type_name -> api.shared.frontend.ObjectDraftInput.ContentI18nEntry
+	206, // 143: api.shared.frontend.ObjectDraftInput.titleI18n:type_name -> api.shared.frontend.ObjectDraftInput.TitleI18nEntry
+	116, // 144: api.shared.frontend.AddObjectRequest.draft:type_name -> api.shared.frontend.ObjectDraftInput
+	116, // 145: api.shared.frontend.AddObjectDraftRequest.draft:type_name -> api.shared.frontend.ObjectDraftInput
+	116, // 146: api.shared.frontend.EditObjectDraftRequest.draft:type_name -> api.shared.frontend.ObjectDraftInput
+	237, // 147: api.shared.frontend.ObjectVersionDetailReply.config:type_name -> google.protobuf.Struct
+	237, // 148: api.shared.frontend.ObjectVersionDetailReply.content:type_name -> google.protobuf.Struct
+	207, // 149: api.shared.frontend.ObjectVersionDetailReply.contentI18n:type_name -> api.shared.frontend.ObjectVersionDetailReply.ContentI18nEntry
+	208, // 150: api.shared.frontend.ObjectVersionDetailReply.titleI18n:type_name -> api.shared.frontend.ObjectVersionDetailReply.TitleI18nEntry
+	123, // 151: api.shared.frontend.ObjectVersionMultiReply.data:type_name -> api.shared.frontend.ObjectVersionDetailReply
+	209, // 152: api.shared.frontend.ObjectVersionRowsItem.titleI18n:type_name -> api.shared.frontend.ObjectVersionRowsItem.TitleI18nEntry
+	125, // 153: api.shared.frontend.ObjectVersionRowsReply.data:type_name -> api.shared.frontend.ObjectVersionRowsItem
+	125, // 154: api.shared.frontend.ObjectVersionListReply.data:type_name -> api.shared.frontend.ObjectVersionRowsItem
+	210, // 155: api.shared.frontend.QueryObjectVersionRequest.titleI18n:type_name -> api.shared.frontend.QueryObjectVersionRequest.TitleI18nEntry
+	211, // 156: api.shared.frontend.QueryObjectVersionRequest.titleI18nLike:type_name -> api.shared.frontend.QueryObjectVersionRequest.TitleI18nLikeEntry
+	212, // 157: api.shared.frontend.QueryObjectVersionRequest.titleI18nNotLike:type_name -> api.shared.frontend.QueryObjectVersionRequest.TitleI18nNotLikeEntry
+	236, // 158: api.shared.frontend.QueryObjectVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	213, // 159: api.shared.frontend.ListObjectVersionRequest.titleI18n:type_name -> api.shared.frontend.ListObjectVersionRequest.TitleI18nEntry
+	214, // 160: api.shared.frontend.ListObjectVersionRequest.titleI18nLike:type_name -> api.shared.frontend.ListObjectVersionRequest.TitleI18nLikeEntry
+	215, // 161: api.shared.frontend.ListObjectVersionRequest.titleI18nNotLike:type_name -> api.shared.frontend.ListObjectVersionRequest.TitleI18nNotLikeEntry
+	236, // 162: api.shared.frontend.ListObjectVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	237, // 163: api.shared.frontend.SchemaVersionDetailReply.schema:type_name -> google.protobuf.Struct
+	216, // 164: api.shared.frontend.SchemaVersionDetailReply.titleI18n:type_name -> api.shared.frontend.SchemaVersionDetailReply.TitleI18nEntry
+	133, // 165: api.shared.frontend.SchemaVersionMultiReply.data:type_name -> api.shared.frontend.SchemaVersionDetailReply
+	217, // 166: api.shared.frontend.SchemaVersionRowsItem.titleI18n:type_name -> api.shared.frontend.SchemaVersionRowsItem.TitleI18nEntry
+	135, // 167: api.shared.frontend.SchemaVersionRowsReply.data:type_name -> api.shared.frontend.SchemaVersionRowsItem
+	135, // 168: api.shared.frontend.SchemaVersionListReply.data:type_name -> api.shared.frontend.SchemaVersionRowsItem
+	218, // 169: api.shared.frontend.QuerySchemaVersionRequest.titleI18n:type_name -> api.shared.frontend.QuerySchemaVersionRequest.TitleI18nEntry
+	219, // 170: api.shared.frontend.QuerySchemaVersionRequest.titleI18nLike:type_name -> api.shared.frontend.QuerySchemaVersionRequest.TitleI18nLikeEntry
+	220, // 171: api.shared.frontend.QuerySchemaVersionRequest.titleI18nNotLike:type_name -> api.shared.frontend.QuerySchemaVersionRequest.TitleI18nNotLikeEntry
+	236, // 172: api.shared.frontend.QuerySchemaVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	221, // 173: api.shared.frontend.ListSchemaVersionRequest.titleI18n:type_name -> api.shared.frontend.ListSchemaVersionRequest.TitleI18nEntry
+	222, // 174: api.shared.frontend.ListSchemaVersionRequest.titleI18nLike:type_name -> api.shared.frontend.ListSchemaVersionRequest.TitleI18nLikeEntry
+	223, // 175: api.shared.frontend.ListSchemaVersionRequest.titleI18nNotLike:type_name -> api.shared.frontend.ListSchemaVersionRequest.TitleI18nNotLikeEntry
+	236, // 176: api.shared.frontend.ListSchemaVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	160, // 177: api.shared.frontend.ViewDetailReply.draftVersion:type_name -> api.shared.frontend.ViewVersionDetailReply
+	160, // 178: api.shared.frontend.ViewDetailReply.publishedVersion:type_name -> api.shared.frontend.ViewVersionDetailReply
+	144, // 179: api.shared.frontend.ViewMultiReply.data:type_name -> api.shared.frontend.ViewDetailReply
+	162, // 180: api.shared.frontend.ViewRowsItem.draftVersion:type_name -> api.shared.frontend.ViewVersionRowsItem
+	162, // 181: api.shared.frontend.ViewRowsItem.publishedVersion:type_name -> api.shared.frontend.ViewVersionRowsItem
+	146, // 182: api.shared.frontend.ViewRowsReply.data:type_name -> api.shared.frontend.ViewRowsItem
+	146, // 183: api.shared.frontend.ViewListReply.data:type_name -> api.shared.frontend.ViewRowsItem
+	236, // 184: api.shared.frontend.QueryViewRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	236, // 185: api.shared.frontend.ListViewRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	237, // 186: api.shared.frontend.ViewDraftInput.defaultValues:type_name -> google.protobuf.Struct
+	237, // 187: api.shared.frontend.ViewDraftInput.detailStore:type_name -> google.protobuf.Struct
+	237, // 188: api.shared.frontend.ViewDraftInput.extra:type_name -> google.protobuf.Struct
+	224, // 189: api.shared.frontend.ViewDraftInput.extraI18n:type_name -> api.shared.frontend.ViewDraftInput.ExtraI18nEntry
+	237, // 190: api.shared.frontend.ViewDraftInput.schema:type_name -> google.protobuf.Struct
+	237, // 191: api.shared.frontend.ViewDraftInput.scope:type_name -> google.protobuf.Struct
+	237, // 192: api.shared.frontend.ViewDraftInput.store:type_name -> google.protobuf.Struct
+	225, // 193: api.shared.frontend.ViewDraftInput.titleI18n:type_name -> api.shared.frontend.ViewDraftInput.TitleI18nEntry
+	237, // 194: api.shared.frontend.ViewDraftInput.values:type_name -> google.protobuf.Struct
+	153, // 195: api.shared.frontend.AddViewRequest.draft:type_name -> api.shared.frontend.ViewDraftInput
+	153, // 196: api.shared.frontend.AddViewDraftRequest.draft:type_name -> api.shared.frontend.ViewDraftInput
+	153, // 197: api.shared.frontend.EditViewDraftRequest.draft:type_name -> api.shared.frontend.ViewDraftInput
+	237, // 198: api.shared.frontend.ViewVersionDetailReply.schema:type_name -> google.protobuf.Struct
+	237, // 199: api.shared.frontend.ViewVersionDetailReply.store:type_name -> google.protobuf.Struct
+	237, // 200: api.shared.frontend.ViewVersionDetailReply.scope:type_name -> google.protobuf.Struct
+	237, // 201: api.shared.frontend.ViewVersionDetailReply.defaultValues:type_name -> google.protobuf.Struct
+	237, // 202: api.shared.frontend.ViewVersionDetailReply.detailStore:type_name -> google.protobuf.Struct
+	237, // 203: api.shared.frontend.ViewVersionDetailReply.values:type_name -> google.protobuf.Struct
+	237, // 204: api.shared.frontend.ViewVersionDetailReply.extra:type_name -> google.protobuf.Struct
+	226, // 205: api.shared.frontend.ViewVersionDetailReply.extraI18n:type_name -> api.shared.frontend.ViewVersionDetailReply.ExtraI18nEntry
+	227, // 206: api.shared.frontend.ViewVersionDetailReply.titleI18n:type_name -> api.shared.frontend.ViewVersionDetailReply.TitleI18nEntry
+	160, // 207: api.shared.frontend.ViewVersionMultiReply.data:type_name -> api.shared.frontend.ViewVersionDetailReply
+	237, // 208: api.shared.frontend.ViewVersionRowsItem.extra:type_name -> google.protobuf.Struct
+	228, // 209: api.shared.frontend.ViewVersionRowsItem.extraI18n:type_name -> api.shared.frontend.ViewVersionRowsItem.ExtraI18nEntry
+	229, // 210: api.shared.frontend.ViewVersionRowsItem.titleI18n:type_name -> api.shared.frontend.ViewVersionRowsItem.TitleI18nEntry
+	162, // 211: api.shared.frontend.ViewVersionRowsReply.data:type_name -> api.shared.frontend.ViewVersionRowsItem
+	162, // 212: api.shared.frontend.ViewVersionListReply.data:type_name -> api.shared.frontend.ViewVersionRowsItem
+	230, // 213: api.shared.frontend.QueryViewVersionRequest.titleI18n:type_name -> api.shared.frontend.QueryViewVersionRequest.TitleI18nEntry
+	231, // 214: api.shared.frontend.QueryViewVersionRequest.titleI18nLike:type_name -> api.shared.frontend.QueryViewVersionRequest.TitleI18nLikeEntry
+	232, // 215: api.shared.frontend.QueryViewVersionRequest.titleI18nNotLike:type_name -> api.shared.frontend.QueryViewVersionRequest.TitleI18nNotLikeEntry
+	236, // 216: api.shared.frontend.QueryViewVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	233, // 217: api.shared.frontend.ListViewVersionRequest.titleI18n:type_name -> api.shared.frontend.ListViewVersionRequest.TitleI18nEntry
+	234, // 218: api.shared.frontend.ListViewVersionRequest.titleI18nLike:type_name -> api.shared.frontend.ListViewVersionRequest.TitleI18nLikeEntry
+	235, // 219: api.shared.frontend.ListViewVersionRequest.titleI18nNotLike:type_name -> api.shared.frontend.ListViewVersionRequest.TitleI18nNotLikeEntry
+	236, // 220: api.shared.frontend.ListViewVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	237, // 221: api.shared.frontend.AppDraftInput.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	237, // 222: api.shared.frontend.AppVersionDetailReply.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	237, // 223: api.shared.frontend.AppVersionRowsItem.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	239, // 224: api.shared.frontend.EntityDraftInput.ApiEntry.value:type_name -> api.shared.frontend.APIRequestConfig
+	237, // 225: api.shared.frontend.EntityDraftInput.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	237, // 226: api.shared.frontend.EntityDraftInput.FieldsConfigEntry.value:type_name -> google.protobuf.Struct
+	237, // 227: api.shared.frontend.EntityVersionDetailReply.FieldsConfigEntry.value:type_name -> google.protobuf.Struct
+	239, // 228: api.shared.frontend.EntityVersionDetailReply.ApiEntry.value:type_name -> api.shared.frontend.APIRequestConfig
+	237, // 229: api.shared.frontend.EntityVersionDetailReply.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	237, // 230: api.shared.frontend.EntityVersionRowsItem.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	237, // 231: api.shared.frontend.ObjectDraftInput.ContentI18nEntry.value:type_name -> google.protobuf.Struct
+	237, // 232: api.shared.frontend.ObjectVersionDetailReply.ContentI18nEntry.value:type_name -> google.protobuf.Struct
+	237, // 233: api.shared.frontend.ViewDraftInput.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	237, // 234: api.shared.frontend.ViewVersionDetailReply.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	237, // 235: api.shared.frontend.ViewVersionRowsItem.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	236, // [236:236] is the sub-list for method output_type
+	236, // [236:236] is the sub-list for method input_type
+	236, // [236:236] is the sub-list for extension type_name
+	236, // [236:236] is the sub-list for extension extendee
+	0,   // [0:236] is the sub-list for field type_name
 }
 
 func init() { file_shared_frontend_v1_auto_message_proto_init() }
@@ -26783,80 +27141,81 @@ func file_shared_frontend_v1_auto_message_proto_init() {
 	file_shared_frontend_v1_auto_message_proto_msgTypes[12].OneofWrappers = []any{}
 	file_shared_frontend_v1_auto_message_proto_msgTypes[13].OneofWrappers = []any{}
 	file_shared_frontend_v1_auto_message_proto_msgTypes[17].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[19].OneofWrappers = []any{}
 	file_shared_frontend_v1_auto_message_proto_msgTypes[22].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[24].OneofWrappers = []any{}
 	file_shared_frontend_v1_auto_message_proto_msgTypes[27].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[28].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[29].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[31].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[32].OneofWrappers = []any{}
 	file_shared_frontend_v1_auto_message_proto_msgTypes[33].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[34].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[36].OneofWrappers = []any{}
 	file_shared_frontend_v1_auto_message_proto_msgTypes[38].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[39].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[41].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[42].OneofWrappers = []any{}
 	file_shared_frontend_v1_auto_message_proto_msgTypes[43].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[44].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[46].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[47].OneofWrappers = []any{}
 	file_shared_frontend_v1_auto_message_proto_msgTypes[48].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[50].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[53].OneofWrappers = []any{}
 	file_shared_frontend_v1_auto_message_proto_msgTypes[55].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[56].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[58].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[59].OneofWrappers = []any{}
 	file_shared_frontend_v1_auto_message_proto_msgTypes[60].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[61].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[63].OneofWrappers = []any{}
 	file_shared_frontend_v1_auto_message_proto_msgTypes[64].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[66].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[65].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[69].OneofWrappers = []any{}
 	file_shared_frontend_v1_auto_message_proto_msgTypes[71].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[72].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[73].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[75].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[76].OneofWrappers = []any{}
 	file_shared_frontend_v1_auto_message_proto_msgTypes[77].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[78].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[80].OneofWrappers = []any{}
 	file_shared_frontend_v1_auto_message_proto_msgTypes[82].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[83].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[84].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[85].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[86].OneofWrappers = []any{}
 	file_shared_frontend_v1_auto_message_proto_msgTypes[87].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[88].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[89].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[90].OneofWrappers = []any{}
 	file_shared_frontend_v1_auto_message_proto_msgTypes[91].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[93].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[92].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[96].OneofWrappers = []any{}
 	file_shared_frontend_v1_auto_message_proto_msgTypes[98].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[99].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[100].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[102].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[103].OneofWrappers = []any{}
 	file_shared_frontend_v1_auto_message_proto_msgTypes[104].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[105].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[107].OneofWrappers = []any{}
 	file_shared_frontend_v1_auto_message_proto_msgTypes[109].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[110].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[112].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[113].OneofWrappers = []any{}
 	file_shared_frontend_v1_auto_message_proto_msgTypes[114].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[115].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[117].OneofWrappers = []any{}
 	file_shared_frontend_v1_auto_message_proto_msgTypes[118].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[120].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[119].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[123].OneofWrappers = []any{}
 	file_shared_frontend_v1_auto_message_proto_msgTypes[125].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[126].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[127].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[128].OneofWrappers = []any{}
 	file_shared_frontend_v1_auto_message_proto_msgTypes[130].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[131].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[132].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[133].OneofWrappers = []any{}
 	file_shared_frontend_v1_auto_message_proto_msgTypes[135].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[136].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[137].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[139].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[140].OneofWrappers = []any{}
 	file_shared_frontend_v1_auto_message_proto_msgTypes[141].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[142].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[144].OneofWrappers = []any{}
 	file_shared_frontend_v1_auto_message_proto_msgTypes[146].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[147].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[148].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[149].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[150].OneofWrappers = []any{}
 	file_shared_frontend_v1_auto_message_proto_msgTypes[151].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[152].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[153].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[154].OneofWrappers = []any{}
 	file_shared_frontend_v1_auto_message_proto_msgTypes[155].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[157].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[156].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[160].OneofWrappers = []any{}
 	file_shared_frontend_v1_auto_message_proto_msgTypes[162].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[163].OneofWrappers = []any{}
-	file_shared_frontend_v1_auto_message_proto_msgTypes[164].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[167].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[168].OneofWrappers = []any{}
+	file_shared_frontend_v1_auto_message_proto_msgTypes[169].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_frontend_v1_auto_message_proto_rawDesc), len(file_shared_frontend_v1_auto_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   231,
+			NumMessages:   236,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

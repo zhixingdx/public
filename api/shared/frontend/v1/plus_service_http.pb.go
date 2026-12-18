@@ -19,20 +19,25 @@ var _ = new(context.Context)
 const _ = http.SupportPackageIsVersion3
 
 const OperationSharedFrontendManagePlusAddDomainApp = "/api.shared.frontend.SharedFrontendManagePlus/AddDomainApp"
+const OperationSharedFrontendManagePlusBindSiteDomain = "/api.shared.frontend.SharedFrontendManagePlus/BindSiteDomain"
 const OperationSharedFrontendManagePlusGenerateQRCode = "/api.shared.frontend.SharedFrontendManagePlus/GenerateQRCode"
 const OperationSharedFrontendManagePlusGetAppByKey = "/api.shared.frontend.SharedFrontendManagePlus/GetAppByKey"
 const OperationSharedFrontendManagePlusGetDictionaryOptions = "/api.shared.frontend.SharedFrontendManagePlus/GetDictionaryOptions"
 const OperationSharedFrontendManagePlusGetObjectContent = "/api.shared.frontend.SharedFrontendManagePlus/GetObjectContent"
 const OperationSharedFrontendManagePlusGetObjectData = "/api.shared.frontend.SharedFrontendManagePlus/GetObjectData"
+const OperationSharedFrontendManagePlusGetSiteDomains = "/api.shared.frontend.SharedFrontendManagePlus/GetSiteDomains"
 const OperationSharedFrontendManagePlusGetViewContent = "/api.shared.frontend.SharedFrontendManagePlus/GetViewContent"
 const OperationSharedFrontendManagePlusGetViewEntityContent = "/api.shared.frontend.SharedFrontendManagePlus/GetViewEntityContent"
 const OperationSharedFrontendManagePlusListBindableSchemaVersion = "/api.shared.frontend.SharedFrontendManagePlus/ListBindableSchemaVersion"
 const OperationSharedFrontendManagePlusSaveObjectData = "/api.shared.frontend.SharedFrontendManagePlus/SaveObjectData"
 const OperationSharedFrontendManagePlusSetResourceAccess = "/api.shared.frontend.SharedFrontendManagePlus/SetResourceAccess"
+const OperationSharedFrontendManagePlusUnbindSiteDomain = "/api.shared.frontend.SharedFrontendManagePlus/UnbindSiteDomain"
 
 type SharedFrontendManagePlusHTTPServer interface {
 	// AddDomainApp 从已登记验证域名创建站点应用
 	AddDomainApp(context.Context, *AddAppRequest) (*AppDetailReply, error)
+	// BindSiteDomain 绑定已核验的成员站点域名
+	BindSiteDomain(context.Context, *SiteDomainRequest) (*v1.Bool, error)
 	// GenerateQRCode 将指定内容编码为二维码图片
 	GenerateQRCode(context.Context, *GenerateQRCodeRequest) (*v1.Str, error)
 	// GetAppByKey 按租户稳定键读取已发布应用运行配置
@@ -43,6 +48,8 @@ type SharedFrontendManagePlusHTTPServer interface {
 	GetObjectContent(context.Context, *NamedContentRequest) (*ObjectContentReply, error)
 	// GetObjectData 读取对象草稿或当前发布正文及 Schema 校验诊断
 	GetObjectData(context.Context, *OneObjectRequest) (*ObjectDataReply, error)
+	// GetSiteDomains 查看成员站点域名
+	GetSiteDomains(context.Context, *v1.Str) (*SiteDomainsReply, error)
 	// GetViewContent 读取应用中已发布的页面配置
 	GetViewContent(context.Context, *AppViewContentRequest) (*ViewContentReply, error)
 	// GetViewEntityContent 读取页面固定版本关联的只读实体操作投影
@@ -53,10 +60,15 @@ type SharedFrontendManagePlusHTTPServer interface {
 	SaveObjectData(context.Context, *SaveObjectDataRequest) (*ObjectDataReply, error)
 	// SetResourceAccess 设置指定租户资源的成员范围和当前身份名单
 	SetResourceAccess(context.Context, *ResourceAccessRequest) (*v1.Bool, error)
+	// UnbindSiteDomain 解除成员站点域名别名
+	UnbindSiteDomain(context.Context, *SiteDomainRequest) (*v1.Bool, error)
 }
 
 func RegisterSharedFrontendManagePlusHTTPServer(s *http.Server, srv SharedFrontendManagePlusHTTPServer) {
 	r := s.Route("/")
+	r.Handle("GET", "/api/shared/frontend/manage/app/domains", _SharedFrontendManagePlus_GetSiteDomains0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/app/domain/bind", _SharedFrontendManagePlus_BindSiteDomain0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/frontend/manage/app/domain/unbind", _SharedFrontendManagePlus_UnbindSiteDomain0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/shared/frontend/manage/app/byKey", _SharedFrontendManagePlus_GetAppByKey0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/shared/frontend/manage/view/content", _SharedFrontendManagePlus_GetViewContent0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/shared/frontend/manage/view/entityContent", _SharedFrontendManagePlus_GetViewEntityContent0_HTTP_Handler(srv))
@@ -68,6 +80,63 @@ func RegisterSharedFrontendManagePlusHTTPServer(s *http.Server, srv SharedFronte
 	r.Handle("GET", "/api/shared/frontend/manage/schemaVersion/bindable", _SharedFrontendManagePlus_ListBindableSchemaVersion0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/shared/frontend/manage/object/data", _SharedFrontendManagePlus_GetObjectData0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/frontend/manage/object/data/save", _SharedFrontendManagePlus_SaveObjectData0_HTTP_Handler(srv))
+}
+
+func _SharedFrontendManagePlus_GetSiteDomains0_HTTP_Handler(srv SharedFrontendManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in v1.Str
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManagePlusGetSiteDomains)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetSiteDomains(ctx, req.(*v1.Str))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SiteDomainsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManagePlus_BindSiteDomain0_HTTP_Handler(srv SharedFrontendManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in SiteDomainRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManagePlusBindSiteDomain)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BindSiteDomain(ctx, req.(*SiteDomainRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.Bool)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedFrontendManagePlus_UnbindSiteDomain0_HTTP_Handler(srv SharedFrontendManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in SiteDomainRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedFrontendManagePlusUnbindSiteDomain)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.UnbindSiteDomain(ctx, req.(*SiteDomainRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.Bool)
+		return ctx.Result(200, reply)
+	}
 }
 
 func _SharedFrontendManagePlus_GetAppByKey0_HTTP_Handler(srv SharedFrontendManagePlusHTTPServer) func(ctx http.Context) error {
@@ -282,6 +351,8 @@ func _SharedFrontendManagePlus_SaveObjectData0_HTTP_Handler(srv SharedFrontendMa
 type SharedFrontendManagePlusHTTPClient interface {
 	// AddDomainApp 从已登记验证域名创建站点应用
 	AddDomainApp(ctx context.Context, req *AddAppRequest, opts ...http.CallOption) (rsp *AppDetailReply, err error)
+	// BindSiteDomain 绑定已核验的成员站点域名
+	BindSiteDomain(ctx context.Context, req *SiteDomainRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// GenerateQRCode 将指定内容编码为二维码图片
 	GenerateQRCode(ctx context.Context, req *GenerateQRCodeRequest, opts ...http.CallOption) (rsp *v1.Str, err error)
 	// GetAppByKey 按租户稳定键读取已发布应用运行配置
@@ -292,6 +363,8 @@ type SharedFrontendManagePlusHTTPClient interface {
 	GetObjectContent(ctx context.Context, req *NamedContentRequest, opts ...http.CallOption) (rsp *ObjectContentReply, err error)
 	// GetObjectData 读取对象草稿或当前发布正文及 Schema 校验诊断
 	GetObjectData(ctx context.Context, req *OneObjectRequest, opts ...http.CallOption) (rsp *ObjectDataReply, err error)
+	// GetSiteDomains 查看成员站点域名
+	GetSiteDomains(ctx context.Context, req *v1.Str, opts ...http.CallOption) (rsp *SiteDomainsReply, err error)
 	// GetViewContent 读取应用中已发布的页面配置
 	GetViewContent(ctx context.Context, req *AppViewContentRequest, opts ...http.CallOption) (rsp *ViewContentReply, err error)
 	// GetViewEntityContent 读取页面固定版本关联的只读实体操作投影
@@ -302,6 +375,8 @@ type SharedFrontendManagePlusHTTPClient interface {
 	SaveObjectData(ctx context.Context, req *SaveObjectDataRequest, opts ...http.CallOption) (rsp *ObjectDataReply, err error)
 	// SetResourceAccess 设置指定租户资源的成员范围和当前身份名单
 	SetResourceAccess(ctx context.Context, req *ResourceAccessRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	// UnbindSiteDomain 解除成员站点域名别名
+	UnbindSiteDomain(ctx context.Context, req *SiteDomainRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 }
 
 type SharedFrontendManagePlusHTTPClientImpl struct {
@@ -321,6 +396,24 @@ func (c *SharedFrontendManagePlusHTTPClientImpl) AddDomainApp(ctx context.Contex
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedFrontendManagePlusAddDomainApp),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// BindSiteDomain 绑定已核验的成员站点域名
+func (c *SharedFrontendManagePlusHTTPClientImpl) BindSiteDomain(ctx context.Context, in *SiteDomainRequest, opts ...http.CallOption) (*v1.Bool, error) {
+	var out v1.Bool
+	pattern := "/api/shared/frontend/manage/app/domain/bind"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManagePlusBindSiteDomain),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -416,6 +509,23 @@ func (c *SharedFrontendManagePlusHTTPClientImpl) GetObjectData(ctx context.Conte
 	return &out, nil
 }
 
+// GetSiteDomains 查看成员站点域名
+func (c *SharedFrontendManagePlusHTTPClientImpl) GetSiteDomains(ctx context.Context, in *v1.Str, opts ...http.CallOption) (*SiteDomainsReply, error) {
+	var out SiteDomainsReply
+	pattern := "/api/shared/frontend/manage/app/domains"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedFrontendManagePlusGetSiteDomains),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // GetViewContent 读取应用中已发布的页面配置
 func (c *SharedFrontendManagePlusHTTPClientImpl) GetViewContent(ctx context.Context, in *AppViewContentRequest, opts ...http.CallOption) (*ViewContentReply, error) {
 	var out ViewContentReply
@@ -494,6 +604,24 @@ func (c *SharedFrontendManagePlusHTTPClientImpl) SetResourceAccess(ctx context.C
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedFrontendManagePlusSetResourceAccess),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// UnbindSiteDomain 解除成员站点域名别名
+func (c *SharedFrontendManagePlusHTTPClientImpl) UnbindSiteDomain(ctx context.Context, in *SiteDomainRequest, opts ...http.CallOption) (*v1.Bool, error) {
+	var out v1.Bool
+	pattern := "/api/shared/frontend/manage/app/domain/unbind"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedFrontendManagePlusUnbindSiteDomain),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

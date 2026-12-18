@@ -174,3 +174,15 @@ message SaveObjectDataRequest {
     keys: {string: {min_len: 1, max_len: 35, pattern: "^[A-Za-z0-9_-]{1,35}$"}}
   }];
 }
+
+// SiteDomainRequest 只接受部署侧已核验归属的域名。
+message SiteDomainRequest {
+  string appID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string domain = 2 [(buf.validate.field).string = {min_len: 1, max_len: 253}];
+}
+
+// SiteDomainsReply 主域名由应用固定，别名共用同一发布状态。
+message SiteDomainsReply {
+  string primary = 1;
+  repeated string aliases = 2;
+}

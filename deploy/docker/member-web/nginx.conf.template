@@ -1,0 +1,43 @@
+# 单个成员域名的 TLS 入口。域名、租户、渠道均由部署指定，客户端不能覆盖。
+map $host $site_suffix {
+    default "";
+    ${MEMBER_SITE_LABEL}-m.${MEMBER_DOMAIN_SUFFIX} "${MEMBER_DOMAIN_SUFFIX}";
+}
+server {
+    listen 443 ssl default_server;
+    ssl_certificate /tls/cert.pem;
+    ssl_certificate_key /tls/key.pem;
+    return 421;
+}
+server {
+    listen 443 ssl;
+    server_name ${MEMBER_SITE_LABEL}-m.${MEMBER_DOMAIN_SUFFIX} ${MEMBER_ALIASES};
+    ssl_certificate /tls/cert.pem;
+    ssl_certificate_key /tls/key.pem;
+    root /usr/share/nginx/html;
+    add_header Cache-Control "private, no-store" always;
+    add_header Referrer-Policy same-origin always;
+    add_header X-Content-Type-Options nosniff always;
+    proxy_pass_request_headers off;
+    proxy_hide_header Set-Cookie;
+    proxy_set_header Host $host;
+    proxy_set_header User-Agent $http_user_agent;
+    proxy_set_header Content-Type $http_content_type;
+    proxy_set_header Authorization $http_authorization;
+    proxy_set_header X-Md-Global-Client-Id $http_x_md_global_client_id;
+    proxy_set_header X-Md-Global-Language $http_x_md_global_language;
+    proxy_set_header Accept-Language $http_x_md_global_language;
+    proxy_set_header X-Md-Global-Realm "${MEMBER_REALM}";
+    proxy_set_header X-Md-Global-Tenantid "${MEMBER_TENANT_ID}";
+    proxy_set_header X-Md-Global-Identity $http_x_md_global_identity;
+    location = /env.json {
+        default_type application/json;
+        return 200 '{"siteDomain":"$host","siteDomainSuffix":"$site_suffix","tenantID":"${MEMBER_TENANT_ID}","realm":"${MEMBER_REALM}","apiBaseURL":"/api"}';
+    }
+    location /api/shared/frontend/portal/public/ { proxy_pass http://shared-frontend:12101; }
+    location ~ ^/api/shared/member/portal/(id/create|password/key|login/password|my/logout)$ { proxy_pass http://shared-member:12114; }
+    location /api/shared/operations/portal/announcement/accessible/ { proxy_pass http://shared-operations:12103; }
+    location /api/ { return 404; }
+    location /assets/ { try_files $uri =404; }
+    location / { try_files $uri /index.html; }
+}

@@ -1411,6 +1411,112 @@ func (x *SaveObjectDataRequest) GetContentI18N() map[string]*structpb.Struct {
 	return nil
 }
 
+// SiteDomainRequest 只接受部署侧已核验归属的域名。
+type SiteDomainRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AppID         string                 `protobuf:"bytes,1,opt,name=appID,proto3" json:"appID,omitempty"`
+	Domain        string                 `protobuf:"bytes,2,opt,name=domain,proto3" json:"domain,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SiteDomainRequest) Reset() {
+	*x = SiteDomainRequest{}
+	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SiteDomainRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SiteDomainRequest) ProtoMessage() {}
+
+func (x *SiteDomainRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SiteDomainRequest.ProtoReflect.Descriptor instead.
+func (*SiteDomainRequest) Descriptor() ([]byte, []int) {
+	return file_shared_frontend_v1_plus_message_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *SiteDomainRequest) GetAppID() string {
+	if x != nil {
+		return x.AppID
+	}
+	return ""
+}
+
+func (x *SiteDomainRequest) GetDomain() string {
+	if x != nil {
+		return x.Domain
+	}
+	return ""
+}
+
+// SiteDomainsReply 主域名由应用固定，别名共用同一发布状态。
+type SiteDomainsReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Primary       string                 `protobuf:"bytes,1,opt,name=primary,proto3" json:"primary,omitempty"`
+	Aliases       []string               `protobuf:"bytes,2,rep,name=aliases,proto3" json:"aliases,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SiteDomainsReply) Reset() {
+	*x = SiteDomainsReply{}
+	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SiteDomainsReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SiteDomainsReply) ProtoMessage() {}
+
+func (x *SiteDomainsReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_frontend_v1_plus_message_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SiteDomainsReply.ProtoReflect.Descriptor instead.
+func (*SiteDomainsReply) Descriptor() ([]byte, []int) {
+	return file_shared_frontend_v1_plus_message_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *SiteDomainsReply) GetPrimary() string {
+	if x != nil {
+		return x.Primary
+	}
+	return ""
+}
+
+func (x *SiteDomainsReply) GetAliases() []string {
+	if x != nil {
+		return x.Aliases
+	}
+	return nil
+}
+
 var File_shared_frontend_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_frontend_v1_plus_message_proto_rawDesc = "" +
@@ -1553,7 +1659,14 @@ const file_shared_frontend_v1_plus_message_proto_rawDesc = "" +
 	"\vcontentI18n\x18\x05 \x03(\v2;.api.shared.frontend.SaveObjectDataRequest.ContentI18nEntryB'\xbaH$\x9a\x01!\x10 \"\x1dr\x1b\x10\x01\x18#2\x15^[A-Za-z0-9_-]{1,35}$R\vcontentI18n\x1aW\n" +
 	"\x10ContentI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12-\n" +
-	"\x05value\x18\x02 \x01(\v2\x17.google.protobuf.StructR\x05value:\x028\x01BT\n" +
+	"\x05value\x18\x02 \x01(\v2\x17.google.protobuf.StructR\x05value:\x028\x01\"X\n" +
+	"\x11SiteDomainRequest\x12\x1f\n" +
+	"\x05appID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x05appID\x12\"\n" +
+	"\x06domain\x18\x02 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xfd\x01R\x06domain\"F\n" +
+	"\x10SiteDomainsReply\x12\x18\n" +
+	"\aprimary\x18\x01 \x01(\tR\aprimary\x12\x18\n" +
+	"\aaliases\x18\x02 \x03(\tR\aaliasesBT\n" +
 	"\x13api.shared.frontendP\x01Z;github.com/zhixingdx/public/api/shared/frontend/v1;frontendb\x06proto3"
 
 var (
@@ -1568,7 +1681,7 @@ func file_shared_frontend_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_frontend_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_frontend_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
+var file_shared_frontend_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 25)
 var file_shared_frontend_v1_plus_message_proto_goTypes = []any{
 	(*BreadcrumbItem)(nil),               // 0: api.shared.frontend.BreadcrumbItem
 	(*APIRequestConfig)(nil),             // 1: api.shared.frontend.APIRequestConfig
@@ -1588,44 +1701,46 @@ var file_shared_frontend_v1_plus_message_proto_goTypes = []any{
 	(*BindableSchemaVersions)(nil),       // 15: api.shared.frontend.BindableSchemaVersions
 	(*ObjectDataReply)(nil),              // 16: api.shared.frontend.ObjectDataReply
 	(*SaveObjectDataRequest)(nil),        // 17: api.shared.frontend.SaveObjectDataRequest
-	nil,                                  // 18: api.shared.frontend.PortalEntityConfig.FieldsConfigEntry
-	nil,                                  // 19: api.shared.frontend.PortalEntityConfig.ApiEntry
-	nil,                                  // 20: api.shared.frontend.PortalEntityConfig.I18nFieldMapEntry
-	nil,                                  // 21: api.shared.frontend.ObjectDataReply.ContentI18nEntry
-	nil,                                  // 22: api.shared.frontend.SaveObjectDataRequest.ContentI18nEntry
-	(*structpb.Struct)(nil),              // 23: google.protobuf.Struct
+	(*SiteDomainRequest)(nil),            // 18: api.shared.frontend.SiteDomainRequest
+	(*SiteDomainsReply)(nil),             // 19: api.shared.frontend.SiteDomainsReply
+	nil,                                  // 20: api.shared.frontend.PortalEntityConfig.FieldsConfigEntry
+	nil,                                  // 21: api.shared.frontend.PortalEntityConfig.ApiEntry
+	nil,                                  // 22: api.shared.frontend.PortalEntityConfig.I18nFieldMapEntry
+	nil,                                  // 23: api.shared.frontend.ObjectDataReply.ContentI18nEntry
+	nil,                                  // 24: api.shared.frontend.SaveObjectDataRequest.ContentI18nEntry
+	(*structpb.Struct)(nil),              // 25: google.protobuf.Struct
 }
 var file_shared_frontend_v1_plus_message_proto_depIdxs = []int32{
-	23, // 0: api.shared.frontend.APIRequestConfig.params:type_name -> google.protobuf.Struct
-	23, // 1: api.shared.frontend.APIRequestConfig.data:type_name -> google.protobuf.Struct
-	23, // 2: api.shared.frontend.APIRequestConfig.headers:type_name -> google.protobuf.Struct
-	23, // 3: api.shared.frontend.AppContentReply.theme:type_name -> google.protobuf.Struct
-	23, // 4: api.shared.frontend.AppContentReply.layout:type_name -> google.protobuf.Struct
-	23, // 5: api.shared.frontend.AppContentReply.components:type_name -> google.protobuf.Struct
-	23, // 6: api.shared.frontend.ViewContentReply.schema:type_name -> google.protobuf.Struct
-	23, // 7: api.shared.frontend.ViewContentReply.defaultValues:type_name -> google.protobuf.Struct
-	23, // 8: api.shared.frontend.ViewContentReply.values:type_name -> google.protobuf.Struct
-	23, // 9: api.shared.frontend.DictionaryOptionsReply.options:type_name -> google.protobuf.Struct
-	23, // 10: api.shared.frontend.ObjectContentReply.content:type_name -> google.protobuf.Struct
-	23, // 11: api.shared.frontend.PortalEntityAPIConfig.params:type_name -> google.protobuf.Struct
-	23, // 12: api.shared.frontend.PortalEntityAPIConfig.data:type_name -> google.protobuf.Struct
-	18, // 13: api.shared.frontend.PortalEntityConfig.fieldsConfig:type_name -> api.shared.frontend.PortalEntityConfig.FieldsConfigEntry
-	19, // 14: api.shared.frontend.PortalEntityConfig.api:type_name -> api.shared.frontend.PortalEntityConfig.ApiEntry
-	23, // 15: api.shared.frontend.PortalEntityConfig.defaultQueryValues:type_name -> google.protobuf.Struct
-	23, // 16: api.shared.frontend.PortalEntityConfig.defaultDetailValues:type_name -> google.protobuf.Struct
-	20, // 17: api.shared.frontend.PortalEntityConfig.i18nFieldMap:type_name -> api.shared.frontend.PortalEntityConfig.I18nFieldMapEntry
-	23, // 18: api.shared.frontend.PortalEntityConfig.i18nInSchema:type_name -> google.protobuf.Struct
-	23, // 19: api.shared.frontend.PortalEntityConfig.i18nOutSchema:type_name -> google.protobuf.Struct
+	25, // 0: api.shared.frontend.APIRequestConfig.params:type_name -> google.protobuf.Struct
+	25, // 1: api.shared.frontend.APIRequestConfig.data:type_name -> google.protobuf.Struct
+	25, // 2: api.shared.frontend.APIRequestConfig.headers:type_name -> google.protobuf.Struct
+	25, // 3: api.shared.frontend.AppContentReply.theme:type_name -> google.protobuf.Struct
+	25, // 4: api.shared.frontend.AppContentReply.layout:type_name -> google.protobuf.Struct
+	25, // 5: api.shared.frontend.AppContentReply.components:type_name -> google.protobuf.Struct
+	25, // 6: api.shared.frontend.ViewContentReply.schema:type_name -> google.protobuf.Struct
+	25, // 7: api.shared.frontend.ViewContentReply.defaultValues:type_name -> google.protobuf.Struct
+	25, // 8: api.shared.frontend.ViewContentReply.values:type_name -> google.protobuf.Struct
+	25, // 9: api.shared.frontend.DictionaryOptionsReply.options:type_name -> google.protobuf.Struct
+	25, // 10: api.shared.frontend.ObjectContentReply.content:type_name -> google.protobuf.Struct
+	25, // 11: api.shared.frontend.PortalEntityAPIConfig.params:type_name -> google.protobuf.Struct
+	25, // 12: api.shared.frontend.PortalEntityAPIConfig.data:type_name -> google.protobuf.Struct
+	20, // 13: api.shared.frontend.PortalEntityConfig.fieldsConfig:type_name -> api.shared.frontend.PortalEntityConfig.FieldsConfigEntry
+	21, // 14: api.shared.frontend.PortalEntityConfig.api:type_name -> api.shared.frontend.PortalEntityConfig.ApiEntry
+	25, // 15: api.shared.frontend.PortalEntityConfig.defaultQueryValues:type_name -> google.protobuf.Struct
+	25, // 16: api.shared.frontend.PortalEntityConfig.defaultDetailValues:type_name -> google.protobuf.Struct
+	22, // 17: api.shared.frontend.PortalEntityConfig.i18nFieldMap:type_name -> api.shared.frontend.PortalEntityConfig.I18nFieldMapEntry
+	25, // 18: api.shared.frontend.PortalEntityConfig.i18nInSchema:type_name -> google.protobuf.Struct
+	25, // 19: api.shared.frontend.PortalEntityConfig.i18nOutSchema:type_name -> google.protobuf.Struct
 	11, // 20: api.shared.frontend.ViewEntityContentReply.data:type_name -> api.shared.frontend.PortalEntityConfig
 	14, // 21: api.shared.frontend.BindableSchemaVersions.data:type_name -> api.shared.frontend.SchemaReference
-	23, // 22: api.shared.frontend.ObjectDataReply.content:type_name -> google.protobuf.Struct
-	21, // 23: api.shared.frontend.ObjectDataReply.contentI18n:type_name -> api.shared.frontend.ObjectDataReply.ContentI18nEntry
-	23, // 24: api.shared.frontend.SaveObjectDataRequest.content:type_name -> google.protobuf.Struct
-	22, // 25: api.shared.frontend.SaveObjectDataRequest.contentI18n:type_name -> api.shared.frontend.SaveObjectDataRequest.ContentI18nEntry
-	23, // 26: api.shared.frontend.PortalEntityConfig.FieldsConfigEntry.value:type_name -> google.protobuf.Struct
+	25, // 22: api.shared.frontend.ObjectDataReply.content:type_name -> google.protobuf.Struct
+	23, // 23: api.shared.frontend.ObjectDataReply.contentI18n:type_name -> api.shared.frontend.ObjectDataReply.ContentI18nEntry
+	25, // 24: api.shared.frontend.SaveObjectDataRequest.content:type_name -> google.protobuf.Struct
+	24, // 25: api.shared.frontend.SaveObjectDataRequest.contentI18n:type_name -> api.shared.frontend.SaveObjectDataRequest.ContentI18nEntry
+	25, // 26: api.shared.frontend.PortalEntityConfig.FieldsConfigEntry.value:type_name -> google.protobuf.Struct
 	10, // 27: api.shared.frontend.PortalEntityConfig.ApiEntry.value:type_name -> api.shared.frontend.PortalEntityAPIConfig
-	23, // 28: api.shared.frontend.ObjectDataReply.ContentI18nEntry.value:type_name -> google.protobuf.Struct
-	23, // 29: api.shared.frontend.SaveObjectDataRequest.ContentI18nEntry.value:type_name -> google.protobuf.Struct
+	25, // 28: api.shared.frontend.ObjectDataReply.ContentI18nEntry.value:type_name -> google.protobuf.Struct
+	25, // 29: api.shared.frontend.SaveObjectDataRequest.ContentI18nEntry.value:type_name -> google.protobuf.Struct
 	30, // [30:30] is the sub-list for method output_type
 	30, // [30:30] is the sub-list for method input_type
 	30, // [30:30] is the sub-list for extension type_name
@@ -1647,7 +1762,7 @@ func file_shared_frontend_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_frontend_v1_plus_message_proto_rawDesc), len(file_shared_frontend_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   23,
+			NumMessages:   25,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

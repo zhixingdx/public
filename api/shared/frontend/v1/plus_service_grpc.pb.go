@@ -20,6 +20,9 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	SharedFrontendManagePlus_GetSiteDomains_FullMethodName            = "/api.shared.frontend.SharedFrontendManagePlus/GetSiteDomains"
+	SharedFrontendManagePlus_BindSiteDomain_FullMethodName            = "/api.shared.frontend.SharedFrontendManagePlus/BindSiteDomain"
+	SharedFrontendManagePlus_UnbindSiteDomain_FullMethodName          = "/api.shared.frontend.SharedFrontendManagePlus/UnbindSiteDomain"
 	SharedFrontendManagePlus_GetAppByKey_FullMethodName               = "/api.shared.frontend.SharedFrontendManagePlus/GetAppByKey"
 	SharedFrontendManagePlus_GetViewContent_FullMethodName            = "/api.shared.frontend.SharedFrontendManagePlus/GetViewContent"
 	SharedFrontendManagePlus_GetViewEntityContent_FullMethodName      = "/api.shared.frontend.SharedFrontendManagePlus/GetViewEntityContent"
@@ -39,6 +42,12 @@ const (
 //
 // SharedFrontendManagePlus 提供租户员工业务动作，内网 gRPC 单独注册受信读取清单。
 type SharedFrontendManagePlusClient interface {
+	// 查看成员站点域名
+	GetSiteDomains(ctx context.Context, in *v1.Str, opts ...grpc.CallOption) (*SiteDomainsReply, error)
+	// 绑定已核验的成员站点域名
+	BindSiteDomain(ctx context.Context, in *SiteDomainRequest, opts ...grpc.CallOption) (*v1.Bool, error)
+	// 解除成员站点域名别名
+	UnbindSiteDomain(ctx context.Context, in *SiteDomainRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 按租户稳定键读取已发布应用运行配置
 	GetAppByKey(ctx context.Context, in *v1.Str, opts ...grpc.CallOption) (*AppContentReply, error)
 	// 读取应用中已发布的页面配置
@@ -69,6 +78,36 @@ type sharedFrontendManagePlusClient struct {
 
 func NewSharedFrontendManagePlusClient(cc grpc.ClientConnInterface) SharedFrontendManagePlusClient {
 	return &sharedFrontendManagePlusClient{cc}
+}
+
+func (c *sharedFrontendManagePlusClient) GetSiteDomains(ctx context.Context, in *v1.Str, opts ...grpc.CallOption) (*SiteDomainsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SiteDomainsReply)
+	err := c.cc.Invoke(ctx, SharedFrontendManagePlus_GetSiteDomains_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManagePlusClient) BindSiteDomain(ctx context.Context, in *SiteDomainRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.Bool)
+	err := c.cc.Invoke(ctx, SharedFrontendManagePlus_BindSiteDomain_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFrontendManagePlusClient) UnbindSiteDomain(ctx context.Context, in *SiteDomainRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.Bool)
+	err := c.cc.Invoke(ctx, SharedFrontendManagePlus_UnbindSiteDomain_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *sharedFrontendManagePlusClient) GetAppByKey(ctx context.Context, in *v1.Str, opts ...grpc.CallOption) (*AppContentReply, error) {
@@ -187,6 +226,12 @@ func (c *sharedFrontendManagePlusClient) SaveObjectData(ctx context.Context, in 
 //
 // SharedFrontendManagePlus 提供租户员工业务动作，内网 gRPC 单独注册受信读取清单。
 type SharedFrontendManagePlusServer interface {
+	// 查看成员站点域名
+	GetSiteDomains(context.Context, *v1.Str) (*SiteDomainsReply, error)
+	// 绑定已核验的成员站点域名
+	BindSiteDomain(context.Context, *SiteDomainRequest) (*v1.Bool, error)
+	// 解除成员站点域名别名
+	UnbindSiteDomain(context.Context, *SiteDomainRequest) (*v1.Bool, error)
 	// 按租户稳定键读取已发布应用运行配置
 	GetAppByKey(context.Context, *v1.Str) (*AppContentReply, error)
 	// 读取应用中已发布的页面配置
@@ -219,6 +264,15 @@ type SharedFrontendManagePlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSharedFrontendManagePlusServer struct{}
 
+func (UnimplementedSharedFrontendManagePlusServer) GetSiteDomains(context.Context, *v1.Str) (*SiteDomainsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetSiteDomains not implemented")
+}
+func (UnimplementedSharedFrontendManagePlusServer) BindSiteDomain(context.Context, *SiteDomainRequest) (*v1.Bool, error) {
+	return nil, status.Error(codes.Unimplemented, "method BindSiteDomain not implemented")
+}
+func (UnimplementedSharedFrontendManagePlusServer) UnbindSiteDomain(context.Context, *SiteDomainRequest) (*v1.Bool, error) {
+	return nil, status.Error(codes.Unimplemented, "method UnbindSiteDomain not implemented")
+}
 func (UnimplementedSharedFrontendManagePlusServer) GetAppByKey(context.Context, *v1.Str) (*AppContentReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetAppByKey not implemented")
 }
@@ -272,6 +326,60 @@ func RegisterSharedFrontendManagePlusServer(s grpc.ServiceRegistrar, srv SharedF
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&SharedFrontendManagePlus_ServiceDesc, srv)
+}
+
+func _SharedFrontendManagePlus_GetSiteDomains_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(v1.Str)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManagePlusServer).GetSiteDomains(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManagePlus_GetSiteDomains_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManagePlusServer).GetSiteDomains(ctx, req.(*v1.Str))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManagePlus_BindSiteDomain_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SiteDomainRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManagePlusServer).BindSiteDomain(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManagePlus_BindSiteDomain_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManagePlusServer).BindSiteDomain(ctx, req.(*SiteDomainRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFrontendManagePlus_UnbindSiteDomain_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SiteDomainRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFrontendManagePlusServer).UnbindSiteDomain(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFrontendManagePlus_UnbindSiteDomain_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFrontendManagePlusServer).UnbindSiteDomain(ctx, req.(*SiteDomainRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _SharedFrontendManagePlus_GetAppByKey_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -479,6 +587,18 @@ var SharedFrontendManagePlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.shared.frontend.SharedFrontendManagePlus",
 	HandlerType: (*SharedFrontendManagePlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "GetSiteDomains",
+			Handler:    _SharedFrontendManagePlus_GetSiteDomains_Handler,
+		},
+		{
+			MethodName: "BindSiteDomain",
+			Handler:    _SharedFrontendManagePlus_BindSiteDomain_Handler,
+		},
+		{
+			MethodName: "UnbindSiteDomain",
+			Handler:    _SharedFrontendManagePlus_UnbindSiteDomain_Handler,
+		},
 		{
 			MethodName: "GetAppByKey",
 			Handler:    _SharedFrontendManagePlus_GetAppByKey_Handler,

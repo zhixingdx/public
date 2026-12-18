@@ -12,6 +12,18 @@ import "shared/frontend/v1/auto_message.proto";
 
 // SharedFrontendManagePlus 提供租户员工业务动作，内网 gRPC 单独注册受信读取清单。
 service SharedFrontendManagePlus {
+  // 查看成员站点域名
+  rpc GetSiteDomains(api.apicommon.Str) returns (SiteDomainsReply) {
+    option (google.api.http) = { get: "/api/shared/frontend/manage/app/domains" };
+  }
+  // 绑定已核验的成员站点域名
+  rpc BindSiteDomain(SiteDomainRequest) returns (api.apicommon.Bool) {
+    option (google.api.http) = { post: "/api/shared/frontend/manage/app/domain/bind" body: "*" };
+  }
+  // 解除成员站点域名别名
+  rpc UnbindSiteDomain(SiteDomainRequest) returns (api.apicommon.Bool) {
+    option (google.api.http) = { post: "/api/shared/frontend/manage/app/domain/unbind" body: "*" };
+  }
   // 按租户稳定键读取已发布应用运行配置
   rpc GetAppByKey(api.apicommon.Str) returns (AppContentReply) {
     option (google.api.http) = { get: "/api/shared/frontend/manage/app/byKey" };
