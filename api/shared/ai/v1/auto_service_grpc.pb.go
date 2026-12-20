@@ -24,7 +24,129 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SharedAiManage_Health_FullMethodName = "/api.shared.ai.SharedAiManage/Health"
+	SharedAiManage_Health_FullMethodName                      = "/api.shared.ai.SharedAiManage/Health"
+	SharedAiManage_RestoreAgent_FullMethodName                = "/api.shared.ai.SharedAiManage/RestoreAgent"
+	SharedAiManage_DetailAgent_FullMethodName                 = "/api.shared.ai.SharedAiManage/DetailAgent"
+	SharedAiManage_DelAgent_FullMethodName                    = "/api.shared.ai.SharedAiManage/DelAgent"
+	SharedAiManage_AddAgent_FullMethodName                    = "/api.shared.ai.SharedAiManage/AddAgent"
+	SharedAiManage_AddAgentDraft_FullMethodName               = "/api.shared.ai.SharedAiManage/AddAgentDraft"
+	SharedAiManage_EditAgentDraft_FullMethodName              = "/api.shared.ai.SharedAiManage/EditAgentDraft"
+	SharedAiManage_PublishAgentDraft_FullMethodName           = "/api.shared.ai.SharedAiManage/PublishAgentDraft"
+	SharedAiManage_DelAgentDraft_FullMethodName               = "/api.shared.ai.SharedAiManage/DelAgentDraft"
+	SharedAiManage_DeprecateAgentVersion_FullMethodName       = "/api.shared.ai.SharedAiManage/DeprecateAgentVersion"
+	SharedAiManage_ActivateAgentVersion_FullMethodName        = "/api.shared.ai.SharedAiManage/ActivateAgentVersion"
+	SharedAiManage_DetailAgentVersion_FullMethodName          = "/api.shared.ai.SharedAiManage/DetailAgentVersion"
+	SharedAiManage_ListAgentVersion_FullMethodName            = "/api.shared.ai.SharedAiManage/ListAgentVersion"
+	SharedAiManage_RestoreAiWorkflow_FullMethodName           = "/api.shared.ai.SharedAiManage/RestoreAiWorkflow"
+	SharedAiManage_DetailAiWorkflow_FullMethodName            = "/api.shared.ai.SharedAiManage/DetailAiWorkflow"
+	SharedAiManage_DelAiWorkflow_FullMethodName               = "/api.shared.ai.SharedAiManage/DelAiWorkflow"
+	SharedAiManage_ListAiWorkflow_FullMethodName              = "/api.shared.ai.SharedAiManage/ListAiWorkflow"
+	SharedAiManage_EnableAiWorkflow_FullMethodName            = "/api.shared.ai.SharedAiManage/EnableAiWorkflow"
+	SharedAiManage_DisableAiWorkflow_FullMethodName           = "/api.shared.ai.SharedAiManage/DisableAiWorkflow"
+	SharedAiManage_AddAiWorkflow_FullMethodName               = "/api.shared.ai.SharedAiManage/AddAiWorkflow"
+	SharedAiManage_AddAiWorkflowDraft_FullMethodName          = "/api.shared.ai.SharedAiManage/AddAiWorkflowDraft"
+	SharedAiManage_EditAiWorkflowDraft_FullMethodName         = "/api.shared.ai.SharedAiManage/EditAiWorkflowDraft"
+	SharedAiManage_PublishAiWorkflowDraft_FullMethodName      = "/api.shared.ai.SharedAiManage/PublishAiWorkflowDraft"
+	SharedAiManage_DelAiWorkflowDraft_FullMethodName          = "/api.shared.ai.SharedAiManage/DelAiWorkflowDraft"
+	SharedAiManage_DeprecateAiWorkflowVersion_FullMethodName  = "/api.shared.ai.SharedAiManage/DeprecateAiWorkflowVersion"
+	SharedAiManage_ActivateAiWorkflowVersion_FullMethodName   = "/api.shared.ai.SharedAiManage/ActivateAiWorkflowVersion"
+	SharedAiManage_DetailAiWorkflowVersion_FullMethodName     = "/api.shared.ai.SharedAiManage/DetailAiWorkflowVersion"
+	SharedAiManage_ListAiWorkflowVersion_FullMethodName       = "/api.shared.ai.SharedAiManage/ListAiWorkflowVersion"
+	SharedAiManage_RestoreDigitalHuman_FullMethodName         = "/api.shared.ai.SharedAiManage/RestoreDigitalHuman"
+	SharedAiManage_AddDigitalHuman_FullMethodName             = "/api.shared.ai.SharedAiManage/AddDigitalHuman"
+	SharedAiManage_EditDigitalHuman_FullMethodName            = "/api.shared.ai.SharedAiManage/EditDigitalHuman"
+	SharedAiManage_DetailDigitalHuman_FullMethodName          = "/api.shared.ai.SharedAiManage/DetailDigitalHuman"
+	SharedAiManage_DelDigitalHuman_FullMethodName             = "/api.shared.ai.SharedAiManage/DelDigitalHuman"
+	SharedAiManage_ListDigitalHuman_FullMethodName            = "/api.shared.ai.SharedAiManage/ListDigitalHuman"
+	SharedAiManage_EnableDigitalHuman_FullMethodName          = "/api.shared.ai.SharedAiManage/EnableDigitalHuman"
+	SharedAiManage_DisableDigitalHuman_FullMethodName         = "/api.shared.ai.SharedAiManage/DisableDigitalHuman"
+	SharedAiManage_DetailDoc_FullMethodName                   = "/api.shared.ai.SharedAiManage/DetailDoc"
+	SharedAiManage_DelDoc_FullMethodName                      = "/api.shared.ai.SharedAiManage/DelDoc"
+	SharedAiManage_ListDoc_FullMethodName                     = "/api.shared.ai.SharedAiManage/ListDoc"
+	SharedAiManage_EnableDoc_FullMethodName                   = "/api.shared.ai.SharedAiManage/EnableDoc"
+	SharedAiManage_DisableDoc_FullMethodName                  = "/api.shared.ai.SharedAiManage/DisableDoc"
+	SharedAiManage_RestoreLibrary_FullMethodName              = "/api.shared.ai.SharedAiManage/RestoreLibrary"
+	SharedAiManage_AddLibrary_FullMethodName                  = "/api.shared.ai.SharedAiManage/AddLibrary"
+	SharedAiManage_EditLibrary_FullMethodName                 = "/api.shared.ai.SharedAiManage/EditLibrary"
+	SharedAiManage_DetailLibrary_FullMethodName               = "/api.shared.ai.SharedAiManage/DetailLibrary"
+	SharedAiManage_DelLibrary_FullMethodName                  = "/api.shared.ai.SharedAiManage/DelLibrary"
+	SharedAiManage_ListLibrary_FullMethodName                 = "/api.shared.ai.SharedAiManage/ListLibrary"
+	SharedAiManage_EnableLibrary_FullMethodName               = "/api.shared.ai.SharedAiManage/EnableLibrary"
+	SharedAiManage_DisableLibrary_FullMethodName              = "/api.shared.ai.SharedAiManage/DisableLibrary"
+	SharedAiManage_AddLibraryCategory_FullMethodName          = "/api.shared.ai.SharedAiManage/AddLibraryCategory"
+	SharedAiManage_EditLibraryCategory_FullMethodName         = "/api.shared.ai.SharedAiManage/EditLibraryCategory"
+	SharedAiManage_DetailLibraryCategory_FullMethodName       = "/api.shared.ai.SharedAiManage/DetailLibraryCategory"
+	SharedAiManage_DelLibraryCategory_FullMethodName          = "/api.shared.ai.SharedAiManage/DelLibraryCategory"
+	SharedAiManage_ListLibraryCategory_FullMethodName         = "/api.shared.ai.SharedAiManage/ListLibraryCategory"
+	SharedAiManage_AllLibraryCategory_FullMethodName          = "/api.shared.ai.SharedAiManage/AllLibraryCategory"
+	SharedAiManage_EnableLibraryCategory_FullMethodName       = "/api.shared.ai.SharedAiManage/EnableLibraryCategory"
+	SharedAiManage_DisableLibraryCategory_FullMethodName      = "/api.shared.ai.SharedAiManage/DisableLibraryCategory"
+	SharedAiManage_AddMetadataSchema_FullMethodName           = "/api.shared.ai.SharedAiManage/AddMetadataSchema"
+	SharedAiManage_EditMetadataSchema_FullMethodName          = "/api.shared.ai.SharedAiManage/EditMetadataSchema"
+	SharedAiManage_DetailMetadataSchema_FullMethodName        = "/api.shared.ai.SharedAiManage/DetailMetadataSchema"
+	SharedAiManage_DelMetadataSchema_FullMethodName           = "/api.shared.ai.SharedAiManage/DelMetadataSchema"
+	SharedAiManage_ListMetadataSchema_FullMethodName          = "/api.shared.ai.SharedAiManage/ListMetadataSchema"
+	SharedAiManage_AllMetadataSchema_FullMethodName           = "/api.shared.ai.SharedAiManage/AllMetadataSchema"
+	SharedAiManage_EnableMetadataSchema_FullMethodName        = "/api.shared.ai.SharedAiManage/EnableMetadataSchema"
+	SharedAiManage_DisableMetadataSchema_FullMethodName       = "/api.shared.ai.SharedAiManage/DisableMetadataSchema"
+	SharedAiManage_RestoreModel_FullMethodName                = "/api.shared.ai.SharedAiManage/RestoreModel"
+	SharedAiManage_DetailModel_FullMethodName                 = "/api.shared.ai.SharedAiManage/DetailModel"
+	SharedAiManage_DelModel_FullMethodName                    = "/api.shared.ai.SharedAiManage/DelModel"
+	SharedAiManage_AddModel_FullMethodName                    = "/api.shared.ai.SharedAiManage/AddModel"
+	SharedAiManage_AddModelDraft_FullMethodName               = "/api.shared.ai.SharedAiManage/AddModelDraft"
+	SharedAiManage_EditModelDraft_FullMethodName              = "/api.shared.ai.SharedAiManage/EditModelDraft"
+	SharedAiManage_PublishModelDraft_FullMethodName           = "/api.shared.ai.SharedAiManage/PublishModelDraft"
+	SharedAiManage_DelModelDraft_FullMethodName               = "/api.shared.ai.SharedAiManage/DelModelDraft"
+	SharedAiManage_DeprecateModelVersion_FullMethodName       = "/api.shared.ai.SharedAiManage/DeprecateModelVersion"
+	SharedAiManage_ActivateModelVersion_FullMethodName        = "/api.shared.ai.SharedAiManage/ActivateModelVersion"
+	SharedAiManage_DetailModelVersion_FullMethodName          = "/api.shared.ai.SharedAiManage/DetailModelVersion"
+	SharedAiManage_ListModelVersion_FullMethodName            = "/api.shared.ai.SharedAiManage/ListModelVersion"
+	SharedAiManage_DetailOntologyAgentBinding_FullMethodName  = "/api.shared.ai.SharedAiManage/DetailOntologyAgentBinding"
+	SharedAiManage_DelOntologyAgentBinding_FullMethodName     = "/api.shared.ai.SharedAiManage/DelOntologyAgentBinding"
+	SharedAiManage_ListOntologyAgentBinding_FullMethodName    = "/api.shared.ai.SharedAiManage/ListOntologyAgentBinding"
+	SharedAiManage_EnableOntologyAgentBinding_FullMethodName  = "/api.shared.ai.SharedAiManage/EnableOntologyAgentBinding"
+	SharedAiManage_DisableOntologyAgentBinding_FullMethodName = "/api.shared.ai.SharedAiManage/DisableOntologyAgentBinding"
+	SharedAiManage_RestoreProvider_FullMethodName             = "/api.shared.ai.SharedAiManage/RestoreProvider"
+	SharedAiManage_DetailProvider_FullMethodName              = "/api.shared.ai.SharedAiManage/DetailProvider"
+	SharedAiManage_DelProvider_FullMethodName                 = "/api.shared.ai.SharedAiManage/DelProvider"
+	SharedAiManage_AddProvider_FullMethodName                 = "/api.shared.ai.SharedAiManage/AddProvider"
+	SharedAiManage_AddProviderDraft_FullMethodName            = "/api.shared.ai.SharedAiManage/AddProviderDraft"
+	SharedAiManage_EditProviderDraft_FullMethodName           = "/api.shared.ai.SharedAiManage/EditProviderDraft"
+	SharedAiManage_PublishProviderDraft_FullMethodName        = "/api.shared.ai.SharedAiManage/PublishProviderDraft"
+	SharedAiManage_DelProviderDraft_FullMethodName            = "/api.shared.ai.SharedAiManage/DelProviderDraft"
+	SharedAiManage_DeprecateProviderVersion_FullMethodName    = "/api.shared.ai.SharedAiManage/DeprecateProviderVersion"
+	SharedAiManage_ActivateProviderVersion_FullMethodName     = "/api.shared.ai.SharedAiManage/ActivateProviderVersion"
+	SharedAiManage_DetailProviderVersion_FullMethodName       = "/api.shared.ai.SharedAiManage/DetailProviderVersion"
+	SharedAiManage_ListProviderVersion_FullMethodName         = "/api.shared.ai.SharedAiManage/ListProviderVersion"
+	SharedAiManage_RestoreSkill_FullMethodName                = "/api.shared.ai.SharedAiManage/RestoreSkill"
+	SharedAiManage_DetailSkill_FullMethodName                 = "/api.shared.ai.SharedAiManage/DetailSkill"
+	SharedAiManage_DelSkill_FullMethodName                    = "/api.shared.ai.SharedAiManage/DelSkill"
+	SharedAiManage_ListSkill_FullMethodName                   = "/api.shared.ai.SharedAiManage/ListSkill"
+	SharedAiManage_EnableSkill_FullMethodName                 = "/api.shared.ai.SharedAiManage/EnableSkill"
+	SharedAiManage_DisableSkill_FullMethodName                = "/api.shared.ai.SharedAiManage/DisableSkill"
+	SharedAiManage_AddSkill_FullMethodName                    = "/api.shared.ai.SharedAiManage/AddSkill"
+	SharedAiManage_AddSkillDraft_FullMethodName               = "/api.shared.ai.SharedAiManage/AddSkillDraft"
+	SharedAiManage_EditSkillDraft_FullMethodName              = "/api.shared.ai.SharedAiManage/EditSkillDraft"
+	SharedAiManage_PublishSkillDraft_FullMethodName           = "/api.shared.ai.SharedAiManage/PublishSkillDraft"
+	SharedAiManage_DelSkillDraft_FullMethodName               = "/api.shared.ai.SharedAiManage/DelSkillDraft"
+	SharedAiManage_DeprecateSkillVersion_FullMethodName       = "/api.shared.ai.SharedAiManage/DeprecateSkillVersion"
+	SharedAiManage_ActivateSkillVersion_FullMethodName        = "/api.shared.ai.SharedAiManage/ActivateSkillVersion"
+	SharedAiManage_DetailSkillVersion_FullMethodName          = "/api.shared.ai.SharedAiManage/DetailSkillVersion"
+	SharedAiManage_ListSkillVersion_FullMethodName            = "/api.shared.ai.SharedAiManage/ListSkillVersion"
+	SharedAiManage_RestoreSpeechConfig_FullMethodName         = "/api.shared.ai.SharedAiManage/RestoreSpeechConfig"
+	SharedAiManage_AddSpeechConfig_FullMethodName             = "/api.shared.ai.SharedAiManage/AddSpeechConfig"
+	SharedAiManage_EditSpeechConfig_FullMethodName            = "/api.shared.ai.SharedAiManage/EditSpeechConfig"
+	SharedAiManage_DetailSpeechConfig_FullMethodName          = "/api.shared.ai.SharedAiManage/DetailSpeechConfig"
+	SharedAiManage_DelSpeechConfig_FullMethodName             = "/api.shared.ai.SharedAiManage/DelSpeechConfig"
+	SharedAiManage_ListSpeechConfig_FullMethodName            = "/api.shared.ai.SharedAiManage/ListSpeechConfig"
+	SharedAiManage_RestoreVoiceTone_FullMethodName            = "/api.shared.ai.SharedAiManage/RestoreVoiceTone"
+	SharedAiManage_AddVoiceTone_FullMethodName                = "/api.shared.ai.SharedAiManage/AddVoiceTone"
+	SharedAiManage_EditVoiceTone_FullMethodName               = "/api.shared.ai.SharedAiManage/EditVoiceTone"
+	SharedAiManage_DetailVoiceTone_FullMethodName             = "/api.shared.ai.SharedAiManage/DetailVoiceTone"
+	SharedAiManage_DelVoiceTone_FullMethodName                = "/api.shared.ai.SharedAiManage/DelVoiceTone"
+	SharedAiManage_ListVoiceTone_FullMethodName               = "/api.shared.ai.SharedAiManage/ListVoiceTone"
+	SharedAiManage_EnableVoiceTone_FullMethodName             = "/api.shared.ai.SharedAiManage/EnableVoiceTone"
+	SharedAiManage_DisableVoiceTone_FullMethodName            = "/api.shared.ai.SharedAiManage/DisableVoiceTone"
 )
 
 // SharedAiManageClient is the client API for SharedAiManage service.
@@ -33,6 +155,250 @@ const (
 type SharedAiManageClient interface {
 	// 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
+	// 恢复Agent归档
+	RestoreAgent(ctx context.Context, in *RestoreAgentRequest, opts ...grpc.CallOption) (*AgentDetailReply, error)
+	// 获取Agent详情
+	DetailAgent(ctx context.Context, in *OneAgentRequest, opts ...grpc.CallOption) (*AgentDetailReply, error)
+	// 批量删除Agent
+	DelAgent(ctx context.Context, in *MultiAgentRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 创建资源及首个草稿
+	AddAgent(ctx context.Context, in *AddAgentRequest, opts ...grpc.CallOption) (*AgentDetailReply, error)
+	// 创建或克隆新草稿
+	AddAgentDraft(ctx context.Context, in *AddAgentDraftRequest, opts ...grpc.CallOption) (*AgentDetailReply, error)
+	// 完整编辑当前草稿
+	EditAgentDraft(ctx context.Context, in *EditAgentDraftRequest, opts ...grpc.CallOption) (*AgentDetailReply, error)
+	// 发布当前草稿
+	PublishAgentDraft(ctx context.Context, in *PublishAgentDraftRequest, opts ...grpc.CallOption) (*AgentDetailReply, error)
+	// 删除当前草稿
+	DelAgentDraft(ctx context.Context, in *DelAgentDraftRequest, opts ...grpc.CallOption) (*AgentDetailReply, error)
+	// 废弃历史发布版本
+	DeprecateAgentVersion(ctx context.Context, in *OneAgentVersionRequest, opts ...grpc.CallOption) (*AgentDetailReply, error)
+	// 激活历史发布版本，保留原修订号和当前草稿
+	ActivateAgentVersion(ctx context.Context, in *ActivateAgentVersionRequest, opts ...grpc.CallOption) (*AgentDetailReply, error)
+	// 获取Agent版本详情
+	DetailAgentVersion(ctx context.Context, in *OneAgentVersionRequest, opts ...grpc.CallOption) (*AgentVersionDetailReply, error)
+	// 获取Agent版本列表
+	ListAgentVersion(ctx context.Context, in *ListAgentVersionRequest, opts ...grpc.CallOption) (*AgentVersionListReply, error)
+	// 恢复AI工作流归档
+	RestoreAiWorkflow(ctx context.Context, in *RestoreAiWorkflowRequest, opts ...grpc.CallOption) (*AiWorkflowDetailReply, error)
+	// 获取AI工作流详情
+	DetailAiWorkflow(ctx context.Context, in *OneAiWorkflowRequest, opts ...grpc.CallOption) (*AiWorkflowDetailReply, error)
+	// 批量删除AI工作流
+	DelAiWorkflow(ctx context.Context, in *MultiAiWorkflowRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取AI工作流列表
+	ListAiWorkflow(ctx context.Context, in *ListAiWorkflowRequest, opts ...grpc.CallOption) (*AiWorkflowListReply, error)
+	// 批量启用AI工作流
+	EnableAiWorkflow(ctx context.Context, in *MultiAiWorkflowRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 批量禁用AI工作流
+	DisableAiWorkflow(ctx context.Context, in *MultiAiWorkflowRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 创建资源及首个草稿
+	AddAiWorkflow(ctx context.Context, in *AddAiWorkflowRequest, opts ...grpc.CallOption) (*AiWorkflowDetailReply, error)
+	// 创建或克隆新草稿
+	AddAiWorkflowDraft(ctx context.Context, in *AddAiWorkflowDraftRequest, opts ...grpc.CallOption) (*AiWorkflowDetailReply, error)
+	// 完整编辑当前草稿
+	EditAiWorkflowDraft(ctx context.Context, in *EditAiWorkflowDraftRequest, opts ...grpc.CallOption) (*AiWorkflowDetailReply, error)
+	// 发布当前草稿
+	PublishAiWorkflowDraft(ctx context.Context, in *PublishAiWorkflowDraftRequest, opts ...grpc.CallOption) (*AiWorkflowDetailReply, error)
+	// 删除当前草稿
+	DelAiWorkflowDraft(ctx context.Context, in *DelAiWorkflowDraftRequest, opts ...grpc.CallOption) (*AiWorkflowDetailReply, error)
+	// 废弃历史发布版本
+	DeprecateAiWorkflowVersion(ctx context.Context, in *OneAiWorkflowVersionRequest, opts ...grpc.CallOption) (*AiWorkflowDetailReply, error)
+	// 激活历史发布版本，保留原修订号和当前草稿
+	ActivateAiWorkflowVersion(ctx context.Context, in *ActivateAiWorkflowVersionRequest, opts ...grpc.CallOption) (*AiWorkflowDetailReply, error)
+	// 获取AI工作流版本详情
+	DetailAiWorkflowVersion(ctx context.Context, in *OneAiWorkflowVersionRequest, opts ...grpc.CallOption) (*AiWorkflowVersionDetailReply, error)
+	// 获取AI工作流版本列表
+	ListAiWorkflowVersion(ctx context.Context, in *ListAiWorkflowVersionRequest, opts ...grpc.CallOption) (*AiWorkflowVersionListReply, error)
+	// 恢复数字人形象归档
+	RestoreDigitalHuman(ctx context.Context, in *RestoreDigitalHumanRequest, opts ...grpc.CallOption) (*DigitalHumanDetailReply, error)
+	// 添加数字人形象
+	AddDigitalHuman(ctx context.Context, in *AddDigitalHumanRequest, opts ...grpc.CallOption) (*DigitalHumanDetailReply, error)
+	// 编辑数字人形象
+	EditDigitalHuman(ctx context.Context, in *EditDigitalHumanRequest, opts ...grpc.CallOption) (*DigitalHumanDetailReply, error)
+	// 获取数字人形象详情
+	DetailDigitalHuman(ctx context.Context, in *OneDigitalHumanRequest, opts ...grpc.CallOption) (*DigitalHumanDetailReply, error)
+	// 批量删除数字人形象
+	DelDigitalHuman(ctx context.Context, in *MultiDigitalHumanRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取数字人形象列表
+	ListDigitalHuman(ctx context.Context, in *ListDigitalHumanRequest, opts ...grpc.CallOption) (*DigitalHumanListReply, error)
+	// 批量启用数字人形象
+	EnableDigitalHuman(ctx context.Context, in *MultiDigitalHumanRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 批量禁用数字人形象
+	DisableDigitalHuman(ctx context.Context, in *MultiDigitalHumanRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取知识库文档详情
+	DetailDoc(ctx context.Context, in *OneDocRequest, opts ...grpc.CallOption) (*DocDetailReply, error)
+	// 批量删除知识库文档
+	DelDoc(ctx context.Context, in *MultiDocRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取知识库文档列表
+	ListDoc(ctx context.Context, in *ListDocRequest, opts ...grpc.CallOption) (*DocListReply, error)
+	// 批量启用知识库文档
+	EnableDoc(ctx context.Context, in *MultiDocRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 批量禁用知识库文档
+	DisableDoc(ctx context.Context, in *MultiDocRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 恢复知识库归档
+	RestoreLibrary(ctx context.Context, in *RestoreLibraryRequest, opts ...grpc.CallOption) (*LibraryDetailReply, error)
+	// 添加知识库
+	AddLibrary(ctx context.Context, in *AddLibraryRequest, opts ...grpc.CallOption) (*LibraryDetailReply, error)
+	// 编辑知识库
+	EditLibrary(ctx context.Context, in *EditLibraryRequest, opts ...grpc.CallOption) (*LibraryDetailReply, error)
+	// 获取知识库详情
+	DetailLibrary(ctx context.Context, in *OneLibraryRequest, opts ...grpc.CallOption) (*LibraryDetailReply, error)
+	// 批量删除知识库
+	DelLibrary(ctx context.Context, in *MultiLibraryRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取知识库列表
+	ListLibrary(ctx context.Context, in *ListLibraryRequest, opts ...grpc.CallOption) (*LibraryListReply, error)
+	// 批量启用知识库
+	EnableLibrary(ctx context.Context, in *MultiLibraryRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 批量禁用知识库
+	DisableLibrary(ctx context.Context, in *MultiLibraryRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 添加知识库分类
+	AddLibraryCategory(ctx context.Context, in *AddLibraryCategoryRequest, opts ...grpc.CallOption) (*LibraryCategoryDetailReply, error)
+	// 编辑知识库分类
+	EditLibraryCategory(ctx context.Context, in *EditLibraryCategoryRequest, opts ...grpc.CallOption) (*LibraryCategoryDetailReply, error)
+	// 获取知识库分类详情
+	DetailLibraryCategory(ctx context.Context, in *OneLibraryCategoryRequest, opts ...grpc.CallOption) (*LibraryCategoryDetailReply, error)
+	// 批量删除知识库分类
+	DelLibraryCategory(ctx context.Context, in *MultiLibraryCategoryRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取知识库分类列表
+	ListLibraryCategory(ctx context.Context, in *ListLibraryCategoryRequest, opts ...grpc.CallOption) (*LibraryCategoryListReply, error)
+	// 获取所有知识库分类
+	AllLibraryCategory(ctx context.Context, in *AllLibraryCategoryRequest, opts ...grpc.CallOption) (*LibraryCategoryMultiReply, error)
+	// 批量启用知识库分类
+	EnableLibraryCategory(ctx context.Context, in *MultiLibraryCategoryRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 批量禁用知识库分类
+	DisableLibraryCategory(ctx context.Context, in *MultiLibraryCategoryRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 添加知识元数据Schema
+	AddMetadataSchema(ctx context.Context, in *AddMetadataSchemaRequest, opts ...grpc.CallOption) (*MetadataSchemaDetailReply, error)
+	// 编辑知识元数据Schema
+	EditMetadataSchema(ctx context.Context, in *EditMetadataSchemaRequest, opts ...grpc.CallOption) (*MetadataSchemaDetailReply, error)
+	// 获取知识元数据Schema详情
+	DetailMetadataSchema(ctx context.Context, in *OneMetadataSchemaRequest, opts ...grpc.CallOption) (*MetadataSchemaDetailReply, error)
+	// 批量删除知识元数据Schema
+	DelMetadataSchema(ctx context.Context, in *MultiMetadataSchemaRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取知识元数据Schema列表
+	ListMetadataSchema(ctx context.Context, in *ListMetadataSchemaRequest, opts ...grpc.CallOption) (*MetadataSchemaListReply, error)
+	// 获取所有知识元数据Schema
+	AllMetadataSchema(ctx context.Context, in *AllMetadataSchemaRequest, opts ...grpc.CallOption) (*MetadataSchemaMultiReply, error)
+	// 批量启用知识元数据Schema
+	EnableMetadataSchema(ctx context.Context, in *MultiMetadataSchemaRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 批量禁用知识元数据Schema
+	DisableMetadataSchema(ctx context.Context, in *MultiMetadataSchemaRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 恢复模型归档
+	RestoreModel(ctx context.Context, in *RestoreModelRequest, opts ...grpc.CallOption) (*ModelDetailReply, error)
+	// 获取模型详情
+	DetailModel(ctx context.Context, in *OneModelRequest, opts ...grpc.CallOption) (*ModelDetailReply, error)
+	// 批量删除模型
+	DelModel(ctx context.Context, in *MultiModelRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 创建资源及首个草稿
+	AddModel(ctx context.Context, in *AddModelRequest, opts ...grpc.CallOption) (*ModelDetailReply, error)
+	// 创建或克隆新草稿
+	AddModelDraft(ctx context.Context, in *AddModelDraftRequest, opts ...grpc.CallOption) (*ModelDetailReply, error)
+	// 完整编辑当前草稿
+	EditModelDraft(ctx context.Context, in *EditModelDraftRequest, opts ...grpc.CallOption) (*ModelDetailReply, error)
+	// 发布当前草稿
+	PublishModelDraft(ctx context.Context, in *PublishModelDraftRequest, opts ...grpc.CallOption) (*ModelDetailReply, error)
+	// 删除当前草稿
+	DelModelDraft(ctx context.Context, in *DelModelDraftRequest, opts ...grpc.CallOption) (*ModelDetailReply, error)
+	// 废弃历史发布版本
+	DeprecateModelVersion(ctx context.Context, in *OneModelVersionRequest, opts ...grpc.CallOption) (*ModelDetailReply, error)
+	// 激活历史发布版本，保留原修订号和当前草稿
+	ActivateModelVersion(ctx context.Context, in *ActivateModelVersionRequest, opts ...grpc.CallOption) (*ModelDetailReply, error)
+	// 获取模型版本详情
+	DetailModelVersion(ctx context.Context, in *OneModelVersionRequest, opts ...grpc.CallOption) (*ModelVersionDetailReply, error)
+	// 获取模型版本列表
+	ListModelVersion(ctx context.Context, in *ListModelVersionRequest, opts ...grpc.CallOption) (*ModelVersionListReply, error)
+	// 获取本体智能体绑定详情
+	DetailOntologyAgentBinding(ctx context.Context, in *OneOntologyAgentBindingRequest, opts ...grpc.CallOption) (*OntologyAgentBindingDetailReply, error)
+	// 批量删除本体智能体绑定
+	DelOntologyAgentBinding(ctx context.Context, in *MultiOntologyAgentBindingRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取本体智能体绑定列表
+	ListOntologyAgentBinding(ctx context.Context, in *ListOntologyAgentBindingRequest, opts ...grpc.CallOption) (*OntologyAgentBindingListReply, error)
+	// 批量启用本体智能体绑定
+	EnableOntologyAgentBinding(ctx context.Context, in *MultiOntologyAgentBindingRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 批量禁用本体智能体绑定
+	DisableOntologyAgentBinding(ctx context.Context, in *MultiOntologyAgentBindingRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 恢复供应商归档
+	RestoreProvider(ctx context.Context, in *RestoreProviderRequest, opts ...grpc.CallOption) (*ProviderDetailReply, error)
+	// 获取供应商详情
+	DetailProvider(ctx context.Context, in *OneProviderRequest, opts ...grpc.CallOption) (*ProviderDetailReply, error)
+	// 批量删除供应商
+	DelProvider(ctx context.Context, in *MultiProviderRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 创建资源及首个草稿
+	AddProvider(ctx context.Context, in *AddProviderRequest, opts ...grpc.CallOption) (*ProviderDetailReply, error)
+	// 创建或克隆新草稿
+	AddProviderDraft(ctx context.Context, in *AddProviderDraftRequest, opts ...grpc.CallOption) (*ProviderDetailReply, error)
+	// 完整编辑当前草稿
+	EditProviderDraft(ctx context.Context, in *EditProviderDraftRequest, opts ...grpc.CallOption) (*ProviderDetailReply, error)
+	// 发布当前草稿
+	PublishProviderDraft(ctx context.Context, in *PublishProviderDraftRequest, opts ...grpc.CallOption) (*ProviderDetailReply, error)
+	// 删除当前草稿
+	DelProviderDraft(ctx context.Context, in *DelProviderDraftRequest, opts ...grpc.CallOption) (*ProviderDetailReply, error)
+	// 废弃历史发布版本
+	DeprecateProviderVersion(ctx context.Context, in *OneProviderVersionRequest, opts ...grpc.CallOption) (*ProviderDetailReply, error)
+	// 激活历史发布版本，保留原修订号和当前草稿
+	ActivateProviderVersion(ctx context.Context, in *ActivateProviderVersionRequest, opts ...grpc.CallOption) (*ProviderDetailReply, error)
+	// 获取供应商版本详情
+	DetailProviderVersion(ctx context.Context, in *OneProviderVersionRequest, opts ...grpc.CallOption) (*ProviderVersionDetailReply, error)
+	// 获取供应商版本列表
+	ListProviderVersion(ctx context.Context, in *ListProviderVersionRequest, opts ...grpc.CallOption) (*ProviderVersionListReply, error)
+	// 恢复AI技能归档
+	RestoreSkill(ctx context.Context, in *RestoreSkillRequest, opts ...grpc.CallOption) (*SkillDetailReply, error)
+	// 获取AI技能详情
+	DetailSkill(ctx context.Context, in *OneSkillRequest, opts ...grpc.CallOption) (*SkillDetailReply, error)
+	// 批量删除AI技能
+	DelSkill(ctx context.Context, in *MultiSkillRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取AI技能列表
+	ListSkill(ctx context.Context, in *ListSkillRequest, opts ...grpc.CallOption) (*SkillListReply, error)
+	// 批量启用AI技能
+	EnableSkill(ctx context.Context, in *MultiSkillRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 批量禁用AI技能
+	DisableSkill(ctx context.Context, in *MultiSkillRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 创建资源及首个草稿
+	AddSkill(ctx context.Context, in *AddSkillRequest, opts ...grpc.CallOption) (*SkillDetailReply, error)
+	// 创建或克隆新草稿
+	AddSkillDraft(ctx context.Context, in *AddSkillDraftRequest, opts ...grpc.CallOption) (*SkillDetailReply, error)
+	// 完整编辑当前草稿
+	EditSkillDraft(ctx context.Context, in *EditSkillDraftRequest, opts ...grpc.CallOption) (*SkillDetailReply, error)
+	// 发布当前草稿
+	PublishSkillDraft(ctx context.Context, in *PublishSkillDraftRequest, opts ...grpc.CallOption) (*SkillDetailReply, error)
+	// 删除当前草稿
+	DelSkillDraft(ctx context.Context, in *DelSkillDraftRequest, opts ...grpc.CallOption) (*SkillDetailReply, error)
+	// 废弃历史发布版本
+	DeprecateSkillVersion(ctx context.Context, in *OneSkillVersionRequest, opts ...grpc.CallOption) (*SkillDetailReply, error)
+	// 激活历史发布版本，保留原修订号和当前草稿
+	ActivateSkillVersion(ctx context.Context, in *ActivateSkillVersionRequest, opts ...grpc.CallOption) (*SkillDetailReply, error)
+	// 获取AI技能版本详情
+	DetailSkillVersion(ctx context.Context, in *OneSkillVersionRequest, opts ...grpc.CallOption) (*SkillVersionDetailReply, error)
+	// 获取AI技能版本列表
+	ListSkillVersion(ctx context.Context, in *ListSkillVersionRequest, opts ...grpc.CallOption) (*SkillVersionListReply, error)
+	// 恢复语音供应商配置归档
+	RestoreSpeechConfig(ctx context.Context, in *RestoreSpeechConfigRequest, opts ...grpc.CallOption) (*SpeechConfigDetailReply, error)
+	// 添加语音供应商配置
+	AddSpeechConfig(ctx context.Context, in *AddSpeechConfigRequest, opts ...grpc.CallOption) (*SpeechConfigDetailReply, error)
+	// 编辑语音供应商配置
+	EditSpeechConfig(ctx context.Context, in *EditSpeechConfigRequest, opts ...grpc.CallOption) (*SpeechConfigDetailReply, error)
+	// 获取语音供应商配置详情
+	DetailSpeechConfig(ctx context.Context, in *OneSpeechConfigRequest, opts ...grpc.CallOption) (*SpeechConfigDetailReply, error)
+	// 批量删除语音供应商配置
+	DelSpeechConfig(ctx context.Context, in *MultiSpeechConfigRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取语音供应商配置列表
+	ListSpeechConfig(ctx context.Context, in *ListSpeechConfigRequest, opts ...grpc.CallOption) (*SpeechConfigListReply, error)
+	// 恢复语音音色归档
+	RestoreVoiceTone(ctx context.Context, in *RestoreVoiceToneRequest, opts ...grpc.CallOption) (*VoiceToneDetailReply, error)
+	// 添加语音音色
+	AddVoiceTone(ctx context.Context, in *AddVoiceToneRequest, opts ...grpc.CallOption) (*VoiceToneDetailReply, error)
+	// 编辑语音音色
+	EditVoiceTone(ctx context.Context, in *EditVoiceToneRequest, opts ...grpc.CallOption) (*VoiceToneDetailReply, error)
+	// 获取语音音色详情
+	DetailVoiceTone(ctx context.Context, in *OneVoiceToneRequest, opts ...grpc.CallOption) (*VoiceToneDetailReply, error)
+	// 批量删除语音音色
+	DelVoiceTone(ctx context.Context, in *MultiVoiceToneRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取语音音色列表
+	ListVoiceTone(ctx context.Context, in *ListVoiceToneRequest, opts ...grpc.CallOption) (*VoiceToneListReply, error)
+	// 批量启用语音音色
+	EnableVoiceTone(ctx context.Context, in *MultiVoiceToneRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 批量禁用语音音色
+	DisableVoiceTone(ctx context.Context, in *MultiVoiceToneRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 }
 
 type sharedAiManageClient struct {
@@ -53,12 +419,1476 @@ func (c *sharedAiManageClient) Health(ctx context.Context, in *emptypb.Empty, op
 	return out, nil
 }
 
+func (c *sharedAiManageClient) RestoreAgent(ctx context.Context, in *RestoreAgentRequest, opts ...grpc.CallOption) (*AgentDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AgentDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_RestoreAgent_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DetailAgent(ctx context.Context, in *OneAgentRequest, opts ...grpc.CallOption) (*AgentDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AgentDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_DetailAgent_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DelAgent(ctx context.Context, in *MultiAgentRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedAiManage_DelAgent_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) AddAgent(ctx context.Context, in *AddAgentRequest, opts ...grpc.CallOption) (*AgentDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AgentDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_AddAgent_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) AddAgentDraft(ctx context.Context, in *AddAgentDraftRequest, opts ...grpc.CallOption) (*AgentDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AgentDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_AddAgentDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) EditAgentDraft(ctx context.Context, in *EditAgentDraftRequest, opts ...grpc.CallOption) (*AgentDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AgentDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_EditAgentDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) PublishAgentDraft(ctx context.Context, in *PublishAgentDraftRequest, opts ...grpc.CallOption) (*AgentDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AgentDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_PublishAgentDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DelAgentDraft(ctx context.Context, in *DelAgentDraftRequest, opts ...grpc.CallOption) (*AgentDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AgentDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_DelAgentDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DeprecateAgentVersion(ctx context.Context, in *OneAgentVersionRequest, opts ...grpc.CallOption) (*AgentDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AgentDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_DeprecateAgentVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) ActivateAgentVersion(ctx context.Context, in *ActivateAgentVersionRequest, opts ...grpc.CallOption) (*AgentDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AgentDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_ActivateAgentVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DetailAgentVersion(ctx context.Context, in *OneAgentVersionRequest, opts ...grpc.CallOption) (*AgentVersionDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AgentVersionDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_DetailAgentVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) ListAgentVersion(ctx context.Context, in *ListAgentVersionRequest, opts ...grpc.CallOption) (*AgentVersionListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AgentVersionListReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_ListAgentVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) RestoreAiWorkflow(ctx context.Context, in *RestoreAiWorkflowRequest, opts ...grpc.CallOption) (*AiWorkflowDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiWorkflowDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_RestoreAiWorkflow_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DetailAiWorkflow(ctx context.Context, in *OneAiWorkflowRequest, opts ...grpc.CallOption) (*AiWorkflowDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiWorkflowDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_DetailAiWorkflow_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DelAiWorkflow(ctx context.Context, in *MultiAiWorkflowRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedAiManage_DelAiWorkflow_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) ListAiWorkflow(ctx context.Context, in *ListAiWorkflowRequest, opts ...grpc.CallOption) (*AiWorkflowListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiWorkflowListReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_ListAiWorkflow_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) EnableAiWorkflow(ctx context.Context, in *MultiAiWorkflowRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedAiManage_EnableAiWorkflow_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DisableAiWorkflow(ctx context.Context, in *MultiAiWorkflowRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedAiManage_DisableAiWorkflow_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) AddAiWorkflow(ctx context.Context, in *AddAiWorkflowRequest, opts ...grpc.CallOption) (*AiWorkflowDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiWorkflowDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_AddAiWorkflow_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) AddAiWorkflowDraft(ctx context.Context, in *AddAiWorkflowDraftRequest, opts ...grpc.CallOption) (*AiWorkflowDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiWorkflowDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_AddAiWorkflowDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) EditAiWorkflowDraft(ctx context.Context, in *EditAiWorkflowDraftRequest, opts ...grpc.CallOption) (*AiWorkflowDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiWorkflowDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_EditAiWorkflowDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) PublishAiWorkflowDraft(ctx context.Context, in *PublishAiWorkflowDraftRequest, opts ...grpc.CallOption) (*AiWorkflowDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiWorkflowDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_PublishAiWorkflowDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DelAiWorkflowDraft(ctx context.Context, in *DelAiWorkflowDraftRequest, opts ...grpc.CallOption) (*AiWorkflowDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiWorkflowDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_DelAiWorkflowDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DeprecateAiWorkflowVersion(ctx context.Context, in *OneAiWorkflowVersionRequest, opts ...grpc.CallOption) (*AiWorkflowDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiWorkflowDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_DeprecateAiWorkflowVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) ActivateAiWorkflowVersion(ctx context.Context, in *ActivateAiWorkflowVersionRequest, opts ...grpc.CallOption) (*AiWorkflowDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiWorkflowDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_ActivateAiWorkflowVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DetailAiWorkflowVersion(ctx context.Context, in *OneAiWorkflowVersionRequest, opts ...grpc.CallOption) (*AiWorkflowVersionDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiWorkflowVersionDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_DetailAiWorkflowVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) ListAiWorkflowVersion(ctx context.Context, in *ListAiWorkflowVersionRequest, opts ...grpc.CallOption) (*AiWorkflowVersionListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AiWorkflowVersionListReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_ListAiWorkflowVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) RestoreDigitalHuman(ctx context.Context, in *RestoreDigitalHumanRequest, opts ...grpc.CallOption) (*DigitalHumanDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DigitalHumanDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_RestoreDigitalHuman_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) AddDigitalHuman(ctx context.Context, in *AddDigitalHumanRequest, opts ...grpc.CallOption) (*DigitalHumanDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DigitalHumanDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_AddDigitalHuman_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) EditDigitalHuman(ctx context.Context, in *EditDigitalHumanRequest, opts ...grpc.CallOption) (*DigitalHumanDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DigitalHumanDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_EditDigitalHuman_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DetailDigitalHuman(ctx context.Context, in *OneDigitalHumanRequest, opts ...grpc.CallOption) (*DigitalHumanDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DigitalHumanDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_DetailDigitalHuman_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DelDigitalHuman(ctx context.Context, in *MultiDigitalHumanRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedAiManage_DelDigitalHuman_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) ListDigitalHuman(ctx context.Context, in *ListDigitalHumanRequest, opts ...grpc.CallOption) (*DigitalHumanListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DigitalHumanListReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_ListDigitalHuman_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) EnableDigitalHuman(ctx context.Context, in *MultiDigitalHumanRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedAiManage_EnableDigitalHuman_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DisableDigitalHuman(ctx context.Context, in *MultiDigitalHumanRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedAiManage_DisableDigitalHuman_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DetailDoc(ctx context.Context, in *OneDocRequest, opts ...grpc.CallOption) (*DocDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DocDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_DetailDoc_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DelDoc(ctx context.Context, in *MultiDocRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedAiManage_DelDoc_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) ListDoc(ctx context.Context, in *ListDocRequest, opts ...grpc.CallOption) (*DocListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DocListReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_ListDoc_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) EnableDoc(ctx context.Context, in *MultiDocRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedAiManage_EnableDoc_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DisableDoc(ctx context.Context, in *MultiDocRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedAiManage_DisableDoc_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) RestoreLibrary(ctx context.Context, in *RestoreLibraryRequest, opts ...grpc.CallOption) (*LibraryDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(LibraryDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_RestoreLibrary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) AddLibrary(ctx context.Context, in *AddLibraryRequest, opts ...grpc.CallOption) (*LibraryDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(LibraryDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_AddLibrary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) EditLibrary(ctx context.Context, in *EditLibraryRequest, opts ...grpc.CallOption) (*LibraryDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(LibraryDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_EditLibrary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DetailLibrary(ctx context.Context, in *OneLibraryRequest, opts ...grpc.CallOption) (*LibraryDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(LibraryDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_DetailLibrary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DelLibrary(ctx context.Context, in *MultiLibraryRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedAiManage_DelLibrary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) ListLibrary(ctx context.Context, in *ListLibraryRequest, opts ...grpc.CallOption) (*LibraryListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(LibraryListReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_ListLibrary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) EnableLibrary(ctx context.Context, in *MultiLibraryRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedAiManage_EnableLibrary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DisableLibrary(ctx context.Context, in *MultiLibraryRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedAiManage_DisableLibrary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) AddLibraryCategory(ctx context.Context, in *AddLibraryCategoryRequest, opts ...grpc.CallOption) (*LibraryCategoryDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(LibraryCategoryDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_AddLibraryCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) EditLibraryCategory(ctx context.Context, in *EditLibraryCategoryRequest, opts ...grpc.CallOption) (*LibraryCategoryDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(LibraryCategoryDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_EditLibraryCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DetailLibraryCategory(ctx context.Context, in *OneLibraryCategoryRequest, opts ...grpc.CallOption) (*LibraryCategoryDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(LibraryCategoryDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_DetailLibraryCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DelLibraryCategory(ctx context.Context, in *MultiLibraryCategoryRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedAiManage_DelLibraryCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) ListLibraryCategory(ctx context.Context, in *ListLibraryCategoryRequest, opts ...grpc.CallOption) (*LibraryCategoryListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(LibraryCategoryListReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_ListLibraryCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) AllLibraryCategory(ctx context.Context, in *AllLibraryCategoryRequest, opts ...grpc.CallOption) (*LibraryCategoryMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(LibraryCategoryMultiReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_AllLibraryCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) EnableLibraryCategory(ctx context.Context, in *MultiLibraryCategoryRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedAiManage_EnableLibraryCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DisableLibraryCategory(ctx context.Context, in *MultiLibraryCategoryRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedAiManage_DisableLibraryCategory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) AddMetadataSchema(ctx context.Context, in *AddMetadataSchemaRequest, opts ...grpc.CallOption) (*MetadataSchemaDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MetadataSchemaDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_AddMetadataSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) EditMetadataSchema(ctx context.Context, in *EditMetadataSchemaRequest, opts ...grpc.CallOption) (*MetadataSchemaDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MetadataSchemaDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_EditMetadataSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DetailMetadataSchema(ctx context.Context, in *OneMetadataSchemaRequest, opts ...grpc.CallOption) (*MetadataSchemaDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MetadataSchemaDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_DetailMetadataSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DelMetadataSchema(ctx context.Context, in *MultiMetadataSchemaRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedAiManage_DelMetadataSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) ListMetadataSchema(ctx context.Context, in *ListMetadataSchemaRequest, opts ...grpc.CallOption) (*MetadataSchemaListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MetadataSchemaListReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_ListMetadataSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) AllMetadataSchema(ctx context.Context, in *AllMetadataSchemaRequest, opts ...grpc.CallOption) (*MetadataSchemaMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MetadataSchemaMultiReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_AllMetadataSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) EnableMetadataSchema(ctx context.Context, in *MultiMetadataSchemaRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedAiManage_EnableMetadataSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DisableMetadataSchema(ctx context.Context, in *MultiMetadataSchemaRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedAiManage_DisableMetadataSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) RestoreModel(ctx context.Context, in *RestoreModelRequest, opts ...grpc.CallOption) (*ModelDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ModelDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_RestoreModel_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DetailModel(ctx context.Context, in *OneModelRequest, opts ...grpc.CallOption) (*ModelDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ModelDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_DetailModel_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DelModel(ctx context.Context, in *MultiModelRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedAiManage_DelModel_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) AddModel(ctx context.Context, in *AddModelRequest, opts ...grpc.CallOption) (*ModelDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ModelDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_AddModel_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) AddModelDraft(ctx context.Context, in *AddModelDraftRequest, opts ...grpc.CallOption) (*ModelDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ModelDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_AddModelDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) EditModelDraft(ctx context.Context, in *EditModelDraftRequest, opts ...grpc.CallOption) (*ModelDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ModelDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_EditModelDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) PublishModelDraft(ctx context.Context, in *PublishModelDraftRequest, opts ...grpc.CallOption) (*ModelDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ModelDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_PublishModelDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DelModelDraft(ctx context.Context, in *DelModelDraftRequest, opts ...grpc.CallOption) (*ModelDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ModelDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_DelModelDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DeprecateModelVersion(ctx context.Context, in *OneModelVersionRequest, opts ...grpc.CallOption) (*ModelDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ModelDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_DeprecateModelVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) ActivateModelVersion(ctx context.Context, in *ActivateModelVersionRequest, opts ...grpc.CallOption) (*ModelDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ModelDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_ActivateModelVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DetailModelVersion(ctx context.Context, in *OneModelVersionRequest, opts ...grpc.CallOption) (*ModelVersionDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ModelVersionDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_DetailModelVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) ListModelVersion(ctx context.Context, in *ListModelVersionRequest, opts ...grpc.CallOption) (*ModelVersionListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ModelVersionListReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_ListModelVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DetailOntologyAgentBinding(ctx context.Context, in *OneOntologyAgentBindingRequest, opts ...grpc.CallOption) (*OntologyAgentBindingDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OntologyAgentBindingDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_DetailOntologyAgentBinding_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DelOntologyAgentBinding(ctx context.Context, in *MultiOntologyAgentBindingRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedAiManage_DelOntologyAgentBinding_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) ListOntologyAgentBinding(ctx context.Context, in *ListOntologyAgentBindingRequest, opts ...grpc.CallOption) (*OntologyAgentBindingListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OntologyAgentBindingListReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_ListOntologyAgentBinding_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) EnableOntologyAgentBinding(ctx context.Context, in *MultiOntologyAgentBindingRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedAiManage_EnableOntologyAgentBinding_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DisableOntologyAgentBinding(ctx context.Context, in *MultiOntologyAgentBindingRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedAiManage_DisableOntologyAgentBinding_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) RestoreProvider(ctx context.Context, in *RestoreProviderRequest, opts ...grpc.CallOption) (*ProviderDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProviderDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_RestoreProvider_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DetailProvider(ctx context.Context, in *OneProviderRequest, opts ...grpc.CallOption) (*ProviderDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProviderDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_DetailProvider_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DelProvider(ctx context.Context, in *MultiProviderRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedAiManage_DelProvider_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) AddProvider(ctx context.Context, in *AddProviderRequest, opts ...grpc.CallOption) (*ProviderDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProviderDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_AddProvider_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) AddProviderDraft(ctx context.Context, in *AddProviderDraftRequest, opts ...grpc.CallOption) (*ProviderDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProviderDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_AddProviderDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) EditProviderDraft(ctx context.Context, in *EditProviderDraftRequest, opts ...grpc.CallOption) (*ProviderDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProviderDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_EditProviderDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) PublishProviderDraft(ctx context.Context, in *PublishProviderDraftRequest, opts ...grpc.CallOption) (*ProviderDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProviderDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_PublishProviderDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DelProviderDraft(ctx context.Context, in *DelProviderDraftRequest, opts ...grpc.CallOption) (*ProviderDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProviderDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_DelProviderDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DeprecateProviderVersion(ctx context.Context, in *OneProviderVersionRequest, opts ...grpc.CallOption) (*ProviderDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProviderDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_DeprecateProviderVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) ActivateProviderVersion(ctx context.Context, in *ActivateProviderVersionRequest, opts ...grpc.CallOption) (*ProviderDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProviderDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_ActivateProviderVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DetailProviderVersion(ctx context.Context, in *OneProviderVersionRequest, opts ...grpc.CallOption) (*ProviderVersionDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProviderVersionDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_DetailProviderVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) ListProviderVersion(ctx context.Context, in *ListProviderVersionRequest, opts ...grpc.CallOption) (*ProviderVersionListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProviderVersionListReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_ListProviderVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) RestoreSkill(ctx context.Context, in *RestoreSkillRequest, opts ...grpc.CallOption) (*SkillDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SkillDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_RestoreSkill_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DetailSkill(ctx context.Context, in *OneSkillRequest, opts ...grpc.CallOption) (*SkillDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SkillDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_DetailSkill_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DelSkill(ctx context.Context, in *MultiSkillRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedAiManage_DelSkill_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) ListSkill(ctx context.Context, in *ListSkillRequest, opts ...grpc.CallOption) (*SkillListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SkillListReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_ListSkill_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) EnableSkill(ctx context.Context, in *MultiSkillRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedAiManage_EnableSkill_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DisableSkill(ctx context.Context, in *MultiSkillRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedAiManage_DisableSkill_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) AddSkill(ctx context.Context, in *AddSkillRequest, opts ...grpc.CallOption) (*SkillDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SkillDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_AddSkill_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) AddSkillDraft(ctx context.Context, in *AddSkillDraftRequest, opts ...grpc.CallOption) (*SkillDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SkillDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_AddSkillDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) EditSkillDraft(ctx context.Context, in *EditSkillDraftRequest, opts ...grpc.CallOption) (*SkillDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SkillDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_EditSkillDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) PublishSkillDraft(ctx context.Context, in *PublishSkillDraftRequest, opts ...grpc.CallOption) (*SkillDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SkillDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_PublishSkillDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DelSkillDraft(ctx context.Context, in *DelSkillDraftRequest, opts ...grpc.CallOption) (*SkillDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SkillDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_DelSkillDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DeprecateSkillVersion(ctx context.Context, in *OneSkillVersionRequest, opts ...grpc.CallOption) (*SkillDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SkillDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_DeprecateSkillVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) ActivateSkillVersion(ctx context.Context, in *ActivateSkillVersionRequest, opts ...grpc.CallOption) (*SkillDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SkillDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_ActivateSkillVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DetailSkillVersion(ctx context.Context, in *OneSkillVersionRequest, opts ...grpc.CallOption) (*SkillVersionDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SkillVersionDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_DetailSkillVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) ListSkillVersion(ctx context.Context, in *ListSkillVersionRequest, opts ...grpc.CallOption) (*SkillVersionListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SkillVersionListReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_ListSkillVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) RestoreSpeechConfig(ctx context.Context, in *RestoreSpeechConfigRequest, opts ...grpc.CallOption) (*SpeechConfigDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SpeechConfigDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_RestoreSpeechConfig_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) AddSpeechConfig(ctx context.Context, in *AddSpeechConfigRequest, opts ...grpc.CallOption) (*SpeechConfigDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SpeechConfigDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_AddSpeechConfig_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) EditSpeechConfig(ctx context.Context, in *EditSpeechConfigRequest, opts ...grpc.CallOption) (*SpeechConfigDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SpeechConfigDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_EditSpeechConfig_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DetailSpeechConfig(ctx context.Context, in *OneSpeechConfigRequest, opts ...grpc.CallOption) (*SpeechConfigDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SpeechConfigDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_DetailSpeechConfig_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DelSpeechConfig(ctx context.Context, in *MultiSpeechConfigRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedAiManage_DelSpeechConfig_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) ListSpeechConfig(ctx context.Context, in *ListSpeechConfigRequest, opts ...grpc.CallOption) (*SpeechConfigListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SpeechConfigListReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_ListSpeechConfig_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) RestoreVoiceTone(ctx context.Context, in *RestoreVoiceToneRequest, opts ...grpc.CallOption) (*VoiceToneDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(VoiceToneDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_RestoreVoiceTone_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) AddVoiceTone(ctx context.Context, in *AddVoiceToneRequest, opts ...grpc.CallOption) (*VoiceToneDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(VoiceToneDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_AddVoiceTone_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) EditVoiceTone(ctx context.Context, in *EditVoiceToneRequest, opts ...grpc.CallOption) (*VoiceToneDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(VoiceToneDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_EditVoiceTone_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DetailVoiceTone(ctx context.Context, in *OneVoiceToneRequest, opts ...grpc.CallOption) (*VoiceToneDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(VoiceToneDetailReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_DetailVoiceTone_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DelVoiceTone(ctx context.Context, in *MultiVoiceToneRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedAiManage_DelVoiceTone_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) ListVoiceTone(ctx context.Context, in *ListVoiceToneRequest, opts ...grpc.CallOption) (*VoiceToneListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(VoiceToneListReply)
+	err := c.cc.Invoke(ctx, SharedAiManage_ListVoiceTone_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) EnableVoiceTone(ctx context.Context, in *MultiVoiceToneRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedAiManage_EnableVoiceTone_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManageClient) DisableVoiceTone(ctx context.Context, in *MultiVoiceToneRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedAiManage_DisableVoiceTone_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedAiManageServer is the server API for SharedAiManage service.
 // All implementations must embed UnimplementedSharedAiManageServer
 // for forward compatibility.
 type SharedAiManageServer interface {
 	// 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
+	// 恢复Agent归档
+	RestoreAgent(context.Context, *RestoreAgentRequest) (*AgentDetailReply, error)
+	// 获取Agent详情
+	DetailAgent(context.Context, *OneAgentRequest) (*AgentDetailReply, error)
+	// 批量删除Agent
+	DelAgent(context.Context, *MultiAgentRequest) (*v1.BigNum, error)
+	// 创建资源及首个草稿
+	AddAgent(context.Context, *AddAgentRequest) (*AgentDetailReply, error)
+	// 创建或克隆新草稿
+	AddAgentDraft(context.Context, *AddAgentDraftRequest) (*AgentDetailReply, error)
+	// 完整编辑当前草稿
+	EditAgentDraft(context.Context, *EditAgentDraftRequest) (*AgentDetailReply, error)
+	// 发布当前草稿
+	PublishAgentDraft(context.Context, *PublishAgentDraftRequest) (*AgentDetailReply, error)
+	// 删除当前草稿
+	DelAgentDraft(context.Context, *DelAgentDraftRequest) (*AgentDetailReply, error)
+	// 废弃历史发布版本
+	DeprecateAgentVersion(context.Context, *OneAgentVersionRequest) (*AgentDetailReply, error)
+	// 激活历史发布版本，保留原修订号和当前草稿
+	ActivateAgentVersion(context.Context, *ActivateAgentVersionRequest) (*AgentDetailReply, error)
+	// 获取Agent版本详情
+	DetailAgentVersion(context.Context, *OneAgentVersionRequest) (*AgentVersionDetailReply, error)
+	// 获取Agent版本列表
+	ListAgentVersion(context.Context, *ListAgentVersionRequest) (*AgentVersionListReply, error)
+	// 恢复AI工作流归档
+	RestoreAiWorkflow(context.Context, *RestoreAiWorkflowRequest) (*AiWorkflowDetailReply, error)
+	// 获取AI工作流详情
+	DetailAiWorkflow(context.Context, *OneAiWorkflowRequest) (*AiWorkflowDetailReply, error)
+	// 批量删除AI工作流
+	DelAiWorkflow(context.Context, *MultiAiWorkflowRequest) (*v1.BigNum, error)
+	// 获取AI工作流列表
+	ListAiWorkflow(context.Context, *ListAiWorkflowRequest) (*AiWorkflowListReply, error)
+	// 批量启用AI工作流
+	EnableAiWorkflow(context.Context, *MultiAiWorkflowRequest) (*v1.BigNum, error)
+	// 批量禁用AI工作流
+	DisableAiWorkflow(context.Context, *MultiAiWorkflowRequest) (*v1.BigNum, error)
+	// 创建资源及首个草稿
+	AddAiWorkflow(context.Context, *AddAiWorkflowRequest) (*AiWorkflowDetailReply, error)
+	// 创建或克隆新草稿
+	AddAiWorkflowDraft(context.Context, *AddAiWorkflowDraftRequest) (*AiWorkflowDetailReply, error)
+	// 完整编辑当前草稿
+	EditAiWorkflowDraft(context.Context, *EditAiWorkflowDraftRequest) (*AiWorkflowDetailReply, error)
+	// 发布当前草稿
+	PublishAiWorkflowDraft(context.Context, *PublishAiWorkflowDraftRequest) (*AiWorkflowDetailReply, error)
+	// 删除当前草稿
+	DelAiWorkflowDraft(context.Context, *DelAiWorkflowDraftRequest) (*AiWorkflowDetailReply, error)
+	// 废弃历史发布版本
+	DeprecateAiWorkflowVersion(context.Context, *OneAiWorkflowVersionRequest) (*AiWorkflowDetailReply, error)
+	// 激活历史发布版本，保留原修订号和当前草稿
+	ActivateAiWorkflowVersion(context.Context, *ActivateAiWorkflowVersionRequest) (*AiWorkflowDetailReply, error)
+	// 获取AI工作流版本详情
+	DetailAiWorkflowVersion(context.Context, *OneAiWorkflowVersionRequest) (*AiWorkflowVersionDetailReply, error)
+	// 获取AI工作流版本列表
+	ListAiWorkflowVersion(context.Context, *ListAiWorkflowVersionRequest) (*AiWorkflowVersionListReply, error)
+	// 恢复数字人形象归档
+	RestoreDigitalHuman(context.Context, *RestoreDigitalHumanRequest) (*DigitalHumanDetailReply, error)
+	// 添加数字人形象
+	AddDigitalHuman(context.Context, *AddDigitalHumanRequest) (*DigitalHumanDetailReply, error)
+	// 编辑数字人形象
+	EditDigitalHuman(context.Context, *EditDigitalHumanRequest) (*DigitalHumanDetailReply, error)
+	// 获取数字人形象详情
+	DetailDigitalHuman(context.Context, *OneDigitalHumanRequest) (*DigitalHumanDetailReply, error)
+	// 批量删除数字人形象
+	DelDigitalHuman(context.Context, *MultiDigitalHumanRequest) (*v1.BigNum, error)
+	// 获取数字人形象列表
+	ListDigitalHuman(context.Context, *ListDigitalHumanRequest) (*DigitalHumanListReply, error)
+	// 批量启用数字人形象
+	EnableDigitalHuman(context.Context, *MultiDigitalHumanRequest) (*v1.BigNum, error)
+	// 批量禁用数字人形象
+	DisableDigitalHuman(context.Context, *MultiDigitalHumanRequest) (*v1.BigNum, error)
+	// 获取知识库文档详情
+	DetailDoc(context.Context, *OneDocRequest) (*DocDetailReply, error)
+	// 批量删除知识库文档
+	DelDoc(context.Context, *MultiDocRequest) (*v1.BigNum, error)
+	// 获取知识库文档列表
+	ListDoc(context.Context, *ListDocRequest) (*DocListReply, error)
+	// 批量启用知识库文档
+	EnableDoc(context.Context, *MultiDocRequest) (*v1.BigNum, error)
+	// 批量禁用知识库文档
+	DisableDoc(context.Context, *MultiDocRequest) (*v1.BigNum, error)
+	// 恢复知识库归档
+	RestoreLibrary(context.Context, *RestoreLibraryRequest) (*LibraryDetailReply, error)
+	// 添加知识库
+	AddLibrary(context.Context, *AddLibraryRequest) (*LibraryDetailReply, error)
+	// 编辑知识库
+	EditLibrary(context.Context, *EditLibraryRequest) (*LibraryDetailReply, error)
+	// 获取知识库详情
+	DetailLibrary(context.Context, *OneLibraryRequest) (*LibraryDetailReply, error)
+	// 批量删除知识库
+	DelLibrary(context.Context, *MultiLibraryRequest) (*v1.BigNum, error)
+	// 获取知识库列表
+	ListLibrary(context.Context, *ListLibraryRequest) (*LibraryListReply, error)
+	// 批量启用知识库
+	EnableLibrary(context.Context, *MultiLibraryRequest) (*v1.BigNum, error)
+	// 批量禁用知识库
+	DisableLibrary(context.Context, *MultiLibraryRequest) (*v1.BigNum, error)
+	// 添加知识库分类
+	AddLibraryCategory(context.Context, *AddLibraryCategoryRequest) (*LibraryCategoryDetailReply, error)
+	// 编辑知识库分类
+	EditLibraryCategory(context.Context, *EditLibraryCategoryRequest) (*LibraryCategoryDetailReply, error)
+	// 获取知识库分类详情
+	DetailLibraryCategory(context.Context, *OneLibraryCategoryRequest) (*LibraryCategoryDetailReply, error)
+	// 批量删除知识库分类
+	DelLibraryCategory(context.Context, *MultiLibraryCategoryRequest) (*v1.BigNum, error)
+	// 获取知识库分类列表
+	ListLibraryCategory(context.Context, *ListLibraryCategoryRequest) (*LibraryCategoryListReply, error)
+	// 获取所有知识库分类
+	AllLibraryCategory(context.Context, *AllLibraryCategoryRequest) (*LibraryCategoryMultiReply, error)
+	// 批量启用知识库分类
+	EnableLibraryCategory(context.Context, *MultiLibraryCategoryRequest) (*v1.BigNum, error)
+	// 批量禁用知识库分类
+	DisableLibraryCategory(context.Context, *MultiLibraryCategoryRequest) (*v1.BigNum, error)
+	// 添加知识元数据Schema
+	AddMetadataSchema(context.Context, *AddMetadataSchemaRequest) (*MetadataSchemaDetailReply, error)
+	// 编辑知识元数据Schema
+	EditMetadataSchema(context.Context, *EditMetadataSchemaRequest) (*MetadataSchemaDetailReply, error)
+	// 获取知识元数据Schema详情
+	DetailMetadataSchema(context.Context, *OneMetadataSchemaRequest) (*MetadataSchemaDetailReply, error)
+	// 批量删除知识元数据Schema
+	DelMetadataSchema(context.Context, *MultiMetadataSchemaRequest) (*v1.BigNum, error)
+	// 获取知识元数据Schema列表
+	ListMetadataSchema(context.Context, *ListMetadataSchemaRequest) (*MetadataSchemaListReply, error)
+	// 获取所有知识元数据Schema
+	AllMetadataSchema(context.Context, *AllMetadataSchemaRequest) (*MetadataSchemaMultiReply, error)
+	// 批量启用知识元数据Schema
+	EnableMetadataSchema(context.Context, *MultiMetadataSchemaRequest) (*v1.BigNum, error)
+	// 批量禁用知识元数据Schema
+	DisableMetadataSchema(context.Context, *MultiMetadataSchemaRequest) (*v1.BigNum, error)
+	// 恢复模型归档
+	RestoreModel(context.Context, *RestoreModelRequest) (*ModelDetailReply, error)
+	// 获取模型详情
+	DetailModel(context.Context, *OneModelRequest) (*ModelDetailReply, error)
+	// 批量删除模型
+	DelModel(context.Context, *MultiModelRequest) (*v1.BigNum, error)
+	// 创建资源及首个草稿
+	AddModel(context.Context, *AddModelRequest) (*ModelDetailReply, error)
+	// 创建或克隆新草稿
+	AddModelDraft(context.Context, *AddModelDraftRequest) (*ModelDetailReply, error)
+	// 完整编辑当前草稿
+	EditModelDraft(context.Context, *EditModelDraftRequest) (*ModelDetailReply, error)
+	// 发布当前草稿
+	PublishModelDraft(context.Context, *PublishModelDraftRequest) (*ModelDetailReply, error)
+	// 删除当前草稿
+	DelModelDraft(context.Context, *DelModelDraftRequest) (*ModelDetailReply, error)
+	// 废弃历史发布版本
+	DeprecateModelVersion(context.Context, *OneModelVersionRequest) (*ModelDetailReply, error)
+	// 激活历史发布版本，保留原修订号和当前草稿
+	ActivateModelVersion(context.Context, *ActivateModelVersionRequest) (*ModelDetailReply, error)
+	// 获取模型版本详情
+	DetailModelVersion(context.Context, *OneModelVersionRequest) (*ModelVersionDetailReply, error)
+	// 获取模型版本列表
+	ListModelVersion(context.Context, *ListModelVersionRequest) (*ModelVersionListReply, error)
+	// 获取本体智能体绑定详情
+	DetailOntologyAgentBinding(context.Context, *OneOntologyAgentBindingRequest) (*OntologyAgentBindingDetailReply, error)
+	// 批量删除本体智能体绑定
+	DelOntologyAgentBinding(context.Context, *MultiOntologyAgentBindingRequest) (*v1.BigNum, error)
+	// 获取本体智能体绑定列表
+	ListOntologyAgentBinding(context.Context, *ListOntologyAgentBindingRequest) (*OntologyAgentBindingListReply, error)
+	// 批量启用本体智能体绑定
+	EnableOntologyAgentBinding(context.Context, *MultiOntologyAgentBindingRequest) (*v1.BigNum, error)
+	// 批量禁用本体智能体绑定
+	DisableOntologyAgentBinding(context.Context, *MultiOntologyAgentBindingRequest) (*v1.BigNum, error)
+	// 恢复供应商归档
+	RestoreProvider(context.Context, *RestoreProviderRequest) (*ProviderDetailReply, error)
+	// 获取供应商详情
+	DetailProvider(context.Context, *OneProviderRequest) (*ProviderDetailReply, error)
+	// 批量删除供应商
+	DelProvider(context.Context, *MultiProviderRequest) (*v1.BigNum, error)
+	// 创建资源及首个草稿
+	AddProvider(context.Context, *AddProviderRequest) (*ProviderDetailReply, error)
+	// 创建或克隆新草稿
+	AddProviderDraft(context.Context, *AddProviderDraftRequest) (*ProviderDetailReply, error)
+	// 完整编辑当前草稿
+	EditProviderDraft(context.Context, *EditProviderDraftRequest) (*ProviderDetailReply, error)
+	// 发布当前草稿
+	PublishProviderDraft(context.Context, *PublishProviderDraftRequest) (*ProviderDetailReply, error)
+	// 删除当前草稿
+	DelProviderDraft(context.Context, *DelProviderDraftRequest) (*ProviderDetailReply, error)
+	// 废弃历史发布版本
+	DeprecateProviderVersion(context.Context, *OneProviderVersionRequest) (*ProviderDetailReply, error)
+	// 激活历史发布版本，保留原修订号和当前草稿
+	ActivateProviderVersion(context.Context, *ActivateProviderVersionRequest) (*ProviderDetailReply, error)
+	// 获取供应商版本详情
+	DetailProviderVersion(context.Context, *OneProviderVersionRequest) (*ProviderVersionDetailReply, error)
+	// 获取供应商版本列表
+	ListProviderVersion(context.Context, *ListProviderVersionRequest) (*ProviderVersionListReply, error)
+	// 恢复AI技能归档
+	RestoreSkill(context.Context, *RestoreSkillRequest) (*SkillDetailReply, error)
+	// 获取AI技能详情
+	DetailSkill(context.Context, *OneSkillRequest) (*SkillDetailReply, error)
+	// 批量删除AI技能
+	DelSkill(context.Context, *MultiSkillRequest) (*v1.BigNum, error)
+	// 获取AI技能列表
+	ListSkill(context.Context, *ListSkillRequest) (*SkillListReply, error)
+	// 批量启用AI技能
+	EnableSkill(context.Context, *MultiSkillRequest) (*v1.BigNum, error)
+	// 批量禁用AI技能
+	DisableSkill(context.Context, *MultiSkillRequest) (*v1.BigNum, error)
+	// 创建资源及首个草稿
+	AddSkill(context.Context, *AddSkillRequest) (*SkillDetailReply, error)
+	// 创建或克隆新草稿
+	AddSkillDraft(context.Context, *AddSkillDraftRequest) (*SkillDetailReply, error)
+	// 完整编辑当前草稿
+	EditSkillDraft(context.Context, *EditSkillDraftRequest) (*SkillDetailReply, error)
+	// 发布当前草稿
+	PublishSkillDraft(context.Context, *PublishSkillDraftRequest) (*SkillDetailReply, error)
+	// 删除当前草稿
+	DelSkillDraft(context.Context, *DelSkillDraftRequest) (*SkillDetailReply, error)
+	// 废弃历史发布版本
+	DeprecateSkillVersion(context.Context, *OneSkillVersionRequest) (*SkillDetailReply, error)
+	// 激活历史发布版本，保留原修订号和当前草稿
+	ActivateSkillVersion(context.Context, *ActivateSkillVersionRequest) (*SkillDetailReply, error)
+	// 获取AI技能版本详情
+	DetailSkillVersion(context.Context, *OneSkillVersionRequest) (*SkillVersionDetailReply, error)
+	// 获取AI技能版本列表
+	ListSkillVersion(context.Context, *ListSkillVersionRequest) (*SkillVersionListReply, error)
+	// 恢复语音供应商配置归档
+	RestoreSpeechConfig(context.Context, *RestoreSpeechConfigRequest) (*SpeechConfigDetailReply, error)
+	// 添加语音供应商配置
+	AddSpeechConfig(context.Context, *AddSpeechConfigRequest) (*SpeechConfigDetailReply, error)
+	// 编辑语音供应商配置
+	EditSpeechConfig(context.Context, *EditSpeechConfigRequest) (*SpeechConfigDetailReply, error)
+	// 获取语音供应商配置详情
+	DetailSpeechConfig(context.Context, *OneSpeechConfigRequest) (*SpeechConfigDetailReply, error)
+	// 批量删除语音供应商配置
+	DelSpeechConfig(context.Context, *MultiSpeechConfigRequest) (*v1.BigNum, error)
+	// 获取语音供应商配置列表
+	ListSpeechConfig(context.Context, *ListSpeechConfigRequest) (*SpeechConfigListReply, error)
+	// 恢复语音音色归档
+	RestoreVoiceTone(context.Context, *RestoreVoiceToneRequest) (*VoiceToneDetailReply, error)
+	// 添加语音音色
+	AddVoiceTone(context.Context, *AddVoiceToneRequest) (*VoiceToneDetailReply, error)
+	// 编辑语音音色
+	EditVoiceTone(context.Context, *EditVoiceToneRequest) (*VoiceToneDetailReply, error)
+	// 获取语音音色详情
+	DetailVoiceTone(context.Context, *OneVoiceToneRequest) (*VoiceToneDetailReply, error)
+	// 批量删除语音音色
+	DelVoiceTone(context.Context, *MultiVoiceToneRequest) (*v1.BigNum, error)
+	// 获取语音音色列表
+	ListVoiceTone(context.Context, *ListVoiceToneRequest) (*VoiceToneListReply, error)
+	// 批量启用语音音色
+	EnableVoiceTone(context.Context, *MultiVoiceToneRequest) (*v1.BigNum, error)
+	// 批量禁用语音音色
+	DisableVoiceTone(context.Context, *MultiVoiceToneRequest) (*v1.BigNum, error)
 	mustEmbedUnimplementedSharedAiManageServer()
 }
 
@@ -71,6 +1901,372 @@ type UnimplementedSharedAiManageServer struct{}
 
 func (UnimplementedSharedAiManageServer) Health(context.Context, *emptypb.Empty) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method Health not implemented")
+}
+func (UnimplementedSharedAiManageServer) RestoreAgent(context.Context, *RestoreAgentRequest) (*AgentDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreAgent not implemented")
+}
+func (UnimplementedSharedAiManageServer) DetailAgent(context.Context, *OneAgentRequest) (*AgentDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailAgent not implemented")
+}
+func (UnimplementedSharedAiManageServer) DelAgent(context.Context, *MultiAgentRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelAgent not implemented")
+}
+func (UnimplementedSharedAiManageServer) AddAgent(context.Context, *AddAgentRequest) (*AgentDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddAgent not implemented")
+}
+func (UnimplementedSharedAiManageServer) AddAgentDraft(context.Context, *AddAgentDraftRequest) (*AgentDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddAgentDraft not implemented")
+}
+func (UnimplementedSharedAiManageServer) EditAgentDraft(context.Context, *EditAgentDraftRequest) (*AgentDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditAgentDraft not implemented")
+}
+func (UnimplementedSharedAiManageServer) PublishAgentDraft(context.Context, *PublishAgentDraftRequest) (*AgentDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method PublishAgentDraft not implemented")
+}
+func (UnimplementedSharedAiManageServer) DelAgentDraft(context.Context, *DelAgentDraftRequest) (*AgentDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelAgentDraft not implemented")
+}
+func (UnimplementedSharedAiManageServer) DeprecateAgentVersion(context.Context, *OneAgentVersionRequest) (*AgentDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeprecateAgentVersion not implemented")
+}
+func (UnimplementedSharedAiManageServer) ActivateAgentVersion(context.Context, *ActivateAgentVersionRequest) (*AgentDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ActivateAgentVersion not implemented")
+}
+func (UnimplementedSharedAiManageServer) DetailAgentVersion(context.Context, *OneAgentVersionRequest) (*AgentVersionDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailAgentVersion not implemented")
+}
+func (UnimplementedSharedAiManageServer) ListAgentVersion(context.Context, *ListAgentVersionRequest) (*AgentVersionListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListAgentVersion not implemented")
+}
+func (UnimplementedSharedAiManageServer) RestoreAiWorkflow(context.Context, *RestoreAiWorkflowRequest) (*AiWorkflowDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreAiWorkflow not implemented")
+}
+func (UnimplementedSharedAiManageServer) DetailAiWorkflow(context.Context, *OneAiWorkflowRequest) (*AiWorkflowDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailAiWorkflow not implemented")
+}
+func (UnimplementedSharedAiManageServer) DelAiWorkflow(context.Context, *MultiAiWorkflowRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelAiWorkflow not implemented")
+}
+func (UnimplementedSharedAiManageServer) ListAiWorkflow(context.Context, *ListAiWorkflowRequest) (*AiWorkflowListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListAiWorkflow not implemented")
+}
+func (UnimplementedSharedAiManageServer) EnableAiWorkflow(context.Context, *MultiAiWorkflowRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method EnableAiWorkflow not implemented")
+}
+func (UnimplementedSharedAiManageServer) DisableAiWorkflow(context.Context, *MultiAiWorkflowRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DisableAiWorkflow not implemented")
+}
+func (UnimplementedSharedAiManageServer) AddAiWorkflow(context.Context, *AddAiWorkflowRequest) (*AiWorkflowDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddAiWorkflow not implemented")
+}
+func (UnimplementedSharedAiManageServer) AddAiWorkflowDraft(context.Context, *AddAiWorkflowDraftRequest) (*AiWorkflowDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddAiWorkflowDraft not implemented")
+}
+func (UnimplementedSharedAiManageServer) EditAiWorkflowDraft(context.Context, *EditAiWorkflowDraftRequest) (*AiWorkflowDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditAiWorkflowDraft not implemented")
+}
+func (UnimplementedSharedAiManageServer) PublishAiWorkflowDraft(context.Context, *PublishAiWorkflowDraftRequest) (*AiWorkflowDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method PublishAiWorkflowDraft not implemented")
+}
+func (UnimplementedSharedAiManageServer) DelAiWorkflowDraft(context.Context, *DelAiWorkflowDraftRequest) (*AiWorkflowDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelAiWorkflowDraft not implemented")
+}
+func (UnimplementedSharedAiManageServer) DeprecateAiWorkflowVersion(context.Context, *OneAiWorkflowVersionRequest) (*AiWorkflowDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeprecateAiWorkflowVersion not implemented")
+}
+func (UnimplementedSharedAiManageServer) ActivateAiWorkflowVersion(context.Context, *ActivateAiWorkflowVersionRequest) (*AiWorkflowDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ActivateAiWorkflowVersion not implemented")
+}
+func (UnimplementedSharedAiManageServer) DetailAiWorkflowVersion(context.Context, *OneAiWorkflowVersionRequest) (*AiWorkflowVersionDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailAiWorkflowVersion not implemented")
+}
+func (UnimplementedSharedAiManageServer) ListAiWorkflowVersion(context.Context, *ListAiWorkflowVersionRequest) (*AiWorkflowVersionListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListAiWorkflowVersion not implemented")
+}
+func (UnimplementedSharedAiManageServer) RestoreDigitalHuman(context.Context, *RestoreDigitalHumanRequest) (*DigitalHumanDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreDigitalHuman not implemented")
+}
+func (UnimplementedSharedAiManageServer) AddDigitalHuman(context.Context, *AddDigitalHumanRequest) (*DigitalHumanDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddDigitalHuman not implemented")
+}
+func (UnimplementedSharedAiManageServer) EditDigitalHuman(context.Context, *EditDigitalHumanRequest) (*DigitalHumanDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditDigitalHuman not implemented")
+}
+func (UnimplementedSharedAiManageServer) DetailDigitalHuman(context.Context, *OneDigitalHumanRequest) (*DigitalHumanDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailDigitalHuman not implemented")
+}
+func (UnimplementedSharedAiManageServer) DelDigitalHuman(context.Context, *MultiDigitalHumanRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelDigitalHuman not implemented")
+}
+func (UnimplementedSharedAiManageServer) ListDigitalHuman(context.Context, *ListDigitalHumanRequest) (*DigitalHumanListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListDigitalHuman not implemented")
+}
+func (UnimplementedSharedAiManageServer) EnableDigitalHuman(context.Context, *MultiDigitalHumanRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method EnableDigitalHuman not implemented")
+}
+func (UnimplementedSharedAiManageServer) DisableDigitalHuman(context.Context, *MultiDigitalHumanRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DisableDigitalHuman not implemented")
+}
+func (UnimplementedSharedAiManageServer) DetailDoc(context.Context, *OneDocRequest) (*DocDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailDoc not implemented")
+}
+func (UnimplementedSharedAiManageServer) DelDoc(context.Context, *MultiDocRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelDoc not implemented")
+}
+func (UnimplementedSharedAiManageServer) ListDoc(context.Context, *ListDocRequest) (*DocListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListDoc not implemented")
+}
+func (UnimplementedSharedAiManageServer) EnableDoc(context.Context, *MultiDocRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method EnableDoc not implemented")
+}
+func (UnimplementedSharedAiManageServer) DisableDoc(context.Context, *MultiDocRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DisableDoc not implemented")
+}
+func (UnimplementedSharedAiManageServer) RestoreLibrary(context.Context, *RestoreLibraryRequest) (*LibraryDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreLibrary not implemented")
+}
+func (UnimplementedSharedAiManageServer) AddLibrary(context.Context, *AddLibraryRequest) (*LibraryDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddLibrary not implemented")
+}
+func (UnimplementedSharedAiManageServer) EditLibrary(context.Context, *EditLibraryRequest) (*LibraryDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditLibrary not implemented")
+}
+func (UnimplementedSharedAiManageServer) DetailLibrary(context.Context, *OneLibraryRequest) (*LibraryDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailLibrary not implemented")
+}
+func (UnimplementedSharedAiManageServer) DelLibrary(context.Context, *MultiLibraryRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelLibrary not implemented")
+}
+func (UnimplementedSharedAiManageServer) ListLibrary(context.Context, *ListLibraryRequest) (*LibraryListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListLibrary not implemented")
+}
+func (UnimplementedSharedAiManageServer) EnableLibrary(context.Context, *MultiLibraryRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method EnableLibrary not implemented")
+}
+func (UnimplementedSharedAiManageServer) DisableLibrary(context.Context, *MultiLibraryRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DisableLibrary not implemented")
+}
+func (UnimplementedSharedAiManageServer) AddLibraryCategory(context.Context, *AddLibraryCategoryRequest) (*LibraryCategoryDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddLibraryCategory not implemented")
+}
+func (UnimplementedSharedAiManageServer) EditLibraryCategory(context.Context, *EditLibraryCategoryRequest) (*LibraryCategoryDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditLibraryCategory not implemented")
+}
+func (UnimplementedSharedAiManageServer) DetailLibraryCategory(context.Context, *OneLibraryCategoryRequest) (*LibraryCategoryDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailLibraryCategory not implemented")
+}
+func (UnimplementedSharedAiManageServer) DelLibraryCategory(context.Context, *MultiLibraryCategoryRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelLibraryCategory not implemented")
+}
+func (UnimplementedSharedAiManageServer) ListLibraryCategory(context.Context, *ListLibraryCategoryRequest) (*LibraryCategoryListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListLibraryCategory not implemented")
+}
+func (UnimplementedSharedAiManageServer) AllLibraryCategory(context.Context, *AllLibraryCategoryRequest) (*LibraryCategoryMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AllLibraryCategory not implemented")
+}
+func (UnimplementedSharedAiManageServer) EnableLibraryCategory(context.Context, *MultiLibraryCategoryRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method EnableLibraryCategory not implemented")
+}
+func (UnimplementedSharedAiManageServer) DisableLibraryCategory(context.Context, *MultiLibraryCategoryRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DisableLibraryCategory not implemented")
+}
+func (UnimplementedSharedAiManageServer) AddMetadataSchema(context.Context, *AddMetadataSchemaRequest) (*MetadataSchemaDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddMetadataSchema not implemented")
+}
+func (UnimplementedSharedAiManageServer) EditMetadataSchema(context.Context, *EditMetadataSchemaRequest) (*MetadataSchemaDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditMetadataSchema not implemented")
+}
+func (UnimplementedSharedAiManageServer) DetailMetadataSchema(context.Context, *OneMetadataSchemaRequest) (*MetadataSchemaDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailMetadataSchema not implemented")
+}
+func (UnimplementedSharedAiManageServer) DelMetadataSchema(context.Context, *MultiMetadataSchemaRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelMetadataSchema not implemented")
+}
+func (UnimplementedSharedAiManageServer) ListMetadataSchema(context.Context, *ListMetadataSchemaRequest) (*MetadataSchemaListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMetadataSchema not implemented")
+}
+func (UnimplementedSharedAiManageServer) AllMetadataSchema(context.Context, *AllMetadataSchemaRequest) (*MetadataSchemaMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AllMetadataSchema not implemented")
+}
+func (UnimplementedSharedAiManageServer) EnableMetadataSchema(context.Context, *MultiMetadataSchemaRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method EnableMetadataSchema not implemented")
+}
+func (UnimplementedSharedAiManageServer) DisableMetadataSchema(context.Context, *MultiMetadataSchemaRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DisableMetadataSchema not implemented")
+}
+func (UnimplementedSharedAiManageServer) RestoreModel(context.Context, *RestoreModelRequest) (*ModelDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreModel not implemented")
+}
+func (UnimplementedSharedAiManageServer) DetailModel(context.Context, *OneModelRequest) (*ModelDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailModel not implemented")
+}
+func (UnimplementedSharedAiManageServer) DelModel(context.Context, *MultiModelRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelModel not implemented")
+}
+func (UnimplementedSharedAiManageServer) AddModel(context.Context, *AddModelRequest) (*ModelDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddModel not implemented")
+}
+func (UnimplementedSharedAiManageServer) AddModelDraft(context.Context, *AddModelDraftRequest) (*ModelDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddModelDraft not implemented")
+}
+func (UnimplementedSharedAiManageServer) EditModelDraft(context.Context, *EditModelDraftRequest) (*ModelDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditModelDraft not implemented")
+}
+func (UnimplementedSharedAiManageServer) PublishModelDraft(context.Context, *PublishModelDraftRequest) (*ModelDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method PublishModelDraft not implemented")
+}
+func (UnimplementedSharedAiManageServer) DelModelDraft(context.Context, *DelModelDraftRequest) (*ModelDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelModelDraft not implemented")
+}
+func (UnimplementedSharedAiManageServer) DeprecateModelVersion(context.Context, *OneModelVersionRequest) (*ModelDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeprecateModelVersion not implemented")
+}
+func (UnimplementedSharedAiManageServer) ActivateModelVersion(context.Context, *ActivateModelVersionRequest) (*ModelDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ActivateModelVersion not implemented")
+}
+func (UnimplementedSharedAiManageServer) DetailModelVersion(context.Context, *OneModelVersionRequest) (*ModelVersionDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailModelVersion not implemented")
+}
+func (UnimplementedSharedAiManageServer) ListModelVersion(context.Context, *ListModelVersionRequest) (*ModelVersionListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListModelVersion not implemented")
+}
+func (UnimplementedSharedAiManageServer) DetailOntologyAgentBinding(context.Context, *OneOntologyAgentBindingRequest) (*OntologyAgentBindingDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailOntologyAgentBinding not implemented")
+}
+func (UnimplementedSharedAiManageServer) DelOntologyAgentBinding(context.Context, *MultiOntologyAgentBindingRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelOntologyAgentBinding not implemented")
+}
+func (UnimplementedSharedAiManageServer) ListOntologyAgentBinding(context.Context, *ListOntologyAgentBindingRequest) (*OntologyAgentBindingListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListOntologyAgentBinding not implemented")
+}
+func (UnimplementedSharedAiManageServer) EnableOntologyAgentBinding(context.Context, *MultiOntologyAgentBindingRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method EnableOntologyAgentBinding not implemented")
+}
+func (UnimplementedSharedAiManageServer) DisableOntologyAgentBinding(context.Context, *MultiOntologyAgentBindingRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DisableOntologyAgentBinding not implemented")
+}
+func (UnimplementedSharedAiManageServer) RestoreProvider(context.Context, *RestoreProviderRequest) (*ProviderDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreProvider not implemented")
+}
+func (UnimplementedSharedAiManageServer) DetailProvider(context.Context, *OneProviderRequest) (*ProviderDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailProvider not implemented")
+}
+func (UnimplementedSharedAiManageServer) DelProvider(context.Context, *MultiProviderRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelProvider not implemented")
+}
+func (UnimplementedSharedAiManageServer) AddProvider(context.Context, *AddProviderRequest) (*ProviderDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddProvider not implemented")
+}
+func (UnimplementedSharedAiManageServer) AddProviderDraft(context.Context, *AddProviderDraftRequest) (*ProviderDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddProviderDraft not implemented")
+}
+func (UnimplementedSharedAiManageServer) EditProviderDraft(context.Context, *EditProviderDraftRequest) (*ProviderDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditProviderDraft not implemented")
+}
+func (UnimplementedSharedAiManageServer) PublishProviderDraft(context.Context, *PublishProviderDraftRequest) (*ProviderDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method PublishProviderDraft not implemented")
+}
+func (UnimplementedSharedAiManageServer) DelProviderDraft(context.Context, *DelProviderDraftRequest) (*ProviderDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelProviderDraft not implemented")
+}
+func (UnimplementedSharedAiManageServer) DeprecateProviderVersion(context.Context, *OneProviderVersionRequest) (*ProviderDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeprecateProviderVersion not implemented")
+}
+func (UnimplementedSharedAiManageServer) ActivateProviderVersion(context.Context, *ActivateProviderVersionRequest) (*ProviderDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ActivateProviderVersion not implemented")
+}
+func (UnimplementedSharedAiManageServer) DetailProviderVersion(context.Context, *OneProviderVersionRequest) (*ProviderVersionDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailProviderVersion not implemented")
+}
+func (UnimplementedSharedAiManageServer) ListProviderVersion(context.Context, *ListProviderVersionRequest) (*ProviderVersionListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListProviderVersion not implemented")
+}
+func (UnimplementedSharedAiManageServer) RestoreSkill(context.Context, *RestoreSkillRequest) (*SkillDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreSkill not implemented")
+}
+func (UnimplementedSharedAiManageServer) DetailSkill(context.Context, *OneSkillRequest) (*SkillDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailSkill not implemented")
+}
+func (UnimplementedSharedAiManageServer) DelSkill(context.Context, *MultiSkillRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelSkill not implemented")
+}
+func (UnimplementedSharedAiManageServer) ListSkill(context.Context, *ListSkillRequest) (*SkillListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListSkill not implemented")
+}
+func (UnimplementedSharedAiManageServer) EnableSkill(context.Context, *MultiSkillRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method EnableSkill not implemented")
+}
+func (UnimplementedSharedAiManageServer) DisableSkill(context.Context, *MultiSkillRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DisableSkill not implemented")
+}
+func (UnimplementedSharedAiManageServer) AddSkill(context.Context, *AddSkillRequest) (*SkillDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddSkill not implemented")
+}
+func (UnimplementedSharedAiManageServer) AddSkillDraft(context.Context, *AddSkillDraftRequest) (*SkillDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddSkillDraft not implemented")
+}
+func (UnimplementedSharedAiManageServer) EditSkillDraft(context.Context, *EditSkillDraftRequest) (*SkillDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditSkillDraft not implemented")
+}
+func (UnimplementedSharedAiManageServer) PublishSkillDraft(context.Context, *PublishSkillDraftRequest) (*SkillDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method PublishSkillDraft not implemented")
+}
+func (UnimplementedSharedAiManageServer) DelSkillDraft(context.Context, *DelSkillDraftRequest) (*SkillDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelSkillDraft not implemented")
+}
+func (UnimplementedSharedAiManageServer) DeprecateSkillVersion(context.Context, *OneSkillVersionRequest) (*SkillDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeprecateSkillVersion not implemented")
+}
+func (UnimplementedSharedAiManageServer) ActivateSkillVersion(context.Context, *ActivateSkillVersionRequest) (*SkillDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ActivateSkillVersion not implemented")
+}
+func (UnimplementedSharedAiManageServer) DetailSkillVersion(context.Context, *OneSkillVersionRequest) (*SkillVersionDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailSkillVersion not implemented")
+}
+func (UnimplementedSharedAiManageServer) ListSkillVersion(context.Context, *ListSkillVersionRequest) (*SkillVersionListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListSkillVersion not implemented")
+}
+func (UnimplementedSharedAiManageServer) RestoreSpeechConfig(context.Context, *RestoreSpeechConfigRequest) (*SpeechConfigDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreSpeechConfig not implemented")
+}
+func (UnimplementedSharedAiManageServer) AddSpeechConfig(context.Context, *AddSpeechConfigRequest) (*SpeechConfigDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddSpeechConfig not implemented")
+}
+func (UnimplementedSharedAiManageServer) EditSpeechConfig(context.Context, *EditSpeechConfigRequest) (*SpeechConfigDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditSpeechConfig not implemented")
+}
+func (UnimplementedSharedAiManageServer) DetailSpeechConfig(context.Context, *OneSpeechConfigRequest) (*SpeechConfigDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailSpeechConfig not implemented")
+}
+func (UnimplementedSharedAiManageServer) DelSpeechConfig(context.Context, *MultiSpeechConfigRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelSpeechConfig not implemented")
+}
+func (UnimplementedSharedAiManageServer) ListSpeechConfig(context.Context, *ListSpeechConfigRequest) (*SpeechConfigListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListSpeechConfig not implemented")
+}
+func (UnimplementedSharedAiManageServer) RestoreVoiceTone(context.Context, *RestoreVoiceToneRequest) (*VoiceToneDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestoreVoiceTone not implemented")
+}
+func (UnimplementedSharedAiManageServer) AddVoiceTone(context.Context, *AddVoiceToneRequest) (*VoiceToneDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddVoiceTone not implemented")
+}
+func (UnimplementedSharedAiManageServer) EditVoiceTone(context.Context, *EditVoiceToneRequest) (*VoiceToneDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditVoiceTone not implemented")
+}
+func (UnimplementedSharedAiManageServer) DetailVoiceTone(context.Context, *OneVoiceToneRequest) (*VoiceToneDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailVoiceTone not implemented")
+}
+func (UnimplementedSharedAiManageServer) DelVoiceTone(context.Context, *MultiVoiceToneRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelVoiceTone not implemented")
+}
+func (UnimplementedSharedAiManageServer) ListVoiceTone(context.Context, *ListVoiceToneRequest) (*VoiceToneListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListVoiceTone not implemented")
+}
+func (UnimplementedSharedAiManageServer) EnableVoiceTone(context.Context, *MultiVoiceToneRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method EnableVoiceTone not implemented")
+}
+func (UnimplementedSharedAiManageServer) DisableVoiceTone(context.Context, *MultiVoiceToneRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DisableVoiceTone not implemented")
 }
 func (UnimplementedSharedAiManageServer) mustEmbedUnimplementedSharedAiManageServer() {}
 func (UnimplementedSharedAiManageServer) testEmbeddedByValue()                        {}
@@ -111,6 +2307,2202 @@ func _SharedAiManage_Health_Handler(srv interface{}, ctx context.Context, dec fu
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedAiManage_RestoreAgent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreAgentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).RestoreAgent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_RestoreAgent_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).RestoreAgent(ctx, req.(*RestoreAgentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DetailAgent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneAgentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DetailAgent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DetailAgent_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DetailAgent(ctx, req.(*OneAgentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DelAgent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiAgentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DelAgent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DelAgent_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DelAgent(ctx, req.(*MultiAgentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_AddAgent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddAgentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).AddAgent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_AddAgent_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).AddAgent(ctx, req.(*AddAgentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_AddAgentDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddAgentDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).AddAgentDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_AddAgentDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).AddAgentDraft(ctx, req.(*AddAgentDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_EditAgentDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditAgentDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).EditAgentDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_EditAgentDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).EditAgentDraft(ctx, req.(*EditAgentDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_PublishAgentDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PublishAgentDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).PublishAgentDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_PublishAgentDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).PublishAgentDraft(ctx, req.(*PublishAgentDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DelAgentDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DelAgentDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DelAgentDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DelAgentDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DelAgentDraft(ctx, req.(*DelAgentDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DeprecateAgentVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneAgentVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DeprecateAgentVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DeprecateAgentVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DeprecateAgentVersion(ctx, req.(*OneAgentVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_ActivateAgentVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ActivateAgentVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).ActivateAgentVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_ActivateAgentVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).ActivateAgentVersion(ctx, req.(*ActivateAgentVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DetailAgentVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneAgentVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DetailAgentVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DetailAgentVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DetailAgentVersion(ctx, req.(*OneAgentVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_ListAgentVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAgentVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).ListAgentVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_ListAgentVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).ListAgentVersion(ctx, req.(*ListAgentVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_RestoreAiWorkflow_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreAiWorkflowRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).RestoreAiWorkflow(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_RestoreAiWorkflow_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).RestoreAiWorkflow(ctx, req.(*RestoreAiWorkflowRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DetailAiWorkflow_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneAiWorkflowRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DetailAiWorkflow(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DetailAiWorkflow_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DetailAiWorkflow(ctx, req.(*OneAiWorkflowRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DelAiWorkflow_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiAiWorkflowRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DelAiWorkflow(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DelAiWorkflow_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DelAiWorkflow(ctx, req.(*MultiAiWorkflowRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_ListAiWorkflow_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAiWorkflowRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).ListAiWorkflow(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_ListAiWorkflow_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).ListAiWorkflow(ctx, req.(*ListAiWorkflowRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_EnableAiWorkflow_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiAiWorkflowRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).EnableAiWorkflow(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_EnableAiWorkflow_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).EnableAiWorkflow(ctx, req.(*MultiAiWorkflowRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DisableAiWorkflow_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiAiWorkflowRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DisableAiWorkflow(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DisableAiWorkflow_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DisableAiWorkflow(ctx, req.(*MultiAiWorkflowRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_AddAiWorkflow_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddAiWorkflowRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).AddAiWorkflow(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_AddAiWorkflow_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).AddAiWorkflow(ctx, req.(*AddAiWorkflowRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_AddAiWorkflowDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddAiWorkflowDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).AddAiWorkflowDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_AddAiWorkflowDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).AddAiWorkflowDraft(ctx, req.(*AddAiWorkflowDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_EditAiWorkflowDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditAiWorkflowDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).EditAiWorkflowDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_EditAiWorkflowDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).EditAiWorkflowDraft(ctx, req.(*EditAiWorkflowDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_PublishAiWorkflowDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PublishAiWorkflowDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).PublishAiWorkflowDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_PublishAiWorkflowDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).PublishAiWorkflowDraft(ctx, req.(*PublishAiWorkflowDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DelAiWorkflowDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DelAiWorkflowDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DelAiWorkflowDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DelAiWorkflowDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DelAiWorkflowDraft(ctx, req.(*DelAiWorkflowDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DeprecateAiWorkflowVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneAiWorkflowVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DeprecateAiWorkflowVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DeprecateAiWorkflowVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DeprecateAiWorkflowVersion(ctx, req.(*OneAiWorkflowVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_ActivateAiWorkflowVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ActivateAiWorkflowVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).ActivateAiWorkflowVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_ActivateAiWorkflowVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).ActivateAiWorkflowVersion(ctx, req.(*ActivateAiWorkflowVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DetailAiWorkflowVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneAiWorkflowVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DetailAiWorkflowVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DetailAiWorkflowVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DetailAiWorkflowVersion(ctx, req.(*OneAiWorkflowVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_ListAiWorkflowVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAiWorkflowVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).ListAiWorkflowVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_ListAiWorkflowVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).ListAiWorkflowVersion(ctx, req.(*ListAiWorkflowVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_RestoreDigitalHuman_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreDigitalHumanRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).RestoreDigitalHuman(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_RestoreDigitalHuman_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).RestoreDigitalHuman(ctx, req.(*RestoreDigitalHumanRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_AddDigitalHuman_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddDigitalHumanRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).AddDigitalHuman(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_AddDigitalHuman_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).AddDigitalHuman(ctx, req.(*AddDigitalHumanRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_EditDigitalHuman_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditDigitalHumanRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).EditDigitalHuman(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_EditDigitalHuman_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).EditDigitalHuman(ctx, req.(*EditDigitalHumanRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DetailDigitalHuman_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneDigitalHumanRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DetailDigitalHuman(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DetailDigitalHuman_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DetailDigitalHuman(ctx, req.(*OneDigitalHumanRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DelDigitalHuman_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiDigitalHumanRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DelDigitalHuman(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DelDigitalHuman_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DelDigitalHuman(ctx, req.(*MultiDigitalHumanRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_ListDigitalHuman_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListDigitalHumanRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).ListDigitalHuman(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_ListDigitalHuman_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).ListDigitalHuman(ctx, req.(*ListDigitalHumanRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_EnableDigitalHuman_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiDigitalHumanRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).EnableDigitalHuman(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_EnableDigitalHuman_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).EnableDigitalHuman(ctx, req.(*MultiDigitalHumanRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DisableDigitalHuman_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiDigitalHumanRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DisableDigitalHuman(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DisableDigitalHuman_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DisableDigitalHuman(ctx, req.(*MultiDigitalHumanRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DetailDoc_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneDocRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DetailDoc(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DetailDoc_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DetailDoc(ctx, req.(*OneDocRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DelDoc_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiDocRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DelDoc(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DelDoc_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DelDoc(ctx, req.(*MultiDocRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_ListDoc_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListDocRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).ListDoc(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_ListDoc_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).ListDoc(ctx, req.(*ListDocRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_EnableDoc_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiDocRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).EnableDoc(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_EnableDoc_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).EnableDoc(ctx, req.(*MultiDocRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DisableDoc_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiDocRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DisableDoc(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DisableDoc_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DisableDoc(ctx, req.(*MultiDocRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_RestoreLibrary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreLibraryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).RestoreLibrary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_RestoreLibrary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).RestoreLibrary(ctx, req.(*RestoreLibraryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_AddLibrary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddLibraryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).AddLibrary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_AddLibrary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).AddLibrary(ctx, req.(*AddLibraryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_EditLibrary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditLibraryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).EditLibrary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_EditLibrary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).EditLibrary(ctx, req.(*EditLibraryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DetailLibrary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneLibraryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DetailLibrary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DetailLibrary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DetailLibrary(ctx, req.(*OneLibraryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DelLibrary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiLibraryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DelLibrary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DelLibrary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DelLibrary(ctx, req.(*MultiLibraryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_ListLibrary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListLibraryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).ListLibrary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_ListLibrary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).ListLibrary(ctx, req.(*ListLibraryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_EnableLibrary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiLibraryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).EnableLibrary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_EnableLibrary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).EnableLibrary(ctx, req.(*MultiLibraryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DisableLibrary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiLibraryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DisableLibrary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DisableLibrary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DisableLibrary(ctx, req.(*MultiLibraryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_AddLibraryCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddLibraryCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).AddLibraryCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_AddLibraryCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).AddLibraryCategory(ctx, req.(*AddLibraryCategoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_EditLibraryCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditLibraryCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).EditLibraryCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_EditLibraryCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).EditLibraryCategory(ctx, req.(*EditLibraryCategoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DetailLibraryCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneLibraryCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DetailLibraryCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DetailLibraryCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DetailLibraryCategory(ctx, req.(*OneLibraryCategoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DelLibraryCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiLibraryCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DelLibraryCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DelLibraryCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DelLibraryCategory(ctx, req.(*MultiLibraryCategoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_ListLibraryCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListLibraryCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).ListLibraryCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_ListLibraryCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).ListLibraryCategory(ctx, req.(*ListLibraryCategoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_AllLibraryCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AllLibraryCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).AllLibraryCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_AllLibraryCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).AllLibraryCategory(ctx, req.(*AllLibraryCategoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_EnableLibraryCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiLibraryCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).EnableLibraryCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_EnableLibraryCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).EnableLibraryCategory(ctx, req.(*MultiLibraryCategoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DisableLibraryCategory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiLibraryCategoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DisableLibraryCategory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DisableLibraryCategory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DisableLibraryCategory(ctx, req.(*MultiLibraryCategoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_AddMetadataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddMetadataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).AddMetadataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_AddMetadataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).AddMetadataSchema(ctx, req.(*AddMetadataSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_EditMetadataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditMetadataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).EditMetadataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_EditMetadataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).EditMetadataSchema(ctx, req.(*EditMetadataSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DetailMetadataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneMetadataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DetailMetadataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DetailMetadataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DetailMetadataSchema(ctx, req.(*OneMetadataSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DelMetadataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiMetadataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DelMetadataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DelMetadataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DelMetadataSchema(ctx, req.(*MultiMetadataSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_ListMetadataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListMetadataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).ListMetadataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_ListMetadataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).ListMetadataSchema(ctx, req.(*ListMetadataSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_AllMetadataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AllMetadataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).AllMetadataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_AllMetadataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).AllMetadataSchema(ctx, req.(*AllMetadataSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_EnableMetadataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiMetadataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).EnableMetadataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_EnableMetadataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).EnableMetadataSchema(ctx, req.(*MultiMetadataSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DisableMetadataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiMetadataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DisableMetadataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DisableMetadataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DisableMetadataSchema(ctx, req.(*MultiMetadataSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_RestoreModel_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreModelRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).RestoreModel(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_RestoreModel_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).RestoreModel(ctx, req.(*RestoreModelRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DetailModel_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneModelRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DetailModel(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DetailModel_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DetailModel(ctx, req.(*OneModelRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DelModel_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiModelRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DelModel(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DelModel_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DelModel(ctx, req.(*MultiModelRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_AddModel_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddModelRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).AddModel(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_AddModel_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).AddModel(ctx, req.(*AddModelRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_AddModelDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddModelDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).AddModelDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_AddModelDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).AddModelDraft(ctx, req.(*AddModelDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_EditModelDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditModelDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).EditModelDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_EditModelDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).EditModelDraft(ctx, req.(*EditModelDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_PublishModelDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PublishModelDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).PublishModelDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_PublishModelDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).PublishModelDraft(ctx, req.(*PublishModelDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DelModelDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DelModelDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DelModelDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DelModelDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DelModelDraft(ctx, req.(*DelModelDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DeprecateModelVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneModelVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DeprecateModelVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DeprecateModelVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DeprecateModelVersion(ctx, req.(*OneModelVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_ActivateModelVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ActivateModelVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).ActivateModelVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_ActivateModelVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).ActivateModelVersion(ctx, req.(*ActivateModelVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DetailModelVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneModelVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DetailModelVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DetailModelVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DetailModelVersion(ctx, req.(*OneModelVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_ListModelVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListModelVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).ListModelVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_ListModelVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).ListModelVersion(ctx, req.(*ListModelVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DetailOntologyAgentBinding_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneOntologyAgentBindingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DetailOntologyAgentBinding(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DetailOntologyAgentBinding_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DetailOntologyAgentBinding(ctx, req.(*OneOntologyAgentBindingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DelOntologyAgentBinding_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiOntologyAgentBindingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DelOntologyAgentBinding(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DelOntologyAgentBinding_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DelOntologyAgentBinding(ctx, req.(*MultiOntologyAgentBindingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_ListOntologyAgentBinding_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListOntologyAgentBindingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).ListOntologyAgentBinding(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_ListOntologyAgentBinding_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).ListOntologyAgentBinding(ctx, req.(*ListOntologyAgentBindingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_EnableOntologyAgentBinding_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiOntologyAgentBindingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).EnableOntologyAgentBinding(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_EnableOntologyAgentBinding_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).EnableOntologyAgentBinding(ctx, req.(*MultiOntologyAgentBindingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DisableOntologyAgentBinding_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiOntologyAgentBindingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DisableOntologyAgentBinding(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DisableOntologyAgentBinding_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DisableOntologyAgentBinding(ctx, req.(*MultiOntologyAgentBindingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_RestoreProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreProviderRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).RestoreProvider(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_RestoreProvider_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).RestoreProvider(ctx, req.(*RestoreProviderRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DetailProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneProviderRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DetailProvider(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DetailProvider_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DetailProvider(ctx, req.(*OneProviderRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DelProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiProviderRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DelProvider(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DelProvider_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DelProvider(ctx, req.(*MultiProviderRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_AddProvider_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddProviderRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).AddProvider(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_AddProvider_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).AddProvider(ctx, req.(*AddProviderRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_AddProviderDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddProviderDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).AddProviderDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_AddProviderDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).AddProviderDraft(ctx, req.(*AddProviderDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_EditProviderDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditProviderDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).EditProviderDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_EditProviderDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).EditProviderDraft(ctx, req.(*EditProviderDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_PublishProviderDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PublishProviderDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).PublishProviderDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_PublishProviderDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).PublishProviderDraft(ctx, req.(*PublishProviderDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DelProviderDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DelProviderDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DelProviderDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DelProviderDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DelProviderDraft(ctx, req.(*DelProviderDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DeprecateProviderVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneProviderVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DeprecateProviderVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DeprecateProviderVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DeprecateProviderVersion(ctx, req.(*OneProviderVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_ActivateProviderVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ActivateProviderVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).ActivateProviderVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_ActivateProviderVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).ActivateProviderVersion(ctx, req.(*ActivateProviderVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DetailProviderVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneProviderVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DetailProviderVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DetailProviderVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DetailProviderVersion(ctx, req.(*OneProviderVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_ListProviderVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListProviderVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).ListProviderVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_ListProviderVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).ListProviderVersion(ctx, req.(*ListProviderVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_RestoreSkill_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreSkillRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).RestoreSkill(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_RestoreSkill_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).RestoreSkill(ctx, req.(*RestoreSkillRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DetailSkill_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneSkillRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DetailSkill(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DetailSkill_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DetailSkill(ctx, req.(*OneSkillRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DelSkill_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiSkillRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DelSkill(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DelSkill_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DelSkill(ctx, req.(*MultiSkillRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_ListSkill_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListSkillRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).ListSkill(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_ListSkill_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).ListSkill(ctx, req.(*ListSkillRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_EnableSkill_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiSkillRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).EnableSkill(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_EnableSkill_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).EnableSkill(ctx, req.(*MultiSkillRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DisableSkill_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiSkillRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DisableSkill(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DisableSkill_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DisableSkill(ctx, req.(*MultiSkillRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_AddSkill_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddSkillRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).AddSkill(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_AddSkill_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).AddSkill(ctx, req.(*AddSkillRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_AddSkillDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddSkillDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).AddSkillDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_AddSkillDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).AddSkillDraft(ctx, req.(*AddSkillDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_EditSkillDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditSkillDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).EditSkillDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_EditSkillDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).EditSkillDraft(ctx, req.(*EditSkillDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_PublishSkillDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PublishSkillDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).PublishSkillDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_PublishSkillDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).PublishSkillDraft(ctx, req.(*PublishSkillDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DelSkillDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DelSkillDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DelSkillDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DelSkillDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DelSkillDraft(ctx, req.(*DelSkillDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DeprecateSkillVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneSkillVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DeprecateSkillVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DeprecateSkillVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DeprecateSkillVersion(ctx, req.(*OneSkillVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_ActivateSkillVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ActivateSkillVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).ActivateSkillVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_ActivateSkillVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).ActivateSkillVersion(ctx, req.(*ActivateSkillVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DetailSkillVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneSkillVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DetailSkillVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DetailSkillVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DetailSkillVersion(ctx, req.(*OneSkillVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_ListSkillVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListSkillVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).ListSkillVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_ListSkillVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).ListSkillVersion(ctx, req.(*ListSkillVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_RestoreSpeechConfig_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreSpeechConfigRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).RestoreSpeechConfig(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_RestoreSpeechConfig_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).RestoreSpeechConfig(ctx, req.(*RestoreSpeechConfigRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_AddSpeechConfig_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddSpeechConfigRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).AddSpeechConfig(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_AddSpeechConfig_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).AddSpeechConfig(ctx, req.(*AddSpeechConfigRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_EditSpeechConfig_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditSpeechConfigRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).EditSpeechConfig(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_EditSpeechConfig_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).EditSpeechConfig(ctx, req.(*EditSpeechConfigRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DetailSpeechConfig_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneSpeechConfigRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DetailSpeechConfig(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DetailSpeechConfig_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DetailSpeechConfig(ctx, req.(*OneSpeechConfigRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DelSpeechConfig_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiSpeechConfigRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DelSpeechConfig(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DelSpeechConfig_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DelSpeechConfig(ctx, req.(*MultiSpeechConfigRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_ListSpeechConfig_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListSpeechConfigRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).ListSpeechConfig(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_ListSpeechConfig_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).ListSpeechConfig(ctx, req.(*ListSpeechConfigRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_RestoreVoiceTone_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestoreVoiceToneRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).RestoreVoiceTone(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_RestoreVoiceTone_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).RestoreVoiceTone(ctx, req.(*RestoreVoiceToneRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_AddVoiceTone_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddVoiceToneRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).AddVoiceTone(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_AddVoiceTone_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).AddVoiceTone(ctx, req.(*AddVoiceToneRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_EditVoiceTone_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditVoiceToneRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).EditVoiceTone(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_EditVoiceTone_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).EditVoiceTone(ctx, req.(*EditVoiceToneRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DetailVoiceTone_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneVoiceToneRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DetailVoiceTone(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DetailVoiceTone_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DetailVoiceTone(ctx, req.(*OneVoiceToneRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DelVoiceTone_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiVoiceToneRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DelVoiceTone(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DelVoiceTone_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DelVoiceTone(ctx, req.(*MultiVoiceToneRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_ListVoiceTone_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListVoiceToneRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).ListVoiceTone(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_ListVoiceTone_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).ListVoiceTone(ctx, req.(*ListVoiceToneRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_EnableVoiceTone_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiVoiceToneRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).EnableVoiceTone(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_EnableVoiceTone_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).EnableVoiceTone(ctx, req.(*MultiVoiceToneRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManage_DisableVoiceTone_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiVoiceToneRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManageServer).DisableVoiceTone(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManage_DisableVoiceTone_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManageServer).DisableVoiceTone(ctx, req.(*MultiVoiceToneRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedAiManage_ServiceDesc is the grpc.ServiceDesc for SharedAiManage service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -121,6 +4513,494 @@ var SharedAiManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Health",
 			Handler:    _SharedAiManage_Health_Handler,
+		},
+		{
+			MethodName: "RestoreAgent",
+			Handler:    _SharedAiManage_RestoreAgent_Handler,
+		},
+		{
+			MethodName: "DetailAgent",
+			Handler:    _SharedAiManage_DetailAgent_Handler,
+		},
+		{
+			MethodName: "DelAgent",
+			Handler:    _SharedAiManage_DelAgent_Handler,
+		},
+		{
+			MethodName: "AddAgent",
+			Handler:    _SharedAiManage_AddAgent_Handler,
+		},
+		{
+			MethodName: "AddAgentDraft",
+			Handler:    _SharedAiManage_AddAgentDraft_Handler,
+		},
+		{
+			MethodName: "EditAgentDraft",
+			Handler:    _SharedAiManage_EditAgentDraft_Handler,
+		},
+		{
+			MethodName: "PublishAgentDraft",
+			Handler:    _SharedAiManage_PublishAgentDraft_Handler,
+		},
+		{
+			MethodName: "DelAgentDraft",
+			Handler:    _SharedAiManage_DelAgentDraft_Handler,
+		},
+		{
+			MethodName: "DeprecateAgentVersion",
+			Handler:    _SharedAiManage_DeprecateAgentVersion_Handler,
+		},
+		{
+			MethodName: "ActivateAgentVersion",
+			Handler:    _SharedAiManage_ActivateAgentVersion_Handler,
+		},
+		{
+			MethodName: "DetailAgentVersion",
+			Handler:    _SharedAiManage_DetailAgentVersion_Handler,
+		},
+		{
+			MethodName: "ListAgentVersion",
+			Handler:    _SharedAiManage_ListAgentVersion_Handler,
+		},
+		{
+			MethodName: "RestoreAiWorkflow",
+			Handler:    _SharedAiManage_RestoreAiWorkflow_Handler,
+		},
+		{
+			MethodName: "DetailAiWorkflow",
+			Handler:    _SharedAiManage_DetailAiWorkflow_Handler,
+		},
+		{
+			MethodName: "DelAiWorkflow",
+			Handler:    _SharedAiManage_DelAiWorkflow_Handler,
+		},
+		{
+			MethodName: "ListAiWorkflow",
+			Handler:    _SharedAiManage_ListAiWorkflow_Handler,
+		},
+		{
+			MethodName: "EnableAiWorkflow",
+			Handler:    _SharedAiManage_EnableAiWorkflow_Handler,
+		},
+		{
+			MethodName: "DisableAiWorkflow",
+			Handler:    _SharedAiManage_DisableAiWorkflow_Handler,
+		},
+		{
+			MethodName: "AddAiWorkflow",
+			Handler:    _SharedAiManage_AddAiWorkflow_Handler,
+		},
+		{
+			MethodName: "AddAiWorkflowDraft",
+			Handler:    _SharedAiManage_AddAiWorkflowDraft_Handler,
+		},
+		{
+			MethodName: "EditAiWorkflowDraft",
+			Handler:    _SharedAiManage_EditAiWorkflowDraft_Handler,
+		},
+		{
+			MethodName: "PublishAiWorkflowDraft",
+			Handler:    _SharedAiManage_PublishAiWorkflowDraft_Handler,
+		},
+		{
+			MethodName: "DelAiWorkflowDraft",
+			Handler:    _SharedAiManage_DelAiWorkflowDraft_Handler,
+		},
+		{
+			MethodName: "DeprecateAiWorkflowVersion",
+			Handler:    _SharedAiManage_DeprecateAiWorkflowVersion_Handler,
+		},
+		{
+			MethodName: "ActivateAiWorkflowVersion",
+			Handler:    _SharedAiManage_ActivateAiWorkflowVersion_Handler,
+		},
+		{
+			MethodName: "DetailAiWorkflowVersion",
+			Handler:    _SharedAiManage_DetailAiWorkflowVersion_Handler,
+		},
+		{
+			MethodName: "ListAiWorkflowVersion",
+			Handler:    _SharedAiManage_ListAiWorkflowVersion_Handler,
+		},
+		{
+			MethodName: "RestoreDigitalHuman",
+			Handler:    _SharedAiManage_RestoreDigitalHuman_Handler,
+		},
+		{
+			MethodName: "AddDigitalHuman",
+			Handler:    _SharedAiManage_AddDigitalHuman_Handler,
+		},
+		{
+			MethodName: "EditDigitalHuman",
+			Handler:    _SharedAiManage_EditDigitalHuman_Handler,
+		},
+		{
+			MethodName: "DetailDigitalHuman",
+			Handler:    _SharedAiManage_DetailDigitalHuman_Handler,
+		},
+		{
+			MethodName: "DelDigitalHuman",
+			Handler:    _SharedAiManage_DelDigitalHuman_Handler,
+		},
+		{
+			MethodName: "ListDigitalHuman",
+			Handler:    _SharedAiManage_ListDigitalHuman_Handler,
+		},
+		{
+			MethodName: "EnableDigitalHuman",
+			Handler:    _SharedAiManage_EnableDigitalHuman_Handler,
+		},
+		{
+			MethodName: "DisableDigitalHuman",
+			Handler:    _SharedAiManage_DisableDigitalHuman_Handler,
+		},
+		{
+			MethodName: "DetailDoc",
+			Handler:    _SharedAiManage_DetailDoc_Handler,
+		},
+		{
+			MethodName: "DelDoc",
+			Handler:    _SharedAiManage_DelDoc_Handler,
+		},
+		{
+			MethodName: "ListDoc",
+			Handler:    _SharedAiManage_ListDoc_Handler,
+		},
+		{
+			MethodName: "EnableDoc",
+			Handler:    _SharedAiManage_EnableDoc_Handler,
+		},
+		{
+			MethodName: "DisableDoc",
+			Handler:    _SharedAiManage_DisableDoc_Handler,
+		},
+		{
+			MethodName: "RestoreLibrary",
+			Handler:    _SharedAiManage_RestoreLibrary_Handler,
+		},
+		{
+			MethodName: "AddLibrary",
+			Handler:    _SharedAiManage_AddLibrary_Handler,
+		},
+		{
+			MethodName: "EditLibrary",
+			Handler:    _SharedAiManage_EditLibrary_Handler,
+		},
+		{
+			MethodName: "DetailLibrary",
+			Handler:    _SharedAiManage_DetailLibrary_Handler,
+		},
+		{
+			MethodName: "DelLibrary",
+			Handler:    _SharedAiManage_DelLibrary_Handler,
+		},
+		{
+			MethodName: "ListLibrary",
+			Handler:    _SharedAiManage_ListLibrary_Handler,
+		},
+		{
+			MethodName: "EnableLibrary",
+			Handler:    _SharedAiManage_EnableLibrary_Handler,
+		},
+		{
+			MethodName: "DisableLibrary",
+			Handler:    _SharedAiManage_DisableLibrary_Handler,
+		},
+		{
+			MethodName: "AddLibraryCategory",
+			Handler:    _SharedAiManage_AddLibraryCategory_Handler,
+		},
+		{
+			MethodName: "EditLibraryCategory",
+			Handler:    _SharedAiManage_EditLibraryCategory_Handler,
+		},
+		{
+			MethodName: "DetailLibraryCategory",
+			Handler:    _SharedAiManage_DetailLibraryCategory_Handler,
+		},
+		{
+			MethodName: "DelLibraryCategory",
+			Handler:    _SharedAiManage_DelLibraryCategory_Handler,
+		},
+		{
+			MethodName: "ListLibraryCategory",
+			Handler:    _SharedAiManage_ListLibraryCategory_Handler,
+		},
+		{
+			MethodName: "AllLibraryCategory",
+			Handler:    _SharedAiManage_AllLibraryCategory_Handler,
+		},
+		{
+			MethodName: "EnableLibraryCategory",
+			Handler:    _SharedAiManage_EnableLibraryCategory_Handler,
+		},
+		{
+			MethodName: "DisableLibraryCategory",
+			Handler:    _SharedAiManage_DisableLibraryCategory_Handler,
+		},
+		{
+			MethodName: "AddMetadataSchema",
+			Handler:    _SharedAiManage_AddMetadataSchema_Handler,
+		},
+		{
+			MethodName: "EditMetadataSchema",
+			Handler:    _SharedAiManage_EditMetadataSchema_Handler,
+		},
+		{
+			MethodName: "DetailMetadataSchema",
+			Handler:    _SharedAiManage_DetailMetadataSchema_Handler,
+		},
+		{
+			MethodName: "DelMetadataSchema",
+			Handler:    _SharedAiManage_DelMetadataSchema_Handler,
+		},
+		{
+			MethodName: "ListMetadataSchema",
+			Handler:    _SharedAiManage_ListMetadataSchema_Handler,
+		},
+		{
+			MethodName: "AllMetadataSchema",
+			Handler:    _SharedAiManage_AllMetadataSchema_Handler,
+		},
+		{
+			MethodName: "EnableMetadataSchema",
+			Handler:    _SharedAiManage_EnableMetadataSchema_Handler,
+		},
+		{
+			MethodName: "DisableMetadataSchema",
+			Handler:    _SharedAiManage_DisableMetadataSchema_Handler,
+		},
+		{
+			MethodName: "RestoreModel",
+			Handler:    _SharedAiManage_RestoreModel_Handler,
+		},
+		{
+			MethodName: "DetailModel",
+			Handler:    _SharedAiManage_DetailModel_Handler,
+		},
+		{
+			MethodName: "DelModel",
+			Handler:    _SharedAiManage_DelModel_Handler,
+		},
+		{
+			MethodName: "AddModel",
+			Handler:    _SharedAiManage_AddModel_Handler,
+		},
+		{
+			MethodName: "AddModelDraft",
+			Handler:    _SharedAiManage_AddModelDraft_Handler,
+		},
+		{
+			MethodName: "EditModelDraft",
+			Handler:    _SharedAiManage_EditModelDraft_Handler,
+		},
+		{
+			MethodName: "PublishModelDraft",
+			Handler:    _SharedAiManage_PublishModelDraft_Handler,
+		},
+		{
+			MethodName: "DelModelDraft",
+			Handler:    _SharedAiManage_DelModelDraft_Handler,
+		},
+		{
+			MethodName: "DeprecateModelVersion",
+			Handler:    _SharedAiManage_DeprecateModelVersion_Handler,
+		},
+		{
+			MethodName: "ActivateModelVersion",
+			Handler:    _SharedAiManage_ActivateModelVersion_Handler,
+		},
+		{
+			MethodName: "DetailModelVersion",
+			Handler:    _SharedAiManage_DetailModelVersion_Handler,
+		},
+		{
+			MethodName: "ListModelVersion",
+			Handler:    _SharedAiManage_ListModelVersion_Handler,
+		},
+		{
+			MethodName: "DetailOntologyAgentBinding",
+			Handler:    _SharedAiManage_DetailOntologyAgentBinding_Handler,
+		},
+		{
+			MethodName: "DelOntologyAgentBinding",
+			Handler:    _SharedAiManage_DelOntologyAgentBinding_Handler,
+		},
+		{
+			MethodName: "ListOntologyAgentBinding",
+			Handler:    _SharedAiManage_ListOntologyAgentBinding_Handler,
+		},
+		{
+			MethodName: "EnableOntologyAgentBinding",
+			Handler:    _SharedAiManage_EnableOntologyAgentBinding_Handler,
+		},
+		{
+			MethodName: "DisableOntologyAgentBinding",
+			Handler:    _SharedAiManage_DisableOntologyAgentBinding_Handler,
+		},
+		{
+			MethodName: "RestoreProvider",
+			Handler:    _SharedAiManage_RestoreProvider_Handler,
+		},
+		{
+			MethodName: "DetailProvider",
+			Handler:    _SharedAiManage_DetailProvider_Handler,
+		},
+		{
+			MethodName: "DelProvider",
+			Handler:    _SharedAiManage_DelProvider_Handler,
+		},
+		{
+			MethodName: "AddProvider",
+			Handler:    _SharedAiManage_AddProvider_Handler,
+		},
+		{
+			MethodName: "AddProviderDraft",
+			Handler:    _SharedAiManage_AddProviderDraft_Handler,
+		},
+		{
+			MethodName: "EditProviderDraft",
+			Handler:    _SharedAiManage_EditProviderDraft_Handler,
+		},
+		{
+			MethodName: "PublishProviderDraft",
+			Handler:    _SharedAiManage_PublishProviderDraft_Handler,
+		},
+		{
+			MethodName: "DelProviderDraft",
+			Handler:    _SharedAiManage_DelProviderDraft_Handler,
+		},
+		{
+			MethodName: "DeprecateProviderVersion",
+			Handler:    _SharedAiManage_DeprecateProviderVersion_Handler,
+		},
+		{
+			MethodName: "ActivateProviderVersion",
+			Handler:    _SharedAiManage_ActivateProviderVersion_Handler,
+		},
+		{
+			MethodName: "DetailProviderVersion",
+			Handler:    _SharedAiManage_DetailProviderVersion_Handler,
+		},
+		{
+			MethodName: "ListProviderVersion",
+			Handler:    _SharedAiManage_ListProviderVersion_Handler,
+		},
+		{
+			MethodName: "RestoreSkill",
+			Handler:    _SharedAiManage_RestoreSkill_Handler,
+		},
+		{
+			MethodName: "DetailSkill",
+			Handler:    _SharedAiManage_DetailSkill_Handler,
+		},
+		{
+			MethodName: "DelSkill",
+			Handler:    _SharedAiManage_DelSkill_Handler,
+		},
+		{
+			MethodName: "ListSkill",
+			Handler:    _SharedAiManage_ListSkill_Handler,
+		},
+		{
+			MethodName: "EnableSkill",
+			Handler:    _SharedAiManage_EnableSkill_Handler,
+		},
+		{
+			MethodName: "DisableSkill",
+			Handler:    _SharedAiManage_DisableSkill_Handler,
+		},
+		{
+			MethodName: "AddSkill",
+			Handler:    _SharedAiManage_AddSkill_Handler,
+		},
+		{
+			MethodName: "AddSkillDraft",
+			Handler:    _SharedAiManage_AddSkillDraft_Handler,
+		},
+		{
+			MethodName: "EditSkillDraft",
+			Handler:    _SharedAiManage_EditSkillDraft_Handler,
+		},
+		{
+			MethodName: "PublishSkillDraft",
+			Handler:    _SharedAiManage_PublishSkillDraft_Handler,
+		},
+		{
+			MethodName: "DelSkillDraft",
+			Handler:    _SharedAiManage_DelSkillDraft_Handler,
+		},
+		{
+			MethodName: "DeprecateSkillVersion",
+			Handler:    _SharedAiManage_DeprecateSkillVersion_Handler,
+		},
+		{
+			MethodName: "ActivateSkillVersion",
+			Handler:    _SharedAiManage_ActivateSkillVersion_Handler,
+		},
+		{
+			MethodName: "DetailSkillVersion",
+			Handler:    _SharedAiManage_DetailSkillVersion_Handler,
+		},
+		{
+			MethodName: "ListSkillVersion",
+			Handler:    _SharedAiManage_ListSkillVersion_Handler,
+		},
+		{
+			MethodName: "RestoreSpeechConfig",
+			Handler:    _SharedAiManage_RestoreSpeechConfig_Handler,
+		},
+		{
+			MethodName: "AddSpeechConfig",
+			Handler:    _SharedAiManage_AddSpeechConfig_Handler,
+		},
+		{
+			MethodName: "EditSpeechConfig",
+			Handler:    _SharedAiManage_EditSpeechConfig_Handler,
+		},
+		{
+			MethodName: "DetailSpeechConfig",
+			Handler:    _SharedAiManage_DetailSpeechConfig_Handler,
+		},
+		{
+			MethodName: "DelSpeechConfig",
+			Handler:    _SharedAiManage_DelSpeechConfig_Handler,
+		},
+		{
+			MethodName: "ListSpeechConfig",
+			Handler:    _SharedAiManage_ListSpeechConfig_Handler,
+		},
+		{
+			MethodName: "RestoreVoiceTone",
+			Handler:    _SharedAiManage_RestoreVoiceTone_Handler,
+		},
+		{
+			MethodName: "AddVoiceTone",
+			Handler:    _SharedAiManage_AddVoiceTone_Handler,
+		},
+		{
+			MethodName: "EditVoiceTone",
+			Handler:    _SharedAiManage_EditVoiceTone_Handler,
+		},
+		{
+			MethodName: "DetailVoiceTone",
+			Handler:    _SharedAiManage_DetailVoiceTone_Handler,
+		},
+		{
+			MethodName: "DelVoiceTone",
+			Handler:    _SharedAiManage_DelVoiceTone_Handler,
+		},
+		{
+			MethodName: "ListVoiceTone",
+			Handler:    _SharedAiManage_ListVoiceTone_Handler,
+		},
+		{
+			MethodName: "EnableVoiceTone",
+			Handler:    _SharedAiManage_EnableVoiceTone_Handler,
+		},
+		{
+			MethodName: "DisableVoiceTone",
+			Handler:    _SharedAiManage_DisableVoiceTone_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

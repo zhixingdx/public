@@ -47,7 +47,7 @@ INSERT INTO mobile_action (menu,level,name,title) VALUES
   ('mobile-quotas', 'read', '/api.base.subscription.BaseSubscriptionPortal/ListQuota', '查看订阅额度'),
   ('mobile-organization', 'read', '/api.base.tenant.BaseTenantPortalPlus/GetTenantInfo', '查看单位信息'),
   ('mobile-mini-programs', 'read', '/api.base.wechat.BaseWechatPortal/ListMiniprogram', '查看微信小程序'),
-  ('mobile-agents', 'read', '/api.shared.ai.SharedAiPortalPlus/ListPlazaAgents', '查看智能体广场'),
+  ('mobile-agents', 'read', '/api.shared.ai.SharedAiManagePlus/ListPlazaAgents', '查看智能体广场'),
   ('mobile-approvals', 'read', '/api.shared.approval.SharedApprovalManagePlus/ListMyApprovals', '查看我参与的审批'),
   ('mobile-calendars', 'read', '/api.shared.calendar.SharedCalendarManagePlus/ListMyCalendars', '查看我的日历'),
   ('mobile-articles', 'read', '/api.shared.content.SharedContentManage/ListArticle', '查看文章管理'),

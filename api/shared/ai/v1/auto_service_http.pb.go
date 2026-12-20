@@ -19,16 +19,504 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
+const OperationSharedAiManageActivateAgentVersion = "/api.shared.ai.SharedAiManage/ActivateAgentVersion"
+const OperationSharedAiManageActivateAiWorkflowVersion = "/api.shared.ai.SharedAiManage/ActivateAiWorkflowVersion"
+const OperationSharedAiManageActivateModelVersion = "/api.shared.ai.SharedAiManage/ActivateModelVersion"
+const OperationSharedAiManageActivateProviderVersion = "/api.shared.ai.SharedAiManage/ActivateProviderVersion"
+const OperationSharedAiManageActivateSkillVersion = "/api.shared.ai.SharedAiManage/ActivateSkillVersion"
+const OperationSharedAiManageAddAgent = "/api.shared.ai.SharedAiManage/AddAgent"
+const OperationSharedAiManageAddAgentDraft = "/api.shared.ai.SharedAiManage/AddAgentDraft"
+const OperationSharedAiManageAddAiWorkflow = "/api.shared.ai.SharedAiManage/AddAiWorkflow"
+const OperationSharedAiManageAddAiWorkflowDraft = "/api.shared.ai.SharedAiManage/AddAiWorkflowDraft"
+const OperationSharedAiManageAddDigitalHuman = "/api.shared.ai.SharedAiManage/AddDigitalHuman"
+const OperationSharedAiManageAddLibrary = "/api.shared.ai.SharedAiManage/AddLibrary"
+const OperationSharedAiManageAddLibraryCategory = "/api.shared.ai.SharedAiManage/AddLibraryCategory"
+const OperationSharedAiManageAddMetadataSchema = "/api.shared.ai.SharedAiManage/AddMetadataSchema"
+const OperationSharedAiManageAddModel = "/api.shared.ai.SharedAiManage/AddModel"
+const OperationSharedAiManageAddModelDraft = "/api.shared.ai.SharedAiManage/AddModelDraft"
+const OperationSharedAiManageAddProvider = "/api.shared.ai.SharedAiManage/AddProvider"
+const OperationSharedAiManageAddProviderDraft = "/api.shared.ai.SharedAiManage/AddProviderDraft"
+const OperationSharedAiManageAddSkill = "/api.shared.ai.SharedAiManage/AddSkill"
+const OperationSharedAiManageAddSkillDraft = "/api.shared.ai.SharedAiManage/AddSkillDraft"
+const OperationSharedAiManageAddSpeechConfig = "/api.shared.ai.SharedAiManage/AddSpeechConfig"
+const OperationSharedAiManageAddVoiceTone = "/api.shared.ai.SharedAiManage/AddVoiceTone"
+const OperationSharedAiManageAllLibraryCategory = "/api.shared.ai.SharedAiManage/AllLibraryCategory"
+const OperationSharedAiManageAllMetadataSchema = "/api.shared.ai.SharedAiManage/AllMetadataSchema"
+const OperationSharedAiManageDelAgent = "/api.shared.ai.SharedAiManage/DelAgent"
+const OperationSharedAiManageDelAgentDraft = "/api.shared.ai.SharedAiManage/DelAgentDraft"
+const OperationSharedAiManageDelAiWorkflow = "/api.shared.ai.SharedAiManage/DelAiWorkflow"
+const OperationSharedAiManageDelAiWorkflowDraft = "/api.shared.ai.SharedAiManage/DelAiWorkflowDraft"
+const OperationSharedAiManageDelDigitalHuman = "/api.shared.ai.SharedAiManage/DelDigitalHuman"
+const OperationSharedAiManageDelDoc = "/api.shared.ai.SharedAiManage/DelDoc"
+const OperationSharedAiManageDelLibrary = "/api.shared.ai.SharedAiManage/DelLibrary"
+const OperationSharedAiManageDelLibraryCategory = "/api.shared.ai.SharedAiManage/DelLibraryCategory"
+const OperationSharedAiManageDelMetadataSchema = "/api.shared.ai.SharedAiManage/DelMetadataSchema"
+const OperationSharedAiManageDelModel = "/api.shared.ai.SharedAiManage/DelModel"
+const OperationSharedAiManageDelModelDraft = "/api.shared.ai.SharedAiManage/DelModelDraft"
+const OperationSharedAiManageDelOntologyAgentBinding = "/api.shared.ai.SharedAiManage/DelOntologyAgentBinding"
+const OperationSharedAiManageDelProvider = "/api.shared.ai.SharedAiManage/DelProvider"
+const OperationSharedAiManageDelProviderDraft = "/api.shared.ai.SharedAiManage/DelProviderDraft"
+const OperationSharedAiManageDelSkill = "/api.shared.ai.SharedAiManage/DelSkill"
+const OperationSharedAiManageDelSkillDraft = "/api.shared.ai.SharedAiManage/DelSkillDraft"
+const OperationSharedAiManageDelSpeechConfig = "/api.shared.ai.SharedAiManage/DelSpeechConfig"
+const OperationSharedAiManageDelVoiceTone = "/api.shared.ai.SharedAiManage/DelVoiceTone"
+const OperationSharedAiManageDeprecateAgentVersion = "/api.shared.ai.SharedAiManage/DeprecateAgentVersion"
+const OperationSharedAiManageDeprecateAiWorkflowVersion = "/api.shared.ai.SharedAiManage/DeprecateAiWorkflowVersion"
+const OperationSharedAiManageDeprecateModelVersion = "/api.shared.ai.SharedAiManage/DeprecateModelVersion"
+const OperationSharedAiManageDeprecateProviderVersion = "/api.shared.ai.SharedAiManage/DeprecateProviderVersion"
+const OperationSharedAiManageDeprecateSkillVersion = "/api.shared.ai.SharedAiManage/DeprecateSkillVersion"
+const OperationSharedAiManageDetailAgent = "/api.shared.ai.SharedAiManage/DetailAgent"
+const OperationSharedAiManageDetailAgentVersion = "/api.shared.ai.SharedAiManage/DetailAgentVersion"
+const OperationSharedAiManageDetailAiWorkflow = "/api.shared.ai.SharedAiManage/DetailAiWorkflow"
+const OperationSharedAiManageDetailAiWorkflowVersion = "/api.shared.ai.SharedAiManage/DetailAiWorkflowVersion"
+const OperationSharedAiManageDetailDigitalHuman = "/api.shared.ai.SharedAiManage/DetailDigitalHuman"
+const OperationSharedAiManageDetailDoc = "/api.shared.ai.SharedAiManage/DetailDoc"
+const OperationSharedAiManageDetailLibrary = "/api.shared.ai.SharedAiManage/DetailLibrary"
+const OperationSharedAiManageDetailLibraryCategory = "/api.shared.ai.SharedAiManage/DetailLibraryCategory"
+const OperationSharedAiManageDetailMetadataSchema = "/api.shared.ai.SharedAiManage/DetailMetadataSchema"
+const OperationSharedAiManageDetailModel = "/api.shared.ai.SharedAiManage/DetailModel"
+const OperationSharedAiManageDetailModelVersion = "/api.shared.ai.SharedAiManage/DetailModelVersion"
+const OperationSharedAiManageDetailOntologyAgentBinding = "/api.shared.ai.SharedAiManage/DetailOntologyAgentBinding"
+const OperationSharedAiManageDetailProvider = "/api.shared.ai.SharedAiManage/DetailProvider"
+const OperationSharedAiManageDetailProviderVersion = "/api.shared.ai.SharedAiManage/DetailProviderVersion"
+const OperationSharedAiManageDetailSkill = "/api.shared.ai.SharedAiManage/DetailSkill"
+const OperationSharedAiManageDetailSkillVersion = "/api.shared.ai.SharedAiManage/DetailSkillVersion"
+const OperationSharedAiManageDetailSpeechConfig = "/api.shared.ai.SharedAiManage/DetailSpeechConfig"
+const OperationSharedAiManageDetailVoiceTone = "/api.shared.ai.SharedAiManage/DetailVoiceTone"
+const OperationSharedAiManageDisableAiWorkflow = "/api.shared.ai.SharedAiManage/DisableAiWorkflow"
+const OperationSharedAiManageDisableDigitalHuman = "/api.shared.ai.SharedAiManage/DisableDigitalHuman"
+const OperationSharedAiManageDisableDoc = "/api.shared.ai.SharedAiManage/DisableDoc"
+const OperationSharedAiManageDisableLibrary = "/api.shared.ai.SharedAiManage/DisableLibrary"
+const OperationSharedAiManageDisableLibraryCategory = "/api.shared.ai.SharedAiManage/DisableLibraryCategory"
+const OperationSharedAiManageDisableMetadataSchema = "/api.shared.ai.SharedAiManage/DisableMetadataSchema"
+const OperationSharedAiManageDisableOntologyAgentBinding = "/api.shared.ai.SharedAiManage/DisableOntologyAgentBinding"
+const OperationSharedAiManageDisableSkill = "/api.shared.ai.SharedAiManage/DisableSkill"
+const OperationSharedAiManageDisableVoiceTone = "/api.shared.ai.SharedAiManage/DisableVoiceTone"
+const OperationSharedAiManageEditAgentDraft = "/api.shared.ai.SharedAiManage/EditAgentDraft"
+const OperationSharedAiManageEditAiWorkflowDraft = "/api.shared.ai.SharedAiManage/EditAiWorkflowDraft"
+const OperationSharedAiManageEditDigitalHuman = "/api.shared.ai.SharedAiManage/EditDigitalHuman"
+const OperationSharedAiManageEditLibrary = "/api.shared.ai.SharedAiManage/EditLibrary"
+const OperationSharedAiManageEditLibraryCategory = "/api.shared.ai.SharedAiManage/EditLibraryCategory"
+const OperationSharedAiManageEditMetadataSchema = "/api.shared.ai.SharedAiManage/EditMetadataSchema"
+const OperationSharedAiManageEditModelDraft = "/api.shared.ai.SharedAiManage/EditModelDraft"
+const OperationSharedAiManageEditProviderDraft = "/api.shared.ai.SharedAiManage/EditProviderDraft"
+const OperationSharedAiManageEditSkillDraft = "/api.shared.ai.SharedAiManage/EditSkillDraft"
+const OperationSharedAiManageEditSpeechConfig = "/api.shared.ai.SharedAiManage/EditSpeechConfig"
+const OperationSharedAiManageEditVoiceTone = "/api.shared.ai.SharedAiManage/EditVoiceTone"
+const OperationSharedAiManageEnableAiWorkflow = "/api.shared.ai.SharedAiManage/EnableAiWorkflow"
+const OperationSharedAiManageEnableDigitalHuman = "/api.shared.ai.SharedAiManage/EnableDigitalHuman"
+const OperationSharedAiManageEnableDoc = "/api.shared.ai.SharedAiManage/EnableDoc"
+const OperationSharedAiManageEnableLibrary = "/api.shared.ai.SharedAiManage/EnableLibrary"
+const OperationSharedAiManageEnableLibraryCategory = "/api.shared.ai.SharedAiManage/EnableLibraryCategory"
+const OperationSharedAiManageEnableMetadataSchema = "/api.shared.ai.SharedAiManage/EnableMetadataSchema"
+const OperationSharedAiManageEnableOntologyAgentBinding = "/api.shared.ai.SharedAiManage/EnableOntologyAgentBinding"
+const OperationSharedAiManageEnableSkill = "/api.shared.ai.SharedAiManage/EnableSkill"
+const OperationSharedAiManageEnableVoiceTone = "/api.shared.ai.SharedAiManage/EnableVoiceTone"
 const OperationSharedAiManageHealth = "/api.shared.ai.SharedAiManage/Health"
+const OperationSharedAiManageListAgentVersion = "/api.shared.ai.SharedAiManage/ListAgentVersion"
+const OperationSharedAiManageListAiWorkflow = "/api.shared.ai.SharedAiManage/ListAiWorkflow"
+const OperationSharedAiManageListAiWorkflowVersion = "/api.shared.ai.SharedAiManage/ListAiWorkflowVersion"
+const OperationSharedAiManageListDigitalHuman = "/api.shared.ai.SharedAiManage/ListDigitalHuman"
+const OperationSharedAiManageListDoc = "/api.shared.ai.SharedAiManage/ListDoc"
+const OperationSharedAiManageListLibrary = "/api.shared.ai.SharedAiManage/ListLibrary"
+const OperationSharedAiManageListLibraryCategory = "/api.shared.ai.SharedAiManage/ListLibraryCategory"
+const OperationSharedAiManageListMetadataSchema = "/api.shared.ai.SharedAiManage/ListMetadataSchema"
+const OperationSharedAiManageListModelVersion = "/api.shared.ai.SharedAiManage/ListModelVersion"
+const OperationSharedAiManageListOntologyAgentBinding = "/api.shared.ai.SharedAiManage/ListOntologyAgentBinding"
+const OperationSharedAiManageListProviderVersion = "/api.shared.ai.SharedAiManage/ListProviderVersion"
+const OperationSharedAiManageListSkill = "/api.shared.ai.SharedAiManage/ListSkill"
+const OperationSharedAiManageListSkillVersion = "/api.shared.ai.SharedAiManage/ListSkillVersion"
+const OperationSharedAiManageListSpeechConfig = "/api.shared.ai.SharedAiManage/ListSpeechConfig"
+const OperationSharedAiManageListVoiceTone = "/api.shared.ai.SharedAiManage/ListVoiceTone"
+const OperationSharedAiManagePublishAgentDraft = "/api.shared.ai.SharedAiManage/PublishAgentDraft"
+const OperationSharedAiManagePublishAiWorkflowDraft = "/api.shared.ai.SharedAiManage/PublishAiWorkflowDraft"
+const OperationSharedAiManagePublishModelDraft = "/api.shared.ai.SharedAiManage/PublishModelDraft"
+const OperationSharedAiManagePublishProviderDraft = "/api.shared.ai.SharedAiManage/PublishProviderDraft"
+const OperationSharedAiManagePublishSkillDraft = "/api.shared.ai.SharedAiManage/PublishSkillDraft"
+const OperationSharedAiManageRestoreAgent = "/api.shared.ai.SharedAiManage/RestoreAgent"
+const OperationSharedAiManageRestoreAiWorkflow = "/api.shared.ai.SharedAiManage/RestoreAiWorkflow"
+const OperationSharedAiManageRestoreDigitalHuman = "/api.shared.ai.SharedAiManage/RestoreDigitalHuman"
+const OperationSharedAiManageRestoreLibrary = "/api.shared.ai.SharedAiManage/RestoreLibrary"
+const OperationSharedAiManageRestoreModel = "/api.shared.ai.SharedAiManage/RestoreModel"
+const OperationSharedAiManageRestoreProvider = "/api.shared.ai.SharedAiManage/RestoreProvider"
+const OperationSharedAiManageRestoreSkill = "/api.shared.ai.SharedAiManage/RestoreSkill"
+const OperationSharedAiManageRestoreSpeechConfig = "/api.shared.ai.SharedAiManage/RestoreSpeechConfig"
+const OperationSharedAiManageRestoreVoiceTone = "/api.shared.ai.SharedAiManage/RestoreVoiceTone"
 
 type SharedAiManageHTTPServer interface {
+	// ActivateAgentVersion 激活历史发布版本，保留原修订号和当前草稿
+	ActivateAgentVersion(context.Context, *ActivateAgentVersionRequest) (*AgentDetailReply, error)
+	// ActivateAiWorkflowVersion 激活历史发布版本，保留原修订号和当前草稿
+	ActivateAiWorkflowVersion(context.Context, *ActivateAiWorkflowVersionRequest) (*AiWorkflowDetailReply, error)
+	// ActivateModelVersion 激活历史发布版本，保留原修订号和当前草稿
+	ActivateModelVersion(context.Context, *ActivateModelVersionRequest) (*ModelDetailReply, error)
+	// ActivateProviderVersion 激活历史发布版本，保留原修订号和当前草稿
+	ActivateProviderVersion(context.Context, *ActivateProviderVersionRequest) (*ProviderDetailReply, error)
+	// ActivateSkillVersion 激活历史发布版本，保留原修订号和当前草稿
+	ActivateSkillVersion(context.Context, *ActivateSkillVersionRequest) (*SkillDetailReply, error)
+	// AddAgent 创建资源及首个草稿
+	AddAgent(context.Context, *AddAgentRequest) (*AgentDetailReply, error)
+	// AddAgentDraft 创建或克隆新草稿
+	AddAgentDraft(context.Context, *AddAgentDraftRequest) (*AgentDetailReply, error)
+	// AddAiWorkflow 创建资源及首个草稿
+	AddAiWorkflow(context.Context, *AddAiWorkflowRequest) (*AiWorkflowDetailReply, error)
+	// AddAiWorkflowDraft 创建或克隆新草稿
+	AddAiWorkflowDraft(context.Context, *AddAiWorkflowDraftRequest) (*AiWorkflowDetailReply, error)
+	// AddDigitalHuman 添加数字人形象
+	AddDigitalHuman(context.Context, *AddDigitalHumanRequest) (*DigitalHumanDetailReply, error)
+	// AddLibrary 添加知识库
+	AddLibrary(context.Context, *AddLibraryRequest) (*LibraryDetailReply, error)
+	// AddLibraryCategory 添加知识库分类
+	AddLibraryCategory(context.Context, *AddLibraryCategoryRequest) (*LibraryCategoryDetailReply, error)
+	// AddMetadataSchema 添加知识元数据Schema
+	AddMetadataSchema(context.Context, *AddMetadataSchemaRequest) (*MetadataSchemaDetailReply, error)
+	// AddModel 创建资源及首个草稿
+	AddModel(context.Context, *AddModelRequest) (*ModelDetailReply, error)
+	// AddModelDraft 创建或克隆新草稿
+	AddModelDraft(context.Context, *AddModelDraftRequest) (*ModelDetailReply, error)
+	// AddProvider 创建资源及首个草稿
+	AddProvider(context.Context, *AddProviderRequest) (*ProviderDetailReply, error)
+	// AddProviderDraft 创建或克隆新草稿
+	AddProviderDraft(context.Context, *AddProviderDraftRequest) (*ProviderDetailReply, error)
+	// AddSkill 创建资源及首个草稿
+	AddSkill(context.Context, *AddSkillRequest) (*SkillDetailReply, error)
+	// AddSkillDraft 创建或克隆新草稿
+	AddSkillDraft(context.Context, *AddSkillDraftRequest) (*SkillDetailReply, error)
+	// AddSpeechConfig 添加语音供应商配置
+	AddSpeechConfig(context.Context, *AddSpeechConfigRequest) (*SpeechConfigDetailReply, error)
+	// AddVoiceTone 添加语音音色
+	AddVoiceTone(context.Context, *AddVoiceToneRequest) (*VoiceToneDetailReply, error)
+	// AllLibraryCategory 获取所有知识库分类
+	AllLibraryCategory(context.Context, *AllLibraryCategoryRequest) (*LibraryCategoryMultiReply, error)
+	// AllMetadataSchema 获取所有知识元数据Schema
+	AllMetadataSchema(context.Context, *AllMetadataSchemaRequest) (*MetadataSchemaMultiReply, error)
+	// DelAgent 批量删除Agent
+	DelAgent(context.Context, *MultiAgentRequest) (*v1.BigNum, error)
+	// DelAgentDraft 删除当前草稿
+	DelAgentDraft(context.Context, *DelAgentDraftRequest) (*AgentDetailReply, error)
+	// DelAiWorkflow 批量删除AI工作流
+	DelAiWorkflow(context.Context, *MultiAiWorkflowRequest) (*v1.BigNum, error)
+	// DelAiWorkflowDraft 删除当前草稿
+	DelAiWorkflowDraft(context.Context, *DelAiWorkflowDraftRequest) (*AiWorkflowDetailReply, error)
+	// DelDigitalHuman 批量删除数字人形象
+	DelDigitalHuman(context.Context, *MultiDigitalHumanRequest) (*v1.BigNum, error)
+	// DelDoc 批量删除知识库文档
+	DelDoc(context.Context, *MultiDocRequest) (*v1.BigNum, error)
+	// DelLibrary 批量删除知识库
+	DelLibrary(context.Context, *MultiLibraryRequest) (*v1.BigNum, error)
+	// DelLibraryCategory 批量删除知识库分类
+	DelLibraryCategory(context.Context, *MultiLibraryCategoryRequest) (*v1.BigNum, error)
+	// DelMetadataSchema 批量删除知识元数据Schema
+	DelMetadataSchema(context.Context, *MultiMetadataSchemaRequest) (*v1.BigNum, error)
+	// DelModel 批量删除模型
+	DelModel(context.Context, *MultiModelRequest) (*v1.BigNum, error)
+	// DelModelDraft 删除当前草稿
+	DelModelDraft(context.Context, *DelModelDraftRequest) (*ModelDetailReply, error)
+	// DelOntologyAgentBinding 批量删除本体智能体绑定
+	DelOntologyAgentBinding(context.Context, *MultiOntologyAgentBindingRequest) (*v1.BigNum, error)
+	// DelProvider 批量删除供应商
+	DelProvider(context.Context, *MultiProviderRequest) (*v1.BigNum, error)
+	// DelProviderDraft 删除当前草稿
+	DelProviderDraft(context.Context, *DelProviderDraftRequest) (*ProviderDetailReply, error)
+	// DelSkill 批量删除AI技能
+	DelSkill(context.Context, *MultiSkillRequest) (*v1.BigNum, error)
+	// DelSkillDraft 删除当前草稿
+	DelSkillDraft(context.Context, *DelSkillDraftRequest) (*SkillDetailReply, error)
+	// DelSpeechConfig 批量删除语音供应商配置
+	DelSpeechConfig(context.Context, *MultiSpeechConfigRequest) (*v1.BigNum, error)
+	// DelVoiceTone 批量删除语音音色
+	DelVoiceTone(context.Context, *MultiVoiceToneRequest) (*v1.BigNum, error)
+	// DeprecateAgentVersion 废弃历史发布版本
+	DeprecateAgentVersion(context.Context, *OneAgentVersionRequest) (*AgentDetailReply, error)
+	// DeprecateAiWorkflowVersion 废弃历史发布版本
+	DeprecateAiWorkflowVersion(context.Context, *OneAiWorkflowVersionRequest) (*AiWorkflowDetailReply, error)
+	// DeprecateModelVersion 废弃历史发布版本
+	DeprecateModelVersion(context.Context, *OneModelVersionRequest) (*ModelDetailReply, error)
+	// DeprecateProviderVersion 废弃历史发布版本
+	DeprecateProviderVersion(context.Context, *OneProviderVersionRequest) (*ProviderDetailReply, error)
+	// DeprecateSkillVersion 废弃历史发布版本
+	DeprecateSkillVersion(context.Context, *OneSkillVersionRequest) (*SkillDetailReply, error)
+	// DetailAgent 获取Agent详情
+	DetailAgent(context.Context, *OneAgentRequest) (*AgentDetailReply, error)
+	// DetailAgentVersion 获取Agent版本详情
+	DetailAgentVersion(context.Context, *OneAgentVersionRequest) (*AgentVersionDetailReply, error)
+	// DetailAiWorkflow 获取AI工作流详情
+	DetailAiWorkflow(context.Context, *OneAiWorkflowRequest) (*AiWorkflowDetailReply, error)
+	// DetailAiWorkflowVersion 获取AI工作流版本详情
+	DetailAiWorkflowVersion(context.Context, *OneAiWorkflowVersionRequest) (*AiWorkflowVersionDetailReply, error)
+	// DetailDigitalHuman 获取数字人形象详情
+	DetailDigitalHuman(context.Context, *OneDigitalHumanRequest) (*DigitalHumanDetailReply, error)
+	// DetailDoc 获取知识库文档详情
+	DetailDoc(context.Context, *OneDocRequest) (*DocDetailReply, error)
+	// DetailLibrary 获取知识库详情
+	DetailLibrary(context.Context, *OneLibraryRequest) (*LibraryDetailReply, error)
+	// DetailLibraryCategory 获取知识库分类详情
+	DetailLibraryCategory(context.Context, *OneLibraryCategoryRequest) (*LibraryCategoryDetailReply, error)
+	// DetailMetadataSchema 获取知识元数据Schema详情
+	DetailMetadataSchema(context.Context, *OneMetadataSchemaRequest) (*MetadataSchemaDetailReply, error)
+	// DetailModel 获取模型详情
+	DetailModel(context.Context, *OneModelRequest) (*ModelDetailReply, error)
+	// DetailModelVersion 获取模型版本详情
+	DetailModelVersion(context.Context, *OneModelVersionRequest) (*ModelVersionDetailReply, error)
+	// DetailOntologyAgentBinding 获取本体智能体绑定详情
+	DetailOntologyAgentBinding(context.Context, *OneOntologyAgentBindingRequest) (*OntologyAgentBindingDetailReply, error)
+	// DetailProvider 获取供应商详情
+	DetailProvider(context.Context, *OneProviderRequest) (*ProviderDetailReply, error)
+	// DetailProviderVersion 获取供应商版本详情
+	DetailProviderVersion(context.Context, *OneProviderVersionRequest) (*ProviderVersionDetailReply, error)
+	// DetailSkill 获取AI技能详情
+	DetailSkill(context.Context, *OneSkillRequest) (*SkillDetailReply, error)
+	// DetailSkillVersion 获取AI技能版本详情
+	DetailSkillVersion(context.Context, *OneSkillVersionRequest) (*SkillVersionDetailReply, error)
+	// DetailSpeechConfig 获取语音供应商配置详情
+	DetailSpeechConfig(context.Context, *OneSpeechConfigRequest) (*SpeechConfigDetailReply, error)
+	// DetailVoiceTone 获取语音音色详情
+	DetailVoiceTone(context.Context, *OneVoiceToneRequest) (*VoiceToneDetailReply, error)
+	// DisableAiWorkflow 批量禁用AI工作流
+	DisableAiWorkflow(context.Context, *MultiAiWorkflowRequest) (*v1.BigNum, error)
+	// DisableDigitalHuman 批量禁用数字人形象
+	DisableDigitalHuman(context.Context, *MultiDigitalHumanRequest) (*v1.BigNum, error)
+	// DisableDoc 批量禁用知识库文档
+	DisableDoc(context.Context, *MultiDocRequest) (*v1.BigNum, error)
+	// DisableLibrary 批量禁用知识库
+	DisableLibrary(context.Context, *MultiLibraryRequest) (*v1.BigNum, error)
+	// DisableLibraryCategory 批量禁用知识库分类
+	DisableLibraryCategory(context.Context, *MultiLibraryCategoryRequest) (*v1.BigNum, error)
+	// DisableMetadataSchema 批量禁用知识元数据Schema
+	DisableMetadataSchema(context.Context, *MultiMetadataSchemaRequest) (*v1.BigNum, error)
+	// DisableOntologyAgentBinding 批量禁用本体智能体绑定
+	DisableOntologyAgentBinding(context.Context, *MultiOntologyAgentBindingRequest) (*v1.BigNum, error)
+	// DisableSkill 批量禁用AI技能
+	DisableSkill(context.Context, *MultiSkillRequest) (*v1.BigNum, error)
+	// DisableVoiceTone 批量禁用语音音色
+	DisableVoiceTone(context.Context, *MultiVoiceToneRequest) (*v1.BigNum, error)
+	// EditAgentDraft 完整编辑当前草稿
+	EditAgentDraft(context.Context, *EditAgentDraftRequest) (*AgentDetailReply, error)
+	// EditAiWorkflowDraft 完整编辑当前草稿
+	EditAiWorkflowDraft(context.Context, *EditAiWorkflowDraftRequest) (*AiWorkflowDetailReply, error)
+	// EditDigitalHuman 编辑数字人形象
+	EditDigitalHuman(context.Context, *EditDigitalHumanRequest) (*DigitalHumanDetailReply, error)
+	// EditLibrary 编辑知识库
+	EditLibrary(context.Context, *EditLibraryRequest) (*LibraryDetailReply, error)
+	// EditLibraryCategory 编辑知识库分类
+	EditLibraryCategory(context.Context, *EditLibraryCategoryRequest) (*LibraryCategoryDetailReply, error)
+	// EditMetadataSchema 编辑知识元数据Schema
+	EditMetadataSchema(context.Context, *EditMetadataSchemaRequest) (*MetadataSchemaDetailReply, error)
+	// EditModelDraft 完整编辑当前草稿
+	EditModelDraft(context.Context, *EditModelDraftRequest) (*ModelDetailReply, error)
+	// EditProviderDraft 完整编辑当前草稿
+	EditProviderDraft(context.Context, *EditProviderDraftRequest) (*ProviderDetailReply, error)
+	// EditSkillDraft 完整编辑当前草稿
+	EditSkillDraft(context.Context, *EditSkillDraftRequest) (*SkillDetailReply, error)
+	// EditSpeechConfig 编辑语音供应商配置
+	EditSpeechConfig(context.Context, *EditSpeechConfigRequest) (*SpeechConfigDetailReply, error)
+	// EditVoiceTone 编辑语音音色
+	EditVoiceTone(context.Context, *EditVoiceToneRequest) (*VoiceToneDetailReply, error)
+	// EnableAiWorkflow 批量启用AI工作流
+	EnableAiWorkflow(context.Context, *MultiAiWorkflowRequest) (*v1.BigNum, error)
+	// EnableDigitalHuman 批量启用数字人形象
+	EnableDigitalHuman(context.Context, *MultiDigitalHumanRequest) (*v1.BigNum, error)
+	// EnableDoc 批量启用知识库文档
+	EnableDoc(context.Context, *MultiDocRequest) (*v1.BigNum, error)
+	// EnableLibrary 批量启用知识库
+	EnableLibrary(context.Context, *MultiLibraryRequest) (*v1.BigNum, error)
+	// EnableLibraryCategory 批量启用知识库分类
+	EnableLibraryCategory(context.Context, *MultiLibraryCategoryRequest) (*v1.BigNum, error)
+	// EnableMetadataSchema 批量启用知识元数据Schema
+	EnableMetadataSchema(context.Context, *MultiMetadataSchemaRequest) (*v1.BigNum, error)
+	// EnableOntologyAgentBinding 批量启用本体智能体绑定
+	EnableOntologyAgentBinding(context.Context, *MultiOntologyAgentBindingRequest) (*v1.BigNum, error)
+	// EnableSkill 批量启用AI技能
+	EnableSkill(context.Context, *MultiSkillRequest) (*v1.BigNum, error)
+	// EnableVoiceTone 批量启用语音音色
+	EnableVoiceTone(context.Context, *MultiVoiceToneRequest) (*v1.BigNum, error)
 	// Health 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
+	// ListAgentVersion 获取Agent版本列表
+	ListAgentVersion(context.Context, *ListAgentVersionRequest) (*AgentVersionListReply, error)
+	// ListAiWorkflow 获取AI工作流列表
+	ListAiWorkflow(context.Context, *ListAiWorkflowRequest) (*AiWorkflowListReply, error)
+	// ListAiWorkflowVersion 获取AI工作流版本列表
+	ListAiWorkflowVersion(context.Context, *ListAiWorkflowVersionRequest) (*AiWorkflowVersionListReply, error)
+	// ListDigitalHuman 获取数字人形象列表
+	ListDigitalHuman(context.Context, *ListDigitalHumanRequest) (*DigitalHumanListReply, error)
+	// ListDoc 获取知识库文档列表
+	ListDoc(context.Context, *ListDocRequest) (*DocListReply, error)
+	// ListLibrary 获取知识库列表
+	ListLibrary(context.Context, *ListLibraryRequest) (*LibraryListReply, error)
+	// ListLibraryCategory 获取知识库分类列表
+	ListLibraryCategory(context.Context, *ListLibraryCategoryRequest) (*LibraryCategoryListReply, error)
+	// ListMetadataSchema 获取知识元数据Schema列表
+	ListMetadataSchema(context.Context, *ListMetadataSchemaRequest) (*MetadataSchemaListReply, error)
+	// ListModelVersion 获取模型版本列表
+	ListModelVersion(context.Context, *ListModelVersionRequest) (*ModelVersionListReply, error)
+	// ListOntologyAgentBinding 获取本体智能体绑定列表
+	ListOntologyAgentBinding(context.Context, *ListOntologyAgentBindingRequest) (*OntologyAgentBindingListReply, error)
+	// ListProviderVersion 获取供应商版本列表
+	ListProviderVersion(context.Context, *ListProviderVersionRequest) (*ProviderVersionListReply, error)
+	// ListSkill 获取AI技能列表
+	ListSkill(context.Context, *ListSkillRequest) (*SkillListReply, error)
+	// ListSkillVersion 获取AI技能版本列表
+	ListSkillVersion(context.Context, *ListSkillVersionRequest) (*SkillVersionListReply, error)
+	// ListSpeechConfig 获取语音供应商配置列表
+	ListSpeechConfig(context.Context, *ListSpeechConfigRequest) (*SpeechConfigListReply, error)
+	// ListVoiceTone 获取语音音色列表
+	ListVoiceTone(context.Context, *ListVoiceToneRequest) (*VoiceToneListReply, error)
+	// PublishAgentDraft 发布当前草稿
+	PublishAgentDraft(context.Context, *PublishAgentDraftRequest) (*AgentDetailReply, error)
+	// PublishAiWorkflowDraft 发布当前草稿
+	PublishAiWorkflowDraft(context.Context, *PublishAiWorkflowDraftRequest) (*AiWorkflowDetailReply, error)
+	// PublishModelDraft 发布当前草稿
+	PublishModelDraft(context.Context, *PublishModelDraftRequest) (*ModelDetailReply, error)
+	// PublishProviderDraft 发布当前草稿
+	PublishProviderDraft(context.Context, *PublishProviderDraftRequest) (*ProviderDetailReply, error)
+	// PublishSkillDraft 发布当前草稿
+	PublishSkillDraft(context.Context, *PublishSkillDraftRequest) (*SkillDetailReply, error)
+	// RestoreAgent 恢复Agent归档
+	RestoreAgent(context.Context, *RestoreAgentRequest) (*AgentDetailReply, error)
+	// RestoreAiWorkflow 恢复AI工作流归档
+	RestoreAiWorkflow(context.Context, *RestoreAiWorkflowRequest) (*AiWorkflowDetailReply, error)
+	// RestoreDigitalHuman 恢复数字人形象归档
+	RestoreDigitalHuman(context.Context, *RestoreDigitalHumanRequest) (*DigitalHumanDetailReply, error)
+	// RestoreLibrary 恢复知识库归档
+	RestoreLibrary(context.Context, *RestoreLibraryRequest) (*LibraryDetailReply, error)
+	// RestoreModel 恢复模型归档
+	RestoreModel(context.Context, *RestoreModelRequest) (*ModelDetailReply, error)
+	// RestoreProvider 恢复供应商归档
+	RestoreProvider(context.Context, *RestoreProviderRequest) (*ProviderDetailReply, error)
+	// RestoreSkill 恢复AI技能归档
+	RestoreSkill(context.Context, *RestoreSkillRequest) (*SkillDetailReply, error)
+	// RestoreSpeechConfig 恢复语音供应商配置归档
+	RestoreSpeechConfig(context.Context, *RestoreSpeechConfigRequest) (*SpeechConfigDetailReply, error)
+	// RestoreVoiceTone 恢复语音音色归档
+	RestoreVoiceTone(context.Context, *RestoreVoiceToneRequest) (*VoiceToneDetailReply, error)
 }
 
 func RegisterSharedAiManageHTTPServer(s *http.Server, srv SharedAiManageHTTPServer) {
 	r := s.Route("/")
 	r.Handle("GET", "/api/shared/ai/manage/health", _SharedAiManage_Health1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/agent/restore", _SharedAiManage_RestoreAgent0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/ai/manage/agent/detail", _SharedAiManage_DetailAgent0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/agent/del", _SharedAiManage_DelAgent0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/agent/add", _SharedAiManage_AddAgent0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/agent/addDraft", _SharedAiManage_AddAgentDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/agent/editDraft", _SharedAiManage_EditAgentDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/agent/publishDraft", _SharedAiManage_PublishAgentDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/agent/delDraft", _SharedAiManage_DelAgentDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/agent/deprecateVersion", _SharedAiManage_DeprecateAgentVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/agent/activateVersion", _SharedAiManage_ActivateAgentVersion0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/ai/manage/agentVersion/detail", _SharedAiManage_DetailAgentVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/agentVersion/list", _SharedAiManage_ListAgentVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/aiWorkflow/restore", _SharedAiManage_RestoreAiWorkflow0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/ai/manage/aiWorkflow/detail", _SharedAiManage_DetailAiWorkflow0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/aiWorkflow/del", _SharedAiManage_DelAiWorkflow0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/aiWorkflow/list", _SharedAiManage_ListAiWorkflow0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/aiWorkflow/enable", _SharedAiManage_EnableAiWorkflow0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/aiWorkflow/disable", _SharedAiManage_DisableAiWorkflow0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/aiWorkflow/add", _SharedAiManage_AddAiWorkflow0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/aiWorkflow/addDraft", _SharedAiManage_AddAiWorkflowDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/aiWorkflow/editDraft", _SharedAiManage_EditAiWorkflowDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/aiWorkflow/publishDraft", _SharedAiManage_PublishAiWorkflowDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/aiWorkflow/delDraft", _SharedAiManage_DelAiWorkflowDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/aiWorkflow/deprecateVersion", _SharedAiManage_DeprecateAiWorkflowVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/aiWorkflow/activateVersion", _SharedAiManage_ActivateAiWorkflowVersion0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/ai/manage/aiWorkflowVersion/detail", _SharedAiManage_DetailAiWorkflowVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/aiWorkflowVersion/list", _SharedAiManage_ListAiWorkflowVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/digitalHuman/restore", _SharedAiManage_RestoreDigitalHuman0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/digitalHuman/add", _SharedAiManage_AddDigitalHuman0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/digitalHuman/edit", _SharedAiManage_EditDigitalHuman0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/ai/manage/digitalHuman/detail", _SharedAiManage_DetailDigitalHuman0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/digitalHuman/del", _SharedAiManage_DelDigitalHuman0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/digitalHuman/list", _SharedAiManage_ListDigitalHuman0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/digitalHuman/enable", _SharedAiManage_EnableDigitalHuman0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/digitalHuman/disable", _SharedAiManage_DisableDigitalHuman0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/ai/manage/doc/detail", _SharedAiManage_DetailDoc0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/doc/del", _SharedAiManage_DelDoc0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/doc/list", _SharedAiManage_ListDoc0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/doc/enable", _SharedAiManage_EnableDoc0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/doc/disable", _SharedAiManage_DisableDoc0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/library/restore", _SharedAiManage_RestoreLibrary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/library/add", _SharedAiManage_AddLibrary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/library/edit", _SharedAiManage_EditLibrary0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/ai/manage/library/detail", _SharedAiManage_DetailLibrary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/library/del", _SharedAiManage_DelLibrary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/library/list", _SharedAiManage_ListLibrary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/library/enable", _SharedAiManage_EnableLibrary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/library/disable", _SharedAiManage_DisableLibrary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/libraryCategory/add", _SharedAiManage_AddLibraryCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/libraryCategory/edit", _SharedAiManage_EditLibraryCategory0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/ai/manage/libraryCategory/detail", _SharedAiManage_DetailLibraryCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/libraryCategory/del", _SharedAiManage_DelLibraryCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/libraryCategory/list", _SharedAiManage_ListLibraryCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/libraryCategory/all", _SharedAiManage_AllLibraryCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/libraryCategory/enable", _SharedAiManage_EnableLibraryCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/libraryCategory/disable", _SharedAiManage_DisableLibraryCategory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/metadataSchema/add", _SharedAiManage_AddMetadataSchema0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/metadataSchema/edit", _SharedAiManage_EditMetadataSchema0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/ai/manage/metadataSchema/detail", _SharedAiManage_DetailMetadataSchema0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/metadataSchema/del", _SharedAiManage_DelMetadataSchema0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/metadataSchema/list", _SharedAiManage_ListMetadataSchema0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/metadataSchema/all", _SharedAiManage_AllMetadataSchema0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/metadataSchema/enable", _SharedAiManage_EnableMetadataSchema0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/metadataSchema/disable", _SharedAiManage_DisableMetadataSchema0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/model/restore", _SharedAiManage_RestoreModel0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/ai/manage/model/detail", _SharedAiManage_DetailModel0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/model/del", _SharedAiManage_DelModel0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/model/add", _SharedAiManage_AddModel0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/model/addDraft", _SharedAiManage_AddModelDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/model/editDraft", _SharedAiManage_EditModelDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/model/publishDraft", _SharedAiManage_PublishModelDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/model/delDraft", _SharedAiManage_DelModelDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/model/deprecateVersion", _SharedAiManage_DeprecateModelVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/model/activateVersion", _SharedAiManage_ActivateModelVersion0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/ai/manage/modelVersion/detail", _SharedAiManage_DetailModelVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/modelVersion/list", _SharedAiManage_ListModelVersion0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/ai/manage/ontologyAgentBinding/detail", _SharedAiManage_DetailOntologyAgentBinding0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/ontologyAgentBinding/del", _SharedAiManage_DelOntologyAgentBinding0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/ontologyAgentBinding/list", _SharedAiManage_ListOntologyAgentBinding0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/ontologyAgentBinding/enable", _SharedAiManage_EnableOntologyAgentBinding0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/ontologyAgentBinding/disable", _SharedAiManage_DisableOntologyAgentBinding0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/provider/restore", _SharedAiManage_RestoreProvider0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/ai/manage/provider/detail", _SharedAiManage_DetailProvider0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/provider/del", _SharedAiManage_DelProvider0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/provider/add", _SharedAiManage_AddProvider0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/provider/addDraft", _SharedAiManage_AddProviderDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/provider/editDraft", _SharedAiManage_EditProviderDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/provider/publishDraft", _SharedAiManage_PublishProviderDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/provider/delDraft", _SharedAiManage_DelProviderDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/provider/deprecateVersion", _SharedAiManage_DeprecateProviderVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/provider/activateVersion", _SharedAiManage_ActivateProviderVersion0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/ai/manage/providerVersion/detail", _SharedAiManage_DetailProviderVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/providerVersion/list", _SharedAiManage_ListProviderVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/skill/restore", _SharedAiManage_RestoreSkill0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/ai/manage/skill/detail", _SharedAiManage_DetailSkill0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/skill/del", _SharedAiManage_DelSkill0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/skill/list", _SharedAiManage_ListSkill0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/skill/enable", _SharedAiManage_EnableSkill0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/skill/disable", _SharedAiManage_DisableSkill0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/skill/add", _SharedAiManage_AddSkill0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/skill/addDraft", _SharedAiManage_AddSkillDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/skill/editDraft", _SharedAiManage_EditSkillDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/skill/publishDraft", _SharedAiManage_PublishSkillDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/skill/delDraft", _SharedAiManage_DelSkillDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/skill/deprecateVersion", _SharedAiManage_DeprecateSkillVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/skill/activateVersion", _SharedAiManage_ActivateSkillVersion0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/ai/manage/skillVersion/detail", _SharedAiManage_DetailSkillVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/skillVersion/list", _SharedAiManage_ListSkillVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/speechConfig/restore", _SharedAiManage_RestoreSpeechConfig0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/speechConfig/add", _SharedAiManage_AddSpeechConfig0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/speechConfig/edit", _SharedAiManage_EditSpeechConfig0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/ai/manage/speechConfig/detail", _SharedAiManage_DetailSpeechConfig0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/speechConfig/del", _SharedAiManage_DelSpeechConfig0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/speechConfig/list", _SharedAiManage_ListSpeechConfig0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/voiceTone/restore", _SharedAiManage_RestoreVoiceTone0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/voiceTone/add", _SharedAiManage_AddVoiceTone0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/voiceTone/edit", _SharedAiManage_EditVoiceTone0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/ai/manage/voiceTone/detail", _SharedAiManage_DetailVoiceTone0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/voiceTone/del", _SharedAiManage_DelVoiceTone0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/voiceTone/list", _SharedAiManage_ListVoiceTone0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/voiceTone/enable", _SharedAiManage_EnableVoiceTone0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/voiceTone/disable", _SharedAiManage_DisableVoiceTone0_HTTP_Handler(srv))
 }
 
 func _SharedAiManage_Health1_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
@@ -50,9 +538,2571 @@ func _SharedAiManage_Health1_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx
 	}
 }
 
+func _SharedAiManage_RestoreAgent0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RestoreAgentRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageRestoreAgent)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreAgent(ctx, req.(*RestoreAgentRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AgentDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DetailAgent0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneAgentRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDetailAgent)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailAgent(ctx, req.(*OneAgentRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AgentDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DelAgent0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiAgentRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDelAgent)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelAgent(ctx, req.(*MultiAgentRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_AddAgent0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddAgentRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageAddAgent)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddAgent(ctx, req.(*AddAgentRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AgentDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_AddAgentDraft0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddAgentDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageAddAgentDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddAgentDraft(ctx, req.(*AddAgentDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AgentDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_EditAgentDraft0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditAgentDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageEditAgentDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditAgentDraft(ctx, req.(*EditAgentDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AgentDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_PublishAgentDraft0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PublishAgentDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManagePublishAgentDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PublishAgentDraft(ctx, req.(*PublishAgentDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AgentDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DelAgentDraft0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DelAgentDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDelAgentDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelAgentDraft(ctx, req.(*DelAgentDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AgentDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DeprecateAgentVersion0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneAgentVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDeprecateAgentVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DeprecateAgentVersion(ctx, req.(*OneAgentVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AgentDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_ActivateAgentVersion0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ActivateAgentVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageActivateAgentVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ActivateAgentVersion(ctx, req.(*ActivateAgentVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AgentDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DetailAgentVersion0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneAgentVersionRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDetailAgentVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailAgentVersion(ctx, req.(*OneAgentVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AgentVersionDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_ListAgentVersion0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListAgentVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageListAgentVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListAgentVersion(ctx, req.(*ListAgentVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AgentVersionListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_RestoreAiWorkflow0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RestoreAiWorkflowRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageRestoreAiWorkflow)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreAiWorkflow(ctx, req.(*RestoreAiWorkflowRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiWorkflowDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DetailAiWorkflow0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneAiWorkflowRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDetailAiWorkflow)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailAiWorkflow(ctx, req.(*OneAiWorkflowRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiWorkflowDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DelAiWorkflow0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiAiWorkflowRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDelAiWorkflow)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelAiWorkflow(ctx, req.(*MultiAiWorkflowRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_ListAiWorkflow0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListAiWorkflowRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageListAiWorkflow)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListAiWorkflow(ctx, req.(*ListAiWorkflowRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiWorkflowListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_EnableAiWorkflow0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiAiWorkflowRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageEnableAiWorkflow)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EnableAiWorkflow(ctx, req.(*MultiAiWorkflowRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DisableAiWorkflow0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiAiWorkflowRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDisableAiWorkflow)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DisableAiWorkflow(ctx, req.(*MultiAiWorkflowRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_AddAiWorkflow0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddAiWorkflowRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageAddAiWorkflow)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddAiWorkflow(ctx, req.(*AddAiWorkflowRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiWorkflowDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_AddAiWorkflowDraft0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddAiWorkflowDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageAddAiWorkflowDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddAiWorkflowDraft(ctx, req.(*AddAiWorkflowDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiWorkflowDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_EditAiWorkflowDraft0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditAiWorkflowDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageEditAiWorkflowDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditAiWorkflowDraft(ctx, req.(*EditAiWorkflowDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiWorkflowDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_PublishAiWorkflowDraft0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PublishAiWorkflowDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManagePublishAiWorkflowDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PublishAiWorkflowDraft(ctx, req.(*PublishAiWorkflowDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiWorkflowDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DelAiWorkflowDraft0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DelAiWorkflowDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDelAiWorkflowDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelAiWorkflowDraft(ctx, req.(*DelAiWorkflowDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiWorkflowDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DeprecateAiWorkflowVersion0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneAiWorkflowVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDeprecateAiWorkflowVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DeprecateAiWorkflowVersion(ctx, req.(*OneAiWorkflowVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiWorkflowDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_ActivateAiWorkflowVersion0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ActivateAiWorkflowVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageActivateAiWorkflowVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ActivateAiWorkflowVersion(ctx, req.(*ActivateAiWorkflowVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiWorkflowDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DetailAiWorkflowVersion0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneAiWorkflowVersionRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDetailAiWorkflowVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailAiWorkflowVersion(ctx, req.(*OneAiWorkflowVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiWorkflowVersionDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_ListAiWorkflowVersion0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListAiWorkflowVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageListAiWorkflowVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListAiWorkflowVersion(ctx, req.(*ListAiWorkflowVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AiWorkflowVersionListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_RestoreDigitalHuman0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RestoreDigitalHumanRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageRestoreDigitalHuman)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreDigitalHuman(ctx, req.(*RestoreDigitalHumanRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DigitalHumanDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_AddDigitalHuman0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddDigitalHumanRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageAddDigitalHuman)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddDigitalHuman(ctx, req.(*AddDigitalHumanRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DigitalHumanDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_EditDigitalHuman0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditDigitalHumanRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageEditDigitalHuman)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditDigitalHuman(ctx, req.(*EditDigitalHumanRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DigitalHumanDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DetailDigitalHuman0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneDigitalHumanRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDetailDigitalHuman)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailDigitalHuman(ctx, req.(*OneDigitalHumanRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DigitalHumanDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DelDigitalHuman0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiDigitalHumanRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDelDigitalHuman)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelDigitalHuman(ctx, req.(*MultiDigitalHumanRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_ListDigitalHuman0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListDigitalHumanRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageListDigitalHuman)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListDigitalHuman(ctx, req.(*ListDigitalHumanRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DigitalHumanListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_EnableDigitalHuman0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiDigitalHumanRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageEnableDigitalHuman)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EnableDigitalHuman(ctx, req.(*MultiDigitalHumanRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DisableDigitalHuman0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiDigitalHumanRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDisableDigitalHuman)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DisableDigitalHuman(ctx, req.(*MultiDigitalHumanRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DetailDoc0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneDocRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDetailDoc)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailDoc(ctx, req.(*OneDocRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DocDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DelDoc0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiDocRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDelDoc)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelDoc(ctx, req.(*MultiDocRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_ListDoc0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListDocRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageListDoc)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListDoc(ctx, req.(*ListDocRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DocListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_EnableDoc0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiDocRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageEnableDoc)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EnableDoc(ctx, req.(*MultiDocRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DisableDoc0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiDocRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDisableDoc)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DisableDoc(ctx, req.(*MultiDocRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_RestoreLibrary0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RestoreLibraryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageRestoreLibrary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreLibrary(ctx, req.(*RestoreLibraryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*LibraryDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_AddLibrary0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddLibraryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageAddLibrary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddLibrary(ctx, req.(*AddLibraryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*LibraryDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_EditLibrary0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditLibraryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageEditLibrary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditLibrary(ctx, req.(*EditLibraryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*LibraryDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DetailLibrary0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneLibraryRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDetailLibrary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailLibrary(ctx, req.(*OneLibraryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*LibraryDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DelLibrary0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiLibraryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDelLibrary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelLibrary(ctx, req.(*MultiLibraryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_ListLibrary0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListLibraryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageListLibrary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListLibrary(ctx, req.(*ListLibraryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*LibraryListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_EnableLibrary0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiLibraryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageEnableLibrary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EnableLibrary(ctx, req.(*MultiLibraryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DisableLibrary0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiLibraryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDisableLibrary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DisableLibrary(ctx, req.(*MultiLibraryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_AddLibraryCategory0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddLibraryCategoryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageAddLibraryCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddLibraryCategory(ctx, req.(*AddLibraryCategoryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*LibraryCategoryDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_EditLibraryCategory0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditLibraryCategoryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageEditLibraryCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditLibraryCategory(ctx, req.(*EditLibraryCategoryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*LibraryCategoryDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DetailLibraryCategory0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneLibraryCategoryRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDetailLibraryCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailLibraryCategory(ctx, req.(*OneLibraryCategoryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*LibraryCategoryDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DelLibraryCategory0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiLibraryCategoryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDelLibraryCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelLibraryCategory(ctx, req.(*MultiLibraryCategoryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_ListLibraryCategory0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListLibraryCategoryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageListLibraryCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListLibraryCategory(ctx, req.(*ListLibraryCategoryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*LibraryCategoryListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_AllLibraryCategory0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AllLibraryCategoryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageAllLibraryCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AllLibraryCategory(ctx, req.(*AllLibraryCategoryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*LibraryCategoryMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_EnableLibraryCategory0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiLibraryCategoryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageEnableLibraryCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EnableLibraryCategory(ctx, req.(*MultiLibraryCategoryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DisableLibraryCategory0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiLibraryCategoryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDisableLibraryCategory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DisableLibraryCategory(ctx, req.(*MultiLibraryCategoryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_AddMetadataSchema0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddMetadataSchemaRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageAddMetadataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddMetadataSchema(ctx, req.(*AddMetadataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*MetadataSchemaDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_EditMetadataSchema0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditMetadataSchemaRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageEditMetadataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditMetadataSchema(ctx, req.(*EditMetadataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*MetadataSchemaDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DetailMetadataSchema0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneMetadataSchemaRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDetailMetadataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailMetadataSchema(ctx, req.(*OneMetadataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*MetadataSchemaDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DelMetadataSchema0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiMetadataSchemaRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDelMetadataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelMetadataSchema(ctx, req.(*MultiMetadataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_ListMetadataSchema0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListMetadataSchemaRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageListMetadataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListMetadataSchema(ctx, req.(*ListMetadataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*MetadataSchemaListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_AllMetadataSchema0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AllMetadataSchemaRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageAllMetadataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AllMetadataSchema(ctx, req.(*AllMetadataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*MetadataSchemaMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_EnableMetadataSchema0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiMetadataSchemaRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageEnableMetadataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EnableMetadataSchema(ctx, req.(*MultiMetadataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DisableMetadataSchema0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiMetadataSchemaRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDisableMetadataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DisableMetadataSchema(ctx, req.(*MultiMetadataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_RestoreModel0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RestoreModelRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageRestoreModel)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreModel(ctx, req.(*RestoreModelRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ModelDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DetailModel0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneModelRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDetailModel)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailModel(ctx, req.(*OneModelRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ModelDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DelModel0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiModelRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDelModel)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelModel(ctx, req.(*MultiModelRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_AddModel0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddModelRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageAddModel)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddModel(ctx, req.(*AddModelRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ModelDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_AddModelDraft0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddModelDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageAddModelDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddModelDraft(ctx, req.(*AddModelDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ModelDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_EditModelDraft0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditModelDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageEditModelDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditModelDraft(ctx, req.(*EditModelDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ModelDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_PublishModelDraft0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PublishModelDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManagePublishModelDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PublishModelDraft(ctx, req.(*PublishModelDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ModelDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DelModelDraft0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DelModelDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDelModelDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelModelDraft(ctx, req.(*DelModelDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ModelDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DeprecateModelVersion0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneModelVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDeprecateModelVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DeprecateModelVersion(ctx, req.(*OneModelVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ModelDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_ActivateModelVersion0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ActivateModelVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageActivateModelVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ActivateModelVersion(ctx, req.(*ActivateModelVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ModelDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DetailModelVersion0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneModelVersionRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDetailModelVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailModelVersion(ctx, req.(*OneModelVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ModelVersionDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_ListModelVersion0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListModelVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageListModelVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListModelVersion(ctx, req.(*ListModelVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ModelVersionListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DetailOntologyAgentBinding0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneOntologyAgentBindingRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDetailOntologyAgentBinding)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailOntologyAgentBinding(ctx, req.(*OneOntologyAgentBindingRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*OntologyAgentBindingDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DelOntologyAgentBinding0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiOntologyAgentBindingRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDelOntologyAgentBinding)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelOntologyAgentBinding(ctx, req.(*MultiOntologyAgentBindingRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_ListOntologyAgentBinding0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListOntologyAgentBindingRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageListOntologyAgentBinding)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListOntologyAgentBinding(ctx, req.(*ListOntologyAgentBindingRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*OntologyAgentBindingListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_EnableOntologyAgentBinding0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiOntologyAgentBindingRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageEnableOntologyAgentBinding)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EnableOntologyAgentBinding(ctx, req.(*MultiOntologyAgentBindingRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DisableOntologyAgentBinding0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiOntologyAgentBindingRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDisableOntologyAgentBinding)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DisableOntologyAgentBinding(ctx, req.(*MultiOntologyAgentBindingRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_RestoreProvider0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RestoreProviderRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageRestoreProvider)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreProvider(ctx, req.(*RestoreProviderRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ProviderDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DetailProvider0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneProviderRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDetailProvider)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailProvider(ctx, req.(*OneProviderRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ProviderDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DelProvider0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiProviderRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDelProvider)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelProvider(ctx, req.(*MultiProviderRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_AddProvider0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddProviderRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageAddProvider)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddProvider(ctx, req.(*AddProviderRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ProviderDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_AddProviderDraft0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddProviderDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageAddProviderDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddProviderDraft(ctx, req.(*AddProviderDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ProviderDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_EditProviderDraft0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditProviderDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageEditProviderDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditProviderDraft(ctx, req.(*EditProviderDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ProviderDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_PublishProviderDraft0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PublishProviderDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManagePublishProviderDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PublishProviderDraft(ctx, req.(*PublishProviderDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ProviderDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DelProviderDraft0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DelProviderDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDelProviderDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelProviderDraft(ctx, req.(*DelProviderDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ProviderDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DeprecateProviderVersion0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneProviderVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDeprecateProviderVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DeprecateProviderVersion(ctx, req.(*OneProviderVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ProviderDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_ActivateProviderVersion0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ActivateProviderVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageActivateProviderVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ActivateProviderVersion(ctx, req.(*ActivateProviderVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ProviderDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DetailProviderVersion0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneProviderVersionRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDetailProviderVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailProviderVersion(ctx, req.(*OneProviderVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ProviderVersionDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_ListProviderVersion0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListProviderVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageListProviderVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListProviderVersion(ctx, req.(*ListProviderVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ProviderVersionListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_RestoreSkill0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RestoreSkillRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageRestoreSkill)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreSkill(ctx, req.(*RestoreSkillRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SkillDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DetailSkill0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneSkillRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDetailSkill)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailSkill(ctx, req.(*OneSkillRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SkillDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DelSkill0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiSkillRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDelSkill)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelSkill(ctx, req.(*MultiSkillRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_ListSkill0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListSkillRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageListSkill)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListSkill(ctx, req.(*ListSkillRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SkillListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_EnableSkill0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiSkillRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageEnableSkill)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EnableSkill(ctx, req.(*MultiSkillRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DisableSkill0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiSkillRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDisableSkill)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DisableSkill(ctx, req.(*MultiSkillRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_AddSkill0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddSkillRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageAddSkill)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddSkill(ctx, req.(*AddSkillRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SkillDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_AddSkillDraft0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddSkillDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageAddSkillDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddSkillDraft(ctx, req.(*AddSkillDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SkillDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_EditSkillDraft0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditSkillDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageEditSkillDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditSkillDraft(ctx, req.(*EditSkillDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SkillDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_PublishSkillDraft0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PublishSkillDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManagePublishSkillDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PublishSkillDraft(ctx, req.(*PublishSkillDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SkillDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DelSkillDraft0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DelSkillDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDelSkillDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelSkillDraft(ctx, req.(*DelSkillDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SkillDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DeprecateSkillVersion0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneSkillVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDeprecateSkillVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DeprecateSkillVersion(ctx, req.(*OneSkillVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SkillDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_ActivateSkillVersion0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ActivateSkillVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageActivateSkillVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ActivateSkillVersion(ctx, req.(*ActivateSkillVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SkillDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DetailSkillVersion0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneSkillVersionRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDetailSkillVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailSkillVersion(ctx, req.(*OneSkillVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SkillVersionDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_ListSkillVersion0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListSkillVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageListSkillVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListSkillVersion(ctx, req.(*ListSkillVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SkillVersionListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_RestoreSpeechConfig0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RestoreSpeechConfigRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageRestoreSpeechConfig)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreSpeechConfig(ctx, req.(*RestoreSpeechConfigRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SpeechConfigDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_AddSpeechConfig0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddSpeechConfigRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageAddSpeechConfig)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddSpeechConfig(ctx, req.(*AddSpeechConfigRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SpeechConfigDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_EditSpeechConfig0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditSpeechConfigRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageEditSpeechConfig)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditSpeechConfig(ctx, req.(*EditSpeechConfigRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SpeechConfigDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DetailSpeechConfig0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneSpeechConfigRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDetailSpeechConfig)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailSpeechConfig(ctx, req.(*OneSpeechConfigRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SpeechConfigDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DelSpeechConfig0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiSpeechConfigRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDelSpeechConfig)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelSpeechConfig(ctx, req.(*MultiSpeechConfigRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_ListSpeechConfig0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListSpeechConfigRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageListSpeechConfig)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListSpeechConfig(ctx, req.(*ListSpeechConfigRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SpeechConfigListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_RestoreVoiceTone0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RestoreVoiceToneRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageRestoreVoiceTone)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreVoiceTone(ctx, req.(*RestoreVoiceToneRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*VoiceToneDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_AddVoiceTone0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddVoiceToneRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageAddVoiceTone)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddVoiceTone(ctx, req.(*AddVoiceToneRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*VoiceToneDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_EditVoiceTone0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditVoiceToneRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageEditVoiceTone)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditVoiceTone(ctx, req.(*EditVoiceToneRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*VoiceToneDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DetailVoiceTone0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneVoiceToneRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDetailVoiceTone)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailVoiceTone(ctx, req.(*OneVoiceToneRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*VoiceToneDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DelVoiceTone0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiVoiceToneRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDelVoiceTone)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelVoiceTone(ctx, req.(*MultiVoiceToneRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_ListVoiceTone0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListVoiceToneRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageListVoiceTone)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListVoiceTone(ctx, req.(*ListVoiceToneRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*VoiceToneListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_EnableVoiceTone0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiVoiceToneRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageEnableVoiceTone)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EnableVoiceTone(ctx, req.(*MultiVoiceToneRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManage_DisableVoiceTone0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiVoiceToneRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManageDisableVoiceTone)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DisableVoiceTone(ctx, req.(*MultiVoiceToneRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
 type SharedAiManageHTTPClient interface {
+	// ActivateAgentVersion 激活历史发布版本，保留原修订号和当前草稿
+	ActivateAgentVersion(ctx context.Context, req *ActivateAgentVersionRequest, opts ...http.CallOption) (rsp *AgentDetailReply, err error)
+	// ActivateAiWorkflowVersion 激活历史发布版本，保留原修订号和当前草稿
+	ActivateAiWorkflowVersion(ctx context.Context, req *ActivateAiWorkflowVersionRequest, opts ...http.CallOption) (rsp *AiWorkflowDetailReply, err error)
+	// ActivateModelVersion 激活历史发布版本，保留原修订号和当前草稿
+	ActivateModelVersion(ctx context.Context, req *ActivateModelVersionRequest, opts ...http.CallOption) (rsp *ModelDetailReply, err error)
+	// ActivateProviderVersion 激活历史发布版本，保留原修订号和当前草稿
+	ActivateProviderVersion(ctx context.Context, req *ActivateProviderVersionRequest, opts ...http.CallOption) (rsp *ProviderDetailReply, err error)
+	// ActivateSkillVersion 激活历史发布版本，保留原修订号和当前草稿
+	ActivateSkillVersion(ctx context.Context, req *ActivateSkillVersionRequest, opts ...http.CallOption) (rsp *SkillDetailReply, err error)
+	// AddAgent 创建资源及首个草稿
+	AddAgent(ctx context.Context, req *AddAgentRequest, opts ...http.CallOption) (rsp *AgentDetailReply, err error)
+	// AddAgentDraft 创建或克隆新草稿
+	AddAgentDraft(ctx context.Context, req *AddAgentDraftRequest, opts ...http.CallOption) (rsp *AgentDetailReply, err error)
+	// AddAiWorkflow 创建资源及首个草稿
+	AddAiWorkflow(ctx context.Context, req *AddAiWorkflowRequest, opts ...http.CallOption) (rsp *AiWorkflowDetailReply, err error)
+	// AddAiWorkflowDraft 创建或克隆新草稿
+	AddAiWorkflowDraft(ctx context.Context, req *AddAiWorkflowDraftRequest, opts ...http.CallOption) (rsp *AiWorkflowDetailReply, err error)
+	// AddDigitalHuman 添加数字人形象
+	AddDigitalHuman(ctx context.Context, req *AddDigitalHumanRequest, opts ...http.CallOption) (rsp *DigitalHumanDetailReply, err error)
+	// AddLibrary 添加知识库
+	AddLibrary(ctx context.Context, req *AddLibraryRequest, opts ...http.CallOption) (rsp *LibraryDetailReply, err error)
+	// AddLibraryCategory 添加知识库分类
+	AddLibraryCategory(ctx context.Context, req *AddLibraryCategoryRequest, opts ...http.CallOption) (rsp *LibraryCategoryDetailReply, err error)
+	// AddMetadataSchema 添加知识元数据Schema
+	AddMetadataSchema(ctx context.Context, req *AddMetadataSchemaRequest, opts ...http.CallOption) (rsp *MetadataSchemaDetailReply, err error)
+	// AddModel 创建资源及首个草稿
+	AddModel(ctx context.Context, req *AddModelRequest, opts ...http.CallOption) (rsp *ModelDetailReply, err error)
+	// AddModelDraft 创建或克隆新草稿
+	AddModelDraft(ctx context.Context, req *AddModelDraftRequest, opts ...http.CallOption) (rsp *ModelDetailReply, err error)
+	// AddProvider 创建资源及首个草稿
+	AddProvider(ctx context.Context, req *AddProviderRequest, opts ...http.CallOption) (rsp *ProviderDetailReply, err error)
+	// AddProviderDraft 创建或克隆新草稿
+	AddProviderDraft(ctx context.Context, req *AddProviderDraftRequest, opts ...http.CallOption) (rsp *ProviderDetailReply, err error)
+	// AddSkill 创建资源及首个草稿
+	AddSkill(ctx context.Context, req *AddSkillRequest, opts ...http.CallOption) (rsp *SkillDetailReply, err error)
+	// AddSkillDraft 创建或克隆新草稿
+	AddSkillDraft(ctx context.Context, req *AddSkillDraftRequest, opts ...http.CallOption) (rsp *SkillDetailReply, err error)
+	// AddSpeechConfig 添加语音供应商配置
+	AddSpeechConfig(ctx context.Context, req *AddSpeechConfigRequest, opts ...http.CallOption) (rsp *SpeechConfigDetailReply, err error)
+	// AddVoiceTone 添加语音音色
+	AddVoiceTone(ctx context.Context, req *AddVoiceToneRequest, opts ...http.CallOption) (rsp *VoiceToneDetailReply, err error)
+	// AllLibraryCategory 获取所有知识库分类
+	AllLibraryCategory(ctx context.Context, req *AllLibraryCategoryRequest, opts ...http.CallOption) (rsp *LibraryCategoryMultiReply, err error)
+	// AllMetadataSchema 获取所有知识元数据Schema
+	AllMetadataSchema(ctx context.Context, req *AllMetadataSchemaRequest, opts ...http.CallOption) (rsp *MetadataSchemaMultiReply, err error)
+	// DelAgent 批量删除Agent
+	DelAgent(ctx context.Context, req *MultiAgentRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DelAgentDraft 删除当前草稿
+	DelAgentDraft(ctx context.Context, req *DelAgentDraftRequest, opts ...http.CallOption) (rsp *AgentDetailReply, err error)
+	// DelAiWorkflow 批量删除AI工作流
+	DelAiWorkflow(ctx context.Context, req *MultiAiWorkflowRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DelAiWorkflowDraft 删除当前草稿
+	DelAiWorkflowDraft(ctx context.Context, req *DelAiWorkflowDraftRequest, opts ...http.CallOption) (rsp *AiWorkflowDetailReply, err error)
+	// DelDigitalHuman 批量删除数字人形象
+	DelDigitalHuman(ctx context.Context, req *MultiDigitalHumanRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DelDoc 批量删除知识库文档
+	DelDoc(ctx context.Context, req *MultiDocRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DelLibrary 批量删除知识库
+	DelLibrary(ctx context.Context, req *MultiLibraryRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DelLibraryCategory 批量删除知识库分类
+	DelLibraryCategory(ctx context.Context, req *MultiLibraryCategoryRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DelMetadataSchema 批量删除知识元数据Schema
+	DelMetadataSchema(ctx context.Context, req *MultiMetadataSchemaRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DelModel 批量删除模型
+	DelModel(ctx context.Context, req *MultiModelRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DelModelDraft 删除当前草稿
+	DelModelDraft(ctx context.Context, req *DelModelDraftRequest, opts ...http.CallOption) (rsp *ModelDetailReply, err error)
+	// DelOntologyAgentBinding 批量删除本体智能体绑定
+	DelOntologyAgentBinding(ctx context.Context, req *MultiOntologyAgentBindingRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DelProvider 批量删除供应商
+	DelProvider(ctx context.Context, req *MultiProviderRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DelProviderDraft 删除当前草稿
+	DelProviderDraft(ctx context.Context, req *DelProviderDraftRequest, opts ...http.CallOption) (rsp *ProviderDetailReply, err error)
+	// DelSkill 批量删除AI技能
+	DelSkill(ctx context.Context, req *MultiSkillRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DelSkillDraft 删除当前草稿
+	DelSkillDraft(ctx context.Context, req *DelSkillDraftRequest, opts ...http.CallOption) (rsp *SkillDetailReply, err error)
+	// DelSpeechConfig 批量删除语音供应商配置
+	DelSpeechConfig(ctx context.Context, req *MultiSpeechConfigRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DelVoiceTone 批量删除语音音色
+	DelVoiceTone(ctx context.Context, req *MultiVoiceToneRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DeprecateAgentVersion 废弃历史发布版本
+	DeprecateAgentVersion(ctx context.Context, req *OneAgentVersionRequest, opts ...http.CallOption) (rsp *AgentDetailReply, err error)
+	// DeprecateAiWorkflowVersion 废弃历史发布版本
+	DeprecateAiWorkflowVersion(ctx context.Context, req *OneAiWorkflowVersionRequest, opts ...http.CallOption) (rsp *AiWorkflowDetailReply, err error)
+	// DeprecateModelVersion 废弃历史发布版本
+	DeprecateModelVersion(ctx context.Context, req *OneModelVersionRequest, opts ...http.CallOption) (rsp *ModelDetailReply, err error)
+	// DeprecateProviderVersion 废弃历史发布版本
+	DeprecateProviderVersion(ctx context.Context, req *OneProviderVersionRequest, opts ...http.CallOption) (rsp *ProviderDetailReply, err error)
+	// DeprecateSkillVersion 废弃历史发布版本
+	DeprecateSkillVersion(ctx context.Context, req *OneSkillVersionRequest, opts ...http.CallOption) (rsp *SkillDetailReply, err error)
+	// DetailAgent 获取Agent详情
+	DetailAgent(ctx context.Context, req *OneAgentRequest, opts ...http.CallOption) (rsp *AgentDetailReply, err error)
+	// DetailAgentVersion 获取Agent版本详情
+	DetailAgentVersion(ctx context.Context, req *OneAgentVersionRequest, opts ...http.CallOption) (rsp *AgentVersionDetailReply, err error)
+	// DetailAiWorkflow 获取AI工作流详情
+	DetailAiWorkflow(ctx context.Context, req *OneAiWorkflowRequest, opts ...http.CallOption) (rsp *AiWorkflowDetailReply, err error)
+	// DetailAiWorkflowVersion 获取AI工作流版本详情
+	DetailAiWorkflowVersion(ctx context.Context, req *OneAiWorkflowVersionRequest, opts ...http.CallOption) (rsp *AiWorkflowVersionDetailReply, err error)
+	// DetailDigitalHuman 获取数字人形象详情
+	DetailDigitalHuman(ctx context.Context, req *OneDigitalHumanRequest, opts ...http.CallOption) (rsp *DigitalHumanDetailReply, err error)
+	// DetailDoc 获取知识库文档详情
+	DetailDoc(ctx context.Context, req *OneDocRequest, opts ...http.CallOption) (rsp *DocDetailReply, err error)
+	// DetailLibrary 获取知识库详情
+	DetailLibrary(ctx context.Context, req *OneLibraryRequest, opts ...http.CallOption) (rsp *LibraryDetailReply, err error)
+	// DetailLibraryCategory 获取知识库分类详情
+	DetailLibraryCategory(ctx context.Context, req *OneLibraryCategoryRequest, opts ...http.CallOption) (rsp *LibraryCategoryDetailReply, err error)
+	// DetailMetadataSchema 获取知识元数据Schema详情
+	DetailMetadataSchema(ctx context.Context, req *OneMetadataSchemaRequest, opts ...http.CallOption) (rsp *MetadataSchemaDetailReply, err error)
+	// DetailModel 获取模型详情
+	DetailModel(ctx context.Context, req *OneModelRequest, opts ...http.CallOption) (rsp *ModelDetailReply, err error)
+	// DetailModelVersion 获取模型版本详情
+	DetailModelVersion(ctx context.Context, req *OneModelVersionRequest, opts ...http.CallOption) (rsp *ModelVersionDetailReply, err error)
+	// DetailOntologyAgentBinding 获取本体智能体绑定详情
+	DetailOntologyAgentBinding(ctx context.Context, req *OneOntologyAgentBindingRequest, opts ...http.CallOption) (rsp *OntologyAgentBindingDetailReply, err error)
+	// DetailProvider 获取供应商详情
+	DetailProvider(ctx context.Context, req *OneProviderRequest, opts ...http.CallOption) (rsp *ProviderDetailReply, err error)
+	// DetailProviderVersion 获取供应商版本详情
+	DetailProviderVersion(ctx context.Context, req *OneProviderVersionRequest, opts ...http.CallOption) (rsp *ProviderVersionDetailReply, err error)
+	// DetailSkill 获取AI技能详情
+	DetailSkill(ctx context.Context, req *OneSkillRequest, opts ...http.CallOption) (rsp *SkillDetailReply, err error)
+	// DetailSkillVersion 获取AI技能版本详情
+	DetailSkillVersion(ctx context.Context, req *OneSkillVersionRequest, opts ...http.CallOption) (rsp *SkillVersionDetailReply, err error)
+	// DetailSpeechConfig 获取语音供应商配置详情
+	DetailSpeechConfig(ctx context.Context, req *OneSpeechConfigRequest, opts ...http.CallOption) (rsp *SpeechConfigDetailReply, err error)
+	// DetailVoiceTone 获取语音音色详情
+	DetailVoiceTone(ctx context.Context, req *OneVoiceToneRequest, opts ...http.CallOption) (rsp *VoiceToneDetailReply, err error)
+	// DisableAiWorkflow 批量禁用AI工作流
+	DisableAiWorkflow(ctx context.Context, req *MultiAiWorkflowRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DisableDigitalHuman 批量禁用数字人形象
+	DisableDigitalHuman(ctx context.Context, req *MultiDigitalHumanRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DisableDoc 批量禁用知识库文档
+	DisableDoc(ctx context.Context, req *MultiDocRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DisableLibrary 批量禁用知识库
+	DisableLibrary(ctx context.Context, req *MultiLibraryRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DisableLibraryCategory 批量禁用知识库分类
+	DisableLibraryCategory(ctx context.Context, req *MultiLibraryCategoryRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DisableMetadataSchema 批量禁用知识元数据Schema
+	DisableMetadataSchema(ctx context.Context, req *MultiMetadataSchemaRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DisableOntologyAgentBinding 批量禁用本体智能体绑定
+	DisableOntologyAgentBinding(ctx context.Context, req *MultiOntologyAgentBindingRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DisableSkill 批量禁用AI技能
+	DisableSkill(ctx context.Context, req *MultiSkillRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DisableVoiceTone 批量禁用语音音色
+	DisableVoiceTone(ctx context.Context, req *MultiVoiceToneRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// EditAgentDraft 完整编辑当前草稿
+	EditAgentDraft(ctx context.Context, req *EditAgentDraftRequest, opts ...http.CallOption) (rsp *AgentDetailReply, err error)
+	// EditAiWorkflowDraft 完整编辑当前草稿
+	EditAiWorkflowDraft(ctx context.Context, req *EditAiWorkflowDraftRequest, opts ...http.CallOption) (rsp *AiWorkflowDetailReply, err error)
+	// EditDigitalHuman 编辑数字人形象
+	EditDigitalHuman(ctx context.Context, req *EditDigitalHumanRequest, opts ...http.CallOption) (rsp *DigitalHumanDetailReply, err error)
+	// EditLibrary 编辑知识库
+	EditLibrary(ctx context.Context, req *EditLibraryRequest, opts ...http.CallOption) (rsp *LibraryDetailReply, err error)
+	// EditLibraryCategory 编辑知识库分类
+	EditLibraryCategory(ctx context.Context, req *EditLibraryCategoryRequest, opts ...http.CallOption) (rsp *LibraryCategoryDetailReply, err error)
+	// EditMetadataSchema 编辑知识元数据Schema
+	EditMetadataSchema(ctx context.Context, req *EditMetadataSchemaRequest, opts ...http.CallOption) (rsp *MetadataSchemaDetailReply, err error)
+	// EditModelDraft 完整编辑当前草稿
+	EditModelDraft(ctx context.Context, req *EditModelDraftRequest, opts ...http.CallOption) (rsp *ModelDetailReply, err error)
+	// EditProviderDraft 完整编辑当前草稿
+	EditProviderDraft(ctx context.Context, req *EditProviderDraftRequest, opts ...http.CallOption) (rsp *ProviderDetailReply, err error)
+	// EditSkillDraft 完整编辑当前草稿
+	EditSkillDraft(ctx context.Context, req *EditSkillDraftRequest, opts ...http.CallOption) (rsp *SkillDetailReply, err error)
+	// EditSpeechConfig 编辑语音供应商配置
+	EditSpeechConfig(ctx context.Context, req *EditSpeechConfigRequest, opts ...http.CallOption) (rsp *SpeechConfigDetailReply, err error)
+	// EditVoiceTone 编辑语音音色
+	EditVoiceTone(ctx context.Context, req *EditVoiceToneRequest, opts ...http.CallOption) (rsp *VoiceToneDetailReply, err error)
+	// EnableAiWorkflow 批量启用AI工作流
+	EnableAiWorkflow(ctx context.Context, req *MultiAiWorkflowRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// EnableDigitalHuman 批量启用数字人形象
+	EnableDigitalHuman(ctx context.Context, req *MultiDigitalHumanRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// EnableDoc 批量启用知识库文档
+	EnableDoc(ctx context.Context, req *MultiDocRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// EnableLibrary 批量启用知识库
+	EnableLibrary(ctx context.Context, req *MultiLibraryRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// EnableLibraryCategory 批量启用知识库分类
+	EnableLibraryCategory(ctx context.Context, req *MultiLibraryCategoryRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// EnableMetadataSchema 批量启用知识元数据Schema
+	EnableMetadataSchema(ctx context.Context, req *MultiMetadataSchemaRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// EnableOntologyAgentBinding 批量启用本体智能体绑定
+	EnableOntologyAgentBinding(ctx context.Context, req *MultiOntologyAgentBindingRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// EnableSkill 批量启用AI技能
+	EnableSkill(ctx context.Context, req *MultiSkillRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// EnableVoiceTone 批量启用语音音色
+	EnableVoiceTone(ctx context.Context, req *MultiVoiceToneRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// Health 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	// ListAgentVersion 获取Agent版本列表
+	ListAgentVersion(ctx context.Context, req *ListAgentVersionRequest, opts ...http.CallOption) (rsp *AgentVersionListReply, err error)
+	// ListAiWorkflow 获取AI工作流列表
+	ListAiWorkflow(ctx context.Context, req *ListAiWorkflowRequest, opts ...http.CallOption) (rsp *AiWorkflowListReply, err error)
+	// ListAiWorkflowVersion 获取AI工作流版本列表
+	ListAiWorkflowVersion(ctx context.Context, req *ListAiWorkflowVersionRequest, opts ...http.CallOption) (rsp *AiWorkflowVersionListReply, err error)
+	// ListDigitalHuman 获取数字人形象列表
+	ListDigitalHuman(ctx context.Context, req *ListDigitalHumanRequest, opts ...http.CallOption) (rsp *DigitalHumanListReply, err error)
+	// ListDoc 获取知识库文档列表
+	ListDoc(ctx context.Context, req *ListDocRequest, opts ...http.CallOption) (rsp *DocListReply, err error)
+	// ListLibrary 获取知识库列表
+	ListLibrary(ctx context.Context, req *ListLibraryRequest, opts ...http.CallOption) (rsp *LibraryListReply, err error)
+	// ListLibraryCategory 获取知识库分类列表
+	ListLibraryCategory(ctx context.Context, req *ListLibraryCategoryRequest, opts ...http.CallOption) (rsp *LibraryCategoryListReply, err error)
+	// ListMetadataSchema 获取知识元数据Schema列表
+	ListMetadataSchema(ctx context.Context, req *ListMetadataSchemaRequest, opts ...http.CallOption) (rsp *MetadataSchemaListReply, err error)
+	// ListModelVersion 获取模型版本列表
+	ListModelVersion(ctx context.Context, req *ListModelVersionRequest, opts ...http.CallOption) (rsp *ModelVersionListReply, err error)
+	// ListOntologyAgentBinding 获取本体智能体绑定列表
+	ListOntologyAgentBinding(ctx context.Context, req *ListOntologyAgentBindingRequest, opts ...http.CallOption) (rsp *OntologyAgentBindingListReply, err error)
+	// ListProviderVersion 获取供应商版本列表
+	ListProviderVersion(ctx context.Context, req *ListProviderVersionRequest, opts ...http.CallOption) (rsp *ProviderVersionListReply, err error)
+	// ListSkill 获取AI技能列表
+	ListSkill(ctx context.Context, req *ListSkillRequest, opts ...http.CallOption) (rsp *SkillListReply, err error)
+	// ListSkillVersion 获取AI技能版本列表
+	ListSkillVersion(ctx context.Context, req *ListSkillVersionRequest, opts ...http.CallOption) (rsp *SkillVersionListReply, err error)
+	// ListSpeechConfig 获取语音供应商配置列表
+	ListSpeechConfig(ctx context.Context, req *ListSpeechConfigRequest, opts ...http.CallOption) (rsp *SpeechConfigListReply, err error)
+	// ListVoiceTone 获取语音音色列表
+	ListVoiceTone(ctx context.Context, req *ListVoiceToneRequest, opts ...http.CallOption) (rsp *VoiceToneListReply, err error)
+	// PublishAgentDraft 发布当前草稿
+	PublishAgentDraft(ctx context.Context, req *PublishAgentDraftRequest, opts ...http.CallOption) (rsp *AgentDetailReply, err error)
+	// PublishAiWorkflowDraft 发布当前草稿
+	PublishAiWorkflowDraft(ctx context.Context, req *PublishAiWorkflowDraftRequest, opts ...http.CallOption) (rsp *AiWorkflowDetailReply, err error)
+	// PublishModelDraft 发布当前草稿
+	PublishModelDraft(ctx context.Context, req *PublishModelDraftRequest, opts ...http.CallOption) (rsp *ModelDetailReply, err error)
+	// PublishProviderDraft 发布当前草稿
+	PublishProviderDraft(ctx context.Context, req *PublishProviderDraftRequest, opts ...http.CallOption) (rsp *ProviderDetailReply, err error)
+	// PublishSkillDraft 发布当前草稿
+	PublishSkillDraft(ctx context.Context, req *PublishSkillDraftRequest, opts ...http.CallOption) (rsp *SkillDetailReply, err error)
+	// RestoreAgent 恢复Agent归档
+	RestoreAgent(ctx context.Context, req *RestoreAgentRequest, opts ...http.CallOption) (rsp *AgentDetailReply, err error)
+	// RestoreAiWorkflow 恢复AI工作流归档
+	RestoreAiWorkflow(ctx context.Context, req *RestoreAiWorkflowRequest, opts ...http.CallOption) (rsp *AiWorkflowDetailReply, err error)
+	// RestoreDigitalHuman 恢复数字人形象归档
+	RestoreDigitalHuman(ctx context.Context, req *RestoreDigitalHumanRequest, opts ...http.CallOption) (rsp *DigitalHumanDetailReply, err error)
+	// RestoreLibrary 恢复知识库归档
+	RestoreLibrary(ctx context.Context, req *RestoreLibraryRequest, opts ...http.CallOption) (rsp *LibraryDetailReply, err error)
+	// RestoreModel 恢复模型归档
+	RestoreModel(ctx context.Context, req *RestoreModelRequest, opts ...http.CallOption) (rsp *ModelDetailReply, err error)
+	// RestoreProvider 恢复供应商归档
+	RestoreProvider(ctx context.Context, req *RestoreProviderRequest, opts ...http.CallOption) (rsp *ProviderDetailReply, err error)
+	// RestoreSkill 恢复AI技能归档
+	RestoreSkill(ctx context.Context, req *RestoreSkillRequest, opts ...http.CallOption) (rsp *SkillDetailReply, err error)
+	// RestoreSpeechConfig 恢复语音供应商配置归档
+	RestoreSpeechConfig(ctx context.Context, req *RestoreSpeechConfigRequest, opts ...http.CallOption) (rsp *SpeechConfigDetailReply, err error)
+	// RestoreVoiceTone 恢复语音音色归档
+	RestoreVoiceTone(ctx context.Context, req *RestoreVoiceToneRequest, opts ...http.CallOption) (rsp *VoiceToneDetailReply, err error)
 }
 
 type SharedAiManageHTTPClientImpl struct {
@@ -61,6 +3111,1662 @@ type SharedAiManageHTTPClientImpl struct {
 
 func NewSharedAiManageHTTPClient(client *http.Client) SharedAiManageHTTPClient {
 	return &SharedAiManageHTTPClientImpl{client}
+}
+
+// ActivateAgentVersion 激活历史发布版本，保留原修订号和当前草稿
+func (c *SharedAiManageHTTPClientImpl) ActivateAgentVersion(ctx context.Context, in *ActivateAgentVersionRequest, opts ...http.CallOption) (*AgentDetailReply, error) {
+	var out AgentDetailReply
+	pattern := "/api/shared/ai/manage/agent/activateVersion"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageActivateAgentVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ActivateAiWorkflowVersion 激活历史发布版本，保留原修订号和当前草稿
+func (c *SharedAiManageHTTPClientImpl) ActivateAiWorkflowVersion(ctx context.Context, in *ActivateAiWorkflowVersionRequest, opts ...http.CallOption) (*AiWorkflowDetailReply, error) {
+	var out AiWorkflowDetailReply
+	pattern := "/api/shared/ai/manage/aiWorkflow/activateVersion"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageActivateAiWorkflowVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ActivateModelVersion 激活历史发布版本，保留原修订号和当前草稿
+func (c *SharedAiManageHTTPClientImpl) ActivateModelVersion(ctx context.Context, in *ActivateModelVersionRequest, opts ...http.CallOption) (*ModelDetailReply, error) {
+	var out ModelDetailReply
+	pattern := "/api/shared/ai/manage/model/activateVersion"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageActivateModelVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ActivateProviderVersion 激活历史发布版本，保留原修订号和当前草稿
+func (c *SharedAiManageHTTPClientImpl) ActivateProviderVersion(ctx context.Context, in *ActivateProviderVersionRequest, opts ...http.CallOption) (*ProviderDetailReply, error) {
+	var out ProviderDetailReply
+	pattern := "/api/shared/ai/manage/provider/activateVersion"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageActivateProviderVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ActivateSkillVersion 激活历史发布版本，保留原修订号和当前草稿
+func (c *SharedAiManageHTTPClientImpl) ActivateSkillVersion(ctx context.Context, in *ActivateSkillVersionRequest, opts ...http.CallOption) (*SkillDetailReply, error) {
+	var out SkillDetailReply
+	pattern := "/api/shared/ai/manage/skill/activateVersion"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageActivateSkillVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddAgent 创建资源及首个草稿
+func (c *SharedAiManageHTTPClientImpl) AddAgent(ctx context.Context, in *AddAgentRequest, opts ...http.CallOption) (*AgentDetailReply, error) {
+	var out AgentDetailReply
+	pattern := "/api/shared/ai/manage/agent/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageAddAgent),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddAgentDraft 创建或克隆新草稿
+func (c *SharedAiManageHTTPClientImpl) AddAgentDraft(ctx context.Context, in *AddAgentDraftRequest, opts ...http.CallOption) (*AgentDetailReply, error) {
+	var out AgentDetailReply
+	pattern := "/api/shared/ai/manage/agent/addDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageAddAgentDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddAiWorkflow 创建资源及首个草稿
+func (c *SharedAiManageHTTPClientImpl) AddAiWorkflow(ctx context.Context, in *AddAiWorkflowRequest, opts ...http.CallOption) (*AiWorkflowDetailReply, error) {
+	var out AiWorkflowDetailReply
+	pattern := "/api/shared/ai/manage/aiWorkflow/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageAddAiWorkflow),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddAiWorkflowDraft 创建或克隆新草稿
+func (c *SharedAiManageHTTPClientImpl) AddAiWorkflowDraft(ctx context.Context, in *AddAiWorkflowDraftRequest, opts ...http.CallOption) (*AiWorkflowDetailReply, error) {
+	var out AiWorkflowDetailReply
+	pattern := "/api/shared/ai/manage/aiWorkflow/addDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageAddAiWorkflowDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddDigitalHuman 添加数字人形象
+func (c *SharedAiManageHTTPClientImpl) AddDigitalHuman(ctx context.Context, in *AddDigitalHumanRequest, opts ...http.CallOption) (*DigitalHumanDetailReply, error) {
+	var out DigitalHumanDetailReply
+	pattern := "/api/shared/ai/manage/digitalHuman/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageAddDigitalHuman),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddLibrary 添加知识库
+func (c *SharedAiManageHTTPClientImpl) AddLibrary(ctx context.Context, in *AddLibraryRequest, opts ...http.CallOption) (*LibraryDetailReply, error) {
+	var out LibraryDetailReply
+	pattern := "/api/shared/ai/manage/library/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageAddLibrary),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddLibraryCategory 添加知识库分类
+func (c *SharedAiManageHTTPClientImpl) AddLibraryCategory(ctx context.Context, in *AddLibraryCategoryRequest, opts ...http.CallOption) (*LibraryCategoryDetailReply, error) {
+	var out LibraryCategoryDetailReply
+	pattern := "/api/shared/ai/manage/libraryCategory/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageAddLibraryCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddMetadataSchema 添加知识元数据Schema
+func (c *SharedAiManageHTTPClientImpl) AddMetadataSchema(ctx context.Context, in *AddMetadataSchemaRequest, opts ...http.CallOption) (*MetadataSchemaDetailReply, error) {
+	var out MetadataSchemaDetailReply
+	pattern := "/api/shared/ai/manage/metadataSchema/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageAddMetadataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddModel 创建资源及首个草稿
+func (c *SharedAiManageHTTPClientImpl) AddModel(ctx context.Context, in *AddModelRequest, opts ...http.CallOption) (*ModelDetailReply, error) {
+	var out ModelDetailReply
+	pattern := "/api/shared/ai/manage/model/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageAddModel),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddModelDraft 创建或克隆新草稿
+func (c *SharedAiManageHTTPClientImpl) AddModelDraft(ctx context.Context, in *AddModelDraftRequest, opts ...http.CallOption) (*ModelDetailReply, error) {
+	var out ModelDetailReply
+	pattern := "/api/shared/ai/manage/model/addDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageAddModelDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddProvider 创建资源及首个草稿
+func (c *SharedAiManageHTTPClientImpl) AddProvider(ctx context.Context, in *AddProviderRequest, opts ...http.CallOption) (*ProviderDetailReply, error) {
+	var out ProviderDetailReply
+	pattern := "/api/shared/ai/manage/provider/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageAddProvider),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddProviderDraft 创建或克隆新草稿
+func (c *SharedAiManageHTTPClientImpl) AddProviderDraft(ctx context.Context, in *AddProviderDraftRequest, opts ...http.CallOption) (*ProviderDetailReply, error) {
+	var out ProviderDetailReply
+	pattern := "/api/shared/ai/manage/provider/addDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageAddProviderDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddSkill 创建资源及首个草稿
+func (c *SharedAiManageHTTPClientImpl) AddSkill(ctx context.Context, in *AddSkillRequest, opts ...http.CallOption) (*SkillDetailReply, error) {
+	var out SkillDetailReply
+	pattern := "/api/shared/ai/manage/skill/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageAddSkill),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddSkillDraft 创建或克隆新草稿
+func (c *SharedAiManageHTTPClientImpl) AddSkillDraft(ctx context.Context, in *AddSkillDraftRequest, opts ...http.CallOption) (*SkillDetailReply, error) {
+	var out SkillDetailReply
+	pattern := "/api/shared/ai/manage/skill/addDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageAddSkillDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddSpeechConfig 添加语音供应商配置
+func (c *SharedAiManageHTTPClientImpl) AddSpeechConfig(ctx context.Context, in *AddSpeechConfigRequest, opts ...http.CallOption) (*SpeechConfigDetailReply, error) {
+	var out SpeechConfigDetailReply
+	pattern := "/api/shared/ai/manage/speechConfig/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageAddSpeechConfig),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddVoiceTone 添加语音音色
+func (c *SharedAiManageHTTPClientImpl) AddVoiceTone(ctx context.Context, in *AddVoiceToneRequest, opts ...http.CallOption) (*VoiceToneDetailReply, error) {
+	var out VoiceToneDetailReply
+	pattern := "/api/shared/ai/manage/voiceTone/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageAddVoiceTone),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AllLibraryCategory 获取所有知识库分类
+func (c *SharedAiManageHTTPClientImpl) AllLibraryCategory(ctx context.Context, in *AllLibraryCategoryRequest, opts ...http.CallOption) (*LibraryCategoryMultiReply, error) {
+	var out LibraryCategoryMultiReply
+	pattern := "/api/shared/ai/manage/libraryCategory/all"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageAllLibraryCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AllMetadataSchema 获取所有知识元数据Schema
+func (c *SharedAiManageHTTPClientImpl) AllMetadataSchema(ctx context.Context, in *AllMetadataSchemaRequest, opts ...http.CallOption) (*MetadataSchemaMultiReply, error) {
+	var out MetadataSchemaMultiReply
+	pattern := "/api/shared/ai/manage/metadataSchema/all"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageAllMetadataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelAgent 批量删除Agent
+func (c *SharedAiManageHTTPClientImpl) DelAgent(ctx context.Context, in *MultiAgentRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/ai/manage/agent/del"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageDelAgent),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelAgentDraft 删除当前草稿
+func (c *SharedAiManageHTTPClientImpl) DelAgentDraft(ctx context.Context, in *DelAgentDraftRequest, opts ...http.CallOption) (*AgentDetailReply, error) {
+	var out AgentDetailReply
+	pattern := "/api/shared/ai/manage/agent/delDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageDelAgentDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelAiWorkflow 批量删除AI工作流
+func (c *SharedAiManageHTTPClientImpl) DelAiWorkflow(ctx context.Context, in *MultiAiWorkflowRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/ai/manage/aiWorkflow/del"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageDelAiWorkflow),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelAiWorkflowDraft 删除当前草稿
+func (c *SharedAiManageHTTPClientImpl) DelAiWorkflowDraft(ctx context.Context, in *DelAiWorkflowDraftRequest, opts ...http.CallOption) (*AiWorkflowDetailReply, error) {
+	var out AiWorkflowDetailReply
+	pattern := "/api/shared/ai/manage/aiWorkflow/delDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageDelAiWorkflowDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelDigitalHuman 批量删除数字人形象
+func (c *SharedAiManageHTTPClientImpl) DelDigitalHuman(ctx context.Context, in *MultiDigitalHumanRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/ai/manage/digitalHuman/del"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageDelDigitalHuman),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelDoc 批量删除知识库文档
+func (c *SharedAiManageHTTPClientImpl) DelDoc(ctx context.Context, in *MultiDocRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/ai/manage/doc/del"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageDelDoc),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelLibrary 批量删除知识库
+func (c *SharedAiManageHTTPClientImpl) DelLibrary(ctx context.Context, in *MultiLibraryRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/ai/manage/library/del"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageDelLibrary),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelLibraryCategory 批量删除知识库分类
+func (c *SharedAiManageHTTPClientImpl) DelLibraryCategory(ctx context.Context, in *MultiLibraryCategoryRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/ai/manage/libraryCategory/del"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageDelLibraryCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelMetadataSchema 批量删除知识元数据Schema
+func (c *SharedAiManageHTTPClientImpl) DelMetadataSchema(ctx context.Context, in *MultiMetadataSchemaRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/ai/manage/metadataSchema/del"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageDelMetadataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelModel 批量删除模型
+func (c *SharedAiManageHTTPClientImpl) DelModel(ctx context.Context, in *MultiModelRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/ai/manage/model/del"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageDelModel),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelModelDraft 删除当前草稿
+func (c *SharedAiManageHTTPClientImpl) DelModelDraft(ctx context.Context, in *DelModelDraftRequest, opts ...http.CallOption) (*ModelDetailReply, error) {
+	var out ModelDetailReply
+	pattern := "/api/shared/ai/manage/model/delDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageDelModelDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelOntologyAgentBinding 批量删除本体智能体绑定
+func (c *SharedAiManageHTTPClientImpl) DelOntologyAgentBinding(ctx context.Context, in *MultiOntologyAgentBindingRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/ai/manage/ontologyAgentBinding/del"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageDelOntologyAgentBinding),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelProvider 批量删除供应商
+func (c *SharedAiManageHTTPClientImpl) DelProvider(ctx context.Context, in *MultiProviderRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/ai/manage/provider/del"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageDelProvider),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelProviderDraft 删除当前草稿
+func (c *SharedAiManageHTTPClientImpl) DelProviderDraft(ctx context.Context, in *DelProviderDraftRequest, opts ...http.CallOption) (*ProviderDetailReply, error) {
+	var out ProviderDetailReply
+	pattern := "/api/shared/ai/manage/provider/delDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageDelProviderDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelSkill 批量删除AI技能
+func (c *SharedAiManageHTTPClientImpl) DelSkill(ctx context.Context, in *MultiSkillRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/ai/manage/skill/del"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageDelSkill),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelSkillDraft 删除当前草稿
+func (c *SharedAiManageHTTPClientImpl) DelSkillDraft(ctx context.Context, in *DelSkillDraftRequest, opts ...http.CallOption) (*SkillDetailReply, error) {
+	var out SkillDetailReply
+	pattern := "/api/shared/ai/manage/skill/delDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageDelSkillDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelSpeechConfig 批量删除语音供应商配置
+func (c *SharedAiManageHTTPClientImpl) DelSpeechConfig(ctx context.Context, in *MultiSpeechConfigRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/ai/manage/speechConfig/del"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageDelSpeechConfig),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelVoiceTone 批量删除语音音色
+func (c *SharedAiManageHTTPClientImpl) DelVoiceTone(ctx context.Context, in *MultiVoiceToneRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/ai/manage/voiceTone/del"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageDelVoiceTone),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DeprecateAgentVersion 废弃历史发布版本
+func (c *SharedAiManageHTTPClientImpl) DeprecateAgentVersion(ctx context.Context, in *OneAgentVersionRequest, opts ...http.CallOption) (*AgentDetailReply, error) {
+	var out AgentDetailReply
+	pattern := "/api/shared/ai/manage/agent/deprecateVersion"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageDeprecateAgentVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DeprecateAiWorkflowVersion 废弃历史发布版本
+func (c *SharedAiManageHTTPClientImpl) DeprecateAiWorkflowVersion(ctx context.Context, in *OneAiWorkflowVersionRequest, opts ...http.CallOption) (*AiWorkflowDetailReply, error) {
+	var out AiWorkflowDetailReply
+	pattern := "/api/shared/ai/manage/aiWorkflow/deprecateVersion"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageDeprecateAiWorkflowVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DeprecateModelVersion 废弃历史发布版本
+func (c *SharedAiManageHTTPClientImpl) DeprecateModelVersion(ctx context.Context, in *OneModelVersionRequest, opts ...http.CallOption) (*ModelDetailReply, error) {
+	var out ModelDetailReply
+	pattern := "/api/shared/ai/manage/model/deprecateVersion"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageDeprecateModelVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DeprecateProviderVersion 废弃历史发布版本
+func (c *SharedAiManageHTTPClientImpl) DeprecateProviderVersion(ctx context.Context, in *OneProviderVersionRequest, opts ...http.CallOption) (*ProviderDetailReply, error) {
+	var out ProviderDetailReply
+	pattern := "/api/shared/ai/manage/provider/deprecateVersion"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageDeprecateProviderVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DeprecateSkillVersion 废弃历史发布版本
+func (c *SharedAiManageHTTPClientImpl) DeprecateSkillVersion(ctx context.Context, in *OneSkillVersionRequest, opts ...http.CallOption) (*SkillDetailReply, error) {
+	var out SkillDetailReply
+	pattern := "/api/shared/ai/manage/skill/deprecateVersion"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageDeprecateSkillVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailAgent 获取Agent详情
+func (c *SharedAiManageHTTPClientImpl) DetailAgent(ctx context.Context, in *OneAgentRequest, opts ...http.CallOption) (*AgentDetailReply, error) {
+	var out AgentDetailReply
+	pattern := "/api/shared/ai/manage/agent/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedAiManageDetailAgent),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailAgentVersion 获取Agent版本详情
+func (c *SharedAiManageHTTPClientImpl) DetailAgentVersion(ctx context.Context, in *OneAgentVersionRequest, opts ...http.CallOption) (*AgentVersionDetailReply, error) {
+	var out AgentVersionDetailReply
+	pattern := "/api/shared/ai/manage/agentVersion/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedAiManageDetailAgentVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailAiWorkflow 获取AI工作流详情
+func (c *SharedAiManageHTTPClientImpl) DetailAiWorkflow(ctx context.Context, in *OneAiWorkflowRequest, opts ...http.CallOption) (*AiWorkflowDetailReply, error) {
+	var out AiWorkflowDetailReply
+	pattern := "/api/shared/ai/manage/aiWorkflow/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedAiManageDetailAiWorkflow),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailAiWorkflowVersion 获取AI工作流版本详情
+func (c *SharedAiManageHTTPClientImpl) DetailAiWorkflowVersion(ctx context.Context, in *OneAiWorkflowVersionRequest, opts ...http.CallOption) (*AiWorkflowVersionDetailReply, error) {
+	var out AiWorkflowVersionDetailReply
+	pattern := "/api/shared/ai/manage/aiWorkflowVersion/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedAiManageDetailAiWorkflowVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailDigitalHuman 获取数字人形象详情
+func (c *SharedAiManageHTTPClientImpl) DetailDigitalHuman(ctx context.Context, in *OneDigitalHumanRequest, opts ...http.CallOption) (*DigitalHumanDetailReply, error) {
+	var out DigitalHumanDetailReply
+	pattern := "/api/shared/ai/manage/digitalHuman/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedAiManageDetailDigitalHuman),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailDoc 获取知识库文档详情
+func (c *SharedAiManageHTTPClientImpl) DetailDoc(ctx context.Context, in *OneDocRequest, opts ...http.CallOption) (*DocDetailReply, error) {
+	var out DocDetailReply
+	pattern := "/api/shared/ai/manage/doc/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedAiManageDetailDoc),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailLibrary 获取知识库详情
+func (c *SharedAiManageHTTPClientImpl) DetailLibrary(ctx context.Context, in *OneLibraryRequest, opts ...http.CallOption) (*LibraryDetailReply, error) {
+	var out LibraryDetailReply
+	pattern := "/api/shared/ai/manage/library/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedAiManageDetailLibrary),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailLibraryCategory 获取知识库分类详情
+func (c *SharedAiManageHTTPClientImpl) DetailLibraryCategory(ctx context.Context, in *OneLibraryCategoryRequest, opts ...http.CallOption) (*LibraryCategoryDetailReply, error) {
+	var out LibraryCategoryDetailReply
+	pattern := "/api/shared/ai/manage/libraryCategory/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedAiManageDetailLibraryCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailMetadataSchema 获取知识元数据Schema详情
+func (c *SharedAiManageHTTPClientImpl) DetailMetadataSchema(ctx context.Context, in *OneMetadataSchemaRequest, opts ...http.CallOption) (*MetadataSchemaDetailReply, error) {
+	var out MetadataSchemaDetailReply
+	pattern := "/api/shared/ai/manage/metadataSchema/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedAiManageDetailMetadataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailModel 获取模型详情
+func (c *SharedAiManageHTTPClientImpl) DetailModel(ctx context.Context, in *OneModelRequest, opts ...http.CallOption) (*ModelDetailReply, error) {
+	var out ModelDetailReply
+	pattern := "/api/shared/ai/manage/model/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedAiManageDetailModel),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailModelVersion 获取模型版本详情
+func (c *SharedAiManageHTTPClientImpl) DetailModelVersion(ctx context.Context, in *OneModelVersionRequest, opts ...http.CallOption) (*ModelVersionDetailReply, error) {
+	var out ModelVersionDetailReply
+	pattern := "/api/shared/ai/manage/modelVersion/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedAiManageDetailModelVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailOntologyAgentBinding 获取本体智能体绑定详情
+func (c *SharedAiManageHTTPClientImpl) DetailOntologyAgentBinding(ctx context.Context, in *OneOntologyAgentBindingRequest, opts ...http.CallOption) (*OntologyAgentBindingDetailReply, error) {
+	var out OntologyAgentBindingDetailReply
+	pattern := "/api/shared/ai/manage/ontologyAgentBinding/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedAiManageDetailOntologyAgentBinding),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailProvider 获取供应商详情
+func (c *SharedAiManageHTTPClientImpl) DetailProvider(ctx context.Context, in *OneProviderRequest, opts ...http.CallOption) (*ProviderDetailReply, error) {
+	var out ProviderDetailReply
+	pattern := "/api/shared/ai/manage/provider/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedAiManageDetailProvider),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailProviderVersion 获取供应商版本详情
+func (c *SharedAiManageHTTPClientImpl) DetailProviderVersion(ctx context.Context, in *OneProviderVersionRequest, opts ...http.CallOption) (*ProviderVersionDetailReply, error) {
+	var out ProviderVersionDetailReply
+	pattern := "/api/shared/ai/manage/providerVersion/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedAiManageDetailProviderVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailSkill 获取AI技能详情
+func (c *SharedAiManageHTTPClientImpl) DetailSkill(ctx context.Context, in *OneSkillRequest, opts ...http.CallOption) (*SkillDetailReply, error) {
+	var out SkillDetailReply
+	pattern := "/api/shared/ai/manage/skill/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedAiManageDetailSkill),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailSkillVersion 获取AI技能版本详情
+func (c *SharedAiManageHTTPClientImpl) DetailSkillVersion(ctx context.Context, in *OneSkillVersionRequest, opts ...http.CallOption) (*SkillVersionDetailReply, error) {
+	var out SkillVersionDetailReply
+	pattern := "/api/shared/ai/manage/skillVersion/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedAiManageDetailSkillVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailSpeechConfig 获取语音供应商配置详情
+func (c *SharedAiManageHTTPClientImpl) DetailSpeechConfig(ctx context.Context, in *OneSpeechConfigRequest, opts ...http.CallOption) (*SpeechConfigDetailReply, error) {
+	var out SpeechConfigDetailReply
+	pattern := "/api/shared/ai/manage/speechConfig/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedAiManageDetailSpeechConfig),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailVoiceTone 获取语音音色详情
+func (c *SharedAiManageHTTPClientImpl) DetailVoiceTone(ctx context.Context, in *OneVoiceToneRequest, opts ...http.CallOption) (*VoiceToneDetailReply, error) {
+	var out VoiceToneDetailReply
+	pattern := "/api/shared/ai/manage/voiceTone/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedAiManageDetailVoiceTone),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DisableAiWorkflow 批量禁用AI工作流
+func (c *SharedAiManageHTTPClientImpl) DisableAiWorkflow(ctx context.Context, in *MultiAiWorkflowRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/ai/manage/aiWorkflow/disable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageDisableAiWorkflow),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DisableDigitalHuman 批量禁用数字人形象
+func (c *SharedAiManageHTTPClientImpl) DisableDigitalHuman(ctx context.Context, in *MultiDigitalHumanRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/ai/manage/digitalHuman/disable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageDisableDigitalHuman),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DisableDoc 批量禁用知识库文档
+func (c *SharedAiManageHTTPClientImpl) DisableDoc(ctx context.Context, in *MultiDocRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/ai/manage/doc/disable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageDisableDoc),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DisableLibrary 批量禁用知识库
+func (c *SharedAiManageHTTPClientImpl) DisableLibrary(ctx context.Context, in *MultiLibraryRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/ai/manage/library/disable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageDisableLibrary),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DisableLibraryCategory 批量禁用知识库分类
+func (c *SharedAiManageHTTPClientImpl) DisableLibraryCategory(ctx context.Context, in *MultiLibraryCategoryRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/ai/manage/libraryCategory/disable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageDisableLibraryCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DisableMetadataSchema 批量禁用知识元数据Schema
+func (c *SharedAiManageHTTPClientImpl) DisableMetadataSchema(ctx context.Context, in *MultiMetadataSchemaRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/ai/manage/metadataSchema/disable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageDisableMetadataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DisableOntologyAgentBinding 批量禁用本体智能体绑定
+func (c *SharedAiManageHTTPClientImpl) DisableOntologyAgentBinding(ctx context.Context, in *MultiOntologyAgentBindingRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/ai/manage/ontologyAgentBinding/disable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageDisableOntologyAgentBinding),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DisableSkill 批量禁用AI技能
+func (c *SharedAiManageHTTPClientImpl) DisableSkill(ctx context.Context, in *MultiSkillRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/ai/manage/skill/disable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageDisableSkill),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DisableVoiceTone 批量禁用语音音色
+func (c *SharedAiManageHTTPClientImpl) DisableVoiceTone(ctx context.Context, in *MultiVoiceToneRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/ai/manage/voiceTone/disable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageDisableVoiceTone),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditAgentDraft 完整编辑当前草稿
+func (c *SharedAiManageHTTPClientImpl) EditAgentDraft(ctx context.Context, in *EditAgentDraftRequest, opts ...http.CallOption) (*AgentDetailReply, error) {
+	var out AgentDetailReply
+	pattern := "/api/shared/ai/manage/agent/editDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageEditAgentDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditAiWorkflowDraft 完整编辑当前草稿
+func (c *SharedAiManageHTTPClientImpl) EditAiWorkflowDraft(ctx context.Context, in *EditAiWorkflowDraftRequest, opts ...http.CallOption) (*AiWorkflowDetailReply, error) {
+	var out AiWorkflowDetailReply
+	pattern := "/api/shared/ai/manage/aiWorkflow/editDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageEditAiWorkflowDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditDigitalHuman 编辑数字人形象
+func (c *SharedAiManageHTTPClientImpl) EditDigitalHuman(ctx context.Context, in *EditDigitalHumanRequest, opts ...http.CallOption) (*DigitalHumanDetailReply, error) {
+	var out DigitalHumanDetailReply
+	pattern := "/api/shared/ai/manage/digitalHuman/edit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageEditDigitalHuman),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditLibrary 编辑知识库
+func (c *SharedAiManageHTTPClientImpl) EditLibrary(ctx context.Context, in *EditLibraryRequest, opts ...http.CallOption) (*LibraryDetailReply, error) {
+	var out LibraryDetailReply
+	pattern := "/api/shared/ai/manage/library/edit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageEditLibrary),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditLibraryCategory 编辑知识库分类
+func (c *SharedAiManageHTTPClientImpl) EditLibraryCategory(ctx context.Context, in *EditLibraryCategoryRequest, opts ...http.CallOption) (*LibraryCategoryDetailReply, error) {
+	var out LibraryCategoryDetailReply
+	pattern := "/api/shared/ai/manage/libraryCategory/edit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageEditLibraryCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditMetadataSchema 编辑知识元数据Schema
+func (c *SharedAiManageHTTPClientImpl) EditMetadataSchema(ctx context.Context, in *EditMetadataSchemaRequest, opts ...http.CallOption) (*MetadataSchemaDetailReply, error) {
+	var out MetadataSchemaDetailReply
+	pattern := "/api/shared/ai/manage/metadataSchema/edit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageEditMetadataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditModelDraft 完整编辑当前草稿
+func (c *SharedAiManageHTTPClientImpl) EditModelDraft(ctx context.Context, in *EditModelDraftRequest, opts ...http.CallOption) (*ModelDetailReply, error) {
+	var out ModelDetailReply
+	pattern := "/api/shared/ai/manage/model/editDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageEditModelDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditProviderDraft 完整编辑当前草稿
+func (c *SharedAiManageHTTPClientImpl) EditProviderDraft(ctx context.Context, in *EditProviderDraftRequest, opts ...http.CallOption) (*ProviderDetailReply, error) {
+	var out ProviderDetailReply
+	pattern := "/api/shared/ai/manage/provider/editDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageEditProviderDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditSkillDraft 完整编辑当前草稿
+func (c *SharedAiManageHTTPClientImpl) EditSkillDraft(ctx context.Context, in *EditSkillDraftRequest, opts ...http.CallOption) (*SkillDetailReply, error) {
+	var out SkillDetailReply
+	pattern := "/api/shared/ai/manage/skill/editDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageEditSkillDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditSpeechConfig 编辑语音供应商配置
+func (c *SharedAiManageHTTPClientImpl) EditSpeechConfig(ctx context.Context, in *EditSpeechConfigRequest, opts ...http.CallOption) (*SpeechConfigDetailReply, error) {
+	var out SpeechConfigDetailReply
+	pattern := "/api/shared/ai/manage/speechConfig/edit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageEditSpeechConfig),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditVoiceTone 编辑语音音色
+func (c *SharedAiManageHTTPClientImpl) EditVoiceTone(ctx context.Context, in *EditVoiceToneRequest, opts ...http.CallOption) (*VoiceToneDetailReply, error) {
+	var out VoiceToneDetailReply
+	pattern := "/api/shared/ai/manage/voiceTone/edit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageEditVoiceTone),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EnableAiWorkflow 批量启用AI工作流
+func (c *SharedAiManageHTTPClientImpl) EnableAiWorkflow(ctx context.Context, in *MultiAiWorkflowRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/ai/manage/aiWorkflow/enable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageEnableAiWorkflow),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EnableDigitalHuman 批量启用数字人形象
+func (c *SharedAiManageHTTPClientImpl) EnableDigitalHuman(ctx context.Context, in *MultiDigitalHumanRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/ai/manage/digitalHuman/enable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageEnableDigitalHuman),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EnableDoc 批量启用知识库文档
+func (c *SharedAiManageHTTPClientImpl) EnableDoc(ctx context.Context, in *MultiDocRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/ai/manage/doc/enable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageEnableDoc),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EnableLibrary 批量启用知识库
+func (c *SharedAiManageHTTPClientImpl) EnableLibrary(ctx context.Context, in *MultiLibraryRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/ai/manage/library/enable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageEnableLibrary),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EnableLibraryCategory 批量启用知识库分类
+func (c *SharedAiManageHTTPClientImpl) EnableLibraryCategory(ctx context.Context, in *MultiLibraryCategoryRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/ai/manage/libraryCategory/enable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageEnableLibraryCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EnableMetadataSchema 批量启用知识元数据Schema
+func (c *SharedAiManageHTTPClientImpl) EnableMetadataSchema(ctx context.Context, in *MultiMetadataSchemaRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/ai/manage/metadataSchema/enable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageEnableMetadataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EnableOntologyAgentBinding 批量启用本体智能体绑定
+func (c *SharedAiManageHTTPClientImpl) EnableOntologyAgentBinding(ctx context.Context, in *MultiOntologyAgentBindingRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/ai/manage/ontologyAgentBinding/enable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageEnableOntologyAgentBinding),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EnableSkill 批量启用AI技能
+func (c *SharedAiManageHTTPClientImpl) EnableSkill(ctx context.Context, in *MultiSkillRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/ai/manage/skill/enable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageEnableSkill),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EnableVoiceTone 批量启用语音音色
+func (c *SharedAiManageHTTPClientImpl) EnableVoiceTone(ctx context.Context, in *MultiVoiceToneRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/ai/manage/voiceTone/enable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageEnableVoiceTone),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
 }
 
 // Health 健康检查 Health
@@ -74,6 +4780,528 @@ func (c *SharedAiManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.E
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListAgentVersion 获取Agent版本列表
+func (c *SharedAiManageHTTPClientImpl) ListAgentVersion(ctx context.Context, in *ListAgentVersionRequest, opts ...http.CallOption) (*AgentVersionListReply, error) {
+	var out AgentVersionListReply
+	pattern := "/api/shared/ai/manage/agentVersion/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageListAgentVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListAiWorkflow 获取AI工作流列表
+func (c *SharedAiManageHTTPClientImpl) ListAiWorkflow(ctx context.Context, in *ListAiWorkflowRequest, opts ...http.CallOption) (*AiWorkflowListReply, error) {
+	var out AiWorkflowListReply
+	pattern := "/api/shared/ai/manage/aiWorkflow/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageListAiWorkflow),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListAiWorkflowVersion 获取AI工作流版本列表
+func (c *SharedAiManageHTTPClientImpl) ListAiWorkflowVersion(ctx context.Context, in *ListAiWorkflowVersionRequest, opts ...http.CallOption) (*AiWorkflowVersionListReply, error) {
+	var out AiWorkflowVersionListReply
+	pattern := "/api/shared/ai/manage/aiWorkflowVersion/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageListAiWorkflowVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListDigitalHuman 获取数字人形象列表
+func (c *SharedAiManageHTTPClientImpl) ListDigitalHuman(ctx context.Context, in *ListDigitalHumanRequest, opts ...http.CallOption) (*DigitalHumanListReply, error) {
+	var out DigitalHumanListReply
+	pattern := "/api/shared/ai/manage/digitalHuman/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageListDigitalHuman),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListDoc 获取知识库文档列表
+func (c *SharedAiManageHTTPClientImpl) ListDoc(ctx context.Context, in *ListDocRequest, opts ...http.CallOption) (*DocListReply, error) {
+	var out DocListReply
+	pattern := "/api/shared/ai/manage/doc/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageListDoc),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListLibrary 获取知识库列表
+func (c *SharedAiManageHTTPClientImpl) ListLibrary(ctx context.Context, in *ListLibraryRequest, opts ...http.CallOption) (*LibraryListReply, error) {
+	var out LibraryListReply
+	pattern := "/api/shared/ai/manage/library/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageListLibrary),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListLibraryCategory 获取知识库分类列表
+func (c *SharedAiManageHTTPClientImpl) ListLibraryCategory(ctx context.Context, in *ListLibraryCategoryRequest, opts ...http.CallOption) (*LibraryCategoryListReply, error) {
+	var out LibraryCategoryListReply
+	pattern := "/api/shared/ai/manage/libraryCategory/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageListLibraryCategory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListMetadataSchema 获取知识元数据Schema列表
+func (c *SharedAiManageHTTPClientImpl) ListMetadataSchema(ctx context.Context, in *ListMetadataSchemaRequest, opts ...http.CallOption) (*MetadataSchemaListReply, error) {
+	var out MetadataSchemaListReply
+	pattern := "/api/shared/ai/manage/metadataSchema/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageListMetadataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListModelVersion 获取模型版本列表
+func (c *SharedAiManageHTTPClientImpl) ListModelVersion(ctx context.Context, in *ListModelVersionRequest, opts ...http.CallOption) (*ModelVersionListReply, error) {
+	var out ModelVersionListReply
+	pattern := "/api/shared/ai/manage/modelVersion/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageListModelVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListOntologyAgentBinding 获取本体智能体绑定列表
+func (c *SharedAiManageHTTPClientImpl) ListOntologyAgentBinding(ctx context.Context, in *ListOntologyAgentBindingRequest, opts ...http.CallOption) (*OntologyAgentBindingListReply, error) {
+	var out OntologyAgentBindingListReply
+	pattern := "/api/shared/ai/manage/ontologyAgentBinding/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageListOntologyAgentBinding),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListProviderVersion 获取供应商版本列表
+func (c *SharedAiManageHTTPClientImpl) ListProviderVersion(ctx context.Context, in *ListProviderVersionRequest, opts ...http.CallOption) (*ProviderVersionListReply, error) {
+	var out ProviderVersionListReply
+	pattern := "/api/shared/ai/manage/providerVersion/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageListProviderVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListSkill 获取AI技能列表
+func (c *SharedAiManageHTTPClientImpl) ListSkill(ctx context.Context, in *ListSkillRequest, opts ...http.CallOption) (*SkillListReply, error) {
+	var out SkillListReply
+	pattern := "/api/shared/ai/manage/skill/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageListSkill),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListSkillVersion 获取AI技能版本列表
+func (c *SharedAiManageHTTPClientImpl) ListSkillVersion(ctx context.Context, in *ListSkillVersionRequest, opts ...http.CallOption) (*SkillVersionListReply, error) {
+	var out SkillVersionListReply
+	pattern := "/api/shared/ai/manage/skillVersion/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageListSkillVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListSpeechConfig 获取语音供应商配置列表
+func (c *SharedAiManageHTTPClientImpl) ListSpeechConfig(ctx context.Context, in *ListSpeechConfigRequest, opts ...http.CallOption) (*SpeechConfigListReply, error) {
+	var out SpeechConfigListReply
+	pattern := "/api/shared/ai/manage/speechConfig/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageListSpeechConfig),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListVoiceTone 获取语音音色列表
+func (c *SharedAiManageHTTPClientImpl) ListVoiceTone(ctx context.Context, in *ListVoiceToneRequest, opts ...http.CallOption) (*VoiceToneListReply, error) {
+	var out VoiceToneListReply
+	pattern := "/api/shared/ai/manage/voiceTone/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageListVoiceTone),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PublishAgentDraft 发布当前草稿
+func (c *SharedAiManageHTTPClientImpl) PublishAgentDraft(ctx context.Context, in *PublishAgentDraftRequest, opts ...http.CallOption) (*AgentDetailReply, error) {
+	var out AgentDetailReply
+	pattern := "/api/shared/ai/manage/agent/publishDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManagePublishAgentDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PublishAiWorkflowDraft 发布当前草稿
+func (c *SharedAiManageHTTPClientImpl) PublishAiWorkflowDraft(ctx context.Context, in *PublishAiWorkflowDraftRequest, opts ...http.CallOption) (*AiWorkflowDetailReply, error) {
+	var out AiWorkflowDetailReply
+	pattern := "/api/shared/ai/manage/aiWorkflow/publishDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManagePublishAiWorkflowDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PublishModelDraft 发布当前草稿
+func (c *SharedAiManageHTTPClientImpl) PublishModelDraft(ctx context.Context, in *PublishModelDraftRequest, opts ...http.CallOption) (*ModelDetailReply, error) {
+	var out ModelDetailReply
+	pattern := "/api/shared/ai/manage/model/publishDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManagePublishModelDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PublishProviderDraft 发布当前草稿
+func (c *SharedAiManageHTTPClientImpl) PublishProviderDraft(ctx context.Context, in *PublishProviderDraftRequest, opts ...http.CallOption) (*ProviderDetailReply, error) {
+	var out ProviderDetailReply
+	pattern := "/api/shared/ai/manage/provider/publishDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManagePublishProviderDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PublishSkillDraft 发布当前草稿
+func (c *SharedAiManageHTTPClientImpl) PublishSkillDraft(ctx context.Context, in *PublishSkillDraftRequest, opts ...http.CallOption) (*SkillDetailReply, error) {
+	var out SkillDetailReply
+	pattern := "/api/shared/ai/manage/skill/publishDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManagePublishSkillDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RestoreAgent 恢复Agent归档
+func (c *SharedAiManageHTTPClientImpl) RestoreAgent(ctx context.Context, in *RestoreAgentRequest, opts ...http.CallOption) (*AgentDetailReply, error) {
+	var out AgentDetailReply
+	pattern := "/api/shared/ai/manage/agent/restore"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageRestoreAgent),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RestoreAiWorkflow 恢复AI工作流归档
+func (c *SharedAiManageHTTPClientImpl) RestoreAiWorkflow(ctx context.Context, in *RestoreAiWorkflowRequest, opts ...http.CallOption) (*AiWorkflowDetailReply, error) {
+	var out AiWorkflowDetailReply
+	pattern := "/api/shared/ai/manage/aiWorkflow/restore"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageRestoreAiWorkflow),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RestoreDigitalHuman 恢复数字人形象归档
+func (c *SharedAiManageHTTPClientImpl) RestoreDigitalHuman(ctx context.Context, in *RestoreDigitalHumanRequest, opts ...http.CallOption) (*DigitalHumanDetailReply, error) {
+	var out DigitalHumanDetailReply
+	pattern := "/api/shared/ai/manage/digitalHuman/restore"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageRestoreDigitalHuman),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RestoreLibrary 恢复知识库归档
+func (c *SharedAiManageHTTPClientImpl) RestoreLibrary(ctx context.Context, in *RestoreLibraryRequest, opts ...http.CallOption) (*LibraryDetailReply, error) {
+	var out LibraryDetailReply
+	pattern := "/api/shared/ai/manage/library/restore"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageRestoreLibrary),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RestoreModel 恢复模型归档
+func (c *SharedAiManageHTTPClientImpl) RestoreModel(ctx context.Context, in *RestoreModelRequest, opts ...http.CallOption) (*ModelDetailReply, error) {
+	var out ModelDetailReply
+	pattern := "/api/shared/ai/manage/model/restore"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageRestoreModel),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RestoreProvider 恢复供应商归档
+func (c *SharedAiManageHTTPClientImpl) RestoreProvider(ctx context.Context, in *RestoreProviderRequest, opts ...http.CallOption) (*ProviderDetailReply, error) {
+	var out ProviderDetailReply
+	pattern := "/api/shared/ai/manage/provider/restore"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageRestoreProvider),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RestoreSkill 恢复AI技能归档
+func (c *SharedAiManageHTTPClientImpl) RestoreSkill(ctx context.Context, in *RestoreSkillRequest, opts ...http.CallOption) (*SkillDetailReply, error) {
+	var out SkillDetailReply
+	pattern := "/api/shared/ai/manage/skill/restore"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageRestoreSkill),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RestoreSpeechConfig 恢复语音供应商配置归档
+func (c *SharedAiManageHTTPClientImpl) RestoreSpeechConfig(ctx context.Context, in *RestoreSpeechConfigRequest, opts ...http.CallOption) (*SpeechConfigDetailReply, error) {
+	var out SpeechConfigDetailReply
+	pattern := "/api/shared/ai/manage/speechConfig/restore"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageRestoreSpeechConfig),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RestoreVoiceTone 恢复语音音色归档
+func (c *SharedAiManageHTTPClientImpl) RestoreVoiceTone(ctx context.Context, in *RestoreVoiceToneRequest, opts ...http.CallOption) (*VoiceToneDetailReply, error) {
+	var out VoiceToneDetailReply
+	pattern := "/api/shared/ai/manage/voiceTone/restore"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManageRestoreVoiceTone),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

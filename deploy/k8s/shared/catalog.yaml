@@ -39,10 +39,10 @@ content:
   redis: true
   dependencies: {base-audit: 10012, base-iam: 10006, base-user: 10007, base-stat: 10005, shared-comment: 10112, shared-member: 10114}
 ai:
-  ports: {grpc: 10105, portal: 12105}
-  employeeListener: portal
+  ports: {grpc: 10105, manage: 11105, portal: 12105}
+  employeeListener: manage
   redis: true
-  dependencies: {base-audit: 10012, base-iam: 10006, base-artifact: 10014, base-rag: 10013, base-static: 10004}
+  dependencies: {base-audit: 10012, base-iam: 10006, shared-member: 10114, base-artifact: 10014, base-rag: 10013, base-static: 10004}
 facility:
   ports: {grpc: 10113, manage: 11113}
   employeeListener: manage

@@ -65,5 +65,5 @@ services:
     config: {}
   ai:
     enabled: false
-    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/shared-ai@sha256:31309d822d4b860ea4b3fcac9d5574b7f4b5da3c3d9c40b16ea7e6c8205b6bae
+    image: "" # 使用已拆分员工 Manage 与成员 Portal 的 AI 镜像
     config: {}

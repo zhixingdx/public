@@ -7,13 +7,912 @@ package api.shared.ai;
 import "apicommon/v1/common.proto";
 import "google/api/annotations.proto";
 import "google/protobuf/empty.proto";
+import "shared/ai/v1/auto_message.proto";
 
 option go_package = "github.com/zhixingdx/public/api/shared/ai/v1;ai";
 option java_multiple_files = true;
 option java_package = "api.shared.ai";
+
 service SharedAiManage {
   // 健康检查 Health
   rpc Health(google.protobuf.Empty) returns (api.apicommon.Bool) {
     option (google.api.http) = {get: "/api/shared/ai/manage/health"};
+  }
+
+  // 恢复Agent归档
+  rpc RestoreAgent(RestoreAgentRequest) returns (AgentDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/agent/restore"
+      body: "*"
+    };
+  }
+
+  // 获取Agent详情
+  rpc DetailAgent(OneAgentRequest) returns (AgentDetailReply) {
+    option (google.api.http) = {get: "/api/shared/ai/manage/agent/detail"};
+  }
+
+  // 批量删除Agent
+  rpc DelAgent(MultiAgentRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/agent/del"
+      body: "*"
+    };
+  }
+
+  // 创建资源及首个草稿
+  rpc AddAgent(AddAgentRequest) returns (AgentDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/agent/add"
+      body: "*"
+    };
+  }
+  // 创建或克隆新草稿
+  rpc AddAgentDraft(AddAgentDraftRequest) returns (AgentDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/agent/addDraft"
+      body: "*"
+    };
+  }
+  // 完整编辑当前草稿
+  rpc EditAgentDraft(EditAgentDraftRequest) returns (AgentDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/agent/editDraft"
+      body: "*"
+    };
+  }
+  // 发布当前草稿
+  rpc PublishAgentDraft(PublishAgentDraftRequest) returns (AgentDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/agent/publishDraft"
+      body: "*"
+    };
+  }
+  // 删除当前草稿
+  rpc DelAgentDraft(DelAgentDraftRequest) returns (AgentDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/agent/delDraft"
+      body: "*"
+    };
+  }
+  // 废弃历史发布版本
+  rpc DeprecateAgentVersion(OneAgentVersionRequest) returns (AgentDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/agent/deprecateVersion"
+      body: "*"
+    };
+  }
+
+  // 激活历史发布版本，保留原修订号和当前草稿
+  rpc ActivateAgentVersion(ActivateAgentVersionRequest) returns (AgentDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/agent/activateVersion"
+      body: "*"
+    };
+  }
+
+  // 获取Agent版本详情
+  rpc DetailAgentVersion(OneAgentVersionRequest) returns (AgentVersionDetailReply) {
+    option (google.api.http) = {get: "/api/shared/ai/manage/agentVersion/detail"};
+  }
+
+  // 获取Agent版本列表
+  rpc ListAgentVersion(ListAgentVersionRequest) returns (AgentVersionListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/agentVersion/list"
+      body: "*"
+    };
+  }
+
+  // 恢复AI工作流归档
+  rpc RestoreAiWorkflow(RestoreAiWorkflowRequest) returns (AiWorkflowDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/aiWorkflow/restore"
+      body: "*"
+    };
+  }
+
+  // 获取AI工作流详情
+  rpc DetailAiWorkflow(OneAiWorkflowRequest) returns (AiWorkflowDetailReply) {
+    option (google.api.http) = {get: "/api/shared/ai/manage/aiWorkflow/detail"};
+  }
+
+  // 批量删除AI工作流
+  rpc DelAiWorkflow(MultiAiWorkflowRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/aiWorkflow/del"
+      body: "*"
+    };
+  }
+
+  // 获取AI工作流列表
+  rpc ListAiWorkflow(ListAiWorkflowRequest) returns (AiWorkflowListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/aiWorkflow/list"
+      body: "*"
+    };
+  }
+
+  // 批量启用AI工作流
+  rpc EnableAiWorkflow(MultiAiWorkflowRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/aiWorkflow/enable"
+      body: "*"
+    };
+  }
+
+  // 批量禁用AI工作流
+  rpc DisableAiWorkflow(MultiAiWorkflowRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/aiWorkflow/disable"
+      body: "*"
+    };
+  }
+
+  // 创建资源及首个草稿
+  rpc AddAiWorkflow(AddAiWorkflowRequest) returns (AiWorkflowDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/aiWorkflow/add"
+      body: "*"
+    };
+  }
+  // 创建或克隆新草稿
+  rpc AddAiWorkflowDraft(AddAiWorkflowDraftRequest) returns (AiWorkflowDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/aiWorkflow/addDraft"
+      body: "*"
+    };
+  }
+  // 完整编辑当前草稿
+  rpc EditAiWorkflowDraft(EditAiWorkflowDraftRequest) returns (AiWorkflowDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/aiWorkflow/editDraft"
+      body: "*"
+    };
+  }
+  // 发布当前草稿
+  rpc PublishAiWorkflowDraft(PublishAiWorkflowDraftRequest) returns (AiWorkflowDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/aiWorkflow/publishDraft"
+      body: "*"
+    };
+  }
+  // 删除当前草稿
+  rpc DelAiWorkflowDraft(DelAiWorkflowDraftRequest) returns (AiWorkflowDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/aiWorkflow/delDraft"
+      body: "*"
+    };
+  }
+  // 废弃历史发布版本
+  rpc DeprecateAiWorkflowVersion(OneAiWorkflowVersionRequest) returns (AiWorkflowDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/aiWorkflow/deprecateVersion"
+      body: "*"
+    };
+  }
+
+  // 激活历史发布版本，保留原修订号和当前草稿
+  rpc ActivateAiWorkflowVersion(ActivateAiWorkflowVersionRequest) returns (AiWorkflowDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/aiWorkflow/activateVersion"
+      body: "*"
+    };
+  }
+
+  // 获取AI工作流版本详情
+  rpc DetailAiWorkflowVersion(OneAiWorkflowVersionRequest) returns (AiWorkflowVersionDetailReply) {
+    option (google.api.http) = {get: "/api/shared/ai/manage/aiWorkflowVersion/detail"};
+  }
+
+  // 获取AI工作流版本列表
+  rpc ListAiWorkflowVersion(ListAiWorkflowVersionRequest) returns (AiWorkflowVersionListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/aiWorkflowVersion/list"
+      body: "*"
+    };
+  }
+
+  // 恢复数字人形象归档
+  rpc RestoreDigitalHuman(RestoreDigitalHumanRequest) returns (DigitalHumanDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/digitalHuman/restore"
+      body: "*"
+    };
+  }
+
+  // 添加数字人形象
+  rpc AddDigitalHuman(AddDigitalHumanRequest) returns (DigitalHumanDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/digitalHuman/add"
+      body: "*"
+    };
+  }
+
+  // 编辑数字人形象
+  rpc EditDigitalHuman(EditDigitalHumanRequest) returns (DigitalHumanDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/digitalHuman/edit"
+      body: "*"
+    };
+  }
+
+  // 获取数字人形象详情
+  rpc DetailDigitalHuman(OneDigitalHumanRequest) returns (DigitalHumanDetailReply) {
+    option (google.api.http) = {get: "/api/shared/ai/manage/digitalHuman/detail"};
+  }
+
+  // 批量删除数字人形象
+  rpc DelDigitalHuman(MultiDigitalHumanRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/digitalHuman/del"
+      body: "*"
+    };
+  }
+
+  // 获取数字人形象列表
+  rpc ListDigitalHuman(ListDigitalHumanRequest) returns (DigitalHumanListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/digitalHuman/list"
+      body: "*"
+    };
+  }
+
+  // 批量启用数字人形象
+  rpc EnableDigitalHuman(MultiDigitalHumanRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/digitalHuman/enable"
+      body: "*"
+    };
+  }
+
+  // 批量禁用数字人形象
+  rpc DisableDigitalHuman(MultiDigitalHumanRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/digitalHuman/disable"
+      body: "*"
+    };
+  }
+
+  // 获取知识库文档详情
+  rpc DetailDoc(OneDocRequest) returns (DocDetailReply) {
+    option (google.api.http) = {get: "/api/shared/ai/manage/doc/detail"};
+  }
+
+  // 批量删除知识库文档
+  rpc DelDoc(MultiDocRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/doc/del"
+      body: "*"
+    };
+  }
+
+  // 获取知识库文档列表
+  rpc ListDoc(ListDocRequest) returns (DocListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/doc/list"
+      body: "*"
+    };
+  }
+
+  // 批量启用知识库文档
+  rpc EnableDoc(MultiDocRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/doc/enable"
+      body: "*"
+    };
+  }
+
+  // 批量禁用知识库文档
+  rpc DisableDoc(MultiDocRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/doc/disable"
+      body: "*"
+    };
+  }
+
+  // 恢复知识库归档
+  rpc RestoreLibrary(RestoreLibraryRequest) returns (LibraryDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/library/restore"
+      body: "*"
+    };
+  }
+
+  // 添加知识库
+  rpc AddLibrary(AddLibraryRequest) returns (LibraryDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/library/add"
+      body: "*"
+    };
+  }
+
+  // 编辑知识库
+  rpc EditLibrary(EditLibraryRequest) returns (LibraryDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/library/edit"
+      body: "*"
+    };
+  }
+
+  // 获取知识库详情
+  rpc DetailLibrary(OneLibraryRequest) returns (LibraryDetailReply) {
+    option (google.api.http) = {get: "/api/shared/ai/manage/library/detail"};
+  }
+
+  // 批量删除知识库
+  rpc DelLibrary(MultiLibraryRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/library/del"
+      body: "*"
+    };
+  }
+
+  // 获取知识库列表
+  rpc ListLibrary(ListLibraryRequest) returns (LibraryListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/library/list"
+      body: "*"
+    };
+  }
+
+  // 批量启用知识库
+  rpc EnableLibrary(MultiLibraryRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/library/enable"
+      body: "*"
+    };
+  }
+
+  // 批量禁用知识库
+  rpc DisableLibrary(MultiLibraryRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/library/disable"
+      body: "*"
+    };
+  }
+
+  // 添加知识库分类
+  rpc AddLibraryCategory(AddLibraryCategoryRequest) returns (LibraryCategoryDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/libraryCategory/add"
+      body: "*"
+    };
+  }
+
+  // 编辑知识库分类
+  rpc EditLibraryCategory(EditLibraryCategoryRequest) returns (LibraryCategoryDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/libraryCategory/edit"
+      body: "*"
+    };
+  }
+
+  // 获取知识库分类详情
+  rpc DetailLibraryCategory(OneLibraryCategoryRequest) returns (LibraryCategoryDetailReply) {
+    option (google.api.http) = {get: "/api/shared/ai/manage/libraryCategory/detail"};
+  }
+
+  // 批量删除知识库分类
+  rpc DelLibraryCategory(MultiLibraryCategoryRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/libraryCategory/del"
+      body: "*"
+    };
+  }
+
+  // 获取知识库分类列表
+  rpc ListLibraryCategory(ListLibraryCategoryRequest) returns (LibraryCategoryListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/libraryCategory/list"
+      body: "*"
+    };
+  }
+
+  // 获取所有知识库分类
+  rpc AllLibraryCategory(AllLibraryCategoryRequest) returns (LibraryCategoryMultiReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/libraryCategory/all"
+      body: "*"
+    };
+  }
+
+  // 批量启用知识库分类
+  rpc EnableLibraryCategory(MultiLibraryCategoryRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/libraryCategory/enable"
+      body: "*"
+    };
+  }
+
+  // 批量禁用知识库分类
+  rpc DisableLibraryCategory(MultiLibraryCategoryRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/libraryCategory/disable"
+      body: "*"
+    };
+  }
+
+  // 添加知识元数据Schema
+  rpc AddMetadataSchema(AddMetadataSchemaRequest) returns (MetadataSchemaDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/metadataSchema/add"
+      body: "*"
+    };
+  }
+
+  // 编辑知识元数据Schema
+  rpc EditMetadataSchema(EditMetadataSchemaRequest) returns (MetadataSchemaDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/metadataSchema/edit"
+      body: "*"
+    };
+  }
+
+  // 获取知识元数据Schema详情
+  rpc DetailMetadataSchema(OneMetadataSchemaRequest) returns (MetadataSchemaDetailReply) {
+    option (google.api.http) = {get: "/api/shared/ai/manage/metadataSchema/detail"};
+  }
+
+  // 批量删除知识元数据Schema
+  rpc DelMetadataSchema(MultiMetadataSchemaRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/metadataSchema/del"
+      body: "*"
+    };
+  }
+
+  // 获取知识元数据Schema列表
+  rpc ListMetadataSchema(ListMetadataSchemaRequest) returns (MetadataSchemaListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/metadataSchema/list"
+      body: "*"
+    };
+  }
+
+  // 获取所有知识元数据Schema
+  rpc AllMetadataSchema(AllMetadataSchemaRequest) returns (MetadataSchemaMultiReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/metadataSchema/all"
+      body: "*"
+    };
+  }
+
+  // 批量启用知识元数据Schema
+  rpc EnableMetadataSchema(MultiMetadataSchemaRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/metadataSchema/enable"
+      body: "*"
+    };
+  }
+
+  // 批量禁用知识元数据Schema
+  rpc DisableMetadataSchema(MultiMetadataSchemaRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/metadataSchema/disable"
+      body: "*"
+    };
+  }
+
+  // 恢复模型归档
+  rpc RestoreModel(RestoreModelRequest) returns (ModelDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/model/restore"
+      body: "*"
+    };
+  }
+
+  // 获取模型详情
+  rpc DetailModel(OneModelRequest) returns (ModelDetailReply) {
+    option (google.api.http) = {get: "/api/shared/ai/manage/model/detail"};
+  }
+
+  // 批量删除模型
+  rpc DelModel(MultiModelRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/model/del"
+      body: "*"
+    };
+  }
+
+  // 创建资源及首个草稿
+  rpc AddModel(AddModelRequest) returns (ModelDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/model/add"
+      body: "*"
+    };
+  }
+  // 创建或克隆新草稿
+  rpc AddModelDraft(AddModelDraftRequest) returns (ModelDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/model/addDraft"
+      body: "*"
+    };
+  }
+  // 完整编辑当前草稿
+  rpc EditModelDraft(EditModelDraftRequest) returns (ModelDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/model/editDraft"
+      body: "*"
+    };
+  }
+  // 发布当前草稿
+  rpc PublishModelDraft(PublishModelDraftRequest) returns (ModelDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/model/publishDraft"
+      body: "*"
+    };
+  }
+  // 删除当前草稿
+  rpc DelModelDraft(DelModelDraftRequest) returns (ModelDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/model/delDraft"
+      body: "*"
+    };
+  }
+  // 废弃历史发布版本
+  rpc DeprecateModelVersion(OneModelVersionRequest) returns (ModelDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/model/deprecateVersion"
+      body: "*"
+    };
+  }
+
+  // 激活历史发布版本，保留原修订号和当前草稿
+  rpc ActivateModelVersion(ActivateModelVersionRequest) returns (ModelDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/model/activateVersion"
+      body: "*"
+    };
+  }
+
+  // 获取模型版本详情
+  rpc DetailModelVersion(OneModelVersionRequest) returns (ModelVersionDetailReply) {
+    option (google.api.http) = {get: "/api/shared/ai/manage/modelVersion/detail"};
+  }
+
+  // 获取模型版本列表
+  rpc ListModelVersion(ListModelVersionRequest) returns (ModelVersionListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/modelVersion/list"
+      body: "*"
+    };
+  }
+
+  // 获取本体智能体绑定详情
+  rpc DetailOntologyAgentBinding(OneOntologyAgentBindingRequest) returns (OntologyAgentBindingDetailReply) {
+    option (google.api.http) = {get: "/api/shared/ai/manage/ontologyAgentBinding/detail"};
+  }
+
+  // 批量删除本体智能体绑定
+  rpc DelOntologyAgentBinding(MultiOntologyAgentBindingRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/ontologyAgentBinding/del"
+      body: "*"
+    };
+  }
+
+  // 获取本体智能体绑定列表
+  rpc ListOntologyAgentBinding(ListOntologyAgentBindingRequest) returns (OntologyAgentBindingListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/ontologyAgentBinding/list"
+      body: "*"
+    };
+  }
+
+  // 批量启用本体智能体绑定
+  rpc EnableOntologyAgentBinding(MultiOntologyAgentBindingRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/ontologyAgentBinding/enable"
+      body: "*"
+    };
+  }
+
+  // 批量禁用本体智能体绑定
+  rpc DisableOntologyAgentBinding(MultiOntologyAgentBindingRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/ontologyAgentBinding/disable"
+      body: "*"
+    };
+  }
+
+  // 恢复供应商归档
+  rpc RestoreProvider(RestoreProviderRequest) returns (ProviderDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/provider/restore"
+      body: "*"
+    };
+  }
+
+  // 获取供应商详情
+  rpc DetailProvider(OneProviderRequest) returns (ProviderDetailReply) {
+    option (google.api.http) = {get: "/api/shared/ai/manage/provider/detail"};
+  }
+
+  // 批量删除供应商
+  rpc DelProvider(MultiProviderRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/provider/del"
+      body: "*"
+    };
+  }
+
+  // 创建资源及首个草稿
+  rpc AddProvider(AddProviderRequest) returns (ProviderDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/provider/add"
+      body: "*"
+    };
+  }
+  // 创建或克隆新草稿
+  rpc AddProviderDraft(AddProviderDraftRequest) returns (ProviderDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/provider/addDraft"
+      body: "*"
+    };
+  }
+  // 完整编辑当前草稿
+  rpc EditProviderDraft(EditProviderDraftRequest) returns (ProviderDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/provider/editDraft"
+      body: "*"
+    };
+  }
+  // 发布当前草稿
+  rpc PublishProviderDraft(PublishProviderDraftRequest) returns (ProviderDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/provider/publishDraft"
+      body: "*"
+    };
+  }
+  // 删除当前草稿
+  rpc DelProviderDraft(DelProviderDraftRequest) returns (ProviderDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/provider/delDraft"
+      body: "*"
+    };
+  }
+  // 废弃历史发布版本
+  rpc DeprecateProviderVersion(OneProviderVersionRequest) returns (ProviderDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/provider/deprecateVersion"
+      body: "*"
+    };
+  }
+
+  // 激活历史发布版本，保留原修订号和当前草稿
+  rpc ActivateProviderVersion(ActivateProviderVersionRequest) returns (ProviderDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/provider/activateVersion"
+      body: "*"
+    };
+  }
+
+  // 获取供应商版本详情
+  rpc DetailProviderVersion(OneProviderVersionRequest) returns (ProviderVersionDetailReply) {
+    option (google.api.http) = {get: "/api/shared/ai/manage/providerVersion/detail"};
+  }
+
+  // 获取供应商版本列表
+  rpc ListProviderVersion(ListProviderVersionRequest) returns (ProviderVersionListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/providerVersion/list"
+      body: "*"
+    };
+  }
+
+  // 恢复AI技能归档
+  rpc RestoreSkill(RestoreSkillRequest) returns (SkillDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/skill/restore"
+      body: "*"
+    };
+  }
+
+  // 获取AI技能详情
+  rpc DetailSkill(OneSkillRequest) returns (SkillDetailReply) {
+    option (google.api.http) = {get: "/api/shared/ai/manage/skill/detail"};
+  }
+
+  // 批量删除AI技能
+  rpc DelSkill(MultiSkillRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/skill/del"
+      body: "*"
+    };
+  }
+
+  // 获取AI技能列表
+  rpc ListSkill(ListSkillRequest) returns (SkillListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/skill/list"
+      body: "*"
+    };
+  }
+
+  // 批量启用AI技能
+  rpc EnableSkill(MultiSkillRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/skill/enable"
+      body: "*"
+    };
+  }
+
+  // 批量禁用AI技能
+  rpc DisableSkill(MultiSkillRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/skill/disable"
+      body: "*"
+    };
+  }
+
+  // 创建资源及首个草稿
+  rpc AddSkill(AddSkillRequest) returns (SkillDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/skill/add"
+      body: "*"
+    };
+  }
+  // 创建或克隆新草稿
+  rpc AddSkillDraft(AddSkillDraftRequest) returns (SkillDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/skill/addDraft"
+      body: "*"
+    };
+  }
+  // 完整编辑当前草稿
+  rpc EditSkillDraft(EditSkillDraftRequest) returns (SkillDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/skill/editDraft"
+      body: "*"
+    };
+  }
+  // 发布当前草稿
+  rpc PublishSkillDraft(PublishSkillDraftRequest) returns (SkillDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/skill/publishDraft"
+      body: "*"
+    };
+  }
+  // 删除当前草稿
+  rpc DelSkillDraft(DelSkillDraftRequest) returns (SkillDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/skill/delDraft"
+      body: "*"
+    };
+  }
+  // 废弃历史发布版本
+  rpc DeprecateSkillVersion(OneSkillVersionRequest) returns (SkillDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/skill/deprecateVersion"
+      body: "*"
+    };
+  }
+
+  // 激活历史发布版本，保留原修订号和当前草稿
+  rpc ActivateSkillVersion(ActivateSkillVersionRequest) returns (SkillDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/skill/activateVersion"
+      body: "*"
+    };
+  }
+
+  // 获取AI技能版本详情
+  rpc DetailSkillVersion(OneSkillVersionRequest) returns (SkillVersionDetailReply) {
+    option (google.api.http) = {get: "/api/shared/ai/manage/skillVersion/detail"};
+  }
+
+  // 获取AI技能版本列表
+  rpc ListSkillVersion(ListSkillVersionRequest) returns (SkillVersionListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/skillVersion/list"
+      body: "*"
+    };
+  }
+
+  // 恢复语音供应商配置归档
+  rpc RestoreSpeechConfig(RestoreSpeechConfigRequest) returns (SpeechConfigDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/speechConfig/restore"
+      body: "*"
+    };
+  }
+
+  // 添加语音供应商配置
+  rpc AddSpeechConfig(AddSpeechConfigRequest) returns (SpeechConfigDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/speechConfig/add"
+      body: "*"
+    };
+  }
+
+  // 编辑语音供应商配置
+  rpc EditSpeechConfig(EditSpeechConfigRequest) returns (SpeechConfigDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/speechConfig/edit"
+      body: "*"
+    };
+  }
+
+  // 获取语音供应商配置详情
+  rpc DetailSpeechConfig(OneSpeechConfigRequest) returns (SpeechConfigDetailReply) {
+    option (google.api.http) = {get: "/api/shared/ai/manage/speechConfig/detail"};
+  }
+
+  // 批量删除语音供应商配置
+  rpc DelSpeechConfig(MultiSpeechConfigRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/speechConfig/del"
+      body: "*"
+    };
+  }
+
+  // 获取语音供应商配置列表
+  rpc ListSpeechConfig(ListSpeechConfigRequest) returns (SpeechConfigListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/speechConfig/list"
+      body: "*"
+    };
+  }
+
+  // 恢复语音音色归档
+  rpc RestoreVoiceTone(RestoreVoiceToneRequest) returns (VoiceToneDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/voiceTone/restore"
+      body: "*"
+    };
+  }
+
+  // 添加语音音色
+  rpc AddVoiceTone(AddVoiceToneRequest) returns (VoiceToneDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/voiceTone/add"
+      body: "*"
+    };
+  }
+
+  // 编辑语音音色
+  rpc EditVoiceTone(EditVoiceToneRequest) returns (VoiceToneDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/voiceTone/edit"
+      body: "*"
+    };
+  }
+
+  // 获取语音音色详情
+  rpc DetailVoiceTone(OneVoiceToneRequest) returns (VoiceToneDetailReply) {
+    option (google.api.http) = {get: "/api/shared/ai/manage/voiceTone/detail"};
+  }
+
+  // 批量删除语音音色
+  rpc DelVoiceTone(MultiVoiceToneRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/voiceTone/del"
+      body: "*"
+    };
+  }
+
+  // 获取语音音色列表
+  rpc ListVoiceTone(ListVoiceToneRequest) returns (VoiceToneListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/voiceTone/list"
+      body: "*"
+    };
+  }
+
+  // 批量启用语音音色
+  rpc EnableVoiceTone(MultiVoiceToneRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/voiceTone/enable"
+      body: "*"
+    };
+  }
+
+  // 批量禁用语音音色
+  rpc DisableVoiceTone(MultiVoiceToneRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/voiceTone/disable"
+      body: "*"
+    };
   }
 }

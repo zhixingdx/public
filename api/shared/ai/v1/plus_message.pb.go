@@ -2706,7 +2706,6 @@ type SetTenantSettingRequest struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	DefaultModelSource string                 `protobuf:"bytes,1,opt,name=defaultModelSource,proto3" json:"defaultModelSource,omitempty"`
 	DefaultModelID     string                 `protobuf:"bytes,2,opt,name=defaultModelID,proto3" json:"defaultModelID,omitempty"`
-	DefaultShareID     string                 `protobuf:"bytes,3,opt,name=defaultShareID,proto3" json:"defaultShareID,omitempty"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
@@ -2755,18 +2754,10 @@ func (x *SetTenantSettingRequest) GetDefaultModelID() string {
 	return ""
 }
 
-func (x *SetTenantSettingRequest) GetDefaultShareID() string {
-	if x != nil {
-		return x.DefaultShareID
-	}
-	return ""
-}
-
 type TenantSettingReply struct {
 	state              protoimpl.MessageState `protogen:"open.v1"`
 	DefaultModelSource string                 `protobuf:"bytes,1,opt,name=defaultModelSource,proto3" json:"defaultModelSource,omitempty"`
 	DefaultModelID     string                 `protobuf:"bytes,2,opt,name=defaultModelID,proto3" json:"defaultModelID,omitempty"`
-	DefaultShareID     string                 `protobuf:"bytes,3,opt,name=defaultShareID,proto3" json:"defaultShareID,omitempty"`
 	VersionID          string                 `protobuf:"bytes,4,opt,name=versionID,proto3" json:"versionID,omitempty"`
 	Title              string                 `protobuf:"bytes,5,opt,name=title,proto3" json:"title,omitempty"`
 	Kind               string                 `protobuf:"bytes,6,opt,name=kind,proto3" json:"kind,omitempty"`
@@ -2819,13 +2810,6 @@ func (x *TenantSettingReply) GetDefaultModelID() string {
 	return ""
 }
 
-func (x *TenantSettingReply) GetDefaultShareID() string {
-	if x != nil {
-		return x.DefaultShareID
-	}
-	return ""
-}
-
 func (x *TenantSettingReply) GetVersionID() string {
 	if x != nil {
 		return x.VersionID
@@ -2860,7 +2844,6 @@ type TranslateTextRequest struct {
 	TargetLanguage string                 `protobuf:"bytes,2,opt,name=targetLanguage,proto3" json:"targetLanguage,omitempty"`
 	Texts          map[string]string      `protobuf:"bytes,3,rep,name=texts,proto3" json:"texts,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	ModelID        string                 `protobuf:"bytes,4,opt,name=modelID,proto3" json:"modelID,omitempty"`
-	ShareID        string                 `protobuf:"bytes,5,opt,name=shareID,proto3" json:"shareID,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -2919,13 +2902,6 @@ func (x *TranslateTextRequest) GetTexts() map[string]string {
 func (x *TranslateTextRequest) GetModelID() string {
 	if x != nil {
 		return x.ModelID
-	}
-	return ""
-}
-
-func (x *TranslateTextRequest) GetShareID() string {
-	if x != nil {
-		return x.ShareID
 	}
 	return ""
 }
@@ -3400,6 +3376,8 @@ func (x *UsageSummaryReply) GetByConsumerTenant() []*UsageBreakdownItem {
 
 type PublishAgentPublicationRequest struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
+	MemberScope    string                 `protobuf:"bytes,8,opt,name=memberScope,proto3" json:"memberScope,omitempty"`
+	IdentityCodes  []string               `protobuf:"bytes,9,rep,name=identityCodes,proto3" json:"identityCodes,omitempty"`
 	AgentID        string                 `protobuf:"bytes,1,opt,name=agentID,proto3" json:"agentID,omitempty"`
 	AgentVersionID string                 `protobuf:"bytes,2,opt,name=agentVersionID,proto3" json:"agentVersionID,omitempty"`
 	Category       string                 `protobuf:"bytes,3,opt,name=category,proto3" json:"category,omitempty"`
@@ -3439,6 +3417,20 @@ func (x *PublishAgentPublicationRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use PublishAgentPublicationRequest.ProtoReflect.Descriptor instead.
 func (*PublishAgentPublicationRequest) Descriptor() ([]byte, []int) {
 	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{42}
+}
+
+func (x *PublishAgentPublicationRequest) GetMemberScope() string {
+	if x != nil {
+		return x.MemberScope
+	}
+	return ""
+}
+
+func (x *PublishAgentPublicationRequest) GetIdentityCodes() []string {
+	if x != nil {
+		return x.IdentityCodes
+	}
+	return nil
 }
 
 func (x *PublishAgentPublicationRequest) GetAgentID() string {
@@ -3604,6 +3596,8 @@ func (x *ListAgentPublicationsRequest) GetLimit() int32 {
 
 type AgentPublicationSummary struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
+	MemberScope    string                 `protobuf:"bytes,15,opt,name=memberScope,proto3" json:"memberScope,omitempty"`
+	IdentityCodes  []string               `protobuf:"bytes,16,rep,name=identityCodes,proto3" json:"identityCodes,omitempty"`
 	Id             string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	AgentID        string                 `protobuf:"bytes,2,opt,name=agentID,proto3" json:"agentID,omitempty"`
 	AgentVersionID string                 `protobuf:"bytes,3,opt,name=agentVersionID,proto3" json:"agentVersionID,omitempty"`
@@ -3650,6 +3644,20 @@ func (x *AgentPublicationSummary) ProtoReflect() protoreflect.Message {
 // Deprecated: Use AgentPublicationSummary.ProtoReflect.Descriptor instead.
 func (*AgentPublicationSummary) Descriptor() ([]byte, []int) {
 	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{45}
+}
+
+func (x *AgentPublicationSummary) GetMemberScope() string {
+	if x != nil {
+		return x.MemberScope
+	}
+	return ""
+}
+
+func (x *AgentPublicationSummary) GetIdentityCodes() []string {
+	if x != nil {
+		return x.IdentityCodes
+	}
+	return nil
 }
 
 func (x *AgentPublicationSummary) GetId() string {
@@ -7375,7 +7383,6 @@ type MyAgentDetail struct {
 	SuggestedQuestions []string               `protobuf:"bytes,9,rep,name=suggestedQuestions,proto3" json:"suggestedQuestions,omitempty"`
 	ExecutionMode      string                 `protobuf:"bytes,10,opt,name=executionMode,proto3" json:"executionMode,omitempty"`
 	ModelID            string                 `protobuf:"bytes,11,opt,name=modelID,proto3" json:"modelID,omitempty"`
-	ShareID            string                 `protobuf:"bytes,12,opt,name=shareID,proto3" json:"shareID,omitempty"`
 	ConfigVersionID    string                 `protobuf:"bytes,13,opt,name=configVersionID,proto3" json:"configVersionID,omitempty"`
 	Instruction        string                 `protobuf:"bytes,14,opt,name=instruction,proto3" json:"instruction,omitempty"`
 	AgentsMD           string                 `protobuf:"bytes,15,opt,name=agentsMD,proto3" json:"agentsMD,omitempty"`
@@ -7498,13 +7505,6 @@ func (x *MyAgentDetail) GetModelID() string {
 	return ""
 }
 
-func (x *MyAgentDetail) GetShareID() string {
-	if x != nil {
-		return x.ShareID
-	}
-	return ""
-}
-
 func (x *MyAgentDetail) GetConfigVersionID() string {
 	if x != nil {
 		return x.ConfigVersionID
@@ -7595,7 +7595,6 @@ type SaveMyAgentRequest struct {
 	SuggestedQuestions []string               `protobuf:"bytes,9,rep,name=suggestedQuestions,proto3" json:"suggestedQuestions,omitempty"`
 	ExecutionMode      string                 `protobuf:"bytes,10,opt,name=executionMode,proto3" json:"executionMode,omitempty"`
 	ModelID            string                 `protobuf:"bytes,11,opt,name=modelID,proto3" json:"modelID,omitempty"`
-	ShareID            string                 `protobuf:"bytes,12,opt,name=shareID,proto3" json:"shareID,omitempty"`
 	ConfigVersionID    string                 `protobuf:"bytes,13,opt,name=configVersionID,proto3" json:"configVersionID,omitempty"`
 	Instruction        string                 `protobuf:"bytes,14,opt,name=instruction,proto3" json:"instruction,omitempty"`
 	AgentsMD           string                 `protobuf:"bytes,15,opt,name=agentsMD,proto3" json:"agentsMD,omitempty"`
@@ -7712,13 +7711,6 @@ func (x *SaveMyAgentRequest) GetExecutionMode() string {
 func (x *SaveMyAgentRequest) GetModelID() string {
 	if x != nil {
 		return x.ModelID
-	}
-	return ""
-}
-
-func (x *SaveMyAgentRequest) GetShareID() string {
-	if x != nil {
-		return x.ShareID
 	}
 	return ""
 }
@@ -10348,9 +10340,10 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\vapplication\x18\a \x01(\tR\vapplication\"Y\n" +
 	"\x12ConfigCatalogReply\x12/\n" +
 	"\x04data\x18\x01 \x03(\v2\x1b.api.shared.ai.ConfigOptionR\x04data\x12\x12\n" +
-	"\x04next\x18\x02 \x01(\tR\x04next\"\xb4\x04\n" +
-	"\x13PublishShareRequest\x12I\n" +
-	"\rexecutionMode\x18\x01 \x01(\tB#\xbaH r\x1eR\fmodel_directR\x0eexternal_agentR\rexecutionMode\x12*\n" +
+	"\x04next\x18\x02 \x01(\tR\x04next\"\xa6\x04\n" +
+	"\x13PublishShareRequest\x12;\n" +
+	"\rexecutionMode\x18\x01 \x01(\tB\x15\xbaH\x12r\x10\n" +
+	"\x0eexternal_agentR\rexecutionMode\x12*\n" +
 	"\n" +
 	"resourceID\x18\x02 \x01(\tB\n" +
 	"\xbaH\ar\x05 \x01(\xbf\x01R\n" +
@@ -10611,29 +10604,26 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\vsubjectType\x18\x06 \x01(\tR\vsubjectType\x12\x1c\n" +
 	"\tsubjectID\x18\a \x01(\tR\tsubjectID\x12\x18\n" +
 	"\aagentID\x18\b \x01(\tR\aagentID\x12\x16\n" +
-	"\x06scopes\x18\t \x03(\tR\x06scopes\"\xc5\x01\n" +
+	"\x06scopes\x18\t \x03(\tR\x06scopes\"\xa9\x01\n" +
 	"\x17SetTenantSettingRequest\x12F\n" +
-	"\x12defaultModelSource\x18\x01 \x01(\tB\x16\xbaH\x13r\x11R\x00R\x05ownedR\x06sharedR\x12defaultModelSource\x120\n" +
-	"\x0edefaultModelID\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\xbf\x01R\x0edefaultModelID\x120\n" +
-	"\x0edefaultShareID\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\xbf\x01R\x0edefaultShareID\"\xfa\x01\n" +
+	"\x12defaultModelSource\x18\x01 \x01(\tB\x16\xbaH\x13r\x11R\x00R\x05ownedR\x06publicR\x12defaultModelSource\x120\n" +
+	"\x0edefaultModelID\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\xbf\x01R\x0edefaultModelIDJ\x04\b\x03\x10\x04R\x0edefaultShareID\"\xe8\x01\n" +
 	"\x12TenantSettingReply\x12.\n" +
 	"\x12defaultModelSource\x18\x01 \x01(\tR\x12defaultModelSource\x12&\n" +
-	"\x0edefaultModelID\x18\x02 \x01(\tR\x0edefaultModelID\x12&\n" +
-	"\x0edefaultShareID\x18\x03 \x01(\tR\x0edefaultShareID\x12\x1c\n" +
+	"\x0edefaultModelID\x18\x02 \x01(\tR\x0edefaultModelID\x12\x1c\n" +
 	"\tversionID\x18\x04 \x01(\tR\tversionID\x12\x14\n" +
 	"\x05title\x18\x05 \x01(\tR\x05title\x12\x12\n" +
 	"\x04kind\x18\x06 \x01(\tR\x04kind\x12\x1c\n" +
-	"\teffective\x18\a \x01(\bR\teffective\"\xe0\x02\n" +
+	"\teffective\x18\a \x01(\bR\teffectiveJ\x04\b\x03\x10\x04R\x0edefaultShareID\"\xcb\x02\n" +
 	"\x14TranslateTextRequest\x12/\n" +
 	"\x0esourceLanguage\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x18 R\x0esourceLanguage\x121\n" +
 	"\x0etargetLanguage\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x02\x18 R\x0etargetLanguage\x12b\n" +
 	"\x05texts\x18\x03 \x03(\v2..api.shared.ai.TranslateTextRequest.TextsEntryB\x1c\xbaH\x19\x9a\x01\x16\b\x01\x10 \"\ar\x05\x10\x01\x18\x80\x01*\ar\x05\x10\x01\x18\x80 R\x05texts\x12\"\n" +
-	"\amodelID\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\xbf\x01R\amodelID\x12\"\n" +
-	"\ashareID\x18\x05 \x01(\tB\b\xbaH\x05r\x03(\xbf\x01R\ashareID\x1a8\n" +
+	"\amodelID\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\xbf\x01R\amodelID\x1a8\n" +
 	"\n" +
 	"TextsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xae\x01\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01J\x04\b\x05\x10\x06R\ashareID\"\xae\x01\n" +
 	"\x12TranslateTextReply\x12W\n" +
 	"\ftranslations\x18\x01 \x03(\v23.api.shared.ai.TranslateTextReply.TranslationsEntryR\ftranslations\x1a?\n" +
 	"\x11TranslationsEntry\x12\x10\n" +
@@ -10683,8 +10673,10 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\bbySource\x18\v \x03(\v2!.api.shared.ai.UsageBreakdownItemR\bbySource\x12;\n" +
 	"\abyAgent\x18\f \x03(\v2!.api.shared.ai.UsageBreakdownItemR\abyAgent\x12;\n" +
 	"\abyShare\x18\r \x03(\v2!.api.shared.ai.UsageBreakdownItemR\abyShare\x12M\n" +
-	"\x10byConsumerTenant\x18\x0e \x03(\v2!.api.shared.ai.UsageBreakdownItemR\x10byConsumerTenant\"\xb0\x02\n" +
-	"\x1ePublishAgentPublicationRequest\x12#\n" +
+	"\x10byConsumerTenant\x18\x0e \x03(\v2!.api.shared.ai.UsageBreakdownItemR\x10byConsumerTenant\"\xaf\x03\n" +
+	"\x1ePublishAgentPublicationRequest\x12C\n" +
+	"\vmemberScope\x18\b \x01(\tB!\xbaH\x1er\x1cR\x00R\x04noneR\binternalR\bidentityR\vmemberScope\x128\n" +
+	"\ridentityCodes\x18\t \x03(\tB\x12\xbaH\x0f\x92\x01\f\x10@\x18\x01\"\x06r\x04 \x01(?R\ridentityCodes\x12#\n" +
 	"\aagentID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\aagentID\x121\n" +
 	"\x0eagentVersionID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x0eagentVersionID\x12#\n" +
 	"\bcategory\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18@R\bcategory\x12$\n" +
@@ -10701,8 +10693,10 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\aagentID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\aagentID\x127\n" +
 	"\x06status\x18\x02 \x01(\tB\x1f\xbaH\x1cr\x1aR\x00R\tpublishedR\vunpublishedR\x06status\x12\x1e\n" +
 	"\x05after\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\xbf\x01R\x05after\x12\x1f\n" +
-	"\x05limit\x18\x04 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\x05limit\"\x9b\x03\n" +
-	"\x17AgentPublicationSummary\x12\x0e\n" +
+	"\x05limit\x18\x04 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\x05limit\"\xe3\x03\n" +
+	"\x17AgentPublicationSummary\x12 \n" +
+	"\vmemberScope\x18\x0f \x01(\tR\vmemberScope\x12$\n" +
+	"\ridentityCodes\x18\x10 \x03(\tR\ridentityCodes\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x18\n" +
 	"\aagentID\x18\x02 \x01(\tR\aagentID\x12&\n" +
 	"\x0eagentVersionID\x18\x03 \x01(\tR\x0eagentVersionID\x12\x16\n" +
@@ -11054,7 +11048,7 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\tupdatedAt\x18\v \x01(\tR\tupdatedAt\"Z\n" +
 	"\x11ListMyAgentsReply\x121\n" +
 	"\x04data\x18\x01 \x03(\v2\x1d.api.shared.ai.MyAgentSummaryR\x04data\x12\x12\n" +
-	"\x04next\x18\x02 \x01(\tR\x04next\"\xed\x05\n" +
+	"\x04next\x18\x02 \x01(\tR\x04next\"\xe2\x05\n" +
 	"\rMyAgentDetail\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04code\x18\x02 \x01(\tR\x04code\x12\x14\n" +
@@ -11067,8 +11061,7 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\x12suggestedQuestions\x18\t \x03(\tR\x12suggestedQuestions\x12$\n" +
 	"\rexecutionMode\x18\n" +
 	" \x01(\tR\rexecutionMode\x12\x18\n" +
-	"\amodelID\x18\v \x01(\tR\amodelID\x12\x18\n" +
-	"\ashareID\x18\f \x01(\tR\ashareID\x12(\n" +
+	"\amodelID\x18\v \x01(\tR\amodelID\x12(\n" +
 	"\x0fconfigVersionID\x18\r \x01(\tR\x0fconfigVersionID\x12 \n" +
 	"\vinstruction\x18\x0e \x01(\tR\vinstruction\x12\x1a\n" +
 	"\bagentsMD\x18\x0f \x01(\tR\bagentsMD\x12\x1e\n" +
@@ -11083,7 +11076,7 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\bskillIDs\x18\x14 \x03(\tR\bskillIDs\x12\x1c\n" +
 	"\tupdatedAt\x18\x15 \x01(\tR\tupdatedAt\x12\"\n" +
 	"\fvoiceToneIDs\x18\x16 \x03(\tR\fvoiceToneIDs\x12(\n" +
-	"\x0fdigitalHumanIDs\x18\x17 \x03(\tR\x0fdigitalHumanIDs\"\xaf\a\n" +
+	"\x0fdigitalHumanIDs\x18\x17 \x03(\tR\x0fdigitalHumanIDsJ\x04\b\f\x10\rR\ashareID\"\x9a\a\n" +
 	"\x12SaveMyAgentRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\x02id\x12\x1b\n" +
 	"\x04code\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x04code\x12 \n" +
@@ -11097,8 +11090,7 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\x12suggestedQuestions\x18\t \x03(\tB\x0f\xbaH\f\x92\x01\t\x10\b\"\x05r\x03\x18\xc8\x01R\x12suggestedQuestions\x12B\n" +
 	"\rexecutionMode\x18\n" +
 	" \x01(\tB\x1c\xbaH\x19r\x17R\x00R\fmodel_directR\x05agentR\rexecutionMode\x12\"\n" +
-	"\amodelID\x18\v \x01(\tB\b\xbaH\x05r\x03(\xbf\x01R\amodelID\x12\"\n" +
-	"\ashareID\x18\f \x01(\tB\b\xbaH\x05r\x03(\xbf\x01R\ashareID\x122\n" +
+	"\amodelID\x18\v \x01(\tB\b\xbaH\x05r\x03(\xbf\x01R\amodelID\x122\n" +
 	"\x0fconfigVersionID\x18\r \x01(\tB\b\xbaH\x05r\x03(\xbf\x01R\x0fconfigVersionID\x12+\n" +
 	"\vinstruction\x18\x0e \x01(\tB\t\xbaH\x06r\x04\x18\x80\x80\x04R\vinstruction\x12%\n" +
 	"\bagentsMD\x18\x0f \x01(\tB\t\xbaH\x06r\x04\x18\x80\x80\x04R\bagentsMD\x12\x1e\n" +
@@ -11117,7 +11109,7 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\x0fdigitalHumanIDs\x18\x15 \x03(\tB\x10\xbaH\r\x92\x01\n" +
 	"\x10\x14\"\x06r\x04\x10\x01\x18?R\x0fdigitalHumanIDsB\n" +
 	"\n" +
-	"\b_enabled\"\x82\x01\n" +
+	"\b_enabledJ\x04\b\f\x10\rR\ashareID\"\x82\x01\n" +
 	"\x17TestSpeechConfigRequest\x12\x19\n" +
 	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x02id\x12.\n" +
 	"\rproviderVoice\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\xbf\x01R\rproviderVoice\x12\x1c\n" +

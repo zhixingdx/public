@@ -1,8 +1,8 @@
 # 现有镜像对外开放的相对路径。新增入口须先核对服务端身份校验。
 ai:
   manage:
-    listener: portal
-    upstreamPrefix: portal
+    listener: manage
+    upstreamPrefix: manage
     paths:
       - accessToken/create
       - agent/activateVersion
@@ -194,6 +194,16 @@ ai:
       - voiceTone/list
       - voiceTone/restore
       - voiceTone/visibility
+  portal:
+    listener: portal
+    upstreamPrefix: portal
+    paths:
+      - plaza/my/list
+      - plaza/my/detail
+      - conversation/my/list
+      - conversation/my/detail
+      - message/my/list
+      - agentPublication/*
 calendar:
   manage:
     listener: portal

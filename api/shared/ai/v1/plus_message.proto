@@ -39,12 +39,7 @@ message ConfigCatalogReply {
 }
 
 message PublishShareRequest {
-  string executionMode = 1 [(buf.validate.field).string = {
-    in: [
-      "model_direct",
-      "external_agent"
-    ]
-  }];
+  string executionMode = 1 [(buf.validate.field).string = {const: "external_agent"}];
   string resourceID = 2 [(buf.validate.field).string = {
     min_bytes: 1
     max_bytes: 191
@@ -504,17 +499,19 @@ message SetTenantSettingRequest {
     in: [
       "",
       "owned",
-      "shared"
+      "public"
     ]
   }];
   string defaultModelID = 2 [(buf.validate.field).string = {max_bytes: 191}];
-  string defaultShareID = 3 [(buf.validate.field).string = {max_bytes: 191}];
+  reserved 3;
+  reserved "defaultShareID";
 }
 
 message TenantSettingReply {
   string defaultModelSource = 1;
   string defaultModelID = 2;
-  string defaultShareID = 3;
+  reserved 3;
+  reserved "defaultShareID";
   string versionID = 4;
   string title = 5;
   string kind = 6;
@@ -544,7 +541,8 @@ message TranslateTextRequest {
     }
   }];
   string modelID = 4 [(buf.validate.field).string = {max_bytes: 191}];
-  string shareID = 5 [(buf.validate.field).string = {max_bytes: 191}];
+  reserved 5;
+  reserved "shareID";
 }
 
 message TranslateTextReply {
@@ -625,6 +623,8 @@ message UsageSummaryReply {
 }
 
 message PublishAgentPublicationRequest {
+  string memberScope = 8 [(buf.validate.field).string = {in: ["", "none", "internal", "identity"]}];
+  repeated string identityCodes = 9 [(buf.validate.field).repeated = {max_items: 64, unique: true, items: {string: {min_bytes: 1, max_bytes: 63}}}];
   string agentID = 1 [(buf.validate.field).string = {
     min_bytes: 1
     max_bytes: 63
@@ -680,6 +680,8 @@ message ListAgentPublicationsRequest {
 }
 
 message AgentPublicationSummary {
+  string memberScope = 15;
+  repeated string identityCodes = 16;
   string id = 1;
   string agentID = 2;
   string agentVersionID = 3;
@@ -1291,7 +1293,8 @@ message MyAgentDetail {
   repeated string suggestedQuestions = 9;
   string executionMode = 10;
   string modelID = 11;
-  string shareID = 12;
+  reserved 12;
+  reserved "shareID";
   string configVersionID = 13;
   string instruction = 14;
   string agentsMD = 15;
@@ -1331,7 +1334,8 @@ message SaveMyAgentRequest {
     ]
   }];
   string modelID = 11 [(buf.validate.field).string = {max_bytes: 191}];
-  string shareID = 12 [(buf.validate.field).string = {max_bytes: 191}];
+  reserved 12;
+  reserved "shareID";
   string configVersionID = 13 [(buf.validate.field).string = {max_bytes: 191}];
   string instruction = 14 [(buf.validate.field).string = {max_len: 65536}];
   string agentsMD = 15 [(buf.validate.field).string = {max_len: 65536}];

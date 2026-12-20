@@ -20,7 +20,12 @@
 {{- end }}
 {{- end }}
 {{- if eq $key "ai" }}
-{{- $_ := set $cfg "extra" (dict "publicBaseURL" (printf "http://%s.%s.svc.%s:%v" $name $.Release.Namespace $.Values.clusterDomain $spec.ports.portal)) }}
+{{- $root := printf "http://%s.%s.svc.%s" $name $.Release.Namespace $.Values.clusterDomain }}
+{{- $member := printf "%s:%v" $root $spec.ports.portal }}
+{{- if and $.Values.gateway.managed $.Values.gateway.portalHost }}
+{{- $member = printf "https://%s" $.Values.gateway.portalHost }}
+{{- end }}
+{{- $_ := set $cfg "extra" (dict "publicBaseURL" (printf "%s:%v" $root $spec.ports.manage) "memberBaseURL" $member) }}
 {{- end }}
 {{- if $spec.temporal }}
 {{- $_ := set $cfg "workflow" (dict "hostPort" $.Values.temporal.address "namespace" $.Release.Namespace) }}

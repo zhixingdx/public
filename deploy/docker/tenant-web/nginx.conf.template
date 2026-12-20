@@ -5,19 +5,19 @@ map $uri $calendar_request_key {
 # 仅 A2A 入口转发协议协商头；其他业务继续使用各自的头白名单。
 map $uri $ai_accept {
     default "";
-    ~^/api/shared/ai/portal/(?:agent|agentPublication)/ $http_accept;
+    ~^/api/shared/ai/(?:manage|portal)/(?:agent|agentPublication)/ $http_accept;
 }
 map $uri $ai_version {
     default "";
-    ~^/api/shared/ai/portal/(?:agent|agentPublication)/ $http_a2a_version;
+    ~^/api/shared/ai/(?:manage|portal)/(?:agent|agentPublication)/ $http_a2a_version;
 }
 map $uri $ai_extensions {
     default "";
-    ~^/api/shared/ai/portal/(?:agent|agentPublication)/ $http_a2a_extensions;
+    ~^/api/shared/ai/(?:manage|portal)/(?:agent|agentPublication)/ $http_a2a_extensions;
 }
 map $uri $ai_access_token {
     default "";
-    ~^/api/shared/ai/portal/ $http_x_md_global_shared_ai_access_token;
+    ~^/api/shared/ai/manage/ $http_x_md_global_shared_ai_access_token;
 }
 map $uri $upstream_host {
     default $proxy_host;
@@ -37,7 +37,7 @@ map $uri $resource_tenant {
     ~^/api/base/iam/portal/(?:staff/userBind|staff/platformUser/autoCreate|loginByUser)$ "";
     ~^/api/shared/facility/manage/(?:pairing/(?:begin|poll)$|preRegistration/claim$|terminal/) "";
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_tenantid;
-    ~^/api/shared/(?:approval|calendar|content|facility|frontend|operations|resource|task)/manage/ $http_x_md_global_tenantid;
+    ~^/api/shared/(?:ai|approval|calendar|content|facility|frontend|operations|resource|task)/manage/ $http_x_md_global_tenantid;
     ~^/api/shared/(?:ai|payment|content|member|operations)/portal/ $http_x_md_global_tenantid;
     ~^/api/base/(?:iam/portal/|tenant/portal/(?:tenant|site)/|(?:dataset|stat|static|audit|im|notify|ontology|rag|subscription|wechat)/portal/) $http_x_md_global_tenantid;
 }
@@ -48,7 +48,7 @@ map $arg_name $profile_realm {
 }
 map $uri $resource_realm {
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_realm;
-    ~^/api/shared/(?:approval|calendar|content|facility|frontend|operations|resource|task)/manage/ $http_x_md_global_realm;
+    ~^/api/shared/(?:ai|approval|calendar|content|facility|frontend|operations|resource|task)/manage/ $http_x_md_global_realm;
     ~^/api/shared/(?:ai|payment|content|member|operations)/portal/ $http_x_md_global_realm;
     default default;
     /api/base/tenant/portal/realm/current $profile_realm;
@@ -60,7 +60,7 @@ map $uri $resource_realm {
 map $uri $member_identity {
     default "";
     ~^/api/shared/operations/portal/ $http_x_md_global_identity;
-    ~^/api/shared/(?:content|frontend)/portal/ $http_x_md_global_identity;
+    ~^/api/shared/(?:ai|content|frontend)/portal/ $http_x_md_global_identity;
 }
 map $http_x_md_global_app $menu_app {
     default workspace;
@@ -244,8 +244,8 @@ server {
         set $service shared-operations:12103;
         proxy_pass http://$service;
     }
-    location ~ ^/api/shared/ai/portal/speech/(?:tts|asr|realtime)/ws$ {
-        set $service shared-ai:12105;
+    location ~ ^/api/shared/ai/manage/speech/(?:tts|asr|realtime)/ws$ {
+        set $service shared-ai:11105;
         proxy_http_version 1.1;
         proxy_set_header Host $upstream_host;
         proxy_set_header Upgrade $http_upgrade;
@@ -260,6 +260,12 @@ server {
         proxy_set_header X-Md-Global-Realm $resource_realm;
         proxy_set_header X-Md-Global-Tenantid $resource_tenant;
         proxy_set_header X-Md-Global-App $menu_app;
+        proxy_buffering off;
+        proxy_read_timeout 10m;
+        proxy_pass http://$service;
+    }
+    location /api/shared/ai/manage/ {
+        set $service shared-ai:11105;
         proxy_buffering off;
         proxy_read_timeout 10m;
         proxy_pass http://$service;
