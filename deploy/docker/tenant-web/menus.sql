@@ -53,7 +53,7 @@ INSERT INTO menu_seed VALUES
   ('shared-ai-speech', '语音与数字人', 'shared-ai', 'app-console', '/system/ai/speech', 430, 1),
   ('base-user-account', '账号安全', 'base-user', 'app-personal', '/workspace/account', 10, 1),
   ('personal-approval', '审批中心', 'shared-approval', 'app-personal', '/workspace/audit', 15, 1),
-  ('personal-console', '单位管理台', 'base-iam', 'app-personal', '/admin', 20, 1),
+  ('personal-console', '管理后台', 'base-iam', 'app-personal', '/admin', 20, 1),
   ('personal-switch-tenant', '切换单位', 'base-iam', 'app-personal', '_action:switch-tenant', 30, 1),
   ('personal-logout', '退出登录', 'base-iam', 'app-personal', '_action:logout', 40, 1);
 
@@ -689,7 +689,7 @@ INSERT INTO policies (id,name,title,level,service,root_id,parent_id,sort,`switch
 SELECT a.name,a.name,a.title,'app','base-iam',a.name,'',a.sort,1,NOW(),NOW()
 FROM (
   SELECT 'app-workspace' name,'员工工作台' title,10 sort
-  UNION ALL SELECT 'app-console','单位管理台',20
+  UNION ALL SELECT 'app-console','管理后台',20
   UNION ALL SELECT 'app-personal','个人中心',30
 ) a LEFT JOIN policies p ON p.name=a.name WHERE p.id IS NULL;
 SET @added = ROW_COUNT();
