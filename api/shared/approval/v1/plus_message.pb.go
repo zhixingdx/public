@@ -38,8 +38,10 @@ type SubmitApprovalRequest struct {
 	// 再提交须绑定原申请与调用方所见的动作序号。
 	PreviousInstanceID string `protobuf:"bytes,8,opt,name=previousInstanceID,proto3" json:"previousInstanceID,omitempty"`
 	ExpectedSequence   int64  `protobuf:"varint,9,opt,name=expectedSequence,proto3" json:"expectedSequence,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// 启用后仅允许申请人以外的审核员工决策，后续轮次不得更改。
+	IndependentReview bool `protobuf:"varint,10,opt,name=independentReview,proto3" json:"independentReview,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *SubmitApprovalRequest) Reset() {
@@ -133,6 +135,13 @@ func (x *SubmitApprovalRequest) GetExpectedSequence() int64 {
 		return x.ExpectedSequence
 	}
 	return 0
+}
+
+func (x *SubmitApprovalRequest) GetIndependentReview() bool {
+	if x != nil {
+		return x.IndependentReview
+	}
+	return false
 }
 
 type ApprovalCommand struct {
@@ -1597,7 +1606,7 @@ var File_shared_approval_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_approval_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
-	"%shared/approval/v1/plus_message.proto\x12\x13api.shared.approval\x1a\x1bapicommon/v1/biz_call.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a6temporal/api/workflowservice/v1/request_response.proto\"\xfa\x03\n" +
+	"%shared/approval/v1/plus_message.proto\x12\x13api.shared.approval\x1a\x1bapicommon/v1/biz_call.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a6temporal/api/workflowservice/v1/request_response.proto\"\xa8\x04\n" +
 	"\x15SubmitApprovalRequest\x12'\n" +
 	"\tcommandID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\tcommandID\x12'\n" +
 	"\tprocessID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\tprocessID\x12?\n" +
@@ -1608,7 +1617,9 @@ const file_shared_approval_v1_plus_message_proto_rawDesc = "" +
 	"\texpiresAt\x18\x06 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\texpiresAt\x12Z\n" +
 	"\bcallback\x18\a \x01(\v2>.temporal.api.workflowservice.v1.StartWorkflowExecutionRequestR\bcallback\x127\n" +
 	"\x12previousInstanceID\x18\b \x01(\tB\a\xbaH\x04r\x02\x18?R\x12previousInstanceID\x123\n" +
-	"\x10expectedSequence\x18\t \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x10expectedSequence\"\xe1\x01\n" +
+	"\x10expectedSequence\x18\t \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x10expectedSequence\x12,\n" +
+	"\x11independentReview\x18\n" +
+	" \x01(\bR\x11independentReview\"\xe1\x01\n" +
 	"\x0fApprovalCommand\x12)\n" +
 	"\n" +
 	"instanceID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\n" +

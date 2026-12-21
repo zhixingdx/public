@@ -26,7 +26,7 @@ helm upgrade --install shared deploy/k8s/shared -n dev-shared --create-namespace
 
 ## 现有镜像的 HTTP 入口
 
-`http-routes.yaml` 是日历、资源、内容、设施、前端配置和 AI 六个服务的公网路径清单。每个路径相对于 `/api/shared/<服务>/<manage 或 portal>/`。Helm 的路由 Job 将同一服务、同一受众的路径合成一条固定 ID 的 APISIX 路由。员工通过 `gateway.manageHost` 访问，APISIX 将路径改写为镜像原生路径，保留员工会话交给租户 IAM 校验。成员域名由 `gateway.portalHost` 配置。
+`http-routes.yaml` 是日历、资源、内容、设施、前端配置、课程和 AI 七个服务的公网路径清单。每个路径相对于 `/api/shared/<服务>/<manage 或 portal>/`。Helm 的路由 Job 将同一服务、同一受众的路径合成一条固定 ID 的 APISIX 路由。员工通过 `gateway.manageHost` 访问，APISIX 将路径改写为镜像原生路径，保留员工会话交给租户 IAM 校验。成员域名由 `gateway.portalHost` 配置。
 
 | 服务 | 员工 Manage 上游 | 成员入口及待处理事项 |
 | --- | --- | --- |

@@ -25,23 +25,24 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// Comment 是评论对外安全视图；不暴露 threadID、租户、运行表或原始 document。
+// Comment 是评论对外安全视图；作者租户仅供可信代理区分同号员工，不得透传到消费端。
 type Comment struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	ParentID      string                 `protobuf:"bytes,2,opt,name=parentID,proto3" json:"parentID,omitempty"`
-	RootID        string                 `protobuf:"bytes,3,opt,name=rootID,proto3" json:"rootID,omitempty"`
-	Content       string                 `protobuf:"bytes,4,opt,name=content,proto3" json:"content,omitempty"`
-	Status        string                 `protobuf:"bytes,5,opt,name=status,proto3" json:"status,omitempty"`
-	CreatorType   string                 `protobuf:"bytes,6,opt,name=creatorType,proto3" json:"creatorType,omitempty"`
-	CreatorID     string                 `protobuf:"bytes,7,opt,name=creatorID,proto3" json:"creatorID,omitempty"`
-	Version       int64                  `protobuf:"varint,8,opt,name=version,proto3" json:"version,omitempty"`
-	Depth         int32                  `protobuf:"varint,9,opt,name=depth,proto3" json:"depth,omitempty"`
-	ReplyCount    int64                  `protobuf:"varint,10,opt,name=replyCount,proto3" json:"replyCount,omitempty"`
-	CreateTime    *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=createTime,proto3" json:"createTime,omitempty"`
-	UpdateTime    *timestamppb.Timestamp `protobuf:"bytes,12,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Id              string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	ParentID        string                 `protobuf:"bytes,2,opt,name=parentID,proto3" json:"parentID,omitempty"`
+	RootID          string                 `protobuf:"bytes,3,opt,name=rootID,proto3" json:"rootID,omitempty"`
+	Content         string                 `protobuf:"bytes,4,opt,name=content,proto3" json:"content,omitempty"`
+	Status          string                 `protobuf:"bytes,5,opt,name=status,proto3" json:"status,omitempty"`
+	CreatorType     string                 `protobuf:"bytes,6,opt,name=creatorType,proto3" json:"creatorType,omitempty"`
+	CreatorID       string                 `protobuf:"bytes,7,opt,name=creatorID,proto3" json:"creatorID,omitempty"`
+	Version         int64                  `protobuf:"varint,8,opt,name=version,proto3" json:"version,omitempty"`
+	Depth           int32                  `protobuf:"varint,9,opt,name=depth,proto3" json:"depth,omitempty"`
+	ReplyCount      int64                  `protobuf:"varint,10,opt,name=replyCount,proto3" json:"replyCount,omitempty"`
+	CreateTime      *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	UpdateTime      *timestamppb.Timestamp `protobuf:"bytes,12,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	CreatorTenantID string                 `protobuf:"bytes,13,opt,name=creatorTenantID,proto3" json:"creatorTenantID,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *Comment) Reset() {
@@ -156,6 +157,13 @@ func (x *Comment) GetUpdateTime() *timestamppb.Timestamp {
 		return x.UpdateTime
 	}
 	return nil
+}
+
+func (x *Comment) GetCreatorTenantID() string {
+	if x != nil {
+		return x.CreatorTenantID
+	}
+	return ""
 }
 
 // CommentReply 承载一个已按身份、目标状态和可见性裁剪的评论。
@@ -309,7 +317,7 @@ func (x *CommentPageReply) GetNextCursor() string {
 	return ""
 }
 
-// TargetCommentState 是目标状态与两类调用者的显式策略。
+// TargetCommentState 是目标状态与各类调用者的显式策略。
 type TargetCommentState struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	BizCall       *v1.BizCall            `protobuf:"bytes,1,opt,name=bizCall,proto3" json:"bizCall,omitempty"`
@@ -318,6 +326,7 @@ type TargetCommentState struct {
 	UserPolicy    string                 `protobuf:"bytes,4,opt,name=userPolicy,proto3" json:"userPolicy,omitempty"`
 	Version       int64                  `protobuf:"varint,5,opt,name=version,proto3" json:"version,omitempty"`
 	CommentCount  int64                  `protobuf:"varint,6,opt,name=commentCount,proto3" json:"commentCount,omitempty"`
+	MemberPolicy  string                 `protobuf:"bytes,7,opt,name=memberPolicy,proto3" json:"memberPolicy,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -392,6 +401,13 @@ func (x *TargetCommentState) GetCommentCount() int64 {
 		return x.CommentCount
 	}
 	return 0
+}
+
+func (x *TargetCommentState) GetMemberPolicy() string {
+	if x != nil {
+		return x.MemberPolicy
+	}
+	return ""
 }
 
 // TargetCommentStateReply 返回一个目标的当前策略和版本。
@@ -1271,14 +1287,16 @@ func (x *DeleteMyCommentByBizCallRequest) GetIdempotencyKey() string {
 	return ""
 }
 
-// UpsertTargetCommentPolicyRequest 仅供内部 gRPC 注册目标或修改双策略。
+// UpsertTargetCommentPolicyRequest 仅供内部 gRPC 注册目标或修改访问策略。
 type UpsertTargetCommentPolicyRequest struct {
-	state           protoimpl.MessageState `protogen:"open.v1"`
-	BizCall         *v1.BizCall            `protobuf:"bytes,1,opt,name=bizCall,proto3" json:"bizCall,omitempty"`
-	ExpectedVersion int64                  `protobuf:"varint,2,opt,name=expectedVersion,proto3" json:"expectedVersion,omitempty"`
-	StaffPolicy     string                 `protobuf:"bytes,3,opt,name=staffPolicy,proto3" json:"staffPolicy,omitempty"`
-	UserPolicy      string                 `protobuf:"bytes,4,opt,name=userPolicy,proto3" json:"userPolicy,omitempty"`
-	IdempotencyKey  string                 `protobuf:"bytes,5,opt,name=idempotencyKey,proto3" json:"idempotencyKey,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 未显式启用成员评论时拒绝成员访问。
+	MemberPolicy    string      `protobuf:"bytes,6,opt,name=memberPolicy,proto3" json:"memberPolicy,omitempty"`
+	BizCall         *v1.BizCall `protobuf:"bytes,1,opt,name=bizCall,proto3" json:"bizCall,omitempty"`
+	ExpectedVersion int64       `protobuf:"varint,2,opt,name=expectedVersion,proto3" json:"expectedVersion,omitempty"`
+	StaffPolicy     string      `protobuf:"bytes,3,opt,name=staffPolicy,proto3" json:"staffPolicy,omitempty"`
+	UserPolicy      string      `protobuf:"bytes,4,opt,name=userPolicy,proto3" json:"userPolicy,omitempty"`
+	IdempotencyKey  string      `protobuf:"bytes,5,opt,name=idempotencyKey,proto3" json:"idempotencyKey,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -1311,6 +1329,13 @@ func (x *UpsertTargetCommentPolicyRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use UpsertTargetCommentPolicyRequest.ProtoReflect.Descriptor instead.
 func (*UpsertTargetCommentPolicyRequest) Descriptor() ([]byte, []int) {
 	return file_shared_comment_v1_plus_message_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *UpsertTargetCommentPolicyRequest) GetMemberPolicy() string {
+	if x != nil {
+		return x.MemberPolicy
+	}
+	return ""
 }
 
 func (x *UpsertTargetCommentPolicyRequest) GetBizCall() *v1.BizCall {
@@ -1989,7 +2014,7 @@ var File_shared_comment_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_comment_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
-	"$shared/comment/v1/plus_message.proto\x12\x12api.shared.comment\x1a\x1bapicommon/v1/biz_call.proto\x1a$apicommon/v1/resource_metadata.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x87\x03\n" +
+	"$shared/comment/v1/plus_message.proto\x12\x12api.shared.comment\x1a\x1bapicommon/v1/biz_call.proto\x1a$apicommon/v1/resource_metadata.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xb1\x03\n" +
 	"\aComment\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
 	"\bparentID\x18\x02 \x01(\tR\bparentID\x12\x16\n" +
@@ -2009,7 +2034,8 @@ const file_shared_comment_v1_plus_message_proto_rawDesc = "" +
 	"createTime\x12:\n" +
 	"\n" +
 	"updateTime\x18\f \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"updateTime\"E\n" +
+	"updateTime\x12(\n" +
+	"\x0fcreatorTenantID\x18\r \x01(\tR\x0fcreatorTenantID\"E\n" +
 	"\fCommentReply\x125\n" +
 	"\acomment\x18\x01 \x01(\v2\x1b.api.shared.comment.CommentR\acomment\"N\n" +
 	"\x14CommentMutationReply\x12\x1c\n" +
@@ -2019,7 +2045,7 @@ const file_shared_comment_v1_plus_message_proto_rawDesc = "" +
 	"\x04data\x18\x01 \x03(\v2\x1b.api.shared.comment.CommentR\x04data\x12\x1e\n" +
 	"\n" +
 	"nextCursor\x18\x02 \x01(\tR\n" +
-	"nextCursor\"\xde\x01\n" +
+	"nextCursor\"\x82\x02\n" +
 	"\x12TargetCommentState\x120\n" +
 	"\abizCall\x18\x01 \x01(\v2\x16.api.apicommon.BizCallR\abizCall\x12\x16\n" +
 	"\x06status\x18\x02 \x01(\tR\x06status\x12 \n" +
@@ -2028,7 +2054,8 @@ const file_shared_comment_v1_plus_message_proto_rawDesc = "" +
 	"userPolicy\x18\x04 \x01(\tR\n" +
 	"userPolicy\x12\x18\n" +
 	"\aversion\x18\x05 \x01(\x03R\aversion\x12\"\n" +
-	"\fcommentCount\x18\x06 \x01(\x03R\fcommentCount\"W\n" +
+	"\fcommentCount\x18\x06 \x01(\x03R\fcommentCount\x12\"\n" +
+	"\fmemberPolicy\x18\a \x01(\tR\fmemberPolicy\"W\n" +
 	"\x17TargetCommentStateReply\x12<\n" +
 	"\x05state\x18\x01 \x01(\v2&.api.shared.comment.TargetCommentStateR\x05state\"\xce\x01\n" +
 	"\x16MetadataDocumentChange\x12\x1f\n" +
@@ -2092,8 +2119,10 @@ const file_shared_comment_v1_plus_message_proto_rawDesc = "" +
 	"\xbaH\ar\x05 \x01(\x80\x01R\tcommentID\x121\n" +
 	"\x0fexpectedVersion\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x0fexpectedVersion\x122\n" +
 	"\x0eidempotencyKey\x18\x04 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x10\x18\x80\x01R\x0eidempotencyKey\"\xbf\x02\n" +
-	" UpsertTargetCommentPolicyRequest\x128\n" +
+	"\xbaH\ar\x05\x10\x10\x18\x80\x01R\x0eidempotencyKey\"\x82\x03\n" +
+	" UpsertTargetCommentPolicyRequest\x12A\n" +
+	"\fmemberPolicy\x18\x06 \x01(\tB\x1d\xbaH\x1ar\x18R\x00R\bdisabledR\n" +
+	"proxy_onlyR\fmemberPolicy\x128\n" +
 	"\abizCall\x18\x01 \x01(\v2\x16.api.apicommon.BizCallB\x06\xbaH\x03\xc8\x01\x01R\abizCall\x121\n" +
 	"\x0fexpectedVersion\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x0fexpectedVersion\x12=\n" +
 	"\vstaffPolicy\x18\x03 \x01(\tB\x1b\xbaH\x18r\x16R\bdisabledR\n" +

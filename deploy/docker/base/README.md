@@ -28,6 +28,8 @@ deploy/docker/base/start.sh all
 
 `deploy/docker/base/.env.local` 可设置 `OIPIVOT_TAG`、`OIPIVOT_REGISTRY` 和 `PLATFORM_PORT`。使用与目标镜像版本对应的仓库配置和迁移。单个服务的 release 标签仅对该服务有效。开发机只向回环地址发布工作台端口，其他服务可从同一 Compose 网络按服务名及各自 README 中的端口访问。管理和租户 HTTP 接口需要对应的 IAM，在单服务联调时按需同时启动工作台或通过 `deploy/docker/tenant-web/start.sh [--extended | all | base-* | shared-* ...]` 一并拉起租户宿主。
 
+本机首次启动 `shared-elearning` 时需要同版 `base-stat` 镜像。新环境用独立的 `engagement-redis`，只在测试策略下自动注册并激活 `shared-elearning / lesson-watch`，仅计员工和成员的有效观看。启动中断可重跑同一命令。人工排空的路由须按统计控制面状态处理，启动脚本不会将其重新激活。测试策略不可用于生产。课程发布、审批角色和行业接入见[共享课程](../../../backend/shared/elearning/README.md)。
+
 扩展服务的覆盖配置位于 `.local/extended/<服务>/config.yaml`（`base-*` 使用短名如 `device`，`shared-*` 使用部署名如 `shared-ai`）。各数据库账号和微信字段密钥首次随机生成并保留。`base-device` 仅开放内网 gRPC（`:10020`）并默认允许 `shared-facility` 调用，租户终端台账与在线统计经由 `shared-facility`（员工与设备均使用 Manage `:11113`）提供。CRDT 默认沿用文档归属服务名 `shared-resource:10108`，同时放行平台与租户本机来源。RTC 音视频、OpenIM、微信、短信、设备云、支付渠道、模型推理、向量检索及统计查询源，按对应功能填写自己的服务地址与授权。媒体处理任务还需在 Artifact 登记处理器及限于 `base-analysis` 前缀的调用策略。编辑后从相同入口重新启动，必要时执行 `docker compose restart <服务>` 以重新加载配置。
 
 业务 IAM 通过 `.local/tenant-identity/iam/config.local.yaml` 的 `extra.initTenants.data` 初始化官方单位 `10000`（`kind=official`、`realm=default`），与平台租户 `1000` 分开。首次初始化可通过环境变量 `OIPIVOT_OFFICIAL_ADMIN_PHONE` 指定管理员手机号，未设置时使用 `.local/iam/login.local.yaml` 中已配置的管理员手机号，口令独立生成。再次运行保留已有种子。已有本机部署重新运行初始化并重启 `base-iam` 后生效。使用自定义 YAML 或外部租户种子时请在对应来源维护官方单位。

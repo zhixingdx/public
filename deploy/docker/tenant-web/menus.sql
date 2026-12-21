@@ -38,6 +38,7 @@ INSERT INTO menu_seed VALUES
   ('shared-approval-inbox', '记录管理', 'shared-approval', 'app-console', '/system/approval', 270, 1),
   ('shared-approval-templates', '模版管理', 'shared-approval', 'app-console', '/system/approval/templates', 280, 1),
   ('shared-operations-admin', '运营管理', 'shared-operations', 'app-console', '/system/operations', 300, 1),
+  ('shared-elearning-course', '课程管理', 'shared-elearning', 'app-console', '/admin/courses', 305, 1),
   ('shared-content-article', '文章管理', 'shared-content', 'app-console', '/admin/content/article', 310, 1),
   ('shared-content-page', '页面管理', 'shared-content', 'app-console', '/admin/content/page', 320, 1),
   ('shared-content-article-category', '文章分类', 'shared-content', 'app-console', '/admin/content/article-category', 330, 1),
@@ -60,7 +61,7 @@ INSERT INTO menu_seed VALUES
 -- 每个管理页面按读取、编辑和管理分别授权。个人菜单沿用本人会话校验。
 CREATE TEMPORARY TABLE action_seed (
   menu VARCHAR(64), level VARCHAR(16), name VARCHAR(160), title VARCHAR(128),
-  policy VARCHAR(96) AS (CONCAT_WS('-',menu,NULLIF(level,''))),
+  policy VARCHAR(96) AS (CONCAT_WS('-',menu,NULLIF(level,''),IF(menu='shared-elearning-course',SUBSTRING_INDEX(name,'/',-1),NULL))),
   service VARCHAR(64) AS (SUBSTRING_INDEX(SUBSTRING_INDEX(name,'/',2),'.',-1)),
   package VARCHAR(64) AS (SUBSTRING_INDEX(SUBSTRING(name,2),'.',3)),
   PRIMARY KEY (menu,level,name)
@@ -448,6 +449,22 @@ INSERT INTO action_seed (menu,level,name,title) VALUES
   ('shared-operations-admin', 'manage', '/api.shared.operations.SharedOperationsManage/DisableFormConf', '批量禁用收集配置'),
   ('shared-operations-admin', 'manage', '/api.shared.operations.SharedOperationsManage/DelFormConf', '批量删除收集配置'),
   ('shared-operations-admin', 'manage', '/api.shared.operations.SharedOperationsManage/RestoreFormConf', '恢复收集配置归档'),
+  ('shared-elearning-course', 'write', '/api.shared.elearning.SharedElearningManagePlus/SaveManagedCourseDraft', '保存治理草稿'),
+  ('shared-elearning-course', 'write', '/api.shared.elearning.SharedElearningManagePlus/SubmitManagedCourse', '提交课程审批'),
+  ('shared-elearning-course', 'manage', '/api.shared.elearning.SharedElearningManagePlus/RestrictCourse', '停用或收窄受众'),
+  ('shared-elearning-course', 'manage', '/api.shared.elearning.SharedElearningManagePlus/CleanCourseDraft', '清理失主草稿'),
+  ('shared-elearning-course', 'read', '/api.shared.elearning.SharedElearningManagePlus/ListManagedCourses', '查看课程列表'),
+  ('shared-elearning-course', 'read', '/api.shared.elearning.SharedElearningManagePlus/DetailManagedCourse', '查看课程详情'),
+  ('shared-elearning-course', 'read', '/api.shared.elearning.SharedElearningManagePlus/ListCourseVersions', '查看发布历史'),
+  ('shared-elearning-course', 'read', '/api.shared.elearning.SharedElearningManagePlus/ListDescendantCourses', '查看下级列表'),
+  ('shared-elearning-course', 'read', '/api.shared.elearning.SharedElearningManagePlus/DetailDescendantCourse', '查看下级详情'),
+  ('shared-elearning-course', 'read', '/api.shared.elearning.SharedElearningManagePlus/GetDescendantLessonSummary', '查看下级汇总'),
+  ('shared-elearning-course', 'read', '/api.shared.elearning.SharedElearningManagePlus/ListManagedLessonComments', '查看课次评论'),
+  ('shared-elearning-course', 'manage', '/api.shared.elearning.SharedElearningManagePlus/ModerateLessonComment', '审核课次评论'),
+  ('shared-elearning-course', 'read', '/api.shared.elearning.SharedElearningManagePlus/ListLessonViewers', '查看观看名册'),
+  ('shared-elearning-course', 'read', '/api.shared.elearning.SharedElearningManagePlus/GetLessonSummary', '查看观看汇总'),
+  ('shared-elearning-course', 'manage', '/api.shared.elearning.SharedElearningManagePlus/ExportLessonWatch', '导出员工观看记录'),
+  ('shared-elearning-course', 'manage', '/api.shared.elearning.SharedElearningManagePlus/ExportLessonWatchWithComments', '附加导出员工评论'),
   ('shared-content-article', 'read', '/api.shared.content.SharedContentManage/ListArticle', '获取文章列表'),
   ('shared-content-article', 'read', '/api.shared.content.SharedContentManage/DetailArticle', '获取文章详情'),
   ('shared-content-article', 'read', '/api.shared.content.SharedContentManage/ListArticleVersion', '获取文章版本列表'),
@@ -702,9 +719,9 @@ SET @added = @added + ROW_COUNT();
 
 INSERT INTO policies (id,name,title,level,service,root_id,parent_id,sort,`switch`,create_time,update_time)
 SELECT CONCAT('ta',LEFT(SHA2(a.policy,256),13)),a.policy,
-       CONCAT(m.title,' · ',CASE a.level WHEN 'read' THEN '查看' WHEN 'write' THEN '编辑' ELSE '管理' END),
+       CONCAT(m.title,' · ',COALESCE(a.action_title,CASE a.level WHEN 'read' THEN '查看' WHEN 'write' THEN '编辑' ELSE '管理' END)),
        a.level,m.service,m.root_id,m.id,FIELD(a.level,'read','write','manage')*10,1,NOW(),NOW()
-FROM (SELECT DISTINCT menu,level,policy FROM action_seed WHERE level<>'') a
+FROM (SELECT DISTINCT menu,level,policy,IF(menu='shared-elearning-course',title,NULL) AS action_title FROM action_seed WHERE level<>'') a
 JOIN policies m ON m.name=a.menu LEFT JOIN policies p ON p.name=a.policy WHERE p.id IS NULL;
 SET @added = @added + ROW_COUNT();
 

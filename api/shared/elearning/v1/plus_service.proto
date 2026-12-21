@@ -2,80 +2,149 @@ syntax = "proto3";
 
 package api.shared.elearning;
 
-import "shared/elearning/v1/plus_message.proto";
-
 option go_package = "github.com/zhixingdx/public/api/shared/elearning/v1;elearning";
 option java_multiple_files = true;
 option java_package = "api.shared.elearning";
 
-// 仅允许已授权的行业服务通过内网 gRPC 调用。由调用方完成员工操作权限校验，
-// 当前租户与员工取自可信 metadata。作品与个人操作在服务内独立校验归属。
-// 课程及课次的业务扩展封装在 attributes 中，浏览者不接收共享名单。
+import "google/api/annotations.proto";
+import "shared/elearning/v1/plus_message.proto";
+
 service SharedElearningManagePlus {
-  // 查询已授权的课程与直播。
-  rpc ListAccessibleCourse(CourseFilter) returns (CoursePage);
-  // 查看已授权课程并登记浏览。
-  rpc DetailAccessibleCourse(ResourceKey) returns (Course);
-  // 刷新课程播放信息，不重复计次。
-  rpc RefreshAccessibleCourse(ResourceKey) returns (Course);
-  // 获取直播中的授权播放地址。
-  rpc GetLessonStreams(ResourceKey) returns (StreamList);
-  // 分页查询可见的课次留言。
-  rpc ListAccessibleComment(CommentFilter) returns (CommentPage);
-  // 收藏已授权课程。
-  rpc FavoriteCourse(ResourceKey) returns (ActionReply);
-  // 取消本人收藏。
-  rpc UnfavoriteCourse(ResourceKey) returns (ActionReply);
-  // 以当前员工身份提交课次留言。
-  rpc AddMyLessonComment(AddCommentRequest) returns (Comment);
-  // 启动课次观看计时。
-  rpc OpenAccessibleLessonEngagement(OpenSessionRequest) returns (Session);
-  // 验证序列并累计有效观看时长。
-  rpc ReportAccessibleLessonEngagement(SignalRequest) returns (Receipt);
-  // 幂等关闭当前观看会话。
-  rpc CloseAccessibleLessonEngagement(CloseSessionRequest) returns (Receipt);
-  // 查询本人的可见收藏。
-  rpc ListMyFavoriteCourse(CourseFilter) returns (CoursePage);
-  // 查询当前单位可管理课程。
-  rpc ListCourseCrossTenant(CourseFilter) returns (CoursePage);
-  // 读取当前单位管理详情与共享范围。
-  rpc DetailCourseCrossTenant(ResourceKey) returns (Course);
-  // 批量读取归属单位的课程。
-  rpc MultiCourse(CourseKeys) returns (Courses);
-  // 获取本单位管理课次。
-  rpc DetailLesson(ResourceKey) returns (Lesson);
-  // 查询归属单位的课次参与名册。
-  rpc ListLessonEngagement(ParticipantFilter) returns (ParticipantPage);
-  // 汇总课次观看统计。
-  rpc GetLessonEngagementStatistics(LessonKey) returns (EngagementStatistics);
-  // 查询课次留言或授权的群讨论记录。
-  rpc GetLessonDiscussion(DiscussionFilter) returns (DiscussionPage);
-  // 记录审计后导出课次参与记录。
-  rpc ExportLessonEngagement(ExportRequest) returns (ExportReply);
-  // 创建当前单位课程及有序课次。
-  rpc AddCourse(WriteCourseRequest) returns (Course);
-  // 维护本单位课程、课次和共享范围。
-  rpc EditCourse(WriteCourseRequest) returns (Course);
-  // 重新校验受众并启用课程。
-  rpc EnableCourse(CourseKeys) returns (AffectedReply);
-  // 停用课程并收回访问。
-  rpc DisableCourse(CourseKeys) returns (AffectedReply);
-  // 维护本单位课次。
-  rpc EditLesson(LessonInput) returns (Lesson);
-  // 恢复本单位课次留言。
-  rpc EnableOneComment(ResourceKey) returns (Comment);
-  // 隐藏本单位课次留言。
-  rpc DisableOneComment(ResourceKey) returns (Comment);
-  // 保存本人员工草稿。
-  rpc AddMyCourseDraft(WriteCourseRequest) returns (Course);
-  // 修改本人草稿。
-  rpc EditMyCourseDraft(WriteCourseRequest) returns (Course);
-  // 发布本人草稿或向已发布课程追加本人资料。
-  rpc PublishMyCourseDraft(PublishDraftRequest) returns (ActionReply);
-  // 查询本人的已发布作品。
-  rpc QueryMyCourse(CourseFilter) returns (Courses);
-  // 校验课次访问并返回归属和业务扩展。
-  rpc ResolveAccessibleLesson(ResourceKey) returns (LessonContext);
-  // 校验课次管理权并返回归属和业务扩展。
-  rpc ResolveManagedLesson(ResourceKey) returns (LessonContext);
+  // 以下三项仅由部署绑定的行业服务反向实现，课程服务不注册，不开放 HTTP。
+  rpc CheckLicense(MediaAccessRequest) returns (MediaAccessReply);
+  rpc SignPlayback(MediaAccessRequest) returns (MediaAccessReply);
+  rpc CoursePublished(CourseView) returns (CourseResult);
+
+  // [免权限] 查看课程并计次
+  rpc DetailAccessibleCourse(CourseKey) returns (CourseView) {
+    option (google.api.http) = {post: "/api/shared/elearning/manage/course/accessible/detail" body: "*"};
+  }
+  // [免权限] 刷新已授权课程
+  rpc RefreshAccessibleCourse(CourseKey) returns (CourseView) {
+    option (google.api.http) = {post: "/api/shared/elearning/manage/course/accessible/refresh" body: "*"};
+  }
+  // [免权限] 获取短期播放授权
+  rpc PlayAccessibleLesson(PlaybackRequest) returns (Playback) {
+    option (google.api.http) = {post: "/api/shared/elearning/manage/lesson/accessible/play" body: "*"};
+  }
+  // [免权限] 报送本人播放信号
+  rpc ReportMyLessonWatch(WatchEvent) returns (WatchState) {
+    option (google.api.http) = {post: "/api/shared/elearning/manage/lesson/my/watch/report" body: "*"};
+  }
+  // [免权限] 续期本人播放会话
+  rpc RefreshMyLessonWatch(WatchEvent) returns (WatchState) {
+    option (google.api.http) = {post: "/api/shared/elearning/manage/lesson/my/watch/refresh" body: "*"};
+  }
+  // [免权限] 关闭本人播放会话
+  rpc CloseMyLessonWatch(WatchEvent) returns (WatchState) {
+    option (google.api.http) = {post: "/api/shared/elearning/manage/lesson/my/watch/close" body: "*"};
+  }
+  // [免权限] 本人有效观看时长
+  rpc GetMyLessonProgress(LessonKey) returns (WatchRecord) {
+    option (google.api.http) = {post: "/api/shared/elearning/manage/lesson/my/watch/progress" body: "*"};
+  }
+  // [免权限] 本人观看历史
+  rpc ListMyLessonHistory(WatchQuery) returns (WatchPage) {
+    option (google.api.http) = {post: "/api/shared/elearning/manage/lesson/my/watch/history" body: "*"};
+  }
+  // [免权限] 可见课次评论
+  rpc ListAccessibleLessonComments(CommentQuery) returns (LessonCommentPage) {
+    option (google.api.http) = {post: "/api/shared/elearning/manage/lesson/accessible/comment/list" body: "*"};
+  }
+  // [免权限] 发表课次评论
+  rpc AddMyLessonComment(CommentInput) returns (LessonCommentView) {
+    option (google.api.http) = {post: "/api/shared/elearning/manage/lesson/my/comment/add" body: "*"};
+  }
+  // [免权限] 新建或编辑本人草稿
+  rpc SaveMyCourseDraft(SaveCourseDraftRequest) returns (CourseView) {
+    option (google.api.http) = {post: "/api/shared/elearning/manage/courseDraft/my/save" body: "*"};
+  }
+  // [免权限] 丢弃本人草稿
+  rpc DiscardMyCourseDraft(DraftCommand) returns (CourseResult) {
+    option (google.api.http) = {post: "/api/shared/elearning/manage/courseDraft/my/discard" body: "*"};
+  }
+  // [免权限] 本人作品送审
+  rpc PublishMyCourseDraft(PublicationRequest) returns (PublicationReceipt) {
+    option (google.api.http) = {post: "/api/shared/elearning/manage/courseDraft/my/publish" body: "*"};
+  }
+  // [免权限] 撤回本人送审
+  rpc WithdrawMyPublication(PublicationKey) returns (PublicationReceipt) {
+    option (google.api.http) = {post: "/api/shared/elearning/manage/courseDraft/my/withdraw" body: "*"};
+  }
+  // [免权限] 查看本人申请进度
+  rpc GetMyPublication(PublicationKey) returns (PublicationReceipt) {
+    option (google.api.http) = {post: "/api/shared/elearning/manage/courseDraft/my/status" body: "*"};
+  }
+  // [免权限] 作品脱敏观看名册
+  rpc ListMyLessonViewers(WatchQuery) returns (WatchPage) {
+    option (google.api.http) = {post: "/api/shared/elearning/manage/lesson/my/viewers" body: "*"};
+  }
+  // [免权限] 作品观看汇总
+  rpc GetMyLessonSummary(LessonKey) returns (WatchSummary) {
+    option (google.api.http) = {post: "/api/shared/elearning/manage/lesson/my/summary" body: "*"};
+  }
+  // 创建管理草稿
+  rpc SaveManagedCourseDraft(SaveCourseDraftRequest) returns (CourseView) {
+    option (google.api.http) = {post: "/api/shared/elearning/manage/governance/course/save" body: "*"};
+  }
+  // 送审发布或切换版本
+  rpc SubmitManagedCourse(PublicationRequest) returns (PublicationReceipt) {
+    option (google.api.http) = {post: "/api/shared/elearning/manage/governance/course/submit" body: "*"};
+  }
+  // 停用或收窄受众
+  rpc RestrictCourse(RestrictCourseRequest) returns (CourseResult) {
+    option (google.api.http) = {post: "/api/shared/elearning/manage/governance/course/restrict" body: "*"};
+  }
+  // 清理失权草稿
+  rpc CleanCourseDraft(DraftCommand) returns (CourseResult) {
+    option (google.api.http) = {post: "/api/shared/elearning/manage/governance/course/clean" body: "*"};
+  }
+  // 查询归属课程
+  rpc ListManagedCourses(CourseFilter) returns (CoursePage) {
+    option (google.api.http) = {post: "/api/shared/elearning/manage/governance/course/list" body: "*"};
+  }
+  // 查看归属课程
+  rpc DetailManagedCourse(CourseKey) returns (CourseView) {
+    option (google.api.http) = {post: "/api/shared/elearning/manage/governance/course/detail" body: "*"};
+  }
+  // 已发布历史版本
+  rpc ListCourseVersions(CourseKey) returns (CoursePage) {
+    option (google.api.http) = {post: "/api/shared/elearning/manage/governance/course/versions" body: "*"};
+  }
+  // 查询下级课程
+  rpc ListDescendantCourses(CourseFilter) returns (CoursePage) {
+    option (google.api.http) = {post: "/api/shared/elearning/manage/governance/descendant/list" body: "*"};
+  }
+  // 查看下级课程
+  rpc DetailDescendantCourse(CourseKey) returns (CourseView) {
+    option (google.api.http) = {post: "/api/shared/elearning/manage/governance/descendant/detail" body: "*"};
+  }
+  // 下级观看汇总
+  rpc GetDescendantLessonSummary(LessonKey) returns (WatchSummary) {
+    option (google.api.http) = {post: "/api/shared/elearning/manage/governance/descendant/summary" body: "*"};
+  }
+  // 课次留言管理
+  rpc ListManagedLessonComments(CommentQuery) returns (LessonCommentPage) {
+    option (google.api.http) = {post: "/api/shared/elearning/manage/governance/comment/list" body: "*"};
+  }
+  // 隐藏或恢复课次留言
+  rpc ModerateLessonComment(CommentModeration) returns (LessonCommentView) {
+    option (google.api.http) = {post: "/api/shared/elearning/manage/governance/comment/moderate" body: "*"};
+  }
+  // 观看名册
+  rpc ListLessonViewers(WatchQuery) returns (WatchPage) {
+    option (google.api.http) = {post: "/api/shared/elearning/manage/governance/lesson/viewers" body: "*"};
+  }
+  // 观看汇总
+  rpc GetLessonSummary(LessonKey) returns (WatchSummary) {
+    option (google.api.http) = {post: "/api/shared/elearning/manage/governance/lesson/summary" body: "*"};
+  }
+  // 导出员工观看和成员汇总
+  rpc ExportLessonWatch(LessonKey) returns (WatchExport) {
+    option (google.api.http) = {post: "/api/shared/elearning/manage/governance/lesson/export" body: "*"};
+  }
+  // 同时导出员工评论
+  rpc ExportLessonWatchWithComments(LessonKey) returns (WatchExport) {
+    option (google.api.http) = {post: "/api/shared/elearning/manage/governance/lesson/exportComments" body: "*"};
+  }
 }

@@ -198,6 +198,8 @@ type Table struct {
 	ResourceInteraction *ResourceInteractionConfig `json:"resourceInteraction,omitempty"`
 
 	PublicReadableFn TableReadFn `json:"publicReadableFn"`
+	// MyProjections 声明按业务关系判定归属的员工本人读取。领域用例必须校验归属。
+	MyProjections []MyProjection `json:"myProjections,omitempty"`
 	// MyOwnerFn 配置 Manage /my/ 作用域；一张表只能配置一个 MyOwner 字段。
 	// 传统字段归属的 Add/Edit 使用 MyOwnerWrite，带人员类型的 Add 使用 MyAdd。
 	// Del 显式生成整批个人删除，要求原生字符串主键与不可变的原生字符串 MyOwner、租户归属；每次最多 100 个 ID。
@@ -704,6 +706,20 @@ type TableFn struct {
 	Tree                bool `json:"tree"`
 	// MoveTree 标识树节点移动并排序方法。PortalAPI 中默认关闭，需要门户端拖拽时显式打开。
 	MoveTree bool `json:"moveTree"`
+}
+
+// MyProjection 对一个资源生成 Manage 的 POST /my/list 和 /my/detail，未配置的动作不开放。
+type MyProjection struct {
+	HTTPAPI string              `json:"httpAPI"`
+	List    *MyProjectionMethod `json:"list,omitempty"`
+	Detail  *MyProjectionMethod `json:"detail,omitempty"`
+}
+
+// MyProjectionMethod 使用同一服务 plus_message.proto 中的投影消息。
+type MyProjectionMethod struct {
+	Name    string `json:"name"`
+	Request string `json:"request"`
+	Reply   string `json:"reply"`
 }
 
 // AccessibleProjection 声明可访问查询的筛选消息、响应和端侧动作。

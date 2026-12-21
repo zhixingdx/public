@@ -200,6 +200,7 @@ services:
       base-audit: {condition: service_started}
       base-tenant: {condition: service_started}
       temporal: {condition: service_healthy}
+      engagement-redis: {condition: service_healthy}
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/stat/config.yaml:/etc/oipivot/stat/zz.local.yaml:ro
   base-subscription:
@@ -279,7 +280,11 @@ services:
     depends_on:
       base-audit: {condition: service_started}
       base-tenant: {condition: service_started}
-      base-im: {condition: service_started}
+      base-iam: {condition: service_started}
+      shared-member: {condition: service_started}
+      shared-approval: {condition: service_started}
+      shared-comment: {condition: service_started}
+      base-stat: {condition: service_started}
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-elearning/config.yaml:/etc/oipivot/elearning/zz.local.yaml:ro
   shared-content:

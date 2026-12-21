@@ -19,115 +19,118 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SharedElearningManagePlus_ListAccessibleCourse_FullMethodName             = "/api.shared.elearning.SharedElearningManagePlus/ListAccessibleCourse"
-	SharedElearningManagePlus_DetailAccessibleCourse_FullMethodName           = "/api.shared.elearning.SharedElearningManagePlus/DetailAccessibleCourse"
-	SharedElearningManagePlus_RefreshAccessibleCourse_FullMethodName          = "/api.shared.elearning.SharedElearningManagePlus/RefreshAccessibleCourse"
-	SharedElearningManagePlus_GetLessonStreams_FullMethodName                 = "/api.shared.elearning.SharedElearningManagePlus/GetLessonStreams"
-	SharedElearningManagePlus_ListAccessibleComment_FullMethodName            = "/api.shared.elearning.SharedElearningManagePlus/ListAccessibleComment"
-	SharedElearningManagePlus_FavoriteCourse_FullMethodName                   = "/api.shared.elearning.SharedElearningManagePlus/FavoriteCourse"
-	SharedElearningManagePlus_UnfavoriteCourse_FullMethodName                 = "/api.shared.elearning.SharedElearningManagePlus/UnfavoriteCourse"
-	SharedElearningManagePlus_AddMyLessonComment_FullMethodName               = "/api.shared.elearning.SharedElearningManagePlus/AddMyLessonComment"
-	SharedElearningManagePlus_OpenAccessibleLessonEngagement_FullMethodName   = "/api.shared.elearning.SharedElearningManagePlus/OpenAccessibleLessonEngagement"
-	SharedElearningManagePlus_ReportAccessibleLessonEngagement_FullMethodName = "/api.shared.elearning.SharedElearningManagePlus/ReportAccessibleLessonEngagement"
-	SharedElearningManagePlus_CloseAccessibleLessonEngagement_FullMethodName  = "/api.shared.elearning.SharedElearningManagePlus/CloseAccessibleLessonEngagement"
-	SharedElearningManagePlus_ListMyFavoriteCourse_FullMethodName             = "/api.shared.elearning.SharedElearningManagePlus/ListMyFavoriteCourse"
-	SharedElearningManagePlus_ListCourseCrossTenant_FullMethodName            = "/api.shared.elearning.SharedElearningManagePlus/ListCourseCrossTenant"
-	SharedElearningManagePlus_DetailCourseCrossTenant_FullMethodName          = "/api.shared.elearning.SharedElearningManagePlus/DetailCourseCrossTenant"
-	SharedElearningManagePlus_MultiCourse_FullMethodName                      = "/api.shared.elearning.SharedElearningManagePlus/MultiCourse"
-	SharedElearningManagePlus_DetailLesson_FullMethodName                     = "/api.shared.elearning.SharedElearningManagePlus/DetailLesson"
-	SharedElearningManagePlus_ListLessonEngagement_FullMethodName             = "/api.shared.elearning.SharedElearningManagePlus/ListLessonEngagement"
-	SharedElearningManagePlus_GetLessonEngagementStatistics_FullMethodName    = "/api.shared.elearning.SharedElearningManagePlus/GetLessonEngagementStatistics"
-	SharedElearningManagePlus_GetLessonDiscussion_FullMethodName              = "/api.shared.elearning.SharedElearningManagePlus/GetLessonDiscussion"
-	SharedElearningManagePlus_ExportLessonEngagement_FullMethodName           = "/api.shared.elearning.SharedElearningManagePlus/ExportLessonEngagement"
-	SharedElearningManagePlus_AddCourse_FullMethodName                        = "/api.shared.elearning.SharedElearningManagePlus/AddCourse"
-	SharedElearningManagePlus_EditCourse_FullMethodName                       = "/api.shared.elearning.SharedElearningManagePlus/EditCourse"
-	SharedElearningManagePlus_EnableCourse_FullMethodName                     = "/api.shared.elearning.SharedElearningManagePlus/EnableCourse"
-	SharedElearningManagePlus_DisableCourse_FullMethodName                    = "/api.shared.elearning.SharedElearningManagePlus/DisableCourse"
-	SharedElearningManagePlus_EditLesson_FullMethodName                       = "/api.shared.elearning.SharedElearningManagePlus/EditLesson"
-	SharedElearningManagePlus_EnableOneComment_FullMethodName                 = "/api.shared.elearning.SharedElearningManagePlus/EnableOneComment"
-	SharedElearningManagePlus_DisableOneComment_FullMethodName                = "/api.shared.elearning.SharedElearningManagePlus/DisableOneComment"
-	SharedElearningManagePlus_AddMyCourseDraft_FullMethodName                 = "/api.shared.elearning.SharedElearningManagePlus/AddMyCourseDraft"
-	SharedElearningManagePlus_EditMyCourseDraft_FullMethodName                = "/api.shared.elearning.SharedElearningManagePlus/EditMyCourseDraft"
-	SharedElearningManagePlus_PublishMyCourseDraft_FullMethodName             = "/api.shared.elearning.SharedElearningManagePlus/PublishMyCourseDraft"
-	SharedElearningManagePlus_QueryMyCourse_FullMethodName                    = "/api.shared.elearning.SharedElearningManagePlus/QueryMyCourse"
-	SharedElearningManagePlus_ResolveAccessibleLesson_FullMethodName          = "/api.shared.elearning.SharedElearningManagePlus/ResolveAccessibleLesson"
-	SharedElearningManagePlus_ResolveManagedLesson_FullMethodName             = "/api.shared.elearning.SharedElearningManagePlus/ResolveManagedLesson"
+	SharedElearningManagePlus_CheckLicense_FullMethodName                  = "/api.shared.elearning.SharedElearningManagePlus/CheckLicense"
+	SharedElearningManagePlus_SignPlayback_FullMethodName                  = "/api.shared.elearning.SharedElearningManagePlus/SignPlayback"
+	SharedElearningManagePlus_CoursePublished_FullMethodName               = "/api.shared.elearning.SharedElearningManagePlus/CoursePublished"
+	SharedElearningManagePlus_DetailAccessibleCourse_FullMethodName        = "/api.shared.elearning.SharedElearningManagePlus/DetailAccessibleCourse"
+	SharedElearningManagePlus_RefreshAccessibleCourse_FullMethodName       = "/api.shared.elearning.SharedElearningManagePlus/RefreshAccessibleCourse"
+	SharedElearningManagePlus_PlayAccessibleLesson_FullMethodName          = "/api.shared.elearning.SharedElearningManagePlus/PlayAccessibleLesson"
+	SharedElearningManagePlus_ReportMyLessonWatch_FullMethodName           = "/api.shared.elearning.SharedElearningManagePlus/ReportMyLessonWatch"
+	SharedElearningManagePlus_RefreshMyLessonWatch_FullMethodName          = "/api.shared.elearning.SharedElearningManagePlus/RefreshMyLessonWatch"
+	SharedElearningManagePlus_CloseMyLessonWatch_FullMethodName            = "/api.shared.elearning.SharedElearningManagePlus/CloseMyLessonWatch"
+	SharedElearningManagePlus_GetMyLessonProgress_FullMethodName           = "/api.shared.elearning.SharedElearningManagePlus/GetMyLessonProgress"
+	SharedElearningManagePlus_ListMyLessonHistory_FullMethodName           = "/api.shared.elearning.SharedElearningManagePlus/ListMyLessonHistory"
+	SharedElearningManagePlus_ListAccessibleLessonComments_FullMethodName  = "/api.shared.elearning.SharedElearningManagePlus/ListAccessibleLessonComments"
+	SharedElearningManagePlus_AddMyLessonComment_FullMethodName            = "/api.shared.elearning.SharedElearningManagePlus/AddMyLessonComment"
+	SharedElearningManagePlus_SaveMyCourseDraft_FullMethodName             = "/api.shared.elearning.SharedElearningManagePlus/SaveMyCourseDraft"
+	SharedElearningManagePlus_DiscardMyCourseDraft_FullMethodName          = "/api.shared.elearning.SharedElearningManagePlus/DiscardMyCourseDraft"
+	SharedElearningManagePlus_PublishMyCourseDraft_FullMethodName          = "/api.shared.elearning.SharedElearningManagePlus/PublishMyCourseDraft"
+	SharedElearningManagePlus_WithdrawMyPublication_FullMethodName         = "/api.shared.elearning.SharedElearningManagePlus/WithdrawMyPublication"
+	SharedElearningManagePlus_GetMyPublication_FullMethodName              = "/api.shared.elearning.SharedElearningManagePlus/GetMyPublication"
+	SharedElearningManagePlus_ListMyLessonViewers_FullMethodName           = "/api.shared.elearning.SharedElearningManagePlus/ListMyLessonViewers"
+	SharedElearningManagePlus_GetMyLessonSummary_FullMethodName            = "/api.shared.elearning.SharedElearningManagePlus/GetMyLessonSummary"
+	SharedElearningManagePlus_SaveManagedCourseDraft_FullMethodName        = "/api.shared.elearning.SharedElearningManagePlus/SaveManagedCourseDraft"
+	SharedElearningManagePlus_SubmitManagedCourse_FullMethodName           = "/api.shared.elearning.SharedElearningManagePlus/SubmitManagedCourse"
+	SharedElearningManagePlus_RestrictCourse_FullMethodName                = "/api.shared.elearning.SharedElearningManagePlus/RestrictCourse"
+	SharedElearningManagePlus_CleanCourseDraft_FullMethodName              = "/api.shared.elearning.SharedElearningManagePlus/CleanCourseDraft"
+	SharedElearningManagePlus_ListManagedCourses_FullMethodName            = "/api.shared.elearning.SharedElearningManagePlus/ListManagedCourses"
+	SharedElearningManagePlus_DetailManagedCourse_FullMethodName           = "/api.shared.elearning.SharedElearningManagePlus/DetailManagedCourse"
+	SharedElearningManagePlus_ListCourseVersions_FullMethodName            = "/api.shared.elearning.SharedElearningManagePlus/ListCourseVersions"
+	SharedElearningManagePlus_ListDescendantCourses_FullMethodName         = "/api.shared.elearning.SharedElearningManagePlus/ListDescendantCourses"
+	SharedElearningManagePlus_DetailDescendantCourse_FullMethodName        = "/api.shared.elearning.SharedElearningManagePlus/DetailDescendantCourse"
+	SharedElearningManagePlus_GetDescendantLessonSummary_FullMethodName    = "/api.shared.elearning.SharedElearningManagePlus/GetDescendantLessonSummary"
+	SharedElearningManagePlus_ListManagedLessonComments_FullMethodName     = "/api.shared.elearning.SharedElearningManagePlus/ListManagedLessonComments"
+	SharedElearningManagePlus_ModerateLessonComment_FullMethodName         = "/api.shared.elearning.SharedElearningManagePlus/ModerateLessonComment"
+	SharedElearningManagePlus_ListLessonViewers_FullMethodName             = "/api.shared.elearning.SharedElearningManagePlus/ListLessonViewers"
+	SharedElearningManagePlus_GetLessonSummary_FullMethodName              = "/api.shared.elearning.SharedElearningManagePlus/GetLessonSummary"
+	SharedElearningManagePlus_ExportLessonWatch_FullMethodName             = "/api.shared.elearning.SharedElearningManagePlus/ExportLessonWatch"
+	SharedElearningManagePlus_ExportLessonWatchWithComments_FullMethodName = "/api.shared.elearning.SharedElearningManagePlus/ExportLessonWatchWithComments"
 )
 
 // SharedElearningManagePlusClient is the client API for SharedElearningManagePlus service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
-//
-// 仅允许已授权的行业服务通过内网 gRPC 调用。由调用方完成员工操作权限校验，
-// 当前租户与员工取自可信 metadata。作品与个人操作在服务内独立校验归属。
-// 课程及课次的业务扩展封装在 attributes 中，浏览者不接收共享名单。
 type SharedElearningManagePlusClient interface {
-	// 查询已授权的课程与直播。
-	ListAccessibleCourse(ctx context.Context, in *CourseFilter, opts ...grpc.CallOption) (*CoursePage, error)
-	// 查看已授权课程并登记浏览。
-	DetailAccessibleCourse(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*Course, error)
-	// 刷新课程播放信息，不重复计次。
-	RefreshAccessibleCourse(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*Course, error)
-	// 获取直播中的授权播放地址。
-	GetLessonStreams(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*StreamList, error)
-	// 分页查询可见的课次留言。
-	ListAccessibleComment(ctx context.Context, in *CommentFilter, opts ...grpc.CallOption) (*CommentPage, error)
-	// 收藏已授权课程。
-	FavoriteCourse(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*ActionReply, error)
-	// 取消本人收藏。
-	UnfavoriteCourse(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*ActionReply, error)
-	// 以当前员工身份提交课次留言。
-	AddMyLessonComment(ctx context.Context, in *AddCommentRequest, opts ...grpc.CallOption) (*Comment, error)
-	// 启动课次观看计时。
-	OpenAccessibleLessonEngagement(ctx context.Context, in *OpenSessionRequest, opts ...grpc.CallOption) (*Session, error)
-	// 验证序列并累计有效观看时长。
-	ReportAccessibleLessonEngagement(ctx context.Context, in *SignalRequest, opts ...grpc.CallOption) (*Receipt, error)
-	// 幂等关闭当前观看会话。
-	CloseAccessibleLessonEngagement(ctx context.Context, in *CloseSessionRequest, opts ...grpc.CallOption) (*Receipt, error)
-	// 查询本人的可见收藏。
-	ListMyFavoriteCourse(ctx context.Context, in *CourseFilter, opts ...grpc.CallOption) (*CoursePage, error)
-	// 查询当前单位可管理课程。
-	ListCourseCrossTenant(ctx context.Context, in *CourseFilter, opts ...grpc.CallOption) (*CoursePage, error)
-	// 读取当前单位管理详情与共享范围。
-	DetailCourseCrossTenant(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*Course, error)
-	// 批量读取归属单位的课程。
-	MultiCourse(ctx context.Context, in *CourseKeys, opts ...grpc.CallOption) (*Courses, error)
-	// 获取本单位管理课次。
-	DetailLesson(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*Lesson, error)
-	// 查询归属单位的课次参与名册。
-	ListLessonEngagement(ctx context.Context, in *ParticipantFilter, opts ...grpc.CallOption) (*ParticipantPage, error)
-	// 汇总课次观看统计。
-	GetLessonEngagementStatistics(ctx context.Context, in *LessonKey, opts ...grpc.CallOption) (*EngagementStatistics, error)
-	// 查询课次留言或授权的群讨论记录。
-	GetLessonDiscussion(ctx context.Context, in *DiscussionFilter, opts ...grpc.CallOption) (*DiscussionPage, error)
-	// 记录审计后导出课次参与记录。
-	ExportLessonEngagement(ctx context.Context, in *ExportRequest, opts ...grpc.CallOption) (*ExportReply, error)
-	// 创建当前单位课程及有序课次。
-	AddCourse(ctx context.Context, in *WriteCourseRequest, opts ...grpc.CallOption) (*Course, error)
-	// 维护本单位课程、课次和共享范围。
-	EditCourse(ctx context.Context, in *WriteCourseRequest, opts ...grpc.CallOption) (*Course, error)
-	// 重新校验受众并启用课程。
-	EnableCourse(ctx context.Context, in *CourseKeys, opts ...grpc.CallOption) (*AffectedReply, error)
-	// 停用课程并收回访问。
-	DisableCourse(ctx context.Context, in *CourseKeys, opts ...grpc.CallOption) (*AffectedReply, error)
-	// 维护本单位课次。
-	EditLesson(ctx context.Context, in *LessonInput, opts ...grpc.CallOption) (*Lesson, error)
-	// 恢复本单位课次留言。
-	EnableOneComment(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*Comment, error)
-	// 隐藏本单位课次留言。
-	DisableOneComment(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*Comment, error)
-	// 保存本人员工草稿。
-	AddMyCourseDraft(ctx context.Context, in *WriteCourseRequest, opts ...grpc.CallOption) (*Course, error)
-	// 修改本人草稿。
-	EditMyCourseDraft(ctx context.Context, in *WriteCourseRequest, opts ...grpc.CallOption) (*Course, error)
-	// 发布本人草稿或向已发布课程追加本人资料。
-	PublishMyCourseDraft(ctx context.Context, in *PublishDraftRequest, opts ...grpc.CallOption) (*ActionReply, error)
-	// 查询本人的已发布作品。
-	QueryMyCourse(ctx context.Context, in *CourseFilter, opts ...grpc.CallOption) (*Courses, error)
-	// 校验课次访问并返回归属和业务扩展。
-	ResolveAccessibleLesson(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*LessonContext, error)
-	// 校验课次管理权并返回归属和业务扩展。
-	ResolveManagedLesson(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*LessonContext, error)
+	// 以下三项仅由部署绑定的行业服务反向实现，课程服务不注册，不开放 HTTP。
+	CheckLicense(ctx context.Context, in *MediaAccessRequest, opts ...grpc.CallOption) (*MediaAccessReply, error)
+	SignPlayback(ctx context.Context, in *MediaAccessRequest, opts ...grpc.CallOption) (*MediaAccessReply, error)
+	CoursePublished(ctx context.Context, in *CourseView, opts ...grpc.CallOption) (*CourseResult, error)
+	// [免权限] 查看课程并计次
+	DetailAccessibleCourse(ctx context.Context, in *CourseKey, opts ...grpc.CallOption) (*CourseView, error)
+	// [免权限] 刷新已授权课程
+	RefreshAccessibleCourse(ctx context.Context, in *CourseKey, opts ...grpc.CallOption) (*CourseView, error)
+	// [免权限] 获取短期播放授权
+	PlayAccessibleLesson(ctx context.Context, in *PlaybackRequest, opts ...grpc.CallOption) (*Playback, error)
+	// [免权限] 报送本人播放信号
+	ReportMyLessonWatch(ctx context.Context, in *WatchEvent, opts ...grpc.CallOption) (*WatchState, error)
+	// [免权限] 续期本人播放会话
+	RefreshMyLessonWatch(ctx context.Context, in *WatchEvent, opts ...grpc.CallOption) (*WatchState, error)
+	// [免权限] 关闭本人播放会话
+	CloseMyLessonWatch(ctx context.Context, in *WatchEvent, opts ...grpc.CallOption) (*WatchState, error)
+	// [免权限] 本人有效观看时长
+	GetMyLessonProgress(ctx context.Context, in *LessonKey, opts ...grpc.CallOption) (*WatchRecord, error)
+	// [免权限] 本人观看历史
+	ListMyLessonHistory(ctx context.Context, in *WatchQuery, opts ...grpc.CallOption) (*WatchPage, error)
+	// [免权限] 可见课次评论
+	ListAccessibleLessonComments(ctx context.Context, in *CommentQuery, opts ...grpc.CallOption) (*LessonCommentPage, error)
+	// [免权限] 发表课次评论
+	AddMyLessonComment(ctx context.Context, in *CommentInput, opts ...grpc.CallOption) (*LessonCommentView, error)
+	// [免权限] 新建或编辑本人草稿
+	SaveMyCourseDraft(ctx context.Context, in *SaveCourseDraftRequest, opts ...grpc.CallOption) (*CourseView, error)
+	// [免权限] 丢弃本人草稿
+	DiscardMyCourseDraft(ctx context.Context, in *DraftCommand, opts ...grpc.CallOption) (*CourseResult, error)
+	// [免权限] 本人作品送审
+	PublishMyCourseDraft(ctx context.Context, in *PublicationRequest, opts ...grpc.CallOption) (*PublicationReceipt, error)
+	// [免权限] 撤回本人送审
+	WithdrawMyPublication(ctx context.Context, in *PublicationKey, opts ...grpc.CallOption) (*PublicationReceipt, error)
+	// [免权限] 查看本人申请进度
+	GetMyPublication(ctx context.Context, in *PublicationKey, opts ...grpc.CallOption) (*PublicationReceipt, error)
+	// [免权限] 作品脱敏观看名册
+	ListMyLessonViewers(ctx context.Context, in *WatchQuery, opts ...grpc.CallOption) (*WatchPage, error)
+	// [免权限] 作品观看汇总
+	GetMyLessonSummary(ctx context.Context, in *LessonKey, opts ...grpc.CallOption) (*WatchSummary, error)
+	// 创建管理草稿
+	SaveManagedCourseDraft(ctx context.Context, in *SaveCourseDraftRequest, opts ...grpc.CallOption) (*CourseView, error)
+	// 送审发布或切换版本
+	SubmitManagedCourse(ctx context.Context, in *PublicationRequest, opts ...grpc.CallOption) (*PublicationReceipt, error)
+	// 停用或收窄受众
+	RestrictCourse(ctx context.Context, in *RestrictCourseRequest, opts ...grpc.CallOption) (*CourseResult, error)
+	// 清理失权草稿
+	CleanCourseDraft(ctx context.Context, in *DraftCommand, opts ...grpc.CallOption) (*CourseResult, error)
+	// 查询归属课程
+	ListManagedCourses(ctx context.Context, in *CourseFilter, opts ...grpc.CallOption) (*CoursePage, error)
+	// 查看归属课程
+	DetailManagedCourse(ctx context.Context, in *CourseKey, opts ...grpc.CallOption) (*CourseView, error)
+	// 已发布历史版本
+	ListCourseVersions(ctx context.Context, in *CourseKey, opts ...grpc.CallOption) (*CoursePage, error)
+	// 查询下级课程
+	ListDescendantCourses(ctx context.Context, in *CourseFilter, opts ...grpc.CallOption) (*CoursePage, error)
+	// 查看下级课程
+	DetailDescendantCourse(ctx context.Context, in *CourseKey, opts ...grpc.CallOption) (*CourseView, error)
+	// 下级观看汇总
+	GetDescendantLessonSummary(ctx context.Context, in *LessonKey, opts ...grpc.CallOption) (*WatchSummary, error)
+	// 课次留言管理
+	ListManagedLessonComments(ctx context.Context, in *CommentQuery, opts ...grpc.CallOption) (*LessonCommentPage, error)
+	// 隐藏或恢复课次留言
+	ModerateLessonComment(ctx context.Context, in *CommentModeration, opts ...grpc.CallOption) (*LessonCommentView, error)
+	// 观看名册
+	ListLessonViewers(ctx context.Context, in *WatchQuery, opts ...grpc.CallOption) (*WatchPage, error)
+	// 观看汇总
+	GetLessonSummary(ctx context.Context, in *LessonKey, opts ...grpc.CallOption) (*WatchSummary, error)
+	// 导出员工观看和成员汇总
+	ExportLessonWatch(ctx context.Context, in *LessonKey, opts ...grpc.CallOption) (*WatchExport, error)
+	// 同时导出员工评论
+	ExportLessonWatchWithComments(ctx context.Context, in *LessonKey, opts ...grpc.CallOption) (*WatchExport, error)
 }
 
 type sharedElearningManagePlusClient struct {
@@ -138,19 +141,39 @@ func NewSharedElearningManagePlusClient(cc grpc.ClientConnInterface) SharedElear
 	return &sharedElearningManagePlusClient{cc}
 }
 
-func (c *sharedElearningManagePlusClient) ListAccessibleCourse(ctx context.Context, in *CourseFilter, opts ...grpc.CallOption) (*CoursePage, error) {
+func (c *sharedElearningManagePlusClient) CheckLicense(ctx context.Context, in *MediaAccessRequest, opts ...grpc.CallOption) (*MediaAccessReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(CoursePage)
-	err := c.cc.Invoke(ctx, SharedElearningManagePlus_ListAccessibleCourse_FullMethodName, in, out, cOpts...)
+	out := new(MediaAccessReply)
+	err := c.cc.Invoke(ctx, SharedElearningManagePlus_CheckLicense_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *sharedElearningManagePlusClient) DetailAccessibleCourse(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*Course, error) {
+func (c *sharedElearningManagePlusClient) SignPlayback(ctx context.Context, in *MediaAccessRequest, opts ...grpc.CallOption) (*MediaAccessReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(Course)
+	out := new(MediaAccessReply)
+	err := c.cc.Invoke(ctx, SharedElearningManagePlus_SignPlayback_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedElearningManagePlusClient) CoursePublished(ctx context.Context, in *CourseView, opts ...grpc.CallOption) (*CourseResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CourseResult)
+	err := c.cc.Invoke(ctx, SharedElearningManagePlus_CoursePublished_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedElearningManagePlusClient) DetailAccessibleCourse(ctx context.Context, in *CourseKey, opts ...grpc.CallOption) (*CourseView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CourseView)
 	err := c.cc.Invoke(ctx, SharedElearningManagePlus_DetailAccessibleCourse_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -158,9 +181,9 @@ func (c *sharedElearningManagePlusClient) DetailAccessibleCourse(ctx context.Con
 	return out, nil
 }
 
-func (c *sharedElearningManagePlusClient) RefreshAccessibleCourse(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*Course, error) {
+func (c *sharedElearningManagePlusClient) RefreshAccessibleCourse(ctx context.Context, in *CourseKey, opts ...grpc.CallOption) (*CourseView, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(Course)
+	out := new(CourseView)
 	err := c.cc.Invoke(ctx, SharedElearningManagePlus_RefreshAccessibleCourse_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -168,49 +191,79 @@ func (c *sharedElearningManagePlusClient) RefreshAccessibleCourse(ctx context.Co
 	return out, nil
 }
 
-func (c *sharedElearningManagePlusClient) GetLessonStreams(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*StreamList, error) {
+func (c *sharedElearningManagePlusClient) PlayAccessibleLesson(ctx context.Context, in *PlaybackRequest, opts ...grpc.CallOption) (*Playback, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(StreamList)
-	err := c.cc.Invoke(ctx, SharedElearningManagePlus_GetLessonStreams_FullMethodName, in, out, cOpts...)
+	out := new(Playback)
+	err := c.cc.Invoke(ctx, SharedElearningManagePlus_PlayAccessibleLesson_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *sharedElearningManagePlusClient) ListAccessibleComment(ctx context.Context, in *CommentFilter, opts ...grpc.CallOption) (*CommentPage, error) {
+func (c *sharedElearningManagePlusClient) ReportMyLessonWatch(ctx context.Context, in *WatchEvent, opts ...grpc.CallOption) (*WatchState, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(CommentPage)
-	err := c.cc.Invoke(ctx, SharedElearningManagePlus_ListAccessibleComment_FullMethodName, in, out, cOpts...)
+	out := new(WatchState)
+	err := c.cc.Invoke(ctx, SharedElearningManagePlus_ReportMyLessonWatch_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *sharedElearningManagePlusClient) FavoriteCourse(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*ActionReply, error) {
+func (c *sharedElearningManagePlusClient) RefreshMyLessonWatch(ctx context.Context, in *WatchEvent, opts ...grpc.CallOption) (*WatchState, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ActionReply)
-	err := c.cc.Invoke(ctx, SharedElearningManagePlus_FavoriteCourse_FullMethodName, in, out, cOpts...)
+	out := new(WatchState)
+	err := c.cc.Invoke(ctx, SharedElearningManagePlus_RefreshMyLessonWatch_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *sharedElearningManagePlusClient) UnfavoriteCourse(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*ActionReply, error) {
+func (c *sharedElearningManagePlusClient) CloseMyLessonWatch(ctx context.Context, in *WatchEvent, opts ...grpc.CallOption) (*WatchState, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ActionReply)
-	err := c.cc.Invoke(ctx, SharedElearningManagePlus_UnfavoriteCourse_FullMethodName, in, out, cOpts...)
+	out := new(WatchState)
+	err := c.cc.Invoke(ctx, SharedElearningManagePlus_CloseMyLessonWatch_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *sharedElearningManagePlusClient) AddMyLessonComment(ctx context.Context, in *AddCommentRequest, opts ...grpc.CallOption) (*Comment, error) {
+func (c *sharedElearningManagePlusClient) GetMyLessonProgress(ctx context.Context, in *LessonKey, opts ...grpc.CallOption) (*WatchRecord, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(Comment)
+	out := new(WatchRecord)
+	err := c.cc.Invoke(ctx, SharedElearningManagePlus_GetMyLessonProgress_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedElearningManagePlusClient) ListMyLessonHistory(ctx context.Context, in *WatchQuery, opts ...grpc.CallOption) (*WatchPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WatchPage)
+	err := c.cc.Invoke(ctx, SharedElearningManagePlus_ListMyLessonHistory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedElearningManagePlusClient) ListAccessibleLessonComments(ctx context.Context, in *CommentQuery, opts ...grpc.CallOption) (*LessonCommentPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(LessonCommentPage)
+	err := c.cc.Invoke(ctx, SharedElearningManagePlus_ListAccessibleLessonComments_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedElearningManagePlusClient) AddMyLessonComment(ctx context.Context, in *CommentInput, opts ...grpc.CallOption) (*LessonCommentView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(LessonCommentView)
 	err := c.cc.Invoke(ctx, SharedElearningManagePlus_AddMyLessonComment_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -218,219 +271,29 @@ func (c *sharedElearningManagePlusClient) AddMyLessonComment(ctx context.Context
 	return out, nil
 }
 
-func (c *sharedElearningManagePlusClient) OpenAccessibleLessonEngagement(ctx context.Context, in *OpenSessionRequest, opts ...grpc.CallOption) (*Session, error) {
+func (c *sharedElearningManagePlusClient) SaveMyCourseDraft(ctx context.Context, in *SaveCourseDraftRequest, opts ...grpc.CallOption) (*CourseView, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(Session)
-	err := c.cc.Invoke(ctx, SharedElearningManagePlus_OpenAccessibleLessonEngagement_FullMethodName, in, out, cOpts...)
+	out := new(CourseView)
+	err := c.cc.Invoke(ctx, SharedElearningManagePlus_SaveMyCourseDraft_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *sharedElearningManagePlusClient) ReportAccessibleLessonEngagement(ctx context.Context, in *SignalRequest, opts ...grpc.CallOption) (*Receipt, error) {
+func (c *sharedElearningManagePlusClient) DiscardMyCourseDraft(ctx context.Context, in *DraftCommand, opts ...grpc.CallOption) (*CourseResult, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(Receipt)
-	err := c.cc.Invoke(ctx, SharedElearningManagePlus_ReportAccessibleLessonEngagement_FullMethodName, in, out, cOpts...)
+	out := new(CourseResult)
+	err := c.cc.Invoke(ctx, SharedElearningManagePlus_DiscardMyCourseDraft_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *sharedElearningManagePlusClient) CloseAccessibleLessonEngagement(ctx context.Context, in *CloseSessionRequest, opts ...grpc.CallOption) (*Receipt, error) {
+func (c *sharedElearningManagePlusClient) PublishMyCourseDraft(ctx context.Context, in *PublicationRequest, opts ...grpc.CallOption) (*PublicationReceipt, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(Receipt)
-	err := c.cc.Invoke(ctx, SharedElearningManagePlus_CloseAccessibleLessonEngagement_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedElearningManagePlusClient) ListMyFavoriteCourse(ctx context.Context, in *CourseFilter, opts ...grpc.CallOption) (*CoursePage, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(CoursePage)
-	err := c.cc.Invoke(ctx, SharedElearningManagePlus_ListMyFavoriteCourse_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedElearningManagePlusClient) ListCourseCrossTenant(ctx context.Context, in *CourseFilter, opts ...grpc.CallOption) (*CoursePage, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(CoursePage)
-	err := c.cc.Invoke(ctx, SharedElearningManagePlus_ListCourseCrossTenant_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedElearningManagePlusClient) DetailCourseCrossTenant(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*Course, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(Course)
-	err := c.cc.Invoke(ctx, SharedElearningManagePlus_DetailCourseCrossTenant_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedElearningManagePlusClient) MultiCourse(ctx context.Context, in *CourseKeys, opts ...grpc.CallOption) (*Courses, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(Courses)
-	err := c.cc.Invoke(ctx, SharedElearningManagePlus_MultiCourse_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedElearningManagePlusClient) DetailLesson(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*Lesson, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(Lesson)
-	err := c.cc.Invoke(ctx, SharedElearningManagePlus_DetailLesson_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedElearningManagePlusClient) ListLessonEngagement(ctx context.Context, in *ParticipantFilter, opts ...grpc.CallOption) (*ParticipantPage, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ParticipantPage)
-	err := c.cc.Invoke(ctx, SharedElearningManagePlus_ListLessonEngagement_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedElearningManagePlusClient) GetLessonEngagementStatistics(ctx context.Context, in *LessonKey, opts ...grpc.CallOption) (*EngagementStatistics, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(EngagementStatistics)
-	err := c.cc.Invoke(ctx, SharedElearningManagePlus_GetLessonEngagementStatistics_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedElearningManagePlusClient) GetLessonDiscussion(ctx context.Context, in *DiscussionFilter, opts ...grpc.CallOption) (*DiscussionPage, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DiscussionPage)
-	err := c.cc.Invoke(ctx, SharedElearningManagePlus_GetLessonDiscussion_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedElearningManagePlusClient) ExportLessonEngagement(ctx context.Context, in *ExportRequest, opts ...grpc.CallOption) (*ExportReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ExportReply)
-	err := c.cc.Invoke(ctx, SharedElearningManagePlus_ExportLessonEngagement_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedElearningManagePlusClient) AddCourse(ctx context.Context, in *WriteCourseRequest, opts ...grpc.CallOption) (*Course, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(Course)
-	err := c.cc.Invoke(ctx, SharedElearningManagePlus_AddCourse_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedElearningManagePlusClient) EditCourse(ctx context.Context, in *WriteCourseRequest, opts ...grpc.CallOption) (*Course, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(Course)
-	err := c.cc.Invoke(ctx, SharedElearningManagePlus_EditCourse_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedElearningManagePlusClient) EnableCourse(ctx context.Context, in *CourseKeys, opts ...grpc.CallOption) (*AffectedReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AffectedReply)
-	err := c.cc.Invoke(ctx, SharedElearningManagePlus_EnableCourse_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedElearningManagePlusClient) DisableCourse(ctx context.Context, in *CourseKeys, opts ...grpc.CallOption) (*AffectedReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(AffectedReply)
-	err := c.cc.Invoke(ctx, SharedElearningManagePlus_DisableCourse_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedElearningManagePlusClient) EditLesson(ctx context.Context, in *LessonInput, opts ...grpc.CallOption) (*Lesson, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(Lesson)
-	err := c.cc.Invoke(ctx, SharedElearningManagePlus_EditLesson_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedElearningManagePlusClient) EnableOneComment(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*Comment, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(Comment)
-	err := c.cc.Invoke(ctx, SharedElearningManagePlus_EnableOneComment_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedElearningManagePlusClient) DisableOneComment(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*Comment, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(Comment)
-	err := c.cc.Invoke(ctx, SharedElearningManagePlus_DisableOneComment_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedElearningManagePlusClient) AddMyCourseDraft(ctx context.Context, in *WriteCourseRequest, opts ...grpc.CallOption) (*Course, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(Course)
-	err := c.cc.Invoke(ctx, SharedElearningManagePlus_AddMyCourseDraft_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedElearningManagePlusClient) EditMyCourseDraft(ctx context.Context, in *WriteCourseRequest, opts ...grpc.CallOption) (*Course, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(Course)
-	err := c.cc.Invoke(ctx, SharedElearningManagePlus_EditMyCourseDraft_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedElearningManagePlusClient) PublishMyCourseDraft(ctx context.Context, in *PublishDraftRequest, opts ...grpc.CallOption) (*ActionReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ActionReply)
+	out := new(PublicationReceipt)
 	err := c.cc.Invoke(ctx, SharedElearningManagePlus_PublishMyCourseDraft_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -438,30 +301,200 @@ func (c *sharedElearningManagePlusClient) PublishMyCourseDraft(ctx context.Conte
 	return out, nil
 }
 
-func (c *sharedElearningManagePlusClient) QueryMyCourse(ctx context.Context, in *CourseFilter, opts ...grpc.CallOption) (*Courses, error) {
+func (c *sharedElearningManagePlusClient) WithdrawMyPublication(ctx context.Context, in *PublicationKey, opts ...grpc.CallOption) (*PublicationReceipt, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(Courses)
-	err := c.cc.Invoke(ctx, SharedElearningManagePlus_QueryMyCourse_FullMethodName, in, out, cOpts...)
+	out := new(PublicationReceipt)
+	err := c.cc.Invoke(ctx, SharedElearningManagePlus_WithdrawMyPublication_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *sharedElearningManagePlusClient) ResolveAccessibleLesson(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*LessonContext, error) {
+func (c *sharedElearningManagePlusClient) GetMyPublication(ctx context.Context, in *PublicationKey, opts ...grpc.CallOption) (*PublicationReceipt, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(LessonContext)
-	err := c.cc.Invoke(ctx, SharedElearningManagePlus_ResolveAccessibleLesson_FullMethodName, in, out, cOpts...)
+	out := new(PublicationReceipt)
+	err := c.cc.Invoke(ctx, SharedElearningManagePlus_GetMyPublication_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *sharedElearningManagePlusClient) ResolveManagedLesson(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*LessonContext, error) {
+func (c *sharedElearningManagePlusClient) ListMyLessonViewers(ctx context.Context, in *WatchQuery, opts ...grpc.CallOption) (*WatchPage, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(LessonContext)
-	err := c.cc.Invoke(ctx, SharedElearningManagePlus_ResolveManagedLesson_FullMethodName, in, out, cOpts...)
+	out := new(WatchPage)
+	err := c.cc.Invoke(ctx, SharedElearningManagePlus_ListMyLessonViewers_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedElearningManagePlusClient) GetMyLessonSummary(ctx context.Context, in *LessonKey, opts ...grpc.CallOption) (*WatchSummary, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WatchSummary)
+	err := c.cc.Invoke(ctx, SharedElearningManagePlus_GetMyLessonSummary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedElearningManagePlusClient) SaveManagedCourseDraft(ctx context.Context, in *SaveCourseDraftRequest, opts ...grpc.CallOption) (*CourseView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CourseView)
+	err := c.cc.Invoke(ctx, SharedElearningManagePlus_SaveManagedCourseDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedElearningManagePlusClient) SubmitManagedCourse(ctx context.Context, in *PublicationRequest, opts ...grpc.CallOption) (*PublicationReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PublicationReceipt)
+	err := c.cc.Invoke(ctx, SharedElearningManagePlus_SubmitManagedCourse_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedElearningManagePlusClient) RestrictCourse(ctx context.Context, in *RestrictCourseRequest, opts ...grpc.CallOption) (*CourseResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CourseResult)
+	err := c.cc.Invoke(ctx, SharedElearningManagePlus_RestrictCourse_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedElearningManagePlusClient) CleanCourseDraft(ctx context.Context, in *DraftCommand, opts ...grpc.CallOption) (*CourseResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CourseResult)
+	err := c.cc.Invoke(ctx, SharedElearningManagePlus_CleanCourseDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedElearningManagePlusClient) ListManagedCourses(ctx context.Context, in *CourseFilter, opts ...grpc.CallOption) (*CoursePage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CoursePage)
+	err := c.cc.Invoke(ctx, SharedElearningManagePlus_ListManagedCourses_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedElearningManagePlusClient) DetailManagedCourse(ctx context.Context, in *CourseKey, opts ...grpc.CallOption) (*CourseView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CourseView)
+	err := c.cc.Invoke(ctx, SharedElearningManagePlus_DetailManagedCourse_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedElearningManagePlusClient) ListCourseVersions(ctx context.Context, in *CourseKey, opts ...grpc.CallOption) (*CoursePage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CoursePage)
+	err := c.cc.Invoke(ctx, SharedElearningManagePlus_ListCourseVersions_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedElearningManagePlusClient) ListDescendantCourses(ctx context.Context, in *CourseFilter, opts ...grpc.CallOption) (*CoursePage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CoursePage)
+	err := c.cc.Invoke(ctx, SharedElearningManagePlus_ListDescendantCourses_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedElearningManagePlusClient) DetailDescendantCourse(ctx context.Context, in *CourseKey, opts ...grpc.CallOption) (*CourseView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CourseView)
+	err := c.cc.Invoke(ctx, SharedElearningManagePlus_DetailDescendantCourse_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedElearningManagePlusClient) GetDescendantLessonSummary(ctx context.Context, in *LessonKey, opts ...grpc.CallOption) (*WatchSummary, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WatchSummary)
+	err := c.cc.Invoke(ctx, SharedElearningManagePlus_GetDescendantLessonSummary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedElearningManagePlusClient) ListManagedLessonComments(ctx context.Context, in *CommentQuery, opts ...grpc.CallOption) (*LessonCommentPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(LessonCommentPage)
+	err := c.cc.Invoke(ctx, SharedElearningManagePlus_ListManagedLessonComments_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedElearningManagePlusClient) ModerateLessonComment(ctx context.Context, in *CommentModeration, opts ...grpc.CallOption) (*LessonCommentView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(LessonCommentView)
+	err := c.cc.Invoke(ctx, SharedElearningManagePlus_ModerateLessonComment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedElearningManagePlusClient) ListLessonViewers(ctx context.Context, in *WatchQuery, opts ...grpc.CallOption) (*WatchPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WatchPage)
+	err := c.cc.Invoke(ctx, SharedElearningManagePlus_ListLessonViewers_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedElearningManagePlusClient) GetLessonSummary(ctx context.Context, in *LessonKey, opts ...grpc.CallOption) (*WatchSummary, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WatchSummary)
+	err := c.cc.Invoke(ctx, SharedElearningManagePlus_GetLessonSummary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedElearningManagePlusClient) ExportLessonWatch(ctx context.Context, in *LessonKey, opts ...grpc.CallOption) (*WatchExport, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WatchExport)
+	err := c.cc.Invoke(ctx, SharedElearningManagePlus_ExportLessonWatch_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedElearningManagePlusClient) ExportLessonWatchWithComments(ctx context.Context, in *LessonKey, opts ...grpc.CallOption) (*WatchExport, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WatchExport)
+	err := c.cc.Invoke(ctx, SharedElearningManagePlus_ExportLessonWatchWithComments_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -471,77 +504,77 @@ func (c *sharedElearningManagePlusClient) ResolveManagedLesson(ctx context.Conte
 // SharedElearningManagePlusServer is the server API for SharedElearningManagePlus service.
 // All implementations must embed UnimplementedSharedElearningManagePlusServer
 // for forward compatibility.
-//
-// 仅允许已授权的行业服务通过内网 gRPC 调用。由调用方完成员工操作权限校验，
-// 当前租户与员工取自可信 metadata。作品与个人操作在服务内独立校验归属。
-// 课程及课次的业务扩展封装在 attributes 中，浏览者不接收共享名单。
 type SharedElearningManagePlusServer interface {
-	// 查询已授权的课程与直播。
-	ListAccessibleCourse(context.Context, *CourseFilter) (*CoursePage, error)
-	// 查看已授权课程并登记浏览。
-	DetailAccessibleCourse(context.Context, *ResourceKey) (*Course, error)
-	// 刷新课程播放信息，不重复计次。
-	RefreshAccessibleCourse(context.Context, *ResourceKey) (*Course, error)
-	// 获取直播中的授权播放地址。
-	GetLessonStreams(context.Context, *ResourceKey) (*StreamList, error)
-	// 分页查询可见的课次留言。
-	ListAccessibleComment(context.Context, *CommentFilter) (*CommentPage, error)
-	// 收藏已授权课程。
-	FavoriteCourse(context.Context, *ResourceKey) (*ActionReply, error)
-	// 取消本人收藏。
-	UnfavoriteCourse(context.Context, *ResourceKey) (*ActionReply, error)
-	// 以当前员工身份提交课次留言。
-	AddMyLessonComment(context.Context, *AddCommentRequest) (*Comment, error)
-	// 启动课次观看计时。
-	OpenAccessibleLessonEngagement(context.Context, *OpenSessionRequest) (*Session, error)
-	// 验证序列并累计有效观看时长。
-	ReportAccessibleLessonEngagement(context.Context, *SignalRequest) (*Receipt, error)
-	// 幂等关闭当前观看会话。
-	CloseAccessibleLessonEngagement(context.Context, *CloseSessionRequest) (*Receipt, error)
-	// 查询本人的可见收藏。
-	ListMyFavoriteCourse(context.Context, *CourseFilter) (*CoursePage, error)
-	// 查询当前单位可管理课程。
-	ListCourseCrossTenant(context.Context, *CourseFilter) (*CoursePage, error)
-	// 读取当前单位管理详情与共享范围。
-	DetailCourseCrossTenant(context.Context, *ResourceKey) (*Course, error)
-	// 批量读取归属单位的课程。
-	MultiCourse(context.Context, *CourseKeys) (*Courses, error)
-	// 获取本单位管理课次。
-	DetailLesson(context.Context, *ResourceKey) (*Lesson, error)
-	// 查询归属单位的课次参与名册。
-	ListLessonEngagement(context.Context, *ParticipantFilter) (*ParticipantPage, error)
-	// 汇总课次观看统计。
-	GetLessonEngagementStatistics(context.Context, *LessonKey) (*EngagementStatistics, error)
-	// 查询课次留言或授权的群讨论记录。
-	GetLessonDiscussion(context.Context, *DiscussionFilter) (*DiscussionPage, error)
-	// 记录审计后导出课次参与记录。
-	ExportLessonEngagement(context.Context, *ExportRequest) (*ExportReply, error)
-	// 创建当前单位课程及有序课次。
-	AddCourse(context.Context, *WriteCourseRequest) (*Course, error)
-	// 维护本单位课程、课次和共享范围。
-	EditCourse(context.Context, *WriteCourseRequest) (*Course, error)
-	// 重新校验受众并启用课程。
-	EnableCourse(context.Context, *CourseKeys) (*AffectedReply, error)
-	// 停用课程并收回访问。
-	DisableCourse(context.Context, *CourseKeys) (*AffectedReply, error)
-	// 维护本单位课次。
-	EditLesson(context.Context, *LessonInput) (*Lesson, error)
-	// 恢复本单位课次留言。
-	EnableOneComment(context.Context, *ResourceKey) (*Comment, error)
-	// 隐藏本单位课次留言。
-	DisableOneComment(context.Context, *ResourceKey) (*Comment, error)
-	// 保存本人员工草稿。
-	AddMyCourseDraft(context.Context, *WriteCourseRequest) (*Course, error)
-	// 修改本人草稿。
-	EditMyCourseDraft(context.Context, *WriteCourseRequest) (*Course, error)
-	// 发布本人草稿或向已发布课程追加本人资料。
-	PublishMyCourseDraft(context.Context, *PublishDraftRequest) (*ActionReply, error)
-	// 查询本人的已发布作品。
-	QueryMyCourse(context.Context, *CourseFilter) (*Courses, error)
-	// 校验课次访问并返回归属和业务扩展。
-	ResolveAccessibleLesson(context.Context, *ResourceKey) (*LessonContext, error)
-	// 校验课次管理权并返回归属和业务扩展。
-	ResolveManagedLesson(context.Context, *ResourceKey) (*LessonContext, error)
+	// 以下三项仅由部署绑定的行业服务反向实现，课程服务不注册，不开放 HTTP。
+	CheckLicense(context.Context, *MediaAccessRequest) (*MediaAccessReply, error)
+	SignPlayback(context.Context, *MediaAccessRequest) (*MediaAccessReply, error)
+	CoursePublished(context.Context, *CourseView) (*CourseResult, error)
+	// [免权限] 查看课程并计次
+	DetailAccessibleCourse(context.Context, *CourseKey) (*CourseView, error)
+	// [免权限] 刷新已授权课程
+	RefreshAccessibleCourse(context.Context, *CourseKey) (*CourseView, error)
+	// [免权限] 获取短期播放授权
+	PlayAccessibleLesson(context.Context, *PlaybackRequest) (*Playback, error)
+	// [免权限] 报送本人播放信号
+	ReportMyLessonWatch(context.Context, *WatchEvent) (*WatchState, error)
+	// [免权限] 续期本人播放会话
+	RefreshMyLessonWatch(context.Context, *WatchEvent) (*WatchState, error)
+	// [免权限] 关闭本人播放会话
+	CloseMyLessonWatch(context.Context, *WatchEvent) (*WatchState, error)
+	// [免权限] 本人有效观看时长
+	GetMyLessonProgress(context.Context, *LessonKey) (*WatchRecord, error)
+	// [免权限] 本人观看历史
+	ListMyLessonHistory(context.Context, *WatchQuery) (*WatchPage, error)
+	// [免权限] 可见课次评论
+	ListAccessibleLessonComments(context.Context, *CommentQuery) (*LessonCommentPage, error)
+	// [免权限] 发表课次评论
+	AddMyLessonComment(context.Context, *CommentInput) (*LessonCommentView, error)
+	// [免权限] 新建或编辑本人草稿
+	SaveMyCourseDraft(context.Context, *SaveCourseDraftRequest) (*CourseView, error)
+	// [免权限] 丢弃本人草稿
+	DiscardMyCourseDraft(context.Context, *DraftCommand) (*CourseResult, error)
+	// [免权限] 本人作品送审
+	PublishMyCourseDraft(context.Context, *PublicationRequest) (*PublicationReceipt, error)
+	// [免权限] 撤回本人送审
+	WithdrawMyPublication(context.Context, *PublicationKey) (*PublicationReceipt, error)
+	// [免权限] 查看本人申请进度
+	GetMyPublication(context.Context, *PublicationKey) (*PublicationReceipt, error)
+	// [免权限] 作品脱敏观看名册
+	ListMyLessonViewers(context.Context, *WatchQuery) (*WatchPage, error)
+	// [免权限] 作品观看汇总
+	GetMyLessonSummary(context.Context, *LessonKey) (*WatchSummary, error)
+	// 创建管理草稿
+	SaveManagedCourseDraft(context.Context, *SaveCourseDraftRequest) (*CourseView, error)
+	// 送审发布或切换版本
+	SubmitManagedCourse(context.Context, *PublicationRequest) (*PublicationReceipt, error)
+	// 停用或收窄受众
+	RestrictCourse(context.Context, *RestrictCourseRequest) (*CourseResult, error)
+	// 清理失权草稿
+	CleanCourseDraft(context.Context, *DraftCommand) (*CourseResult, error)
+	// 查询归属课程
+	ListManagedCourses(context.Context, *CourseFilter) (*CoursePage, error)
+	// 查看归属课程
+	DetailManagedCourse(context.Context, *CourseKey) (*CourseView, error)
+	// 已发布历史版本
+	ListCourseVersions(context.Context, *CourseKey) (*CoursePage, error)
+	// 查询下级课程
+	ListDescendantCourses(context.Context, *CourseFilter) (*CoursePage, error)
+	// 查看下级课程
+	DetailDescendantCourse(context.Context, *CourseKey) (*CourseView, error)
+	// 下级观看汇总
+	GetDescendantLessonSummary(context.Context, *LessonKey) (*WatchSummary, error)
+	// 课次留言管理
+	ListManagedLessonComments(context.Context, *CommentQuery) (*LessonCommentPage, error)
+	// 隐藏或恢复课次留言
+	ModerateLessonComment(context.Context, *CommentModeration) (*LessonCommentView, error)
+	// 观看名册
+	ListLessonViewers(context.Context, *WatchQuery) (*WatchPage, error)
+	// 观看汇总
+	GetLessonSummary(context.Context, *LessonKey) (*WatchSummary, error)
+	// 导出员工观看和成员汇总
+	ExportLessonWatch(context.Context, *LessonKey) (*WatchExport, error)
+	// 同时导出员工评论
+	ExportLessonWatchWithComments(context.Context, *LessonKey) (*WatchExport, error)
 	mustEmbedUnimplementedSharedElearningManagePlusServer()
 }
 
@@ -552,104 +585,113 @@ type SharedElearningManagePlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSharedElearningManagePlusServer struct{}
 
-func (UnimplementedSharedElearningManagePlusServer) ListAccessibleCourse(context.Context, *CourseFilter) (*CoursePage, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListAccessibleCourse not implemented")
+func (UnimplementedSharedElearningManagePlusServer) CheckLicense(context.Context, *MediaAccessRequest) (*MediaAccessReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method CheckLicense not implemented")
 }
-func (UnimplementedSharedElearningManagePlusServer) DetailAccessibleCourse(context.Context, *ResourceKey) (*Course, error) {
+func (UnimplementedSharedElearningManagePlusServer) SignPlayback(context.Context, *MediaAccessRequest) (*MediaAccessReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method SignPlayback not implemented")
+}
+func (UnimplementedSharedElearningManagePlusServer) CoursePublished(context.Context, *CourseView) (*CourseResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method CoursePublished not implemented")
+}
+func (UnimplementedSharedElearningManagePlusServer) DetailAccessibleCourse(context.Context, *CourseKey) (*CourseView, error) {
 	return nil, status.Error(codes.Unimplemented, "method DetailAccessibleCourse not implemented")
 }
-func (UnimplementedSharedElearningManagePlusServer) RefreshAccessibleCourse(context.Context, *ResourceKey) (*Course, error) {
+func (UnimplementedSharedElearningManagePlusServer) RefreshAccessibleCourse(context.Context, *CourseKey) (*CourseView, error) {
 	return nil, status.Error(codes.Unimplemented, "method RefreshAccessibleCourse not implemented")
 }
-func (UnimplementedSharedElearningManagePlusServer) GetLessonStreams(context.Context, *ResourceKey) (*StreamList, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetLessonStreams not implemented")
+func (UnimplementedSharedElearningManagePlusServer) PlayAccessibleLesson(context.Context, *PlaybackRequest) (*Playback, error) {
+	return nil, status.Error(codes.Unimplemented, "method PlayAccessibleLesson not implemented")
 }
-func (UnimplementedSharedElearningManagePlusServer) ListAccessibleComment(context.Context, *CommentFilter) (*CommentPage, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListAccessibleComment not implemented")
+func (UnimplementedSharedElearningManagePlusServer) ReportMyLessonWatch(context.Context, *WatchEvent) (*WatchState, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReportMyLessonWatch not implemented")
 }
-func (UnimplementedSharedElearningManagePlusServer) FavoriteCourse(context.Context, *ResourceKey) (*ActionReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method FavoriteCourse not implemented")
+func (UnimplementedSharedElearningManagePlusServer) RefreshMyLessonWatch(context.Context, *WatchEvent) (*WatchState, error) {
+	return nil, status.Error(codes.Unimplemented, "method RefreshMyLessonWatch not implemented")
 }
-func (UnimplementedSharedElearningManagePlusServer) UnfavoriteCourse(context.Context, *ResourceKey) (*ActionReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method UnfavoriteCourse not implemented")
+func (UnimplementedSharedElearningManagePlusServer) CloseMyLessonWatch(context.Context, *WatchEvent) (*WatchState, error) {
+	return nil, status.Error(codes.Unimplemented, "method CloseMyLessonWatch not implemented")
 }
-func (UnimplementedSharedElearningManagePlusServer) AddMyLessonComment(context.Context, *AddCommentRequest) (*Comment, error) {
+func (UnimplementedSharedElearningManagePlusServer) GetMyLessonProgress(context.Context, *LessonKey) (*WatchRecord, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMyLessonProgress not implemented")
+}
+func (UnimplementedSharedElearningManagePlusServer) ListMyLessonHistory(context.Context, *WatchQuery) (*WatchPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMyLessonHistory not implemented")
+}
+func (UnimplementedSharedElearningManagePlusServer) ListAccessibleLessonComments(context.Context, *CommentQuery) (*LessonCommentPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListAccessibleLessonComments not implemented")
+}
+func (UnimplementedSharedElearningManagePlusServer) AddMyLessonComment(context.Context, *CommentInput) (*LessonCommentView, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddMyLessonComment not implemented")
 }
-func (UnimplementedSharedElearningManagePlusServer) OpenAccessibleLessonEngagement(context.Context, *OpenSessionRequest) (*Session, error) {
-	return nil, status.Error(codes.Unimplemented, "method OpenAccessibleLessonEngagement not implemented")
+func (UnimplementedSharedElearningManagePlusServer) SaveMyCourseDraft(context.Context, *SaveCourseDraftRequest) (*CourseView, error) {
+	return nil, status.Error(codes.Unimplemented, "method SaveMyCourseDraft not implemented")
 }
-func (UnimplementedSharedElearningManagePlusServer) ReportAccessibleLessonEngagement(context.Context, *SignalRequest) (*Receipt, error) {
-	return nil, status.Error(codes.Unimplemented, "method ReportAccessibleLessonEngagement not implemented")
+func (UnimplementedSharedElearningManagePlusServer) DiscardMyCourseDraft(context.Context, *DraftCommand) (*CourseResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method DiscardMyCourseDraft not implemented")
 }
-func (UnimplementedSharedElearningManagePlusServer) CloseAccessibleLessonEngagement(context.Context, *CloseSessionRequest) (*Receipt, error) {
-	return nil, status.Error(codes.Unimplemented, "method CloseAccessibleLessonEngagement not implemented")
-}
-func (UnimplementedSharedElearningManagePlusServer) ListMyFavoriteCourse(context.Context, *CourseFilter) (*CoursePage, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListMyFavoriteCourse not implemented")
-}
-func (UnimplementedSharedElearningManagePlusServer) ListCourseCrossTenant(context.Context, *CourseFilter) (*CoursePage, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListCourseCrossTenant not implemented")
-}
-func (UnimplementedSharedElearningManagePlusServer) DetailCourseCrossTenant(context.Context, *ResourceKey) (*Course, error) {
-	return nil, status.Error(codes.Unimplemented, "method DetailCourseCrossTenant not implemented")
-}
-func (UnimplementedSharedElearningManagePlusServer) MultiCourse(context.Context, *CourseKeys) (*Courses, error) {
-	return nil, status.Error(codes.Unimplemented, "method MultiCourse not implemented")
-}
-func (UnimplementedSharedElearningManagePlusServer) DetailLesson(context.Context, *ResourceKey) (*Lesson, error) {
-	return nil, status.Error(codes.Unimplemented, "method DetailLesson not implemented")
-}
-func (UnimplementedSharedElearningManagePlusServer) ListLessonEngagement(context.Context, *ParticipantFilter) (*ParticipantPage, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListLessonEngagement not implemented")
-}
-func (UnimplementedSharedElearningManagePlusServer) GetLessonEngagementStatistics(context.Context, *LessonKey) (*EngagementStatistics, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetLessonEngagementStatistics not implemented")
-}
-func (UnimplementedSharedElearningManagePlusServer) GetLessonDiscussion(context.Context, *DiscussionFilter) (*DiscussionPage, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetLessonDiscussion not implemented")
-}
-func (UnimplementedSharedElearningManagePlusServer) ExportLessonEngagement(context.Context, *ExportRequest) (*ExportReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method ExportLessonEngagement not implemented")
-}
-func (UnimplementedSharedElearningManagePlusServer) AddCourse(context.Context, *WriteCourseRequest) (*Course, error) {
-	return nil, status.Error(codes.Unimplemented, "method AddCourse not implemented")
-}
-func (UnimplementedSharedElearningManagePlusServer) EditCourse(context.Context, *WriteCourseRequest) (*Course, error) {
-	return nil, status.Error(codes.Unimplemented, "method EditCourse not implemented")
-}
-func (UnimplementedSharedElearningManagePlusServer) EnableCourse(context.Context, *CourseKeys) (*AffectedReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method EnableCourse not implemented")
-}
-func (UnimplementedSharedElearningManagePlusServer) DisableCourse(context.Context, *CourseKeys) (*AffectedReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method DisableCourse not implemented")
-}
-func (UnimplementedSharedElearningManagePlusServer) EditLesson(context.Context, *LessonInput) (*Lesson, error) {
-	return nil, status.Error(codes.Unimplemented, "method EditLesson not implemented")
-}
-func (UnimplementedSharedElearningManagePlusServer) EnableOneComment(context.Context, *ResourceKey) (*Comment, error) {
-	return nil, status.Error(codes.Unimplemented, "method EnableOneComment not implemented")
-}
-func (UnimplementedSharedElearningManagePlusServer) DisableOneComment(context.Context, *ResourceKey) (*Comment, error) {
-	return nil, status.Error(codes.Unimplemented, "method DisableOneComment not implemented")
-}
-func (UnimplementedSharedElearningManagePlusServer) AddMyCourseDraft(context.Context, *WriteCourseRequest) (*Course, error) {
-	return nil, status.Error(codes.Unimplemented, "method AddMyCourseDraft not implemented")
-}
-func (UnimplementedSharedElearningManagePlusServer) EditMyCourseDraft(context.Context, *WriteCourseRequest) (*Course, error) {
-	return nil, status.Error(codes.Unimplemented, "method EditMyCourseDraft not implemented")
-}
-func (UnimplementedSharedElearningManagePlusServer) PublishMyCourseDraft(context.Context, *PublishDraftRequest) (*ActionReply, error) {
+func (UnimplementedSharedElearningManagePlusServer) PublishMyCourseDraft(context.Context, *PublicationRequest) (*PublicationReceipt, error) {
 	return nil, status.Error(codes.Unimplemented, "method PublishMyCourseDraft not implemented")
 }
-func (UnimplementedSharedElearningManagePlusServer) QueryMyCourse(context.Context, *CourseFilter) (*Courses, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryMyCourse not implemented")
+func (UnimplementedSharedElearningManagePlusServer) WithdrawMyPublication(context.Context, *PublicationKey) (*PublicationReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method WithdrawMyPublication not implemented")
 }
-func (UnimplementedSharedElearningManagePlusServer) ResolveAccessibleLesson(context.Context, *ResourceKey) (*LessonContext, error) {
-	return nil, status.Error(codes.Unimplemented, "method ResolveAccessibleLesson not implemented")
+func (UnimplementedSharedElearningManagePlusServer) GetMyPublication(context.Context, *PublicationKey) (*PublicationReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMyPublication not implemented")
 }
-func (UnimplementedSharedElearningManagePlusServer) ResolveManagedLesson(context.Context, *ResourceKey) (*LessonContext, error) {
-	return nil, status.Error(codes.Unimplemented, "method ResolveManagedLesson not implemented")
+func (UnimplementedSharedElearningManagePlusServer) ListMyLessonViewers(context.Context, *WatchQuery) (*WatchPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMyLessonViewers not implemented")
+}
+func (UnimplementedSharedElearningManagePlusServer) GetMyLessonSummary(context.Context, *LessonKey) (*WatchSummary, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMyLessonSummary not implemented")
+}
+func (UnimplementedSharedElearningManagePlusServer) SaveManagedCourseDraft(context.Context, *SaveCourseDraftRequest) (*CourseView, error) {
+	return nil, status.Error(codes.Unimplemented, "method SaveManagedCourseDraft not implemented")
+}
+func (UnimplementedSharedElearningManagePlusServer) SubmitManagedCourse(context.Context, *PublicationRequest) (*PublicationReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method SubmitManagedCourse not implemented")
+}
+func (UnimplementedSharedElearningManagePlusServer) RestrictCourse(context.Context, *RestrictCourseRequest) (*CourseResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method RestrictCourse not implemented")
+}
+func (UnimplementedSharedElearningManagePlusServer) CleanCourseDraft(context.Context, *DraftCommand) (*CourseResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method CleanCourseDraft not implemented")
+}
+func (UnimplementedSharedElearningManagePlusServer) ListManagedCourses(context.Context, *CourseFilter) (*CoursePage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListManagedCourses not implemented")
+}
+func (UnimplementedSharedElearningManagePlusServer) DetailManagedCourse(context.Context, *CourseKey) (*CourseView, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailManagedCourse not implemented")
+}
+func (UnimplementedSharedElearningManagePlusServer) ListCourseVersions(context.Context, *CourseKey) (*CoursePage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListCourseVersions not implemented")
+}
+func (UnimplementedSharedElearningManagePlusServer) ListDescendantCourses(context.Context, *CourseFilter) (*CoursePage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListDescendantCourses not implemented")
+}
+func (UnimplementedSharedElearningManagePlusServer) DetailDescendantCourse(context.Context, *CourseKey) (*CourseView, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailDescendantCourse not implemented")
+}
+func (UnimplementedSharedElearningManagePlusServer) GetDescendantLessonSummary(context.Context, *LessonKey) (*WatchSummary, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetDescendantLessonSummary not implemented")
+}
+func (UnimplementedSharedElearningManagePlusServer) ListManagedLessonComments(context.Context, *CommentQuery) (*LessonCommentPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListManagedLessonComments not implemented")
+}
+func (UnimplementedSharedElearningManagePlusServer) ModerateLessonComment(context.Context, *CommentModeration) (*LessonCommentView, error) {
+	return nil, status.Error(codes.Unimplemented, "method ModerateLessonComment not implemented")
+}
+func (UnimplementedSharedElearningManagePlusServer) ListLessonViewers(context.Context, *WatchQuery) (*WatchPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListLessonViewers not implemented")
+}
+func (UnimplementedSharedElearningManagePlusServer) GetLessonSummary(context.Context, *LessonKey) (*WatchSummary, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetLessonSummary not implemented")
+}
+func (UnimplementedSharedElearningManagePlusServer) ExportLessonWatch(context.Context, *LessonKey) (*WatchExport, error) {
+	return nil, status.Error(codes.Unimplemented, "method ExportLessonWatch not implemented")
+}
+func (UnimplementedSharedElearningManagePlusServer) ExportLessonWatchWithComments(context.Context, *LessonKey) (*WatchExport, error) {
+	return nil, status.Error(codes.Unimplemented, "method ExportLessonWatchWithComments not implemented")
 }
 func (UnimplementedSharedElearningManagePlusServer) mustEmbedUnimplementedSharedElearningManagePlusServer() {
 }
@@ -673,26 +715,62 @@ func RegisterSharedElearningManagePlusServer(s grpc.ServiceRegistrar, srv Shared
 	s.RegisterService(&SharedElearningManagePlus_ServiceDesc, srv)
 }
 
-func _SharedElearningManagePlus_ListAccessibleCourse_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CourseFilter)
+func _SharedElearningManagePlus_CheckLicense_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MediaAccessRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SharedElearningManagePlusServer).ListAccessibleCourse(ctx, in)
+		return srv.(SharedElearningManagePlusServer).CheckLicense(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SharedElearningManagePlus_ListAccessibleCourse_FullMethodName,
+		FullMethod: SharedElearningManagePlus_CheckLicense_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedElearningManagePlusServer).ListAccessibleCourse(ctx, req.(*CourseFilter))
+		return srv.(SharedElearningManagePlusServer).CheckLicense(ctx, req.(*MediaAccessRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedElearningManagePlus_SignPlayback_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MediaAccessRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedElearningManagePlusServer).SignPlayback(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedElearningManagePlus_SignPlayback_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedElearningManagePlusServer).SignPlayback(ctx, req.(*MediaAccessRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedElearningManagePlus_CoursePublished_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CourseView)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedElearningManagePlusServer).CoursePublished(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedElearningManagePlus_CoursePublished_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedElearningManagePlusServer).CoursePublished(ctx, req.(*CourseView))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _SharedElearningManagePlus_DetailAccessibleCourse_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ResourceKey)
+	in := new(CourseKey)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -704,13 +782,13 @@ func _SharedElearningManagePlus_DetailAccessibleCourse_Handler(srv interface{}, 
 		FullMethod: SharedElearningManagePlus_DetailAccessibleCourse_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedElearningManagePlusServer).DetailAccessibleCourse(ctx, req.(*ResourceKey))
+		return srv.(SharedElearningManagePlusServer).DetailAccessibleCourse(ctx, req.(*CourseKey))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _SharedElearningManagePlus_RefreshAccessibleCourse_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ResourceKey)
+	in := new(CourseKey)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -722,85 +800,139 @@ func _SharedElearningManagePlus_RefreshAccessibleCourse_Handler(srv interface{},
 		FullMethod: SharedElearningManagePlus_RefreshAccessibleCourse_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedElearningManagePlusServer).RefreshAccessibleCourse(ctx, req.(*ResourceKey))
+		return srv.(SharedElearningManagePlusServer).RefreshAccessibleCourse(ctx, req.(*CourseKey))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedElearningManagePlus_GetLessonStreams_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ResourceKey)
+func _SharedElearningManagePlus_PlayAccessibleLesson_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PlaybackRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SharedElearningManagePlusServer).GetLessonStreams(ctx, in)
+		return srv.(SharedElearningManagePlusServer).PlayAccessibleLesson(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SharedElearningManagePlus_GetLessonStreams_FullMethodName,
+		FullMethod: SharedElearningManagePlus_PlayAccessibleLesson_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedElearningManagePlusServer).GetLessonStreams(ctx, req.(*ResourceKey))
+		return srv.(SharedElearningManagePlusServer).PlayAccessibleLesson(ctx, req.(*PlaybackRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedElearningManagePlus_ListAccessibleComment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CommentFilter)
+func _SharedElearningManagePlus_ReportMyLessonWatch_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(WatchEvent)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SharedElearningManagePlusServer).ListAccessibleComment(ctx, in)
+		return srv.(SharedElearningManagePlusServer).ReportMyLessonWatch(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SharedElearningManagePlus_ListAccessibleComment_FullMethodName,
+		FullMethod: SharedElearningManagePlus_ReportMyLessonWatch_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedElearningManagePlusServer).ListAccessibleComment(ctx, req.(*CommentFilter))
+		return srv.(SharedElearningManagePlusServer).ReportMyLessonWatch(ctx, req.(*WatchEvent))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedElearningManagePlus_FavoriteCourse_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ResourceKey)
+func _SharedElearningManagePlus_RefreshMyLessonWatch_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(WatchEvent)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SharedElearningManagePlusServer).FavoriteCourse(ctx, in)
+		return srv.(SharedElearningManagePlusServer).RefreshMyLessonWatch(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SharedElearningManagePlus_FavoriteCourse_FullMethodName,
+		FullMethod: SharedElearningManagePlus_RefreshMyLessonWatch_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedElearningManagePlusServer).FavoriteCourse(ctx, req.(*ResourceKey))
+		return srv.(SharedElearningManagePlusServer).RefreshMyLessonWatch(ctx, req.(*WatchEvent))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedElearningManagePlus_UnfavoriteCourse_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ResourceKey)
+func _SharedElearningManagePlus_CloseMyLessonWatch_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(WatchEvent)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SharedElearningManagePlusServer).UnfavoriteCourse(ctx, in)
+		return srv.(SharedElearningManagePlusServer).CloseMyLessonWatch(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SharedElearningManagePlus_UnfavoriteCourse_FullMethodName,
+		FullMethod: SharedElearningManagePlus_CloseMyLessonWatch_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedElearningManagePlusServer).UnfavoriteCourse(ctx, req.(*ResourceKey))
+		return srv.(SharedElearningManagePlusServer).CloseMyLessonWatch(ctx, req.(*WatchEvent))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedElearningManagePlus_GetMyLessonProgress_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(LessonKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedElearningManagePlusServer).GetMyLessonProgress(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedElearningManagePlus_GetMyLessonProgress_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedElearningManagePlusServer).GetMyLessonProgress(ctx, req.(*LessonKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedElearningManagePlus_ListMyLessonHistory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(WatchQuery)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedElearningManagePlusServer).ListMyLessonHistory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedElearningManagePlus_ListMyLessonHistory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedElearningManagePlusServer).ListMyLessonHistory(ctx, req.(*WatchQuery))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedElearningManagePlus_ListAccessibleLessonComments_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CommentQuery)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedElearningManagePlusServer).ListAccessibleLessonComments(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedElearningManagePlus_ListAccessibleLessonComments_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedElearningManagePlusServer).ListAccessibleLessonComments(ctx, req.(*CommentQuery))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _SharedElearningManagePlus_AddMyLessonComment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(AddCommentRequest)
+	in := new(CommentInput)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -812,391 +944,49 @@ func _SharedElearningManagePlus_AddMyLessonComment_Handler(srv interface{}, ctx 
 		FullMethod: SharedElearningManagePlus_AddMyLessonComment_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedElearningManagePlusServer).AddMyLessonComment(ctx, req.(*AddCommentRequest))
+		return srv.(SharedElearningManagePlusServer).AddMyLessonComment(ctx, req.(*CommentInput))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedElearningManagePlus_OpenAccessibleLessonEngagement_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OpenSessionRequest)
+func _SharedElearningManagePlus_SaveMyCourseDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SaveCourseDraftRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SharedElearningManagePlusServer).OpenAccessibleLessonEngagement(ctx, in)
+		return srv.(SharedElearningManagePlusServer).SaveMyCourseDraft(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SharedElearningManagePlus_OpenAccessibleLessonEngagement_FullMethodName,
+		FullMethod: SharedElearningManagePlus_SaveMyCourseDraft_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedElearningManagePlusServer).OpenAccessibleLessonEngagement(ctx, req.(*OpenSessionRequest))
+		return srv.(SharedElearningManagePlusServer).SaveMyCourseDraft(ctx, req.(*SaveCourseDraftRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedElearningManagePlus_ReportAccessibleLessonEngagement_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(SignalRequest)
+func _SharedElearningManagePlus_DiscardMyCourseDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DraftCommand)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SharedElearningManagePlusServer).ReportAccessibleLessonEngagement(ctx, in)
+		return srv.(SharedElearningManagePlusServer).DiscardMyCourseDraft(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SharedElearningManagePlus_ReportAccessibleLessonEngagement_FullMethodName,
+		FullMethod: SharedElearningManagePlus_DiscardMyCourseDraft_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedElearningManagePlusServer).ReportAccessibleLessonEngagement(ctx, req.(*SignalRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedElearningManagePlus_CloseAccessibleLessonEngagement_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CloseSessionRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedElearningManagePlusServer).CloseAccessibleLessonEngagement(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedElearningManagePlus_CloseAccessibleLessonEngagement_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedElearningManagePlusServer).CloseAccessibleLessonEngagement(ctx, req.(*CloseSessionRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedElearningManagePlus_ListMyFavoriteCourse_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CourseFilter)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedElearningManagePlusServer).ListMyFavoriteCourse(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedElearningManagePlus_ListMyFavoriteCourse_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedElearningManagePlusServer).ListMyFavoriteCourse(ctx, req.(*CourseFilter))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedElearningManagePlus_ListCourseCrossTenant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CourseFilter)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedElearningManagePlusServer).ListCourseCrossTenant(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedElearningManagePlus_ListCourseCrossTenant_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedElearningManagePlusServer).ListCourseCrossTenant(ctx, req.(*CourseFilter))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedElearningManagePlus_DetailCourseCrossTenant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ResourceKey)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedElearningManagePlusServer).DetailCourseCrossTenant(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedElearningManagePlus_DetailCourseCrossTenant_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedElearningManagePlusServer).DetailCourseCrossTenant(ctx, req.(*ResourceKey))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedElearningManagePlus_MultiCourse_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CourseKeys)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedElearningManagePlusServer).MultiCourse(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedElearningManagePlus_MultiCourse_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedElearningManagePlusServer).MultiCourse(ctx, req.(*CourseKeys))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedElearningManagePlus_DetailLesson_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ResourceKey)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedElearningManagePlusServer).DetailLesson(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedElearningManagePlus_DetailLesson_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedElearningManagePlusServer).DetailLesson(ctx, req.(*ResourceKey))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedElearningManagePlus_ListLessonEngagement_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ParticipantFilter)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedElearningManagePlusServer).ListLessonEngagement(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedElearningManagePlus_ListLessonEngagement_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedElearningManagePlusServer).ListLessonEngagement(ctx, req.(*ParticipantFilter))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedElearningManagePlus_GetLessonEngagementStatistics_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(LessonKey)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedElearningManagePlusServer).GetLessonEngagementStatistics(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedElearningManagePlus_GetLessonEngagementStatistics_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedElearningManagePlusServer).GetLessonEngagementStatistics(ctx, req.(*LessonKey))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedElearningManagePlus_GetLessonDiscussion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(DiscussionFilter)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedElearningManagePlusServer).GetLessonDiscussion(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedElearningManagePlus_GetLessonDiscussion_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedElearningManagePlusServer).GetLessonDiscussion(ctx, req.(*DiscussionFilter))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedElearningManagePlus_ExportLessonEngagement_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ExportRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedElearningManagePlusServer).ExportLessonEngagement(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedElearningManagePlus_ExportLessonEngagement_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedElearningManagePlusServer).ExportLessonEngagement(ctx, req.(*ExportRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedElearningManagePlus_AddCourse_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(WriteCourseRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedElearningManagePlusServer).AddCourse(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedElearningManagePlus_AddCourse_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedElearningManagePlusServer).AddCourse(ctx, req.(*WriteCourseRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedElearningManagePlus_EditCourse_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(WriteCourseRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedElearningManagePlusServer).EditCourse(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedElearningManagePlus_EditCourse_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedElearningManagePlusServer).EditCourse(ctx, req.(*WriteCourseRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedElearningManagePlus_EnableCourse_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CourseKeys)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedElearningManagePlusServer).EnableCourse(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedElearningManagePlus_EnableCourse_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedElearningManagePlusServer).EnableCourse(ctx, req.(*CourseKeys))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedElearningManagePlus_DisableCourse_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CourseKeys)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedElearningManagePlusServer).DisableCourse(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedElearningManagePlus_DisableCourse_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedElearningManagePlusServer).DisableCourse(ctx, req.(*CourseKeys))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedElearningManagePlus_EditLesson_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(LessonInput)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedElearningManagePlusServer).EditLesson(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedElearningManagePlus_EditLesson_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedElearningManagePlusServer).EditLesson(ctx, req.(*LessonInput))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedElearningManagePlus_EnableOneComment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ResourceKey)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedElearningManagePlusServer).EnableOneComment(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedElearningManagePlus_EnableOneComment_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedElearningManagePlusServer).EnableOneComment(ctx, req.(*ResourceKey))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedElearningManagePlus_DisableOneComment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ResourceKey)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedElearningManagePlusServer).DisableOneComment(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedElearningManagePlus_DisableOneComment_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedElearningManagePlusServer).DisableOneComment(ctx, req.(*ResourceKey))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedElearningManagePlus_AddMyCourseDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(WriteCourseRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedElearningManagePlusServer).AddMyCourseDraft(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedElearningManagePlus_AddMyCourseDraft_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedElearningManagePlusServer).AddMyCourseDraft(ctx, req.(*WriteCourseRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedElearningManagePlus_EditMyCourseDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(WriteCourseRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedElearningManagePlusServer).EditMyCourseDraft(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedElearningManagePlus_EditMyCourseDraft_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedElearningManagePlusServer).EditMyCourseDraft(ctx, req.(*WriteCourseRequest))
+		return srv.(SharedElearningManagePlusServer).DiscardMyCourseDraft(ctx, req.(*DraftCommand))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _SharedElearningManagePlus_PublishMyCourseDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(PublishDraftRequest)
+	in := new(PublicationRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -1208,61 +998,367 @@ func _SharedElearningManagePlus_PublishMyCourseDraft_Handler(srv interface{}, ct
 		FullMethod: SharedElearningManagePlus_PublishMyCourseDraft_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedElearningManagePlusServer).PublishMyCourseDraft(ctx, req.(*PublishDraftRequest))
+		return srv.(SharedElearningManagePlusServer).PublishMyCourseDraft(ctx, req.(*PublicationRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedElearningManagePlus_QueryMyCourse_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _SharedElearningManagePlus_WithdrawMyPublication_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PublicationKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedElearningManagePlusServer).WithdrawMyPublication(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedElearningManagePlus_WithdrawMyPublication_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedElearningManagePlusServer).WithdrawMyPublication(ctx, req.(*PublicationKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedElearningManagePlus_GetMyPublication_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PublicationKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedElearningManagePlusServer).GetMyPublication(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedElearningManagePlus_GetMyPublication_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedElearningManagePlusServer).GetMyPublication(ctx, req.(*PublicationKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedElearningManagePlus_ListMyLessonViewers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(WatchQuery)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedElearningManagePlusServer).ListMyLessonViewers(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedElearningManagePlus_ListMyLessonViewers_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedElearningManagePlusServer).ListMyLessonViewers(ctx, req.(*WatchQuery))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedElearningManagePlus_GetMyLessonSummary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(LessonKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedElearningManagePlusServer).GetMyLessonSummary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedElearningManagePlus_GetMyLessonSummary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedElearningManagePlusServer).GetMyLessonSummary(ctx, req.(*LessonKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedElearningManagePlus_SaveManagedCourseDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SaveCourseDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedElearningManagePlusServer).SaveManagedCourseDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedElearningManagePlus_SaveManagedCourseDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedElearningManagePlusServer).SaveManagedCourseDraft(ctx, req.(*SaveCourseDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedElearningManagePlus_SubmitManagedCourse_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PublicationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedElearningManagePlusServer).SubmitManagedCourse(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedElearningManagePlus_SubmitManagedCourse_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedElearningManagePlusServer).SubmitManagedCourse(ctx, req.(*PublicationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedElearningManagePlus_RestrictCourse_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RestrictCourseRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedElearningManagePlusServer).RestrictCourse(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedElearningManagePlus_RestrictCourse_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedElearningManagePlusServer).RestrictCourse(ctx, req.(*RestrictCourseRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedElearningManagePlus_CleanCourseDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DraftCommand)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedElearningManagePlusServer).CleanCourseDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedElearningManagePlus_CleanCourseDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedElearningManagePlusServer).CleanCourseDraft(ctx, req.(*DraftCommand))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedElearningManagePlus_ListManagedCourses_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(CourseFilter)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SharedElearningManagePlusServer).QueryMyCourse(ctx, in)
+		return srv.(SharedElearningManagePlusServer).ListManagedCourses(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SharedElearningManagePlus_QueryMyCourse_FullMethodName,
+		FullMethod: SharedElearningManagePlus_ListManagedCourses_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedElearningManagePlusServer).QueryMyCourse(ctx, req.(*CourseFilter))
+		return srv.(SharedElearningManagePlusServer).ListManagedCourses(ctx, req.(*CourseFilter))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedElearningManagePlus_ResolveAccessibleLesson_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ResourceKey)
+func _SharedElearningManagePlus_DetailManagedCourse_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CourseKey)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SharedElearningManagePlusServer).ResolveAccessibleLesson(ctx, in)
+		return srv.(SharedElearningManagePlusServer).DetailManagedCourse(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SharedElearningManagePlus_ResolveAccessibleLesson_FullMethodName,
+		FullMethod: SharedElearningManagePlus_DetailManagedCourse_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedElearningManagePlusServer).ResolveAccessibleLesson(ctx, req.(*ResourceKey))
+		return srv.(SharedElearningManagePlusServer).DetailManagedCourse(ctx, req.(*CourseKey))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedElearningManagePlus_ResolveManagedLesson_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ResourceKey)
+func _SharedElearningManagePlus_ListCourseVersions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CourseKey)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SharedElearningManagePlusServer).ResolveManagedLesson(ctx, in)
+		return srv.(SharedElearningManagePlusServer).ListCourseVersions(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SharedElearningManagePlus_ResolveManagedLesson_FullMethodName,
+		FullMethod: SharedElearningManagePlus_ListCourseVersions_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedElearningManagePlusServer).ResolveManagedLesson(ctx, req.(*ResourceKey))
+		return srv.(SharedElearningManagePlusServer).ListCourseVersions(ctx, req.(*CourseKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedElearningManagePlus_ListDescendantCourses_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CourseFilter)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedElearningManagePlusServer).ListDescendantCourses(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedElearningManagePlus_ListDescendantCourses_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedElearningManagePlusServer).ListDescendantCourses(ctx, req.(*CourseFilter))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedElearningManagePlus_DetailDescendantCourse_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CourseKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedElearningManagePlusServer).DetailDescendantCourse(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedElearningManagePlus_DetailDescendantCourse_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedElearningManagePlusServer).DetailDescendantCourse(ctx, req.(*CourseKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedElearningManagePlus_GetDescendantLessonSummary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(LessonKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedElearningManagePlusServer).GetDescendantLessonSummary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedElearningManagePlus_GetDescendantLessonSummary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedElearningManagePlusServer).GetDescendantLessonSummary(ctx, req.(*LessonKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedElearningManagePlus_ListManagedLessonComments_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CommentQuery)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedElearningManagePlusServer).ListManagedLessonComments(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedElearningManagePlus_ListManagedLessonComments_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedElearningManagePlusServer).ListManagedLessonComments(ctx, req.(*CommentQuery))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedElearningManagePlus_ModerateLessonComment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CommentModeration)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedElearningManagePlusServer).ModerateLessonComment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedElearningManagePlus_ModerateLessonComment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedElearningManagePlusServer).ModerateLessonComment(ctx, req.(*CommentModeration))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedElearningManagePlus_ListLessonViewers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(WatchQuery)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedElearningManagePlusServer).ListLessonViewers(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedElearningManagePlus_ListLessonViewers_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedElearningManagePlusServer).ListLessonViewers(ctx, req.(*WatchQuery))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedElearningManagePlus_GetLessonSummary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(LessonKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedElearningManagePlusServer).GetLessonSummary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedElearningManagePlus_GetLessonSummary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedElearningManagePlusServer).GetLessonSummary(ctx, req.(*LessonKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedElearningManagePlus_ExportLessonWatch_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(LessonKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedElearningManagePlusServer).ExportLessonWatch(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedElearningManagePlus_ExportLessonWatch_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedElearningManagePlusServer).ExportLessonWatch(ctx, req.(*LessonKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedElearningManagePlus_ExportLessonWatchWithComments_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(LessonKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedElearningManagePlusServer).ExportLessonWatchWithComments(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedElearningManagePlus_ExportLessonWatchWithComments_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedElearningManagePlusServer).ExportLessonWatchWithComments(ctx, req.(*LessonKey))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1275,8 +1371,16 @@ var SharedElearningManagePlus_ServiceDesc = grpc.ServiceDesc{
 	HandlerType: (*SharedElearningManagePlusServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
-			MethodName: "ListAccessibleCourse",
-			Handler:    _SharedElearningManagePlus_ListAccessibleCourse_Handler,
+			MethodName: "CheckLicense",
+			Handler:    _SharedElearningManagePlus_CheckLicense_Handler,
+		},
+		{
+			MethodName: "SignPlayback",
+			Handler:    _SharedElearningManagePlus_SignPlayback_Handler,
+		},
+		{
+			MethodName: "CoursePublished",
+			Handler:    _SharedElearningManagePlus_CoursePublished_Handler,
 		},
 		{
 			MethodName: "DetailAccessibleCourse",
@@ -1287,124 +1391,128 @@ var SharedElearningManagePlus_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _SharedElearningManagePlus_RefreshAccessibleCourse_Handler,
 		},
 		{
-			MethodName: "GetLessonStreams",
-			Handler:    _SharedElearningManagePlus_GetLessonStreams_Handler,
+			MethodName: "PlayAccessibleLesson",
+			Handler:    _SharedElearningManagePlus_PlayAccessibleLesson_Handler,
 		},
 		{
-			MethodName: "ListAccessibleComment",
-			Handler:    _SharedElearningManagePlus_ListAccessibleComment_Handler,
+			MethodName: "ReportMyLessonWatch",
+			Handler:    _SharedElearningManagePlus_ReportMyLessonWatch_Handler,
 		},
 		{
-			MethodName: "FavoriteCourse",
-			Handler:    _SharedElearningManagePlus_FavoriteCourse_Handler,
+			MethodName: "RefreshMyLessonWatch",
+			Handler:    _SharedElearningManagePlus_RefreshMyLessonWatch_Handler,
 		},
 		{
-			MethodName: "UnfavoriteCourse",
-			Handler:    _SharedElearningManagePlus_UnfavoriteCourse_Handler,
+			MethodName: "CloseMyLessonWatch",
+			Handler:    _SharedElearningManagePlus_CloseMyLessonWatch_Handler,
+		},
+		{
+			MethodName: "GetMyLessonProgress",
+			Handler:    _SharedElearningManagePlus_GetMyLessonProgress_Handler,
+		},
+		{
+			MethodName: "ListMyLessonHistory",
+			Handler:    _SharedElearningManagePlus_ListMyLessonHistory_Handler,
+		},
+		{
+			MethodName: "ListAccessibleLessonComments",
+			Handler:    _SharedElearningManagePlus_ListAccessibleLessonComments_Handler,
 		},
 		{
 			MethodName: "AddMyLessonComment",
 			Handler:    _SharedElearningManagePlus_AddMyLessonComment_Handler,
 		},
 		{
-			MethodName: "OpenAccessibleLessonEngagement",
-			Handler:    _SharedElearningManagePlus_OpenAccessibleLessonEngagement_Handler,
+			MethodName: "SaveMyCourseDraft",
+			Handler:    _SharedElearningManagePlus_SaveMyCourseDraft_Handler,
 		},
 		{
-			MethodName: "ReportAccessibleLessonEngagement",
-			Handler:    _SharedElearningManagePlus_ReportAccessibleLessonEngagement_Handler,
-		},
-		{
-			MethodName: "CloseAccessibleLessonEngagement",
-			Handler:    _SharedElearningManagePlus_CloseAccessibleLessonEngagement_Handler,
-		},
-		{
-			MethodName: "ListMyFavoriteCourse",
-			Handler:    _SharedElearningManagePlus_ListMyFavoriteCourse_Handler,
-		},
-		{
-			MethodName: "ListCourseCrossTenant",
-			Handler:    _SharedElearningManagePlus_ListCourseCrossTenant_Handler,
-		},
-		{
-			MethodName: "DetailCourseCrossTenant",
-			Handler:    _SharedElearningManagePlus_DetailCourseCrossTenant_Handler,
-		},
-		{
-			MethodName: "MultiCourse",
-			Handler:    _SharedElearningManagePlus_MultiCourse_Handler,
-		},
-		{
-			MethodName: "DetailLesson",
-			Handler:    _SharedElearningManagePlus_DetailLesson_Handler,
-		},
-		{
-			MethodName: "ListLessonEngagement",
-			Handler:    _SharedElearningManagePlus_ListLessonEngagement_Handler,
-		},
-		{
-			MethodName: "GetLessonEngagementStatistics",
-			Handler:    _SharedElearningManagePlus_GetLessonEngagementStatistics_Handler,
-		},
-		{
-			MethodName: "GetLessonDiscussion",
-			Handler:    _SharedElearningManagePlus_GetLessonDiscussion_Handler,
-		},
-		{
-			MethodName: "ExportLessonEngagement",
-			Handler:    _SharedElearningManagePlus_ExportLessonEngagement_Handler,
-		},
-		{
-			MethodName: "AddCourse",
-			Handler:    _SharedElearningManagePlus_AddCourse_Handler,
-		},
-		{
-			MethodName: "EditCourse",
-			Handler:    _SharedElearningManagePlus_EditCourse_Handler,
-		},
-		{
-			MethodName: "EnableCourse",
-			Handler:    _SharedElearningManagePlus_EnableCourse_Handler,
-		},
-		{
-			MethodName: "DisableCourse",
-			Handler:    _SharedElearningManagePlus_DisableCourse_Handler,
-		},
-		{
-			MethodName: "EditLesson",
-			Handler:    _SharedElearningManagePlus_EditLesson_Handler,
-		},
-		{
-			MethodName: "EnableOneComment",
-			Handler:    _SharedElearningManagePlus_EnableOneComment_Handler,
-		},
-		{
-			MethodName: "DisableOneComment",
-			Handler:    _SharedElearningManagePlus_DisableOneComment_Handler,
-		},
-		{
-			MethodName: "AddMyCourseDraft",
-			Handler:    _SharedElearningManagePlus_AddMyCourseDraft_Handler,
-		},
-		{
-			MethodName: "EditMyCourseDraft",
-			Handler:    _SharedElearningManagePlus_EditMyCourseDraft_Handler,
+			MethodName: "DiscardMyCourseDraft",
+			Handler:    _SharedElearningManagePlus_DiscardMyCourseDraft_Handler,
 		},
 		{
 			MethodName: "PublishMyCourseDraft",
 			Handler:    _SharedElearningManagePlus_PublishMyCourseDraft_Handler,
 		},
 		{
-			MethodName: "QueryMyCourse",
-			Handler:    _SharedElearningManagePlus_QueryMyCourse_Handler,
+			MethodName: "WithdrawMyPublication",
+			Handler:    _SharedElearningManagePlus_WithdrawMyPublication_Handler,
 		},
 		{
-			MethodName: "ResolveAccessibleLesson",
-			Handler:    _SharedElearningManagePlus_ResolveAccessibleLesson_Handler,
+			MethodName: "GetMyPublication",
+			Handler:    _SharedElearningManagePlus_GetMyPublication_Handler,
 		},
 		{
-			MethodName: "ResolveManagedLesson",
-			Handler:    _SharedElearningManagePlus_ResolveManagedLesson_Handler,
+			MethodName: "ListMyLessonViewers",
+			Handler:    _SharedElearningManagePlus_ListMyLessonViewers_Handler,
+		},
+		{
+			MethodName: "GetMyLessonSummary",
+			Handler:    _SharedElearningManagePlus_GetMyLessonSummary_Handler,
+		},
+		{
+			MethodName: "SaveManagedCourseDraft",
+			Handler:    _SharedElearningManagePlus_SaveManagedCourseDraft_Handler,
+		},
+		{
+			MethodName: "SubmitManagedCourse",
+			Handler:    _SharedElearningManagePlus_SubmitManagedCourse_Handler,
+		},
+		{
+			MethodName: "RestrictCourse",
+			Handler:    _SharedElearningManagePlus_RestrictCourse_Handler,
+		},
+		{
+			MethodName: "CleanCourseDraft",
+			Handler:    _SharedElearningManagePlus_CleanCourseDraft_Handler,
+		},
+		{
+			MethodName: "ListManagedCourses",
+			Handler:    _SharedElearningManagePlus_ListManagedCourses_Handler,
+		},
+		{
+			MethodName: "DetailManagedCourse",
+			Handler:    _SharedElearningManagePlus_DetailManagedCourse_Handler,
+		},
+		{
+			MethodName: "ListCourseVersions",
+			Handler:    _SharedElearningManagePlus_ListCourseVersions_Handler,
+		},
+		{
+			MethodName: "ListDescendantCourses",
+			Handler:    _SharedElearningManagePlus_ListDescendantCourses_Handler,
+		},
+		{
+			MethodName: "DetailDescendantCourse",
+			Handler:    _SharedElearningManagePlus_DetailDescendantCourse_Handler,
+		},
+		{
+			MethodName: "GetDescendantLessonSummary",
+			Handler:    _SharedElearningManagePlus_GetDescendantLessonSummary_Handler,
+		},
+		{
+			MethodName: "ListManagedLessonComments",
+			Handler:    _SharedElearningManagePlus_ListManagedLessonComments_Handler,
+		},
+		{
+			MethodName: "ModerateLessonComment",
+			Handler:    _SharedElearningManagePlus_ModerateLessonComment_Handler,
+		},
+		{
+			MethodName: "ListLessonViewers",
+			Handler:    _SharedElearningManagePlus_ListLessonViewers_Handler,
+		},
+		{
+			MethodName: "GetLessonSummary",
+			Handler:    _SharedElearningManagePlus_GetLessonSummary_Handler,
+		},
+		{
+			MethodName: "ExportLessonWatch",
+			Handler:    _SharedElearningManagePlus_ExportLessonWatch_Handler,
+		},
+		{
+			MethodName: "ExportLessonWatchWithComments",
+			Handler:    _SharedElearningManagePlus_ExportLessonWatchWithComments_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

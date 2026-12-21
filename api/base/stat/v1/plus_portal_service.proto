@@ -50,6 +50,9 @@ service BaseStatPortalPlus {
   // 按精确归属键读取 MySQL 权威进度，仅供 gRPC 调用。
   rpc GetEngagementProgress(GetEngagementProgressRequest)
       returns (GetEngagementProgressReply) {}
+  // 按已核验账号及业务动作分页读取有效进度，仅供内网业务服务调用。
+  rpc ListEngagementPrincipalProgress(ListEngagementPrincipalProgressRequest)
+      returns (ListEngagementPrincipalProgressReply) {}
   // 按 BizCall 不可变版本读取固定汇总，仅供 gRPC 调用。
   rpc GetEngagementBizCallSummary(GetEngagementBizCallSummaryRequest)
       returns (GetEngagementBizCallSummaryReply) {}

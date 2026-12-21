@@ -30,6 +30,8 @@ message SubmitApprovalRequest {
   // 再提交须绑定原申请与调用方所见的动作序号。
   string previousInstanceID = 8 [(buf.validate.field).string = {max_len: 63}];
   int64 expectedSequence = 9 [(buf.validate.field).int64 = {gte: 0}];
+  // 启用后仅允许申请人以外的审核员工决策，后续轮次不得更改。
+  bool independentReview = 10;
 }
 
 message ApprovalCommand {

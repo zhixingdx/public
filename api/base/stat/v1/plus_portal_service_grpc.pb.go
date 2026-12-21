@@ -33,6 +33,7 @@ const (
 	BaseStatPortalPlus_ReportEngagementSignal_FullMethodName            = "/api.base.stat.BaseStatPortalPlus/ReportEngagementSignal"
 	BaseStatPortalPlus_CloseEngagementSession_FullMethodName            = "/api.base.stat.BaseStatPortalPlus/CloseEngagementSession"
 	BaseStatPortalPlus_GetEngagementProgress_FullMethodName             = "/api.base.stat.BaseStatPortalPlus/GetEngagementProgress"
+	BaseStatPortalPlus_ListEngagementPrincipalProgress_FullMethodName   = "/api.base.stat.BaseStatPortalPlus/ListEngagementPrincipalProgress"
 	BaseStatPortalPlus_GetEngagementBizCallSummary_FullMethodName       = "/api.base.stat.BaseStatPortalPlus/GetEngagementBizCallSummary"
 	BaseStatPortalPlus_ListEngagementBizCallParticipants_FullMethodName = "/api.base.stat.BaseStatPortalPlus/ListEngagementBizCallParticipants"
 )
@@ -67,6 +68,8 @@ type BaseStatPortalPlusClient interface {
 	CloseEngagementSession(ctx context.Context, in *CloseEngagementSessionRequest, opts ...grpc.CallOption) (*CloseEngagementSessionReply, error)
 	// 按精确归属键读取 MySQL 权威进度，仅供 gRPC 调用。
 	GetEngagementProgress(ctx context.Context, in *GetEngagementProgressRequest, opts ...grpc.CallOption) (*GetEngagementProgressReply, error)
+	// 按已核验账号及业务动作分页读取有效进度，仅供内网业务服务调用。
+	ListEngagementPrincipalProgress(ctx context.Context, in *ListEngagementPrincipalProgressRequest, opts ...grpc.CallOption) (*ListEngagementPrincipalProgressReply, error)
 	// 按 BizCall 不可变版本读取固定汇总，仅供 gRPC 调用。
 	GetEngagementBizCallSummary(ctx context.Context, in *GetEngagementBizCallSummaryRequest, opts ...grpc.CallOption) (*GetEngagementBizCallSummaryReply, error)
 	// 分页读取产生过有效时长的身份，仅供 gRPC 调用。
@@ -211,6 +214,16 @@ func (c *baseStatPortalPlusClient) GetEngagementProgress(ctx context.Context, in
 	return out, nil
 }
 
+func (c *baseStatPortalPlusClient) ListEngagementPrincipalProgress(ctx context.Context, in *ListEngagementPrincipalProgressRequest, opts ...grpc.CallOption) (*ListEngagementPrincipalProgressReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListEngagementPrincipalProgressReply)
+	err := c.cc.Invoke(ctx, BaseStatPortalPlus_ListEngagementPrincipalProgress_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *baseStatPortalPlusClient) GetEngagementBizCallSummary(ctx context.Context, in *GetEngagementBizCallSummaryRequest, opts ...grpc.CallOption) (*GetEngagementBizCallSummaryReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetEngagementBizCallSummaryReply)
@@ -261,6 +274,8 @@ type BaseStatPortalPlusServer interface {
 	CloseEngagementSession(context.Context, *CloseEngagementSessionRequest) (*CloseEngagementSessionReply, error)
 	// 按精确归属键读取 MySQL 权威进度，仅供 gRPC 调用。
 	GetEngagementProgress(context.Context, *GetEngagementProgressRequest) (*GetEngagementProgressReply, error)
+	// 按已核验账号及业务动作分页读取有效进度，仅供内网业务服务调用。
+	ListEngagementPrincipalProgress(context.Context, *ListEngagementPrincipalProgressRequest) (*ListEngagementPrincipalProgressReply, error)
 	// 按 BizCall 不可变版本读取固定汇总，仅供 gRPC 调用。
 	GetEngagementBizCallSummary(context.Context, *GetEngagementBizCallSummaryRequest) (*GetEngagementBizCallSummaryReply, error)
 	// 分页读取产生过有效时长的身份，仅供 gRPC 调用。
@@ -313,6 +328,9 @@ func (UnimplementedBaseStatPortalPlusServer) CloseEngagementSession(context.Cont
 }
 func (UnimplementedBaseStatPortalPlusServer) GetEngagementProgress(context.Context, *GetEngagementProgressRequest) (*GetEngagementProgressReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetEngagementProgress not implemented")
+}
+func (UnimplementedBaseStatPortalPlusServer) ListEngagementPrincipalProgress(context.Context, *ListEngagementPrincipalProgressRequest) (*ListEngagementPrincipalProgressReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListEngagementPrincipalProgress not implemented")
 }
 func (UnimplementedBaseStatPortalPlusServer) GetEngagementBizCallSummary(context.Context, *GetEngagementBizCallSummaryRequest) (*GetEngagementBizCallSummaryReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetEngagementBizCallSummary not implemented")
@@ -575,6 +593,24 @@ func _BaseStatPortalPlus_GetEngagementProgress_Handler(srv interface{}, ctx cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseStatPortalPlus_ListEngagementPrincipalProgress_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListEngagementPrincipalProgressRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseStatPortalPlusServer).ListEngagementPrincipalProgress(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseStatPortalPlus_ListEngagementPrincipalProgress_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseStatPortalPlusServer).ListEngagementPrincipalProgress(ctx, req.(*ListEngagementPrincipalProgressRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BaseStatPortalPlus_GetEngagementBizCallSummary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetEngagementBizCallSummaryRequest)
 	if err := dec(in); err != nil {
@@ -669,6 +705,10 @@ var BaseStatPortalPlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetEngagementProgress",
 			Handler:    _BaseStatPortalPlus_GetEngagementProgress_Handler,
+		},
+		{
+			MethodName: "ListEngagementPrincipalProgress",
+			Handler:    _BaseStatPortalPlus_ListEngagementPrincipalProgress_Handler,
 		},
 		{
 			MethodName: "GetEngagementBizCallSummary",

@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 import domain
 
-from state import (CORE_SERVICES, EXTENDED_SERVICES, PROJECT_EXTENDED_SERVICES, REDIS_OVERRIDE_EXTENDED_SERVICES,
+from state import (local_watch_step, CORE_SERVICES, EXTENDED_SERVICES, PROJECT_EXTENDED_SERVICES, REDIS_OVERRIDE_EXTENDED_SERVICES,
                    TRANSFER_PROCESSOR, check_material, configure_login, strip_legacy_project, upgrade_artifact_seeds, upgrade_local_service_config)
 
 
@@ -66,6 +66,23 @@ def create_minimal_core_material(root):
     write("management/artifact.yaml", db_config("artifact"))
     write("management/static.yaml", db_config("static"))
     write("dataset/config.local.yaml", db_config("dataset"))
+
+
+class LocalWatchTest(unittest.TestCase):
+    def test_resume_only_own_first_activation(self):
+        def step(mode, epoch, op, mixed=False):
+            gate = {"mode": mode, "epoch": str(epoch), "operation_id": op}
+            return local_watch_step({"bootstrapState": "FINALIZED", "global": gate, "mixed": mixed}, "p", "a")
+
+        self.assertEqual(step("DRAINING", 0, "p"), "prepare")
+        self.assertEqual(step("ACTIVE", 1, "a", True), "activate")
+        self.assertEqual(step("ACTIVE", 1, "a"), "ready")
+        with self.assertRaises(SystemExit):
+            step("DRAINING", 2, "manual")
+        with self.assertRaises(SystemExit):
+            step("DRAINING", 0, "manual")
+        with self.assertRaises(SystemExit):
+            step("ACTIVE", 1, "manual", True)
 
 
 class OfficialTenantTest(unittest.TestCase):
@@ -210,6 +227,24 @@ class LocalServiceConfigTest(unittest.TestCase):
             upgrade_local_service_config(path)
             self.assertEqual(path.read_text(), original)
 
+
+    def test_watch_policy_and_approval_are_bound_at_setup(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            with patch.dict("os.environ", ELEARNING_PROCESS_OWNER="school"):
+                INIT_LOCAL.initialize_extended(root, ("stat", "im", "shared-approval", "shared-elearning"))
+            def config(service):
+                return json.loads((root / "extended" / service / "config.yaml").read_text())
+            self.assertEqual(config("im")["extra"]["notifyCallers"], ["shared-approval"])
+            self.assertEqual(config("shared-approval")["extra"]["officialTenantID"], "school")
+            self.assertEqual(config("shared-elearning")["extra"]["processOwner"], "school")
+            self.assertGreaterEqual(len(config("shared-elearning")["extra"]["ticketKey"]), 32)
+            profile = config("stat")
+            self.assertEqual(profile["server"]["env"], "test")
+            policy = profile["extra"]["engagement"]["policies"][0]
+            self.assertEqual((policy["service"], policy["action"]), ("shared-elearning", "lesson-watch"))
+            self.assertFalse(policy["allowAnonymous"])
+            self.assertCountEqual(policy["allowedPrincipalAuthorities"], ["base-iam", "shared-member"])
 
     def test_elearning_owner_is_bound_at_first_setup(self):
         with tempfile.TemporaryDirectory() as name:

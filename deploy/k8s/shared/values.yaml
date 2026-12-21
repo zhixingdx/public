@@ -42,7 +42,8 @@ services:
   elearning:
     enabled: false
     image: registry.cn-gdgz1.ctyun.cn/zhixingdx/shared-elearning:dev
-    config: {extra: {ownerService: edu-bff}}
+    # 在运行时 Secret 的 config.yaml 中提供独立随机 extra.ticketKey，所有副本使用同一值。
+    config: {extra: {ownerService: edu-bff, processOwner: "1000", metadataSpace: edu.elearning, mediaEndpoint: "edu-bff:10309"}}
   content:
     enabled: false
     image: "" # 使用已拆分员工 Manage 与消费 Portal 的内容服务镜像

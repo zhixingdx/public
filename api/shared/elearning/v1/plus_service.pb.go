@@ -7,6 +7,7 @@
 package elearning
 
 import (
+	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -24,147 +25,151 @@ var File_shared_elearning_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_shared_elearning_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"&shared/elearning/v1/plus_service.proto\x12\x14api.shared.elearning\x1a&shared/elearning/v1/plus_message.proto2\x9d\x18\n" +
-	"\x19SharedElearningManagePlus\x12\\\n" +
-	"\x14ListAccessibleCourse\x12\".api.shared.elearning.CourseFilter\x1a .api.shared.elearning.CoursePage\x12Y\n" +
-	"\x16DetailAccessibleCourse\x12!.api.shared.elearning.ResourceKey\x1a\x1c.api.shared.elearning.Course\x12Z\n" +
-	"\x17RefreshAccessibleCourse\x12!.api.shared.elearning.ResourceKey\x1a\x1c.api.shared.elearning.Course\x12W\n" +
-	"\x10GetLessonStreams\x12!.api.shared.elearning.ResourceKey\x1a .api.shared.elearning.StreamList\x12_\n" +
-	"\x15ListAccessibleComment\x12#.api.shared.elearning.CommentFilter\x1a!.api.shared.elearning.CommentPage\x12V\n" +
-	"\x0eFavoriteCourse\x12!.api.shared.elearning.ResourceKey\x1a!.api.shared.elearning.ActionReply\x12X\n" +
-	"\x10UnfavoriteCourse\x12!.api.shared.elearning.ResourceKey\x1a!.api.shared.elearning.ActionReply\x12\\\n" +
-	"\x12AddMyLessonComment\x12'.api.shared.elearning.AddCommentRequest\x1a\x1d.api.shared.elearning.Comment\x12i\n" +
-	"\x1eOpenAccessibleLessonEngagement\x12(.api.shared.elearning.OpenSessionRequest\x1a\x1d.api.shared.elearning.Session\x12f\n" +
-	" ReportAccessibleLessonEngagement\x12#.api.shared.elearning.SignalRequest\x1a\x1d.api.shared.elearning.Receipt\x12k\n" +
-	"\x1fCloseAccessibleLessonEngagement\x12).api.shared.elearning.CloseSessionRequest\x1a\x1d.api.shared.elearning.Receipt\x12\\\n" +
-	"\x14ListMyFavoriteCourse\x12\".api.shared.elearning.CourseFilter\x1a .api.shared.elearning.CoursePage\x12]\n" +
-	"\x15ListCourseCrossTenant\x12\".api.shared.elearning.CourseFilter\x1a .api.shared.elearning.CoursePage\x12Z\n" +
-	"\x17DetailCourseCrossTenant\x12!.api.shared.elearning.ResourceKey\x1a\x1c.api.shared.elearning.Course\x12N\n" +
-	"\vMultiCourse\x12 .api.shared.elearning.CourseKeys\x1a\x1d.api.shared.elearning.Courses\x12O\n" +
-	"\fDetailLesson\x12!.api.shared.elearning.ResourceKey\x1a\x1c.api.shared.elearning.Lesson\x12f\n" +
-	"\x14ListLessonEngagement\x12'.api.shared.elearning.ParticipantFilter\x1a%.api.shared.elearning.ParticipantPage\x12l\n" +
-	"\x1dGetLessonEngagementStatistics\x12\x1f.api.shared.elearning.LessonKey\x1a*.api.shared.elearning.EngagementStatistics\x12c\n" +
-	"\x13GetLessonDiscussion\x12&.api.shared.elearning.DiscussionFilter\x1a$.api.shared.elearning.DiscussionPage\x12`\n" +
-	"\x16ExportLessonEngagement\x12#.api.shared.elearning.ExportRequest\x1a!.api.shared.elearning.ExportReply\x12S\n" +
-	"\tAddCourse\x12(.api.shared.elearning.WriteCourseRequest\x1a\x1c.api.shared.elearning.Course\x12T\n" +
-	"\n" +
-	"EditCourse\x12(.api.shared.elearning.WriteCourseRequest\x1a\x1c.api.shared.elearning.Course\x12U\n" +
-	"\fEnableCourse\x12 .api.shared.elearning.CourseKeys\x1a#.api.shared.elearning.AffectedReply\x12V\n" +
-	"\rDisableCourse\x12 .api.shared.elearning.CourseKeys\x1a#.api.shared.elearning.AffectedReply\x12M\n" +
-	"\n" +
-	"EditLesson\x12!.api.shared.elearning.LessonInput\x1a\x1c.api.shared.elearning.Lesson\x12T\n" +
-	"\x10EnableOneComment\x12!.api.shared.elearning.ResourceKey\x1a\x1d.api.shared.elearning.Comment\x12U\n" +
-	"\x11DisableOneComment\x12!.api.shared.elearning.ResourceKey\x1a\x1d.api.shared.elearning.Comment\x12Z\n" +
-	"\x10AddMyCourseDraft\x12(.api.shared.elearning.WriteCourseRequest\x1a\x1c.api.shared.elearning.Course\x12[\n" +
-	"\x11EditMyCourseDraft\x12(.api.shared.elearning.WriteCourseRequest\x1a\x1c.api.shared.elearning.Course\x12d\n" +
-	"\x14PublishMyCourseDraft\x12).api.shared.elearning.PublishDraftRequest\x1a!.api.shared.elearning.ActionReply\x12R\n" +
-	"\rQueryMyCourse\x12\".api.shared.elearning.CourseFilter\x1a\x1d.api.shared.elearning.Courses\x12a\n" +
-	"\x17ResolveAccessibleLesson\x12!.api.shared.elearning.ResourceKey\x1a#.api.shared.elearning.LessonContext\x12^\n" +
-	"\x14ResolveManagedLesson\x12!.api.shared.elearning.ResourceKey\x1a#.api.shared.elearning.LessonContextBW\n" +
+	"&shared/elearning/v1/plus_service.proto\x12\x14api.shared.elearning\x1a\x1cgoogle/api/annotations.proto\x1a&shared/elearning/v1/plus_message.proto2\xba,\n" +
+	"\x19SharedElearningManagePlus\x12`\n" +
+	"\fCheckLicense\x12(.api.shared.elearning.MediaAccessRequest\x1a&.api.shared.elearning.MediaAccessReply\x12`\n" +
+	"\fSignPlayback\x12(.api.shared.elearning.MediaAccessRequest\x1a&.api.shared.elearning.MediaAccessReply\x12W\n" +
+	"\x0fCoursePublished\x12 .api.shared.elearning.CourseView\x1a\".api.shared.elearning.CourseResult\x12\x9d\x01\n" +
+	"\x16DetailAccessibleCourse\x12\x1f.api.shared.elearning.CourseKey\x1a .api.shared.elearning.CourseView\"@\x82\xd3\xe4\x93\x02::\x01*\"5/api/shared/elearning/manage/course/accessible/detail\x12\x9f\x01\n" +
+	"\x17RefreshAccessibleCourse\x12\x1f.api.shared.elearning.CourseKey\x1a .api.shared.elearning.CourseView\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/elearning/manage/course/accessible/refresh\x12\x9d\x01\n" +
+	"\x14PlayAccessibleLesson\x12%.api.shared.elearning.PlaybackRequest\x1a\x1e.api.shared.elearning.Playback\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/elearning/manage/lesson/accessible/play\x12\x99\x01\n" +
+	"\x13ReportMyLessonWatch\x12 .api.shared.elearning.WatchEvent\x1a .api.shared.elearning.WatchState\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/elearning/manage/lesson/my/watch/report\x12\x9b\x01\n" +
+	"\x14RefreshMyLessonWatch\x12 .api.shared.elearning.WatchEvent\x1a .api.shared.elearning.WatchState\"?\x82\xd3\xe4\x93\x029:\x01*\"4/api/shared/elearning/manage/lesson/my/watch/refresh\x12\x97\x01\n" +
+	"\x12CloseMyLessonWatch\x12 .api.shared.elearning.WatchEvent\x1a .api.shared.elearning.WatchState\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/elearning/manage/lesson/my/watch/close\x12\x9b\x01\n" +
+	"\x13GetMyLessonProgress\x12\x1f.api.shared.elearning.LessonKey\x1a!.api.shared.elearning.WatchRecord\"@\x82\xd3\xe4\x93\x02::\x01*\"5/api/shared/elearning/manage/lesson/my/watch/progress\x12\x99\x01\n" +
+	"\x13ListMyLessonHistory\x12 .api.shared.elearning.WatchQuery\x1a\x1f.api.shared.elearning.WatchPage\"?\x82\xd3\xe4\x93\x029:\x01*\"4/api/shared/elearning/manage/lesson/my/watch/history\x12\xb3\x01\n" +
+	"\x1cListAccessibleLessonComments\x12\".api.shared.elearning.CommentQuery\x1a'.api.shared.elearning.LessonCommentPage\"F\x82\xd3\xe4\x93\x02@:\x01*\";/api/shared/elearning/manage/lesson/accessible/comment/list\x12\xa0\x01\n" +
+	"\x12AddMyLessonComment\x12\".api.shared.elearning.CommentInput\x1a'.api.shared.elearning.LessonCommentView\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/elearning/manage/lesson/my/comment/add\x12\xa0\x01\n" +
+	"\x11SaveMyCourseDraft\x12,.api.shared.elearning.SaveCourseDraftRequest\x1a .api.shared.elearning.CourseView\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/elearning/manage/courseDraft/my/save\x12\x9e\x01\n" +
+	"\x14DiscardMyCourseDraft\x12\".api.shared.elearning.DraftCommand\x1a\".api.shared.elearning.CourseResult\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/elearning/manage/courseDraft/my/discard\x12\xaa\x01\n" +
+	"\x14PublishMyCourseDraft\x12(.api.shared.elearning.PublicationRequest\x1a(.api.shared.elearning.PublicationReceipt\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/elearning/manage/courseDraft/my/publish\x12\xa8\x01\n" +
+	"\x15WithdrawMyPublication\x12$.api.shared.elearning.PublicationKey\x1a(.api.shared.elearning.PublicationReceipt\"?\x82\xd3\xe4\x93\x029:\x01*\"4/api/shared/elearning/manage/courseDraft/my/withdraw\x12\xa1\x01\n" +
+	"\x10GetMyPublication\x12$.api.shared.elearning.PublicationKey\x1a(.api.shared.elearning.PublicationReceipt\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/elearning/manage/courseDraft/my/status\x12\x93\x01\n" +
+	"\x13ListMyLessonViewers\x12 .api.shared.elearning.WatchQuery\x1a\x1f.api.shared.elearning.WatchPage\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/elearning/manage/lesson/my/viewers\x12\x94\x01\n" +
+	"\x12GetMyLessonSummary\x12\x1f.api.shared.elearning.LessonKey\x1a\".api.shared.elearning.WatchSummary\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/elearning/manage/lesson/my/summary\x12\xa8\x01\n" +
+	"\x16SaveManagedCourseDraft\x12,.api.shared.elearning.SaveCourseDraftRequest\x1a .api.shared.elearning.CourseView\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/elearning/manage/governance/course/save\x12\xab\x01\n" +
+	"\x13SubmitManagedCourse\x12(.api.shared.elearning.PublicationRequest\x1a(.api.shared.elearning.PublicationReceipt\"@\x82\xd3\xe4\x93\x02::\x01*\"5/api/shared/elearning/manage/governance/course/submit\x12\xa5\x01\n" +
+	"\x0eRestrictCourse\x12+.api.shared.elearning.RestrictCourseRequest\x1a\".api.shared.elearning.CourseResult\"B\x82\xd3\xe4\x93\x02<:\x01*\"7/api/shared/elearning/manage/governance/course/restrict\x12\x9b\x01\n" +
+	"\x10CleanCourseDraft\x12\".api.shared.elearning.DraftCommand\x1a\".api.shared.elearning.CourseResult\"?\x82\xd3\xe4\x93\x029:\x01*\"4/api/shared/elearning/manage/governance/course/clean\x12\x9a\x01\n" +
+	"\x12ListManagedCourses\x12\".api.shared.elearning.CourseFilter\x1a .api.shared.elearning.CoursePage\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/elearning/manage/governance/course/list\x12\x9a\x01\n" +
+	"\x13DetailManagedCourse\x12\x1f.api.shared.elearning.CourseKey\x1a .api.shared.elearning.CourseView\"@\x82\xd3\xe4\x93\x02::\x01*\"5/api/shared/elearning/manage/governance/course/detail\x12\x9b\x01\n" +
+	"\x12ListCourseVersions\x12\x1f.api.shared.elearning.CourseKey\x1a .api.shared.elearning.CoursePage\"B\x82\xd3\xe4\x93\x02<:\x01*\"7/api/shared/elearning/manage/governance/course/versions\x12\xa1\x01\n" +
+	"\x15ListDescendantCourses\x12\".api.shared.elearning.CourseFilter\x1a .api.shared.elearning.CoursePage\"B\x82\xd3\xe4\x93\x02<:\x01*\"7/api/shared/elearning/manage/governance/descendant/list\x12\xa1\x01\n" +
+	"\x16DetailDescendantCourse\x12\x1f.api.shared.elearning.CourseKey\x1a .api.shared.elearning.CourseView\"D\x82\xd3\xe4\x93\x02>:\x01*\"9/api/shared/elearning/manage/governance/descendant/detail\x12\xa8\x01\n" +
+	"\x1aGetDescendantLessonSummary\x12\x1f.api.shared.elearning.LessonKey\x1a\".api.shared.elearning.WatchSummary\"E\x82\xd3\xe4\x93\x02?:\x01*\":/api/shared/elearning/manage/governance/descendant/summary\x12\xa9\x01\n" +
+	"\x19ListManagedLessonComments\x12\".api.shared.elearning.CommentQuery\x1a'.api.shared.elearning.LessonCommentPage\"?\x82\xd3\xe4\x93\x029:\x01*\"4/api/shared/elearning/manage/governance/comment/list\x12\xae\x01\n" +
+	"\x15ModerateLessonComment\x12'.api.shared.elearning.CommentModeration\x1a'.api.shared.elearning.LessonCommentView\"C\x82\xd3\xe4\x93\x02=:\x01*\"8/api/shared/elearning/manage/governance/comment/moderate\x12\x99\x01\n" +
+	"\x11ListLessonViewers\x12 .api.shared.elearning.WatchQuery\x1a\x1f.api.shared.elearning.WatchPage\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/elearning/manage/governance/lesson/viewers\x12\x9a\x01\n" +
+	"\x10GetLessonSummary\x12\x1f.api.shared.elearning.LessonKey\x1a\".api.shared.elearning.WatchSummary\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/elearning/manage/governance/lesson/summary\x12\x99\x01\n" +
+	"\x11ExportLessonWatch\x12\x1f.api.shared.elearning.LessonKey\x1a!.api.shared.elearning.WatchExport\"@\x82\xd3\xe4\x93\x02::\x01*\"5/api/shared/elearning/manage/governance/lesson/export\x12\xad\x01\n" +
+	"\x1dExportLessonWatchWithComments\x12\x1f.api.shared.elearning.LessonKey\x1a!.api.shared.elearning.WatchExport\"H\x82\xd3\xe4\x93\x02B:\x01*\"=/api/shared/elearning/manage/governance/lesson/exportCommentsBW\n" +
 	"\x14api.shared.elearningP\x01Z=github.com/zhixingdx/public/api/shared/elearning/v1;elearningb\x06proto3"
 
 var file_shared_elearning_v1_plus_service_proto_goTypes = []any{
-	(*CourseFilter)(nil),         // 0: api.shared.elearning.CourseFilter
-	(*ResourceKey)(nil),          // 1: api.shared.elearning.ResourceKey
-	(*CommentFilter)(nil),        // 2: api.shared.elearning.CommentFilter
-	(*AddCommentRequest)(nil),    // 3: api.shared.elearning.AddCommentRequest
-	(*OpenSessionRequest)(nil),   // 4: api.shared.elearning.OpenSessionRequest
-	(*SignalRequest)(nil),        // 5: api.shared.elearning.SignalRequest
-	(*CloseSessionRequest)(nil),  // 6: api.shared.elearning.CloseSessionRequest
-	(*CourseKeys)(nil),           // 7: api.shared.elearning.CourseKeys
-	(*ParticipantFilter)(nil),    // 8: api.shared.elearning.ParticipantFilter
-	(*LessonKey)(nil),            // 9: api.shared.elearning.LessonKey
-	(*DiscussionFilter)(nil),     // 10: api.shared.elearning.DiscussionFilter
-	(*ExportRequest)(nil),        // 11: api.shared.elearning.ExportRequest
-	(*WriteCourseRequest)(nil),   // 12: api.shared.elearning.WriteCourseRequest
-	(*LessonInput)(nil),          // 13: api.shared.elearning.LessonInput
-	(*PublishDraftRequest)(nil),  // 14: api.shared.elearning.PublishDraftRequest
-	(*CoursePage)(nil),           // 15: api.shared.elearning.CoursePage
-	(*Course)(nil),               // 16: api.shared.elearning.Course
-	(*StreamList)(nil),           // 17: api.shared.elearning.StreamList
-	(*CommentPage)(nil),          // 18: api.shared.elearning.CommentPage
-	(*ActionReply)(nil),          // 19: api.shared.elearning.ActionReply
-	(*Comment)(nil),              // 20: api.shared.elearning.Comment
-	(*Session)(nil),              // 21: api.shared.elearning.Session
-	(*Receipt)(nil),              // 22: api.shared.elearning.Receipt
-	(*Courses)(nil),              // 23: api.shared.elearning.Courses
-	(*Lesson)(nil),               // 24: api.shared.elearning.Lesson
-	(*ParticipantPage)(nil),      // 25: api.shared.elearning.ParticipantPage
-	(*EngagementStatistics)(nil), // 26: api.shared.elearning.EngagementStatistics
-	(*DiscussionPage)(nil),       // 27: api.shared.elearning.DiscussionPage
-	(*ExportReply)(nil),          // 28: api.shared.elearning.ExportReply
-	(*AffectedReply)(nil),        // 29: api.shared.elearning.AffectedReply
-	(*LessonContext)(nil),        // 30: api.shared.elearning.LessonContext
+	(*MediaAccessRequest)(nil),     // 0: api.shared.elearning.MediaAccessRequest
+	(*CourseView)(nil),             // 1: api.shared.elearning.CourseView
+	(*CourseKey)(nil),              // 2: api.shared.elearning.CourseKey
+	(*PlaybackRequest)(nil),        // 3: api.shared.elearning.PlaybackRequest
+	(*WatchEvent)(nil),             // 4: api.shared.elearning.WatchEvent
+	(*LessonKey)(nil),              // 5: api.shared.elearning.LessonKey
+	(*WatchQuery)(nil),             // 6: api.shared.elearning.WatchQuery
+	(*CommentQuery)(nil),           // 7: api.shared.elearning.CommentQuery
+	(*CommentInput)(nil),           // 8: api.shared.elearning.CommentInput
+	(*SaveCourseDraftRequest)(nil), // 9: api.shared.elearning.SaveCourseDraftRequest
+	(*DraftCommand)(nil),           // 10: api.shared.elearning.DraftCommand
+	(*PublicationRequest)(nil),     // 11: api.shared.elearning.PublicationRequest
+	(*PublicationKey)(nil),         // 12: api.shared.elearning.PublicationKey
+	(*RestrictCourseRequest)(nil),  // 13: api.shared.elearning.RestrictCourseRequest
+	(*CourseFilter)(nil),           // 14: api.shared.elearning.CourseFilter
+	(*CommentModeration)(nil),      // 15: api.shared.elearning.CommentModeration
+	(*MediaAccessReply)(nil),       // 16: api.shared.elearning.MediaAccessReply
+	(*CourseResult)(nil),           // 17: api.shared.elearning.CourseResult
+	(*Playback)(nil),               // 18: api.shared.elearning.Playback
+	(*WatchState)(nil),             // 19: api.shared.elearning.WatchState
+	(*WatchRecord)(nil),            // 20: api.shared.elearning.WatchRecord
+	(*WatchPage)(nil),              // 21: api.shared.elearning.WatchPage
+	(*LessonCommentPage)(nil),      // 22: api.shared.elearning.LessonCommentPage
+	(*LessonCommentView)(nil),      // 23: api.shared.elearning.LessonCommentView
+	(*PublicationReceipt)(nil),     // 24: api.shared.elearning.PublicationReceipt
+	(*WatchSummary)(nil),           // 25: api.shared.elearning.WatchSummary
+	(*CoursePage)(nil),             // 26: api.shared.elearning.CoursePage
+	(*WatchExport)(nil),            // 27: api.shared.elearning.WatchExport
 }
 var file_shared_elearning_v1_plus_service_proto_depIdxs = []int32{
-	0,  // 0: api.shared.elearning.SharedElearningManagePlus.ListAccessibleCourse:input_type -> api.shared.elearning.CourseFilter
-	1,  // 1: api.shared.elearning.SharedElearningManagePlus.DetailAccessibleCourse:input_type -> api.shared.elearning.ResourceKey
-	1,  // 2: api.shared.elearning.SharedElearningManagePlus.RefreshAccessibleCourse:input_type -> api.shared.elearning.ResourceKey
-	1,  // 3: api.shared.elearning.SharedElearningManagePlus.GetLessonStreams:input_type -> api.shared.elearning.ResourceKey
-	2,  // 4: api.shared.elearning.SharedElearningManagePlus.ListAccessibleComment:input_type -> api.shared.elearning.CommentFilter
-	1,  // 5: api.shared.elearning.SharedElearningManagePlus.FavoriteCourse:input_type -> api.shared.elearning.ResourceKey
-	1,  // 6: api.shared.elearning.SharedElearningManagePlus.UnfavoriteCourse:input_type -> api.shared.elearning.ResourceKey
-	3,  // 7: api.shared.elearning.SharedElearningManagePlus.AddMyLessonComment:input_type -> api.shared.elearning.AddCommentRequest
-	4,  // 8: api.shared.elearning.SharedElearningManagePlus.OpenAccessibleLessonEngagement:input_type -> api.shared.elearning.OpenSessionRequest
-	5,  // 9: api.shared.elearning.SharedElearningManagePlus.ReportAccessibleLessonEngagement:input_type -> api.shared.elearning.SignalRequest
-	6,  // 10: api.shared.elearning.SharedElearningManagePlus.CloseAccessibleLessonEngagement:input_type -> api.shared.elearning.CloseSessionRequest
-	0,  // 11: api.shared.elearning.SharedElearningManagePlus.ListMyFavoriteCourse:input_type -> api.shared.elearning.CourseFilter
-	0,  // 12: api.shared.elearning.SharedElearningManagePlus.ListCourseCrossTenant:input_type -> api.shared.elearning.CourseFilter
-	1,  // 13: api.shared.elearning.SharedElearningManagePlus.DetailCourseCrossTenant:input_type -> api.shared.elearning.ResourceKey
-	7,  // 14: api.shared.elearning.SharedElearningManagePlus.MultiCourse:input_type -> api.shared.elearning.CourseKeys
-	1,  // 15: api.shared.elearning.SharedElearningManagePlus.DetailLesson:input_type -> api.shared.elearning.ResourceKey
-	8,  // 16: api.shared.elearning.SharedElearningManagePlus.ListLessonEngagement:input_type -> api.shared.elearning.ParticipantFilter
-	9,  // 17: api.shared.elearning.SharedElearningManagePlus.GetLessonEngagementStatistics:input_type -> api.shared.elearning.LessonKey
-	10, // 18: api.shared.elearning.SharedElearningManagePlus.GetLessonDiscussion:input_type -> api.shared.elearning.DiscussionFilter
-	11, // 19: api.shared.elearning.SharedElearningManagePlus.ExportLessonEngagement:input_type -> api.shared.elearning.ExportRequest
-	12, // 20: api.shared.elearning.SharedElearningManagePlus.AddCourse:input_type -> api.shared.elearning.WriteCourseRequest
-	12, // 21: api.shared.elearning.SharedElearningManagePlus.EditCourse:input_type -> api.shared.elearning.WriteCourseRequest
-	7,  // 22: api.shared.elearning.SharedElearningManagePlus.EnableCourse:input_type -> api.shared.elearning.CourseKeys
-	7,  // 23: api.shared.elearning.SharedElearningManagePlus.DisableCourse:input_type -> api.shared.elearning.CourseKeys
-	13, // 24: api.shared.elearning.SharedElearningManagePlus.EditLesson:input_type -> api.shared.elearning.LessonInput
-	1,  // 25: api.shared.elearning.SharedElearningManagePlus.EnableOneComment:input_type -> api.shared.elearning.ResourceKey
-	1,  // 26: api.shared.elearning.SharedElearningManagePlus.DisableOneComment:input_type -> api.shared.elearning.ResourceKey
-	12, // 27: api.shared.elearning.SharedElearningManagePlus.AddMyCourseDraft:input_type -> api.shared.elearning.WriteCourseRequest
-	12, // 28: api.shared.elearning.SharedElearningManagePlus.EditMyCourseDraft:input_type -> api.shared.elearning.WriteCourseRequest
-	14, // 29: api.shared.elearning.SharedElearningManagePlus.PublishMyCourseDraft:input_type -> api.shared.elearning.PublishDraftRequest
-	0,  // 30: api.shared.elearning.SharedElearningManagePlus.QueryMyCourse:input_type -> api.shared.elearning.CourseFilter
-	1,  // 31: api.shared.elearning.SharedElearningManagePlus.ResolveAccessibleLesson:input_type -> api.shared.elearning.ResourceKey
-	1,  // 32: api.shared.elearning.SharedElearningManagePlus.ResolveManagedLesson:input_type -> api.shared.elearning.ResourceKey
-	15, // 33: api.shared.elearning.SharedElearningManagePlus.ListAccessibleCourse:output_type -> api.shared.elearning.CoursePage
-	16, // 34: api.shared.elearning.SharedElearningManagePlus.DetailAccessibleCourse:output_type -> api.shared.elearning.Course
-	16, // 35: api.shared.elearning.SharedElearningManagePlus.RefreshAccessibleCourse:output_type -> api.shared.elearning.Course
-	17, // 36: api.shared.elearning.SharedElearningManagePlus.GetLessonStreams:output_type -> api.shared.elearning.StreamList
-	18, // 37: api.shared.elearning.SharedElearningManagePlus.ListAccessibleComment:output_type -> api.shared.elearning.CommentPage
-	19, // 38: api.shared.elearning.SharedElearningManagePlus.FavoriteCourse:output_type -> api.shared.elearning.ActionReply
-	19, // 39: api.shared.elearning.SharedElearningManagePlus.UnfavoriteCourse:output_type -> api.shared.elearning.ActionReply
-	20, // 40: api.shared.elearning.SharedElearningManagePlus.AddMyLessonComment:output_type -> api.shared.elearning.Comment
-	21, // 41: api.shared.elearning.SharedElearningManagePlus.OpenAccessibleLessonEngagement:output_type -> api.shared.elearning.Session
-	22, // 42: api.shared.elearning.SharedElearningManagePlus.ReportAccessibleLessonEngagement:output_type -> api.shared.elearning.Receipt
-	22, // 43: api.shared.elearning.SharedElearningManagePlus.CloseAccessibleLessonEngagement:output_type -> api.shared.elearning.Receipt
-	15, // 44: api.shared.elearning.SharedElearningManagePlus.ListMyFavoriteCourse:output_type -> api.shared.elearning.CoursePage
-	15, // 45: api.shared.elearning.SharedElearningManagePlus.ListCourseCrossTenant:output_type -> api.shared.elearning.CoursePage
-	16, // 46: api.shared.elearning.SharedElearningManagePlus.DetailCourseCrossTenant:output_type -> api.shared.elearning.Course
-	23, // 47: api.shared.elearning.SharedElearningManagePlus.MultiCourse:output_type -> api.shared.elearning.Courses
-	24, // 48: api.shared.elearning.SharedElearningManagePlus.DetailLesson:output_type -> api.shared.elearning.Lesson
-	25, // 49: api.shared.elearning.SharedElearningManagePlus.ListLessonEngagement:output_type -> api.shared.elearning.ParticipantPage
-	26, // 50: api.shared.elearning.SharedElearningManagePlus.GetLessonEngagementStatistics:output_type -> api.shared.elearning.EngagementStatistics
-	27, // 51: api.shared.elearning.SharedElearningManagePlus.GetLessonDiscussion:output_type -> api.shared.elearning.DiscussionPage
-	28, // 52: api.shared.elearning.SharedElearningManagePlus.ExportLessonEngagement:output_type -> api.shared.elearning.ExportReply
-	16, // 53: api.shared.elearning.SharedElearningManagePlus.AddCourse:output_type -> api.shared.elearning.Course
-	16, // 54: api.shared.elearning.SharedElearningManagePlus.EditCourse:output_type -> api.shared.elearning.Course
-	29, // 55: api.shared.elearning.SharedElearningManagePlus.EnableCourse:output_type -> api.shared.elearning.AffectedReply
-	29, // 56: api.shared.elearning.SharedElearningManagePlus.DisableCourse:output_type -> api.shared.elearning.AffectedReply
-	24, // 57: api.shared.elearning.SharedElearningManagePlus.EditLesson:output_type -> api.shared.elearning.Lesson
-	20, // 58: api.shared.elearning.SharedElearningManagePlus.EnableOneComment:output_type -> api.shared.elearning.Comment
-	20, // 59: api.shared.elearning.SharedElearningManagePlus.DisableOneComment:output_type -> api.shared.elearning.Comment
-	16, // 60: api.shared.elearning.SharedElearningManagePlus.AddMyCourseDraft:output_type -> api.shared.elearning.Course
-	16, // 61: api.shared.elearning.SharedElearningManagePlus.EditMyCourseDraft:output_type -> api.shared.elearning.Course
-	19, // 62: api.shared.elearning.SharedElearningManagePlus.PublishMyCourseDraft:output_type -> api.shared.elearning.ActionReply
-	23, // 63: api.shared.elearning.SharedElearningManagePlus.QueryMyCourse:output_type -> api.shared.elearning.Courses
-	30, // 64: api.shared.elearning.SharedElearningManagePlus.ResolveAccessibleLesson:output_type -> api.shared.elearning.LessonContext
-	30, // 65: api.shared.elearning.SharedElearningManagePlus.ResolveManagedLesson:output_type -> api.shared.elearning.LessonContext
-	33, // [33:66] is the sub-list for method output_type
-	0,  // [0:33] is the sub-list for method input_type
+	0,  // 0: api.shared.elearning.SharedElearningManagePlus.CheckLicense:input_type -> api.shared.elearning.MediaAccessRequest
+	0,  // 1: api.shared.elearning.SharedElearningManagePlus.SignPlayback:input_type -> api.shared.elearning.MediaAccessRequest
+	1,  // 2: api.shared.elearning.SharedElearningManagePlus.CoursePublished:input_type -> api.shared.elearning.CourseView
+	2,  // 3: api.shared.elearning.SharedElearningManagePlus.DetailAccessibleCourse:input_type -> api.shared.elearning.CourseKey
+	2,  // 4: api.shared.elearning.SharedElearningManagePlus.RefreshAccessibleCourse:input_type -> api.shared.elearning.CourseKey
+	3,  // 5: api.shared.elearning.SharedElearningManagePlus.PlayAccessibleLesson:input_type -> api.shared.elearning.PlaybackRequest
+	4,  // 6: api.shared.elearning.SharedElearningManagePlus.ReportMyLessonWatch:input_type -> api.shared.elearning.WatchEvent
+	4,  // 7: api.shared.elearning.SharedElearningManagePlus.RefreshMyLessonWatch:input_type -> api.shared.elearning.WatchEvent
+	4,  // 8: api.shared.elearning.SharedElearningManagePlus.CloseMyLessonWatch:input_type -> api.shared.elearning.WatchEvent
+	5,  // 9: api.shared.elearning.SharedElearningManagePlus.GetMyLessonProgress:input_type -> api.shared.elearning.LessonKey
+	6,  // 10: api.shared.elearning.SharedElearningManagePlus.ListMyLessonHistory:input_type -> api.shared.elearning.WatchQuery
+	7,  // 11: api.shared.elearning.SharedElearningManagePlus.ListAccessibleLessonComments:input_type -> api.shared.elearning.CommentQuery
+	8,  // 12: api.shared.elearning.SharedElearningManagePlus.AddMyLessonComment:input_type -> api.shared.elearning.CommentInput
+	9,  // 13: api.shared.elearning.SharedElearningManagePlus.SaveMyCourseDraft:input_type -> api.shared.elearning.SaveCourseDraftRequest
+	10, // 14: api.shared.elearning.SharedElearningManagePlus.DiscardMyCourseDraft:input_type -> api.shared.elearning.DraftCommand
+	11, // 15: api.shared.elearning.SharedElearningManagePlus.PublishMyCourseDraft:input_type -> api.shared.elearning.PublicationRequest
+	12, // 16: api.shared.elearning.SharedElearningManagePlus.WithdrawMyPublication:input_type -> api.shared.elearning.PublicationKey
+	12, // 17: api.shared.elearning.SharedElearningManagePlus.GetMyPublication:input_type -> api.shared.elearning.PublicationKey
+	6,  // 18: api.shared.elearning.SharedElearningManagePlus.ListMyLessonViewers:input_type -> api.shared.elearning.WatchQuery
+	5,  // 19: api.shared.elearning.SharedElearningManagePlus.GetMyLessonSummary:input_type -> api.shared.elearning.LessonKey
+	9,  // 20: api.shared.elearning.SharedElearningManagePlus.SaveManagedCourseDraft:input_type -> api.shared.elearning.SaveCourseDraftRequest
+	11, // 21: api.shared.elearning.SharedElearningManagePlus.SubmitManagedCourse:input_type -> api.shared.elearning.PublicationRequest
+	13, // 22: api.shared.elearning.SharedElearningManagePlus.RestrictCourse:input_type -> api.shared.elearning.RestrictCourseRequest
+	10, // 23: api.shared.elearning.SharedElearningManagePlus.CleanCourseDraft:input_type -> api.shared.elearning.DraftCommand
+	14, // 24: api.shared.elearning.SharedElearningManagePlus.ListManagedCourses:input_type -> api.shared.elearning.CourseFilter
+	2,  // 25: api.shared.elearning.SharedElearningManagePlus.DetailManagedCourse:input_type -> api.shared.elearning.CourseKey
+	2,  // 26: api.shared.elearning.SharedElearningManagePlus.ListCourseVersions:input_type -> api.shared.elearning.CourseKey
+	14, // 27: api.shared.elearning.SharedElearningManagePlus.ListDescendantCourses:input_type -> api.shared.elearning.CourseFilter
+	2,  // 28: api.shared.elearning.SharedElearningManagePlus.DetailDescendantCourse:input_type -> api.shared.elearning.CourseKey
+	5,  // 29: api.shared.elearning.SharedElearningManagePlus.GetDescendantLessonSummary:input_type -> api.shared.elearning.LessonKey
+	7,  // 30: api.shared.elearning.SharedElearningManagePlus.ListManagedLessonComments:input_type -> api.shared.elearning.CommentQuery
+	15, // 31: api.shared.elearning.SharedElearningManagePlus.ModerateLessonComment:input_type -> api.shared.elearning.CommentModeration
+	6,  // 32: api.shared.elearning.SharedElearningManagePlus.ListLessonViewers:input_type -> api.shared.elearning.WatchQuery
+	5,  // 33: api.shared.elearning.SharedElearningManagePlus.GetLessonSummary:input_type -> api.shared.elearning.LessonKey
+	5,  // 34: api.shared.elearning.SharedElearningManagePlus.ExportLessonWatch:input_type -> api.shared.elearning.LessonKey
+	5,  // 35: api.shared.elearning.SharedElearningManagePlus.ExportLessonWatchWithComments:input_type -> api.shared.elearning.LessonKey
+	16, // 36: api.shared.elearning.SharedElearningManagePlus.CheckLicense:output_type -> api.shared.elearning.MediaAccessReply
+	16, // 37: api.shared.elearning.SharedElearningManagePlus.SignPlayback:output_type -> api.shared.elearning.MediaAccessReply
+	17, // 38: api.shared.elearning.SharedElearningManagePlus.CoursePublished:output_type -> api.shared.elearning.CourseResult
+	1,  // 39: api.shared.elearning.SharedElearningManagePlus.DetailAccessibleCourse:output_type -> api.shared.elearning.CourseView
+	1,  // 40: api.shared.elearning.SharedElearningManagePlus.RefreshAccessibleCourse:output_type -> api.shared.elearning.CourseView
+	18, // 41: api.shared.elearning.SharedElearningManagePlus.PlayAccessibleLesson:output_type -> api.shared.elearning.Playback
+	19, // 42: api.shared.elearning.SharedElearningManagePlus.ReportMyLessonWatch:output_type -> api.shared.elearning.WatchState
+	19, // 43: api.shared.elearning.SharedElearningManagePlus.RefreshMyLessonWatch:output_type -> api.shared.elearning.WatchState
+	19, // 44: api.shared.elearning.SharedElearningManagePlus.CloseMyLessonWatch:output_type -> api.shared.elearning.WatchState
+	20, // 45: api.shared.elearning.SharedElearningManagePlus.GetMyLessonProgress:output_type -> api.shared.elearning.WatchRecord
+	21, // 46: api.shared.elearning.SharedElearningManagePlus.ListMyLessonHistory:output_type -> api.shared.elearning.WatchPage
+	22, // 47: api.shared.elearning.SharedElearningManagePlus.ListAccessibleLessonComments:output_type -> api.shared.elearning.LessonCommentPage
+	23, // 48: api.shared.elearning.SharedElearningManagePlus.AddMyLessonComment:output_type -> api.shared.elearning.LessonCommentView
+	1,  // 49: api.shared.elearning.SharedElearningManagePlus.SaveMyCourseDraft:output_type -> api.shared.elearning.CourseView
+	17, // 50: api.shared.elearning.SharedElearningManagePlus.DiscardMyCourseDraft:output_type -> api.shared.elearning.CourseResult
+	24, // 51: api.shared.elearning.SharedElearningManagePlus.PublishMyCourseDraft:output_type -> api.shared.elearning.PublicationReceipt
+	24, // 52: api.shared.elearning.SharedElearningManagePlus.WithdrawMyPublication:output_type -> api.shared.elearning.PublicationReceipt
+	24, // 53: api.shared.elearning.SharedElearningManagePlus.GetMyPublication:output_type -> api.shared.elearning.PublicationReceipt
+	21, // 54: api.shared.elearning.SharedElearningManagePlus.ListMyLessonViewers:output_type -> api.shared.elearning.WatchPage
+	25, // 55: api.shared.elearning.SharedElearningManagePlus.GetMyLessonSummary:output_type -> api.shared.elearning.WatchSummary
+	1,  // 56: api.shared.elearning.SharedElearningManagePlus.SaveManagedCourseDraft:output_type -> api.shared.elearning.CourseView
+	24, // 57: api.shared.elearning.SharedElearningManagePlus.SubmitManagedCourse:output_type -> api.shared.elearning.PublicationReceipt
+	17, // 58: api.shared.elearning.SharedElearningManagePlus.RestrictCourse:output_type -> api.shared.elearning.CourseResult
+	17, // 59: api.shared.elearning.SharedElearningManagePlus.CleanCourseDraft:output_type -> api.shared.elearning.CourseResult
+	26, // 60: api.shared.elearning.SharedElearningManagePlus.ListManagedCourses:output_type -> api.shared.elearning.CoursePage
+	1,  // 61: api.shared.elearning.SharedElearningManagePlus.DetailManagedCourse:output_type -> api.shared.elearning.CourseView
+	26, // 62: api.shared.elearning.SharedElearningManagePlus.ListCourseVersions:output_type -> api.shared.elearning.CoursePage
+	26, // 63: api.shared.elearning.SharedElearningManagePlus.ListDescendantCourses:output_type -> api.shared.elearning.CoursePage
+	1,  // 64: api.shared.elearning.SharedElearningManagePlus.DetailDescendantCourse:output_type -> api.shared.elearning.CourseView
+	25, // 65: api.shared.elearning.SharedElearningManagePlus.GetDescendantLessonSummary:output_type -> api.shared.elearning.WatchSummary
+	22, // 66: api.shared.elearning.SharedElearningManagePlus.ListManagedLessonComments:output_type -> api.shared.elearning.LessonCommentPage
+	23, // 67: api.shared.elearning.SharedElearningManagePlus.ModerateLessonComment:output_type -> api.shared.elearning.LessonCommentView
+	21, // 68: api.shared.elearning.SharedElearningManagePlus.ListLessonViewers:output_type -> api.shared.elearning.WatchPage
+	25, // 69: api.shared.elearning.SharedElearningManagePlus.GetLessonSummary:output_type -> api.shared.elearning.WatchSummary
+	27, // 70: api.shared.elearning.SharedElearningManagePlus.ExportLessonWatch:output_type -> api.shared.elearning.WatchExport
+	27, // 71: api.shared.elearning.SharedElearningManagePlus.ExportLessonWatchWithComments:output_type -> api.shared.elearning.WatchExport
+	36, // [36:72] is the sub-list for method output_type
+	0,  // [0:36] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

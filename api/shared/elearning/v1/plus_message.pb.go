@@ -7,10 +7,9 @@
 package elearning
 
 import (
-	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
+	v1 "github.com/zhixingdx/public/api/apicommon/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
-	structpb "google.golang.org/protobuf/types/known/structpb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -23,31 +22,30 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// 业务主键及可选的播放参数，员工和租户只从可信上下文读取。
-type ResourceKey struct {
+// tenantID 始终标识资源租户，不是当前账号租户。
+type CourseKey struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Provider      *string                `protobuf:"bytes,2,opt,name=provider,proto3,oneof" json:"provider,omitempty"`
-	Protocol      *string                `protobuf:"bytes,3,opt,name=protocol,proto3,oneof" json:"protocol,omitempty"`
-	Suppliers     *string                `protobuf:"bytes,4,opt,name=suppliers,proto3,oneof" json:"suppliers,omitempty"`
+	TenantID      string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Id            string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	VersionID     string                 `protobuf:"bytes,3,opt,name=versionID,proto3" json:"versionID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ResourceKey) Reset() {
-	*x = ResourceKey{}
+func (x *CourseKey) Reset() {
+	*x = CourseKey{}
 	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *ResourceKey) String() string {
+func (x *CourseKey) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ResourceKey) ProtoMessage() {}
+func (*CourseKey) ProtoMessage() {}
 
-func (x *ResourceKey) ProtoReflect() protoreflect.Message {
+func (x *CourseKey) ProtoReflect() protoreflect.Message {
 	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -59,95 +57,43 @@ func (x *ResourceKey) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ResourceKey.ProtoReflect.Descriptor instead.
-func (*ResourceKey) Descriptor() ([]byte, []int) {
+// Deprecated: Use CourseKey.ProtoReflect.Descriptor instead.
+func (*CourseKey) Descriptor() ([]byte, []int) {
 	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *ResourceKey) GetId() string {
+func (x *CourseKey) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *CourseKey) GetId() string {
 	if x != nil {
 		return x.Id
 	}
 	return ""
 }
 
-func (x *ResourceKey) GetProvider() string {
-	if x != nil && x.Provider != nil {
-		return *x.Provider
-	}
-	return ""
-}
-
-func (x *ResourceKey) GetProtocol() string {
-	if x != nil && x.Protocol != nil {
-		return *x.Protocol
-	}
-	return ""
-}
-
-func (x *ResourceKey) GetSuppliers() string {
-	if x != nil && x.Suppliers != nil {
-		return *x.Suppliers
-	}
-	return ""
-}
-
-// 批量课程操作限制在归属单位内。
-type CourseKeys struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *CourseKeys) Reset() {
-	*x = CourseKeys{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[1]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CourseKeys) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CourseKeys) ProtoMessage() {}
-
-func (x *CourseKeys) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[1]
+func (x *CourseKey) GetVersionID() string {
 	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
+		return x.VersionID
 	}
-	return mi.MessageOf(x)
+	return ""
 }
 
-// Deprecated: Use CourseKeys.ProtoReflect.Descriptor instead.
-func (*CourseKeys) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{1}
-}
-
-func (x *CourseKeys) GetIds() []string {
-	if x != nil {
-		return x.Ids
-	}
-	return nil
-}
-
-// 课次业务主键。
 type LessonKey struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	LessonID      string                 `protobuf:"bytes,1,opt,name=lessonID,proto3" json:"lessonID,omitempty"`
+	Course        *CourseKey             `protobuf:"bytes,1,opt,name=course,proto3" json:"course,omitempty"`
+	LessonID      string                 `protobuf:"bytes,2,opt,name=lessonID,proto3" json:"lessonID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *LessonKey) Reset() {
 	*x = LessonKey{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[2]
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -159,7 +105,7 @@ func (x *LessonKey) String() string {
 func (*LessonKey) ProtoMessage() {}
 
 func (x *LessonKey) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[2]
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -172,7 +118,14 @@ func (x *LessonKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LessonKey.ProtoReflect.Descriptor instead.
 func (*LessonKey) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{2}
+	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *LessonKey) GetCourse() *CourseKey {
+	if x != nil {
+		return x.Course
+	}
+	return nil
 }
 
 func (x *LessonKey) GetLessonID() string {
@@ -182,29 +135,97 @@ func (x *LessonKey) GetLessonID() string {
 	return ""
 }
 
-// 排序字段和方向。
-type SortField struct {
+type CourseAudience struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Field         string                 `protobuf:"bytes,1,opt,name=field,proto3" json:"field,omitempty"`
-	Order         string                 `protobuf:"bytes,2,opt,name=order,proto3" json:"order,omitempty"`
+	StaffScope    string                 `protobuf:"bytes,1,opt,name=staffScope,proto3" json:"staffScope,omitempty"`
+	TenantIDs     []string               `protobuf:"bytes,2,rep,name=tenantIDs,proto3" json:"tenantIDs,omitempty"`
+	MemberScope   string                 `protobuf:"bytes,3,opt,name=memberScope,proto3" json:"memberScope,omitempty"`
+	IdentityCodes []string               `protobuf:"bytes,4,rep,name=identityCodes,proto3" json:"identityCodes,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *SortField) Reset() {
-	*x = SortField{}
+func (x *CourseAudience) Reset() {
+	*x = CourseAudience{}
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CourseAudience) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CourseAudience) ProtoMessage() {}
+
+func (x *CourseAudience) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CourseAudience.ProtoReflect.Descriptor instead.
+func (*CourseAudience) Descriptor() ([]byte, []int) {
+	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *CourseAudience) GetStaffScope() string {
+	if x != nil {
+		return x.StaffScope
+	}
+	return ""
+}
+
+func (x *CourseAudience) GetTenantIDs() []string {
+	if x != nil {
+		return x.TenantIDs
+	}
+	return nil
+}
+
+func (x *CourseAudience) GetMemberScope() string {
+	if x != nil {
+		return x.MemberScope
+	}
+	return ""
+}
+
+func (x *CourseAudience) GetIdentityCodes() []string {
+	if x != nil {
+		return x.IdentityCodes
+	}
+	return nil
+}
+
+type MediaLicense struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Service       string                 `protobuf:"bytes,1,opt,name=service,proto3" json:"service,omitempty"`
+	Id            string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	Revision      string                 `protobuf:"bytes,3,opt,name=revision,proto3" json:"revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MediaLicense) Reset() {
+	*x = MediaLicense{}
 	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *SortField) String() string {
+func (x *MediaLicense) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*SortField) ProtoMessage() {}
+func (*MediaLicense) ProtoMessage() {}
 
-func (x *SortField) ProtoReflect() protoreflect.Message {
+func (x *MediaLicense) ProtoReflect() protoreflect.Message {
 	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -216,69 +237,477 @@ func (x *SortField) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use SortField.ProtoReflect.Descriptor instead.
-func (*SortField) Descriptor() ([]byte, []int) {
+// Deprecated: Use MediaLicense.ProtoReflect.Descriptor instead.
+func (*MediaLicense) Descriptor() ([]byte, []int) {
 	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{3}
 }
 
-func (x *SortField) GetField() string {
+func (x *MediaLicense) GetService() string {
 	if x != nil {
-		return x.Field
+		return x.Service
 	}
 	return ""
 }
 
-func (x *SortField) GetOrder() string {
+func (x *MediaLicense) GetId() string {
 	if x != nil {
-		return x.Order
+		return x.Id
 	}
 	return ""
 }
 
-// 目录过滤和个人作品查询，来源筛选只缩小授权范围。
-type CourseFilter struct {
+func (x *MediaLicense) GetRevision() string {
+	if x != nil {
+		return x.Revision
+	}
+	return ""
+}
+
+type LessonView struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
-	Page              *int32                 `protobuf:"varint,1,opt,name=page,proto3,oneof" json:"page,omitempty"`
-	PageSize          *int32                 `protobuf:"varint,2,opt,name=pageSize,proto3,oneof" json:"pageSize,omitempty"`
-	SortOrder         []*SortField           `protobuf:"bytes,3,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
-	Offset            *int32                 `protobuf:"varint,4,opt,name=offset,proto3,oneof" json:"offset,omitempty"`
-	Limit             *int32                 `protobuf:"varint,5,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
-	TitleLike         *string                `protobuf:"bytes,6,opt,name=titleLike,proto3,oneof" json:"titleLike,omitempty"`
-	Switch            *bool                  `protobuf:"varint,7,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
-	IdNot             *string                `protobuf:"bytes,8,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
-	Attributes        *structpb.Struct       `protobuf:"bytes,9,opt,name=attributes,proto3" json:"attributes,omitempty"`
-	TenantIDs         []string               `protobuf:"bytes,10,rep,name=tenantIDs,proto3" json:"tenantIDs,omitempty"`
-	Id                *string                `protobuf:"bytes,11,opt,name=id,proto3,oneof" json:"id,omitempty"`
-	IdIn              []string               `protobuf:"bytes,12,rep,name=idIn,proto3" json:"idIn,omitempty"`
-	Module            *string                `protobuf:"bytes,13,opt,name=module,proto3,oneof" json:"module,omitempty"`
-	ModuleIn          []string               `protobuf:"bytes,14,rep,name=moduleIn,proto3" json:"moduleIn,omitempty"`
-	Category          *string                `protobuf:"bytes,15,opt,name=category,proto3,oneof" json:"category,omitempty"`
-	CategoryIn        []string               `protobuf:"bytes,16,rep,name=categoryIn,proto3" json:"categoryIn,omitempty"`
-	Status            *string                `protobuf:"bytes,17,opt,name=status,proto3,oneof" json:"status,omitempty"`
-	StatusIn          []string               `protobuf:"bytes,18,rep,name=statusIn,proto3" json:"statusIn,omitempty"`
-	PublisherID       *string                `protobuf:"bytes,19,opt,name=publisherID,proto3,oneof" json:"publisherID,omitempty"`
-	PublisherIDIn     []string               `protobuf:"bytes,20,rep,name=publisherIDIn,proto3" json:"publisherIDIn,omitempty"`
-	VisibilityScope   *string                `protobuf:"bytes,21,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
-	VisibilityScopeIn []string               `protobuf:"bytes,22,rep,name=visibilityScopeIn,proto3" json:"visibilityScopeIn,omitempty"`
-	CreateTimeGt      *int64                 `protobuf:"varint,23,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
-	CreateTimeLt      *int64                 `protobuf:"varint,24,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
-	CreateTimeGte     *int64                 `protobuf:"varint,25,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
-	CreateTimeLte     *int64                 `protobuf:"varint,26,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
-	UpdateTimeGt      *int64                 `protobuf:"varint,27,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
-	UpdateTimeLt      *int64                 `protobuf:"varint,28,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
-	UpdateTimeGte     *int64                 `protobuf:"varint,29,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
-	UpdateTimeLte     *int64                 `protobuf:"varint,30,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
-	StartTimeGt       *int64                 `protobuf:"varint,31,opt,name=startTimeGt,proto3,oneof" json:"startTimeGt,omitempty"`
-	StartTimeLt       *int64                 `protobuf:"varint,32,opt,name=startTimeLt,proto3,oneof" json:"startTimeLt,omitempty"`
-	StartTimeGte      *int64                 `protobuf:"varint,33,opt,name=startTimeGte,proto3,oneof" json:"startTimeGte,omitempty"`
-	StartTimeLte      *int64                 `protobuf:"varint,34,opt,name=startTimeLte,proto3,oneof" json:"startTimeLte,omitempty"`
+	LessonID          string                 `protobuf:"bytes,1,opt,name=lessonID,proto3" json:"lessonID,omitempty"`
+	Title             string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
+	Kind              string                 `protobuf:"bytes,3,opt,name=kind,proto3" json:"kind,omitempty"`
+	Body              string                 `protobuf:"bytes,4,opt,name=body,proto3" json:"body,omitempty"`
+	Attachments       []string               `protobuf:"bytes,5,rep,name=attachments,proto3" json:"attachments,omitempty"`
+	StartAt           int64                  `protobuf:"varint,6,opt,name=startAt,proto3" json:"startAt,omitempty"`
+	EndAt             int64                  `protobuf:"varint,7,opt,name=endAt,proto3" json:"endAt,omitempty"`
+	Comments          *bool                  `protobuf:"varint,8,opt,name=comments,proto3,oneof" json:"comments,omitempty"`
+	Media             *MediaLicense          `protobuf:"bytes,9,opt,name=media,proto3" json:"media,omitempty"`
+	PresenterTenantID string                 `protobuf:"bytes,10,opt,name=presenterTenantID,proto3" json:"presenterTenantID,omitempty"`
+	PresenterID       string                 `protobuf:"bytes,11,opt,name=presenterID,proto3" json:"presenterID,omitempty"`
+	Metadata          *v1.ResourceMetadata   `protobuf:"bytes,12,opt,name=metadata,proto3" json:"metadata,omitempty"`
+	Translations      map[string]string      `protobuf:"bytes,13,rep,name=translations,proto3" json:"translations,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	HasMedia          bool                   `protobuf:"varint,14,opt,name=hasMedia,proto3" json:"hasMedia,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
 
+func (x *LessonView) Reset() {
+	*x = LessonView{}
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LessonView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LessonView) ProtoMessage() {}
+
+func (x *LessonView) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LessonView.ProtoReflect.Descriptor instead.
+func (*LessonView) Descriptor() ([]byte, []int) {
+	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *LessonView) GetLessonID() string {
+	if x != nil {
+		return x.LessonID
+	}
+	return ""
+}
+
+func (x *LessonView) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *LessonView) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *LessonView) GetBody() string {
+	if x != nil {
+		return x.Body
+	}
+	return ""
+}
+
+func (x *LessonView) GetAttachments() []string {
+	if x != nil {
+		return x.Attachments
+	}
+	return nil
+}
+
+func (x *LessonView) GetStartAt() int64 {
+	if x != nil {
+		return x.StartAt
+	}
+	return 0
+}
+
+func (x *LessonView) GetEndAt() int64 {
+	if x != nil {
+		return x.EndAt
+	}
+	return 0
+}
+
+func (x *LessonView) GetComments() bool {
+	if x != nil && x.Comments != nil {
+		return *x.Comments
+	}
+	return false
+}
+
+func (x *LessonView) GetMedia() *MediaLicense {
+	if x != nil {
+		return x.Media
+	}
+	return nil
+}
+
+func (x *LessonView) GetPresenterTenantID() string {
+	if x != nil {
+		return x.PresenterTenantID
+	}
+	return ""
+}
+
+func (x *LessonView) GetPresenterID() string {
+	if x != nil {
+		return x.PresenterID
+	}
+	return ""
+}
+
+func (x *LessonView) GetMetadata() *v1.ResourceMetadata {
+	if x != nil {
+		return x.Metadata
+	}
+	return nil
+}
+
+func (x *LessonView) GetTranslations() map[string]string {
+	if x != nil {
+		return x.Translations
+	}
+	return nil
+}
+
+func (x *LessonView) GetHasMedia() bool {
+	if x != nil {
+		return x.HasMedia
+	}
+	return false
+}
+
+type LessonSet struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*LessonView          `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *LessonSet) Reset() {
+	*x = LessonSet{}
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LessonSet) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LessonSet) ProtoMessage() {}
+
+func (x *LessonSet) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LessonSet.ProtoReflect.Descriptor instead.
+func (*LessonSet) Descriptor() ([]byte, []int) {
+	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *LessonSet) GetData() []*LessonView {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type CourseView struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Key                 *CourseKey             `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Title               string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
+	Summary             string                 `protobuf:"bytes,3,opt,name=summary,proto3" json:"summary,omitempty"`
+	Content             string                 `protobuf:"bytes,4,opt,name=content,proto3" json:"content,omitempty"`
+	Cover               string                 `protobuf:"bytes,5,opt,name=cover,proto3" json:"cover,omitempty"`
+	Category            string                 `protobuf:"bytes,6,opt,name=category,proto3" json:"category,omitempty"`
+	Attachments         []string               `protobuf:"bytes,7,rep,name=attachments,proto3" json:"attachments,omitempty"`
+	Translations        map[string]string      `protobuf:"bytes,8,rep,name=translations,proto3" json:"translations,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	Lessons             *LessonSet             `protobuf:"bytes,9,opt,name=lessons,proto3" json:"lessons,omitempty"`
+	Metadata            *v1.ResourceMetadata   `protobuf:"bytes,10,opt,name=metadata,proto3" json:"metadata,omitempty"`
+	Digest              string                 `protobuf:"bytes,11,opt,name=digest,proto3" json:"digest,omitempty"`
+	Revision            int64                  `protobuf:"varint,12,opt,name=revision,proto3" json:"revision,omitempty"`
+	AccessRevision      int64                  `protobuf:"varint,13,opt,name=accessRevision,proto3" json:"accessRevision,omitempty"`
+	Enabled             bool                   `protobuf:"varint,14,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	Audience            *CourseAudience        `protobuf:"bytes,15,opt,name=audience,proto3" json:"audience,omitempty"`
+	SourceID            string                 `protobuf:"bytes,16,opt,name=sourceID,proto3" json:"sourceID,omitempty"`
+	SourceService       string                 `protobuf:"bytes,17,opt,name=sourceService,proto3" json:"sourceService,omitempty"`
+	CreatorID           string                 `protobuf:"bytes,18,opt,name=creatorID,proto3" json:"creatorID,omitempty"`
+	Publication         *PublicationReceipt    `protobuf:"bytes,19,opt,name=publication,proto3" json:"publication,omitempty"`
+	Views               int64                  `protobuf:"varint,20,opt,name=views,proto3" json:"views,omitempty"`
+	Favorites           int64                  `protobuf:"varint,21,opt,name=favorites,proto3" json:"favorites,omitempty"`
+	CountersUnavailable bool                   `protobuf:"varint,22,opt,name=countersUnavailable,proto3" json:"countersUnavailable,omitempty"`
+	NextLiveAt          int64                  `protobuf:"varint,23,opt,name=nextLiveAt,proto3" json:"nextLiveAt,omitempty"`
+	Editable            bool                   `protobuf:"varint,24,opt,name=editable,proto3" json:"editable,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *CourseView) Reset() {
+	*x = CourseView{}
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CourseView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CourseView) ProtoMessage() {}
+
+func (x *CourseView) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CourseView.ProtoReflect.Descriptor instead.
+func (*CourseView) Descriptor() ([]byte, []int) {
+	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *CourseView) GetKey() *CourseKey {
+	if x != nil {
+		return x.Key
+	}
+	return nil
+}
+
+func (x *CourseView) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *CourseView) GetSummary() string {
+	if x != nil {
+		return x.Summary
+	}
+	return ""
+}
+
+func (x *CourseView) GetContent() string {
+	if x != nil {
+		return x.Content
+	}
+	return ""
+}
+
+func (x *CourseView) GetCover() string {
+	if x != nil {
+		return x.Cover
+	}
+	return ""
+}
+
+func (x *CourseView) GetCategory() string {
+	if x != nil {
+		return x.Category
+	}
+	return ""
+}
+
+func (x *CourseView) GetAttachments() []string {
+	if x != nil {
+		return x.Attachments
+	}
+	return nil
+}
+
+func (x *CourseView) GetTranslations() map[string]string {
+	if x != nil {
+		return x.Translations
+	}
+	return nil
+}
+
+func (x *CourseView) GetLessons() *LessonSet {
+	if x != nil {
+		return x.Lessons
+	}
+	return nil
+}
+
+func (x *CourseView) GetMetadata() *v1.ResourceMetadata {
+	if x != nil {
+		return x.Metadata
+	}
+	return nil
+}
+
+func (x *CourseView) GetDigest() string {
+	if x != nil {
+		return x.Digest
+	}
+	return ""
+}
+
+func (x *CourseView) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *CourseView) GetAccessRevision() int64 {
+	if x != nil {
+		return x.AccessRevision
+	}
+	return 0
+}
+
+func (x *CourseView) GetEnabled() bool {
+	if x != nil {
+		return x.Enabled
+	}
+	return false
+}
+
+func (x *CourseView) GetAudience() *CourseAudience {
+	if x != nil {
+		return x.Audience
+	}
+	return nil
+}
+
+func (x *CourseView) GetSourceID() string {
+	if x != nil {
+		return x.SourceID
+	}
+	return ""
+}
+
+func (x *CourseView) GetSourceService() string {
+	if x != nil {
+		return x.SourceService
+	}
+	return ""
+}
+
+func (x *CourseView) GetCreatorID() string {
+	if x != nil {
+		return x.CreatorID
+	}
+	return ""
+}
+
+func (x *CourseView) GetPublication() *PublicationReceipt {
+	if x != nil {
+		return x.Publication
+	}
+	return nil
+}
+
+func (x *CourseView) GetViews() int64 {
+	if x != nil {
+		return x.Views
+	}
+	return 0
+}
+
+func (x *CourseView) GetFavorites() int64 {
+	if x != nil {
+		return x.Favorites
+	}
+	return 0
+}
+
+func (x *CourseView) GetCountersUnavailable() bool {
+	if x != nil {
+		return x.CountersUnavailable
+	}
+	return false
+}
+
+func (x *CourseView) GetNextLiveAt() int64 {
+	if x != nil {
+		return x.NextLiveAt
+	}
+	return 0
+}
+
+func (x *CourseView) GetEditable() bool {
+	if x != nil {
+		return x.Editable
+	}
+	return false
+}
+
+type CourseFilter struct {
+	state          protoimpl.MessageState         `protogen:"open.v1"`
+	Page           int32                          `protobuf:"varint,1,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize       int32                          `protobuf:"varint,2,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	Keyword        string                         `protobuf:"bytes,3,opt,name=keyword,proto3" json:"keyword,omitempty"`
+	Category       string                         `protobuf:"bytes,4,opt,name=category,proto3" json:"category,omitempty"`
+	Live           bool                           `protobuf:"varint,5,opt,name=live,proto3" json:"live,omitempty"`
+	From           int64                          `protobuf:"varint,6,opt,name=from,proto3" json:"from,omitempty"`
+	Until          int64                          `protobuf:"varint,7,opt,name=until,proto3" json:"until,omitempty"`
+	Metadata       *v1.ResourceMetadataExpression `protobuf:"bytes,8,opt,name=metadata,proto3" json:"metadata,omitempty"`
+	LessonMetadata *v1.ResourceMetadataExpression `protobuf:"bytes,9,opt,name=lessonMetadata,proto3" json:"lessonMetadata,omitempty"`
+	TenantID       string                         `protobuf:"bytes,10,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Ids            []string                       `protobuf:"bytes,11,rep,name=ids,proto3" json:"ids,omitempty"`
+	SourceID       string                         `protobuf:"bytes,12,opt,name=sourceID,proto3" json:"sourceID,omitempty"`
+	// 受信来源的本人可追加作品，在分页前排除其他来源、主讲和已有改稿的作品。
+	Appendable bool `protobuf:"varint,13,opt,name=appendable,proto3" json:"appendable,omitempty"`
+	// 仅限本人来源作品按当前员工共享范围筛选。
+	StaffScope    string `protobuf:"bytes,14,opt,name=staffScope,proto3" json:"staffScope,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
 func (x *CourseFilter) Reset() {
 	*x = CourseFilter{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[4]
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -290,7 +719,7 @@ func (x *CourseFilter) String() string {
 func (*CourseFilter) ProtoMessage() {}
 
 func (x *CourseFilter) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[4]
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -303,1429 +732,118 @@ func (x *CourseFilter) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CourseFilter.ProtoReflect.Descriptor instead.
 func (*CourseFilter) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{4}
+	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *CourseFilter) GetPage() int32 {
-	if x != nil && x.Page != nil {
-		return *x.Page
+	if x != nil {
+		return x.Page
 	}
 	return 0
 }
 
 func (x *CourseFilter) GetPageSize() int32 {
-	if x != nil && x.PageSize != nil {
-		return *x.PageSize
+	if x != nil {
+		return x.PageSize
 	}
 	return 0
 }
 
-func (x *CourseFilter) GetSortOrder() []*SortField {
+func (x *CourseFilter) GetKeyword() string {
 	if x != nil {
-		return x.SortOrder
-	}
-	return nil
-}
-
-func (x *CourseFilter) GetOffset() int32 {
-	if x != nil && x.Offset != nil {
-		return *x.Offset
-	}
-	return 0
-}
-
-func (x *CourseFilter) GetLimit() int32 {
-	if x != nil && x.Limit != nil {
-		return *x.Limit
-	}
-	return 0
-}
-
-func (x *CourseFilter) GetTitleLike() string {
-	if x != nil && x.TitleLike != nil {
-		return *x.TitleLike
+		return x.Keyword
 	}
 	return ""
-}
-
-func (x *CourseFilter) GetSwitch() bool {
-	if x != nil && x.Switch != nil {
-		return *x.Switch
-	}
-	return false
-}
-
-func (x *CourseFilter) GetIdNot() string {
-	if x != nil && x.IdNot != nil {
-		return *x.IdNot
-	}
-	return ""
-}
-
-func (x *CourseFilter) GetAttributes() *structpb.Struct {
-	if x != nil {
-		return x.Attributes
-	}
-	return nil
-}
-
-func (x *CourseFilter) GetTenantIDs() []string {
-	if x != nil {
-		return x.TenantIDs
-	}
-	return nil
-}
-
-func (x *CourseFilter) GetId() string {
-	if x != nil && x.Id != nil {
-		return *x.Id
-	}
-	return ""
-}
-
-func (x *CourseFilter) GetIdIn() []string {
-	if x != nil {
-		return x.IdIn
-	}
-	return nil
-}
-
-func (x *CourseFilter) GetModule() string {
-	if x != nil && x.Module != nil {
-		return *x.Module
-	}
-	return ""
-}
-
-func (x *CourseFilter) GetModuleIn() []string {
-	if x != nil {
-		return x.ModuleIn
-	}
-	return nil
 }
 
 func (x *CourseFilter) GetCategory() string {
-	if x != nil && x.Category != nil {
-		return *x.Category
-	}
-	return ""
-}
-
-func (x *CourseFilter) GetCategoryIn() []string {
 	if x != nil {
-		return x.CategoryIn
-	}
-	return nil
-}
-
-func (x *CourseFilter) GetStatus() string {
-	if x != nil && x.Status != nil {
-		return *x.Status
+		return x.Category
 	}
 	return ""
 }
 
-func (x *CourseFilter) GetStatusIn() []string {
+func (x *CourseFilter) GetLive() bool {
 	if x != nil {
-		return x.StatusIn
-	}
-	return nil
-}
-
-func (x *CourseFilter) GetPublisherID() string {
-	if x != nil && x.PublisherID != nil {
-		return *x.PublisherID
-	}
-	return ""
-}
-
-func (x *CourseFilter) GetPublisherIDIn() []string {
-	if x != nil {
-		return x.PublisherIDIn
-	}
-	return nil
-}
-
-func (x *CourseFilter) GetVisibilityScope() string {
-	if x != nil && x.VisibilityScope != nil {
-		return *x.VisibilityScope
-	}
-	return ""
-}
-
-func (x *CourseFilter) GetVisibilityScopeIn() []string {
-	if x != nil {
-		return x.VisibilityScopeIn
-	}
-	return nil
-}
-
-func (x *CourseFilter) GetCreateTimeGt() int64 {
-	if x != nil && x.CreateTimeGt != nil {
-		return *x.CreateTimeGt
-	}
-	return 0
-}
-
-func (x *CourseFilter) GetCreateTimeLt() int64 {
-	if x != nil && x.CreateTimeLt != nil {
-		return *x.CreateTimeLt
-	}
-	return 0
-}
-
-func (x *CourseFilter) GetCreateTimeGte() int64 {
-	if x != nil && x.CreateTimeGte != nil {
-		return *x.CreateTimeGte
-	}
-	return 0
-}
-
-func (x *CourseFilter) GetCreateTimeLte() int64 {
-	if x != nil && x.CreateTimeLte != nil {
-		return *x.CreateTimeLte
-	}
-	return 0
-}
-
-func (x *CourseFilter) GetUpdateTimeGt() int64 {
-	if x != nil && x.UpdateTimeGt != nil {
-		return *x.UpdateTimeGt
-	}
-	return 0
-}
-
-func (x *CourseFilter) GetUpdateTimeLt() int64 {
-	if x != nil && x.UpdateTimeLt != nil {
-		return *x.UpdateTimeLt
-	}
-	return 0
-}
-
-func (x *CourseFilter) GetUpdateTimeGte() int64 {
-	if x != nil && x.UpdateTimeGte != nil {
-		return *x.UpdateTimeGte
-	}
-	return 0
-}
-
-func (x *CourseFilter) GetUpdateTimeLte() int64 {
-	if x != nil && x.UpdateTimeLte != nil {
-		return *x.UpdateTimeLte
-	}
-	return 0
-}
-
-func (x *CourseFilter) GetStartTimeGt() int64 {
-	if x != nil && x.StartTimeGt != nil {
-		return *x.StartTimeGt
-	}
-	return 0
-}
-
-func (x *CourseFilter) GetStartTimeLt() int64 {
-	if x != nil && x.StartTimeLt != nil {
-		return *x.StartTimeLt
-	}
-	return 0
-}
-
-func (x *CourseFilter) GetStartTimeGte() int64 {
-	if x != nil && x.StartTimeGte != nil {
-		return *x.StartTimeGte
-	}
-	return 0
-}
-
-func (x *CourseFilter) GetStartTimeLte() int64 {
-	if x != nil && x.StartTimeLte != nil {
-		return *x.StartTimeLte
-	}
-	return 0
-}
-
-// 附件只保存公开地址及展示信息。
-type Attachment struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
-	Url           string                 `protobuf:"bytes,2,opt,name=url,proto3" json:"url,omitempty"`
-	Type          *string                `protobuf:"bytes,3,opt,name=type,proto3,oneof" json:"type,omitempty"`
-	Size          *int64                 `protobuf:"varint,4,opt,name=size,proto3,oneof" json:"size,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *Attachment) Reset() {
-	*x = Attachment{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[5]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Attachment) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Attachment) ProtoMessage() {}
-
-func (x *Attachment) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[5]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Attachment.ProtoReflect.Descriptor instead.
-func (*Attachment) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{5}
-}
-
-func (x *Attachment) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-func (x *Attachment) GetUrl() string {
-	if x != nil {
-		return x.Url
-	}
-	return ""
-}
-
-func (x *Attachment) GetType() string {
-	if x != nil && x.Type != nil {
-		return *x.Type
-	}
-	return ""
-}
-
-func (x *Attachment) GetSize() int64 {
-	if x != nil && x.Size != nil {
-		return *x.Size
-	}
-	return 0
-}
-
-// 课次写入参数，草稿的来源引用须由调用服务校验。
-type LessonInput struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	Id                 *string                `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
-	Title              *string                `protobuf:"bytes,2,opt,name=title,proto3,oneof" json:"title,omitempty"`
-	Summary            *string                `protobuf:"bytes,3,opt,name=summary,proto3,oneof" json:"summary,omitempty"`
-	StartTime          *int64                 `protobuf:"varint,4,opt,name=startTime,proto3,oneof" json:"startTime,omitempty"`
-	EndTime            *int64                 `protobuf:"varint,5,opt,name=endTime,proto3,oneof" json:"endTime,omitempty"`
-	IsComment          *bool                  `protobuf:"varint,6,opt,name=isComment,proto3,oneof" json:"isComment,omitempty"`
-	Duration           *int32                 `protobuf:"varint,7,opt,name=duration,proto3,oneof" json:"duration,omitempty"`
-	Src                *string                `protobuf:"bytes,8,opt,name=src,proto3,oneof" json:"src,omitempty"`
-	Attachments        []*Attachment          `protobuf:"bytes,9,rep,name=attachments,proto3" json:"attachments,omitempty"`
-	PresenterIDs       []string               `protobuf:"bytes,10,rep,name=presenterIDs,proto3" json:"presenterIDs,omitempty"`
-	Attributes         *structpb.Struct       `protobuf:"bytes,11,opt,name=attributes,proto3" json:"attributes,omitempty"`
-	SourceID           *string                `protobuf:"bytes,12,opt,name=sourceID,proto3,oneof" json:"sourceID,omitempty"`
-	Kind               *string                `protobuf:"bytes,13,opt,name=kind,proto3,oneof" json:"kind,omitempty"`
-	ReplaceAttachments *bool                  `protobuf:"varint,14,opt,name=replaceAttachments,proto3,oneof" json:"replaceAttachments,omitempty"`
-	ReplacePresenters  *bool                  `protobuf:"varint,15,opt,name=replacePresenters,proto3,oneof" json:"replacePresenters,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
-}
-
-func (x *LessonInput) Reset() {
-	*x = LessonInput{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[6]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *LessonInput) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*LessonInput) ProtoMessage() {}
-
-func (x *LessonInput) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[6]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use LessonInput.ProtoReflect.Descriptor instead.
-func (*LessonInput) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{6}
-}
-
-func (x *LessonInput) GetId() string {
-	if x != nil && x.Id != nil {
-		return *x.Id
-	}
-	return ""
-}
-
-func (x *LessonInput) GetTitle() string {
-	if x != nil && x.Title != nil {
-		return *x.Title
-	}
-	return ""
-}
-
-func (x *LessonInput) GetSummary() string {
-	if x != nil && x.Summary != nil {
-		return *x.Summary
-	}
-	return ""
-}
-
-func (x *LessonInput) GetStartTime() int64 {
-	if x != nil && x.StartTime != nil {
-		return *x.StartTime
-	}
-	return 0
-}
-
-func (x *LessonInput) GetEndTime() int64 {
-	if x != nil && x.EndTime != nil {
-		return *x.EndTime
-	}
-	return 0
-}
-
-func (x *LessonInput) GetIsComment() bool {
-	if x != nil && x.IsComment != nil {
-		return *x.IsComment
+		return x.Live
 	}
 	return false
 }
 
-func (x *LessonInput) GetDuration() int32 {
-	if x != nil && x.Duration != nil {
-		return *x.Duration
+func (x *CourseFilter) GetFrom() int64 {
+	if x != nil {
+		return x.From
 	}
 	return 0
 }
 
-func (x *LessonInput) GetSrc() string {
-	if x != nil && x.Src != nil {
-		return *x.Src
+func (x *CourseFilter) GetUntil() int64 {
+	if x != nil {
+		return x.Until
 	}
-	return ""
+	return 0
 }
 
-func (x *LessonInput) GetAttachments() []*Attachment {
+func (x *CourseFilter) GetMetadata() *v1.ResourceMetadataExpression {
 	if x != nil {
-		return x.Attachments
+		return x.Metadata
 	}
 	return nil
 }
 
-func (x *LessonInput) GetPresenterIDs() []string {
+func (x *CourseFilter) GetLessonMetadata() *v1.ResourceMetadataExpression {
 	if x != nil {
-		return x.PresenterIDs
+		return x.LessonMetadata
 	}
 	return nil
 }
 
-func (x *LessonInput) GetAttributes() *structpb.Struct {
+func (x *CourseFilter) GetTenantID() string {
 	if x != nil {
-		return x.Attributes
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *CourseFilter) GetIds() []string {
+	if x != nil {
+		return x.Ids
 	}
 	return nil
 }
 
-func (x *LessonInput) GetSourceID() string {
-	if x != nil && x.SourceID != nil {
-		return *x.SourceID
-	}
-	return ""
-}
-
-func (x *LessonInput) GetKind() string {
-	if x != nil && x.Kind != nil {
-		return *x.Kind
-	}
-	return ""
-}
-
-func (x *LessonInput) GetReplaceAttachments() bool {
-	if x != nil && x.ReplaceAttachments != nil {
-		return *x.ReplaceAttachments
-	}
-	return false
-}
-
-func (x *LessonInput) GetReplacePresenters() bool {
-	if x != nil && x.ReplacePresenters != nil {
-		return *x.ReplacePresenters
-	}
-	return false
-}
-
-// 课程与草稿共享的编辑字段，空列表显式清除须设置对应 replace 标记。
-type WriteCourseRequest struct {
-	state                 protoimpl.MessageState `protogen:"open.v1"`
-	Id                    *string                `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
-	Title                 *string                `protobuf:"bytes,2,opt,name=title,proto3,oneof" json:"title,omitempty"`
-	Summary               *string                `protobuf:"bytes,3,opt,name=summary,proto3,oneof" json:"summary,omitempty"`
-	Category              *string                `protobuf:"bytes,4,opt,name=category,proto3,oneof" json:"category,omitempty"`
-	Module                *string                `protobuf:"bytes,5,opt,name=module,proto3,oneof" json:"module,omitempty"`
-	VisibilityScope       *string                `protobuf:"bytes,6,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
-	VisibleTenants        []string               `protobuf:"bytes,7,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
-	Switch                *bool                  `protobuf:"varint,8,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
-	Cover                 *string                `protobuf:"bytes,9,opt,name=cover,proto3,oneof" json:"cover,omitempty"`
-	PresenterIDs          []string               `protobuf:"bytes,10,rep,name=presenterIDs,proto3" json:"presenterIDs,omitempty"`
-	Attributes            *structpb.Struct       `protobuf:"bytes,11,opt,name=attributes,proto3" json:"attributes,omitempty"`
-	Lessons               []*LessonInput         `protobuf:"bytes,12,rep,name=lessons,proto3" json:"lessons,omitempty"`
-	ActorName             *string                `protobuf:"bytes,13,opt,name=actorName,proto3,oneof" json:"actorName,omitempty"`
-	ReplacePresenters     *bool                  `protobuf:"varint,14,opt,name=replacePresenters,proto3,oneof" json:"replacePresenters,omitempty"`
-	ReplaceLessons        *bool                  `protobuf:"varint,15,opt,name=replaceLessons,proto3,oneof" json:"replaceLessons,omitempty"`
-	ReplaceVisibleTenants *bool                  `protobuf:"varint,16,opt,name=replaceVisibleTenants,proto3,oneof" json:"replaceVisibleTenants,omitempty"`
-	unknownFields         protoimpl.UnknownFields
-	sizeCache             protoimpl.SizeCache
-}
-
-func (x *WriteCourseRequest) Reset() {
-	*x = WriteCourseRequest{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[7]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *WriteCourseRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*WriteCourseRequest) ProtoMessage() {}
-
-func (x *WriteCourseRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[7]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use WriteCourseRequest.ProtoReflect.Descriptor instead.
-func (*WriteCourseRequest) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{7}
-}
-
-func (x *WriteCourseRequest) GetId() string {
-	if x != nil && x.Id != nil {
-		return *x.Id
-	}
-	return ""
-}
-
-func (x *WriteCourseRequest) GetTitle() string {
-	if x != nil && x.Title != nil {
-		return *x.Title
-	}
-	return ""
-}
-
-func (x *WriteCourseRequest) GetSummary() string {
-	if x != nil && x.Summary != nil {
-		return *x.Summary
-	}
-	return ""
-}
-
-func (x *WriteCourseRequest) GetCategory() string {
-	if x != nil && x.Category != nil {
-		return *x.Category
-	}
-	return ""
-}
-
-func (x *WriteCourseRequest) GetModule() string {
-	if x != nil && x.Module != nil {
-		return *x.Module
-	}
-	return ""
-}
-
-func (x *WriteCourseRequest) GetVisibilityScope() string {
-	if x != nil && x.VisibilityScope != nil {
-		return *x.VisibilityScope
-	}
-	return ""
-}
-
-func (x *WriteCourseRequest) GetVisibleTenants() []string {
-	if x != nil {
-		return x.VisibleTenants
-	}
-	return nil
-}
-
-func (x *WriteCourseRequest) GetSwitch() bool {
-	if x != nil && x.Switch != nil {
-		return *x.Switch
-	}
-	return false
-}
-
-func (x *WriteCourseRequest) GetCover() string {
-	if x != nil && x.Cover != nil {
-		return *x.Cover
-	}
-	return ""
-}
-
-func (x *WriteCourseRequest) GetPresenterIDs() []string {
-	if x != nil {
-		return x.PresenterIDs
-	}
-	return nil
-}
-
-func (x *WriteCourseRequest) GetAttributes() *structpb.Struct {
-	if x != nil {
-		return x.Attributes
-	}
-	return nil
-}
-
-func (x *WriteCourseRequest) GetLessons() []*LessonInput {
-	if x != nil {
-		return x.Lessons
-	}
-	return nil
-}
-
-func (x *WriteCourseRequest) GetActorName() string {
-	if x != nil && x.ActorName != nil {
-		return *x.ActorName
-	}
-	return ""
-}
-
-func (x *WriteCourseRequest) GetReplacePresenters() bool {
-	if x != nil && x.ReplacePresenters != nil {
-		return *x.ReplacePresenters
-	}
-	return false
-}
-
-func (x *WriteCourseRequest) GetReplaceLessons() bool {
-	if x != nil && x.ReplaceLessons != nil {
-		return *x.ReplaceLessons
-	}
-	return false
-}
-
-func (x *WriteCourseRequest) GetReplaceVisibleTenants() bool {
-	if x != nil && x.ReplaceVisibleTenants != nil {
-		return *x.ReplaceVisibleTenants
-	}
-	return false
-}
-
-// 向已发布作品追加课次。
-type DraftAppend struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	SourceID      string                 `protobuf:"bytes,1,opt,name=sourceID,proto3" json:"sourceID,omitempty"`
-	Lessons       []*LessonInput         `protobuf:"bytes,2,rep,name=lessons,proto3" json:"lessons,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *DraftAppend) Reset() {
-	*x = DraftAppend{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[8]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *DraftAppend) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*DraftAppend) ProtoMessage() {}
-
-func (x *DraftAppend) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[8]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use DraftAppend.ProtoReflect.Descriptor instead.
-func (*DraftAppend) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{8}
-}
-
-func (x *DraftAppend) GetSourceID() string {
+func (x *CourseFilter) GetSourceID() string {
 	if x != nil {
 		return x.SourceID
 	}
 	return ""
 }
 
-func (x *DraftAppend) GetLessons() []*LessonInput {
+func (x *CourseFilter) GetAppendable() bool {
 	if x != nil {
-		return x.Lessons
-	}
-	return nil
-}
-
-// 发布本人草稿或向本人已有作品追加课次。
-type PublishDraftRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	DraftID       *string                `protobuf:"bytes,1,opt,name=draftID,proto3,oneof" json:"draftID,omitempty"`
-	CourseDraft   *DraftAppend           `protobuf:"bytes,2,opt,name=courseDraft,proto3" json:"courseDraft,omitempty"`
-	ActorName     *string                `protobuf:"bytes,3,opt,name=actorName,proto3,oneof" json:"actorName,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PublishDraftRequest) Reset() {
-	*x = PublishDraftRequest{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[9]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PublishDraftRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PublishDraftRequest) ProtoMessage() {}
-
-func (x *PublishDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[9]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PublishDraftRequest.ProtoReflect.Descriptor instead.
-func (*PublishDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{9}
-}
-
-func (x *PublishDraftRequest) GetDraftID() string {
-	if x != nil && x.DraftID != nil {
-		return *x.DraftID
-	}
-	return ""
-}
-
-func (x *PublishDraftRequest) GetCourseDraft() *DraftAppend {
-	if x != nil {
-		return x.CourseDraft
-	}
-	return nil
-}
-
-func (x *PublishDraftRequest) GetActorName() string {
-	if x != nil && x.ActorName != nil {
-		return *x.ActorName
-	}
-	return ""
-}
-
-// 课程归属单位的公开信息。
-type SourceTenant struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *SourceTenant) Reset() {
-	*x = SourceTenant{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[10]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *SourceTenant) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*SourceTenant) ProtoMessage() {}
-
-func (x *SourceTenant) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[10]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use SourceTenant.ProtoReflect.Descriptor instead.
-func (*SourceTenant) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{10}
-}
-
-func (x *SourceTenant) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *SourceTenant) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-// 浏览和收藏计数。
-type ActivityCount struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	View          *int32                 `protobuf:"varint,1,opt,name=view,proto3,oneof" json:"view,omitempty"`
-	Favorite      *int32                 `protobuf:"varint,2,opt,name=favorite,proto3,oneof" json:"favorite,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ActivityCount) Reset() {
-	*x = ActivityCount{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[11]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ActivityCount) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ActivityCount) ProtoMessage() {}
-
-func (x *ActivityCount) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[11]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ActivityCount.ProtoReflect.Descriptor instead.
-func (*ActivityCount) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{11}
-}
-
-func (x *ActivityCount) GetView() int32 {
-	if x != nil && x.View != nil {
-		return *x.View
-	}
-	return 0
-}
-
-func (x *ActivityCount) GetFavorite() int32 {
-	if x != nil && x.Favorite != nil {
-		return *x.Favorite
-	}
-	return 0
-}
-
-// 授权课次的展示信息。
-type Lesson struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	CourseID      string                 `protobuf:"bytes,2,opt,name=courseID,proto3" json:"courseID,omitempty"`
-	Title         *string                `protobuf:"bytes,3,opt,name=title,proto3,oneof" json:"title,omitempty"`
-	Summary       *string                `protobuf:"bytes,4,opt,name=summary,proto3,oneof" json:"summary,omitempty"`
-	Kind          *string                `protobuf:"bytes,5,opt,name=kind,proto3,oneof" json:"kind,omitempty"`
-	SourceID      *string                `protobuf:"bytes,6,opt,name=sourceID,proto3,oneof" json:"sourceID,omitempty"`
-	Cover         *string                `protobuf:"bytes,7,opt,name=cover,proto3,oneof" json:"cover,omitempty"`
-	Src           *string                `protobuf:"bytes,8,opt,name=src,proto3,oneof" json:"src,omitempty"`
-	Attachments   []*Attachment          `protobuf:"bytes,9,rep,name=attachments,proto3" json:"attachments,omitempty"`
-	Duration      *int32                 `protobuf:"varint,10,opt,name=duration,proto3,oneof" json:"duration,omitempty"`
-	Sort          *int32                 `protobuf:"varint,11,opt,name=sort,proto3,oneof" json:"sort,omitempty"`
-	IsComment     *bool                  `protobuf:"varint,12,opt,name=isComment,proto3,oneof" json:"isComment,omitempty"`
-	CommentCount  *int32                 `protobuf:"varint,13,opt,name=commentCount,proto3,oneof" json:"commentCount,omitempty"`
-	Status        *string                `protobuf:"bytes,14,opt,name=status,proto3,oneof" json:"status,omitempty"`
-	Attributes    *structpb.Struct       `protobuf:"bytes,15,opt,name=attributes,proto3" json:"attributes,omitempty"`
-	PresenterIDs  []string               `protobuf:"bytes,16,rep,name=presenterIDs,proto3" json:"presenterIDs,omitempty"`
-	StartTime     *int64                 `protobuf:"varint,17,opt,name=startTime,proto3,oneof" json:"startTime,omitempty"`
-	EndTime       *int64                 `protobuf:"varint,18,opt,name=endTime,proto3,oneof" json:"endTime,omitempty"`
-	CreateTime    *int64                 `protobuf:"varint,19,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
-	UpdateTime    *int64                 `protobuf:"varint,20,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *Lesson) Reset() {
-	*x = Lesson{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[12]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Lesson) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Lesson) ProtoMessage() {}
-
-func (x *Lesson) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[12]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Lesson.ProtoReflect.Descriptor instead.
-func (*Lesson) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{12}
-}
-
-func (x *Lesson) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *Lesson) GetCourseID() string {
-	if x != nil {
-		return x.CourseID
-	}
-	return ""
-}
-
-func (x *Lesson) GetTitle() string {
-	if x != nil && x.Title != nil {
-		return *x.Title
-	}
-	return ""
-}
-
-func (x *Lesson) GetSummary() string {
-	if x != nil && x.Summary != nil {
-		return *x.Summary
-	}
-	return ""
-}
-
-func (x *Lesson) GetKind() string {
-	if x != nil && x.Kind != nil {
-		return *x.Kind
-	}
-	return ""
-}
-
-func (x *Lesson) GetSourceID() string {
-	if x != nil && x.SourceID != nil {
-		return *x.SourceID
-	}
-	return ""
-}
-
-func (x *Lesson) GetCover() string {
-	if x != nil && x.Cover != nil {
-		return *x.Cover
-	}
-	return ""
-}
-
-func (x *Lesson) GetSrc() string {
-	if x != nil && x.Src != nil {
-		return *x.Src
-	}
-	return ""
-}
-
-func (x *Lesson) GetAttachments() []*Attachment {
-	if x != nil {
-		return x.Attachments
-	}
-	return nil
-}
-
-func (x *Lesson) GetDuration() int32 {
-	if x != nil && x.Duration != nil {
-		return *x.Duration
-	}
-	return 0
-}
-
-func (x *Lesson) GetSort() int32 {
-	if x != nil && x.Sort != nil {
-		return *x.Sort
-	}
-	return 0
-}
-
-func (x *Lesson) GetIsComment() bool {
-	if x != nil && x.IsComment != nil {
-		return *x.IsComment
+		return x.Appendable
 	}
 	return false
 }
 
-func (x *Lesson) GetCommentCount() int32 {
-	if x != nil && x.CommentCount != nil {
-		return *x.CommentCount
-	}
-	return 0
-}
-
-func (x *Lesson) GetStatus() string {
-	if x != nil && x.Status != nil {
-		return *x.Status
+func (x *CourseFilter) GetStaffScope() string {
+	if x != nil {
+		return x.StaffScope
 	}
 	return ""
 }
 
-func (x *Lesson) GetAttributes() *structpb.Struct {
-	if x != nil {
-		return x.Attributes
-	}
-	return nil
-}
-
-func (x *Lesson) GetPresenterIDs() []string {
-	if x != nil {
-		return x.PresenterIDs
-	}
-	return nil
-}
-
-func (x *Lesson) GetStartTime() int64 {
-	if x != nil && x.StartTime != nil {
-		return *x.StartTime
-	}
-	return 0
-}
-
-func (x *Lesson) GetEndTime() int64 {
-	if x != nil && x.EndTime != nil {
-		return *x.EndTime
-	}
-	return 0
-}
-
-func (x *Lesson) GetCreateTime() int64 {
-	if x != nil && x.CreateTime != nil {
-		return *x.CreateTime
-	}
-	return 0
-}
-
-func (x *Lesson) GetUpdateTime() int64 {
-	if x != nil && x.UpdateTime != nil {
-		return *x.UpdateTime
-	}
-	return 0
-}
-
-// 授权作品快照，工作台响应不包含接收单位名单。
-type Course struct {
-	state               protoimpl.MessageState `protogen:"open.v1"`
-	Id                  string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Title               *string                `protobuf:"bytes,2,opt,name=title,proto3,oneof" json:"title,omitempty"`
-	Module              *string                `protobuf:"bytes,3,opt,name=module,proto3,oneof" json:"module,omitempty"`
-	Category            *string                `protobuf:"bytes,4,opt,name=category,proto3,oneof" json:"category,omitempty"`
-	Summary             *string                `protobuf:"bytes,5,opt,name=summary,proto3,oneof" json:"summary,omitempty"`
-	Cover               *string                `protobuf:"bytes,6,opt,name=cover,proto3,oneof" json:"cover,omitempty"`
-	Switch              *bool                  `protobuf:"varint,7,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
-	Status              *string                `protobuf:"bytes,8,opt,name=status,proto3,oneof" json:"status,omitempty"`
-	VisibilityScope     *string                `protobuf:"bytes,9,opt,name=visibilityScope,proto3,oneof" json:"visibilityScope,omitempty"`
-	TenantID            *string                `protobuf:"bytes,10,opt,name=tenantID,proto3,oneof" json:"tenantID,omitempty"`
-	Tenant              *SourceTenant          `protobuf:"bytes,11,opt,name=tenant,proto3" json:"tenant,omitempty"`
-	Attributes          *structpb.Struct       `protobuf:"bytes,12,opt,name=attributes,proto3" json:"attributes,omitempty"`
-	PresenterIDs        []string               `protobuf:"bytes,13,rep,name=presenterIDs,proto3" json:"presenterIDs,omitempty"`
-	CreatorName         *string                `protobuf:"bytes,14,opt,name=creatorName,proto3,oneof" json:"creatorName,omitempty"`
-	CreatorByStaff      *string                `protobuf:"bytes,15,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
-	PublisherID         *string                `protobuf:"bytes,16,opt,name=publisherID,proto3,oneof" json:"publisherID,omitempty"`
-	PublisherNameSnap   *string                `protobuf:"bytes,17,opt,name=publisherNameSnap,proto3,oneof" json:"publisherNameSnap,omitempty"`
-	PublisherAvatarSnap *string                `protobuf:"bytes,18,opt,name=publisherAvatarSnap,proto3,oneof" json:"publisherAvatarSnap,omitempty"`
-	CreateTime          *int64                 `protobuf:"varint,19,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
-	UpdateTime          *int64                 `protobuf:"varint,20,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
-	CourseStartTime     *int64                 `protobuf:"varint,21,opt,name=courseStartTime,proto3,oneof" json:"courseStartTime,omitempty"`
-	CourseEndTime       *int64                 `protobuf:"varint,22,opt,name=courseEndTime,proto3,oneof" json:"courseEndTime,omitempty"`
-	LessonCount         *int32                 `protobuf:"varint,23,opt,name=lessonCount,proto3,oneof" json:"lessonCount,omitempty"`
-	Attachments         []*Attachment          `protobuf:"bytes,24,rep,name=attachments,proto3" json:"attachments,omitempty"`
-	Count               *ActivityCount         `protobuf:"bytes,25,opt,name=count,proto3" json:"count,omitempty"`
-	IsMyFavorite        *bool                  `protobuf:"varint,26,opt,name=isMyFavorite,proto3,oneof" json:"isMyFavorite,omitempty"`
-	VisibleTenants      []string               `protobuf:"bytes,27,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
-	Lessons             []*Lesson              `protobuf:"bytes,28,rep,name=lessons,proto3" json:"lessons,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
-}
-
-func (x *Course) Reset() {
-	*x = Course{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[13]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Course) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Course) ProtoMessage() {}
-
-func (x *Course) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[13]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Course.ProtoReflect.Descriptor instead.
-func (*Course) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{13}
-}
-
-func (x *Course) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *Course) GetTitle() string {
-	if x != nil && x.Title != nil {
-		return *x.Title
-	}
-	return ""
-}
-
-func (x *Course) GetModule() string {
-	if x != nil && x.Module != nil {
-		return *x.Module
-	}
-	return ""
-}
-
-func (x *Course) GetCategory() string {
-	if x != nil && x.Category != nil {
-		return *x.Category
-	}
-	return ""
-}
-
-func (x *Course) GetSummary() string {
-	if x != nil && x.Summary != nil {
-		return *x.Summary
-	}
-	return ""
-}
-
-func (x *Course) GetCover() string {
-	if x != nil && x.Cover != nil {
-		return *x.Cover
-	}
-	return ""
-}
-
-func (x *Course) GetSwitch() bool {
-	if x != nil && x.Switch != nil {
-		return *x.Switch
-	}
-	return false
-}
-
-func (x *Course) GetStatus() string {
-	if x != nil && x.Status != nil {
-		return *x.Status
-	}
-	return ""
-}
-
-func (x *Course) GetVisibilityScope() string {
-	if x != nil && x.VisibilityScope != nil {
-		return *x.VisibilityScope
-	}
-	return ""
-}
-
-func (x *Course) GetTenantID() string {
-	if x != nil && x.TenantID != nil {
-		return *x.TenantID
-	}
-	return ""
-}
-
-func (x *Course) GetTenant() *SourceTenant {
-	if x != nil {
-		return x.Tenant
-	}
-	return nil
-}
-
-func (x *Course) GetAttributes() *structpb.Struct {
-	if x != nil {
-		return x.Attributes
-	}
-	return nil
-}
-
-func (x *Course) GetPresenterIDs() []string {
-	if x != nil {
-		return x.PresenterIDs
-	}
-	return nil
-}
-
-func (x *Course) GetCreatorName() string {
-	if x != nil && x.CreatorName != nil {
-		return *x.CreatorName
-	}
-	return ""
-}
-
-func (x *Course) GetCreatorByStaff() string {
-	if x != nil && x.CreatorByStaff != nil {
-		return *x.CreatorByStaff
-	}
-	return ""
-}
-
-func (x *Course) GetPublisherID() string {
-	if x != nil && x.PublisherID != nil {
-		return *x.PublisherID
-	}
-	return ""
-}
-
-func (x *Course) GetPublisherNameSnap() string {
-	if x != nil && x.PublisherNameSnap != nil {
-		return *x.PublisherNameSnap
-	}
-	return ""
-}
-
-func (x *Course) GetPublisherAvatarSnap() string {
-	if x != nil && x.PublisherAvatarSnap != nil {
-		return *x.PublisherAvatarSnap
-	}
-	return ""
-}
-
-func (x *Course) GetCreateTime() int64 {
-	if x != nil && x.CreateTime != nil {
-		return *x.CreateTime
-	}
-	return 0
-}
-
-func (x *Course) GetUpdateTime() int64 {
-	if x != nil && x.UpdateTime != nil {
-		return *x.UpdateTime
-	}
-	return 0
-}
-
-func (x *Course) GetCourseStartTime() int64 {
-	if x != nil && x.CourseStartTime != nil {
-		return *x.CourseStartTime
-	}
-	return 0
-}
-
-func (x *Course) GetCourseEndTime() int64 {
-	if x != nil && x.CourseEndTime != nil {
-		return *x.CourseEndTime
-	}
-	return 0
-}
-
-func (x *Course) GetLessonCount() int32 {
-	if x != nil && x.LessonCount != nil {
-		return *x.LessonCount
-	}
-	return 0
-}
-
-func (x *Course) GetAttachments() []*Attachment {
-	if x != nil {
-		return x.Attachments
-	}
-	return nil
-}
-
-func (x *Course) GetCount() *ActivityCount {
-	if x != nil {
-		return x.Count
-	}
-	return nil
-}
-
-func (x *Course) GetIsMyFavorite() bool {
-	if x != nil && x.IsMyFavorite != nil {
-		return *x.IsMyFavorite
-	}
-	return false
-}
-
-func (x *Course) GetVisibleTenants() []string {
-	if x != nil {
-		return x.VisibleTenants
-	}
-	return nil
-}
-
-func (x *Course) GetLessons() []*Lesson {
-	if x != nil {
-		return x.Lessons
-	}
-	return nil
-}
-
-// 课次及授权所依据的归属作品。
-type LessonContext struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Course        *Course                `protobuf:"bytes,1,opt,name=course,proto3" json:"course,omitempty"`
-	Lesson        *Lesson                `protobuf:"bytes,2,opt,name=lesson,proto3" json:"lesson,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *LessonContext) Reset() {
-	*x = LessonContext{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[14]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *LessonContext) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*LessonContext) ProtoMessage() {}
-
-func (x *LessonContext) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[14]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use LessonContext.ProtoReflect.Descriptor instead.
-func (*LessonContext) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{14}
-}
-
-func (x *LessonContext) GetCourse() *Course {
-	if x != nil {
-		return x.Course
-	}
-	return nil
-}
-
-func (x *LessonContext) GetLesson() *Lesson {
-	if x != nil {
-		return x.Lesson
-	}
-	return nil
-}
-
-// 批量或个人作品查询结果。
-type Courses struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*Course              `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *Courses) Reset() {
-	*x = Courses{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[15]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Courses) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Courses) ProtoMessage() {}
-
-func (x *Courses) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[15]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Courses.ProtoReflect.Descriptor instead.
-func (*Courses) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{15}
-}
-
-func (x *Courses) GetData() []*Course {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-// 分页课程列表。
 type CoursePage struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*Course              `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	Count         *int64                 `protobuf:"varint,2,opt,name=count,proto3,oneof" json:"count,omitempty"`
-	Page          *int32                 `protobuf:"varint,3,opt,name=page,proto3,oneof" json:"page,omitempty"`
-	PageSize      *int32                 `protobuf:"varint,4,opt,name=pageSize,proto3,oneof" json:"pageSize,omitempty"`
-	TotalPages    *int32                 `protobuf:"varint,5,opt,name=totalPages,proto3,oneof" json:"totalPages,omitempty"`
+	Data          []*CourseView          `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Total         int64                  `protobuf:"varint,2,opt,name=total,proto3" json:"total,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CoursePage) Reset() {
 	*x = CoursePage{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[16]
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1737,7 +855,7 @@ func (x *CoursePage) String() string {
 func (*CoursePage) ProtoMessage() {}
 
 func (x *CoursePage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[16]
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1750,67 +868,56 @@ func (x *CoursePage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CoursePage.ProtoReflect.Descriptor instead.
 func (*CoursePage) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{16}
+	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{8}
 }
 
-func (x *CoursePage) GetData() []*Course {
+func (x *CoursePage) GetData() []*CourseView {
 	if x != nil {
 		return x.Data
 	}
 	return nil
 }
 
-func (x *CoursePage) GetCount() int64 {
-	if x != nil && x.Count != nil {
-		return *x.Count
+func (x *CoursePage) GetTotal() int64 {
+	if x != nil {
+		return x.Total
 	}
 	return 0
 }
 
-func (x *CoursePage) GetPage() int32 {
-	if x != nil && x.Page != nil {
-		return *x.Page
-	}
-	return 0
+type SaveCourseDraftRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Key            *CourseKey             `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	ExpectedDigest string                 `protobuf:"bytes,2,opt,name=expectedDigest,proto3" json:"expectedDigest,omitempty"`
+	Title          *string                `protobuf:"bytes,3,opt,name=title,proto3,oneof" json:"title,omitempty"`
+	Summary        *string                `protobuf:"bytes,4,opt,name=summary,proto3,oneof" json:"summary,omitempty"`
+	Content        *string                `protobuf:"bytes,5,opt,name=content,proto3,oneof" json:"content,omitempty"`
+	Cover          *string                `protobuf:"bytes,6,opt,name=cover,proto3,oneof" json:"cover,omitempty"`
+	Category       *string                `protobuf:"bytes,7,opt,name=category,proto3,oneof" json:"category,omitempty"`
+	Attachments    *FileReferences        `protobuf:"bytes,8,opt,name=attachments,proto3" json:"attachments,omitempty"`
+	Translations   *Translations          `protobuf:"bytes,9,opt,name=translations,proto3" json:"translations,omitempty"`
+	Lessons        *LessonSet             `protobuf:"bytes,10,opt,name=lessons,proto3" json:"lessons,omitempty"`
+	Metadata       *v1.ResourceMetadata   `protobuf:"bytes,11,opt,name=metadata,proto3" json:"metadata,omitempty"`
+	SourceID       string                 `protobuf:"bytes,12,opt,name=sourceID,proto3" json:"sourceID,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
-func (x *CoursePage) GetPageSize() int32 {
-	if x != nil && x.PageSize != nil {
-		return *x.PageSize
-	}
-	return 0
-}
-
-func (x *CoursePage) GetTotalPages() int32 {
-	if x != nil && x.TotalPages != nil {
-		return *x.TotalPages
-	}
-	return 0
-}
-
-// 操作结果。
-type ActionReply struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Value         bool                   `protobuf:"varint,1,opt,name=value,proto3" json:"value,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ActionReply) Reset() {
-	*x = ActionReply{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[17]
+func (x *SaveCourseDraftRequest) Reset() {
+	*x = SaveCourseDraftRequest{}
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *ActionReply) String() string {
+func (x *SaveCourseDraftRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ActionReply) ProtoMessage() {}
+func (*SaveCourseDraftRequest) ProtoMessage() {}
 
-func (x *ActionReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[17]
+func (x *SaveCourseDraftRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1821,40 +928,599 @@ func (x *ActionReply) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ActionReply.ProtoReflect.Descriptor instead.
-func (*ActionReply) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{17}
+// Deprecated: Use SaveCourseDraftRequest.ProtoReflect.Descriptor instead.
+func (*SaveCourseDraftRequest) Descriptor() ([]byte, []int) {
+	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{9}
 }
 
-func (x *ActionReply) GetValue() bool {
+func (x *SaveCourseDraftRequest) GetKey() *CourseKey {
 	if x != nil {
-		return x.Value
+		return x.Key
+	}
+	return nil
+}
+
+func (x *SaveCourseDraftRequest) GetExpectedDigest() string {
+	if x != nil {
+		return x.ExpectedDigest
+	}
+	return ""
+}
+
+func (x *SaveCourseDraftRequest) GetTitle() string {
+	if x != nil && x.Title != nil {
+		return *x.Title
+	}
+	return ""
+}
+
+func (x *SaveCourseDraftRequest) GetSummary() string {
+	if x != nil && x.Summary != nil {
+		return *x.Summary
+	}
+	return ""
+}
+
+func (x *SaveCourseDraftRequest) GetContent() string {
+	if x != nil && x.Content != nil {
+		return *x.Content
+	}
+	return ""
+}
+
+func (x *SaveCourseDraftRequest) GetCover() string {
+	if x != nil && x.Cover != nil {
+		return *x.Cover
+	}
+	return ""
+}
+
+func (x *SaveCourseDraftRequest) GetCategory() string {
+	if x != nil && x.Category != nil {
+		return *x.Category
+	}
+	return ""
+}
+
+func (x *SaveCourseDraftRequest) GetAttachments() *FileReferences {
+	if x != nil {
+		return x.Attachments
+	}
+	return nil
+}
+
+func (x *SaveCourseDraftRequest) GetTranslations() *Translations {
+	if x != nil {
+		return x.Translations
+	}
+	return nil
+}
+
+func (x *SaveCourseDraftRequest) GetLessons() *LessonSet {
+	if x != nil {
+		return x.Lessons
+	}
+	return nil
+}
+
+func (x *SaveCourseDraftRequest) GetMetadata() *v1.ResourceMetadata {
+	if x != nil {
+		return x.Metadata
+	}
+	return nil
+}
+
+func (x *SaveCourseDraftRequest) GetSourceID() string {
+	if x != nil {
+		return x.SourceID
+	}
+	return ""
+}
+
+type FileReferences struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []string               `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FileReferences) Reset() {
+	*x = FileReferences{}
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FileReferences) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FileReferences) ProtoMessage() {}
+
+func (x *FileReferences) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FileReferences.ProtoReflect.Descriptor instead.
+func (*FileReferences) Descriptor() ([]byte, []int) {
+	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *FileReferences) GetData() []string {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type Translations struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          map[string]string      `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Translations) Reset() {
+	*x = Translations{}
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Translations) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Translations) ProtoMessage() {}
+
+func (x *Translations) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Translations.ProtoReflect.Descriptor instead.
+func (*Translations) Descriptor() ([]byte, []int) {
+	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *Translations) GetData() map[string]string {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type PublicationRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Key            *CourseKey             `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Digest         string                 `protobuf:"bytes,2,opt,name=digest,proto3" json:"digest,omitempty"`
+	AccessRevision int64                  `protobuf:"varint,3,opt,name=accessRevision,proto3" json:"accessRevision,omitempty"`
+	Audience       *CourseAudience        `protobuf:"bytes,4,opt,name=audience,proto3" json:"audience,omitempty"`
+	CommandID      string                 `protobuf:"bytes,5,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	PreviousID     string                 `protobuf:"bytes,6,opt,name=previousID,proto3" json:"previousID,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *PublicationRequest) Reset() {
+	*x = PublicationRequest{}
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PublicationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PublicationRequest) ProtoMessage() {}
+
+func (x *PublicationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PublicationRequest.ProtoReflect.Descriptor instead.
+func (*PublicationRequest) Descriptor() ([]byte, []int) {
+	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *PublicationRequest) GetKey() *CourseKey {
+	if x != nil {
+		return x.Key
+	}
+	return nil
+}
+
+func (x *PublicationRequest) GetDigest() string {
+	if x != nil {
+		return x.Digest
+	}
+	return ""
+}
+
+func (x *PublicationRequest) GetAccessRevision() int64 {
+	if x != nil {
+		return x.AccessRevision
+	}
+	return 0
+}
+
+func (x *PublicationRequest) GetAudience() *CourseAudience {
+	if x != nil {
+		return x.Audience
+	}
+	return nil
+}
+
+func (x *PublicationRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *PublicationRequest) GetPreviousID() string {
+	if x != nil {
+		return x.PreviousID
+	}
+	return ""
+}
+
+type PublicationReceipt struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	State         string                 `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`
+	InstanceID    string                 `protobuf:"bytes,3,opt,name=instanceID,proto3" json:"instanceID,omitempty"`
+	Round         int64                  `protobuf:"varint,4,opt,name=round,proto3" json:"round,omitempty"`
+	Sequence      int64                  `protobuf:"varint,5,opt,name=sequence,proto3" json:"sequence,omitempty"`
+	Key           *CourseKey             `protobuf:"bytes,6,opt,name=key,proto3" json:"key,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PublicationReceipt) Reset() {
+	*x = PublicationReceipt{}
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PublicationReceipt) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PublicationReceipt) ProtoMessage() {}
+
+func (x *PublicationReceipt) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PublicationReceipt.ProtoReflect.Descriptor instead.
+func (*PublicationReceipt) Descriptor() ([]byte, []int) {
+	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *PublicationReceipt) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *PublicationReceipt) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *PublicationReceipt) GetInstanceID() string {
+	if x != nil {
+		return x.InstanceID
+	}
+	return ""
+}
+
+func (x *PublicationReceipt) GetRound() int64 {
+	if x != nil {
+		return x.Round
+	}
+	return 0
+}
+
+func (x *PublicationReceipt) GetSequence() int64 {
+	if x != nil {
+		return x.Sequence
+	}
+	return 0
+}
+
+func (x *PublicationReceipt) GetKey() *CourseKey {
+	if x != nil {
+		return x.Key
+	}
+	return nil
+}
+
+type DraftCommand struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Key           *CourseKey             `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Digest        string                 `protobuf:"bytes,2,opt,name=digest,proto3" json:"digest,omitempty"`
+	Reason        string                 `protobuf:"bytes,3,opt,name=reason,proto3" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DraftCommand) Reset() {
+	*x = DraftCommand{}
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DraftCommand) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DraftCommand) ProtoMessage() {}
+
+func (x *DraftCommand) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DraftCommand.ProtoReflect.Descriptor instead.
+func (*DraftCommand) Descriptor() ([]byte, []int) {
+	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *DraftCommand) GetKey() *CourseKey {
+	if x != nil {
+		return x.Key
+	}
+	return nil
+}
+
+func (x *DraftCommand) GetDigest() string {
+	if x != nil {
+		return x.Digest
+	}
+	return ""
+}
+
+func (x *DraftCommand) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+type PublicationKey struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Course        *CourseKey             `protobuf:"bytes,1,opt,name=course,proto3" json:"course,omitempty"`
+	Id            string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PublicationKey) Reset() {
+	*x = PublicationKey{}
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PublicationKey) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PublicationKey) ProtoMessage() {}
+
+func (x *PublicationKey) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PublicationKey.ProtoReflect.Descriptor instead.
+func (*PublicationKey) Descriptor() ([]byte, []int) {
+	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *PublicationKey) GetCourse() *CourseKey {
+	if x != nil {
+		return x.Course
+	}
+	return nil
+}
+
+func (x *PublicationKey) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type RestrictCourseRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Key            *CourseKey             `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	AccessRevision int64                  `protobuf:"varint,2,opt,name=accessRevision,proto3" json:"accessRevision,omitempty"`
+	Audience       *CourseAudience        `protobuf:"bytes,3,opt,name=audience,proto3" json:"audience,omitempty"`
+	Disable        bool                   `protobuf:"varint,4,opt,name=disable,proto3" json:"disable,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *RestrictCourseRequest) Reset() {
+	*x = RestrictCourseRequest{}
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RestrictCourseRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RestrictCourseRequest) ProtoMessage() {}
+
+func (x *RestrictCourseRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RestrictCourseRequest.ProtoReflect.Descriptor instead.
+func (*RestrictCourseRequest) Descriptor() ([]byte, []int) {
+	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *RestrictCourseRequest) GetKey() *CourseKey {
+	if x != nil {
+		return x.Key
+	}
+	return nil
+}
+
+func (x *RestrictCourseRequest) GetAccessRevision() int64 {
+	if x != nil {
+		return x.AccessRevision
+	}
+	return 0
+}
+
+func (x *RestrictCourseRequest) GetAudience() *CourseAudience {
+	if x != nil {
+		return x.Audience
+	}
+	return nil
+}
+
+func (x *RestrictCourseRequest) GetDisable() bool {
+	if x != nil {
+		return x.Disable
 	}
 	return false
 }
 
-// 批量启停影响的作品数。
-type AffectedReply struct {
+type CourseResult struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Value         int32                  `protobuf:"varint,1,opt,name=value,proto3" json:"value,omitempty"`
+	Success       bool                   `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *AffectedReply) Reset() {
-	*x = AffectedReply{}
+func (x *CourseResult) Reset() {
+	*x = CourseResult{}
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CourseResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CourseResult) ProtoMessage() {}
+
+func (x *CourseResult) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CourseResult.ProtoReflect.Descriptor instead.
+func (*CourseResult) Descriptor() ([]byte, []int) {
+	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *CourseResult) GetSuccess() bool {
+	if x != nil {
+		return x.Success
+	}
+	return false
+}
+
+type CommentQuery struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Key           *LessonKey             `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Cursor        string                 `protobuf:"bytes,2,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	PageSize      int32                  `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	Member        bool                   `protobuf:"varint,4,opt,name=member,proto3" json:"member,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CommentQuery) Reset() {
+	*x = CommentQuery{}
 	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *AffectedReply) String() string {
+func (x *CommentQuery) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*AffectedReply) ProtoMessage() {}
+func (*CommentQuery) ProtoMessage() {}
 
-func (x *AffectedReply) ProtoReflect() protoreflect.Message {
+func (x *CommentQuery) ProtoReflect() protoreflect.Message {
 	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -1866,41 +1532,62 @@ func (x *AffectedReply) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use AffectedReply.ProtoReflect.Descriptor instead.
-func (*AffectedReply) Descriptor() ([]byte, []int) {
+// Deprecated: Use CommentQuery.ProtoReflect.Descriptor instead.
+func (*CommentQuery) Descriptor() ([]byte, []int) {
 	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{18}
 }
 
-func (x *AffectedReply) GetValue() int32 {
+func (x *CommentQuery) GetKey() *LessonKey {
 	if x != nil {
-		return x.Value
+		return x.Key
+	}
+	return nil
+}
+
+func (x *CommentQuery) GetCursor() string {
+	if x != nil {
+		return x.Cursor
+	}
+	return ""
+}
+
+func (x *CommentQuery) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
 	}
 	return 0
 }
 
-// 直播频道。
-type Channel struct {
+func (x *CommentQuery) GetMember() bool {
+	if x != nil {
+		return x.Member
+	}
+	return false
+}
+
+type CommentInput struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Code          string                 `protobuf:"bytes,1,opt,name=code,proto3" json:"code,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Key           *LessonKey             `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Body          string                 `protobuf:"bytes,2,opt,name=body,proto3" json:"body,omitempty"`
+	CommandID     string                 `protobuf:"bytes,3,opt,name=commandID,proto3" json:"commandID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *Channel) Reset() {
-	*x = Channel{}
+func (x *CommentInput) Reset() {
+	*x = CommentInput{}
 	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *Channel) String() string {
+func (x *CommentInput) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*Channel) ProtoMessage() {}
+func (*CommentInput) ProtoMessage() {}
 
-func (x *Channel) ProtoReflect() protoreflect.Message {
+func (x *CommentInput) ProtoReflect() protoreflect.Message {
 	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -1912,49 +1599,59 @@ func (x *Channel) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use Channel.ProtoReflect.Descriptor instead.
-func (*Channel) Descriptor() ([]byte, []int) {
+// Deprecated: Use CommentInput.ProtoReflect.Descriptor instead.
+func (*CommentInput) Descriptor() ([]byte, []int) {
 	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{19}
 }
 
-func (x *Channel) GetCode() string {
+func (x *CommentInput) GetKey() *LessonKey {
 	if x != nil {
-		return x.Code
+		return x.Key
+	}
+	return nil
+}
+
+func (x *CommentInput) GetBody() string {
+	if x != nil {
+		return x.Body
 	}
 	return ""
 }
 
-func (x *Channel) GetName() string {
+func (x *CommentInput) GetCommandID() string {
 	if x != nil {
-		return x.Name
+		return x.CommandID
 	}
 	return ""
 }
 
-// 授权直播播放地址。
-type Stream struct {
+type CommentModeration struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Url           string                 `protobuf:"bytes,1,opt,name=url,proto3" json:"url,omitempty"`
-	ExpireAt      int64                  `protobuf:"varint,2,opt,name=expireAt,proto3" json:"expireAt,omitempty"`
-	Channel       *Channel               `protobuf:"bytes,3,opt,name=channel,proto3" json:"channel,omitempty"`
+	Key           *LessonKey             `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Member        bool                   `protobuf:"varint,2,opt,name=member,proto3" json:"member,omitempty"`
+	Id            string                 `protobuf:"bytes,3,opt,name=id,proto3" json:"id,omitempty"`
+	Version       int64                  `protobuf:"varint,4,opt,name=version,proto3" json:"version,omitempty"`
+	Hide          bool                   `protobuf:"varint,5,opt,name=hide,proto3" json:"hide,omitempty"`
+	Reason        string                 `protobuf:"bytes,6,opt,name=reason,proto3" json:"reason,omitempty"`
+	CommandID     string                 `protobuf:"bytes,7,opt,name=commandID,proto3" json:"commandID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *Stream) Reset() {
-	*x = Stream{}
+func (x *CommentModeration) Reset() {
+	*x = CommentModeration{}
 	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *Stream) String() string {
+func (x *CommentModeration) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*Stream) ProtoMessage() {}
+func (*CommentModeration) ProtoMessage() {}
 
-func (x *Stream) ProtoReflect() protoreflect.Message {
+func (x *CommentModeration) ProtoReflect() protoreflect.Message {
 	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -1966,382 +1663,340 @@ func (x *Stream) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use Stream.ProtoReflect.Descriptor instead.
-func (*Stream) Descriptor() ([]byte, []int) {
+// Deprecated: Use CommentModeration.ProtoReflect.Descriptor instead.
+func (*CommentModeration) Descriptor() ([]byte, []int) {
 	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{20}
 }
 
-func (x *Stream) GetUrl() string {
+func (x *CommentModeration) GetKey() *LessonKey {
+	if x != nil {
+		return x.Key
+	}
+	return nil
+}
+
+func (x *CommentModeration) GetMember() bool {
+	if x != nil {
+		return x.Member
+	}
+	return false
+}
+
+func (x *CommentModeration) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *CommentModeration) GetVersion() int64 {
+	if x != nil {
+		return x.Version
+	}
+	return 0
+}
+
+func (x *CommentModeration) GetHide() bool {
+	if x != nil {
+		return x.Hide
+	}
+	return false
+}
+
+func (x *CommentModeration) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *CommentModeration) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+type LessonCommentView struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Body          string                 `protobuf:"bytes,2,opt,name=body,proto3" json:"body,omitempty"`
+	CreatedAt     int64                  `protobuf:"varint,3,opt,name=createdAt,proto3" json:"createdAt,omitempty"`
+	Author        string                 `protobuf:"bytes,4,opt,name=author,proto3" json:"author,omitempty"`
+	Version       int64                  `protobuf:"varint,5,opt,name=version,proto3" json:"version,omitempty"`
+	Hidden        bool                   `protobuf:"varint,6,opt,name=hidden,proto3" json:"hidden,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *LessonCommentView) Reset() {
+	*x = LessonCommentView{}
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LessonCommentView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LessonCommentView) ProtoMessage() {}
+
+func (x *LessonCommentView) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LessonCommentView.ProtoReflect.Descriptor instead.
+func (*LessonCommentView) Descriptor() ([]byte, []int) {
+	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *LessonCommentView) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *LessonCommentView) GetBody() string {
+	if x != nil {
+		return x.Body
+	}
+	return ""
+}
+
+func (x *LessonCommentView) GetCreatedAt() int64 {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return 0
+}
+
+func (x *LessonCommentView) GetAuthor() string {
+	if x != nil {
+		return x.Author
+	}
+	return ""
+}
+
+func (x *LessonCommentView) GetVersion() int64 {
+	if x != nil {
+		return x.Version
+	}
+	return 0
+}
+
+func (x *LessonCommentView) GetHidden() bool {
+	if x != nil {
+		return x.Hidden
+	}
+	return false
+}
+
+type LessonCommentPage struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*LessonCommentView   `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	NextCursor    string                 `protobuf:"bytes,2,opt,name=nextCursor,proto3" json:"nextCursor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *LessonCommentPage) Reset() {
+	*x = LessonCommentPage{}
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LessonCommentPage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LessonCommentPage) ProtoMessage() {}
+
+func (x *LessonCommentPage) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LessonCommentPage.ProtoReflect.Descriptor instead.
+func (*LessonCommentPage) Descriptor() ([]byte, []int) {
+	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *LessonCommentPage) GetData() []*LessonCommentView {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *LessonCommentPage) GetNextCursor() string {
+	if x != nil {
+		return x.NextCursor
+	}
+	return ""
+}
+
+type PlaybackRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Key           *LessonKey             `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	CommandID     string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PlaybackRequest) Reset() {
+	*x = PlaybackRequest{}
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PlaybackRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PlaybackRequest) ProtoMessage() {}
+
+func (x *PlaybackRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PlaybackRequest.ProtoReflect.Descriptor instead.
+func (*PlaybackRequest) Descriptor() ([]byte, []int) {
+	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *PlaybackRequest) GetKey() *LessonKey {
+	if x != nil {
+		return x.Key
+	}
+	return nil
+}
+
+func (x *PlaybackRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+type Playback struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Url           string                 `protobuf:"bytes,1,opt,name=url,proto3" json:"url,omitempty"`
+	ExpiresAt     int64                  `protobuf:"varint,2,opt,name=expiresAt,proto3" json:"expiresAt,omitempty"`
+	Watch         *WatchState            `protobuf:"bytes,3,opt,name=watch,proto3" json:"watch,omitempty"`
+	Untracked     bool                   `protobuf:"varint,4,opt,name=untracked,proto3" json:"untracked,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Playback) Reset() {
+	*x = Playback{}
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Playback) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Playback) ProtoMessage() {}
+
+func (x *Playback) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Playback.ProtoReflect.Descriptor instead.
+func (*Playback) Descriptor() ([]byte, []int) {
+	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *Playback) GetUrl() string {
 	if x != nil {
 		return x.Url
 	}
 	return ""
 }
 
-func (x *Stream) GetExpireAt() int64 {
+func (x *Playback) GetExpiresAt() int64 {
 	if x != nil {
-		return x.ExpireAt
+		return x.ExpiresAt
 	}
 	return 0
 }
 
-func (x *Stream) GetChannel() *Channel {
+func (x *Playback) GetWatch() *WatchState {
 	if x != nil {
-		return x.Channel
+		return x.Watch
 	}
 	return nil
 }
 
-// 当前可访问的直播流。
-type StreamList struct {
-	state                  protoimpl.MessageState `protogen:"open.v1"`
-	Streams                []*Stream              `protobuf:"bytes,1,rep,name=streams,proto3" json:"streams,omitempty"`
-	PlaybackNotAfterUnixMS *int64                 `protobuf:"varint,2,opt,name=playbackNotAfterUnixMS,proto3,oneof" json:"playbackNotAfterUnixMS,omitempty"`
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
-}
-
-func (x *StreamList) Reset() {
-	*x = StreamList{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[21]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *StreamList) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*StreamList) ProtoMessage() {}
-
-func (x *StreamList) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[21]
+func (x *Playback) GetUntracked() bool {
 	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use StreamList.ProtoReflect.Descriptor instead.
-func (*StreamList) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{21}
-}
-
-func (x *StreamList) GetStreams() []*Stream {
-	if x != nil {
-		return x.Streams
-	}
-	return nil
-}
-
-func (x *StreamList) GetPlaybackNotAfterUnixMS() int64 {
-	if x != nil && x.PlaybackNotAfterUnixMS != nil {
-		return *x.PlaybackNotAfterUnixMS
-	}
-	return 0
-}
-
-// 按课次分页查询可见留言。
-type CommentFilter struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	LessonID      string                 `protobuf:"bytes,1,opt,name=lessonID,proto3" json:"lessonID,omitempty"`
-	Page          *int32                 `protobuf:"varint,2,opt,name=page,proto3,oneof" json:"page,omitempty"`
-	PageSize      *int32                 `protobuf:"varint,3,opt,name=pageSize,proto3,oneof" json:"pageSize,omitempty"`
-	SortOrder     []*SortField           `protobuf:"bytes,4,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
-	ContentLike   *string                `protobuf:"bytes,5,opt,name=contentLike,proto3,oneof" json:"contentLike,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *CommentFilter) Reset() {
-	*x = CommentFilter{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[22]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CommentFilter) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CommentFilter) ProtoMessage() {}
-
-func (x *CommentFilter) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[22]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CommentFilter.ProtoReflect.Descriptor instead.
-func (*CommentFilter) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{22}
-}
-
-func (x *CommentFilter) GetLessonID() string {
-	if x != nil {
-		return x.LessonID
-	}
-	return ""
-}
-
-func (x *CommentFilter) GetPage() int32 {
-	if x != nil && x.Page != nil {
-		return *x.Page
-	}
-	return 0
-}
-
-func (x *CommentFilter) GetPageSize() int32 {
-	if x != nil && x.PageSize != nil {
-		return *x.PageSize
-	}
-	return 0
-}
-
-func (x *CommentFilter) GetSortOrder() []*SortField {
-	if x != nil {
-		return x.SortOrder
-	}
-	return nil
-}
-
-func (x *CommentFilter) GetContentLike() string {
-	if x != nil && x.ContentLike != nil {
-		return *x.ContentLike
-	}
-	return ""
-}
-
-// 员工在可访问课次留言。
-type AddCommentRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	LessonID      string                 `protobuf:"bytes,1,opt,name=lessonID,proto3" json:"lessonID,omitempty"`
-	Content       string                 `protobuf:"bytes,2,opt,name=content,proto3" json:"content,omitempty"`
-	ActorName     *string                `protobuf:"bytes,3,opt,name=actorName,proto3,oneof" json:"actorName,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *AddCommentRequest) Reset() {
-	*x = AddCommentRequest{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[23]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AddCommentRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AddCommentRequest) ProtoMessage() {}
-
-func (x *AddCommentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[23]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AddCommentRequest.ProtoReflect.Descriptor instead.
-func (*AddCommentRequest) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{23}
-}
-
-func (x *AddCommentRequest) GetLessonID() string {
-	if x != nil {
-		return x.LessonID
-	}
-	return ""
-}
-
-func (x *AddCommentRequest) GetContent() string {
-	if x != nil {
-		return x.Content
-	}
-	return ""
-}
-
-func (x *AddCommentRequest) GetActorName() string {
-	if x != nil && x.ActorName != nil {
-		return *x.ActorName
-	}
-	return ""
-}
-
-// 课次留言及发言时的单位。
-type Comment struct {
-	state           protoimpl.MessageState `protogen:"open.v1"`
-	Id              string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	LessonID        string                 `protobuf:"bytes,2,opt,name=lessonID,proto3" json:"lessonID,omitempty"`
-	StaffID         string                 `protobuf:"bytes,3,opt,name=staffID,proto3" json:"staffID,omitempty"`
-	StaffTenantID   string                 `protobuf:"bytes,4,opt,name=staffTenantID,proto3" json:"staffTenantID,omitempty"`
-	StaffNameSnap   *string                `protobuf:"bytes,5,opt,name=staffNameSnap,proto3,oneof" json:"staffNameSnap,omitempty"`
-	StaffAvatarSnap *string                `protobuf:"bytes,6,opt,name=staffAvatarSnap,proto3,oneof" json:"staffAvatarSnap,omitempty"`
-	Content         string                 `protobuf:"bytes,7,opt,name=content,proto3" json:"content,omitempty"`
-	Switch          *bool                  `protobuf:"varint,8,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
-	CreateTime      *int64                 `protobuf:"varint,9,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
-	UpdateTime      *int64                 `protobuf:"varint,10,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
-	CreatorByStaff  *string                `protobuf:"bytes,11,opt,name=creatorByStaff,proto3,oneof" json:"creatorByStaff,omitempty"`
-	CreatorName     *string                `protobuf:"bytes,12,opt,name=creatorName,proto3,oneof" json:"creatorName,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
-}
-
-func (x *Comment) Reset() {
-	*x = Comment{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[24]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Comment) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Comment) ProtoMessage() {}
-
-func (x *Comment) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[24]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Comment.ProtoReflect.Descriptor instead.
-func (*Comment) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{24}
-}
-
-func (x *Comment) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *Comment) GetLessonID() string {
-	if x != nil {
-		return x.LessonID
-	}
-	return ""
-}
-
-func (x *Comment) GetStaffID() string {
-	if x != nil {
-		return x.StaffID
-	}
-	return ""
-}
-
-func (x *Comment) GetStaffTenantID() string {
-	if x != nil {
-		return x.StaffTenantID
-	}
-	return ""
-}
-
-func (x *Comment) GetStaffNameSnap() string {
-	if x != nil && x.StaffNameSnap != nil {
-		return *x.StaffNameSnap
-	}
-	return ""
-}
-
-func (x *Comment) GetStaffAvatarSnap() string {
-	if x != nil && x.StaffAvatarSnap != nil {
-		return *x.StaffAvatarSnap
-	}
-	return ""
-}
-
-func (x *Comment) GetContent() string {
-	if x != nil {
-		return x.Content
-	}
-	return ""
-}
-
-func (x *Comment) GetSwitch() bool {
-	if x != nil && x.Switch != nil {
-		return *x.Switch
+		return x.Untracked
 	}
 	return false
 }
 
-func (x *Comment) GetCreateTime() int64 {
-	if x != nil && x.CreateTime != nil {
-		return *x.CreateTime
-	}
-	return 0
-}
-
-func (x *Comment) GetUpdateTime() int64 {
-	if x != nil && x.UpdateTime != nil {
-		return *x.UpdateTime
-	}
-	return 0
-}
-
-func (x *Comment) GetCreatorByStaff() string {
-	if x != nil && x.CreatorByStaff != nil {
-		return *x.CreatorByStaff
-	}
-	return ""
-}
-
-func (x *Comment) GetCreatorName() string {
-	if x != nil && x.CreatorName != nil {
-		return *x.CreatorName
-	}
-	return ""
-}
-
-// 分页留言列表。
-type CommentPage struct {
+type WatchEvent struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*Comment             `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	Count         *int64                 `protobuf:"varint,2,opt,name=count,proto3,oneof" json:"count,omitempty"`
-	Page          *int32                 `protobuf:"varint,3,opt,name=page,proto3,oneof" json:"page,omitempty"`
-	PageSize      *int32                 `protobuf:"varint,4,opt,name=pageSize,proto3,oneof" json:"pageSize,omitempty"`
-	TotalPages    *int32                 `protobuf:"varint,5,opt,name=totalPages,proto3,oneof" json:"totalPages,omitempty"`
+	Key           *LessonKey             `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Ticket        string                 `protobuf:"bytes,2,opt,name=ticket,proto3" json:"ticket,omitempty"`
+	Signal        string                 `protobuf:"bytes,3,opt,name=signal,proto3" json:"signal,omitempty"`
+	CommandID     string                 `protobuf:"bytes,4,opt,name=commandID,proto3" json:"commandID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *CommentPage) Reset() {
-	*x = CommentPage{}
+func (x *WatchEvent) Reset() {
+	*x = WatchEvent{}
 	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *CommentPage) String() string {
+func (x *WatchEvent) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*CommentPage) ProtoMessage() {}
+func (*WatchEvent) ProtoMessage() {}
 
-func (x *CommentPage) ProtoReflect() protoreflect.Message {
+func (x *WatchEvent) ProtoReflect() protoreflect.Message {
 	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -2353,605 +2008,65 @@ func (x *CommentPage) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use CommentPage.ProtoReflect.Descriptor instead.
-func (*CommentPage) Descriptor() ([]byte, []int) {
+// Deprecated: Use WatchEvent.ProtoReflect.Descriptor instead.
+func (*WatchEvent) Descriptor() ([]byte, []int) {
 	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{25}
 }
 
-func (x *CommentPage) GetData() []*Comment {
+func (x *WatchEvent) GetKey() *LessonKey {
 	if x != nil {
-		return x.Data
+		return x.Key
 	}
 	return nil
 }
 
-func (x *CommentPage) GetCount() int64 {
-	if x != nil && x.Count != nil {
-		return *x.Count
-	}
-	return 0
-}
-
-func (x *CommentPage) GetPage() int32 {
-	if x != nil && x.Page != nil {
-		return *x.Page
-	}
-	return 0
-}
-
-func (x *CommentPage) GetPageSize() int32 {
-	if x != nil && x.PageSize != nil {
-		return *x.PageSize
-	}
-	return 0
-}
-
-func (x *CommentPage) GetTotalPages() int32 {
-	if x != nil && x.TotalPages != nil {
-		return *x.TotalPages
-	}
-	return 0
-}
-
-// 打开观看会话，重试复用原幂等键。
-type OpenSessionRequest struct {
-	state                       protoimpl.MessageState `protogen:"open.v1"`
-	LessonID                    string                 `protobuf:"bytes,1,opt,name=lessonID,proto3" json:"lessonID,omitempty"`
-	OpenIdempotencyKey          string                 `protobuf:"bytes,2,opt,name=openIdempotencyKey,proto3" json:"openIdempotencyKey,omitempty"`
-	AuthorizationNotAfterUnixMS int64                  `protobuf:"varint,3,opt,name=authorizationNotAfterUnixMS,proto3" json:"authorizationNotAfterUnixMS,omitempty"`
-	ActorName                   *string                `protobuf:"bytes,4,opt,name=actorName,proto3,oneof" json:"actorName,omitempty"`
-	unknownFields               protoimpl.UnknownFields
-	sizeCache                   protoimpl.SizeCache
-}
-
-func (x *OpenSessionRequest) Reset() {
-	*x = OpenSessionRequest{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[26]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *OpenSessionRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*OpenSessionRequest) ProtoMessage() {}
-
-func (x *OpenSessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[26]
+func (x *WatchEvent) GetTicket() string {
 	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use OpenSessionRequest.ProtoReflect.Descriptor instead.
-func (*OpenSessionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{26}
-}
-
-func (x *OpenSessionRequest) GetLessonID() string {
-	if x != nil {
-		return x.LessonID
+		return x.Ticket
 	}
 	return ""
 }
 
-func (x *OpenSessionRequest) GetOpenIdempotencyKey() string {
-	if x != nil {
-		return x.OpenIdempotencyKey
-	}
-	return ""
-}
-
-func (x *OpenSessionRequest) GetAuthorizationNotAfterUnixMS() int64 {
-	if x != nil {
-		return x.AuthorizationNotAfterUnixMS
-	}
-	return 0
-}
-
-func (x *OpenSessionRequest) GetActorName() string {
-	if x != nil && x.ActorName != nil {
-		return *x.ActorName
-	}
-	return ""
-}
-
-// 观看会话的路由信息。
-type SessionRoute struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Version       string                 `protobuf:"bytes,1,opt,name=version,proto3" json:"version,omitempty"`
-	Shard         *uint32                `protobuf:"varint,2,opt,name=shard,proto3,oneof" json:"shard,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *SessionRoute) Reset() {
-	*x = SessionRoute{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[27]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *SessionRoute) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*SessionRoute) ProtoMessage() {}
-
-func (x *SessionRoute) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[27]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use SessionRoute.ProtoReflect.Descriptor instead.
-func (*SessionRoute) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{27}
-}
-
-func (x *SessionRoute) GetVersion() string {
-	if x != nil {
-		return x.Version
-	}
-	return ""
-}
-
-func (x *SessionRoute) GetShard() uint32 {
-	if x != nil && x.Shard != nil {
-		return *x.Shard
-	}
-	return 0
-}
-
-// 观看会话凭据和授权截止时间。
-type Session struct {
-	state                       protoimpl.MessageState `protogen:"open.v1"`
-	SessionID                   string                 `protobuf:"bytes,1,opt,name=sessionID,proto3" json:"sessionID,omitempty"`
-	Route                       *SessionRoute          `protobuf:"bytes,2,opt,name=route,proto3" json:"route,omitempty"`
-	Fence                       string                 `protobuf:"bytes,3,opt,name=fence,proto3" json:"fence,omitempty"`
-	Nonce                       string                 `protobuf:"bytes,4,opt,name=nonce,proto3" json:"nonce,omitempty"`
-	NextSequence                uint64                 `protobuf:"varint,5,opt,name=nextSequence,proto3" json:"nextSequence,omitempty"`
-	HeartbeatMS                 int64                  `protobuf:"varint,6,opt,name=heartbeatMS,proto3" json:"heartbeatMS,omitempty"`
-	MaxGapMS                    int64                  `protobuf:"varint,7,opt,name=maxGapMS,proto3" json:"maxGapMS,omitempty"`
-	IdleMS                      int64                  `protobuf:"varint,8,opt,name=idleMS,proto3" json:"idleMS,omitempty"`
-	SessionHardDeadlineUnixMS   int64                  `protobuf:"varint,9,opt,name=sessionHardDeadlineUnixMS,proto3" json:"sessionHardDeadlineUnixMS,omitempty"`
-	AuthorizationNotAfterUnixMS int64                  `protobuf:"varint,10,opt,name=authorizationNotAfterUnixMS,proto3" json:"authorizationNotAfterUnixMS,omitempty"`
-	OpenRetryUntilUnixMS        int64                  `protobuf:"varint,11,opt,name=openRetryUntilUnixMS,proto3" json:"openRetryUntilUnixMS,omitempty"`
-	OpenedAtUnixMS              int64                  `protobuf:"varint,12,opt,name=openedAtUnixMS,proto3" json:"openedAtUnixMS,omitempty"`
-	unknownFields               protoimpl.UnknownFields
-	sizeCache                   protoimpl.SizeCache
-}
-
-func (x *Session) Reset() {
-	*x = Session{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[28]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Session) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Session) ProtoMessage() {}
-
-func (x *Session) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[28]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Session.ProtoReflect.Descriptor instead.
-func (*Session) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{28}
-}
-
-func (x *Session) GetSessionID() string {
-	if x != nil {
-		return x.SessionID
-	}
-	return ""
-}
-
-func (x *Session) GetRoute() *SessionRoute {
-	if x != nil {
-		return x.Route
-	}
-	return nil
-}
-
-func (x *Session) GetFence() string {
-	if x != nil {
-		return x.Fence
-	}
-	return ""
-}
-
-func (x *Session) GetNonce() string {
-	if x != nil {
-		return x.Nonce
-	}
-	return ""
-}
-
-func (x *Session) GetNextSequence() uint64 {
-	if x != nil {
-		return x.NextSequence
-	}
-	return 0
-}
-
-func (x *Session) GetHeartbeatMS() int64 {
-	if x != nil {
-		return x.HeartbeatMS
-	}
-	return 0
-}
-
-func (x *Session) GetMaxGapMS() int64 {
-	if x != nil {
-		return x.MaxGapMS
-	}
-	return 0
-}
-
-func (x *Session) GetIdleMS() int64 {
-	if x != nil {
-		return x.IdleMS
-	}
-	return 0
-}
-
-func (x *Session) GetSessionHardDeadlineUnixMS() int64 {
-	if x != nil {
-		return x.SessionHardDeadlineUnixMS
-	}
-	return 0
-}
-
-func (x *Session) GetAuthorizationNotAfterUnixMS() int64 {
-	if x != nil {
-		return x.AuthorizationNotAfterUnixMS
-	}
-	return 0
-}
-
-func (x *Session) GetOpenRetryUntilUnixMS() int64 {
-	if x != nil {
-		return x.OpenRetryUntilUnixMS
-	}
-	return 0
-}
-
-func (x *Session) GetOpenedAtUnixMS() int64 {
-	if x != nil {
-		return x.OpenedAtUnixMS
-	}
-	return 0
-}
-
-// 上报有序观看信号。
-type SignalRequest struct {
-	state                  protoimpl.MessageState `protogen:"open.v1"`
-	SessionID              string                 `protobuf:"bytes,1,opt,name=sessionID,proto3" json:"sessionID,omitempty"`
-	Route                  *SessionRoute          `protobuf:"bytes,2,opt,name=route,proto3" json:"route,omitempty"`
-	Fence                  string                 `protobuf:"bytes,3,opt,name=fence,proto3" json:"fence,omitempty"`
-	Sequence               uint64                 `protobuf:"varint,4,opt,name=sequence,proto3" json:"sequence,omitempty"`
-	Nonce                  string                 `protobuf:"bytes,5,opt,name=nonce,proto3" json:"nonce,omitempty"`
-	Signal                 string                 `protobuf:"bytes,6,opt,name=signal,proto3" json:"signal,omitempty"`
-	ProgressOffset         *int64                 `protobuf:"varint,7,opt,name=progressOffset,proto3,oneof" json:"progressOffset,omitempty"`
-	ClientOccurredAtUnixMS *int64                 `protobuf:"varint,8,opt,name=clientOccurredAtUnixMS,proto3,oneof" json:"clientOccurredAtUnixMS,omitempty"`
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
-}
-
-func (x *SignalRequest) Reset() {
-	*x = SignalRequest{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[29]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *SignalRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*SignalRequest) ProtoMessage() {}
-
-func (x *SignalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[29]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use SignalRequest.ProtoReflect.Descriptor instead.
-func (*SignalRequest) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{29}
-}
-
-func (x *SignalRequest) GetSessionID() string {
-	if x != nil {
-		return x.SessionID
-	}
-	return ""
-}
-
-func (x *SignalRequest) GetRoute() *SessionRoute {
-	if x != nil {
-		return x.Route
-	}
-	return nil
-}
-
-func (x *SignalRequest) GetFence() string {
-	if x != nil {
-		return x.Fence
-	}
-	return ""
-}
-
-func (x *SignalRequest) GetSequence() uint64 {
-	if x != nil {
-		return x.Sequence
-	}
-	return 0
-}
-
-func (x *SignalRequest) GetNonce() string {
-	if x != nil {
-		return x.Nonce
-	}
-	return ""
-}
-
-func (x *SignalRequest) GetSignal() string {
+func (x *WatchEvent) GetSignal() string {
 	if x != nil {
 		return x.Signal
 	}
 	return ""
 }
 
-func (x *SignalRequest) GetProgressOffset() int64 {
-	if x != nil && x.ProgressOffset != nil {
-		return *x.ProgressOffset
-	}
-	return 0
-}
-
-func (x *SignalRequest) GetClientOccurredAtUnixMS() int64 {
-	if x != nil && x.ClientOccurredAtUnixMS != nil {
-		return *x.ClientOccurredAtUnixMS
-	}
-	return 0
-}
-
-// 关闭会话并记录幂等回执。
-type CloseSessionRequest struct {
-	state               protoimpl.MessageState `protogen:"open.v1"`
-	SessionID           string                 `protobuf:"bytes,1,opt,name=sessionID,proto3" json:"sessionID,omitempty"`
-	Route               *SessionRoute          `protobuf:"bytes,2,opt,name=route,proto3" json:"route,omitempty"`
-	Fence               string                 `protobuf:"bytes,3,opt,name=fence,proto3" json:"fence,omitempty"`
-	Sequence            uint64                 `protobuf:"varint,4,opt,name=sequence,proto3" json:"sequence,omitempty"`
-	Nonce               string                 `protobuf:"bytes,5,opt,name=nonce,proto3" json:"nonce,omitempty"`
-	CloseIdempotencyKey string                 `protobuf:"bytes,6,opt,name=closeIdempotencyKey,proto3" json:"closeIdempotencyKey,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
-}
-
-func (x *CloseSessionRequest) Reset() {
-	*x = CloseSessionRequest{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[30]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CloseSessionRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CloseSessionRequest) ProtoMessage() {}
-
-func (x *CloseSessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[30]
+func (x *WatchEvent) GetCommandID() string {
 	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CloseSessionRequest.ProtoReflect.Descriptor instead.
-func (*CloseSessionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{30}
-}
-
-func (x *CloseSessionRequest) GetSessionID() string {
-	if x != nil {
-		return x.SessionID
+		return x.CommandID
 	}
 	return ""
 }
 
-func (x *CloseSessionRequest) GetRoute() *SessionRoute {
-	if x != nil {
-		return x.Route
-	}
-	return nil
-}
-
-func (x *CloseSessionRequest) GetFence() string {
-	if x != nil {
-		return x.Fence
-	}
-	return ""
-}
-
-func (x *CloseSessionRequest) GetSequence() uint64 {
-	if x != nil {
-		return x.Sequence
-	}
-	return 0
-}
-
-func (x *CloseSessionRequest) GetNonce() string {
-	if x != nil {
-		return x.Nonce
-	}
-	return ""
-}
-
-func (x *CloseSessionRequest) GetCloseIdempotencyKey() string {
-	if x != nil {
-		return x.CloseIdempotencyKey
-	}
-	return ""
-}
-
-// 观看信号回执，重复信号返回同一结果。
-type Receipt struct {
-	state                    protoimpl.MessageState `protogen:"open.v1"`
-	Decision                 string                 `protobuf:"bytes,1,opt,name=decision,proto3" json:"decision,omitempty"`
-	NewNonce                 string                 `protobuf:"bytes,2,opt,name=newNonce,proto3" json:"newNonce,omitempty"`
-	NextSequence             uint64                 `protobuf:"varint,3,opt,name=nextSequence,proto3" json:"nextSequence,omitempty"`
-	AcceptedDeltaMS          *int64                 `protobuf:"varint,4,opt,name=acceptedDeltaMS,proto3,oneof" json:"acceptedDeltaMS,omitempty"`
-	HotAcceptedDurationMS    *int64                 `protobuf:"varint,5,opt,name=hotAcceptedDurationMS,proto3,oneof" json:"hotAcceptedDurationMS,omitempty"`
-	PersistedThroughSequence uint64                 `protobuf:"varint,6,opt,name=persistedThroughSequence,proto3" json:"persistedThroughSequence,omitempty"`
-	ServerTimeUnixMS         int64                  `protobuf:"varint,7,opt,name=serverTimeUnixMS,proto3" json:"serverTimeUnixMS,omitempty"`
-	unknownFields            protoimpl.UnknownFields
-	sizeCache                protoimpl.SizeCache
-}
-
-func (x *Receipt) Reset() {
-	*x = Receipt{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[31]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Receipt) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Receipt) ProtoMessage() {}
-
-func (x *Receipt) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[31]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Receipt.ProtoReflect.Descriptor instead.
-func (*Receipt) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{31}
-}
-
-func (x *Receipt) GetDecision() string {
-	if x != nil {
-		return x.Decision
-	}
-	return ""
-}
-
-func (x *Receipt) GetNewNonce() string {
-	if x != nil {
-		return x.NewNonce
-	}
-	return ""
-}
-
-func (x *Receipt) GetNextSequence() uint64 {
-	if x != nil {
-		return x.NextSequence
-	}
-	return 0
-}
-
-func (x *Receipt) GetAcceptedDeltaMS() int64 {
-	if x != nil && x.AcceptedDeltaMS != nil {
-		return *x.AcceptedDeltaMS
-	}
-	return 0
-}
-
-func (x *Receipt) GetHotAcceptedDurationMS() int64 {
-	if x != nil && x.HotAcceptedDurationMS != nil {
-		return *x.HotAcceptedDurationMS
-	}
-	return 0
-}
-
-func (x *Receipt) GetPersistedThroughSequence() uint64 {
-	if x != nil {
-		return x.PersistedThroughSequence
-	}
-	return 0
-}
-
-func (x *Receipt) GetServerTimeUnixMS() int64 {
-	if x != nil {
-		return x.ServerTimeUnixMS
-	}
-	return 0
-}
-
-// 课次观看名册筛选。
-type ParticipantFilter struct {
+type WatchState struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	LessonID      string                 `protobuf:"bytes,1,opt,name=lessonID,proto3" json:"lessonID,omitempty"`
-	PageSize      *int32                 `protobuf:"varint,2,opt,name=pageSize,proto3,oneof" json:"pageSize,omitempty"`
-	Cursor        *string                `protobuf:"bytes,3,opt,name=cursor,proto3,oneof" json:"cursor,omitempty"`
+	Ticket        string                 `protobuf:"bytes,1,opt,name=ticket,proto3" json:"ticket,omitempty"`
+	HeartbeatMS   int64                  `protobuf:"varint,2,opt,name=heartbeatMS,proto3" json:"heartbeatMS,omitempty"`
+	DurationMS    int64                  `protobuf:"varint,3,opt,name=durationMS,proto3" json:"durationMS,omitempty"`
+	Terminal      bool                   `protobuf:"varint,4,opt,name=terminal,proto3" json:"terminal,omitempty"`
+	RefreshAt     int64                  `protobuf:"varint,5,opt,name=refreshAt,proto3" json:"refreshAt,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ParticipantFilter) Reset() {
-	*x = ParticipantFilter{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[32]
+func (x *WatchState) Reset() {
+	*x = WatchState{}
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *ParticipantFilter) String() string {
+func (x *WatchState) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ParticipantFilter) ProtoMessage() {}
+func (*WatchState) ProtoMessage() {}
 
-func (x *ParticipantFilter) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[32]
+func (x *WatchState) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2962,192 +2077,70 @@ func (x *ParticipantFilter) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ParticipantFilter.ProtoReflect.Descriptor instead.
-func (*ParticipantFilter) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{32}
+// Deprecated: Use WatchState.ProtoReflect.Descriptor instead.
+func (*WatchState) Descriptor() ([]byte, []int) {
+	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{26}
 }
 
-func (x *ParticipantFilter) GetLessonID() string {
+func (x *WatchState) GetTicket() string {
 	if x != nil {
-		return x.LessonID
+		return x.Ticket
 	}
 	return ""
 }
 
-func (x *ParticipantFilter) GetPageSize() int32 {
-	if x != nil && x.PageSize != nil {
-		return *x.PageSize
+func (x *WatchState) GetHeartbeatMS() int64 {
+	if x != nil {
+		return x.HeartbeatMS
 	}
 	return 0
 }
 
-func (x *ParticipantFilter) GetCursor() string {
-	if x != nil && x.Cursor != nil {
-		return *x.Cursor
-	}
-	return ""
-}
-
-// 按课次和发言人读取讨论。
-type DiscussionFilter struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	LessonID      string                 `protobuf:"bytes,1,opt,name=lessonID,proto3" json:"lessonID,omitempty"`
-	PageSize      *int32                 `protobuf:"varint,2,opt,name=pageSize,proto3,oneof" json:"pageSize,omitempty"`
-	Cursor        *string                `protobuf:"bytes,3,opt,name=cursor,proto3,oneof" json:"cursor,omitempty"`
-	Source        string                 `protobuf:"bytes,4,opt,name=source,proto3" json:"source,omitempty"`
-	ParticipantID *string                `protobuf:"bytes,5,opt,name=participantID,proto3,oneof" json:"participantID,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *DiscussionFilter) Reset() {
-	*x = DiscussionFilter{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[33]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *DiscussionFilter) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*DiscussionFilter) ProtoMessage() {}
-
-func (x *DiscussionFilter) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[33]
+func (x *WatchState) GetDurationMS() int64 {
 	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use DiscussionFilter.ProtoReflect.Descriptor instead.
-func (*DiscussionFilter) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{33}
-}
-
-func (x *DiscussionFilter) GetLessonID() string {
-	if x != nil {
-		return x.LessonID
-	}
-	return ""
-}
-
-func (x *DiscussionFilter) GetPageSize() int32 {
-	if x != nil && x.PageSize != nil {
-		return *x.PageSize
+		return x.DurationMS
 	}
 	return 0
 }
 
-func (x *DiscussionFilter) GetCursor() string {
-	if x != nil && x.Cursor != nil {
-		return *x.Cursor
-	}
-	return ""
-}
-
-func (x *DiscussionFilter) GetSource() string {
+func (x *WatchState) GetTerminal() bool {
 	if x != nil {
-		return x.Source
-	}
-	return ""
-}
-
-func (x *DiscussionFilter) GetParticipantID() string {
-	if x != nil && x.ParticipantID != nil {
-		return *x.ParticipantID
-	}
-	return ""
-}
-
-// 导出观看记录须确认审计。
-type ExportRequest struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	LessonID       string                 `protobuf:"bytes,1,opt,name=lessonID,proto3" json:"lessonID,omitempty"`
-	AuditConfirmed bool                   `protobuf:"varint,2,opt,name=auditConfirmed,proto3" json:"auditConfirmed,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
-}
-
-func (x *ExportRequest) Reset() {
-	*x = ExportRequest{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[34]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ExportRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ExportRequest) ProtoMessage() {}
-
-func (x *ExportRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[34]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ExportRequest.ProtoReflect.Descriptor instead.
-func (*ExportRequest) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{34}
-}
-
-func (x *ExportRequest) GetLessonID() string {
-	if x != nil {
-		return x.LessonID
-	}
-	return ""
-}
-
-func (x *ExportRequest) GetAuditConfirmed() bool {
-	if x != nil {
-		return x.AuditConfirmed
+		return x.Terminal
 	}
 	return false
 }
 
-// 按单位和员工聚合的观看记录。
-type Participant struct {
-	state                  protoimpl.MessageState `protogen:"open.v1"`
-	StaffTenantID          string                 `protobuf:"bytes,1,opt,name=staffTenantID,proto3" json:"staffTenantID,omitempty"`
-	StaffID                string                 `protobuf:"bytes,2,opt,name=staffID,proto3" json:"staffID,omitempty"`
-	DisplayName            string                 `protobuf:"bytes,3,opt,name=displayName,proto3" json:"displayName,omitempty"`
-	AsOfUnixMS             int64                  `protobuf:"varint,4,opt,name=asOfUnixMS,proto3" json:"asOfUnixMS,omitempty"`
-	Revision               int64                  `protobuf:"varint,5,opt,name=revision,proto3" json:"revision,omitempty"`
-	UniqueDurationComplete bool                   `protobuf:"varint,6,opt,name=uniqueDurationComplete,proto3" json:"uniqueDurationComplete,omitempty"`
-	AcceptedDurationMS     *int64                 `protobuf:"varint,7,opt,name=acceptedDurationMS,proto3,oneof" json:"acceptedDurationMS,omitempty"`
-	SessionCount           int64                  `protobuf:"varint,8,opt,name=sessionCount,proto3" json:"sessionCount,omitempty"`
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
+func (x *WatchState) GetRefreshAt() int64 {
+	if x != nil {
+		return x.RefreshAt
+	}
+	return 0
 }
 
-func (x *Participant) Reset() {
-	*x = Participant{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[35]
+type WatchQuery struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Key           *LessonKey             `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Cursor        string                 `protobuf:"bytes,2,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	PageSize      int32                  `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WatchQuery) Reset() {
+	*x = WatchQuery{}
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *Participant) String() string {
+func (x *WatchQuery) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*Participant) ProtoMessage() {}
+func (*WatchQuery) ProtoMessage() {}
 
-func (x *Participant) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[35]
+func (x *WatchQuery) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3158,92 +2151,147 @@ func (x *Participant) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use Participant.ProtoReflect.Descriptor instead.
-func (*Participant) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{35}
+// Deprecated: Use WatchQuery.ProtoReflect.Descriptor instead.
+func (*WatchQuery) Descriptor() ([]byte, []int) {
+	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{27}
 }
 
-func (x *Participant) GetStaffTenantID() string {
+func (x *WatchQuery) GetKey() *LessonKey {
 	if x != nil {
-		return x.StaffTenantID
+		return x.Key
+	}
+	return nil
+}
+
+func (x *WatchQuery) GetCursor() string {
+	if x != nil {
+		return x.Cursor
 	}
 	return ""
 }
 
-func (x *Participant) GetStaffID() string {
+func (x *WatchQuery) GetPageSize() int32 {
 	if x != nil {
-		return x.StaffID
-	}
-	return ""
-}
-
-func (x *Participant) GetDisplayName() string {
-	if x != nil {
-		return x.DisplayName
-	}
-	return ""
-}
-
-func (x *Participant) GetAsOfUnixMS() int64 {
-	if x != nil {
-		return x.AsOfUnixMS
+		return x.PageSize
 	}
 	return 0
 }
 
-func (x *Participant) GetRevision() int64 {
+type WatchRecord struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Key           *LessonKey             `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Title         string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
+	Actor         string                 `protobuf:"bytes,3,opt,name=actor,proto3" json:"actor,omitempty"`
+	DurationMS    int64                  `protobuf:"varint,4,opt,name=durationMS,proto3" json:"durationMS,omitempty"`
+	AsOf          int64                  `protobuf:"varint,5,opt,name=asOf,proto3" json:"asOf,omitempty"`
+	Revision      string                 `protobuf:"bytes,6,opt,name=revision,proto3" json:"revision,omitempty"`
+	Member        bool                   `protobuf:"varint,7,opt,name=member,proto3" json:"member,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WatchRecord) Reset() {
+	*x = WatchRecord{}
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WatchRecord) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WatchRecord) ProtoMessage() {}
+
+func (x *WatchRecord) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WatchRecord.ProtoReflect.Descriptor instead.
+func (*WatchRecord) Descriptor() ([]byte, []int) {
+	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *WatchRecord) GetKey() *LessonKey {
+	if x != nil {
+		return x.Key
+	}
+	return nil
+}
+
+func (x *WatchRecord) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *WatchRecord) GetActor() string {
+	if x != nil {
+		return x.Actor
+	}
+	return ""
+}
+
+func (x *WatchRecord) GetDurationMS() int64 {
+	if x != nil {
+		return x.DurationMS
+	}
+	return 0
+}
+
+func (x *WatchRecord) GetAsOf() int64 {
+	if x != nil {
+		return x.AsOf
+	}
+	return 0
+}
+
+func (x *WatchRecord) GetRevision() string {
 	if x != nil {
 		return x.Revision
 	}
-	return 0
+	return ""
 }
 
-func (x *Participant) GetUniqueDurationComplete() bool {
+func (x *WatchRecord) GetMember() bool {
 	if x != nil {
-		return x.UniqueDurationComplete
+		return x.Member
 	}
 	return false
 }
 
-func (x *Participant) GetAcceptedDurationMS() int64 {
-	if x != nil && x.AcceptedDurationMS != nil {
-		return *x.AcceptedDurationMS
-	}
-	return 0
-}
-
-func (x *Participant) GetSessionCount() int64 {
-	if x != nil {
-		return x.SessionCount
-	}
-	return 0
-}
-
-// 可翻页的观看名册。
-type ParticipantPage struct {
+type WatchPage struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*Participant         `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	Count         *int32                 `protobuf:"varint,2,opt,name=count,proto3,oneof" json:"count,omitempty"`
-	NextCursor    *string                `protobuf:"bytes,3,opt,name=nextCursor,proto3,oneof" json:"nextCursor,omitempty"`
+	Data          []*WatchRecord         `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	NextCursor    string                 `protobuf:"bytes,2,opt,name=nextCursor,proto3" json:"nextCursor,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ParticipantPage) Reset() {
-	*x = ParticipantPage{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[36]
+func (x *WatchPage) Reset() {
+	*x = WatchPage{}
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *ParticipantPage) String() string {
+func (x *WatchPage) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ParticipantPage) ProtoMessage() {}
+func (*WatchPage) ProtoMessage() {}
 
-func (x *ParticipantPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[36]
+func (x *WatchPage) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3254,59 +2302,50 @@ func (x *ParticipantPage) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ParticipantPage.ProtoReflect.Descriptor instead.
-func (*ParticipantPage) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{36}
+// Deprecated: Use WatchPage.ProtoReflect.Descriptor instead.
+func (*WatchPage) Descriptor() ([]byte, []int) {
+	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{29}
 }
 
-func (x *ParticipantPage) GetData() []*Participant {
+func (x *WatchPage) GetData() []*WatchRecord {
 	if x != nil {
 		return x.Data
 	}
 	return nil
 }
 
-func (x *ParticipantPage) GetCount() int32 {
-	if x != nil && x.Count != nil {
-		return *x.Count
-	}
-	return 0
-}
-
-func (x *ParticipantPage) GetNextCursor() string {
-	if x != nil && x.NextCursor != nil {
-		return *x.NextCursor
+func (x *WatchPage) GetNextCursor() string {
+	if x != nil {
+		return x.NextCursor
 	}
 	return ""
 }
 
-// 课次统计。
-type EngagementStatistics struct {
-	state                      protoimpl.MessageState `protogen:"open.v1"`
-	ParticipantCount           *int64                 `protobuf:"varint,1,opt,name=participantCount,proto3,oneof" json:"participantCount,omitempty"`
-	IncompleteParticipantCount *int64                 `protobuf:"varint,2,opt,name=incompleteParticipantCount,proto3,oneof" json:"incompleteParticipantCount,omitempty"`
-	TotalSessionCount          *int64                 `protobuf:"varint,3,opt,name=totalSessionCount,proto3,oneof" json:"totalSessionCount,omitempty"`
-	TotalAcceptedDurationMS    *int64                 `protobuf:"varint,4,opt,name=totalAcceptedDurationMS,proto3,oneof" json:"totalAcceptedDurationMS,omitempty"`
-	AverageAcceptedDurationMS  *int64                 `protobuf:"varint,5,opt,name=averageAcceptedDurationMS,proto3,oneof" json:"averageAcceptedDurationMS,omitempty"`
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
+type WatchSummary struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Viewers          int64                  `protobuf:"varint,1,opt,name=viewers,proto3" json:"viewers,omitempty"`
+	DurationMS       int64                  `protobuf:"varint,2,opt,name=durationMS,proto3" json:"durationMS,omitempty"`
+	Members          int64                  `protobuf:"varint,3,opt,name=members,proto3" json:"members,omitempty"`
+	MemberDurationMS int64                  `protobuf:"varint,4,opt,name=memberDurationMS,proto3" json:"memberDurationMS,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
-func (x *EngagementStatistics) Reset() {
-	*x = EngagementStatistics{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[37]
+func (x *WatchSummary) Reset() {
+	*x = WatchSummary{}
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *EngagementStatistics) String() string {
+func (x *WatchSummary) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*EngagementStatistics) ProtoMessage() {}
+func (*WatchSummary) ProtoMessage() {}
 
-func (x *EngagementStatistics) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[37]
+func (x *WatchSummary) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3317,173 +2356,64 @@ func (x *EngagementStatistics) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use EngagementStatistics.ProtoReflect.Descriptor instead.
-func (*EngagementStatistics) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{37}
+// Deprecated: Use WatchSummary.ProtoReflect.Descriptor instead.
+func (*WatchSummary) Descriptor() ([]byte, []int) {
+	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{30}
 }
 
-func (x *EngagementStatistics) GetParticipantCount() int64 {
-	if x != nil && x.ParticipantCount != nil {
-		return *x.ParticipantCount
+func (x *WatchSummary) GetViewers() int64 {
+	if x != nil {
+		return x.Viewers
 	}
 	return 0
 }
 
-func (x *EngagementStatistics) GetIncompleteParticipantCount() int64 {
-	if x != nil && x.IncompleteParticipantCount != nil {
-		return *x.IncompleteParticipantCount
+func (x *WatchSummary) GetDurationMS() int64 {
+	if x != nil {
+		return x.DurationMS
 	}
 	return 0
 }
 
-func (x *EngagementStatistics) GetTotalSessionCount() int64 {
-	if x != nil && x.TotalSessionCount != nil {
-		return *x.TotalSessionCount
+func (x *WatchSummary) GetMembers() int64 {
+	if x != nil {
+		return x.Members
 	}
 	return 0
 }
 
-func (x *EngagementStatistics) GetTotalAcceptedDurationMS() int64 {
-	if x != nil && x.TotalAcceptedDurationMS != nil {
-		return *x.TotalAcceptedDurationMS
+func (x *WatchSummary) GetMemberDurationMS() int64 {
+	if x != nil {
+		return x.MemberDurationMS
 	}
 	return 0
 }
 
-func (x *EngagementStatistics) GetAverageAcceptedDurationMS() int64 {
-	if x != nil && x.AverageAcceptedDurationMS != nil {
-		return *x.AverageAcceptedDurationMS
-	}
-	return 0
-}
-
-// 课次留言或历史群消息。
-type DiscussionMessage struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	Id             string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	StaffTenantID  *string                `protobuf:"bytes,2,opt,name=staffTenantID,proto3,oneof" json:"staffTenantID,omitempty"`
-	StaffID        string                 `protobuf:"bytes,3,opt,name=staffID,proto3" json:"staffID,omitempty"`
-	DisplayName    *string                `protobuf:"bytes,4,opt,name=displayName,proto3,oneof" json:"displayName,omitempty"`
-	Source         string                 `protobuf:"bytes,5,opt,name=source,proto3" json:"source,omitempty"`
-	SendTimeUnixMS int64                  `protobuf:"varint,6,opt,name=sendTimeUnixMS,proto3" json:"sendTimeUnixMS,omitempty"`
-	Content        string                 `protobuf:"bytes,7,opt,name=content,proto3" json:"content,omitempty"`
-	Switch         *bool                  `protobuf:"varint,8,opt,name=switch,proto3,oneof" json:"switch,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
-}
-
-func (x *DiscussionMessage) Reset() {
-	*x = DiscussionMessage{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[38]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *DiscussionMessage) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*DiscussionMessage) ProtoMessage() {}
-
-func (x *DiscussionMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[38]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use DiscussionMessage.ProtoReflect.Descriptor instead.
-func (*DiscussionMessage) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{38}
-}
-
-func (x *DiscussionMessage) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *DiscussionMessage) GetStaffTenantID() string {
-	if x != nil && x.StaffTenantID != nil {
-		return *x.StaffTenantID
-	}
-	return ""
-}
-
-func (x *DiscussionMessage) GetStaffID() string {
-	if x != nil {
-		return x.StaffID
-	}
-	return ""
-}
-
-func (x *DiscussionMessage) GetDisplayName() string {
-	if x != nil && x.DisplayName != nil {
-		return *x.DisplayName
-	}
-	return ""
-}
-
-func (x *DiscussionMessage) GetSource() string {
-	if x != nil {
-		return x.Source
-	}
-	return ""
-}
-
-func (x *DiscussionMessage) GetSendTimeUnixMS() int64 {
-	if x != nil {
-		return x.SendTimeUnixMS
-	}
-	return 0
-}
-
-func (x *DiscussionMessage) GetContent() string {
-	if x != nil {
-		return x.Content
-	}
-	return ""
-}
-
-func (x *DiscussionMessage) GetSwitch() bool {
-	if x != nil && x.Switch != nil {
-		return *x.Switch
-	}
-	return false
-}
-
-// 课次讨论及消息留存范围。
-type DiscussionPage struct {
+type WatchExport struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*DiscussionMessage   `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	Count         *int32                 `protobuf:"varint,2,opt,name=count,proto3,oneof" json:"count,omitempty"`
-	NextCursor    *string                `protobuf:"bytes,3,opt,name=nextCursor,proto3,oneof" json:"nextCursor,omitempty"`
-	HistoryScope  string                 `protobuf:"bytes,4,opt,name=historyScope,proto3" json:"historyScope,omitempty"`
+	OperationID   string                 `protobuf:"bytes,1,opt,name=operationID,proto3" json:"operationID,omitempty"`
+	Staff         []*WatchRecord         `protobuf:"bytes,2,rep,name=staff,proto3" json:"staff,omitempty"`
+	Summary       *WatchSummary          `protobuf:"bytes,3,opt,name=summary,proto3" json:"summary,omitempty"`
+	Comments      []*LessonCommentView   `protobuf:"bytes,4,rep,name=comments,proto3" json:"comments,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *DiscussionPage) Reset() {
-	*x = DiscussionPage{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[39]
+func (x *WatchExport) Reset() {
+	*x = WatchExport{}
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *DiscussionPage) String() string {
+func (x *WatchExport) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*DiscussionPage) ProtoMessage() {}
+func (*WatchExport) ProtoMessage() {}
 
-func (x *DiscussionPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[39]
+func (x *WatchExport) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3494,707 +2424,423 @@ func (x *DiscussionPage) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use DiscussionPage.ProtoReflect.Descriptor instead.
-func (*DiscussionPage) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{39}
+// Deprecated: Use WatchExport.ProtoReflect.Descriptor instead.
+func (*WatchExport) Descriptor() ([]byte, []int) {
+	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{31}
 }
 
-func (x *DiscussionPage) GetData() []*DiscussionMessage {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-func (x *DiscussionPage) GetCount() int32 {
-	if x != nil && x.Count != nil {
-		return *x.Count
-	}
-	return 0
-}
-
-func (x *DiscussionPage) GetNextCursor() string {
-	if x != nil && x.NextCursor != nil {
-		return *x.NextCursor
-	}
-	return ""
-}
-
-func (x *DiscussionPage) GetHistoryScope() string {
-	if x != nil {
-		return x.HistoryScope
-	}
-	return ""
-}
-
-// 导出的观看明细。
-type ExportEntry struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Participant   *Participant           `protobuf:"bytes,1,opt,name=participant,proto3" json:"participant,omitempty"`
-	HasEngagement bool                   `protobuf:"varint,2,opt,name=hasEngagement,proto3" json:"hasEngagement,omitempty"`
-	Disclosed     *bool                  `protobuf:"varint,3,opt,name=disclosed,proto3,oneof" json:"disclosed,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ExportEntry) Reset() {
-	*x = ExportEntry{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[40]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ExportEntry) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ExportEntry) ProtoMessage() {}
-
-func (x *ExportEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[40]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ExportEntry.ProtoReflect.Descriptor instead.
-func (*ExportEntry) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{40}
-}
-
-func (x *ExportEntry) GetParticipant() *Participant {
-	if x != nil {
-		return x.Participant
-	}
-	return nil
-}
-
-func (x *ExportEntry) GetHasEngagement() bool {
-	if x != nil {
-		return x.HasEngagement
-	}
-	return false
-}
-
-func (x *ExportEntry) GetDisclosed() bool {
-	if x != nil && x.Disclosed != nil {
-		return *x.Disclosed
-	}
-	return false
-}
-
-// 带审计回执的课次导出。
-type ExportReply struct {
-	state             protoimpl.MessageState `protogen:"open.v1"`
-	OperationID       string                 `protobuf:"bytes,1,opt,name=operationID,proto3" json:"operationID,omitempty"`
-	GeneratedAtUnixMS int64                  `protobuf:"varint,2,opt,name=generatedAtUnixMS,proto3" json:"generatedAtUnixMS,omitempty"`
-	Data              []*ExportEntry         `protobuf:"bytes,3,rep,name=data,proto3" json:"data,omitempty"`
-	Messages          []*DiscussionMessage   `protobuf:"bytes,4,rep,name=messages,proto3" json:"messages,omitempty"`
-	HistoryScopes     []string               `protobuf:"bytes,5,rep,name=historyScopes,proto3" json:"historyScopes,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
-}
-
-func (x *ExportReply) Reset() {
-	*x = ExportReply{}
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[41]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ExportReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ExportReply) ProtoMessage() {}
-
-func (x *ExportReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[41]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ExportReply.ProtoReflect.Descriptor instead.
-func (*ExportReply) Descriptor() ([]byte, []int) {
-	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{41}
-}
-
-func (x *ExportReply) GetOperationID() string {
+func (x *WatchExport) GetOperationID() string {
 	if x != nil {
 		return x.OperationID
 	}
 	return ""
 }
 
-func (x *ExportReply) GetGeneratedAtUnixMS() int64 {
+func (x *WatchExport) GetStaff() []*WatchRecord {
 	if x != nil {
-		return x.GeneratedAtUnixMS
+		return x.Staff
+	}
+	return nil
+}
+
+func (x *WatchExport) GetSummary() *WatchSummary {
+	if x != nil {
+		return x.Summary
+	}
+	return nil
+}
+
+func (x *WatchExport) GetComments() []*LessonCommentView {
+	if x != nil {
+		return x.Comments
+	}
+	return nil
+}
+
+// 媒体服务必须核验许可归属和修订，禁止以地址替代许可。
+type MediaAccessRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Key           *LessonKey             `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	License       *MediaLicense          `protobuf:"bytes,2,opt,name=license,proto3" json:"license,omitempty"`
+	CreatorID     string                 `protobuf:"bytes,3,opt,name=creatorID,proto3" json:"creatorID,omitempty"`
+	NotAfter      int64                  `protobuf:"varint,4,opt,name=notAfter,proto3" json:"notAfter,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MediaAccessRequest) Reset() {
+	*x = MediaAccessRequest{}
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MediaAccessRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MediaAccessRequest) ProtoMessage() {}
+
+func (x *MediaAccessRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MediaAccessRequest.ProtoReflect.Descriptor instead.
+func (*MediaAccessRequest) Descriptor() ([]byte, []int) {
+	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *MediaAccessRequest) GetKey() *LessonKey {
+	if x != nil {
+		return x.Key
+	}
+	return nil
+}
+
+func (x *MediaAccessRequest) GetLicense() *MediaLicense {
+	if x != nil {
+		return x.License
+	}
+	return nil
+}
+
+func (x *MediaAccessRequest) GetCreatorID() string {
+	if x != nil {
+		return x.CreatorID
+	}
+	return ""
+}
+
+func (x *MediaAccessRequest) GetNotAfter() int64 {
+	if x != nil {
+		return x.NotAfter
 	}
 	return 0
 }
 
-func (x *ExportReply) GetData() []*ExportEntry {
-	if x != nil {
-		return x.Data
-	}
-	return nil
+type MediaAccessReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Allowed       bool                   `protobuf:"varint,1,opt,name=allowed,proto3" json:"allowed,omitempty"`
+	Url           string                 `protobuf:"bytes,2,opt,name=url,proto3" json:"url,omitempty"`
+	ExpiresAt     int64                  `protobuf:"varint,3,opt,name=expiresAt,proto3" json:"expiresAt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ExportReply) GetMessages() []*DiscussionMessage {
-	if x != nil {
-		return x.Messages
-	}
-	return nil
+func (x *MediaAccessReply) Reset() {
+	*x = MediaAccessReply{}
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
 }
 
-func (x *ExportReply) GetHistoryScopes() []string {
+func (x *MediaAccessReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MediaAccessReply) ProtoMessage() {}
+
+func (x *MediaAccessReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_elearning_v1_plus_message_proto_msgTypes[33]
 	if x != nil {
-		return x.HistoryScopes
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
 	}
-	return nil
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MediaAccessReply.ProtoReflect.Descriptor instead.
+func (*MediaAccessReply) Descriptor() ([]byte, []int) {
+	return file_shared_elearning_v1_plus_message_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *MediaAccessReply) GetAllowed() bool {
+	if x != nil {
+		return x.Allowed
+	}
+	return false
+}
+
+func (x *MediaAccessReply) GetUrl() string {
+	if x != nil {
+		return x.Url
+	}
+	return ""
+}
+
+func (x *MediaAccessReply) GetExpiresAt() int64 {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return 0
 }
 
 var File_shared_elearning_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_elearning_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
-	"&shared/elearning/v1/plus_message.proto\x12\x14api.shared.elearning\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\"\xd2\x01\n" +
-	"\vResourceKey\x12\x19\n" +
-	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(@R\x02id\x12)\n" +
-	"\bprovider\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\x80\x01H\x00R\bprovider\x88\x01\x01\x12(\n" +
-	"\bprotocol\x18\x03 \x01(\tB\a\xbaH\x04r\x02(@H\x01R\bprotocol\x88\x01\x01\x12+\n" +
-	"\tsuppliers\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\x80\bH\x02R\tsuppliers\x88\x01\x01B\v\n" +
-	"\t_providerB\v\n" +
-	"\t_protocolB\f\n" +
+	"&shared/elearning/v1/plus_message.proto\x12\x14api.shared.elearning\x1a$apicommon/v1/resource_metadata.proto\"U\n" +
+	"\tCourseKey\x12\x1a\n" +
+	"\btenantID\x18\x01 \x01(\tR\btenantID\x12\x0e\n" +
+	"\x02id\x18\x02 \x01(\tR\x02id\x12\x1c\n" +
+	"\tversionID\x18\x03 \x01(\tR\tversionID\"`\n" +
+	"\tLessonKey\x127\n" +
+	"\x06course\x18\x01 \x01(\v2\x1f.api.shared.elearning.CourseKeyR\x06course\x12\x1a\n" +
+	"\blessonID\x18\x02 \x01(\tR\blessonID\"\x96\x01\n" +
+	"\x0eCourseAudience\x12\x1e\n" +
 	"\n" +
-	"_suppliers\"5\n" +
+	"staffScope\x18\x01 \x01(\tR\n" +
+	"staffScope\x12\x1c\n" +
+	"\ttenantIDs\x18\x02 \x03(\tR\ttenantIDs\x12 \n" +
+	"\vmemberScope\x18\x03 \x01(\tR\vmemberScope\x12$\n" +
+	"\ridentityCodes\x18\x04 \x03(\tR\ridentityCodes\"T\n" +
+	"\fMediaLicense\x12\x18\n" +
+	"\aservice\x18\x01 \x01(\tR\aservice\x12\x0e\n" +
+	"\x02id\x18\x02 \x01(\tR\x02id\x12\x1a\n" +
+	"\brevision\x18\x03 \x01(\tR\brevision\"\xe2\x04\n" +
 	"\n" +
-	"CourseKeys\x12'\n" +
-	"\x03ids\x18\x01 \x03(\tB\x15\xbaH\x12\x92\x01\x0f\b\x01\x10\xc8\x01\x18\x01\"\x06r\x04 \x01(@R\x03ids\"2\n" +
-	"\tLessonKey\x12%\n" +
-	"\blessonID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(@R\blessonID\"R\n" +
-	"\tSortField\x12\x1d\n" +
-	"\x05field\x18\x01 \x01(\tB\a\xbaH\x04r\x02(@R\x05field\x12&\n" +
-	"\x05order\x18\x02 \x01(\tB\x10\xbaH\rr\vR\x03ascR\x04descR\x05order\"\xe1\x0e\n" +
-	"\fCourseFilter\x12$\n" +
-	"\x04page\x18\x01 \x01(\x05B\v\xbaH\b\x1a\x06\x18\xc0\x84=(\x00H\x00R\x04page\x88\x01\x01\x12+\n" +
-	"\bpageSize\x18\x02 \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xc8\x01(\x00H\x01R\bpageSize\x88\x01\x01\x12G\n" +
-	"\tsortOrder\x18\x03 \x03(\v2\x1f.api.shared.elearning.SortFieldB\b\xbaH\x05\x92\x01\x02\x10\n" +
-	"R\tsortOrder\x12(\n" +
-	"\x06offset\x18\x04 \x01(\x05B\v\xbaH\b\x1a\x06\x18\xc0\x84=(\x00H\x02R\x06offset\x88\x01\x01\x12%\n" +
-	"\x05limit\x18\x05 \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xc8\x01(\x00H\x03R\x05limit\x88\x01\x01\x12+\n" +
-	"\ttitleLike\x18\x06 \x01(\tB\b\xbaH\x05r\x03(\x80\bH\x04R\ttitleLike\x88\x01\x01\x12\x1b\n" +
-	"\x06switch\x18\a \x01(\bH\x05R\x06switch\x88\x01\x01\x12\"\n" +
-	"\x05idNot\x18\b \x01(\tB\a\xbaH\x04r\x02(@H\x06R\x05idNot\x88\x01\x01\x127\n" +
+	"LessonView\x12\x1a\n" +
+	"\blessonID\x18\x01 \x01(\tR\blessonID\x12\x14\n" +
+	"\x05title\x18\x02 \x01(\tR\x05title\x12\x12\n" +
+	"\x04kind\x18\x03 \x01(\tR\x04kind\x12\x12\n" +
+	"\x04body\x18\x04 \x01(\tR\x04body\x12 \n" +
+	"\vattachments\x18\x05 \x03(\tR\vattachments\x12\x18\n" +
+	"\astartAt\x18\x06 \x01(\x03R\astartAt\x12\x14\n" +
+	"\x05endAt\x18\a \x01(\x03R\x05endAt\x12\x1f\n" +
+	"\bcomments\x18\b \x01(\bH\x00R\bcomments\x88\x01\x01\x128\n" +
+	"\x05media\x18\t \x01(\v2\".api.shared.elearning.MediaLicenseR\x05media\x12,\n" +
+	"\x11presenterTenantID\x18\n" +
+	" \x01(\tR\x11presenterTenantID\x12 \n" +
+	"\vpresenterID\x18\v \x01(\tR\vpresenterID\x12;\n" +
+	"\bmetadata\x18\f \x01(\v2\x1f.api.apicommon.ResourceMetadataR\bmetadata\x12V\n" +
+	"\ftranslations\x18\r \x03(\v22.api.shared.elearning.LessonView.TranslationsEntryR\ftranslations\x12\x1a\n" +
+	"\bhasMedia\x18\x0e \x01(\bR\bhasMedia\x1a?\n" +
+	"\x11TranslationsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\v\n" +
+	"\t_comments\"A\n" +
+	"\tLessonSet\x124\n" +
+	"\x04data\x18\x01 \x03(\v2 .api.shared.elearning.LessonViewR\x04data\"\xf4\a\n" +
 	"\n" +
-	"attributes\x18\t \x01(\v2\x17.google.protobuf.StructR\n" +
-	"attributes\x12/\n" +
-	"\ttenantIDs\x18\n" +
-	" \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xc8\x01\"\x06r\x04 \x01(@R\ttenantIDs\x12\x1d\n" +
-	"\x02id\x18\v \x01(\tB\b\xbaH\x05r\x03(\x80\x01H\aR\x02id\x88\x01\x01\x12%\n" +
-	"\x04idIn\x18\f \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xc8\x01\"\x06r\x04 \x01(@R\x04idIn\x12%\n" +
-	"\x06module\x18\r \x01(\tB\b\xbaH\x05r\x03(\x80\x01H\bR\x06module\x88\x01\x01\x12-\n" +
-	"\bmoduleIn\x18\x0e \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xc8\x01\"\x06r\x04 \x01(@R\bmoduleIn\x12)\n" +
-	"\bcategory\x18\x0f \x01(\tB\b\xbaH\x05r\x03(\x80\x01H\tR\bcategory\x88\x01\x01\x121\n" +
+	"CourseView\x121\n" +
+	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.CourseKeyR\x03key\x12\x14\n" +
+	"\x05title\x18\x02 \x01(\tR\x05title\x12\x18\n" +
+	"\asummary\x18\x03 \x01(\tR\asummary\x12\x18\n" +
+	"\acontent\x18\x04 \x01(\tR\acontent\x12\x14\n" +
+	"\x05cover\x18\x05 \x01(\tR\x05cover\x12\x1a\n" +
+	"\bcategory\x18\x06 \x01(\tR\bcategory\x12 \n" +
+	"\vattachments\x18\a \x03(\tR\vattachments\x12V\n" +
+	"\ftranslations\x18\b \x03(\v22.api.shared.elearning.CourseView.TranslationsEntryR\ftranslations\x129\n" +
+	"\alessons\x18\t \x01(\v2\x1f.api.shared.elearning.LessonSetR\alessons\x12;\n" +
+	"\bmetadata\x18\n" +
+	" \x01(\v2\x1f.api.apicommon.ResourceMetadataR\bmetadata\x12\x16\n" +
+	"\x06digest\x18\v \x01(\tR\x06digest\x12\x1a\n" +
+	"\brevision\x18\f \x01(\x03R\brevision\x12&\n" +
+	"\x0eaccessRevision\x18\r \x01(\x03R\x0eaccessRevision\x12\x18\n" +
+	"\aenabled\x18\x0e \x01(\bR\aenabled\x12@\n" +
+	"\baudience\x18\x0f \x01(\v2$.api.shared.elearning.CourseAudienceR\baudience\x12\x1a\n" +
+	"\bsourceID\x18\x10 \x01(\tR\bsourceID\x12$\n" +
+	"\rsourceService\x18\x11 \x01(\tR\rsourceService\x12\x1c\n" +
+	"\tcreatorID\x18\x12 \x01(\tR\tcreatorID\x12J\n" +
+	"\vpublication\x18\x13 \x01(\v2(.api.shared.elearning.PublicationReceiptR\vpublication\x12\x14\n" +
+	"\x05views\x18\x14 \x01(\x03R\x05views\x12\x1c\n" +
+	"\tfavorites\x18\x15 \x01(\x03R\tfavorites\x120\n" +
+	"\x13countersUnavailable\x18\x16 \x01(\bR\x13countersUnavailable\x12\x1e\n" +
 	"\n" +
-	"categoryIn\x18\x10 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xc8\x01\"\x06r\x04 \x01(@R\n" +
-	"categoryIn\x12%\n" +
-	"\x06status\x18\x11 \x01(\tB\b\xbaH\x05r\x03(\x80\x01H\n" +
-	"R\x06status\x88\x01\x01\x12-\n" +
-	"\bstatusIn\x18\x12 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xc8\x01\"\x06r\x04 \x01(@R\bstatusIn\x12/\n" +
-	"\vpublisherID\x18\x13 \x01(\tB\b\xbaH\x05r\x03(\x80\x01H\vR\vpublisherID\x88\x01\x01\x127\n" +
-	"\rpublisherIDIn\x18\x14 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xc8\x01\"\x06r\x04 \x01(@R\rpublisherIDIn\x127\n" +
-	"\x0fvisibilityScope\x18\x15 \x01(\tB\b\xbaH\x05r\x03(\x80\x01H\fR\x0fvisibilityScope\x88\x01\x01\x12?\n" +
-	"\x11visibilityScopeIn\x18\x16 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xc8\x01\"\x06r\x04 \x01(@R\x11visibilityScopeIn\x12'\n" +
-	"\fcreateTimeGt\x18\x17 \x01(\x03H\rR\fcreateTimeGt\x88\x01\x01\x12'\n" +
-	"\fcreateTimeLt\x18\x18 \x01(\x03H\x0eR\fcreateTimeLt\x88\x01\x01\x12)\n" +
-	"\rcreateTimeGte\x18\x19 \x01(\x03H\x0fR\rcreateTimeGte\x88\x01\x01\x12)\n" +
-	"\rcreateTimeLte\x18\x1a \x01(\x03H\x10R\rcreateTimeLte\x88\x01\x01\x12'\n" +
-	"\fupdateTimeGt\x18\x1b \x01(\x03H\x11R\fupdateTimeGt\x88\x01\x01\x12'\n" +
-	"\fupdateTimeLt\x18\x1c \x01(\x03H\x12R\fupdateTimeLt\x88\x01\x01\x12)\n" +
-	"\rupdateTimeGte\x18\x1d \x01(\x03H\x13R\rupdateTimeGte\x88\x01\x01\x12)\n" +
-	"\rupdateTimeLte\x18\x1e \x01(\x03H\x14R\rupdateTimeLte\x88\x01\x01\x12%\n" +
-	"\vstartTimeGt\x18\x1f \x01(\x03H\x15R\vstartTimeGt\x88\x01\x01\x12%\n" +
-	"\vstartTimeLt\x18  \x01(\x03H\x16R\vstartTimeLt\x88\x01\x01\x12'\n" +
-	"\fstartTimeGte\x18! \x01(\x03H\x17R\fstartTimeGte\x88\x01\x01\x12'\n" +
-	"\fstartTimeLte\x18\" \x01(\x03H\x18R\fstartTimeLte\x88\x01\x01B\a\n" +
-	"\x05_pageB\v\n" +
-	"\t_pageSizeB\t\n" +
-	"\a_offsetB\b\n" +
-	"\x06_limitB\f\n" +
-	"\n" +
-	"_titleLikeB\t\n" +
-	"\a_switchB\b\n" +
-	"\x06_idNotB\x05\n" +
-	"\x03_idB\t\n" +
-	"\a_moduleB\v\n" +
-	"\t_categoryB\t\n" +
-	"\a_statusB\x0e\n" +
-	"\f_publisherIDB\x12\n" +
-	"\x10_visibilityScopeB\x0f\n" +
-	"\r_createTimeGtB\x0f\n" +
-	"\r_createTimeLtB\x10\n" +
-	"\x0e_createTimeGteB\x10\n" +
-	"\x0e_createTimeLteB\x0f\n" +
-	"\r_updateTimeGtB\x0f\n" +
-	"\r_updateTimeLtB\x10\n" +
-	"\x0e_updateTimeGteB\x10\n" +
-	"\x0e_updateTimeLteB\x0e\n" +
-	"\f_startTimeGtB\x0e\n" +
-	"\f_startTimeLtB\x0f\n" +
-	"\r_startTimeGteB\x0f\n" +
-	"\r_startTimeLte\"\xa1\x01\n" +
-	"\n" +
-	"Attachment\x12\x1e\n" +
-	"\x04name\x18\x01 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01(\x80\x04R\x04name\x12\x1c\n" +
-	"\x03url\x18\x02 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01(\x80 R\x03url\x12!\n" +
-	"\x04type\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\x80\x01H\x00R\x04type\x88\x01\x01\x12 \n" +
-	"\x04size\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x01R\x04size\x88\x01\x01B\a\n" +
-	"\x05_typeB\a\n" +
-	"\x05_size\"\xb9\x06\n" +
-	"\vLessonInput\x12\x1c\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(@H\x00R\x02id\x88\x01\x01\x12#\n" +
-	"\x05title\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\x80\bH\x01R\x05title\x88\x01\x01\x12(\n" +
-	"\asummary\x18\x03 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x04H\x02R\asummary\x88\x01\x01\x12!\n" +
-	"\tstartTime\x18\x04 \x01(\x03H\x03R\tstartTime\x88\x01\x01\x12\x1d\n" +
-	"\aendTime\x18\x05 \x01(\x03H\x04R\aendTime\x88\x01\x01\x12!\n" +
-	"\tisComment\x18\x06 \x01(\bH\x05R\tisComment\x88\x01\x01\x12(\n" +
-	"\bduration\x18\a \x01(\x05B\a\xbaH\x04\x1a\x02(\x00H\x06R\bduration\x88\x01\x01\x12\x1f\n" +
-	"\x03src\x18\b \x01(\tB\b\xbaH\x05r\x03(\x80 H\aR\x03src\x88\x01\x01\x12L\n" +
-	"\vattachments\x18\t \x03(\v2 .api.shared.elearning.AttachmentB\b\xbaH\x05\x92\x01\x02\x10dR\vattachments\x125\n" +
-	"\fpresenterIDs\x18\n" +
-	" \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xc8\x01\"\x06r\x04 \x01(@R\fpresenterIDs\x127\n" +
-	"\n" +
-	"attributes\x18\v \x01(\v2\x17.google.protobuf.StructR\n" +
-	"attributes\x12(\n" +
-	"\bsourceID\x18\f \x01(\tB\a\xbaH\x04r\x02(@H\bR\bsourceID\x88\x01\x01\x12 \n" +
-	"\x04kind\x18\r \x01(\tB\a\xbaH\x04r\x02( H\tR\x04kind\x88\x01\x01\x123\n" +
-	"\x12replaceAttachments\x18\x0e \x01(\bH\n" +
-	"R\x12replaceAttachments\x88\x01\x01\x121\n" +
-	"\x11replacePresenters\x18\x0f \x01(\bH\vR\x11replacePresenters\x88\x01\x01B\x05\n" +
-	"\x03_idB\b\n" +
-	"\x06_titleB\n" +
-	"\n" +
-	"\b_summaryB\f\n" +
-	"\n" +
-	"_startTimeB\n" +
-	"\n" +
-	"\b_endTimeB\f\n" +
-	"\n" +
-	"_isCommentB\v\n" +
-	"\t_durationB\x06\n" +
-	"\x04_srcB\v\n" +
-	"\t_sourceIDB\a\n" +
-	"\x05_kindB\x15\n" +
-	"\x13_replaceAttachmentsB\x14\n" +
-	"\x12_replacePresenters\"\xdb\a\n" +
-	"\x12WriteCourseRequest\x12\x1c\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(@H\x00R\x02id\x88\x01\x01\x12#\n" +
-	"\x05title\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\x80\bH\x01R\x05title\x88\x01\x01\x12(\n" +
-	"\asummary\x18\x03 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x04H\x02R\asummary\x88\x01\x01\x12)\n" +
-	"\bcategory\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\x80\x01H\x03R\bcategory\x88\x01\x01\x120\n" +
-	"\x06module\x18\x05 \x01(\tB\x13\xbaH\x10r\x0eR\x06courseR\x04liveH\x04R\x06module\x88\x01\x01\x12M\n" +
-	"\x0fvisibilityScope\x18\x06 \x01(\tB\x1e\xbaH\x1br\x19R\binternalR\x05crossR\x06publicH\x05R\x0fvisibilityScope\x88\x01\x01\x12;\n" +
-	"\x0evisibleTenants\x18\a \x03(\tB\x13\xbaH\x10\x92\x01\r\x10\xc8\x01\x18\x01\"\x06r\x04 \x01(?R\x0evisibleTenants\x12\x1b\n" +
-	"\x06switch\x18\b \x01(\bH\x06R\x06switch\x88\x01\x01\x12#\n" +
-	"\x05cover\x18\t \x01(\tB\b\xbaH\x05r\x03(\x80 H\aR\x05cover\x88\x01\x01\x125\n" +
-	"\fpresenterIDs\x18\n" +
-	" \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10\xc8\x01\"\x06r\x04 \x01(@R\fpresenterIDs\x127\n" +
-	"\n" +
-	"attributes\x18\v \x01(\v2\x17.google.protobuf.StructR\n" +
-	"attributes\x12F\n" +
-	"\alessons\x18\f \x03(\v2!.api.shared.elearning.LessonInputB\t\xbaH\x06\x92\x01\x03\x10\xc8\x01R\alessons\x12+\n" +
-	"\tactorName\x18\r \x01(\tB\b\xbaH\x05r\x03(\x80\x02H\bR\tactorName\x88\x01\x01\x121\n" +
-	"\x11replacePresenters\x18\x0e \x01(\bH\tR\x11replacePresenters\x88\x01\x01\x12+\n" +
-	"\x0ereplaceLessons\x18\x0f \x01(\bH\n" +
-	"R\x0ereplaceLessons\x88\x01\x01\x129\n" +
-	"\x15replaceVisibleTenants\x18\x10 \x01(\bH\vR\x15replaceVisibleTenants\x88\x01\x01B\x05\n" +
-	"\x03_idB\b\n" +
-	"\x06_titleB\n" +
-	"\n" +
-	"\b_summaryB\v\n" +
-	"\t_categoryB\t\n" +
-	"\a_moduleB\x12\n" +
-	"\x10_visibilityScopeB\t\n" +
-	"\a_switchB\b\n" +
-	"\x06_coverB\f\n" +
-	"\n" +
-	"_actorNameB\x14\n" +
-	"\x12_replacePresentersB\x11\n" +
-	"\x0f_replaceLessonsB\x18\n" +
-	"\x16_replaceVisibleTenants\"~\n" +
-	"\vDraftAppend\x12%\n" +
-	"\bsourceID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(@R\bsourceID\x12H\n" +
-	"\alessons\x18\x02 \x03(\v2!.api.shared.elearning.LessonInputB\v\xbaH\b\x92\x01\x05\b\x01\x10\xc8\x01R\alessons\"\xcb\x01\n" +
-	"\x13PublishDraftRequest\x12(\n" +
-	"\adraftID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(@H\x00R\adraftID\x88\x01\x01\x12C\n" +
-	"\vcourseDraft\x18\x02 \x01(\v2!.api.shared.elearning.DraftAppendR\vcourseDraft\x12+\n" +
-	"\tactorName\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\x80\x02H\x01R\tactorName\x88\x01\x01B\n" +
-	"\n" +
-	"\b_draftIDB\f\n" +
-	"\n" +
-	"_actorName\"2\n" +
-	"\fSourceTenant\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\"_\n" +
-	"\rActivityCount\x12\x17\n" +
-	"\x04view\x18\x01 \x01(\x05H\x00R\x04view\x88\x01\x01\x12\x1f\n" +
-	"\bfavorite\x18\x02 \x01(\x05H\x01R\bfavorite\x88\x01\x01B\a\n" +
-	"\x05_viewB\v\n" +
-	"\t_favorite\"\xe0\x06\n" +
-	"\x06Lesson\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
-	"\bcourseID\x18\x02 \x01(\tR\bcourseID\x12\x19\n" +
-	"\x05title\x18\x03 \x01(\tH\x00R\x05title\x88\x01\x01\x12\x1d\n" +
-	"\asummary\x18\x04 \x01(\tH\x01R\asummary\x88\x01\x01\x12\x17\n" +
-	"\x04kind\x18\x05 \x01(\tH\x02R\x04kind\x88\x01\x01\x12\x1f\n" +
-	"\bsourceID\x18\x06 \x01(\tH\x03R\bsourceID\x88\x01\x01\x12\x19\n" +
-	"\x05cover\x18\a \x01(\tH\x04R\x05cover\x88\x01\x01\x12\x15\n" +
-	"\x03src\x18\b \x01(\tH\x05R\x03src\x88\x01\x01\x12B\n" +
-	"\vattachments\x18\t \x03(\v2 .api.shared.elearning.AttachmentR\vattachments\x12\x1f\n" +
-	"\bduration\x18\n" +
-	" \x01(\x05H\x06R\bduration\x88\x01\x01\x12\x17\n" +
-	"\x04sort\x18\v \x01(\x05H\aR\x04sort\x88\x01\x01\x12!\n" +
-	"\tisComment\x18\f \x01(\bH\bR\tisComment\x88\x01\x01\x12'\n" +
-	"\fcommentCount\x18\r \x01(\x05H\tR\fcommentCount\x88\x01\x01\x12\x1b\n" +
-	"\x06status\x18\x0e \x01(\tH\n" +
-	"R\x06status\x88\x01\x01\x127\n" +
-	"\n" +
-	"attributes\x18\x0f \x01(\v2\x17.google.protobuf.StructR\n" +
-	"attributes\x12\"\n" +
-	"\fpresenterIDs\x18\x10 \x03(\tR\fpresenterIDs\x12!\n" +
-	"\tstartTime\x18\x11 \x01(\x03H\vR\tstartTime\x88\x01\x01\x12\x1d\n" +
-	"\aendTime\x18\x12 \x01(\x03H\fR\aendTime\x88\x01\x01\x12#\n" +
-	"\n" +
-	"createTime\x18\x13 \x01(\x03H\rR\n" +
-	"createTime\x88\x01\x01\x12#\n" +
-	"\n" +
-	"updateTime\x18\x14 \x01(\x03H\x0eR\n" +
-	"updateTime\x88\x01\x01B\b\n" +
-	"\x06_titleB\n" +
-	"\n" +
-	"\b_summaryB\a\n" +
-	"\x05_kindB\v\n" +
-	"\t_sourceIDB\b\n" +
-	"\x06_coverB\x06\n" +
-	"\x04_srcB\v\n" +
-	"\t_durationB\a\n" +
-	"\x05_sortB\f\n" +
-	"\n" +
-	"_isCommentB\x0f\n" +
-	"\r_commentCountB\t\n" +
-	"\a_statusB\f\n" +
-	"\n" +
-	"_startTimeB\n" +
-	"\n" +
-	"\b_endTimeB\r\n" +
-	"\v_createTimeB\r\n" +
-	"\v_updateTime\"\xbb\v\n" +
-	"\x06Course\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x19\n" +
-	"\x05title\x18\x02 \x01(\tH\x00R\x05title\x88\x01\x01\x12\x1b\n" +
-	"\x06module\x18\x03 \x01(\tH\x01R\x06module\x88\x01\x01\x12\x1f\n" +
-	"\bcategory\x18\x04 \x01(\tH\x02R\bcategory\x88\x01\x01\x12\x1d\n" +
-	"\asummary\x18\x05 \x01(\tH\x03R\asummary\x88\x01\x01\x12\x19\n" +
-	"\x05cover\x18\x06 \x01(\tH\x04R\x05cover\x88\x01\x01\x12\x1b\n" +
-	"\x06switch\x18\a \x01(\bH\x05R\x06switch\x88\x01\x01\x12\x1b\n" +
-	"\x06status\x18\b \x01(\tH\x06R\x06status\x88\x01\x01\x12-\n" +
-	"\x0fvisibilityScope\x18\t \x01(\tH\aR\x0fvisibilityScope\x88\x01\x01\x12\x1f\n" +
+	"nextLiveAt\x18\x17 \x01(\x03R\n" +
+	"nextLiveAt\x12\x1a\n" +
+	"\beditable\x18\x18 \x01(\bR\beditable\x1a?\n" +
+	"\x11TranslationsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xd6\x03\n" +
+	"\fCourseFilter\x12\x12\n" +
+	"\x04page\x18\x01 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x02 \x01(\x05R\bpageSize\x12\x18\n" +
+	"\akeyword\x18\x03 \x01(\tR\akeyword\x12\x1a\n" +
+	"\bcategory\x18\x04 \x01(\tR\bcategory\x12\x12\n" +
+	"\x04live\x18\x05 \x01(\bR\x04live\x12\x12\n" +
+	"\x04from\x18\x06 \x01(\x03R\x04from\x12\x14\n" +
+	"\x05until\x18\a \x01(\x03R\x05until\x12E\n" +
+	"\bmetadata\x18\b \x01(\v2).api.apicommon.ResourceMetadataExpressionR\bmetadata\x12Q\n" +
+	"\x0elessonMetadata\x18\t \x01(\v2).api.apicommon.ResourceMetadataExpressionR\x0elessonMetadata\x12\x1a\n" +
 	"\btenantID\x18\n" +
-	" \x01(\tH\bR\btenantID\x88\x01\x01\x12:\n" +
-	"\x06tenant\x18\v \x01(\v2\".api.shared.elearning.SourceTenantR\x06tenant\x127\n" +
+	" \x01(\tR\btenantID\x12\x10\n" +
+	"\x03ids\x18\v \x03(\tR\x03ids\x12\x1a\n" +
+	"\bsourceID\x18\f \x01(\tR\bsourceID\x12\x1e\n" +
 	"\n" +
-	"attributes\x18\f \x01(\v2\x17.google.protobuf.StructR\n" +
-	"attributes\x12\"\n" +
-	"\fpresenterIDs\x18\r \x03(\tR\fpresenterIDs\x12%\n" +
-	"\vcreatorName\x18\x0e \x01(\tH\tR\vcreatorName\x88\x01\x01\x12+\n" +
-	"\x0ecreatorByStaff\x18\x0f \x01(\tH\n" +
-	"R\x0ecreatorByStaff\x88\x01\x01\x12%\n" +
-	"\vpublisherID\x18\x10 \x01(\tH\vR\vpublisherID\x88\x01\x01\x121\n" +
-	"\x11publisherNameSnap\x18\x11 \x01(\tH\fR\x11publisherNameSnap\x88\x01\x01\x125\n" +
-	"\x13publisherAvatarSnap\x18\x12 \x01(\tH\rR\x13publisherAvatarSnap\x88\x01\x01\x12#\n" +
+	"appendable\x18\r \x01(\bR\n" +
+	"appendable\x12\x1e\n" +
 	"\n" +
-	"createTime\x18\x13 \x01(\x03H\x0eR\n" +
-	"createTime\x88\x01\x01\x12#\n" +
+	"staffScope\x18\x0e \x01(\tR\n" +
+	"staffScope\"X\n" +
 	"\n" +
-	"updateTime\x18\x14 \x01(\x03H\x0fR\n" +
-	"updateTime\x88\x01\x01\x12-\n" +
-	"\x0fcourseStartTime\x18\x15 \x01(\x03H\x10R\x0fcourseStartTime\x88\x01\x01\x12)\n" +
-	"\rcourseEndTime\x18\x16 \x01(\x03H\x11R\rcourseEndTime\x88\x01\x01\x12%\n" +
-	"\vlessonCount\x18\x17 \x01(\x05H\x12R\vlessonCount\x88\x01\x01\x12B\n" +
-	"\vattachments\x18\x18 \x03(\v2 .api.shared.elearning.AttachmentR\vattachments\x129\n" +
-	"\x05count\x18\x19 \x01(\v2#.api.shared.elearning.ActivityCountR\x05count\x12'\n" +
-	"\fisMyFavorite\x18\x1a \x01(\bH\x13R\fisMyFavorite\x88\x01\x01\x12&\n" +
-	"\x0evisibleTenants\x18\x1b \x03(\tR\x0evisibleTenants\x126\n" +
-	"\alessons\x18\x1c \x03(\v2\x1c.api.shared.elearning.LessonR\alessonsB\b\n" +
-	"\x06_titleB\t\n" +
-	"\a_moduleB\v\n" +
-	"\t_categoryB\n" +
+	"CoursePage\x124\n" +
+	"\x04data\x18\x01 \x03(\v2 .api.shared.elearning.CourseViewR\x04data\x12\x14\n" +
+	"\x05total\x18\x02 \x01(\x03R\x05total\"\xe5\x04\n" +
+	"\x16SaveCourseDraftRequest\x121\n" +
+	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.CourseKeyR\x03key\x12&\n" +
+	"\x0eexpectedDigest\x18\x02 \x01(\tR\x0eexpectedDigest\x12\x19\n" +
+	"\x05title\x18\x03 \x01(\tH\x00R\x05title\x88\x01\x01\x12\x1d\n" +
+	"\asummary\x18\x04 \x01(\tH\x01R\asummary\x88\x01\x01\x12\x1d\n" +
+	"\acontent\x18\x05 \x01(\tH\x02R\acontent\x88\x01\x01\x12\x19\n" +
+	"\x05cover\x18\x06 \x01(\tH\x03R\x05cover\x88\x01\x01\x12\x1f\n" +
+	"\bcategory\x18\a \x01(\tH\x04R\bcategory\x88\x01\x01\x12F\n" +
+	"\vattachments\x18\b \x01(\v2$.api.shared.elearning.FileReferencesR\vattachments\x12F\n" +
+	"\ftranslations\x18\t \x01(\v2\".api.shared.elearning.TranslationsR\ftranslations\x129\n" +
+	"\alessons\x18\n" +
+	" \x01(\v2\x1f.api.shared.elearning.LessonSetR\alessons\x12;\n" +
+	"\bmetadata\x18\v \x01(\v2\x1f.api.apicommon.ResourceMetadataR\bmetadata\x12\x1a\n" +
+	"\bsourceID\x18\f \x01(\tR\bsourceIDB\b\n" +
+	"\x06_titleB\n" +
 	"\n" +
-	"\b_summaryB\b\n" +
-	"\x06_coverB\t\n" +
-	"\a_switchB\t\n" +
-	"\a_statusB\x12\n" +
-	"\x10_visibilityScopeB\v\n" +
-	"\t_tenantIDB\x0e\n" +
-	"\f_creatorNameB\x11\n" +
-	"\x0f_creatorByStaffB\x0e\n" +
-	"\f_publisherIDB\x14\n" +
-	"\x12_publisherNameSnapB\x16\n" +
-	"\x14_publisherAvatarSnapB\r\n" +
-	"\v_createTimeB\r\n" +
-	"\v_updateTimeB\x12\n" +
-	"\x10_courseStartTimeB\x10\n" +
-	"\x0e_courseEndTimeB\x0e\n" +
-	"\f_lessonCountB\x0f\n" +
-	"\r_isMyFavorite\"{\n" +
-	"\rLessonContext\x124\n" +
-	"\x06course\x18\x01 \x01(\v2\x1c.api.shared.elearning.CourseR\x06course\x124\n" +
-	"\x06lesson\x18\x02 \x01(\v2\x1c.api.shared.elearning.LessonR\x06lesson\";\n" +
-	"\aCourses\x120\n" +
-	"\x04data\x18\x01 \x03(\v2\x1c.api.shared.elearning.CourseR\x04data\"\xe7\x01\n" +
+	"\b_summaryB\n" +
 	"\n" +
-	"CoursePage\x120\n" +
-	"\x04data\x18\x01 \x03(\v2\x1c.api.shared.elearning.CourseR\x04data\x12\x19\n" +
-	"\x05count\x18\x02 \x01(\x03H\x00R\x05count\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18\x03 \x01(\x05H\x01R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18\x04 \x01(\x05H\x02R\bpageSize\x88\x01\x01\x12#\n" +
+	"\b_contentB\b\n" +
+	"\x06_coverB\v\n" +
+	"\t_category\"$\n" +
+	"\x0eFileReferences\x12\x12\n" +
+	"\x04data\x18\x01 \x03(\tR\x04data\"\x89\x01\n" +
+	"\fTranslations\x12@\n" +
+	"\x04data\x18\x01 \x03(\v2,.api.shared.elearning.Translations.DataEntryR\x04data\x1a7\n" +
+	"\tDataEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x87\x02\n" +
+	"\x12PublicationRequest\x121\n" +
+	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.CourseKeyR\x03key\x12\x16\n" +
+	"\x06digest\x18\x02 \x01(\tR\x06digest\x12&\n" +
+	"\x0eaccessRevision\x18\x03 \x01(\x03R\x0eaccessRevision\x12@\n" +
+	"\baudience\x18\x04 \x01(\v2$.api.shared.elearning.CourseAudienceR\baudience\x12\x1c\n" +
+	"\tcommandID\x18\x05 \x01(\tR\tcommandID\x12\x1e\n" +
 	"\n" +
-	"totalPages\x18\x05 \x01(\x05H\x03R\n" +
-	"totalPages\x88\x01\x01B\b\n" +
-	"\x06_countB\a\n" +
-	"\x05_pageB\v\n" +
-	"\t_pageSizeB\r\n" +
-	"\v_totalPages\"#\n" +
-	"\vActionReply\x12\x14\n" +
-	"\x05value\x18\x01 \x01(\bR\x05value\"%\n" +
-	"\rAffectedReply\x12\x14\n" +
-	"\x05value\x18\x01 \x01(\x05R\x05value\"1\n" +
-	"\aChannel\x12\x12\n" +
-	"\x04code\x18\x01 \x01(\tR\x04code\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\"o\n" +
-	"\x06Stream\x12\x10\n" +
-	"\x03url\x18\x01 \x01(\tR\x03url\x12\x1a\n" +
-	"\bexpireAt\x18\x02 \x01(\x03R\bexpireAt\x127\n" +
-	"\achannel\x18\x03 \x01(\v2\x1d.api.shared.elearning.ChannelR\achannel\"\x9c\x01\n" +
+	"previousID\x18\x06 \x01(\tR\n" +
+	"previousID\"\xbf\x01\n" +
+	"\x12PublicationReceipt\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
+	"\x05state\x18\x02 \x01(\tR\x05state\x12\x1e\n" +
 	"\n" +
-	"StreamList\x126\n" +
-	"\astreams\x18\x01 \x03(\v2\x1c.api.shared.elearning.StreamR\astreams\x12;\n" +
-	"\x16playbackNotAfterUnixMS\x18\x02 \x01(\x03H\x00R\x16playbackNotAfterUnixMS\x88\x01\x01B\x19\n" +
-	"\x17_playbackNotAfterUnixMS\"\xa9\x02\n" +
-	"\rCommentFilter\x12%\n" +
-	"\blessonID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(@R\blessonID\x12$\n" +
-	"\x04page\x18\x02 \x01(\x05B\v\xbaH\b\x1a\x06\x18\xc0\x84=(\x00H\x00R\x04page\x88\x01\x01\x12+\n" +
-	"\bpageSize\x18\x03 \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xc8\x01(\x00H\x01R\bpageSize\x88\x01\x01\x12G\n" +
-	"\tsortOrder\x18\x04 \x03(\v2\x1f.api.shared.elearning.SortFieldB\b\xbaH\x05\x92\x01\x02\x10\n" +
-	"R\tsortOrder\x12/\n" +
-	"\vcontentLike\x18\x05 \x01(\tB\b\xbaH\x05r\x03(\x80 H\x02R\vcontentLike\x88\x01\x01B\a\n" +
-	"\x05_pageB\v\n" +
-	"\t_pageSizeB\x0e\n" +
-	"\f_contentLike\"\x9b\x01\n" +
-	"\x11AddCommentRequest\x12%\n" +
-	"\blessonID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(@R\blessonID\x12$\n" +
-	"\acontent\x18\x02 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\xa0\x1fR\acontent\x12+\n" +
-	"\tactorName\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\x80\x02H\x00R\tactorName\x88\x01\x01B\f\n" +
+	"instanceID\x18\x03 \x01(\tR\n" +
+	"instanceID\x12\x14\n" +
+	"\x05round\x18\x04 \x01(\x03R\x05round\x12\x1a\n" +
+	"\bsequence\x18\x05 \x01(\x03R\bsequence\x121\n" +
+	"\x03key\x18\x06 \x01(\v2\x1f.api.shared.elearning.CourseKeyR\x03key\"q\n" +
+	"\fDraftCommand\x121\n" +
+	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.CourseKeyR\x03key\x12\x16\n" +
+	"\x06digest\x18\x02 \x01(\tR\x06digest\x12\x16\n" +
+	"\x06reason\x18\x03 \x01(\tR\x06reason\"Y\n" +
+	"\x0ePublicationKey\x127\n" +
+	"\x06course\x18\x01 \x01(\v2\x1f.api.shared.elearning.CourseKeyR\x06course\x12\x0e\n" +
+	"\x02id\x18\x02 \x01(\tR\x02id\"\xce\x01\n" +
+	"\x15RestrictCourseRequest\x121\n" +
+	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.CourseKeyR\x03key\x12&\n" +
+	"\x0eaccessRevision\x18\x02 \x01(\x03R\x0eaccessRevision\x12@\n" +
+	"\baudience\x18\x03 \x01(\v2$.api.shared.elearning.CourseAudienceR\baudience\x12\x18\n" +
+	"\adisable\x18\x04 \x01(\bR\adisable\"(\n" +
+	"\fCourseResult\x12\x18\n" +
+	"\asuccess\x18\x01 \x01(\bR\asuccess\"\x8d\x01\n" +
+	"\fCommentQuery\x121\n" +
+	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.LessonKeyR\x03key\x12\x16\n" +
+	"\x06cursor\x18\x02 \x01(\tR\x06cursor\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x16\n" +
+	"\x06member\x18\x04 \x01(\bR\x06member\"s\n" +
+	"\fCommentInput\x121\n" +
+	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.LessonKeyR\x03key\x12\x12\n" +
+	"\x04body\x18\x02 \x01(\tR\x04body\x12\x1c\n" +
+	"\tcommandID\x18\x03 \x01(\tR\tcommandID\"\xd2\x01\n" +
+	"\x11CommentModeration\x121\n" +
+	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.LessonKeyR\x03key\x12\x16\n" +
+	"\x06member\x18\x02 \x01(\bR\x06member\x12\x0e\n" +
+	"\x02id\x18\x03 \x01(\tR\x02id\x12\x18\n" +
+	"\aversion\x18\x04 \x01(\x03R\aversion\x12\x12\n" +
+	"\x04hide\x18\x05 \x01(\bR\x04hide\x12\x16\n" +
+	"\x06reason\x18\x06 \x01(\tR\x06reason\x12\x1c\n" +
+	"\tcommandID\x18\a \x01(\tR\tcommandID\"\x9f\x01\n" +
+	"\x11LessonCommentView\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04body\x18\x02 \x01(\tR\x04body\x12\x1c\n" +
+	"\tcreatedAt\x18\x03 \x01(\x03R\tcreatedAt\x12\x16\n" +
+	"\x06author\x18\x04 \x01(\tR\x06author\x12\x18\n" +
+	"\aversion\x18\x05 \x01(\x03R\aversion\x12\x16\n" +
+	"\x06hidden\x18\x06 \x01(\bR\x06hidden\"p\n" +
+	"\x11LessonCommentPage\x12;\n" +
+	"\x04data\x18\x01 \x03(\v2'.api.shared.elearning.LessonCommentViewR\x04data\x12\x1e\n" +
 	"\n" +
-	"_actorName\"\x96\x04\n" +
-	"\aComment\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
-	"\blessonID\x18\x02 \x01(\tR\blessonID\x12\x18\n" +
-	"\astaffID\x18\x03 \x01(\tR\astaffID\x12$\n" +
-	"\rstaffTenantID\x18\x04 \x01(\tR\rstaffTenantID\x12)\n" +
-	"\rstaffNameSnap\x18\x05 \x01(\tH\x00R\rstaffNameSnap\x88\x01\x01\x12-\n" +
-	"\x0fstaffAvatarSnap\x18\x06 \x01(\tH\x01R\x0fstaffAvatarSnap\x88\x01\x01\x12\x18\n" +
-	"\acontent\x18\a \x01(\tR\acontent\x12\x1b\n" +
-	"\x06switch\x18\b \x01(\bH\x02R\x06switch\x88\x01\x01\x12#\n" +
+	"nextCursor\x18\x02 \x01(\tR\n" +
+	"nextCursor\"b\n" +
+	"\x0fPlaybackRequest\x121\n" +
+	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.LessonKeyR\x03key\x12\x1c\n" +
+	"\tcommandID\x18\x02 \x01(\tR\tcommandID\"\x90\x01\n" +
+	"\bPlayback\x12\x10\n" +
+	"\x03url\x18\x01 \x01(\tR\x03url\x12\x1c\n" +
+	"\texpiresAt\x18\x02 \x01(\x03R\texpiresAt\x126\n" +
+	"\x05watch\x18\x03 \x01(\v2 .api.shared.elearning.WatchStateR\x05watch\x12\x1c\n" +
+	"\tuntracked\x18\x04 \x01(\bR\tuntracked\"\x8d\x01\n" +
 	"\n" +
-	"createTime\x18\t \x01(\x03H\x03R\n" +
-	"createTime\x88\x01\x01\x12#\n" +
+	"WatchEvent\x121\n" +
+	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.LessonKeyR\x03key\x12\x16\n" +
+	"\x06ticket\x18\x02 \x01(\tR\x06ticket\x12\x16\n" +
+	"\x06signal\x18\x03 \x01(\tR\x06signal\x12\x1c\n" +
+	"\tcommandID\x18\x04 \x01(\tR\tcommandID\"\xa0\x01\n" +
 	"\n" +
-	"updateTime\x18\n" +
-	" \x01(\x03H\x04R\n" +
-	"updateTime\x88\x01\x01\x12+\n" +
-	"\x0ecreatorByStaff\x18\v \x01(\tH\x05R\x0ecreatorByStaff\x88\x01\x01\x12%\n" +
-	"\vcreatorName\x18\f \x01(\tH\x06R\vcreatorName\x88\x01\x01B\x10\n" +
-	"\x0e_staffNameSnapB\x12\n" +
-	"\x10_staffAvatarSnapB\t\n" +
-	"\a_switchB\r\n" +
-	"\v_createTimeB\r\n" +
-	"\v_updateTimeB\x11\n" +
-	"\x0f_creatorByStaffB\x0e\n" +
-	"\f_creatorName\"\xe9\x01\n" +
-	"\vCommentPage\x121\n" +
-	"\x04data\x18\x01 \x03(\v2\x1d.api.shared.elearning.CommentR\x04data\x12\x19\n" +
-	"\x05count\x18\x02 \x01(\x03H\x00R\x05count\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18\x03 \x01(\x05H\x01R\x04page\x88\x01\x01\x12\x1f\n" +
-	"\bpageSize\x18\x04 \x01(\x05H\x02R\bpageSize\x88\x01\x01\x12#\n" +
+	"WatchState\x12\x16\n" +
+	"\x06ticket\x18\x01 \x01(\tR\x06ticket\x12 \n" +
+	"\vheartbeatMS\x18\x02 \x01(\x03R\vheartbeatMS\x12\x1e\n" +
 	"\n" +
-	"totalPages\x18\x05 \x01(\x05H\x03R\n" +
-	"totalPages\x88\x01\x01B\b\n" +
-	"\x06_countB\a\n" +
-	"\x05_pageB\v\n" +
-	"\t_pageSizeB\r\n" +
-	"\v_totalPages\"\xfd\x01\n" +
-	"\x12OpenSessionRequest\x12%\n" +
-	"\blessonID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(@R\blessonID\x12:\n" +
-	"\x12openIdempotencyKey\x18\x02 \x01(\tB\n" +
-	"\xbaH\ar\x05 \x01(\x80\x02R\x12openIdempotencyKey\x12I\n" +
-	"\x1bauthorizationNotAfterUnixMS\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x1bauthorizationNotAfterUnixMS\x12+\n" +
-	"\tactorName\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\x80\x02H\x00R\tactorName\x88\x01\x01B\f\n" +
+	"durationMS\x18\x03 \x01(\x03R\n" +
+	"durationMS\x12\x1a\n" +
+	"\bterminal\x18\x04 \x01(\bR\bterminal\x12\x1c\n" +
+	"\trefreshAt\x18\x05 \x01(\x03R\trefreshAt\"s\n" +
 	"\n" +
-	"_actorName\"M\n" +
-	"\fSessionRoute\x12\x18\n" +
-	"\aversion\x18\x01 \x01(\tR\aversion\x12\x19\n" +
-	"\x05shard\x18\x02 \x01(\rH\x00R\x05shard\x88\x01\x01B\b\n" +
-	"\x06_shard\"\xe3\x03\n" +
-	"\aSession\x12\x1c\n" +
-	"\tsessionID\x18\x01 \x01(\tR\tsessionID\x128\n" +
-	"\x05route\x18\x02 \x01(\v2\".api.shared.elearning.SessionRouteR\x05route\x12\x14\n" +
-	"\x05fence\x18\x03 \x01(\tR\x05fence\x12\x14\n" +
-	"\x05nonce\x18\x04 \x01(\tR\x05nonce\x12\"\n" +
-	"\fnextSequence\x18\x05 \x01(\x04R\fnextSequence\x12 \n" +
-	"\vheartbeatMS\x18\x06 \x01(\x03R\vheartbeatMS\x12\x1a\n" +
-	"\bmaxGapMS\x18\a \x01(\x03R\bmaxGapMS\x12\x16\n" +
-	"\x06idleMS\x18\b \x01(\x03R\x06idleMS\x12<\n" +
-	"\x19sessionHardDeadlineUnixMS\x18\t \x01(\x03R\x19sessionHardDeadlineUnixMS\x12@\n" +
-	"\x1bauthorizationNotAfterUnixMS\x18\n" +
-	" \x01(\x03R\x1bauthorizationNotAfterUnixMS\x122\n" +
-	"\x14openRetryUntilUnixMS\x18\v \x01(\x03R\x14openRetryUntilUnixMS\x12&\n" +
-	"\x0eopenedAtUnixMS\x18\f \x01(\x03R\x0eopenedAtUnixMS\"\x8b\x04\n" +
-	"\rSignalRequest\x12'\n" +
-	"\tsessionID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(@R\tsessionID\x128\n" +
-	"\x05route\x18\x02 \x01(\v2\".api.shared.elearning.SessionRouteR\x05route\x12 \n" +
-	"\x05fence\x18\x03 \x01(\tB\n" +
-	"\xbaH\ar\x05 \x01(\x80\x01R\x05fence\x12-\n" +
-	"\bsequence\x18\x04 \x01(\x04B\x11\xbaH\x0e2\f\x10\xff\xff\xff\xff\xff\xff\xff\xff\x7f \x00R\bsequence\x12 \n" +
-	"\x05nonce\x18\x05 \x01(\tB\n" +
-	"\xbaH\ar\x05 \x01(\x80\x01R\x05nonce\x12\x8b\x01\n" +
-	"\x06signal\x18\x06 \x01(\tBs\xbaHprnR\x18ENGAGEMENT_SIGNAL_ACTIVER\x1bENGAGEMENT_SIGNAL_HEARTBEATR\x1aENGAGEMENT_SIGNAL_INACTIVER\x19ENGAGEMENT_SIGNAL_BLOCKEDR\x06signal\x12+\n" +
-	"\x0eprogressOffset\x18\a \x01(\x03H\x00R\x0eprogressOffset\x88\x01\x01\x12;\n" +
-	"\x16clientOccurredAtUnixMS\x18\b \x01(\x03H\x01R\x16clientOccurredAtUnixMS\x88\x01\x01B\x11\n" +
-	"\x0f_progressOffsetB\x19\n" +
-	"\x17_clientOccurredAtUnixMS\"\xa9\x02\n" +
-	"\x13CloseSessionRequest\x12'\n" +
-	"\tsessionID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(@R\tsessionID\x128\n" +
-	"\x05route\x18\x02 \x01(\v2\".api.shared.elearning.SessionRouteR\x05route\x12 \n" +
-	"\x05fence\x18\x03 \x01(\tB\n" +
-	"\xbaH\ar\x05 \x01(\x80\x01R\x05fence\x12-\n" +
-	"\bsequence\x18\x04 \x01(\x04B\x11\xbaH\x0e2\f\x10\xff\xff\xff\xff\xff\xff\xff\xff\x7f \x00R\bsequence\x12 \n" +
-	"\x05nonce\x18\x05 \x01(\tB\n" +
-	"\xbaH\ar\x05 \x01(\x80\x01R\x05nonce\x12<\n" +
-	"\x13closeIdempotencyKey\x18\x06 \x01(\tB\n" +
-	"\xbaH\ar\x05 \x01(\x80\x02R\x13closeIdempotencyKey\"\xe5\x02\n" +
-	"\aReceipt\x12\x1a\n" +
-	"\bdecision\x18\x01 \x01(\tR\bdecision\x12\x1a\n" +
-	"\bnewNonce\x18\x02 \x01(\tR\bnewNonce\x12\"\n" +
-	"\fnextSequence\x18\x03 \x01(\x04R\fnextSequence\x12-\n" +
-	"\x0facceptedDeltaMS\x18\x04 \x01(\x03H\x00R\x0facceptedDeltaMS\x88\x01\x01\x129\n" +
-	"\x15hotAcceptedDurationMS\x18\x05 \x01(\x03H\x01R\x15hotAcceptedDurationMS\x88\x01\x01\x12:\n" +
-	"\x18persistedThroughSequence\x18\x06 \x01(\x04R\x18persistedThroughSequence\x12*\n" +
-	"\x10serverTimeUnixMS\x18\a \x01(\x03R\x10serverTimeUnixMSB\x12\n" +
-	"\x10_acceptedDeltaMSB\x18\n" +
-	"\x16_hotAcceptedDurationMS\"\xa6\x01\n" +
-	"\x11ParticipantFilter\x12%\n" +
-	"\blessonID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(@R\blessonID\x12+\n" +
-	"\bpageSize\x18\x02 \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xc8\x01(\x00H\x00R\bpageSize\x88\x01\x01\x12%\n" +
-	"\x06cursor\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\x80 H\x01R\x06cursor\x88\x01\x01B\v\n" +
-	"\t_pageSizeB\t\n" +
-	"\a_cursor\"\x97\x02\n" +
-	"\x10DiscussionFilter\x12%\n" +
-	"\blessonID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(@R\blessonID\x12+\n" +
-	"\bpageSize\x18\x02 \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xc8\x01(\x00H\x00R\bpageSize\x88\x01\x01\x12%\n" +
-	"\x06cursor\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\x80 H\x01R\x06cursor\x88\x01\x01\x12*\n" +
-	"\x06source\x18\x04 \x01(\tB\x12\xbaH\x0fr\rR\x02imR\acommentR\x06source\x122\n" +
-	"\rparticipantID\x18\x05 \x01(\tB\a\xbaH\x04r\x02(@H\x02R\rparticipantID\x88\x01\x01B\v\n" +
-	"\t_pageSizeB\t\n" +
-	"\a_cursorB\x10\n" +
-	"\x0e_participantID\"^\n" +
-	"\rExportRequest\x12%\n" +
-	"\blessonID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(@R\blessonID\x12&\n" +
-	"\x0eauditConfirmed\x18\x02 \x01(\bR\x0eauditConfirmed\"\xd3\x02\n" +
-	"\vParticipant\x12$\n" +
-	"\rstaffTenantID\x18\x01 \x01(\tR\rstaffTenantID\x12\x18\n" +
-	"\astaffID\x18\x02 \x01(\tR\astaffID\x12 \n" +
-	"\vdisplayName\x18\x03 \x01(\tR\vdisplayName\x12\x1e\n" +
+	"WatchQuery\x121\n" +
+	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.LessonKeyR\x03key\x12\x16\n" +
+	"\x06cursor\x18\x02 \x01(\tR\x06cursor\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\"\xd4\x01\n" +
+	"\vWatchRecord\x121\n" +
+	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.LessonKeyR\x03key\x12\x14\n" +
+	"\x05title\x18\x02 \x01(\tR\x05title\x12\x14\n" +
+	"\x05actor\x18\x03 \x01(\tR\x05actor\x12\x1e\n" +
 	"\n" +
-	"asOfUnixMS\x18\x04 \x01(\x03R\n" +
-	"asOfUnixMS\x12\x1a\n" +
-	"\brevision\x18\x05 \x01(\x03R\brevision\x126\n" +
-	"\x16uniqueDurationComplete\x18\x06 \x01(\bR\x16uniqueDurationComplete\x123\n" +
-	"\x12acceptedDurationMS\x18\a \x01(\x03H\x00R\x12acceptedDurationMS\x88\x01\x01\x12\"\n" +
-	"\fsessionCount\x18\b \x01(\x03R\fsessionCountB\x15\n" +
-	"\x13_acceptedDurationMS\"\xa1\x01\n" +
-	"\x0fParticipantPage\x125\n" +
-	"\x04data\x18\x01 \x03(\v2!.api.shared.elearning.ParticipantR\x04data\x12\x19\n" +
-	"\x05count\x18\x02 \x01(\x05H\x00R\x05count\x88\x01\x01\x12#\n" +
+	"durationMS\x18\x04 \x01(\x03R\n" +
+	"durationMS\x12\x12\n" +
+	"\x04asOf\x18\x05 \x01(\x03R\x04asOf\x12\x1a\n" +
+	"\brevision\x18\x06 \x01(\tR\brevision\x12\x16\n" +
+	"\x06member\x18\a \x01(\bR\x06member\"b\n" +
+	"\tWatchPage\x125\n" +
+	"\x04data\x18\x01 \x03(\v2!.api.shared.elearning.WatchRecordR\x04data\x12\x1e\n" +
 	"\n" +
-	"nextCursor\x18\x03 \x01(\tH\x01R\n" +
-	"nextCursor\x88\x01\x01B\b\n" +
-	"\x06_countB\r\n" +
-	"\v_nextCursor\"\xc5\x03\n" +
-	"\x14EngagementStatistics\x12/\n" +
-	"\x10participantCount\x18\x01 \x01(\x03H\x00R\x10participantCount\x88\x01\x01\x12C\n" +
-	"\x1aincompleteParticipantCount\x18\x02 \x01(\x03H\x01R\x1aincompleteParticipantCount\x88\x01\x01\x121\n" +
-	"\x11totalSessionCount\x18\x03 \x01(\x03H\x02R\x11totalSessionCount\x88\x01\x01\x12=\n" +
-	"\x17totalAcceptedDurationMS\x18\x04 \x01(\x03H\x03R\x17totalAcceptedDurationMS\x88\x01\x01\x12A\n" +
-	"\x19averageAcceptedDurationMS\x18\x05 \x01(\x03H\x04R\x19averageAcceptedDurationMS\x88\x01\x01B\x13\n" +
-	"\x11_participantCountB\x1d\n" +
-	"\x1b_incompleteParticipantCountB\x14\n" +
-	"\x12_totalSessionCountB\x1a\n" +
-	"\x18_totalAcceptedDurationMSB\x1c\n" +
-	"\x1a_averageAcceptedDurationMS\"\xb3\x02\n" +
-	"\x11DiscussionMessage\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12)\n" +
-	"\rstaffTenantID\x18\x02 \x01(\tH\x00R\rstaffTenantID\x88\x01\x01\x12\x18\n" +
-	"\astaffID\x18\x03 \x01(\tR\astaffID\x12%\n" +
-	"\vdisplayName\x18\x04 \x01(\tH\x01R\vdisplayName\x88\x01\x01\x12\x16\n" +
-	"\x06source\x18\x05 \x01(\tR\x06source\x12&\n" +
-	"\x0esendTimeUnixMS\x18\x06 \x01(\x03R\x0esendTimeUnixMS\x12\x18\n" +
-	"\acontent\x18\a \x01(\tR\acontent\x12\x1b\n" +
-	"\x06switch\x18\b \x01(\bH\x02R\x06switch\x88\x01\x01B\x10\n" +
-	"\x0e_staffTenantIDB\x0e\n" +
-	"\f_displayNameB\t\n" +
-	"\a_switch\"\xca\x01\n" +
-	"\x0eDiscussionPage\x12;\n" +
-	"\x04data\x18\x01 \x03(\v2'.api.shared.elearning.DiscussionMessageR\x04data\x12\x19\n" +
-	"\x05count\x18\x02 \x01(\x05H\x00R\x05count\x88\x01\x01\x12#\n" +
+	"nextCursor\x18\x02 \x01(\tR\n" +
+	"nextCursor\"\x8e\x01\n" +
+	"\fWatchSummary\x12\x18\n" +
+	"\aviewers\x18\x01 \x01(\x03R\aviewers\x12\x1e\n" +
 	"\n" +
-	"nextCursor\x18\x03 \x01(\tH\x01R\n" +
-	"nextCursor\x88\x01\x01\x12\"\n" +
-	"\fhistoryScope\x18\x04 \x01(\tR\fhistoryScopeB\b\n" +
-	"\x06_countB\r\n" +
-	"\v_nextCursor\"\xa9\x01\n" +
-	"\vExportEntry\x12C\n" +
-	"\vparticipant\x18\x01 \x01(\v2!.api.shared.elearning.ParticipantR\vparticipant\x12$\n" +
-	"\rhasEngagement\x18\x02 \x01(\bR\rhasEngagement\x12!\n" +
-	"\tdisclosed\x18\x03 \x01(\bH\x00R\tdisclosed\x88\x01\x01B\f\n" +
-	"\n" +
-	"_disclosed\"\xff\x01\n" +
-	"\vExportReply\x12 \n" +
-	"\voperationID\x18\x01 \x01(\tR\voperationID\x12,\n" +
-	"\x11generatedAtUnixMS\x18\x02 \x01(\x03R\x11generatedAtUnixMS\x125\n" +
-	"\x04data\x18\x03 \x03(\v2!.api.shared.elearning.ExportEntryR\x04data\x12C\n" +
-	"\bmessages\x18\x04 \x03(\v2'.api.shared.elearning.DiscussionMessageR\bmessages\x12$\n" +
-	"\rhistoryScopes\x18\x05 \x03(\tR\rhistoryScopesBW\n" +
+	"durationMS\x18\x02 \x01(\x03R\n" +
+	"durationMS\x12\x18\n" +
+	"\amembers\x18\x03 \x01(\x03R\amembers\x12*\n" +
+	"\x10memberDurationMS\x18\x04 \x01(\x03R\x10memberDurationMS\"\xeb\x01\n" +
+	"\vWatchExport\x12 \n" +
+	"\voperationID\x18\x01 \x01(\tR\voperationID\x127\n" +
+	"\x05staff\x18\x02 \x03(\v2!.api.shared.elearning.WatchRecordR\x05staff\x12<\n" +
+	"\asummary\x18\x03 \x01(\v2\".api.shared.elearning.WatchSummaryR\asummary\x12C\n" +
+	"\bcomments\x18\x04 \x03(\v2'.api.shared.elearning.LessonCommentViewR\bcomments\"\xbf\x01\n" +
+	"\x12MediaAccessRequest\x121\n" +
+	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.LessonKeyR\x03key\x12<\n" +
+	"\alicense\x18\x02 \x01(\v2\".api.shared.elearning.MediaLicenseR\alicense\x12\x1c\n" +
+	"\tcreatorID\x18\x03 \x01(\tR\tcreatorID\x12\x1a\n" +
+	"\bnotAfter\x18\x04 \x01(\x03R\bnotAfter\"\\\n" +
+	"\x10MediaAccessReply\x12\x18\n" +
+	"\aallowed\x18\x01 \x01(\bR\aallowed\x12\x10\n" +
+	"\x03url\x18\x02 \x01(\tR\x03url\x12\x1c\n" +
+	"\texpiresAt\x18\x03 \x01(\x03R\texpiresAtBW\n" +
 	"\x14api.shared.elearningP\x01Z=github.com/zhixingdx/public/api/shared/elearning/v1;elearningb\x06proto3"
 
 var (
@@ -4209,89 +2855,96 @@ func file_shared_elearning_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_elearning_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_elearning_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 42)
+var file_shared_elearning_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 37)
 var file_shared_elearning_v1_plus_message_proto_goTypes = []any{
-	(*ResourceKey)(nil),          // 0: api.shared.elearning.ResourceKey
-	(*CourseKeys)(nil),           // 1: api.shared.elearning.CourseKeys
-	(*LessonKey)(nil),            // 2: api.shared.elearning.LessonKey
-	(*SortField)(nil),            // 3: api.shared.elearning.SortField
-	(*CourseFilter)(nil),         // 4: api.shared.elearning.CourseFilter
-	(*Attachment)(nil),           // 5: api.shared.elearning.Attachment
-	(*LessonInput)(nil),          // 6: api.shared.elearning.LessonInput
-	(*WriteCourseRequest)(nil),   // 7: api.shared.elearning.WriteCourseRequest
-	(*DraftAppend)(nil),          // 8: api.shared.elearning.DraftAppend
-	(*PublishDraftRequest)(nil),  // 9: api.shared.elearning.PublishDraftRequest
-	(*SourceTenant)(nil),         // 10: api.shared.elearning.SourceTenant
-	(*ActivityCount)(nil),        // 11: api.shared.elearning.ActivityCount
-	(*Lesson)(nil),               // 12: api.shared.elearning.Lesson
-	(*Course)(nil),               // 13: api.shared.elearning.Course
-	(*LessonContext)(nil),        // 14: api.shared.elearning.LessonContext
-	(*Courses)(nil),              // 15: api.shared.elearning.Courses
-	(*CoursePage)(nil),           // 16: api.shared.elearning.CoursePage
-	(*ActionReply)(nil),          // 17: api.shared.elearning.ActionReply
-	(*AffectedReply)(nil),        // 18: api.shared.elearning.AffectedReply
-	(*Channel)(nil),              // 19: api.shared.elearning.Channel
-	(*Stream)(nil),               // 20: api.shared.elearning.Stream
-	(*StreamList)(nil),           // 21: api.shared.elearning.StreamList
-	(*CommentFilter)(nil),        // 22: api.shared.elearning.CommentFilter
-	(*AddCommentRequest)(nil),    // 23: api.shared.elearning.AddCommentRequest
-	(*Comment)(nil),              // 24: api.shared.elearning.Comment
-	(*CommentPage)(nil),          // 25: api.shared.elearning.CommentPage
-	(*OpenSessionRequest)(nil),   // 26: api.shared.elearning.OpenSessionRequest
-	(*SessionRoute)(nil),         // 27: api.shared.elearning.SessionRoute
-	(*Session)(nil),              // 28: api.shared.elearning.Session
-	(*SignalRequest)(nil),        // 29: api.shared.elearning.SignalRequest
-	(*CloseSessionRequest)(nil),  // 30: api.shared.elearning.CloseSessionRequest
-	(*Receipt)(nil),              // 31: api.shared.elearning.Receipt
-	(*ParticipantFilter)(nil),    // 32: api.shared.elearning.ParticipantFilter
-	(*DiscussionFilter)(nil),     // 33: api.shared.elearning.DiscussionFilter
-	(*ExportRequest)(nil),        // 34: api.shared.elearning.ExportRequest
-	(*Participant)(nil),          // 35: api.shared.elearning.Participant
-	(*ParticipantPage)(nil),      // 36: api.shared.elearning.ParticipantPage
-	(*EngagementStatistics)(nil), // 37: api.shared.elearning.EngagementStatistics
-	(*DiscussionMessage)(nil),    // 38: api.shared.elearning.DiscussionMessage
-	(*DiscussionPage)(nil),       // 39: api.shared.elearning.DiscussionPage
-	(*ExportEntry)(nil),          // 40: api.shared.elearning.ExportEntry
-	(*ExportReply)(nil),          // 41: api.shared.elearning.ExportReply
-	(*structpb.Struct)(nil),      // 42: google.protobuf.Struct
+	(*CourseKey)(nil),                     // 0: api.shared.elearning.CourseKey
+	(*LessonKey)(nil),                     // 1: api.shared.elearning.LessonKey
+	(*CourseAudience)(nil),                // 2: api.shared.elearning.CourseAudience
+	(*MediaLicense)(nil),                  // 3: api.shared.elearning.MediaLicense
+	(*LessonView)(nil),                    // 4: api.shared.elearning.LessonView
+	(*LessonSet)(nil),                     // 5: api.shared.elearning.LessonSet
+	(*CourseView)(nil),                    // 6: api.shared.elearning.CourseView
+	(*CourseFilter)(nil),                  // 7: api.shared.elearning.CourseFilter
+	(*CoursePage)(nil),                    // 8: api.shared.elearning.CoursePage
+	(*SaveCourseDraftRequest)(nil),        // 9: api.shared.elearning.SaveCourseDraftRequest
+	(*FileReferences)(nil),                // 10: api.shared.elearning.FileReferences
+	(*Translations)(nil),                  // 11: api.shared.elearning.Translations
+	(*PublicationRequest)(nil),            // 12: api.shared.elearning.PublicationRequest
+	(*PublicationReceipt)(nil),            // 13: api.shared.elearning.PublicationReceipt
+	(*DraftCommand)(nil),                  // 14: api.shared.elearning.DraftCommand
+	(*PublicationKey)(nil),                // 15: api.shared.elearning.PublicationKey
+	(*RestrictCourseRequest)(nil),         // 16: api.shared.elearning.RestrictCourseRequest
+	(*CourseResult)(nil),                  // 17: api.shared.elearning.CourseResult
+	(*CommentQuery)(nil),                  // 18: api.shared.elearning.CommentQuery
+	(*CommentInput)(nil),                  // 19: api.shared.elearning.CommentInput
+	(*CommentModeration)(nil),             // 20: api.shared.elearning.CommentModeration
+	(*LessonCommentView)(nil),             // 21: api.shared.elearning.LessonCommentView
+	(*LessonCommentPage)(nil),             // 22: api.shared.elearning.LessonCommentPage
+	(*PlaybackRequest)(nil),               // 23: api.shared.elearning.PlaybackRequest
+	(*Playback)(nil),                      // 24: api.shared.elearning.Playback
+	(*WatchEvent)(nil),                    // 25: api.shared.elearning.WatchEvent
+	(*WatchState)(nil),                    // 26: api.shared.elearning.WatchState
+	(*WatchQuery)(nil),                    // 27: api.shared.elearning.WatchQuery
+	(*WatchRecord)(nil),                   // 28: api.shared.elearning.WatchRecord
+	(*WatchPage)(nil),                     // 29: api.shared.elearning.WatchPage
+	(*WatchSummary)(nil),                  // 30: api.shared.elearning.WatchSummary
+	(*WatchExport)(nil),                   // 31: api.shared.elearning.WatchExport
+	(*MediaAccessRequest)(nil),            // 32: api.shared.elearning.MediaAccessRequest
+	(*MediaAccessReply)(nil),              // 33: api.shared.elearning.MediaAccessReply
+	nil,                                   // 34: api.shared.elearning.LessonView.TranslationsEntry
+	nil,                                   // 35: api.shared.elearning.CourseView.TranslationsEntry
+	nil,                                   // 36: api.shared.elearning.Translations.DataEntry
+	(*v1.ResourceMetadata)(nil),           // 37: api.apicommon.ResourceMetadata
+	(*v1.ResourceMetadataExpression)(nil), // 38: api.apicommon.ResourceMetadataExpression
 }
 var file_shared_elearning_v1_plus_message_proto_depIdxs = []int32{
-	3,  // 0: api.shared.elearning.CourseFilter.sortOrder:type_name -> api.shared.elearning.SortField
-	42, // 1: api.shared.elearning.CourseFilter.attributes:type_name -> google.protobuf.Struct
-	5,  // 2: api.shared.elearning.LessonInput.attachments:type_name -> api.shared.elearning.Attachment
-	42, // 3: api.shared.elearning.LessonInput.attributes:type_name -> google.protobuf.Struct
-	42, // 4: api.shared.elearning.WriteCourseRequest.attributes:type_name -> google.protobuf.Struct
-	6,  // 5: api.shared.elearning.WriteCourseRequest.lessons:type_name -> api.shared.elearning.LessonInput
-	6,  // 6: api.shared.elearning.DraftAppend.lessons:type_name -> api.shared.elearning.LessonInput
-	8,  // 7: api.shared.elearning.PublishDraftRequest.courseDraft:type_name -> api.shared.elearning.DraftAppend
-	5,  // 8: api.shared.elearning.Lesson.attachments:type_name -> api.shared.elearning.Attachment
-	42, // 9: api.shared.elearning.Lesson.attributes:type_name -> google.protobuf.Struct
-	10, // 10: api.shared.elearning.Course.tenant:type_name -> api.shared.elearning.SourceTenant
-	42, // 11: api.shared.elearning.Course.attributes:type_name -> google.protobuf.Struct
-	5,  // 12: api.shared.elearning.Course.attachments:type_name -> api.shared.elearning.Attachment
-	11, // 13: api.shared.elearning.Course.count:type_name -> api.shared.elearning.ActivityCount
-	12, // 14: api.shared.elearning.Course.lessons:type_name -> api.shared.elearning.Lesson
-	13, // 15: api.shared.elearning.LessonContext.course:type_name -> api.shared.elearning.Course
-	12, // 16: api.shared.elearning.LessonContext.lesson:type_name -> api.shared.elearning.Lesson
-	13, // 17: api.shared.elearning.Courses.data:type_name -> api.shared.elearning.Course
-	13, // 18: api.shared.elearning.CoursePage.data:type_name -> api.shared.elearning.Course
-	19, // 19: api.shared.elearning.Stream.channel:type_name -> api.shared.elearning.Channel
-	20, // 20: api.shared.elearning.StreamList.streams:type_name -> api.shared.elearning.Stream
-	3,  // 21: api.shared.elearning.CommentFilter.sortOrder:type_name -> api.shared.elearning.SortField
-	24, // 22: api.shared.elearning.CommentPage.data:type_name -> api.shared.elearning.Comment
-	27, // 23: api.shared.elearning.Session.route:type_name -> api.shared.elearning.SessionRoute
-	27, // 24: api.shared.elearning.SignalRequest.route:type_name -> api.shared.elearning.SessionRoute
-	27, // 25: api.shared.elearning.CloseSessionRequest.route:type_name -> api.shared.elearning.SessionRoute
-	35, // 26: api.shared.elearning.ParticipantPage.data:type_name -> api.shared.elearning.Participant
-	38, // 27: api.shared.elearning.DiscussionPage.data:type_name -> api.shared.elearning.DiscussionMessage
-	35, // 28: api.shared.elearning.ExportEntry.participant:type_name -> api.shared.elearning.Participant
-	40, // 29: api.shared.elearning.ExportReply.data:type_name -> api.shared.elearning.ExportEntry
-	38, // 30: api.shared.elearning.ExportReply.messages:type_name -> api.shared.elearning.DiscussionMessage
-	31, // [31:31] is the sub-list for method output_type
-	31, // [31:31] is the sub-list for method input_type
-	31, // [31:31] is the sub-list for extension type_name
-	31, // [31:31] is the sub-list for extension extendee
-	0,  // [0:31] is the sub-list for field type_name
+	0,  // 0: api.shared.elearning.LessonKey.course:type_name -> api.shared.elearning.CourseKey
+	3,  // 1: api.shared.elearning.LessonView.media:type_name -> api.shared.elearning.MediaLicense
+	37, // 2: api.shared.elearning.LessonView.metadata:type_name -> api.apicommon.ResourceMetadata
+	34, // 3: api.shared.elearning.LessonView.translations:type_name -> api.shared.elearning.LessonView.TranslationsEntry
+	4,  // 4: api.shared.elearning.LessonSet.data:type_name -> api.shared.elearning.LessonView
+	0,  // 5: api.shared.elearning.CourseView.key:type_name -> api.shared.elearning.CourseKey
+	35, // 6: api.shared.elearning.CourseView.translations:type_name -> api.shared.elearning.CourseView.TranslationsEntry
+	5,  // 7: api.shared.elearning.CourseView.lessons:type_name -> api.shared.elearning.LessonSet
+	37, // 8: api.shared.elearning.CourseView.metadata:type_name -> api.apicommon.ResourceMetadata
+	2,  // 9: api.shared.elearning.CourseView.audience:type_name -> api.shared.elearning.CourseAudience
+	13, // 10: api.shared.elearning.CourseView.publication:type_name -> api.shared.elearning.PublicationReceipt
+	38, // 11: api.shared.elearning.CourseFilter.metadata:type_name -> api.apicommon.ResourceMetadataExpression
+	38, // 12: api.shared.elearning.CourseFilter.lessonMetadata:type_name -> api.apicommon.ResourceMetadataExpression
+	6,  // 13: api.shared.elearning.CoursePage.data:type_name -> api.shared.elearning.CourseView
+	0,  // 14: api.shared.elearning.SaveCourseDraftRequest.key:type_name -> api.shared.elearning.CourseKey
+	10, // 15: api.shared.elearning.SaveCourseDraftRequest.attachments:type_name -> api.shared.elearning.FileReferences
+	11, // 16: api.shared.elearning.SaveCourseDraftRequest.translations:type_name -> api.shared.elearning.Translations
+	5,  // 17: api.shared.elearning.SaveCourseDraftRequest.lessons:type_name -> api.shared.elearning.LessonSet
+	37, // 18: api.shared.elearning.SaveCourseDraftRequest.metadata:type_name -> api.apicommon.ResourceMetadata
+	36, // 19: api.shared.elearning.Translations.data:type_name -> api.shared.elearning.Translations.DataEntry
+	0,  // 20: api.shared.elearning.PublicationRequest.key:type_name -> api.shared.elearning.CourseKey
+	2,  // 21: api.shared.elearning.PublicationRequest.audience:type_name -> api.shared.elearning.CourseAudience
+	0,  // 22: api.shared.elearning.PublicationReceipt.key:type_name -> api.shared.elearning.CourseKey
+	0,  // 23: api.shared.elearning.DraftCommand.key:type_name -> api.shared.elearning.CourseKey
+	0,  // 24: api.shared.elearning.PublicationKey.course:type_name -> api.shared.elearning.CourseKey
+	0,  // 25: api.shared.elearning.RestrictCourseRequest.key:type_name -> api.shared.elearning.CourseKey
+	2,  // 26: api.shared.elearning.RestrictCourseRequest.audience:type_name -> api.shared.elearning.CourseAudience
+	1,  // 27: api.shared.elearning.CommentQuery.key:type_name -> api.shared.elearning.LessonKey
+	1,  // 28: api.shared.elearning.CommentInput.key:type_name -> api.shared.elearning.LessonKey
+	1,  // 29: api.shared.elearning.CommentModeration.key:type_name -> api.shared.elearning.LessonKey
+	21, // 30: api.shared.elearning.LessonCommentPage.data:type_name -> api.shared.elearning.LessonCommentView
+	1,  // 31: api.shared.elearning.PlaybackRequest.key:type_name -> api.shared.elearning.LessonKey
+	26, // 32: api.shared.elearning.Playback.watch:type_name -> api.shared.elearning.WatchState
+	1,  // 33: api.shared.elearning.WatchEvent.key:type_name -> api.shared.elearning.LessonKey
+	1,  // 34: api.shared.elearning.WatchQuery.key:type_name -> api.shared.elearning.LessonKey
+	1,  // 35: api.shared.elearning.WatchRecord.key:type_name -> api.shared.elearning.LessonKey
+	28, // 36: api.shared.elearning.WatchPage.data:type_name -> api.shared.elearning.WatchRecord
+	28, // 37: api.shared.elearning.WatchExport.staff:type_name -> api.shared.elearning.WatchRecord
+	30, // 38: api.shared.elearning.WatchExport.summary:type_name -> api.shared.elearning.WatchSummary
+	21, // 39: api.shared.elearning.WatchExport.comments:type_name -> api.shared.elearning.LessonCommentView
+	1,  // 40: api.shared.elearning.MediaAccessRequest.key:type_name -> api.shared.elearning.LessonKey
+	3,  // 41: api.shared.elearning.MediaAccessRequest.license:type_name -> api.shared.elearning.MediaLicense
+	42, // [42:42] is the sub-list for method output_type
+	42, // [42:42] is the sub-list for method input_type
+	42, // [42:42] is the sub-list for extension type_name
+	42, // [42:42] is the sub-list for extension extendee
+	0,  // [0:42] is the sub-list for field type_name
 }
 
 func init() { file_shared_elearning_v1_plus_message_proto_init() }
@@ -4299,40 +2952,15 @@ func file_shared_elearning_v1_plus_message_proto_init() {
 	if File_shared_elearning_v1_plus_message_proto != nil {
 		return
 	}
-	file_shared_elearning_v1_plus_message_proto_msgTypes[0].OneofWrappers = []any{}
 	file_shared_elearning_v1_plus_message_proto_msgTypes[4].OneofWrappers = []any{}
-	file_shared_elearning_v1_plus_message_proto_msgTypes[5].OneofWrappers = []any{}
-	file_shared_elearning_v1_plus_message_proto_msgTypes[6].OneofWrappers = []any{}
-	file_shared_elearning_v1_plus_message_proto_msgTypes[7].OneofWrappers = []any{}
 	file_shared_elearning_v1_plus_message_proto_msgTypes[9].OneofWrappers = []any{}
-	file_shared_elearning_v1_plus_message_proto_msgTypes[11].OneofWrappers = []any{}
-	file_shared_elearning_v1_plus_message_proto_msgTypes[12].OneofWrappers = []any{}
-	file_shared_elearning_v1_plus_message_proto_msgTypes[13].OneofWrappers = []any{}
-	file_shared_elearning_v1_plus_message_proto_msgTypes[16].OneofWrappers = []any{}
-	file_shared_elearning_v1_plus_message_proto_msgTypes[21].OneofWrappers = []any{}
-	file_shared_elearning_v1_plus_message_proto_msgTypes[22].OneofWrappers = []any{}
-	file_shared_elearning_v1_plus_message_proto_msgTypes[23].OneofWrappers = []any{}
-	file_shared_elearning_v1_plus_message_proto_msgTypes[24].OneofWrappers = []any{}
-	file_shared_elearning_v1_plus_message_proto_msgTypes[25].OneofWrappers = []any{}
-	file_shared_elearning_v1_plus_message_proto_msgTypes[26].OneofWrappers = []any{}
-	file_shared_elearning_v1_plus_message_proto_msgTypes[27].OneofWrappers = []any{}
-	file_shared_elearning_v1_plus_message_proto_msgTypes[29].OneofWrappers = []any{}
-	file_shared_elearning_v1_plus_message_proto_msgTypes[31].OneofWrappers = []any{}
-	file_shared_elearning_v1_plus_message_proto_msgTypes[32].OneofWrappers = []any{}
-	file_shared_elearning_v1_plus_message_proto_msgTypes[33].OneofWrappers = []any{}
-	file_shared_elearning_v1_plus_message_proto_msgTypes[35].OneofWrappers = []any{}
-	file_shared_elearning_v1_plus_message_proto_msgTypes[36].OneofWrappers = []any{}
-	file_shared_elearning_v1_plus_message_proto_msgTypes[37].OneofWrappers = []any{}
-	file_shared_elearning_v1_plus_message_proto_msgTypes[38].OneofWrappers = []any{}
-	file_shared_elearning_v1_plus_message_proto_msgTypes[39].OneofWrappers = []any{}
-	file_shared_elearning_v1_plus_message_proto_msgTypes[40].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_elearning_v1_plus_message_proto_rawDesc), len(file_shared_elearning_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   42,
+			NumMessages:   37,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

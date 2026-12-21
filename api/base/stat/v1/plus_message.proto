@@ -327,10 +327,32 @@ message SyncProjectionReply {
 
 // EngagementPrincipal 是已由可信接入层验证的稳定账号主体引用。
 message EngagementPrincipal {
-  // authority 必须原样使用 BaseSafe ParseToken 返回的 service。
+  // 经业务服务核验的会话账号域，如 shared-member 或 base-iam。
   string authority = 1;
   // id 必须是该 authority 下跨 Token 换发不变的账号 ID。
   string id = 2;
+  // 员工必传真实账号租户，成员只允许资源租户，省略时由服务端绑定。
+  string tenantID = 3;
+}
+
+// ListEngagementPrincipalProgressRequest 限定在当前资源租户与一个获准业务动作内。
+message ListEngagementPrincipalProgressRequest {
+  string service = 1;
+  string action = 2;
+  EngagementPrincipal principal = 3;
+  int32 pageSize = 4;
+  string cursor = 5;
+}
+
+message EngagementPrincipalProgress {
+  string bizID = 1;
+  string revision = 2;
+  EngagementProgressSnapshot progress = 3;
+}
+
+message ListEngagementPrincipalProgressReply {
+  repeated EngagementPrincipalProgress data = 1;
+  string nextCursor = 2;
 }
 
 // EngagementContext 是可选的业务无关上下文引用。
@@ -542,4 +564,11 @@ message GetEngagementBizCallSummaryReply {
   int64 totalUniqueAcceptedDurationMS = 7;
   int64 averageUniqueAcceptedDurationMS = 8;
   uint64 incompleteParticipantCount = 9;
+  // 仅按已验证的账号来源归组，匿名设备不进入账号分组。
+  map<string, EngagementAuthoritySummary> byAuthority = 10;
+}
+
+message EngagementAuthoritySummary {
+  uint64 participantCount = 1;
+  int64 uniqueAcceptedDurationMS = 2;
 }

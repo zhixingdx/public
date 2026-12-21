@@ -11,7 +11,7 @@ import subprocess
 import tempfile
 import sys
 
-from state import (CORE_SERVICES, EXTENDED_SERVICES, PROJECT_EXTENDED_SERVICES, REDIS_OVERRIDE_EXTENDED_SERVICES,
+from state import (local_watch_policy, CORE_SERVICES, EXTENDED_SERVICES, PROJECT_EXTENDED_SERVICES, REDIS_OVERRIDE_EXTENDED_SERVICES,
                    REMOTE_TRANSFER_PROCESSOR, STATIC_TRANSFER_POLICY, TRANSFER_PROCESSOR, check_material,
                    configure_login, existing_volumes, layout, prepare_audit_events, strip_legacy_project,
                    upgrade_artifact_seeds, upgrade_local_service_config)
@@ -241,8 +241,17 @@ def prepare_extended(folder, name):
         extra = {"auditProducer": {"unscopedTenant": "1000"}}
         if name in PROJECT_EXTENDED_SERVICES:
             extra["project"] = "oipivot-local"
+        if name == "im":
+            extra["notifyCallers"] = ["shared-approval"]
+        if name == "shared-approval":
+            extra["officialTenantID"] = os.getenv("ELEARNING_PROCESS_OWNER", "1000")
+            extra["initProcesses"] = {"file": "/usr/share/oipivot/approval/processes.json"}
         if name == "shared-elearning":
             extra["ownerService"] = os.getenv("ELEARNING_OWNER_SERVICE", "edu-bff")
+            extra["ticketKey"] = secrets.token_hex(32)
+            extra["metadataSpace"] = os.getenv("ELEARNING_METADATA_SPACE", "edu.elearning")
+            extra["mediaEndpoint"] = os.getenv("ELEARNING_MEDIA_ENDPOINT", "edu-bff:10309")
+            extra["processOwner"] = os.getenv("ELEARNING_PROCESS_OWNER", "1000")
         if name == "analysis":
             extra["artifact"] = {"targetProfileCode": "platform-files", "targetKeyPrefix": "base-analysis"}
         if name == "device":
@@ -283,6 +292,11 @@ def prepare_extended(folder, name):
         if name in REDIS_OVERRIDE_EXTENDED_SERVICES:
             data["redis"] = {"isSingle": True, "addr": "redis:6379"}
         config = {"extra": extra, "data": data}
+        if name == "stat":
+            # 只适用于本机测试库，禁止将测试拓扑声明注入部署环境。
+            config["server"] = {"env": "test"}
+            data["database"].update(maxOpenConns=20, maxIdleConns=5)
+            extra["engagement"] = local_watch_policy()
         sql = [f"CREATE DATABASE IF NOT EXISTS `{db_name}`;",
                f"CREATE USER IF NOT EXISTS '{db_name}'@'%' IDENTIFIED BY '{password}';",
                f"GRANT ALL ON `{db_name}`.* TO '{db_name}'@'%';"]

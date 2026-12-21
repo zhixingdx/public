@@ -19,6 +19,14 @@ services:
     image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-redis:7.4.2@sha256:6c62fe34d420b3f0e72f912b50f99c3e99d6ec8c8ac6bfe1015b3535d301e7b8
     restart: unless-stopped
     volumes: [redis:/data]
+  engagement-redis:
+    profiles: [extended]
+    platform: linux/amd64
+    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-redis:7.4.2@sha256:6c62fe34d420b3f0e72f912b50f99c3e99d6ec8c8ac6bfe1015b3535d301e7b8
+    volumes: [engagement-redis:/data]
+    restart: unless-stopped
+    command: [redis-server, --appendonly, "yes", --appendfsync, always, --maxmemory-policy, noeviction]
+    healthcheck: {test: [CMD, redis-cli, ping], interval: 2s, timeout: 2s, retries: 30}
   identity-mysql:
     platform: linux/amd64
     image: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-mysql:8.4.4@sha256:574ea22c342e9f2160b862056ef7fce50979f04d0b9a23662d1ec7b3e16b3e9c
@@ -88,6 +96,7 @@ services:
     command: [serve, all, --dev]
     restart: unless-stopped
 volumes:
+  engagement-redis:
   objects:
   identity-mysql:
   identity-redis:

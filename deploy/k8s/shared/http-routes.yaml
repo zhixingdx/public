@@ -503,3 +503,71 @@ resource:
       - personal/trash
       - submission/list
       - submission/submit
+elearning:
+  manage:
+    listener: manage
+    upstreamPrefix: manage
+    paths:
+      - course/accessible/detail
+      - course/accessible/list
+      - course/accessible/refresh
+      - course/my/detail
+      - course/my/favorite/add
+      - course/my/favorite/batchHas
+      - course/my/favorite/del
+      - course/my/favorite/has
+      - course/my/favorite/list
+      - course/my/list
+      - courseDraft/my/detail
+      - courseDraft/my/discard
+      - courseDraft/my/list
+      - courseDraft/my/publish
+      - courseDraft/my/save
+      - courseDraft/my/status
+      - courseDraft/my/withdraw
+      - governance/comment/list
+      - governance/comment/moderate
+      - governance/course/clean
+      - governance/course/detail
+      - governance/course/list
+      - governance/course/restrict
+      - governance/course/save
+      - governance/course/submit
+      - governance/course/versions
+      - governance/descendant/detail
+      - governance/descendant/list
+      - governance/descendant/summary
+      - governance/lesson/export
+      - governance/lesson/exportComments
+      - governance/lesson/summary
+      - governance/lesson/viewers
+      - lesson/accessible/comment/list
+      - lesson/accessible/play
+      - lesson/my/comment/add
+      - lesson/my/summary
+      - lesson/my/viewers
+      - lesson/my/watch/close
+      - lesson/my/watch/history
+      - lesson/my/watch/progress
+      - lesson/my/watch/refresh
+      - lesson/my/watch/report
+  portal:
+    listener: portal
+    upstreamPrefix: portal
+    paths:
+      - course/accessible/detail
+      - course/accessible/list
+      - course/accessible/refresh
+      - course/my/favorite/add
+      - course/my/favorite/batchHas
+      - course/my/favorite/del
+      - course/my/favorite/has
+      - course/my/favorite/list
+      - lesson/accessible/comment/list
+      - lesson/accessible/play
+      - lesson/my/comment/add
+      - lesson/my/watch/close
+      - lesson/my/watch/history
+      - lesson/my/watch/progress
+      - lesson/my/watch/refresh
+      - lesson/my/watch/report

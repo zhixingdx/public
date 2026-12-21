@@ -45,6 +45,8 @@ type CommentDetailReply struct {
 	Status string `protobuf:"bytes,9,opt,name=status,proto3" json:"status,omitempty"`
 	// 乐观锁版本
 	Version int64 `protobuf:"varint,10,opt,name=version,proto3" json:"version,omitempty"`
+	// 作者所属租户
+	CreatorTenantID string `protobuf:"bytes,23,opt,name=creatorTenantID,proto3" json:"creatorTenantID,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
@@ -144,6 +146,13 @@ func (x *CommentDetailReply) GetVersion() int64 {
 		return x.Version
 	}
 	return 0
+}
+
+func (x *CommentDetailReply) GetCreatorTenantID() string {
+	if x != nil {
+		return x.CreatorTenantID
+	}
+	return ""
 }
 
 func (x *CommentDetailReply) GetCreateTime() int64 {
@@ -400,6 +409,8 @@ type IdempotencyRecordDetailReply struct {
 	LeaseUntil *int64 `protobuf:"varint,11,opt,name=leaseUntil,proto3,oneof" json:"leaseUntil,omitempty"`
 	// 终态保留截止时间
 	ExpireTime int64 `protobuf:"varint,12,opt,name=expireTime,proto3" json:"expireTime,omitempty"`
+	// 作者所属租户
+	CreatorTenantID string `protobuf:"bytes,23,opt,name=creatorTenantID,proto3" json:"creatorTenantID,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
@@ -520,6 +531,13 @@ func (x *IdempotencyRecordDetailReply) GetExpireTime() int64 {
 		return x.ExpireTime
 	}
 	return 0
+}
+
+func (x *IdempotencyRecordDetailReply) GetCreatorTenantID() string {
+	if x != nil {
+		return x.CreatorTenantID
+	}
+	return ""
 }
 
 func (x *IdempotencyRecordDetailReply) GetCreateTime() int64 {
@@ -1493,6 +1511,8 @@ type ThreadDetailReply struct {
 	LastActiveTime *int64 `protobuf:"varint,7,opt,name=lastActiveTime,proto3,oneof" json:"lastActiveTime,omitempty"`
 	// 聚合乐观锁版本
 	Version int64 `protobuf:"varint,8,opt,name=version,proto3" json:"version,omitempty"`
+	// 成员评论策略
+	MemberPolicy string `protobuf:"bytes,23,opt,name=memberPolicy,proto3" json:"memberPolicy,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
@@ -1591,6 +1611,13 @@ func (x *ThreadDetailReply) GetVersion() int64 {
 		return x.Version
 	}
 	return 0
+}
+
+func (x *ThreadDetailReply) GetMemberPolicy() string {
+	if x != nil {
+		return x.MemberPolicy
+	}
+	return ""
 }
 
 func (x *ThreadDetailReply) GetCreateTime() int64 {
@@ -1846,7 +1873,7 @@ var File_shared_comment_v1_auto_message_proto protoreflect.FileDescriptor
 
 const file_shared_comment_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
-	"$shared/comment/v1/auto_message.proto\x12\x12api.shared.comment\x1a\x1bbuf/validate/validate.proto\"\xce\x02\n" +
+	"$shared/comment/v1/auto_message.proto\x12\x12api.shared.comment\x1a\x1bbuf/validate/validate.proto\"\xf8\x02\n" +
 	"\x12CommentDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
 	"\x06rootID\x18\x03 \x01(\tR\x06rootID\x12\x1f\n" +
@@ -1857,7 +1884,8 @@ const file_shared_comment_v1_auto_message_proto_rawDesc = "" +
 	"\acontent\x18\b \x01(\tR\acontent\x12\x16\n" +
 	"\x06status\x18\t \x01(\tR\x06status\x12\x18\n" +
 	"\aversion\x18\n" +
-	" \x01(\x03R\aversion\x12\x1f\n" +
+	" \x01(\x03R\aversion\x12(\n" +
+	"\x0fcreatorTenantID\x18\x17 \x01(\tR\x0fcreatorTenantID\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
@@ -1878,7 +1906,7 @@ const file_shared_comment_v1_auto_message_proto_rawDesc = "" +
 	"\x11OneCommentRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"1\n" +
 	"\x13MultiCommentRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x9b\x04\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xc5\x04\n" +
 	"\x1cIdempotencyRecordDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12 \n" +
 	"\vcreatorType\x18\x02 \x01(\tR\vcreatorType\x12\x1c\n" +
@@ -1900,7 +1928,8 @@ const file_shared_comment_v1_auto_message_proto_rawDesc = "" +
 	"leaseUntil\x88\x01\x01\x12\x1e\n" +
 	"\n" +
 	"expireTime\x18\f \x01(\x03R\n" +
-	"expireTime\x12\x1f\n" +
+	"expireTime\x12(\n" +
+	"\x0fcreatorTenantID\x18\x17 \x01(\tR\x0fcreatorTenantID\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
@@ -2002,7 +2031,7 @@ const file_shared_comment_v1_auto_message_proto_rawDesc = "" +
 	"\x1bOneProjectionCommandRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\";\n" +
 	"\x1dMultiProjectionCommandRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xea\x03\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x8e\x04\n" +
 	"\x11ThreadDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
 	"\x06status\x18\x02 \x01(\tR\x06status\x12 \n" +
@@ -2013,7 +2042,8 @@ const file_shared_comment_v1_auto_message_proto_rawDesc = "" +
 	"\rmaxReplyDepth\x18\x05 \x01(\x05R\rmaxReplyDepth\x12.\n" +
 	"\x12activeCommentCount\x18\x06 \x01(\x03R\x12activeCommentCount\x12+\n" +
 	"\x0elastActiveTime\x18\a \x01(\x03H\x00R\x0elastActiveTime\x88\x01\x01\x12\x18\n" +
-	"\aversion\x18\b \x01(\x03R\aversion\x12\x1f\n" +
+	"\aversion\x18\b \x01(\x03R\aversion\x12\"\n" +
+	"\fmemberPolicy\x18\x17 \x01(\tR\fmemberPolicy\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +

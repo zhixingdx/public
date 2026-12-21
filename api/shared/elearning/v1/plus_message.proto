@@ -6,434 +6,140 @@ option go_package = "github.com/zhixingdx/public/api/shared/elearning/v1;elearni
 option java_multiple_files = true;
 option java_package = "api.shared.elearning";
 
-import "buf/validate/validate.proto";
-import "google/protobuf/struct.proto";
+import "apicommon/v1/resource_metadata.proto";
 
-// 业务主键及可选的播放参数，员工和租户只从可信上下文读取。
-message ResourceKey {
-  string id = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];
-  optional string provider = 2 [(buf.validate.field).string.max_bytes = 128];
-  optional string protocol = 3 [(buf.validate.field).string.max_bytes = 64];
-  optional string suppliers = 4 [(buf.validate.field).string.max_bytes = 1024];
+// tenantID 始终标识资源租户，不是当前账号租户。
+message CourseKey { string tenantID = 1; string id = 2; string versionID = 3; }
+message LessonKey { CourseKey course = 1; string lessonID = 2; }
+message CourseAudience {
+  string staffScope = 1;
+  repeated string tenantIDs = 2;
+  string memberScope = 3;
+  repeated string identityCodes = 4;
 }
-
-// 批量课程操作限制在归属单位内。
-message CourseKeys {
-  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1, max_items: 200, unique: true, items: {string: {min_bytes: 1, max_bytes: 64}}}];
+message MediaLicense {
+  string service = 1;
+  string id = 2;
+  string revision = 3;
 }
-
-// 课次业务主键。
-message LessonKey {
-  string lessonID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];
+message LessonView {
+  string lessonID = 1;
+  string title = 2;
+  string kind = 3;
+  string body = 4;
+  repeated string attachments = 5;
+  int64 startAt = 6;
+  int64 endAt = 7;
+  optional bool comments = 8;
+  MediaLicense media = 9;
+  string presenterTenantID = 10;
+  string presenterID = 11;
+  api.apicommon.ResourceMetadata metadata = 12;
+  map<string,string> translations = 13;
+  bool hasMedia = 14;
 }
-
-// 排序字段和方向。
-message SortField {
-  string field = 1 [(buf.validate.field).string.max_bytes = 64];
-  string order = 2 [(buf.validate.field).string = {in: ["asc", "desc"]}];
+message LessonSet { repeated LessonView data = 1; }
+message CourseView {
+  CourseKey key = 1;
+  string title = 2;
+  string summary = 3;
+  string content = 4;
+  string cover = 5;
+  string category = 6;
+  repeated string attachments = 7;
+  map<string,string> translations = 8;
+  LessonSet lessons = 9;
+  api.apicommon.ResourceMetadata metadata = 10;
+  string digest = 11;
+  int64 revision = 12;
+  int64 accessRevision = 13;
+  bool enabled = 14;
+  CourseAudience audience = 15;
+  string sourceID = 16;
+  string sourceService = 17;
+  string creatorID = 18;
+  PublicationReceipt publication = 19;
+  int64 views = 20;
+  int64 favorites = 21;
+  bool countersUnavailable = 22;
+  int64 nextLiveAt = 23;
+  bool editable = 24;
 }
-
-// 目录过滤和个人作品查询，来源筛选只缩小授权范围。
 message CourseFilter {
-  optional int32 page = 1 [(buf.validate.field).int32 = {gte: 0, lte: 1000000}];
-  optional int32 pageSize = 2 [(buf.validate.field).int32 = {gte: 0, lte: 200}];
-  repeated SortField sortOrder = 3 [(buf.validate.field).repeated.max_items = 10];
-  optional int32 offset = 4 [(buf.validate.field).int32 = {gte: 0, lte: 1000000}];
-  optional int32 limit = 5 [(buf.validate.field).int32 = {gte: 0, lte: 200}];
-  optional string titleLike = 6 [(buf.validate.field).string.max_bytes = 1024];
-  optional bool switch = 7;
-  optional string idNot = 8 [(buf.validate.field).string.max_bytes = 64];
-  google.protobuf.Struct attributes = 9;
-  repeated string tenantIDs = 10 [(buf.validate.field).repeated = {max_items: 200, items: {string: {min_bytes: 1, max_bytes: 64}}}];
-  optional string id = 11 [(buf.validate.field).string.max_bytes = 128];
-  repeated string idIn = 12 [(buf.validate.field).repeated = {max_items: 200, items: {string: {min_bytes: 1, max_bytes: 64}}}];
-  optional string module = 13 [(buf.validate.field).string.max_bytes = 128];
-  repeated string moduleIn = 14 [(buf.validate.field).repeated = {max_items: 200, items: {string: {min_bytes: 1, max_bytes: 64}}}];
-  optional string category = 15 [(buf.validate.field).string.max_bytes = 128];
-  repeated string categoryIn = 16 [(buf.validate.field).repeated = {max_items: 200, items: {string: {min_bytes: 1, max_bytes: 64}}}];
-  optional string status = 17 [(buf.validate.field).string.max_bytes = 128];
-  repeated string statusIn = 18 [(buf.validate.field).repeated = {max_items: 200, items: {string: {min_bytes: 1, max_bytes: 64}}}];
-  optional string publisherID = 19 [(buf.validate.field).string.max_bytes = 128];
-  repeated string publisherIDIn = 20 [(buf.validate.field).repeated = {max_items: 200, items: {string: {min_bytes: 1, max_bytes: 64}}}];
-  optional string visibilityScope = 21 [(buf.validate.field).string.max_bytes = 128];
-  repeated string visibilityScopeIn = 22 [(buf.validate.field).repeated = {max_items: 200, items: {string: {min_bytes: 1, max_bytes: 64}}}];
-  optional int64 createTimeGt = 23;
-  optional int64 createTimeLt = 24;
-  optional int64 createTimeGte = 25;
-  optional int64 createTimeLte = 26;
-  optional int64 updateTimeGt = 27;
-  optional int64 updateTimeLt = 28;
-  optional int64 updateTimeGte = 29;
-  optional int64 updateTimeLte = 30;
-  optional int64 startTimeGt = 31;
-  optional int64 startTimeLt = 32;
-  optional int64 startTimeGte = 33;
-  optional int64 startTimeLte = 34;
+  int32 page = 1;
+  int32 pageSize = 2;
+  string keyword = 3;
+  string category = 4;
+  bool live = 5;
+  int64 from = 6;
+  int64 until = 7;
+  api.apicommon.ResourceMetadataExpression metadata = 8;
+  api.apicommon.ResourceMetadataExpression lessonMetadata = 9;
+  string tenantID = 10;
+  repeated string ids = 11;
+  string sourceID = 12;
+  // 受信来源的本人可追加作品，在分页前排除其他来源、主讲和已有改稿的作品。
+  bool appendable = 13;
+  // 仅限本人来源作品按当前员工共享范围筛选。
+  string staffScope = 14;
 }
-
-// 附件只保存公开地址及展示信息。
-message Attachment {
-  string name = 1 [(buf.validate.field).string = {min_len: 1, max_bytes: 512}];
-  string url = 2 [(buf.validate.field).string = {min_len: 1, max_bytes: 4096}];
-  optional string type = 3 [(buf.validate.field).string.max_bytes = 128];
-  optional int64 size = 4 [(buf.validate.field).int64.gte = 0];
-}
-
-// 课次写入参数，草稿的来源引用须由调用服务校验。
-message LessonInput {
-  optional string id = 1 [(buf.validate.field).string.max_bytes = 64];
-  optional string title = 2 [(buf.validate.field).string.max_bytes = 1024];
-  optional string summary = 3 [(buf.validate.field).string.max_bytes = 65536];
-  optional int64 startTime = 4;
-  optional int64 endTime = 5;
-  optional bool isComment = 6;
-  optional int32 duration = 7 [(buf.validate.field).int32.gte = 0];
-  optional string src = 8 [(buf.validate.field).string.max_bytes = 4096];
-  repeated Attachment attachments = 9 [(buf.validate.field).repeated.max_items = 100];
-  repeated string presenterIDs = 10 [(buf.validate.field).repeated = {max_items: 200, items: {string: {min_bytes: 1, max_bytes: 64}}}];
-  google.protobuf.Struct attributes = 11;
-  optional string sourceID = 12 [(buf.validate.field).string.max_bytes = 64];
-  optional string kind = 13 [(buf.validate.field).string.max_bytes = 32];
-  optional bool replaceAttachments = 14;
-  optional bool replacePresenters = 15;
-}
-
-// 课程与草稿共享的编辑字段，空列表显式清除须设置对应 replace 标记。
-message WriteCourseRequest {
-  optional string id = 1 [(buf.validate.field).string.max_bytes = 64];
-  optional string title = 2 [(buf.validate.field).string.max_bytes = 1024];
-  optional string summary = 3 [(buf.validate.field).string.max_bytes = 65536];
-  optional string category = 4 [(buf.validate.field).string.max_bytes = 128];
-  optional string module = 5 [(buf.validate.field).string = {in: ["course", "live"]}];
-  optional string visibilityScope = 6 [(buf.validate.field).string = {in: ["internal", "cross", "public"]}];
-  repeated string visibleTenants = 7 [(buf.validate.field).repeated = {max_items: 200, unique: true, items: {string: {min_bytes: 1, max_bytes: 63}}}];
-  optional bool switch = 8;
-  optional string cover = 9 [(buf.validate.field).string.max_bytes = 4096];
-  repeated string presenterIDs = 10 [(buf.validate.field).repeated = {max_items: 200, items: {string: {min_bytes: 1, max_bytes: 64}}}];
-  google.protobuf.Struct attributes = 11;
-  repeated LessonInput lessons = 12 [(buf.validate.field).repeated.max_items = 200];
-  optional string actorName = 13 [(buf.validate.field).string.max_bytes = 256];
-  optional bool replacePresenters = 14;
-  optional bool replaceLessons = 15;
-  optional bool replaceVisibleTenants = 16;
-}
-
-// 向已发布作品追加课次。
-message DraftAppend {
-  string sourceID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];
-  repeated LessonInput lessons = 2 [(buf.validate.field).repeated = {min_items: 1, max_items: 200}];
-}
-
-// 发布本人草稿或向本人已有作品追加课次。
-message PublishDraftRequest {
-  optional string draftID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];
-  DraftAppend courseDraft = 2;
-  optional string actorName = 3 [(buf.validate.field).string.max_bytes = 256];
-}
-
-// 课程归属单位的公开信息。
-message SourceTenant {
-  string id = 1;
-  string name = 2;
-}
-
-// 浏览和收藏计数。
-message ActivityCount {
-  optional int32 view = 1;
-  optional int32 favorite = 2;
-}
-
-// 授权课次的展示信息。
-message Lesson {
-  string id = 1;
-  string courseID = 2;
+message CoursePage { repeated CourseView data = 1; int64 total = 2; }
+message SaveCourseDraftRequest {
+  CourseKey key = 1;
+  string expectedDigest = 2;
   optional string title = 3;
   optional string summary = 4;
-  optional string kind = 5;
-  optional string sourceID = 6;
-  optional string cover = 7;
-  optional string src = 8;
-  repeated Attachment attachments = 9;
-  optional int32 duration = 10;
-  optional int32 sort = 11;
-  optional bool isComment = 12;
-  optional int32 commentCount = 13;
-  optional string status = 14;
-  google.protobuf.Struct attributes = 15;
-  repeated string presenterIDs = 16;
-  optional int64 startTime = 17;
-  optional int64 endTime = 18;
-  optional int64 createTime = 19;
-  optional int64 updateTime = 20;
-}
-
-// 授权作品快照，工作台响应不包含接收单位名单。
-message Course {
-  string id = 1;
-  optional string title = 2;
-  optional string module = 3;
-  optional string category = 4;
-  optional string summary = 5;
+  optional string content = 5;
   optional string cover = 6;
-  optional bool switch = 7;
-  optional string status = 8;
-  optional string visibilityScope = 9;
-  optional string tenantID = 10;
-  SourceTenant tenant = 11;
-  google.protobuf.Struct attributes = 12;
-  repeated string presenterIDs = 13;
-  optional string creatorName = 14;
-  optional string creatorByStaff = 15;
-  optional string publisherID = 16;
-  optional string publisherNameSnap = 17;
-  optional string publisherAvatarSnap = 18;
-  optional int64 createTime = 19;
-  optional int64 updateTime = 20;
-  optional int64 courseStartTime = 21;
-  optional int64 courseEndTime = 22;
-  optional int32 lessonCount = 23;
-  repeated Attachment attachments = 24;
-  ActivityCount count = 25;
-  optional bool isMyFavorite = 26;
-  repeated string visibleTenants = 27;
-  repeated Lesson lessons = 28;
+  optional string category = 7;
+  FileReferences attachments = 8;
+  Translations translations = 9;
+  LessonSet lessons = 10;
+  api.apicommon.ResourceMetadata metadata = 11;
+  string sourceID = 12;
 }
-
-// 课次及授权所依据的归属作品。
-message LessonContext {
-  Course course = 1;
-  Lesson lesson = 2;
+message FileReferences { repeated string data = 1; }
+message Translations { map<string,string> data = 1; }
+message PublicationRequest {
+  CourseKey key = 1;
+  string digest = 2;
+  int64 accessRevision = 3;
+  CourseAudience audience = 4;
+  string commandID = 5;
+  string previousID = 6;
 }
-
-// 批量或个人作品查询结果。
-message Courses {
-  repeated Course data = 1;
-}
-
-// 分页课程列表。
-message CoursePage {
-  repeated Course data = 1;
-  optional int64 count = 2;
-  optional int32 page = 3;
-  optional int32 pageSize = 4;
-  optional int32 totalPages = 5;
-}
-
-// 操作结果。
-message ActionReply {
-  bool value = 1;
-}
-
-// 批量启停影响的作品数。
-message AffectedReply {
-  int32 value = 1;
-}
-
-// 直播频道。
-message Channel {
-  string code = 1;
-  string name = 2;
-}
-
-// 授权直播播放地址。
-message Stream {
-  string url = 1;
-  int64 expireAt = 2;
-  Channel channel = 3;
-}
-
-// 当前可访问的直播流。
-message StreamList {
-  repeated Stream streams = 1;
-  optional int64 playbackNotAfterUnixMS = 2;
-}
-
-// 按课次分页查询可见留言。
-message CommentFilter {
-  string lessonID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];
-  optional int32 page = 2 [(buf.validate.field).int32 = {gte: 0, lte: 1000000}];
-  optional int32 pageSize = 3 [(buf.validate.field).int32 = {gte: 0, lte: 200}];
-  repeated SortField sortOrder = 4 [(buf.validate.field).repeated.max_items = 10];
-  optional string contentLike = 5 [(buf.validate.field).string.max_bytes = 4096];
-}
-
-// 员工在可访问课次留言。
-message AddCommentRequest {
-  string lessonID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];
-  string content = 2 [(buf.validate.field).string = {min_len: 1, max_len: 4000}];
-  optional string actorName = 3 [(buf.validate.field).string.max_bytes = 256];
-}
-
-// 课次留言及发言时的单位。
-message Comment {
+message PublicationReceipt {
   string id = 1;
-  string lessonID = 2;
-  string staffID = 3;
-  string staffTenantID = 4;
-  optional string staffNameSnap = 5;
-  optional string staffAvatarSnap = 6;
-  string content = 7;
-  optional bool switch = 8;
-  optional int64 createTime = 9;
-  optional int64 updateTime = 10;
-  optional string creatorByStaff = 11;
-  optional string creatorName = 12;
+  string state = 2;
+  string instanceID = 3;
+  int64 round = 4;
+  int64 sequence = 5;
+  CourseKey key = 6;
 }
+message DraftCommand { CourseKey key = 1; string digest = 2; string reason = 3; }
+message PublicationKey { CourseKey course = 1; string id = 2; }
+message RestrictCourseRequest { CourseKey key = 1; int64 accessRevision = 2; CourseAudience audience = 3; bool disable = 4; }
+message CourseResult { bool success = 1; }
+message CommentQuery { LessonKey key = 1; string cursor = 2; int32 pageSize = 3; bool member = 4; }
+message CommentInput { LessonKey key = 1; string body = 2; string commandID = 3; }
+message CommentModeration { LessonKey key = 1; bool member = 2; string id = 3; int64 version = 4; bool hide = 5; string reason = 6; string commandID = 7; }
+message LessonCommentView { string id = 1; string body = 2; int64 createdAt = 3; string author = 4; int64 version = 5; bool hidden = 6; }
+message LessonCommentPage { repeated LessonCommentView data = 1; string nextCursor = 2; }
+message PlaybackRequest { LessonKey key = 1; string commandID = 2; }
+message Playback { string url = 1; int64 expiresAt = 2; WatchState watch = 3; bool untracked = 4; }
+message WatchEvent { LessonKey key = 1; string ticket = 2; string signal = 3; string commandID = 4; }
+message WatchState { string ticket = 1; int64 heartbeatMS = 2; int64 durationMS = 3; bool terminal = 4; int64 refreshAt = 5; }
+message WatchQuery { LessonKey key = 1; string cursor = 2; int32 pageSize = 3; }
+message WatchRecord { LessonKey key = 1; string title = 2; string actor = 3; int64 durationMS = 4; int64 asOf = 5; string revision = 6; bool member = 7; }
+message WatchPage { repeated WatchRecord data = 1; string nextCursor = 2; }
+message WatchSummary { int64 viewers = 1; int64 durationMS = 2; int64 members = 3; int64 memberDurationMS = 4; }
+message WatchExport { string operationID = 1; repeated WatchRecord staff = 2; WatchSummary summary = 3; repeated LessonCommentView comments = 4; }
 
-// 分页留言列表。
-message CommentPage {
-  repeated Comment data = 1;
-  optional int64 count = 2;
-  optional int32 page = 3;
-  optional int32 pageSize = 4;
-  optional int32 totalPages = 5;
+// 媒体服务必须核验许可归属和修订，禁止以地址替代许可。
+message MediaAccessRequest {
+  LessonKey key = 1;
+  MediaLicense license = 2;
+  string creatorID = 3;
+  int64 notAfter = 4;
 }
-
-// 打开观看会话，重试复用原幂等键。
-message OpenSessionRequest {
-  string lessonID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];
-  string openIdempotencyKey = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 256}];
-  int64 authorizationNotAfterUnixMS = 3 [(buf.validate.field).int64.gt = 0];
-  optional string actorName = 4 [(buf.validate.field).string.max_bytes = 256];
-}
-
-// 观看会话的路由信息。
-message SessionRoute {
-  string version = 1;
-  optional uint32 shard = 2;
-}
-
-// 观看会话凭据和授权截止时间。
-message Session {
-  string sessionID = 1;
-  SessionRoute route = 2;
-  string fence = 3;
-  string nonce = 4;
-  uint64 nextSequence = 5;
-  int64 heartbeatMS = 6;
-  int64 maxGapMS = 7;
-  int64 idleMS = 8;
-  int64 sessionHardDeadlineUnixMS = 9;
-  int64 authorizationNotAfterUnixMS = 10;
-  int64 openRetryUntilUnixMS = 11;
-  int64 openedAtUnixMS = 12;
-}
-
-// 上报有序观看信号。
-message SignalRequest {
-  string sessionID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];
-  SessionRoute route = 2;
-  string fence = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 128}];
-  uint64 sequence = 4 [(buf.validate.field).uint64 = {gt: 0, lt: 9223372036854775807}];
-  string nonce = 5 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 128}];
-  string signal = 6 [(buf.validate.field).string = {in: ["ENGAGEMENT_SIGNAL_ACTIVE", "ENGAGEMENT_SIGNAL_HEARTBEAT", "ENGAGEMENT_SIGNAL_INACTIVE", "ENGAGEMENT_SIGNAL_BLOCKED"]}];
-  optional int64 progressOffset = 7;
-  optional int64 clientOccurredAtUnixMS = 8;
-}
-
-// 关闭会话并记录幂等回执。
-message CloseSessionRequest {
-  string sessionID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];
-  SessionRoute route = 2;
-  string fence = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 128}];
-  uint64 sequence = 4 [(buf.validate.field).uint64 = {gt: 0, lt: 9223372036854775807}];
-  string nonce = 5 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 128}];
-  string closeIdempotencyKey = 6 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 256}];
-}
-
-// 观看信号回执，重复信号返回同一结果。
-message Receipt {
-  string decision = 1;
-  string newNonce = 2;
-  uint64 nextSequence = 3;
-  optional int64 acceptedDeltaMS = 4;
-  optional int64 hotAcceptedDurationMS = 5;
-  uint64 persistedThroughSequence = 6;
-  int64 serverTimeUnixMS = 7;
-}
-
-// 课次观看名册筛选。
-message ParticipantFilter {
-  string lessonID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];
-  optional int32 pageSize = 2 [(buf.validate.field).int32 = {gte: 0, lte: 200}];
-  optional string cursor = 3 [(buf.validate.field).string.max_bytes = 4096];
-}
-
-// 按课次和发言人读取讨论。
-message DiscussionFilter {
-  string lessonID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];
-  optional int32 pageSize = 2 [(buf.validate.field).int32 = {gte: 0, lte: 200}];
-  optional string cursor = 3 [(buf.validate.field).string.max_bytes = 4096];
-  string source = 4 [(buf.validate.field).string = {in: ["im", "comment"]}];
-  optional string participantID = 5 [(buf.validate.field).string.max_bytes = 64];
-}
-
-// 导出观看记录须确认审计。
-message ExportRequest {
-  string lessonID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];
-  bool auditConfirmed = 2;
-}
-
-// 按单位和员工聚合的观看记录。
-message Participant {
-  string staffTenantID = 1;
-  string staffID = 2;
-  string displayName = 3;
-  int64 asOfUnixMS = 4;
-  int64 revision = 5;
-  bool uniqueDurationComplete = 6;
-  optional int64 acceptedDurationMS = 7;
-  int64 sessionCount = 8;
-}
-
-// 可翻页的观看名册。
-message ParticipantPage {
-  repeated Participant data = 1;
-  optional int32 count = 2;
-  optional string nextCursor = 3;
-}
-
-// 课次统计。
-message EngagementStatistics {
-  optional int64 participantCount = 1;
-  optional int64 incompleteParticipantCount = 2;
-  optional int64 totalSessionCount = 3;
-  optional int64 totalAcceptedDurationMS = 4;
-  optional int64 averageAcceptedDurationMS = 5;
-}
-
-// 课次留言或历史群消息。
-message DiscussionMessage {
-  string id = 1;
-  optional string staffTenantID = 2;
-  string staffID = 3;
-  optional string displayName = 4;
-  string source = 5;
-  int64 sendTimeUnixMS = 6;
-  string content = 7;
-  optional bool switch = 8;
-}
-
-// 课次讨论及消息留存范围。
-message DiscussionPage {
-  repeated DiscussionMessage data = 1;
-  optional int32 count = 2;
-  optional string nextCursor = 3;
-  string historyScope = 4;
-}
-
-// 导出的观看明细。
-message ExportEntry {
-  Participant participant = 1;
-  bool hasEngagement = 2;
-  optional bool disclosed = 3;
-}
-
-// 带审计回执的课次导出。
-message ExportReply {
-  string operationID = 1;
-  int64 generatedAtUnixMS = 2;
-  repeated ExportEntry data = 3;
-  repeated DiscussionMessage messages = 4;
-  repeated string historyScopes = 5;
-}
+message MediaAccessReply { bool allowed = 1; string url = 2; int64 expiresAt = 3; }

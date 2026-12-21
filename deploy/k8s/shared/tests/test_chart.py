@@ -28,7 +28,7 @@ class SharedChartTest(unittest.TestCase):
                 self.assertEqual(services["shared-member"], "shared-member.dev-shared.svc.cluster.local:10114")
 
 
-    def test_elearning_has_only_internal_grpc(self):
+    def test_elearning_separates_employee_and_member(self):
         rendered = subprocess.check_output([
             "helm", "template", "shared", str(CHART), "-n", "dev-shared",
             "--set", "services.elearning.enabled=true",
@@ -40,7 +40,10 @@ class SharedChartTest(unittest.TestCase):
         self.assertEqual(cfg["extra"]["ownerService"], "test-bff")
         self.assertEqual(cfg["services"]["base-tenant"], "base-tenant.dev-base.svc.cluster.local:10017")
         service = next(doc for doc in yaml.safe_load_all(rendered) if doc and doc["kind"] == "Service")
-        self.assertEqual([p["port"] for p in service["spec"]["ports"]], [10206])
+        self.assertCountEqual([p["port"] for p in service["spec"]["ports"]], [10206, 11206, 12206])
+        self.assertNotIn("base-im", cfg["services"])
+        self.assertIn("shared-member", cfg["services"])
+        self.assertEqual(cfg["manageAuth"]["type"], "iam")
 
     def test_content_tenant_routes(self):
         rendered = subprocess.check_output([

@@ -26,7 +26,7 @@ var File_base_stat_v1_plus_portal_service_proto protoreflect.FileDescriptor
 
 const file_base_stat_v1_plus_portal_service_proto_rawDesc = "" +
 	"\n" +
-	"&base/stat/v1/plus_portal_service.proto\x12\rapi.base.stat\x1a\x1cgoogle/api/annotations.proto\x1a\x1fbase/stat/v1/plus_message.proto\x1a\x19apicommon/v1/common.proto2\x82\r\n" +
+	"&base/stat/v1/plus_portal_service.proto\x12\rapi.base.stat\x1a\x1cgoogle/api/annotations.proto\x1a\x1fbase/stat/v1/plus_message.proto\x1a\x19apicommon/v1/common.proto2\x94\x0e\n" +
 	"\x12BaseStatPortalPlus\x12J\n" +
 	"\bGetCount\x12\x1e.api.base.stat.GetCountRequest\x1a\x1c.api.base.stat.GetCountReply\"\x00\x12S\n" +
 	"\vGetCountMap\x12!.api.base.stat.GetCountMapRequest\x1a\x1f.api.base.stat.GetCountMapReply\"\x00\x12?\n" +
@@ -41,7 +41,8 @@ const file_base_stat_v1_plus_portal_service_proto_rawDesc = "" +
 	"\x18RefreshEngagementSession\x12..api.base.stat.RefreshEngagementSessionRequest\x1a,.api.base.stat.RefreshEngagementSessionReply\"\x00\x12t\n" +
 	"\x16ReportEngagementSignal\x12,.api.base.stat.ReportEngagementSignalRequest\x1a*.api.base.stat.ReportEngagementSignalReply\"\x00\x12t\n" +
 	"\x16CloseEngagementSession\x12,.api.base.stat.CloseEngagementSessionRequest\x1a*.api.base.stat.CloseEngagementSessionReply\"\x00\x12q\n" +
-	"\x15GetEngagementProgress\x12+.api.base.stat.GetEngagementProgressRequest\x1a).api.base.stat.GetEngagementProgressReply\"\x00\x12\x83\x01\n" +
+	"\x15GetEngagementProgress\x12+.api.base.stat.GetEngagementProgressRequest\x1a).api.base.stat.GetEngagementProgressReply\"\x00\x12\x8f\x01\n" +
+	"\x1fListEngagementPrincipalProgress\x125.api.base.stat.ListEngagementPrincipalProgressRequest\x1a3.api.base.stat.ListEngagementPrincipalProgressReply\"\x00\x12\x83\x01\n" +
 	"\x1bGetEngagementBizCallSummary\x121.api.base.stat.GetEngagementBizCallSummaryRequest\x1a/.api.base.stat.GetEngagementBizCallSummaryReply\"\x00\x12\x95\x01\n" +
 	"!ListEngagementBizCallParticipants\x127.api.base.stat.ListEngagementBizCallParticipantsRequest\x1a5.api.base.stat.ListEngagementBizCallParticipantsReply\"\x00BD\n" +
 	"\rapi.base.statP\x01Z1github.com/zhixingdx/public/api/base/stat/v1;statb\x06proto3"
@@ -59,20 +60,22 @@ var file_base_stat_v1_plus_portal_service_proto_goTypes = []any{
 	(*ReportEngagementSignalRequest)(nil),            // 9: api.base.stat.ReportEngagementSignalRequest
 	(*CloseEngagementSessionRequest)(nil),            // 10: api.base.stat.CloseEngagementSessionRequest
 	(*GetEngagementProgressRequest)(nil),             // 11: api.base.stat.GetEngagementProgressRequest
-	(*GetEngagementBizCallSummaryRequest)(nil),       // 12: api.base.stat.GetEngagementBizCallSummaryRequest
-	(*ListEngagementBizCallParticipantsRequest)(nil), // 13: api.base.stat.ListEngagementBizCallParticipantsRequest
-	(*GetCountReply)(nil),                            // 14: api.base.stat.GetCountReply
-	(*GetCountMapReply)(nil),                         // 15: api.base.stat.GetCountMapReply
-	(*v1.Bool)(nil),                                  // 16: api.apicommon.Bool
-	(*ProjectionReply)(nil),                          // 17: api.base.stat.ProjectionReply
-	(*ExecStatQueryReply)(nil),                       // 18: api.base.stat.ExecStatQueryReply
-	(*OpenEngagementSessionReply)(nil),               // 19: api.base.stat.OpenEngagementSessionReply
-	(*RefreshEngagementSessionReply)(nil),            // 20: api.base.stat.RefreshEngagementSessionReply
-	(*ReportEngagementSignalReply)(nil),              // 21: api.base.stat.ReportEngagementSignalReply
-	(*CloseEngagementSessionReply)(nil),              // 22: api.base.stat.CloseEngagementSessionReply
-	(*GetEngagementProgressReply)(nil),               // 23: api.base.stat.GetEngagementProgressReply
-	(*GetEngagementBizCallSummaryReply)(nil),         // 24: api.base.stat.GetEngagementBizCallSummaryReply
-	(*ListEngagementBizCallParticipantsReply)(nil),   // 25: api.base.stat.ListEngagementBizCallParticipantsReply
+	(*ListEngagementPrincipalProgressRequest)(nil),   // 12: api.base.stat.ListEngagementPrincipalProgressRequest
+	(*GetEngagementBizCallSummaryRequest)(nil),       // 13: api.base.stat.GetEngagementBizCallSummaryRequest
+	(*ListEngagementBizCallParticipantsRequest)(nil), // 14: api.base.stat.ListEngagementBizCallParticipantsRequest
+	(*GetCountReply)(nil),                            // 15: api.base.stat.GetCountReply
+	(*GetCountMapReply)(nil),                         // 16: api.base.stat.GetCountMapReply
+	(*v1.Bool)(nil),                                  // 17: api.apicommon.Bool
+	(*ProjectionReply)(nil),                          // 18: api.base.stat.ProjectionReply
+	(*ExecStatQueryReply)(nil),                       // 19: api.base.stat.ExecStatQueryReply
+	(*OpenEngagementSessionReply)(nil),               // 20: api.base.stat.OpenEngagementSessionReply
+	(*RefreshEngagementSessionReply)(nil),            // 21: api.base.stat.RefreshEngagementSessionReply
+	(*ReportEngagementSignalReply)(nil),              // 22: api.base.stat.ReportEngagementSignalReply
+	(*CloseEngagementSessionReply)(nil),              // 23: api.base.stat.CloseEngagementSessionReply
+	(*GetEngagementProgressReply)(nil),               // 24: api.base.stat.GetEngagementProgressReply
+	(*ListEngagementPrincipalProgressReply)(nil),     // 25: api.base.stat.ListEngagementPrincipalProgressReply
+	(*GetEngagementBizCallSummaryReply)(nil),         // 26: api.base.stat.GetEngagementBizCallSummaryReply
+	(*ListEngagementBizCallParticipantsReply)(nil),   // 27: api.base.stat.ListEngagementBizCallParticipantsReply
 }
 var file_base_stat_v1_plus_portal_service_proto_depIdxs = []int32{
 	0,  // 0: api.base.stat.BaseStatPortalPlus.GetCount:input_type -> api.base.stat.GetCountRequest
@@ -88,25 +91,27 @@ var file_base_stat_v1_plus_portal_service_proto_depIdxs = []int32{
 	9,  // 10: api.base.stat.BaseStatPortalPlus.ReportEngagementSignal:input_type -> api.base.stat.ReportEngagementSignalRequest
 	10, // 11: api.base.stat.BaseStatPortalPlus.CloseEngagementSession:input_type -> api.base.stat.CloseEngagementSessionRequest
 	11, // 12: api.base.stat.BaseStatPortalPlus.GetEngagementProgress:input_type -> api.base.stat.GetEngagementProgressRequest
-	12, // 13: api.base.stat.BaseStatPortalPlus.GetEngagementBizCallSummary:input_type -> api.base.stat.GetEngagementBizCallSummaryRequest
-	13, // 14: api.base.stat.BaseStatPortalPlus.ListEngagementBizCallParticipants:input_type -> api.base.stat.ListEngagementBizCallParticipantsRequest
-	14, // 15: api.base.stat.BaseStatPortalPlus.GetCount:output_type -> api.base.stat.GetCountReply
-	15, // 16: api.base.stat.BaseStatPortalPlus.GetCountMap:output_type -> api.base.stat.GetCountMapReply
-	16, // 17: api.base.stat.BaseStatPortalPlus.CountOp:output_type -> api.apicommon.Bool
-	16, // 18: api.base.stat.BaseStatPortalPlus.CountMapOp:output_type -> api.apicommon.Bool
-	17, // 19: api.base.stat.BaseStatPortalPlus.EnsureProjection:output_type -> api.base.stat.ProjectionReply
-	17, // 20: api.base.stat.BaseStatPortalPlus.GetProjection:output_type -> api.base.stat.ProjectionReply
-	18, // 21: api.base.stat.BaseStatPortalPlus.ExecStatQuery:output_type -> api.base.stat.ExecStatQueryReply
-	18, // 22: api.base.stat.BaseStatPortalPlus.PublicExecStatQuery:output_type -> api.base.stat.ExecStatQueryReply
-	19, // 23: api.base.stat.BaseStatPortalPlus.OpenEngagementSession:output_type -> api.base.stat.OpenEngagementSessionReply
-	20, // 24: api.base.stat.BaseStatPortalPlus.RefreshEngagementSession:output_type -> api.base.stat.RefreshEngagementSessionReply
-	21, // 25: api.base.stat.BaseStatPortalPlus.ReportEngagementSignal:output_type -> api.base.stat.ReportEngagementSignalReply
-	22, // 26: api.base.stat.BaseStatPortalPlus.CloseEngagementSession:output_type -> api.base.stat.CloseEngagementSessionReply
-	23, // 27: api.base.stat.BaseStatPortalPlus.GetEngagementProgress:output_type -> api.base.stat.GetEngagementProgressReply
-	24, // 28: api.base.stat.BaseStatPortalPlus.GetEngagementBizCallSummary:output_type -> api.base.stat.GetEngagementBizCallSummaryReply
-	25, // 29: api.base.stat.BaseStatPortalPlus.ListEngagementBizCallParticipants:output_type -> api.base.stat.ListEngagementBizCallParticipantsReply
-	15, // [15:30] is the sub-list for method output_type
-	0,  // [0:15] is the sub-list for method input_type
+	12, // 13: api.base.stat.BaseStatPortalPlus.ListEngagementPrincipalProgress:input_type -> api.base.stat.ListEngagementPrincipalProgressRequest
+	13, // 14: api.base.stat.BaseStatPortalPlus.GetEngagementBizCallSummary:input_type -> api.base.stat.GetEngagementBizCallSummaryRequest
+	14, // 15: api.base.stat.BaseStatPortalPlus.ListEngagementBizCallParticipants:input_type -> api.base.stat.ListEngagementBizCallParticipantsRequest
+	15, // 16: api.base.stat.BaseStatPortalPlus.GetCount:output_type -> api.base.stat.GetCountReply
+	16, // 17: api.base.stat.BaseStatPortalPlus.GetCountMap:output_type -> api.base.stat.GetCountMapReply
+	17, // 18: api.base.stat.BaseStatPortalPlus.CountOp:output_type -> api.apicommon.Bool
+	17, // 19: api.base.stat.BaseStatPortalPlus.CountMapOp:output_type -> api.apicommon.Bool
+	18, // 20: api.base.stat.BaseStatPortalPlus.EnsureProjection:output_type -> api.base.stat.ProjectionReply
+	18, // 21: api.base.stat.BaseStatPortalPlus.GetProjection:output_type -> api.base.stat.ProjectionReply
+	19, // 22: api.base.stat.BaseStatPortalPlus.ExecStatQuery:output_type -> api.base.stat.ExecStatQueryReply
+	19, // 23: api.base.stat.BaseStatPortalPlus.PublicExecStatQuery:output_type -> api.base.stat.ExecStatQueryReply
+	20, // 24: api.base.stat.BaseStatPortalPlus.OpenEngagementSession:output_type -> api.base.stat.OpenEngagementSessionReply
+	21, // 25: api.base.stat.BaseStatPortalPlus.RefreshEngagementSession:output_type -> api.base.stat.RefreshEngagementSessionReply
+	22, // 26: api.base.stat.BaseStatPortalPlus.ReportEngagementSignal:output_type -> api.base.stat.ReportEngagementSignalReply
+	23, // 27: api.base.stat.BaseStatPortalPlus.CloseEngagementSession:output_type -> api.base.stat.CloseEngagementSessionReply
+	24, // 28: api.base.stat.BaseStatPortalPlus.GetEngagementProgress:output_type -> api.base.stat.GetEngagementProgressReply
+	25, // 29: api.base.stat.BaseStatPortalPlus.ListEngagementPrincipalProgress:output_type -> api.base.stat.ListEngagementPrincipalProgressReply
+	26, // 30: api.base.stat.BaseStatPortalPlus.GetEngagementBizCallSummary:output_type -> api.base.stat.GetEngagementBizCallSummaryReply
+	27, // 31: api.base.stat.BaseStatPortalPlus.ListEngagementBizCallParticipants:output_type -> api.base.stat.ListEngagementBizCallParticipantsReply
+	16, // [16:32] is the sub-list for method output_type
+	0,  // [0:16] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

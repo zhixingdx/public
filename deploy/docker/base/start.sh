@@ -54,6 +54,18 @@ for name in $services; do
   [[ -f "$folder/setup.sql" ]] || continue
   mysql_root < "$folder/setup.sql"
 done
+# 仅引导新建的本机参与度库，不自动恢复已被人工排空的路由。
+if grep -qx base-stat <<<"$services" && python3 - "$local_dir/extended/stat/config.yaml" <<'PY'
+import json, sys
+cfg = json.load(open(sys.argv[1]))
+policy = cfg.get("extra", {}).get("engagement", {})
+sys.exit(0 if cfg.get("server", {}).get("env") == "test" and policy.get("enabled") and
+         policy["durability"]["mysqlDurabilityProvider"] == "TEST_STANDALONE_UNSAFE" else 1)
+PY
+then
+  "${selection[@]}" up -d --wait engagement-redis
+  bash activate-watch.sh "${selection[@]}" run --rm -T --no-deps --entrypoint /engagement-control base-stat
+fi
 "${selection[@]}" up -d --no-build "$@"
 # 镜像公开的最低 TCP 端口是服务主入口，在项目网络内等待其就绪。
 endpoints=()
