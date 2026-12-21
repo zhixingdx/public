@@ -20,107 +20,38 @@ var _ = new(context.Context)
 const _ = http.SupportPackageIsVersion3
 
 const OperationSharedElearningManageAccessibleListCourse = "/api.shared.elearning.SharedElearningManage/AccessibleListCourse"
-const OperationSharedElearningManageActivateCourseVersion = "/api.shared.elearning.SharedElearningManage/ActivateCourseVersion"
-const OperationSharedElearningManageAddCourse = "/api.shared.elearning.SharedElearningManage/AddCourse"
-const OperationSharedElearningManageAddCourseDraft = "/api.shared.elearning.SharedElearningManage/AddCourseDraft"
 const OperationSharedElearningManageBatchGetMyCourseFavoriteStatuses = "/api.shared.elearning.SharedElearningManage/BatchGetMyCourseFavoriteStatuses"
-const OperationSharedElearningManageCountCourse = "/api.shared.elearning.SharedElearningManage/CountCourse"
-const OperationSharedElearningManageCountCourseVersion = "/api.shared.elearning.SharedElearningManage/CountCourseVersion"
-const OperationSharedElearningManageDelCourse = "/api.shared.elearning.SharedElearningManage/DelCourse"
-const OperationSharedElearningManageDelCourseDraft = "/api.shared.elearning.SharedElearningManage/DelCourseDraft"
-const OperationSharedElearningManageDeprecateCourseVersion = "/api.shared.elearning.SharedElearningManage/DeprecateCourseVersion"
-const OperationSharedElearningManageDetailCourse = "/api.shared.elearning.SharedElearningManage/DetailCourse"
-const OperationSharedElearningManageDetailCourseVersion = "/api.shared.elearning.SharedElearningManage/DetailCourseVersion"
 const OperationSharedElearningManageDetailMyCourse = "/api.shared.elearning.SharedElearningManage/DetailMyCourse"
 const OperationSharedElearningManageDetailMyCourseDraft = "/api.shared.elearning.SharedElearningManage/DetailMyCourseDraft"
-const OperationSharedElearningManageDisableCourse = "/api.shared.elearning.SharedElearningManage/DisableCourse"
-const OperationSharedElearningManageEditCourse = "/api.shared.elearning.SharedElearningManage/EditCourse"
-const OperationSharedElearningManageEditCourseDraft = "/api.shared.elearning.SharedElearningManage/EditCourseDraft"
-const OperationSharedElearningManageEnableCourse = "/api.shared.elearning.SharedElearningManage/EnableCourse"
 const OperationSharedElearningManageFavoriteCourse = "/api.shared.elearning.SharedElearningManage/FavoriteCourse"
 const OperationSharedElearningManageGetMyCourseFavoriteStatus = "/api.shared.elearning.SharedElearningManage/GetMyCourseFavoriteStatus"
 const OperationSharedElearningManageHealth = "/api.shared.elearning.SharedElearningManage/Health"
-const OperationSharedElearningManageListCourse = "/api.shared.elearning.SharedElearningManage/ListCourse"
-const OperationSharedElearningManageListCourseVersion = "/api.shared.elearning.SharedElearningManage/ListCourseVersion"
 const OperationSharedElearningManageListMyCourseDrafts = "/api.shared.elearning.SharedElearningManage/ListMyCourseDrafts"
 const OperationSharedElearningManageListMyCourses = "/api.shared.elearning.SharedElearningManage/ListMyCourses"
 const OperationSharedElearningManageListMyFavoriteCourses = "/api.shared.elearning.SharedElearningManage/ListMyFavoriteCourses"
-const OperationSharedElearningManageMultiCourse = "/api.shared.elearning.SharedElearningManage/MultiCourse"
-const OperationSharedElearningManageMultiCourseVersion = "/api.shared.elearning.SharedElearningManage/MultiCourseVersion"
-const OperationSharedElearningManagePublishCourseDraft = "/api.shared.elearning.SharedElearningManage/PublishCourseDraft"
-const OperationSharedElearningManageQueryCourse = "/api.shared.elearning.SharedElearningManage/QueryCourse"
-const OperationSharedElearningManageQueryCourseVersion = "/api.shared.elearning.SharedElearningManage/QueryCourseVersion"
-const OperationSharedElearningManageQueryOneCourse = "/api.shared.elearning.SharedElearningManage/QueryOneCourse"
-const OperationSharedElearningManageQueryOneCourseVersion = "/api.shared.elearning.SharedElearningManage/QueryOneCourseVersion"
 const OperationSharedElearningManageUnfavoriteCourse = "/api.shared.elearning.SharedElearningManage/UnfavoriteCourse"
 
 type SharedElearningManageHTTPServer interface {
 	// AccessibleListCourse [免权限] 读取可访问的课程
 	AccessibleListCourse(context.Context, *CourseFilter) (*CoursePage, error)
-	// ActivateCourseVersion 激活历史发布版本，保留原修订号和当前草稿
-	ActivateCourseVersion(context.Context, *ActivateCourseVersionRequest) (*CourseDetailReply, error)
-	// AddCourse 创建资源及首个草稿
-	AddCourse(context.Context, *AddCourseRequest) (*CourseDetailReply, error)
-	// AddCourseDraft 创建或克隆新草稿
-	AddCourseDraft(context.Context, *AddCourseDraftRequest) (*CourseDetailReply, error)
 	// BatchGetMyCourseFavoriteStatuses [免权限] 批量查询本人对课程的互动状态（favorite）
 	BatchGetMyCourseFavoriteStatuses(context.Context, *CourseInteractionsRequest) (*CourseInteractionStatuses, error)
-	// CountCourse 查询课程数量
-	CountCourse(context.Context, *QueryCourseRequest) (*v1.BigNum, error)
-	// CountCourseVersion 查询课程版本数量
-	CountCourseVersion(context.Context, *QueryCourseVersionRequest) (*v1.BigNum, error)
-	// DelCourse 批量删除课程
-	DelCourse(context.Context, *MultiCourseRequest) (*v1.BigNum, error)
-	// DelCourseDraft 删除当前草稿
-	DelCourseDraft(context.Context, *DelCourseDraftRequest) (*CourseDetailReply, error)
-	// DeprecateCourseVersion 废弃历史发布版本
-	DeprecateCourseVersion(context.Context, *OneCourseVersionRequest) (*CourseDetailReply, error)
-	// DetailCourse 获取课程详情
-	DetailCourse(context.Context, *OneCourseRequest) (*CourseDetailReply, error)
-	// DetailCourseVersion 获取课程版本详情
-	DetailCourseVersion(context.Context, *OneCourseVersionRequest) (*CourseVersionDetailReply, error)
 	// DetailMyCourse [免权限] 读取我的课程
 	DetailMyCourse(context.Context, *CourseKey) (*CourseView, error)
 	// DetailMyCourseDraft [免权限] 读取我的课程
 	DetailMyCourseDraft(context.Context, *CourseKey) (*CourseView, error)
-	// DisableCourse 批量禁用课程
-	DisableCourse(context.Context, *MultiCourseRequest) (*v1.BigNum, error)
-	// EditCourse 编辑课程
-	EditCourse(context.Context, *EditCourseRequest) (*CourseDetailReply, error)
-	// EditCourseDraft 完整编辑当前草稿
-	EditCourseDraft(context.Context, *EditCourseDraftRequest) (*CourseDetailReply, error)
-	// EnableCourse 批量启用课程
-	EnableCourse(context.Context, *MultiCourseRequest) (*v1.BigNum, error)
 	// FavoriteCourse [免权限] 设置本人对课程的互动状态（favorite）
 	FavoriteCourse(context.Context, *CourseInteractionRequest) (*CourseInteractionStatus, error)
 	// GetMyCourseFavoriteStatus [免权限] 查询本人对课程的互动状态（favorite）
 	GetMyCourseFavoriteStatus(context.Context, *CourseInteractionRequest) (*CourseInteractionStatus, error)
 	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
-	// ListCourse 获取课程列表
-	ListCourse(context.Context, *ListCourseRequest) (*CourseListReply, error)
-	// ListCourseVersion 获取课程版本列表
-	ListCourseVersion(context.Context, *ListCourseVersionRequest) (*CourseVersionListReply, error)
 	// ListMyCourseDrafts [免权限] 读取我的课程
 	ListMyCourseDrafts(context.Context, *CourseFilter) (*CoursePage, error)
 	// ListMyCourses [免权限] 读取我的课程
 	ListMyCourses(context.Context, *CourseFilter) (*CoursePage, error)
 	// ListMyFavoriteCourses [免权限] 获取本人互动过的课程列表（favorite）
 	ListMyFavoriteCourses(context.Context, *CourseFilter) (*CoursePage, error)
-	// MultiCourse 获取多个课程详情
-	MultiCourse(context.Context, *MultiCourseRequest) (*CourseMultiReply, error)
-	// MultiCourseVersion 获取多个课程版本详情
-	MultiCourseVersion(context.Context, *MultiCourseVersionRequest) (*CourseVersionMultiReply, error)
-	// PublishCourseDraft 发布当前草稿
-	PublishCourseDraft(context.Context, *PublishCourseDraftRequest) (*CourseDetailReply, error)
-	// QueryCourse 查询课程
-	QueryCourse(context.Context, *QueryCourseRequest) (*CourseRowsReply, error)
-	// QueryCourseVersion 查询课程版本
-	QueryCourseVersion(context.Context, *QueryCourseVersionRequest) (*CourseVersionRowsReply, error)
-	// QueryOneCourse 查询单个课程
-	QueryOneCourse(context.Context, *QueryCourseRequest) (*CourseDetailReply, error)
-	// QueryOneCourseVersion 查询单个课程版本
-	QueryOneCourseVersion(context.Context, *QueryCourseVersionRequest) (*CourseVersionDetailReply, error)
 	// UnfavoriteCourse [免权限] 取消本人对课程的互动状态（favorite）
 	UnfavoriteCourse(context.Context, *CourseInteractionRequest) (*CourseInteractionStatus, error)
 }
@@ -133,34 +64,11 @@ func RegisterSharedElearningManageHTTPServer(s *http.Server, srv SharedElearning
 	r.Handle("POST", "/api/shared/elearning/manage/course/my/favorite/has", _SharedElearningManage_GetMyCourseFavoriteStatus1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/elearning/manage/course/my/favorite/batchHas", _SharedElearningManage_BatchGetMyCourseFavoriteStatuses1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/elearning/manage/course/my/favorite/list", _SharedElearningManage_ListMyFavoriteCourses1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/elearning/manage/course/edit", _SharedElearningManage_EditCourse0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/shared/elearning/manage/course/detail", _SharedElearningManage_DetailCourse0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/shared/elearning/manage/course/multi", _SharedElearningManage_MultiCourse0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/elearning/manage/course/del", _SharedElearningManage_DelCourse0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/elearning/manage/course/queryOne", _SharedElearningManage_QueryOneCourse0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/elearning/manage/course/query", _SharedElearningManage_QueryCourse0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/elearning/manage/course/count", _SharedElearningManage_CountCourse0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/elearning/manage/course/list", _SharedElearningManage_ListCourse0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/elearning/manage/course/enable", _SharedElearningManage_EnableCourse0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/elearning/manage/course/disable", _SharedElearningManage_DisableCourse0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/elearning/manage/course/accessible/list", _SharedElearningManage_AccessibleListCourse1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/elearning/manage/course/my/list", _SharedElearningManage_ListMyCourses0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/elearning/manage/course/my/detail", _SharedElearningManage_DetailMyCourse0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/elearning/manage/courseDraft/my/list", _SharedElearningManage_ListMyCourseDrafts0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/elearning/manage/courseDraft/my/detail", _SharedElearningManage_DetailMyCourseDraft0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/elearning/manage/course/add", _SharedElearningManage_AddCourse0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/elearning/manage/course/addDraft", _SharedElearningManage_AddCourseDraft0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/elearning/manage/course/editDraft", _SharedElearningManage_EditCourseDraft0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/elearning/manage/course/publishDraft", _SharedElearningManage_PublishCourseDraft0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/elearning/manage/course/delDraft", _SharedElearningManage_DelCourseDraft0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/elearning/manage/course/deprecateVersion", _SharedElearningManage_DeprecateCourseVersion0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/elearning/manage/course/activateVersion", _SharedElearningManage_ActivateCourseVersion0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/shared/elearning/manage/courseVersion/detail", _SharedElearningManage_DetailCourseVersion0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/shared/elearning/manage/courseVersion/multi", _SharedElearningManage_MultiCourseVersion0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/elearning/manage/courseVersion/queryOne", _SharedElearningManage_QueryOneCourseVersion0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/elearning/manage/courseVersion/query", _SharedElearningManage_QueryCourseVersion0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/elearning/manage/courseVersion/count", _SharedElearningManage_CountCourseVersion0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/elearning/manage/courseVersion/list", _SharedElearningManage_ListCourseVersion0_HTTP_Handler(srv))
 }
 
 func _SharedElearningManage_Health1_HTTP_Handler(srv SharedElearningManageHTTPServer) func(ctx http.Context) error {
@@ -277,196 +185,6 @@ func _SharedElearningManage_ListMyFavoriteCourses1_HTTP_Handler(srv SharedElearn
 	}
 }
 
-func _SharedElearningManage_EditCourse0_HTTP_Handler(srv SharedElearningManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in EditCourseRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedElearningManageEditCourse)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EditCourse(ctx, req.(*EditCourseRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*CourseDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedElearningManage_DetailCourse0_HTTP_Handler(srv SharedElearningManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneCourseRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedElearningManageDetailCourse)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DetailCourse(ctx, req.(*OneCourseRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*CourseDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedElearningManage_MultiCourse0_HTTP_Handler(srv SharedElearningManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiCourseRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedElearningManageMultiCourse)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MultiCourse(ctx, req.(*MultiCourseRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*CourseMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedElearningManage_DelCourse0_HTTP_Handler(srv SharedElearningManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiCourseRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedElearningManageDelCourse)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelCourse(ctx, req.(*MultiCourseRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedElearningManage_QueryOneCourse0_HTTP_Handler(srv SharedElearningManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryCourseRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedElearningManageQueryOneCourse)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryOneCourse(ctx, req.(*QueryCourseRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*CourseDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedElearningManage_QueryCourse0_HTTP_Handler(srv SharedElearningManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryCourseRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedElearningManageQueryCourse)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryCourse(ctx, req.(*QueryCourseRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*CourseRowsReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedElearningManage_CountCourse0_HTTP_Handler(srv SharedElearningManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryCourseRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedElearningManageCountCourse)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.CountCourse(ctx, req.(*QueryCourseRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedElearningManage_ListCourse0_HTTP_Handler(srv SharedElearningManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListCourseRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedElearningManageListCourse)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListCourse(ctx, req.(*ListCourseRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*CourseListReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedElearningManage_EnableCourse0_HTTP_Handler(srv SharedElearningManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiCourseRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedElearningManageEnableCourse)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EnableCourse(ctx, req.(*MultiCourseRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedElearningManage_DisableCourse0_HTTP_Handler(srv SharedElearningManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiCourseRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedElearningManageDisableCourse)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DisableCourse(ctx, req.(*MultiCourseRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _SharedElearningManage_AccessibleListCourse1_HTTP_Handler(srv SharedElearningManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in CourseFilter
@@ -562,320 +280,27 @@ func _SharedElearningManage_DetailMyCourseDraft0_HTTP_Handler(srv SharedElearnin
 	}
 }
 
-func _SharedElearningManage_AddCourse0_HTTP_Handler(srv SharedElearningManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in AddCourseRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedElearningManageAddCourse)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AddCourse(ctx, req.(*AddCourseRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*CourseDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedElearningManage_AddCourseDraft0_HTTP_Handler(srv SharedElearningManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in AddCourseDraftRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedElearningManageAddCourseDraft)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AddCourseDraft(ctx, req.(*AddCourseDraftRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*CourseDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedElearningManage_EditCourseDraft0_HTTP_Handler(srv SharedElearningManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in EditCourseDraftRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedElearningManageEditCourseDraft)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EditCourseDraft(ctx, req.(*EditCourseDraftRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*CourseDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedElearningManage_PublishCourseDraft0_HTTP_Handler(srv SharedElearningManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in PublishCourseDraftRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedElearningManagePublishCourseDraft)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.PublishCourseDraft(ctx, req.(*PublishCourseDraftRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*CourseDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedElearningManage_DelCourseDraft0_HTTP_Handler(srv SharedElearningManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in DelCourseDraftRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedElearningManageDelCourseDraft)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelCourseDraft(ctx, req.(*DelCourseDraftRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*CourseDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedElearningManage_DeprecateCourseVersion0_HTTP_Handler(srv SharedElearningManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneCourseVersionRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedElearningManageDeprecateCourseVersion)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DeprecateCourseVersion(ctx, req.(*OneCourseVersionRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*CourseDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedElearningManage_ActivateCourseVersion0_HTTP_Handler(srv SharedElearningManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ActivateCourseVersionRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedElearningManageActivateCourseVersion)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ActivateCourseVersion(ctx, req.(*ActivateCourseVersionRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*CourseDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedElearningManage_DetailCourseVersion0_HTTP_Handler(srv SharedElearningManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneCourseVersionRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedElearningManageDetailCourseVersion)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DetailCourseVersion(ctx, req.(*OneCourseVersionRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*CourseVersionDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedElearningManage_MultiCourseVersion0_HTTP_Handler(srv SharedElearningManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiCourseVersionRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedElearningManageMultiCourseVersion)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MultiCourseVersion(ctx, req.(*MultiCourseVersionRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*CourseVersionMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedElearningManage_QueryOneCourseVersion0_HTTP_Handler(srv SharedElearningManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryCourseVersionRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedElearningManageQueryOneCourseVersion)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryOneCourseVersion(ctx, req.(*QueryCourseVersionRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*CourseVersionDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedElearningManage_QueryCourseVersion0_HTTP_Handler(srv SharedElearningManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryCourseVersionRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedElearningManageQueryCourseVersion)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryCourseVersion(ctx, req.(*QueryCourseVersionRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*CourseVersionRowsReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedElearningManage_CountCourseVersion0_HTTP_Handler(srv SharedElearningManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryCourseVersionRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedElearningManageCountCourseVersion)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.CountCourseVersion(ctx, req.(*QueryCourseVersionRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedElearningManage_ListCourseVersion0_HTTP_Handler(srv SharedElearningManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListCourseVersionRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedElearningManageListCourseVersion)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListCourseVersion(ctx, req.(*ListCourseVersionRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*CourseVersionListReply)
-		return ctx.Result(200, reply)
-	}
-}
-
 type SharedElearningManageHTTPClient interface {
 	// AccessibleListCourse [免权限] 读取可访问的课程
 	AccessibleListCourse(ctx context.Context, req *CourseFilter, opts ...http.CallOption) (rsp *CoursePage, err error)
-	// ActivateCourseVersion 激活历史发布版本，保留原修订号和当前草稿
-	ActivateCourseVersion(ctx context.Context, req *ActivateCourseVersionRequest, opts ...http.CallOption) (rsp *CourseDetailReply, err error)
-	// AddCourse 创建资源及首个草稿
-	AddCourse(ctx context.Context, req *AddCourseRequest, opts ...http.CallOption) (rsp *CourseDetailReply, err error)
-	// AddCourseDraft 创建或克隆新草稿
-	AddCourseDraft(ctx context.Context, req *AddCourseDraftRequest, opts ...http.CallOption) (rsp *CourseDetailReply, err error)
 	// BatchGetMyCourseFavoriteStatuses [免权限] 批量查询本人对课程的互动状态（favorite）
 	BatchGetMyCourseFavoriteStatuses(ctx context.Context, req *CourseInteractionsRequest, opts ...http.CallOption) (rsp *CourseInteractionStatuses, err error)
-	// CountCourse 查询课程数量
-	CountCourse(ctx context.Context, req *QueryCourseRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// CountCourseVersion 查询课程版本数量
-	CountCourseVersion(ctx context.Context, req *QueryCourseVersionRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelCourse 批量删除课程
-	DelCourse(ctx context.Context, req *MultiCourseRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelCourseDraft 删除当前草稿
-	DelCourseDraft(ctx context.Context, req *DelCourseDraftRequest, opts ...http.CallOption) (rsp *CourseDetailReply, err error)
-	// DeprecateCourseVersion 废弃历史发布版本
-	DeprecateCourseVersion(ctx context.Context, req *OneCourseVersionRequest, opts ...http.CallOption) (rsp *CourseDetailReply, err error)
-	// DetailCourse 获取课程详情
-	DetailCourse(ctx context.Context, req *OneCourseRequest, opts ...http.CallOption) (rsp *CourseDetailReply, err error)
-	// DetailCourseVersion 获取课程版本详情
-	DetailCourseVersion(ctx context.Context, req *OneCourseVersionRequest, opts ...http.CallOption) (rsp *CourseVersionDetailReply, err error)
 	// DetailMyCourse [免权限] 读取我的课程
 	DetailMyCourse(ctx context.Context, req *CourseKey, opts ...http.CallOption) (rsp *CourseView, err error)
 	// DetailMyCourseDraft [免权限] 读取我的课程
 	DetailMyCourseDraft(ctx context.Context, req *CourseKey, opts ...http.CallOption) (rsp *CourseView, err error)
-	// DisableCourse 批量禁用课程
-	DisableCourse(ctx context.Context, req *MultiCourseRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// EditCourse 编辑课程
-	EditCourse(ctx context.Context, req *EditCourseRequest, opts ...http.CallOption) (rsp *CourseDetailReply, err error)
-	// EditCourseDraft 完整编辑当前草稿
-	EditCourseDraft(ctx context.Context, req *EditCourseDraftRequest, opts ...http.CallOption) (rsp *CourseDetailReply, err error)
-	// EnableCourse 批量启用课程
-	EnableCourse(ctx context.Context, req *MultiCourseRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// FavoriteCourse [免权限] 设置本人对课程的互动状态（favorite）
 	FavoriteCourse(ctx context.Context, req *CourseInteractionRequest, opts ...http.CallOption) (rsp *CourseInteractionStatus, err error)
 	// GetMyCourseFavoriteStatus [免权限] 查询本人对课程的互动状态（favorite）
 	GetMyCourseFavoriteStatus(ctx context.Context, req *CourseInteractionRequest, opts ...http.CallOption) (rsp *CourseInteractionStatus, err error)
 	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// ListCourse 获取课程列表
-	ListCourse(ctx context.Context, req *ListCourseRequest, opts ...http.CallOption) (rsp *CourseListReply, err error)
-	// ListCourseVersion 获取课程版本列表
-	ListCourseVersion(ctx context.Context, req *ListCourseVersionRequest, opts ...http.CallOption) (rsp *CourseVersionListReply, err error)
 	// ListMyCourseDrafts [免权限] 读取我的课程
 	ListMyCourseDrafts(ctx context.Context, req *CourseFilter, opts ...http.CallOption) (rsp *CoursePage, err error)
 	// ListMyCourses [免权限] 读取我的课程
 	ListMyCourses(ctx context.Context, req *CourseFilter, opts ...http.CallOption) (rsp *CoursePage, err error)
 	// ListMyFavoriteCourses [免权限] 获取本人互动过的课程列表（favorite）
 	ListMyFavoriteCourses(ctx context.Context, req *CourseFilter, opts ...http.CallOption) (rsp *CoursePage, err error)
-	// MultiCourse 获取多个课程详情
-	MultiCourse(ctx context.Context, req *MultiCourseRequest, opts ...http.CallOption) (rsp *CourseMultiReply, err error)
-	// MultiCourseVersion 获取多个课程版本详情
-	MultiCourseVersion(ctx context.Context, req *MultiCourseVersionRequest, opts ...http.CallOption) (rsp *CourseVersionMultiReply, err error)
-	// PublishCourseDraft 发布当前草稿
-	PublishCourseDraft(ctx context.Context, req *PublishCourseDraftRequest, opts ...http.CallOption) (rsp *CourseDetailReply, err error)
-	// QueryCourse 查询课程
-	QueryCourse(ctx context.Context, req *QueryCourseRequest, opts ...http.CallOption) (rsp *CourseRowsReply, err error)
-	// QueryCourseVersion 查询课程版本
-	QueryCourseVersion(ctx context.Context, req *QueryCourseVersionRequest, opts ...http.CallOption) (rsp *CourseVersionRowsReply, err error)
-	// QueryOneCourse 查询单个课程
-	QueryOneCourse(ctx context.Context, req *QueryCourseRequest, opts ...http.CallOption) (rsp *CourseDetailReply, err error)
-	// QueryOneCourseVersion 查询单个课程版本
-	QueryOneCourseVersion(ctx context.Context, req *QueryCourseVersionRequest, opts ...http.CallOption) (rsp *CourseVersionDetailReply, err error)
 	// UnfavoriteCourse [免权限] 取消本人对课程的互动状态（favorite）
 	UnfavoriteCourse(ctx context.Context, req *CourseInteractionRequest, opts ...http.CallOption) (rsp *CourseInteractionStatus, err error)
 }
@@ -906,60 +331,6 @@ func (c *SharedElearningManageHTTPClientImpl) AccessibleListCourse(ctx context.C
 	return &out, nil
 }
 
-// ActivateCourseVersion 激活历史发布版本，保留原修订号和当前草稿
-func (c *SharedElearningManageHTTPClientImpl) ActivateCourseVersion(ctx context.Context, in *ActivateCourseVersionRequest, opts ...http.CallOption) (*CourseDetailReply, error) {
-	var out CourseDetailReply
-	pattern := "/api/shared/elearning/manage/course/activateVersion"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedElearningManageActivateCourseVersion),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// AddCourse 创建资源及首个草稿
-func (c *SharedElearningManageHTTPClientImpl) AddCourse(ctx context.Context, in *AddCourseRequest, opts ...http.CallOption) (*CourseDetailReply, error) {
-	var out CourseDetailReply
-	pattern := "/api/shared/elearning/manage/course/add"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedElearningManageAddCourse),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// AddCourseDraft 创建或克隆新草稿
-func (c *SharedElearningManageHTTPClientImpl) AddCourseDraft(ctx context.Context, in *AddCourseDraftRequest, opts ...http.CallOption) (*CourseDetailReply, error) {
-	var out CourseDetailReply
-	pattern := "/api/shared/elearning/manage/course/addDraft"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedElearningManageAddCourseDraft),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // BatchGetMyCourseFavoriteStatuses [免权限] 批量查询本人对课程的互动状态（favorite）
 func (c *SharedElearningManageHTTPClientImpl) BatchGetMyCourseFavoriteStatuses(ctx context.Context, in *CourseInteractionsRequest, opts ...http.CallOption) (*CourseInteractionStatuses, error) {
 	var out CourseInteractionStatuses
@@ -972,130 +343,6 @@ func (c *SharedElearningManageHTTPClientImpl) BatchGetMyCourseFavoriteStatuses(c
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// CountCourse 查询课程数量
-func (c *SharedElearningManageHTTPClientImpl) CountCourse(ctx context.Context, in *QueryCourseRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/shared/elearning/manage/course/count"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedElearningManageCountCourse),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// CountCourseVersion 查询课程版本数量
-func (c *SharedElearningManageHTTPClientImpl) CountCourseVersion(ctx context.Context, in *QueryCourseVersionRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/shared/elearning/manage/courseVersion/count"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedElearningManageCountCourseVersion),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelCourse 批量删除课程
-func (c *SharedElearningManageHTTPClientImpl) DelCourse(ctx context.Context, in *MultiCourseRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/shared/elearning/manage/course/del"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedElearningManageDelCourse),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelCourseDraft 删除当前草稿
-func (c *SharedElearningManageHTTPClientImpl) DelCourseDraft(ctx context.Context, in *DelCourseDraftRequest, opts ...http.CallOption) (*CourseDetailReply, error) {
-	var out CourseDetailReply
-	pattern := "/api/shared/elearning/manage/course/delDraft"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedElearningManageDelCourseDraft),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DeprecateCourseVersion 废弃历史发布版本
-func (c *SharedElearningManageHTTPClientImpl) DeprecateCourseVersion(ctx context.Context, in *OneCourseVersionRequest, opts ...http.CallOption) (*CourseDetailReply, error) {
-	var out CourseDetailReply
-	pattern := "/api/shared/elearning/manage/course/deprecateVersion"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedElearningManageDeprecateCourseVersion),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DetailCourse 获取课程详情
-func (c *SharedElearningManageHTTPClientImpl) DetailCourse(ctx context.Context, in *OneCourseRequest, opts ...http.CallOption) (*CourseDetailReply, error) {
-	var out CourseDetailReply
-	pattern := "/api/shared/elearning/manage/course/detail"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationSharedElearningManageDetailCourse),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DetailCourseVersion 获取课程版本详情
-func (c *SharedElearningManageHTTPClientImpl) DetailCourseVersion(ctx context.Context, in *OneCourseVersionRequest, opts ...http.CallOption) (*CourseVersionDetailReply, error) {
-	var out CourseVersionDetailReply
-	pattern := "/api/shared/elearning/manage/courseVersion/detail"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationSharedElearningManageDetailCourseVersion),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1129,78 +376,6 @@ func (c *SharedElearningManageHTTPClientImpl) DetailMyCourseDraft(ctx context.Co
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedElearningManageDetailMyCourseDraft),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DisableCourse 批量禁用课程
-func (c *SharedElearningManageHTTPClientImpl) DisableCourse(ctx context.Context, in *MultiCourseRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/shared/elearning/manage/course/disable"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedElearningManageDisableCourse),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// EditCourse 编辑课程
-func (c *SharedElearningManageHTTPClientImpl) EditCourse(ctx context.Context, in *EditCourseRequest, opts ...http.CallOption) (*CourseDetailReply, error) {
-	var out CourseDetailReply
-	pattern := "/api/shared/elearning/manage/course/edit"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedElearningManageEditCourse),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// EditCourseDraft 完整编辑当前草稿
-func (c *SharedElearningManageHTTPClientImpl) EditCourseDraft(ctx context.Context, in *EditCourseDraftRequest, opts ...http.CallOption) (*CourseDetailReply, error) {
-	var out CourseDetailReply
-	pattern := "/api/shared/elearning/manage/course/editDraft"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedElearningManageEditCourseDraft),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// EnableCourse 批量启用课程
-func (c *SharedElearningManageHTTPClientImpl) EnableCourse(ctx context.Context, in *MultiCourseRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/shared/elearning/manage/course/enable"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedElearningManageEnableCourse),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1263,42 +438,6 @@ func (c *SharedElearningManageHTTPClientImpl) Health(ctx context.Context, in *em
 	return &out, nil
 }
 
-// ListCourse 获取课程列表
-func (c *SharedElearningManageHTTPClientImpl) ListCourse(ctx context.Context, in *ListCourseRequest, opts ...http.CallOption) (*CourseListReply, error) {
-	var out CourseListReply
-	pattern := "/api/shared/elearning/manage/course/list"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedElearningManageListCourse),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// ListCourseVersion 获取课程版本列表
-func (c *SharedElearningManageHTTPClientImpl) ListCourseVersion(ctx context.Context, in *ListCourseVersionRequest, opts ...http.CallOption) (*CourseVersionListReply, error) {
-	var out CourseVersionListReply
-	pattern := "/api/shared/elearning/manage/courseVersion/list"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedElearningManageListCourseVersion),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // ListMyCourseDrafts [免权限] 读取我的课程
 func (c *SharedElearningManageHTTPClientImpl) ListMyCourseDrafts(ctx context.Context, in *CourseFilter, opts ...http.CallOption) (*CoursePage, error) {
 	var out CoursePage
@@ -1344,130 +483,6 @@ func (c *SharedElearningManageHTTPClientImpl) ListMyFavoriteCourses(ctx context.
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedElearningManageListMyFavoriteCourses),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MultiCourse 获取多个课程详情
-func (c *SharedElearningManageHTTPClientImpl) MultiCourse(ctx context.Context, in *MultiCourseRequest, opts ...http.CallOption) (*CourseMultiReply, error) {
-	var out CourseMultiReply
-	pattern := "/api/shared/elearning/manage/course/multi"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationSharedElearningManageMultiCourse),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MultiCourseVersion 获取多个课程版本详情
-func (c *SharedElearningManageHTTPClientImpl) MultiCourseVersion(ctx context.Context, in *MultiCourseVersionRequest, opts ...http.CallOption) (*CourseVersionMultiReply, error) {
-	var out CourseVersionMultiReply
-	pattern := "/api/shared/elearning/manage/courseVersion/multi"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationSharedElearningManageMultiCourseVersion),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// PublishCourseDraft 发布当前草稿
-func (c *SharedElearningManageHTTPClientImpl) PublishCourseDraft(ctx context.Context, in *PublishCourseDraftRequest, opts ...http.CallOption) (*CourseDetailReply, error) {
-	var out CourseDetailReply
-	pattern := "/api/shared/elearning/manage/course/publishDraft"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedElearningManagePublishCourseDraft),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// QueryCourse 查询课程
-func (c *SharedElearningManageHTTPClientImpl) QueryCourse(ctx context.Context, in *QueryCourseRequest, opts ...http.CallOption) (*CourseRowsReply, error) {
-	var out CourseRowsReply
-	pattern := "/api/shared/elearning/manage/course/query"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedElearningManageQueryCourse),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// QueryCourseVersion 查询课程版本
-func (c *SharedElearningManageHTTPClientImpl) QueryCourseVersion(ctx context.Context, in *QueryCourseVersionRequest, opts ...http.CallOption) (*CourseVersionRowsReply, error) {
-	var out CourseVersionRowsReply
-	pattern := "/api/shared/elearning/manage/courseVersion/query"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedElearningManageQueryCourseVersion),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// QueryOneCourse 查询单个课程
-func (c *SharedElearningManageHTTPClientImpl) QueryOneCourse(ctx context.Context, in *QueryCourseRequest, opts ...http.CallOption) (*CourseDetailReply, error) {
-	var out CourseDetailReply
-	pattern := "/api/shared/elearning/manage/course/queryOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedElearningManageQueryOneCourse),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// QueryOneCourseVersion 查询单个课程版本
-func (c *SharedElearningManageHTTPClientImpl) QueryOneCourseVersion(ctx context.Context, in *QueryCourseVersionRequest, opts ...http.CallOption) (*CourseVersionDetailReply, error) {
-	var out CourseVersionDetailReply
-	pattern := "/api/shared/elearning/manage/courseVersion/queryOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedElearningManageQueryOneCourseVersion),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

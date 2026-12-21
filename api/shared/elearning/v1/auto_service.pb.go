@@ -30,81 +30,32 @@ var File_shared_elearning_v1_auto_service_proto protoreflect.FileDescriptor
 
 const file_shared_elearning_v1_auto_service_proto_rawDesc = "" +
 	"\n" +
-	"&shared/elearning/v1/auto_service.proto\x12\x14api.shared.elearning\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a&shared/elearning/v1/auto_message.proto\x1a&shared/elearning/v1/plus_message.proto2\xd9*\n" +
+	"&shared/elearning/v1/auto_service.proto\x12\x14api.shared.elearning\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a&shared/elearning/v1/auto_message.proto\x1a&shared/elearning/v1/plus_message.proto2\xfe\r\n" +
 	"\x15SharedElearningManage\x12b\n" +
 	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"+\x82\xd3\xe4\x93\x02%\x12#/api/shared/elearning/manage/health\x12\xaf\x01\n" +
 	"\x0eFavoriteCourse\x12..api.shared.elearning.CourseInteractionRequest\x1a-.api.shared.elearning.CourseInteractionStatus\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/elearning/manage/course/my/favorite/add\x12\xb1\x01\n" +
 	"\x10UnfavoriteCourse\x12..api.shared.elearning.CourseInteractionRequest\x1a-.api.shared.elearning.CourseInteractionStatus\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/elearning/manage/course/my/favorite/del\x12\xba\x01\n" +
 	"\x19GetMyCourseFavoriteStatus\x12..api.shared.elearning.CourseInteractionRequest\x1a-.api.shared.elearning.CourseInteractionStatus\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/elearning/manage/course/my/favorite/has\x12\xc9\x01\n" +
 	" BatchGetMyCourseFavoriteStatuses\x12/.api.shared.elearning.CourseInteractionsRequest\x1a/.api.shared.elearning.CourseInteractionStatuses\"C\x82\xd3\xe4\x93\x02=:\x01*\"8/api/shared/elearning/manage/course/my/favorite/batchHas\x12\x9e\x01\n" +
-	"\x15ListMyFavoriteCourses\x12\".api.shared.elearning.CourseFilter\x1a .api.shared.elearning.CoursePage\"?\x82\xd3\xe4\x93\x029:\x01*\"4/api/shared/elearning/manage/course/my/favorite/list\x12\x93\x01\n" +
-	"\n" +
-	"EditCourse\x12'.api.shared.elearning.EditCourseRequest\x1a'.api.shared.elearning.CourseDetailReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/elearning/manage/course/edit\x12\x93\x01\n" +
-	"\fDetailCourse\x12&.api.shared.elearning.OneCourseRequest\x1a'.api.shared.elearning.CourseDetailReply\"2\x82\xd3\xe4\x93\x02,\x12*/api/shared/elearning/manage/course/detail\x12\x92\x01\n" +
-	"\vMultiCourse\x12(.api.shared.elearning.MultiCourseRequest\x1a&.api.shared.elearning.CourseMultiReply\"1\x82\xd3\xe4\x93\x02+\x12)/api/shared/elearning/manage/course/multi\x12\x80\x01\n" +
-	"\tDelCourse\x12(.api.shared.elearning.MultiCourseRequest\x1a\x15.api.apicommon.BigNum\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/elearning/manage/course/del\x12\x9c\x01\n" +
-	"\x0eQueryOneCourse\x12(.api.shared.elearning.QueryCourseRequest\x1a'.api.shared.elearning.CourseDetailReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/elearning/manage/course/queryOne\x12\x94\x01\n" +
-	"\vQueryCourse\x12(.api.shared.elearning.QueryCourseRequest\x1a%.api.shared.elearning.CourseRowsReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/elearning/manage/course/query\x12\x84\x01\n" +
-	"\vCountCourse\x12(.api.shared.elearning.QueryCourseRequest\x1a\x15.api.apicommon.BigNum\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/elearning/manage/course/count\x12\x91\x01\n" +
-	"\n" +
-	"ListCourse\x12'.api.shared.elearning.ListCourseRequest\x1a%.api.shared.elearning.CourseListReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/elearning/manage/course/list\x12\x86\x01\n" +
-	"\fEnableCourse\x12(.api.shared.elearning.MultiCourseRequest\x1a\x15.api.apicommon.BigNum\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/elearning/manage/course/enable\x12\x88\x01\n" +
-	"\rDisableCourse\x12(.api.shared.elearning.MultiCourseRequest\x1a\x15.api.apicommon.BigNum\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/elearning/manage/course/disable\x12\x9c\x01\n" +
+	"\x15ListMyFavoriteCourses\x12\".api.shared.elearning.CourseFilter\x1a .api.shared.elearning.CoursePage\"?\x82\xd3\xe4\x93\x029:\x01*\"4/api/shared/elearning/manage/course/my/favorite/list\x12\x9c\x01\n" +
 	"\x14AccessibleListCourse\x12\".api.shared.elearning.CourseFilter\x1a .api.shared.elearning.CoursePage\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/elearning/manage/course/accessible/list\x12\x8d\x01\n" +
 	"\rListMyCourses\x12\".api.shared.elearning.CourseFilter\x1a .api.shared.elearning.CoursePage\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/elearning/manage/course/my/list\x12\x8d\x01\n" +
 	"\x0eDetailMyCourse\x12\x1f.api.shared.elearning.CourseKey\x1a .api.shared.elearning.CourseView\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/elearning/manage/course/my/detail\x12\x97\x01\n" +
 	"\x12ListMyCourseDrafts\x12\".api.shared.elearning.CourseFilter\x1a .api.shared.elearning.CoursePage\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/elearning/manage/courseDraft/my/list\x12\x97\x01\n" +
-	"\x13DetailMyCourseDraft\x12\x1f.api.shared.elearning.CourseKey\x1a .api.shared.elearning.CourseView\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/elearning/manage/courseDraft/my/detail\x12\x90\x01\n" +
-	"\tAddCourse\x12&.api.shared.elearning.AddCourseRequest\x1a'.api.shared.elearning.CourseDetailReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/elearning/manage/course/add\x12\x9f\x01\n" +
-	"\x0eAddCourseDraft\x12+.api.shared.elearning.AddCourseDraftRequest\x1a'.api.shared.elearning.CourseDetailReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/elearning/manage/course/addDraft\x12\xa2\x01\n" +
-	"\x0fEditCourseDraft\x12,.api.shared.elearning.EditCourseDraftRequest\x1a'.api.shared.elearning.CourseDetailReply\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/elearning/manage/course/editDraft\x12\xab\x01\n" +
-	"\x12PublishCourseDraft\x12/.api.shared.elearning.PublishCourseDraftRequest\x1a'.api.shared.elearning.CourseDetailReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/elearning/manage/course/publishDraft\x12\x9f\x01\n" +
-	"\x0eDelCourseDraft\x12+.api.shared.elearning.DelCourseDraftRequest\x1a'.api.shared.elearning.CourseDetailReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/elearning/manage/course/delDraft\x12\xb1\x01\n" +
-	"\x16DeprecateCourseVersion\x12-.api.shared.elearning.OneCourseVersionRequest\x1a'.api.shared.elearning.CourseDetailReply\"?\x82\xd3\xe4\x93\x029:\x01*\"4/api/shared/elearning/manage/course/deprecateVersion\x12\xb4\x01\n" +
-	"\x15ActivateCourseVersion\x122.api.shared.elearning.ActivateCourseVersionRequest\x1a'.api.shared.elearning.CourseDetailReply\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/elearning/manage/course/activateVersion\x12\xaf\x01\n" +
-	"\x13DetailCourseVersion\x12-.api.shared.elearning.OneCourseVersionRequest\x1a..api.shared.elearning.CourseVersionDetailReply\"9\x82\xd3\xe4\x93\x023\x121/api/shared/elearning/manage/courseVersion/detail\x12\xae\x01\n" +
-	"\x12MultiCourseVersion\x12/.api.shared.elearning.MultiCourseVersionRequest\x1a-.api.shared.elearning.CourseVersionMultiReply\"8\x82\xd3\xe4\x93\x022\x120/api/shared/elearning/manage/courseVersion/multi\x12\xb8\x01\n" +
-	"\x15QueryOneCourseVersion\x12/.api.shared.elearning.QueryCourseVersionRequest\x1a..api.shared.elearning.CourseVersionDetailReply\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/elearning/manage/courseVersion/queryOne\x12\xb0\x01\n" +
-	"\x12QueryCourseVersion\x12/.api.shared.elearning.QueryCourseVersionRequest\x1a,.api.shared.elearning.CourseVersionRowsReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/elearning/manage/courseVersion/query\x12\x99\x01\n" +
-	"\x12CountCourseVersion\x12/.api.shared.elearning.QueryCourseVersionRequest\x1a\x15.api.apicommon.BigNum\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/elearning/manage/courseVersion/count\x12\xad\x01\n" +
-	"\x11ListCourseVersion\x12..api.shared.elearning.ListCourseVersionRequest\x1a,.api.shared.elearning.CourseVersionListReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/elearning/manage/courseVersion/listBW\n" +
+	"\x13DetailMyCourseDraft\x12\x1f.api.shared.elearning.CourseKey\x1a .api.shared.elearning.CourseView\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/elearning/manage/courseDraft/my/detailBW\n" +
 	"\x14api.shared.elearningP\x01Z=github.com/zhixingdx/public/api/shared/elearning/v1;elearningb\x06proto3"
 
 var file_shared_elearning_v1_auto_service_proto_goTypes = []any{
-	(*emptypb.Empty)(nil),                // 0: google.protobuf.Empty
-	(*CourseInteractionRequest)(nil),     // 1: api.shared.elearning.CourseInteractionRequest
-	(*CourseInteractionsRequest)(nil),    // 2: api.shared.elearning.CourseInteractionsRequest
-	(*CourseFilter)(nil),                 // 3: api.shared.elearning.CourseFilter
-	(*EditCourseRequest)(nil),            // 4: api.shared.elearning.EditCourseRequest
-	(*OneCourseRequest)(nil),             // 5: api.shared.elearning.OneCourseRequest
-	(*MultiCourseRequest)(nil),           // 6: api.shared.elearning.MultiCourseRequest
-	(*QueryCourseRequest)(nil),           // 7: api.shared.elearning.QueryCourseRequest
-	(*ListCourseRequest)(nil),            // 8: api.shared.elearning.ListCourseRequest
-	(*CourseKey)(nil),                    // 9: api.shared.elearning.CourseKey
-	(*AddCourseRequest)(nil),             // 10: api.shared.elearning.AddCourseRequest
-	(*AddCourseDraftRequest)(nil),        // 11: api.shared.elearning.AddCourseDraftRequest
-	(*EditCourseDraftRequest)(nil),       // 12: api.shared.elearning.EditCourseDraftRequest
-	(*PublishCourseDraftRequest)(nil),    // 13: api.shared.elearning.PublishCourseDraftRequest
-	(*DelCourseDraftRequest)(nil),        // 14: api.shared.elearning.DelCourseDraftRequest
-	(*OneCourseVersionRequest)(nil),      // 15: api.shared.elearning.OneCourseVersionRequest
-	(*ActivateCourseVersionRequest)(nil), // 16: api.shared.elearning.ActivateCourseVersionRequest
-	(*MultiCourseVersionRequest)(nil),    // 17: api.shared.elearning.MultiCourseVersionRequest
-	(*QueryCourseVersionRequest)(nil),    // 18: api.shared.elearning.QueryCourseVersionRequest
-	(*ListCourseVersionRequest)(nil),     // 19: api.shared.elearning.ListCourseVersionRequest
-	(*v1.Bool)(nil),                      // 20: api.apicommon.Bool
-	(*CourseInteractionStatus)(nil),      // 21: api.shared.elearning.CourseInteractionStatus
-	(*CourseInteractionStatuses)(nil),    // 22: api.shared.elearning.CourseInteractionStatuses
-	(*CoursePage)(nil),                   // 23: api.shared.elearning.CoursePage
-	(*CourseDetailReply)(nil),            // 24: api.shared.elearning.CourseDetailReply
-	(*CourseMultiReply)(nil),             // 25: api.shared.elearning.CourseMultiReply
-	(*v1.BigNum)(nil),                    // 26: api.apicommon.BigNum
-	(*CourseRowsReply)(nil),              // 27: api.shared.elearning.CourseRowsReply
-	(*CourseListReply)(nil),              // 28: api.shared.elearning.CourseListReply
-	(*CourseView)(nil),                   // 29: api.shared.elearning.CourseView
-	(*CourseVersionDetailReply)(nil),     // 30: api.shared.elearning.CourseVersionDetailReply
-	(*CourseVersionMultiReply)(nil),      // 31: api.shared.elearning.CourseVersionMultiReply
-	(*CourseVersionRowsReply)(nil),       // 32: api.shared.elearning.CourseVersionRowsReply
-	(*CourseVersionListReply)(nil),       // 33: api.shared.elearning.CourseVersionListReply
+	(*emptypb.Empty)(nil),             // 0: google.protobuf.Empty
+	(*CourseInteractionRequest)(nil),  // 1: api.shared.elearning.CourseInteractionRequest
+	(*CourseInteractionsRequest)(nil), // 2: api.shared.elearning.CourseInteractionsRequest
+	(*CourseFilter)(nil),              // 3: api.shared.elearning.CourseFilter
+	(*CourseKey)(nil),                 // 4: api.shared.elearning.CourseKey
+	(*v1.Bool)(nil),                   // 5: api.apicommon.Bool
+	(*CourseInteractionStatus)(nil),   // 6: api.shared.elearning.CourseInteractionStatus
+	(*CourseInteractionStatuses)(nil), // 7: api.shared.elearning.CourseInteractionStatuses
+	(*CoursePage)(nil),                // 8: api.shared.elearning.CoursePage
+	(*CourseView)(nil),                // 9: api.shared.elearning.CourseView
 }
 var file_shared_elearning_v1_auto_service_proto_depIdxs = []int32{
 	0,  // 0: api.shared.elearning.SharedElearningManage.Health:input_type -> google.protobuf.Empty
@@ -113,70 +64,24 @@ var file_shared_elearning_v1_auto_service_proto_depIdxs = []int32{
 	1,  // 3: api.shared.elearning.SharedElearningManage.GetMyCourseFavoriteStatus:input_type -> api.shared.elearning.CourseInteractionRequest
 	2,  // 4: api.shared.elearning.SharedElearningManage.BatchGetMyCourseFavoriteStatuses:input_type -> api.shared.elearning.CourseInteractionsRequest
 	3,  // 5: api.shared.elearning.SharedElearningManage.ListMyFavoriteCourses:input_type -> api.shared.elearning.CourseFilter
-	4,  // 6: api.shared.elearning.SharedElearningManage.EditCourse:input_type -> api.shared.elearning.EditCourseRequest
-	5,  // 7: api.shared.elearning.SharedElearningManage.DetailCourse:input_type -> api.shared.elearning.OneCourseRequest
-	6,  // 8: api.shared.elearning.SharedElearningManage.MultiCourse:input_type -> api.shared.elearning.MultiCourseRequest
-	6,  // 9: api.shared.elearning.SharedElearningManage.DelCourse:input_type -> api.shared.elearning.MultiCourseRequest
-	7,  // 10: api.shared.elearning.SharedElearningManage.QueryOneCourse:input_type -> api.shared.elearning.QueryCourseRequest
-	7,  // 11: api.shared.elearning.SharedElearningManage.QueryCourse:input_type -> api.shared.elearning.QueryCourseRequest
-	7,  // 12: api.shared.elearning.SharedElearningManage.CountCourse:input_type -> api.shared.elearning.QueryCourseRequest
-	8,  // 13: api.shared.elearning.SharedElearningManage.ListCourse:input_type -> api.shared.elearning.ListCourseRequest
-	6,  // 14: api.shared.elearning.SharedElearningManage.EnableCourse:input_type -> api.shared.elearning.MultiCourseRequest
-	6,  // 15: api.shared.elearning.SharedElearningManage.DisableCourse:input_type -> api.shared.elearning.MultiCourseRequest
-	3,  // 16: api.shared.elearning.SharedElearningManage.AccessibleListCourse:input_type -> api.shared.elearning.CourseFilter
-	3,  // 17: api.shared.elearning.SharedElearningManage.ListMyCourses:input_type -> api.shared.elearning.CourseFilter
-	9,  // 18: api.shared.elearning.SharedElearningManage.DetailMyCourse:input_type -> api.shared.elearning.CourseKey
-	3,  // 19: api.shared.elearning.SharedElearningManage.ListMyCourseDrafts:input_type -> api.shared.elearning.CourseFilter
-	9,  // 20: api.shared.elearning.SharedElearningManage.DetailMyCourseDraft:input_type -> api.shared.elearning.CourseKey
-	10, // 21: api.shared.elearning.SharedElearningManage.AddCourse:input_type -> api.shared.elearning.AddCourseRequest
-	11, // 22: api.shared.elearning.SharedElearningManage.AddCourseDraft:input_type -> api.shared.elearning.AddCourseDraftRequest
-	12, // 23: api.shared.elearning.SharedElearningManage.EditCourseDraft:input_type -> api.shared.elearning.EditCourseDraftRequest
-	13, // 24: api.shared.elearning.SharedElearningManage.PublishCourseDraft:input_type -> api.shared.elearning.PublishCourseDraftRequest
-	14, // 25: api.shared.elearning.SharedElearningManage.DelCourseDraft:input_type -> api.shared.elearning.DelCourseDraftRequest
-	15, // 26: api.shared.elearning.SharedElearningManage.DeprecateCourseVersion:input_type -> api.shared.elearning.OneCourseVersionRequest
-	16, // 27: api.shared.elearning.SharedElearningManage.ActivateCourseVersion:input_type -> api.shared.elearning.ActivateCourseVersionRequest
-	15, // 28: api.shared.elearning.SharedElearningManage.DetailCourseVersion:input_type -> api.shared.elearning.OneCourseVersionRequest
-	17, // 29: api.shared.elearning.SharedElearningManage.MultiCourseVersion:input_type -> api.shared.elearning.MultiCourseVersionRequest
-	18, // 30: api.shared.elearning.SharedElearningManage.QueryOneCourseVersion:input_type -> api.shared.elearning.QueryCourseVersionRequest
-	18, // 31: api.shared.elearning.SharedElearningManage.QueryCourseVersion:input_type -> api.shared.elearning.QueryCourseVersionRequest
-	18, // 32: api.shared.elearning.SharedElearningManage.CountCourseVersion:input_type -> api.shared.elearning.QueryCourseVersionRequest
-	19, // 33: api.shared.elearning.SharedElearningManage.ListCourseVersion:input_type -> api.shared.elearning.ListCourseVersionRequest
-	20, // 34: api.shared.elearning.SharedElearningManage.Health:output_type -> api.apicommon.Bool
-	21, // 35: api.shared.elearning.SharedElearningManage.FavoriteCourse:output_type -> api.shared.elearning.CourseInteractionStatus
-	21, // 36: api.shared.elearning.SharedElearningManage.UnfavoriteCourse:output_type -> api.shared.elearning.CourseInteractionStatus
-	21, // 37: api.shared.elearning.SharedElearningManage.GetMyCourseFavoriteStatus:output_type -> api.shared.elearning.CourseInteractionStatus
-	22, // 38: api.shared.elearning.SharedElearningManage.BatchGetMyCourseFavoriteStatuses:output_type -> api.shared.elearning.CourseInteractionStatuses
-	23, // 39: api.shared.elearning.SharedElearningManage.ListMyFavoriteCourses:output_type -> api.shared.elearning.CoursePage
-	24, // 40: api.shared.elearning.SharedElearningManage.EditCourse:output_type -> api.shared.elearning.CourseDetailReply
-	24, // 41: api.shared.elearning.SharedElearningManage.DetailCourse:output_type -> api.shared.elearning.CourseDetailReply
-	25, // 42: api.shared.elearning.SharedElearningManage.MultiCourse:output_type -> api.shared.elearning.CourseMultiReply
-	26, // 43: api.shared.elearning.SharedElearningManage.DelCourse:output_type -> api.apicommon.BigNum
-	24, // 44: api.shared.elearning.SharedElearningManage.QueryOneCourse:output_type -> api.shared.elearning.CourseDetailReply
-	27, // 45: api.shared.elearning.SharedElearningManage.QueryCourse:output_type -> api.shared.elearning.CourseRowsReply
-	26, // 46: api.shared.elearning.SharedElearningManage.CountCourse:output_type -> api.apicommon.BigNum
-	28, // 47: api.shared.elearning.SharedElearningManage.ListCourse:output_type -> api.shared.elearning.CourseListReply
-	26, // 48: api.shared.elearning.SharedElearningManage.EnableCourse:output_type -> api.apicommon.BigNum
-	26, // 49: api.shared.elearning.SharedElearningManage.DisableCourse:output_type -> api.apicommon.BigNum
-	23, // 50: api.shared.elearning.SharedElearningManage.AccessibleListCourse:output_type -> api.shared.elearning.CoursePage
-	23, // 51: api.shared.elearning.SharedElearningManage.ListMyCourses:output_type -> api.shared.elearning.CoursePage
-	29, // 52: api.shared.elearning.SharedElearningManage.DetailMyCourse:output_type -> api.shared.elearning.CourseView
-	23, // 53: api.shared.elearning.SharedElearningManage.ListMyCourseDrafts:output_type -> api.shared.elearning.CoursePage
-	29, // 54: api.shared.elearning.SharedElearningManage.DetailMyCourseDraft:output_type -> api.shared.elearning.CourseView
-	24, // 55: api.shared.elearning.SharedElearningManage.AddCourse:output_type -> api.shared.elearning.CourseDetailReply
-	24, // 56: api.shared.elearning.SharedElearningManage.AddCourseDraft:output_type -> api.shared.elearning.CourseDetailReply
-	24, // 57: api.shared.elearning.SharedElearningManage.EditCourseDraft:output_type -> api.shared.elearning.CourseDetailReply
-	24, // 58: api.shared.elearning.SharedElearningManage.PublishCourseDraft:output_type -> api.shared.elearning.CourseDetailReply
-	24, // 59: api.shared.elearning.SharedElearningManage.DelCourseDraft:output_type -> api.shared.elearning.CourseDetailReply
-	24, // 60: api.shared.elearning.SharedElearningManage.DeprecateCourseVersion:output_type -> api.shared.elearning.CourseDetailReply
-	24, // 61: api.shared.elearning.SharedElearningManage.ActivateCourseVersion:output_type -> api.shared.elearning.CourseDetailReply
-	30, // 62: api.shared.elearning.SharedElearningManage.DetailCourseVersion:output_type -> api.shared.elearning.CourseVersionDetailReply
-	31, // 63: api.shared.elearning.SharedElearningManage.MultiCourseVersion:output_type -> api.shared.elearning.CourseVersionMultiReply
-	30, // 64: api.shared.elearning.SharedElearningManage.QueryOneCourseVersion:output_type -> api.shared.elearning.CourseVersionDetailReply
-	32, // 65: api.shared.elearning.SharedElearningManage.QueryCourseVersion:output_type -> api.shared.elearning.CourseVersionRowsReply
-	26, // 66: api.shared.elearning.SharedElearningManage.CountCourseVersion:output_type -> api.apicommon.BigNum
-	33, // 67: api.shared.elearning.SharedElearningManage.ListCourseVersion:output_type -> api.shared.elearning.CourseVersionListReply
-	34, // [34:68] is the sub-list for method output_type
-	0,  // [0:34] is the sub-list for method input_type
+	3,  // 6: api.shared.elearning.SharedElearningManage.AccessibleListCourse:input_type -> api.shared.elearning.CourseFilter
+	3,  // 7: api.shared.elearning.SharedElearningManage.ListMyCourses:input_type -> api.shared.elearning.CourseFilter
+	4,  // 8: api.shared.elearning.SharedElearningManage.DetailMyCourse:input_type -> api.shared.elearning.CourseKey
+	3,  // 9: api.shared.elearning.SharedElearningManage.ListMyCourseDrafts:input_type -> api.shared.elearning.CourseFilter
+	4,  // 10: api.shared.elearning.SharedElearningManage.DetailMyCourseDraft:input_type -> api.shared.elearning.CourseKey
+	5,  // 11: api.shared.elearning.SharedElearningManage.Health:output_type -> api.apicommon.Bool
+	6,  // 12: api.shared.elearning.SharedElearningManage.FavoriteCourse:output_type -> api.shared.elearning.CourseInteractionStatus
+	6,  // 13: api.shared.elearning.SharedElearningManage.UnfavoriteCourse:output_type -> api.shared.elearning.CourseInteractionStatus
+	6,  // 14: api.shared.elearning.SharedElearningManage.GetMyCourseFavoriteStatus:output_type -> api.shared.elearning.CourseInteractionStatus
+	7,  // 15: api.shared.elearning.SharedElearningManage.BatchGetMyCourseFavoriteStatuses:output_type -> api.shared.elearning.CourseInteractionStatuses
+	8,  // 16: api.shared.elearning.SharedElearningManage.ListMyFavoriteCourses:output_type -> api.shared.elearning.CoursePage
+	8,  // 17: api.shared.elearning.SharedElearningManage.AccessibleListCourse:output_type -> api.shared.elearning.CoursePage
+	8,  // 18: api.shared.elearning.SharedElearningManage.ListMyCourses:output_type -> api.shared.elearning.CoursePage
+	9,  // 19: api.shared.elearning.SharedElearningManage.DetailMyCourse:output_type -> api.shared.elearning.CourseView
+	8,  // 20: api.shared.elearning.SharedElearningManage.ListMyCourseDrafts:output_type -> api.shared.elearning.CoursePage
+	9,  // 21: api.shared.elearning.SharedElearningManage.DetailMyCourseDraft:output_type -> api.shared.elearning.CourseView
+	11, // [11:22] is the sub-list for method output_type
+	0,  // [0:11] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

@@ -30,6 +30,8 @@ service SharedApprovalManagePlus {
   rpc SubmitApproval(SubmitApprovalRequest) returns (ApprovalReceipt) {}
   // 业务服务按来源和业务引用回读实例与动作
   rpc ReadSourceApprovals(SourceApprovalRequest) returns (SourceApprovalsReply) {}
+  // [内部] 按本轮送审命令批量核对来源决定，结果顺序与请求一致
+  rpc BatchReadSourceDecisions(SourceDecisionsRequest) returns (SourceDecisionsReply) {}
   // 业务服务代本人撤回或执行受控系统动作
   rpc ActOnSourceApproval(ApprovalCommand) returns (ApprovalReceipt) {}
   // 创建资源及首个草稿（本租户）

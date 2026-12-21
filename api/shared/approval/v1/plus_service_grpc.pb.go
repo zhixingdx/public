@@ -20,30 +20,31 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SharedApprovalManagePlus_ListMyApprovals_FullMethodName         = "/api.shared.approval.SharedApprovalManagePlus/ListMyApprovals"
-	SharedApprovalManagePlus_ReadMyApproval_FullMethodName          = "/api.shared.approval.SharedApprovalManagePlus/ReadMyApproval"
-	SharedApprovalManagePlus_ActOnApproval_FullMethodName           = "/api.shared.approval.SharedApprovalManagePlus/ActOnApproval"
-	SharedApprovalManagePlus_ListPublishedProcesses_FullMethodName  = "/api.shared.approval.SharedApprovalManagePlus/ListPublishedProcesses"
-	SharedApprovalManagePlus_ListSourceProcesses_FullMethodName     = "/api.shared.approval.SharedApprovalManagePlus/ListSourceProcesses"
-	SharedApprovalManagePlus_SubmitApproval_FullMethodName          = "/api.shared.approval.SharedApprovalManagePlus/SubmitApproval"
-	SharedApprovalManagePlus_ReadSourceApprovals_FullMethodName     = "/api.shared.approval.SharedApprovalManagePlus/ReadSourceApprovals"
-	SharedApprovalManagePlus_ActOnSourceApproval_FullMethodName     = "/api.shared.approval.SharedApprovalManagePlus/ActOnSourceApproval"
-	SharedApprovalManagePlus_AddProcess_FullMethodName              = "/api.shared.approval.SharedApprovalManagePlus/AddProcess"
-	SharedApprovalManagePlus_AddProcessDraft_FullMethodName         = "/api.shared.approval.SharedApprovalManagePlus/AddProcessDraft"
-	SharedApprovalManagePlus_EditProcessDraft_FullMethodName        = "/api.shared.approval.SharedApprovalManagePlus/EditProcessDraft"
-	SharedApprovalManagePlus_PublishProcessDraft_FullMethodName     = "/api.shared.approval.SharedApprovalManagePlus/PublishProcessDraft"
-	SharedApprovalManagePlus_DelProcessDraft_FullMethodName         = "/api.shared.approval.SharedApprovalManagePlus/DelProcessDraft"
-	SharedApprovalManagePlus_DeprecateProcessVersion_FullMethodName = "/api.shared.approval.SharedApprovalManagePlus/DeprecateProcessVersion"
-	SharedApprovalManagePlus_ActivateProcessVersion_FullMethodName  = "/api.shared.approval.SharedApprovalManagePlus/ActivateProcessVersion"
-	SharedApprovalManagePlus_DetailProcess_FullMethodName           = "/api.shared.approval.SharedApprovalManagePlus/DetailProcess"
-	SharedApprovalManagePlus_ListProcess_FullMethodName             = "/api.shared.approval.SharedApprovalManagePlus/ListProcess"
-	SharedApprovalManagePlus_ListProcessVersion_FullMethodName      = "/api.shared.approval.SharedApprovalManagePlus/ListProcessVersion"
-	SharedApprovalManagePlus_EnableProcess_FullMethodName           = "/api.shared.approval.SharedApprovalManagePlus/EnableProcess"
-	SharedApprovalManagePlus_DisableProcess_FullMethodName          = "/api.shared.approval.SharedApprovalManagePlus/DisableProcess"
-	SharedApprovalManagePlus_SetProcessVisibility_FullMethodName    = "/api.shared.approval.SharedApprovalManagePlus/SetProcessVisibility"
-	SharedApprovalManagePlus_ArchiveProcess_FullMethodName          = "/api.shared.approval.SharedApprovalManagePlus/ArchiveProcess"
-	SharedApprovalManagePlus_RestoreProcess_FullMethodName          = "/api.shared.approval.SharedApprovalManagePlus/RestoreProcess"
-	SharedApprovalManagePlus_PreviewAttachment_FullMethodName       = "/api.shared.approval.SharedApprovalManagePlus/PreviewAttachment"
+	SharedApprovalManagePlus_ListMyApprovals_FullMethodName          = "/api.shared.approval.SharedApprovalManagePlus/ListMyApprovals"
+	SharedApprovalManagePlus_ReadMyApproval_FullMethodName           = "/api.shared.approval.SharedApprovalManagePlus/ReadMyApproval"
+	SharedApprovalManagePlus_ActOnApproval_FullMethodName            = "/api.shared.approval.SharedApprovalManagePlus/ActOnApproval"
+	SharedApprovalManagePlus_ListPublishedProcesses_FullMethodName   = "/api.shared.approval.SharedApprovalManagePlus/ListPublishedProcesses"
+	SharedApprovalManagePlus_ListSourceProcesses_FullMethodName      = "/api.shared.approval.SharedApprovalManagePlus/ListSourceProcesses"
+	SharedApprovalManagePlus_SubmitApproval_FullMethodName           = "/api.shared.approval.SharedApprovalManagePlus/SubmitApproval"
+	SharedApprovalManagePlus_ReadSourceApprovals_FullMethodName      = "/api.shared.approval.SharedApprovalManagePlus/ReadSourceApprovals"
+	SharedApprovalManagePlus_BatchReadSourceDecisions_FullMethodName = "/api.shared.approval.SharedApprovalManagePlus/BatchReadSourceDecisions"
+	SharedApprovalManagePlus_ActOnSourceApproval_FullMethodName      = "/api.shared.approval.SharedApprovalManagePlus/ActOnSourceApproval"
+	SharedApprovalManagePlus_AddProcess_FullMethodName               = "/api.shared.approval.SharedApprovalManagePlus/AddProcess"
+	SharedApprovalManagePlus_AddProcessDraft_FullMethodName          = "/api.shared.approval.SharedApprovalManagePlus/AddProcessDraft"
+	SharedApprovalManagePlus_EditProcessDraft_FullMethodName         = "/api.shared.approval.SharedApprovalManagePlus/EditProcessDraft"
+	SharedApprovalManagePlus_PublishProcessDraft_FullMethodName      = "/api.shared.approval.SharedApprovalManagePlus/PublishProcessDraft"
+	SharedApprovalManagePlus_DelProcessDraft_FullMethodName          = "/api.shared.approval.SharedApprovalManagePlus/DelProcessDraft"
+	SharedApprovalManagePlus_DeprecateProcessVersion_FullMethodName  = "/api.shared.approval.SharedApprovalManagePlus/DeprecateProcessVersion"
+	SharedApprovalManagePlus_ActivateProcessVersion_FullMethodName   = "/api.shared.approval.SharedApprovalManagePlus/ActivateProcessVersion"
+	SharedApprovalManagePlus_DetailProcess_FullMethodName            = "/api.shared.approval.SharedApprovalManagePlus/DetailProcess"
+	SharedApprovalManagePlus_ListProcess_FullMethodName              = "/api.shared.approval.SharedApprovalManagePlus/ListProcess"
+	SharedApprovalManagePlus_ListProcessVersion_FullMethodName       = "/api.shared.approval.SharedApprovalManagePlus/ListProcessVersion"
+	SharedApprovalManagePlus_EnableProcess_FullMethodName            = "/api.shared.approval.SharedApprovalManagePlus/EnableProcess"
+	SharedApprovalManagePlus_DisableProcess_FullMethodName           = "/api.shared.approval.SharedApprovalManagePlus/DisableProcess"
+	SharedApprovalManagePlus_SetProcessVisibility_FullMethodName     = "/api.shared.approval.SharedApprovalManagePlus/SetProcessVisibility"
+	SharedApprovalManagePlus_ArchiveProcess_FullMethodName           = "/api.shared.approval.SharedApprovalManagePlus/ArchiveProcess"
+	SharedApprovalManagePlus_RestoreProcess_FullMethodName           = "/api.shared.approval.SharedApprovalManagePlus/RestoreProcess"
+	SharedApprovalManagePlus_PreviewAttachment_FullMethodName        = "/api.shared.approval.SharedApprovalManagePlus/PreviewAttachment"
 )
 
 // SharedApprovalManagePlusClient is the client API for SharedApprovalManagePlus service.
@@ -64,6 +65,8 @@ type SharedApprovalManagePlusClient interface {
 	SubmitApproval(ctx context.Context, in *SubmitApprovalRequest, opts ...grpc.CallOption) (*ApprovalReceipt, error)
 	// 业务服务按来源和业务引用回读实例与动作
 	ReadSourceApprovals(ctx context.Context, in *SourceApprovalRequest, opts ...grpc.CallOption) (*SourceApprovalsReply, error)
+	// [内部] 按本轮送审命令批量核对来源决定，结果顺序与请求一致
+	BatchReadSourceDecisions(ctx context.Context, in *SourceDecisionsRequest, opts ...grpc.CallOption) (*SourceDecisionsReply, error)
 	// 业务服务代本人撤回或执行受控系统动作
 	ActOnSourceApproval(ctx context.Context, in *ApprovalCommand, opts ...grpc.CallOption) (*ApprovalReceipt, error)
 	// 创建资源及首个草稿（本租户）
@@ -172,6 +175,16 @@ func (c *sharedApprovalManagePlusClient) ReadSourceApprovals(ctx context.Context
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SourceApprovalsReply)
 	err := c.cc.Invoke(ctx, SharedApprovalManagePlus_ReadSourceApprovals_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManagePlusClient) BatchReadSourceDecisions(ctx context.Context, in *SourceDecisionsRequest, opts ...grpc.CallOption) (*SourceDecisionsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SourceDecisionsReply)
+	err := c.cc.Invoke(ctx, SharedApprovalManagePlus_BatchReadSourceDecisions_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -366,6 +379,8 @@ type SharedApprovalManagePlusServer interface {
 	SubmitApproval(context.Context, *SubmitApprovalRequest) (*ApprovalReceipt, error)
 	// 业务服务按来源和业务引用回读实例与动作
 	ReadSourceApprovals(context.Context, *SourceApprovalRequest) (*SourceApprovalsReply, error)
+	// [内部] 按本轮送审命令批量核对来源决定，结果顺序与请求一致
+	BatchReadSourceDecisions(context.Context, *SourceDecisionsRequest) (*SourceDecisionsReply, error)
 	// 业务服务代本人撤回或执行受控系统动作
 	ActOnSourceApproval(context.Context, *ApprovalCommand) (*ApprovalReceipt, error)
 	// 创建资源及首个草稿（本租户）
@@ -430,6 +445,9 @@ func (UnimplementedSharedApprovalManagePlusServer) SubmitApproval(context.Contex
 }
 func (UnimplementedSharedApprovalManagePlusServer) ReadSourceApprovals(context.Context, *SourceApprovalRequest) (*SourceApprovalsReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ReadSourceApprovals not implemented")
+}
+func (UnimplementedSharedApprovalManagePlusServer) BatchReadSourceDecisions(context.Context, *SourceDecisionsRequest) (*SourceDecisionsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchReadSourceDecisions not implemented")
 }
 func (UnimplementedSharedApprovalManagePlusServer) ActOnSourceApproval(context.Context, *ApprovalCommand) (*ApprovalReceipt, error) {
 	return nil, status.Error(codes.Unimplemented, "method ActOnSourceApproval not implemented")
@@ -626,6 +644,24 @@ func _SharedApprovalManagePlus_ReadSourceApprovals_Handler(srv interface{}, ctx 
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedApprovalManagePlusServer).ReadSourceApprovals(ctx, req.(*SourceApprovalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManagePlus_BatchReadSourceDecisions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SourceDecisionsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManagePlusServer).BatchReadSourceDecisions(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManagePlus_BatchReadSourceDecisions_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManagePlusServer).BatchReadSourceDecisions(ctx, req.(*SourceDecisionsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -970,6 +1006,10 @@ var SharedApprovalManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ReadSourceApprovals",
 			Handler:    _SharedApprovalManagePlus_ReadSourceApprovals_Handler,
+		},
+		{
+			MethodName: "BatchReadSourceDecisions",
+			Handler:    _SharedApprovalManagePlus_BatchReadSourceDecisions_Handler,
 		},
 		{
 			MethodName: "ActOnSourceApproval",

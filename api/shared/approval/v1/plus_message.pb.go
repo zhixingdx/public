@@ -1141,6 +1141,280 @@ func (x *SourceApprovalsReply) GetHasMore() bool {
 	return false
 }
 
+// 按具体送审命令定位，不能只按业务主键取最后一张审批单。
+type SourceDecisionKey struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	BizCall          *v1.BizCallRequest     `protobuf:"bytes,1,opt,name=bizCall,proto3" json:"bizCall,omitempty"`
+	ApplicantID      string                 `protobuf:"bytes,2,opt,name=applicantID,proto3" json:"applicantID,omitempty"`
+	CommandID        string                 `protobuf:"bytes,3,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	InstanceID       string                 `protobuf:"bytes,4,opt,name=instanceID,proto3" json:"instanceID,omitempty"`
+	Round            int64                  `protobuf:"varint,5,opt,name=round,proto3" json:"round,omitempty"`
+	CallbackRecordID string                 `protobuf:"bytes,6,opt,name=callbackRecordID,proto3" json:"callbackRecordID,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *SourceDecisionKey) Reset() {
+	*x = SourceDecisionKey{}
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SourceDecisionKey) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SourceDecisionKey) ProtoMessage() {}
+
+func (x *SourceDecisionKey) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SourceDecisionKey.ProtoReflect.Descriptor instead.
+func (*SourceDecisionKey) Descriptor() ([]byte, []int) {
+	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *SourceDecisionKey) GetBizCall() *v1.BizCallRequest {
+	if x != nil {
+		return x.BizCall
+	}
+	return nil
+}
+
+func (x *SourceDecisionKey) GetApplicantID() string {
+	if x != nil {
+		return x.ApplicantID
+	}
+	return ""
+}
+
+func (x *SourceDecisionKey) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *SourceDecisionKey) GetInstanceID() string {
+	if x != nil {
+		return x.InstanceID
+	}
+	return ""
+}
+
+func (x *SourceDecisionKey) GetRound() int64 {
+	if x != nil {
+		return x.Round
+	}
+	return 0
+}
+
+func (x *SourceDecisionKey) GetCallbackRecordID() string {
+	if x != nil {
+		return x.CallbackRecordID
+	}
+	return ""
+}
+
+type SourceDecisionsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Keys          []*SourceDecisionKey   `protobuf:"bytes,1,rep,name=keys,proto3" json:"keys,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SourceDecisionsRequest) Reset() {
+	*x = SourceDecisionsRequest{}
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SourceDecisionsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SourceDecisionsRequest) ProtoMessage() {}
+
+func (x *SourceDecisionsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SourceDecisionsRequest.ProtoReflect.Descriptor instead.
+func (*SourceDecisionsRequest) Descriptor() ([]byte, []int) {
+	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *SourceDecisionsRequest) GetKeys() []*SourceDecisionKey {
+	if x != nil {
+		return x.Keys
+	}
+	return nil
+}
+
+// 未命中、过期轮次、无权访问或证据不完整均返回空项，不披露审批材料。
+type SourceDecision struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	Key               *SourceDecisionKey     `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Receipt           *ApprovalReceipt       `protobuf:"bytes,2,opt,name=receipt,proto3" json:"receipt,omitempty"`
+	ProcessID         string                 `protobuf:"bytes,3,opt,name=processID,proto3" json:"processID,omitempty"`
+	ProcessVersionID  string                 `protobuf:"bytes,4,opt,name=processVersionID,proto3" json:"processVersionID,omitempty"`
+	Operation         string                 `protobuf:"bytes,5,opt,name=operation,proto3" json:"operation,omitempty"`
+	ActorID           string                 `protobuf:"bytes,6,opt,name=actorID,proto3" json:"actorID,omitempty"`
+	ActorKind         string                 `protobuf:"bytes,7,opt,name=actorKind,proto3" json:"actorKind,omitempty"`
+	IndependentReview bool                   `protobuf:"varint,8,opt,name=independentReview,proto3" json:"independentReview,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *SourceDecision) Reset() {
+	*x = SourceDecision{}
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SourceDecision) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SourceDecision) ProtoMessage() {}
+
+func (x *SourceDecision) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SourceDecision.ProtoReflect.Descriptor instead.
+func (*SourceDecision) Descriptor() ([]byte, []int) {
+	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *SourceDecision) GetKey() *SourceDecisionKey {
+	if x != nil {
+		return x.Key
+	}
+	return nil
+}
+
+func (x *SourceDecision) GetReceipt() *ApprovalReceipt {
+	if x != nil {
+		return x.Receipt
+	}
+	return nil
+}
+
+func (x *SourceDecision) GetProcessID() string {
+	if x != nil {
+		return x.ProcessID
+	}
+	return ""
+}
+
+func (x *SourceDecision) GetProcessVersionID() string {
+	if x != nil {
+		return x.ProcessVersionID
+	}
+	return ""
+}
+
+func (x *SourceDecision) GetOperation() string {
+	if x != nil {
+		return x.Operation
+	}
+	return ""
+}
+
+func (x *SourceDecision) GetActorID() string {
+	if x != nil {
+		return x.ActorID
+	}
+	return ""
+}
+
+func (x *SourceDecision) GetActorKind() string {
+	if x != nil {
+		return x.ActorKind
+	}
+	return ""
+}
+
+func (x *SourceDecision) GetIndependentReview() bool {
+	if x != nil {
+		return x.IndependentReview
+	}
+	return false
+}
+
+type SourceDecisionsReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*SourceDecision      `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SourceDecisionsReply) Reset() {
+	*x = SourceDecisionsReply{}
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SourceDecisionsReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SourceDecisionsReply) ProtoMessage() {}
+
+func (x *SourceDecisionsReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SourceDecisionsReply.ProtoReflect.Descriptor instead.
+func (*SourceDecisionsReply) Descriptor() ([]byte, []int) {
+	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *SourceDecisionsReply) GetData() []*SourceDecision {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
 type ProcessCatalogRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Page          int32                  `protobuf:"varint,1,opt,name=page,proto3" json:"page,omitempty"`
@@ -1153,7 +1427,7 @@ type ProcessCatalogRequest struct {
 
 func (x *ProcessCatalogRequest) Reset() {
 	*x = ProcessCatalogRequest{}
-	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[13]
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1165,7 +1439,7 @@ func (x *ProcessCatalogRequest) String() string {
 func (*ProcessCatalogRequest) ProtoMessage() {}
 
 func (x *ProcessCatalogRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[13]
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1178,7 +1452,7 @@ func (x *ProcessCatalogRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProcessCatalogRequest.ProtoReflect.Descriptor instead.
 func (*ProcessCatalogRequest) Descriptor() ([]byte, []int) {
-	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{13}
+	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *ProcessCatalogRequest) GetPage() int32 {
@@ -1226,7 +1500,7 @@ type PublishedProcess struct {
 
 func (x *PublishedProcess) Reset() {
 	*x = PublishedProcess{}
-	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[14]
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1238,7 +1512,7 @@ func (x *PublishedProcess) String() string {
 func (*PublishedProcess) ProtoMessage() {}
 
 func (x *PublishedProcess) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[14]
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1251,7 +1525,7 @@ func (x *PublishedProcess) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublishedProcess.ProtoReflect.Descriptor instead.
 func (*PublishedProcess) Descriptor() ([]byte, []int) {
-	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{14}
+	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *PublishedProcess) GetId() string {
@@ -1327,7 +1601,7 @@ type ProcessCatalogReply struct {
 
 func (x *ProcessCatalogReply) Reset() {
 	*x = ProcessCatalogReply{}
-	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[15]
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1339,7 +1613,7 @@ func (x *ProcessCatalogReply) String() string {
 func (*ProcessCatalogReply) ProtoMessage() {}
 
 func (x *ProcessCatalogReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[15]
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1352,7 +1626,7 @@ func (x *ProcessCatalogReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProcessCatalogReply.ProtoReflect.Descriptor instead.
 func (*ProcessCatalogReply) Descriptor() ([]byte, []int) {
-	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{15}
+	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *ProcessCatalogReply) GetData() []*PublishedProcess {
@@ -1380,7 +1654,7 @@ type ProcessVisibilityRequest struct {
 
 func (x *ProcessVisibilityRequest) Reset() {
 	*x = ProcessVisibilityRequest{}
-	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[16]
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1392,7 +1666,7 @@ func (x *ProcessVisibilityRequest) String() string {
 func (*ProcessVisibilityRequest) ProtoMessage() {}
 
 func (x *ProcessVisibilityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[16]
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1405,7 +1679,7 @@ func (x *ProcessVisibilityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProcessVisibilityRequest.ProtoReflect.Descriptor instead.
 func (*ProcessVisibilityRequest) Descriptor() ([]byte, []int) {
-	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{16}
+	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *ProcessVisibilityRequest) GetId() string {
@@ -1439,7 +1713,7 @@ type RestoreApprovalProcessRequest struct {
 
 func (x *RestoreApprovalProcessRequest) Reset() {
 	*x = RestoreApprovalProcessRequest{}
-	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[17]
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1451,7 +1725,7 @@ func (x *RestoreApprovalProcessRequest) String() string {
 func (*RestoreApprovalProcessRequest) ProtoMessage() {}
 
 func (x *RestoreApprovalProcessRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[17]
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1464,7 +1738,7 @@ func (x *RestoreApprovalProcessRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RestoreApprovalProcessRequest.ProtoReflect.Descriptor instead.
 func (*RestoreApprovalProcessRequest) Descriptor() ([]byte, []int) {
-	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{17}
+	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *RestoreApprovalProcessRequest) GetRecordID() string {
@@ -1493,7 +1767,7 @@ type ApprovalAttachmentRequest struct {
 
 func (x *ApprovalAttachmentRequest) Reset() {
 	*x = ApprovalAttachmentRequest{}
-	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[18]
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1505,7 +1779,7 @@ func (x *ApprovalAttachmentRequest) String() string {
 func (*ApprovalAttachmentRequest) ProtoMessage() {}
 
 func (x *ApprovalAttachmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[18]
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1518,7 +1792,7 @@ func (x *ApprovalAttachmentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApprovalAttachmentRequest.ProtoReflect.Descriptor instead.
 func (*ApprovalAttachmentRequest) Descriptor() ([]byte, []int) {
-	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{18}
+	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *ApprovalAttachmentRequest) GetInstanceID() string {
@@ -1560,7 +1834,7 @@ type ApprovalAttachmentPreview struct {
 
 func (x *ApprovalAttachmentPreview) Reset() {
 	*x = ApprovalAttachmentPreview{}
-	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[19]
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1572,7 +1846,7 @@ func (x *ApprovalAttachmentPreview) String() string {
 func (*ApprovalAttachmentPreview) ProtoMessage() {}
 
 func (x *ApprovalAttachmentPreview) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[19]
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1585,7 +1859,7 @@ func (x *ApprovalAttachmentPreview) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ApprovalAttachmentPreview.ProtoReflect.Descriptor instead.
 func (*ApprovalAttachmentPreview) Descriptor() ([]byte, []int) {
-	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{19}
+	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *ApprovalAttachmentPreview) GetUrl() string {
@@ -1720,7 +1994,30 @@ const file_shared_approval_v1_plus_message_proto_rawDesc = "" +
 	"\arecords\x18\x04 \x03(\v2'.api.shared.approval.ApprovalRecordViewR\arecords\"i\n" +
 	"\x14SourceApprovalsReply\x127\n" +
 	"\x04data\x18\x01 \x03(\v2#.api.shared.approval.SourceApprovalR\x04data\x12\x18\n" +
-	"\ahasMore\x18\x02 \x01(\bR\ahasMore\"\xab\x01\n" +
+	"\ahasMore\x18\x02 \x01(\bR\ahasMore\"\xa7\x02\n" +
+	"\x11SourceDecisionKey\x12?\n" +
+	"\abizCall\x18\x01 \x01(\v2\x1d.api.apicommon.BizCallRequestB\x06\xbaH\x03\xc8\x01\x01R\abizCall\x12+\n" +
+	"\vapplicantID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\vapplicantID\x12'\n" +
+	"\tcommandID\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\tcommandID\x12'\n" +
+	"\n" +
+	"instanceID\x18\x04 \x01(\tB\a\xbaH\x04r\x02(?R\n" +
+	"instanceID\x12\x1d\n" +
+	"\x05round\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x05round\x123\n" +
+	"\x10callbackRecordID\x18\x06 \x01(\tB\a\xbaH\x04r\x02(?R\x10callbackRecordID\"`\n" +
+	"\x16SourceDecisionsRequest\x12F\n" +
+	"\x04keys\x18\x01 \x03(\v2&.api.shared.approval.SourceDecisionKeyB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x102R\x04keys\"\xd8\x02\n" +
+	"\x0eSourceDecision\x128\n" +
+	"\x03key\x18\x01 \x01(\v2&.api.shared.approval.SourceDecisionKeyR\x03key\x12>\n" +
+	"\areceipt\x18\x02 \x01(\v2$.api.shared.approval.ApprovalReceiptR\areceipt\x12\x1c\n" +
+	"\tprocessID\x18\x03 \x01(\tR\tprocessID\x12*\n" +
+	"\x10processVersionID\x18\x04 \x01(\tR\x10processVersionID\x12\x1c\n" +
+	"\toperation\x18\x05 \x01(\tR\toperation\x12\x18\n" +
+	"\aactorID\x18\x06 \x01(\tR\aactorID\x12\x1c\n" +
+	"\tactorKind\x18\a \x01(\tR\tactorKind\x12,\n" +
+	"\x11independentReview\x18\b \x01(\bR\x11independentReview\"O\n" +
+	"\x14SourceDecisionsReply\x127\n" +
+	"\x04data\x18\x01 \x03(\v2#.api.shared.approval.SourceDecisionR\x04data\"\xab\x01\n" +
 	"\x15ProcessCatalogRequest\x12\x1f\n" +
 	"\x04page\x18\x01 \x01(\x05B\v\xbaH\b\x1a\x06\x18\xc0\x84=(\x00R\x04page\x12%\n" +
 	"\bpageSize\x18\x02 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12-\n" +
@@ -1773,7 +2070,7 @@ func file_shared_approval_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_approval_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_approval_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 21)
+var file_shared_approval_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 25)
 var file_shared_approval_v1_plus_message_proto_goTypes = []any{
 	(*SubmitApprovalRequest)(nil),             // 0: api.shared.approval.SubmitApprovalRequest
 	(*ApprovalCommand)(nil),                   // 1: api.shared.approval.ApprovalCommand
@@ -1788,45 +2085,54 @@ var file_shared_approval_v1_plus_message_proto_goTypes = []any{
 	(*SourceApprovalRequest)(nil),             // 10: api.shared.approval.SourceApprovalRequest
 	(*SourceApproval)(nil),                    // 11: api.shared.approval.SourceApproval
 	(*SourceApprovalsReply)(nil),              // 12: api.shared.approval.SourceApprovalsReply
-	(*ProcessCatalogRequest)(nil),             // 13: api.shared.approval.ProcessCatalogRequest
-	(*PublishedProcess)(nil),                  // 14: api.shared.approval.PublishedProcess
-	(*ProcessCatalogReply)(nil),               // 15: api.shared.approval.ProcessCatalogReply
-	(*ProcessVisibilityRequest)(nil),          // 16: api.shared.approval.ProcessVisibilityRequest
-	(*RestoreApprovalProcessRequest)(nil),     // 17: api.shared.approval.RestoreApprovalProcessRequest
-	(*ApprovalAttachmentRequest)(nil),         // 18: api.shared.approval.ApprovalAttachmentRequest
-	(*ApprovalAttachmentPreview)(nil),         // 19: api.shared.approval.ApprovalAttachmentPreview
-	nil,                                       // 20: api.shared.approval.ApprovalListReply.SchemasEntry
-	(*v1.BizCallRequest)(nil),                 // 21: api.apicommon.BizCallRequest
-	(*structpb.Struct)(nil),                   // 22: google.protobuf.Struct
-	(*v11.StartWorkflowExecutionRequest)(nil), // 23: temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
-	(*v1.BizCall)(nil),                        // 24: api.apicommon.BizCall
+	(*SourceDecisionKey)(nil),                 // 13: api.shared.approval.SourceDecisionKey
+	(*SourceDecisionsRequest)(nil),            // 14: api.shared.approval.SourceDecisionsRequest
+	(*SourceDecision)(nil),                    // 15: api.shared.approval.SourceDecision
+	(*SourceDecisionsReply)(nil),              // 16: api.shared.approval.SourceDecisionsReply
+	(*ProcessCatalogRequest)(nil),             // 17: api.shared.approval.ProcessCatalogRequest
+	(*PublishedProcess)(nil),                  // 18: api.shared.approval.PublishedProcess
+	(*ProcessCatalogReply)(nil),               // 19: api.shared.approval.ProcessCatalogReply
+	(*ProcessVisibilityRequest)(nil),          // 20: api.shared.approval.ProcessVisibilityRequest
+	(*RestoreApprovalProcessRequest)(nil),     // 21: api.shared.approval.RestoreApprovalProcessRequest
+	(*ApprovalAttachmentRequest)(nil),         // 22: api.shared.approval.ApprovalAttachmentRequest
+	(*ApprovalAttachmentPreview)(nil),         // 23: api.shared.approval.ApprovalAttachmentPreview
+	nil,                                       // 24: api.shared.approval.ApprovalListReply.SchemasEntry
+	(*v1.BizCallRequest)(nil),                 // 25: api.apicommon.BizCallRequest
+	(*structpb.Struct)(nil),                   // 26: google.protobuf.Struct
+	(*v11.StartWorkflowExecutionRequest)(nil), // 27: temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
+	(*v1.BizCall)(nil),                        // 28: api.apicommon.BizCall
 }
 var file_shared_approval_v1_plus_message_proto_depIdxs = []int32{
-	21, // 0: api.shared.approval.SubmitApprovalRequest.bizCall:type_name -> api.apicommon.BizCallRequest
-	22, // 1: api.shared.approval.SubmitApprovalRequest.material:type_name -> google.protobuf.Struct
-	23, // 2: api.shared.approval.SubmitApprovalRequest.callback:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
-	22, // 3: api.shared.approval.ApprovalView.values:type_name -> google.protobuf.Struct
+	25, // 0: api.shared.approval.SubmitApprovalRequest.bizCall:type_name -> api.apicommon.BizCallRequest
+	26, // 1: api.shared.approval.SubmitApprovalRequest.material:type_name -> google.protobuf.Struct
+	27, // 2: api.shared.approval.SubmitApprovalRequest.callback:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
+	26, // 3: api.shared.approval.ApprovalView.values:type_name -> google.protobuf.Struct
 	5,  // 4: api.shared.approval.ApprovalListReply.data:type_name -> api.shared.approval.ApprovalView
-	20, // 5: api.shared.approval.ApprovalListReply.schemas:type_name -> api.shared.approval.ApprovalListReply.SchemasEntry
+	24, // 5: api.shared.approval.ApprovalListReply.schemas:type_name -> api.shared.approval.ApprovalListReply.SchemasEntry
 	5,  // 6: api.shared.approval.ApprovalDetailView.approval:type_name -> api.shared.approval.ApprovalView
-	22, // 7: api.shared.approval.ApprovalDetailView.schema:type_name -> google.protobuf.Struct
+	26, // 7: api.shared.approval.ApprovalDetailView.schema:type_name -> google.protobuf.Struct
 	7,  // 8: api.shared.approval.ApprovalDetailView.records:type_name -> api.shared.approval.ApprovalRecordView
 	8,  // 9: api.shared.approval.ApprovalDetailView.authorizedApprovers:type_name -> api.shared.approval.ApprovalApprover
-	21, // 10: api.shared.approval.SourceApprovalRequest.bizCall:type_name -> api.apicommon.BizCallRequest
+	25, // 10: api.shared.approval.SourceApprovalRequest.bizCall:type_name -> api.apicommon.BizCallRequest
 	2,  // 11: api.shared.approval.SourceApproval.receipt:type_name -> api.shared.approval.ApprovalReceipt
-	24, // 12: api.shared.approval.SourceApproval.bizCall:type_name -> api.apicommon.BizCall
+	28, // 12: api.shared.approval.SourceApproval.bizCall:type_name -> api.apicommon.BizCall
 	7,  // 13: api.shared.approval.SourceApproval.records:type_name -> api.shared.approval.ApprovalRecordView
 	11, // 14: api.shared.approval.SourceApprovalsReply.data:type_name -> api.shared.approval.SourceApproval
-	22, // 15: api.shared.approval.PublishedProcess.materialSchema:type_name -> google.protobuf.Struct
-	22, // 16: api.shared.approval.PublishedProcess.listSchema:type_name -> google.protobuf.Struct
-	22, // 17: api.shared.approval.PublishedProcess.detailSchema:type_name -> google.protobuf.Struct
-	14, // 18: api.shared.approval.ProcessCatalogReply.data:type_name -> api.shared.approval.PublishedProcess
-	22, // 19: api.shared.approval.ApprovalListReply.SchemasEntry.value:type_name -> google.protobuf.Struct
-	20, // [20:20] is the sub-list for method output_type
-	20, // [20:20] is the sub-list for method input_type
-	20, // [20:20] is the sub-list for extension type_name
-	20, // [20:20] is the sub-list for extension extendee
-	0,  // [0:20] is the sub-list for field type_name
+	25, // 15: api.shared.approval.SourceDecisionKey.bizCall:type_name -> api.apicommon.BizCallRequest
+	13, // 16: api.shared.approval.SourceDecisionsRequest.keys:type_name -> api.shared.approval.SourceDecisionKey
+	13, // 17: api.shared.approval.SourceDecision.key:type_name -> api.shared.approval.SourceDecisionKey
+	2,  // 18: api.shared.approval.SourceDecision.receipt:type_name -> api.shared.approval.ApprovalReceipt
+	15, // 19: api.shared.approval.SourceDecisionsReply.data:type_name -> api.shared.approval.SourceDecision
+	26, // 20: api.shared.approval.PublishedProcess.materialSchema:type_name -> google.protobuf.Struct
+	26, // 21: api.shared.approval.PublishedProcess.listSchema:type_name -> google.protobuf.Struct
+	26, // 22: api.shared.approval.PublishedProcess.detailSchema:type_name -> google.protobuf.Struct
+	18, // 23: api.shared.approval.ProcessCatalogReply.data:type_name -> api.shared.approval.PublishedProcess
+	26, // 24: api.shared.approval.ApprovalListReply.SchemasEntry.value:type_name -> google.protobuf.Struct
+	25, // [25:25] is the sub-list for method output_type
+	25, // [25:25] is the sub-list for method input_type
+	25, // [25:25] is the sub-list for extension type_name
+	25, // [25:25] is the sub-list for extension extendee
+	0,  // [0:25] is the sub-list for field type_name
 }
 
 func init() { file_shared_approval_v1_plus_message_proto_init() }
@@ -1841,7 +2147,7 @@ func file_shared_approval_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_approval_v1_plus_message_proto_rawDesc), len(file_shared_approval_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   21,
+			NumMessages:   25,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

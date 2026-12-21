@@ -194,6 +194,7 @@ type Table struct {
 	// ResourceMetadata 配置 owner 实体对专属 metadata 表的显式生成能力。
 	// OwnerField/ScopeField 只由 metadata Schema 的 ResourceMetadataStorage 声明，避免双份配置漂移。
 	ResourceMetadata *ResourceMetadataConfig `json:"resourceMetadata,omitempty"`
+	Approval         *ApprovalConfig         `json:"approval,omitempty"`
 	// ResourceInteraction 按端生成本人互动接口和本地关系查询。
 	ResourceInteraction *ResourceInteractionConfig `json:"resourceInteraction,omitempty"`
 

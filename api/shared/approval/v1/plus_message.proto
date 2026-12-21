@@ -172,6 +172,36 @@ message SourceApprovalsReply {
   bool hasMore = 2;
 }
 
+// 按具体送审命令定位，不能只按业务主键取最后一张审批单。
+message SourceDecisionKey {
+  api.apicommon.BizCallRequest bizCall = 1 [(buf.validate.field).required = true];
+  string applicantID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
+  string commandID = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 127}];
+  string instanceID = 4 [(buf.validate.field).string = {max_bytes: 63}];
+  int64 round = 5 [(buf.validate.field).int64 = {gte: 1}];
+  string callbackRecordID = 6 [(buf.validate.field).string = {max_bytes: 63}];
+}
+
+message SourceDecisionsRequest {
+  repeated SourceDecisionKey keys = 1 [(buf.validate.field).repeated = {min_items: 1, max_items: 50}];
+}
+
+// 未命中、过期轮次、无权访问或证据不完整均返回空项，不披露审批材料。
+message SourceDecision {
+  SourceDecisionKey key = 1;
+  ApprovalReceipt receipt = 2;
+  string processID = 3;
+  string processVersionID = 4;
+  string operation = 5;
+  string actorID = 6;
+  string actorKind = 7;
+  bool independentReview = 8;
+}
+
+message SourceDecisionsReply {
+  repeated SourceDecision data = 1;
+}
+
 message ProcessCatalogRequest {
   int32 page = 1 [(buf.validate.field).int32 = {
     gte: 0
