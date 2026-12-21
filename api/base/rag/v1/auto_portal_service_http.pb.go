@@ -22,7 +22,7 @@ const _ = http.SupportPackageIsVersion3
 const OperationBaseRagPortalHealth = "/api.base.rag.BaseRagPortal/Health"
 
 type BaseRagPortalHTTPServer interface {
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 }
 
@@ -51,7 +51,7 @@ func _BaseRagPortal_Health0_HTTP_Handler(srv BaseRagPortalHTTPServer) func(ctx h
 }
 
 type BaseRagPortalHTTPClient interface {
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 }
 
@@ -63,7 +63,7 @@ func NewBaseRagPortalHTTPClient(client *http.Client) BaseRagPortalHTTPClient {
 	return &BaseRagPortalHTTPClientImpl{client}
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *BaseRagPortalHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/base/rag/portal/health"

@@ -142,7 +142,7 @@ type BaseWorkflowManageHTTPServer interface {
 	EnableDefinition(context.Context, *MultiDefinitionRequest) (*v1.BigNum, error)
 	// EnableNode 批量启用工作流节点
 	EnableNode(context.Context, *MultiNodeRequest) (*v1.BigNum, error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListDefinition 获取工作流定义列表
 	ListDefinition(context.Context, *ListDefinitionRequest) (*DefinitionListReply, error)
@@ -1491,7 +1491,7 @@ type BaseWorkflowManageHTTPClient interface {
 	EnableDefinition(ctx context.Context, req *MultiDefinitionRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// EnableNode 批量启用工作流节点
 	EnableNode(ctx context.Context, req *MultiNodeRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListDefinition 获取工作流定义列表
 	ListDefinition(ctx context.Context, req *ListDefinitionRequest, opts ...http.CallOption) (rsp *DefinitionListReply, err error)
@@ -2096,7 +2096,7 @@ func (c *BaseWorkflowManageHTTPClientImpl) EnableNode(ctx context.Context, in *M
 	return &out, nil
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *BaseWorkflowManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/base/workflow/manage/health"

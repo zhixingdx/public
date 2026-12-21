@@ -41,7 +41,7 @@ type BaseAuditPortalPlusClient interface {
 	GetPayload(ctx context.Context, in *GetPayloadRequest, opts ...grpc.CallOption) (*PayloadReply, error)
 	// 只允许租户HTTP索引查询。
 	QueryRecords(ctx context.Context, in *PortalQueryRecordsRequest, opts ...grpc.CallOption) (*QueryRecordsReply, error)
-	// [免权限] 只允许租户HTTP授权回读。
+	// 校验租户员工操作权限并记录访问结果后回读审计正文。
 	ReadPayload(ctx context.Context, in *PortalReadPayloadRequest, opts ...grpc.CallOption) (*PayloadReply, error)
 }
 
@@ -127,7 +127,7 @@ type BaseAuditPortalPlusServer interface {
 	GetPayload(context.Context, *GetPayloadRequest) (*PayloadReply, error)
 	// 只允许租户HTTP索引查询。
 	QueryRecords(context.Context, *PortalQueryRecordsRequest) (*QueryRecordsReply, error)
-	// [免权限] 只允许租户HTTP授权回读。
+	// 校验租户员工操作权限并记录访问结果后回读审计正文。
 	ReadPayload(context.Context, *PortalReadPayloadRequest) (*PayloadReply, error)
 	mustEmbedUnimplementedBaseAuditPortalPlusServer()
 }

@@ -10,6 +10,14 @@ import "shared/content/v1/plus_message.proto";
 import "shared/content/v1/plus_message_dag.proto";
 
 service SharedContentManagePlus {
+  // [免权限] 本租户员工按当前发布范围读取文章。
+  rpc AccessibleListArticle(PublishedListArticlePortalRequest) returns (PublishedArticlePortalListReply) {
+    option (google.api.http) = { post: "/api/shared/content/manage/article/accessible/list" body: "*" };
+  }
+  // [免权限] 员工消费详情只返回当前发布版。
+  rpc AccessibleDetailArticle(PublishedQueryArticlePortalRequest) returns (PublishedArticlePortalDetailReply) {
+    option (google.api.http) = { post: "/api/shared/content/manage/article/accessible/detail" body: "*" };
+  }
   // 读取本租户文章评论审核队列
   rpc ListArticleCommentsForModeration(ListManageableContentCommentsRequest)
       returns (api.shared.comment.CommentPageReply) {

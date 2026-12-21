@@ -254,7 +254,7 @@ type BaseRagManageHTTPServer interface {
 	EnablePipelineMatchRule(context.Context, *MultiPipelineMatchRuleRequest) (*v1.BigNum, error)
 	// EnableProcessorDefinition 批量启用RAG 处理器定义
 	EnableProcessorDefinition(context.Context, *MultiProcessorDefinitionRequest) (*v1.BigNum, error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListIndexBinding 获取RAG 索引绑定列表
 	ListIndexBinding(context.Context, *ListIndexBindingRequest) (*IndexBindingListReply, error)
@@ -2835,7 +2835,7 @@ type BaseRagManageHTTPClient interface {
 	EnablePipelineMatchRule(ctx context.Context, req *MultiPipelineMatchRuleRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// EnableProcessorDefinition 批量启用RAG 处理器定义
 	EnableProcessorDefinition(ctx context.Context, req *MultiProcessorDefinitionRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListIndexBinding 获取RAG 索引绑定列表
 	ListIndexBinding(ctx context.Context, req *ListIndexBindingRequest, opts ...http.CallOption) (rsp *IndexBindingListReply, err error)
@@ -3993,7 +3993,7 @@ func (c *BaseRagManageHTTPClientImpl) EnableProcessorDefinition(ctx context.Cont
 	return &out, nil
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *BaseRagManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/base/rag/manage/health"

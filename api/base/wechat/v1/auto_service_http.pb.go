@@ -41,7 +41,7 @@ type BaseWechatManageHTTPServer interface {
 	DetailMiniprogram(context.Context, *OneMiniprogramRequest) (*MiniprogramDetailReply, error)
 	// EditMiniprogram 编辑小程序配置
 	EditMiniprogram(context.Context, *EditMiniprogramRequest) (*MiniprogramDetailReply, error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListMiniprogram 获取小程序配置列表
 	ListMiniprogram(context.Context, *ListMiniprogramRequest) (*MiniprogramListReply, error)
@@ -268,7 +268,7 @@ type BaseWechatManageHTTPClient interface {
 	DetailMiniprogram(ctx context.Context, req *OneMiniprogramRequest, opts ...http.CallOption) (rsp *MiniprogramDetailReply, err error)
 	// EditMiniprogram 编辑小程序配置
 	EditMiniprogram(ctx context.Context, req *EditMiniprogramRequest, opts ...http.CallOption) (rsp *MiniprogramDetailReply, err error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListMiniprogram 获取小程序配置列表
 	ListMiniprogram(ctx context.Context, req *ListMiniprogramRequest, opts ...http.CallOption) (rsp *MiniprogramListReply, err error)
@@ -377,7 +377,7 @@ func (c *BaseWechatManageHTTPClientImpl) EditMiniprogram(ctx context.Context, in
 	return &out, nil
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *BaseWechatManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/base/wechat/manage/health"

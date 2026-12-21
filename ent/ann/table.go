@@ -130,6 +130,11 @@ type Table struct {
 	HTTPAPI string `json:"httpApi"`
 	// Portal 提供给前端的接口, 通过是部分用于管理的字段不返回给前端
 	PortalAPI TableFn `json:"portalApi"`
+	// PortalNoAuth 仅允许显式开启的普通 Portal 读操作匿名访问，同时生成协议标记与 PortalNoAuthMethods。
+	// 不继承缓存、当前版本或本人接口的授权。携带会话时的资源范围仍由服务核验。
+	PortalNoAuth TableReadFn `json:"portalNoAuth,omitempty"`
+	// PortalNoPermission 要求登录但免操作权限，同时生成协议标记与 PortalPublicMethods。与 PortalNoAuth 逐项互斥。
+	PortalNoPermission TableReadFn `json:"portalNoPermission,omitempty"`
 	// 加密的密钥 Key 如不填则使用默认
 	SecretKey string `json:"secretKey"`
 
@@ -189,6 +194,8 @@ type Table struct {
 	// ResourceMetadata 配置 owner 实体对专属 metadata 表的显式生成能力。
 	// OwnerField/ScopeField 只由 metadata Schema 的 ResourceMetadataStorage 声明，避免双份配置漂移。
 	ResourceMetadata *ResourceMetadataConfig `json:"resourceMetadata,omitempty"`
+	// ResourceInteraction 按端生成本人互动接口和本地关系查询。
+	ResourceInteraction *ResourceInteractionConfig `json:"resourceInteraction,omitempty"`
 
 	PublicReadableFn TableReadFn `json:"publicReadableFn"`
 	// MyOwnerFn 配置 Manage /my/ 作用域；一张表只能配置一个 MyOwner 字段。

@@ -70,7 +70,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseStatManageClient interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 获取计数详情
 	DetailCounts(ctx context.Context, in *OneCountsRequest, opts ...grpc.CallOption) (*CountsDetailReply, error)
@@ -564,7 +564,7 @@ func (c *baseStatManageClient) ListQueryTemplateVersion(ctx context.Context, in 
 // All implementations must embed UnimplementedBaseStatManageServer
 // for forward compatibility.
 type BaseStatManageServer interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// 获取计数详情
 	DetailCounts(context.Context, *OneCountsRequest) (*CountsDetailReply, error)

@@ -193,7 +193,7 @@ type BaseOntologyManageHTTPServer interface {
 	EditSource(context.Context, *EditSourceRequest) (*SourceDetailReply, error)
 	// EnableAction 批量启用动作定义
 	EnableAction(context.Context, *MultiActionRequest) (*v1.BigNum, error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListAction 获取动作定义列表
 	ListAction(context.Context, *ListActionRequest) (*ActionListReply, error)
@@ -1696,7 +1696,7 @@ type BaseOntologyManageHTTPClient interface {
 	EditSource(ctx context.Context, req *EditSourceRequest, opts ...http.CallOption) (rsp *SourceDetailReply, err error)
 	// EnableAction 批量启用动作定义
 	EnableAction(ctx context.Context, req *MultiActionRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListAction 获取动作定义列表
 	ListAction(ctx context.Context, req *ListActionRequest, opts ...http.CallOption) (rsp *ActionListReply, err error)
@@ -2661,7 +2661,7 @@ func (c *BaseOntologyManageHTTPClientImpl) EnableAction(ctx context.Context, in 
 	return &out, nil
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *BaseOntologyManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/base/ontology/manage/health"

@@ -45,7 +45,7 @@ type BaseTenantPortalHTTPServer interface {
 	DetailCoopRelationApproval(context.Context, *OneCoopRelationApprovalRequest) (*CoopRelationApprovalPortalDetailReply, error)
 	// DetailCoopRelationRequest 获取协作关系申请详情
 	DetailCoopRelationRequest(context.Context, *OneCoopRelationRequestRequest) (*CoopRelationRequestPortalDetailReply, error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListCoopRelationApproval 获取协作关系审批节点列表
 	ListCoopRelationApproval(context.Context, *ListCoopRelationApprovalPortalRequest) (*CoopRelationApprovalPortalListReply, error)
@@ -360,7 +360,7 @@ type BaseTenantPortalHTTPClient interface {
 	DetailCoopRelationApproval(ctx context.Context, req *OneCoopRelationApprovalRequest, opts ...http.CallOption) (rsp *CoopRelationApprovalPortalDetailReply, err error)
 	// DetailCoopRelationRequest 获取协作关系申请详情
 	DetailCoopRelationRequest(ctx context.Context, req *OneCoopRelationRequestRequest, opts ...http.CallOption) (rsp *CoopRelationRequestPortalDetailReply, err error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListCoopRelationApproval 获取协作关系审批节点列表
 	ListCoopRelationApproval(ctx context.Context, req *ListCoopRelationApprovalPortalRequest, opts ...http.CallOption) (rsp *CoopRelationApprovalPortalListReply, err error)
@@ -475,7 +475,7 @@ func (c *BaseTenantPortalHTTPClientImpl) DetailCoopRelationRequest(ctx context.C
 	return &out, nil
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *BaseTenantPortalHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/base/tenant/portal/health"

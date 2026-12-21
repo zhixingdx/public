@@ -30,7 +30,7 @@ type BaseSubscriptionPortalHTTPServer interface {
 	DetailQuota(context.Context, *OneQuotaPortalRequest) (*QuotaPortalDetailReply, error)
 	// DetailSubscription 获取租户订阅详情
 	DetailSubscription(context.Context, *OneSubscriptionPortalRequest) (*SubscriptionPortalDetailReply, error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListQuota 获取订阅配额列表
 	ListQuota(context.Context, *ListQuotaPortalRequest) (*QuotaPortalListReply, error)
@@ -147,7 +147,7 @@ type BaseSubscriptionPortalHTTPClient interface {
 	DetailQuota(ctx context.Context, req *OneQuotaPortalRequest, opts ...http.CallOption) (rsp *QuotaPortalDetailReply, err error)
 	// DetailSubscription 获取租户订阅详情
 	DetailSubscription(ctx context.Context, req *OneSubscriptionPortalRequest, opts ...http.CallOption) (rsp *SubscriptionPortalDetailReply, err error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListQuota 获取订阅配额列表
 	ListQuota(ctx context.Context, req *ListQuotaPortalRequest, opts ...http.CallOption) (rsp *QuotaPortalListReply, err error)
@@ -197,7 +197,7 @@ func (c *BaseSubscriptionPortalHTTPClientImpl) DetailSubscription(ctx context.Co
 	return &out, nil
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *BaseSubscriptionPortalHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/base/subscription/portal/health"

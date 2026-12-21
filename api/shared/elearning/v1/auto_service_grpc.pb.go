@@ -31,7 +31,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedElearningManageClient interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 }
 
@@ -57,7 +57,7 @@ func (c *sharedElearningManageClient) Health(ctx context.Context, in *emptypb.Em
 // All implementations must embed UnimplementedSharedElearningManageServer
 // for forward compatibility.
 type SharedElearningManageServer interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	mustEmbedUnimplementedSharedElearningManageServer()
 }

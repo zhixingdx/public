@@ -13,6 +13,38 @@ import "shared/content/v1/plus_message.proto";
 option go_package = "github.com/zhixingdx/public/api/shared/content/v1;content";
 option java_multiple_files = true;
 option java_package = "api.shared.content";
+message ArticleInteractionRequest {
+  string id = 1 [(buf.validate.field).string = {
+    min_bytes: 1
+    max_bytes: 15
+  }];
+}
+message ArticleInteractionsRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 1000
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 15
+      }
+    }
+  }];
+}
+message ArticleInteractionStatus {
+  string id = 1;
+  optional bool active = 2;
+}
+message ArticleInteractionStatuses {
+  repeated ArticleInteractionStatus data = 1;
+}
+message ArticleInteractionSet {
+  string id = 1;
+  repeated string codes = 2;
+}
+message ArticleInteractionSets {
+  repeated ArticleInteractionSet data = 1;
+}
 
 // 恢复文章归档请求
 message RestoreArticleRequest {
@@ -53,6 +85,8 @@ message ArticleDetailReply {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 本租户员工参与范围
+  optional string visibilityScope = 231;
   // 成员门户动作准入模式
   optional string memberScope = 251;
   // 允许的成员当前身份代码
@@ -97,6 +131,8 @@ message ArticleRowsItem {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 本租户员工参与范围
+  optional string visibilityScope = 231;
   // 成员门户动作准入模式
   optional string memberScope = 251;
   // 允许的成员当前身份代码
@@ -151,6 +187,13 @@ message EditArticleRequest {
   optional bool switch = 213;
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
+  // 本租户员工参与范围 取值:none,internal
+  optional string visibilityScope = 231 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "internal"
+    ]
+  }];
   // 成员门户动作准入模式 取值:none,public,internal,identity
   optional string memberScope = 251 [(buf.validate.field).string = {
     in: [
@@ -205,6 +248,13 @@ message QueryArticleRequest {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 本租户员工参与范围 取值:none,internal
+  optional string visibilityScope = 231 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "internal"
+    ]
+  }];
   // 成员门户动作准入模式 取值:none,public,internal,identity
   optional string memberScope = 251 [(buf.validate.field).string = {
     in: [
@@ -296,6 +346,13 @@ message ListArticleRequest {
   optional string creatorByStaff = 220;
   // 更新人
   optional string updaterByStaff = 221;
+  // 本租户员工参与范围 取值:none,internal
+  optional string visibilityScope = 231 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "internal"
+    ]
+  }];
   // 成员门户动作准入模式 取值:none,public,internal,identity
   optional string memberScope = 251 [(buf.validate.field).string = {
     in: [
@@ -488,6 +545,13 @@ message AddArticleRequest {
   bool switch = 213;
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
+  // 本租户员工参与范围 取值:none,internal
+  optional string visibilityScope = 231 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "internal"
+    ]
+  }];
   // 成员门户动作准入模式 取值:none,public,internal,identity
   optional string memberScope = 251 [(buf.validate.field).string = {
     in: [
@@ -1246,244 +1310,6 @@ message AllArticleCategoryRequest {
 message TreeArticleCategoryRequest {
   // 父级ID
   string parentID = 3;
-}
-
-message ArticleFavoriteDetailReply {
-  // ID
-  string id = 1;
-  // 文章ID
-  string articleID = 2;
-  // 用户ID
-  string userID = 3;
-  // 创建时间
-  int64 createTime = 201;
-
-  // 边
-}
-
-message ArticleFavoriteMultiReply {
-  repeated ArticleFavoriteDetailReply data = 1;
-}
-
-message ArticleFavoriteListReply {
-  // 数据
-  repeated ArticleFavoriteDetailReply data = 1;
-  // 当前页
-  int32 page = 2;
-  // 每页条数
-  int32 pageSize = 3;
-  // 总条数
-  int64 count = 4;
-  // 总页数
-  int32 totalPages = 5;
-}
-
-message OneArticleFavoriteRequest {
-  // ID
-  string id = 1 [(buf.validate.field).string = {min_len: 1}];
-}
-
-message MultiArticleFavoriteRequest {
-  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
-}
-
-message QueryArticleFavoriteRequest {
-  // ID
-  optional string id = 1;
-  // 文章ID
-  optional string articleID = 2;
-  // 用户ID
-  optional string userID = 3;
-  // 创建时间
-  optional int64 createTime = 201;
-
-  // ID 不等于
-  optional string idNot = 520;
-  // ID 包含
-  repeated string idIn = 521;
-  // ID 不包含
-  repeated string idNotIn = 522;
-  // 文章ID 包含
-  repeated string articleIDIn = 541;
-  // 文章ID 不包含
-  repeated string articleIDNotIn = 542;
-  // 创建时间 大于
-  optional int64 createTimeGt = 4523;
-  // 创建时间 大于等于
-  optional int64 createTimeGte = 4524;
-  // 创建时间 小于
-  optional int64 createTimeLt = 4525;
-  // 创建时间 小于等于
-  optional int64 createTimeLte = 4526;
-
-  // 条数
-  optional int32 limit = 101 [(buf.validate.field).int32 = {
-    gte: 1
-    lte: 1000
-  }];
-  // 偏移数
-  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
-  // 排序
-  repeated api.apicommon.SortOrder sortOrder = 105;
-}
-
-message ListArticleFavoriteRequest {
-  // ID
-  optional string id = 1;
-  // 文章ID
-  optional string articleID = 2;
-  // 用户ID
-  optional string userID = 3;
-  // 创建时间
-  optional int64 createTime = 201;
-
-  // ID 不等于
-  optional string idNot = 520;
-  // ID 包含
-  repeated string idIn = 521;
-  // ID 不包含
-  repeated string idNotIn = 522;
-  // 文章ID 包含
-  repeated string articleIDIn = 541;
-  // 文章ID 不包含
-  repeated string articleIDNotIn = 542;
-  // 创建时间 大于
-  optional int64 createTimeGt = 4523;
-  // 创建时间 大于等于
-  optional int64 createTimeGte = 4524;
-  // 创建时间 小于
-  optional int64 createTimeLt = 4525;
-  // 创建时间 小于等于
-  optional int64 createTimeLte = 4526;
-
-  // 页码
-  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
-  // 每页条数
-  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
-    gte: 1
-    lte: 1000
-  }];
-  // 排序
-  repeated api.apicommon.SortOrder sortOrder = 105;
-}
-
-message ArticleLikeDetailReply {
-  // ID
-  string id = 1;
-  // 文章ID
-  string articleID = 2;
-  // 用户ID
-  string userID = 3;
-  // 创建时间
-  int64 createTime = 201;
-
-  // 边
-}
-
-message ArticleLikeMultiReply {
-  repeated ArticleLikeDetailReply data = 1;
-}
-
-message ArticleLikeListReply {
-  // 数据
-  repeated ArticleLikeDetailReply data = 1;
-  // 当前页
-  int32 page = 2;
-  // 每页条数
-  int32 pageSize = 3;
-  // 总条数
-  int64 count = 4;
-  // 总页数
-  int32 totalPages = 5;
-}
-
-message OneArticleLikeRequest {
-  // ID
-  string id = 1 [(buf.validate.field).string = {min_len: 1}];
-}
-
-message MultiArticleLikeRequest {
-  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
-}
-
-message QueryArticleLikeRequest {
-  // ID
-  optional string id = 1;
-  // 文章ID
-  optional string articleID = 2;
-  // 用户ID
-  optional string userID = 3;
-  // 创建时间
-  optional int64 createTime = 201;
-
-  // ID 不等于
-  optional string idNot = 520;
-  // ID 包含
-  repeated string idIn = 521;
-  // ID 不包含
-  repeated string idNotIn = 522;
-  // 文章ID 包含
-  repeated string articleIDIn = 541;
-  // 文章ID 不包含
-  repeated string articleIDNotIn = 542;
-  // 创建时间 大于
-  optional int64 createTimeGt = 4523;
-  // 创建时间 大于等于
-  optional int64 createTimeGte = 4524;
-  // 创建时间 小于
-  optional int64 createTimeLt = 4525;
-  // 创建时间 小于等于
-  optional int64 createTimeLte = 4526;
-
-  // 条数
-  optional int32 limit = 101 [(buf.validate.field).int32 = {
-    gte: 1
-    lte: 1000
-  }];
-  // 偏移数
-  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
-  // 排序
-  repeated api.apicommon.SortOrder sortOrder = 105;
-}
-
-message ListArticleLikeRequest {
-  // ID
-  optional string id = 1;
-  // 文章ID
-  optional string articleID = 2;
-  // 用户ID
-  optional string userID = 3;
-  // 创建时间
-  optional int64 createTime = 201;
-
-  // ID 不等于
-  optional string idNot = 520;
-  // ID 包含
-  repeated string idIn = 521;
-  // ID 不包含
-  repeated string idNotIn = 522;
-  // 文章ID 包含
-  repeated string articleIDIn = 541;
-  // 文章ID 不包含
-  repeated string articleIDNotIn = 542;
-  // 创建时间 大于
-  optional int64 createTimeGt = 4523;
-  // 创建时间 大于等于
-  optional int64 createTimeGte = 4524;
-  // 创建时间 小于
-  optional int64 createTimeLt = 4525;
-  // 创建时间 小于等于
-  optional int64 createTimeLte = 4526;
-
-  // 页码
-  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
-  // 每页条数
-  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
-    gte: 1
-    lte: 1000
-  }];
-  // 排序
-  repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
 message ArticleVersionDetailReply {

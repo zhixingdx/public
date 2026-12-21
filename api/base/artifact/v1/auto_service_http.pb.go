@@ -123,7 +123,7 @@ type BaseArtifactManageHTTPServer interface {
 	EnableArtifactProcessorDefinition(context.Context, *MultiArtifactProcessorDefinitionRequest) (*v1.BigNum, error)
 	// EnableArtifactStorageProfile 批量启用Artifact 存储配置
 	EnableArtifactStorageProfile(context.Context, *MultiArtifactStorageProfileRequest) (*v1.BigNum, error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListArtifactCallerPolicy 获取Artifact 调用方策略列表
 	ListArtifactCallerPolicy(context.Context, *ListArtifactCallerPolicyRequest) (*ArtifactCallerPolicyListReply, error)
@@ -1142,7 +1142,7 @@ type BaseArtifactManageHTTPClient interface {
 	EnableArtifactProcessorDefinition(ctx context.Context, req *MultiArtifactProcessorDefinitionRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// EnableArtifactStorageProfile 批量启用Artifact 存储配置
 	EnableArtifactStorageProfile(ctx context.Context, req *MultiArtifactStorageProfileRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListArtifactCallerPolicy 获取Artifact 调用方策略列表
 	ListArtifactCallerPolicy(ctx context.Context, req *ListArtifactCallerPolicyRequest, opts ...http.CallOption) (rsp *ArtifactCallerPolicyListReply, err error)
@@ -1688,7 +1688,7 @@ func (c *BaseArtifactManageHTTPClientImpl) EnableArtifactStorageProfile(ctx cont
 	return &out, nil
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *BaseArtifactManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/base/artifact/manage/health"

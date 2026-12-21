@@ -9,7 +9,6 @@ package content
 import (
 	context "context"
 	http "github.com/go-kratos/kratos/v3/transport/http"
-	v11 "github.com/zhixingdx/public/api/apicommon/v1"
 	v1 "github.com/zhixingdx/public/api/shared/comment/v1"
 )
 
@@ -22,50 +21,26 @@ const _ = http.SupportPackageIsVersion3
 const OperationSharedContentPortalPlusCreateContentComment = "/api.shared.content.SharedContentPortalPlus/CreateContentComment"
 const OperationSharedContentPortalPlusDeleteMyContentComment = "/api.shared.content.SharedContentPortalPlus/DeleteMyContentComment"
 const OperationSharedContentPortalPlusEditMyContentComment = "/api.shared.content.SharedContentPortalPlus/EditMyContentComment"
-const OperationSharedContentPortalPlusFavoriteArticle = "/api.shared.content.SharedContentPortalPlus/FavoriteArticle"
-const OperationSharedContentPortalPlusGetMyFavoriteArticles = "/api.shared.content.SharedContentPortalPlus/GetMyFavoriteArticles"
-const OperationSharedContentPortalPlusGetMyLikeArticles = "/api.shared.content.SharedContentPortalPlus/GetMyLikeArticles"
-const OperationSharedContentPortalPlusLikeArticle = "/api.shared.content.SharedContentPortalPlus/LikeArticle"
 const OperationSharedContentPortalPlusListContentComments = "/api.shared.content.SharedContentPortalPlus/ListContentComments"
 const OperationSharedContentPortalPlusListContentReplies = "/api.shared.content.SharedContentPortalPlus/ListContentReplies"
-const OperationSharedContentPortalPlusMyIsFavoriteArticles = "/api.shared.content.SharedContentPortalPlus/MyIsFavoriteArticles"
-const OperationSharedContentPortalPlusMyIsLikeArticles = "/api.shared.content.SharedContentPortalPlus/MyIsLikeArticles"
 const OperationSharedContentPortalPlusPortalSearchContent = "/api.shared.content.SharedContentPortalPlus/PortalSearchContent"
 const OperationSharedContentPortalPlusReplyContentComment = "/api.shared.content.SharedContentPortalPlus/ReplyContentComment"
-const OperationSharedContentPortalPlusUnFavoriteArticle = "/api.shared.content.SharedContentPortalPlus/UnFavoriteArticle"
-const OperationSharedContentPortalPlusUnLikeArticle = "/api.shared.content.SharedContentPortalPlus/UnLikeArticle"
 
 type SharedContentPortalPlusHTTPServer interface {
-	// CreateContentComment 登录用户对公开可评内容发表顶层评论。
+	// CreateContentComment [免权限] 登录用户对公开可评内容发表顶层评论。
 	CreateContentComment(context.Context, *CreateContentCommentRequest) (*v1.CommentMutationReply, error)
-	// DeleteMyContentComment 登录用户按版本擦除本人评论（评论关闭后仍可删除）。
+	// DeleteMyContentComment [免权限] 登录用户按版本擦除本人评论（评论关闭后仍可删除）。
 	DeleteMyContentComment(context.Context, *DeleteMyContentCommentRequest) (*v1.CommentMutationReply, error)
-	// EditMyContentComment 登录用户按版本修改本人评论。
+	// EditMyContentComment [免权限] 登录用户按版本修改本人评论。
 	EditMyContentComment(context.Context, *EditMyContentCommentRequest) (*v1.CommentMutationReply, error)
-	// FavoriteArticle 收藏文章
-	FavoriteArticle(context.Context, *OneArticleRequest) (*ArticleFavoriteDetailReply, error)
-	// GetMyFavoriteArticles 获取我收藏的文章
-	GetMyFavoriteArticles(context.Context, *PublishedListArticlePortalRequest) (*PublishedArticlePortalListReply, error)
-	// GetMyLikeArticles 获取我点赞的文章
-	GetMyLikeArticles(context.Context, *PublishedListArticlePortalRequest) (*PublishedArticlePortalListReply, error)
-	// LikeArticle 点赞文章
-	LikeArticle(context.Context, *OneArticleRequest) (*ArticleLikeDetailReply, error)
 	// ListContentComments [免鉴权] 在内容对象公开可评时读取顶层评论。
 	ListContentComments(context.Context, *ListContentCommentsRequest) (*v1.CommentPageReply, error)
 	// ListContentReplies [免鉴权] 在内容对象公开可评时读取直接回复。
 	ListContentReplies(context.Context, *ListContentRepliesRequest) (*v1.CommentPageReply, error)
-	// MyIsFavoriteArticles 根据文章 ids 判断我是否收藏
-	MyIsFavoriteArticles(context.Context, *MultiArticleRequest) (*ArticleFavoriteMultiReply, error)
-	// MyIsLikeArticles 根据文章 ids 判断我是否点赞
-	MyIsLikeArticles(context.Context, *MultiArticleRequest) (*ArticleLikeMultiReply, error)
 	// PortalSearchContent [免鉴权] 检索当前租户可见的已发布内容。
 	PortalSearchContent(context.Context, *PortalSearchContentRequest) (*PortalSearchContentReply, error)
-	// ReplyContentComment 登录用户在同一内容对象下回复评论。
+	// ReplyContentComment [免权限] 登录用户在同一内容对象下回复评论。
 	ReplyContentComment(context.Context, *ReplyContentCommentRequest) (*v1.CommentMutationReply, error)
-	// UnFavoriteArticle 取消收藏文章
-	UnFavoriteArticle(context.Context, *OneArticleRequest) (*v11.Bool, error)
-	// UnLikeArticle 取消点赞文章
-	UnLikeArticle(context.Context, *OneArticleRequest) (*v11.Bool, error)
 }
 
 func RegisterSharedContentPortalPlusHTTPServer(s *http.Server, srv SharedContentPortalPlusHTTPServer) {
@@ -77,14 +52,6 @@ func RegisterSharedContentPortalPlusHTTPServer(s *http.Server, srv SharedContent
 	r.Handle("POST", "/api/shared/content/portal/comment/reply", _SharedContentPortalPlus_ReplyContentComment0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/portal/comment/my/edit", _SharedContentPortalPlus_EditMyContentComment0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/portal/comment/my/delete", _SharedContentPortalPlus_DeleteMyContentComment0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/content/portal/article/like", _SharedContentPortalPlus_LikeArticle0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/content/portal/article/unlike", _SharedContentPortalPlus_UnLikeArticle0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/content/portal/article/my/like/list", _SharedContentPortalPlus_GetMyLikeArticles0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/content/portal/article/my/like/is", _SharedContentPortalPlus_MyIsLikeArticles0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/content/portal/article/favorite", _SharedContentPortalPlus_FavoriteArticle0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/content/portal/article/unfavorite", _SharedContentPortalPlus_UnFavoriteArticle0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/content/portal/article/my/favorite/list", _SharedContentPortalPlus_GetMyFavoriteArticles0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/content/portal/article/my/favorite/is", _SharedContentPortalPlus_MyIsFavoriteArticles0_HTTP_Handler(srv))
 }
 
 func _SharedContentPortalPlus_PortalSearchContent0_HTTP_Handler(srv SharedContentPortalPlusHTTPServer) func(ctx http.Context) error {
@@ -220,189 +187,21 @@ func _SharedContentPortalPlus_DeleteMyContentComment0_HTTP_Handler(srv SharedCon
 	}
 }
 
-func _SharedContentPortalPlus_LikeArticle0_HTTP_Handler(srv SharedContentPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneArticleRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedContentPortalPlusLikeArticle)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.LikeArticle(ctx, req.(*OneArticleRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ArticleLikeDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedContentPortalPlus_UnLikeArticle0_HTTP_Handler(srv SharedContentPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneArticleRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedContentPortalPlusUnLikeArticle)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.UnLikeArticle(ctx, req.(*OneArticleRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v11.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedContentPortalPlus_GetMyLikeArticles0_HTTP_Handler(srv SharedContentPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in PublishedListArticlePortalRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedContentPortalPlusGetMyLikeArticles)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetMyLikeArticles(ctx, req.(*PublishedListArticlePortalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*PublishedArticlePortalListReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedContentPortalPlus_MyIsLikeArticles0_HTTP_Handler(srv SharedContentPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiArticleRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedContentPortalPlusMyIsLikeArticles)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MyIsLikeArticles(ctx, req.(*MultiArticleRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ArticleLikeMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedContentPortalPlus_FavoriteArticle0_HTTP_Handler(srv SharedContentPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneArticleRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedContentPortalPlusFavoriteArticle)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.FavoriteArticle(ctx, req.(*OneArticleRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ArticleFavoriteDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedContentPortalPlus_UnFavoriteArticle0_HTTP_Handler(srv SharedContentPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneArticleRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedContentPortalPlusUnFavoriteArticle)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.UnFavoriteArticle(ctx, req.(*OneArticleRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v11.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedContentPortalPlus_GetMyFavoriteArticles0_HTTP_Handler(srv SharedContentPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in PublishedListArticlePortalRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedContentPortalPlusGetMyFavoriteArticles)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetMyFavoriteArticles(ctx, req.(*PublishedListArticlePortalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*PublishedArticlePortalListReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedContentPortalPlus_MyIsFavoriteArticles0_HTTP_Handler(srv SharedContentPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiArticleRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedContentPortalPlusMyIsFavoriteArticles)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MyIsFavoriteArticles(ctx, req.(*MultiArticleRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ArticleFavoriteMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
 type SharedContentPortalPlusHTTPClient interface {
-	// CreateContentComment 登录用户对公开可评内容发表顶层评论。
+	// CreateContentComment [免权限] 登录用户对公开可评内容发表顶层评论。
 	CreateContentComment(ctx context.Context, req *CreateContentCommentRequest, opts ...http.CallOption) (rsp *v1.CommentMutationReply, err error)
-	// DeleteMyContentComment 登录用户按版本擦除本人评论（评论关闭后仍可删除）。
+	// DeleteMyContentComment [免权限] 登录用户按版本擦除本人评论（评论关闭后仍可删除）。
 	DeleteMyContentComment(ctx context.Context, req *DeleteMyContentCommentRequest, opts ...http.CallOption) (rsp *v1.CommentMutationReply, err error)
-	// EditMyContentComment 登录用户按版本修改本人评论。
+	// EditMyContentComment [免权限] 登录用户按版本修改本人评论。
 	EditMyContentComment(ctx context.Context, req *EditMyContentCommentRequest, opts ...http.CallOption) (rsp *v1.CommentMutationReply, err error)
-	// FavoriteArticle 收藏文章
-	FavoriteArticle(ctx context.Context, req *OneArticleRequest, opts ...http.CallOption) (rsp *ArticleFavoriteDetailReply, err error)
-	// GetMyFavoriteArticles 获取我收藏的文章
-	GetMyFavoriteArticles(ctx context.Context, req *PublishedListArticlePortalRequest, opts ...http.CallOption) (rsp *PublishedArticlePortalListReply, err error)
-	// GetMyLikeArticles 获取我点赞的文章
-	GetMyLikeArticles(ctx context.Context, req *PublishedListArticlePortalRequest, opts ...http.CallOption) (rsp *PublishedArticlePortalListReply, err error)
-	// LikeArticle 点赞文章
-	LikeArticle(ctx context.Context, req *OneArticleRequest, opts ...http.CallOption) (rsp *ArticleLikeDetailReply, err error)
 	// ListContentComments [免鉴权] 在内容对象公开可评时读取顶层评论。
 	ListContentComments(ctx context.Context, req *ListContentCommentsRequest, opts ...http.CallOption) (rsp *v1.CommentPageReply, err error)
 	// ListContentReplies [免鉴权] 在内容对象公开可评时读取直接回复。
 	ListContentReplies(ctx context.Context, req *ListContentRepliesRequest, opts ...http.CallOption) (rsp *v1.CommentPageReply, err error)
-	// MyIsFavoriteArticles 根据文章 ids 判断我是否收藏
-	MyIsFavoriteArticles(ctx context.Context, req *MultiArticleRequest, opts ...http.CallOption) (rsp *ArticleFavoriteMultiReply, err error)
-	// MyIsLikeArticles 根据文章 ids 判断我是否点赞
-	MyIsLikeArticles(ctx context.Context, req *MultiArticleRequest, opts ...http.CallOption) (rsp *ArticleLikeMultiReply, err error)
 	// PortalSearchContent [免鉴权] 检索当前租户可见的已发布内容。
 	PortalSearchContent(ctx context.Context, req *PortalSearchContentRequest, opts ...http.CallOption) (rsp *PortalSearchContentReply, err error)
-	// ReplyContentComment 登录用户在同一内容对象下回复评论。
+	// ReplyContentComment [免权限] 登录用户在同一内容对象下回复评论。
 	ReplyContentComment(ctx context.Context, req *ReplyContentCommentRequest, opts ...http.CallOption) (rsp *v1.CommentMutationReply, err error)
-	// UnFavoriteArticle 取消收藏文章
-	UnFavoriteArticle(ctx context.Context, req *OneArticleRequest, opts ...http.CallOption) (rsp *v11.Bool, err error)
-	// UnLikeArticle 取消点赞文章
-	UnLikeArticle(ctx context.Context, req *OneArticleRequest, opts ...http.CallOption) (rsp *v11.Bool, err error)
 }
 
 type SharedContentPortalPlusHTTPClientImpl struct {
@@ -413,7 +212,7 @@ func NewSharedContentPortalPlusHTTPClient(client *http.Client) SharedContentPort
 	return &SharedContentPortalPlusHTTPClientImpl{client}
 }
 
-// CreateContentComment 登录用户对公开可评内容发表顶层评论。
+// CreateContentComment [免权限] 登录用户对公开可评内容发表顶层评论。
 func (c *SharedContentPortalPlusHTTPClientImpl) CreateContentComment(ctx context.Context, in *CreateContentCommentRequest, opts ...http.CallOption) (*v1.CommentMutationReply, error) {
 	var out v1.CommentMutationReply
 	pattern := "/api/shared/content/portal/comment/create"
@@ -431,7 +230,7 @@ func (c *SharedContentPortalPlusHTTPClientImpl) CreateContentComment(ctx context
 	return &out, nil
 }
 
-// DeleteMyContentComment 登录用户按版本擦除本人评论（评论关闭后仍可删除）。
+// DeleteMyContentComment [免权限] 登录用户按版本擦除本人评论（评论关闭后仍可删除）。
 func (c *SharedContentPortalPlusHTTPClientImpl) DeleteMyContentComment(ctx context.Context, in *DeleteMyContentCommentRequest, opts ...http.CallOption) (*v1.CommentMutationReply, error) {
 	var out v1.CommentMutationReply
 	pattern := "/api/shared/content/portal/comment/my/delete"
@@ -449,7 +248,7 @@ func (c *SharedContentPortalPlusHTTPClientImpl) DeleteMyContentComment(ctx conte
 	return &out, nil
 }
 
-// EditMyContentComment 登录用户按版本修改本人评论。
+// EditMyContentComment [免权限] 登录用户按版本修改本人评论。
 func (c *SharedContentPortalPlusHTTPClientImpl) EditMyContentComment(ctx context.Context, in *EditMyContentCommentRequest, opts ...http.CallOption) (*v1.CommentMutationReply, error) {
 	var out v1.CommentMutationReply
 	pattern := "/api/shared/content/portal/comment/my/edit"
@@ -458,78 +257,6 @@ func (c *SharedContentPortalPlusHTTPClientImpl) EditMyContentComment(ctx context
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedContentPortalPlusEditMyContentComment),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// FavoriteArticle 收藏文章
-func (c *SharedContentPortalPlusHTTPClientImpl) FavoriteArticle(ctx context.Context, in *OneArticleRequest, opts ...http.CallOption) (*ArticleFavoriteDetailReply, error) {
-	var out ArticleFavoriteDetailReply
-	pattern := "/api/shared/content/portal/article/favorite"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedContentPortalPlusFavoriteArticle),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetMyFavoriteArticles 获取我收藏的文章
-func (c *SharedContentPortalPlusHTTPClientImpl) GetMyFavoriteArticles(ctx context.Context, in *PublishedListArticlePortalRequest, opts ...http.CallOption) (*PublishedArticlePortalListReply, error) {
-	var out PublishedArticlePortalListReply
-	pattern := "/api/shared/content/portal/article/my/favorite/list"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedContentPortalPlusGetMyFavoriteArticles),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// GetMyLikeArticles 获取我点赞的文章
-func (c *SharedContentPortalPlusHTTPClientImpl) GetMyLikeArticles(ctx context.Context, in *PublishedListArticlePortalRequest, opts ...http.CallOption) (*PublishedArticlePortalListReply, error) {
-	var out PublishedArticlePortalListReply
-	pattern := "/api/shared/content/portal/article/my/like/list"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedContentPortalPlusGetMyLikeArticles),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// LikeArticle 点赞文章
-func (c *SharedContentPortalPlusHTTPClientImpl) LikeArticle(ctx context.Context, in *OneArticleRequest, opts ...http.CallOption) (*ArticleLikeDetailReply, error) {
-	var out ArticleLikeDetailReply
-	pattern := "/api/shared/content/portal/article/like"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedContentPortalPlusLikeArticle),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -575,42 +302,6 @@ func (c *SharedContentPortalPlusHTTPClientImpl) ListContentReplies(ctx context.C
 	return &out, nil
 }
 
-// MyIsFavoriteArticles 根据文章 ids 判断我是否收藏
-func (c *SharedContentPortalPlusHTTPClientImpl) MyIsFavoriteArticles(ctx context.Context, in *MultiArticleRequest, opts ...http.CallOption) (*ArticleFavoriteMultiReply, error) {
-	var out ArticleFavoriteMultiReply
-	pattern := "/api/shared/content/portal/article/my/favorite/is"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedContentPortalPlusMyIsFavoriteArticles),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MyIsLikeArticles 根据文章 ids 判断我是否点赞
-func (c *SharedContentPortalPlusHTTPClientImpl) MyIsLikeArticles(ctx context.Context, in *MultiArticleRequest, opts ...http.CallOption) (*ArticleLikeMultiReply, error) {
-	var out ArticleLikeMultiReply
-	pattern := "/api/shared/content/portal/article/my/like/is"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedContentPortalPlusMyIsLikeArticles),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // PortalSearchContent [免鉴权] 检索当前租户可见的已发布内容。
 func (c *SharedContentPortalPlusHTTPClientImpl) PortalSearchContent(ctx context.Context, in *PortalSearchContentRequest, opts ...http.CallOption) (*PortalSearchContentReply, error) {
 	var out PortalSearchContentReply
@@ -629,7 +320,7 @@ func (c *SharedContentPortalPlusHTTPClientImpl) PortalSearchContent(ctx context.
 	return &out, nil
 }
 
-// ReplyContentComment 登录用户在同一内容对象下回复评论。
+// ReplyContentComment [免权限] 登录用户在同一内容对象下回复评论。
 func (c *SharedContentPortalPlusHTTPClientImpl) ReplyContentComment(ctx context.Context, in *ReplyContentCommentRequest, opts ...http.CallOption) (*v1.CommentMutationReply, error) {
 	var out v1.CommentMutationReply
 	pattern := "/api/shared/content/portal/comment/reply"
@@ -638,42 +329,6 @@ func (c *SharedContentPortalPlusHTTPClientImpl) ReplyContentComment(ctx context.
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedContentPortalPlusReplyContentComment),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// UnFavoriteArticle 取消收藏文章
-func (c *SharedContentPortalPlusHTTPClientImpl) UnFavoriteArticle(ctx context.Context, in *OneArticleRequest, opts ...http.CallOption) (*v11.Bool, error) {
-	var out v11.Bool
-	pattern := "/api/shared/content/portal/article/unfavorite"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedContentPortalPlusUnFavoriteArticle),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// UnLikeArticle 取消点赞文章
-func (c *SharedContentPortalPlusHTTPClientImpl) UnLikeArticle(ctx context.Context, in *OneArticleRequest, opts ...http.CallOption) (*v11.Bool, error) {
-	var out v11.Bool
-	pattern := "/api/shared/content/portal/article/unlike"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedContentPortalPlusUnLikeArticle),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

@@ -163,7 +163,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseStaticPortalClient interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 添加音频
 	AddAudio(ctx context.Context, in *AddAudioPortalRequest, opts ...grpc.CallOption) (*AudioPortalDetailReply, error)
@@ -367,7 +367,7 @@ type BaseStaticPortalClient interface {
 	AllTag(ctx context.Context, in *AllTagPortalRequest, opts ...grpc.CallOption) (*TagPortalMultiReply, error)
 	// 恢复标签归档
 	RestoreTag(ctx context.Context, in *RestoreTagPortalRequest, opts ...grpc.CallOption) (*TagPortalDetailReply, error)
-	// 获取上传任务详情
+	// [免权限] 获取上传任务详情
 	DetailUploadTask(ctx context.Context, in *OneUploadTaskPortalRequest, opts ...grpc.CallOption) (*UploadTaskPortalDetailReply, error)
 	// 批量获取上传任务详情
 	MultiUploadTask(ctx context.Context, in *MultiUploadTaskPortalRequest, opts ...grpc.CallOption) (*UploadTaskPortalMultiReply, error)
@@ -1773,7 +1773,7 @@ func (c *baseStaticPortalClient) RestoreVideoCategory(ctx context.Context, in *R
 // All implementations must embed UnimplementedBaseStaticPortalServer
 // for forward compatibility.
 type BaseStaticPortalServer interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// 添加音频
 	AddAudio(context.Context, *AddAudioPortalRequest) (*AudioPortalDetailReply, error)
@@ -1977,7 +1977,7 @@ type BaseStaticPortalServer interface {
 	AllTag(context.Context, *AllTagPortalRequest) (*TagPortalMultiReply, error)
 	// 恢复标签归档
 	RestoreTag(context.Context, *RestoreTagPortalRequest) (*TagPortalDetailReply, error)
-	// 获取上传任务详情
+	// [免权限] 获取上传任务详情
 	DetailUploadTask(context.Context, *OneUploadTaskPortalRequest) (*UploadTaskPortalDetailReply, error)
 	// 批量获取上传任务详情
 	MultiUploadTask(context.Context, *MultiUploadTaskPortalRequest) (*UploadTaskPortalMultiReply, error)

@@ -22,7 +22,7 @@ const _ = http.SupportPackageIsVersion3
 const OperationSharedCommentManageHealth = "/api.shared.comment.SharedCommentManage/Health"
 
 type SharedCommentManageHTTPServer interface {
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 }
 
@@ -51,7 +51,7 @@ func _SharedCommentManage_Health1_HTTP_Handler(srv SharedCommentManageHTTPServer
 }
 
 type SharedCommentManageHTTPClient interface {
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 }
 
@@ -63,7 +63,7 @@ func NewSharedCommentManageHTTPClient(client *http.Client) SharedCommentManageHT
 	return &SharedCommentManageHTTPClientImpl{client}
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *SharedCommentManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/shared/comment/manage/health"

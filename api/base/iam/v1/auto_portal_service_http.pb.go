@@ -218,7 +218,7 @@ type BaseIamPortalHTTPServer interface {
 	GetStaffAllCache(context.Context, *emptypb.Empty) (*StaffPortalRowsReply, error)
 	// GetStaffCache 获取人员详情缓存
 	GetStaffCache(context.Context, *OneStaffPortalRequest) (*StaffPortalDetailReply, error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListDepartment 获取部门列表
 	ListDepartment(context.Context, *ListDepartmentPortalRequest) (*DepartmentPortalListReply, error)
@@ -2227,7 +2227,7 @@ type BaseIamPortalHTTPClient interface {
 	GetStaffAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *StaffPortalRowsReply, err error)
 	// GetStaffCache 获取人员详情缓存
 	GetStaffCache(ctx context.Context, req *OneStaffPortalRequest, opts ...http.CallOption) (rsp *StaffPortalDetailReply, err error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListDepartment 获取部门列表
 	ListDepartment(ctx context.Context, req *ListDepartmentPortalRequest, opts ...http.CallOption) (rsp *DepartmentPortalListReply, err error)
@@ -3255,7 +3255,7 @@ func (c *BaseIamPortalHTTPClientImpl) GetStaffCache(ctx context.Context, in *One
 	return &out, nil
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *BaseIamPortalHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/base/iam/portal/health"

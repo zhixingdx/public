@@ -20,6 +20,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	SharedContentManagePlus_AccessibleListArticle_FullMethodName            = "/api.shared.content.SharedContentManagePlus/AccessibleListArticle"
+	SharedContentManagePlus_AccessibleDetailArticle_FullMethodName          = "/api.shared.content.SharedContentManagePlus/AccessibleDetailArticle"
 	SharedContentManagePlus_ListArticleCommentsForModeration_FullMethodName = "/api.shared.content.SharedContentManagePlus/ListArticleCommentsForModeration"
 	SharedContentManagePlus_ModerateArticleComment_FullMethodName           = "/api.shared.content.SharedContentManagePlus/ModerateArticleComment"
 	SharedContentManagePlus_ListPageCommentsForModeration_FullMethodName    = "/api.shared.content.SharedContentManagePlus/ListPageCommentsForModeration"
@@ -31,6 +33,10 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedContentManagePlusClient interface {
+	// [免权限] 本租户员工按当前发布范围读取文章。
+	AccessibleListArticle(ctx context.Context, in *PublishedListArticlePortalRequest, opts ...grpc.CallOption) (*PublishedArticlePortalListReply, error)
+	// [免权限] 员工消费详情只返回当前发布版。
+	AccessibleDetailArticle(ctx context.Context, in *PublishedQueryArticlePortalRequest, opts ...grpc.CallOption) (*PublishedArticlePortalDetailReply, error)
 	// 读取本租户文章评论审核队列
 	ListArticleCommentsForModeration(ctx context.Context, in *ListManageableContentCommentsRequest, opts ...grpc.CallOption) (*v1.CommentPageReply, error)
 	// 审核本租户文章下的评论（隐藏、恢复或删除）
@@ -49,6 +55,26 @@ type sharedContentManagePlusClient struct {
 
 func NewSharedContentManagePlusClient(cc grpc.ClientConnInterface) SharedContentManagePlusClient {
 	return &sharedContentManagePlusClient{cc}
+}
+
+func (c *sharedContentManagePlusClient) AccessibleListArticle(ctx context.Context, in *PublishedListArticlePortalRequest, opts ...grpc.CallOption) (*PublishedArticlePortalListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PublishedArticlePortalListReply)
+	err := c.cc.Invoke(ctx, SharedContentManagePlus_AccessibleListArticle_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentManagePlusClient) AccessibleDetailArticle(ctx context.Context, in *PublishedQueryArticlePortalRequest, opts ...grpc.CallOption) (*PublishedArticlePortalDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PublishedArticlePortalDetailReply)
+	err := c.cc.Invoke(ctx, SharedContentManagePlus_AccessibleDetailArticle_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *sharedContentManagePlusClient) ListArticleCommentsForModeration(ctx context.Context, in *ListManageableContentCommentsRequest, opts ...grpc.CallOption) (*v1.CommentPageReply, error) {
@@ -105,6 +131,10 @@ func (c *sharedContentManagePlusClient) SearchContent(ctx context.Context, in *S
 // All implementations must embed UnimplementedSharedContentManagePlusServer
 // for forward compatibility.
 type SharedContentManagePlusServer interface {
+	// [免权限] 本租户员工按当前发布范围读取文章。
+	AccessibleListArticle(context.Context, *PublishedListArticlePortalRequest) (*PublishedArticlePortalListReply, error)
+	// [免权限] 员工消费详情只返回当前发布版。
+	AccessibleDetailArticle(context.Context, *PublishedQueryArticlePortalRequest) (*PublishedArticlePortalDetailReply, error)
 	// 读取本租户文章评论审核队列
 	ListArticleCommentsForModeration(context.Context, *ListManageableContentCommentsRequest) (*v1.CommentPageReply, error)
 	// 审核本租户文章下的评论（隐藏、恢复或删除）
@@ -125,6 +155,12 @@ type SharedContentManagePlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSharedContentManagePlusServer struct{}
 
+func (UnimplementedSharedContentManagePlusServer) AccessibleListArticle(context.Context, *PublishedListArticlePortalRequest) (*PublishedArticlePortalListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AccessibleListArticle not implemented")
+}
+func (UnimplementedSharedContentManagePlusServer) AccessibleDetailArticle(context.Context, *PublishedQueryArticlePortalRequest) (*PublishedArticlePortalDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AccessibleDetailArticle not implemented")
+}
 func (UnimplementedSharedContentManagePlusServer) ListArticleCommentsForModeration(context.Context, *ListManageableContentCommentsRequest) (*v1.CommentPageReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListArticleCommentsForModeration not implemented")
 }
@@ -160,6 +196,42 @@ func RegisterSharedContentManagePlusServer(s grpc.ServiceRegistrar, srv SharedCo
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&SharedContentManagePlus_ServiceDesc, srv)
+}
+
+func _SharedContentManagePlus_AccessibleListArticle_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PublishedListArticlePortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentManagePlusServer).AccessibleListArticle(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentManagePlus_AccessibleListArticle_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentManagePlusServer).AccessibleListArticle(ctx, req.(*PublishedListArticlePortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentManagePlus_AccessibleDetailArticle_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PublishedQueryArticlePortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentManagePlusServer).AccessibleDetailArticle(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentManagePlus_AccessibleDetailArticle_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentManagePlusServer).AccessibleDetailArticle(ctx, req.(*PublishedQueryArticlePortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _SharedContentManagePlus_ListArticleCommentsForModeration_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -259,6 +331,14 @@ var SharedContentManagePlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.shared.content.SharedContentManagePlus",
 	HandlerType: (*SharedContentManagePlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "AccessibleListArticle",
+			Handler:    _SharedContentManagePlus_AccessibleListArticle_Handler,
+		},
+		{
+			MethodName: "AccessibleDetailArticle",
+			Handler:    _SharedContentManagePlus_AccessibleDetailArticle_Handler,
+		},
 		{
 			MethodName: "ListArticleCommentsForModeration",
 			Handler:    _SharedContentManagePlus_ListArticleCommentsForModeration_Handler,

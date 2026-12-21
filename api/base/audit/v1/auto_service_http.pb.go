@@ -22,7 +22,7 @@ const _ = http.SupportPackageIsVersion3
 const OperationBaseAuditManageHealth = "/api.base.audit.BaseAuditManage/Health"
 
 type BaseAuditManageHTTPServer interface {
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 }
 
@@ -51,7 +51,7 @@ func _BaseAuditManage_Health1_HTTP_Handler(srv BaseAuditManageHTTPServer) func(c
 }
 
 type BaseAuditManageHTTPClient interface {
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 }
 
@@ -63,7 +63,7 @@ func NewBaseAuditManageHTTPClient(client *http.Client) BaseAuditManageHTTPClient
 	return &BaseAuditManageHTTPClientImpl{client}
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *BaseAuditManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/base/audit/manage/health"

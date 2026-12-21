@@ -32,7 +32,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseRtcPortalClient interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 按完整业务键查看实时音视频房间
 	DetailRoomBizCall(ctx context.Context, in *v1.BizCallRequest, opts ...grpc.CallOption) (*RoomPortalDetailReply, error)
@@ -70,7 +70,7 @@ func (c *baseRtcPortalClient) DetailRoomBizCall(ctx context.Context, in *v1.BizC
 // All implementations must embed UnimplementedBaseRtcPortalServer
 // for forward compatibility.
 type BaseRtcPortalServer interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// 按完整业务键查看实时音视频房间
 	DetailRoomBizCall(context.Context, *v1.BizCallRequest) (*RoomPortalDetailReply, error)

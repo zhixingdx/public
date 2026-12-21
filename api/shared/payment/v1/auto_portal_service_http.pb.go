@@ -23,7 +23,7 @@ const OperationSharedPaymentPortalHealth = "/api.shared.payment.SharedPaymentPor
 const OperationSharedPaymentPortalRestoreChannel = "/api.shared.payment.SharedPaymentPortal/RestoreChannel"
 
 type SharedPaymentPortalHTTPServer interface {
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// RestoreChannel 恢复支付渠道归档
 	RestoreChannel(context.Context, *RestoreChannelPortalRequest) (*ChannelPortalDetailReply, error)
@@ -74,7 +74,7 @@ func _SharedPaymentPortal_RestoreChannel0_HTTP_Handler(srv SharedPaymentPortalHT
 }
 
 type SharedPaymentPortalHTTPClient interface {
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// RestoreChannel 恢复支付渠道归档
 	RestoreChannel(ctx context.Context, req *RestoreChannelPortalRequest, opts ...http.CallOption) (rsp *ChannelPortalDetailReply, err error)
@@ -88,7 +88,7 @@ func NewSharedPaymentPortalHTTPClient(client *http.Client) SharedPaymentPortalHT
 	return &SharedPaymentPortalHTTPClientImpl{client}
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *SharedPaymentPortalHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/shared/payment/portal/health"

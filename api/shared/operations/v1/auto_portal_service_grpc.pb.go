@@ -47,7 +47,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedOperationsPortalClient interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// [免鉴权] 读取可访问的活动
 	AccessibleDetailActivity(ctx context.Context, in *OneActivityRequest, opts ...grpc.CallOption) (*ActivityPortalDetailReply, error)
@@ -265,7 +265,7 @@ func (c *sharedOperationsPortalClient) MyDelFormData(ctx context.Context, in *On
 // All implementations must embed UnimplementedSharedOperationsPortalServer
 // for forward compatibility.
 type SharedOperationsPortalServer interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// [免鉴权] 读取可访问的活动
 	AccessibleDetailActivity(context.Context, *OneActivityRequest) (*ActivityPortalDetailReply, error)

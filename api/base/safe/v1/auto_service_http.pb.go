@@ -53,7 +53,7 @@ type BaseSafeManageHTTPServer interface {
 	DetailSensitiveWordVersion(context.Context, *OneSensitiveWordVersionRequest) (*SensitiveWordVersionDetailReply, error)
 	// EditSensitiveWordDraft 完整编辑当前草稿
 	EditSensitiveWordDraft(context.Context, *EditSensitiveWordDraftRequest) (*SensitiveWordDetailReply, error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListMailCaptcha 获取邮件验证码记录列表
 	ListMailCaptcha(context.Context, *ListMailCaptchaRequest) (*MailCaptchaListReply, error)
@@ -368,7 +368,7 @@ type BaseSafeManageHTTPClient interface {
 	DetailSensitiveWordVersion(ctx context.Context, req *OneSensitiveWordVersionRequest, opts ...http.CallOption) (rsp *SensitiveWordVersionDetailReply, err error)
 	// EditSensitiveWordDraft 完整编辑当前草稿
 	EditSensitiveWordDraft(ctx context.Context, req *EditSensitiveWordDraftRequest, opts ...http.CallOption) (rsp *SensitiveWordDetailReply, err error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListMailCaptcha 获取邮件验证码记录列表
 	ListMailCaptcha(ctx context.Context, req *ListMailCaptchaRequest, opts ...http.CallOption) (rsp *MailCaptchaListReply, err error)
@@ -546,7 +546,7 @@ func (c *BaseSafeManageHTTPClientImpl) EditSensitiveWordDraft(ctx context.Contex
 	return &out, nil
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *BaseSafeManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/base/safe/manage/health"

@@ -42,7 +42,7 @@ type BaseImManageHTTPServer interface {
 	DetailConversation(context.Context, *OneConversationRequest) (*ConversationDetailReply, error)
 	// DetailIMUser 获取IM用户详情
 	DetailIMUser(context.Context, *OneIMUserRequest) (*IMUserDetailReply, error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListConversation 获取会话列表
 	ListConversation(context.Context, *ListConversationRequest) (*ConversationListReply, error)
@@ -335,7 +335,7 @@ type BaseImManageHTTPClient interface {
 	DetailConversation(ctx context.Context, req *OneConversationRequest, opts ...http.CallOption) (rsp *ConversationDetailReply, err error)
 	// DetailIMUser 获取IM用户详情
 	DetailIMUser(ctx context.Context, req *OneIMUserRequest, opts ...http.CallOption) (rsp *IMUserDetailReply, err error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListConversation 获取会话列表
 	ListConversation(ctx context.Context, req *ListConversationRequest, opts ...http.CallOption) (rsp *ConversationListReply, err error)
@@ -433,7 +433,7 @@ func (c *BaseImManageHTTPClientImpl) DetailIMUser(ctx context.Context, in *OneIM
 	return &out, nil
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *BaseImManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/base/im/manage/health"

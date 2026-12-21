@@ -330,7 +330,7 @@ type SharedAiManageHTTPServer interface {
 	EnableSkill(context.Context, *MultiSkillRequest) (*v1.BigNum, error)
 	// EnableVoiceTone 批量启用语音音色
 	EnableVoiceTone(context.Context, *MultiVoiceToneRequest) (*v1.BigNum, error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListAgentVersion 获取Agent版本列表
 	ListAgentVersion(context.Context, *ListAgentVersionRequest) (*AgentVersionListReply, error)
@@ -3043,7 +3043,7 @@ type SharedAiManageHTTPClient interface {
 	EnableSkill(ctx context.Context, req *MultiSkillRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// EnableVoiceTone 批量启用语音音色
 	EnableVoiceTone(ctx context.Context, req *MultiVoiceToneRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListAgentVersion 获取Agent版本列表
 	ListAgentVersion(ctx context.Context, req *ListAgentVersionRequest, opts ...http.CallOption) (rsp *AgentVersionListReply, err error)
@@ -4769,7 +4769,7 @@ func (c *SharedAiManageHTTPClientImpl) EnableVoiceTone(ctx context.Context, in *
 	return &out, nil
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *SharedAiManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/shared/ai/manage/health"

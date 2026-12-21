@@ -22,7 +22,7 @@ const _ = http.SupportPackageIsVersion3
 const OperationSharedElearningManageHealth = "/api.shared.elearning.SharedElearningManage/Health"
 
 type SharedElearningManageHTTPServer interface {
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 }
 
@@ -51,7 +51,7 @@ func _SharedElearningManage_Health0_HTTP_Handler(srv SharedElearningManageHTTPSe
 }
 
 type SharedElearningManageHTTPClient interface {
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 }
 
@@ -63,7 +63,7 @@ func NewSharedElearningManageHTTPClient(client *http.Client) SharedElearningMana
 	return &SharedElearningManageHTTPClientImpl{client}
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *SharedElearningManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/shared/elearning/manage/health"

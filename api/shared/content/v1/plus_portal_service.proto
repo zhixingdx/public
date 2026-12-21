@@ -5,12 +5,10 @@ option java_multiple_files = true;
 option java_package = "api.shared.content";
 
 import "google/api/annotations.proto";
-import "apicommon/v1/common.proto";
 import "shared/comment/v1/plus_message.proto";
 import "shared/content/v1/plus_message.proto";
-
-import "shared/content/v1/auto_message.proto";
 import "shared/content/v1/plus_message_dag.proto";
+
 
 service SharedContentPortalPlus {
   // [免鉴权] 检索当前租户可见的已发布内容。
@@ -36,7 +34,7 @@ service SharedContentPortalPlus {
       body : "*"
     };
   }
-  // 登录用户对公开可评内容发表顶层评论。
+  // [免权限] 登录用户对公开可评内容发表顶层评论。
   rpc CreateContentComment(CreateContentCommentRequest)
       returns (api.shared.comment.CommentMutationReply) {
     option (google.api.http) = {
@@ -44,7 +42,7 @@ service SharedContentPortalPlus {
       body : "*"
     };
   }
-  // 登录用户在同一内容对象下回复评论。
+  // [免权限] 登录用户在同一内容对象下回复评论。
   rpc ReplyContentComment(ReplyContentCommentRequest)
       returns (api.shared.comment.CommentMutationReply) {
     option (google.api.http) = {
@@ -52,7 +50,7 @@ service SharedContentPortalPlus {
       body : "*"
     };
   }
-  // 登录用户按版本修改本人评论。
+  // [免权限] 登录用户按版本修改本人评论。
   rpc EditMyContentComment(EditMyContentCommentRequest)
       returns (api.shared.comment.CommentMutationReply) {
     option (google.api.http) = {
@@ -60,79 +58,12 @@ service SharedContentPortalPlus {
       body : "*"
     };
   }
-  // 登录用户按版本擦除本人评论（评论关闭后仍可删除）。
+  // [免权限] 登录用户按版本擦除本人评论（评论关闭后仍可删除）。
   rpc DeleteMyContentComment(DeleteMyContentCommentRequest)
       returns (api.shared.comment.CommentMutationReply) {
     option (google.api.http) = {
       post : "/api/shared/content/portal/comment/my/delete"
       body : "*"
-    };
-  }
-
-  // 点赞文章
-  rpc LikeArticle(OneArticleRequest) returns (ArticleLikeDetailReply) {
-    option (google.api.http) = {
-      post : "/api/shared/content/portal/article/like",
-      body : "*",
-    };
-  }
-
-  // 取消点赞文章
-  rpc UnLikeArticle(OneArticleRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post : "/api/shared/content/portal/article/unlike",
-      body : "*",
-    };
-  }
-
-  // 获取我点赞的文章
-  rpc GetMyLikeArticles(PublishedListArticlePortalRequest)
-      returns (PublishedArticlePortalListReply) {
-    option (google.api.http) = {
-      post : "/api/shared/content/portal/article/my/like/list",
-      body : "*",
-    };
-  }
-
-  // 根据文章 ids 判断我是否点赞
-  rpc MyIsLikeArticles(MultiArticleRequest) returns (ArticleLikeMultiReply) {
-    option (google.api.http) = {
-      post : "/api/shared/content/portal/article/my/like/is",
-      body : "*",
-    };
-  }
-
-  // 收藏文章
-  rpc FavoriteArticle(OneArticleRequest) returns (ArticleFavoriteDetailReply) {
-    option (google.api.http) = {
-      post : "/api/shared/content/portal/article/favorite",
-      body : "*",
-    };
-  }
-
-  // 取消收藏文章
-  rpc UnFavoriteArticle(OneArticleRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post : "/api/shared/content/portal/article/unfavorite",
-      body : "*",
-    };
-  }
-
-  // 获取我收藏的文章
-  rpc GetMyFavoriteArticles(PublishedListArticlePortalRequest)
-      returns (PublishedArticlePortalListReply) {
-    option (google.api.http) = {
-      post : "/api/shared/content/portal/article/my/favorite/list",
-      body : "*",
-    };
-  }
-
-  // 根据文章 ids 判断我是否收藏
-  rpc MyIsFavoriteArticles(MultiArticleRequest)
-      returns (ArticleFavoriteMultiReply) {
-    option (google.api.http) = {
-      post : "/api/shared/content/portal/article/my/favorite/is",
-      body : "*",
     };
   }
 }

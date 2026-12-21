@@ -76,7 +76,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseArtifactManageClient interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 添加Artifact 调用方策略
 	AddArtifactCallerPolicy(ctx context.Context, in *AddArtifactCallerPolicyRequest, opts ...grpc.CallOption) (*ArtifactCallerPolicyDetailReply, error)
@@ -642,7 +642,7 @@ func (c *baseArtifactManageClient) ListArtifactTaskCrossTenant(ctx context.Conte
 // All implementations must embed UnimplementedBaseArtifactManageServer
 // for forward compatibility.
 type BaseArtifactManageServer interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// 添加Artifact 调用方策略
 	AddArtifactCallerPolicy(context.Context, *AddArtifactCallerPolicyRequest) (*ArtifactCallerPolicyDetailReply, error)

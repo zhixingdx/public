@@ -16,7 +16,7 @@ option java_multiple_files = true;
 option java_package = "api.shared.operations";
 
 service SharedOperationsPortal {
-  // 健康检查 Health
+  // [免鉴权] 健康检查 Health
   rpc Health(google.protobuf.Empty) returns (api.apicommon.Bool) {
     option (google.api.http) = {get: "/api/shared/operations/portal/health"};
   }

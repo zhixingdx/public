@@ -93,7 +93,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseUserManageClient interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 添加应用
 	AddApp(ctx context.Context, in *AddAppRequest, opts ...grpc.CallOption) (*AppDetailReply, error)
@@ -863,7 +863,7 @@ func (c *baseUserManageClient) ListWechat(ctx context.Context, in *ListWechatReq
 // All implementations must embed UnimplementedBaseUserManageServer
 // for forward compatibility.
 type BaseUserManageServer interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// 添加应用
 	AddApp(context.Context, *AddAppRequest) (*AppDetailReply, error)

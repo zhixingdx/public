@@ -8,15 +8,104 @@ import "apicommon/v1/common.proto";
 import "google/api/annotations.proto";
 import "google/protobuf/empty.proto";
 import "shared/content/v1/auto_message.proto";
+import "shared/content/v1/plus_message_dag.proto";
 
 option go_package = "github.com/zhixingdx/public/api/shared/content/v1;content";
 option java_multiple_files = true;
 option java_package = "api.shared.content";
 
 service SharedContentManage {
-  // 健康检查 Health
+  // [免鉴权] 健康检查 Health
   rpc Health(google.protobuf.Empty) returns (api.apicommon.Bool) {
     option (google.api.http) = {get: "/api/shared/content/manage/health"};
+  }
+
+  // [免权限] 设置本人对文章的互动状态（favorite）
+  rpc FavoriteArticle(ArticleInteractionRequest) returns (ArticleInteractionStatus) {
+    option (google.api.http) = {
+      post: "/api/shared/content/manage/article/my/favorite/add"
+      body: "*"
+    };
+  }
+
+  // [免权限] 取消本人对文章的互动状态（favorite）
+  rpc UnfavoriteArticle(ArticleInteractionRequest) returns (ArticleInteractionStatus) {
+    option (google.api.http) = {
+      post: "/api/shared/content/manage/article/my/favorite/del"
+      body: "*"
+    };
+  }
+
+  // [免权限] 查询本人对文章的互动状态（favorite）
+  rpc GetMyArticleFavoriteStatus(ArticleInteractionRequest) returns (ArticleInteractionStatus) {
+    option (google.api.http) = {
+      post: "/api/shared/content/manage/article/my/favorite/has"
+      body: "*"
+    };
+  }
+
+  // [免权限] 批量查询本人对文章的互动状态（favorite）
+  rpc BatchGetMyArticleFavoriteStatuses(ArticleInteractionsRequest) returns (ArticleInteractionStatuses) {
+    option (google.api.http) = {
+      post: "/api/shared/content/manage/article/my/favorite/batchHas"
+      body: "*"
+    };
+  }
+
+  // [免权限] 获取本人互动过的文章列表（favorite）
+  rpc ListMyFavoriteArticles(PublishedListArticlePortalRequest) returns (PublishedArticlePortalListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/manage/article/my/favorite/list"
+      body: "*"
+    };
+  }
+
+  // [免权限] 设置本人对文章的互动状态（like）
+  rpc LikeArticle(ArticleInteractionRequest) returns (ArticleInteractionStatus) {
+    option (google.api.http) = {
+      post: "/api/shared/content/manage/article/my/like/add"
+      body: "*"
+    };
+  }
+
+  // [免权限] 取消本人对文章的互动状态（like）
+  rpc UnlikeArticle(ArticleInteractionRequest) returns (ArticleInteractionStatus) {
+    option (google.api.http) = {
+      post: "/api/shared/content/manage/article/my/like/del"
+      body: "*"
+    };
+  }
+
+  // [免权限] 查询本人对文章的互动状态（like）
+  rpc GetMyArticleLikeStatus(ArticleInteractionRequest) returns (ArticleInteractionStatus) {
+    option (google.api.http) = {
+      post: "/api/shared/content/manage/article/my/like/has"
+      body: "*"
+    };
+  }
+
+  // [免权限] 批量查询本人对文章的互动状态（like）
+  rpc BatchGetMyArticleLikeStatuses(ArticleInteractionsRequest) returns (ArticleInteractionStatuses) {
+    option (google.api.http) = {
+      post: "/api/shared/content/manage/article/my/like/batchHas"
+      body: "*"
+    };
+  }
+
+  // [免权限] 获取本人互动过的文章列表（like）
+  rpc ListMyLikedArticles(PublishedListArticlePortalRequest) returns (PublishedArticlePortalListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/manage/article/my/like/list"
+      body: "*"
+    };
+  }
+
+  // [免权限] 批量查询本人对文章的互动状态
+  rpc BatchGetMyArticleInteractions(ArticleInteractionsRequest) returns (ArticleInteractionSets) {
+    option (google.api.http) = {
+      post: "/api/shared/content/manage/article/my/interaction/batchGet"
+      body: "*"
+    };
   }
 
   // 恢复文章归档
@@ -259,70 +348,6 @@ service SharedContentManage {
   rpc DisableArticleCategory(MultiArticleCategoryRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
       post: "/api/shared/content/manage/articleCategory/disable"
-      body: "*"
-    };
-  }
-
-  // 查询单个文章收藏
-  rpc QueryOneArticleFavorite(QueryArticleFavoriteRequest) returns (ArticleFavoriteDetailReply) {
-    option (google.api.http) = {
-      post: "/api/shared/content/manage/articleFavorite/queryOne"
-      body: "*"
-    };
-  }
-
-  // 查询文章收藏
-  rpc QueryArticleFavorite(QueryArticleFavoriteRequest) returns (ArticleFavoriteMultiReply) {
-    option (google.api.http) = {
-      post: "/api/shared/content/manage/articleFavorite/query"
-      body: "*"
-    };
-  }
-
-  // 查询文章收藏数量
-  rpc CountArticleFavorite(QueryArticleFavoriteRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/shared/content/manage/articleFavorite/count"
-      body: "*"
-    };
-  }
-
-  // 获取文章收藏列表
-  rpc ListArticleFavorite(ListArticleFavoriteRequest) returns (ArticleFavoriteListReply) {
-    option (google.api.http) = {
-      post: "/api/shared/content/manage/articleFavorite/list"
-      body: "*"
-    };
-  }
-
-  // 查询单个文章点赞
-  rpc QueryOneArticleLike(QueryArticleLikeRequest) returns (ArticleLikeDetailReply) {
-    option (google.api.http) = {
-      post: "/api/shared/content/manage/articleLike/queryOne"
-      body: "*"
-    };
-  }
-
-  // 查询文章点赞
-  rpc QueryArticleLike(QueryArticleLikeRequest) returns (ArticleLikeMultiReply) {
-    option (google.api.http) = {
-      post: "/api/shared/content/manage/articleLike/query"
-      body: "*"
-    };
-  }
-
-  // 查询文章点赞数量
-  rpc CountArticleLike(QueryArticleLikeRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/shared/content/manage/articleLike/count"
-      body: "*"
-    };
-  }
-
-  // 获取文章点赞列表
-  rpc ListArticleLike(ListArticleLikeRequest) returns (ArticleLikeListReply) {
-    option (google.api.http) = {
-      post: "/api/shared/content/manage/articleLike/list"
       body: "*"
     };
   }

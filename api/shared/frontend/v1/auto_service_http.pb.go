@@ -334,7 +334,7 @@ type SharedFrontendManageHTTPServer interface {
 	EnableObject(context.Context, *MultiObjectRequest) (*v1.BigNum, error)
 	// EnableView 批量启用View
 	EnableView(context.Context, *MultiViewRequest) (*v1.BigNum, error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListApp 获取App列表
 	ListApp(context.Context, *ListAppRequest) (*AppListReply, error)
@@ -3531,7 +3531,7 @@ type SharedFrontendManageHTTPClient interface {
 	EnableObject(ctx context.Context, req *MultiObjectRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// EnableView 批量启用View
 	EnableView(ctx context.Context, req *MultiViewRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListApp 获取App列表
 	ListApp(ctx context.Context, req *ListAppRequest, opts ...http.CallOption) (rsp *AppListReply, err error)
@@ -5163,7 +5163,7 @@ func (c *SharedFrontendManageHTTPClientImpl) EnableView(ctx context.Context, in 
 	return &out, nil
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *SharedFrontendManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/shared/frontend/manage/health"

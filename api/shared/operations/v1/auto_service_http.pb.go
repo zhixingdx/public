@@ -258,7 +258,7 @@ type SharedOperationsManageHTTPServer interface {
 	EnableDataSchema(context.Context, *MultiDataSchemaRequest) (*v1.BigNum, error)
 	// EnableFormConf 批量启用收集配置
 	EnableFormConf(context.Context, *MultiFormConfRequest) (*v1.BigNum, error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListActivity 获取活动列表
 	ListActivity(context.Context, *ListActivityRequest) (*ActivityListReply, error)
@@ -2795,7 +2795,7 @@ type SharedOperationsManageHTTPClient interface {
 	EnableDataSchema(ctx context.Context, req *MultiDataSchemaRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// EnableFormConf 批量启用收集配置
 	EnableFormConf(ctx context.Context, req *MultiFormConfRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListActivity 获取活动列表
 	ListActivity(ctx context.Context, req *ListActivityRequest, opts ...http.CallOption) (rsp *ActivityListReply, err error)
@@ -3998,7 +3998,7 @@ func (c *SharedOperationsManageHTTPClientImpl) EnableFormConf(ctx context.Contex
 	return &out, nil
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *SharedOperationsManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/shared/operations/manage/health"

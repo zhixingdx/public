@@ -43,7 +43,7 @@ service SharedMemberPortalPlus {
     };
   }
 
-  // 发送手机或邮箱验证码（登录/注册/找回匿名可调，绑定校验当前成员会话）
+  // [免鉴权] 发送手机或邮箱验证码（登录/注册/找回匿名可调，绑定校验当前成员会话）
   rpc SendVerifyCode(SendVerifyCodeRequest) returns (SendVerifyCodeReply) {
     option (google.api.http) = {
       post : "/api/shared/member/portal/code/send"

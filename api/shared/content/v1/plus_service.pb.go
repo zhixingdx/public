@@ -26,8 +26,11 @@ var File_shared_content_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_shared_content_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"$shared/content/v1/plus_service.proto\x12\x12api.shared.content\x1a\x1cgoogle/api/annotations.proto\x1a$shared/comment/v1/plus_message.proto\x1a$shared/content/v1/plus_message.proto\x1a(shared/content/v1/plus_message_dag.proto2\x95\a\n" +
-	"\x17SharedContentManagePlus\x12\xbd\x01\n" +
+	"$shared/content/v1/plus_service.proto\x12\x12api.shared.content\x1a\x1cgoogle/api/annotations.proto\x1a$shared/comment/v1/plus_message.proto\x1a$shared/content/v1/plus_message.proto\x1a(shared/content/v1/plus_message_dag.proto2\xa6\n" +
+	"\n" +
+	"\x17SharedContentManagePlus\x12\xc2\x01\n" +
+	"\x15AccessibleListArticle\x125.api.shared.content.PublishedListArticlePortalRequest\x1a3.api.shared.content.PublishedArticlePortalListReply\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/content/manage/article/accessible/list\x12\xc9\x01\n" +
+	"\x17AccessibleDetailArticle\x126.api.shared.content.PublishedQueryArticlePortalRequest\x1a5.api.shared.content.PublishedArticlePortalDetailReply\"?\x82\xd3\xe4\x93\x029:\x01*\"4/api/shared/content/manage/article/accessible/detail\x12\xbd\x01\n" +
 	" ListArticleCommentsForModeration\x128.api.shared.content.ListManageableContentCommentsRequest\x1a$.api.shared.comment.CommentPageReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/content/manage/articleComment/list\x12\xb4\x01\n" +
 	"\x16ModerateArticleComment\x121.api.shared.content.ModerateContentCommentRequest\x1a(.api.shared.comment.ModerateCommentReply\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/content/manage/articleComment/moderate\x12\xb7\x01\n" +
 	"\x1dListPageCommentsForModeration\x128.api.shared.content.ListManageableContentCommentsRequest\x1a$.api.shared.comment.CommentPageReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/content/manage/pageComment/list\x12\xae\x01\n" +
@@ -36,26 +39,34 @@ const file_shared_content_v1_plus_service_proto_rawDesc = "" +
 	"\x12api.shared.contentP\x01Z9github.com/zhixingdx/public/api/shared/content/v1;contentb\x06proto3"
 
 var file_shared_content_v1_plus_service_proto_goTypes = []any{
-	(*ListManageableContentCommentsRequest)(nil), // 0: api.shared.content.ListManageableContentCommentsRequest
-	(*ModerateContentCommentRequest)(nil),        // 1: api.shared.content.ModerateContentCommentRequest
-	(*SearchContentRequest)(nil),                 // 2: api.shared.content.SearchContentRequest
-	(*v1.CommentPageReply)(nil),                  // 3: api.shared.comment.CommentPageReply
-	(*v1.ModerateCommentReply)(nil),              // 4: api.shared.comment.ModerateCommentReply
-	(*SearchContentReply)(nil),                   // 5: api.shared.content.SearchContentReply
+	(*PublishedListArticlePortalRequest)(nil),    // 0: api.shared.content.PublishedListArticlePortalRequest
+	(*PublishedQueryArticlePortalRequest)(nil),   // 1: api.shared.content.PublishedQueryArticlePortalRequest
+	(*ListManageableContentCommentsRequest)(nil), // 2: api.shared.content.ListManageableContentCommentsRequest
+	(*ModerateContentCommentRequest)(nil),        // 3: api.shared.content.ModerateContentCommentRequest
+	(*SearchContentRequest)(nil),                 // 4: api.shared.content.SearchContentRequest
+	(*PublishedArticlePortalListReply)(nil),      // 5: api.shared.content.PublishedArticlePortalListReply
+	(*PublishedArticlePortalDetailReply)(nil),    // 6: api.shared.content.PublishedArticlePortalDetailReply
+	(*v1.CommentPageReply)(nil),                  // 7: api.shared.comment.CommentPageReply
+	(*v1.ModerateCommentReply)(nil),              // 8: api.shared.comment.ModerateCommentReply
+	(*SearchContentReply)(nil),                   // 9: api.shared.content.SearchContentReply
 }
 var file_shared_content_v1_plus_service_proto_depIdxs = []int32{
-	0, // 0: api.shared.content.SharedContentManagePlus.ListArticleCommentsForModeration:input_type -> api.shared.content.ListManageableContentCommentsRequest
-	1, // 1: api.shared.content.SharedContentManagePlus.ModerateArticleComment:input_type -> api.shared.content.ModerateContentCommentRequest
-	0, // 2: api.shared.content.SharedContentManagePlus.ListPageCommentsForModeration:input_type -> api.shared.content.ListManageableContentCommentsRequest
-	1, // 3: api.shared.content.SharedContentManagePlus.ModeratePageComment:input_type -> api.shared.content.ModerateContentCommentRequest
-	2, // 4: api.shared.content.SharedContentManagePlus.SearchContent:input_type -> api.shared.content.SearchContentRequest
-	3, // 5: api.shared.content.SharedContentManagePlus.ListArticleCommentsForModeration:output_type -> api.shared.comment.CommentPageReply
-	4, // 6: api.shared.content.SharedContentManagePlus.ModerateArticleComment:output_type -> api.shared.comment.ModerateCommentReply
-	3, // 7: api.shared.content.SharedContentManagePlus.ListPageCommentsForModeration:output_type -> api.shared.comment.CommentPageReply
-	4, // 8: api.shared.content.SharedContentManagePlus.ModeratePageComment:output_type -> api.shared.comment.ModerateCommentReply
-	5, // 9: api.shared.content.SharedContentManagePlus.SearchContent:output_type -> api.shared.content.SearchContentReply
-	5, // [5:10] is the sub-list for method output_type
-	0, // [0:5] is the sub-list for method input_type
+	0, // 0: api.shared.content.SharedContentManagePlus.AccessibleListArticle:input_type -> api.shared.content.PublishedListArticlePortalRequest
+	1, // 1: api.shared.content.SharedContentManagePlus.AccessibleDetailArticle:input_type -> api.shared.content.PublishedQueryArticlePortalRequest
+	2, // 2: api.shared.content.SharedContentManagePlus.ListArticleCommentsForModeration:input_type -> api.shared.content.ListManageableContentCommentsRequest
+	3, // 3: api.shared.content.SharedContentManagePlus.ModerateArticleComment:input_type -> api.shared.content.ModerateContentCommentRequest
+	2, // 4: api.shared.content.SharedContentManagePlus.ListPageCommentsForModeration:input_type -> api.shared.content.ListManageableContentCommentsRequest
+	3, // 5: api.shared.content.SharedContentManagePlus.ModeratePageComment:input_type -> api.shared.content.ModerateContentCommentRequest
+	4, // 6: api.shared.content.SharedContentManagePlus.SearchContent:input_type -> api.shared.content.SearchContentRequest
+	5, // 7: api.shared.content.SharedContentManagePlus.AccessibleListArticle:output_type -> api.shared.content.PublishedArticlePortalListReply
+	6, // 8: api.shared.content.SharedContentManagePlus.AccessibleDetailArticle:output_type -> api.shared.content.PublishedArticlePortalDetailReply
+	7, // 9: api.shared.content.SharedContentManagePlus.ListArticleCommentsForModeration:output_type -> api.shared.comment.CommentPageReply
+	8, // 10: api.shared.content.SharedContentManagePlus.ModerateArticleComment:output_type -> api.shared.comment.ModerateCommentReply
+	7, // 11: api.shared.content.SharedContentManagePlus.ListPageCommentsForModeration:output_type -> api.shared.comment.CommentPageReply
+	8, // 12: api.shared.content.SharedContentManagePlus.ModeratePageComment:output_type -> api.shared.comment.ModerateCommentReply
+	9, // 13: api.shared.content.SharedContentManagePlus.SearchContent:output_type -> api.shared.content.SearchContentReply
+	7, // [7:14] is the sub-list for method output_type
+	0, // [0:7] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name

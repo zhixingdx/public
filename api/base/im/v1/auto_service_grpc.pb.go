@@ -43,7 +43,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseImManageClient interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 获取会话详情
 	DetailConversation(ctx context.Context, in *OneConversationRequest, opts ...grpc.CallOption) (*ConversationDetailReply, error)
@@ -213,7 +213,7 @@ func (c *baseImManageClient) ListIMUser(ctx context.Context, in *ListIMUserReque
 // All implementations must embed UnimplementedBaseImManageServer
 // for forward compatibility.
 type BaseImManageServer interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// 获取会话详情
 	DetailConversation(context.Context, *OneConversationRequest) (*ConversationDetailReply, error)

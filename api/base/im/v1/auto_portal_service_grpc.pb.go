@@ -32,7 +32,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseImPortalClient interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 批量获取IM用户详情
 	MultiIMUser(ctx context.Context, in *MultiIMUserPortalRequest, opts ...grpc.CallOption) (*IMUserPortalMultiReply, error)
@@ -70,7 +70,7 @@ func (c *baseImPortalClient) MultiIMUser(ctx context.Context, in *MultiIMUserPor
 // All implementations must embed UnimplementedBaseImPortalServer
 // for forward compatibility.
 type BaseImPortalServer interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// 批量获取IM用户详情
 	MultiIMUser(context.Context, *MultiIMUserPortalRequest) (*IMUserPortalMultiReply, error)

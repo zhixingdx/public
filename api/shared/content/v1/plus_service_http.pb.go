@@ -18,6 +18,8 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
+const OperationSharedContentManagePlusAccessibleDetailArticle = "/api.shared.content.SharedContentManagePlus/AccessibleDetailArticle"
+const OperationSharedContentManagePlusAccessibleListArticle = "/api.shared.content.SharedContentManagePlus/AccessibleListArticle"
 const OperationSharedContentManagePlusListArticleCommentsForModeration = "/api.shared.content.SharedContentManagePlus/ListArticleCommentsForModeration"
 const OperationSharedContentManagePlusListPageCommentsForModeration = "/api.shared.content.SharedContentManagePlus/ListPageCommentsForModeration"
 const OperationSharedContentManagePlusModerateArticleComment = "/api.shared.content.SharedContentManagePlus/ModerateArticleComment"
@@ -25,6 +27,10 @@ const OperationSharedContentManagePlusModeratePageComment = "/api.shared.content
 const OperationSharedContentManagePlusSearchContent = "/api.shared.content.SharedContentManagePlus/SearchContent"
 
 type SharedContentManagePlusHTTPServer interface {
+	// AccessibleDetailArticle [免权限] 员工消费详情只返回当前发布版。
+	AccessibleDetailArticle(context.Context, *PublishedQueryArticlePortalRequest) (*PublishedArticlePortalDetailReply, error)
+	// AccessibleListArticle [免权限] 本租户员工按当前发布范围读取文章。
+	AccessibleListArticle(context.Context, *PublishedListArticlePortalRequest) (*PublishedArticlePortalListReply, error)
 	// ListArticleCommentsForModeration 读取本租户文章评论审核队列
 	ListArticleCommentsForModeration(context.Context, *ListManageableContentCommentsRequest) (*v1.CommentPageReply, error)
 	// ListPageCommentsForModeration 读取本租户页面评论审核队列
@@ -39,11 +45,51 @@ type SharedContentManagePlusHTTPServer interface {
 
 func RegisterSharedContentManagePlusHTTPServer(s *http.Server, srv SharedContentManagePlusHTTPServer) {
 	r := s.Route("/")
+	r.Handle("POST", "/api/shared/content/manage/article/accessible/list", _SharedContentManagePlus_AccessibleListArticle0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/content/manage/article/accessible/detail", _SharedContentManagePlus_AccessibleDetailArticle0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/articleComment/list", _SharedContentManagePlus_ListArticleCommentsForModeration0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/articleComment/moderate", _SharedContentManagePlus_ModerateArticleComment0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/pageComment/list", _SharedContentManagePlus_ListPageCommentsForModeration0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/pageComment/moderate", _SharedContentManagePlus_ModeratePageComment0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/content/search", _SharedContentManagePlus_SearchContent0_HTTP_Handler(srv))
+}
+
+func _SharedContentManagePlus_AccessibleListArticle0_HTTP_Handler(srv SharedContentManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PublishedListArticlePortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedContentManagePlusAccessibleListArticle)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AccessibleListArticle(ctx, req.(*PublishedListArticlePortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PublishedArticlePortalListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedContentManagePlus_AccessibleDetailArticle0_HTTP_Handler(srv SharedContentManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PublishedQueryArticlePortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedContentManagePlusAccessibleDetailArticle)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AccessibleDetailArticle(ctx, req.(*PublishedQueryArticlePortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PublishedArticlePortalDetailReply)
+		return ctx.Result(200, reply)
+	}
 }
 
 func _SharedContentManagePlus_ListArticleCommentsForModeration0_HTTP_Handler(srv SharedContentManagePlusHTTPServer) func(ctx http.Context) error {
@@ -142,6 +188,10 @@ func _SharedContentManagePlus_SearchContent0_HTTP_Handler(srv SharedContentManag
 }
 
 type SharedContentManagePlusHTTPClient interface {
+	// AccessibleDetailArticle [免权限] 员工消费详情只返回当前发布版。
+	AccessibleDetailArticle(ctx context.Context, req *PublishedQueryArticlePortalRequest, opts ...http.CallOption) (rsp *PublishedArticlePortalDetailReply, err error)
+	// AccessibleListArticle [免权限] 本租户员工按当前发布范围读取文章。
+	AccessibleListArticle(ctx context.Context, req *PublishedListArticlePortalRequest, opts ...http.CallOption) (rsp *PublishedArticlePortalListReply, err error)
 	// ListArticleCommentsForModeration 读取本租户文章评论审核队列
 	ListArticleCommentsForModeration(ctx context.Context, req *ListManageableContentCommentsRequest, opts ...http.CallOption) (rsp *v1.CommentPageReply, err error)
 	// ListPageCommentsForModeration 读取本租户页面评论审核队列
@@ -160,6 +210,42 @@ type SharedContentManagePlusHTTPClientImpl struct {
 
 func NewSharedContentManagePlusHTTPClient(client *http.Client) SharedContentManagePlusHTTPClient {
 	return &SharedContentManagePlusHTTPClientImpl{client}
+}
+
+// AccessibleDetailArticle [免权限] 员工消费详情只返回当前发布版。
+func (c *SharedContentManagePlusHTTPClientImpl) AccessibleDetailArticle(ctx context.Context, in *PublishedQueryArticlePortalRequest, opts ...http.CallOption) (*PublishedArticlePortalDetailReply, error) {
+	var out PublishedArticlePortalDetailReply
+	pattern := "/api/shared/content/manage/article/accessible/detail"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedContentManagePlusAccessibleDetailArticle),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AccessibleListArticle [免权限] 本租户员工按当前发布范围读取文章。
+func (c *SharedContentManagePlusHTTPClientImpl) AccessibleListArticle(ctx context.Context, in *PublishedListArticlePortalRequest, opts ...http.CallOption) (*PublishedArticlePortalListReply, error) {
+	var out PublishedArticlePortalListReply
+	pattern := "/api/shared/content/manage/article/accessible/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedContentManagePlusAccessibleListArticle),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
 }
 
 // ListArticleCommentsForModeration 读取本租户文章评论审核队列

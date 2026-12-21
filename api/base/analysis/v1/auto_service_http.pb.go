@@ -143,7 +143,7 @@ type BaseAnalysisManageHTTPServer interface {
 	EditAnalysisPipelineDraft(context.Context, *EditAnalysisPipelineDraftRequest) (*AnalysisPipelineDetailReply, error)
 	// EditAnalysisSchemaDraft 完整编辑当前草稿
 	EditAnalysisSchemaDraft(context.Context, *EditAnalysisSchemaDraftRequest) (*AnalysisSchemaDetailReply, error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListAnalysisJob 获取分析任务列表
 	ListAnalysisJob(context.Context, *ListAnalysisJobRequest) (*AnalysisJobListReply, error)
@@ -1558,7 +1558,7 @@ type BaseAnalysisManageHTTPClient interface {
 	EditAnalysisPipelineDraft(ctx context.Context, req *EditAnalysisPipelineDraftRequest, opts ...http.CallOption) (rsp *AnalysisPipelineDetailReply, err error)
 	// EditAnalysisSchemaDraft 完整编辑当前草稿
 	EditAnalysisSchemaDraft(ctx context.Context, req *EditAnalysisSchemaDraftRequest, opts ...http.CallOption) (rsp *AnalysisSchemaDetailReply, err error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListAnalysisJob 获取分析任务列表
 	ListAnalysisJob(ctx context.Context, req *ListAnalysisJobRequest, opts ...http.CallOption) (rsp *AnalysisJobListReply, err error)
@@ -2152,7 +2152,7 @@ func (c *BaseAnalysisManageHTTPClientImpl) EditAnalysisSchemaDraft(ctx context.C
 	return &out, nil
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *BaseAnalysisManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/base/analysis/manage/health"

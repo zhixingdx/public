@@ -32,7 +32,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedPaymentPortalClient interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 恢复支付渠道归档
 	RestoreChannel(ctx context.Context, in *RestoreChannelPortalRequest, opts ...grpc.CallOption) (*ChannelPortalDetailReply, error)
@@ -70,7 +70,7 @@ func (c *sharedPaymentPortalClient) RestoreChannel(ctx context.Context, in *Rest
 // All implementations must embed UnimplementedSharedPaymentPortalServer
 // for forward compatibility.
 type SharedPaymentPortalServer interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// 恢复支付渠道归档
 	RestoreChannel(context.Context, *RestoreChannelPortalRequest) (*ChannelPortalDetailReply, error)

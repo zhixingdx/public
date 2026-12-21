@@ -37,7 +37,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseNotifyPortalClient interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 获取邮件发送记录详情
 	DetailMailRecord(ctx context.Context, in *OneMailRecordPortalRequest, opts ...grpc.CallOption) (*MailRecordPortalDetailReply, error)
@@ -135,7 +135,7 @@ func (c *baseNotifyPortalClient) ListSmsRecord(ctx context.Context, in *ListSmsR
 // All implementations must embed UnimplementedBaseNotifyPortalServer
 // for forward compatibility.
 type BaseNotifyPortalServer interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// 获取邮件发送记录详情
 	DetailMailRecord(context.Context, *OneMailRecordPortalRequest) (*MailRecordPortalDetailReply, error)

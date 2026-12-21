@@ -97,7 +97,7 @@ type BaseStatManageHTTPServer interface {
 	EditQueryTemplateDraft(context.Context, *EditQueryTemplateDraftRequest) (*QueryTemplateDetailReply, error)
 	// EnableQueryTemplate 批量启用统计查询模板
 	EnableQueryTemplate(context.Context, *MultiQueryTemplateRequest) (*v1.BigNum, error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListCounts 获取计数列表
 	ListCounts(context.Context, *ListCountsRequest) (*CountsListReply, error)
@@ -984,7 +984,7 @@ type BaseStatManageHTTPClient interface {
 	EditQueryTemplateDraft(ctx context.Context, req *EditQueryTemplateDraftRequest, opts ...http.CallOption) (rsp *QueryTemplateDetailReply, err error)
 	// EnableQueryTemplate 批量启用统计查询模板
 	EnableQueryTemplate(ctx context.Context, req *MultiQueryTemplateRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListCounts 获取计数列表
 	ListCounts(ctx context.Context, req *ListCountsRequest, opts ...http.CallOption) (rsp *CountsListReply, err error)
@@ -1357,7 +1357,7 @@ func (c *BaseStatManageHTTPClientImpl) EnableQueryTemplate(ctx context.Context, 
 	return &out, nil
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *BaseStatManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/base/stat/manage/health"

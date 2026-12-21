@@ -38,7 +38,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedApprovalManageClient interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 创建资源及首个草稿
 	AddProcess(ctx context.Context, in *AddProcessRequest, opts ...grpc.CallOption) (*ProcessDetailReply, error)
@@ -148,7 +148,7 @@ func (c *sharedApprovalManageClient) ActivateProcessVersion(ctx context.Context,
 // All implementations must embed UnimplementedSharedApprovalManageServer
 // for forward compatibility.
 type SharedApprovalManageServer interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// 创建资源及首个草稿
 	AddProcess(context.Context, *AddProcessRequest) (*ProcessDetailReply, error)

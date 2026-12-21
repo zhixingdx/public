@@ -147,7 +147,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseRagManageClient interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 获取RAG 索引绑定详情
 	DetailIndexBinding(ctx context.Context, in *OneIndexBindingRequest, opts ...grpc.CallOption) (*IndexBindingDetailReply, error)
@@ -1565,7 +1565,7 @@ func (c *baseRagManageClient) ListRetrievalProfileVersion(ctx context.Context, i
 // All implementations must embed UnimplementedBaseRagManageServer
 // for forward compatibility.
 type BaseRagManageServer interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// 获取RAG 索引绑定详情
 	DetailIndexBinding(context.Context, *OneIndexBindingRequest) (*IndexBindingDetailReply, error)

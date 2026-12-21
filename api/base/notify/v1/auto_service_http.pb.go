@@ -94,7 +94,7 @@ type BaseNotifyManageHTTPServer interface {
 	EnableMailConfig(context.Context, *MultiMailConfigRequest) (*v1.BigNum, error)
 	// EnableSmsConfig 批量启用短信配置
 	EnableSmsConfig(context.Context, *MultiSmsConfigRequest) (*v1.BigNum, error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListMailConfig 获取邮件配置列表
 	ListMailConfig(context.Context, *ListMailConfigRequest) (*MailConfigListReply, error)
@@ -915,7 +915,7 @@ type BaseNotifyManageHTTPClient interface {
 	EnableMailConfig(ctx context.Context, req *MultiMailConfigRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// EnableSmsConfig 批量启用短信配置
 	EnableSmsConfig(ctx context.Context, req *MultiSmsConfigRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListMailConfig 获取邮件配置列表
 	ListMailConfig(ctx context.Context, req *ListMailConfigRequest, opts ...http.CallOption) (rsp *MailConfigListReply, err error)
@@ -1283,7 +1283,7 @@ func (c *BaseNotifyManageHTTPClientImpl) EnableSmsConfig(ctx context.Context, in
 	return &out, nil
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *BaseNotifyManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/base/notify/manage/health"

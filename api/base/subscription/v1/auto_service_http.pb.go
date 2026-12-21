@@ -68,7 +68,7 @@ type BaseSubscriptionManageHTTPServer interface {
 	DetailUsageRecord(context.Context, *OneUsageRecordRequest) (*UsageRecordDetailReply, error)
 	// EditPlan 编辑订阅套餐
 	EditPlan(context.Context, *EditPlanRequest) (*PlanDetailReply, error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListPlan 获取订阅套餐列表
 	ListPlan(context.Context, *ListPlanRequest) (*PlanListReply, error)
@@ -669,7 +669,7 @@ type BaseSubscriptionManageHTTPClient interface {
 	DetailUsageRecord(ctx context.Context, req *OneUsageRecordRequest, opts ...http.CallOption) (rsp *UsageRecordDetailReply, err error)
 	// EditPlan 编辑订阅套餐
 	EditPlan(ctx context.Context, req *EditPlanRequest, opts ...http.CallOption) (rsp *PlanDetailReply, err error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListPlan 获取订阅套餐列表
 	ListPlan(ctx context.Context, req *ListPlanRequest, opts ...http.CallOption) (rsp *PlanListReply, err error)
@@ -889,7 +889,7 @@ func (c *BaseSubscriptionManageHTTPClientImpl) EditPlan(ctx context.Context, in 
 	return &out, nil
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *BaseSubscriptionManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/base/subscription/manage/health"

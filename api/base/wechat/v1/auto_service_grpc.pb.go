@@ -40,7 +40,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseWechatManageClient interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 添加小程序配置
 	AddMiniprogram(ctx context.Context, in *AddMiniprogramRequest, opts ...grpc.CallOption) (*MiniprogramDetailReply, error)
@@ -174,7 +174,7 @@ func (c *baseWechatManageClient) ListMiniprogram(ctx context.Context, in *ListMi
 // All implementations must embed UnimplementedBaseWechatManageServer
 // for forward compatibility.
 type BaseWechatManageServer interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// 添加小程序配置
 	AddMiniprogram(context.Context, *AddMiniprogramRequest) (*MiniprogramDetailReply, error)

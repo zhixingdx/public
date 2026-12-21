@@ -155,7 +155,7 @@ type BaseUserManageHTTPServer interface {
 	GetAppCache(context.Context, *OneAppRequest) (*AppDetailReply, error)
 	// GetAppCacheByDomain 通过访问域名获取应用详情缓存
 	GetAppCacheByDomain(context.Context, *OneAppByDomainRequest) (*AppDetailReply, error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListApp 获取应用列表
 	ListApp(context.Context, *ListAppRequest) (*AppListReply, error)
@@ -1526,7 +1526,7 @@ type BaseUserManageHTTPClient interface {
 	GetAppCache(ctx context.Context, req *OneAppRequest, opts ...http.CallOption) (rsp *AppDetailReply, err error)
 	// GetAppCacheByDomain 通过访问域名获取应用详情缓存
 	GetAppCacheByDomain(ctx context.Context, req *OneAppByDomainRequest, opts ...http.CallOption) (rsp *AppDetailReply, err error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListApp 获取应用列表
 	ListApp(ctx context.Context, req *ListAppRequest, opts ...http.CallOption) (rsp *AppListReply, err error)
@@ -2229,7 +2229,7 @@ func (c *BaseUserManageHTTPClientImpl) GetAppCacheByDomain(ctx context.Context, 
 	return &out, nil
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *BaseUserManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/base/user/manage/health"

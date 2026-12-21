@@ -92,7 +92,7 @@ type SharedMemberPortalPlusHTTPServer interface {
 	Register(context.Context, *RegisterRequest) (*MemberAuthReply, error)
 	// ResetPassword [免鉴权] 通过验证码重置登录口令
 	ResetPassword(context.Context, *ResetPasswordRequest) (*v1.Bool, error)
-	// SendVerifyCode 发送手机或邮箱验证码（登录/注册/找回匿名可调，绑定校验当前成员会话）
+	// SendVerifyCode [免鉴权] 发送手机或邮箱验证码（登录/注册/找回匿名可调，绑定校验当前成员会话）
 	SendVerifyCode(context.Context, *SendVerifyCodeRequest) (*SendVerifyCodeReply, error)
 	// UnbindMyPassport [免权限] 解绑平台用户通行证
 	UnbindMyPassport(context.Context, *emptypb.Empty) (*MemberView, error)
@@ -693,7 +693,7 @@ type SharedMemberPortalPlusHTTPClient interface {
 	Register(ctx context.Context, req *RegisterRequest, opts ...http.CallOption) (rsp *MemberAuthReply, err error)
 	// ResetPassword [免鉴权] 通过验证码重置登录口令
 	ResetPassword(ctx context.Context, req *ResetPasswordRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// SendVerifyCode 发送手机或邮箱验证码（登录/注册/找回匿名可调，绑定校验当前成员会话）
+	// SendVerifyCode [免鉴权] 发送手机或邮箱验证码（登录/注册/找回匿名可调，绑定校验当前成员会话）
 	SendVerifyCode(ctx context.Context, req *SendVerifyCodeRequest, opts ...http.CallOption) (rsp *SendVerifyCodeReply, err error)
 	// UnbindMyPassport [免权限] 解绑平台用户通行证
 	UnbindMyPassport(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *MemberView, err error)
@@ -1105,7 +1105,7 @@ func (c *SharedMemberPortalPlusHTTPClientImpl) ResetPassword(ctx context.Context
 	return &out, nil
 }
 
-// SendVerifyCode 发送手机或邮箱验证码（登录/注册/找回匿名可调，绑定校验当前成员会话）
+// SendVerifyCode [免鉴权] 发送手机或邮箱验证码（登录/注册/找回匿名可调，绑定校验当前成员会话）
 func (c *SharedMemberPortalPlusHTTPClientImpl) SendVerifyCode(ctx context.Context, in *SendVerifyCodeRequest, opts ...http.CallOption) (*SendVerifyCodeReply, error) {
 	var out SendVerifyCodeReply
 	pattern := "/api/shared/member/portal/code/send"

@@ -16,7 +16,7 @@ option java_multiple_files = true;
 option java_package = "api.shared.content";
 
 service SharedContentPortal {
-  // 健康检查 Health
+  // [免鉴权] 健康检查 Health
   rpc Health(google.protobuf.Empty) returns (api.apicommon.Bool) {
     option (google.api.http) = {get: "/api/shared/content/portal/health"};
   }
@@ -50,7 +50,95 @@ service SharedContentPortal {
     };
   }
 
-  // 获取树结构文章分类
+  // [免权限] 设置本人对文章的互动状态（favorite）
+  rpc FavoriteArticle(ArticleInteractionRequest) returns (ArticleInteractionStatus) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/article/my/favorite/add"
+      body: "*"
+    };
+  }
+
+  // [免权限] 取消本人对文章的互动状态（favorite）
+  rpc UnfavoriteArticle(ArticleInteractionRequest) returns (ArticleInteractionStatus) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/article/my/favorite/del"
+      body: "*"
+    };
+  }
+
+  // [免权限] 查询本人对文章的互动状态（favorite）
+  rpc GetMyArticleFavoriteStatus(ArticleInteractionRequest) returns (ArticleInteractionStatus) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/article/my/favorite/has"
+      body: "*"
+    };
+  }
+
+  // [免权限] 批量查询本人对文章的互动状态（favorite）
+  rpc BatchGetMyArticleFavoriteStatuses(ArticleInteractionsRequest) returns (ArticleInteractionStatuses) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/article/my/favorite/batchHas"
+      body: "*"
+    };
+  }
+
+  // [免权限] 获取本人互动过的文章列表（favorite）
+  rpc ListMyFavoriteArticles(PublishedListArticlePortalRequest) returns (PublishedArticlePortalListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/article/my/favorite/list"
+      body: "*"
+    };
+  }
+
+  // [免权限] 设置本人对文章的互动状态（like）
+  rpc LikeArticle(ArticleInteractionRequest) returns (ArticleInteractionStatus) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/article/my/like/add"
+      body: "*"
+    };
+  }
+
+  // [免权限] 取消本人对文章的互动状态（like）
+  rpc UnlikeArticle(ArticleInteractionRequest) returns (ArticleInteractionStatus) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/article/my/like/del"
+      body: "*"
+    };
+  }
+
+  // [免权限] 查询本人对文章的互动状态（like）
+  rpc GetMyArticleLikeStatus(ArticleInteractionRequest) returns (ArticleInteractionStatus) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/article/my/like/has"
+      body: "*"
+    };
+  }
+
+  // [免权限] 批量查询本人对文章的互动状态（like）
+  rpc BatchGetMyArticleLikeStatuses(ArticleInteractionsRequest) returns (ArticleInteractionStatuses) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/article/my/like/batchHas"
+      body: "*"
+    };
+  }
+
+  // [免权限] 获取本人互动过的文章列表（like）
+  rpc ListMyLikedArticles(PublishedListArticlePortalRequest) returns (PublishedArticlePortalListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/article/my/like/list"
+      body: "*"
+    };
+  }
+
+  // [免权限] 批量查询本人对文章的互动状态
+  rpc BatchGetMyArticleInteractions(ArticleInteractionsRequest) returns (ArticleInteractionSets) {
+    option (google.api.http) = {
+      post: "/api/shared/content/portal/article/my/interaction/batchGet"
+      body: "*"
+    };
+  }
+
+  // [免鉴权] 获取树结构文章分类
   rpc TreeArticleCategory(TreeArticleCategoryRequest) returns (ArticleCategoryPortalTreeReply) {
     option (google.api.http) = {get: "/api/shared/content/portal/articleCategory/tree"};
   }
@@ -77,7 +165,7 @@ service SharedContentPortal {
     option (google.api.http) = {get: "/api/shared/content/portal/articleCategory/getAllCache"};
   }
 
-  // 查询作者
+  // [免鉴权] 查询作者
   rpc QueryAuthor(QueryAuthorPortalRequest) returns (AuthorPortalMultiReply) {
     option (google.api.http) = {
       post: "/api/shared/content/portal/author/query"
@@ -85,7 +173,7 @@ service SharedContentPortal {
     };
   }
 
-  // 获取作者列表
+  // [免鉴权] 获取作者列表
   rpc ListAuthor(ListAuthorPortalRequest) returns (AuthorPortalListReply) {
     option (google.api.http) = {
       post: "/api/shared/content/portal/author/list"
@@ -144,7 +232,7 @@ service SharedContentPortal {
     option (google.api.http) = {get: "/api/shared/content/portal/page/getCacheByPath"};
   }
 
-  // 获取树结构页面分类
+  // [免鉴权] 获取树结构页面分类
   rpc TreePageCategory(TreePageCategoryRequest) returns (PageCategoryPortalTreeReply) {
     option (google.api.http) = {get: "/api/shared/content/portal/pageCategory/tree"};
   }
@@ -171,7 +259,7 @@ service SharedContentPortal {
     option (google.api.http) = {get: "/api/shared/content/portal/pageCategory/getAllCache"};
   }
 
-  // 查询标签
+  // [免鉴权] 查询标签
   rpc QueryTag(QueryTagPortalRequest) returns (TagPortalMultiReply) {
     option (google.api.http) = {
       post: "/api/shared/content/portal/tag/query"
@@ -179,7 +267,7 @@ service SharedContentPortal {
     };
   }
 
-  // 获取标签列表
+  // [免鉴权] 获取标签列表
   rpc ListTag(ListTagPortalRequest) returns (TagPortalListReply) {
     option (google.api.http) = {
       post: "/api/shared/content/portal/tag/list"

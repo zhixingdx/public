@@ -19,11 +19,17 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
+const OperationSharedContentPortalBatchGetMyArticleFavoriteStatuses = "/api.shared.content.SharedContentPortal/BatchGetMyArticleFavoriteStatuses"
+const OperationSharedContentPortalBatchGetMyArticleInteractions = "/api.shared.content.SharedContentPortal/BatchGetMyArticleInteractions"
+const OperationSharedContentPortalBatchGetMyArticleLikeStatuses = "/api.shared.content.SharedContentPortal/BatchGetMyArticleLikeStatuses"
+const OperationSharedContentPortalFavoriteArticle = "/api.shared.content.SharedContentPortal/FavoriteArticle"
 const OperationSharedContentPortalGetArticleCache = "/api.shared.content.SharedContentPortal/GetArticleCache"
 const OperationSharedContentPortalGetArticleCategoryAllCache = "/api.shared.content.SharedContentPortal/GetArticleCategoryAllCache"
 const OperationSharedContentPortalGetArticleCategoryCache = "/api.shared.content.SharedContentPortal/GetArticleCategoryCache"
 const OperationSharedContentPortalGetAuthorAllCache = "/api.shared.content.SharedContentPortal/GetAuthorAllCache"
 const OperationSharedContentPortalGetAuthorCache = "/api.shared.content.SharedContentPortal/GetAuthorCache"
+const OperationSharedContentPortalGetMyArticleFavoriteStatus = "/api.shared.content.SharedContentPortal/GetMyArticleFavoriteStatus"
+const OperationSharedContentPortalGetMyArticleLikeStatus = "/api.shared.content.SharedContentPortal/GetMyArticleLikeStatus"
 const OperationSharedContentPortalGetPageCache = "/api.shared.content.SharedContentPortal/GetPageCache"
 const OperationSharedContentPortalGetPageCacheByPath = "/api.shared.content.SharedContentPortal/GetPageCacheByPath"
 const OperationSharedContentPortalGetPageCategoryAllCache = "/api.shared.content.SharedContentPortal/GetPageCategoryAllCache"
@@ -31,8 +37,11 @@ const OperationSharedContentPortalGetPageCategoryCache = "/api.shared.content.Sh
 const OperationSharedContentPortalGetTagAllCache = "/api.shared.content.SharedContentPortal/GetTagAllCache"
 const OperationSharedContentPortalGetTagCache = "/api.shared.content.SharedContentPortal/GetTagCache"
 const OperationSharedContentPortalHealth = "/api.shared.content.SharedContentPortal/Health"
+const OperationSharedContentPortalLikeArticle = "/api.shared.content.SharedContentPortal/LikeArticle"
 const OperationSharedContentPortalListArticle = "/api.shared.content.SharedContentPortal/ListArticle"
 const OperationSharedContentPortalListAuthor = "/api.shared.content.SharedContentPortal/ListAuthor"
+const OperationSharedContentPortalListMyFavoriteArticles = "/api.shared.content.SharedContentPortal/ListMyFavoriteArticles"
+const OperationSharedContentPortalListMyLikedArticles = "/api.shared.content.SharedContentPortal/ListMyLikedArticles"
 const OperationSharedContentPortalListPage = "/api.shared.content.SharedContentPortal/ListPage"
 const OperationSharedContentPortalListTag = "/api.shared.content.SharedContentPortal/ListTag"
 const OperationSharedContentPortalMGetArticleCache = "/api.shared.content.SharedContentPortal/MGetArticleCache"
@@ -49,8 +58,18 @@ const OperationSharedContentPortalTreeArticleCategory = "/api.shared.content.Sha
 const OperationSharedContentPortalTreeCacheArticleCategory = "/api.shared.content.SharedContentPortal/TreeCacheArticleCategory"
 const OperationSharedContentPortalTreeCachePageCategory = "/api.shared.content.SharedContentPortal/TreeCachePageCategory"
 const OperationSharedContentPortalTreePageCategory = "/api.shared.content.SharedContentPortal/TreePageCategory"
+const OperationSharedContentPortalUnfavoriteArticle = "/api.shared.content.SharedContentPortal/UnfavoriteArticle"
+const OperationSharedContentPortalUnlikeArticle = "/api.shared.content.SharedContentPortal/UnlikeArticle"
 
 type SharedContentPortalHTTPServer interface {
+	// BatchGetMyArticleFavoriteStatuses [免权限] 批量查询本人对文章的互动状态（favorite）
+	BatchGetMyArticleFavoriteStatuses(context.Context, *ArticleInteractionsRequest) (*ArticleInteractionStatuses, error)
+	// BatchGetMyArticleInteractions [免权限] 批量查询本人对文章的互动状态
+	BatchGetMyArticleInteractions(context.Context, *ArticleInteractionsRequest) (*ArticleInteractionSets, error)
+	// BatchGetMyArticleLikeStatuses [免权限] 批量查询本人对文章的互动状态（like）
+	BatchGetMyArticleLikeStatuses(context.Context, *ArticleInteractionsRequest) (*ArticleInteractionStatuses, error)
+	// FavoriteArticle [免权限] 设置本人对文章的互动状态（favorite）
+	FavoriteArticle(context.Context, *ArticleInteractionRequest) (*ArticleInteractionStatus, error)
 	// GetArticleCache [免鉴权] 读取当前可见的已发布文章
 	GetArticleCache(context.Context, *OneArticleRequest) (*PublishedArticlePortalDetailReply, error)
 	// GetArticleCategoryAllCache [免鉴权] 获取文章分类所有缓存
@@ -61,6 +80,10 @@ type SharedContentPortalHTTPServer interface {
 	GetAuthorAllCache(context.Context, *emptypb.Empty) (*AuthorPortalMultiReply, error)
 	// GetAuthorCache [免鉴权] 获取作者详情缓存
 	GetAuthorCache(context.Context, *OneAuthorRequest) (*AuthorPortalDetailReply, error)
+	// GetMyArticleFavoriteStatus [免权限] 查询本人对文章的互动状态（favorite）
+	GetMyArticleFavoriteStatus(context.Context, *ArticleInteractionRequest) (*ArticleInteractionStatus, error)
+	// GetMyArticleLikeStatus [免权限] 查询本人对文章的互动状态（like）
+	GetMyArticleLikeStatus(context.Context, *ArticleInteractionRequest) (*ArticleInteractionStatus, error)
 	// GetPageCache [免鉴权] 读取当前可见的已发布页面
 	GetPageCache(context.Context, *OnePageRequest) (*PublishedPagePortalDetailReply, error)
 	// GetPageCacheByPath [免鉴权] 读取当前可见的已发布页面
@@ -73,15 +96,21 @@ type SharedContentPortalHTTPServer interface {
 	GetTagAllCache(context.Context, *emptypb.Empty) (*TagPortalMultiReply, error)
 	// GetTagCache [免鉴权] 获取标签详情缓存
 	GetTagCache(context.Context, *OneTagRequest) (*TagPortalDetailReply, error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
+	// LikeArticle [免权限] 设置本人对文章的互动状态（like）
+	LikeArticle(context.Context, *ArticleInteractionRequest) (*ArticleInteractionStatus, error)
 	// ListArticle [免鉴权] 读取当前可见的已发布文章
 	ListArticle(context.Context, *PublishedListArticlePortalRequest) (*PublishedArticlePortalListReply, error)
-	// ListAuthor 获取作者列表
+	// ListAuthor [免鉴权] 获取作者列表
 	ListAuthor(context.Context, *ListAuthorPortalRequest) (*AuthorPortalListReply, error)
+	// ListMyFavoriteArticles [免权限] 获取本人互动过的文章列表（favorite）
+	ListMyFavoriteArticles(context.Context, *PublishedListArticlePortalRequest) (*PublishedArticlePortalListReply, error)
+	// ListMyLikedArticles [免权限] 获取本人互动过的文章列表（like）
+	ListMyLikedArticles(context.Context, *PublishedListArticlePortalRequest) (*PublishedArticlePortalListReply, error)
 	// ListPage [免鉴权] 读取当前可见的已发布页面
 	ListPage(context.Context, *PublishedListPagePortalRequest) (*PublishedPagePortalListReply, error)
-	// ListTag 获取标签列表
+	// ListTag [免鉴权] 获取标签列表
 	ListTag(context.Context, *ListTagPortalRequest) (*TagPortalListReply, error)
 	// MGetArticleCache [免鉴权] 读取当前可见的已发布文章
 	MGetArticleCache(context.Context, *MultiArticleRequest) (*PublishedArticlePortalMultiReply, error)
@@ -97,20 +126,24 @@ type SharedContentPortalHTTPServer interface {
 	MGetTagCache(context.Context, *MultiTagRequest) (*TagPortalMultiReply, error)
 	// QueryArticle [免鉴权] 读取当前可见的已发布文章
 	QueryArticle(context.Context, *PublishedQueryArticlePortalRequest) (*PublishedArticlePortalRowsReply, error)
-	// QueryAuthor 查询作者
+	// QueryAuthor [免鉴权] 查询作者
 	QueryAuthor(context.Context, *QueryAuthorPortalRequest) (*AuthorPortalMultiReply, error)
 	// QueryPage [免鉴权] 读取当前可见的已发布页面
 	QueryPage(context.Context, *PublishedQueryPagePortalRequest) (*PublishedPagePortalRowsReply, error)
-	// QueryTag 查询标签
+	// QueryTag [免鉴权] 查询标签
 	QueryTag(context.Context, *QueryTagPortalRequest) (*TagPortalMultiReply, error)
-	// TreeArticleCategory 获取树结构文章分类
+	// TreeArticleCategory [免鉴权] 获取树结构文章分类
 	TreeArticleCategory(context.Context, *TreeArticleCategoryRequest) (*ArticleCategoryPortalTreeReply, error)
 	// TreeCacheArticleCategory [免鉴权] 获取树结构缓存文章分类
 	TreeCacheArticleCategory(context.Context, *TreeArticleCategoryRequest) (*ArticleCategoryPortalTreeReply, error)
 	// TreeCachePageCategory [免鉴权] 获取树结构缓存页面分类
 	TreeCachePageCategory(context.Context, *TreePageCategoryRequest) (*PageCategoryPortalTreeReply, error)
-	// TreePageCategory 获取树结构页面分类
+	// TreePageCategory [免鉴权] 获取树结构页面分类
 	TreePageCategory(context.Context, *TreePageCategoryRequest) (*PageCategoryPortalTreeReply, error)
+	// UnfavoriteArticle [免权限] 取消本人对文章的互动状态（favorite）
+	UnfavoriteArticle(context.Context, *ArticleInteractionRequest) (*ArticleInteractionStatus, error)
+	// UnlikeArticle [免权限] 取消本人对文章的互动状态（like）
+	UnlikeArticle(context.Context, *ArticleInteractionRequest) (*ArticleInteractionStatus, error)
 }
 
 func RegisterSharedContentPortalHTTPServer(s *http.Server, srv SharedContentPortalHTTPServer) {
@@ -120,6 +153,17 @@ func RegisterSharedContentPortalHTTPServer(s *http.Server, srv SharedContentPort
 	r.Handle("POST", "/api/shared/content/portal/article/list", _SharedContentPortal_ListArticle0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/shared/content/portal/article/getCache", _SharedContentPortal_GetArticleCache0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/portal/article/mGetCache", _SharedContentPortal_MGetArticleCache0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/content/portal/article/my/favorite/add", _SharedContentPortal_FavoriteArticle0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/content/portal/article/my/favorite/del", _SharedContentPortal_UnfavoriteArticle0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/content/portal/article/my/favorite/has", _SharedContentPortal_GetMyArticleFavoriteStatus0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/content/portal/article/my/favorite/batchHas", _SharedContentPortal_BatchGetMyArticleFavoriteStatuses0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/content/portal/article/my/favorite/list", _SharedContentPortal_ListMyFavoriteArticles0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/content/portal/article/my/like/add", _SharedContentPortal_LikeArticle0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/content/portal/article/my/like/del", _SharedContentPortal_UnlikeArticle0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/content/portal/article/my/like/has", _SharedContentPortal_GetMyArticleLikeStatus0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/content/portal/article/my/like/batchHas", _SharedContentPortal_BatchGetMyArticleLikeStatuses0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/content/portal/article/my/like/list", _SharedContentPortal_ListMyLikedArticles0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/content/portal/article/my/interaction/batchGet", _SharedContentPortal_BatchGetMyArticleInteractions0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/shared/content/portal/articleCategory/tree", _SharedContentPortal_TreeArticleCategory0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/shared/content/portal/articleCategory/treeCache", _SharedContentPortal_TreeCacheArticleCategory0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/shared/content/portal/articleCategory/getCache", _SharedContentPortal_GetArticleCategoryCache0_HTTP_Handler(srv))
@@ -238,6 +282,215 @@ func _SharedContentPortal_MGetArticleCache0_HTTP_Handler(srv SharedContentPortal
 			return err
 		}
 		reply := out.(*PublishedArticlePortalMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedContentPortal_FavoriteArticle0_HTTP_Handler(srv SharedContentPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ArticleInteractionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedContentPortalFavoriteArticle)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.FavoriteArticle(ctx, req.(*ArticleInteractionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ArticleInteractionStatus)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedContentPortal_UnfavoriteArticle0_HTTP_Handler(srv SharedContentPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ArticleInteractionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedContentPortalUnfavoriteArticle)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.UnfavoriteArticle(ctx, req.(*ArticleInteractionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ArticleInteractionStatus)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedContentPortal_GetMyArticleFavoriteStatus0_HTTP_Handler(srv SharedContentPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ArticleInteractionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedContentPortalGetMyArticleFavoriteStatus)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetMyArticleFavoriteStatus(ctx, req.(*ArticleInteractionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ArticleInteractionStatus)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedContentPortal_BatchGetMyArticleFavoriteStatuses0_HTTP_Handler(srv SharedContentPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ArticleInteractionsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedContentPortalBatchGetMyArticleFavoriteStatuses)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BatchGetMyArticleFavoriteStatuses(ctx, req.(*ArticleInteractionsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ArticleInteractionStatuses)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedContentPortal_ListMyFavoriteArticles0_HTTP_Handler(srv SharedContentPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PublishedListArticlePortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedContentPortalListMyFavoriteArticles)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListMyFavoriteArticles(ctx, req.(*PublishedListArticlePortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PublishedArticlePortalListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedContentPortal_LikeArticle0_HTTP_Handler(srv SharedContentPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ArticleInteractionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedContentPortalLikeArticle)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.LikeArticle(ctx, req.(*ArticleInteractionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ArticleInteractionStatus)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedContentPortal_UnlikeArticle0_HTTP_Handler(srv SharedContentPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ArticleInteractionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedContentPortalUnlikeArticle)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.UnlikeArticle(ctx, req.(*ArticleInteractionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ArticleInteractionStatus)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedContentPortal_GetMyArticleLikeStatus0_HTTP_Handler(srv SharedContentPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ArticleInteractionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedContentPortalGetMyArticleLikeStatus)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetMyArticleLikeStatus(ctx, req.(*ArticleInteractionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ArticleInteractionStatus)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedContentPortal_BatchGetMyArticleLikeStatuses0_HTTP_Handler(srv SharedContentPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ArticleInteractionsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedContentPortalBatchGetMyArticleLikeStatuses)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BatchGetMyArticleLikeStatuses(ctx, req.(*ArticleInteractionsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ArticleInteractionStatuses)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedContentPortal_ListMyLikedArticles0_HTTP_Handler(srv SharedContentPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PublishedListArticlePortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedContentPortalListMyLikedArticles)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListMyLikedArticles(ctx, req.(*PublishedListArticlePortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PublishedArticlePortalListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedContentPortal_BatchGetMyArticleInteractions0_HTTP_Handler(srv SharedContentPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ArticleInteractionsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedContentPortalBatchGetMyArticleInteractions)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BatchGetMyArticleInteractions(ctx, req.(*ArticleInteractionsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ArticleInteractionSets)
 		return ctx.Result(200, reply)
 	}
 }
@@ -718,6 +971,14 @@ func _SharedContentPortal_GetTagAllCache0_HTTP_Handler(srv SharedContentPortalHT
 }
 
 type SharedContentPortalHTTPClient interface {
+	// BatchGetMyArticleFavoriteStatuses [免权限] 批量查询本人对文章的互动状态（favorite）
+	BatchGetMyArticleFavoriteStatuses(ctx context.Context, req *ArticleInteractionsRequest, opts ...http.CallOption) (rsp *ArticleInteractionStatuses, err error)
+	// BatchGetMyArticleInteractions [免权限] 批量查询本人对文章的互动状态
+	BatchGetMyArticleInteractions(ctx context.Context, req *ArticleInteractionsRequest, opts ...http.CallOption) (rsp *ArticleInteractionSets, err error)
+	// BatchGetMyArticleLikeStatuses [免权限] 批量查询本人对文章的互动状态（like）
+	BatchGetMyArticleLikeStatuses(ctx context.Context, req *ArticleInteractionsRequest, opts ...http.CallOption) (rsp *ArticleInteractionStatuses, err error)
+	// FavoriteArticle [免权限] 设置本人对文章的互动状态（favorite）
+	FavoriteArticle(ctx context.Context, req *ArticleInteractionRequest, opts ...http.CallOption) (rsp *ArticleInteractionStatus, err error)
 	// GetArticleCache [免鉴权] 读取当前可见的已发布文章
 	GetArticleCache(ctx context.Context, req *OneArticleRequest, opts ...http.CallOption) (rsp *PublishedArticlePortalDetailReply, err error)
 	// GetArticleCategoryAllCache [免鉴权] 获取文章分类所有缓存
@@ -728,6 +989,10 @@ type SharedContentPortalHTTPClient interface {
 	GetAuthorAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *AuthorPortalMultiReply, err error)
 	// GetAuthorCache [免鉴权] 获取作者详情缓存
 	GetAuthorCache(ctx context.Context, req *OneAuthorRequest, opts ...http.CallOption) (rsp *AuthorPortalDetailReply, err error)
+	// GetMyArticleFavoriteStatus [免权限] 查询本人对文章的互动状态（favorite）
+	GetMyArticleFavoriteStatus(ctx context.Context, req *ArticleInteractionRequest, opts ...http.CallOption) (rsp *ArticleInteractionStatus, err error)
+	// GetMyArticleLikeStatus [免权限] 查询本人对文章的互动状态（like）
+	GetMyArticleLikeStatus(ctx context.Context, req *ArticleInteractionRequest, opts ...http.CallOption) (rsp *ArticleInteractionStatus, err error)
 	// GetPageCache [免鉴权] 读取当前可见的已发布页面
 	GetPageCache(ctx context.Context, req *OnePageRequest, opts ...http.CallOption) (rsp *PublishedPagePortalDetailReply, err error)
 	// GetPageCacheByPath [免鉴权] 读取当前可见的已发布页面
@@ -740,15 +1005,21 @@ type SharedContentPortalHTTPClient interface {
 	GetTagAllCache(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *TagPortalMultiReply, err error)
 	// GetTagCache [免鉴权] 获取标签详情缓存
 	GetTagCache(ctx context.Context, req *OneTagRequest, opts ...http.CallOption) (rsp *TagPortalDetailReply, err error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	// LikeArticle [免权限] 设置本人对文章的互动状态（like）
+	LikeArticle(ctx context.Context, req *ArticleInteractionRequest, opts ...http.CallOption) (rsp *ArticleInteractionStatus, err error)
 	// ListArticle [免鉴权] 读取当前可见的已发布文章
 	ListArticle(ctx context.Context, req *PublishedListArticlePortalRequest, opts ...http.CallOption) (rsp *PublishedArticlePortalListReply, err error)
-	// ListAuthor 获取作者列表
+	// ListAuthor [免鉴权] 获取作者列表
 	ListAuthor(ctx context.Context, req *ListAuthorPortalRequest, opts ...http.CallOption) (rsp *AuthorPortalListReply, err error)
+	// ListMyFavoriteArticles [免权限] 获取本人互动过的文章列表（favorite）
+	ListMyFavoriteArticles(ctx context.Context, req *PublishedListArticlePortalRequest, opts ...http.CallOption) (rsp *PublishedArticlePortalListReply, err error)
+	// ListMyLikedArticles [免权限] 获取本人互动过的文章列表（like）
+	ListMyLikedArticles(ctx context.Context, req *PublishedListArticlePortalRequest, opts ...http.CallOption) (rsp *PublishedArticlePortalListReply, err error)
 	// ListPage [免鉴权] 读取当前可见的已发布页面
 	ListPage(ctx context.Context, req *PublishedListPagePortalRequest, opts ...http.CallOption) (rsp *PublishedPagePortalListReply, err error)
-	// ListTag 获取标签列表
+	// ListTag [免鉴权] 获取标签列表
 	ListTag(ctx context.Context, req *ListTagPortalRequest, opts ...http.CallOption) (rsp *TagPortalListReply, err error)
 	// MGetArticleCache [免鉴权] 读取当前可见的已发布文章
 	MGetArticleCache(ctx context.Context, req *MultiArticleRequest, opts ...http.CallOption) (rsp *PublishedArticlePortalMultiReply, err error)
@@ -764,20 +1035,24 @@ type SharedContentPortalHTTPClient interface {
 	MGetTagCache(ctx context.Context, req *MultiTagRequest, opts ...http.CallOption) (rsp *TagPortalMultiReply, err error)
 	// QueryArticle [免鉴权] 读取当前可见的已发布文章
 	QueryArticle(ctx context.Context, req *PublishedQueryArticlePortalRequest, opts ...http.CallOption) (rsp *PublishedArticlePortalRowsReply, err error)
-	// QueryAuthor 查询作者
+	// QueryAuthor [免鉴权] 查询作者
 	QueryAuthor(ctx context.Context, req *QueryAuthorPortalRequest, opts ...http.CallOption) (rsp *AuthorPortalMultiReply, err error)
 	// QueryPage [免鉴权] 读取当前可见的已发布页面
 	QueryPage(ctx context.Context, req *PublishedQueryPagePortalRequest, opts ...http.CallOption) (rsp *PublishedPagePortalRowsReply, err error)
-	// QueryTag 查询标签
+	// QueryTag [免鉴权] 查询标签
 	QueryTag(ctx context.Context, req *QueryTagPortalRequest, opts ...http.CallOption) (rsp *TagPortalMultiReply, err error)
-	// TreeArticleCategory 获取树结构文章分类
+	// TreeArticleCategory [免鉴权] 获取树结构文章分类
 	TreeArticleCategory(ctx context.Context, req *TreeArticleCategoryRequest, opts ...http.CallOption) (rsp *ArticleCategoryPortalTreeReply, err error)
 	// TreeCacheArticleCategory [免鉴权] 获取树结构缓存文章分类
 	TreeCacheArticleCategory(ctx context.Context, req *TreeArticleCategoryRequest, opts ...http.CallOption) (rsp *ArticleCategoryPortalTreeReply, err error)
 	// TreeCachePageCategory [免鉴权] 获取树结构缓存页面分类
 	TreeCachePageCategory(ctx context.Context, req *TreePageCategoryRequest, opts ...http.CallOption) (rsp *PageCategoryPortalTreeReply, err error)
-	// TreePageCategory 获取树结构页面分类
+	// TreePageCategory [免鉴权] 获取树结构页面分类
 	TreePageCategory(ctx context.Context, req *TreePageCategoryRequest, opts ...http.CallOption) (rsp *PageCategoryPortalTreeReply, err error)
+	// UnfavoriteArticle [免权限] 取消本人对文章的互动状态（favorite）
+	UnfavoriteArticle(ctx context.Context, req *ArticleInteractionRequest, opts ...http.CallOption) (rsp *ArticleInteractionStatus, err error)
+	// UnlikeArticle [免权限] 取消本人对文章的互动状态（like）
+	UnlikeArticle(ctx context.Context, req *ArticleInteractionRequest, opts ...http.CallOption) (rsp *ArticleInteractionStatus, err error)
 }
 
 type SharedContentPortalHTTPClientImpl struct {
@@ -786,6 +1061,78 @@ type SharedContentPortalHTTPClientImpl struct {
 
 func NewSharedContentPortalHTTPClient(client *http.Client) SharedContentPortalHTTPClient {
 	return &SharedContentPortalHTTPClientImpl{client}
+}
+
+// BatchGetMyArticleFavoriteStatuses [免权限] 批量查询本人对文章的互动状态（favorite）
+func (c *SharedContentPortalHTTPClientImpl) BatchGetMyArticleFavoriteStatuses(ctx context.Context, in *ArticleInteractionsRequest, opts ...http.CallOption) (*ArticleInteractionStatuses, error) {
+	var out ArticleInteractionStatuses
+	pattern := "/api/shared/content/portal/article/my/favorite/batchHas"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedContentPortalBatchGetMyArticleFavoriteStatuses),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// BatchGetMyArticleInteractions [免权限] 批量查询本人对文章的互动状态
+func (c *SharedContentPortalHTTPClientImpl) BatchGetMyArticleInteractions(ctx context.Context, in *ArticleInteractionsRequest, opts ...http.CallOption) (*ArticleInteractionSets, error) {
+	var out ArticleInteractionSets
+	pattern := "/api/shared/content/portal/article/my/interaction/batchGet"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedContentPortalBatchGetMyArticleInteractions),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// BatchGetMyArticleLikeStatuses [免权限] 批量查询本人对文章的互动状态（like）
+func (c *SharedContentPortalHTTPClientImpl) BatchGetMyArticleLikeStatuses(ctx context.Context, in *ArticleInteractionsRequest, opts ...http.CallOption) (*ArticleInteractionStatuses, error) {
+	var out ArticleInteractionStatuses
+	pattern := "/api/shared/content/portal/article/my/like/batchHas"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedContentPortalBatchGetMyArticleLikeStatuses),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// FavoriteArticle [免权限] 设置本人对文章的互动状态（favorite）
+func (c *SharedContentPortalHTTPClientImpl) FavoriteArticle(ctx context.Context, in *ArticleInteractionRequest, opts ...http.CallOption) (*ArticleInteractionStatus, error) {
+	var out ArticleInteractionStatus
+	pattern := "/api/shared/content/portal/article/my/favorite/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedContentPortalFavoriteArticle),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
 }
 
 // GetArticleCache [免鉴权] 读取当前可见的已发布文章
@@ -867,6 +1214,42 @@ func (c *SharedContentPortalHTTPClientImpl) GetAuthorCache(ctx context.Context, 
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetMyArticleFavoriteStatus [免权限] 查询本人对文章的互动状态（favorite）
+func (c *SharedContentPortalHTTPClientImpl) GetMyArticleFavoriteStatus(ctx context.Context, in *ArticleInteractionRequest, opts ...http.CallOption) (*ArticleInteractionStatus, error) {
+	var out ArticleInteractionStatus
+	pattern := "/api/shared/content/portal/article/my/favorite/has"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedContentPortalGetMyArticleFavoriteStatus),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetMyArticleLikeStatus [免权限] 查询本人对文章的互动状态（like）
+func (c *SharedContentPortalHTTPClientImpl) GetMyArticleLikeStatus(ctx context.Context, in *ArticleInteractionRequest, opts ...http.CallOption) (*ArticleInteractionStatus, error) {
+	var out ArticleInteractionStatus
+	pattern := "/api/shared/content/portal/article/my/like/has"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedContentPortalGetMyArticleLikeStatus),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -975,7 +1358,7 @@ func (c *SharedContentPortalHTTPClientImpl) GetTagCache(ctx context.Context, in 
 	return &out, nil
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *SharedContentPortalHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/shared/content/portal/health"
@@ -986,6 +1369,24 @@ func (c *SharedContentPortalHTTPClientImpl) Health(ctx context.Context, in *empt
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// LikeArticle [免权限] 设置本人对文章的互动状态（like）
+func (c *SharedContentPortalHTTPClientImpl) LikeArticle(ctx context.Context, in *ArticleInteractionRequest, opts ...http.CallOption) (*ArticleInteractionStatus, error) {
+	var out ArticleInteractionStatus
+	pattern := "/api/shared/content/portal/article/my/like/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedContentPortalLikeArticle),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1010,7 +1411,7 @@ func (c *SharedContentPortalHTTPClientImpl) ListArticle(ctx context.Context, in 
 	return &out, nil
 }
 
-// ListAuthor 获取作者列表
+// ListAuthor [免鉴权] 获取作者列表
 func (c *SharedContentPortalHTTPClientImpl) ListAuthor(ctx context.Context, in *ListAuthorPortalRequest, opts ...http.CallOption) (*AuthorPortalListReply, error) {
 	var out AuthorPortalListReply
 	pattern := "/api/shared/content/portal/author/list"
@@ -1019,6 +1420,42 @@ func (c *SharedContentPortalHTTPClientImpl) ListAuthor(ctx context.Context, in *
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedContentPortalListAuthor),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListMyFavoriteArticles [免权限] 获取本人互动过的文章列表（favorite）
+func (c *SharedContentPortalHTTPClientImpl) ListMyFavoriteArticles(ctx context.Context, in *PublishedListArticlePortalRequest, opts ...http.CallOption) (*PublishedArticlePortalListReply, error) {
+	var out PublishedArticlePortalListReply
+	pattern := "/api/shared/content/portal/article/my/favorite/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedContentPortalListMyFavoriteArticles),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListMyLikedArticles [免权限] 获取本人互动过的文章列表（like）
+func (c *SharedContentPortalHTTPClientImpl) ListMyLikedArticles(ctx context.Context, in *PublishedListArticlePortalRequest, opts ...http.CallOption) (*PublishedArticlePortalListReply, error) {
+	var out PublishedArticlePortalListReply
+	pattern := "/api/shared/content/portal/article/my/like/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedContentPortalListMyLikedArticles),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1046,7 +1483,7 @@ func (c *SharedContentPortalHTTPClientImpl) ListPage(ctx context.Context, in *Pu
 	return &out, nil
 }
 
-// ListTag 获取标签列表
+// ListTag [免鉴权] 获取标签列表
 func (c *SharedContentPortalHTTPClientImpl) ListTag(ctx context.Context, in *ListTagPortalRequest, opts ...http.CallOption) (*TagPortalListReply, error) {
 	var out TagPortalListReply
 	pattern := "/api/shared/content/portal/tag/list"
@@ -1190,7 +1627,7 @@ func (c *SharedContentPortalHTTPClientImpl) QueryArticle(ctx context.Context, in
 	return &out, nil
 }
 
-// QueryAuthor 查询作者
+// QueryAuthor [免鉴权] 查询作者
 func (c *SharedContentPortalHTTPClientImpl) QueryAuthor(ctx context.Context, in *QueryAuthorPortalRequest, opts ...http.CallOption) (*AuthorPortalMultiReply, error) {
 	var out AuthorPortalMultiReply
 	pattern := "/api/shared/content/portal/author/query"
@@ -1226,7 +1663,7 @@ func (c *SharedContentPortalHTTPClientImpl) QueryPage(ctx context.Context, in *P
 	return &out, nil
 }
 
-// QueryTag 查询标签
+// QueryTag [免鉴权] 查询标签
 func (c *SharedContentPortalHTTPClientImpl) QueryTag(ctx context.Context, in *QueryTagPortalRequest, opts ...http.CallOption) (*TagPortalMultiReply, error) {
 	var out TagPortalMultiReply
 	pattern := "/api/shared/content/portal/tag/query"
@@ -1244,7 +1681,7 @@ func (c *SharedContentPortalHTTPClientImpl) QueryTag(ctx context.Context, in *Qu
 	return &out, nil
 }
 
-// TreeArticleCategory 获取树结构文章分类
+// TreeArticleCategory [免鉴权] 获取树结构文章分类
 func (c *SharedContentPortalHTTPClientImpl) TreeArticleCategory(ctx context.Context, in *TreeArticleCategoryRequest, opts ...http.CallOption) (*ArticleCategoryPortalTreeReply, error) {
 	var out ArticleCategoryPortalTreeReply
 	pattern := "/api/shared/content/portal/articleCategory/tree"
@@ -1295,7 +1732,7 @@ func (c *SharedContentPortalHTTPClientImpl) TreeCachePageCategory(ctx context.Co
 	return &out, nil
 }
 
-// TreePageCategory 获取树结构页面分类
+// TreePageCategory [免鉴权] 获取树结构页面分类
 func (c *SharedContentPortalHTTPClientImpl) TreePageCategory(ctx context.Context, in *TreePageCategoryRequest, opts ...http.CallOption) (*PageCategoryPortalTreeReply, error) {
 	var out PageCategoryPortalTreeReply
 	pattern := "/api/shared/content/portal/pageCategory/tree"
@@ -1306,6 +1743,42 @@ func (c *SharedContentPortalHTTPClientImpl) TreePageCategory(ctx context.Context
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// UnfavoriteArticle [免权限] 取消本人对文章的互动状态（favorite）
+func (c *SharedContentPortalHTTPClientImpl) UnfavoriteArticle(ctx context.Context, in *ArticleInteractionRequest, opts ...http.CallOption) (*ArticleInteractionStatus, error) {
+	var out ArticleInteractionStatus
+	pattern := "/api/shared/content/portal/article/my/favorite/del"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedContentPortalUnfavoriteArticle),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// UnlikeArticle [免权限] 取消本人对文章的互动状态（like）
+func (c *SharedContentPortalHTTPClientImpl) UnlikeArticle(ctx context.Context, in *ArticleInteractionRequest, opts ...http.CallOption) (*ArticleInteractionStatus, error) {
+	var out ArticleInteractionStatus
+	pattern := "/api/shared/content/portal/article/my/like/del"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedContentPortalUnlikeArticle),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

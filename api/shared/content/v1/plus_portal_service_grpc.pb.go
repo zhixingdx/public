@@ -8,7 +8,6 @@ package content
 
 import (
 	context "context"
-	v11 "github.com/zhixingdx/public/api/apicommon/v1"
 	v1 "github.com/zhixingdx/public/api/shared/comment/v1"
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
@@ -28,14 +27,6 @@ const (
 	SharedContentPortalPlus_ReplyContentComment_FullMethodName    = "/api.shared.content.SharedContentPortalPlus/ReplyContentComment"
 	SharedContentPortalPlus_EditMyContentComment_FullMethodName   = "/api.shared.content.SharedContentPortalPlus/EditMyContentComment"
 	SharedContentPortalPlus_DeleteMyContentComment_FullMethodName = "/api.shared.content.SharedContentPortalPlus/DeleteMyContentComment"
-	SharedContentPortalPlus_LikeArticle_FullMethodName            = "/api.shared.content.SharedContentPortalPlus/LikeArticle"
-	SharedContentPortalPlus_UnLikeArticle_FullMethodName          = "/api.shared.content.SharedContentPortalPlus/UnLikeArticle"
-	SharedContentPortalPlus_GetMyLikeArticles_FullMethodName      = "/api.shared.content.SharedContentPortalPlus/GetMyLikeArticles"
-	SharedContentPortalPlus_MyIsLikeArticles_FullMethodName       = "/api.shared.content.SharedContentPortalPlus/MyIsLikeArticles"
-	SharedContentPortalPlus_FavoriteArticle_FullMethodName        = "/api.shared.content.SharedContentPortalPlus/FavoriteArticle"
-	SharedContentPortalPlus_UnFavoriteArticle_FullMethodName      = "/api.shared.content.SharedContentPortalPlus/UnFavoriteArticle"
-	SharedContentPortalPlus_GetMyFavoriteArticles_FullMethodName  = "/api.shared.content.SharedContentPortalPlus/GetMyFavoriteArticles"
-	SharedContentPortalPlus_MyIsFavoriteArticles_FullMethodName   = "/api.shared.content.SharedContentPortalPlus/MyIsFavoriteArticles"
 )
 
 // SharedContentPortalPlusClient is the client API for SharedContentPortalPlus service.
@@ -48,30 +39,14 @@ type SharedContentPortalPlusClient interface {
 	ListContentComments(ctx context.Context, in *ListContentCommentsRequest, opts ...grpc.CallOption) (*v1.CommentPageReply, error)
 	// [免鉴权] 在内容对象公开可评时读取直接回复。
 	ListContentReplies(ctx context.Context, in *ListContentRepliesRequest, opts ...grpc.CallOption) (*v1.CommentPageReply, error)
-	// 登录用户对公开可评内容发表顶层评论。
+	// [免权限] 登录用户对公开可评内容发表顶层评论。
 	CreateContentComment(ctx context.Context, in *CreateContentCommentRequest, opts ...grpc.CallOption) (*v1.CommentMutationReply, error)
-	// 登录用户在同一内容对象下回复评论。
+	// [免权限] 登录用户在同一内容对象下回复评论。
 	ReplyContentComment(ctx context.Context, in *ReplyContentCommentRequest, opts ...grpc.CallOption) (*v1.CommentMutationReply, error)
-	// 登录用户按版本修改本人评论。
+	// [免权限] 登录用户按版本修改本人评论。
 	EditMyContentComment(ctx context.Context, in *EditMyContentCommentRequest, opts ...grpc.CallOption) (*v1.CommentMutationReply, error)
-	// 登录用户按版本擦除本人评论（评论关闭后仍可删除）。
+	// [免权限] 登录用户按版本擦除本人评论（评论关闭后仍可删除）。
 	DeleteMyContentComment(ctx context.Context, in *DeleteMyContentCommentRequest, opts ...grpc.CallOption) (*v1.CommentMutationReply, error)
-	// 点赞文章
-	LikeArticle(ctx context.Context, in *OneArticleRequest, opts ...grpc.CallOption) (*ArticleLikeDetailReply, error)
-	// 取消点赞文章
-	UnLikeArticle(ctx context.Context, in *OneArticleRequest, opts ...grpc.CallOption) (*v11.Bool, error)
-	// 获取我点赞的文章
-	GetMyLikeArticles(ctx context.Context, in *PublishedListArticlePortalRequest, opts ...grpc.CallOption) (*PublishedArticlePortalListReply, error)
-	// 根据文章 ids 判断我是否点赞
-	MyIsLikeArticles(ctx context.Context, in *MultiArticleRequest, opts ...grpc.CallOption) (*ArticleLikeMultiReply, error)
-	// 收藏文章
-	FavoriteArticle(ctx context.Context, in *OneArticleRequest, opts ...grpc.CallOption) (*ArticleFavoriteDetailReply, error)
-	// 取消收藏文章
-	UnFavoriteArticle(ctx context.Context, in *OneArticleRequest, opts ...grpc.CallOption) (*v11.Bool, error)
-	// 获取我收藏的文章
-	GetMyFavoriteArticles(ctx context.Context, in *PublishedListArticlePortalRequest, opts ...grpc.CallOption) (*PublishedArticlePortalListReply, error)
-	// 根据文章 ids 判断我是否收藏
-	MyIsFavoriteArticles(ctx context.Context, in *MultiArticleRequest, opts ...grpc.CallOption) (*ArticleFavoriteMultiReply, error)
 }
 
 type sharedContentPortalPlusClient struct {
@@ -152,86 +127,6 @@ func (c *sharedContentPortalPlusClient) DeleteMyContentComment(ctx context.Conte
 	return out, nil
 }
 
-func (c *sharedContentPortalPlusClient) LikeArticle(ctx context.Context, in *OneArticleRequest, opts ...grpc.CallOption) (*ArticleLikeDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ArticleLikeDetailReply)
-	err := c.cc.Invoke(ctx, SharedContentPortalPlus_LikeArticle_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedContentPortalPlusClient) UnLikeArticle(ctx context.Context, in *OneArticleRequest, opts ...grpc.CallOption) (*v11.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v11.Bool)
-	err := c.cc.Invoke(ctx, SharedContentPortalPlus_UnLikeArticle_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedContentPortalPlusClient) GetMyLikeArticles(ctx context.Context, in *PublishedListArticlePortalRequest, opts ...grpc.CallOption) (*PublishedArticlePortalListReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(PublishedArticlePortalListReply)
-	err := c.cc.Invoke(ctx, SharedContentPortalPlus_GetMyLikeArticles_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedContentPortalPlusClient) MyIsLikeArticles(ctx context.Context, in *MultiArticleRequest, opts ...grpc.CallOption) (*ArticleLikeMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ArticleLikeMultiReply)
-	err := c.cc.Invoke(ctx, SharedContentPortalPlus_MyIsLikeArticles_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedContentPortalPlusClient) FavoriteArticle(ctx context.Context, in *OneArticleRequest, opts ...grpc.CallOption) (*ArticleFavoriteDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ArticleFavoriteDetailReply)
-	err := c.cc.Invoke(ctx, SharedContentPortalPlus_FavoriteArticle_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedContentPortalPlusClient) UnFavoriteArticle(ctx context.Context, in *OneArticleRequest, opts ...grpc.CallOption) (*v11.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v11.Bool)
-	err := c.cc.Invoke(ctx, SharedContentPortalPlus_UnFavoriteArticle_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedContentPortalPlusClient) GetMyFavoriteArticles(ctx context.Context, in *PublishedListArticlePortalRequest, opts ...grpc.CallOption) (*PublishedArticlePortalListReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(PublishedArticlePortalListReply)
-	err := c.cc.Invoke(ctx, SharedContentPortalPlus_GetMyFavoriteArticles_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedContentPortalPlusClient) MyIsFavoriteArticles(ctx context.Context, in *MultiArticleRequest, opts ...grpc.CallOption) (*ArticleFavoriteMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ArticleFavoriteMultiReply)
-	err := c.cc.Invoke(ctx, SharedContentPortalPlus_MyIsFavoriteArticles_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 // SharedContentPortalPlusServer is the server API for SharedContentPortalPlus service.
 // All implementations must embed UnimplementedSharedContentPortalPlusServer
 // for forward compatibility.
@@ -242,30 +137,14 @@ type SharedContentPortalPlusServer interface {
 	ListContentComments(context.Context, *ListContentCommentsRequest) (*v1.CommentPageReply, error)
 	// [免鉴权] 在内容对象公开可评时读取直接回复。
 	ListContentReplies(context.Context, *ListContentRepliesRequest) (*v1.CommentPageReply, error)
-	// 登录用户对公开可评内容发表顶层评论。
+	// [免权限] 登录用户对公开可评内容发表顶层评论。
 	CreateContentComment(context.Context, *CreateContentCommentRequest) (*v1.CommentMutationReply, error)
-	// 登录用户在同一内容对象下回复评论。
+	// [免权限] 登录用户在同一内容对象下回复评论。
 	ReplyContentComment(context.Context, *ReplyContentCommentRequest) (*v1.CommentMutationReply, error)
-	// 登录用户按版本修改本人评论。
+	// [免权限] 登录用户按版本修改本人评论。
 	EditMyContentComment(context.Context, *EditMyContentCommentRequest) (*v1.CommentMutationReply, error)
-	// 登录用户按版本擦除本人评论（评论关闭后仍可删除）。
+	// [免权限] 登录用户按版本擦除本人评论（评论关闭后仍可删除）。
 	DeleteMyContentComment(context.Context, *DeleteMyContentCommentRequest) (*v1.CommentMutationReply, error)
-	// 点赞文章
-	LikeArticle(context.Context, *OneArticleRequest) (*ArticleLikeDetailReply, error)
-	// 取消点赞文章
-	UnLikeArticle(context.Context, *OneArticleRequest) (*v11.Bool, error)
-	// 获取我点赞的文章
-	GetMyLikeArticles(context.Context, *PublishedListArticlePortalRequest) (*PublishedArticlePortalListReply, error)
-	// 根据文章 ids 判断我是否点赞
-	MyIsLikeArticles(context.Context, *MultiArticleRequest) (*ArticleLikeMultiReply, error)
-	// 收藏文章
-	FavoriteArticle(context.Context, *OneArticleRequest) (*ArticleFavoriteDetailReply, error)
-	// 取消收藏文章
-	UnFavoriteArticle(context.Context, *OneArticleRequest) (*v11.Bool, error)
-	// 获取我收藏的文章
-	GetMyFavoriteArticles(context.Context, *PublishedListArticlePortalRequest) (*PublishedArticlePortalListReply, error)
-	// 根据文章 ids 判断我是否收藏
-	MyIsFavoriteArticles(context.Context, *MultiArticleRequest) (*ArticleFavoriteMultiReply, error)
 	mustEmbedUnimplementedSharedContentPortalPlusServer()
 }
 
@@ -296,30 +175,6 @@ func (UnimplementedSharedContentPortalPlusServer) EditMyContentComment(context.C
 }
 func (UnimplementedSharedContentPortalPlusServer) DeleteMyContentComment(context.Context, *DeleteMyContentCommentRequest) (*v1.CommentMutationReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method DeleteMyContentComment not implemented")
-}
-func (UnimplementedSharedContentPortalPlusServer) LikeArticle(context.Context, *OneArticleRequest) (*ArticleLikeDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method LikeArticle not implemented")
-}
-func (UnimplementedSharedContentPortalPlusServer) UnLikeArticle(context.Context, *OneArticleRequest) (*v11.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method UnLikeArticle not implemented")
-}
-func (UnimplementedSharedContentPortalPlusServer) GetMyLikeArticles(context.Context, *PublishedListArticlePortalRequest) (*PublishedArticlePortalListReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetMyLikeArticles not implemented")
-}
-func (UnimplementedSharedContentPortalPlusServer) MyIsLikeArticles(context.Context, *MultiArticleRequest) (*ArticleLikeMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MyIsLikeArticles not implemented")
-}
-func (UnimplementedSharedContentPortalPlusServer) FavoriteArticle(context.Context, *OneArticleRequest) (*ArticleFavoriteDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method FavoriteArticle not implemented")
-}
-func (UnimplementedSharedContentPortalPlusServer) UnFavoriteArticle(context.Context, *OneArticleRequest) (*v11.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method UnFavoriteArticle not implemented")
-}
-func (UnimplementedSharedContentPortalPlusServer) GetMyFavoriteArticles(context.Context, *PublishedListArticlePortalRequest) (*PublishedArticlePortalListReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetMyFavoriteArticles not implemented")
-}
-func (UnimplementedSharedContentPortalPlusServer) MyIsFavoriteArticles(context.Context, *MultiArticleRequest) (*ArticleFavoriteMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MyIsFavoriteArticles not implemented")
 }
 func (UnimplementedSharedContentPortalPlusServer) mustEmbedUnimplementedSharedContentPortalPlusServer() {
 }
@@ -469,150 +324,6 @@ func _SharedContentPortalPlus_DeleteMyContentComment_Handler(srv interface{}, ct
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedContentPortalPlus_LikeArticle_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneArticleRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedContentPortalPlusServer).LikeArticle(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedContentPortalPlus_LikeArticle_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedContentPortalPlusServer).LikeArticle(ctx, req.(*OneArticleRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedContentPortalPlus_UnLikeArticle_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneArticleRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedContentPortalPlusServer).UnLikeArticle(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedContentPortalPlus_UnLikeArticle_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedContentPortalPlusServer).UnLikeArticle(ctx, req.(*OneArticleRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedContentPortalPlus_GetMyLikeArticles_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(PublishedListArticlePortalRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedContentPortalPlusServer).GetMyLikeArticles(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedContentPortalPlus_GetMyLikeArticles_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedContentPortalPlusServer).GetMyLikeArticles(ctx, req.(*PublishedListArticlePortalRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedContentPortalPlus_MyIsLikeArticles_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiArticleRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedContentPortalPlusServer).MyIsLikeArticles(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedContentPortalPlus_MyIsLikeArticles_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedContentPortalPlusServer).MyIsLikeArticles(ctx, req.(*MultiArticleRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedContentPortalPlus_FavoriteArticle_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneArticleRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedContentPortalPlusServer).FavoriteArticle(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedContentPortalPlus_FavoriteArticle_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedContentPortalPlusServer).FavoriteArticle(ctx, req.(*OneArticleRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedContentPortalPlus_UnFavoriteArticle_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneArticleRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedContentPortalPlusServer).UnFavoriteArticle(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedContentPortalPlus_UnFavoriteArticle_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedContentPortalPlusServer).UnFavoriteArticle(ctx, req.(*OneArticleRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedContentPortalPlus_GetMyFavoriteArticles_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(PublishedListArticlePortalRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedContentPortalPlusServer).GetMyFavoriteArticles(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedContentPortalPlus_GetMyFavoriteArticles_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedContentPortalPlusServer).GetMyFavoriteArticles(ctx, req.(*PublishedListArticlePortalRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedContentPortalPlus_MyIsFavoriteArticles_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiArticleRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedContentPortalPlusServer).MyIsFavoriteArticles(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedContentPortalPlus_MyIsFavoriteArticles_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedContentPortalPlusServer).MyIsFavoriteArticles(ctx, req.(*MultiArticleRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 // SharedContentPortalPlus_ServiceDesc is the grpc.ServiceDesc for SharedContentPortalPlus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -647,38 +358,6 @@ var SharedContentPortalPlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DeleteMyContentComment",
 			Handler:    _SharedContentPortalPlus_DeleteMyContentComment_Handler,
-		},
-		{
-			MethodName: "LikeArticle",
-			Handler:    _SharedContentPortalPlus_LikeArticle_Handler,
-		},
-		{
-			MethodName: "UnLikeArticle",
-			Handler:    _SharedContentPortalPlus_UnLikeArticle_Handler,
-		},
-		{
-			MethodName: "GetMyLikeArticles",
-			Handler:    _SharedContentPortalPlus_GetMyLikeArticles_Handler,
-		},
-		{
-			MethodName: "MyIsLikeArticles",
-			Handler:    _SharedContentPortalPlus_MyIsLikeArticles_Handler,
-		},
-		{
-			MethodName: "FavoriteArticle",
-			Handler:    _SharedContentPortalPlus_FavoriteArticle_Handler,
-		},
-		{
-			MethodName: "UnFavoriteArticle",
-			Handler:    _SharedContentPortalPlus_UnFavoriteArticle_Handler,
-		},
-		{
-			MethodName: "GetMyFavoriteArticles",
-			Handler:    _SharedContentPortalPlus_GetMyFavoriteArticles_Handler,
-		},
-		{
-			MethodName: "MyIsFavoriteArticles",
-			Handler:    _SharedContentPortalPlus_MyIsFavoriteArticles_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

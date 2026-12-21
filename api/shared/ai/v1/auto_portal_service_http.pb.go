@@ -22,7 +22,7 @@ const _ = http.SupportPackageIsVersion3
 const OperationSharedAiPortalHealth = "/api.shared.ai.SharedAiPortal/Health"
 
 type SharedAiPortalHTTPServer interface {
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 }
 
@@ -51,7 +51,7 @@ func _SharedAiPortal_Health0_HTTP_Handler(srv SharedAiPortalHTTPServer) func(ctx
 }
 
 type SharedAiPortalHTTPClient interface {
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 }
 
@@ -63,7 +63,7 @@ func NewSharedAiPortalHTTPClient(client *http.Client) SharedAiPortalHTTPClient {
 	return &SharedAiPortalHTTPClientImpl{client}
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *SharedAiPortalHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/shared/ai/portal/health"

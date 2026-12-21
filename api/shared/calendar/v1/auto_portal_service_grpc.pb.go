@@ -31,7 +31,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedCalendarPortalClient interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 }
 
@@ -57,7 +57,7 @@ func (c *sharedCalendarPortalClient) Health(ctx context.Context, in *emptypb.Emp
 // All implementations must embed UnimplementedSharedCalendarPortalServer
 // for forward compatibility.
 type SharedCalendarPortalServer interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	mustEmbedUnimplementedSharedCalendarPortalServer()
 }

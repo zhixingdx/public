@@ -31,7 +31,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedMemberPortalClient interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 }
 
@@ -57,7 +57,7 @@ func (c *sharedMemberPortalClient) Health(ctx context.Context, in *emptypb.Empty
 // All implementations must embed UnimplementedSharedMemberPortalServer
 // for forward compatibility.
 type SharedMemberPortalServer interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	mustEmbedUnimplementedSharedMemberPortalServer()
 }

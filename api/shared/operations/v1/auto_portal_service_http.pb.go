@@ -48,7 +48,7 @@ type SharedOperationsPortalHTTPServer interface {
 	AccessibleListActivityCategory(context.Context, *EntryPage) (*ActivityCategoryPortalListReply, error)
 	// AccessibleQueryOneFormConf [免鉴权] 读取可访问的收集配置
 	AccessibleQueryOneFormConf(context.Context, *FormConfNameRequest) (*FormConfPortalDetailReply, error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// MyAddActivitySignups [免权限] 创建本人的活动报名
 	MyAddActivitySignups(context.Context, *AnswerInput) (*AnswerView, error)
@@ -429,7 +429,7 @@ type SharedOperationsPortalHTTPClient interface {
 	AccessibleListActivityCategory(ctx context.Context, req *EntryPage, opts ...http.CallOption) (rsp *ActivityCategoryPortalListReply, err error)
 	// AccessibleQueryOneFormConf [免鉴权] 读取可访问的收集配置
 	AccessibleQueryOneFormConf(ctx context.Context, req *FormConfNameRequest, opts ...http.CallOption) (rsp *FormConfPortalDetailReply, err error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// MyAddActivitySignups [免权限] 创建本人的活动报名
 	MyAddActivitySignups(ctx context.Context, req *AnswerInput, opts ...http.CallOption) (rsp *AnswerView, err error)
@@ -551,7 +551,7 @@ func (c *SharedOperationsPortalHTTPClientImpl) AccessibleQueryOneFormConf(ctx co
 	return &out, nil
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *SharedOperationsPortalHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/shared/operations/portal/health"

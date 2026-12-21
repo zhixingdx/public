@@ -57,7 +57,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseSubscriptionManageClient interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 添加订阅套餐
 	AddPlan(ctx context.Context, in *AddPlanRequest, opts ...grpc.CallOption) (*PlanDetailReply, error)
@@ -395,7 +395,7 @@ func (c *baseSubscriptionManageClient) ListUsageRecord(ctx context.Context, in *
 // All implementations must embed UnimplementedBaseSubscriptionManageServer
 // for forward compatibility.
 type BaseSubscriptionManageServer interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// 添加订阅套餐
 	AddPlan(context.Context, *AddPlanRequest) (*PlanDetailReply, error)

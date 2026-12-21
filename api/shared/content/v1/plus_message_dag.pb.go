@@ -836,6 +836,8 @@ type PublishedArticlePortalDetailReply struct {
 	AttachmentsLocal []*v1.FileAttachment `protobuf:"bytes,307,rep,name=attachmentsLocal,proto3" json:"attachmentsLocal,omitempty"`
 	// 统计信息
 	Count map[string]int64 `protobuf:"bytes,50,rep,name=count,proto3" json:"count,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
+	// 统计后端暂不可用，客户端隐藏计数。
+	CountsUnavailable bool `protobuf:"varint,51,opt,name=countsUnavailable,proto3" json:"countsUnavailable,omitempty"`
 	// 分类数据
 	ArticleCategories []*ArticleCategoryPortalDetailReply `protobuf:"bytes,581,rep,name=articleCategories,proto3" json:"articleCategories,omitempty"`
 	// 作者数据
@@ -1066,6 +1068,13 @@ func (x *PublishedArticlePortalDetailReply) GetCount() map[string]int64 {
 	return nil
 }
 
+func (x *PublishedArticlePortalDetailReply) GetCountsUnavailable() bool {
+	if x != nil {
+		return x.CountsUnavailable
+	}
+	return false
+}
+
 func (x *PublishedArticlePortalDetailReply) GetArticleCategories() []*ArticleCategoryPortalDetailReply {
 	if x != nil {
 		return x.ArticleCategories
@@ -1142,6 +1151,8 @@ type PublishedArticlePortalRowsItem struct {
 	SubTitleLocal *string `protobuf:"bytes,305,opt,name=subTitleLocal,proto3,oneof" json:"subTitleLocal,omitempty"`
 	// 统计信息
 	Count map[string]int64 `protobuf:"bytes,50,rep,name=count,proto3" json:"count,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
+	// 统计后端暂不可用，客户端隐藏计数。
+	CountsUnavailable bool `protobuf:"varint,51,opt,name=countsUnavailable,proto3" json:"countsUnavailable,omitempty"`
 	// 分类数据
 	ArticleCategories []*ArticleCategoryPortalDetailReply `protobuf:"bytes,581,rep,name=articleCategories,proto3" json:"articleCategories,omitempty"`
 	// 作者数据
@@ -1342,6 +1353,13 @@ func (x *PublishedArticlePortalRowsItem) GetCount() map[string]int64 {
 		return x.Count
 	}
 	return nil
+}
+
+func (x *PublishedArticlePortalRowsItem) GetCountsUnavailable() bool {
+	if x != nil {
+		return x.CountsUnavailable
+	}
+	return false
 }
 
 func (x *PublishedArticlePortalRowsItem) GetArticleCategories() []*ArticleCategoryPortalDetailReply {
@@ -4700,7 +4718,7 @@ const file_shared_content_v1_plus_message_dag_proto_rawDesc = "" +
 	"_titleLikeB\x0f\n" +
 	"\r_titleNotLikeB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xfa\v\n" +
+	"\t_pageSize\"\xa8\f\n" +
 	"!PublishedArticlePortalDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12%\n" +
 	"\vpublishTime\x18\x02 \x01(\x03H\x00R\vpublishTime\x88\x01\x01\x12$\n" +
@@ -4739,7 +4757,8 @@ const file_shared_content_v1_plus_message_dag_proto_rawDesc = "" +
 	"titleLocal\x12*\n" +
 	"\rsubTitleLocal\x18\xb1\x02 \x01(\tH\tR\rsubTitleLocal\x88\x01\x01\x12J\n" +
 	"\x10attachmentsLocal\x18\xb3\x02 \x03(\v2\x1d.api.apicommon.FileAttachmentR\x10attachmentsLocal\x12V\n" +
-	"\x05count\x182 \x03(\v2@.api.shared.content.PublishedArticlePortalDetailReply.CountEntryR\x05count\x12c\n" +
+	"\x05count\x182 \x03(\v2@.api.shared.content.PublishedArticlePortalDetailReply.CountEntryR\x05count\x12,\n" +
+	"\x11countsUnavailable\x183 \x01(\bR\x11countsUnavailable\x12c\n" +
 	"\x11articleCategories\x18\xc5\x04 \x03(\v24.api.shared.content.ArticleCategoryPortalDetailReplyR\x11articleCategories\x12F\n" +
 	"\aauthors\x18\xed\x04 \x03(\v2+.api.shared.content.AuthorPortalDetailReplyR\aauthors\x12\x1c\n" +
 	"\tversionID\x18& \x01(\tR\tversionID\x12\x1b\n" +
@@ -4760,7 +4779,8 @@ const file_shared_content_v1_plus_message_dag_proto_rawDesc = "" +
 	"\r_contentLocalB\x0f\n" +
 	"\r_summaryLocalB\r\n" +
 	"\v_coverLocalB\x10\n" +
-	"\x0e_subTitleLocal\"\xff\t\n" +
+	"\x0e_subTitleLocal\"\xad\n" +
+	"\n" +
 	"\x1ePublishedArticlePortalRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12%\n" +
 	"\vpublishTime\x18\x02 \x01(\x03H\x00R\vpublishTime\x88\x01\x01\x12$\n" +
@@ -4795,7 +4815,8 @@ const file_shared_content_v1_plus_message_dag_proto_rawDesc = "" +
 	"titleLocal\x18\xb0\x02 \x01(\tR\n" +
 	"titleLocal\x12*\n" +
 	"\rsubTitleLocal\x18\xb1\x02 \x01(\tH\aR\rsubTitleLocal\x88\x01\x01\x12S\n" +
-	"\x05count\x182 \x03(\v2=.api.shared.content.PublishedArticlePortalRowsItem.CountEntryR\x05count\x12c\n" +
+	"\x05count\x182 \x03(\v2=.api.shared.content.PublishedArticlePortalRowsItem.CountEntryR\x05count\x12,\n" +
+	"\x11countsUnavailable\x183 \x01(\bR\x11countsUnavailable\x12c\n" +
 	"\x11articleCategories\x18\xc5\x04 \x03(\v24.api.shared.content.ArticleCategoryPortalDetailReplyR\x11articleCategories\x12F\n" +
 	"\aauthors\x18\xed\x04 \x03(\v2+.api.shared.content.AuthorPortalDetailReplyR\aauthors\x12\x1c\n" +
 	"\tversionID\x18& \x01(\tR\tversionID\x12\x1b\n" +

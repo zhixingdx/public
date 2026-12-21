@@ -22,7 +22,7 @@ const _ = http.SupportPackageIsVersion3
 const OperationSharedPaymentManageHealth = "/api.shared.payment.SharedPaymentManage/Health"
 
 type SharedPaymentManageHTTPServer interface {
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 }
 
@@ -51,7 +51,7 @@ func _SharedPaymentManage_Health1_HTTP_Handler(srv SharedPaymentManageHTTPServer
 }
 
 type SharedPaymentManageHTTPClient interface {
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 }
 
@@ -63,7 +63,7 @@ func NewSharedPaymentManageHTTPClient(client *http.Client) SharedPaymentManageHT
 	return &SharedPaymentManageHTTPClientImpl{client}
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *SharedPaymentManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/shared/payment/manage/health"

@@ -39,7 +39,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseOntologyPortalClient interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 添加私有本体目录
 	AddPrivateCatalog(ctx context.Context, in *AddPrivateCatalogRequest, opts ...grpc.CallOption) (*PrivateCatalogPortalDetailReply, error)
@@ -161,7 +161,7 @@ func (c *baseOntologyPortalClient) ListPrivateDomain(ctx context.Context, in *Li
 // All implementations must embed UnimplementedBaseOntologyPortalServer
 // for forward compatibility.
 type BaseOntologyPortalServer interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// 添加私有本体目录
 	AddPrivateCatalog(context.Context, *AddPrivateCatalogRequest) (*PrivateCatalogPortalDetailReply, error)

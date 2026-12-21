@@ -64,7 +64,7 @@ type SharedFacilityManageHTTPServer interface {
 	EditBuilding(context.Context, *EditBuildingRequest) (*BuildingDetailReply, error)
 	// EditRoom 编辑房间
 	EditRoom(context.Context, *EditRoomRequest) (*RoomDetailReply, error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListBuilding 获取楼栋列表
 	ListBuilding(context.Context, *ListBuildingRequest) (*BuildingListReply, error)
@@ -533,7 +533,7 @@ type SharedFacilityManageHTTPClient interface {
 	EditBuilding(ctx context.Context, req *EditBuildingRequest, opts ...http.CallOption) (rsp *BuildingDetailReply, err error)
 	// EditRoom 编辑房间
 	EditRoom(ctx context.Context, req *EditRoomRequest, opts ...http.CallOption) (rsp *RoomDetailReply, err error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListBuilding 获取楼栋列表
 	ListBuilding(ctx context.Context, req *ListBuildingRequest, opts ...http.CallOption) (rsp *BuildingListReply, err error)
@@ -757,7 +757,7 @@ func (c *SharedFacilityManageHTTPClientImpl) EditRoom(ctx context.Context, in *E
 	return &out, nil
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *SharedFacilityManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/shared/facility/manage/health"

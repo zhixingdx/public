@@ -113,7 +113,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseTenantManageClient interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 获取协作关系审批节点详情
 	DetailCoopRelationApproval(ctx context.Context, in *OneCoopRelationApprovalRequest, opts ...grpc.CallOption) (*CoopRelationApprovalDetailReply, error)
@@ -1123,7 +1123,7 @@ func (c *baseTenantManageClient) SearchTenant(ctx context.Context, in *SearchTen
 // All implementations must embed UnimplementedBaseTenantManageServer
 // for forward compatibility.
 type BaseTenantManageServer interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// 获取协作关系审批节点详情
 	DetailCoopRelationApproval(context.Context, *OneCoopRelationApprovalRequest) (*CoopRelationApprovalDetailReply, error)

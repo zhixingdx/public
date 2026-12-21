@@ -228,6 +228,8 @@ message PublishedArticlePortalDetailReply {
   repeated api.apicommon.FileAttachment attachmentsLocal = 307;
   // 统计信息
   map<string, int64> count = 50;
+  // 统计后端暂不可用，客户端隐藏计数。
+  bool countsUnavailable = 51;
 
   // 边
 
@@ -287,6 +289,8 @@ message PublishedArticlePortalRowsItem {
   optional string subTitleLocal = 305;
   // 统计信息
   map<string, int64> count = 50;
+  // 统计后端暂不可用，客户端隐藏计数。
+  bool countsUnavailable = 51;
 
   // 边
 

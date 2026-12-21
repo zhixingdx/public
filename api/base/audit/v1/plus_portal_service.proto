@@ -23,7 +23,7 @@ service BaseAuditPortalPlus {
       body : "*"
     };
   }
-  // [免权限] 只允许租户HTTP授权回读。
+  // 校验租户员工操作权限并记录访问结果后回读审计正文。
   rpc ReadPayload(PortalReadPayloadRequest) returns (PayloadReply) {
     option (google.api.http) = {
       post : "/api/base/audit/portal/plus/record/readPayload"

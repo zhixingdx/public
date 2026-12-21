@@ -153,7 +153,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedAiManageClient interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 恢复Agent归档
 	RestoreAgent(ctx context.Context, in *RestoreAgentRequest, opts ...grpc.CallOption) (*AgentDetailReply, error)
@@ -1643,7 +1643,7 @@ func (c *sharedAiManageClient) DisableVoiceTone(ctx context.Context, in *MultiVo
 // All implementations must embed UnimplementedSharedAiManageServer
 // for forward compatibility.
 type SharedAiManageServer interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// 恢复Agent归档
 	RestoreAgent(context.Context, *RestoreAgentRequest) (*AgentDetailReply, error)

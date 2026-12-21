@@ -109,7 +109,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseDatasetManageClient interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 获取数据对象详情
 	DetailDataObject(ctx context.Context, in *OneDataObjectRequest, opts ...grpc.CallOption) (*DataObjectDetailReply, error)
@@ -1071,7 +1071,7 @@ func (c *baseDatasetManageClient) EditSchemaVersionMetadata(ctx context.Context,
 // All implementations must embed UnimplementedBaseDatasetManageServer
 // for forward compatibility.
 type BaseDatasetManageServer interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// 获取数据对象详情
 	DetailDataObject(context.Context, *OneDataObjectRequest) (*DataObjectDetailReply, error)

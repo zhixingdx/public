@@ -175,7 +175,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedFrontendManageClient interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 恢复App归档
 	RestoreApp(ctx context.Context, in *RestoreAppRequest, opts ...grpc.CallOption) (*AppDetailReply, error)
@@ -1929,7 +1929,7 @@ func (c *sharedFrontendManageClient) EditViewVersionMetadata(ctx context.Context
 // All implementations must embed UnimplementedSharedFrontendManageServer
 // for forward compatibility.
 type SharedFrontendManageServer interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// 恢复App归档
 	RestoreApp(context.Context, *RestoreAppRequest) (*AppDetailReply, error)

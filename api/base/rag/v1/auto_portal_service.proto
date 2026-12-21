@@ -12,7 +12,7 @@ option go_package = "github.com/zhixingdx/public/api/base/rag/v1;rag";
 option java_multiple_files = true;
 option java_package = "api.base.rag";
 service BaseRagPortal {
-  // 健康检查 Health
+  // [免鉴权] 健康检查 Health
   rpc Health(google.protobuf.Empty) returns (api.apicommon.Bool) {
     option (google.api.http) = {get: "/api/base/rag/portal/health"};
   }

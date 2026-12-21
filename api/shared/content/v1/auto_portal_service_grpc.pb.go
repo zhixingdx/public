@@ -24,43 +24,54 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SharedContentPortal_Health_FullMethodName                     = "/api.shared.content.SharedContentPortal/Health"
-	SharedContentPortal_QueryArticle_FullMethodName               = "/api.shared.content.SharedContentPortal/QueryArticle"
-	SharedContentPortal_ListArticle_FullMethodName                = "/api.shared.content.SharedContentPortal/ListArticle"
-	SharedContentPortal_GetArticleCache_FullMethodName            = "/api.shared.content.SharedContentPortal/GetArticleCache"
-	SharedContentPortal_MGetArticleCache_FullMethodName           = "/api.shared.content.SharedContentPortal/MGetArticleCache"
-	SharedContentPortal_TreeArticleCategory_FullMethodName        = "/api.shared.content.SharedContentPortal/TreeArticleCategory"
-	SharedContentPortal_TreeCacheArticleCategory_FullMethodName   = "/api.shared.content.SharedContentPortal/TreeCacheArticleCategory"
-	SharedContentPortal_GetArticleCategoryCache_FullMethodName    = "/api.shared.content.SharedContentPortal/GetArticleCategoryCache"
-	SharedContentPortal_MGetArticleCategoryCache_FullMethodName   = "/api.shared.content.SharedContentPortal/MGetArticleCategoryCache"
-	SharedContentPortal_GetArticleCategoryAllCache_FullMethodName = "/api.shared.content.SharedContentPortal/GetArticleCategoryAllCache"
-	SharedContentPortal_QueryAuthor_FullMethodName                = "/api.shared.content.SharedContentPortal/QueryAuthor"
-	SharedContentPortal_ListAuthor_FullMethodName                 = "/api.shared.content.SharedContentPortal/ListAuthor"
-	SharedContentPortal_GetAuthorCache_FullMethodName             = "/api.shared.content.SharedContentPortal/GetAuthorCache"
-	SharedContentPortal_MGetAuthorCache_FullMethodName            = "/api.shared.content.SharedContentPortal/MGetAuthorCache"
-	SharedContentPortal_GetAuthorAllCache_FullMethodName          = "/api.shared.content.SharedContentPortal/GetAuthorAllCache"
-	SharedContentPortal_QueryPage_FullMethodName                  = "/api.shared.content.SharedContentPortal/QueryPage"
-	SharedContentPortal_ListPage_FullMethodName                   = "/api.shared.content.SharedContentPortal/ListPage"
-	SharedContentPortal_GetPageCache_FullMethodName               = "/api.shared.content.SharedContentPortal/GetPageCache"
-	SharedContentPortal_MGetPageCache_FullMethodName              = "/api.shared.content.SharedContentPortal/MGetPageCache"
-	SharedContentPortal_GetPageCacheByPath_FullMethodName         = "/api.shared.content.SharedContentPortal/GetPageCacheByPath"
-	SharedContentPortal_TreePageCategory_FullMethodName           = "/api.shared.content.SharedContentPortal/TreePageCategory"
-	SharedContentPortal_TreeCachePageCategory_FullMethodName      = "/api.shared.content.SharedContentPortal/TreeCachePageCategory"
-	SharedContentPortal_GetPageCategoryCache_FullMethodName       = "/api.shared.content.SharedContentPortal/GetPageCategoryCache"
-	SharedContentPortal_MGetPageCategoryCache_FullMethodName      = "/api.shared.content.SharedContentPortal/MGetPageCategoryCache"
-	SharedContentPortal_GetPageCategoryAllCache_FullMethodName    = "/api.shared.content.SharedContentPortal/GetPageCategoryAllCache"
-	SharedContentPortal_QueryTag_FullMethodName                   = "/api.shared.content.SharedContentPortal/QueryTag"
-	SharedContentPortal_ListTag_FullMethodName                    = "/api.shared.content.SharedContentPortal/ListTag"
-	SharedContentPortal_GetTagCache_FullMethodName                = "/api.shared.content.SharedContentPortal/GetTagCache"
-	SharedContentPortal_MGetTagCache_FullMethodName               = "/api.shared.content.SharedContentPortal/MGetTagCache"
-	SharedContentPortal_GetTagAllCache_FullMethodName             = "/api.shared.content.SharedContentPortal/GetTagAllCache"
+	SharedContentPortal_Health_FullMethodName                            = "/api.shared.content.SharedContentPortal/Health"
+	SharedContentPortal_QueryArticle_FullMethodName                      = "/api.shared.content.SharedContentPortal/QueryArticle"
+	SharedContentPortal_ListArticle_FullMethodName                       = "/api.shared.content.SharedContentPortal/ListArticle"
+	SharedContentPortal_GetArticleCache_FullMethodName                   = "/api.shared.content.SharedContentPortal/GetArticleCache"
+	SharedContentPortal_MGetArticleCache_FullMethodName                  = "/api.shared.content.SharedContentPortal/MGetArticleCache"
+	SharedContentPortal_FavoriteArticle_FullMethodName                   = "/api.shared.content.SharedContentPortal/FavoriteArticle"
+	SharedContentPortal_UnfavoriteArticle_FullMethodName                 = "/api.shared.content.SharedContentPortal/UnfavoriteArticle"
+	SharedContentPortal_GetMyArticleFavoriteStatus_FullMethodName        = "/api.shared.content.SharedContentPortal/GetMyArticleFavoriteStatus"
+	SharedContentPortal_BatchGetMyArticleFavoriteStatuses_FullMethodName = "/api.shared.content.SharedContentPortal/BatchGetMyArticleFavoriteStatuses"
+	SharedContentPortal_ListMyFavoriteArticles_FullMethodName            = "/api.shared.content.SharedContentPortal/ListMyFavoriteArticles"
+	SharedContentPortal_LikeArticle_FullMethodName                       = "/api.shared.content.SharedContentPortal/LikeArticle"
+	SharedContentPortal_UnlikeArticle_FullMethodName                     = "/api.shared.content.SharedContentPortal/UnlikeArticle"
+	SharedContentPortal_GetMyArticleLikeStatus_FullMethodName            = "/api.shared.content.SharedContentPortal/GetMyArticleLikeStatus"
+	SharedContentPortal_BatchGetMyArticleLikeStatuses_FullMethodName     = "/api.shared.content.SharedContentPortal/BatchGetMyArticleLikeStatuses"
+	SharedContentPortal_ListMyLikedArticles_FullMethodName               = "/api.shared.content.SharedContentPortal/ListMyLikedArticles"
+	SharedContentPortal_BatchGetMyArticleInteractions_FullMethodName     = "/api.shared.content.SharedContentPortal/BatchGetMyArticleInteractions"
+	SharedContentPortal_TreeArticleCategory_FullMethodName               = "/api.shared.content.SharedContentPortal/TreeArticleCategory"
+	SharedContentPortal_TreeCacheArticleCategory_FullMethodName          = "/api.shared.content.SharedContentPortal/TreeCacheArticleCategory"
+	SharedContentPortal_GetArticleCategoryCache_FullMethodName           = "/api.shared.content.SharedContentPortal/GetArticleCategoryCache"
+	SharedContentPortal_MGetArticleCategoryCache_FullMethodName          = "/api.shared.content.SharedContentPortal/MGetArticleCategoryCache"
+	SharedContentPortal_GetArticleCategoryAllCache_FullMethodName        = "/api.shared.content.SharedContentPortal/GetArticleCategoryAllCache"
+	SharedContentPortal_QueryAuthor_FullMethodName                       = "/api.shared.content.SharedContentPortal/QueryAuthor"
+	SharedContentPortal_ListAuthor_FullMethodName                        = "/api.shared.content.SharedContentPortal/ListAuthor"
+	SharedContentPortal_GetAuthorCache_FullMethodName                    = "/api.shared.content.SharedContentPortal/GetAuthorCache"
+	SharedContentPortal_MGetAuthorCache_FullMethodName                   = "/api.shared.content.SharedContentPortal/MGetAuthorCache"
+	SharedContentPortal_GetAuthorAllCache_FullMethodName                 = "/api.shared.content.SharedContentPortal/GetAuthorAllCache"
+	SharedContentPortal_QueryPage_FullMethodName                         = "/api.shared.content.SharedContentPortal/QueryPage"
+	SharedContentPortal_ListPage_FullMethodName                          = "/api.shared.content.SharedContentPortal/ListPage"
+	SharedContentPortal_GetPageCache_FullMethodName                      = "/api.shared.content.SharedContentPortal/GetPageCache"
+	SharedContentPortal_MGetPageCache_FullMethodName                     = "/api.shared.content.SharedContentPortal/MGetPageCache"
+	SharedContentPortal_GetPageCacheByPath_FullMethodName                = "/api.shared.content.SharedContentPortal/GetPageCacheByPath"
+	SharedContentPortal_TreePageCategory_FullMethodName                  = "/api.shared.content.SharedContentPortal/TreePageCategory"
+	SharedContentPortal_TreeCachePageCategory_FullMethodName             = "/api.shared.content.SharedContentPortal/TreeCachePageCategory"
+	SharedContentPortal_GetPageCategoryCache_FullMethodName              = "/api.shared.content.SharedContentPortal/GetPageCategoryCache"
+	SharedContentPortal_MGetPageCategoryCache_FullMethodName             = "/api.shared.content.SharedContentPortal/MGetPageCategoryCache"
+	SharedContentPortal_GetPageCategoryAllCache_FullMethodName           = "/api.shared.content.SharedContentPortal/GetPageCategoryAllCache"
+	SharedContentPortal_QueryTag_FullMethodName                          = "/api.shared.content.SharedContentPortal/QueryTag"
+	SharedContentPortal_ListTag_FullMethodName                           = "/api.shared.content.SharedContentPortal/ListTag"
+	SharedContentPortal_GetTagCache_FullMethodName                       = "/api.shared.content.SharedContentPortal/GetTagCache"
+	SharedContentPortal_MGetTagCache_FullMethodName                      = "/api.shared.content.SharedContentPortal/MGetTagCache"
+	SharedContentPortal_GetTagAllCache_FullMethodName                    = "/api.shared.content.SharedContentPortal/GetTagAllCache"
 )
 
 // SharedContentPortalClient is the client API for SharedContentPortal service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedContentPortalClient interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// [免鉴权] 读取当前可见的已发布文章
 	QueryArticle(ctx context.Context, in *PublishedQueryArticlePortalRequest, opts ...grpc.CallOption) (*PublishedArticlePortalRowsReply, error)
@@ -70,7 +81,29 @@ type SharedContentPortalClient interface {
 	GetArticleCache(ctx context.Context, in *OneArticleRequest, opts ...grpc.CallOption) (*PublishedArticlePortalDetailReply, error)
 	// [免鉴权] 读取当前可见的已发布文章
 	MGetArticleCache(ctx context.Context, in *MultiArticleRequest, opts ...grpc.CallOption) (*PublishedArticlePortalMultiReply, error)
-	// 获取树结构文章分类
+	// [免权限] 设置本人对文章的互动状态（favorite）
+	FavoriteArticle(ctx context.Context, in *ArticleInteractionRequest, opts ...grpc.CallOption) (*ArticleInteractionStatus, error)
+	// [免权限] 取消本人对文章的互动状态（favorite）
+	UnfavoriteArticle(ctx context.Context, in *ArticleInteractionRequest, opts ...grpc.CallOption) (*ArticleInteractionStatus, error)
+	// [免权限] 查询本人对文章的互动状态（favorite）
+	GetMyArticleFavoriteStatus(ctx context.Context, in *ArticleInteractionRequest, opts ...grpc.CallOption) (*ArticleInteractionStatus, error)
+	// [免权限] 批量查询本人对文章的互动状态（favorite）
+	BatchGetMyArticleFavoriteStatuses(ctx context.Context, in *ArticleInteractionsRequest, opts ...grpc.CallOption) (*ArticleInteractionStatuses, error)
+	// [免权限] 获取本人互动过的文章列表（favorite）
+	ListMyFavoriteArticles(ctx context.Context, in *PublishedListArticlePortalRequest, opts ...grpc.CallOption) (*PublishedArticlePortalListReply, error)
+	// [免权限] 设置本人对文章的互动状态（like）
+	LikeArticle(ctx context.Context, in *ArticleInteractionRequest, opts ...grpc.CallOption) (*ArticleInteractionStatus, error)
+	// [免权限] 取消本人对文章的互动状态（like）
+	UnlikeArticle(ctx context.Context, in *ArticleInteractionRequest, opts ...grpc.CallOption) (*ArticleInteractionStatus, error)
+	// [免权限] 查询本人对文章的互动状态（like）
+	GetMyArticleLikeStatus(ctx context.Context, in *ArticleInteractionRequest, opts ...grpc.CallOption) (*ArticleInteractionStatus, error)
+	// [免权限] 批量查询本人对文章的互动状态（like）
+	BatchGetMyArticleLikeStatuses(ctx context.Context, in *ArticleInteractionsRequest, opts ...grpc.CallOption) (*ArticleInteractionStatuses, error)
+	// [免权限] 获取本人互动过的文章列表（like）
+	ListMyLikedArticles(ctx context.Context, in *PublishedListArticlePortalRequest, opts ...grpc.CallOption) (*PublishedArticlePortalListReply, error)
+	// [免权限] 批量查询本人对文章的互动状态
+	BatchGetMyArticleInteractions(ctx context.Context, in *ArticleInteractionsRequest, opts ...grpc.CallOption) (*ArticleInteractionSets, error)
+	// [免鉴权] 获取树结构文章分类
 	TreeArticleCategory(ctx context.Context, in *TreeArticleCategoryRequest, opts ...grpc.CallOption) (*ArticleCategoryPortalTreeReply, error)
 	// [免鉴权] 获取树结构缓存文章分类
 	TreeCacheArticleCategory(ctx context.Context, in *TreeArticleCategoryRequest, opts ...grpc.CallOption) (*ArticleCategoryPortalTreeReply, error)
@@ -80,9 +113,9 @@ type SharedContentPortalClient interface {
 	MGetArticleCategoryCache(ctx context.Context, in *MultiArticleCategoryRequest, opts ...grpc.CallOption) (*ArticleCategoryPortalMultiReply, error)
 	// [免鉴权] 获取文章分类所有缓存
 	GetArticleCategoryAllCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*ArticleCategoryPortalMultiReply, error)
-	// 查询作者
+	// [免鉴权] 查询作者
 	QueryAuthor(ctx context.Context, in *QueryAuthorPortalRequest, opts ...grpc.CallOption) (*AuthorPortalMultiReply, error)
-	// 获取作者列表
+	// [免鉴权] 获取作者列表
 	ListAuthor(ctx context.Context, in *ListAuthorPortalRequest, opts ...grpc.CallOption) (*AuthorPortalListReply, error)
 	// [免鉴权] 获取作者详情缓存
 	GetAuthorCache(ctx context.Context, in *OneAuthorRequest, opts ...grpc.CallOption) (*AuthorPortalDetailReply, error)
@@ -100,7 +133,7 @@ type SharedContentPortalClient interface {
 	MGetPageCache(ctx context.Context, in *MultiPageRequest, opts ...grpc.CallOption) (*PublishedPagePortalMultiReply, error)
 	// [免鉴权] 读取当前可见的已发布页面
 	GetPageCacheByPath(ctx context.Context, in *OnePageByPathRequest, opts ...grpc.CallOption) (*PublishedPagePortalDetailReply, error)
-	// 获取树结构页面分类
+	// [免鉴权] 获取树结构页面分类
 	TreePageCategory(ctx context.Context, in *TreePageCategoryRequest, opts ...grpc.CallOption) (*PageCategoryPortalTreeReply, error)
 	// [免鉴权] 获取树结构缓存页面分类
 	TreeCachePageCategory(ctx context.Context, in *TreePageCategoryRequest, opts ...grpc.CallOption) (*PageCategoryPortalTreeReply, error)
@@ -110,9 +143,9 @@ type SharedContentPortalClient interface {
 	MGetPageCategoryCache(ctx context.Context, in *MultiPageCategoryRequest, opts ...grpc.CallOption) (*PageCategoryPortalMultiReply, error)
 	// [免鉴权] 获取页面分类所有缓存
 	GetPageCategoryAllCache(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*PageCategoryPortalMultiReply, error)
-	// 查询标签
+	// [免鉴权] 查询标签
 	QueryTag(ctx context.Context, in *QueryTagPortalRequest, opts ...grpc.CallOption) (*TagPortalMultiReply, error)
-	// 获取标签列表
+	// [免鉴权] 获取标签列表
 	ListTag(ctx context.Context, in *ListTagPortalRequest, opts ...grpc.CallOption) (*TagPortalListReply, error)
 	// [免鉴权] 获取标签详情缓存
 	GetTagCache(ctx context.Context, in *OneTagRequest, opts ...grpc.CallOption) (*TagPortalDetailReply, error)
@@ -174,6 +207,116 @@ func (c *sharedContentPortalClient) MGetArticleCache(ctx context.Context, in *Mu
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(PublishedArticlePortalMultiReply)
 	err := c.cc.Invoke(ctx, SharedContentPortal_MGetArticleCache_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentPortalClient) FavoriteArticle(ctx context.Context, in *ArticleInteractionRequest, opts ...grpc.CallOption) (*ArticleInteractionStatus, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ArticleInteractionStatus)
+	err := c.cc.Invoke(ctx, SharedContentPortal_FavoriteArticle_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentPortalClient) UnfavoriteArticle(ctx context.Context, in *ArticleInteractionRequest, opts ...grpc.CallOption) (*ArticleInteractionStatus, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ArticleInteractionStatus)
+	err := c.cc.Invoke(ctx, SharedContentPortal_UnfavoriteArticle_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentPortalClient) GetMyArticleFavoriteStatus(ctx context.Context, in *ArticleInteractionRequest, opts ...grpc.CallOption) (*ArticleInteractionStatus, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ArticleInteractionStatus)
+	err := c.cc.Invoke(ctx, SharedContentPortal_GetMyArticleFavoriteStatus_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentPortalClient) BatchGetMyArticleFavoriteStatuses(ctx context.Context, in *ArticleInteractionsRequest, opts ...grpc.CallOption) (*ArticleInteractionStatuses, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ArticleInteractionStatuses)
+	err := c.cc.Invoke(ctx, SharedContentPortal_BatchGetMyArticleFavoriteStatuses_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentPortalClient) ListMyFavoriteArticles(ctx context.Context, in *PublishedListArticlePortalRequest, opts ...grpc.CallOption) (*PublishedArticlePortalListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PublishedArticlePortalListReply)
+	err := c.cc.Invoke(ctx, SharedContentPortal_ListMyFavoriteArticles_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentPortalClient) LikeArticle(ctx context.Context, in *ArticleInteractionRequest, opts ...grpc.CallOption) (*ArticleInteractionStatus, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ArticleInteractionStatus)
+	err := c.cc.Invoke(ctx, SharedContentPortal_LikeArticle_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentPortalClient) UnlikeArticle(ctx context.Context, in *ArticleInteractionRequest, opts ...grpc.CallOption) (*ArticleInteractionStatus, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ArticleInteractionStatus)
+	err := c.cc.Invoke(ctx, SharedContentPortal_UnlikeArticle_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentPortalClient) GetMyArticleLikeStatus(ctx context.Context, in *ArticleInteractionRequest, opts ...grpc.CallOption) (*ArticleInteractionStatus, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ArticleInteractionStatus)
+	err := c.cc.Invoke(ctx, SharedContentPortal_GetMyArticleLikeStatus_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentPortalClient) BatchGetMyArticleLikeStatuses(ctx context.Context, in *ArticleInteractionsRequest, opts ...grpc.CallOption) (*ArticleInteractionStatuses, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ArticleInteractionStatuses)
+	err := c.cc.Invoke(ctx, SharedContentPortal_BatchGetMyArticleLikeStatuses_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentPortalClient) ListMyLikedArticles(ctx context.Context, in *PublishedListArticlePortalRequest, opts ...grpc.CallOption) (*PublishedArticlePortalListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PublishedArticlePortalListReply)
+	err := c.cc.Invoke(ctx, SharedContentPortal_ListMyLikedArticles_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedContentPortalClient) BatchGetMyArticleInteractions(ctx context.Context, in *ArticleInteractionsRequest, opts ...grpc.CallOption) (*ArticleInteractionSets, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ArticleInteractionSets)
+	err := c.cc.Invoke(ctx, SharedContentPortal_BatchGetMyArticleInteractions_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -434,7 +577,7 @@ func (c *sharedContentPortalClient) GetTagAllCache(ctx context.Context, in *empt
 // All implementations must embed UnimplementedSharedContentPortalServer
 // for forward compatibility.
 type SharedContentPortalServer interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// [免鉴权] 读取当前可见的已发布文章
 	QueryArticle(context.Context, *PublishedQueryArticlePortalRequest) (*PublishedArticlePortalRowsReply, error)
@@ -444,7 +587,29 @@ type SharedContentPortalServer interface {
 	GetArticleCache(context.Context, *OneArticleRequest) (*PublishedArticlePortalDetailReply, error)
 	// [免鉴权] 读取当前可见的已发布文章
 	MGetArticleCache(context.Context, *MultiArticleRequest) (*PublishedArticlePortalMultiReply, error)
-	// 获取树结构文章分类
+	// [免权限] 设置本人对文章的互动状态（favorite）
+	FavoriteArticle(context.Context, *ArticleInteractionRequest) (*ArticleInteractionStatus, error)
+	// [免权限] 取消本人对文章的互动状态（favorite）
+	UnfavoriteArticle(context.Context, *ArticleInteractionRequest) (*ArticleInteractionStatus, error)
+	// [免权限] 查询本人对文章的互动状态（favorite）
+	GetMyArticleFavoriteStatus(context.Context, *ArticleInteractionRequest) (*ArticleInteractionStatus, error)
+	// [免权限] 批量查询本人对文章的互动状态（favorite）
+	BatchGetMyArticleFavoriteStatuses(context.Context, *ArticleInteractionsRequest) (*ArticleInteractionStatuses, error)
+	// [免权限] 获取本人互动过的文章列表（favorite）
+	ListMyFavoriteArticles(context.Context, *PublishedListArticlePortalRequest) (*PublishedArticlePortalListReply, error)
+	// [免权限] 设置本人对文章的互动状态（like）
+	LikeArticle(context.Context, *ArticleInteractionRequest) (*ArticleInteractionStatus, error)
+	// [免权限] 取消本人对文章的互动状态（like）
+	UnlikeArticle(context.Context, *ArticleInteractionRequest) (*ArticleInteractionStatus, error)
+	// [免权限] 查询本人对文章的互动状态（like）
+	GetMyArticleLikeStatus(context.Context, *ArticleInteractionRequest) (*ArticleInteractionStatus, error)
+	// [免权限] 批量查询本人对文章的互动状态（like）
+	BatchGetMyArticleLikeStatuses(context.Context, *ArticleInteractionsRequest) (*ArticleInteractionStatuses, error)
+	// [免权限] 获取本人互动过的文章列表（like）
+	ListMyLikedArticles(context.Context, *PublishedListArticlePortalRequest) (*PublishedArticlePortalListReply, error)
+	// [免权限] 批量查询本人对文章的互动状态
+	BatchGetMyArticleInteractions(context.Context, *ArticleInteractionsRequest) (*ArticleInteractionSets, error)
+	// [免鉴权] 获取树结构文章分类
 	TreeArticleCategory(context.Context, *TreeArticleCategoryRequest) (*ArticleCategoryPortalTreeReply, error)
 	// [免鉴权] 获取树结构缓存文章分类
 	TreeCacheArticleCategory(context.Context, *TreeArticleCategoryRequest) (*ArticleCategoryPortalTreeReply, error)
@@ -454,9 +619,9 @@ type SharedContentPortalServer interface {
 	MGetArticleCategoryCache(context.Context, *MultiArticleCategoryRequest) (*ArticleCategoryPortalMultiReply, error)
 	// [免鉴权] 获取文章分类所有缓存
 	GetArticleCategoryAllCache(context.Context, *emptypb.Empty) (*ArticleCategoryPortalMultiReply, error)
-	// 查询作者
+	// [免鉴权] 查询作者
 	QueryAuthor(context.Context, *QueryAuthorPortalRequest) (*AuthorPortalMultiReply, error)
-	// 获取作者列表
+	// [免鉴权] 获取作者列表
 	ListAuthor(context.Context, *ListAuthorPortalRequest) (*AuthorPortalListReply, error)
 	// [免鉴权] 获取作者详情缓存
 	GetAuthorCache(context.Context, *OneAuthorRequest) (*AuthorPortalDetailReply, error)
@@ -474,7 +639,7 @@ type SharedContentPortalServer interface {
 	MGetPageCache(context.Context, *MultiPageRequest) (*PublishedPagePortalMultiReply, error)
 	// [免鉴权] 读取当前可见的已发布页面
 	GetPageCacheByPath(context.Context, *OnePageByPathRequest) (*PublishedPagePortalDetailReply, error)
-	// 获取树结构页面分类
+	// [免鉴权] 获取树结构页面分类
 	TreePageCategory(context.Context, *TreePageCategoryRequest) (*PageCategoryPortalTreeReply, error)
 	// [免鉴权] 获取树结构缓存页面分类
 	TreeCachePageCategory(context.Context, *TreePageCategoryRequest) (*PageCategoryPortalTreeReply, error)
@@ -484,9 +649,9 @@ type SharedContentPortalServer interface {
 	MGetPageCategoryCache(context.Context, *MultiPageCategoryRequest) (*PageCategoryPortalMultiReply, error)
 	// [免鉴权] 获取页面分类所有缓存
 	GetPageCategoryAllCache(context.Context, *emptypb.Empty) (*PageCategoryPortalMultiReply, error)
-	// 查询标签
+	// [免鉴权] 查询标签
 	QueryTag(context.Context, *QueryTagPortalRequest) (*TagPortalMultiReply, error)
-	// 获取标签列表
+	// [免鉴权] 获取标签列表
 	ListTag(context.Context, *ListTagPortalRequest) (*TagPortalListReply, error)
 	// [免鉴权] 获取标签详情缓存
 	GetTagCache(context.Context, *OneTagRequest) (*TagPortalDetailReply, error)
@@ -518,6 +683,39 @@ func (UnimplementedSharedContentPortalServer) GetArticleCache(context.Context, *
 }
 func (UnimplementedSharedContentPortalServer) MGetArticleCache(context.Context, *MultiArticleRequest) (*PublishedArticlePortalMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method MGetArticleCache not implemented")
+}
+func (UnimplementedSharedContentPortalServer) FavoriteArticle(context.Context, *ArticleInteractionRequest) (*ArticleInteractionStatus, error) {
+	return nil, status.Error(codes.Unimplemented, "method FavoriteArticle not implemented")
+}
+func (UnimplementedSharedContentPortalServer) UnfavoriteArticle(context.Context, *ArticleInteractionRequest) (*ArticleInteractionStatus, error) {
+	return nil, status.Error(codes.Unimplemented, "method UnfavoriteArticle not implemented")
+}
+func (UnimplementedSharedContentPortalServer) GetMyArticleFavoriteStatus(context.Context, *ArticleInteractionRequest) (*ArticleInteractionStatus, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMyArticleFavoriteStatus not implemented")
+}
+func (UnimplementedSharedContentPortalServer) BatchGetMyArticleFavoriteStatuses(context.Context, *ArticleInteractionsRequest) (*ArticleInteractionStatuses, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchGetMyArticleFavoriteStatuses not implemented")
+}
+func (UnimplementedSharedContentPortalServer) ListMyFavoriteArticles(context.Context, *PublishedListArticlePortalRequest) (*PublishedArticlePortalListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMyFavoriteArticles not implemented")
+}
+func (UnimplementedSharedContentPortalServer) LikeArticle(context.Context, *ArticleInteractionRequest) (*ArticleInteractionStatus, error) {
+	return nil, status.Error(codes.Unimplemented, "method LikeArticle not implemented")
+}
+func (UnimplementedSharedContentPortalServer) UnlikeArticle(context.Context, *ArticleInteractionRequest) (*ArticleInteractionStatus, error) {
+	return nil, status.Error(codes.Unimplemented, "method UnlikeArticle not implemented")
+}
+func (UnimplementedSharedContentPortalServer) GetMyArticleLikeStatus(context.Context, *ArticleInteractionRequest) (*ArticleInteractionStatus, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMyArticleLikeStatus not implemented")
+}
+func (UnimplementedSharedContentPortalServer) BatchGetMyArticleLikeStatuses(context.Context, *ArticleInteractionsRequest) (*ArticleInteractionStatuses, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchGetMyArticleLikeStatuses not implemented")
+}
+func (UnimplementedSharedContentPortalServer) ListMyLikedArticles(context.Context, *PublishedListArticlePortalRequest) (*PublishedArticlePortalListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMyLikedArticles not implemented")
+}
+func (UnimplementedSharedContentPortalServer) BatchGetMyArticleInteractions(context.Context, *ArticleInteractionsRequest) (*ArticleInteractionSets, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchGetMyArticleInteractions not implemented")
 }
 func (UnimplementedSharedContentPortalServer) TreeArticleCategory(context.Context, *TreeArticleCategoryRequest) (*ArticleCategoryPortalTreeReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method TreeArticleCategory not implemented")
@@ -701,6 +899,204 @@ func _SharedContentPortal_MGetArticleCache_Handler(srv interface{}, ctx context.
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedContentPortalServer).MGetArticleCache(ctx, req.(*MultiArticleRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentPortal_FavoriteArticle_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ArticleInteractionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentPortalServer).FavoriteArticle(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentPortal_FavoriteArticle_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentPortalServer).FavoriteArticle(ctx, req.(*ArticleInteractionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentPortal_UnfavoriteArticle_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ArticleInteractionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentPortalServer).UnfavoriteArticle(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentPortal_UnfavoriteArticle_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentPortalServer).UnfavoriteArticle(ctx, req.(*ArticleInteractionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentPortal_GetMyArticleFavoriteStatus_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ArticleInteractionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentPortalServer).GetMyArticleFavoriteStatus(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentPortal_GetMyArticleFavoriteStatus_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentPortalServer).GetMyArticleFavoriteStatus(ctx, req.(*ArticleInteractionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentPortal_BatchGetMyArticleFavoriteStatuses_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ArticleInteractionsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentPortalServer).BatchGetMyArticleFavoriteStatuses(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentPortal_BatchGetMyArticleFavoriteStatuses_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentPortalServer).BatchGetMyArticleFavoriteStatuses(ctx, req.(*ArticleInteractionsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentPortal_ListMyFavoriteArticles_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PublishedListArticlePortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentPortalServer).ListMyFavoriteArticles(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentPortal_ListMyFavoriteArticles_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentPortalServer).ListMyFavoriteArticles(ctx, req.(*PublishedListArticlePortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentPortal_LikeArticle_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ArticleInteractionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentPortalServer).LikeArticle(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentPortal_LikeArticle_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentPortalServer).LikeArticle(ctx, req.(*ArticleInteractionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentPortal_UnlikeArticle_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ArticleInteractionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentPortalServer).UnlikeArticle(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentPortal_UnlikeArticle_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentPortalServer).UnlikeArticle(ctx, req.(*ArticleInteractionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentPortal_GetMyArticleLikeStatus_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ArticleInteractionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentPortalServer).GetMyArticleLikeStatus(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentPortal_GetMyArticleLikeStatus_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentPortalServer).GetMyArticleLikeStatus(ctx, req.(*ArticleInteractionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentPortal_BatchGetMyArticleLikeStatuses_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ArticleInteractionsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentPortalServer).BatchGetMyArticleLikeStatuses(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentPortal_BatchGetMyArticleLikeStatuses_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentPortalServer).BatchGetMyArticleLikeStatuses(ctx, req.(*ArticleInteractionsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentPortal_ListMyLikedArticles_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PublishedListArticlePortalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentPortalServer).ListMyLikedArticles(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentPortal_ListMyLikedArticles_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentPortalServer).ListMyLikedArticles(ctx, req.(*PublishedListArticlePortalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedContentPortal_BatchGetMyArticleInteractions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ArticleInteractionsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentPortalServer).BatchGetMyArticleInteractions(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentPortal_BatchGetMyArticleInteractions_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentPortalServer).BatchGetMyArticleInteractions(ctx, req.(*ArticleInteractionsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1181,6 +1577,50 @@ var SharedContentPortal_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "MGetArticleCache",
 			Handler:    _SharedContentPortal_MGetArticleCache_Handler,
+		},
+		{
+			MethodName: "FavoriteArticle",
+			Handler:    _SharedContentPortal_FavoriteArticle_Handler,
+		},
+		{
+			MethodName: "UnfavoriteArticle",
+			Handler:    _SharedContentPortal_UnfavoriteArticle_Handler,
+		},
+		{
+			MethodName: "GetMyArticleFavoriteStatus",
+			Handler:    _SharedContentPortal_GetMyArticleFavoriteStatus_Handler,
+		},
+		{
+			MethodName: "BatchGetMyArticleFavoriteStatuses",
+			Handler:    _SharedContentPortal_BatchGetMyArticleFavoriteStatuses_Handler,
+		},
+		{
+			MethodName: "ListMyFavoriteArticles",
+			Handler:    _SharedContentPortal_ListMyFavoriteArticles_Handler,
+		},
+		{
+			MethodName: "LikeArticle",
+			Handler:    _SharedContentPortal_LikeArticle_Handler,
+		},
+		{
+			MethodName: "UnlikeArticle",
+			Handler:    _SharedContentPortal_UnlikeArticle_Handler,
+		},
+		{
+			MethodName: "GetMyArticleLikeStatus",
+			Handler:    _SharedContentPortal_GetMyArticleLikeStatus_Handler,
+		},
+		{
+			MethodName: "BatchGetMyArticleLikeStatuses",
+			Handler:    _SharedContentPortal_BatchGetMyArticleLikeStatuses_Handler,
+		},
+		{
+			MethodName: "ListMyLikedArticles",
+			Handler:    _SharedContentPortal_ListMyLikedArticles_Handler,
+		},
+		{
+			MethodName: "BatchGetMyArticleInteractions",
+			Handler:    _SharedContentPortal_BatchGetMyArticleInteractions_Handler,
 		},
 		{
 			MethodName: "TreeArticleCategory",

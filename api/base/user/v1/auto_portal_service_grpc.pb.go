@@ -32,7 +32,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseUserPortalClient interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// [免权限] 通过访问域名获取应用详情缓存
 	GetAppCacheByDomain(ctx context.Context, in *OneAppByDomainRequest, opts ...grpc.CallOption) (*AppPortalDetailReply, error)
@@ -70,7 +70,7 @@ func (c *baseUserPortalClient) GetAppCacheByDomain(ctx context.Context, in *OneA
 // All implementations must embed UnimplementedBaseUserPortalServer
 // for forward compatibility.
 type BaseUserPortalServer interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// [免权限] 通过访问域名获取应用详情缓存
 	GetAppCacheByDomain(context.Context, *OneAppByDomainRequest) (*AppPortalDetailReply, error)

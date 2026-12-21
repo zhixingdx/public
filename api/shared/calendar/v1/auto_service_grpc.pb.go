@@ -35,7 +35,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedCalendarManageClient interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 读取实体指定 space 的 metadata
 	GetEventMetadata(ctx context.Context, in *GetEventMetadataRequest, opts ...grpc.CallOption) (*v1.ResourceMetadataSpace, error)
@@ -109,7 +109,7 @@ func (c *sharedCalendarManageClient) DelEventMetadataNames(ctx context.Context, 
 // All implementations must embed UnimplementedSharedCalendarManageServer
 // for forward compatibility.
 type SharedCalendarManageServer interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// 读取实体指定 space 的 metadata
 	GetEventMetadata(context.Context, *GetEventMetadataRequest) (*v1.ResourceMetadataSpace, error)

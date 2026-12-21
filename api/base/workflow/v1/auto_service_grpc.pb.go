@@ -91,7 +91,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseWorkflowManageClient interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 获取工作流定义详情
 	DetailDefinition(ctx context.Context, in *OneDefinitionRequest, opts ...grpc.CallOption) (*DefinitionDetailReply, error)
@@ -837,7 +837,7 @@ func (c *baseWorkflowManageClient) ListNodeVersion(ctx context.Context, in *List
 // All implementations must embed UnimplementedBaseWorkflowManageServer
 // for forward compatibility.
 type BaseWorkflowManageServer interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// 获取工作流定义详情
 	DetailDefinition(context.Context, *OneDefinitionRequest) (*DefinitionDetailReply, error)

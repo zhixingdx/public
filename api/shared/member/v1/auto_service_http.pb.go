@@ -117,7 +117,7 @@ type SharedMemberManageHTTPServer interface {
 	EnableMember(context.Context, *MultiMemberRequest) (*v1.BigNum, error)
 	// EnableThirdAuthProvider 批量启用第三方认证源
 	EnableThirdAuthProvider(context.Context, *MultiThirdAuthProviderRequest) (*v1.BigNum, error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListIdentity 获取成员身份列表
 	ListIdentity(context.Context, *ListIdentityRequest) (*IdentityListReply, error)
@@ -1092,7 +1092,7 @@ type SharedMemberManageHTTPClient interface {
 	EnableMember(ctx context.Context, req *MultiMemberRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// EnableThirdAuthProvider 批量启用第三方认证源
 	EnableThirdAuthProvider(ctx context.Context, req *MultiThirdAuthProviderRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListIdentity 获取成员身份列表
 	ListIdentity(ctx context.Context, req *ListIdentityRequest, opts ...http.CallOption) (rsp *IdentityListReply, err error)
@@ -1602,7 +1602,7 @@ func (c *SharedMemberManageHTTPClientImpl) EnableThirdAuthProvider(ctx context.C
 	return &out, nil
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *SharedMemberManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/shared/member/manage/health"

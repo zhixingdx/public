@@ -256,7 +256,7 @@ type BaseIamManageHTTPServer interface {
 	GetRoleCache(context.Context, *OneRoleRequest) (*RoleDetailReply, error)
 	// GetStaffCache 获取人员详情缓存
 	GetStaffCache(context.Context, *OneStaffRequest) (*StaffDetailReply, error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListDepartment 获取部门列表
 	ListDepartment(context.Context, *ListDepartmentRequest) (*DepartmentListReply, error)
@@ -2793,7 +2793,7 @@ type BaseIamManageHTTPClient interface {
 	GetRoleCache(ctx context.Context, req *OneRoleRequest, opts ...http.CallOption) (rsp *RoleDetailReply, err error)
 	// GetStaffCache 获取人员详情缓存
 	GetStaffCache(ctx context.Context, req *OneStaffRequest, opts ...http.CallOption) (rsp *StaffDetailReply, err error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListDepartment 获取部门列表
 	ListDepartment(ctx context.Context, req *ListDepartmentRequest, opts ...http.CallOption) (rsp *DepartmentListReply, err error)
@@ -3979,7 +3979,7 @@ func (c *BaseIamManageHTTPClientImpl) GetStaffCache(ctx context.Context, in *One
 	return &out, nil
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *BaseIamManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/base/iam/manage/health"

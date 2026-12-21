@@ -44,7 +44,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseSafeManageClient interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 获取邮件验证码记录详情
 	DetailMailCaptcha(ctx context.Context, in *OneMailCaptchaRequest, opts ...grpc.CallOption) (*MailCaptchaDetailReply, error)
@@ -226,7 +226,7 @@ func (c *baseSafeManageClient) ListSensitiveWordVersion(ctx context.Context, in 
 // All implementations must embed UnimplementedBaseSafeManageServer
 // for forward compatibility.
 type BaseSafeManageServer interface {
-	// 健康检查 Health
+	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// 获取邮件验证码记录详情
 	DetailMailCaptcha(context.Context, *OneMailCaptchaRequest) (*MailCaptchaDetailReply, error)

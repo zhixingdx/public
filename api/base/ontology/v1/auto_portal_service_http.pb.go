@@ -42,7 +42,7 @@ type BaseOntologyPortalHTTPServer interface {
 	EditPrivateCatalog(context.Context, *EditPrivateCatalogRequest) (*PrivateCatalogPortalDetailReply, error)
 	// EditPrivateDomain 编辑私有本体领域
 	EditPrivateDomain(context.Context, *EditPrivateDomainRequest) (*PrivateDomainPortalDetailReply, error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListPrivateCatalog 获取私有本体目录列表
 	ListPrivateCatalog(context.Context, *ListPrivateCatalogPortalRequest) (*PrivateCatalogPortalListReply, error)
@@ -247,7 +247,7 @@ type BaseOntologyPortalHTTPClient interface {
 	EditPrivateCatalog(ctx context.Context, req *EditPrivateCatalogRequest, opts ...http.CallOption) (rsp *PrivateCatalogPortalDetailReply, err error)
 	// EditPrivateDomain 编辑私有本体领域
 	EditPrivateDomain(ctx context.Context, req *EditPrivateDomainRequest, opts ...http.CallOption) (rsp *PrivateDomainPortalDetailReply, err error)
-	// Health 健康检查 Health
+	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListPrivateCatalog 获取私有本体目录列表
 	ListPrivateCatalog(ctx context.Context, req *ListPrivateCatalogPortalRequest, opts ...http.CallOption) (rsp *PrivateCatalogPortalListReply, err error)
@@ -369,7 +369,7 @@ func (c *BaseOntologyPortalHTTPClientImpl) EditPrivateDomain(ctx context.Context
 	return &out, nil
 }
 
-// Health 健康检查 Health
+// Health [免鉴权] 健康检查 Health
 func (c *BaseOntologyPortalHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
 	pattern := "/api/base/ontology/portal/health"
