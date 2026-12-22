@@ -10,6 +10,12 @@ option java_multiple_files = true;
 option java_package = "api.shared.payment";
 
 service SharedPaymentManagePlus {
+  // [内网 gRPC] 按原交易尝试建单或恢复当前有效的付款码
+  rpc CreateTradePayment(CreateTradePaymentRequest) returns (CreateTradePaymentReply);
+  // [内网 gRPC] 按原交易尝试查询主库资金事实
+  rpc GetTradePayment(TradePaymentKey) returns (TradePaymentView);
+  // [内网 gRPC] 持久关闭尝试，包含先于建单到达的关闭命令
+  rpc CloseTradePayment(TradePaymentKey) returns (TradePaymentView);
   // [内网 gRPC] 业务所有者按已确认报价建单并取得调起参数
   rpc CreatePaymentOrder(CreateOrderRequest) returns (CreatedOrder);
   // [内网 gRPC] 业务所有者代表付款人读取订单状态

@@ -688,6 +688,7 @@ INSERT INTO action_seed (menu,level,name,title) VALUES
   ('shared-operations-admin', 'manage', '/api.shared.operations.SharedOperationsManage/DisableCollection', '批量禁用收集配置'),
   ('shared-operations-admin', 'manage', '/api.shared.operations.SharedOperationsManage/DelCollection', '批量删除收集配置'),
   ('shared-operations-admin', 'manage', '/api.shared.operations.SharedOperationsManage/RestoreCollection', '恢复收集配置归档'),
+  ('shared-operations-admin', 'manage', '/api.shared.operations.SharedOperationsManagePlus/RetryTodoDelivery', '重新调度运营待办失败投递'),
   ('shared-catalog', 'manage', '/api.shared.catalog.SharedCatalogManagePlus/CreateShop', '登记店铺'),
   ('shared-catalog', 'read', '/api.shared.catalog.SharedCatalogManagePlus/ListManagedShops', '查看获权店铺'),
   ('shared-catalog', 'manage', '/api.shared.catalog.SharedCatalogManagePlus/SetShopEnabled', '启停店铺'),

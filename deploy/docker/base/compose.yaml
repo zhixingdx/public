@@ -369,8 +369,12 @@ services:
     depends_on:
       base-audit: {condition: service_started}
       base-iam: {condition: service_started}
+      base-static: {condition: service_started}
       base-tenant: {condition: service_started}
       shared-member: {condition: service_started}
+      shared-approval: {condition: service_started}
+      shared-ai: {condition: service_started}
+      shared-task: {condition: service_started}
       base-stat: {condition: service_started}
       object-bucket: {condition: service_completed_successfully}
     volumes:

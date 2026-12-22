@@ -28,6 +28,12 @@ services:
     image: "" # 启用前指定目录镜像并在本服务 Secret 中配置经营清单和 gRPC 双向证书。
     memberSite: {tenantID: "", realm: ""} # 绑定 portalHost 对应的唯一成员站。留空不开放成员路由。
     config: {data: {noCreateSchema: true}}
+  payment:
+    enabled: false
+    image: "" # 启用前指定支付镜像。连接凭据、双向证书、店铺路由和授权仅放在 shared-payment-runtime。
+    platformHost: "" # 专用平台排障域名。租户员工仍从 gateway.manageHost 访问原 Portal 路径。
+    callbackHost: "" # 独立 HTTPS 签名回调域名，留空不开放。
+    config: {data: {noCreateSchema: true}}
   project:
     enabled: false
     image: "" # 启用前锁定项目服务镜像并为需要的下游配置调用授权。
@@ -49,7 +55,7 @@ services:
     enabled: false
     image: "" # 使用已拆分 Manage 和 Portal 监听器的运营镜像
     # 配置 config.services.shared-task 后才投递运营待办。示例见 ../examples/task-shared-values.yaml。
-    config: {}
+    config: {data: {noCreateSchema: true}}
   studio:
     enabled: false
     image: registry.cn-gdgz1.ctyun.cn/zhixingdx/shared-studio:dev

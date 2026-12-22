@@ -23,11 +23,48 @@ class SharedChartTest(unittest.TestCase):
                 ], text=True)
                 config = next(doc for doc in yaml.safe_load_all(rendered)
                               if doc and doc["metadata"]["name"] == "shared-operations-config")
-                services = yaml.safe_load(config["data"]["config.yaml"])["services"]
+                parsed = yaml.safe_load(config["data"]["config.yaml"])
+                self.assertTrue(parsed["data"]["noCreateSchema"])
+                services = parsed["services"]
                 self.assertEqual(services.get("base-tenant"), f"base-tenant.{base}.svc.cluster.local:10017")
+                self.assertEqual(services.get("base-static"), f"base-static.{base}.svc.cluster.local:10004")
                 self.assertEqual(services["shared-member"], "shared-member.dev-shared.svc.cluster.local:10114")
                 self.assertEqual(services["shared-approval"], "shared-approval.dev-shared.svc.cluster.local:10106")
                 self.assertEqual(services["shared-ai"], "shared-ai.dev-shared.svc.cluster.local:10105")
+
+    def test_operations_restricts_both_gateways_to_public_http(self):
+        rendered = subprocess.check_output([
+            "helm", "template", "shared", str(CHART), "-n", "dev-shared",
+            "--set", "services.operations.enabled=true,services.operations.image=shared-operations:test",
+            "--set", "gateway.manageHost=manage.test,gateway.portalHost=portal.test",
+        ], text=True)
+        docs = {(d["kind"], d["metadata"]["name"]): d for d in yaml.safe_load_all(rendered) if d}
+        cfg = yaml.safe_load(docs["ConfigMap", "shared-operations-config"]["data"]["config.yaml"])
+        self.assertTrue(cfg["data"]["noCreateSchema"])
+        self.assertEqual(cfg["manageAuth"], {"type": "iam", "addr": cfg["services"]["base-iam"]})
+        ports = docs["Service", "shared-operations"]["spec"]["ports"]
+        self.assertCountEqual([p["port"] for p in ports], [10103, 11103, 12103])
+        rules = json.loads(docs["ConfigMap", "shared-routes"]["data"]["apply.json"])["rules"]
+        by_id = {rule["id"]: rule for rule in rules}
+        root = CHART.parents[2]
+        api = root / "backend/api/shared/operations/v1"
+        paths = {path for src in api.glob("*service.proto") for path in
+                 re.findall(r'(?:get|post|put|delete|patch)\s*:\s*"([^"]+)"', src.read_text())}
+        for role, port, count in (("manage", 11103, 225), ("portal", 12103, 34)):
+            route = by_id["shared-operations-" + role]["value"]
+            prefix = "/api/shared/operations/" + role + "/"
+            expected = {p for p in paths if p.startswith(prefix)} - {prefix + "health"}
+            self.assertEqual(len(expected), count)
+            self.assertCountEqual(route["uris"], expected)
+            self.assertEqual(route["hosts"], [role + ".test"])
+            self.assertEqual(route["upstream"]["nodes"][0]["port"], port)
+            self.assertNotIn("regex_uri", route["plugins"]["proxy-rewrite"])
+            stripped = route["plugins"]["proxy-rewrite"]["headers"]["remove"]
+            self.assertEqual("X-Md-Global-Identity" in stripped, role == "manage")
+            if role == "portal":
+                gateway = (root / "deploy/docker/member-web/nginx.conf.template").read_text()
+                pattern = next(line.split()[2] for line in gateway.splitlines() if "location ~ ^" + prefix in line)
+                self.assertTrue(all(re.fullmatch(pattern, path) for path in expected))
 
 
     def test_catalog_audience_routes_and_internal_pricing(self):

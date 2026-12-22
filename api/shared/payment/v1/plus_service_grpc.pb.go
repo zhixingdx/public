@@ -19,6 +19,9 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	SharedPaymentManagePlus_CreateTradePayment_FullMethodName = "/api.shared.payment.SharedPaymentManagePlus/CreateTradePayment"
+	SharedPaymentManagePlus_GetTradePayment_FullMethodName    = "/api.shared.payment.SharedPaymentManagePlus/GetTradePayment"
+	SharedPaymentManagePlus_CloseTradePayment_FullMethodName  = "/api.shared.payment.SharedPaymentManagePlus/CloseTradePayment"
 	SharedPaymentManagePlus_CreatePaymentOrder_FullMethodName = "/api.shared.payment.SharedPaymentManagePlus/CreatePaymentOrder"
 	SharedPaymentManagePlus_GetOrderStatus_FullMethodName     = "/api.shared.payment.SharedPaymentManagePlus/GetOrderStatus"
 	SharedPaymentManagePlus_CancelOrder_FullMethodName        = "/api.shared.payment.SharedPaymentManagePlus/CancelOrder"
@@ -34,6 +37,12 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedPaymentManagePlusClient interface {
+	// [内网 gRPC] 按原交易尝试建单或恢复当前有效的付款码
+	CreateTradePayment(ctx context.Context, in *CreateTradePaymentRequest, opts ...grpc.CallOption) (*CreateTradePaymentReply, error)
+	// [内网 gRPC] 按原交易尝试查询主库资金事实
+	GetTradePayment(ctx context.Context, in *TradePaymentKey, opts ...grpc.CallOption) (*TradePaymentView, error)
+	// [内网 gRPC] 持久关闭尝试，包含先于建单到达的关闭命令
+	CloseTradePayment(ctx context.Context, in *TradePaymentKey, opts ...grpc.CallOption) (*TradePaymentView, error)
 	// [内网 gRPC] 业务所有者按已确认报价建单并取得调起参数
 	CreatePaymentOrder(ctx context.Context, in *CreateOrderRequest, opts ...grpc.CallOption) (*CreatedOrder, error)
 	// [内网 gRPC] 业务所有者代表付款人读取订单状态
@@ -60,6 +69,36 @@ type sharedPaymentManagePlusClient struct {
 
 func NewSharedPaymentManagePlusClient(cc grpc.ClientConnInterface) SharedPaymentManagePlusClient {
 	return &sharedPaymentManagePlusClient{cc}
+}
+
+func (c *sharedPaymentManagePlusClient) CreateTradePayment(ctx context.Context, in *CreateTradePaymentRequest, opts ...grpc.CallOption) (*CreateTradePaymentReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateTradePaymentReply)
+	err := c.cc.Invoke(ctx, SharedPaymentManagePlus_CreateTradePayment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPaymentManagePlusClient) GetTradePayment(ctx context.Context, in *TradePaymentKey, opts ...grpc.CallOption) (*TradePaymentView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TradePaymentView)
+	err := c.cc.Invoke(ctx, SharedPaymentManagePlus_GetTradePayment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPaymentManagePlusClient) CloseTradePayment(ctx context.Context, in *TradePaymentKey, opts ...grpc.CallOption) (*TradePaymentView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TradePaymentView)
+	err := c.cc.Invoke(ctx, SharedPaymentManagePlus_CloseTradePayment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *sharedPaymentManagePlusClient) CreatePaymentOrder(ctx context.Context, in *CreateOrderRequest, opts ...grpc.CallOption) (*CreatedOrder, error) {
@@ -156,6 +195,12 @@ func (c *sharedPaymentManagePlusClient) InspectOrder(ctx context.Context, in *Su
 // All implementations must embed UnimplementedSharedPaymentManagePlusServer
 // for forward compatibility.
 type SharedPaymentManagePlusServer interface {
+	// [内网 gRPC] 按原交易尝试建单或恢复当前有效的付款码
+	CreateTradePayment(context.Context, *CreateTradePaymentRequest) (*CreateTradePaymentReply, error)
+	// [内网 gRPC] 按原交易尝试查询主库资金事实
+	GetTradePayment(context.Context, *TradePaymentKey) (*TradePaymentView, error)
+	// [内网 gRPC] 持久关闭尝试，包含先于建单到达的关闭命令
+	CloseTradePayment(context.Context, *TradePaymentKey) (*TradePaymentView, error)
 	// [内网 gRPC] 业务所有者按已确认报价建单并取得调起参数
 	CreatePaymentOrder(context.Context, *CreateOrderRequest) (*CreatedOrder, error)
 	// [内网 gRPC] 业务所有者代表付款人读取订单状态
@@ -184,6 +229,15 @@ type SharedPaymentManagePlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSharedPaymentManagePlusServer struct{}
 
+func (UnimplementedSharedPaymentManagePlusServer) CreateTradePayment(context.Context, *CreateTradePaymentRequest) (*CreateTradePaymentReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreateTradePayment not implemented")
+}
+func (UnimplementedSharedPaymentManagePlusServer) GetTradePayment(context.Context, *TradePaymentKey) (*TradePaymentView, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetTradePayment not implemented")
+}
+func (UnimplementedSharedPaymentManagePlusServer) CloseTradePayment(context.Context, *TradePaymentKey) (*TradePaymentView, error) {
+	return nil, status.Error(codes.Unimplemented, "method CloseTradePayment not implemented")
+}
 func (UnimplementedSharedPaymentManagePlusServer) CreatePaymentOrder(context.Context, *CreateOrderRequest) (*CreatedOrder, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreatePaymentOrder not implemented")
 }
@@ -231,6 +285,60 @@ func RegisterSharedPaymentManagePlusServer(s grpc.ServiceRegistrar, srv SharedPa
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&SharedPaymentManagePlus_ServiceDesc, srv)
+}
+
+func _SharedPaymentManagePlus_CreateTradePayment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateTradePaymentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentManagePlusServer).CreateTradePayment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentManagePlus_CreateTradePayment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentManagePlusServer).CreateTradePayment(ctx, req.(*CreateTradePaymentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPaymentManagePlus_GetTradePayment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TradePaymentKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentManagePlusServer).GetTradePayment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentManagePlus_GetTradePayment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentManagePlusServer).GetTradePayment(ctx, req.(*TradePaymentKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPaymentManagePlus_CloseTradePayment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TradePaymentKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentManagePlusServer).CloseTradePayment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentManagePlus_CloseTradePayment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentManagePlusServer).CloseTradePayment(ctx, req.(*TradePaymentKey))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _SharedPaymentManagePlus_CreatePaymentOrder_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -402,6 +510,18 @@ var SharedPaymentManagePlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.shared.payment.SharedPaymentManagePlus",
 	HandlerType: (*SharedPaymentManagePlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "CreateTradePayment",
+			Handler:    _SharedPaymentManagePlus_CreateTradePayment_Handler,
+		},
+		{
+			MethodName: "GetTradePayment",
+			Handler:    _SharedPaymentManagePlus_GetTradePayment_Handler,
+		},
+		{
+			MethodName: "CloseTradePayment",
+			Handler:    _SharedPaymentManagePlus_CloseTradePayment_Handler,
+		},
 		{
 			MethodName: "CreatePaymentOrder",
 			Handler:    _SharedPaymentManagePlus_CreatePaymentOrder_Handler,

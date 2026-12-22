@@ -374,3 +374,49 @@ message SupportQuery {
     max_bytes: 255
   }];
 }
+
+// TradePaymentKey 由已认证交易服务从销售单和付款尝试原值构造。卖方及来源仅取传输上下文。
+message TradePaymentKey {
+  string realm = 1 [(buf.validate.field).string = {min_bytes: 2, max_bytes: 31}];
+  string shopID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string orderID = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string buyerTenantID = 4 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string buyerType = 5 [(buf.validate.field).string = {in: ["staff", "member"]}];
+  string buyerID = 6 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string initiatorType = 7 [(buf.validate.field).string = {in: ["staff", "member"]}];
+  string initiatorID = 8 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string attemptID = 9 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+}
+
+// CreateTradePaymentRequest 限人民币分，截止时间为销售单承诺的 Unix 秒。
+message CreateTradePaymentRequest {
+  TradePaymentKey key = 1 [(buf.validate.field).required = true];
+  int64 amount = 2 [(buf.validate.field).int64 = {gt: 0, lte: 999999999}];
+  string currency = 3 [(buf.validate.field).string.const = "CNY"];
+  int64 expiresAt = 4 [(buf.validate.field).int64.gt = 0];
+}
+
+// TradePaymentView 返回尝试关联的资金事实，不携带调起令牌、渠道密钥或用户支付凭证。
+message TradePaymentView {
+  TradePaymentKey key = 1;
+  string paymentID = 2;
+  string orderNo = 3;
+  int64 amount = 4;
+  string currency = 5;
+  int64 expiresAt = 6;
+  string status = 7;
+  int64 paidAt = 8;
+  int64 refundedAmount = 9;
+  int64 revision = 10;
+  string reconcile = 11;
+  string closeProof = 12;
+  string originalReconcile = 13;
+  string returnRefundAttemptID = 14;
+  bool differenceReviewed = 15;
+}
+
+// CreateTradePaymentReply 仅付款中且仍可调起的原尝试可以取得二维码内容。
+message CreateTradePaymentReply {
+  TradePaymentView payment = 1;
+  string codeURL = 2;
+}

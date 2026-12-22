@@ -65,6 +65,43 @@ message MultiChannelRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
+message FundsDayDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message FundsDayMultiReply {
+  repeated FundsDayDetailReply data = 1;
+}
+
+message FundsDayListReply {
+  // 数据
+  repeated FundsDayDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneFundsDayRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiFundsDayRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
 message OrderDetailReply {
   // ID
   string id = 1;
@@ -243,5 +280,42 @@ message OneSubscriptionRequest {
 }
 
 message MultiSubscriptionRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message TradeAttemptDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message TradeAttemptMultiReply {
+  repeated TradeAttemptDetailReply data = 1;
+}
+
+message TradeAttemptListReply {
+  // 数据
+  repeated TradeAttemptDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneTradeAttemptRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiTradeAttemptRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }

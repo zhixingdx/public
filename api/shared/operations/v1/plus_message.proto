@@ -14,7 +14,7 @@ option java_package = "api.shared.operations";
 
 // CollectionNameRequest 按租户内唯一名称读取开放的收集表单。
 message CollectionNameRequest {
-  string name = 1 [(buf.validate.field).string = {min_len: 1, max_len: 255}];
+  string name = 1 [(buf.validate.field).string = {min_len: 1, max_len: 255, max_bytes: 1020}];
 }
 
 // EntryPage 定义门户活动和分类的分页筛选参数（兼容 0 默认值并限制单页与深偏移上限）。
@@ -27,8 +27,8 @@ message EntryPage {
     gte: 0
     lte: 100
   }];
-  string categoryID = 3 [(buf.validate.field).string = {max_len: 128}];
-  string keyword = 4 [(buf.validate.field).string.max_len = 100];
+  string categoryID = 3 [(buf.validate.field).string = {max_len: 128, max_bytes: 512}];
+  string keyword = 4 [(buf.validate.field).string = {max_len: 100, max_bytes: 400}];
   string regionCode = 5 [(buf.validate.field).string.max_bytes = 63];
 }
 
@@ -40,7 +40,7 @@ message AnswerInput {
     min_bytes: 1
     max_bytes: 128
   }];
-  string expectedSchemaVersionID = 2 [(buf.validate.field).string = {max_len: 128}];
+  string expectedSchemaVersionID = 2 [(buf.validate.field).string = {max_len: 128, max_bytes: 128}];
   google.protobuf.Struct content = 3 [
     (buf.validate.field).required = true,
     (buf.validate.field).cel = {
@@ -69,7 +69,7 @@ message GuestReceipt {
 message AnnouncementPage {
   int32 page = 1 [(buf.validate.field).int32 = {gte: 0, lte: 10000}];
   int32 pageSize = 2 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
-  string keyword = 3 [(buf.validate.field).string.max_len = 100];
+  string keyword = 3 [(buf.validate.field).string = {max_len: 100, max_bytes: 400}];
 }
 
 // AnnouncementView 当前发布版的可读字段，列表不返回正文、附件。
@@ -271,8 +271,15 @@ message ReceiptView {
   google.protobuf.Struct content = 4;
 }
 message ManagedActivitySearch {
-  ListActivityRequest filter = 1 [(buf.validate.field).required = true];
-  string titleLike = 2 [(buf.validate.field).string = {min_len:1,max_len:255}];
+  ListActivityRequest filter = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).cel = {
+      id: "managed_activity_search.filter_bounds"
+      message: "filter.page must not exceed 10000 and filter.pageSize must not exceed 100"
+      expression: "(!has(this.page) || this.page <= 10000) && (!has(this.pageSize) || this.pageSize <= 100)"
+    }
+  ];
+  string titleLike = 2 [(buf.validate.field).string = {min_len: 1, max_len: 255, max_bytes: 1020}];
 }
 message ReceivedInterestPage {
   string id = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
@@ -398,18 +405,41 @@ message OpportunitySaveRequest {
   string id = 1 [(buf.validate.field).string.max_bytes = 15];
   string versionID = 2 [(buf.validate.field).string.max_bytes = 15];
   string expectedContentHash = 3 [(buf.validate.field).string.max_bytes = 64];
-  string title = 4 [(buf.validate.field).string = {min_len:1,max_len:255}];
+  string title = 4 [(buf.validate.field).string = {min_len: 1, max_len: 255, max_bytes: 1020}];
   string content = 5 [(buf.validate.field).string.max_bytes = 131072];
   string cover = 6 [(buf.validate.field).string.max_bytes = 2047];
-  repeated api.apicommon.FileAttachment attachments = 7 [(buf.validate.field).repeated.max_items = 50];
+  repeated api.apicommon.FileAttachment attachments = 7 [
+    (buf.validate.field).repeated = {
+      max_items: 50
+      items: {
+        cel: {
+          id: "opportunity_save.attachment_bounds"
+          message: "attachment field exceeds byte limit"
+          expression: "size(this.name) <= 1024 && size(this.url) <= 2047 && size(this.type) <= 255 && size(this.hash) <= 128 && size(this.storage) <= 128 && size(this.status) <= 64 && size(this.extra) <= 4096"
+        }
+      }
+    }
+  ];
   repeated string categoryCodes = 8 [(buf.validate.field).repeated = {max_items:50,unique:true,items:{string:{min_bytes:1,max_bytes:63}}}];
   repeated string regionCodes = 9 [(buf.validate.field).repeated = {max_items:50,unique:true,items:{string:{min_bytes:1,max_bytes:63}}}];
   string requirements = 10 [(buf.validate.field).string.max_bytes = 2048];
   int64 expireTime = 11 [(buf.validate.field).int64.gte = 0];
   string interestSchemaVersionID = 12 [(buf.validate.field).string.max_bytes = 15];
-  map<string,string> titleI18n = 13;
-  map<string,string> contentI18n = 14;
-  map<string,string> coverI18n = 15;
+  map<string,string> titleI18n = 13 [(buf.validate.field).map = {
+    max_pairs: 16
+    keys: {string: {min_bytes: 1, max_bytes: 35, pattern: "^[A-Za-z0-9_-]+$"}}
+    values: {string: {max_len: 255, max_bytes: 1020}}
+  }];
+  map<string,string> contentI18n = 14 [(buf.validate.field).map = {
+    max_pairs: 16
+    keys: {string: {min_bytes: 1, max_bytes: 35, pattern: "^[A-Za-z0-9_-]+$"}}
+    values: {string: {max_bytes: 131072}}
+  }];
+  map<string,string> coverI18n = 15 [(buf.validate.field).map = {
+    max_pairs: 16
+    keys: {string: {min_bytes: 1, max_bytes: 35, pattern: "^[A-Za-z0-9_-]+$"}}
+    values: {string: {max_bytes: 2047}}
+  }];
 }
 
 // 按稳定主体管理元数据，跨租户访客不读取内部扩展字段。

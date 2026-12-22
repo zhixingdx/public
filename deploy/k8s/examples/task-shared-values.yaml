@@ -30,6 +30,8 @@ services:
     enabled: true
     image: registry.example.com/shared-operations:task-release
     config:
+      data:
+        noCreateSchema: true
       services:
         # 未部署任务服务时移除该项，运营继续在本地保留待投递记录。
         shared-task: shared-task.dev-shared.svc.cluster.local:10107

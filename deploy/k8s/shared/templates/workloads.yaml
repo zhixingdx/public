@@ -11,12 +11,26 @@
 {{- $_ := set $services $dep (printf "%s.%s.svc.%s:%v" $dep $namespace $.Values.clusterDomain $port) }}
 {{- end }}
 {{- $cfg := dict "server" (dict "env" $.Release.Namespace) "services" $services }}
+{{- if $spec.requireGrpcMTLS }}
+{{- $mtls := dict "certFile" "/run/service-secret/service.crt" "keyFile" "/run/service-secret/service.key" "clientCAFile" "/run/service-secret/ca.crt" }}
+{{- $_ := set $cfg.server "grpc" (dict "mtls" $mtls) }}
+{{- end }}
 {{- if hasKey $services "base-iam" }}
 {{- $auth := dict "addr" (index $services "base-iam") "type" "iam" }}
 {{- if eq ($spec.employeeListener | default "manage") "portal" }}
 {{- $_ := set $cfg "portalAuth" $auth }}
 {{- else }}
 {{- $_ := set $cfg "manageAuth" $auth }}
+{{- end }}
+{{- end }}
+{{- if eq $key "payment" }}
+{{- $config := $item.config | default dict }}
+{{- if not (or (deepEqual $config (dict "data" (dict "noCreateSchema" true))) (deepEqual $config (dict "data" (dict "noCreateSchema" false)))) }}
+{{- fail "services.payment.config 仅允许 data.noCreateSchema 布尔值。支付凭据、交易授权与证书请放入运行时 Secret" }}
+{{- end }}
+{{- $_ := set $cfg "manageAuth" (dict "type" "iam" "addr" (index $services "platform-base-iam") "tenantID" "1000") }}
+{{- if and $.Values.gateway.managed $item.callbackHost (dig "routes" "callback" true $item) }}
+{{- $_ := set $cfg "extra" (dict "callbackBaseURL" (printf "https://%s" $item.callbackHost)) }}
 {{- end }}
 {{- end }}
 {{- if eq $key "ai" }}
@@ -88,8 +102,11 @@ spec:
           image: {{ required "请指定服务镜像" $item.image | quote }}
           securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: ["ALL"]}}
           resources: {requests: {cpu: 25m, memory: 64Mi}, limits: {memory: 256Mi}}
-          {{- if or $spec.search (eq $key "member") }}
+          {{- if or $spec.search (eq $key "member") $spec.requireGrpcMTLS }}
           env:
+            {{- if $spec.requireGrpcMTLS }}
+            - {name: OIPIVOT_REQUIRE_GRPC_MTLS, value: "true"}
+            {{- end }}
             {{- if $spec.search }}
             - {name: SSL_CERT_FILE, value: /run/service-secret/search-ca.crt}
             {{- end }}

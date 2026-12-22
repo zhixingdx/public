@@ -4208,27 +4208,28 @@ var File_shared_operations_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_operations_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
-	"'shared/operations/v1/plus_message.proto\x12\x15api.shared.operations\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x17apicommon/v1/file.proto\x1a$apicommon/v1/resource_metadata.proto\x1a'shared/operations/v1/auto_message.proto\"7\n" +
-	"\x15CollectionNameRequest\x12\x1e\n" +
-	"\x04name\x18\x01 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\x04name\"\xc8\x01\n" +
+	"'shared/operations/v1/plus_message.proto\x12\x15api.shared.operations\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x17apicommon/v1/file.proto\x1a$apicommon/v1/resource_metadata.proto\x1a'shared/operations/v1/auto_message.proto\":\n" +
+	"\x15CollectionNameRequest\x12!\n" +
+	"\x04name\x18\x01 \x01(\tB\r\xbaH\n" +
+	"r\b\x10\x01\x18\xff\x01(\xfc\aR\x04name\"\xce\x01\n" +
 	"\tEntryPage\x12\x1e\n" +
 	"\x04page\x18\x01 \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\x90N(\x00R\x04page\x12%\n" +
-	"\bpageSize\x18\x02 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12(\n" +
+	"\bpageSize\x18\x02 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12+\n" +
 	"\n" +
-	"categoryID\x18\x03 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\n" +
-	"categoryID\x12!\n" +
-	"\akeyword\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18dR\akeyword\x12'\n" +
+	"categoryID\x18\x03 \x01(\tB\v\xbaH\br\x06\x18\x80\x01(\x80\x04R\n" +
+	"categoryID\x12$\n" +
+	"\akeyword\x18\x04 \x01(\tB\n" +
+	"\xbaH\ar\x05\x18d(\x90\x03R\akeyword\x12'\n" +
 	"\n" +
 	"regionCode\x18\x05 \x01(\tB\a\xbaH\x04r\x02(?R\n" +
-	"regionCode\"\x9a\x03\n" +
+	"regionCode\"\x9d\x03\n" +
 	"\vAnswerInput\x128\n" +
 	"\x10expectedRevision\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02 \x00H\x00R\x10expectedRevision\x88\x01\x01\x12E\n" +
 	"\x19expectedActivityVersionID\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x19expectedActivityVersionID\x12\x1a\n" +
 	"\x02id\x18\x01 \x01(\tB\n" +
-	"\xbaH\ar\x05 \x01(\x80\x01R\x02id\x12B\n" +
-	"\x17expectedSchemaVersionID\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\x17expectedSchemaVersionID\x12\x94\x01\n" +
+	"\xbaH\ar\x05 \x01(\x80\x01R\x02id\x12E\n" +
+	"\x17expectedSchemaVersionID\x18\x02 \x01(\tB\v\xbaH\br\x06\x18\x80\x01(\x80\x01R\x17expectedSchemaVersionID\x12\x94\x01\n" +
 	"\acontent\x18\x03 \x01(\v2\x17.google.protobuf.StructBa\xbaH^\xba\x01X\n" +
 	"\x1fanswer_input.content_max_fields\x12\"content fields must not exceed 256\x1a\x11size(this) <= 256\xc8\x01\x01R\acontentB\x13\n" +
 	"\x11_expectedRevision\"\xc4\x01\n" +
@@ -4240,12 +4241,13 @@ const file_shared_operations_v1_plus_message_proto_rawDesc = "" +
 	"\acontent\x18\x04 \x01(\v2\x17.google.protobuf.StructR\acontent\x12/\n" +
 	"\x06schema\x18\x05 \x01(\v2\x17.google.protobuf.StructR\x06schema\"\x1e\n" +
 	"\fGuestReceipt\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\"|\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"\x7f\n" +
 	"\x10AnnouncementPage\x12\x1e\n" +
 	"\x04page\x18\x01 \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\x90N(\x00R\x04page\x12%\n" +
-	"\bpageSize\x18\x02 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12!\n" +
-	"\akeyword\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18dR\akeyword\"\xf2\x03\n" +
+	"\bpageSize\x18\x02 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12$\n" +
+	"\akeyword\x18\x03 \x01(\tB\n" +
+	"\xbaH\ar\x05\x18d(\x90\x03R\akeyword\"\xf2\x03\n" +
 	"\x10AnnouncementView\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12\x18\n" +
@@ -4442,11 +4444,12 @@ const file_shared_operations_v1_plus_message_proto_rawDesc = "" +
 	"\vfirstReadAt\x18\x01 \x01(\x03R\vfirstReadAt\x12 \n" +
 	"\vconfirmedAt\x18\x02 \x01(\x03R\vconfirmedAt\x12 \n" +
 	"\vsubmittedAt\x18\x03 \x01(\x03R\vsubmittedAt\x121\n" +
-	"\acontent\x18\x04 \x01(\v2\x17.google.protobuf.StructR\acontent\"\x8d\x01\n" +
-	"\x15ManagedActivitySearch\x12J\n" +
-	"\x06filter\x18\x01 \x01(\v2*.api.shared.operations.ListActivityRequestB\x06\xbaH\x03\xc8\x01\x01R\x06filter\x12(\n" +
-	"\ttitleLike\x18\x02 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\ttitleLike\"\x9f\x01\n" +
+	"\acontent\x18\x04 \x01(\v2\x17.google.protobuf.StructR\acontent\"\xe3\x02\n" +
+	"\x15ManagedActivitySearch\x12\x9c\x02\n" +
+	"\x06filter\x18\x01 \x01(\v2*.api.shared.operations.ListActivityRequestB\xd7\x01\xbaH\xd3\x01\xba\x01\xcc\x01\n" +
+	"%managed_activity_search.filter_bounds\x12Ifilter.page must not exceed 10000 and filter.pageSize must not exceed 100\x1aX(!has(this.page) || this.page <= 10000) && (!has(this.pageSize) || this.pageSize <= 100)\xc8\x01\x01R\x06filter\x12+\n" +
+	"\ttitleLike\x18\x02 \x01(\tB\r\xbaH\n" +
+	"r\b\x10\x01\x18\xff\x01(\xfc\aR\ttitleLike\"\x9f\x01\n" +
 	"\x14ReceivedInterestPage\x12\x19\n" +
 	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\x12%\n" +
 	"\tversionID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tversionID\x12\x1e\n" +
@@ -4588,16 +4591,17 @@ const file_shared_operations_v1_plus_message_proto_rawDesc = "" +
 	"\tcreatedAt\x18\b \x01(\x03R\tcreatedAt\"]\n" +
 	"\fInterestPage\x127\n" +
 	"\x04data\x18\x01 \x03(\v2#.api.shared.operations.InterestViewR\x04data\x12\x14\n" +
-	"\x05count\x18\x02 \x01(\x05R\x05count\"\xa5\b\n" +
+	"\x05count\x18\x02 \x01(\x05R\x05count\"\xc0\v\n" +
 	"\x16OpportunitySaveRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12%\n" +
 	"\tversionID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tversionID\x129\n" +
-	"\x13expectedContentHash\x18\x03 \x01(\tB\a\xbaH\x04r\x02(@R\x13expectedContentHash\x12 \n" +
-	"\x05title\x18\x04 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\x05title\x12#\n" +
+	"\x13expectedContentHash\x18\x03 \x01(\tB\a\xbaH\x04r\x02(@R\x13expectedContentHash\x12#\n" +
+	"\x05title\x18\x04 \x01(\tB\r\xbaH\n" +
+	"r\b\x10\x01\x18\xff\x01(\xfc\aR\x05title\x12#\n" +
 	"\acontent\x18\x05 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\bR\acontent\x12\x1e\n" +
-	"\x05cover\x18\x06 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fR\x05cover\x12I\n" +
-	"\vattachments\x18\a \x03(\v2\x1d.api.apicommon.FileAttachmentB\b\xbaH\x05\x92\x01\x02\x102R\vattachments\x128\n" +
+	"\x05cover\x18\x06 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fR\x05cover\x12\xd8\x02\n" +
+	"\vattachments\x18\a \x03(\v2\x1d.api.apicommon.FileAttachmentB\x96\x02\xbaH\x92\x02\x92\x01\x8e\x02\x102\"\x89\x02\xba\x01\x85\x02\n" +
+	"\"opportunity_save.attachment_bounds\x12#attachment field exceeds byte limit\x1a\xb9\x01size(this.name) <= 1024 && size(this.url) <= 2047 && size(this.type) <= 255 && size(this.hash) <= 128 && size(this.storage) <= 128 && size(this.status) <= 64 && size(this.extra) <= 4096R\vattachments\x128\n" +
 	"\rcategoryCodes\x18\b \x03(\tB\x12\xbaH\x0f\x92\x01\f\x102\x18\x01\"\x06r\x04 \x01(?R\rcategoryCodes\x124\n" +
 	"\vregionCodes\x18\t \x03(\tB\x12\xbaH\x0f\x92\x01\f\x102\x18\x01\"\x06r\x04 \x01(?R\vregionCodes\x12,\n" +
 	"\frequirements\x18\n" +
@@ -4605,10 +4609,10 @@ const file_shared_operations_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
 	"expireTime\x18\v \x01(\x03B\a\xbaH\x04\"\x02(\x00R\n" +
 	"expireTime\x12A\n" +
-	"\x17interestSchemaVersionID\x18\f \x01(\tB\a\xbaH\x04r\x02(\x0fR\x17interestSchemaVersionID\x12Z\n" +
-	"\ttitleI18n\x18\r \x03(\v2<.api.shared.operations.OpportunitySaveRequest.TitleI18nEntryR\ttitleI18n\x12`\n" +
-	"\vcontentI18n\x18\x0e \x03(\v2>.api.shared.operations.OpportunitySaveRequest.ContentI18nEntryR\vcontentI18n\x12Z\n" +
-	"\tcoverI18n\x18\x0f \x03(\v2<.api.shared.operations.OpportunitySaveRequest.CoverI18nEntryR\tcoverI18n\x1a<\n" +
+	"\x17interestSchemaVersionID\x18\f \x01(\tB\a\xbaH\x04r\x02(\x0fR\x17interestSchemaVersionID\x12\x88\x01\n" +
+	"\ttitleI18n\x18\r \x03(\v2<.api.shared.operations.OpportunitySaveRequest.TitleI18nEntryB,\xbaH)\x9a\x01&\x10\x10\"\x18r\x16 \x01(#2\x10^[A-Za-z0-9_-]+$*\br\x06\x18\xff\x01(\xfc\aR\ttitleI18n\x12\x8c\x01\n" +
+	"\vcontentI18n\x18\x0e \x03(\v2>.api.shared.operations.OpportunitySaveRequest.ContentI18nEntryB*\xbaH'\x9a\x01$\x10\x10\"\x18r\x16 \x01(#2\x10^[A-Za-z0-9_-]+$*\x06r\x04(\x80\x80\bR\vcontentI18n\x12\x85\x01\n" +
+	"\tcoverI18n\x18\x0f \x03(\v2<.api.shared.operations.OpportunitySaveRequest.CoverI18nEntryB)\xbaH&\x9a\x01#\x10\x10\"\x18r\x16 \x01(#2\x10^[A-Za-z0-9_-]+$*\x05r\x03(\xff\x0fR\tcoverI18n\x1a<\n" +
 	"\x0eTitleI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a>\n" +

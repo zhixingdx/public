@@ -11,6 +11,14 @@
 {{- $item := index $.Values.services $service }}
 {{- if and $spec.employeeListener (not (hasKey $explicit $service)) }}{{ fail (printf "%s 缺少公网路径清单" $service) }}{{ end }}
 {{- $roles := index $explicit $service | default dict }}
+{{- if eq $service "payment" }}
+{{- $rules := include "shared.paymentRoutes" (dict "root" $ "item" $item "spec" $spec "roles" $roles) | fromJsonArray }}
+{{- range $rule := $rules }}
+{{- $apply = append $apply $rule }}
+{{- $remove = append $remove (dict "id" $rule.id "enabled" false "resource" "routes") }}
+{{- end }}
+{{- continue }}
+{{- end }}
 {{- range $role := list "manage" "portal" }}
 {{- $route := index $roles $role | default dict }}
 {{- $listener := $route.listener | default $role }}
