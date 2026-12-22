@@ -12,35 +12,35 @@ option java_package = "api.shared.project";
 message Account {
   string tenantID = 1 [(buf.validate.field).string.max_bytes = 63];
   string type = 2 [(buf.validate.field).string = {in:["staff","member"]}];
-  string id = 3 [(buf.validate.field).string.max_bytes = 15];
+  string id = 3 [(buf.validate.field).string = {max_bytes:15,pattern:"^([A-Za-z0-9_-]{1,15})?$"}];
   repeated string identityCodes = 4 [(buf.validate.field).repeated = {max_items:64,unique:true,items:{string:{min_bytes:1,max_bytes:63}}}];
 }
 
 message ProjectQuery {
-  string projectID = 1 [(buf.validate.field).string.max_bytes = 15];
-  string objectID = 2 [(buf.validate.field).string.max_bytes = 15];
-  string dutyID = 3 [(buf.validate.field).string.max_bytes = 15];
+  string projectID = 1 [(buf.validate.field).string = {max_bytes:15,pattern:"^([A-Za-z0-9_-]{1,15})?$"}];
+  string objectID = 2 [(buf.validate.field).string = {max_bytes:15,pattern:"^([A-Za-z0-9_-]{1,15})?$"}];
+  string dutyID = 3 [(buf.validate.field).string = {max_bytes:15,pattern:"^([A-Za-z0-9_-]{1,15})?$"}];
   int64 generation = 4 [(buf.validate.field).int64.gte = 0];
   string status = 5 [(buf.validate.field).string.max_bytes = 63];
   string keyword = 6 [(buf.validate.field).string.max_bytes = 256];
-  int32 page = 7 [(buf.validate.field).int32 = {gte:0,lte:100000}];
+  int32 page = 7 [(buf.validate.field).int32 = {gte:0,lte:100}];
   int32 size = 8 [(buf.validate.field).int32 = {gte:0,lte:100}];
   string kind = 9 [(buf.validate.field).string.max_bytes = 63];
   string text = 10 [(buf.validate.field).string.max_bytes = 8000];
-  repeated string selectedIDs = 11 [(buf.validate.field).repeated = {max_items:100,unique:true,items:{string:{min_bytes:1,max_bytes:15}}}];
+  repeated string selectedIDs = 11 [(buf.validate.field).repeated = {max_items:100,unique:true,items:{string:{min_bytes:1,max_bytes:15,pattern:"^[A-Za-z0-9_-]{1,15}$"}}}];
   string fileName = 12 [(buf.validate.field).string.max_bytes = 255];
-  int64 sizeBytes = 13 [(buf.validate.field).int64.gte = 0];
+  int64 sizeBytes = 13 [(buf.validate.field).int64 = {gte:0,lte:104857600}];
   string contentType = 14 [(buf.validate.field).string.max_bytes = 127];
 }
 
 // 管理动作按各自 RPC 受理。只读取该命令允许的输入，不接受客户端提供的操作者。
 message ProjectCommand {
-  string commandID = 1 [(buf.validate.field).string = {min_bytes:16,max_bytes:63}];
-  string projectID = 2 [(buf.validate.field).string.max_bytes = 15];
-  string objectID = 3 [(buf.validate.field).string.max_bytes = 15];
+  string commandID = 1 [(buf.validate.field).string = {min_bytes:16,max_bytes:63,pattern:"^[!-.0-9;-~]{16,63}$"}];
+  string projectID = 2 [(buf.validate.field).string = {max_bytes:15,pattern:"^([A-Za-z0-9_-]{1,15})?$"}];
+  string objectID = 3 [(buf.validate.field).string = {max_bytes:15,pattern:"^([A-Za-z0-9_-]{1,15})?$"}];
   int64 expectedRevision = 4 [(buf.validate.field).int64.gte = 0];
   int64 round = 5 [(buf.validate.field).int64.gte = 0];
-  string title = 6 [(buf.validate.field).string.max_len = 200];
+  string title = 6 [(buf.validate.field).string = {max_len:200,pattern:"^[^\\r\\n\\x00]*$"}];
   string text = 7 [(buf.validate.field).string.max_bytes = 32000];
   string reason = 8 [(buf.validate.field).string.max_bytes = 8000];
   string scope = 9 [(buf.validate.field).string.max_bytes = 63];
@@ -52,34 +52,34 @@ message ProjectCommand {
   int64 dueAt = 15 [(buf.validate.field).int64.gte = 0];
   string role = 16 [(buf.validate.field).string.max_bytes = 63];
   Account account = 17;
-  string participantID = 18 [(buf.validate.field).string.max_bytes = 15];
-  string reviewerID = 19 [(buf.validate.field).string.max_bytes = 15];
-  string phaseID = 20 [(buf.validate.field).string.max_bytes = 15];
-  string relatedID = 21 [(buf.validate.field).string.max_bytes = 15];
+  string participantID = 18 [(buf.validate.field).string = {max_bytes:15,pattern:"^([A-Za-z0-9_-]{1,15})?$"}];
+  string reviewerID = 19 [(buf.validate.field).string = {max_bytes:15,pattern:"^([A-Za-z0-9_-]{1,15})?$"}];
+  string phaseID = 20 [(buf.validate.field).string = {max_bytes:15,pattern:"^([A-Za-z0-9_-]{1,15})?$"}];
+  string relatedID = 21 [(buf.validate.field).string = {max_bytes:15,pattern:"^([A-Za-z0-9_-]{1,15})?$"}];
   string kind = 22 [(buf.validate.field).string.max_bytes = 63];
   string decision = 23 [(buf.validate.field).string.max_bytes = 63];
   string priority = 24 [(buf.validate.field).string.max_bytes = 63];
   bool enabled = 25;
   bool allowMemberCreate = 26;
   bool aiEnabled = 27;
-  string agentID = 28 [(buf.validate.field).string.max_bytes = 15];
+  string agentID = 28 [(buf.validate.field).string = {max_bytes:15,pattern:"^([A-Za-z0-9_-]{1,15})?$"}];
   string token = 29 [(buf.validate.field).string.max_bytes = 128];
   string tenantID = 30 [(buf.validate.field).string.max_bytes = 63];
-  repeated string selectedIDs = 31 [(buf.validate.field).repeated = {max_items:100,unique:true,items:{string:{min_bytes:1,max_bytes:15}}}];
+  repeated string selectedIDs = 31 [(buf.validate.field).repeated = {max_items:100,unique:true,items:{string:{min_bytes:1,max_bytes:15,pattern:"^[A-Za-z0-9_-]{1,15}$"}}}];
   string fileName = 32 [(buf.validate.field).string.max_bytes = 255];
   string fileKey = 33 [(buf.validate.field).string.max_bytes = 255];
-  int64 sizeBytes = 34 [(buf.validate.field).int64.gte = 0];
+  int64 sizeBytes = 34 [(buf.validate.field).int64 = {gte:0,lte:104857600}];
   string contentType = 35 [(buf.validate.field).string.max_bytes = 127];
   string staffScope = 36 [(buf.validate.field).string.max_bytes = 63];
   string memberScope = 37 [(buf.validate.field).string.max_bytes = 63];
   string templateID = 38 [(buf.validate.field).string.max_bytes = 63];
-  string parentID = 39 [(buf.validate.field).string.max_bytes = 15];
+  string parentID = 39 [(buf.validate.field).string = {max_bytes:15,pattern:"^([A-Za-z0-9_-]{1,15})?$"}];
   int64 occurredAt = 40 [(buf.validate.field).int64.gte = 0];
   bool requiresHandover = 41;
   string health = 42 [(buf.validate.field).string.max_bytes = 63];
-  string aiRunID = 43 [(buf.validate.field).string.max_bytes = 15];
+  string aiRunID = 43 [(buf.validate.field).string = {max_bytes:15,pattern:"^([A-Za-z0-9_-]{1,15})?$"}];
   string identity = 44 [(buf.validate.field).string.max_bytes = 63];
-  string partnerID = 45 [(buf.validate.field).string.max_bytes = 15];
+  string partnerID = 45 [(buf.validate.field).string = {max_bytes:15,pattern:"^([A-Za-z0-9_-]{1,15})?$"}];
 }
 
 message ActionResult {

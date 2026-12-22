@@ -296,6 +296,7 @@ class SharedChartTest(unittest.TestCase):
         ], text=True)
         docs = {(d["kind"], d["metadata"]["name"]): d for d in yaml.safe_load_all(rendered) if d}
         settings = yaml.safe_load(docs["ConfigMap", "shared-project-config"]["data"]["config.yaml"])
+        self.assertTrue(settings["data"]["noCreateSchema"])
         self.assertEqual(settings["manageAuth"]["addr"], "base-iam.dev-base.svc.cluster.local:10006")
         self.assertEqual(settings["services"]["shared-member"], "shared-member.dev-shared.svc.cluster.local:10114")
         self.assertEqual(settings["services"]["shared-task"], "shared-task.dev-shared.svc.cluster.local:10107")

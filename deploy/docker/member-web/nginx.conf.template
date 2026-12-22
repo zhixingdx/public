@@ -59,6 +59,7 @@ server {
         proxy_pass http://$trade;
     }
     location ~ ^/api/shared/project/portal/project/(?:acceptInvitation|applyToJoin|archiveProject|askProject|assignWorkItem|attachFile|bindDependency|blockWorkItem|cancelDeliverable|cancelInvitation|cancelMilestone|cancelOffer|cancelWorkItem|capabilities|changeRole|checkClosure|closeProject|completeWorkItem|confirmSelfManagedDelivery|createDeliverable|createPhase|createProject|createWorkItem|decideDeliverable|declineInvitation|detailMyProject|downloadAttachment|draftProgress|enableDiscussion|finishPhase|inviteParticipant|linkTaskToDeliverable|listComments|listInvitations|listMyProjects|listPublishedReleases|offerRelease|pauseProject|planMilestone|postComment|previewPlan|recordHandover|recordMilestone|recordProgress|reopenDeliverable|reopenProject|reopenWorkItem|reportConcern|resolveProjectDuty|resumeProject|revokeParticipant|startPhase|startProject|startWorkItem|submitDeliverable|terminateProject|transferOwner|unbindDependency|updateConcern|updateDeliverable|updateProject|uploadTicket|withdrawSubmission)$ {
+        limit_except POST { deny all; }
         set $project shared-project:12115;
         resolver 127.0.0.11 valid=10s;
         proxy_read_timeout 610s;

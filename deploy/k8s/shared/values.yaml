@@ -42,7 +42,7 @@ services:
   project:
     enabled: false
     image: "" # 启用前锁定项目服务镜像并为需要的下游配置调用授权。
-    config: {}
+    config: {data: {noCreateSchema: true}}
   task:
     enabled: false
     image: "" # 使用员工 Manage、成员 Portal 和来源 gRPC 分离的镜像摘要。
