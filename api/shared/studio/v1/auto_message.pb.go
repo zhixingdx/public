@@ -673,6 +673,7 @@ type ProfileVersionDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 工作室
 	StudioID string `protobuf:"bytes,2,opt,name=studioID,proto3" json:"studioID,omitempty"`
 	// 简介
 	Summary string `protobuf:"bytes,3,opt,name=summary,proto3" json:"summary,omitempty"`
@@ -941,6 +942,7 @@ type ProfileVersionRowsItem struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 工作室
 	StudioID string `protobuf:"bytes,2,opt,name=studioID,proto3" json:"studioID,omitempty"`
 	// 简介
 	Summary string `protobuf:"bytes,3,opt,name=summary,proto3" json:"summary,omitempty"`

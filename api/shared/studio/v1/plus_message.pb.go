@@ -7,6 +7,7 @@
 package studio
 
 import (
+	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	v1 "github.com/zhixingdx/public/api/apicommon/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -2275,40 +2276,41 @@ var File_shared_studio_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_studio_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
-	"#shared/studio/v1/plus_message.proto\x12\x11api.shared.studio\x1a$apicommon/v1/resource_metadata.proto\"U\n" +
-	"\tStudioKey\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1c\n" +
-	"\tversionID\x18\x02 \x01(\tR\tversionID\x12\x1a\n" +
-	"\btenantID\x18\x03 \x01(\tR\btenantID\"\xe3\x01\n" +
-	"\fStudioFilter\x12\x12\n" +
-	"\x04page\x18\x01 \x01(\x05R\x04page\x12\x1a\n" +
-	"\bpageSize\x18\x02 \x01(\x05R\bpageSize\x12\x18\n" +
-	"\akeyword\x18\x03 \x01(\tR\akeyword\x12&\n" +
+	"#shared/studio/v1/plus_message.proto\x12\x11api.shared.studio\x1a$apicommon/v1/resource_metadata.proto\x1a\x1bbuf/validate/validate.proto\"p\n" +
+	"\tStudioKey\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12%\n" +
+	"\tversionID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tversionID\x12#\n" +
+	"\btenantID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(?R\btenantID\"\x8e\x02\n" +
+	"\fStudioFilter\x12\x1f\n" +
+	"\x04page\x18\x01 \x01(\x05B\v\xbaH\b\x1a\x06\x18\xa0\x8d\x06(\x00R\x04page\x12%\n" +
+	"\bpageSize\x18\x02 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12\"\n" +
+	"\akeyword\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\akeyword\x12&\n" +
 	"\x0eonlySubscribed\x18\x04 \x01(\bR\x0eonlySubscribed\x12E\n" +
-	"\bmetadata\x18\x05 \x01(\v2).api.apicommon.ResourceMetadataExpressionR\bmetadata\x12\x1a\n" +
-	"\bstudioID\x18\x06 \x01(\tR\bstudioID\"\x90\x01\n" +
-	"\bAudience\x12\x1e\n" +
+	"\bmetadata\x18\x05 \x01(\v2).api.apicommon.ResourceMetadataExpressionR\bmetadata\x12#\n" +
+	"\bstudioID\x18\x06 \x01(\tB\a\xbaH\x04r\x02(\x0fR\bstudioID\"\xb2\x02\n" +
+	"\bAudience\x12F\n" +
 	"\n" +
-	"staffScope\x18\x01 \x01(\tR\n" +
-	"staffScope\x12\x1c\n" +
-	"\ttenantIDs\x18\x02 \x03(\tR\ttenantIDs\x12 \n" +
-	"\vmemberScope\x18\x03 \x01(\tR\vmemberScope\x12$\n" +
-	"\ridentityCodes\x18\x04 \x03(\tR\ridentityCodes\"\xaa\x02\n" +
-	"\aProfile\x12\x14\n" +
-	"\x05title\x18\x01 \x01(\tR\x05title\x12\x18\n" +
-	"\asummary\x18\x02 \x01(\tR\asummary\x12\x18\n" +
-	"\acontent\x18\x03 \x01(\tR\acontent\x12\x14\n" +
-	"\x05cover\x18\x04 \x01(\tR\x05cover\x12\"\n" +
-	"\ftranslations\x18\x05 \x01(\tR\ftranslations\x12 \n" +
-	"\vpreferences\x18\x06 \x01(\tR\vpreferences\x12 \n" +
-	"\vattachments\x18\a \x01(\tR\vattachments\x12\x1a\n" +
-	"\bcategory\x18\b \x01(\tR\bcategory\x12;\n" +
-	"\bmetadata\x18\t \x01(\v2\x1f.api.apicommon.ResourceMetadataR\bmetadata\"\x8a\x01\n" +
+	"staffScope\x18\x01 \x01(\tB&\xbaH#r!R\x00R\binternalR\x06publicR\x05crossR\x04noneR\n" +
+	"staffScope\x12G\n" +
+	"\ttenantIDs\x18\x02 \x03(\tB)\xbaH&\x92\x01#\x10d\x18\x01\"\x1dr\x1b \x01(?2\x15^[!-~]([ -~]*[!-~])?$R\ttenantIDs\x12C\n" +
+	"\vmemberScope\x18\x03 \x01(\tB!\xbaH\x1er\x1cR\x00R\binternalR\bidentityR\x04noneR\vmemberScope\x12P\n" +
+	"\ridentityCodes\x18\x04 \x03(\tB*\xbaH'\x92\x01$\x10@\x18\x01\"\x1er\x1c2\x1a^[a-z0-9][a-z0-9_-]{0,62}$R\ridentityCodes\"\xff\x02\n" +
+	"\aProfile\x12 \n" +
+	"\x05title\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01(\xff\x01R\x05title\x12\"\n" +
+	"\asummary\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\x80\x10R\asummary\x12#\n" +
+	"\acontent\x18\x03 \x01(\tB\t\xbaH\x06r\x04(\xe0\xd4\x03R\acontent\x12\x1e\n" +
+	"\x05cover\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x05cover\x12-\n" +
+	"\ftranslations\x18\x05 \x01(\tB\t\xbaH\x06r\x04(\xff\xff\x03R\ftranslations\x12+\n" +
+	"\vpreferences\x18\x06 \x01(\tB\t\xbaH\x06r\x04(\xff\xff\x03R\vpreferences\x12+\n" +
+	"\vattachments\x18\a \x01(\tB\t\xbaH\x06r\x04(\xff\xff\x03R\vattachments\x12#\n" +
+	"\bcategory\x18\b \x01(\tB\a\xbaH\x04r\x02(?R\bcategory\x12;\n" +
+	"\bmetadata\x18\t \x01(\v2\x1f.api.apicommon.ResourceMetadataR\bmetadata\"\x93\x01\n" +
 	"\n" +
 	"DraftInput\x12.\n" +
 	"\x03key\x18\x01 \x01(\v2\x1c.api.shared.studio.StudioKeyR\x03key\x124\n" +
-	"\aprofile\x18\x02 \x01(\v2\x1a.api.shared.studio.ProfileR\aprofile\x12\x16\n" +
-	"\x06digest\x18\x03 \x01(\tR\x06digest\"\xc2\x04\n" +
+	"\aprofile\x18\x02 \x01(\v2\x1a.api.shared.studio.ProfileR\aprofile\x12\x1f\n" +
+	"\x06digest\x18\x03 \x01(\tB\a\xbaH\x04r\x02(@R\x06digest\"\xc2\x04\n" +
 	"\n" +
 	"StudioView\x12.\n" +
 	"\x03key\x18\x01 \x01(\v2\x1c.api.shared.studio.StudioKeyR\x03key\x124\n" +
@@ -2329,17 +2331,17 @@ const file_shared_studio_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
 	"StudioPage\x121\n" +
 	"\x04data\x18\x01 \x03(\v2\x1d.api.shared.studio.StudioViewR\x04data\x12\x14\n" +
-	"\x05count\x18\x02 \x01(\x03R\x05count\"\xfc\x01\n" +
-	"\vChangeInput\x12.\n" +
-	"\x03key\x18\x01 \x01(\v2\x1c.api.shared.studio.StudioKeyR\x03key\x12\x1c\n" +
-	"\tcommandID\x18\x02 \x01(\tR\tcommandID\x12&\n" +
-	"\x0echangeRevision\x18\x03 \x01(\x03R\x0echangeRevision\x12&\n" +
-	"\x0eaccessRevision\x18\x04 \x01(\x03R\x0eaccessRevision\x12\x16\n" +
-	"\x06digest\x18\x05 \x01(\tR\x06digest\x127\n" +
-	"\baudience\x18\x06 \x01(\v2\x1b.api.shared.studio.AudienceR\baudience\"C\n" +
-	"\tChangeKey\x12\x1a\n" +
-	"\bstudioID\x18\x01 \x01(\tR\bstudioID\x12\x1a\n" +
-	"\bchangeID\x18\x02 \x01(\tR\bchangeID\"\xa7\x01\n" +
+	"\x05count\x18\x02 \x01(\x03R\x05count\"\xc3\x02\n" +
+	"\vChangeInput\x126\n" +
+	"\x03key\x18\x01 \x01(\v2\x1c.api.shared.studio.StudioKeyB\x06\xbaH\x03\xc8\x01\x01R\x03key\x12>\n" +
+	"\tcommandID\x18\x02 \x01(\tB \xbaH\x1dr\x1b \x10(@2\x15^[!-~]([ -~]*[!-~])?$R\tcommandID\x12/\n" +
+	"\x0echangeRevision\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x0echangeRevision\x12/\n" +
+	"\x0eaccessRevision\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x0eaccessRevision\x12!\n" +
+	"\x06digest\x18\x05 \x01(\tB\t\xbaH\x06r\x04 \x01(@R\x06digest\x127\n" +
+	"\baudience\x18\x06 \x01(\v2\x1b.api.shared.studio.AudienceR\baudience\"Y\n" +
+	"\tChangeKey\x12%\n" +
+	"\bstudioID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bstudioID\x12%\n" +
+	"\bchangeID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bchangeID\"\xa7\x01\n" +
 	"\rChangeReceipt\x12.\n" +
 	"\x03key\x18\x01 \x01(\v2\x1c.api.shared.studio.ChangeKeyR\x03key\x12\x14\n" +
 	"\x05state\x18\x02 \x01(\tR\x05state\x12\x1e\n" +
@@ -2347,74 +2349,77 @@ const file_shared_studio_v1_plus_message_proto_rawDesc = "" +
 	"instanceID\x18\x03 \x01(\tR\n" +
 	"instanceID\x12\x14\n" +
 	"\x05round\x18\x04 \x01(\x03R\x05round\x12\x1a\n" +
-	"\bsequence\x18\x05 \x01(\x03R\bsequence\"\xa4\x01\n" +
-	"\vRestriction\x12\x1a\n" +
-	"\bstudioID\x18\x01 \x01(\tR\bstudioID\x12&\n" +
-	"\x0eaccessRevision\x18\x02 \x01(\x03R\x0eaccessRevision\x127\n" +
+	"\bsequence\x18\x05 \x01(\x03R\bsequence\"\xb8\x01\n" +
+	"\vRestriction\x12%\n" +
+	"\bstudioID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bstudioID\x12/\n" +
+	"\x0eaccessRevision\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x0eaccessRevision\x127\n" +
 	"\baudience\x18\x03 \x01(\v2\x1b.api.shared.studio.AudienceR\baudience\x12\x18\n" +
-	"\adisable\x18\x04 \x01(\bR\adisable\"B\n" +
+	"\adisable\x18\x04 \x01(\bR\adisable\"X\n" +
 	"\n" +
-	"AdminInput\x12\x1a\n" +
-	"\bstudioID\x18\x01 \x01(\tR\bstudioID\x12\x18\n" +
-	"\astaffID\x18\x02 \x01(\tR\astaffID\",\n" +
-	"\x0eSubscribeInput\x12\x1a\n" +
-	"\bstudioID\x18\x01 \x01(\tR\bstudioID\"\x86\x01\n" +
+	"AdminInput\x12%\n" +
+	"\bstudioID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bstudioID\x12#\n" +
+	"\astaffID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\astaffID\"7\n" +
+	"\x0eSubscribeInput\x12%\n" +
+	"\bstudioID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bstudioID\"\x86\x01\n" +
 	"\x10SubscriptionView\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04tier\x18\x02 \x01(\tR\x04tier\x12\x1c\n" +
 	"\texpiresAt\x18\x03 \x01(\x03R\texpiresAt\x12\x14\n" +
 	"\x05modes\x18\x04 \x01(\tR\x05modes\x12\x1a\n" +
-	"\bdownload\x18\x05 \x01(\bR\bdownload\"\x8e\x01\n" +
+	"\bdownload\x18\x05 \x01(\bR\bdownload\"\xc2\x01\n" +
 	"\n" +
-	"ItemFilter\x12\x1a\n" +
-	"\bstudioID\x18\x01 \x01(\tR\bstudioID\x12\x1a\n" +
-	"\bcolumnID\x18\x02 \x01(\tR\bcolumnID\x12\x12\n" +
-	"\x04page\x18\x03 \x01(\x05R\x04page\x12\x1a\n" +
-	"\bpageSize\x18\x04 \x01(\x05R\bpageSize\x12\x18\n" +
-	"\akeyword\x18\x05 \x01(\tR\akeyword\"\x81\x01\n" +
-	"\vBindingView\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
-	"\bstudioID\x18\x02 \x01(\tR\bstudioID\x12\x12\n" +
-	"\x04name\x18\x03 \x01(\tR\x04name\x12\x18\n" +
-	"\aagentID\x18\x04 \x01(\tR\aagentID\x12\x18\n" +
+	"ItemFilter\x12#\n" +
+	"\bstudioID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\bstudioID\x12#\n" +
+	"\bcolumnID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\bcolumnID\x12\x1f\n" +
+	"\x04page\x18\x03 \x01(\x05B\v\xbaH\b\x1a\x06\x18\xa0\x8d\x06(\x00R\x04page\x12%\n" +
+	"\bpageSize\x18\x04 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12\"\n" +
+	"\akeyword\x18\x05 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\akeyword\"\xac\x01\n" +
+	"\vBindingView\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12%\n" +
+	"\bstudioID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bstudioID\x12\x1e\n" +
+	"\x04name\x18\x03 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01(\x80\x01R\x04name\x12#\n" +
+	"\aagentID\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\aagentID\x12\x18\n" +
 	"\aprimary\x18\x05 \x01(\bR\aprimary\"W\n" +
 	"\vBindingPage\x122\n" +
 	"\x04data\x18\x01 \x03(\v2\x1e.api.shared.studio.BindingViewR\x04data\x12\x14\n" +
-	"\x05count\x18\x02 \x01(\x03R\x05count\"|\n" +
+	"\x05count\x18\x02 \x01(\x03R\x05count\"\xba\x01\n" +
 	"\n" +
-	"ColumnView\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
-	"\bstudioID\x18\x02 \x01(\tR\bstudioID\x12\x12\n" +
-	"\x04name\x18\x03 \x01(\tR\x04name\x12\x12\n" +
-	"\x04tier\x18\x04 \x01(\tR\x04tier\x12\x1a\n" +
+	"ColumnView\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12%\n" +
+	"\bstudioID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bstudioID\x12\x1e\n" +
+	"\x04name\x18\x03 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01(\x80\x01R\x04name\x120\n" +
+	"\x04tier\x18\x04 \x01(\tB\x1c\xbaH\x19r\x17R\x00R\x06normalR\vmanage_onlyR\x04tier\x12\x1a\n" +
 	"\bposition\x18\x05 \x01(\x03R\bposition\"U\n" +
 	"\n" +
 	"ColumnPage\x121\n" +
 	"\x04data\x18\x01 \x03(\v2\x1d.api.shared.studio.ColumnViewR\x04data\x12\x14\n" +
-	"\x05count\x18\x02 \x01(\x03R\x05count\"5\n" +
-	"\aItemKey\x12\x1a\n" +
-	"\bstudioID\x18\x01 \x01(\tR\bstudioID\x12\x0e\n" +
-	"\x02id\x18\x02 \x01(\tR\x02id\"N\n" +
+	"\x05count\x18\x02 \x01(\x03R\x05count\"K\n" +
+	"\aItemKey\x12%\n" +
+	"\bstudioID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bstudioID\x12\x19\n" +
+	"\x02id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\"V\n" +
 	"\n" +
-	"ColumnMove\x12,\n" +
-	"\x03key\x18\x01 \x01(\v2\x1a.api.shared.studio.ItemKeyR\x03key\x12\x12\n" +
-	"\x04down\x18\x02 \x01(\bR\x04down\"\xd4\x03\n" +
-	"\fResourceView\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
-	"\bstudioID\x18\x02 \x01(\tR\bstudioID\x12\x1a\n" +
-	"\bcolumnID\x18\x03 \x01(\tR\bcolumnID\x12\x14\n" +
-	"\x05title\x18\x04 \x01(\tR\x05title\x12 \n" +
-	"\vdescription\x18\x05 \x01(\tR\vdescription\x12\x12\n" +
-	"\x04mime\x18\x06 \x01(\tR\x04mime\x12\x1a\n" +
-	"\bbyteSize\x18\a \x01(\x03R\bbyteSize\x12\x1a\n" +
-	"\bdownload\x18\b \x01(\bR\bdownload\x12\x12\n" +
-	"\x04tier\x18\t \x01(\tR\x04tier\x12\x1a\n" +
+	"ColumnMove\x124\n" +
+	"\x03key\x18\x01 \x01(\v2\x1a.api.shared.studio.ItemKeyB\x06\xbaH\x03\xc8\x01\x01R\x03key\x12\x12\n" +
+	"\x04down\x18\x02 \x01(\bR\x04down\"\xdf\x04\n" +
+	"\fResourceView\x12\x19\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\x12%\n" +
+	"\bstudioID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bstudioID\x12%\n" +
+	"\bcolumnID\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bcolumnID\x12 \n" +
+	"\x05title\x18\x04 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01(\xff\x01R\x05title\x12*\n" +
+	"\vdescription\x18\x05 \x01(\tB\b\xbaH\x05r\x03(\x80\x10R\vdescription\x12\x1c\n" +
+	"\x04mime\x18\x06 \x01(\tB\b\xbaH\x05r\x03(\x80\x01R\x04mime\x12#\n" +
+	"\bbyteSize\x18\a \x01(\x03B\a\xbaH\x04\"\x02(\x00R\bbyteSize\x12\x1a\n" +
+	"\bdownload\x18\b \x01(\bR\bdownload\x127\n" +
+	"\x04tier\x18\t \x01(\tB#\xbaH r\x1eR\ainheritR\x06normalR\vmanage_onlyR\x04tier\x12\x1a\n" +
 	"\bposition\x18\n" +
-	" \x01(\x03R\bposition\x12\"\n" +
-	"\fprocessState\x18\v \x01(\tR\fprocessState\x12\x18\n" +
-	"\aenabled\x18\f \x01(\bR\aenabled\x12\x18\n" +
-	"\afailure\x18\r \x01(\tR\afailure\x12\x1a\n" +
-	"\btenantID\x18\x0e \x01(\tR\btenantID\x12\x19\n" +
+	" \x01(\x03R\bposition\x12+\n" +
+	"\fprocessState\x18\v \x01(\tB\a\xbaH\x04r\x02(\x14R\fprocessState\x12\x18\n" +
+	"\aenabled\x18\f \x01(\bR\aenabled\x12\"\n" +
+	"\afailure\x18\r \x01(\tB\b\xbaH\x05r\x03(\x80\x02R\afailure\x12#\n" +
+	"\btenantID\x18\x0e \x01(\tB\a\xbaH\x04r\x02(?R\btenantID\x12\x19\n" +
 	"\x05likes\x18\x0f \x01(\x03H\x00R\x05likes\x88\x01\x01\x12!\n" +
 	"\tfavorites\x18\x10 \x01(\x03H\x01R\tfavorites\x88\x01\x01B\b\n" +
 	"\x06_likesB\f\n" +
@@ -2422,48 +2427,54 @@ const file_shared_studio_v1_plus_message_proto_rawDesc = "" +
 	"_favorites\"Y\n" +
 	"\fResourcePage\x123\n" +
 	"\x04data\x18\x01 \x03(\v2\x1f.api.shared.studio.ResourceViewR\x04data\x12\x14\n" +
-	"\x05count\x18\x02 \x01(\x03R\x05count\"\xc2\x01\n" +
+	"\x05count\x18\x02 \x01(\x03R\x05count\"\xa0\x02\n" +
 	"\n" +
-	"UploadItem\x12\x1c\n" +
-	"\tobjectKey\x18\x01 \x01(\tR\tobjectKey\x12\x14\n" +
-	"\x05title\x18\x02 \x01(\tR\x05title\x12\x12\n" +
-	"\x04mime\x18\x03 \x01(\tR\x04mime\x12\x1a\n" +
-	"\bbyteSize\x18\x04 \x01(\x03R\bbyteSize\x12\x1a\n" +
-	"\bdownload\x18\x05 \x01(\bR\bdownload\x12\x12\n" +
-	"\x04tier\x18\x06 \x01(\tR\x04tier\x12 \n" +
-	"\vdescription\x18\a \x01(\tR\vdescription\"z\n" +
-	"\vUploadBatch\x12\x1a\n" +
-	"\bstudioID\x18\x01 \x01(\tR\bstudioID\x12\x1a\n" +
-	"\bcolumnID\x18\x02 \x01(\tR\bcolumnID\x123\n" +
-	"\x05files\x18\x03 \x03(\v2\x1d.api.shared.studio.UploadItemR\x05files\"T\n" +
+	"UploadItem\x12(\n" +
+	"\tobjectKey\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05 \x01(\x80\bR\tobjectKey\x12 \n" +
+	"\x05title\x18\x02 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01(\xff\x01R\x05title\x12\x1e\n" +
+	"\x04mime\x18\x03 \x01(\tB\n" +
+	"\xbaH\ar\x05 \x01(\x80\x01R\x04mime\x12#\n" +
+	"\bbyteSize\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\bbyteSize\x12\x1a\n" +
+	"\bdownload\x18\x05 \x01(\bR\bdownload\x129\n" +
+	"\x04tier\x18\x06 \x01(\tB%\xbaH\"r R\x00R\ainheritR\x06normalR\vmanage_onlyR\x04tier\x12*\n" +
+	"\vdescription\x18\a \x01(\tB\b\xbaH\x05r\x03(\x80\x10R\vdescription\"\x9c\x01\n" +
+	"\vUploadBatch\x12%\n" +
+	"\bstudioID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bstudioID\x12%\n" +
+	"\bcolumnID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bcolumnID\x12?\n" +
+	"\x05files\x18\x03 \x03(\v2\x1d.api.shared.studio.UploadItemB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10\x1eR\x05files\"\\\n" +
 	"\n" +
-	"FileAccess\x12,\n" +
-	"\x03key\x18\x01 \x01(\v2\x1a.api.shared.studio.ItemKeyR\x03key\x12\x18\n" +
+	"FileAccess\x124\n" +
+	"\x03key\x18\x01 \x01(\v2\x1a.api.shared.studio.ItemKeyB\x06\xbaH\x03\xc8\x01\x01R\x03key\x12\x18\n" +
 	"\apreview\x18\x02 \x01(\bR\apreview\"^\n" +
 	"\n" +
 	"FileTicket\x12\x10\n" +
 	"\x03url\x18\x01 \x01(\tR\x03url\x12\x1c\n" +
 	"\texpiresAt\x18\x02 \x01(\x03R\texpiresAt\x12 \n" +
-	"\vpreviewText\x18\x03 \x01(\tR\vpreviewText\"\xbe\x01\n" +
-	"\bRunInput\x12\x1a\n" +
-	"\bstudioID\x18\x01 \x01(\tR\bstudioID\x12\x1c\n" +
-	"\tbindingID\x18\x02 \x01(\tR\tbindingID\x12\x1e\n" +
+	"\vpreviewText\x18\x03 \x01(\tR\vpreviewText\"\xac\x02\n" +
+	"\bRunInput\x12%\n" +
+	"\bstudioID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bstudioID\x12%\n" +
+	"\tbindingID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tbindingID\x12'\n" +
 	"\n" +
-	"resourceID\x18\x03 \x01(\tR\n" +
-	"resourceID\x12\x12\n" +
-	"\x04text\x18\x04 \x01(\tR\x04text\x12&\n" +
-	"\x0econversationID\x18\x05 \x01(\tR\x0econversationID\x12\x1c\n" +
-	"\tcommandID\x18\x06 \x01(\tR\tcommandID\"F\n" +
+	"resourceID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\n" +
+	"resourceID\x12\x1e\n" +
+	"\x04text\x18\x04 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01(\x80 R\x04text\x12I\n" +
+	"\x0econversationID\x18\x05 \x01(\tB!\xbaH\x1er\x1c(?2\x18^(|[!-~]([ -~]*[!-~])?)$R\x0econversationID\x12>\n" +
+	"\tcommandID\x18\x06 \x01(\tB \xbaH\x1dr\x1b \x10(?2\x15^[!-~]([ -~]*[!-~])?$R\tcommandID\"F\n" +
 	"\bRunReply\x12&\n" +
 	"\x0econversationID\x18\x01 \x01(\tR\x0econversationID\x12\x12\n" +
 	"\x04text\x18\x02 \x01(\tR\x04text\"\x1e\n" +
 	"\fStudioResult\x12\x0e\n" +
-	"\x02ok\x18\x01 \x01(\bR\x02ok\"w\n" +
-	"\rUploadRequest\x12\x1a\n" +
-	"\bstudioID\x18\x01 \x01(\tR\bstudioID\x12\x1a\n" +
-	"\bcolumnID\x18\x02 \x01(\tR\bcolumnID\x12\x1a\n" +
-	"\bfilename\x18\x03 \x01(\tR\bfilename\x12\x12\n" +
-	"\x04mime\x18\x04 \x01(\tR\x04mime\"J\n" +
+	"\x02ok\x18\x01 \x01(\bR\x02ok\"\xa4\x01\n" +
+	"\rUploadRequest\x12%\n" +
+	"\bstudioID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bstudioID\x12%\n" +
+	"\bcolumnID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bcolumnID\x12&\n" +
+	"\bfilename\x18\x03 \x01(\tB\n" +
+	"\xbaH\ar\x05 \x01(\xff\x01R\bfilename\x12\x1d\n" +
+	"\x04mime\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\x04mime\"J\n" +
 	"\fUploadTicket\x12\x1c\n" +
 	"\tuploadURL\x18\x01 \x01(\tR\tuploadURL\x12\x1c\n" +
 	"\tobjectKey\x18\x02 \x01(\tR\tobjectKeyBN\n" +

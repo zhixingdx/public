@@ -107,7 +107,7 @@ message MultiAgentBindingRequest {
 message ProfileVersionDetailReply {
   // ID
   string id = 1;
-  //
+  // 工作室
   string studioID = 2;
   // 简介
   string summary = 3;
@@ -158,7 +158,7 @@ message ProfileVersionMultiReply {
 message ProfileVersionRowsItem {
   // ID
   string id = 1;
-  //
+  // 工作室
   string studioID = 2;
   // 简介
   string summary = 3;

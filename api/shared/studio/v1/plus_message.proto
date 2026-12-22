@@ -7,42 +7,51 @@ option java_multiple_files = true;
 option java_package = "api.shared.studio";
 
 import "apicommon/v1/resource_metadata.proto";
+import "buf/validate/validate.proto";
 
 // 所有本人引用都从入口会话解析，tenantID 仅标记工作室归属。
 message StudioKey {
-  string id = 1;
-  string versionID = 2;
-  string tenantID = 3;
+  string id = 1 [(buf.validate.field).string = {max_bytes: 15}];
+  string versionID = 2 [(buf.validate.field).string = {max_bytes: 15}];
+  string tenantID = 3 [(buf.validate.field).string = {max_bytes: 63}];
 }
 message StudioFilter {
-  int32 page = 1;
-  int32 pageSize = 2;
-  string keyword = 3;
+  int32 page = 1 [(buf.validate.field).int32 = {gte: 0, lte: 100000}];
+  int32 pageSize = 2 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+  string keyword = 3 [(buf.validate.field).string = {max_bytes: 255}];
   bool onlySubscribed = 4;
   api.apicommon.ResourceMetadataExpression metadata = 5;
-  string studioID = 6;
+  string studioID = 6 [(buf.validate.field).string = {max_bytes: 15}];
 }
 message Audience {
-  string staffScope = 1;
-  repeated string tenantIDs = 2;
-  string memberScope = 3;
-  repeated string identityCodes = 4;
+  string staffScope = 1 [(buf.validate.field).string = {in: ["", "internal", "public", "cross", "none"]}];
+  repeated string tenantIDs = 2 [(buf.validate.field).repeated = {
+    max_items: 100,
+    unique: true,
+    items: {string: {min_bytes: 1, max_bytes: 63, pattern: "^[!-~]([ -~]*[!-~])?$"}}
+  }];
+  string memberScope = 3 [(buf.validate.field).string = {in: ["", "internal", "identity", "none"]}];
+  repeated string identityCodes = 4 [(buf.validate.field).repeated = {
+    max_items: 64,
+    unique: true,
+    items: {string: {pattern: "^[a-z0-9][a-z0-9_-]{0,62}$"}}
+  }];
 }
 message Profile {
-  string title = 1;
-  string summary = 2;
-  string content = 3;
-  string cover = 4;
-  string translations = 5;
-  string preferences = 6;
-  string attachments = 7;
-  string category = 8;
+  string title = 1 [(buf.validate.field).string = {min_len: 1, max_bytes: 255}];
+  string summary = 2 [(buf.validate.field).string = {max_bytes: 2048}];
+  string content = 3 [(buf.validate.field).string = {max_bytes: 60000}];
+  string cover = 4 [(buf.validate.field).string = {max_bytes: 255}];
+  string translations = 5 [(buf.validate.field).string = {max_bytes: 65535}];
+  string preferences = 6 [(buf.validate.field).string = {max_bytes: 65535}];
+  string attachments = 7 [(buf.validate.field).string = {max_bytes: 65535}];
+  string category = 8 [(buf.validate.field).string = {max_bytes: 63}];
   api.apicommon.ResourceMetadata metadata = 9;
 }
 message DraftInput {
   StudioKey key = 1;
   Profile profile = 2;
-  string digest = 3;
+  string digest = 3 [(buf.validate.field).string = {max_bytes: 64}];
 }
 message StudioView {
   StudioKey key = 1;
@@ -65,16 +74,16 @@ message StudioPage {
   int64 count = 2;
 }
 message ChangeInput {
-  StudioKey key = 1;
-  string commandID = 2;
-  int64 changeRevision = 3;
-  int64 accessRevision = 4;
-  string digest = 5;
+  StudioKey key = 1 [(buf.validate.field).required = true];
+  string commandID = 2 [(buf.validate.field).string = {min_bytes: 16, max_bytes: 64, pattern: "^[!-~]([ -~]*[!-~])?$"}];
+  int64 changeRevision = 3 [(buf.validate.field).int64 = {gte: 1}];
+  int64 accessRevision = 4 [(buf.validate.field).int64 = {gte: 1}];
+  string digest = 5 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];
   Audience audience = 6;
 }
 message ChangeKey {
-  string studioID = 1;
-  string changeID = 2;
+  string studioID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string changeID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
 }
 message ChangeReceipt {
   ChangeKey key = 1;
@@ -84,17 +93,17 @@ message ChangeReceipt {
   int64 sequence = 5;
 }
 message Restriction {
-  string studioID = 1;
-  int64 accessRevision = 2;
+  string studioID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  int64 accessRevision = 2 [(buf.validate.field).int64 = {gte: 1}];
   Audience audience = 3;
   bool disable = 4;
 }
 message AdminInput {
-  string studioID = 1;
-  string staffID = 2;
+  string studioID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string staffID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
 }
 message SubscribeInput {
-  string studioID = 1;
+  string studioID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
 }
 message SubscriptionView {
   string id = 1;
@@ -104,17 +113,17 @@ message SubscriptionView {
   bool download = 5;
 }
 message ItemFilter {
-  string studioID = 1;
-  string columnID = 2;
-  int32 page = 3;
-  int32 pageSize = 4;
-  string keyword = 5;
+  string studioID = 1 [(buf.validate.field).string = {max_bytes: 15}];
+  string columnID = 2 [(buf.validate.field).string = {max_bytes: 15}];
+  int32 page = 3 [(buf.validate.field).int32 = {gte: 0, lte: 100000}];
+  int32 pageSize = 4 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+  string keyword = 5 [(buf.validate.field).string = {max_bytes: 255}];
 }
 message BindingView {
-  string id = 1;
-  string studioID = 2;
-  string name = 3;
-  string agentID = 4;
+  string id = 1 [(buf.validate.field).string = {max_bytes: 15}];
+  string studioID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string name = 3 [(buf.validate.field).string = {min_len: 1, max_bytes: 128}];
+  string agentID = 4 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
   bool primary = 5;
 }
 message BindingPage {
@@ -122,10 +131,10 @@ message BindingPage {
   int64 count = 2;
 }
 message ColumnView {
-  string id = 1;
-  string studioID = 2;
-  string name = 3;
-  string tier = 4;
+  string id = 1 [(buf.validate.field).string = {max_bytes: 15}];
+  string studioID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string name = 3 [(buf.validate.field).string = {min_len: 1, max_bytes: 128}];
+  string tier = 4 [(buf.validate.field).string = {in: ["", "normal", "manage_only"]}];
   int64 position = 5;
 }
 message ColumnPage {
@@ -133,28 +142,28 @@ message ColumnPage {
   int64 count = 2;
 }
 message ItemKey {
-  string studioID = 1;
-  string id = 2;
+  string studioID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string id = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
 }
 message ColumnMove {
-  ItemKey key = 1;
+  ItemKey key = 1 [(buf.validate.field).required = true];
   bool down = 2;
 }
 message ResourceView {
-  string id = 1;
-  string studioID = 2;
-  string columnID = 3;
-  string title = 4;
-  string description = 5;
-  string mime = 6;
-  int64 byteSize = 7;
+  string id = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string studioID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string columnID = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string title = 4 [(buf.validate.field).string = {min_len: 1, max_bytes: 255}];
+  string description = 5 [(buf.validate.field).string = {max_bytes: 2048}];
+  string mime = 6 [(buf.validate.field).string = {max_bytes: 128}];
+  int64 byteSize = 7 [(buf.validate.field).int64 = {gte: 0}];
   bool download = 8;
-  string tier = 9;
+  string tier = 9 [(buf.validate.field).string = {in: ["inherit", "normal", "manage_only"]}];
   int64 position = 10;
-  string processState = 11;
+  string processState = 11 [(buf.validate.field).string = {max_bytes: 20}];
   bool enabled = 12;
-  string failure = 13;
-  string tenantID = 14;
+  string failure = 13 [(buf.validate.field).string = {max_bytes: 256}];
+  string tenantID = 14 [(buf.validate.field).string = {max_bytes: 63}];
   optional int64 likes = 15;
   optional int64 favorites = 16;
 }
@@ -163,21 +172,21 @@ message ResourcePage {
   int64 count = 2;
 }
 message UploadItem {
-  string objectKey = 1;
-  string title = 2;
-  string mime = 3;
-  int64 byteSize = 4;
+  string objectKey = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 1024}];
+  string title = 2 [(buf.validate.field).string = {min_len: 1, max_bytes: 255}];
+  string mime = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 128}];
+  int64 byteSize = 4 [(buf.validate.field).int64 = {gte: 0}];
   bool download = 5;
-  string tier = 6;
-  string description = 7;
+  string tier = 6 [(buf.validate.field).string = {in: ["", "inherit", "normal", "manage_only"]}];
+  string description = 7 [(buf.validate.field).string = {max_bytes: 2048}];
 }
 message UploadBatch {
-  string studioID = 1;
-  string columnID = 2;
-  repeated UploadItem files = 3;
+  string studioID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string columnID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  repeated UploadItem files = 3 [(buf.validate.field).repeated = {min_items: 1, max_items: 30}];
 }
 message FileAccess {
-  ItemKey key = 1;
+  ItemKey key = 1 [(buf.validate.field).required = true];
   bool preview = 2;
 }
 message FileTicket {
@@ -186,12 +195,12 @@ message FileTicket {
   string previewText = 3;
 }
 message RunInput {
-  string studioID = 1;
-  string bindingID = 2;
-  string resourceID = 3;
-  string text = 4;
-  string conversationID = 5;
-  string commandID = 6;
+  string studioID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string bindingID = 2 [(buf.validate.field).string = {max_bytes: 15}];
+  string resourceID = 3 [(buf.validate.field).string = {max_bytes: 15}];
+  string text = 4 [(buf.validate.field).string = {min_len: 1, max_bytes: 4096}];
+  string conversationID = 5 [(buf.validate.field).string = {max_bytes: 63, pattern: "^(|[!-~]([ -~]*[!-~])?)$"}];
+  string commandID = 6 [(buf.validate.field).string = {min_bytes: 16, max_bytes: 63, pattern: "^[!-~]([ -~]*[!-~])?$"}];
 }
 message RunReply {
   string conversationID = 1;
@@ -202,10 +211,10 @@ message StudioResult {
 }
 
 message UploadRequest {
-  string studioID = 1;
-  string columnID = 2;
-  string filename = 3;
-  string mime = 4;
+  string studioID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string columnID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string filename = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 255}];
+  string mime = 4 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 127}];
 }
 message UploadTicket {
   string uploadURL = 1;
