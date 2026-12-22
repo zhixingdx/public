@@ -358,11 +358,11 @@ class ExtendedServicesUpgradeTest(unittest.TestCase):
                 self.assertNotIn(db_name, seen_dbs)
                 seen_dbs.add(db_name)
                 self.assertIn(f"/{db_name}?parseTime=true", dsn)
-                if name in ("shared-calendar", "shared-catalog"):
+                if name in ("shared-calendar", "shared-catalog", "shared-trade"):
                     self.assertIn("loc=UTC", dsn)
 
                 sql = (folder / "setup.sql").read_text()
-                if name == "shared-catalog":
+                if name in ("shared-catalog", "shared-trade"):
                     self.assertIn(f"CREATE DATABASE IF NOT EXISTS `{db_name}` CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;", sql)
                     self.assertEqual(cfg["extra"]["sellerScopes"], [])
                 else:
@@ -374,6 +374,15 @@ class ExtendedServicesUpgradeTest(unittest.TestCase):
                 if name in REDIS_OVERRIDE_EXTENDED_SERVICES:
                     self.assertEqual(cfg["data"]["redis"], {"isSingle": True, "addr": "redis:6379"}, name)
 
+            trade_cfg = json.loads((root / "extended/shared-trade/config.yaml").read_text())
+            tls = trade_cfg["extra"]["commerceTLS"]
+            self.assertEqual(tls["serverNames"], {"shared-catalog": "shared-catalog", "shared-payment": "shared-payment"})
+            self.assertEqual(trade_cfg["workflow"]["hostPort"], "temporal:7233")
+            client = root / "trade-client-tls"
+            for peer in ("catalog-server-tls", "payment-server-tls"):
+                self.assertEqual((client / "ca.pem").read_bytes(), (root / peer / "ca.pem").read_bytes())
+                self.assertNotEqual((client / "key.pem").read_bytes(), (root / peer / "key.pem").read_bytes())
+                self.assertFalse((root / peer / "ca.key").exists())
             device_cfg = json.loads((root / "extended/device/config.yaml").read_text())
             self.assertEqual(device_cfg["extra"]["callers"], ["shared-facility"])
             ai_cfg = json.loads((root / "extended/shared-ai/config.yaml").read_text())
@@ -419,7 +428,7 @@ class ExtendedServicesUpgradeTest(unittest.TestCase):
 
             for added in ("device", "shared-ai", "shared-approval", "shared-assessment", "shared-calendar", "shared-catalog", "shared-comment",
                           "shared-content", "shared-elearning", "shared-facility", "shared-frontend", "shared-member", "shared-operations",
-                          "shared-payment", "shared-project", "shared-resource", "shared-studio", "shared-task"):
+                          "shared-payment", "shared-project", "shared-resource", "shared-studio", "shared-task", "shared-trade"):
                 self.assertTrue((root / "extended" / added / "config.yaml").is_file(), added)
 
             # 已初始化扩展目录内的关键文件若损坏或缺失，有卷启动仍须阻断。

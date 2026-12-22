@@ -1,0 +1,12 @@
+# 只在需要联调交易时叠加。启用后所有访问这两个 gRPC 端口的客户端均需提供受信任的证书。
+services:
+  shared-catalog:
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/catalog-server-tls:/trade-server:ro
+      - ./trade-server.yaml:/etc/oipivot/catalog/zz.trade.yaml:ro
+  shared-payment:
+    environment:
+      OIPIVOT_REQUIRE_GRPC_MTLS: "true"
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/payment-server-tls:/trade-server:ro
+      - ./trade-server.yaml:/etc/oipivot/payment/zz.trade.yaml:ro

@@ -1,0 +1,241 @@
+syntax = "proto3";
+
+package api.shared.trade;
+
+option go_package = "github.com/zhixingdx/public/api/shared/trade/v1;trade";
+option java_multiple_files = true;
+option java_package = "api.shared.trade";
+
+import "buf/validate/validate.proto";
+
+// 写请求按本次操作生成稳定命令号，主体与资金均取服务侧核验结果。
+message QuoteItem {
+  string listingID = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  string skuID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  int32 quantity = 3 [(buf.validate.field).int32 = {gte: 1, lte: 999}];
+}
+
+message CreateQuoteRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string sellerTenantID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  string shopID = 3 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  repeated QuoteItem items = 4 [(buf.validate.field).repeated = {min_items: 1, max_items: 50}];
+}
+
+message CreateMemberQuoteRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string shopID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  repeated QuoteItem items = 3 [(buf.validate.field).repeated = {min_items: 1, max_items: 50}];
+}
+
+message GetQuoteRequest {
+  string quoteID = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+}
+
+message ConfirmQuoteRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string quoteID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  int64 expectedRevision = 3 [(buf.validate.field).int64.gt = 0];
+}
+
+message OrderKey {
+  string orderID = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+}
+
+message ListOrdersRequest {
+  string cursor = 1 [(buf.validate.field).string.max_bytes = 2048];
+  int32 pageSize = 2 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+  string state = 3 [(buf.validate.field).string.max_bytes = 31];
+  int64 from = 4 [(buf.validate.field).int64.gte = 0];
+  int64 until = 5 [(buf.validate.field).int64.gte = 0];
+  string shopID = 6 [(buf.validate.field).string.max_bytes = 15];
+}
+
+message StartPaymentRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string orderID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  int64 expectedRevision = 3 [(buf.validate.field).int64.gt = 0];
+}
+
+message GetPaymentRequest {
+  string orderID = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  string attemptID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+}
+
+message ResumePaymentRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string orderID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  string attemptID = 3 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  int64 expectedRevision = 4 [(buf.validate.field).int64.gt = 0];
+}
+
+message CancelOrderRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string orderID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  int64 expectedRevision = 3 [(buf.validate.field).int64.gt = 0];
+}
+
+message DeliveryRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string orderID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  string deliveryID = 3 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  int64 expectedRevision = 4 [(buf.validate.field).int64.gt = 0];
+}
+
+message SubmitDeliveryRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string orderID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  string deliveryID = 3 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  int64 expectedRevision = 4 [(buf.validate.field).int64.gt = 0];
+  int64 deliveredAt = 5 [(buf.validate.field).int64.gt = 0];
+  string proofRef = 6 [(buf.validate.field).string = {min_bytes: 1, max_len: 127}];
+  string summary = 7 [(buf.validate.field).string = {min_bytes: 1, max_len: 500}];
+}
+
+message GetShopGateRequest {
+  string shopID = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+}
+
+message SetShopGateRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string shopID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  int64 expectedRevision = 3 [(buf.validate.field).int64.gte = 0];
+  string state = 4 [(buf.validate.field).string = {min_bytes: 1, max_len: 31}];
+  string reason = 5 [(buf.validate.field).string = {min_bytes: 1, max_len: 255}];
+}
+
+// 成交快照只保存公开商品事实。金额按人民币分计，时间为 UTC Unix 秒。
+message Spec {
+  string name = 1;
+  string value = 2;
+}
+
+message ItemSnapshot {
+  string listingID = 1;
+  string productID = 2;
+  string productVersionID = 3;
+  string skuID = 4;
+  string priceID = 5;
+  string skuCode = 6;
+  string title = 7;
+  repeated Spec specs = 8;
+  string serviceTerms = 9;
+  string fulfillmentKind = 10;
+  string offerRevision = 11;
+  int32 quantity = 12;
+  int64 unitAmount = 13;
+  int64 lineAmount = 14;
+  string currency = 15;
+}
+
+message QuoteLineView {
+  int32 lineNo = 1;
+  ItemSnapshot snapshot = 2;
+  int32 minQuantity = 3;
+  int32 maxQuantity = 4;
+  int64 saleUntil = 5;
+}
+
+message QuoteView {
+  string quoteID = 1;
+  int64 revision = 2;
+  string sellerTenantID = 3;
+  string shopID = 4;
+  string shopName = 5;
+  string currency = 6;
+  int64 totalAmount = 7;
+  int64 checkedAt = 8;
+  int64 expiresAt = 9;
+  string state = 10;
+  repeated QuoteLineView lines = 11;
+}
+
+message OrderSummary {
+  string orderID = 1;
+  int64 revision = 2;
+  string sellerTenantID = 3;
+  string shopID = 4;
+  string shopName = 5;
+  string buyerTenantID = 6;
+  string buyerType = 7;
+  int64 confirmedAt = 8;
+  string state = 9;
+  int64 payUntil = 10;
+  int64 payableAmount = 11;
+  int64 paidAmount = 12;
+  int64 reservedAmount = 13;
+  int64 refundedAmount = 14;
+  string currency = 15;
+  string deliveryProgress = 16;
+  bool riskHeld = 17;
+}
+
+message OrderPage {
+  repeated OrderSummary data = 1;
+  string nextCursor = 2;
+}
+
+message OrderLineView {
+  string lineID = 1;
+  int32 lineNo = 2;
+  ItemSnapshot snapshot = 3;
+  int64 paidShare = 4;
+  int32 heldQty = 5;
+  int32 refundedQty = 6;
+  int64 refundedAmount = 7;
+  DeliveryView delivery = 8;
+  int64 heldAmount = 9;
+}
+
+message Activity {
+  string kind = 1;
+  int64 at = 2;
+}
+
+message OrderView {
+  OrderSummary summary = 1;
+  string quoteID = 2;
+  int64 paidAt = 3;
+  string activeAttemptID = 4;
+  PaymentView activePayment = 5;
+  repeated OrderLineView lines = 6;
+  repeated string afterSaleIDs = 7;
+  repeated Activity activities = 8;
+}
+
+message PaymentView {
+  string orderID = 1;
+  string attemptID = 2;
+  string phase = 3;
+  int64 amount = 4;
+  string currency = 5;
+  int64 expiresAt = 6;
+  int64 paidAt = 7;
+  int64 nextQueryAt = 8;
+  bool canResume = 9;
+}
+
+// 仅原付款人在支付尚可继续时可获取付款码。查询视图、回执和日志不得包含此字段。
+message PaymentAction {
+  PaymentView payment = 1;
+  string codeURL = 2;
+}
+
+message DeliveryView {
+  string deliveryID = 1;
+  string lineID = 2;
+  int32 quantity = 3;
+  int64 revision = 4;
+  string state = 5;
+  int64 deliveredAt = 6;
+  string proofRef = 7;
+  string summary = 8;
+  int64 acceptedAt = 9;
+  int64 startedAt = 10;
+}
+
+message ShopGateView {
+  string shopID = 1;
+  string state = 2;
+  int64 revision = 3;
+}

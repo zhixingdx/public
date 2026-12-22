@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package api.shared.trade;
+
+option go_package = "github.com/zhixingdx/public/api/shared/trade/v1;trade";
+option java_multiple_files = true;
+option java_package = "api.shared.trade";
+
+import "google/api/annotations.proto";
+import "shared/trade/v1/plus_message.proto";
+
+service SharedTradePortalPlus {
+  // [免权限] 本站成员报价并核对所选规格
+  rpc CreateQuote(CreateMemberQuoteRequest) returns (QuoteView) {
+    option (google.api.http) = {post: "/api/shared/trade/portal/buyer/quote/create" body: "*"};
+  }
+  // [免权限] 本站成员查看本人报价
+  rpc GetQuote(GetQuoteRequest) returns (QuoteView) {
+    option (google.api.http) = {post: "/api/shared/trade/portal/buyer/quote/detail" body: "*"};
+  }
+  // [免权限] 本站成员确认报价并下单
+  rpc ConfirmQuote(ConfirmQuoteRequest) returns (OrderView) {
+    option (google.api.http) = {post: "/api/shared/trade/portal/buyer/order/confirm" body: "*"};
+  }
+  // [免权限] 本站成员查询本人发起的订单
+  rpc ListMyOrders(ListOrdersRequest) returns (OrderPage) {
+    option (google.api.http) = {post: "/api/shared/trade/portal/buyer/my/list" body: "*"};
+  }
+  // [免权限] 本站成员读取本人发起的订单
+  rpc GetMyOrder(OrderKey) returns (OrderView) {
+    option (google.api.http) = {post: "/api/shared/trade/portal/buyer/my/detail" body: "*"};
+  }
+  // [免权限] 本站成员为待付订单发起付款
+  rpc StartPayment(StartPaymentRequest) returns (PaymentAction) {
+    option (google.api.http) = {post: "/api/shared/trade/portal/buyer/payment/start" body: "*"};
+  }
+  // [免权限] 本站成员核对原付款进度
+  rpc GetPayment(GetPaymentRequest) returns (PaymentView) {
+    option (google.api.http) = {post: "/api/shared/trade/portal/buyer/payment/detail" body: "*"};
+  }
+  // [免权限] 本站成员由原发起人续取付款码
+  rpc ResumePayment(ResumePaymentRequest) returns (PaymentAction) {
+    option (google.api.http) = {post: "/api/shared/trade/portal/buyer/payment/resume" body: "*"};
+  }
+  // [免权限] 本站成员申请取消未付订单
+  rpc CancelOrder(CancelOrderRequest) returns (OrderView) {
+    option (google.api.http) = {post: "/api/shared/trade/portal/buyer/order/cancel" body: "*"};
+  }
+  // [免权限] 本站成员主动查收已举证的服务
+  rpc AcceptDelivery(DeliveryRequest) returns (DeliveryView) {
+    option (google.api.http) = {post: "/api/shared/trade/portal/buyer/delivery/accept" body: "*"};
+  }
+}

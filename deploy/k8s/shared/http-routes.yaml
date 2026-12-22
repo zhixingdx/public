@@ -1,4 +1,41 @@
 # 现有镜像对外开放的相对路径。新增入口须先核对服务端身份校验。
+trade:
+  manage:
+    listener: manage
+    upstreamPrefix: manage
+    paths:
+      - buyer/delivery/accept
+      - buyer/my/detail
+      - buyer/my/list
+      - buyer/order/cancel
+      - buyer/order/confirm
+      - buyer/order/detail
+      - buyer/order/list
+      - buyer/payment/detail
+      - buyer/payment/resume
+      - buyer/payment/start
+      - buyer/quote/create
+      - buyer/quote/detail
+      - seller/delivery/start
+      - seller/delivery/submit
+      - seller/gate/detail
+      - seller/gate/set
+      - seller/order/detail
+      - seller/order/list
+  portal:
+    listener: portal
+    upstreamPrefix: portal
+    paths:
+      - buyer/delivery/accept
+      - buyer/my/detail
+      - buyer/my/list
+      - buyer/order/cancel
+      - buyer/order/confirm
+      - buyer/payment/detail
+      - buyer/payment/resume
+      - buyer/payment/start
+      - buyer/quote/create
+      - buyer/quote/detail
 catalog:
   manage:
     listener: manage

@@ -52,6 +52,12 @@ server {
         resolver 127.0.0.11 valid=10s;
         proxy_pass http://$catalog;
     }
+    location ~ ^/api/shared/trade/portal/(?:buyer/delivery/accept|buyer/my/detail|buyer/my/list|buyer/order/cancel|buyer/order/confirm|buyer/payment/detail|buyer/payment/resume|buyer/payment/start|buyer/quote/create|buyer/quote/detail)$ {
+        limit_except POST { deny all; }
+        set $trade shared-trade:12117;
+        resolver 127.0.0.11 valid=10s;
+        proxy_pass http://$trade;
+    }
     location ~ ^/api/shared/project/portal/project/(?:acceptInvitation|applyToJoin|archiveProject|askProject|assignWorkItem|attachFile|bindDependency|blockWorkItem|cancelDeliverable|cancelInvitation|cancelMilestone|cancelOffer|cancelWorkItem|capabilities|changeRole|checkClosure|closeProject|completeWorkItem|confirmSelfManagedDelivery|createDeliverable|createPhase|createProject|createWorkItem|decideDeliverable|declineInvitation|detailMyProject|downloadAttachment|draftProgress|enableDiscussion|finishPhase|inviteParticipant|linkTaskToDeliverable|listComments|listInvitations|listMyProjects|listPublishedReleases|offerRelease|pauseProject|planMilestone|postComment|previewPlan|recordHandover|recordMilestone|recordProgress|reopenDeliverable|reopenProject|reopenWorkItem|reportConcern|resolveProjectDuty|resumeProject|revokeParticipant|startPhase|startProject|startWorkItem|submitDeliverable|terminateProject|transferOwner|unbindDependency|updateConcern|updateDeliverable|updateProject|uploadTicket|withdrawSubmission)$ {
         set $project shared-project:12115;
         resolver 127.0.0.11 valid=10s;

@@ -415,7 +415,7 @@ message OpportunitySaveRequest {
         cel: {
           id: "opportunity_save.attachment_bounds"
           message: "attachment field exceeds byte limit"
-          expression: "size(this.name) <= 1024 && size(this.url) <= 2047 && size(this.type) <= 255 && size(this.hash) <= 128 && size(this.storage) <= 128 && size(this.status) <= 64 && size(this.extra) <= 4096"
+          expression: "size(this.name) <= 1024 && size(this.url) <= 2047 && size(this.type) <= 255"
         }
       }
     }

@@ -5,7 +5,7 @@ import json
 import os
 import re
 from pathlib import Path
-from workflow_tls import prepare_workflow_tls
+from workflow_tls import prepare_workflow_tls, prepare_trade_tls
 import secrets
 import shutil
 import subprocess
@@ -246,7 +246,7 @@ def prepare_extended(folder, name):
     else:
         password = secrets.token_hex(24)
         db_name = name.replace("-", "_")
-        dsn_params = "parseTime=true&loc=UTC" if name in ("shared-calendar", "shared-catalog") else "parseTime=true"
+        dsn_params = "parseTime=true&loc=UTC" if name in ("shared-calendar", "shared-catalog", "shared-trade") else "parseTime=true"
         extra = {"auditProducer": {"unscopedTenant": "1000"}}
         if name in PROJECT_EXTENDED_SERVICES:
             extra["project"] = "oipivot-local"
@@ -259,7 +259,7 @@ def prepare_extended(folder, name):
         if name == "shared-project":
             extra["filePublicOrigin"] = os.getenv("PLATFORM_STORAGE_ORIGIN", "https://localhost:8002").rstrip("/")
             extra["fileInternalOrigin"] = "http://object-store:9000"
-        if name == "shared-catalog":
+        if name in ("shared-catalog", "shared-trade"):
             # 员工操作与店铺范围分别授权，初始化不授予任何租户经营权。
             extra["sellerScopes"] = []
         if name == "shared-assessment":
@@ -325,6 +325,11 @@ def prepare_extended(folder, name):
         if name in REDIS_OVERRIDE_EXTENDED_SERVICES:
             data["redis"] = {"isSingle": True, "addr": "redis:6379"}
         config = {"extra": extra, "data": data}
+        if name == "shared-trade":
+            config["workflow"] = {"hostPort": "temporal:7233", "namespace": "default"}
+            extra["commerceTLS"] = {"certFile": "/trade/cert.pem", "keyFile": "/trade/key.pem",
+                                    "caFile": "/trade/ca.pem",
+                                    "serverNames": {"shared-payment": "shared-payment", "shared-catalog": "shared-catalog"}}
         if name == "shared-project":
             config["services"] = PROJECT_DEPENDENCIES
         if name == "shared-task":
@@ -336,7 +341,7 @@ def prepare_extended(folder, name):
             config["server"] = {"env": "test"}
             data["database"].update(maxOpenConns=20, maxIdleConns=5)
             extra["engagement"] = local_watch_policy()
-        collation = " CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin" if name == "shared-catalog" else ""
+        collation = " CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin" if name in ("shared-catalog", "shared-trade") else ""
         sql = [f"CREATE DATABASE IF NOT EXISTS `{db_name}`{collation};",
                f"CREATE USER IF NOT EXISTS '{db_name}'@'%' IDENTIFIED BY '{password}';",
                f"GRANT ALL ON `{db_name}`.* TO '{db_name}'@'%';"]
@@ -353,6 +358,8 @@ def prepare_extended(folder, name):
 
 def initialize_extended(target, extended_services=EXTENDED_SERVICES):
     extended = target / "extended"
+    if "shared-trade" in extended_services:
+        prepare_trade_tls(target)
     if extended.exists():
         for name in extended_services:
             if name not in PROJECT_EXTENDED_SERVICES and name != "crdt":

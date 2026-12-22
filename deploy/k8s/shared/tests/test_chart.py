@@ -67,6 +67,79 @@ class SharedChartTest(unittest.TestCase):
                 self.assertTrue(all(re.fullmatch(pattern, path) for path in expected))
 
 
+    def test_trade_public_operations_match_auth_and_routing(self):
+        args = ["helm", "template", "shared", str(CHART), "-n", "dev-shared",
+                "--set", "services.trade.enabled=true,services.trade.image=shared-trade:test,redis.address=redis:6379",
+                "--set", "gateway.manageHost=manage.test,gateway.portalHost=member.test"]
+        default = subprocess.check_output(args, text=True)
+        routes = next(doc for doc in yaml.safe_load_all(default) if doc and doc["metadata"]["name"] == "shared-routes")
+        self.assertEqual([r["id"] for r in json.loads(routes["data"]["apply.json"])["rules"] if r["enabled"]],
+                         ["shared-trade-manage"])
+        rejection = subprocess.run([*args, "--set-string", "services.trade.memberSite.tenantID=seller"],
+                                   capture_output=True, text=True)
+        self.assertNotEqual(rejection.returncode, 0)
+        self.assertIn("services.trade.memberSite", rejection.stderr)
+        rendered = subprocess.check_output([*args, "--set-string",
+            "services.trade.memberSite.tenantID=seller,services.trade.memberSite.realm=default"], text=True)
+        docs = {(d["kind"], d["metadata"]["name"]): d for d in yaml.safe_load_all(rendered) if d}
+        cfg = yaml.safe_load(docs["ConfigMap", "shared-trade-config"]["data"]["config.yaml"])
+        self.assertEqual(cfg["manageAuth"], {"type": "iam", "addr": cfg["services"]["base-iam"]})
+        self.assertTrue(cfg["data"]["noCreateSchema"])
+        self.assertEqual(cfg["workflow"]["namespace"], "dev-shared")
+        self.assertTrue(cfg["data"]["redis"]["addr"])
+        self.assertTrue(cfg["data"]["cache"]["prefix"].startswith("dev-shared:shared-trade:"))
+        for name, port in (("catalog", 10116), ("payment", 10111), ("member", 10114)):
+            self.assertEqual(cfg["services"]["shared-" + name], f"shared-{name}.dev-shared.svc.cluster.local:{port}")
+        base = yaml.safe_load((CHART.parent / "examples/trade-base-values.yaml").read_text())
+        for service, config in base["services"].items():
+            rule, = config["extraIngress"]
+            self.assertEqual(rule["from"][0]["podSelector"]["matchLabels"]["app.kubernetes.io/name"], "shared-trade")
+            self.assertTrue(cfg["services"]["base-" + service].endswith(":" + str(rule["ports"][0]["port"])))
+        policy = yaml.safe_load((CHART.parent / "examples/trade-ingress.yaml").read_text())
+        http, = policy["spec"]["ingress"]
+        self.assertCountEqual([p["port"] for p in http["ports"]], [11117, 12117])
+        rules = json.loads(docs["ConfigMap", "shared-routes"]["data"]["apply.json"])["rules"]
+        active = {r["id"]: r["value"] for r in rules if r["enabled"]}
+        self.assertEqual(set(active), {"shared-trade-manage", "shared-trade-portal"})
+        root = CHART.parents[2]
+        for role, suffix, host, port, count in (("manage", "", "manage.test", 11117, 18),
+                                                 ("portal", "_portal", "member.test", 12117, 10)):
+            route = active["shared-trade-" + role]
+            self.assertEqual(route["methods"], ["POST"])
+            self.assertEqual(route["hosts"], [host])
+            self.assertEqual(route["upstream"]["nodes"][0]["port"], port)
+            proto = (root / f"backend/api/shared/trade/v1/plus{suffix}_service.proto").read_text()
+            paths = re.findall(r'post\s*:\s*"([^"]+)"', proto)
+            self.assertEqual(len(paths), count)
+            self.assertCountEqual(route["uris"], paths)
+            headers = route["plugins"]["proxy-rewrite"]["headers"]
+            self.assertIn("X-Md-Global-Service-Id", headers["remove"])
+            if role == "manage":
+                self.assertNotIn("set", headers)
+                policies = (root / "deploy/docker/tenant-web/menus.sql").read_text()
+                assigned = re.findall(r"'/api\.shared\.trade\.SharedTradeManagePlus/(\w+)'", policies)
+                self.assertCountEqual(assigned, re.findall(r"rpc (\w+)\(", proto))
+                files = ["tenant-web/nginx.conf.template", "tenant-web/site.local.conf"]
+            else:
+                self.assertEqual(headers["set"], {"X-Md-Global-Tenantid": "seller", "X-Md-Global-Realm": "default"})
+                self.assertNotIn("X-Md-Global-Identity", headers["remove"])
+                files = ["member-web/nginx.conf.template"]
+            for filename in files:
+                gateway = (root / "deploy/docker" / filename).read_text()
+                prefix = "/api/shared/trade/" + role + "/"
+                regex = next(line.split()[2] for line in gateway.splitlines() if "location ~ ^" + prefix in line)
+                self.assertIn("limit_except POST { deny all; }", gateway.split(regex)[1].split("set $")[0])
+                self.assertTrue(all(re.fullmatch(regex, path) for path in paths))
+                self.assertIsNone(re.fullmatch(regex, prefix + "health"))
+                if role == "portal":
+                    self.assertIsNone(re.fullmatch(regex, prefix + "seller/gate/detail"))
+                    self.assertIsNone(re.fullmatch(regex, prefix + "buyer/order/list"))
+                elif filename.endswith(".template"):
+                    for key in ("tenantid", "realm"):
+                        self.assertTrue(any(re.match(line.split()[0][1:], paths[0]) for line in gateway.splitlines()
+                                            if line.strip().startswith("~^/api/shared/") and
+                                            line.endswith(" $http_x_md_global_" + key + ";")))
+
     def test_catalog_audience_routes_and_internal_pricing(self):
         rendered = subprocess.check_output([
             "helm", "template", "shared", str(CHART), "-n", "dev-shared",

@@ -1,0 +1,18 @@
+# 将各 extraIngress 条目追加到当前 Base 环境对应列表，保留其他服务已有的授权。
+services:
+  audit:
+    extraIngress:
+      - from: &trade
+          - namespaceSelector:
+              matchLabels: {kubernetes.io/metadata.name: dev-shared}
+            podSelector:
+              matchLabels: {app.kubernetes.io/name: shared-trade}
+        ports: [{protocol: TCP, port: 10012}]
+  iam:
+    extraIngress:
+      - from: *trade
+        ports: [{protocol: TCP, port: 10006}]
+  tenant:
+    extraIngress:
+      - from: *trade
+        ports: [{protocol: TCP, port: 10017}]

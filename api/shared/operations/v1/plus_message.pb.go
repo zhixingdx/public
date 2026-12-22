@@ -4591,7 +4591,8 @@ const file_shared_operations_v1_plus_message_proto_rawDesc = "" +
 	"\tcreatedAt\x18\b \x01(\x03R\tcreatedAt\"]\n" +
 	"\fInterestPage\x127\n" +
 	"\x04data\x18\x01 \x03(\v2#.api.shared.operations.InterestViewR\x04data\x12\x14\n" +
-	"\x05count\x18\x02 \x01(\x05R\x05count\"\xc0\v\n" +
+	"\x05count\x18\x02 \x01(\x05R\x05count\"\xd1\n" +
+	"\n" +
 	"\x16OpportunitySaveRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12%\n" +
 	"\tversionID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tversionID\x129\n" +
@@ -4599,9 +4600,9 @@ const file_shared_operations_v1_plus_message_proto_rawDesc = "" +
 	"\x05title\x18\x04 \x01(\tB\r\xbaH\n" +
 	"r\b\x10\x01\x18\xff\x01(\xfc\aR\x05title\x12#\n" +
 	"\acontent\x18\x05 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\bR\acontent\x12\x1e\n" +
-	"\x05cover\x18\x06 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fR\x05cover\x12\xd8\x02\n" +
-	"\vattachments\x18\a \x03(\v2\x1d.api.apicommon.FileAttachmentB\x96\x02\xbaH\x92\x02\x92\x01\x8e\x02\x102\"\x89\x02\xba\x01\x85\x02\n" +
-	"\"opportunity_save.attachment_bounds\x12#attachment field exceeds byte limit\x1a\xb9\x01size(this.name) <= 1024 && size(this.url) <= 2047 && size(this.type) <= 255 && size(this.hash) <= 128 && size(this.storage) <= 128 && size(this.status) <= 64 && size(this.extra) <= 4096R\vattachments\x128\n" +
+	"\x05cover\x18\x06 \x01(\tB\b\xbaH\x05r\x03(\xff\x0fR\x05cover\x12\xe9\x01\n" +
+	"\vattachments\x18\a \x03(\v2\x1d.api.apicommon.FileAttachmentB\xa7\x01\xbaH\xa3\x01\x92\x01\x9f\x01\x102\"\x9a\x01\xba\x01\x96\x01\n" +
+	"\"opportunity_save.attachment_bounds\x12#attachment field exceeds byte limit\x1aKsize(this.name) <= 1024 && size(this.url) <= 2047 && size(this.type) <= 255R\vattachments\x128\n" +
 	"\rcategoryCodes\x18\b \x03(\tB\x12\xbaH\x0f\x92\x01\f\x102\x18\x01\"\x06r\x04 \x01(?R\rcategoryCodes\x124\n" +
 	"\vregionCodes\x18\t \x03(\tB\x12\xbaH\x0f\x92\x01\f\x102\x18\x01\"\x06r\x04 \x01(?R\vregionCodes\x12,\n" +
 	"\frequirements\x18\n" +

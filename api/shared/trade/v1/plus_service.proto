@@ -1,0 +1,85 @@
+syntax = "proto3";
+
+package api.shared.trade;
+
+option go_package = "github.com/zhixingdx/public/api/shared/trade/v1;trade";
+option java_multiple_files = true;
+option java_package = "api.shared.trade";
+
+import "google/api/annotations.proto";
+import "shared/trade/v1/plus_message.proto";
+
+service SharedTradeManagePlus {
+  // 报价并核对所选规格
+  rpc CreateQuote(CreateQuoteRequest) returns (QuoteView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/buyer/quote/create" body: "*"};
+  }
+  // 查看本人报价
+  rpc GetQuote(GetQuoteRequest) returns (QuoteView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/buyer/quote/detail" body: "*"};
+  }
+  // 确认报价并下单
+  rpc ConfirmQuote(ConfirmQuoteRequest) returns (OrderView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/buyer/order/confirm" body: "*"};
+  }
+  // 查询本人发起的订单
+  rpc ListMyOrders(ListOrdersRequest) returns (OrderPage) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/buyer/my/list" body: "*"};
+  }
+  // 读取本人发起的订单
+  rpc GetMyOrder(OrderKey) returns (OrderView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/buyer/my/detail" body: "*"};
+  }
+  // 查询本单位采购订单
+  rpc ListPurchaseOrders(ListOrdersRequest) returns (OrderPage) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/buyer/order/list" body: "*"};
+  }
+  // 读取本单位采购明细
+  rpc GetPurchaseOrder(OrderKey) returns (OrderView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/buyer/order/detail" body: "*"};
+  }
+  // 为待付订单发起付款
+  rpc StartPayment(StartPaymentRequest) returns (PaymentAction) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/buyer/payment/start" body: "*"};
+  }
+  // 核对原付款进度
+  rpc GetPayment(GetPaymentRequest) returns (PaymentView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/buyer/payment/detail" body: "*"};
+  }
+  // 由原发起人续取付款码
+  rpc ResumePayment(ResumePaymentRequest) returns (PaymentAction) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/buyer/payment/resume" body: "*"};
+  }
+  // 申请取消未付订单
+  rpc CancelOrder(CancelOrderRequest) returns (OrderView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/buyer/order/cancel" body: "*"};
+  }
+  // 主动查收已举证的服务
+  rpc AcceptDelivery(DeliveryRequest) returns (DeliveryView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/buyer/delivery/accept" body: "*"};
+  }
+  // 查看店铺交易开关
+  rpc GetShopGate(GetShopGateRequest) returns (ShopGateView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/seller/gate/detail" body: "*"};
+  }
+  // 变更整店交易开关
+  rpc SetShopGate(SetShopGateRequest) returns (ShopGateView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/seller/gate/set" body: "*"};
+  }
+  // 查询本店销售订单
+  rpc ListSalesOrders(ListOrdersRequest) returns (OrderPage) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/seller/order/list" body: "*"};
+  }
+  // 读取本店销售明细
+  rpc GetSalesOrder(OrderKey) returns (OrderView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/seller/order/detail" body: "*"};
+  }
+  // 按订单行开始提供服务
+  rpc StartDelivery(DeliveryRequest) returns (DeliveryView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/seller/delivery/start" body: "*"};
+  }
+  // 提交本行交付凭证
+  rpc SubmitDelivery(SubmitDeliveryRequest) returns (DeliveryView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/seller/delivery/submit" body: "*"};
+  }
+}

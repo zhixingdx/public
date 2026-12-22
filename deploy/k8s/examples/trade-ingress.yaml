@@ -1,0 +1,15 @@
+# 仅允许网关调用公开员工和成员接口，交易服务无对外 gRPC 业务方法。
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: shared-trade
+  namespace: dev-shared
+spec:
+  podSelector:
+    matchLabels: {app.kubernetes.io/name: shared-trade}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: gateway}
+      ports: [{protocol: TCP, port: 11117}, {protocol: TCP, port: 12117}]

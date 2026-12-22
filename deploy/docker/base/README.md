@@ -64,6 +64,14 @@ sellerScopes:
 
 员工通过租户网关的 `/t/tw-local-west/workspace/catalog?sellerTenantID=tw-local-east&shopID=店铺编号` 选购。成员登录[本站](../../../frontend/project/member-web/README.md)后使用 `/zh/member/catalog?shopID=店铺编号`。更新网关模板后重建相应的 Web 容器。两端仅代理各自的 HTTP 路径，本地 10116 缺少双向证书时只注册探针。带证书的内部核价见[隔离验收](../../../docker/acceptance/catalog/README.md)。
 
+## 订单与交易
+
+初始化 `shared-trade` 时生成独立数据库和三套本地证书。默认无经营授权，目录可单独使用。联调交易时在 Compose 的 `-f compose.yaml` 后追加 `-f compose.trade.yaml`，并保留原宿主需要的其他配置。这个覆盖层让目录与支付的 gRPC 仅接受本地受信任证书，已有明文支付调用方需先准备客户端证书。
+
+先按上节登记店铺。将实际店铺 ID 写入[交易配置](../../../backend/shared/trade/README.md#部署)的 `extra.sellerScopes` 和[支付配置](../../../backend/shared/payment/README.md#交易托管支付)的 `extra.tradeRoutes`，保留生成的证书与连接设置。目录管上架，交易的经营开关另行初始化为停卖，核对商户后才开售。验证模拟收款用 `make verify SERVICE=shared-trade` 的独立网络。默认 Compose 不会代为开通商户，也不注入真实支付密钥。
+
+员工在经营单位进入 `/t/tw-local-east/admin/trade?shopID=店铺编号` 处理订单，采购员工从工作台的「我的订单」「单位采购」查看订单。本站成员使用 `/zh/member/trade`。切换经营单位或成员身份后重新核验，严禁用不同员工的付款码替换原单。
+
 ## 项目协作
 
 新环境在本地初始化时生成 `.local/extended/shared-project/config.yaml` 和独立数据库账号。员工通过租户网关访问 11115，成员通过本站网关访问 12115。10115 只供内网探测。启动项目前先升级任务服务，确保识别项目来源。以下命令在仓库根执行。

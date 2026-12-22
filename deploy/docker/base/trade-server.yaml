@@ -1,0 +1,6 @@
+server:
+  grpc:
+    mtls:
+      certFile: /trade-server/cert.pem
+      keyFile: /trade-server/key.pem
+      clientCAFile: /trade-server/ca.pem

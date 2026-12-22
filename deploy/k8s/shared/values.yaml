@@ -28,6 +28,11 @@ services:
     image: "" # 启用前指定目录镜像并在本服务 Secret 中配置经营清单和 gRPC 双向证书。
     memberSite: {tenantID: "", realm: ""} # 绑定 portalHost 对应的唯一成员站。留空不开放成员路由。
     config: {data: {noCreateSchema: true}}
+  trade:
+    enabled: false
+    image: ""
+    memberSite: {tenantID: "", realm: ""}
+    config: {data: {noCreateSchema: true}}
   payment:
     enabled: false
     image: "" # 启用前指定支付镜像。连接凭据、双向证书、店铺路由和授权仅放在 shared-payment-runtime。

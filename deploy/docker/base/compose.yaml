@@ -418,6 +418,22 @@ services:
       shared-member: {condition: service_started}
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-catalog/config.yaml:/etc/oipivot/catalog/zz.local.yaml:ro
+  shared-trade:
+    <<: *service
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-trade:${OIPIVOT_TAG:-dev}
+    depends_on:
+      base-audit: {condition: service_started}
+      base-iam: {condition: service_started}
+      base-tenant: {condition: service_started}
+      shared-member: {condition: service_started}
+      redis: {condition: service_started}
+      shared-catalog: {condition: service_started}
+      shared-payment: {condition: service_started}
+      temporal: {condition: service_started}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-trade/config.yaml:/etc/oipivot/trade/zz.local.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/trade-client-tls:/trade:ro
   shared-project:
     <<: *service
     profiles: [extended]
