@@ -17,7 +17,7 @@ INSERT INTO mobile_menu VALUES
   ('mobile-organization', '单位信息', 'base-tenant', '/organization', 110, 1),
   ('mobile-mini-programs', '微信小程序', 'base-wechat', '/mini-programs', 120, 1),
   ('mobile-agents', '智能体广场', 'shared-ai', '/agents', 130, 1),
-  ('mobile-approvals', '我参与的审批', 'shared-approval', '/approvals', 140, 1),
+  ('mobile-approvals', '审批中心', 'shared-approval', '/approvals', 140, 1),
   ('mobile-calendars', '我的日历', 'shared-calendar', '/calendars', 150, 1),
   ('mobile-comments', '评论主题', 'shared-comment', '/comments', 160, 0),
   ('mobile-articles', '文章管理', 'shared-content', '/articles', 170, 1),
@@ -30,7 +30,7 @@ INSERT INTO mobile_menu VALUES
 
 CREATE TEMPORARY TABLE mobile_action (
   menu VARCHAR(64), level VARCHAR(16), name VARCHAR(160) PRIMARY KEY, title VARCHAR(128),
-  policy VARCHAR(96) AS (CONCAT(menu,'-',level)),
+  policy VARCHAR(96) AS (CONCAT_WS('-',menu,level,IF(menu='mobile-approvals',SUBSTRING_INDEX(name,'/',-1),NULL))),
   service VARCHAR(64) AS (SUBSTRING_INDEX(SUBSTRING_INDEX(name,'/',2),'.',-1)),
   package VARCHAR(64) AS (SUBSTRING_INDEX(SUBSTRING(name,2),'.',3))
 ) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;
@@ -48,7 +48,13 @@ INSERT INTO mobile_action (menu,level,name,title) VALUES
   ('mobile-organization', 'read', '/api.base.tenant.BaseTenantPortalPlus/GetTenantInfo', '查看单位信息'),
   ('mobile-mini-programs', 'read', '/api.base.wechat.BaseWechatPortal/ListMiniprogram', '查看微信小程序'),
   ('mobile-agents', 'read', '/api.shared.ai.SharedAiManagePlus/ListPlazaAgents', '查看智能体广场'),
-  ('mobile-approvals', 'read', '/api.shared.approval.SharedApprovalManagePlus/ListMyApprovals', '查看我参与的审批'),
+  ('mobile-approvals', 'read', '/api.shared.approval.SharedApprovalManagePlus/ListMyApprovals', '查看审批中心'),
+  ('mobile-approvals', 'read', '/api.shared.approval.SharedApprovalManagePlus/ReadMyApproval', '查阅申请与审批历史'),
+  ('mobile-approvals', 'read', '/api.shared.approval.SharedApprovalManagePlus/ListPublishedProcesses', '查询可申请事项'),
+  ('mobile-approvals', 'read', '/api.shared.approval.SharedApprovalManagePlus/PreviewAttachment', '预览当前授权附件'),
+  ('mobile-approvals', 'write', '/api.shared.approval.SharedApprovalManagePlus/ActOnApproval', '办理本人任务'),
+  ('mobile-approvals', 'write', '/api.shared.approval.SharedApprovalManagePlus/SubmitMyApplication', '提交申请'),
+  ('mobile-approvals', 'write', '/api.shared.approval.SharedApprovalManagePlus/SaveMyDraft', '保存申请草稿'),
   ('mobile-calendars', 'read', '/api.shared.calendar.SharedCalendarManagePlus/ListMyCalendars', '查看我的日历'),
   ('mobile-articles', 'read', '/api.shared.content.SharedContentManage/ListArticle', '查看文章管理'),
   ('mobile-buildings', 'read', '/api.shared.facility.SharedFacilityManage/ListBuilding', '查看建筑与场地'),

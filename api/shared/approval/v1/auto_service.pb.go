@@ -30,9 +30,25 @@ var File_shared_approval_v1_auto_service_proto protoreflect.FileDescriptor
 
 const file_shared_approval_v1_auto_service_proto_rawDesc = "" +
 	"\n" +
-	"%shared/approval/v1/auto_service.proto\x12\x13api.shared.approval\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a%shared/approval/v1/auto_message.proto2\xfe\x06\n" +
+	"%shared/approval/v1/auto_service.proto\x12\x13api.shared.approval\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a%shared/approval/v1/auto_message.proto2\x97&\n" +
 	"\x14SharedApprovalManage\x12a\n" +
-	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"*\x82\xd3\xe4\x93\x02$\x12\"/api/shared/approval/manage/health\x12_\n" +
+	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\"*\x82\xd3\xe4\x93\x02$\x12\"/api/shared/approval/manage/health\x12\xa0\x01\n" +
+	"\x0eEditDataSchema\x12*.api.shared.approval.EditDataSchemaRequest\x1a*.api.shared.approval.DataSchemaDetailReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/approval/manage/dataSchema/edit\x12\xa0\x01\n" +
+	"\x10DetailDataSchema\x12).api.shared.approval.OneDataSchemaRequest\x1a*.api.shared.approval.DataSchemaDetailReply\"5\x82\xd3\xe4\x93\x02/\x12-/api/shared/approval/manage/dataSchema/detail\x12\x9f\x01\n" +
+	"\x0fMultiDataSchema\x12+.api.shared.approval.MultiDataSchemaRequest\x1a).api.shared.approval.DataSchemaMultiReply\"4\x82\xd3\xe4\x93\x02.\x12,/api/shared/approval/manage/dataSchema/multi\x12\xa9\x01\n" +
+	"\x12QueryOneDataSchema\x12+.api.shared.approval.QueryDataSchemaRequest\x1a*.api.shared.approval.DataSchemaDetailReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/approval/manage/dataSchema/queryOne\x12\xa1\x01\n" +
+	"\x0fQueryDataSchema\x12+.api.shared.approval.QueryDataSchemaRequest\x1a(.api.shared.approval.DataSchemaRowsReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/approval/manage/dataSchema/query\x12\x8e\x01\n" +
+	"\x0fCountDataSchema\x12+.api.shared.approval.QueryDataSchemaRequest\x1a\x15.api.apicommon.BigNum\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/approval/manage/dataSchema/count\x12\x9e\x01\n" +
+	"\x0eListDataSchema\x12*.api.shared.approval.ListDataSchemaRequest\x1a(.api.shared.approval.DataSchemaListReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/approval/manage/dataSchema/list\x12\x90\x01\n" +
+	"\x10EnableDataSchema\x12+.api.shared.approval.MultiDataSchemaRequest\x1a\x15.api.apicommon.BigNum\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/approval/manage/dataSchema/enable\x12\x92\x01\n" +
+	"\x11DisableDataSchema\x12+.api.shared.approval.MultiDataSchemaRequest\x1a\x15.api.apicommon.BigNum\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/approval/manage/dataSchema/disable\x12\x9d\x01\n" +
+	"\rAddDataSchema\x12).api.shared.approval.AddDataSchemaRequest\x1a*.api.shared.approval.DataSchemaDetailReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/approval/manage/dataSchema/add\x12\xac\x01\n" +
+	"\x12AddDataSchemaDraft\x12..api.shared.approval.AddDataSchemaDraftRequest\x1a*.api.shared.approval.DataSchemaDetailReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/approval/manage/dataSchema/addDraft\x12\xaf\x01\n" +
+	"\x13EditDataSchemaDraft\x12/.api.shared.approval.EditDataSchemaDraftRequest\x1a*.api.shared.approval.DataSchemaDetailReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/approval/manage/dataSchema/editDraft\x12\xb8\x01\n" +
+	"\x16PublishDataSchemaDraft\x122.api.shared.approval.PublishDataSchemaDraftRequest\x1a*.api.shared.approval.DataSchemaDetailReply\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/approval/manage/dataSchema/publishDraft\x12\xac\x01\n" +
+	"\x12DelDataSchemaDraft\x12..api.shared.approval.DelDataSchemaDraftRequest\x1a*.api.shared.approval.DataSchemaDetailReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/approval/manage/dataSchema/delDraft\x12\xba\x01\n" +
+	"\x1aDeprecateDataSchemaVersion\x12,.api.shared.approval.OneSchemaVersionRequest\x1a*.api.shared.approval.DataSchemaDetailReply\"B\x82\xd3\xe4\x93\x02<:\x01*\"7/api/shared/approval/manage/dataSchema/deprecateVersion\x12\xc1\x01\n" +
+	"\x19ActivateDataSchemaVersion\x125.api.shared.approval.ActivateDataSchemaVersionRequest\x1a*.api.shared.approval.DataSchemaDetailReply\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/approval/manage/dataSchema/activateVersion\x12_\n" +
 	"\n" +
 	"AddProcess\x12&.api.shared.approval.AddProcessRequest\x1a'.api.shared.approval.ProcessDetailReply\"\x00\x12i\n" +
 	"\x0fAddProcessDraft\x12+.api.shared.approval.AddProcessDraftRequest\x1a'.api.shared.approval.ProcessDetailReply\"\x00\x12k\n" +
@@ -40,43 +56,126 @@ const file_shared_approval_v1_auto_service_proto_rawDesc = "" +
 	"\x13PublishProcessDraft\x12/.api.shared.approval.PublishProcessDraftRequest\x1a'.api.shared.approval.ProcessDetailReply\"\x00\x12i\n" +
 	"\x0fDelProcessDraft\x12+.api.shared.approval.DelProcessDraftRequest\x1a'.api.shared.approval.ProcessDetailReply\"\x00\x12s\n" +
 	"\x17DeprecateProcessVersion\x12-.api.shared.approval.OneProcessVersionRequest\x1a'.api.shared.approval.ProcessDetailReply\"\x00\x12w\n" +
-	"\x16ActivateProcessVersion\x122.api.shared.approval.ActivateProcessVersionRequest\x1a'.api.shared.approval.ProcessDetailReply\"\x00BT\n" +
+	"\x16ActivateProcessVersion\x122.api.shared.approval.ActivateProcessVersionRequest\x1a'.api.shared.approval.ProcessDetailReply\"\x00\x12\x86\x01\n" +
+	"\x1aEditProcessVersionMetadata\x126.api.shared.approval.EditProcessVersionMetadataRequest\x1a..api.shared.approval.ProcessVersionDetailReply\"\x00\x12\xac\x01\n" +
+	"\x13DetailSchemaVersion\x12,.api.shared.approval.OneSchemaVersionRequest\x1a-.api.shared.approval.SchemaVersionDetailReply\"8\x82\xd3\xe4\x93\x022\x120/api/shared/approval/manage/schemaVersion/detail\x12\xab\x01\n" +
+	"\x12MultiSchemaVersion\x12..api.shared.approval.MultiSchemaVersionRequest\x1a,.api.shared.approval.SchemaVersionMultiReply\"7\x82\xd3\xe4\x93\x021\x12//api/shared/approval/manage/schemaVersion/multi\x12\xb5\x01\n" +
+	"\x15QueryOneSchemaVersion\x12..api.shared.approval.QuerySchemaVersionRequest\x1a-.api.shared.approval.SchemaVersionDetailReply\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/approval/manage/schemaVersion/queryOne\x12\xad\x01\n" +
+	"\x12QuerySchemaVersion\x12..api.shared.approval.QuerySchemaVersionRequest\x1a+.api.shared.approval.SchemaVersionRowsReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/approval/manage/schemaVersion/query\x12\x97\x01\n" +
+	"\x12CountSchemaVersion\x12..api.shared.approval.QuerySchemaVersionRequest\x1a\x15.api.apicommon.BigNum\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/approval/manage/schemaVersion/count\x12\xaa\x01\n" +
+	"\x11ListSchemaVersion\x12-.api.shared.approval.ListSchemaVersionRequest\x1a+.api.shared.approval.SchemaVersionListReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/approval/manage/schemaVersion/list\x12\x83\x01\n" +
+	"\x19EditSchemaVersionMetadata\x125.api.shared.approval.EditSchemaVersionMetadataRequest\x1a-.api.shared.approval.SchemaVersionDetailReply\"\x00BT\n" +
 	"\x13api.shared.approvalP\x01Z;github.com/zhixingdx/public/api/shared/approval/v1;approvalb\x06proto3"
 
 var file_shared_approval_v1_auto_service_proto_goTypes = []any{
-	(*emptypb.Empty)(nil),                 // 0: google.protobuf.Empty
-	(*AddProcessRequest)(nil),             // 1: api.shared.approval.AddProcessRequest
-	(*AddProcessDraftRequest)(nil),        // 2: api.shared.approval.AddProcessDraftRequest
-	(*EditProcessDraftRequest)(nil),       // 3: api.shared.approval.EditProcessDraftRequest
-	(*PublishProcessDraftRequest)(nil),    // 4: api.shared.approval.PublishProcessDraftRequest
-	(*DelProcessDraftRequest)(nil),        // 5: api.shared.approval.DelProcessDraftRequest
-	(*OneProcessVersionRequest)(nil),      // 6: api.shared.approval.OneProcessVersionRequest
-	(*ActivateProcessVersionRequest)(nil), // 7: api.shared.approval.ActivateProcessVersionRequest
-	(*v1.Bool)(nil),                       // 8: api.apicommon.Bool
-	(*ProcessDetailReply)(nil),            // 9: api.shared.approval.ProcessDetailReply
+	(*emptypb.Empty)(nil),                     // 0: google.protobuf.Empty
+	(*EditDataSchemaRequest)(nil),             // 1: api.shared.approval.EditDataSchemaRequest
+	(*OneDataSchemaRequest)(nil),              // 2: api.shared.approval.OneDataSchemaRequest
+	(*MultiDataSchemaRequest)(nil),            // 3: api.shared.approval.MultiDataSchemaRequest
+	(*QueryDataSchemaRequest)(nil),            // 4: api.shared.approval.QueryDataSchemaRequest
+	(*ListDataSchemaRequest)(nil),             // 5: api.shared.approval.ListDataSchemaRequest
+	(*AddDataSchemaRequest)(nil),              // 6: api.shared.approval.AddDataSchemaRequest
+	(*AddDataSchemaDraftRequest)(nil),         // 7: api.shared.approval.AddDataSchemaDraftRequest
+	(*EditDataSchemaDraftRequest)(nil),        // 8: api.shared.approval.EditDataSchemaDraftRequest
+	(*PublishDataSchemaDraftRequest)(nil),     // 9: api.shared.approval.PublishDataSchemaDraftRequest
+	(*DelDataSchemaDraftRequest)(nil),         // 10: api.shared.approval.DelDataSchemaDraftRequest
+	(*OneSchemaVersionRequest)(nil),           // 11: api.shared.approval.OneSchemaVersionRequest
+	(*ActivateDataSchemaVersionRequest)(nil),  // 12: api.shared.approval.ActivateDataSchemaVersionRequest
+	(*AddProcessRequest)(nil),                 // 13: api.shared.approval.AddProcessRequest
+	(*AddProcessDraftRequest)(nil),            // 14: api.shared.approval.AddProcessDraftRequest
+	(*EditProcessDraftRequest)(nil),           // 15: api.shared.approval.EditProcessDraftRequest
+	(*PublishProcessDraftRequest)(nil),        // 16: api.shared.approval.PublishProcessDraftRequest
+	(*DelProcessDraftRequest)(nil),            // 17: api.shared.approval.DelProcessDraftRequest
+	(*OneProcessVersionRequest)(nil),          // 18: api.shared.approval.OneProcessVersionRequest
+	(*ActivateProcessVersionRequest)(nil),     // 19: api.shared.approval.ActivateProcessVersionRequest
+	(*EditProcessVersionMetadataRequest)(nil), // 20: api.shared.approval.EditProcessVersionMetadataRequest
+	(*MultiSchemaVersionRequest)(nil),         // 21: api.shared.approval.MultiSchemaVersionRequest
+	(*QuerySchemaVersionRequest)(nil),         // 22: api.shared.approval.QuerySchemaVersionRequest
+	(*ListSchemaVersionRequest)(nil),          // 23: api.shared.approval.ListSchemaVersionRequest
+	(*EditSchemaVersionMetadataRequest)(nil),  // 24: api.shared.approval.EditSchemaVersionMetadataRequest
+	(*v1.Bool)(nil),                           // 25: api.apicommon.Bool
+	(*DataSchemaDetailReply)(nil),             // 26: api.shared.approval.DataSchemaDetailReply
+	(*DataSchemaMultiReply)(nil),              // 27: api.shared.approval.DataSchemaMultiReply
+	(*DataSchemaRowsReply)(nil),               // 28: api.shared.approval.DataSchemaRowsReply
+	(*v1.BigNum)(nil),                         // 29: api.apicommon.BigNum
+	(*DataSchemaListReply)(nil),               // 30: api.shared.approval.DataSchemaListReply
+	(*ProcessDetailReply)(nil),                // 31: api.shared.approval.ProcessDetailReply
+	(*ProcessVersionDetailReply)(nil),         // 32: api.shared.approval.ProcessVersionDetailReply
+	(*SchemaVersionDetailReply)(nil),          // 33: api.shared.approval.SchemaVersionDetailReply
+	(*SchemaVersionMultiReply)(nil),           // 34: api.shared.approval.SchemaVersionMultiReply
+	(*SchemaVersionRowsReply)(nil),            // 35: api.shared.approval.SchemaVersionRowsReply
+	(*SchemaVersionListReply)(nil),            // 36: api.shared.approval.SchemaVersionListReply
 }
 var file_shared_approval_v1_auto_service_proto_depIdxs = []int32{
-	0, // 0: api.shared.approval.SharedApprovalManage.Health:input_type -> google.protobuf.Empty
-	1, // 1: api.shared.approval.SharedApprovalManage.AddProcess:input_type -> api.shared.approval.AddProcessRequest
-	2, // 2: api.shared.approval.SharedApprovalManage.AddProcessDraft:input_type -> api.shared.approval.AddProcessDraftRequest
-	3, // 3: api.shared.approval.SharedApprovalManage.EditProcessDraft:input_type -> api.shared.approval.EditProcessDraftRequest
-	4, // 4: api.shared.approval.SharedApprovalManage.PublishProcessDraft:input_type -> api.shared.approval.PublishProcessDraftRequest
-	5, // 5: api.shared.approval.SharedApprovalManage.DelProcessDraft:input_type -> api.shared.approval.DelProcessDraftRequest
-	6, // 6: api.shared.approval.SharedApprovalManage.DeprecateProcessVersion:input_type -> api.shared.approval.OneProcessVersionRequest
-	7, // 7: api.shared.approval.SharedApprovalManage.ActivateProcessVersion:input_type -> api.shared.approval.ActivateProcessVersionRequest
-	8, // 8: api.shared.approval.SharedApprovalManage.Health:output_type -> api.apicommon.Bool
-	9, // 9: api.shared.approval.SharedApprovalManage.AddProcess:output_type -> api.shared.approval.ProcessDetailReply
-	9, // 10: api.shared.approval.SharedApprovalManage.AddProcessDraft:output_type -> api.shared.approval.ProcessDetailReply
-	9, // 11: api.shared.approval.SharedApprovalManage.EditProcessDraft:output_type -> api.shared.approval.ProcessDetailReply
-	9, // 12: api.shared.approval.SharedApprovalManage.PublishProcessDraft:output_type -> api.shared.approval.ProcessDetailReply
-	9, // 13: api.shared.approval.SharedApprovalManage.DelProcessDraft:output_type -> api.shared.approval.ProcessDetailReply
-	9, // 14: api.shared.approval.SharedApprovalManage.DeprecateProcessVersion:output_type -> api.shared.approval.ProcessDetailReply
-	9, // 15: api.shared.approval.SharedApprovalManage.ActivateProcessVersion:output_type -> api.shared.approval.ProcessDetailReply
-	8, // [8:16] is the sub-list for method output_type
-	0, // [0:8] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	0,  // 0: api.shared.approval.SharedApprovalManage.Health:input_type -> google.protobuf.Empty
+	1,  // 1: api.shared.approval.SharedApprovalManage.EditDataSchema:input_type -> api.shared.approval.EditDataSchemaRequest
+	2,  // 2: api.shared.approval.SharedApprovalManage.DetailDataSchema:input_type -> api.shared.approval.OneDataSchemaRequest
+	3,  // 3: api.shared.approval.SharedApprovalManage.MultiDataSchema:input_type -> api.shared.approval.MultiDataSchemaRequest
+	4,  // 4: api.shared.approval.SharedApprovalManage.QueryOneDataSchema:input_type -> api.shared.approval.QueryDataSchemaRequest
+	4,  // 5: api.shared.approval.SharedApprovalManage.QueryDataSchema:input_type -> api.shared.approval.QueryDataSchemaRequest
+	4,  // 6: api.shared.approval.SharedApprovalManage.CountDataSchema:input_type -> api.shared.approval.QueryDataSchemaRequest
+	5,  // 7: api.shared.approval.SharedApprovalManage.ListDataSchema:input_type -> api.shared.approval.ListDataSchemaRequest
+	3,  // 8: api.shared.approval.SharedApprovalManage.EnableDataSchema:input_type -> api.shared.approval.MultiDataSchemaRequest
+	3,  // 9: api.shared.approval.SharedApprovalManage.DisableDataSchema:input_type -> api.shared.approval.MultiDataSchemaRequest
+	6,  // 10: api.shared.approval.SharedApprovalManage.AddDataSchema:input_type -> api.shared.approval.AddDataSchemaRequest
+	7,  // 11: api.shared.approval.SharedApprovalManage.AddDataSchemaDraft:input_type -> api.shared.approval.AddDataSchemaDraftRequest
+	8,  // 12: api.shared.approval.SharedApprovalManage.EditDataSchemaDraft:input_type -> api.shared.approval.EditDataSchemaDraftRequest
+	9,  // 13: api.shared.approval.SharedApprovalManage.PublishDataSchemaDraft:input_type -> api.shared.approval.PublishDataSchemaDraftRequest
+	10, // 14: api.shared.approval.SharedApprovalManage.DelDataSchemaDraft:input_type -> api.shared.approval.DelDataSchemaDraftRequest
+	11, // 15: api.shared.approval.SharedApprovalManage.DeprecateDataSchemaVersion:input_type -> api.shared.approval.OneSchemaVersionRequest
+	12, // 16: api.shared.approval.SharedApprovalManage.ActivateDataSchemaVersion:input_type -> api.shared.approval.ActivateDataSchemaVersionRequest
+	13, // 17: api.shared.approval.SharedApprovalManage.AddProcess:input_type -> api.shared.approval.AddProcessRequest
+	14, // 18: api.shared.approval.SharedApprovalManage.AddProcessDraft:input_type -> api.shared.approval.AddProcessDraftRequest
+	15, // 19: api.shared.approval.SharedApprovalManage.EditProcessDraft:input_type -> api.shared.approval.EditProcessDraftRequest
+	16, // 20: api.shared.approval.SharedApprovalManage.PublishProcessDraft:input_type -> api.shared.approval.PublishProcessDraftRequest
+	17, // 21: api.shared.approval.SharedApprovalManage.DelProcessDraft:input_type -> api.shared.approval.DelProcessDraftRequest
+	18, // 22: api.shared.approval.SharedApprovalManage.DeprecateProcessVersion:input_type -> api.shared.approval.OneProcessVersionRequest
+	19, // 23: api.shared.approval.SharedApprovalManage.ActivateProcessVersion:input_type -> api.shared.approval.ActivateProcessVersionRequest
+	20, // 24: api.shared.approval.SharedApprovalManage.EditProcessVersionMetadata:input_type -> api.shared.approval.EditProcessVersionMetadataRequest
+	11, // 25: api.shared.approval.SharedApprovalManage.DetailSchemaVersion:input_type -> api.shared.approval.OneSchemaVersionRequest
+	21, // 26: api.shared.approval.SharedApprovalManage.MultiSchemaVersion:input_type -> api.shared.approval.MultiSchemaVersionRequest
+	22, // 27: api.shared.approval.SharedApprovalManage.QueryOneSchemaVersion:input_type -> api.shared.approval.QuerySchemaVersionRequest
+	22, // 28: api.shared.approval.SharedApprovalManage.QuerySchemaVersion:input_type -> api.shared.approval.QuerySchemaVersionRequest
+	22, // 29: api.shared.approval.SharedApprovalManage.CountSchemaVersion:input_type -> api.shared.approval.QuerySchemaVersionRequest
+	23, // 30: api.shared.approval.SharedApprovalManage.ListSchemaVersion:input_type -> api.shared.approval.ListSchemaVersionRequest
+	24, // 31: api.shared.approval.SharedApprovalManage.EditSchemaVersionMetadata:input_type -> api.shared.approval.EditSchemaVersionMetadataRequest
+	25, // 32: api.shared.approval.SharedApprovalManage.Health:output_type -> api.apicommon.Bool
+	26, // 33: api.shared.approval.SharedApprovalManage.EditDataSchema:output_type -> api.shared.approval.DataSchemaDetailReply
+	26, // 34: api.shared.approval.SharedApprovalManage.DetailDataSchema:output_type -> api.shared.approval.DataSchemaDetailReply
+	27, // 35: api.shared.approval.SharedApprovalManage.MultiDataSchema:output_type -> api.shared.approval.DataSchemaMultiReply
+	26, // 36: api.shared.approval.SharedApprovalManage.QueryOneDataSchema:output_type -> api.shared.approval.DataSchemaDetailReply
+	28, // 37: api.shared.approval.SharedApprovalManage.QueryDataSchema:output_type -> api.shared.approval.DataSchemaRowsReply
+	29, // 38: api.shared.approval.SharedApprovalManage.CountDataSchema:output_type -> api.apicommon.BigNum
+	30, // 39: api.shared.approval.SharedApprovalManage.ListDataSchema:output_type -> api.shared.approval.DataSchemaListReply
+	29, // 40: api.shared.approval.SharedApprovalManage.EnableDataSchema:output_type -> api.apicommon.BigNum
+	29, // 41: api.shared.approval.SharedApprovalManage.DisableDataSchema:output_type -> api.apicommon.BigNum
+	26, // 42: api.shared.approval.SharedApprovalManage.AddDataSchema:output_type -> api.shared.approval.DataSchemaDetailReply
+	26, // 43: api.shared.approval.SharedApprovalManage.AddDataSchemaDraft:output_type -> api.shared.approval.DataSchemaDetailReply
+	26, // 44: api.shared.approval.SharedApprovalManage.EditDataSchemaDraft:output_type -> api.shared.approval.DataSchemaDetailReply
+	26, // 45: api.shared.approval.SharedApprovalManage.PublishDataSchemaDraft:output_type -> api.shared.approval.DataSchemaDetailReply
+	26, // 46: api.shared.approval.SharedApprovalManage.DelDataSchemaDraft:output_type -> api.shared.approval.DataSchemaDetailReply
+	26, // 47: api.shared.approval.SharedApprovalManage.DeprecateDataSchemaVersion:output_type -> api.shared.approval.DataSchemaDetailReply
+	26, // 48: api.shared.approval.SharedApprovalManage.ActivateDataSchemaVersion:output_type -> api.shared.approval.DataSchemaDetailReply
+	31, // 49: api.shared.approval.SharedApprovalManage.AddProcess:output_type -> api.shared.approval.ProcessDetailReply
+	31, // 50: api.shared.approval.SharedApprovalManage.AddProcessDraft:output_type -> api.shared.approval.ProcessDetailReply
+	31, // 51: api.shared.approval.SharedApprovalManage.EditProcessDraft:output_type -> api.shared.approval.ProcessDetailReply
+	31, // 52: api.shared.approval.SharedApprovalManage.PublishProcessDraft:output_type -> api.shared.approval.ProcessDetailReply
+	31, // 53: api.shared.approval.SharedApprovalManage.DelProcessDraft:output_type -> api.shared.approval.ProcessDetailReply
+	31, // 54: api.shared.approval.SharedApprovalManage.DeprecateProcessVersion:output_type -> api.shared.approval.ProcessDetailReply
+	31, // 55: api.shared.approval.SharedApprovalManage.ActivateProcessVersion:output_type -> api.shared.approval.ProcessDetailReply
+	32, // 56: api.shared.approval.SharedApprovalManage.EditProcessVersionMetadata:output_type -> api.shared.approval.ProcessVersionDetailReply
+	33, // 57: api.shared.approval.SharedApprovalManage.DetailSchemaVersion:output_type -> api.shared.approval.SchemaVersionDetailReply
+	34, // 58: api.shared.approval.SharedApprovalManage.MultiSchemaVersion:output_type -> api.shared.approval.SchemaVersionMultiReply
+	33, // 59: api.shared.approval.SharedApprovalManage.QueryOneSchemaVersion:output_type -> api.shared.approval.SchemaVersionDetailReply
+	35, // 60: api.shared.approval.SharedApprovalManage.QuerySchemaVersion:output_type -> api.shared.approval.SchemaVersionRowsReply
+	29, // 61: api.shared.approval.SharedApprovalManage.CountSchemaVersion:output_type -> api.apicommon.BigNum
+	36, // 62: api.shared.approval.SharedApprovalManage.ListSchemaVersion:output_type -> api.shared.approval.SchemaVersionListReply
+	33, // 63: api.shared.approval.SharedApprovalManage.EditSchemaVersionMetadata:output_type -> api.shared.approval.SchemaVersionDetailReply
+	32, // [32:64] is the sub-list for method output_type
+	0,  // [0:32] is the sub-list for method input_type
+	0,  // [0:0] is the sub-list for extension type_name
+	0,  // [0:0] is the sub-list for extension extendee
+	0,  // [0:0] is the sub-list for field type_name
 }
 
 func init() { file_shared_approval_v1_auto_service_proto_init() }

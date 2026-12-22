@@ -160,6 +160,13 @@ message PublicationReceipt {
   int64 round = 4;
   int64 sequence = 5;
   CourseKey key = 6;
+  // 审批结论与来源执行分别投影，state 保留来源综合进度。
+  string approvalState = 7;
+  string executionState = 8;
+  int64 executionRevision = 9;
+  string decisionID = 10;
+  // 本轮送审时传入的原始命令，撤回时原样提交。
+  string commandID = 11;
 }
 message DraftCommand {
   CourseKey key = 1 [(buf.validate.field).required = true];
@@ -169,6 +176,8 @@ message DraftCommand {
 message PublicationKey {
   CourseKey course = 1 [(buf.validate.field).required = true];
   string id = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  // 查进度可省略。撤回必须匹配当前轮的送审命令。
+  string commandID = 3 [(buf.validate.field).string.max_bytes = 64];
 }
 message RestrictCourseRequest {
   CourseKey key = 1 [(buf.validate.field).required = true];

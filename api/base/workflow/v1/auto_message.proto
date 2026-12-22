@@ -13,6 +13,82 @@ option go_package = "github.com/zhixingdx/public/api/base/workflow/v1;workflow";
 option java_multiple_files = true;
 option java_package = "api.base.workflow";
 
+message BindingDetailReply {
+  // ID
+  string id = 1;
+  // 受信租户
+  string businessTenantID = 2;
+  // 业务渠道
+  string realm = 3;
+  // 受信调用方
+  string callerService = 4;
+  // 来源资源的不可变版本
+  string resourceVersionID = 5;
+  // 规范化文档摘要
+  string sourceHash = 6;
+  // 编译产物摘要
+  string contentHash = 7;
+  // 规范化的 Open Workflow 文档
+  google.protobuf.Struct source = 8;
+  // 编译器、运行约束与节点版本快照
+  google.protobuf.Struct compiled = 9;
+  // 创建时间
+  int64 createTime = 201;
+
+  // 边
+}
+
+message BindingMultiReply {
+  repeated BindingDetailReply data = 1;
+}
+
+message BindingRowsItem {
+  // ID
+  string id = 1;
+  // 受信租户
+  string businessTenantID = 2;
+  // 业务渠道
+  string realm = 3;
+  // 受信调用方
+  string callerService = 4;
+  // 来源资源的不可变版本
+  string resourceVersionID = 5;
+  // 规范化文档摘要
+  string sourceHash = 6;
+  // 编译产物摘要
+  string contentHash = 7;
+  // 创建时间
+  int64 createTime = 201;
+
+  // 边
+}
+
+message BindingRowsReply {
+  repeated BindingRowsItem data = 1;
+}
+
+message BindingListReply {
+  // 数据
+  repeated BindingRowsItem data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneBindingRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiBindingRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
 message DefinitionDetailReply {
   // ID
   string id = 1;
@@ -243,7 +319,7 @@ message ListDefinitionRequest {
 }
 
 message DefinitionDraftInput {
-  // [必填] Serverless Workflow DSL 1.0 规范化 JSON
+  // [必填] Open Workflow DSL 1.1.0 规范化 JSON
   google.protobuf.Struct content = 36 [(buf.validate.field).required = true];
   // 默认超时时间（秒），0 表示不限制
   optional int32 defaultTimeout = 40;
@@ -322,7 +398,7 @@ message DefinitionVersionDetailReply {
   string definitionID = 2;
   // 工作流说明
   optional string description = 35;
-  // Serverless Workflow DSL 1.0 规范化 JSON
+  // Open Workflow DSL 1.1.0 规范化 JSON
   google.protobuf.Struct content = 36;
   // 定义归属服务，仅用于治理展示
   optional string ownerService = 38;
@@ -668,6 +744,53 @@ message ListDefinitionVersionRequest {
   }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message EventReceiptDetailReply {
+  // ID
+  string id = 1;
+  // 受信事件来源
+  string source = 2;
+  // 来源事件号
+  string eventID = 3;
+  // 工作流实例
+  string instanceID = 4;
+  // 含租户和运行标识的关联摘要
+  string eventHash = 5;
+  // Temporal 已持久接收该事件
+  bool accepted = 6;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message EventReceiptMultiReply {
+  repeated EventReceiptDetailReply data = 1;
+}
+
+message EventReceiptListReply {
+  // 数据
+  repeated EventReceiptDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneEventReceiptRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiEventReceiptRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
 message InstanceDetailReply {

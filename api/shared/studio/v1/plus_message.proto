@@ -84,6 +84,8 @@ message ChangeInput {
 message ChangeKey {
   string studioID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
   string changeID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  // 查进度可省略。撤回必须匹配当前轮的送审命令。
+  string commandID = 3 [(buf.validate.field).string.max_bytes = 64];
 }
 message ChangeReceipt {
   ChangeKey key = 1;
@@ -91,6 +93,11 @@ message ChangeReceipt {
   string instanceID = 3;
   int64 round = 4;
   int64 sequence = 5;
+  // 审批结论与来源执行分别投影，state 保留来源综合进度。
+  string approvalState = 6;
+  string executionState = 7;
+  int64 executionRevision = 8;
+  string decisionID = 9;
 }
 message Restriction {
   string studioID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];

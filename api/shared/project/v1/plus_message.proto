@@ -1,0 +1,235 @@
+syntax = "proto3";
+
+package api.shared.project;
+
+import "buf/validate/validate.proto";
+
+option go_package = "github.com/zhixingdx/public/api/shared/project/v1;project";
+option java_multiple_files = true;
+option java_package = "api.shared.project";
+
+// Account 必须用完整的租户账号定位。身份码只限制本次参与资格。
+message Account {
+  string tenantID = 1 [(buf.validate.field).string.max_bytes = 63];
+  string type = 2 [(buf.validate.field).string = {in:["staff","member"]}];
+  string id = 3 [(buf.validate.field).string.max_bytes = 15];
+  repeated string identityCodes = 4 [(buf.validate.field).repeated = {max_items:64,unique:true,items:{string:{min_bytes:1,max_bytes:63}}}];
+}
+
+message ProjectQuery {
+  string projectID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string objectID = 2 [(buf.validate.field).string.max_bytes = 15];
+  string dutyID = 3 [(buf.validate.field).string.max_bytes = 15];
+  int64 generation = 4 [(buf.validate.field).int64.gte = 0];
+  string status = 5 [(buf.validate.field).string.max_bytes = 63];
+  string keyword = 6 [(buf.validate.field).string.max_bytes = 256];
+  int32 page = 7 [(buf.validate.field).int32 = {gte:0,lte:100000}];
+  int32 size = 8 [(buf.validate.field).int32 = {gte:0,lte:100}];
+  string kind = 9 [(buf.validate.field).string.max_bytes = 63];
+  string text = 10 [(buf.validate.field).string.max_bytes = 8000];
+  repeated string selectedIDs = 11 [(buf.validate.field).repeated = {max_items:100,unique:true,items:{string:{min_bytes:1,max_bytes:15}}}];
+  string fileName = 12 [(buf.validate.field).string.max_bytes = 255];
+  int64 sizeBytes = 13 [(buf.validate.field).int64.gte = 0];
+  string contentType = 14 [(buf.validate.field).string.max_bytes = 127];
+}
+
+// 管理动作按各自 RPC 受理。只读取该命令允许的输入，不接受客户端提供的操作者。
+message ProjectCommand {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes:16,max_bytes:63}];
+  string projectID = 2 [(buf.validate.field).string.max_bytes = 15];
+  string objectID = 3 [(buf.validate.field).string.max_bytes = 15];
+  int64 expectedRevision = 4 [(buf.validate.field).int64.gte = 0];
+  int64 round = 5 [(buf.validate.field).int64.gte = 0];
+  string title = 6 [(buf.validate.field).string.max_len = 200];
+  string text = 7 [(buf.validate.field).string.max_bytes = 32000];
+  string reason = 8 [(buf.validate.field).string.max_bytes = 8000];
+  string scope = 9 [(buf.validate.field).string.max_bytes = 63];
+  string mode = 10 [(buf.validate.field).string.max_bytes = 63];
+  string goal = 11 [(buf.validate.field).string.max_bytes = 8000];
+  string criteria = 12 [(buf.validate.field).string.max_bytes = 8000];
+  string timezone = 13 [(buf.validate.field).string.max_bytes = 63];
+  int64 startsAt = 14 [(buf.validate.field).int64.gte = 0];
+  int64 dueAt = 15 [(buf.validate.field).int64.gte = 0];
+  string role = 16 [(buf.validate.field).string.max_bytes = 63];
+  Account account = 17;
+  string participantID = 18 [(buf.validate.field).string.max_bytes = 15];
+  string reviewerID = 19 [(buf.validate.field).string.max_bytes = 15];
+  string phaseID = 20 [(buf.validate.field).string.max_bytes = 15];
+  string relatedID = 21 [(buf.validate.field).string.max_bytes = 15];
+  string kind = 22 [(buf.validate.field).string.max_bytes = 63];
+  string decision = 23 [(buf.validate.field).string.max_bytes = 63];
+  string priority = 24 [(buf.validate.field).string.max_bytes = 63];
+  bool enabled = 25;
+  bool allowMemberCreate = 26;
+  bool aiEnabled = 27;
+  string agentID = 28 [(buf.validate.field).string.max_bytes = 15];
+  string token = 29 [(buf.validate.field).string.max_bytes = 128];
+  string tenantID = 30 [(buf.validate.field).string.max_bytes = 63];
+  repeated string selectedIDs = 31 [(buf.validate.field).repeated = {max_items:100,unique:true,items:{string:{min_bytes:1,max_bytes:15}}}];
+  string fileName = 32 [(buf.validate.field).string.max_bytes = 255];
+  string fileKey = 33 [(buf.validate.field).string.max_bytes = 255];
+  int64 sizeBytes = 34 [(buf.validate.field).int64.gte = 0];
+  string contentType = 35 [(buf.validate.field).string.max_bytes = 127];
+  string staffScope = 36 [(buf.validate.field).string.max_bytes = 63];
+  string memberScope = 37 [(buf.validate.field).string.max_bytes = 63];
+  string templateID = 38 [(buf.validate.field).string.max_bytes = 63];
+  string parentID = 39 [(buf.validate.field).string.max_bytes = 15];
+  int64 occurredAt = 40 [(buf.validate.field).int64.gte = 0];
+  bool requiresHandover = 41;
+  string health = 42 [(buf.validate.field).string.max_bytes = 63];
+  string aiRunID = 43 [(buf.validate.field).string.max_bytes = 15];
+  string identity = 44 [(buf.validate.field).string.max_bytes = 63];
+  string partnerID = 45 [(buf.validate.field).string.max_bytes = 15];
+}
+
+message ActionResult {
+  string projectID = 1;
+  string objectID = 2;
+  int64 revision = 3;
+  string status = 4;
+  string token = 5;
+  bool replayed = 6;
+}
+
+message SettingView {
+  bool allowMemberCreate = 1;
+  bool aiEnabled = 2;
+  string agentID = 3;
+  int64 revision = 4;
+  Account self = 5;
+  string identity = 6;
+  repeated string scopes = 7;
+  bool taskEnabled = 8;
+  bool imEnabled = 9;
+  bool fileEnabled = 10;
+  bool commentEnabled = 11;
+  bool approvalEnabled = 12;
+  repeated string allowedActions = 13;
+}
+
+message ParticipantView {
+  string id = 1;
+  Account account = 2;
+  string role = 3;
+  string status = 4;
+  string partnerID = 5;
+  string displayName = 6;
+  int64 joinedAt = 7;
+  int64 revision = 8;
+}
+
+// 详情里分组返回同类对象。字段按对象、当前账号和受众逐项投影。
+message ProjectItem {
+  string id = 1;
+  string projectID = 2;
+  string kind = 3;
+  string title = 4;
+  string text = 5;
+  string status = 6;
+  string criteria = 7;
+  string participantID = 8;
+  string reviewerID = 9;
+  string phaseID = 10;
+  string relatedID = 11;
+  string parentID = 12;
+  string priority = 13;
+  string role = 14;
+  string reason = 15;
+  string result = 16;
+  string decision = 17;
+  int64 startsAt = 18;
+  int64 dueAt = 19;
+  int64 occurredAt = 20;
+  int64 round = 21;
+  int64 revision = 22;
+  int64 cycle = 23;
+  bool blocked = 24;
+  bool requiresHandover = 25;
+  repeated string selectedIDs = 26;
+  Account account = 27;
+  string tenantID = 28;
+  string staffScope = 29;
+  string memberScope = 30;
+  string applicationID = 31;
+  string partnerID = 32;
+  string health = 33;
+  int64 sizeBytes = 34;
+  string contentType = 35;
+  bool mine = 36;
+  string projectTitle = 37;
+  bool discussionEnabled = 38;
+  string sourceID = 39;
+  repeated string allowedActions = 40;
+}
+
+message ProjectView {
+  string id = 1;
+  string tenantID = 2;
+  string title = 3;
+  string goal = 4;
+  string text = 5;
+  string criteria = 6;
+  string scope = 7;
+  string mode = 8;
+  string status = 9;
+  string ownerID = 10;
+  string myID = 11;
+  string myRole = 12;
+  string timezone = 13;
+  int64 startsAt = 14;
+  int64 dueAt = 15;
+  int64 cycle = 16;
+  int64 revision = 17;
+  bool archived = 18;
+  repeated ParticipantView participants = 19;
+  repeated ProjectItem invitations = 20;
+  repeated ProjectItem phases = 21;
+  repeated ProjectItem workItems = 22;
+  repeated ProjectItem dependencies = 23;
+  repeated ProjectItem deliverables = 24;
+  repeated ProjectItem rounds = 25;
+  repeated ProjectItem milestones = 26;
+  repeated ProjectItem concerns = 27;
+  repeated ProjectItem records = 28;
+  repeated ProjectItem attachments = 29;
+  repeated ProjectItem partners = 30;
+  repeated ProjectItem grants = 31;
+  repeated ProjectItem releases = 32;
+  repeated ProjectItem activities = 33;
+  repeated string gaps = 34;
+  string focusID = 35;
+  string action = 36;
+  bool partial = 37;
+  bool aiEnabled = 38;
+  bool discussionEnabled = 39;
+  string health = 40;
+  string result = 41;
+  repeated ProjectItem handovers = 42;
+  repeated ProjectItem deliveries = 43;
+  repeated string allowedActions = 44;
+}
+
+message ProjectList {
+  repeated ProjectView data = 1;
+  int64 total = 2;
+  repeated ProjectItem items = 3;
+}
+message FileTicket {
+  string url = 1;
+  string fileKey = 2;
+  map<string, string> headers = 3;
+  int64 expiresAt = 4;
+  string method = 5;
+  string form = 6;
+}
+message CommentList {
+  repeated ProjectItem data = 1;
+  int64 total = 2;
+}
+message Suggestion {
+  string text = 1;
+  repeated ProjectItem data = 2;
+  repeated string selectedIDs = 3;
+  int64 revision = 4;
+  string runID = 5;
+}

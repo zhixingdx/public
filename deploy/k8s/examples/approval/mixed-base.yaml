@@ -1,0 +1,13 @@
+# 先把 mixed-policy.patch.yaml 合入 base-workflow 的网络策略，再启用此监听并配置 mixed-service.yaml。
+services:
+  workflow:
+    secretMounts: {service-secret: base-workflow-runtime}
+    config:
+      extra:
+        approvalSPIFFEID: spiffe://cluster.local/ns/dev-shared/sa/shared-approval
+        approvalGRPC:
+          addr: "0.0.0.0:13010"
+          mtls:
+            certFile: /run/service-secret/tls.crt
+            keyFile: /run/service-secret/tls.key
+            clientCAFile: /run/service-secret/ca.crt

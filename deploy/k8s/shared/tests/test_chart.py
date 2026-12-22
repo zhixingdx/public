@@ -30,6 +30,46 @@ class SharedChartTest(unittest.TestCase):
                 self.assertEqual(services["shared-ai"], "shared-ai.dev-shared.svc.cluster.local:10105")
 
 
+    def test_project_contracts_match_public_listeners_and_iam(self):
+        rendered = subprocess.check_output([
+            "helm", "template", "shared", str(CHART), "-n", "dev-shared",
+            "-f", str(CHART.parent / "examples/project-shared-values.yaml"),
+        ], text=True)
+        docs = {(d["kind"], d["metadata"]["name"]): d for d in yaml.safe_load_all(rendered) if d}
+        settings = yaml.safe_load(docs["ConfigMap", "shared-project-config"]["data"]["config.yaml"])
+        self.assertEqual(settings["manageAuth"]["addr"], "base-iam.dev-base.svc.cluster.local:10006")
+        self.assertEqual(settings["services"]["shared-member"], "shared-member.dev-shared.svc.cluster.local:10114")
+        self.assertEqual(settings["services"]["shared-task"], "shared-task.dev-shared.svc.cluster.local:10107")
+        self.assertNotIn("processOwner", settings.get("extra", {}))
+        rules = json.loads(docs["ConfigMap", "shared-routes"]["data"]["apply.json"])["rules"]
+        active = {r["id"]: r["value"] for r in rules if r["enabled"]}
+        self.assertEqual(set(active), {"shared-project-manage", "shared-project-portal"})
+        root = CHART.parents[2]
+        api = root / "backend/api/shared/project/v1"
+        for role, host, port in (("manage", "staff", 11115), ("portal", "member", 12115)):
+            prefix = f"/api/shared/project/{role}/project/"
+            route = active["shared-project-" + role]
+            paths = [path for file in api.glob("*service.proto") for path in
+                     re.findall(r'post\s*:\s*"([^"]+)"', file.read_text()) if path.startswith(prefix)]
+            self.assertTrue(paths)
+            self.assertCountEqual(route["uris"], paths)
+            self.assertEqual(route["upstream"]["nodes"][0]["port"], port)
+            self.assertEqual(route["hosts"], [host + ".dev.example.com"])
+            stripped = route["plugins"]["proxy-rewrite"]["headers"]["remove"]
+            self.assertEqual("X-Md-Global-Identity" in stripped, role == "manage")
+            if role == "portal":
+                gateway = (root / "deploy/docker/member-web/nginx.conf.template").read_text()
+                pattern = next(line.split()[2] for line in gateway.splitlines() if "location ~ ^" + prefix in line)
+                self.assertTrue(all(re.fullmatch(pattern, path) for path in paths))
+                for action in ("readTenantSetting", "updateTenantSetting", "listGovernance", "appointReplacement"):
+                    self.assertIsNone(re.fullmatch(pattern, prefix + action))
+        manage = (api / "plus_service.proto").read_text()
+        protected = {rpc for note, rpc in re.findall(r"// (.+)\n\s+rpc (\w+)\(", manage) if "[免权限]" not in note}
+        self.assertIn("CreateJointProject", protected)
+        policies = (root / "deploy/docker/tenant-web/menus.sql").read_text()
+        assigned = set(re.findall(r"'/api.shared.project.SharedProjectManagePlus/(\w+)'", policies))
+        self.assertSetEqual(assigned, protected | {"ListMyProjects"})
+
     def test_assessment_restricts_both_gateways_to_public_http(self):
         rendered = subprocess.check_output([
             "helm", "template", "shared", str(CHART), "-n", "dev-shared",
@@ -79,12 +119,12 @@ class SharedChartTest(unittest.TestCase):
         rendered = subprocess.check_output([
             "helm", "template", "shared", str(CHART), "-n", "dev-shared",
             "--set", "services.studio.enabled=true",
-            "--set", "services.studio.config.extra.approvalOwner=test-owner",
             "--set", "gateway.managed=false",
         ], text=True)
         docs = {d["metadata"]["name"]: d for d in yaml.safe_load_all(rendered) if d}
         cfg = yaml.safe_load(docs["shared-studio-config"]["data"]["config.yaml"])
-        self.assertEqual(cfg["extra"]["approvalOwner"], "test-owner")
+        self.assertNotIn("approvalOwner", cfg.get("extra", {}))
+        self.assertIn("shared-approval", cfg["services"])
         self.assertEqual(cfg["services"]["base-tenant"], "base-tenant.dev-base.svc.cluster.local:10017")
         service = next(doc for doc in yaml.safe_load_all(rendered) if doc and doc["kind"] == "Service")
         self.assertCountEqual([p["port"] for p in service["spec"]["ports"]], [10208, 11208, 12208])
@@ -148,12 +188,15 @@ class SharedChartTest(unittest.TestCase):
         rendered = subprocess.check_output([
             "helm", "template", "shared", str(CHART), "-n", "dev-shared",
             "--set", "services.resource.enabled=true,redis.address=redis:6379",
+            "--set", "services.resource.config.extra.trustedStorageHosts[0]=storage.internal",
             "--set", "gateway.manageHost=manage.test,gateway.portalHost=portal.test",
         ], text=True)
         docs = {(doc["kind"], doc["metadata"]["name"]): doc for doc in yaml.safe_load_all(rendered) if doc}
         ports = docs["Service", "shared-resource"]["spec"]["ports"]
         self.assertIn({"name": "manage", "port": 11108, "targetPort": "manage"}, ports)
         config = yaml.safe_load(docs["ConfigMap", "shared-resource-config"]["data"]["config.yaml"])
+        self.assertIn("shared-approval", config["services"])
+        self.assertEqual(config["extra"]["trustedStorageHosts"], ["storage.internal"])
         self.assertEqual(config["manageAuth"], {"type": "iam", "addr": config["services"]["base-iam"]})
         rules = json.loads(docs["ConfigMap", "shared-routes"]["data"]["apply.json"])["rules"]
         by_id = {rule["id"]: rule for rule in rules}

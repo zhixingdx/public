@@ -1,0 +1,20 @@
+# 仅适用于所有工作流客户端都已配置 mTLS 的环境。已有 extraIngress 时合并规则，Helm 会整体替换列表。
+services:
+  workflow:
+    secretMounts: {service-secret: base-workflow-runtime}
+    config:
+      extra:
+        approvalSPIFFEID: spiffe://cluster.local/ns/dev-shared/sa/shared-approval
+      server:
+        grpc:
+          mtls:
+            certFile: /run/service-secret/tls.crt
+            keyFile: /run/service-secret/tls.key
+            clientCAFile: /run/service-secret/ca.crt
+    extraIngress:
+      - from:
+          - namespaceSelector:
+              matchLabels: {kubernetes.io/metadata.name: dev-shared}
+            podSelector:
+              matchLabels: {app.kubernetes.io/instance: shared, app.kubernetes.io/name: shared-approval}
+        ports: [{protocol: TCP, port: 10010}]

@@ -23,6 +23,10 @@ services:
     enabled: false
     image: registry.cn-gdgz1.ctyun.cn/zhixingdx/shared-member@sha256:024cfc04208046aadd2415c8beb1d694682e972711c41f2b9def2b82a2617b19
     config: {}
+  project:
+    enabled: false
+    image: "" # 启用前锁定项目服务镜像并为需要的下游配置调用授权。
+    config: {}
   task:
     enabled: false
     image: "" # 使用员工 Manage、成员 Portal 和来源 gRPC 分离的镜像摘要。
@@ -34,7 +38,7 @@ services:
     config: {}
   approval:
     enabled: false
-    image: "" # 使用提供员工 Manage 接口的审批镜像摘要
+    image: "" # 使用提供员工 Manage 和成员 Portal 的审批镜像摘要
     config: {}
   operations:
     enabled: false
@@ -44,16 +48,16 @@ services:
   studio:
     enabled: false
     image: registry.cn-gdgz1.ctyun.cn/zhixingdx/shared-studio:dev
-    config: {extra: {approvalOwner: "1000"}}
+    config: {}
   assessment:
     enabled: false
     image: "" # 上线时指定测评镜像摘要，fields.json 来自本服务的运行时 Secret。
-    config: {extra: {processOwner: "1000", fieldKeyFile: /run/service-secret/fields.json}}
+    config: {extra: {fieldKeyFile: /run/service-secret/fields.json}}
   elearning:
     enabled: false
     image: registry.cn-gdgz1.ctyun.cn/zhixingdx/shared-elearning:dev
     # 在运行时 Secret 的 config.yaml 中提供独立随机 extra.ticketKey，所有副本使用同一值。
-    config: {extra: {ownerService: edu-bff, processOwner: "1000", metadataSpace: edu.elearning, mediaEndpoint: "edu-bff:10309"}}
+    config: {extra: {ownerService: edu-bff, metadataSpace: edu.elearning, mediaEndpoint: "edu-bff:10309"}}
   content:
     enabled: false
     image: "" # 使用已拆分员工 Manage 与消费 Portal 的内容服务镜像
@@ -61,7 +65,8 @@ services:
   resource:
     enabled: false
     image: registry.cn-gdgz1.ctyun.cn/zhixingdx/shared-resource@sha256:259556fbd8dc46004facf6c8dd1b5ba4801d13ee09649dc1fa2f6485bd1e2c76
-    config: {}
+    # 内网对象服务填写 Base 签发的原件下载和审批证据上传主机，不能包含协议、路径或端口。
+    config: {extra: {trustedStorageHosts: [], maintenanceIntervalSeconds: 60}}
   frontend:
     enabled: false
     image: registry.cn-gdgz1.ctyun.cn/zhixingdx/shared-frontend@sha256:ee42e4194faef8288b200de4072537901160cfe5937f40524804af8516d2498d

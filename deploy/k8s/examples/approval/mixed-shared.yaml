@@ -1,0 +1,18 @@
+gateway:
+  manageHost: staff.dev.example.com
+  portalHost: member.dev.example.com
+services:
+  approval:
+    enabled: true
+    image: registry.example.com/shared-approval:approval-release
+    config:
+      workflow: {namespace: dev-base}
+      services:
+        base-workflow: base-workflow-approval.dev-base.svc.cluster.local:13010
+      extra:
+        auditProducer: {unscopedTenant: '1000'}
+        workflowTLS:
+          certFile: /run/service-secret/tls.crt
+          keyFile: /run/service-secret/tls.key
+          caFile: /run/service-secret/ca.crt
+          serverName: base-workflow

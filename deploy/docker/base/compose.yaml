@@ -232,6 +232,8 @@ services:
       temporal: {condition: service_healthy}
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/workflow/config.yaml:/etc/oipivot/workflow/zz.local.yaml:ro
+      - ./workflow-server.yaml:/etc/oipivot/workflow/zzz.approval.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/workflow-server-tls:/workflow-tls:ro
   shared-ai:
     <<: *service
     profiles: [extended]
@@ -248,12 +250,17 @@ services:
     profiles: [extended]
     image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-approval:${OIPIVOT_TAG:-dev}
     depends_on:
+      base-workflow: {condition: service_started}
+      base-static: {condition: service_started}
+      shared-member: {condition: service_started}
       base-audit: {condition: service_started}
       base-iam: {condition: service_started}
       base-im: {condition: service_started}
       temporal: {condition: service_healthy}
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-approval/config.yaml:/etc/oipivot/approval/zz.local.yaml:ro
+      - ./workflow-client.yaml:/etc/oipivot/approval/zzz.workflow.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/workflow-client-tls:/workflow-tls:ro
   shared-calendar:
     <<: *service
     profiles: [extended]
@@ -394,6 +401,17 @@ services:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-member/config.yaml:/etc/oipivot/member/zz.local.yaml:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-member/fields.json:/run/fields.json:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-member/password.pem:/run/password.pem:ro
+  shared-project:
+    <<: *service
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-project:${OIPIVOT_TAG:-dev}
+    depends_on:
+      base-audit: {condition: service_started}
+      base-iam: {condition: service_started}
+      base-tenant: {condition: service_started}
+      shared-member: {condition: service_started}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-project/config.yaml:/etc/oipivot/project/zz.local.yaml:ro
   shared-resource:
     <<: *service
     profiles: [extended]

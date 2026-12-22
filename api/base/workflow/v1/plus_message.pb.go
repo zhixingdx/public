@@ -2290,6 +2290,306 @@ func (x *StartInstanceRequest) GetTraceID() string {
 	return ""
 }
 
+// BindDefinitionRequest 仅允许受信服务绑定租户资源版本。原文用字节传输以检测重复键。
+type BindDefinitionRequest struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	Realm             string                 `protobuf:"bytes,1,opt,name=realm,proto3" json:"realm,omitempty"`
+	ResourceVersionID string                 `protobuf:"bytes,2,opt,name=resourceVersionID,proto3" json:"resourceVersionID,omitempty"`
+	Dsl               []byte                 `protobuf:"bytes,3,opt,name=dsl,proto3" json:"dsl,omitempty"`
+	// 技术时限须包含人工步骤与故障恢复余量。
+	TimeoutSeconds int32    `protobuf:"varint,4,opt,name=timeoutSeconds,proto3" json:"timeoutSeconds,omitempty"`
+	RouteFields    []string `protobuf:"bytes,5,rep,name=routeFields,proto3" json:"routeFields,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *BindDefinitionRequest) Reset() {
+	*x = BindDefinitionRequest{}
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BindDefinitionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BindDefinitionRequest) ProtoMessage() {}
+
+func (x *BindDefinitionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BindDefinitionRequest.ProtoReflect.Descriptor instead.
+func (*BindDefinitionRequest) Descriptor() ([]byte, []int) {
+	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *BindDefinitionRequest) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *BindDefinitionRequest) GetResourceVersionID() string {
+	if x != nil {
+		return x.ResourceVersionID
+	}
+	return ""
+}
+
+func (x *BindDefinitionRequest) GetDsl() []byte {
+	if x != nil {
+		return x.Dsl
+	}
+	return nil
+}
+
+func (x *BindDefinitionRequest) GetTimeoutSeconds() int32 {
+	if x != nil {
+		return x.TimeoutSeconds
+	}
+	return 0
+}
+
+func (x *BindDefinitionRequest) GetRouteFields() []string {
+	if x != nil {
+		return x.RouteFields
+	}
+	return nil
+}
+
+type BindDefinitionReply struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	DefinitionVersionID string                 `protobuf:"bytes,1,opt,name=definitionVersionID,proto3" json:"definitionVersionID,omitempty"`
+	// 执行摘要包含编译器版本、函数目录、运行时限及允许参与路由的字段。
+	ContentHash     string `protobuf:"bytes,2,opt,name=contentHash,proto3" json:"contentHash,omitempty"`
+	SourceHash      string `protobuf:"bytes,3,opt,name=sourceHash,proto3" json:"sourceHash,omitempty"`
+	CompilerVersion string `protobuf:"bytes,4,opt,name=compilerVersion,proto3" json:"compilerVersion,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *BindDefinitionReply) Reset() {
+	*x = BindDefinitionReply{}
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BindDefinitionReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BindDefinitionReply) ProtoMessage() {}
+
+func (x *BindDefinitionReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BindDefinitionReply.ProtoReflect.Descriptor instead.
+func (*BindDefinitionReply) Descriptor() ([]byte, []int) {
+	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *BindDefinitionReply) GetDefinitionVersionID() string {
+	if x != nil {
+		return x.DefinitionVersionID
+	}
+	return ""
+}
+
+func (x *BindDefinitionReply) GetContentHash() string {
+	if x != nil {
+		return x.ContentHash
+	}
+	return ""
+}
+
+func (x *BindDefinitionReply) GetSourceHash() string {
+	if x != nil {
+		return x.SourceHash
+	}
+	return ""
+}
+
+func (x *BindDefinitionReply) GetCompilerVersion() string {
+	if x != nil {
+		return x.CompilerVersion
+	}
+	return ""
+}
+
+// DeliverEventRequest 只接收关联标识。事件类型、来源与租户由平台派生，不接受决定载荷。
+type DeliverEventRequest struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	WorkflowInstanceID string                 `protobuf:"bytes,1,opt,name=workflowInstanceID,proto3" json:"workflowInstanceID,omitempty"`
+	Realm              string                 `protobuf:"bytes,2,opt,name=realm,proto3" json:"realm,omitempty"`
+	InstanceID         string                 `protobuf:"bytes,3,opt,name=instanceID,proto3" json:"instanceID,omitempty"`
+	Round              int32                  `protobuf:"varint,4,opt,name=round,proto3" json:"round,omitempty"`
+	RoundID            string                 `protobuf:"bytes,5,opt,name=roundID,proto3" json:"roundID,omitempty"`
+	EventID            string                 `protobuf:"bytes,6,opt,name=eventID,proto3" json:"eventID,omitempty"`
+	NodeKey            string                 `protobuf:"bytes,7,opt,name=nodeKey,proto3" json:"nodeKey,omitempty"`
+	ActivationID       string                 `protobuf:"bytes,8,opt,name=activationID,proto3" json:"activationID,omitempty"`
+	ResultRevision     int64                  `protobuf:"varint,9,opt,name=resultRevision,proto3" json:"resultRevision,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *DeliverEventRequest) Reset() {
+	*x = DeliverEventRequest{}
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeliverEventRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeliverEventRequest) ProtoMessage() {}
+
+func (x *DeliverEventRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeliverEventRequest.ProtoReflect.Descriptor instead.
+func (*DeliverEventRequest) Descriptor() ([]byte, []int) {
+	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *DeliverEventRequest) GetWorkflowInstanceID() string {
+	if x != nil {
+		return x.WorkflowInstanceID
+	}
+	return ""
+}
+
+func (x *DeliverEventRequest) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *DeliverEventRequest) GetInstanceID() string {
+	if x != nil {
+		return x.InstanceID
+	}
+	return ""
+}
+
+func (x *DeliverEventRequest) GetRound() int32 {
+	if x != nil {
+		return x.Round
+	}
+	return 0
+}
+
+func (x *DeliverEventRequest) GetRoundID() string {
+	if x != nil {
+		return x.RoundID
+	}
+	return ""
+}
+
+func (x *DeliverEventRequest) GetEventID() string {
+	if x != nil {
+		return x.EventID
+	}
+	return ""
+}
+
+func (x *DeliverEventRequest) GetNodeKey() string {
+	if x != nil {
+		return x.NodeKey
+	}
+	return ""
+}
+
+func (x *DeliverEventRequest) GetActivationID() string {
+	if x != nil {
+		return x.ActivationID
+	}
+	return ""
+}
+
+func (x *DeliverEventRequest) GetResultRevision() int64 {
+	if x != nil {
+		return x.ResultRevision
+	}
+	return 0
+}
+
+type DeliverEventReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Accepted      bool                   `protobuf:"varint,1,opt,name=accepted,proto3" json:"accepted,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeliverEventReply) Reset() {
+	*x = DeliverEventReply{}
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeliverEventReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeliverEventReply) ProtoMessage() {}
+
+func (x *DeliverEventReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_workflow_v1_plus_message_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeliverEventReply.ProtoReflect.Descriptor instead.
+func (*DeliverEventReply) Descriptor() ([]byte, []int) {
+	return file_base_workflow_v1_plus_message_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *DeliverEventReply) GetAccepted() bool {
+	if x != nil {
+		return x.Accepted
+	}
+	return false
+}
+
 var File_base_workflow_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_base_workflow_v1_plus_message_proto_rawDesc = "" +
@@ -2509,7 +2809,35 @@ const file_base_workflow_v1_plus_message_proto_rawDesc = "" +
 	"\bcallback\x18\x06 \x01(\v2>.temporal.api.workflowservice.v1.StartWorkflowExecutionRequestR\bcallback\x12%\n" +
 	"\ttriggerID\x18\a \x01(\tB\a\xbaH\x04r\x02(\x7fR\ttriggerID\x12H\n" +
 	"\vtriggerType\x18\b \x01(\tB&\xbaH#r!R\x00R\x03apiR\x06manualR\bscheduleR\x06systemR\vtriggerType\x12!\n" +
-	"\atraceID\x18\t \x01(\tB\a\xbaH\x04r\x02(\x7fR\atraceIDBP\n" +
+	"\atraceID\x18\t \x01(\tB\a\xbaH\x04r\x02(\x7fR\atraceID\"\xfa\x01\n" +
+	"\x15BindDefinitionRequest\x12\x1f\n" +
+	"\x05realm\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x05realm\x127\n" +
+	"\x11resourceVersionID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\x11resourceVersionID\x12\x1d\n" +
+	"\x03dsl\x18\x03 \x01(\fB\v\xbaH\bz\x06\x10\x01\x18\x80\x80\x10R\x03dsl\x124\n" +
+	"\x0etimeoutSeconds\x18\x04 \x01(\x05B\f\xbaH\t\x1a\a\x18\x80\x8a\x8a\x0f(\x01R\x0etimeoutSeconds\x122\n" +
+	"\vrouteFields\x18\x05 \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\x10@\"\x06r\x04 \x01(?R\vrouteFields\"\xb3\x01\n" +
+	"\x13BindDefinitionReply\x120\n" +
+	"\x13definitionVersionID\x18\x01 \x01(\tR\x13definitionVersionID\x12 \n" +
+	"\vcontentHash\x18\x02 \x01(\tR\vcontentHash\x12\x1e\n" +
+	"\n" +
+	"sourceHash\x18\x03 \x01(\tR\n" +
+	"sourceHash\x12(\n" +
+	"\x0fcompilerVersion\x18\x04 \x01(\tR\x0fcompilerVersion\"\x8a\x03\n" +
+	"\x13DeliverEventRequest\x129\n" +
+	"\x12workflowInstanceID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x12workflowInstanceID\x12\x1f\n" +
+	"\x05realm\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x05realm\x12)\n" +
+	"\n" +
+	"instanceID\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\n" +
+	"instanceID\x12\x1d\n" +
+	"\x05round\x18\x04 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x05round\x12#\n" +
+	"\aroundID\x18\x05 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\aroundID\x12#\n" +
+	"\aeventID\x18\x06 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\aeventID\x12#\n" +
+	"\anodeKey\x18\a \x01(\tB\t\xbaH\x06r\x04 \x01(?R\anodeKey\x12-\n" +
+	"\factivationID\x18\b \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\factivationID\x12/\n" +
+	"\x0eresultRevision\x18\t \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x0eresultRevision\"/\n" +
+	"\x11DeliverEventReply\x12\x1a\n" +
+	"\baccepted\x18\x01 \x01(\bR\bacceptedBP\n" +
 	"\x11api.base.workflowP\x01Z9github.com/zhixingdx/public/api/base/workflow/v1;workflowb\x06proto3"
 
 var (
@@ -2524,7 +2852,7 @@ func file_base_workflow_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_base_workflow_v1_plus_message_proto_rawDescData
 }
 
-var file_base_workflow_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 26)
+var file_base_workflow_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 30)
 var file_base_workflow_v1_plus_message_proto_goTypes = []any{
 	(*InstanceActionRequest)(nil),                 // 0: api.base.workflow.InstanceActionRequest
 	(*ListTemporalWorkflowExecutionsRequest)(nil), // 1: api.base.workflow.ListTemporalWorkflowExecutionsRequest
@@ -2552,44 +2880,48 @@ var file_base_workflow_v1_plus_message_proto_goTypes = []any{
 	(*ResolveDefinitionRequest)(nil),              // 23: api.base.workflow.ResolveDefinitionRequest
 	(*PublishedDefinitionReply)(nil),              // 24: api.base.workflow.PublishedDefinitionReply
 	(*StartInstanceRequest)(nil),                  // 25: api.base.workflow.StartInstanceRequest
-	(*timestamppb.Timestamp)(nil),                 // 26: google.protobuf.Timestamp
-	(*structpb.Struct)(nil),                       // 27: google.protobuf.Struct
-	(*v1.BizCall)(nil),                            // 28: api.apicommon.BizCall
-	(*v11.StartWorkflowExecutionRequest)(nil),     // 29: temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
+	(*BindDefinitionRequest)(nil),                 // 26: api.base.workflow.BindDefinitionRequest
+	(*BindDefinitionReply)(nil),                   // 27: api.base.workflow.BindDefinitionReply
+	(*DeliverEventRequest)(nil),                   // 28: api.base.workflow.DeliverEventRequest
+	(*DeliverEventReply)(nil),                     // 29: api.base.workflow.DeliverEventReply
+	(*timestamppb.Timestamp)(nil),                 // 30: google.protobuf.Timestamp
+	(*structpb.Struct)(nil),                       // 31: google.protobuf.Struct
+	(*v1.BizCall)(nil),                            // 32: api.apicommon.BizCall
+	(*v11.StartWorkflowExecutionRequest)(nil),     // 33: temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
 }
 var file_base_workflow_v1_plus_message_proto_depIdxs = []int32{
-	26, // 0: api.base.workflow.TemporalWorkflowExecutionReply.startTime:type_name -> google.protobuf.Timestamp
-	26, // 1: api.base.workflow.TemporalWorkflowExecutionReply.executionTime:type_name -> google.protobuf.Timestamp
-	26, // 2: api.base.workflow.TemporalWorkflowExecutionReply.closeTime:type_name -> google.protobuf.Timestamp
+	30, // 0: api.base.workflow.TemporalWorkflowExecutionReply.startTime:type_name -> google.protobuf.Timestamp
+	30, // 1: api.base.workflow.TemporalWorkflowExecutionReply.executionTime:type_name -> google.protobuf.Timestamp
+	30, // 2: api.base.workflow.TemporalWorkflowExecutionReply.closeTime:type_name -> google.protobuf.Timestamp
 	2,  // 3: api.base.workflow.TemporalWorkflowExecutionListReply.data:type_name -> api.base.workflow.TemporalWorkflowExecutionReply
-	26, // 4: api.base.workflow.TemporalWorkflowHistoryEventReply.occurredAt:type_name -> google.protobuf.Timestamp
-	27, // 5: api.base.workflow.TemporalWorkflowHistoryEventReply.payload:type_name -> google.protobuf.Struct
-	27, // 6: api.base.workflow.TemporalWorkflowHistoryEventReply.error:type_name -> google.protobuf.Struct
+	30, // 4: api.base.workflow.TemporalWorkflowHistoryEventReply.occurredAt:type_name -> google.protobuf.Timestamp
+	31, // 5: api.base.workflow.TemporalWorkflowHistoryEventReply.payload:type_name -> google.protobuf.Struct
+	31, // 6: api.base.workflow.TemporalWorkflowHistoryEventReply.error:type_name -> google.protobuf.Struct
 	5,  // 7: api.base.workflow.TemporalWorkflowHistoryReply.events:type_name -> api.base.workflow.TemporalWorkflowHistoryEventReply
-	26, // 8: api.base.workflow.WorkflowScheduleSpec.startAt:type_name -> google.protobuf.Timestamp
-	26, // 9: api.base.workflow.WorkflowScheduleSpec.endAt:type_name -> google.protobuf.Timestamp
-	27, // 10: api.base.workflow.UpsertWorkflowScheduleRequest.input:type_name -> google.protobuf.Struct
+	30, // 8: api.base.workflow.WorkflowScheduleSpec.startAt:type_name -> google.protobuf.Timestamp
+	30, // 9: api.base.workflow.WorkflowScheduleSpec.endAt:type_name -> google.protobuf.Timestamp
+	31, // 10: api.base.workflow.UpsertWorkflowScheduleRequest.input:type_name -> google.protobuf.Struct
 	7,  // 11: api.base.workflow.UpsertWorkflowScheduleRequest.spec:type_name -> api.base.workflow.WorkflowScheduleSpec
-	26, // 12: api.base.workflow.WorkflowScheduleRecentAction.scheduleTime:type_name -> google.protobuf.Timestamp
-	26, // 13: api.base.workflow.WorkflowScheduleRecentAction.actualTime:type_name -> google.protobuf.Timestamp
-	27, // 14: api.base.workflow.WorkflowScheduleReply.input:type_name -> google.protobuf.Struct
+	30, // 12: api.base.workflow.WorkflowScheduleRecentAction.scheduleTime:type_name -> google.protobuf.Timestamp
+	30, // 13: api.base.workflow.WorkflowScheduleRecentAction.actualTime:type_name -> google.protobuf.Timestamp
+	31, // 14: api.base.workflow.WorkflowScheduleReply.input:type_name -> google.protobuf.Struct
 	7,  // 15: api.base.workflow.WorkflowScheduleReply.spec:type_name -> api.base.workflow.WorkflowScheduleSpec
 	12, // 16: api.base.workflow.WorkflowScheduleReply.recentActions:type_name -> api.base.workflow.WorkflowScheduleRecentAction
-	26, // 17: api.base.workflow.WorkflowScheduleReply.nextActionTimes:type_name -> google.protobuf.Timestamp
-	26, // 18: api.base.workflow.WorkflowScheduleReply.createdAt:type_name -> google.protobuf.Timestamp
-	26, // 19: api.base.workflow.WorkflowScheduleReply.lastUpdateAt:type_name -> google.protobuf.Timestamp
+	30, // 17: api.base.workflow.WorkflowScheduleReply.nextActionTimes:type_name -> google.protobuf.Timestamp
+	30, // 18: api.base.workflow.WorkflowScheduleReply.createdAt:type_name -> google.protobuf.Timestamp
+	30, // 19: api.base.workflow.WorkflowScheduleReply.lastUpdateAt:type_name -> google.protobuf.Timestamp
 	13, // 20: api.base.workflow.WorkflowScheduleListReply.data:type_name -> api.base.workflow.WorkflowScheduleReply
-	26, // 21: api.base.workflow.TaskQueuePollerReply.lastAccessTime:type_name -> google.protobuf.Timestamp
+	30, // 21: api.base.workflow.TaskQueuePollerReply.lastAccessTime:type_name -> google.protobuf.Timestamp
 	15, // 22: api.base.workflow.TaskQueueTypeReply.pollers:type_name -> api.base.workflow.TaskQueuePollerReply
 	16, // 23: api.base.workflow.TaskQueueReply.types:type_name -> api.base.workflow.TaskQueueTypeReply
 	17, // 24: api.base.workflow.TaskQueueListReply.data:type_name -> api.base.workflow.TaskQueueReply
 	21, // 25: api.base.workflow.InstanceInputDocIDRowsReply.data:type_name -> api.base.workflow.InstanceInputDocIDRowsItem
-	27, // 26: api.base.workflow.PublishedDefinitionReply.content:type_name -> google.protobuf.Struct
+	31, // 26: api.base.workflow.PublishedDefinitionReply.content:type_name -> google.protobuf.Struct
 	23, // 27: api.base.workflow.StartInstanceRequest.definition:type_name -> api.base.workflow.ResolveDefinitionRequest
-	27, // 28: api.base.workflow.StartInstanceRequest.input:type_name -> google.protobuf.Struct
-	28, // 29: api.base.workflow.StartInstanceRequest.bizCall:type_name -> api.apicommon.BizCall
-	29, // 30: api.base.workflow.StartInstanceRequest.workflowOptions:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
-	29, // 31: api.base.workflow.StartInstanceRequest.callback:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
+	31, // 28: api.base.workflow.StartInstanceRequest.input:type_name -> google.protobuf.Struct
+	32, // 29: api.base.workflow.StartInstanceRequest.bizCall:type_name -> api.apicommon.BizCall
+	33, // 30: api.base.workflow.StartInstanceRequest.workflowOptions:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
+	33, // 31: api.base.workflow.StartInstanceRequest.callback:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
 	32, // [32:32] is the sub-list for method output_type
 	32, // [32:32] is the sub-list for method input_type
 	32, // [32:32] is the sub-list for extension type_name
@@ -2608,7 +2940,7 @@ func file_base_workflow_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_workflow_v1_plus_message_proto_rawDesc), len(file_base_workflow_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   26,
+			NumMessages:   30,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

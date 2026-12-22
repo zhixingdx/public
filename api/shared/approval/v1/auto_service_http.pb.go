@@ -19,19 +19,107 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
+const OperationSharedApprovalManageActivateDataSchemaVersion = "/api.shared.approval.SharedApprovalManage/ActivateDataSchemaVersion"
+const OperationSharedApprovalManageAddDataSchema = "/api.shared.approval.SharedApprovalManage/AddDataSchema"
+const OperationSharedApprovalManageAddDataSchemaDraft = "/api.shared.approval.SharedApprovalManage/AddDataSchemaDraft"
+const OperationSharedApprovalManageCountDataSchema = "/api.shared.approval.SharedApprovalManage/CountDataSchema"
+const OperationSharedApprovalManageCountSchemaVersion = "/api.shared.approval.SharedApprovalManage/CountSchemaVersion"
+const OperationSharedApprovalManageDelDataSchemaDraft = "/api.shared.approval.SharedApprovalManage/DelDataSchemaDraft"
+const OperationSharedApprovalManageDeprecateDataSchemaVersion = "/api.shared.approval.SharedApprovalManage/DeprecateDataSchemaVersion"
+const OperationSharedApprovalManageDetailDataSchema = "/api.shared.approval.SharedApprovalManage/DetailDataSchema"
+const OperationSharedApprovalManageDetailSchemaVersion = "/api.shared.approval.SharedApprovalManage/DetailSchemaVersion"
+const OperationSharedApprovalManageDisableDataSchema = "/api.shared.approval.SharedApprovalManage/DisableDataSchema"
+const OperationSharedApprovalManageEditDataSchema = "/api.shared.approval.SharedApprovalManage/EditDataSchema"
+const OperationSharedApprovalManageEditDataSchemaDraft = "/api.shared.approval.SharedApprovalManage/EditDataSchemaDraft"
+const OperationSharedApprovalManageEnableDataSchema = "/api.shared.approval.SharedApprovalManage/EnableDataSchema"
 const OperationSharedApprovalManageHealth = "/api.shared.approval.SharedApprovalManage/Health"
+const OperationSharedApprovalManageListDataSchema = "/api.shared.approval.SharedApprovalManage/ListDataSchema"
+const OperationSharedApprovalManageListSchemaVersion = "/api.shared.approval.SharedApprovalManage/ListSchemaVersion"
+const OperationSharedApprovalManageMultiDataSchema = "/api.shared.approval.SharedApprovalManage/MultiDataSchema"
+const OperationSharedApprovalManageMultiSchemaVersion = "/api.shared.approval.SharedApprovalManage/MultiSchemaVersion"
+const OperationSharedApprovalManagePublishDataSchemaDraft = "/api.shared.approval.SharedApprovalManage/PublishDataSchemaDraft"
+const OperationSharedApprovalManageQueryDataSchema = "/api.shared.approval.SharedApprovalManage/QueryDataSchema"
+const OperationSharedApprovalManageQueryOneDataSchema = "/api.shared.approval.SharedApprovalManage/QueryOneDataSchema"
+const OperationSharedApprovalManageQueryOneSchemaVersion = "/api.shared.approval.SharedApprovalManage/QueryOneSchemaVersion"
+const OperationSharedApprovalManageQuerySchemaVersion = "/api.shared.approval.SharedApprovalManage/QuerySchemaVersion"
 
 type SharedApprovalManageHTTPServer interface {
+	// ActivateDataSchemaVersion 激活历史发布版本，保留原修订号和当前草稿
+	ActivateDataSchemaVersion(context.Context, *ActivateDataSchemaVersionRequest) (*DataSchemaDetailReply, error)
+	// AddDataSchema 创建资源及首个草稿
+	AddDataSchema(context.Context, *AddDataSchemaRequest) (*DataSchemaDetailReply, error)
+	// AddDataSchemaDraft 创建或克隆新草稿
+	AddDataSchemaDraft(context.Context, *AddDataSchemaDraftRequest) (*DataSchemaDetailReply, error)
+	// CountDataSchema 查询数据 Schema数量
+	CountDataSchema(context.Context, *QueryDataSchemaRequest) (*v1.BigNum, error)
+	// CountSchemaVersion 查询Schema 版本数量
+	CountSchemaVersion(context.Context, *QuerySchemaVersionRequest) (*v1.BigNum, error)
+	// DelDataSchemaDraft 删除当前草稿
+	DelDataSchemaDraft(context.Context, *DelDataSchemaDraftRequest) (*DataSchemaDetailReply, error)
+	// DeprecateDataSchemaVersion 废弃历史发布版本
+	DeprecateDataSchemaVersion(context.Context, *OneSchemaVersionRequest) (*DataSchemaDetailReply, error)
+	// DetailDataSchema 获取数据 Schema详情
+	DetailDataSchema(context.Context, *OneDataSchemaRequest) (*DataSchemaDetailReply, error)
+	// DetailSchemaVersion 获取Schema 版本详情
+	DetailSchemaVersion(context.Context, *OneSchemaVersionRequest) (*SchemaVersionDetailReply, error)
+	// DisableDataSchema 批量禁用数据 Schema
+	DisableDataSchema(context.Context, *MultiDataSchemaRequest) (*v1.BigNum, error)
+	// EditDataSchema 编辑数据 Schema
+	EditDataSchema(context.Context, *EditDataSchemaRequest) (*DataSchemaDetailReply, error)
+	// EditDataSchemaDraft 完整编辑当前草稿
+	EditDataSchemaDraft(context.Context, *EditDataSchemaDraftRequest) (*DataSchemaDetailReply, error)
+	// EnableDataSchema 批量启用数据 Schema
+	EnableDataSchema(context.Context, *MultiDataSchemaRequest) (*v1.BigNum, error)
 	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
+	// ListDataSchema 获取数据 Schema列表
+	ListDataSchema(context.Context, *ListDataSchemaRequest) (*DataSchemaListReply, error)
+	// ListSchemaVersion 获取Schema 版本列表
+	ListSchemaVersion(context.Context, *ListSchemaVersionRequest) (*SchemaVersionListReply, error)
+	// MultiDataSchema 获取多个数据 Schema详情
+	MultiDataSchema(context.Context, *MultiDataSchemaRequest) (*DataSchemaMultiReply, error)
+	// MultiSchemaVersion 获取多个Schema 版本详情
+	MultiSchemaVersion(context.Context, *MultiSchemaVersionRequest) (*SchemaVersionMultiReply, error)
+	// PublishDataSchemaDraft 发布当前草稿
+	PublishDataSchemaDraft(context.Context, *PublishDataSchemaDraftRequest) (*DataSchemaDetailReply, error)
+	// QueryDataSchema 查询数据 Schema
+	QueryDataSchema(context.Context, *QueryDataSchemaRequest) (*DataSchemaRowsReply, error)
+	// QueryOneDataSchema 查询单个数据 Schema
+	QueryOneDataSchema(context.Context, *QueryDataSchemaRequest) (*DataSchemaDetailReply, error)
+	// QueryOneSchemaVersion 查询单个Schema 版本
+	QueryOneSchemaVersion(context.Context, *QuerySchemaVersionRequest) (*SchemaVersionDetailReply, error)
+	// QuerySchemaVersion 查询Schema 版本
+	QuerySchemaVersion(context.Context, *QuerySchemaVersionRequest) (*SchemaVersionRowsReply, error)
 }
 
 func RegisterSharedApprovalManageHTTPServer(s *http.Server, srv SharedApprovalManageHTTPServer) {
 	r := s.Route("/")
-	r.Handle("GET", "/api/shared/approval/manage/health", _SharedApprovalManage_Health0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/approval/manage/health", _SharedApprovalManage_Health1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/dataSchema/edit", _SharedApprovalManage_EditDataSchema0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/approval/manage/dataSchema/detail", _SharedApprovalManage_DetailDataSchema0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/approval/manage/dataSchema/multi", _SharedApprovalManage_MultiDataSchema0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/dataSchema/queryOne", _SharedApprovalManage_QueryOneDataSchema0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/dataSchema/query", _SharedApprovalManage_QueryDataSchema0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/dataSchema/count", _SharedApprovalManage_CountDataSchema0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/dataSchema/list", _SharedApprovalManage_ListDataSchema0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/dataSchema/enable", _SharedApprovalManage_EnableDataSchema0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/dataSchema/disable", _SharedApprovalManage_DisableDataSchema0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/dataSchema/add", _SharedApprovalManage_AddDataSchema0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/dataSchema/addDraft", _SharedApprovalManage_AddDataSchemaDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/dataSchema/editDraft", _SharedApprovalManage_EditDataSchemaDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/dataSchema/publishDraft", _SharedApprovalManage_PublishDataSchemaDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/dataSchema/delDraft", _SharedApprovalManage_DelDataSchemaDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/dataSchema/deprecateVersion", _SharedApprovalManage_DeprecateDataSchemaVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/dataSchema/activateVersion", _SharedApprovalManage_ActivateDataSchemaVersion0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/approval/manage/schemaVersion/detail", _SharedApprovalManage_DetailSchemaVersion0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/approval/manage/schemaVersion/multi", _SharedApprovalManage_MultiSchemaVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/schemaVersion/queryOne", _SharedApprovalManage_QueryOneSchemaVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/schemaVersion/query", _SharedApprovalManage_QuerySchemaVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/schemaVersion/count", _SharedApprovalManage_CountSchemaVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/schemaVersion/list", _SharedApprovalManage_ListSchemaVersion0_HTTP_Handler(srv))
 }
 
-func _SharedApprovalManage_Health0_HTTP_Handler(srv SharedApprovalManageHTTPServer) func(ctx http.Context) error {
+func _SharedApprovalManage_Health1_HTTP_Handler(srv SharedApprovalManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in emptypb.Empty
 		if err := ctx.BindQuery(&in); err != nil {
@@ -50,9 +138,471 @@ func _SharedApprovalManage_Health0_HTTP_Handler(srv SharedApprovalManageHTTPServ
 	}
 }
 
+func _SharedApprovalManage_EditDataSchema0_HTTP_Handler(srv SharedApprovalManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditDataSchemaRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedApprovalManageEditDataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditDataSchema(ctx, req.(*EditDataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedApprovalManage_DetailDataSchema0_HTTP_Handler(srv SharedApprovalManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneDataSchemaRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedApprovalManageDetailDataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailDataSchema(ctx, req.(*OneDataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedApprovalManage_MultiDataSchema0_HTTP_Handler(srv SharedApprovalManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiDataSchemaRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedApprovalManageMultiDataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MultiDataSchema(ctx, req.(*MultiDataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedApprovalManage_QueryOneDataSchema0_HTTP_Handler(srv SharedApprovalManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryDataSchemaRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedApprovalManageQueryOneDataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryOneDataSchema(ctx, req.(*QueryDataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedApprovalManage_QueryDataSchema0_HTTP_Handler(srv SharedApprovalManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryDataSchemaRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedApprovalManageQueryDataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryDataSchema(ctx, req.(*QueryDataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaRowsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedApprovalManage_CountDataSchema0_HTTP_Handler(srv SharedApprovalManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryDataSchemaRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedApprovalManageCountDataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CountDataSchema(ctx, req.(*QueryDataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedApprovalManage_ListDataSchema0_HTTP_Handler(srv SharedApprovalManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListDataSchemaRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedApprovalManageListDataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListDataSchema(ctx, req.(*ListDataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedApprovalManage_EnableDataSchema0_HTTP_Handler(srv SharedApprovalManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiDataSchemaRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedApprovalManageEnableDataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EnableDataSchema(ctx, req.(*MultiDataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedApprovalManage_DisableDataSchema0_HTTP_Handler(srv SharedApprovalManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiDataSchemaRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedApprovalManageDisableDataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DisableDataSchema(ctx, req.(*MultiDataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedApprovalManage_AddDataSchema0_HTTP_Handler(srv SharedApprovalManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddDataSchemaRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedApprovalManageAddDataSchema)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddDataSchema(ctx, req.(*AddDataSchemaRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedApprovalManage_AddDataSchemaDraft0_HTTP_Handler(srv SharedApprovalManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddDataSchemaDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedApprovalManageAddDataSchemaDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddDataSchemaDraft(ctx, req.(*AddDataSchemaDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedApprovalManage_EditDataSchemaDraft0_HTTP_Handler(srv SharedApprovalManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditDataSchemaDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedApprovalManageEditDataSchemaDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditDataSchemaDraft(ctx, req.(*EditDataSchemaDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedApprovalManage_PublishDataSchemaDraft0_HTTP_Handler(srv SharedApprovalManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PublishDataSchemaDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedApprovalManagePublishDataSchemaDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PublishDataSchemaDraft(ctx, req.(*PublishDataSchemaDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedApprovalManage_DelDataSchemaDraft0_HTTP_Handler(srv SharedApprovalManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DelDataSchemaDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedApprovalManageDelDataSchemaDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelDataSchemaDraft(ctx, req.(*DelDataSchemaDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedApprovalManage_DeprecateDataSchemaVersion0_HTTP_Handler(srv SharedApprovalManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneSchemaVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedApprovalManageDeprecateDataSchemaVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DeprecateDataSchemaVersion(ctx, req.(*OneSchemaVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedApprovalManage_ActivateDataSchemaVersion0_HTTP_Handler(srv SharedApprovalManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ActivateDataSchemaVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedApprovalManageActivateDataSchemaVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ActivateDataSchemaVersion(ctx, req.(*ActivateDataSchemaVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DataSchemaDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedApprovalManage_DetailSchemaVersion0_HTTP_Handler(srv SharedApprovalManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneSchemaVersionRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedApprovalManageDetailSchemaVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailSchemaVersion(ctx, req.(*OneSchemaVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SchemaVersionDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedApprovalManage_MultiSchemaVersion0_HTTP_Handler(srv SharedApprovalManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiSchemaVersionRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedApprovalManageMultiSchemaVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MultiSchemaVersion(ctx, req.(*MultiSchemaVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SchemaVersionMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedApprovalManage_QueryOneSchemaVersion0_HTTP_Handler(srv SharedApprovalManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QuerySchemaVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedApprovalManageQueryOneSchemaVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryOneSchemaVersion(ctx, req.(*QuerySchemaVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SchemaVersionDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedApprovalManage_QuerySchemaVersion0_HTTP_Handler(srv SharedApprovalManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QuerySchemaVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedApprovalManageQuerySchemaVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QuerySchemaVersion(ctx, req.(*QuerySchemaVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SchemaVersionRowsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedApprovalManage_CountSchemaVersion0_HTTP_Handler(srv SharedApprovalManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QuerySchemaVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedApprovalManageCountSchemaVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CountSchemaVersion(ctx, req.(*QuerySchemaVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedApprovalManage_ListSchemaVersion0_HTTP_Handler(srv SharedApprovalManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListSchemaVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedApprovalManageListSchemaVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListSchemaVersion(ctx, req.(*ListSchemaVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SchemaVersionListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
 type SharedApprovalManageHTTPClient interface {
+	// ActivateDataSchemaVersion 激活历史发布版本，保留原修订号和当前草稿
+	ActivateDataSchemaVersion(ctx context.Context, req *ActivateDataSchemaVersionRequest, opts ...http.CallOption) (rsp *DataSchemaDetailReply, err error)
+	// AddDataSchema 创建资源及首个草稿
+	AddDataSchema(ctx context.Context, req *AddDataSchemaRequest, opts ...http.CallOption) (rsp *DataSchemaDetailReply, err error)
+	// AddDataSchemaDraft 创建或克隆新草稿
+	AddDataSchemaDraft(ctx context.Context, req *AddDataSchemaDraftRequest, opts ...http.CallOption) (rsp *DataSchemaDetailReply, err error)
+	// CountDataSchema 查询数据 Schema数量
+	CountDataSchema(ctx context.Context, req *QueryDataSchemaRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// CountSchemaVersion 查询Schema 版本数量
+	CountSchemaVersion(ctx context.Context, req *QuerySchemaVersionRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DelDataSchemaDraft 删除当前草稿
+	DelDataSchemaDraft(ctx context.Context, req *DelDataSchemaDraftRequest, opts ...http.CallOption) (rsp *DataSchemaDetailReply, err error)
+	// DeprecateDataSchemaVersion 废弃历史发布版本
+	DeprecateDataSchemaVersion(ctx context.Context, req *OneSchemaVersionRequest, opts ...http.CallOption) (rsp *DataSchemaDetailReply, err error)
+	// DetailDataSchema 获取数据 Schema详情
+	DetailDataSchema(ctx context.Context, req *OneDataSchemaRequest, opts ...http.CallOption) (rsp *DataSchemaDetailReply, err error)
+	// DetailSchemaVersion 获取Schema 版本详情
+	DetailSchemaVersion(ctx context.Context, req *OneSchemaVersionRequest, opts ...http.CallOption) (rsp *SchemaVersionDetailReply, err error)
+	// DisableDataSchema 批量禁用数据 Schema
+	DisableDataSchema(ctx context.Context, req *MultiDataSchemaRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// EditDataSchema 编辑数据 Schema
+	EditDataSchema(ctx context.Context, req *EditDataSchemaRequest, opts ...http.CallOption) (rsp *DataSchemaDetailReply, err error)
+	// EditDataSchemaDraft 完整编辑当前草稿
+	EditDataSchemaDraft(ctx context.Context, req *EditDataSchemaDraftRequest, opts ...http.CallOption) (rsp *DataSchemaDetailReply, err error)
+	// EnableDataSchema 批量启用数据 Schema
+	EnableDataSchema(ctx context.Context, req *MultiDataSchemaRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	// ListDataSchema 获取数据 Schema列表
+	ListDataSchema(ctx context.Context, req *ListDataSchemaRequest, opts ...http.CallOption) (rsp *DataSchemaListReply, err error)
+	// ListSchemaVersion 获取Schema 版本列表
+	ListSchemaVersion(ctx context.Context, req *ListSchemaVersionRequest, opts ...http.CallOption) (rsp *SchemaVersionListReply, err error)
+	// MultiDataSchema 获取多个数据 Schema详情
+	MultiDataSchema(ctx context.Context, req *MultiDataSchemaRequest, opts ...http.CallOption) (rsp *DataSchemaMultiReply, err error)
+	// MultiSchemaVersion 获取多个Schema 版本详情
+	MultiSchemaVersion(ctx context.Context, req *MultiSchemaVersionRequest, opts ...http.CallOption) (rsp *SchemaVersionMultiReply, err error)
+	// PublishDataSchemaDraft 发布当前草稿
+	PublishDataSchemaDraft(ctx context.Context, req *PublishDataSchemaDraftRequest, opts ...http.CallOption) (rsp *DataSchemaDetailReply, err error)
+	// QueryDataSchema 查询数据 Schema
+	QueryDataSchema(ctx context.Context, req *QueryDataSchemaRequest, opts ...http.CallOption) (rsp *DataSchemaRowsReply, err error)
+	// QueryOneDataSchema 查询单个数据 Schema
+	QueryOneDataSchema(ctx context.Context, req *QueryDataSchemaRequest, opts ...http.CallOption) (rsp *DataSchemaDetailReply, err error)
+	// QueryOneSchemaVersion 查询单个Schema 版本
+	QueryOneSchemaVersion(ctx context.Context, req *QuerySchemaVersionRequest, opts ...http.CallOption) (rsp *SchemaVersionDetailReply, err error)
+	// QuerySchemaVersion 查询Schema 版本
+	QuerySchemaVersion(ctx context.Context, req *QuerySchemaVersionRequest, opts ...http.CallOption) (rsp *SchemaVersionRowsReply, err error)
 }
 
 type SharedApprovalManageHTTPClientImpl struct {
@@ -61,6 +611,238 @@ type SharedApprovalManageHTTPClientImpl struct {
 
 func NewSharedApprovalManageHTTPClient(client *http.Client) SharedApprovalManageHTTPClient {
 	return &SharedApprovalManageHTTPClientImpl{client}
+}
+
+// ActivateDataSchemaVersion 激活历史发布版本，保留原修订号和当前草稿
+func (c *SharedApprovalManageHTTPClientImpl) ActivateDataSchemaVersion(ctx context.Context, in *ActivateDataSchemaVersionRequest, opts ...http.CallOption) (*DataSchemaDetailReply, error) {
+	var out DataSchemaDetailReply
+	pattern := "/api/shared/approval/manage/dataSchema/activateVersion"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedApprovalManageActivateDataSchemaVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddDataSchema 创建资源及首个草稿
+func (c *SharedApprovalManageHTTPClientImpl) AddDataSchema(ctx context.Context, in *AddDataSchemaRequest, opts ...http.CallOption) (*DataSchemaDetailReply, error) {
+	var out DataSchemaDetailReply
+	pattern := "/api/shared/approval/manage/dataSchema/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedApprovalManageAddDataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddDataSchemaDraft 创建或克隆新草稿
+func (c *SharedApprovalManageHTTPClientImpl) AddDataSchemaDraft(ctx context.Context, in *AddDataSchemaDraftRequest, opts ...http.CallOption) (*DataSchemaDetailReply, error) {
+	var out DataSchemaDetailReply
+	pattern := "/api/shared/approval/manage/dataSchema/addDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedApprovalManageAddDataSchemaDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CountDataSchema 查询数据 Schema数量
+func (c *SharedApprovalManageHTTPClientImpl) CountDataSchema(ctx context.Context, in *QueryDataSchemaRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/approval/manage/dataSchema/count"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedApprovalManageCountDataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CountSchemaVersion 查询Schema 版本数量
+func (c *SharedApprovalManageHTTPClientImpl) CountSchemaVersion(ctx context.Context, in *QuerySchemaVersionRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/approval/manage/schemaVersion/count"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedApprovalManageCountSchemaVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelDataSchemaDraft 删除当前草稿
+func (c *SharedApprovalManageHTTPClientImpl) DelDataSchemaDraft(ctx context.Context, in *DelDataSchemaDraftRequest, opts ...http.CallOption) (*DataSchemaDetailReply, error) {
+	var out DataSchemaDetailReply
+	pattern := "/api/shared/approval/manage/dataSchema/delDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedApprovalManageDelDataSchemaDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DeprecateDataSchemaVersion 废弃历史发布版本
+func (c *SharedApprovalManageHTTPClientImpl) DeprecateDataSchemaVersion(ctx context.Context, in *OneSchemaVersionRequest, opts ...http.CallOption) (*DataSchemaDetailReply, error) {
+	var out DataSchemaDetailReply
+	pattern := "/api/shared/approval/manage/dataSchema/deprecateVersion"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedApprovalManageDeprecateDataSchemaVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailDataSchema 获取数据 Schema详情
+func (c *SharedApprovalManageHTTPClientImpl) DetailDataSchema(ctx context.Context, in *OneDataSchemaRequest, opts ...http.CallOption) (*DataSchemaDetailReply, error) {
+	var out DataSchemaDetailReply
+	pattern := "/api/shared/approval/manage/dataSchema/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedApprovalManageDetailDataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailSchemaVersion 获取Schema 版本详情
+func (c *SharedApprovalManageHTTPClientImpl) DetailSchemaVersion(ctx context.Context, in *OneSchemaVersionRequest, opts ...http.CallOption) (*SchemaVersionDetailReply, error) {
+	var out SchemaVersionDetailReply
+	pattern := "/api/shared/approval/manage/schemaVersion/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedApprovalManageDetailSchemaVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DisableDataSchema 批量禁用数据 Schema
+func (c *SharedApprovalManageHTTPClientImpl) DisableDataSchema(ctx context.Context, in *MultiDataSchemaRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/approval/manage/dataSchema/disable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedApprovalManageDisableDataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditDataSchema 编辑数据 Schema
+func (c *SharedApprovalManageHTTPClientImpl) EditDataSchema(ctx context.Context, in *EditDataSchemaRequest, opts ...http.CallOption) (*DataSchemaDetailReply, error) {
+	var out DataSchemaDetailReply
+	pattern := "/api/shared/approval/manage/dataSchema/edit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedApprovalManageEditDataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditDataSchemaDraft 完整编辑当前草稿
+func (c *SharedApprovalManageHTTPClientImpl) EditDataSchemaDraft(ctx context.Context, in *EditDataSchemaDraftRequest, opts ...http.CallOption) (*DataSchemaDetailReply, error) {
+	var out DataSchemaDetailReply
+	pattern := "/api/shared/approval/manage/dataSchema/editDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedApprovalManageEditDataSchemaDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EnableDataSchema 批量启用数据 Schema
+func (c *SharedApprovalManageHTTPClientImpl) EnableDataSchema(ctx context.Context, in *MultiDataSchemaRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/approval/manage/dataSchema/enable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedApprovalManageEnableDataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
 }
 
 // Health [免鉴权] 健康检查 Health
@@ -74,6 +856,166 @@ func (c *SharedApprovalManageHTTPClientImpl) Health(ctx context.Context, in *emp
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListDataSchema 获取数据 Schema列表
+func (c *SharedApprovalManageHTTPClientImpl) ListDataSchema(ctx context.Context, in *ListDataSchemaRequest, opts ...http.CallOption) (*DataSchemaListReply, error) {
+	var out DataSchemaListReply
+	pattern := "/api/shared/approval/manage/dataSchema/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedApprovalManageListDataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListSchemaVersion 获取Schema 版本列表
+func (c *SharedApprovalManageHTTPClientImpl) ListSchemaVersion(ctx context.Context, in *ListSchemaVersionRequest, opts ...http.CallOption) (*SchemaVersionListReply, error) {
+	var out SchemaVersionListReply
+	pattern := "/api/shared/approval/manage/schemaVersion/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedApprovalManageListSchemaVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MultiDataSchema 获取多个数据 Schema详情
+func (c *SharedApprovalManageHTTPClientImpl) MultiDataSchema(ctx context.Context, in *MultiDataSchemaRequest, opts ...http.CallOption) (*DataSchemaMultiReply, error) {
+	var out DataSchemaMultiReply
+	pattern := "/api/shared/approval/manage/dataSchema/multi"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedApprovalManageMultiDataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MultiSchemaVersion 获取多个Schema 版本详情
+func (c *SharedApprovalManageHTTPClientImpl) MultiSchemaVersion(ctx context.Context, in *MultiSchemaVersionRequest, opts ...http.CallOption) (*SchemaVersionMultiReply, error) {
+	var out SchemaVersionMultiReply
+	pattern := "/api/shared/approval/manage/schemaVersion/multi"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedApprovalManageMultiSchemaVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PublishDataSchemaDraft 发布当前草稿
+func (c *SharedApprovalManageHTTPClientImpl) PublishDataSchemaDraft(ctx context.Context, in *PublishDataSchemaDraftRequest, opts ...http.CallOption) (*DataSchemaDetailReply, error) {
+	var out DataSchemaDetailReply
+	pattern := "/api/shared/approval/manage/dataSchema/publishDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedApprovalManagePublishDataSchemaDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryDataSchema 查询数据 Schema
+func (c *SharedApprovalManageHTTPClientImpl) QueryDataSchema(ctx context.Context, in *QueryDataSchemaRequest, opts ...http.CallOption) (*DataSchemaRowsReply, error) {
+	var out DataSchemaRowsReply
+	pattern := "/api/shared/approval/manage/dataSchema/query"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedApprovalManageQueryDataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryOneDataSchema 查询单个数据 Schema
+func (c *SharedApprovalManageHTTPClientImpl) QueryOneDataSchema(ctx context.Context, in *QueryDataSchemaRequest, opts ...http.CallOption) (*DataSchemaDetailReply, error) {
+	var out DataSchemaDetailReply
+	pattern := "/api/shared/approval/manage/dataSchema/queryOne"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedApprovalManageQueryOneDataSchema),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryOneSchemaVersion 查询单个Schema 版本
+func (c *SharedApprovalManageHTTPClientImpl) QueryOneSchemaVersion(ctx context.Context, in *QuerySchemaVersionRequest, opts ...http.CallOption) (*SchemaVersionDetailReply, error) {
+	var out SchemaVersionDetailReply
+	pattern := "/api/shared/approval/manage/schemaVersion/queryOne"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedApprovalManageQueryOneSchemaVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QuerySchemaVersion 查询Schema 版本
+func (c *SharedApprovalManageHTTPClientImpl) QuerySchemaVersion(ctx context.Context, in *QuerySchemaVersionRequest, opts ...http.CallOption) (*SchemaVersionRowsReply, error) {
+	var out SchemaVersionRowsReply
+	pattern := "/api/shared/approval/manage/schemaVersion/query"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedApprovalManageQuerySchemaVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

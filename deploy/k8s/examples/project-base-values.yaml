@@ -1,0 +1,42 @@
+# 与 task-base-values 一起使用。以下数组保留该示例已有授权，部署前合并环境内其他调用方。
+services:
+  audit:
+    extraIngress:
+      - from: &participants
+          - namespaceSelector: &shared
+              matchLabels: {kubernetes.io/metadata.name: dev-shared}
+            podSelector:
+              matchExpressions:
+                - {key: app.kubernetes.io/name, operator: In, values: [shared-member, shared-task, shared-operations, shared-project]}
+        ports: [{protocol: TCP, port: 10012}]
+  iam:
+    extraIngress:
+      - from: *participants
+        ports: [{protocol: TCP, port: 10006}]
+  tenant:
+    extraIngress:
+      - from:
+          - namespaceSelector: *shared
+            podSelector:
+              matchExpressions:
+                - {key: app.kubernetes.io/name, operator: In, values: [shared-task, shared-operations, shared-project]}
+        ports: [{protocol: TCP, port: 10017}]
+  static:
+    extraIngress:
+      - from:
+          - namespaceSelector: *shared
+            podSelector:
+              matchExpressions:
+                - {key: app.kubernetes.io/name, operator: In, values: [shared-member, shared-operations, shared-project]}
+        ports: [{protocol: TCP, port: 10004}]
+  im:
+    config:
+      extra:
+        notifyCallers: [shared-approval, shared-task, shared-project]
+    extraIngress:
+      - from:
+          - namespaceSelector: *shared
+            podSelector:
+              matchExpressions:
+                - {key: app.kubernetes.io/name, operator: In, values: [shared-task, shared-project]}
+        ports: [{protocol: TCP, port: 10018}]

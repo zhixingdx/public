@@ -1191,13 +1191,20 @@ func (x *PublicationRequest) GetPreviousID() string {
 }
 
 type PublicationReceipt struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	State         string                 `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`
-	InstanceID    string                 `protobuf:"bytes,3,opt,name=instanceID,proto3" json:"instanceID,omitempty"`
-	Round         int64                  `protobuf:"varint,4,opt,name=round,proto3" json:"round,omitempty"`
-	Sequence      int64                  `protobuf:"varint,5,opt,name=sequence,proto3" json:"sequence,omitempty"`
-	Key           *CourseKey             `protobuf:"bytes,6,opt,name=key,proto3" json:"key,omitempty"`
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	Id         string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	State      string                 `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`
+	InstanceID string                 `protobuf:"bytes,3,opt,name=instanceID,proto3" json:"instanceID,omitempty"`
+	Round      int64                  `protobuf:"varint,4,opt,name=round,proto3" json:"round,omitempty"`
+	Sequence   int64                  `protobuf:"varint,5,opt,name=sequence,proto3" json:"sequence,omitempty"`
+	Key        *CourseKey             `protobuf:"bytes,6,opt,name=key,proto3" json:"key,omitempty"`
+	// 审批结论与来源执行分别投影，state 保留来源综合进度。
+	ApprovalState     string `protobuf:"bytes,7,opt,name=approvalState,proto3" json:"approvalState,omitempty"`
+	ExecutionState    string `protobuf:"bytes,8,opt,name=executionState,proto3" json:"executionState,omitempty"`
+	ExecutionRevision int64  `protobuf:"varint,9,opt,name=executionRevision,proto3" json:"executionRevision,omitempty"`
+	DecisionID        string `protobuf:"bytes,10,opt,name=decisionID,proto3" json:"decisionID,omitempty"`
+	// 本轮送审时传入的原始命令，撤回时原样提交。
+	CommandID     string `protobuf:"bytes,11,opt,name=commandID,proto3" json:"commandID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1274,6 +1281,41 @@ func (x *PublicationReceipt) GetKey() *CourseKey {
 	return nil
 }
 
+func (x *PublicationReceipt) GetApprovalState() string {
+	if x != nil {
+		return x.ApprovalState
+	}
+	return ""
+}
+
+func (x *PublicationReceipt) GetExecutionState() string {
+	if x != nil {
+		return x.ExecutionState
+	}
+	return ""
+}
+
+func (x *PublicationReceipt) GetExecutionRevision() int64 {
+	if x != nil {
+		return x.ExecutionRevision
+	}
+	return 0
+}
+
+func (x *PublicationReceipt) GetDecisionID() string {
+	if x != nil {
+		return x.DecisionID
+	}
+	return ""
+}
+
+func (x *PublicationReceipt) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
 type DraftCommand struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Key           *CourseKey             `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
@@ -1335,9 +1377,11 @@ func (x *DraftCommand) GetReason() string {
 }
 
 type PublicationKey struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Course        *CourseKey             `protobuf:"bytes,1,opt,name=course,proto3" json:"course,omitempty"`
-	Id            string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	Course *CourseKey             `protobuf:"bytes,1,opt,name=course,proto3" json:"course,omitempty"`
+	Id     string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	// 查进度可省略。撤回必须匹配当前轮的送审命令。
+	CommandID     string `protobuf:"bytes,3,opt,name=commandID,proto3" json:"commandID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1382,6 +1426,13 @@ func (x *PublicationKey) GetCourse() *CourseKey {
 func (x *PublicationKey) GetId() string {
 	if x != nil {
 		return x.Id
+	}
+	return ""
+}
+
+func (x *PublicationKey) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
 	}
 	return ""
 }
@@ -2727,7 +2778,7 @@ const file_shared_elearning_v1_plus_message_proto_rawDesc = "" +
 	"\tcommandID\x18\x05 \x01(\tB\t\xbaH\x06r\x04 \x10(@R\tcommandID\x12'\n" +
 	"\n" +
 	"previousID\x18\x06 \x01(\tB\a\xbaH\x04r\x02(\x0fR\n" +
-	"previousID\"\xbf\x01\n" +
+	"previousID\"\xf9\x02\n" +
 	"\x12PublicationReceipt\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05state\x18\x02 \x01(\tR\x05state\x12\x1e\n" +
@@ -2736,14 +2787,23 @@ const file_shared_elearning_v1_plus_message_proto_rawDesc = "" +
 	"instanceID\x12\x14\n" +
 	"\x05round\x18\x04 \x01(\x03R\x05round\x12\x1a\n" +
 	"\bsequence\x18\x05 \x01(\x03R\bsequence\x121\n" +
-	"\x03key\x18\x06 \x01(\v2\x1f.api.shared.elearning.CourseKeyR\x03key\"\x8e\x01\n" +
+	"\x03key\x18\x06 \x01(\v2\x1f.api.shared.elearning.CourseKeyR\x03key\x12$\n" +
+	"\rapprovalState\x18\a \x01(\tR\rapprovalState\x12&\n" +
+	"\x0eexecutionState\x18\b \x01(\tR\x0eexecutionState\x12,\n" +
+	"\x11executionRevision\x18\t \x01(\x03R\x11executionRevision\x12\x1e\n" +
+	"\n" +
+	"decisionID\x18\n" +
+	" \x01(\tR\n" +
+	"decisionID\x12\x1c\n" +
+	"\tcommandID\x18\v \x01(\tR\tcommandID\"\x8e\x01\n" +
 	"\fDraftCommand\x129\n" +
 	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.CourseKeyB\x06\xbaH\x03\xc8\x01\x01R\x03key\x12!\n" +
 	"\x06digest\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(@R\x06digest\x12 \n" +
-	"\x06reason\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\x80\x04R\x06reason\"l\n" +
+	"\x06reason\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\x80\x04R\x06reason\"\x93\x01\n" +
 	"\x0ePublicationKey\x12?\n" +
 	"\x06course\x18\x01 \x01(\v2\x1f.api.shared.elearning.CourseKeyB\x06\xbaH\x03\xc8\x01\x01R\x06course\x12\x19\n" +
-	"\x02id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\"\xdf\x01\n" +
+	"\x02id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\x12%\n" +
+	"\tcommandID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(@R\tcommandID\"\xdf\x01\n" +
 	"\x15RestrictCourseRequest\x129\n" +
 	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.CourseKeyB\x06\xbaH\x03\xc8\x01\x01R\x03key\x12/\n" +
 	"\x0eaccessRevision\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x0eaccessRevision\x12@\n" +

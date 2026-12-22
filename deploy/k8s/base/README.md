@@ -4,6 +4,8 @@
 
 全部实例的配置见[完整 values 示例](../examples/base-values.yaml)。通过 `helm get values base -n dev-base` 可回读集群当前的环境参数。
 
+审批访问工作流须用统一 mTLS。见[主端口与混合环境部署示例](../examples/approval/README.md)。混合环境先限制工作流 Pod 的入站端口，再启用审批专用监听。
+
 ## 安装和升级
 
 环境 values 示例只启用审计服务。

@@ -5,6 +5,7 @@ import json
 import os
 import re
 from pathlib import Path
+from workflow_tls import prepare_workflow_tls
 import secrets
 import shutil
 import subprocess
@@ -14,11 +15,17 @@ import sys
 from state import (local_watch_policy, CORE_SERVICES, EXTENDED_SERVICES, PROJECT_EXTENDED_SERVICES, REDIS_OVERRIDE_EXTENDED_SERVICES,
                    REMOTE_TRANSFER_PROCESSOR, STATIC_TRANSFER_POLICY, TRANSFER_PROCESSOR, check_material,
                    configure_login, existing_volumes, layout, prepare_audit_events, strip_legacy_project,
-                   upgrade_artifact_seeds, upgrade_local_service_config)
+                   replace_config, upgrade_artifact_seeds, upgrade_local_service_config)
 
 here = Path(__file__).resolve().parent
 # 业务 IAM 的官方单位与平台审计租户分别初始化。
 BUSINESS_OFFICIAL_TENANT_ID = "10000"
+
+PROJECT_DEPENDENCIES = {
+    "shared-task": "shared-task:10107", "base-im": "base-im:10018",
+    "shared-comment": "shared-comment:10112", "base-static": "base-static:10004",
+    "shared-ai": "shared-ai:10105", "shared-approval": "shared-approval:10106",
+}
 
 
 def write(path, content, mode=0o444):
@@ -244,14 +251,15 @@ def prepare_extended(folder, name):
         if name in PROJECT_EXTENDED_SERVICES:
             extra["project"] = "oipivot-local"
         if name == "im":
-            extra["notifyCallers"] = ["shared-approval", "shared-task"]
-        # 审批种子与各来源使用同一流程所属租户。
-        approval_owner = os.getenv("APPROVAL_PROCESS_OWNER") or os.getenv("ELEARNING_PROCESS_OWNER", "1000")
+            extra["notifyCallers"] = ["shared-approval", "shared-task", "shared-project"]
+        # 官方模板由审批服务管理。来源按当前租户解析已发布绑定。
         if name == "shared-approval":
-            extra["officialTenantID"] = approval_owner
+            extra["officialTenantID"] = os.getenv("APPROVAL_PROCESS_OWNER") or BUSINESS_OFFICIAL_TENANT_ID
             extra["initProcesses"] = {"file": "/usr/share/oipivot/approval/processes.json"}
+        if name == "shared-project":
+            extra["filePublicOrigin"] = os.getenv("PLATFORM_STORAGE_ORIGIN", "https://localhost:8002").rstrip("/")
+            extra["fileInternalOrigin"] = "http://object-store:9000"
         if name == "shared-assessment":
-            extra["processOwner"] = approval_owner
             keys = ["subject", "competency"]
             tenant = os.getenv("ASSESSMENT_METADATA_TENANT", "10000")
             extra["metadata"] = {tenant: {"edu.assessment": {"read": keys, "write": keys, "filter": keys}}}
@@ -260,7 +268,6 @@ def prepare_extended(folder, name):
             extra["ticketKey"] = secrets.token_hex(32)
             extra["metadataSpace"] = os.getenv("ELEARNING_METADATA_SPACE", "edu.elearning")
             extra["mediaEndpoint"] = os.getenv("ELEARNING_MEDIA_ENDPOINT", "edu-bff:10309")
-            extra["processOwner"] = approval_owner
         if name == "analysis":
             extra["artifact"] = {"targetProfileCode": "platform-files", "targetKeyPrefix": "base-analysis"}
         if name == "device":
@@ -278,21 +285,20 @@ def prepare_extended(folder, name):
                 },
             }
         if name == "shared-studio":
-            extra["approvalOwner"] = approval_owner
             extra["indexBucketURL"] = "http://object-store:9000/platform-files"
             extra["metadataSpace"] = os.getenv("STUDIO_METADATA_SPACE", "")
         if name == "rag":
             extra["runtimeCallers"] = ["shared-ai", "shared-studio"]
         if name == "shared-member":
             extra["allowedMemberIDCallers"] = ["shared-operations"]
-            extra["allowedMemberValidationCallers"] = ["shared-task", "shared-operations"]
+            extra["allowedMemberValidationCallers"] = ["shared-task", "shared-operations", "shared-project"]
         if name == "shared-task":
             # 仅为仓库自带的两个演示租户开放成员办理，生产环境需显式授权。
             extra["memberTenants"] = ["tw-local-east", "tw-local-west"]
             extra["memberDispatchTenants"] = ["tw-local-east", "tw-local-west"]
         if name == "shared-ai":
             extra["tokenIssuers"] = ["shared-facility"]
-            extra["boundCallers"] = ["shared-studio", "shared-operations"]
+            extra["boundCallers"] = ["shared-studio", "shared-operations", "shared-project"]
             storage_origin = os.getenv("PLATFORM_STORAGE_ORIGIN", "https://localhost:8002").rstrip("/")
             extra["publicBaseURL"] = tenant_web_origin()
             extra["officialTenantID"] = "1000"
@@ -316,6 +322,8 @@ def prepare_extended(folder, name):
         if name in REDIS_OVERRIDE_EXTENDED_SERVICES:
             data["redis"] = {"isSingle": True, "addr": "redis:6379"}
         config = {"extra": extra, "data": data}
+        if name == "shared-project":
+            config["services"] = PROJECT_DEPENDENCIES
         if name == "shared-task":
             config["services"] = {"base-im": "base-im:10018"}
         if name == "shared-operations":
@@ -361,6 +369,41 @@ def initialize_extended(target, extended_services=EXTENDED_SERVICES):
         else:
             # 旧工作台升级途中中断时，整组新材料可安全重试。
             root.rename(extended)
+
+
+def enable_project_dependencies(target):
+    """显式升级旧版脚本生成的本地配置，保留已有地址、密钥和调用方。"""
+    extended = target / "extended"
+    configs = {}
+    for service in ("shared-approval", "shared-member", "shared-ai", "im", "shared-task", "shared-project"):
+        path = extended / service / "config.yaml"
+        if path.is_symlink() or not path.is_file() or not path.read_text().lstrip().startswith("{"):
+            raise SystemExit(f"请为自定义配置 {path} 手工核对项目接入项。")
+        configs[service] = json.loads(path.read_text())
+    approval = configs["shared-approval"]["extra"]
+    approval.setdefault("officialTenantID", os.getenv("APPROVAL_PROCESS_OWNER") or BUSINESS_OFFICIAL_TENANT_ID)
+    approval.setdefault("initProcesses", {"file": "/usr/share/oipivot/approval/processes.json"})
+    project = configs["shared-project"]
+    # 新版审批读取办理租户自己的发布绑定，旧模板归属字段不再被项目服务接受。
+    project["extra"].pop("processOwner", None)
+    if not any(k in project["extra"] for k in ("filePublicOrigin", "fileInternalOrigin")):
+        project["extra"].update(filePublicOrigin=os.getenv("PLATFORM_STORAGE_ORIGIN", "https://localhost:8002").rstrip("/"),
+                                fileInternalOrigin="http://object-store:9000")
+    for name, addr in PROJECT_DEPENDENCIES.items():
+        project.setdefault("services", {}).setdefault(name, addr)
+    for service, key, initial in (
+        ("im", "notifyCallers", ["shared-approval", "shared-task"]),
+        ("shared-member", "allowedMemberValidationCallers", ["shared-task", "shared-operations"]),
+        ("shared-ai", "boundCallers", ["shared-studio", "shared-operations"]),
+    ):
+        allowed = configs[service]["extra"].setdefault(key, initial)
+        if "shared-project" not in allowed:
+            allowed.append("shared-project")
+    configs["shared-task"]["extra"].setdefault("memberTenants", ["tw-local-east", "tw-local-west"])
+    for service, config in configs.items():
+        path = extended / service / "config.yaml"
+        if json.loads(path.read_text()) != config:
+            replace_config(path, config)
 
 
 def main():
@@ -433,6 +476,9 @@ def main():
             folder.mkdir()
             folder.chmod(0o755)
     initialize_extended(target)
+    if os.getenv("OIPIVOT_ENABLE_PROJECT") == "1":
+        enable_project_dependencies(target)
+    prepare_workflow_tls(target)
     if domain := os.getenv("OIPIVOT_LOCAL_DOMAIN"):
         from domain import configure
         configure(target, domain)

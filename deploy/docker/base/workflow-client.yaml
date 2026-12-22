@@ -1,0 +1,8 @@
+services:
+  base-workflow: "base-workflow:13010"
+extra:
+  workflowTLS:
+    serverName: base-workflow
+    certFile: /workflow-tls/cert.pem
+    keyFile: /workflow-tls/key.pem
+    caFile: /workflow-tls/ca.pem

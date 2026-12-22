@@ -20,31 +20,46 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SharedApprovalManagePlus_ListMyApprovals_FullMethodName          = "/api.shared.approval.SharedApprovalManagePlus/ListMyApprovals"
-	SharedApprovalManagePlus_ReadMyApproval_FullMethodName           = "/api.shared.approval.SharedApprovalManagePlus/ReadMyApproval"
-	SharedApprovalManagePlus_ActOnApproval_FullMethodName            = "/api.shared.approval.SharedApprovalManagePlus/ActOnApproval"
-	SharedApprovalManagePlus_ListPublishedProcesses_FullMethodName   = "/api.shared.approval.SharedApprovalManagePlus/ListPublishedProcesses"
-	SharedApprovalManagePlus_ListSourceProcesses_FullMethodName      = "/api.shared.approval.SharedApprovalManagePlus/ListSourceProcesses"
-	SharedApprovalManagePlus_SubmitApproval_FullMethodName           = "/api.shared.approval.SharedApprovalManagePlus/SubmitApproval"
-	SharedApprovalManagePlus_ReadSourceApprovals_FullMethodName      = "/api.shared.approval.SharedApprovalManagePlus/ReadSourceApprovals"
-	SharedApprovalManagePlus_BatchReadSourceDecisions_FullMethodName = "/api.shared.approval.SharedApprovalManagePlus/BatchReadSourceDecisions"
-	SharedApprovalManagePlus_ActOnSourceApproval_FullMethodName      = "/api.shared.approval.SharedApprovalManagePlus/ActOnSourceApproval"
-	SharedApprovalManagePlus_AddProcess_FullMethodName               = "/api.shared.approval.SharedApprovalManagePlus/AddProcess"
-	SharedApprovalManagePlus_AddProcessDraft_FullMethodName          = "/api.shared.approval.SharedApprovalManagePlus/AddProcessDraft"
-	SharedApprovalManagePlus_EditProcessDraft_FullMethodName         = "/api.shared.approval.SharedApprovalManagePlus/EditProcessDraft"
-	SharedApprovalManagePlus_PublishProcessDraft_FullMethodName      = "/api.shared.approval.SharedApprovalManagePlus/PublishProcessDraft"
-	SharedApprovalManagePlus_DelProcessDraft_FullMethodName          = "/api.shared.approval.SharedApprovalManagePlus/DelProcessDraft"
-	SharedApprovalManagePlus_DeprecateProcessVersion_FullMethodName  = "/api.shared.approval.SharedApprovalManagePlus/DeprecateProcessVersion"
-	SharedApprovalManagePlus_ActivateProcessVersion_FullMethodName   = "/api.shared.approval.SharedApprovalManagePlus/ActivateProcessVersion"
-	SharedApprovalManagePlus_DetailProcess_FullMethodName            = "/api.shared.approval.SharedApprovalManagePlus/DetailProcess"
-	SharedApprovalManagePlus_ListProcess_FullMethodName              = "/api.shared.approval.SharedApprovalManagePlus/ListProcess"
-	SharedApprovalManagePlus_ListProcessVersion_FullMethodName       = "/api.shared.approval.SharedApprovalManagePlus/ListProcessVersion"
-	SharedApprovalManagePlus_EnableProcess_FullMethodName            = "/api.shared.approval.SharedApprovalManagePlus/EnableProcess"
-	SharedApprovalManagePlus_DisableProcess_FullMethodName           = "/api.shared.approval.SharedApprovalManagePlus/DisableProcess"
-	SharedApprovalManagePlus_SetProcessVisibility_FullMethodName     = "/api.shared.approval.SharedApprovalManagePlus/SetProcessVisibility"
-	SharedApprovalManagePlus_ArchiveProcess_FullMethodName           = "/api.shared.approval.SharedApprovalManagePlus/ArchiveProcess"
-	SharedApprovalManagePlus_RestoreProcess_FullMethodName           = "/api.shared.approval.SharedApprovalManagePlus/RestoreProcess"
-	SharedApprovalManagePlus_PreviewAttachment_FullMethodName        = "/api.shared.approval.SharedApprovalManagePlus/PreviewAttachment"
+	SharedApprovalManagePlus_ListMyApprovals_FullMethodName         = "/api.shared.approval.SharedApprovalManagePlus/ListMyApprovals"
+	SharedApprovalManagePlus_ReadMyApproval_FullMethodName          = "/api.shared.approval.SharedApprovalManagePlus/ReadMyApproval"
+	SharedApprovalManagePlus_ActOnApproval_FullMethodName           = "/api.shared.approval.SharedApprovalManagePlus/ActOnApproval"
+	SharedApprovalManagePlus_ListPublishedProcesses_FullMethodName  = "/api.shared.approval.SharedApprovalManagePlus/ListPublishedProcesses"
+	SharedApprovalManagePlus_AddProcess_FullMethodName              = "/api.shared.approval.SharedApprovalManagePlus/AddProcess"
+	SharedApprovalManagePlus_AddProcessDraft_FullMethodName         = "/api.shared.approval.SharedApprovalManagePlus/AddProcessDraft"
+	SharedApprovalManagePlus_EditProcessDraft_FullMethodName        = "/api.shared.approval.SharedApprovalManagePlus/EditProcessDraft"
+	SharedApprovalManagePlus_PublishProcessDraft_FullMethodName     = "/api.shared.approval.SharedApprovalManagePlus/PublishProcessDraft"
+	SharedApprovalManagePlus_DelProcessDraft_FullMethodName         = "/api.shared.approval.SharedApprovalManagePlus/DelProcessDraft"
+	SharedApprovalManagePlus_DeprecateProcessVersion_FullMethodName = "/api.shared.approval.SharedApprovalManagePlus/DeprecateProcessVersion"
+	SharedApprovalManagePlus_ActivateProcessVersion_FullMethodName  = "/api.shared.approval.SharedApprovalManagePlus/ActivateProcessVersion"
+	SharedApprovalManagePlus_DetailProcess_FullMethodName           = "/api.shared.approval.SharedApprovalManagePlus/DetailProcess"
+	SharedApprovalManagePlus_ListProcess_FullMethodName             = "/api.shared.approval.SharedApprovalManagePlus/ListProcess"
+	SharedApprovalManagePlus_ListProcessVersion_FullMethodName      = "/api.shared.approval.SharedApprovalManagePlus/ListProcessVersion"
+	SharedApprovalManagePlus_EnableProcess_FullMethodName           = "/api.shared.approval.SharedApprovalManagePlus/EnableProcess"
+	SharedApprovalManagePlus_DisableProcess_FullMethodName          = "/api.shared.approval.SharedApprovalManagePlus/DisableProcess"
+	SharedApprovalManagePlus_SetProcessVisibility_FullMethodName    = "/api.shared.approval.SharedApprovalManagePlus/SetProcessVisibility"
+	SharedApprovalManagePlus_ArchiveProcess_FullMethodName          = "/api.shared.approval.SharedApprovalManagePlus/ArchiveProcess"
+	SharedApprovalManagePlus_RestoreProcess_FullMethodName          = "/api.shared.approval.SharedApprovalManagePlus/RestoreProcess"
+	SharedApprovalManagePlus_PreviewAttachment_FullMethodName       = "/api.shared.approval.SharedApprovalManagePlus/PreviewAttachment"
+	SharedApprovalManagePlus_SaveMyDraft_FullMethodName             = "/api.shared.approval.SharedApprovalManagePlus/SaveMyDraft"
+	SharedApprovalManagePlus_SubmitMyApplication_FullMethodName     = "/api.shared.approval.SharedApprovalManagePlus/SubmitMyApplication"
+	SharedApprovalManagePlus_PrepareMyAttachment_FullMethodName     = "/api.shared.approval.SharedApprovalManagePlus/PrepareMyAttachment"
+	SharedApprovalManagePlus_ListManagedApprovals_FullMethodName    = "/api.shared.approval.SharedApprovalManagePlus/ListManagedApprovals"
+	SharedApprovalManagePlus_ReadManagedApproval_FullMethodName     = "/api.shared.approval.SharedApprovalManagePlus/ReadManagedApproval"
+	SharedApprovalManagePlus_GovernApproval_FullMethodName          = "/api.shared.approval.SharedApprovalManagePlus/GovernApproval"
+	SharedApprovalManagePlus_GetDeliveries_FullMethodName           = "/api.shared.approval.SharedApprovalManagePlus/GetDeliveries"
+	SharedApprovalManagePlus_RetryDelivery_FullMethodName           = "/api.shared.approval.SharedApprovalManagePlus/RetryDelivery"
+	SharedApprovalManagePlus_ExportManagedApprovals_FullMethodName  = "/api.shared.approval.SharedApprovalManagePlus/ExportManagedApprovals"
+	SharedApprovalManagePlus_TrialProcess_FullMethodName            = "/api.shared.approval.SharedApprovalManagePlus/TrialProcess"
+	SharedApprovalManagePlus_ListSharedSchemas_FullMethodName       = "/api.shared.approval.SharedApprovalManagePlus/ListSharedSchemas"
+	SharedApprovalManagePlus_ReferenceProcess_FullMethodName        = "/api.shared.approval.SharedApprovalManagePlus/ReferenceProcess"
+	SharedApprovalManagePlus_ResolveBinding_FullMethodName          = "/api.shared.approval.SharedApprovalManagePlus/ResolveBinding"
+	SharedApprovalManagePlus_Submit_FullMethodName                  = "/api.shared.approval.SharedApprovalManagePlus/Submit"
+	SharedApprovalManagePlus_Resubmit_FullMethodName                = "/api.shared.approval.SharedApprovalManagePlus/Resubmit"
+	SharedApprovalManagePlus_Withdraw_FullMethodName                = "/api.shared.approval.SharedApprovalManagePlus/Withdraw"
+	SharedApprovalManagePlus_GetProgress_FullMethodName             = "/api.shared.approval.SharedApprovalManagePlus/GetProgress"
+	SharedApprovalManagePlus_BatchReadDecisions_FullMethodName      = "/api.shared.approval.SharedApprovalManagePlus/BatchReadDecisions"
+	SharedApprovalManagePlus_ReportExecution_FullMethodName         = "/api.shared.approval.SharedApprovalManagePlus/ReportExecution"
+	SharedApprovalManagePlus_PrepareAttachment_FullMethodName       = "/api.shared.approval.SharedApprovalManagePlus/PrepareAttachment"
 )
 
 // SharedApprovalManagePlusClient is the client API for SharedApprovalManagePlus service.
@@ -59,16 +74,6 @@ type SharedApprovalManagePlusClient interface {
 	ActOnApproval(ctx context.Context, in *ApprovalCommand, opts ...grpc.CallOption) (*ApprovalReceipt, error)
 	// [免权限] 查询本租户可见的已发布审批模板
 	ListPublishedProcesses(ctx context.Context, in *ProcessCatalogRequest, opts ...grpc.CallOption) (*ProcessCatalogReply, error)
-	// 来源服务可按归属租户及稳定编码发现当前可用的发布版本。
-	ListSourceProcesses(ctx context.Context, in *ProcessCatalogRequest, opts ...grpc.CallOption) (*ProcessCatalogReply, error)
-	// 业务服务代已认证员工送审或重新送审
-	SubmitApproval(ctx context.Context, in *SubmitApprovalRequest, opts ...grpc.CallOption) (*ApprovalReceipt, error)
-	// 业务服务按来源和业务引用回读实例与动作
-	ReadSourceApprovals(ctx context.Context, in *SourceApprovalRequest, opts ...grpc.CallOption) (*SourceApprovalsReply, error)
-	// [内部] 按本轮送审命令批量核对来源决定，结果顺序与请求一致
-	BatchReadSourceDecisions(ctx context.Context, in *SourceDecisionsRequest, opts ...grpc.CallOption) (*SourceDecisionsReply, error)
-	// 业务服务代本人撤回或执行受控系统动作
-	ActOnSourceApproval(ctx context.Context, in *ApprovalCommand, opts ...grpc.CallOption) (*ApprovalReceipt, error)
 	// 创建资源及首个草稿（本租户）
 	AddProcess(ctx context.Context, in *AddProcessRequest, opts ...grpc.CallOption) (*ProcessDetailReply, error)
 	// 创建或克隆新草稿（本租户）
@@ -99,8 +104,49 @@ type SharedApprovalManagePlusClient interface {
 	ArchiveProcess(ctx context.Context, in *OneProcessRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 从已确认的中央删除归档恢复原流程。
 	RestoreProcess(ctx context.Context, in *RestoreApprovalProcessRequest, opts ...grpc.CallOption) (*ProcessDetailReply, error)
-	// [免权限] 对当前轮次详情中的受控附件重新鉴权，再向来源请求短时预览。
+	// [免权限] 对当前轮次详情中的受控附件重新鉴权，再向 Base 请求短时预览。
 	PreviewAttachment(ctx context.Context, in *ApprovalAttachmentRequest, opts ...grpc.CallOption) (*ApprovalAttachmentPreview, error)
+	// [免权限] 保存本人原生申请草稿
+	SaveMyDraft(ctx context.Context, in *ApplicationInput, opts ...grpc.CallOption) (*ApprovalReceipt, error)
+	// [免权限] 提交或补正本人原生申请
+	SubmitMyApplication(ctx context.Context, in *ApplicationInput, opts ...grpc.CallOption) (*ApprovalReceipt, error)
+	// [免权限] 申请本次私有上传凭证
+	PrepareMyAttachment(ctx context.Context, in *AttachmentUploadRequest, opts ...grpc.CallOption) (*AttachmentUploadReply, error)
+	// 查询本租户治理范围内的申请
+	ListManagedApprovals(ctx context.Context, in *ApprovalListRequest, opts ...grpc.CallOption) (*ApprovalListReply, error)
+	// 读取本租户申请材料并记录审计
+	ReadManagedApproval(ctx context.Context, in *ApprovalDetailRequest, opts ...grpc.CallOption) (*ApprovalDetailView, error)
+	// 重派或终止本租户异常申请
+	GovernApproval(ctx context.Context, in *ApprovalCommand, opts ...grpc.CallOption) (*ApprovalReceipt, error)
+	// 查询本租户指定申请的投递状态
+	GetDeliveries(ctx context.Context, in *ApprovalDetailRequest, opts ...grpc.CallOption) (*DeliveryStatusReply, error)
+	// 重试本租户已耗尽的单项投递
+	RetryDelivery(ctx context.Context, in *RetryDeliveryRequest, opts ...grpc.CallOption) (*v1.Bool, error)
+	// 按治理筛选条件导出脱敏摘要，逐页留痕
+	ExportManagedApprovals(ctx context.Context, in *ApprovalListRequest, opts ...grpc.CallOption) (*ApprovalListReply, error)
+	// 试算流程路径与候选人数
+	TrialProcess(ctx context.Context, in *ProcessTrialRequest, opts ...grpc.CallOption) (*ProcessTrialReply, error)
+	// 按当前租户和渠道查找可复用表单
+	ListSharedSchemas(ctx context.Context, in *ProcessCatalogRequest, opts ...grpc.CallOption) (*SharedSchemasReply, error)
+	// 按已发布版本引用共享流程，为本租户生成仅含角色映射的草稿
+	ReferenceProcess(ctx context.Context, in *ReferenceProcessRequest, opts ...grpc.CallOption) (*ProcessDetailReply, error)
+	// 以下方法仅向已登记工作负载提供，不绑定 HTTP 路由。
+	// 内网来源查找本租户已发布的受控绑定。
+	ResolveBinding(ctx context.Context, in *ResolveBindingRequest, opts ...grpc.CallOption) (*SourceBinding, error)
+	// 已核验来源代本人提交冻结材料。
+	Submit(ctx context.Context, in *SubmitApprovalRequest, opts ...grpc.CallOption) (*ApprovalReceipt, error)
+	// 原来源按上一轮裁决补正。
+	Resubmit(ctx context.Context, in *SubmitApprovalRequest, opts ...grpc.CallOption) (*ApprovalReceipt, error)
+	// 原来源代经核验的本人撤回。
+	Withdraw(ctx context.Context, in *SourceWithdrawRequest, opts ...grpc.CallOption) (*ApprovalReceipt, error)
+	// 原来源按业务引用查询办理状态。
+	GetProgress(ctx context.Context, in *SourceApprovalRequest, opts ...grpc.CallOption) (*SourceApprovalsReply, error)
+	// 原来源批量核验指定轮次的权威决定。
+	BatchReadDecisions(ctx context.Context, in *SourceDecisionsRequest, opts ...grpc.CallOption) (*SourceDecisionsReply, error)
+	// 原来源回报实际执行结果。
+	ReportExecution(ctx context.Context, in *ExecutionReport, opts ...grpc.CallOption) (*ApprovalReceipt, error)
+	// 原来源申请本次业务附件的临时上传凭证。
+	PrepareAttachment(ctx context.Context, in *AttachmentUploadRequest, opts ...grpc.CallOption) (*AttachmentUploadReply, error)
 }
 
 type sharedApprovalManagePlusClient struct {
@@ -145,56 +191,6 @@ func (c *sharedApprovalManagePlusClient) ListPublishedProcesses(ctx context.Cont
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ProcessCatalogReply)
 	err := c.cc.Invoke(ctx, SharedApprovalManagePlus_ListPublishedProcesses_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedApprovalManagePlusClient) ListSourceProcesses(ctx context.Context, in *ProcessCatalogRequest, opts ...grpc.CallOption) (*ProcessCatalogReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ProcessCatalogReply)
-	err := c.cc.Invoke(ctx, SharedApprovalManagePlus_ListSourceProcesses_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedApprovalManagePlusClient) SubmitApproval(ctx context.Context, in *SubmitApprovalRequest, opts ...grpc.CallOption) (*ApprovalReceipt, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ApprovalReceipt)
-	err := c.cc.Invoke(ctx, SharedApprovalManagePlus_SubmitApproval_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedApprovalManagePlusClient) ReadSourceApprovals(ctx context.Context, in *SourceApprovalRequest, opts ...grpc.CallOption) (*SourceApprovalsReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SourceApprovalsReply)
-	err := c.cc.Invoke(ctx, SharedApprovalManagePlus_ReadSourceApprovals_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedApprovalManagePlusClient) BatchReadSourceDecisions(ctx context.Context, in *SourceDecisionsRequest, opts ...grpc.CallOption) (*SourceDecisionsReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SourceDecisionsReply)
-	err := c.cc.Invoke(ctx, SharedApprovalManagePlus_BatchReadSourceDecisions_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedApprovalManagePlusClient) ActOnSourceApproval(ctx context.Context, in *ApprovalCommand, opts ...grpc.CallOption) (*ApprovalReceipt, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ApprovalReceipt)
-	err := c.cc.Invoke(ctx, SharedApprovalManagePlus_ActOnSourceApproval_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -361,6 +357,206 @@ func (c *sharedApprovalManagePlusClient) PreviewAttachment(ctx context.Context, 
 	return out, nil
 }
 
+func (c *sharedApprovalManagePlusClient) SaveMyDraft(ctx context.Context, in *ApplicationInput, opts ...grpc.CallOption) (*ApprovalReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ApprovalReceipt)
+	err := c.cc.Invoke(ctx, SharedApprovalManagePlus_SaveMyDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManagePlusClient) SubmitMyApplication(ctx context.Context, in *ApplicationInput, opts ...grpc.CallOption) (*ApprovalReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ApprovalReceipt)
+	err := c.cc.Invoke(ctx, SharedApprovalManagePlus_SubmitMyApplication_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManagePlusClient) PrepareMyAttachment(ctx context.Context, in *AttachmentUploadRequest, opts ...grpc.CallOption) (*AttachmentUploadReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AttachmentUploadReply)
+	err := c.cc.Invoke(ctx, SharedApprovalManagePlus_PrepareMyAttachment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManagePlusClient) ListManagedApprovals(ctx context.Context, in *ApprovalListRequest, opts ...grpc.CallOption) (*ApprovalListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ApprovalListReply)
+	err := c.cc.Invoke(ctx, SharedApprovalManagePlus_ListManagedApprovals_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManagePlusClient) ReadManagedApproval(ctx context.Context, in *ApprovalDetailRequest, opts ...grpc.CallOption) (*ApprovalDetailView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ApprovalDetailView)
+	err := c.cc.Invoke(ctx, SharedApprovalManagePlus_ReadManagedApproval_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManagePlusClient) GovernApproval(ctx context.Context, in *ApprovalCommand, opts ...grpc.CallOption) (*ApprovalReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ApprovalReceipt)
+	err := c.cc.Invoke(ctx, SharedApprovalManagePlus_GovernApproval_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManagePlusClient) GetDeliveries(ctx context.Context, in *ApprovalDetailRequest, opts ...grpc.CallOption) (*DeliveryStatusReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DeliveryStatusReply)
+	err := c.cc.Invoke(ctx, SharedApprovalManagePlus_GetDeliveries_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManagePlusClient) RetryDelivery(ctx context.Context, in *RetryDeliveryRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.Bool)
+	err := c.cc.Invoke(ctx, SharedApprovalManagePlus_RetryDelivery_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManagePlusClient) ExportManagedApprovals(ctx context.Context, in *ApprovalListRequest, opts ...grpc.CallOption) (*ApprovalListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ApprovalListReply)
+	err := c.cc.Invoke(ctx, SharedApprovalManagePlus_ExportManagedApprovals_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManagePlusClient) TrialProcess(ctx context.Context, in *ProcessTrialRequest, opts ...grpc.CallOption) (*ProcessTrialReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProcessTrialReply)
+	err := c.cc.Invoke(ctx, SharedApprovalManagePlus_TrialProcess_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManagePlusClient) ListSharedSchemas(ctx context.Context, in *ProcessCatalogRequest, opts ...grpc.CallOption) (*SharedSchemasReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SharedSchemasReply)
+	err := c.cc.Invoke(ctx, SharedApprovalManagePlus_ListSharedSchemas_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManagePlusClient) ReferenceProcess(ctx context.Context, in *ReferenceProcessRequest, opts ...grpc.CallOption) (*ProcessDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProcessDetailReply)
+	err := c.cc.Invoke(ctx, SharedApprovalManagePlus_ReferenceProcess_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManagePlusClient) ResolveBinding(ctx context.Context, in *ResolveBindingRequest, opts ...grpc.CallOption) (*SourceBinding, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SourceBinding)
+	err := c.cc.Invoke(ctx, SharedApprovalManagePlus_ResolveBinding_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManagePlusClient) Submit(ctx context.Context, in *SubmitApprovalRequest, opts ...grpc.CallOption) (*ApprovalReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ApprovalReceipt)
+	err := c.cc.Invoke(ctx, SharedApprovalManagePlus_Submit_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManagePlusClient) Resubmit(ctx context.Context, in *SubmitApprovalRequest, opts ...grpc.CallOption) (*ApprovalReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ApprovalReceipt)
+	err := c.cc.Invoke(ctx, SharedApprovalManagePlus_Resubmit_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManagePlusClient) Withdraw(ctx context.Context, in *SourceWithdrawRequest, opts ...grpc.CallOption) (*ApprovalReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ApprovalReceipt)
+	err := c.cc.Invoke(ctx, SharedApprovalManagePlus_Withdraw_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManagePlusClient) GetProgress(ctx context.Context, in *SourceApprovalRequest, opts ...grpc.CallOption) (*SourceApprovalsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SourceApprovalsReply)
+	err := c.cc.Invoke(ctx, SharedApprovalManagePlus_GetProgress_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManagePlusClient) BatchReadDecisions(ctx context.Context, in *SourceDecisionsRequest, opts ...grpc.CallOption) (*SourceDecisionsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SourceDecisionsReply)
+	err := c.cc.Invoke(ctx, SharedApprovalManagePlus_BatchReadDecisions_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManagePlusClient) ReportExecution(ctx context.Context, in *ExecutionReport, opts ...grpc.CallOption) (*ApprovalReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ApprovalReceipt)
+	err := c.cc.Invoke(ctx, SharedApprovalManagePlus_ReportExecution_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManagePlusClient) PrepareAttachment(ctx context.Context, in *AttachmentUploadRequest, opts ...grpc.CallOption) (*AttachmentUploadReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AttachmentUploadReply)
+	err := c.cc.Invoke(ctx, SharedApprovalManagePlus_PrepareAttachment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedApprovalManagePlusServer is the server API for SharedApprovalManagePlus service.
 // All implementations must embed UnimplementedSharedApprovalManagePlusServer
 // for forward compatibility.
@@ -373,16 +569,6 @@ type SharedApprovalManagePlusServer interface {
 	ActOnApproval(context.Context, *ApprovalCommand) (*ApprovalReceipt, error)
 	// [免权限] 查询本租户可见的已发布审批模板
 	ListPublishedProcesses(context.Context, *ProcessCatalogRequest) (*ProcessCatalogReply, error)
-	// 来源服务可按归属租户及稳定编码发现当前可用的发布版本。
-	ListSourceProcesses(context.Context, *ProcessCatalogRequest) (*ProcessCatalogReply, error)
-	// 业务服务代已认证员工送审或重新送审
-	SubmitApproval(context.Context, *SubmitApprovalRequest) (*ApprovalReceipt, error)
-	// 业务服务按来源和业务引用回读实例与动作
-	ReadSourceApprovals(context.Context, *SourceApprovalRequest) (*SourceApprovalsReply, error)
-	// [内部] 按本轮送审命令批量核对来源决定，结果顺序与请求一致
-	BatchReadSourceDecisions(context.Context, *SourceDecisionsRequest) (*SourceDecisionsReply, error)
-	// 业务服务代本人撤回或执行受控系统动作
-	ActOnSourceApproval(context.Context, *ApprovalCommand) (*ApprovalReceipt, error)
 	// 创建资源及首个草稿（本租户）
 	AddProcess(context.Context, *AddProcessRequest) (*ProcessDetailReply, error)
 	// 创建或克隆新草稿（本租户）
@@ -413,8 +599,49 @@ type SharedApprovalManagePlusServer interface {
 	ArchiveProcess(context.Context, *OneProcessRequest) (*v1.Bool, error)
 	// 从已确认的中央删除归档恢复原流程。
 	RestoreProcess(context.Context, *RestoreApprovalProcessRequest) (*ProcessDetailReply, error)
-	// [免权限] 对当前轮次详情中的受控附件重新鉴权，再向来源请求短时预览。
+	// [免权限] 对当前轮次详情中的受控附件重新鉴权，再向 Base 请求短时预览。
 	PreviewAttachment(context.Context, *ApprovalAttachmentRequest) (*ApprovalAttachmentPreview, error)
+	// [免权限] 保存本人原生申请草稿
+	SaveMyDraft(context.Context, *ApplicationInput) (*ApprovalReceipt, error)
+	// [免权限] 提交或补正本人原生申请
+	SubmitMyApplication(context.Context, *ApplicationInput) (*ApprovalReceipt, error)
+	// [免权限] 申请本次私有上传凭证
+	PrepareMyAttachment(context.Context, *AttachmentUploadRequest) (*AttachmentUploadReply, error)
+	// 查询本租户治理范围内的申请
+	ListManagedApprovals(context.Context, *ApprovalListRequest) (*ApprovalListReply, error)
+	// 读取本租户申请材料并记录审计
+	ReadManagedApproval(context.Context, *ApprovalDetailRequest) (*ApprovalDetailView, error)
+	// 重派或终止本租户异常申请
+	GovernApproval(context.Context, *ApprovalCommand) (*ApprovalReceipt, error)
+	// 查询本租户指定申请的投递状态
+	GetDeliveries(context.Context, *ApprovalDetailRequest) (*DeliveryStatusReply, error)
+	// 重试本租户已耗尽的单项投递
+	RetryDelivery(context.Context, *RetryDeliveryRequest) (*v1.Bool, error)
+	// 按治理筛选条件导出脱敏摘要，逐页留痕
+	ExportManagedApprovals(context.Context, *ApprovalListRequest) (*ApprovalListReply, error)
+	// 试算流程路径与候选人数
+	TrialProcess(context.Context, *ProcessTrialRequest) (*ProcessTrialReply, error)
+	// 按当前租户和渠道查找可复用表单
+	ListSharedSchemas(context.Context, *ProcessCatalogRequest) (*SharedSchemasReply, error)
+	// 按已发布版本引用共享流程，为本租户生成仅含角色映射的草稿
+	ReferenceProcess(context.Context, *ReferenceProcessRequest) (*ProcessDetailReply, error)
+	// 以下方法仅向已登记工作负载提供，不绑定 HTTP 路由。
+	// 内网来源查找本租户已发布的受控绑定。
+	ResolveBinding(context.Context, *ResolveBindingRequest) (*SourceBinding, error)
+	// 已核验来源代本人提交冻结材料。
+	Submit(context.Context, *SubmitApprovalRequest) (*ApprovalReceipt, error)
+	// 原来源按上一轮裁决补正。
+	Resubmit(context.Context, *SubmitApprovalRequest) (*ApprovalReceipt, error)
+	// 原来源代经核验的本人撤回。
+	Withdraw(context.Context, *SourceWithdrawRequest) (*ApprovalReceipt, error)
+	// 原来源按业务引用查询办理状态。
+	GetProgress(context.Context, *SourceApprovalRequest) (*SourceApprovalsReply, error)
+	// 原来源批量核验指定轮次的权威决定。
+	BatchReadDecisions(context.Context, *SourceDecisionsRequest) (*SourceDecisionsReply, error)
+	// 原来源回报实际执行结果。
+	ReportExecution(context.Context, *ExecutionReport) (*ApprovalReceipt, error)
+	// 原来源申请本次业务附件的临时上传凭证。
+	PrepareAttachment(context.Context, *AttachmentUploadRequest) (*AttachmentUploadReply, error)
 	mustEmbedUnimplementedSharedApprovalManagePlusServer()
 }
 
@@ -436,21 +663,6 @@ func (UnimplementedSharedApprovalManagePlusServer) ActOnApproval(context.Context
 }
 func (UnimplementedSharedApprovalManagePlusServer) ListPublishedProcesses(context.Context, *ProcessCatalogRequest) (*ProcessCatalogReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListPublishedProcesses not implemented")
-}
-func (UnimplementedSharedApprovalManagePlusServer) ListSourceProcesses(context.Context, *ProcessCatalogRequest) (*ProcessCatalogReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListSourceProcesses not implemented")
-}
-func (UnimplementedSharedApprovalManagePlusServer) SubmitApproval(context.Context, *SubmitApprovalRequest) (*ApprovalReceipt, error) {
-	return nil, status.Error(codes.Unimplemented, "method SubmitApproval not implemented")
-}
-func (UnimplementedSharedApprovalManagePlusServer) ReadSourceApprovals(context.Context, *SourceApprovalRequest) (*SourceApprovalsReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method ReadSourceApprovals not implemented")
-}
-func (UnimplementedSharedApprovalManagePlusServer) BatchReadSourceDecisions(context.Context, *SourceDecisionsRequest) (*SourceDecisionsReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method BatchReadSourceDecisions not implemented")
-}
-func (UnimplementedSharedApprovalManagePlusServer) ActOnSourceApproval(context.Context, *ApprovalCommand) (*ApprovalReceipt, error) {
-	return nil, status.Error(codes.Unimplemented, "method ActOnSourceApproval not implemented")
 }
 func (UnimplementedSharedApprovalManagePlusServer) AddProcess(context.Context, *AddProcessRequest) (*ProcessDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddProcess not implemented")
@@ -499,6 +711,66 @@ func (UnimplementedSharedApprovalManagePlusServer) RestoreProcess(context.Contex
 }
 func (UnimplementedSharedApprovalManagePlusServer) PreviewAttachment(context.Context, *ApprovalAttachmentRequest) (*ApprovalAttachmentPreview, error) {
 	return nil, status.Error(codes.Unimplemented, "method PreviewAttachment not implemented")
+}
+func (UnimplementedSharedApprovalManagePlusServer) SaveMyDraft(context.Context, *ApplicationInput) (*ApprovalReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method SaveMyDraft not implemented")
+}
+func (UnimplementedSharedApprovalManagePlusServer) SubmitMyApplication(context.Context, *ApplicationInput) (*ApprovalReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method SubmitMyApplication not implemented")
+}
+func (UnimplementedSharedApprovalManagePlusServer) PrepareMyAttachment(context.Context, *AttachmentUploadRequest) (*AttachmentUploadReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method PrepareMyAttachment not implemented")
+}
+func (UnimplementedSharedApprovalManagePlusServer) ListManagedApprovals(context.Context, *ApprovalListRequest) (*ApprovalListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListManagedApprovals not implemented")
+}
+func (UnimplementedSharedApprovalManagePlusServer) ReadManagedApproval(context.Context, *ApprovalDetailRequest) (*ApprovalDetailView, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReadManagedApproval not implemented")
+}
+func (UnimplementedSharedApprovalManagePlusServer) GovernApproval(context.Context, *ApprovalCommand) (*ApprovalReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method GovernApproval not implemented")
+}
+func (UnimplementedSharedApprovalManagePlusServer) GetDeliveries(context.Context, *ApprovalDetailRequest) (*DeliveryStatusReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetDeliveries not implemented")
+}
+func (UnimplementedSharedApprovalManagePlusServer) RetryDelivery(context.Context, *RetryDeliveryRequest) (*v1.Bool, error) {
+	return nil, status.Error(codes.Unimplemented, "method RetryDelivery not implemented")
+}
+func (UnimplementedSharedApprovalManagePlusServer) ExportManagedApprovals(context.Context, *ApprovalListRequest) (*ApprovalListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ExportManagedApprovals not implemented")
+}
+func (UnimplementedSharedApprovalManagePlusServer) TrialProcess(context.Context, *ProcessTrialRequest) (*ProcessTrialReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method TrialProcess not implemented")
+}
+func (UnimplementedSharedApprovalManagePlusServer) ListSharedSchemas(context.Context, *ProcessCatalogRequest) (*SharedSchemasReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListSharedSchemas not implemented")
+}
+func (UnimplementedSharedApprovalManagePlusServer) ReferenceProcess(context.Context, *ReferenceProcessRequest) (*ProcessDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReferenceProcess not implemented")
+}
+func (UnimplementedSharedApprovalManagePlusServer) ResolveBinding(context.Context, *ResolveBindingRequest) (*SourceBinding, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResolveBinding not implemented")
+}
+func (UnimplementedSharedApprovalManagePlusServer) Submit(context.Context, *SubmitApprovalRequest) (*ApprovalReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method Submit not implemented")
+}
+func (UnimplementedSharedApprovalManagePlusServer) Resubmit(context.Context, *SubmitApprovalRequest) (*ApprovalReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method Resubmit not implemented")
+}
+func (UnimplementedSharedApprovalManagePlusServer) Withdraw(context.Context, *SourceWithdrawRequest) (*ApprovalReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method Withdraw not implemented")
+}
+func (UnimplementedSharedApprovalManagePlusServer) GetProgress(context.Context, *SourceApprovalRequest) (*SourceApprovalsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetProgress not implemented")
+}
+func (UnimplementedSharedApprovalManagePlusServer) BatchReadDecisions(context.Context, *SourceDecisionsRequest) (*SourceDecisionsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchReadDecisions not implemented")
+}
+func (UnimplementedSharedApprovalManagePlusServer) ReportExecution(context.Context, *ExecutionReport) (*ApprovalReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReportExecution not implemented")
+}
+func (UnimplementedSharedApprovalManagePlusServer) PrepareAttachment(context.Context, *AttachmentUploadRequest) (*AttachmentUploadReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method PrepareAttachment not implemented")
 }
 func (UnimplementedSharedApprovalManagePlusServer) mustEmbedUnimplementedSharedApprovalManagePlusServer() {
 }
@@ -590,96 +862,6 @@ func _SharedApprovalManagePlus_ListPublishedProcesses_Handler(srv interface{}, c
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedApprovalManagePlusServer).ListPublishedProcesses(ctx, req.(*ProcessCatalogRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedApprovalManagePlus_ListSourceProcesses_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ProcessCatalogRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedApprovalManagePlusServer).ListSourceProcesses(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedApprovalManagePlus_ListSourceProcesses_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedApprovalManagePlusServer).ListSourceProcesses(ctx, req.(*ProcessCatalogRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedApprovalManagePlus_SubmitApproval_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(SubmitApprovalRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedApprovalManagePlusServer).SubmitApproval(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedApprovalManagePlus_SubmitApproval_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedApprovalManagePlusServer).SubmitApproval(ctx, req.(*SubmitApprovalRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedApprovalManagePlus_ReadSourceApprovals_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(SourceApprovalRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedApprovalManagePlusServer).ReadSourceApprovals(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedApprovalManagePlus_ReadSourceApprovals_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedApprovalManagePlusServer).ReadSourceApprovals(ctx, req.(*SourceApprovalRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedApprovalManagePlus_BatchReadSourceDecisions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(SourceDecisionsRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedApprovalManagePlusServer).BatchReadSourceDecisions(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedApprovalManagePlus_BatchReadSourceDecisions_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedApprovalManagePlusServer).BatchReadSourceDecisions(ctx, req.(*SourceDecisionsRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedApprovalManagePlus_ActOnSourceApproval_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ApprovalCommand)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedApprovalManagePlusServer).ActOnSourceApproval(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedApprovalManagePlus_ActOnSourceApproval_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedApprovalManagePlusServer).ActOnSourceApproval(ctx, req.(*ApprovalCommand))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -972,6 +1154,366 @@ func _SharedApprovalManagePlus_PreviewAttachment_Handler(srv interface{}, ctx co
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedApprovalManagePlus_SaveMyDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ApplicationInput)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManagePlusServer).SaveMyDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManagePlus_SaveMyDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManagePlusServer).SaveMyDraft(ctx, req.(*ApplicationInput))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManagePlus_SubmitMyApplication_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ApplicationInput)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManagePlusServer).SubmitMyApplication(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManagePlus_SubmitMyApplication_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManagePlusServer).SubmitMyApplication(ctx, req.(*ApplicationInput))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManagePlus_PrepareMyAttachment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AttachmentUploadRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManagePlusServer).PrepareMyAttachment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManagePlus_PrepareMyAttachment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManagePlusServer).PrepareMyAttachment(ctx, req.(*AttachmentUploadRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManagePlus_ListManagedApprovals_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ApprovalListRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManagePlusServer).ListManagedApprovals(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManagePlus_ListManagedApprovals_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManagePlusServer).ListManagedApprovals(ctx, req.(*ApprovalListRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManagePlus_ReadManagedApproval_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ApprovalDetailRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManagePlusServer).ReadManagedApproval(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManagePlus_ReadManagedApproval_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManagePlusServer).ReadManagedApproval(ctx, req.(*ApprovalDetailRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManagePlus_GovernApproval_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ApprovalCommand)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManagePlusServer).GovernApproval(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManagePlus_GovernApproval_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManagePlusServer).GovernApproval(ctx, req.(*ApprovalCommand))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManagePlus_GetDeliveries_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ApprovalDetailRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManagePlusServer).GetDeliveries(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManagePlus_GetDeliveries_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManagePlusServer).GetDeliveries(ctx, req.(*ApprovalDetailRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManagePlus_RetryDelivery_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RetryDeliveryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManagePlusServer).RetryDelivery(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManagePlus_RetryDelivery_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManagePlusServer).RetryDelivery(ctx, req.(*RetryDeliveryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManagePlus_ExportManagedApprovals_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ApprovalListRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManagePlusServer).ExportManagedApprovals(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManagePlus_ExportManagedApprovals_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManagePlusServer).ExportManagedApprovals(ctx, req.(*ApprovalListRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManagePlus_TrialProcess_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ProcessTrialRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManagePlusServer).TrialProcess(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManagePlus_TrialProcess_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManagePlusServer).TrialProcess(ctx, req.(*ProcessTrialRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManagePlus_ListSharedSchemas_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ProcessCatalogRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManagePlusServer).ListSharedSchemas(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManagePlus_ListSharedSchemas_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManagePlusServer).ListSharedSchemas(ctx, req.(*ProcessCatalogRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManagePlus_ReferenceProcess_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReferenceProcessRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManagePlusServer).ReferenceProcess(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManagePlus_ReferenceProcess_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManagePlusServer).ReferenceProcess(ctx, req.(*ReferenceProcessRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManagePlus_ResolveBinding_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResolveBindingRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManagePlusServer).ResolveBinding(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManagePlus_ResolveBinding_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManagePlusServer).ResolveBinding(ctx, req.(*ResolveBindingRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManagePlus_Submit_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SubmitApprovalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManagePlusServer).Submit(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManagePlus_Submit_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManagePlusServer).Submit(ctx, req.(*SubmitApprovalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManagePlus_Resubmit_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SubmitApprovalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManagePlusServer).Resubmit(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManagePlus_Resubmit_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManagePlusServer).Resubmit(ctx, req.(*SubmitApprovalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManagePlus_Withdraw_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SourceWithdrawRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManagePlusServer).Withdraw(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManagePlus_Withdraw_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManagePlusServer).Withdraw(ctx, req.(*SourceWithdrawRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManagePlus_GetProgress_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SourceApprovalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManagePlusServer).GetProgress(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManagePlus_GetProgress_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManagePlusServer).GetProgress(ctx, req.(*SourceApprovalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManagePlus_BatchReadDecisions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SourceDecisionsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManagePlusServer).BatchReadDecisions(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManagePlus_BatchReadDecisions_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManagePlusServer).BatchReadDecisions(ctx, req.(*SourceDecisionsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManagePlus_ReportExecution_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ExecutionReport)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManagePlusServer).ReportExecution(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManagePlus_ReportExecution_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManagePlusServer).ReportExecution(ctx, req.(*ExecutionReport))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManagePlus_PrepareAttachment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AttachmentUploadRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManagePlusServer).PrepareAttachment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManagePlus_PrepareAttachment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManagePlusServer).PrepareAttachment(ctx, req.(*AttachmentUploadRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedApprovalManagePlus_ServiceDesc is the grpc.ServiceDesc for SharedApprovalManagePlus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -994,26 +1536,6 @@ var SharedApprovalManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListPublishedProcesses",
 			Handler:    _SharedApprovalManagePlus_ListPublishedProcesses_Handler,
-		},
-		{
-			MethodName: "ListSourceProcesses",
-			Handler:    _SharedApprovalManagePlus_ListSourceProcesses_Handler,
-		},
-		{
-			MethodName: "SubmitApproval",
-			Handler:    _SharedApprovalManagePlus_SubmitApproval_Handler,
-		},
-		{
-			MethodName: "ReadSourceApprovals",
-			Handler:    _SharedApprovalManagePlus_ReadSourceApprovals_Handler,
-		},
-		{
-			MethodName: "BatchReadSourceDecisions",
-			Handler:    _SharedApprovalManagePlus_BatchReadSourceDecisions_Handler,
-		},
-		{
-			MethodName: "ActOnSourceApproval",
-			Handler:    _SharedApprovalManagePlus_ActOnSourceApproval_Handler,
 		},
 		{
 			MethodName: "AddProcess",
@@ -1078,6 +1600,86 @@ var SharedApprovalManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "PreviewAttachment",
 			Handler:    _SharedApprovalManagePlus_PreviewAttachment_Handler,
+		},
+		{
+			MethodName: "SaveMyDraft",
+			Handler:    _SharedApprovalManagePlus_SaveMyDraft_Handler,
+		},
+		{
+			MethodName: "SubmitMyApplication",
+			Handler:    _SharedApprovalManagePlus_SubmitMyApplication_Handler,
+		},
+		{
+			MethodName: "PrepareMyAttachment",
+			Handler:    _SharedApprovalManagePlus_PrepareMyAttachment_Handler,
+		},
+		{
+			MethodName: "ListManagedApprovals",
+			Handler:    _SharedApprovalManagePlus_ListManagedApprovals_Handler,
+		},
+		{
+			MethodName: "ReadManagedApproval",
+			Handler:    _SharedApprovalManagePlus_ReadManagedApproval_Handler,
+		},
+		{
+			MethodName: "GovernApproval",
+			Handler:    _SharedApprovalManagePlus_GovernApproval_Handler,
+		},
+		{
+			MethodName: "GetDeliveries",
+			Handler:    _SharedApprovalManagePlus_GetDeliveries_Handler,
+		},
+		{
+			MethodName: "RetryDelivery",
+			Handler:    _SharedApprovalManagePlus_RetryDelivery_Handler,
+		},
+		{
+			MethodName: "ExportManagedApprovals",
+			Handler:    _SharedApprovalManagePlus_ExportManagedApprovals_Handler,
+		},
+		{
+			MethodName: "TrialProcess",
+			Handler:    _SharedApprovalManagePlus_TrialProcess_Handler,
+		},
+		{
+			MethodName: "ListSharedSchemas",
+			Handler:    _SharedApprovalManagePlus_ListSharedSchemas_Handler,
+		},
+		{
+			MethodName: "ReferenceProcess",
+			Handler:    _SharedApprovalManagePlus_ReferenceProcess_Handler,
+		},
+		{
+			MethodName: "ResolveBinding",
+			Handler:    _SharedApprovalManagePlus_ResolveBinding_Handler,
+		},
+		{
+			MethodName: "Submit",
+			Handler:    _SharedApprovalManagePlus_Submit_Handler,
+		},
+		{
+			MethodName: "Resubmit",
+			Handler:    _SharedApprovalManagePlus_Resubmit_Handler,
+		},
+		{
+			MethodName: "Withdraw",
+			Handler:    _SharedApprovalManagePlus_Withdraw_Handler,
+		},
+		{
+			MethodName: "GetProgress",
+			Handler:    _SharedApprovalManagePlus_GetProgress_Handler,
+		},
+		{
+			MethodName: "BatchReadDecisions",
+			Handler:    _SharedApprovalManagePlus_BatchReadDecisions_Handler,
+		},
+		{
+			MethodName: "ReportExecution",
+			Handler:    _SharedApprovalManagePlus_ReportExecution_Handler,
+		},
+		{
+			MethodName: "PrepareAttachment",
+			Handler:    _SharedApprovalManagePlus_PrepareAttachment_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

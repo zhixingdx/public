@@ -1,0 +1,552 @@
+syntax = "proto3";
+
+package api.shared.project;
+
+import "google/api/annotations.proto";
+import "shared/project/v1/plus_message.proto";
+
+option go_package = "github.com/zhixingdx/public/api/shared/project/v1;project";
+option java_multiple_files = true;
+option java_package = "api.shared.project";
+
+service SharedProjectManagePlus {
+  // [免权限] 查询我加入的项目
+  rpc ListMyProjects(ProjectQuery) returns (ProjectList) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/listMyProjects"
+      body: "*"
+    };
+  }
+  // [免权限] 查询我的邀请与申请
+  rpc ListInvitations(ProjectQuery) returns (ProjectList) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/listInvitations"
+      body: "*"
+    };
+  }
+  // [免权限] 查询已发布成果
+  rpc ListPublishedReleases(ProjectQuery) returns (ProjectList) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/listPublishedReleases"
+      body: "*"
+    };
+  }
+  // 查询组织治理待办
+  rpc ListGovernance(ProjectQuery) returns (ProjectList) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/listGovernance"
+      body: "*"
+    };
+  }
+  // [免权限] 读取有权访问的项目
+  rpc DetailMyProject(ProjectQuery) returns (ProjectView) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/detailMyProject"
+      body: "*"
+    };
+  }
+  // [免权限] 定位我的项目职责
+  rpc ResolveProjectDuty(ProjectQuery) returns (ProjectView) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/resolveProjectDuty"
+      body: "*"
+    };
+  }
+  // [免权限] 预览结项缺口
+  rpc CheckClosure(ProjectQuery) returns (ProjectView) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/checkClosure"
+      body: "*"
+    };
+  }
+  // [免权限] 获取当前可用能力
+  rpc Capabilities(ProjectQuery) returns (SettingView) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/capabilities"
+      body: "*"
+    };
+  }
+  // 读取本单位项目设置
+  rpc ReadTenantSetting(ProjectQuery) returns (SettingView) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/readTenantSetting"
+      body: "*"
+    };
+  }
+  // 更新本单位项目设置
+  rpc UpdateTenantSetting(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/updateTenantSetting"
+      body: "*"
+    };
+  }
+  // 提名失管项目接任人
+  rpc AppointReplacement(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/appointReplacement"
+      body: "*"
+    };
+  }
+  // 重试本人单位未确认的职责投递
+  rpc RetryTodoDelivery(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/retryTodoDelivery"
+      body: "*"
+    };
+  }
+  // 创建本单位项目
+  rpc CreateProject(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/createProject"
+      body: "*"
+    };
+  }
+  // 创建员工共建项目
+  rpc CreateJointProject(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/createJointProject"
+      body: "*"
+    };
+  }
+  // 邀请合作单位
+  rpc InvitePartner(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/invitePartner"
+      body: "*"
+    };
+  }
+  // 代表本单位回应合作邀请
+  rpc DecidePartner(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/decidePartner"
+      body: "*"
+    };
+  }
+  // 结束单位合作
+  rpc RevokePartner(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/revokePartner"
+      body: "*"
+    };
+  }
+  // 设置本轮共建对象
+  rpc ShareObject(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/shareObject"
+      body: "*"
+    };
+  }
+  // 确认接收成果
+  rpc PrepareRelease(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/prepareRelease"
+      body: "*"
+    };
+  }
+  // 送审成果版本
+  rpc SubmitRelease(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/submitRelease"
+      body: "*"
+    };
+  }
+  // 核对审批决定并发布
+  rpc RefreshRelease(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/refreshRelease"
+      body: "*"
+    };
+  }
+  // 撤回送审或停止发布
+  rpc WithdrawRelease(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/withdrawRelease"
+      body: "*"
+    };
+  }
+  // [免权限] 交接获准的成果副本
+  rpc OfferRelease(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/offerRelease"
+      body: "*"
+    };
+  }
+  // [免权限] 撤销成果交接授权
+  rpc CancelOffer(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/cancelOffer"
+      body: "*"
+    };
+  }
+  // [免权限] 更新项目计划
+  rpc UpdateProject(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/updateProject"
+      body: "*"
+    };
+  }
+  // [免权限] 启动项目
+  rpc StartProject(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/startProject"
+      body: "*"
+    };
+  }
+  // [免权限] 暂停项目
+  rpc PauseProject(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/pauseProject"
+      body: "*"
+    };
+  }
+  // [免权限] 恢复项目
+  rpc ResumeProject(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/resumeProject"
+      body: "*"
+    };
+  }
+  // [免权限] 正常结项
+  rpc CloseProject(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/closeProject"
+      body: "*"
+    };
+  }
+  // [免权限] 提前终止
+  rpc TerminateProject(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/terminateProject"
+      body: "*"
+    };
+  }
+  // [免权限] 开启新周期
+  rpc ReopenProject(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/reopenProject"
+      body: "*"
+    };
+  }
+  // [免权限] 收纳或恢复显示已结束的项目
+  rpc ArchiveProject(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/archiveProject"
+      body: "*"
+    };
+  }
+  // [免权限] 邀请指定参与人或生成申请链接
+  rpc InviteParticipant(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/inviteParticipant"
+      body: "*"
+    };
+  }
+  // [免权限] 通过受邀链接申请加入
+  rpc ApplyToJoin(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/applyToJoin"
+      body: "*"
+    };
+  }
+  // [免权限] 接受本人邀请或同意申请
+  rpc AcceptInvitation(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/acceptInvitation"
+      body: "*"
+    };
+  }
+  // [免权限] 拒绝邀请或申请
+  rpc DeclineInvitation(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/declineInvitation"
+      body: "*"
+    };
+  }
+  // [免权限] 取消未决邀请
+  rpc CancelInvitation(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/cancelInvitation"
+      body: "*"
+    };
+  }
+  // [免权限] 变更参与角色
+  rpc ChangeRole(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/changeRole"
+      body: "*"
+    };
+  }
+  // [免权限] 移除参与人或本人退出
+  rpc RevokeParticipant(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/revokeParticipant"
+      body: "*"
+    };
+  }
+  // [免权限] 发起负责人转任
+  rpc TransferOwner(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/transferOwner"
+      body: "*"
+    };
+  }
+  // [免权限] 新建项目任务
+  rpc CreateWorkItem(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/createWorkItem"
+      body: "*"
+    };
+  }
+  // [免权限] 指派任务主责人
+  rpc AssignWorkItem(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/assignWorkItem"
+      body: "*"
+    };
+  }
+  // [免权限] 开始本人任务
+  rpc StartWorkItem(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/startWorkItem"
+      body: "*"
+    };
+  }
+  // [免权限] 标明阻塞或解除
+  rpc BlockWorkItem(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/blockWorkItem"
+      body: "*"
+    };
+  }
+  // [免权限] 录入任务结果
+  rpc CompleteWorkItem(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/completeWorkItem"
+      body: "*"
+    };
+  }
+  // [免权限] 取消任务
+  rpc CancelWorkItem(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/cancelWorkItem"
+      body: "*"
+    };
+  }
+  // [免权限] 重开执行轮次
+  rpc ReopenWorkItem(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/reopenWorkItem"
+      body: "*"
+    };
+  }
+  // [免权限] 登记任务依赖
+  rpc BindDependency(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/bindDependency"
+      body: "*"
+    };
+  }
+  // [免权限] 解除任务依赖
+  rpc UnbindDependency(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/unbindDependency"
+      body: "*"
+    };
+  }
+  // [免权限] 规划阶段
+  rpc CreatePhase(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/createPhase"
+      body: "*"
+    };
+  }
+  // [免权限] 开始阶段
+  rpc StartPhase(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/startPhase"
+      body: "*"
+    };
+  }
+  // [免权限] 结束或取消阶段
+  rpc FinishPhase(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/finishPhase"
+      body: "*"
+    };
+  }
+  // [免权限] 规划关键事件
+  rpc PlanMilestone(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/planMilestone"
+      body: "*"
+    };
+  }
+  // [免权限] 确认关键事件达成
+  rpc RecordMilestone(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/recordMilestone"
+      body: "*"
+    };
+  }
+  // [免权限] 取消关键事件
+  rpc CancelMilestone(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/cancelMilestone"
+      body: "*"
+    };
+  }
+  // [免权限] 建立交付要求
+  rpc CreateDeliverable(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/createDeliverable"
+      body: "*"
+    };
+  }
+  // [免权限] 调整交付内容与职责
+  rpc UpdateDeliverable(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/updateDeliverable"
+      body: "*"
+    };
+  }
+  // [免权限] 关联或解除任务与交付
+  rpc LinkTaskToDeliverable(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/linkTaskToDeliverable"
+      body: "*"
+    };
+  }
+  // [免权限] 提交本轮交付
+  rpc SubmitDeliverable(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/submitDeliverable"
+      body: "*"
+    };
+  }
+  // [免权限] 撤回本轮交付
+  rpc WithdrawSubmission(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/withdrawSubmission"
+      body: "*"
+    };
+  }
+  // [免权限] 验收通过或退回
+  rpc DecideDeliverable(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/decideDeliverable"
+      body: "*"
+    };
+  }
+  // [免权限] 确认或退回自主交付
+  rpc ConfirmSelfManagedDelivery(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/confirmSelfManagedDelivery"
+      body: "*"
+    };
+  }
+  // [免权限] 重开交付
+  rpc ReopenDeliverable(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/reopenDeliverable"
+      body: "*"
+    };
+  }
+  // [免权限] 按范围决定取消交付
+  rpc CancelDeliverable(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/cancelDeliverable"
+      body: "*"
+    };
+  }
+  // [免权限] 移交或确认接收
+  rpc RecordHandover(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/recordHandover"
+      body: "*"
+    };
+  }
+  // [免权限] 登记风险或问题
+  rpc ReportConcern(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/reportConcern"
+      body: "*"
+    };
+  }
+  // [免权限] 更新处置状态
+  rpc UpdateConcern(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/updateConcern"
+      body: "*"
+    };
+  }
+  // [免权限] 记录进展或决定
+  rpc RecordProgress(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/recordProgress"
+      body: "*"
+    };
+  }
+  // [免权限] 固化私有证据
+  rpc AttachFile(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/attachFile"
+      body: "*"
+    };
+  }
+  // [免权限] 开放项目或任务讨论
+  rpc EnableDiscussion(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/enableDiscussion"
+      body: "*"
+    };
+  }
+  // [免权限] 发表讨论
+  rpc PostComment(ProjectCommand) returns (ActionResult) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/postComment"
+      body: "*"
+    };
+  }
+  // [免权限] 获取短时下载地址
+  rpc DownloadAttachment(ProjectQuery) returns (FileTicket) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/downloadAttachment"
+      body: "*"
+    };
+  }
+  // [免权限] 获取附件上传凭证
+  rpc UploadTicket(ProjectQuery) returns (FileTicket) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/uploadTicket"
+      body: "*"
+    };
+  }
+  // [免权限] 阅读讨论
+  rpc ListComments(ProjectQuery) returns (CommentList) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/listComments"
+      body: "*"
+    };
+  }
+  // [免权限] 根据目标提出计划建议
+  rpc PreviewPlan(ProjectQuery) returns (Suggestion) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/previewPlan"
+      body: "*"
+    };
+  }
+  // [免权限] 根据事实起草进展
+  rpc DraftProgress(ProjectQuery) returns (Suggestion) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/draftProgress"
+      body: "*"
+    };
+  }
+  // [免权限] 按可见项目事实回答问题
+  rpc AskProject(ProjectQuery) returns (Suggestion) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/askProject"
+      body: "*"
+    };
+  }
+}

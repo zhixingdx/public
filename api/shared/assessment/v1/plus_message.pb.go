@@ -5596,8 +5596,13 @@ type PublicationReceipt struct {
 	State         string                 `protobuf:"bytes,5,opt,name=state,proto3" json:"state,omitempty"`
 	Applied       bool                   `protobuf:"varint,6,opt,name=applied,proto3" json:"applied,omitempty"`
 	ErrorCode     string                 `protobuf:"bytes,7,opt,name=errorCode,proto3" json:"errorCode,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	// 审批结论与来源执行分别投影，state 保留来源综合进度。
+	ApprovalState     string `protobuf:"bytes,8,opt,name=approvalState,proto3" json:"approvalState,omitempty"`
+	ExecutionState    string `protobuf:"bytes,9,opt,name=executionState,proto3" json:"executionState,omitempty"`
+	ExecutionRevision int64  `protobuf:"varint,10,opt,name=executionRevision,proto3" json:"executionRevision,omitempty"`
+	DecisionID        string `protobuf:"bytes,11,opt,name=decisionID,proto3" json:"decisionID,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *PublicationReceipt) Reset() {
@@ -5675,6 +5680,34 @@ func (x *PublicationReceipt) GetApplied() bool {
 func (x *PublicationReceipt) GetErrorCode() string {
 	if x != nil {
 		return x.ErrorCode
+	}
+	return ""
+}
+
+func (x *PublicationReceipt) GetApprovalState() string {
+	if x != nil {
+		return x.ApprovalState
+	}
+	return ""
+}
+
+func (x *PublicationReceipt) GetExecutionState() string {
+	if x != nil {
+		return x.ExecutionState
+	}
+	return ""
+}
+
+func (x *PublicationReceipt) GetExecutionRevision() int64 {
+	if x != nil {
+		return x.ExecutionRevision
+	}
+	return 0
+}
+
+func (x *PublicationReceipt) GetDecisionID() string {
+	if x != nil {
+		return x.DecisionID
 	}
 	return ""
 }
@@ -14858,7 +14891,7 @@ const file_shared_assessment_v1_plus_message_proto_rawDesc = "" +
 	"\rapplicationID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\rapplicationID\x12\x18\n" +
 	"\aattempt\x18\x02 \x01(\x03R\aattempt\x12\x1a\n" +
 	"\bsequence\x18\x03 \x01(\x03R\bsequence\x12&\n" +
-	"\tcommandID\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\tcommandID\"\xf5\x01\n" +
+	"\tcommandID\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\tcommandID\"\x91\x03\n" +
 	"\x12PublicationReceipt\x12-\n" +
 	"\rapplicationID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\rapplicationID\x12\x18\n" +
 	"\x02id\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x02id\x12\x18\n" +
@@ -14866,7 +14899,14 @@ const file_shared_assessment_v1_plus_message_proto_rawDesc = "" +
 	"\bsequence\x18\x04 \x01(\x03R\bsequence\x12\x1e\n" +
 	"\x05state\x18\x05 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x05state\x12\x18\n" +
 	"\aapplied\x18\x06 \x01(\bR\aapplied\x12&\n" +
-	"\terrorCode\x18\a \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\terrorCode\"\xec\x01\n" +
+	"\terrorCode\x18\a \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\terrorCode\x12$\n" +
+	"\rapprovalState\x18\b \x01(\tR\rapprovalState\x12&\n" +
+	"\x0eexecutionState\x18\t \x01(\tR\x0eexecutionState\x12,\n" +
+	"\x11executionRevision\x18\n" +
+	" \x01(\x03R\x11executionRevision\x12\x1e\n" +
+	"\n" +
+	"decisionID\x18\v \x01(\tR\n" +
+	"decisionID\"\xec\x01\n" +
 	"\rMistakePolicy\x12&\n" +
 	"\x0eincludePartial\x18\x01 \x01(\bR\x0eincludePartial\x12,\n" +
 	"\x11includeUnanswered\x18\x02 \x01(\bR\x11includeUnanswered\x12$\n" +

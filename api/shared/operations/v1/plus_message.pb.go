@@ -3145,14 +3145,19 @@ func (x *OpportunityPublishRequest) GetIdentityCodes() []string {
 }
 
 type OpportunityProgress struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	State         string                 `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`
-	CommandID     string                 `protobuf:"bytes,3,opt,name=commandID,proto3" json:"commandID,omitempty"`
-	InstanceID    string                 `protobuf:"bytes,4,opt,name=instanceID,proto3" json:"instanceID,omitempty"`
-	VersionID     string                 `protobuf:"bytes,5,opt,name=versionID,proto3" json:"versionID,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	Id         string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	State      string                 `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`
+	CommandID  string                 `protobuf:"bytes,3,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	InstanceID string                 `protobuf:"bytes,4,opt,name=instanceID,proto3" json:"instanceID,omitempty"`
+	VersionID  string                 `protobuf:"bytes,5,opt,name=versionID,proto3" json:"versionID,omitempty"`
+	// 审批结论与来源执行分别投影，state 保留来源综合进度。
+	ApprovalState     string `protobuf:"bytes,6,opt,name=approvalState,proto3" json:"approvalState,omitempty"`
+	ExecutionState    string `protobuf:"bytes,7,opt,name=executionState,proto3" json:"executionState,omitempty"`
+	ExecutionRevision int64  `protobuf:"varint,8,opt,name=executionRevision,proto3" json:"executionRevision,omitempty"`
+	DecisionID        string `protobuf:"bytes,9,opt,name=decisionID,proto3" json:"decisionID,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *OpportunityProgress) Reset() {
@@ -3216,6 +3221,34 @@ func (x *OpportunityProgress) GetInstanceID() string {
 func (x *OpportunityProgress) GetVersionID() string {
 	if x != nil {
 		return x.VersionID
+	}
+	return ""
+}
+
+func (x *OpportunityProgress) GetApprovalState() string {
+	if x != nil {
+		return x.ApprovalState
+	}
+	return ""
+}
+
+func (x *OpportunityProgress) GetExecutionState() string {
+	if x != nil {
+		return x.ExecutionState
+	}
+	return ""
+}
+
+func (x *OpportunityProgress) GetExecutionRevision() int64 {
+	if x != nil {
+		return x.ExecutionRevision
+	}
+	return 0
+}
+
+func (x *OpportunityProgress) GetDecisionID() string {
+	if x != nil {
+		return x.DecisionID
 	}
 	return ""
 }
@@ -4477,7 +4510,7 @@ const file_shared_operations_v1_plus_message_proto_rawDesc = "" +
 	"\x0fvisibilityScope\x18\x05 \x01(\tB$\xbaH!r\x1fR\x04noneR\binternalR\x05crossR\x06publicR\x0fvisibilityScope\x12:\n" +
 	"\x0evisibleTenants\x18\x06 \x03(\tB\x12\xbaH\x0f\x92\x01\f\x102\x18\x01\"\x06r\x04 \x01(?R\x0evisibleTenants\x12I\n" +
 	"\vmemberScope\x18\a \x01(\tB'\xbaH$r\"R\x04noneR\binternalR\bidentityR\x06publicR\vmemberScope\x128\n" +
-	"\ridentityCodes\x18\b \x03(\tB\x12\xbaH\x0f\x92\x01\f\x102\x18\x01\"\x06r\x04 \x01(?R\ridentityCodes\"\x97\x01\n" +
+	"\ridentityCodes\x18\b \x03(\tB\x12\xbaH\x0f\x92\x01\f\x102\x18\x01\"\x06r\x04 \x01(?R\ridentityCodes\"\xb3\x02\n" +
 	"\x13OpportunityProgress\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05state\x18\x02 \x01(\tR\x05state\x12\x1c\n" +
@@ -4485,7 +4518,13 @@ const file_shared_operations_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
 	"instanceID\x18\x04 \x01(\tR\n" +
 	"instanceID\x12\x1c\n" +
-	"\tversionID\x18\x05 \x01(\tR\tversionID\"\x9f\v\n" +
+	"\tversionID\x18\x05 \x01(\tR\tversionID\x12$\n" +
+	"\rapprovalState\x18\x06 \x01(\tR\rapprovalState\x12&\n" +
+	"\x0eexecutionState\x18\a \x01(\tR\x0eexecutionState\x12,\n" +
+	"\x11executionRevision\x18\b \x01(\x03R\x11executionRevision\x12\x1e\n" +
+	"\n" +
+	"decisionID\x18\t \x01(\tR\n" +
+	"decisionID\"\x9f\v\n" +
 	"\x0fOpportunityView\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
 	"\btenantID\x18\x02 \x01(\tR\btenantID\x12\x1c\n" +

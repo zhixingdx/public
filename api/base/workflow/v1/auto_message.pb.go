@@ -28,6 +28,498 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type BindingDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 受信租户
+	BusinessTenantID string `protobuf:"bytes,2,opt,name=businessTenantID,proto3" json:"businessTenantID,omitempty"`
+	// 业务渠道
+	Realm string `protobuf:"bytes,3,opt,name=realm,proto3" json:"realm,omitempty"`
+	// 受信调用方
+	CallerService string `protobuf:"bytes,4,opt,name=callerService,proto3" json:"callerService,omitempty"`
+	// 来源资源的不可变版本
+	ResourceVersionID string `protobuf:"bytes,5,opt,name=resourceVersionID,proto3" json:"resourceVersionID,omitempty"`
+	// 规范化文档摘要
+	SourceHash string `protobuf:"bytes,6,opt,name=sourceHash,proto3" json:"sourceHash,omitempty"`
+	// 编译产物摘要
+	ContentHash string `protobuf:"bytes,7,opt,name=contentHash,proto3" json:"contentHash,omitempty"`
+	// 规范化的 Open Workflow 文档
+	Source *structpb.Struct `protobuf:"bytes,8,opt,name=source,proto3" json:"source,omitempty"`
+	// 编译器、运行约束与节点版本快照
+	Compiled *structpb.Struct `protobuf:"bytes,9,opt,name=compiled,proto3" json:"compiled,omitempty"`
+	// 创建时间
+	CreateTime    int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BindingDetailReply) Reset() {
+	*x = BindingDetailReply{}
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BindingDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BindingDetailReply) ProtoMessage() {}
+
+func (x *BindingDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BindingDetailReply.ProtoReflect.Descriptor instead.
+func (*BindingDetailReply) Descriptor() ([]byte, []int) {
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *BindingDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *BindingDetailReply) GetBusinessTenantID() string {
+	if x != nil {
+		return x.BusinessTenantID
+	}
+	return ""
+}
+
+func (x *BindingDetailReply) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *BindingDetailReply) GetCallerService() string {
+	if x != nil {
+		return x.CallerService
+	}
+	return ""
+}
+
+func (x *BindingDetailReply) GetResourceVersionID() string {
+	if x != nil {
+		return x.ResourceVersionID
+	}
+	return ""
+}
+
+func (x *BindingDetailReply) GetSourceHash() string {
+	if x != nil {
+		return x.SourceHash
+	}
+	return ""
+}
+
+func (x *BindingDetailReply) GetContentHash() string {
+	if x != nil {
+		return x.ContentHash
+	}
+	return ""
+}
+
+func (x *BindingDetailReply) GetSource() *structpb.Struct {
+	if x != nil {
+		return x.Source
+	}
+	return nil
+}
+
+func (x *BindingDetailReply) GetCompiled() *structpb.Struct {
+	if x != nil {
+		return x.Compiled
+	}
+	return nil
+}
+
+func (x *BindingDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+type BindingMultiReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*BindingDetailReply  `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BindingMultiReply) Reset() {
+	*x = BindingMultiReply{}
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BindingMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BindingMultiReply) ProtoMessage() {}
+
+func (x *BindingMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BindingMultiReply.ProtoReflect.Descriptor instead.
+func (*BindingMultiReply) Descriptor() ([]byte, []int) {
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *BindingMultiReply) GetData() []*BindingDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type BindingRowsItem struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 受信租户
+	BusinessTenantID string `protobuf:"bytes,2,opt,name=businessTenantID,proto3" json:"businessTenantID,omitempty"`
+	// 业务渠道
+	Realm string `protobuf:"bytes,3,opt,name=realm,proto3" json:"realm,omitempty"`
+	// 受信调用方
+	CallerService string `protobuf:"bytes,4,opt,name=callerService,proto3" json:"callerService,omitempty"`
+	// 来源资源的不可变版本
+	ResourceVersionID string `protobuf:"bytes,5,opt,name=resourceVersionID,proto3" json:"resourceVersionID,omitempty"`
+	// 规范化文档摘要
+	SourceHash string `protobuf:"bytes,6,opt,name=sourceHash,proto3" json:"sourceHash,omitempty"`
+	// 编译产物摘要
+	ContentHash string `protobuf:"bytes,7,opt,name=contentHash,proto3" json:"contentHash,omitempty"`
+	// 创建时间
+	CreateTime    int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BindingRowsItem) Reset() {
+	*x = BindingRowsItem{}
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BindingRowsItem) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BindingRowsItem) ProtoMessage() {}
+
+func (x *BindingRowsItem) ProtoReflect() protoreflect.Message {
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BindingRowsItem.ProtoReflect.Descriptor instead.
+func (*BindingRowsItem) Descriptor() ([]byte, []int) {
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *BindingRowsItem) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *BindingRowsItem) GetBusinessTenantID() string {
+	if x != nil {
+		return x.BusinessTenantID
+	}
+	return ""
+}
+
+func (x *BindingRowsItem) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *BindingRowsItem) GetCallerService() string {
+	if x != nil {
+		return x.CallerService
+	}
+	return ""
+}
+
+func (x *BindingRowsItem) GetResourceVersionID() string {
+	if x != nil {
+		return x.ResourceVersionID
+	}
+	return ""
+}
+
+func (x *BindingRowsItem) GetSourceHash() string {
+	if x != nil {
+		return x.SourceHash
+	}
+	return ""
+}
+
+func (x *BindingRowsItem) GetContentHash() string {
+	if x != nil {
+		return x.ContentHash
+	}
+	return ""
+}
+
+func (x *BindingRowsItem) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+type BindingRowsReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*BindingRowsItem     `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BindingRowsReply) Reset() {
+	*x = BindingRowsReply{}
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BindingRowsReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BindingRowsReply) ProtoMessage() {}
+
+func (x *BindingRowsReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BindingRowsReply.ProtoReflect.Descriptor instead.
+func (*BindingRowsReply) Descriptor() ([]byte, []int) {
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *BindingRowsReply) GetData() []*BindingRowsItem {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type BindingListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*BindingRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BindingListReply) Reset() {
+	*x = BindingListReply{}
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BindingListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BindingListReply) ProtoMessage() {}
+
+func (x *BindingListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BindingListReply.ProtoReflect.Descriptor instead.
+func (*BindingListReply) Descriptor() ([]byte, []int) {
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *BindingListReply) GetData() []*BindingRowsItem {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *BindingListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *BindingListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *BindingListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *BindingListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneBindingRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneBindingRequest) Reset() {
+	*x = OneBindingRequest{}
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneBindingRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneBindingRequest) ProtoMessage() {}
+
+func (x *OneBindingRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneBindingRequest.ProtoReflect.Descriptor instead.
+func (*OneBindingRequest) Descriptor() ([]byte, []int) {
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *OneBindingRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiBindingRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiBindingRequest) Reset() {
+	*x = MultiBindingRequest{}
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiBindingRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiBindingRequest) ProtoMessage() {}
+
+func (x *MultiBindingRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiBindingRequest.ProtoReflect.Descriptor instead.
+func (*MultiBindingRequest) Descriptor() ([]byte, []int) {
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *MultiBindingRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
 type DefinitionDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -60,7 +552,7 @@ type DefinitionDetailReply struct {
 
 func (x *DefinitionDetailReply) Reset() {
 	*x = DefinitionDetailReply{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[0]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -72,7 +564,7 @@ func (x *DefinitionDetailReply) String() string {
 func (*DefinitionDetailReply) ProtoMessage() {}
 
 func (x *DefinitionDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[0]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -85,7 +577,7 @@ func (x *DefinitionDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DefinitionDetailReply.ProtoReflect.Descriptor instead.
 func (*DefinitionDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{0}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *DefinitionDetailReply) GetId() string {
@@ -181,7 +673,7 @@ type DefinitionMultiReply struct {
 
 func (x *DefinitionMultiReply) Reset() {
 	*x = DefinitionMultiReply{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[1]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -193,7 +685,7 @@ func (x *DefinitionMultiReply) String() string {
 func (*DefinitionMultiReply) ProtoMessage() {}
 
 func (x *DefinitionMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[1]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -206,7 +698,7 @@ func (x *DefinitionMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DefinitionMultiReply.ProtoReflect.Descriptor instead.
 func (*DefinitionMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{1}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *DefinitionMultiReply) GetData() []*DefinitionDetailReply {
@@ -248,7 +740,7 @@ type DefinitionRowsItem struct {
 
 func (x *DefinitionRowsItem) Reset() {
 	*x = DefinitionRowsItem{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[2]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -260,7 +752,7 @@ func (x *DefinitionRowsItem) String() string {
 func (*DefinitionRowsItem) ProtoMessage() {}
 
 func (x *DefinitionRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[2]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -273,7 +765,7 @@ func (x *DefinitionRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DefinitionRowsItem.ProtoReflect.Descriptor instead.
 func (*DefinitionRowsItem) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{2}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *DefinitionRowsItem) GetId() string {
@@ -369,7 +861,7 @@ type DefinitionRowsReply struct {
 
 func (x *DefinitionRowsReply) Reset() {
 	*x = DefinitionRowsReply{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[3]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -381,7 +873,7 @@ func (x *DefinitionRowsReply) String() string {
 func (*DefinitionRowsReply) ProtoMessage() {}
 
 func (x *DefinitionRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[3]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -394,7 +886,7 @@ func (x *DefinitionRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DefinitionRowsReply.ProtoReflect.Descriptor instead.
 func (*DefinitionRowsReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{3}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *DefinitionRowsReply) GetData() []*DefinitionRowsItem {
@@ -422,7 +914,7 @@ type DefinitionListReply struct {
 
 func (x *DefinitionListReply) Reset() {
 	*x = DefinitionListReply{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[4]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -434,7 +926,7 @@ func (x *DefinitionListReply) String() string {
 func (*DefinitionListReply) ProtoMessage() {}
 
 func (x *DefinitionListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[4]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -447,7 +939,7 @@ func (x *DefinitionListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DefinitionListReply.ProtoReflect.Descriptor instead.
 func (*DefinitionListReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{4}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *DefinitionListReply) GetData() []*DefinitionRowsItem {
@@ -495,7 +987,7 @@ type OneDefinitionRequest struct {
 
 func (x *OneDefinitionRequest) Reset() {
 	*x = OneDefinitionRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[5]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -507,7 +999,7 @@ func (x *OneDefinitionRequest) String() string {
 func (*OneDefinitionRequest) ProtoMessage() {}
 
 func (x *OneDefinitionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[5]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -520,7 +1012,7 @@ func (x *OneDefinitionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneDefinitionRequest.ProtoReflect.Descriptor instead.
 func (*OneDefinitionRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{5}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *OneDefinitionRequest) GetId() string {
@@ -539,7 +1031,7 @@ type MultiDefinitionRequest struct {
 
 func (x *MultiDefinitionRequest) Reset() {
 	*x = MultiDefinitionRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[6]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -551,7 +1043,7 @@ func (x *MultiDefinitionRequest) String() string {
 func (*MultiDefinitionRequest) ProtoMessage() {}
 
 func (x *MultiDefinitionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[6]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -564,7 +1056,7 @@ func (x *MultiDefinitionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiDefinitionRequest.ProtoReflect.Descriptor instead.
 func (*MultiDefinitionRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{6}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *MultiDefinitionRequest) GetIds() []string {
@@ -642,7 +1134,7 @@ type QueryDefinitionRequest struct {
 
 func (x *QueryDefinitionRequest) Reset() {
 	*x = QueryDefinitionRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[7]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -654,7 +1146,7 @@ func (x *QueryDefinitionRequest) String() string {
 func (*QueryDefinitionRequest) ProtoMessage() {}
 
 func (x *QueryDefinitionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[7]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -667,7 +1159,7 @@ func (x *QueryDefinitionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryDefinitionRequest.ProtoReflect.Descriptor instead.
 func (*QueryDefinitionRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{7}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *QueryDefinitionRequest) GetId() string {
@@ -948,7 +1440,7 @@ type ListDefinitionRequest struct {
 
 func (x *ListDefinitionRequest) Reset() {
 	*x = ListDefinitionRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[8]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -960,7 +1452,7 @@ func (x *ListDefinitionRequest) String() string {
 func (*ListDefinitionRequest) ProtoMessage() {}
 
 func (x *ListDefinitionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[8]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -973,7 +1465,7 @@ func (x *ListDefinitionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDefinitionRequest.ProtoReflect.Descriptor instead.
 func (*ListDefinitionRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{8}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *ListDefinitionRequest) GetId() string {
@@ -1188,7 +1680,7 @@ func (x *ListDefinitionRequest) GetSortOrder() []*v1.SortOrder {
 
 type DefinitionDraftInput struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// [必填] Serverless Workflow DSL 1.0 规范化 JSON
+	// [必填] Open Workflow DSL 1.1.0 规范化 JSON
 	Content *structpb.Struct `protobuf:"bytes,36,opt,name=content,proto3" json:"content,omitempty"`
 	// 默认超时时间（秒），0 表示不限制
 	DefaultTimeout *int32 `protobuf:"varint,40,opt,name=defaultTimeout,proto3,oneof" json:"defaultTimeout,omitempty"`
@@ -1208,7 +1700,7 @@ type DefinitionDraftInput struct {
 
 func (x *DefinitionDraftInput) Reset() {
 	*x = DefinitionDraftInput{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[9]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1220,7 +1712,7 @@ func (x *DefinitionDraftInput) String() string {
 func (*DefinitionDraftInput) ProtoMessage() {}
 
 func (x *DefinitionDraftInput) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[9]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1233,7 +1725,7 @@ func (x *DefinitionDraftInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DefinitionDraftInput.ProtoReflect.Descriptor instead.
 func (*DefinitionDraftInput) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{9}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *DefinitionDraftInput) GetContent() *structpb.Struct {
@@ -1301,7 +1793,7 @@ type AddDefinitionRequest struct {
 
 func (x *AddDefinitionRequest) Reset() {
 	*x = AddDefinitionRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[10]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1313,7 +1805,7 @@ func (x *AddDefinitionRequest) String() string {
 func (*AddDefinitionRequest) ProtoMessage() {}
 
 func (x *AddDefinitionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[10]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1326,7 +1818,7 @@ func (x *AddDefinitionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddDefinitionRequest.ProtoReflect.Descriptor instead.
 func (*AddDefinitionRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{10}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *AddDefinitionRequest) GetNamespace() string {
@@ -1368,7 +1860,7 @@ type AddDefinitionDraftRequest struct {
 
 func (x *AddDefinitionDraftRequest) Reset() {
 	*x = AddDefinitionDraftRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[11]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1380,7 +1872,7 @@ func (x *AddDefinitionDraftRequest) String() string {
 func (*AddDefinitionDraftRequest) ProtoMessage() {}
 
 func (x *AddDefinitionDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[11]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1393,7 +1885,7 @@ func (x *AddDefinitionDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddDefinitionDraftRequest.ProtoReflect.Descriptor instead.
 func (*AddDefinitionDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{11}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *AddDefinitionDraftRequest) GetId() string {
@@ -1428,7 +1920,7 @@ type EditDefinitionDraftRequest struct {
 
 func (x *EditDefinitionDraftRequest) Reset() {
 	*x = EditDefinitionDraftRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[12]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1440,7 +1932,7 @@ func (x *EditDefinitionDraftRequest) String() string {
 func (*EditDefinitionDraftRequest) ProtoMessage() {}
 
 func (x *EditDefinitionDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[12]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1453,7 +1945,7 @@ func (x *EditDefinitionDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditDefinitionDraftRequest.ProtoReflect.Descriptor instead.
 func (*EditDefinitionDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{12}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *EditDefinitionDraftRequest) GetId() string {
@@ -1487,7 +1979,7 @@ type PublishDefinitionDraftRequest struct {
 
 func (x *PublishDefinitionDraftRequest) Reset() {
 	*x = PublishDefinitionDraftRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[13]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1499,7 +1991,7 @@ func (x *PublishDefinitionDraftRequest) String() string {
 func (*PublishDefinitionDraftRequest) ProtoMessage() {}
 
 func (x *PublishDefinitionDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[13]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1512,7 +2004,7 @@ func (x *PublishDefinitionDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublishDefinitionDraftRequest.ProtoReflect.Descriptor instead.
 func (*PublishDefinitionDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{13}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *PublishDefinitionDraftRequest) GetId() string {
@@ -1539,7 +2031,7 @@ type DelDefinitionDraftRequest struct {
 
 func (x *DelDefinitionDraftRequest) Reset() {
 	*x = DelDefinitionDraftRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[14]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1551,7 +2043,7 @@ func (x *DelDefinitionDraftRequest) String() string {
 func (*DelDefinitionDraftRequest) ProtoMessage() {}
 
 func (x *DelDefinitionDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[14]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1564,7 +2056,7 @@ func (x *DelDefinitionDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DelDefinitionDraftRequest.ProtoReflect.Descriptor instead.
 func (*DelDefinitionDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{14}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *DelDefinitionDraftRequest) GetId() string {
@@ -1593,7 +2085,7 @@ type ActivateDefinitionVersionRequest struct {
 
 func (x *ActivateDefinitionVersionRequest) Reset() {
 	*x = ActivateDefinitionVersionRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[15]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1605,7 +2097,7 @@ func (x *ActivateDefinitionVersionRequest) String() string {
 func (*ActivateDefinitionVersionRequest) ProtoMessage() {}
 
 func (x *ActivateDefinitionVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[15]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1618,7 +2110,7 @@ func (x *ActivateDefinitionVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivateDefinitionVersionRequest.ProtoReflect.Descriptor instead.
 func (*ActivateDefinitionVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{15}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *ActivateDefinitionVersionRequest) GetId() string {
@@ -1643,7 +2135,7 @@ type DefinitionVersionDetailReply struct {
 	DefinitionID string `protobuf:"bytes,2,opt,name=definitionID,proto3" json:"definitionID,omitempty"`
 	// 工作流说明
 	Description *string `protobuf:"bytes,35,opt,name=description,proto3,oneof" json:"description,omitempty"`
-	// Serverless Workflow DSL 1.0 规范化 JSON
+	// Open Workflow DSL 1.1.0 规范化 JSON
 	Content *structpb.Struct `protobuf:"bytes,36,opt,name=content,proto3" json:"content,omitempty"`
 	// 定义归属服务，仅用于治理展示
 	OwnerService *string `protobuf:"bytes,38,opt,name=ownerService,proto3,oneof" json:"ownerService,omitempty"`
@@ -1679,7 +2171,7 @@ type DefinitionVersionDetailReply struct {
 
 func (x *DefinitionVersionDetailReply) Reset() {
 	*x = DefinitionVersionDetailReply{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[16]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1691,7 +2183,7 @@ func (x *DefinitionVersionDetailReply) String() string {
 func (*DefinitionVersionDetailReply) ProtoMessage() {}
 
 func (x *DefinitionVersionDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[16]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1704,7 +2196,7 @@ func (x *DefinitionVersionDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DefinitionVersionDetailReply.ProtoReflect.Descriptor instead.
 func (*DefinitionVersionDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{16}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *DefinitionVersionDetailReply) GetId() string {
@@ -1842,7 +2334,7 @@ type DefinitionVersionMultiReply struct {
 
 func (x *DefinitionVersionMultiReply) Reset() {
 	*x = DefinitionVersionMultiReply{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[17]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1854,7 +2346,7 @@ func (x *DefinitionVersionMultiReply) String() string {
 func (*DefinitionVersionMultiReply) ProtoMessage() {}
 
 func (x *DefinitionVersionMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[17]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1867,7 +2359,7 @@ func (x *DefinitionVersionMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DefinitionVersionMultiReply.ProtoReflect.Descriptor instead.
 func (*DefinitionVersionMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{17}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *DefinitionVersionMultiReply) GetData() []*DefinitionVersionDetailReply {
@@ -1917,7 +2409,7 @@ type DefinitionVersionRowsItem struct {
 
 func (x *DefinitionVersionRowsItem) Reset() {
 	*x = DefinitionVersionRowsItem{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[18]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1929,7 +2421,7 @@ func (x *DefinitionVersionRowsItem) String() string {
 func (*DefinitionVersionRowsItem) ProtoMessage() {}
 
 func (x *DefinitionVersionRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[18]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1942,7 +2434,7 @@ func (x *DefinitionVersionRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DefinitionVersionRowsItem.ProtoReflect.Descriptor instead.
 func (*DefinitionVersionRowsItem) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{18}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *DefinitionVersionRowsItem) GetId() string {
@@ -2066,7 +2558,7 @@ type DefinitionVersionRowsReply struct {
 
 func (x *DefinitionVersionRowsReply) Reset() {
 	*x = DefinitionVersionRowsReply{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[19]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2078,7 +2570,7 @@ func (x *DefinitionVersionRowsReply) String() string {
 func (*DefinitionVersionRowsReply) ProtoMessage() {}
 
 func (x *DefinitionVersionRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[19]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2091,7 +2583,7 @@ func (x *DefinitionVersionRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DefinitionVersionRowsReply.ProtoReflect.Descriptor instead.
 func (*DefinitionVersionRowsReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{19}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *DefinitionVersionRowsReply) GetData() []*DefinitionVersionRowsItem {
@@ -2119,7 +2611,7 @@ type DefinitionVersionListReply struct {
 
 func (x *DefinitionVersionListReply) Reset() {
 	*x = DefinitionVersionListReply{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[20]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2131,7 +2623,7 @@ func (x *DefinitionVersionListReply) String() string {
 func (*DefinitionVersionListReply) ProtoMessage() {}
 
 func (x *DefinitionVersionListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[20]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2144,7 +2636,7 @@ func (x *DefinitionVersionListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DefinitionVersionListReply.ProtoReflect.Descriptor instead.
 func (*DefinitionVersionListReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{20}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *DefinitionVersionListReply) GetData() []*DefinitionVersionRowsItem {
@@ -2192,7 +2684,7 @@ type OneDefinitionVersionRequest struct {
 
 func (x *OneDefinitionVersionRequest) Reset() {
 	*x = OneDefinitionVersionRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[21]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2204,7 +2696,7 @@ func (x *OneDefinitionVersionRequest) String() string {
 func (*OneDefinitionVersionRequest) ProtoMessage() {}
 
 func (x *OneDefinitionVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[21]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2217,7 +2709,7 @@ func (x *OneDefinitionVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneDefinitionVersionRequest.ProtoReflect.Descriptor instead.
 func (*OneDefinitionVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{21}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *OneDefinitionVersionRequest) GetId() string {
@@ -2236,7 +2728,7 @@ type MultiDefinitionVersionRequest struct {
 
 func (x *MultiDefinitionVersionRequest) Reset() {
 	*x = MultiDefinitionVersionRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[22]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2248,7 +2740,7 @@ func (x *MultiDefinitionVersionRequest) String() string {
 func (*MultiDefinitionVersionRequest) ProtoMessage() {}
 
 func (x *MultiDefinitionVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[22]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2261,7 +2753,7 @@ func (x *MultiDefinitionVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiDefinitionVersionRequest.ProtoReflect.Descriptor instead.
 func (*MultiDefinitionVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{22}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *MultiDefinitionVersionRequest) GetIds() []string {
@@ -2387,7 +2879,7 @@ type QueryDefinitionVersionRequest struct {
 
 func (x *QueryDefinitionVersionRequest) Reset() {
 	*x = QueryDefinitionVersionRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[23]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2399,7 +2891,7 @@ func (x *QueryDefinitionVersionRequest) String() string {
 func (*QueryDefinitionVersionRequest) ProtoMessage() {}
 
 func (x *QueryDefinitionVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[23]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2412,7 +2904,7 @@ func (x *QueryDefinitionVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryDefinitionVersionRequest.ProtoReflect.Descriptor instead.
 func (*QueryDefinitionVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{23}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *QueryDefinitionVersionRequest) GetId() string {
@@ -2909,7 +3401,7 @@ type ListDefinitionVersionRequest struct {
 
 func (x *ListDefinitionVersionRequest) Reset() {
 	*x = ListDefinitionVersionRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[24]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2921,7 +3413,7 @@ func (x *ListDefinitionVersionRequest) String() string {
 func (*ListDefinitionVersionRequest) ProtoMessage() {}
 
 func (x *ListDefinitionVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[24]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2934,7 +3426,7 @@ func (x *ListDefinitionVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDefinitionVersionRequest.ProtoReflect.Descriptor instead.
 func (*ListDefinitionVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{24}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *ListDefinitionVersionRequest) GetId() string {
@@ -3315,6 +3807,328 @@ func (x *ListDefinitionVersionRequest) GetSortOrder() []*v1.SortOrder {
 	return nil
 }
 
+type EventReceiptDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 受信事件来源
+	Source string `protobuf:"bytes,2,opt,name=source,proto3" json:"source,omitempty"`
+	// 来源事件号
+	EventID string `protobuf:"bytes,3,opt,name=eventID,proto3" json:"eventID,omitempty"`
+	// 工作流实例
+	InstanceID string `protobuf:"bytes,4,opt,name=instanceID,proto3" json:"instanceID,omitempty"`
+	// 含租户和运行标识的关联摘要
+	EventHash string `protobuf:"bytes,5,opt,name=eventHash,proto3" json:"eventHash,omitempty"`
+	// Temporal 已持久接收该事件
+	Accepted bool `protobuf:"varint,6,opt,name=accepted,proto3" json:"accepted,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EventReceiptDetailReply) Reset() {
+	*x = EventReceiptDetailReply{}
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EventReceiptDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EventReceiptDetailReply) ProtoMessage() {}
+
+func (x *EventReceiptDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EventReceiptDetailReply.ProtoReflect.Descriptor instead.
+func (*EventReceiptDetailReply) Descriptor() ([]byte, []int) {
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *EventReceiptDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *EventReceiptDetailReply) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
+func (x *EventReceiptDetailReply) GetEventID() string {
+	if x != nil {
+		return x.EventID
+	}
+	return ""
+}
+
+func (x *EventReceiptDetailReply) GetInstanceID() string {
+	if x != nil {
+		return x.InstanceID
+	}
+	return ""
+}
+
+func (x *EventReceiptDetailReply) GetEventHash() string {
+	if x != nil {
+		return x.EventHash
+	}
+	return ""
+}
+
+func (x *EventReceiptDetailReply) GetAccepted() bool {
+	if x != nil {
+		return x.Accepted
+	}
+	return false
+}
+
+func (x *EventReceiptDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *EventReceiptDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+type EventReceiptMultiReply struct {
+	state         protoimpl.MessageState     `protogen:"open.v1"`
+	Data          []*EventReceiptDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EventReceiptMultiReply) Reset() {
+	*x = EventReceiptMultiReply{}
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EventReceiptMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EventReceiptMultiReply) ProtoMessage() {}
+
+func (x *EventReceiptMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EventReceiptMultiReply.ProtoReflect.Descriptor instead.
+func (*EventReceiptMultiReply) Descriptor() ([]byte, []int) {
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *EventReceiptMultiReply) GetData() []*EventReceiptDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type EventReceiptListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*EventReceiptDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EventReceiptListReply) Reset() {
+	*x = EventReceiptListReply{}
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EventReceiptListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EventReceiptListReply) ProtoMessage() {}
+
+func (x *EventReceiptListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EventReceiptListReply.ProtoReflect.Descriptor instead.
+func (*EventReceiptListReply) Descriptor() ([]byte, []int) {
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *EventReceiptListReply) GetData() []*EventReceiptDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *EventReceiptListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *EventReceiptListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *EventReceiptListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *EventReceiptListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneEventReceiptRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneEventReceiptRequest) Reset() {
+	*x = OneEventReceiptRequest{}
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneEventReceiptRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneEventReceiptRequest) ProtoMessage() {}
+
+func (x *OneEventReceiptRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneEventReceiptRequest.ProtoReflect.Descriptor instead.
+func (*OneEventReceiptRequest) Descriptor() ([]byte, []int) {
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *OneEventReceiptRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiEventReceiptRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiEventReceiptRequest) Reset() {
+	*x = MultiEventReceiptRequest{}
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiEventReceiptRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiEventReceiptRequest) ProtoMessage() {}
+
+func (x *MultiEventReceiptRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiEventReceiptRequest.ProtoReflect.Descriptor instead.
+func (*MultiEventReceiptRequest) Descriptor() ([]byte, []int) {
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *MultiEventReceiptRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
 type InstanceDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -3393,7 +4207,7 @@ type InstanceDetailReply struct {
 
 func (x *InstanceDetailReply) Reset() {
 	*x = InstanceDetailReply{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[25]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3405,7 +4219,7 @@ func (x *InstanceDetailReply) String() string {
 func (*InstanceDetailReply) ProtoMessage() {}
 
 func (x *InstanceDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[25]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3418,7 +4232,7 @@ func (x *InstanceDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstanceDetailReply.ProtoReflect.Descriptor instead.
 func (*InstanceDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{25}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *InstanceDetailReply) GetId() string {
@@ -3675,7 +4489,7 @@ type InstanceMultiReply struct {
 
 func (x *InstanceMultiReply) Reset() {
 	*x = InstanceMultiReply{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[26]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3687,7 +4501,7 @@ func (x *InstanceMultiReply) String() string {
 func (*InstanceMultiReply) ProtoMessage() {}
 
 func (x *InstanceMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[26]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3700,7 +4514,7 @@ func (x *InstanceMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstanceMultiReply.ProtoReflect.Descriptor instead.
 func (*InstanceMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{26}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *InstanceMultiReply) GetData() []*InstanceDetailReply {
@@ -3768,7 +4582,7 @@ type InstanceRowsItem struct {
 
 func (x *InstanceRowsItem) Reset() {
 	*x = InstanceRowsItem{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[27]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3780,7 +4594,7 @@ func (x *InstanceRowsItem) String() string {
 func (*InstanceRowsItem) ProtoMessage() {}
 
 func (x *InstanceRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[27]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3793,7 +4607,7 @@ func (x *InstanceRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstanceRowsItem.ProtoReflect.Descriptor instead.
 func (*InstanceRowsItem) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{27}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *InstanceRowsItem) GetId() string {
@@ -3980,7 +4794,7 @@ type InstanceRowsReply struct {
 
 func (x *InstanceRowsReply) Reset() {
 	*x = InstanceRowsReply{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[28]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3992,7 +4806,7 @@ func (x *InstanceRowsReply) String() string {
 func (*InstanceRowsReply) ProtoMessage() {}
 
 func (x *InstanceRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[28]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4005,7 +4819,7 @@ func (x *InstanceRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstanceRowsReply.ProtoReflect.Descriptor instead.
 func (*InstanceRowsReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{28}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *InstanceRowsReply) GetData() []*InstanceRowsItem {
@@ -4033,7 +4847,7 @@ type InstanceListReply struct {
 
 func (x *InstanceListReply) Reset() {
 	*x = InstanceListReply{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[29]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4045,7 +4859,7 @@ func (x *InstanceListReply) String() string {
 func (*InstanceListReply) ProtoMessage() {}
 
 func (x *InstanceListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[29]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4058,7 +4872,7 @@ func (x *InstanceListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstanceListReply.ProtoReflect.Descriptor instead.
 func (*InstanceListReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{29}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *InstanceListReply) GetData() []*InstanceRowsItem {
@@ -4106,7 +4920,7 @@ type OneInstanceRequest struct {
 
 func (x *OneInstanceRequest) Reset() {
 	*x = OneInstanceRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[30]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4118,7 +4932,7 @@ func (x *OneInstanceRequest) String() string {
 func (*OneInstanceRequest) ProtoMessage() {}
 
 func (x *OneInstanceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[30]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4131,7 +4945,7 @@ func (x *OneInstanceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneInstanceRequest.ProtoReflect.Descriptor instead.
 func (*OneInstanceRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{30}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *OneInstanceRequest) GetId() string {
@@ -4150,7 +4964,7 @@ type MultiInstanceRequest struct {
 
 func (x *MultiInstanceRequest) Reset() {
 	*x = MultiInstanceRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[31]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4162,7 +4976,7 @@ func (x *MultiInstanceRequest) String() string {
 func (*MultiInstanceRequest) ProtoMessage() {}
 
 func (x *MultiInstanceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[31]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4175,7 +4989,7 @@ func (x *MultiInstanceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiInstanceRequest.ProtoReflect.Descriptor instead.
 func (*MultiInstanceRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{31}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *MultiInstanceRequest) GetIds() []string {
@@ -4347,7 +5161,7 @@ type QueryInstanceRequest struct {
 
 func (x *QueryInstanceRequest) Reset() {
 	*x = QueryInstanceRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[32]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4359,7 +5173,7 @@ func (x *QueryInstanceRequest) String() string {
 func (*QueryInstanceRequest) ProtoMessage() {}
 
 func (x *QueryInstanceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[32]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4372,7 +5186,7 @@ func (x *QueryInstanceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryInstanceRequest.ProtoReflect.Descriptor instead.
 func (*QueryInstanceRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{32}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *QueryInstanceRequest) GetId() string {
@@ -5076,7 +5890,7 @@ type ListInstanceRequest struct {
 
 func (x *ListInstanceRequest) Reset() {
 	*x = ListInstanceRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[33]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5088,7 +5902,7 @@ func (x *ListInstanceRequest) String() string {
 func (*ListInstanceRequest) ProtoMessage() {}
 
 func (x *ListInstanceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[33]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5101,7 +5915,7 @@ func (x *ListInstanceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInstanceRequest.ProtoReflect.Descriptor instead.
 func (*ListInstanceRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{33}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *ListInstanceRequest) GetId() string {
@@ -5689,7 +6503,7 @@ type InstanceEventDetailReply struct {
 
 func (x *InstanceEventDetailReply) Reset() {
 	*x = InstanceEventDetailReply{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[34]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5701,7 +6515,7 @@ func (x *InstanceEventDetailReply) String() string {
 func (*InstanceEventDetailReply) ProtoMessage() {}
 
 func (x *InstanceEventDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[34]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5714,7 +6528,7 @@ func (x *InstanceEventDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstanceEventDetailReply.ProtoReflect.Descriptor instead.
 func (*InstanceEventDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{34}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *InstanceEventDetailReply) GetId() string {
@@ -5859,7 +6673,7 @@ type InstanceEventMultiReply struct {
 
 func (x *InstanceEventMultiReply) Reset() {
 	*x = InstanceEventMultiReply{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[35]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5871,7 +6685,7 @@ func (x *InstanceEventMultiReply) String() string {
 func (*InstanceEventMultiReply) ProtoMessage() {}
 
 func (x *InstanceEventMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[35]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5884,7 +6698,7 @@ func (x *InstanceEventMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstanceEventMultiReply.ProtoReflect.Descriptor instead.
 func (*InstanceEventMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{35}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *InstanceEventMultiReply) GetData() []*InstanceEventDetailReply {
@@ -5912,7 +6726,7 @@ type InstanceEventListReply struct {
 
 func (x *InstanceEventListReply) Reset() {
 	*x = InstanceEventListReply{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[36]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5924,7 +6738,7 @@ func (x *InstanceEventListReply) String() string {
 func (*InstanceEventListReply) ProtoMessage() {}
 
 func (x *InstanceEventListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[36]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5937,7 +6751,7 @@ func (x *InstanceEventListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InstanceEventListReply.ProtoReflect.Descriptor instead.
 func (*InstanceEventListReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{36}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *InstanceEventListReply) GetData() []*InstanceEventDetailReply {
@@ -5985,7 +6799,7 @@ type OneInstanceEventRequest struct {
 
 func (x *OneInstanceEventRequest) Reset() {
 	*x = OneInstanceEventRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[37]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5997,7 +6811,7 @@ func (x *OneInstanceEventRequest) String() string {
 func (*OneInstanceEventRequest) ProtoMessage() {}
 
 func (x *OneInstanceEventRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[37]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6010,7 +6824,7 @@ func (x *OneInstanceEventRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneInstanceEventRequest.ProtoReflect.Descriptor instead.
 func (*OneInstanceEventRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{37}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *OneInstanceEventRequest) GetId() string {
@@ -6029,7 +6843,7 @@ type MultiInstanceEventRequest struct {
 
 func (x *MultiInstanceEventRequest) Reset() {
 	*x = MultiInstanceEventRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[38]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6041,7 +6855,7 @@ func (x *MultiInstanceEventRequest) String() string {
 func (*MultiInstanceEventRequest) ProtoMessage() {}
 
 func (x *MultiInstanceEventRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[38]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6054,7 +6868,7 @@ func (x *MultiInstanceEventRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiInstanceEventRequest.ProtoReflect.Descriptor instead.
 func (*MultiInstanceEventRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{38}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *MultiInstanceEventRequest) GetIds() []string {
@@ -6178,7 +6992,7 @@ type QueryInstanceEventRequest struct {
 
 func (x *QueryInstanceEventRequest) Reset() {
 	*x = QueryInstanceEventRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[39]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6190,7 +7004,7 @@ func (x *QueryInstanceEventRequest) String() string {
 func (*QueryInstanceEventRequest) ProtoMessage() {}
 
 func (x *QueryInstanceEventRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[39]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6203,7 +7017,7 @@ func (x *QueryInstanceEventRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryInstanceEventRequest.ProtoReflect.Descriptor instead.
 func (*QueryInstanceEventRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{39}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *QueryInstanceEventRequest) GetId() string {
@@ -6691,7 +7505,7 @@ type ListInstanceEventRequest struct {
 
 func (x *ListInstanceEventRequest) Reset() {
 	*x = ListInstanceEventRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[40]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6703,7 +7517,7 @@ func (x *ListInstanceEventRequest) String() string {
 func (*ListInstanceEventRequest) ProtoMessage() {}
 
 func (x *ListInstanceEventRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[40]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6716,7 +7530,7 @@ func (x *ListInstanceEventRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListInstanceEventRequest.ProtoReflect.Descriptor instead.
 func (*ListInstanceEventRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{40}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *ListInstanceEventRequest) GetId() string {
@@ -7120,7 +7934,7 @@ type NodeDetailReply struct {
 
 func (x *NodeDetailReply) Reset() {
 	*x = NodeDetailReply{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[41]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7132,7 +7946,7 @@ func (x *NodeDetailReply) String() string {
 func (*NodeDetailReply) ProtoMessage() {}
 
 func (x *NodeDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[41]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7145,7 +7959,7 @@ func (x *NodeDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeDetailReply.ProtoReflect.Descriptor instead.
 func (*NodeDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{41}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *NodeDetailReply) GetId() string {
@@ -7234,7 +8048,7 @@ type NodeMultiReply struct {
 
 func (x *NodeMultiReply) Reset() {
 	*x = NodeMultiReply{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[42]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7246,7 +8060,7 @@ func (x *NodeMultiReply) String() string {
 func (*NodeMultiReply) ProtoMessage() {}
 
 func (x *NodeMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[42]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7259,7 +8073,7 @@ func (x *NodeMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeMultiReply.ProtoReflect.Descriptor instead.
 func (*NodeMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{42}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *NodeMultiReply) GetData() []*NodeDetailReply {
@@ -7299,7 +8113,7 @@ type NodeRowsItem struct {
 
 func (x *NodeRowsItem) Reset() {
 	*x = NodeRowsItem{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[43]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7311,7 +8125,7 @@ func (x *NodeRowsItem) String() string {
 func (*NodeRowsItem) ProtoMessage() {}
 
 func (x *NodeRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[43]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7324,7 +8138,7 @@ func (x *NodeRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeRowsItem.ProtoReflect.Descriptor instead.
 func (*NodeRowsItem) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{43}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *NodeRowsItem) GetId() string {
@@ -7413,7 +8227,7 @@ type NodeRowsReply struct {
 
 func (x *NodeRowsReply) Reset() {
 	*x = NodeRowsReply{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[44]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7425,7 +8239,7 @@ func (x *NodeRowsReply) String() string {
 func (*NodeRowsReply) ProtoMessage() {}
 
 func (x *NodeRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[44]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7438,7 +8252,7 @@ func (x *NodeRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeRowsReply.ProtoReflect.Descriptor instead.
 func (*NodeRowsReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{44}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *NodeRowsReply) GetData() []*NodeRowsItem {
@@ -7466,7 +8280,7 @@ type NodeListReply struct {
 
 func (x *NodeListReply) Reset() {
 	*x = NodeListReply{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[45]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7478,7 +8292,7 @@ func (x *NodeListReply) String() string {
 func (*NodeListReply) ProtoMessage() {}
 
 func (x *NodeListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[45]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7491,7 +8305,7 @@ func (x *NodeListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeListReply.ProtoReflect.Descriptor instead.
 func (*NodeListReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{45}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *NodeListReply) GetData() []*NodeRowsItem {
@@ -7539,7 +8353,7 @@ type OneNodeRequest struct {
 
 func (x *OneNodeRequest) Reset() {
 	*x = OneNodeRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[46]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7551,7 +8365,7 @@ func (x *OneNodeRequest) String() string {
 func (*OneNodeRequest) ProtoMessage() {}
 
 func (x *OneNodeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[46]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7564,7 +8378,7 @@ func (x *OneNodeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneNodeRequest.ProtoReflect.Descriptor instead.
 func (*OneNodeRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{46}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *OneNodeRequest) GetId() string {
@@ -7583,7 +8397,7 @@ type MultiNodeRequest struct {
 
 func (x *MultiNodeRequest) Reset() {
 	*x = MultiNodeRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[47]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7595,7 +8409,7 @@ func (x *MultiNodeRequest) String() string {
 func (*MultiNodeRequest) ProtoMessage() {}
 
 func (x *MultiNodeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[47]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7608,7 +8422,7 @@ func (x *MultiNodeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiNodeRequest.ProtoReflect.Descriptor instead.
 func (*MultiNodeRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{47}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *MultiNodeRequest) GetIds() []string {
@@ -7684,7 +8498,7 @@ type QueryNodeRequest struct {
 
 func (x *QueryNodeRequest) Reset() {
 	*x = QueryNodeRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[48]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7696,7 +8510,7 @@ func (x *QueryNodeRequest) String() string {
 func (*QueryNodeRequest) ProtoMessage() {}
 
 func (x *QueryNodeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[48]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7709,7 +8523,7 @@ func (x *QueryNodeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryNodeRequest.ProtoReflect.Descriptor instead.
 func (*QueryNodeRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{48}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *QueryNodeRequest) GetId() string {
@@ -7981,7 +8795,7 @@ type ListNodeRequest struct {
 
 func (x *ListNodeRequest) Reset() {
 	*x = ListNodeRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[49]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7993,7 +8807,7 @@ func (x *ListNodeRequest) String() string {
 func (*ListNodeRequest) ProtoMessage() {}
 
 func (x *ListNodeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[49]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8006,7 +8820,7 @@ func (x *ListNodeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListNodeRequest.ProtoReflect.Descriptor instead.
 func (*ListNodeRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{49}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *ListNodeRequest) GetId() string {
@@ -8258,7 +9072,7 @@ type NodeDraftInput struct {
 
 func (x *NodeDraftInput) Reset() {
 	*x = NodeDraftInput{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[50]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8270,7 +9084,7 @@ func (x *NodeDraftInput) String() string {
 func (*NodeDraftInput) ProtoMessage() {}
 
 func (x *NodeDraftInput) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[50]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8283,7 +9097,7 @@ func (x *NodeDraftInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeDraftInput.ProtoReflect.Descriptor instead.
 func (*NodeDraftInput) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{50}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *NodeDraftInput) GetCategory() string {
@@ -8433,7 +9247,7 @@ type AddNodeRequest struct {
 
 func (x *AddNodeRequest) Reset() {
 	*x = AddNodeRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[51]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8445,7 +9259,7 @@ func (x *AddNodeRequest) String() string {
 func (*AddNodeRequest) ProtoMessage() {}
 
 func (x *AddNodeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[51]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8458,7 +9272,7 @@ func (x *AddNodeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddNodeRequest.ProtoReflect.Descriptor instead.
 func (*AddNodeRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{51}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *AddNodeRequest) GetCode() string {
@@ -8493,7 +9307,7 @@ type AddNodeDraftRequest struct {
 
 func (x *AddNodeDraftRequest) Reset() {
 	*x = AddNodeDraftRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[52]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8505,7 +9319,7 @@ func (x *AddNodeDraftRequest) String() string {
 func (*AddNodeDraftRequest) ProtoMessage() {}
 
 func (x *AddNodeDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[52]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8518,7 +9332,7 @@ func (x *AddNodeDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddNodeDraftRequest.ProtoReflect.Descriptor instead.
 func (*AddNodeDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{52}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *AddNodeDraftRequest) GetId() string {
@@ -8553,7 +9367,7 @@ type EditNodeDraftRequest struct {
 
 func (x *EditNodeDraftRequest) Reset() {
 	*x = EditNodeDraftRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[53]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8565,7 +9379,7 @@ func (x *EditNodeDraftRequest) String() string {
 func (*EditNodeDraftRequest) ProtoMessage() {}
 
 func (x *EditNodeDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[53]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8578,7 +9392,7 @@ func (x *EditNodeDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditNodeDraftRequest.ProtoReflect.Descriptor instead.
 func (*EditNodeDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{53}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *EditNodeDraftRequest) GetId() string {
@@ -8612,7 +9426,7 @@ type PublishNodeDraftRequest struct {
 
 func (x *PublishNodeDraftRequest) Reset() {
 	*x = PublishNodeDraftRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[54]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8624,7 +9438,7 @@ func (x *PublishNodeDraftRequest) String() string {
 func (*PublishNodeDraftRequest) ProtoMessage() {}
 
 func (x *PublishNodeDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[54]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8637,7 +9451,7 @@ func (x *PublishNodeDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublishNodeDraftRequest.ProtoReflect.Descriptor instead.
 func (*PublishNodeDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{54}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *PublishNodeDraftRequest) GetId() string {
@@ -8664,7 +9478,7 @@ type DelNodeDraftRequest struct {
 
 func (x *DelNodeDraftRequest) Reset() {
 	*x = DelNodeDraftRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[55]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8676,7 +9490,7 @@ func (x *DelNodeDraftRequest) String() string {
 func (*DelNodeDraftRequest) ProtoMessage() {}
 
 func (x *DelNodeDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[55]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8689,7 +9503,7 @@ func (x *DelNodeDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DelNodeDraftRequest.ProtoReflect.Descriptor instead.
 func (*DelNodeDraftRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{55}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *DelNodeDraftRequest) GetId() string {
@@ -8718,7 +9532,7 @@ type ActivateNodeVersionRequest struct {
 
 func (x *ActivateNodeVersionRequest) Reset() {
 	*x = ActivateNodeVersionRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[56]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8730,7 +9544,7 @@ func (x *ActivateNodeVersionRequest) String() string {
 func (*ActivateNodeVersionRequest) ProtoMessage() {}
 
 func (x *ActivateNodeVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[56]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8743,7 +9557,7 @@ func (x *ActivateNodeVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ActivateNodeVersionRequest.ProtoReflect.Descriptor instead.
 func (*ActivateNodeVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{56}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *ActivateNodeVersionRequest) GetId() string {
@@ -8822,7 +9636,7 @@ type NodeInstanceDetailReply struct {
 
 func (x *NodeInstanceDetailReply) Reset() {
 	*x = NodeInstanceDetailReply{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[57]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8834,7 +9648,7 @@ func (x *NodeInstanceDetailReply) String() string {
 func (*NodeInstanceDetailReply) ProtoMessage() {}
 
 func (x *NodeInstanceDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[57]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8847,7 +9661,7 @@ func (x *NodeInstanceDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeInstanceDetailReply.ProtoReflect.Descriptor instead.
 func (*NodeInstanceDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{57}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *NodeInstanceDetailReply) GetId() string {
@@ -9048,7 +9862,7 @@ type NodeInstanceMultiReply struct {
 
 func (x *NodeInstanceMultiReply) Reset() {
 	*x = NodeInstanceMultiReply{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[58]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9060,7 +9874,7 @@ func (x *NodeInstanceMultiReply) String() string {
 func (*NodeInstanceMultiReply) ProtoMessage() {}
 
 func (x *NodeInstanceMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[58]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9073,7 +9887,7 @@ func (x *NodeInstanceMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeInstanceMultiReply.ProtoReflect.Descriptor instead.
 func (*NodeInstanceMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{58}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *NodeInstanceMultiReply) GetData() []*NodeInstanceDetailReply {
@@ -9101,7 +9915,7 @@ type NodeInstanceListReply struct {
 
 func (x *NodeInstanceListReply) Reset() {
 	*x = NodeInstanceListReply{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[59]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9113,7 +9927,7 @@ func (x *NodeInstanceListReply) String() string {
 func (*NodeInstanceListReply) ProtoMessage() {}
 
 func (x *NodeInstanceListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[59]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9126,7 +9940,7 @@ func (x *NodeInstanceListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeInstanceListReply.ProtoReflect.Descriptor instead.
 func (*NodeInstanceListReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{59}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *NodeInstanceListReply) GetData() []*NodeInstanceDetailReply {
@@ -9174,7 +9988,7 @@ type OneNodeInstanceRequest struct {
 
 func (x *OneNodeInstanceRequest) Reset() {
 	*x = OneNodeInstanceRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[60]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9186,7 +10000,7 @@ func (x *OneNodeInstanceRequest) String() string {
 func (*OneNodeInstanceRequest) ProtoMessage() {}
 
 func (x *OneNodeInstanceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[60]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9199,7 +10013,7 @@ func (x *OneNodeInstanceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneNodeInstanceRequest.ProtoReflect.Descriptor instead.
 func (*OneNodeInstanceRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{60}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *OneNodeInstanceRequest) GetId() string {
@@ -9218,7 +10032,7 @@ type MultiNodeInstanceRequest struct {
 
 func (x *MultiNodeInstanceRequest) Reset() {
 	*x = MultiNodeInstanceRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[61]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9230,7 +10044,7 @@ func (x *MultiNodeInstanceRequest) String() string {
 func (*MultiNodeInstanceRequest) ProtoMessage() {}
 
 func (x *MultiNodeInstanceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[61]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9243,7 +10057,7 @@ func (x *MultiNodeInstanceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiNodeInstanceRequest.ProtoReflect.Descriptor instead.
 func (*MultiNodeInstanceRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{61}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *MultiNodeInstanceRequest) GetIds() []string {
@@ -9379,7 +10193,7 @@ type QueryNodeInstanceRequest struct {
 
 func (x *QueryNodeInstanceRequest) Reset() {
 	*x = QueryNodeInstanceRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[62]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9391,7 +10205,7 @@ func (x *QueryNodeInstanceRequest) String() string {
 func (*QueryNodeInstanceRequest) ProtoMessage() {}
 
 func (x *QueryNodeInstanceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[62]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9404,7 +10218,7 @@ func (x *QueryNodeInstanceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryNodeInstanceRequest.ProtoReflect.Descriptor instead.
 func (*QueryNodeInstanceRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{62}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *QueryNodeInstanceRequest) GetId() string {
@@ -9946,7 +10760,7 @@ type ListNodeInstanceRequest struct {
 
 func (x *ListNodeInstanceRequest) Reset() {
 	*x = ListNodeInstanceRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[63]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9958,7 +10772,7 @@ func (x *ListNodeInstanceRequest) String() string {
 func (*ListNodeInstanceRequest) ProtoMessage() {}
 
 func (x *ListNodeInstanceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[63]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9971,7 +10785,7 @@ func (x *ListNodeInstanceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListNodeInstanceRequest.ProtoReflect.Descriptor instead.
 func (*ListNodeInstanceRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{63}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *ListNodeInstanceRequest) GetId() string {
@@ -10455,7 +11269,7 @@ type NodeVersionDetailReply struct {
 
 func (x *NodeVersionDetailReply) Reset() {
 	*x = NodeVersionDetailReply{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[64]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10467,7 +11281,7 @@ func (x *NodeVersionDetailReply) String() string {
 func (*NodeVersionDetailReply) ProtoMessage() {}
 
 func (x *NodeVersionDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[64]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10480,7 +11294,7 @@ func (x *NodeVersionDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeVersionDetailReply.ProtoReflect.Descriptor instead.
 func (*NodeVersionDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{64}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *NodeVersionDetailReply) GetId() string {
@@ -10702,7 +11516,7 @@ type NodeVersionMultiReply struct {
 
 func (x *NodeVersionMultiReply) Reset() {
 	*x = NodeVersionMultiReply{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[65]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10714,7 +11528,7 @@ func (x *NodeVersionMultiReply) String() string {
 func (*NodeVersionMultiReply) ProtoMessage() {}
 
 func (x *NodeVersionMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[65]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10727,7 +11541,7 @@ func (x *NodeVersionMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeVersionMultiReply.ProtoReflect.Descriptor instead.
 func (*NodeVersionMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{65}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *NodeVersionMultiReply) GetData() []*NodeVersionDetailReply {
@@ -10793,7 +11607,7 @@ type NodeVersionRowsItem struct {
 
 func (x *NodeVersionRowsItem) Reset() {
 	*x = NodeVersionRowsItem{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[66]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10805,7 +11619,7 @@ func (x *NodeVersionRowsItem) String() string {
 func (*NodeVersionRowsItem) ProtoMessage() {}
 
 func (x *NodeVersionRowsItem) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[66]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10818,7 +11632,7 @@ func (x *NodeVersionRowsItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeVersionRowsItem.ProtoReflect.Descriptor instead.
 func (*NodeVersionRowsItem) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{66}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *NodeVersionRowsItem) GetId() string {
@@ -10998,7 +11812,7 @@ type NodeVersionRowsReply struct {
 
 func (x *NodeVersionRowsReply) Reset() {
 	*x = NodeVersionRowsReply{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[67]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11010,7 +11824,7 @@ func (x *NodeVersionRowsReply) String() string {
 func (*NodeVersionRowsReply) ProtoMessage() {}
 
 func (x *NodeVersionRowsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[67]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11023,7 +11837,7 @@ func (x *NodeVersionRowsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeVersionRowsReply.ProtoReflect.Descriptor instead.
 func (*NodeVersionRowsReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{67}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *NodeVersionRowsReply) GetData() []*NodeVersionRowsItem {
@@ -11051,7 +11865,7 @@ type NodeVersionListReply struct {
 
 func (x *NodeVersionListReply) Reset() {
 	*x = NodeVersionListReply{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[68]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11063,7 +11877,7 @@ func (x *NodeVersionListReply) String() string {
 func (*NodeVersionListReply) ProtoMessage() {}
 
 func (x *NodeVersionListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[68]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11076,7 +11890,7 @@ func (x *NodeVersionListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NodeVersionListReply.ProtoReflect.Descriptor instead.
 func (*NodeVersionListReply) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{68}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *NodeVersionListReply) GetData() []*NodeVersionRowsItem {
@@ -11124,7 +11938,7 @@ type OneNodeVersionRequest struct {
 
 func (x *OneNodeVersionRequest) Reset() {
 	*x = OneNodeVersionRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[69]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11136,7 +11950,7 @@ func (x *OneNodeVersionRequest) String() string {
 func (*OneNodeVersionRequest) ProtoMessage() {}
 
 func (x *OneNodeVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[69]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11149,7 +11963,7 @@ func (x *OneNodeVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneNodeVersionRequest.ProtoReflect.Descriptor instead.
 func (*OneNodeVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{69}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *OneNodeVersionRequest) GetId() string {
@@ -11168,7 +11982,7 @@ type MultiNodeVersionRequest struct {
 
 func (x *MultiNodeVersionRequest) Reset() {
 	*x = MultiNodeVersionRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[70]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11180,7 +11994,7 @@ func (x *MultiNodeVersionRequest) String() string {
 func (*MultiNodeVersionRequest) ProtoMessage() {}
 
 func (x *MultiNodeVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[70]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11193,7 +12007,7 @@ func (x *MultiNodeVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiNodeVersionRequest.ProtoReflect.Descriptor instead.
 func (*MultiNodeVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{70}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *MultiNodeVersionRequest) GetIds() []string {
@@ -11363,7 +12177,7 @@ type QueryNodeVersionRequest struct {
 
 func (x *QueryNodeVersionRequest) Reset() {
 	*x = QueryNodeVersionRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[71]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11375,7 +12189,7 @@ func (x *QueryNodeVersionRequest) String() string {
 func (*QueryNodeVersionRequest) ProtoMessage() {}
 
 func (x *QueryNodeVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[71]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11388,7 +12202,7 @@ func (x *QueryNodeVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryNodeVersionRequest.ProtoReflect.Descriptor instead.
 func (*QueryNodeVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{71}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *QueryNodeVersionRequest) GetId() string {
@@ -12083,7 +12897,7 @@ type ListNodeVersionRequest struct {
 
 func (x *ListNodeVersionRequest) Reset() {
 	*x = ListNodeVersionRequest{}
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[72]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12095,7 +12909,7 @@ func (x *ListNodeVersionRequest) String() string {
 func (*ListNodeVersionRequest) ProtoMessage() {}
 
 func (x *ListNodeVersionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[72]
+	mi := &file_base_workflow_v1_auto_message_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12108,7 +12922,7 @@ func (x *ListNodeVersionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListNodeVersionRequest.ProtoReflect.Descriptor instead.
 func (*ListNodeVersionRequest) Descriptor() ([]byte, []int) {
-	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{72}
+	return file_base_workflow_v1_auto_message_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *ListNodeVersionRequest) GetId() string {
@@ -12647,7 +13461,51 @@ var File_base_workflow_v1_auto_message_proto protoreflect.FileDescriptor
 
 const file_base_workflow_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
-	"#base/workflow/v1/auto_message.proto\x12\x11api.base.workflow\x1a\x19apicommon/v1/common.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a6temporal/api/workflowservice/v1/request_response.proto\"\xa4\x05\n" +
+	"#base/workflow/v1/auto_message.proto\x12\x11api.base.workflow\x1a\x19apicommon/v1/common.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a6temporal/api/workflowservice/v1/request_response.proto\"\x83\x03\n" +
+	"\x12BindingDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12*\n" +
+	"\x10businessTenantID\x18\x02 \x01(\tR\x10businessTenantID\x12\x14\n" +
+	"\x05realm\x18\x03 \x01(\tR\x05realm\x12$\n" +
+	"\rcallerService\x18\x04 \x01(\tR\rcallerService\x12,\n" +
+	"\x11resourceVersionID\x18\x05 \x01(\tR\x11resourceVersionID\x12\x1e\n" +
+	"\n" +
+	"sourceHash\x18\x06 \x01(\tR\n" +
+	"sourceHash\x12 \n" +
+	"\vcontentHash\x18\a \x01(\tR\vcontentHash\x12/\n" +
+	"\x06source\x18\b \x01(\v2\x17.google.protobuf.StructR\x06source\x123\n" +
+	"\bcompiled\x18\t \x01(\v2\x17.google.protobuf.StructR\bcompiled\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\"N\n" +
+	"\x11BindingMultiReply\x129\n" +
+	"\x04data\x18\x01 \x03(\v2%.api.base.workflow.BindingDetailReplyR\x04data\"\x9a\x02\n" +
+	"\x0fBindingRowsItem\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12*\n" +
+	"\x10businessTenantID\x18\x02 \x01(\tR\x10businessTenantID\x12\x14\n" +
+	"\x05realm\x18\x03 \x01(\tR\x05realm\x12$\n" +
+	"\rcallerService\x18\x04 \x01(\tR\rcallerService\x12,\n" +
+	"\x11resourceVersionID\x18\x05 \x01(\tR\x11resourceVersionID\x12\x1e\n" +
+	"\n" +
+	"sourceHash\x18\x06 \x01(\tR\n" +
+	"sourceHash\x12 \n" +
+	"\vcontentHash\x18\a \x01(\tR\vcontentHash\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\"J\n" +
+	"\x10BindingRowsReply\x126\n" +
+	"\x04data\x18\x01 \x03(\v2\".api.base.workflow.BindingRowsItemR\x04data\"\xb0\x01\n" +
+	"\x10BindingListReply\x126\n" +
+	"\x04data\x18\x01 \x03(\v2\".api.base.workflow.BindingRowsItemR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\",\n" +
+	"\x11OneBindingRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"1\n" +
+	"\x13MultiBindingRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xa4\x05\n" +
 	"\x15DefinitionDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1c\n" +
 	"\tnamespace\x18\x02 \x01(\tR\tnamespace\x12\x12\n" +
@@ -13165,7 +14023,36 @@ const file_base_workflow_v1_auto_message_proto_rawDesc = "" +
 	"\x10_publishedTimeLtB\x13\n" +
 	"\x11_publishedTimeLteB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xe5\x0f\n" +
+	"\t_pageSize\"\xf7\x01\n" +
+	"\x17EventReceiptDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
+	"\x06source\x18\x02 \x01(\tR\x06source\x12\x18\n" +
+	"\aeventID\x18\x03 \x01(\tR\aeventID\x12\x1e\n" +
+	"\n" +
+	"instanceID\x18\x04 \x01(\tR\n" +
+	"instanceID\x12\x1c\n" +
+	"\teventHash\x18\x05 \x01(\tR\teventHash\x12\x1a\n" +
+	"\baccepted\x18\x06 \x01(\bR\baccepted\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\"X\n" +
+	"\x16EventReceiptMultiReply\x12>\n" +
+	"\x04data\x18\x01 \x03(\v2*.api.base.workflow.EventReceiptDetailReplyR\x04data\"\xbd\x01\n" +
+	"\x15EventReceiptListReply\x12>\n" +
+	"\x04data\x18\x01 \x03(\v2*.api.base.workflow.EventReceiptDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"1\n" +
+	"\x16OneEventReceiptRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"6\n" +
+	"\x18MultiEventReceiptRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xe5\x0f\n" +
 	"\x13InstanceDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12'\n" +
 	"\fdefinitionID\x18\x02 \x01(\tH\x00R\fdefinitionID\x88\x01\x01\x123\n" +
@@ -14817,170 +15704,189 @@ func file_base_workflow_v1_auto_message_proto_rawDescGZIP() []byte {
 	return file_base_workflow_v1_auto_message_proto_rawDescData
 }
 
-var file_base_workflow_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 73)
+var file_base_workflow_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 85)
 var file_base_workflow_v1_auto_message_proto_goTypes = []any{
-	(*DefinitionDetailReply)(nil),             // 0: api.base.workflow.DefinitionDetailReply
-	(*DefinitionMultiReply)(nil),              // 1: api.base.workflow.DefinitionMultiReply
-	(*DefinitionRowsItem)(nil),                // 2: api.base.workflow.DefinitionRowsItem
-	(*DefinitionRowsReply)(nil),               // 3: api.base.workflow.DefinitionRowsReply
-	(*DefinitionListReply)(nil),               // 4: api.base.workflow.DefinitionListReply
-	(*OneDefinitionRequest)(nil),              // 5: api.base.workflow.OneDefinitionRequest
-	(*MultiDefinitionRequest)(nil),            // 6: api.base.workflow.MultiDefinitionRequest
-	(*QueryDefinitionRequest)(nil),            // 7: api.base.workflow.QueryDefinitionRequest
-	(*ListDefinitionRequest)(nil),             // 8: api.base.workflow.ListDefinitionRequest
-	(*DefinitionDraftInput)(nil),              // 9: api.base.workflow.DefinitionDraftInput
-	(*AddDefinitionRequest)(nil),              // 10: api.base.workflow.AddDefinitionRequest
-	(*AddDefinitionDraftRequest)(nil),         // 11: api.base.workflow.AddDefinitionDraftRequest
-	(*EditDefinitionDraftRequest)(nil),        // 12: api.base.workflow.EditDefinitionDraftRequest
-	(*PublishDefinitionDraftRequest)(nil),     // 13: api.base.workflow.PublishDefinitionDraftRequest
-	(*DelDefinitionDraftRequest)(nil),         // 14: api.base.workflow.DelDefinitionDraftRequest
-	(*ActivateDefinitionVersionRequest)(nil),  // 15: api.base.workflow.ActivateDefinitionVersionRequest
-	(*DefinitionVersionDetailReply)(nil),      // 16: api.base.workflow.DefinitionVersionDetailReply
-	(*DefinitionVersionMultiReply)(nil),       // 17: api.base.workflow.DefinitionVersionMultiReply
-	(*DefinitionVersionRowsItem)(nil),         // 18: api.base.workflow.DefinitionVersionRowsItem
-	(*DefinitionVersionRowsReply)(nil),        // 19: api.base.workflow.DefinitionVersionRowsReply
-	(*DefinitionVersionListReply)(nil),        // 20: api.base.workflow.DefinitionVersionListReply
-	(*OneDefinitionVersionRequest)(nil),       // 21: api.base.workflow.OneDefinitionVersionRequest
-	(*MultiDefinitionVersionRequest)(nil),     // 22: api.base.workflow.MultiDefinitionVersionRequest
-	(*QueryDefinitionVersionRequest)(nil),     // 23: api.base.workflow.QueryDefinitionVersionRequest
-	(*ListDefinitionVersionRequest)(nil),      // 24: api.base.workflow.ListDefinitionVersionRequest
-	(*InstanceDetailReply)(nil),               // 25: api.base.workflow.InstanceDetailReply
-	(*InstanceMultiReply)(nil),                // 26: api.base.workflow.InstanceMultiReply
-	(*InstanceRowsItem)(nil),                  // 27: api.base.workflow.InstanceRowsItem
-	(*InstanceRowsReply)(nil),                 // 28: api.base.workflow.InstanceRowsReply
-	(*InstanceListReply)(nil),                 // 29: api.base.workflow.InstanceListReply
-	(*OneInstanceRequest)(nil),                // 30: api.base.workflow.OneInstanceRequest
-	(*MultiInstanceRequest)(nil),              // 31: api.base.workflow.MultiInstanceRequest
-	(*QueryInstanceRequest)(nil),              // 32: api.base.workflow.QueryInstanceRequest
-	(*ListInstanceRequest)(nil),               // 33: api.base.workflow.ListInstanceRequest
-	(*InstanceEventDetailReply)(nil),          // 34: api.base.workflow.InstanceEventDetailReply
-	(*InstanceEventMultiReply)(nil),           // 35: api.base.workflow.InstanceEventMultiReply
-	(*InstanceEventListReply)(nil),            // 36: api.base.workflow.InstanceEventListReply
-	(*OneInstanceEventRequest)(nil),           // 37: api.base.workflow.OneInstanceEventRequest
-	(*MultiInstanceEventRequest)(nil),         // 38: api.base.workflow.MultiInstanceEventRequest
-	(*QueryInstanceEventRequest)(nil),         // 39: api.base.workflow.QueryInstanceEventRequest
-	(*ListInstanceEventRequest)(nil),          // 40: api.base.workflow.ListInstanceEventRequest
-	(*NodeDetailReply)(nil),                   // 41: api.base.workflow.NodeDetailReply
-	(*NodeMultiReply)(nil),                    // 42: api.base.workflow.NodeMultiReply
-	(*NodeRowsItem)(nil),                      // 43: api.base.workflow.NodeRowsItem
-	(*NodeRowsReply)(nil),                     // 44: api.base.workflow.NodeRowsReply
-	(*NodeListReply)(nil),                     // 45: api.base.workflow.NodeListReply
-	(*OneNodeRequest)(nil),                    // 46: api.base.workflow.OneNodeRequest
-	(*MultiNodeRequest)(nil),                  // 47: api.base.workflow.MultiNodeRequest
-	(*QueryNodeRequest)(nil),                  // 48: api.base.workflow.QueryNodeRequest
-	(*ListNodeRequest)(nil),                   // 49: api.base.workflow.ListNodeRequest
-	(*NodeDraftInput)(nil),                    // 50: api.base.workflow.NodeDraftInput
-	(*AddNodeRequest)(nil),                    // 51: api.base.workflow.AddNodeRequest
-	(*AddNodeDraftRequest)(nil),               // 52: api.base.workflow.AddNodeDraftRequest
-	(*EditNodeDraftRequest)(nil),              // 53: api.base.workflow.EditNodeDraftRequest
-	(*PublishNodeDraftRequest)(nil),           // 54: api.base.workflow.PublishNodeDraftRequest
-	(*DelNodeDraftRequest)(nil),               // 55: api.base.workflow.DelNodeDraftRequest
-	(*ActivateNodeVersionRequest)(nil),        // 56: api.base.workflow.ActivateNodeVersionRequest
-	(*NodeInstanceDetailReply)(nil),           // 57: api.base.workflow.NodeInstanceDetailReply
-	(*NodeInstanceMultiReply)(nil),            // 58: api.base.workflow.NodeInstanceMultiReply
-	(*NodeInstanceListReply)(nil),             // 59: api.base.workflow.NodeInstanceListReply
-	(*OneNodeInstanceRequest)(nil),            // 60: api.base.workflow.OneNodeInstanceRequest
-	(*MultiNodeInstanceRequest)(nil),          // 61: api.base.workflow.MultiNodeInstanceRequest
-	(*QueryNodeInstanceRequest)(nil),          // 62: api.base.workflow.QueryNodeInstanceRequest
-	(*ListNodeInstanceRequest)(nil),           // 63: api.base.workflow.ListNodeInstanceRequest
-	(*NodeVersionDetailReply)(nil),            // 64: api.base.workflow.NodeVersionDetailReply
-	(*NodeVersionMultiReply)(nil),             // 65: api.base.workflow.NodeVersionMultiReply
-	(*NodeVersionRowsItem)(nil),               // 66: api.base.workflow.NodeVersionRowsItem
-	(*NodeVersionRowsReply)(nil),              // 67: api.base.workflow.NodeVersionRowsReply
-	(*NodeVersionListReply)(nil),              // 68: api.base.workflow.NodeVersionListReply
-	(*OneNodeVersionRequest)(nil),             // 69: api.base.workflow.OneNodeVersionRequest
-	(*MultiNodeVersionRequest)(nil),           // 70: api.base.workflow.MultiNodeVersionRequest
-	(*QueryNodeVersionRequest)(nil),           // 71: api.base.workflow.QueryNodeVersionRequest
-	(*ListNodeVersionRequest)(nil),            // 72: api.base.workflow.ListNodeVersionRequest
-	(*v1.SortOrder)(nil),                      // 73: api.apicommon.SortOrder
-	(*structpb.Struct)(nil),                   // 74: google.protobuf.Struct
-	(*v11.StartWorkflowExecutionRequest)(nil), // 75: temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
+	(*BindingDetailReply)(nil),                // 0: api.base.workflow.BindingDetailReply
+	(*BindingMultiReply)(nil),                 // 1: api.base.workflow.BindingMultiReply
+	(*BindingRowsItem)(nil),                   // 2: api.base.workflow.BindingRowsItem
+	(*BindingRowsReply)(nil),                  // 3: api.base.workflow.BindingRowsReply
+	(*BindingListReply)(nil),                  // 4: api.base.workflow.BindingListReply
+	(*OneBindingRequest)(nil),                 // 5: api.base.workflow.OneBindingRequest
+	(*MultiBindingRequest)(nil),               // 6: api.base.workflow.MultiBindingRequest
+	(*DefinitionDetailReply)(nil),             // 7: api.base.workflow.DefinitionDetailReply
+	(*DefinitionMultiReply)(nil),              // 8: api.base.workflow.DefinitionMultiReply
+	(*DefinitionRowsItem)(nil),                // 9: api.base.workflow.DefinitionRowsItem
+	(*DefinitionRowsReply)(nil),               // 10: api.base.workflow.DefinitionRowsReply
+	(*DefinitionListReply)(nil),               // 11: api.base.workflow.DefinitionListReply
+	(*OneDefinitionRequest)(nil),              // 12: api.base.workflow.OneDefinitionRequest
+	(*MultiDefinitionRequest)(nil),            // 13: api.base.workflow.MultiDefinitionRequest
+	(*QueryDefinitionRequest)(nil),            // 14: api.base.workflow.QueryDefinitionRequest
+	(*ListDefinitionRequest)(nil),             // 15: api.base.workflow.ListDefinitionRequest
+	(*DefinitionDraftInput)(nil),              // 16: api.base.workflow.DefinitionDraftInput
+	(*AddDefinitionRequest)(nil),              // 17: api.base.workflow.AddDefinitionRequest
+	(*AddDefinitionDraftRequest)(nil),         // 18: api.base.workflow.AddDefinitionDraftRequest
+	(*EditDefinitionDraftRequest)(nil),        // 19: api.base.workflow.EditDefinitionDraftRequest
+	(*PublishDefinitionDraftRequest)(nil),     // 20: api.base.workflow.PublishDefinitionDraftRequest
+	(*DelDefinitionDraftRequest)(nil),         // 21: api.base.workflow.DelDefinitionDraftRequest
+	(*ActivateDefinitionVersionRequest)(nil),  // 22: api.base.workflow.ActivateDefinitionVersionRequest
+	(*DefinitionVersionDetailReply)(nil),      // 23: api.base.workflow.DefinitionVersionDetailReply
+	(*DefinitionVersionMultiReply)(nil),       // 24: api.base.workflow.DefinitionVersionMultiReply
+	(*DefinitionVersionRowsItem)(nil),         // 25: api.base.workflow.DefinitionVersionRowsItem
+	(*DefinitionVersionRowsReply)(nil),        // 26: api.base.workflow.DefinitionVersionRowsReply
+	(*DefinitionVersionListReply)(nil),        // 27: api.base.workflow.DefinitionVersionListReply
+	(*OneDefinitionVersionRequest)(nil),       // 28: api.base.workflow.OneDefinitionVersionRequest
+	(*MultiDefinitionVersionRequest)(nil),     // 29: api.base.workflow.MultiDefinitionVersionRequest
+	(*QueryDefinitionVersionRequest)(nil),     // 30: api.base.workflow.QueryDefinitionVersionRequest
+	(*ListDefinitionVersionRequest)(nil),      // 31: api.base.workflow.ListDefinitionVersionRequest
+	(*EventReceiptDetailReply)(nil),           // 32: api.base.workflow.EventReceiptDetailReply
+	(*EventReceiptMultiReply)(nil),            // 33: api.base.workflow.EventReceiptMultiReply
+	(*EventReceiptListReply)(nil),             // 34: api.base.workflow.EventReceiptListReply
+	(*OneEventReceiptRequest)(nil),            // 35: api.base.workflow.OneEventReceiptRequest
+	(*MultiEventReceiptRequest)(nil),          // 36: api.base.workflow.MultiEventReceiptRequest
+	(*InstanceDetailReply)(nil),               // 37: api.base.workflow.InstanceDetailReply
+	(*InstanceMultiReply)(nil),                // 38: api.base.workflow.InstanceMultiReply
+	(*InstanceRowsItem)(nil),                  // 39: api.base.workflow.InstanceRowsItem
+	(*InstanceRowsReply)(nil),                 // 40: api.base.workflow.InstanceRowsReply
+	(*InstanceListReply)(nil),                 // 41: api.base.workflow.InstanceListReply
+	(*OneInstanceRequest)(nil),                // 42: api.base.workflow.OneInstanceRequest
+	(*MultiInstanceRequest)(nil),              // 43: api.base.workflow.MultiInstanceRequest
+	(*QueryInstanceRequest)(nil),              // 44: api.base.workflow.QueryInstanceRequest
+	(*ListInstanceRequest)(nil),               // 45: api.base.workflow.ListInstanceRequest
+	(*InstanceEventDetailReply)(nil),          // 46: api.base.workflow.InstanceEventDetailReply
+	(*InstanceEventMultiReply)(nil),           // 47: api.base.workflow.InstanceEventMultiReply
+	(*InstanceEventListReply)(nil),            // 48: api.base.workflow.InstanceEventListReply
+	(*OneInstanceEventRequest)(nil),           // 49: api.base.workflow.OneInstanceEventRequest
+	(*MultiInstanceEventRequest)(nil),         // 50: api.base.workflow.MultiInstanceEventRequest
+	(*QueryInstanceEventRequest)(nil),         // 51: api.base.workflow.QueryInstanceEventRequest
+	(*ListInstanceEventRequest)(nil),          // 52: api.base.workflow.ListInstanceEventRequest
+	(*NodeDetailReply)(nil),                   // 53: api.base.workflow.NodeDetailReply
+	(*NodeMultiReply)(nil),                    // 54: api.base.workflow.NodeMultiReply
+	(*NodeRowsItem)(nil),                      // 55: api.base.workflow.NodeRowsItem
+	(*NodeRowsReply)(nil),                     // 56: api.base.workflow.NodeRowsReply
+	(*NodeListReply)(nil),                     // 57: api.base.workflow.NodeListReply
+	(*OneNodeRequest)(nil),                    // 58: api.base.workflow.OneNodeRequest
+	(*MultiNodeRequest)(nil),                  // 59: api.base.workflow.MultiNodeRequest
+	(*QueryNodeRequest)(nil),                  // 60: api.base.workflow.QueryNodeRequest
+	(*ListNodeRequest)(nil),                   // 61: api.base.workflow.ListNodeRequest
+	(*NodeDraftInput)(nil),                    // 62: api.base.workflow.NodeDraftInput
+	(*AddNodeRequest)(nil),                    // 63: api.base.workflow.AddNodeRequest
+	(*AddNodeDraftRequest)(nil),               // 64: api.base.workflow.AddNodeDraftRequest
+	(*EditNodeDraftRequest)(nil),              // 65: api.base.workflow.EditNodeDraftRequest
+	(*PublishNodeDraftRequest)(nil),           // 66: api.base.workflow.PublishNodeDraftRequest
+	(*DelNodeDraftRequest)(nil),               // 67: api.base.workflow.DelNodeDraftRequest
+	(*ActivateNodeVersionRequest)(nil),        // 68: api.base.workflow.ActivateNodeVersionRequest
+	(*NodeInstanceDetailReply)(nil),           // 69: api.base.workflow.NodeInstanceDetailReply
+	(*NodeInstanceMultiReply)(nil),            // 70: api.base.workflow.NodeInstanceMultiReply
+	(*NodeInstanceListReply)(nil),             // 71: api.base.workflow.NodeInstanceListReply
+	(*OneNodeInstanceRequest)(nil),            // 72: api.base.workflow.OneNodeInstanceRequest
+	(*MultiNodeInstanceRequest)(nil),          // 73: api.base.workflow.MultiNodeInstanceRequest
+	(*QueryNodeInstanceRequest)(nil),          // 74: api.base.workflow.QueryNodeInstanceRequest
+	(*ListNodeInstanceRequest)(nil),           // 75: api.base.workflow.ListNodeInstanceRequest
+	(*NodeVersionDetailReply)(nil),            // 76: api.base.workflow.NodeVersionDetailReply
+	(*NodeVersionMultiReply)(nil),             // 77: api.base.workflow.NodeVersionMultiReply
+	(*NodeVersionRowsItem)(nil),               // 78: api.base.workflow.NodeVersionRowsItem
+	(*NodeVersionRowsReply)(nil),              // 79: api.base.workflow.NodeVersionRowsReply
+	(*NodeVersionListReply)(nil),              // 80: api.base.workflow.NodeVersionListReply
+	(*OneNodeVersionRequest)(nil),             // 81: api.base.workflow.OneNodeVersionRequest
+	(*MultiNodeVersionRequest)(nil),           // 82: api.base.workflow.MultiNodeVersionRequest
+	(*QueryNodeVersionRequest)(nil),           // 83: api.base.workflow.QueryNodeVersionRequest
+	(*ListNodeVersionRequest)(nil),            // 84: api.base.workflow.ListNodeVersionRequest
+	(*structpb.Struct)(nil),                   // 85: google.protobuf.Struct
+	(*v1.SortOrder)(nil),                      // 86: api.apicommon.SortOrder
+	(*v11.StartWorkflowExecutionRequest)(nil), // 87: temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
 }
 var file_base_workflow_v1_auto_message_proto_depIdxs = []int32{
-	16, // 0: api.base.workflow.DefinitionDetailReply.draftVersion:type_name -> api.base.workflow.DefinitionVersionDetailReply
-	16, // 1: api.base.workflow.DefinitionDetailReply.publishedVersion:type_name -> api.base.workflow.DefinitionVersionDetailReply
-	0,  // 2: api.base.workflow.DefinitionMultiReply.data:type_name -> api.base.workflow.DefinitionDetailReply
-	18, // 3: api.base.workflow.DefinitionRowsItem.draftVersion:type_name -> api.base.workflow.DefinitionVersionRowsItem
-	18, // 4: api.base.workflow.DefinitionRowsItem.publishedVersion:type_name -> api.base.workflow.DefinitionVersionRowsItem
-	2,  // 5: api.base.workflow.DefinitionRowsReply.data:type_name -> api.base.workflow.DefinitionRowsItem
-	2,  // 6: api.base.workflow.DefinitionListReply.data:type_name -> api.base.workflow.DefinitionRowsItem
-	73, // 7: api.base.workflow.QueryDefinitionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	73, // 8: api.base.workflow.ListDefinitionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	74, // 9: api.base.workflow.DefinitionDraftInput.content:type_name -> google.protobuf.Struct
-	74, // 10: api.base.workflow.DefinitionDraftInput.visualGraph:type_name -> google.protobuf.Struct
-	9,  // 11: api.base.workflow.AddDefinitionRequest.draft:type_name -> api.base.workflow.DefinitionDraftInput
-	9,  // 12: api.base.workflow.AddDefinitionDraftRequest.draft:type_name -> api.base.workflow.DefinitionDraftInput
-	9,  // 13: api.base.workflow.EditDefinitionDraftRequest.draft:type_name -> api.base.workflow.DefinitionDraftInput
-	74, // 14: api.base.workflow.DefinitionVersionDetailReply.content:type_name -> google.protobuf.Struct
-	74, // 15: api.base.workflow.DefinitionVersionDetailReply.visualGraph:type_name -> google.protobuf.Struct
-	16, // 16: api.base.workflow.DefinitionVersionMultiReply.data:type_name -> api.base.workflow.DefinitionVersionDetailReply
-	18, // 17: api.base.workflow.DefinitionVersionRowsReply.data:type_name -> api.base.workflow.DefinitionVersionRowsItem
-	18, // 18: api.base.workflow.DefinitionVersionListReply.data:type_name -> api.base.workflow.DefinitionVersionRowsItem
-	73, // 19: api.base.workflow.QueryDefinitionVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	73, // 20: api.base.workflow.ListDefinitionVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	74, // 21: api.base.workflow.InstanceDetailReply.input:type_name -> google.protobuf.Struct
-	74, // 22: api.base.workflow.InstanceDetailReply.output:type_name -> google.protobuf.Struct
-	74, // 23: api.base.workflow.InstanceDetailReply.error:type_name -> google.protobuf.Struct
-	75, // 24: api.base.workflow.InstanceDetailReply.callback:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
-	74, // 25: api.base.workflow.InstanceDetailReply.definitionSnapshot:type_name -> google.protobuf.Struct
-	74, // 26: api.base.workflow.InstanceDetailReply.visualGraphSnapshot:type_name -> google.protobuf.Struct
-	74, // 27: api.base.workflow.InstanceDetailReply.nodeSnapshots:type_name -> google.protobuf.Struct
-	74, // 28: api.base.workflow.InstanceDetailReply.extra:type_name -> google.protobuf.Struct
-	75, // 29: api.base.workflow.InstanceDetailReply.workflowOptions:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
-	57, // 30: api.base.workflow.InstanceDetailReply.nodes:type_name -> api.base.workflow.NodeInstanceDetailReply
-	25, // 31: api.base.workflow.InstanceMultiReply.data:type_name -> api.base.workflow.InstanceDetailReply
-	27, // 32: api.base.workflow.InstanceRowsReply.data:type_name -> api.base.workflow.InstanceRowsItem
-	27, // 33: api.base.workflow.InstanceListReply.data:type_name -> api.base.workflow.InstanceRowsItem
-	73, // 34: api.base.workflow.QueryInstanceRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	73, // 35: api.base.workflow.ListInstanceRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	74, // 36: api.base.workflow.InstanceEventDetailReply.payload:type_name -> google.protobuf.Struct
-	74, // 37: api.base.workflow.InstanceEventDetailReply.error:type_name -> google.protobuf.Struct
-	34, // 38: api.base.workflow.InstanceEventMultiReply.data:type_name -> api.base.workflow.InstanceEventDetailReply
-	34, // 39: api.base.workflow.InstanceEventListReply.data:type_name -> api.base.workflow.InstanceEventDetailReply
-	73, // 40: api.base.workflow.QueryInstanceEventRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	73, // 41: api.base.workflow.ListInstanceEventRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	64, // 42: api.base.workflow.NodeDetailReply.draftVersion:type_name -> api.base.workflow.NodeVersionDetailReply
-	64, // 43: api.base.workflow.NodeDetailReply.publishedVersion:type_name -> api.base.workflow.NodeVersionDetailReply
-	41, // 44: api.base.workflow.NodeMultiReply.data:type_name -> api.base.workflow.NodeDetailReply
-	66, // 45: api.base.workflow.NodeRowsItem.draftVersion:type_name -> api.base.workflow.NodeVersionRowsItem
-	66, // 46: api.base.workflow.NodeRowsItem.publishedVersion:type_name -> api.base.workflow.NodeVersionRowsItem
-	43, // 47: api.base.workflow.NodeRowsReply.data:type_name -> api.base.workflow.NodeRowsItem
-	43, // 48: api.base.workflow.NodeListReply.data:type_name -> api.base.workflow.NodeRowsItem
-	73, // 49: api.base.workflow.QueryNodeRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	73, // 50: api.base.workflow.ListNodeRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	74, // 51: api.base.workflow.NodeDraftInput.defaultInput:type_name -> google.protobuf.Struct
-	74, // 52: api.base.workflow.NodeDraftInput.fixedInput:type_name -> google.protobuf.Struct
-	74, // 53: api.base.workflow.NodeDraftInput.inputSchema:type_name -> google.protobuf.Struct
-	74, // 54: api.base.workflow.NodeDraftInput.outputSchema:type_name -> google.protobuf.Struct
-	74, // 55: api.base.workflow.NodeDraftInput.policy:type_name -> google.protobuf.Struct
-	74, // 56: api.base.workflow.NodeDraftInput.uiSchema:type_name -> google.protobuf.Struct
-	50, // 57: api.base.workflow.AddNodeRequest.draft:type_name -> api.base.workflow.NodeDraftInput
-	50, // 58: api.base.workflow.AddNodeDraftRequest.draft:type_name -> api.base.workflow.NodeDraftInput
-	50, // 59: api.base.workflow.EditNodeDraftRequest.draft:type_name -> api.base.workflow.NodeDraftInput
-	74, // 60: api.base.workflow.NodeInstanceDetailReply.input:type_name -> google.protobuf.Struct
-	74, // 61: api.base.workflow.NodeInstanceDetailReply.output:type_name -> google.protobuf.Struct
-	74, // 62: api.base.workflow.NodeInstanceDetailReply.error:type_name -> google.protobuf.Struct
-	75, // 63: api.base.workflow.NodeInstanceDetailReply.workflowOptions:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
-	57, // 64: api.base.workflow.NodeInstanceMultiReply.data:type_name -> api.base.workflow.NodeInstanceDetailReply
-	57, // 65: api.base.workflow.NodeInstanceListReply.data:type_name -> api.base.workflow.NodeInstanceDetailReply
-	73, // 66: api.base.workflow.QueryNodeInstanceRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	73, // 67: api.base.workflow.ListNodeInstanceRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	74, // 68: api.base.workflow.NodeVersionDetailReply.inputSchema:type_name -> google.protobuf.Struct
-	74, // 69: api.base.workflow.NodeVersionDetailReply.uiSchema:type_name -> google.protobuf.Struct
-	74, // 70: api.base.workflow.NodeVersionDetailReply.defaultInput:type_name -> google.protobuf.Struct
-	74, // 71: api.base.workflow.NodeVersionDetailReply.outputSchema:type_name -> google.protobuf.Struct
-	74, // 72: api.base.workflow.NodeVersionDetailReply.fixedInput:type_name -> google.protobuf.Struct
-	74, // 73: api.base.workflow.NodeVersionDetailReply.policy:type_name -> google.protobuf.Struct
-	64, // 74: api.base.workflow.NodeVersionMultiReply.data:type_name -> api.base.workflow.NodeVersionDetailReply
-	66, // 75: api.base.workflow.NodeVersionRowsReply.data:type_name -> api.base.workflow.NodeVersionRowsItem
-	66, // 76: api.base.workflow.NodeVersionListReply.data:type_name -> api.base.workflow.NodeVersionRowsItem
-	73, // 77: api.base.workflow.QueryNodeVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	73, // 78: api.base.workflow.ListNodeVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	79, // [79:79] is the sub-list for method output_type
-	79, // [79:79] is the sub-list for method input_type
-	79, // [79:79] is the sub-list for extension type_name
-	79, // [79:79] is the sub-list for extension extendee
-	0,  // [0:79] is the sub-list for field type_name
+	85, // 0: api.base.workflow.BindingDetailReply.source:type_name -> google.protobuf.Struct
+	85, // 1: api.base.workflow.BindingDetailReply.compiled:type_name -> google.protobuf.Struct
+	0,  // 2: api.base.workflow.BindingMultiReply.data:type_name -> api.base.workflow.BindingDetailReply
+	2,  // 3: api.base.workflow.BindingRowsReply.data:type_name -> api.base.workflow.BindingRowsItem
+	2,  // 4: api.base.workflow.BindingListReply.data:type_name -> api.base.workflow.BindingRowsItem
+	23, // 5: api.base.workflow.DefinitionDetailReply.draftVersion:type_name -> api.base.workflow.DefinitionVersionDetailReply
+	23, // 6: api.base.workflow.DefinitionDetailReply.publishedVersion:type_name -> api.base.workflow.DefinitionVersionDetailReply
+	7,  // 7: api.base.workflow.DefinitionMultiReply.data:type_name -> api.base.workflow.DefinitionDetailReply
+	25, // 8: api.base.workflow.DefinitionRowsItem.draftVersion:type_name -> api.base.workflow.DefinitionVersionRowsItem
+	25, // 9: api.base.workflow.DefinitionRowsItem.publishedVersion:type_name -> api.base.workflow.DefinitionVersionRowsItem
+	9,  // 10: api.base.workflow.DefinitionRowsReply.data:type_name -> api.base.workflow.DefinitionRowsItem
+	9,  // 11: api.base.workflow.DefinitionListReply.data:type_name -> api.base.workflow.DefinitionRowsItem
+	86, // 12: api.base.workflow.QueryDefinitionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	86, // 13: api.base.workflow.ListDefinitionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	85, // 14: api.base.workflow.DefinitionDraftInput.content:type_name -> google.protobuf.Struct
+	85, // 15: api.base.workflow.DefinitionDraftInput.visualGraph:type_name -> google.protobuf.Struct
+	16, // 16: api.base.workflow.AddDefinitionRequest.draft:type_name -> api.base.workflow.DefinitionDraftInput
+	16, // 17: api.base.workflow.AddDefinitionDraftRequest.draft:type_name -> api.base.workflow.DefinitionDraftInput
+	16, // 18: api.base.workflow.EditDefinitionDraftRequest.draft:type_name -> api.base.workflow.DefinitionDraftInput
+	85, // 19: api.base.workflow.DefinitionVersionDetailReply.content:type_name -> google.protobuf.Struct
+	85, // 20: api.base.workflow.DefinitionVersionDetailReply.visualGraph:type_name -> google.protobuf.Struct
+	23, // 21: api.base.workflow.DefinitionVersionMultiReply.data:type_name -> api.base.workflow.DefinitionVersionDetailReply
+	25, // 22: api.base.workflow.DefinitionVersionRowsReply.data:type_name -> api.base.workflow.DefinitionVersionRowsItem
+	25, // 23: api.base.workflow.DefinitionVersionListReply.data:type_name -> api.base.workflow.DefinitionVersionRowsItem
+	86, // 24: api.base.workflow.QueryDefinitionVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	86, // 25: api.base.workflow.ListDefinitionVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	32, // 26: api.base.workflow.EventReceiptMultiReply.data:type_name -> api.base.workflow.EventReceiptDetailReply
+	32, // 27: api.base.workflow.EventReceiptListReply.data:type_name -> api.base.workflow.EventReceiptDetailReply
+	85, // 28: api.base.workflow.InstanceDetailReply.input:type_name -> google.protobuf.Struct
+	85, // 29: api.base.workflow.InstanceDetailReply.output:type_name -> google.protobuf.Struct
+	85, // 30: api.base.workflow.InstanceDetailReply.error:type_name -> google.protobuf.Struct
+	87, // 31: api.base.workflow.InstanceDetailReply.callback:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
+	85, // 32: api.base.workflow.InstanceDetailReply.definitionSnapshot:type_name -> google.protobuf.Struct
+	85, // 33: api.base.workflow.InstanceDetailReply.visualGraphSnapshot:type_name -> google.protobuf.Struct
+	85, // 34: api.base.workflow.InstanceDetailReply.nodeSnapshots:type_name -> google.protobuf.Struct
+	85, // 35: api.base.workflow.InstanceDetailReply.extra:type_name -> google.protobuf.Struct
+	87, // 36: api.base.workflow.InstanceDetailReply.workflowOptions:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
+	69, // 37: api.base.workflow.InstanceDetailReply.nodes:type_name -> api.base.workflow.NodeInstanceDetailReply
+	37, // 38: api.base.workflow.InstanceMultiReply.data:type_name -> api.base.workflow.InstanceDetailReply
+	39, // 39: api.base.workflow.InstanceRowsReply.data:type_name -> api.base.workflow.InstanceRowsItem
+	39, // 40: api.base.workflow.InstanceListReply.data:type_name -> api.base.workflow.InstanceRowsItem
+	86, // 41: api.base.workflow.QueryInstanceRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	86, // 42: api.base.workflow.ListInstanceRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	85, // 43: api.base.workflow.InstanceEventDetailReply.payload:type_name -> google.protobuf.Struct
+	85, // 44: api.base.workflow.InstanceEventDetailReply.error:type_name -> google.protobuf.Struct
+	46, // 45: api.base.workflow.InstanceEventMultiReply.data:type_name -> api.base.workflow.InstanceEventDetailReply
+	46, // 46: api.base.workflow.InstanceEventListReply.data:type_name -> api.base.workflow.InstanceEventDetailReply
+	86, // 47: api.base.workflow.QueryInstanceEventRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	86, // 48: api.base.workflow.ListInstanceEventRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	76, // 49: api.base.workflow.NodeDetailReply.draftVersion:type_name -> api.base.workflow.NodeVersionDetailReply
+	76, // 50: api.base.workflow.NodeDetailReply.publishedVersion:type_name -> api.base.workflow.NodeVersionDetailReply
+	53, // 51: api.base.workflow.NodeMultiReply.data:type_name -> api.base.workflow.NodeDetailReply
+	78, // 52: api.base.workflow.NodeRowsItem.draftVersion:type_name -> api.base.workflow.NodeVersionRowsItem
+	78, // 53: api.base.workflow.NodeRowsItem.publishedVersion:type_name -> api.base.workflow.NodeVersionRowsItem
+	55, // 54: api.base.workflow.NodeRowsReply.data:type_name -> api.base.workflow.NodeRowsItem
+	55, // 55: api.base.workflow.NodeListReply.data:type_name -> api.base.workflow.NodeRowsItem
+	86, // 56: api.base.workflow.QueryNodeRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	86, // 57: api.base.workflow.ListNodeRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	85, // 58: api.base.workflow.NodeDraftInput.defaultInput:type_name -> google.protobuf.Struct
+	85, // 59: api.base.workflow.NodeDraftInput.fixedInput:type_name -> google.protobuf.Struct
+	85, // 60: api.base.workflow.NodeDraftInput.inputSchema:type_name -> google.protobuf.Struct
+	85, // 61: api.base.workflow.NodeDraftInput.outputSchema:type_name -> google.protobuf.Struct
+	85, // 62: api.base.workflow.NodeDraftInput.policy:type_name -> google.protobuf.Struct
+	85, // 63: api.base.workflow.NodeDraftInput.uiSchema:type_name -> google.protobuf.Struct
+	62, // 64: api.base.workflow.AddNodeRequest.draft:type_name -> api.base.workflow.NodeDraftInput
+	62, // 65: api.base.workflow.AddNodeDraftRequest.draft:type_name -> api.base.workflow.NodeDraftInput
+	62, // 66: api.base.workflow.EditNodeDraftRequest.draft:type_name -> api.base.workflow.NodeDraftInput
+	85, // 67: api.base.workflow.NodeInstanceDetailReply.input:type_name -> google.protobuf.Struct
+	85, // 68: api.base.workflow.NodeInstanceDetailReply.output:type_name -> google.protobuf.Struct
+	85, // 69: api.base.workflow.NodeInstanceDetailReply.error:type_name -> google.protobuf.Struct
+	87, // 70: api.base.workflow.NodeInstanceDetailReply.workflowOptions:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
+	69, // 71: api.base.workflow.NodeInstanceMultiReply.data:type_name -> api.base.workflow.NodeInstanceDetailReply
+	69, // 72: api.base.workflow.NodeInstanceListReply.data:type_name -> api.base.workflow.NodeInstanceDetailReply
+	86, // 73: api.base.workflow.QueryNodeInstanceRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	86, // 74: api.base.workflow.ListNodeInstanceRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	85, // 75: api.base.workflow.NodeVersionDetailReply.inputSchema:type_name -> google.protobuf.Struct
+	85, // 76: api.base.workflow.NodeVersionDetailReply.uiSchema:type_name -> google.protobuf.Struct
+	85, // 77: api.base.workflow.NodeVersionDetailReply.defaultInput:type_name -> google.protobuf.Struct
+	85, // 78: api.base.workflow.NodeVersionDetailReply.outputSchema:type_name -> google.protobuf.Struct
+	85, // 79: api.base.workflow.NodeVersionDetailReply.fixedInput:type_name -> google.protobuf.Struct
+	85, // 80: api.base.workflow.NodeVersionDetailReply.policy:type_name -> google.protobuf.Struct
+	76, // 81: api.base.workflow.NodeVersionMultiReply.data:type_name -> api.base.workflow.NodeVersionDetailReply
+	78, // 82: api.base.workflow.NodeVersionRowsReply.data:type_name -> api.base.workflow.NodeVersionRowsItem
+	78, // 83: api.base.workflow.NodeVersionListReply.data:type_name -> api.base.workflow.NodeVersionRowsItem
+	86, // 84: api.base.workflow.QueryNodeVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	86, // 85: api.base.workflow.ListNodeVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	86, // [86:86] is the sub-list for method output_type
+	86, // [86:86] is the sub-list for method input_type
+	86, // [86:86] is the sub-list for extension type_name
+	86, // [86:86] is the sub-list for extension extendee
+	0,  // [0:86] is the sub-list for field type_name
 }
 
 func init() { file_base_workflow_v1_auto_message_proto_init() }
@@ -14988,43 +15894,43 @@ func file_base_workflow_v1_auto_message_proto_init() {
 	if File_base_workflow_v1_auto_message_proto != nil {
 		return
 	}
-	file_base_workflow_v1_auto_message_proto_msgTypes[0].OneofWrappers = []any{}
-	file_base_workflow_v1_auto_message_proto_msgTypes[2].OneofWrappers = []any{}
 	file_base_workflow_v1_auto_message_proto_msgTypes[7].OneofWrappers = []any{}
-	file_base_workflow_v1_auto_message_proto_msgTypes[8].OneofWrappers = []any{}
 	file_base_workflow_v1_auto_message_proto_msgTypes[9].OneofWrappers = []any{}
-	file_base_workflow_v1_auto_message_proto_msgTypes[11].OneofWrappers = []any{}
+	file_base_workflow_v1_auto_message_proto_msgTypes[14].OneofWrappers = []any{}
+	file_base_workflow_v1_auto_message_proto_msgTypes[15].OneofWrappers = []any{}
 	file_base_workflow_v1_auto_message_proto_msgTypes[16].OneofWrappers = []any{}
 	file_base_workflow_v1_auto_message_proto_msgTypes[18].OneofWrappers = []any{}
 	file_base_workflow_v1_auto_message_proto_msgTypes[23].OneofWrappers = []any{}
-	file_base_workflow_v1_auto_message_proto_msgTypes[24].OneofWrappers = []any{}
 	file_base_workflow_v1_auto_message_proto_msgTypes[25].OneofWrappers = []any{}
-	file_base_workflow_v1_auto_message_proto_msgTypes[27].OneofWrappers = []any{}
-	file_base_workflow_v1_auto_message_proto_msgTypes[32].OneofWrappers = []any{}
-	file_base_workflow_v1_auto_message_proto_msgTypes[33].OneofWrappers = []any{}
-	file_base_workflow_v1_auto_message_proto_msgTypes[34].OneofWrappers = []any{}
+	file_base_workflow_v1_auto_message_proto_msgTypes[30].OneofWrappers = []any{}
+	file_base_workflow_v1_auto_message_proto_msgTypes[31].OneofWrappers = []any{}
+	file_base_workflow_v1_auto_message_proto_msgTypes[37].OneofWrappers = []any{}
 	file_base_workflow_v1_auto_message_proto_msgTypes[39].OneofWrappers = []any{}
-	file_base_workflow_v1_auto_message_proto_msgTypes[40].OneofWrappers = []any{}
-	file_base_workflow_v1_auto_message_proto_msgTypes[41].OneofWrappers = []any{}
-	file_base_workflow_v1_auto_message_proto_msgTypes[43].OneofWrappers = []any{}
-	file_base_workflow_v1_auto_message_proto_msgTypes[48].OneofWrappers = []any{}
-	file_base_workflow_v1_auto_message_proto_msgTypes[49].OneofWrappers = []any{}
-	file_base_workflow_v1_auto_message_proto_msgTypes[50].OneofWrappers = []any{}
+	file_base_workflow_v1_auto_message_proto_msgTypes[44].OneofWrappers = []any{}
+	file_base_workflow_v1_auto_message_proto_msgTypes[45].OneofWrappers = []any{}
+	file_base_workflow_v1_auto_message_proto_msgTypes[46].OneofWrappers = []any{}
+	file_base_workflow_v1_auto_message_proto_msgTypes[51].OneofWrappers = []any{}
 	file_base_workflow_v1_auto_message_proto_msgTypes[52].OneofWrappers = []any{}
-	file_base_workflow_v1_auto_message_proto_msgTypes[57].OneofWrappers = []any{}
+	file_base_workflow_v1_auto_message_proto_msgTypes[53].OneofWrappers = []any{}
+	file_base_workflow_v1_auto_message_proto_msgTypes[55].OneofWrappers = []any{}
+	file_base_workflow_v1_auto_message_proto_msgTypes[60].OneofWrappers = []any{}
+	file_base_workflow_v1_auto_message_proto_msgTypes[61].OneofWrappers = []any{}
 	file_base_workflow_v1_auto_message_proto_msgTypes[62].OneofWrappers = []any{}
-	file_base_workflow_v1_auto_message_proto_msgTypes[63].OneofWrappers = []any{}
 	file_base_workflow_v1_auto_message_proto_msgTypes[64].OneofWrappers = []any{}
-	file_base_workflow_v1_auto_message_proto_msgTypes[66].OneofWrappers = []any{}
-	file_base_workflow_v1_auto_message_proto_msgTypes[71].OneofWrappers = []any{}
-	file_base_workflow_v1_auto_message_proto_msgTypes[72].OneofWrappers = []any{}
+	file_base_workflow_v1_auto_message_proto_msgTypes[69].OneofWrappers = []any{}
+	file_base_workflow_v1_auto_message_proto_msgTypes[74].OneofWrappers = []any{}
+	file_base_workflow_v1_auto_message_proto_msgTypes[75].OneofWrappers = []any{}
+	file_base_workflow_v1_auto_message_proto_msgTypes[76].OneofWrappers = []any{}
+	file_base_workflow_v1_auto_message_proto_msgTypes[78].OneofWrappers = []any{}
+	file_base_workflow_v1_auto_message_proto_msgTypes[83].OneofWrappers = []any{}
+	file_base_workflow_v1_auto_message_proto_msgTypes[84].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_workflow_v1_auto_message_proto_rawDesc), len(file_base_workflow_v1_auto_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   73,
+			NumMessages:   85,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

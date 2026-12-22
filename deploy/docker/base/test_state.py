@@ -68,6 +68,25 @@ def create_minimal_core_material(root):
     write("dataset/config.local.yaml", db_config("dataset"))
 
 
+class WorkflowTLSMaterialTest(unittest.TestCase):
+    def test_local_workload_keys_are_isolated_and_reused(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            INIT_LOCAL.prepare_workflow_tls(root)
+            client, server = (root / ("workflow-" + side + "-tls") for side in ("client", "server"))
+            self.assertEqual((client / "ca.pem").read_bytes(), (server / "ca.pem").read_bytes())
+            key = (client / "key.pem").read_bytes()
+            self.assertNotEqual(key, (server / "key.pem").read_bytes())
+            for folder in (client, server):
+                self.assertCountEqual([item.name for item in folder.iterdir()], ["ca.pem", "cert.pem", "key.pem"])
+            INIT_LOCAL.prepare_workflow_tls(root)
+            self.assertEqual(key, (client / "key.pem").read_bytes())
+            (server / "ca.pem").unlink()
+            with self.assertRaisesRegex(RuntimeError, "材料不完整"):
+                INIT_LOCAL.prepare_workflow_tls(root)
+            self.assertEqual(key, (client / "key.pem").read_bytes())
+
+
 class LocalWatchTest(unittest.TestCase):
     def test_resume_only_own_first_activation(self):
         def step(mode, epoch, op, mixed=False):
@@ -228,14 +247,42 @@ class LocalServiceConfigTest(unittest.TestCase):
             self.assertEqual(path.read_text(), original)
 
 
+    def test_explicit_project_upgrade_preserves_local_overrides(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            names = ("shared-approval", "shared-member", "shared-ai", "im", "shared-task", "shared-project")
+            def path(service):
+                return root / "extended" / service / "config.yaml"
+            for service in names:
+                path(service).parent.mkdir(parents=True)
+                path(service).write_text(json.dumps({"extra": {}, "data": {"secret": "fixture"}}))
+            path("im").write_text(json.dumps({"extra": {"notifyCallers": ["previous"]}}))
+            path("shared-project").write_text(json.dumps({"extra": {"processOwner": "school"}, "services": {"shared-approval": "custom:10106"}}))
+            INIT_LOCAL.enable_project_dependencies(root)
+            first = {s: path(s).read_bytes() for s in names}
+            INIT_LOCAL.enable_project_dependencies(root)
+            self.assertEqual(first, {s: path(s).read_bytes() for s in names})
+            self.assertEqual(json.loads(first["im"])["extra"], {"notifyCallers": ["previous", "shared-project"]})
+            self.assertEqual(json.loads(first["shared-project"])["services"]["shared-approval"], "custom:10106")
+            self.assertNotIn("processOwner", json.loads(first["shared-project"])["extra"])
+            self.assertEqual(json.loads(first["shared-approval"])["extra"]["officialTenantID"], "10000")
+            self.assertEqual(json.loads(first["shared-member"])["data"], {"secret": "fixture"})
+            self.assertNotIn("allowedMemberIDCallers", json.loads(first["shared-member"])["extra"])
+            self.assertNotIn("memberDispatchTenants", json.loads(first["shared-task"])["extra"])
+            self.assertIn("shared-project", json.loads(first["shared-ai"])["extra"]["boundCallers"])
+            path("shared-ai").write_text("extra: {}")
+            with self.assertRaises(SystemExit):
+                INIT_LOCAL.enable_project_dependencies(root)
+            self.assertEqual(path("shared-ai").read_text(), "extra: {}")
+
     def test_watch_policy_and_approval_are_bound_at_setup(self):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
-            with patch.dict("os.environ", ELEARNING_PROCESS_OWNER="school"):
-                INIT_LOCAL.initialize_extended(root, ("stat", "im", "shared-approval", "shared-elearning", "shared-assessment", "shared-member", "shared-task", "shared-operations"))
+            with patch.dict("os.environ", APPROVAL_PROCESS_OWNER="", ELEARNING_PROCESS_OWNER="school"):
+                INIT_LOCAL.initialize_extended(root, ("stat", "im", "shared-approval", "shared-elearning", "shared-assessment", "shared-member", "shared-task", "shared-operations", "shared-project", "shared-ai"))
             def config(service):
                 return json.loads((root / "extended" / service / "config.yaml").read_text())
-            self.assertEqual(config("im")["extra"]["notifyCallers"], ["shared-approval", "shared-task"])
+            self.assertEqual(config("im")["extra"]["notifyCallers"], ["shared-approval", "shared-task", "shared-project"])
             task = config("shared-task")["extra"]
             self.assertNotIn("officialTenantID", task)
             self.assertEqual(task["auditProducer"]["unscopedTenant"], "1000")
@@ -243,10 +290,14 @@ class LocalServiceConfigTest(unittest.TestCase):
             self.assertEqual(task["memberDispatchTenants"], ["tw-local-east", "tw-local-west"])
             self.assertEqual(config("shared-task")["services"]["base-im"], "base-im:10018")
             self.assertEqual(config("shared-operations")["services"]["shared-task"], "shared-task:10107")
-            self.assertEqual(config("shared-member")["extra"]["allowedMemberValidationCallers"], ["shared-task", "shared-operations"])
-            self.assertEqual(config("shared-approval")["extra"]["officialTenantID"], "school")
-            self.assertEqual(config("shared-elearning")["extra"]["processOwner"], "school")
-            self.assertEqual(config("shared-assessment")["extra"]["processOwner"], "school")
+            self.assertEqual(config("shared-member")["extra"]["allowedMemberValidationCallers"], ["shared-task", "shared-operations", "shared-project"])
+            self.assertNotIn("processOwner", config("shared-project")["extra"])
+            self.assertEqual(config("shared-project")["extra"]["fileInternalOrigin"], "http://object-store:9000")
+            self.assertEqual(config("shared-project")["services"]["shared-task"], "shared-task:10107")
+            self.assertEqual(config("shared-ai")["extra"]["boundCallers"], ["shared-studio", "shared-operations", "shared-project"])
+            self.assertEqual(config("shared-approval")["extra"]["officialTenantID"], "10000")
+            self.assertNotIn("processOwner", config("shared-elearning")["extra"])
+            self.assertNotIn("processOwner", config("shared-assessment")["extra"])
             keys = root / "extended/shared-assessment/fields.json"
             initial = keys.read_bytes()
             keyset = json.loads(initial)
@@ -261,17 +312,18 @@ class LocalServiceConfigTest(unittest.TestCase):
             self.assertFalse(policy["allowAnonymous"])
             self.assertCountEqual(policy["allowedPrincipalAuthorities"], ["base-iam", "shared-member"])
 
-    def test_studio_uses_the_same_approval_owner_as_the_seed(self):
+    def test_source_services_resolve_approval_binding_without_an_owner(self):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
             with patch.dict("os.environ", APPROVAL_PROCESS_OWNER="platform", ELEARNING_PROCESS_OWNER="school"):
                 INIT_LOCAL.initialize_extended(root, ("shared-approval", "shared-studio", "shared-elearning"))
             studio = json.loads((root / "extended/shared-studio/config.yaml").read_text())
             self.assertEqual(studio["extra"]["indexBucketURL"], "http://object-store:9000/platform-files")
-            for service, field in (("shared-approval", "officialTenantID"), ("shared-studio", "approvalOwner"),
-                                   ("shared-elearning", "processOwner")):
+            seed = json.loads((root / "extended/shared-approval/config.yaml").read_text())
+            self.assertEqual(seed["extra"]["officialTenantID"], "platform")
+            for service, field in (("shared-studio", "approvalOwner"), ("shared-elearning", "processOwner")):
                 config = json.loads((root / "extended" / service / "config.yaml").read_text())
-                self.assertEqual(config["extra"][field], "platform")
+                self.assertNotIn(field, config["extra"])
 
     def test_elearning_owner_is_bound_at_first_setup(self):
         with tempfile.TemporaryDirectory() as name:
@@ -363,7 +415,7 @@ class ExtendedServicesUpgradeTest(unittest.TestCase):
 
             for added in ("device", "shared-ai", "shared-approval", "shared-assessment", "shared-calendar", "shared-comment",
                           "shared-content", "shared-elearning", "shared-facility", "shared-frontend", "shared-member", "shared-operations",
-                          "shared-payment", "shared-resource", "shared-studio", "shared-task"):
+                          "shared-payment", "shared-project", "shared-resource", "shared-studio", "shared-task"):
                 self.assertTrue((root / "extended" / added / "config.yaml").is_file(), added)
 
             # 已初始化扩展目录内的关键文件若损坏或缺失，有卷启动仍须阻断。
@@ -378,6 +430,15 @@ class ExtendedServicesUpgradeTest(unittest.TestCase):
 
 
 class LocalDomainTest(unittest.TestCase):
+    def test_domain_file_proxy_matches_storage_limits(self):
+        # 上传直连存储，域名入口和内层网关应使用同一上限，普通页面保留自己的限制。
+        here = Path(__file__).parent
+        for path in (here / "nginx.conf", here.parent / "tenant-web/domain.conf.template"):
+            with self.subTest(path=path.name):
+                block = path.read_text().split("location ^~ /platform-files/ {", 1)[1].split("}", 1)[0]
+                self.assertIn("client_max_body_size 8g;", block)
+                self.assertIn("proxy_request_buffering off;", block)
+
     def test_domain_rejects_urls_and_invalid_host_labels(self):
         for name in ("https://localhost", "a..test", "*.example.test", "abc-.test", "x." + "a" * 64):
             with self.subTest(name=name), self.assertRaises(SystemExit):
@@ -398,6 +459,8 @@ class LocalDomainTest(unittest.TestCase):
                 domain.configure(root, "local.example.test")
                 domain.configure(root, "local.example.test")
             output = root / "domains/local.example.test"
+            self.assertEqual(json.loads((output / "project.yaml").read_text())["extra"]["filePublicOrigin"],
+                             "https://platform.local.example.test")
             for path in output.glob("*.yaml"):
                 self.assertNotIn("data", json.loads(path.read_text()))
             crdt = json.loads((output / "crdt.yaml").read_text())["extra"]["crdt"]

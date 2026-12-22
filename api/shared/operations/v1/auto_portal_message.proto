@@ -2510,6 +2510,10 @@ message AnnouncementVersionPortalListReply {
   int32 totalPages = 5;
 }
 
+// 查询字段相同 使用 ApprovalExecutionQueryRequest
+
+// 查询字段相同 使用 ListApprovalExecutionRequest
+
 message AddCollectionPortalRequest {
   // [必填] 收集名称
   string name = 2 [

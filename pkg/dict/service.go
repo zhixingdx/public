@@ -62,6 +62,8 @@ const (
 	ServiceSharedAI Service = "shared-ai"
 	// ServiceSharedApproval 审批服务
 	ServiceSharedApproval Service = "shared-approval"
+	// ServiceSharedProject 项目协作服务
+	ServiceSharedProject Service = "shared-project"
 	// ServiceSharedTask 任务服务
 	ServiceSharedTask Service = "shared-task"
 	// ServiceSharedResource 资源服务
@@ -134,6 +136,7 @@ func ServiceValues() []string {
 		string(ServiceSharedFacility),
 		string(ServiceSharedAI),
 		string(ServiceSharedApproval),
+		string(ServiceSharedProject),
 		string(ServiceSharedTask),
 		string(ServiceSharedResource),
 		string(ServiceSharedCalendar),
@@ -186,6 +189,7 @@ func ServiceLabels() map[string]string {
 		"shared-facility":   "shared-facility",
 		"shared-ai":         "shared-ai",
 		"shared-approval":   "shared-approval",
+		"shared-project":    "shared-project",
 		"shared-task":       "shared-task",
 		"shared-resource":   "shared-resource",
 		"shared-calendar":   "shared-calendar",
@@ -236,6 +240,7 @@ var serviceLangMap = map[string]map[string]string{
 		"shared-facility":   "设施服务",
 		"shared-ai":         "人工智能服务",
 		"shared-approval":   "审批服务",
+		"shared-project":    "项目协作服务",
 		"shared-task":       "任务服务",
 		"shared-resource":   "资源服务",
 		"shared-calendar":   "日程服务",
@@ -282,6 +287,7 @@ var serviceLangMap = map[string]map[string]string{
 		"shared-facility":   "инфраструктура-сервис",
 		"shared-ai":         "искусственный-интеллект-сервис",
 		"shared-approval":   "сервис-одобрения",
+		"shared-project":    "сервис-проектов",
 		"shared-task":       "задание-сервис",
 		"shared-resource":   "ресурс-сервис",
 		"shared-calendar":   "календарь-сервис",

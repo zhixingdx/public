@@ -29,15 +29,27 @@ const OperationSharedApprovalManagePlusDetailProcess = "/api.shared.approval.Sha
 const OperationSharedApprovalManagePlusDisableProcess = "/api.shared.approval.SharedApprovalManagePlus/DisableProcess"
 const OperationSharedApprovalManagePlusEditProcessDraft = "/api.shared.approval.SharedApprovalManagePlus/EditProcessDraft"
 const OperationSharedApprovalManagePlusEnableProcess = "/api.shared.approval.SharedApprovalManagePlus/EnableProcess"
+const OperationSharedApprovalManagePlusExportManagedApprovals = "/api.shared.approval.SharedApprovalManagePlus/ExportManagedApprovals"
+const OperationSharedApprovalManagePlusGetDeliveries = "/api.shared.approval.SharedApprovalManagePlus/GetDeliveries"
+const OperationSharedApprovalManagePlusGovernApproval = "/api.shared.approval.SharedApprovalManagePlus/GovernApproval"
+const OperationSharedApprovalManagePlusListManagedApprovals = "/api.shared.approval.SharedApprovalManagePlus/ListManagedApprovals"
 const OperationSharedApprovalManagePlusListMyApprovals = "/api.shared.approval.SharedApprovalManagePlus/ListMyApprovals"
 const OperationSharedApprovalManagePlusListProcess = "/api.shared.approval.SharedApprovalManagePlus/ListProcess"
 const OperationSharedApprovalManagePlusListProcessVersion = "/api.shared.approval.SharedApprovalManagePlus/ListProcessVersion"
 const OperationSharedApprovalManagePlusListPublishedProcesses = "/api.shared.approval.SharedApprovalManagePlus/ListPublishedProcesses"
+const OperationSharedApprovalManagePlusListSharedSchemas = "/api.shared.approval.SharedApprovalManagePlus/ListSharedSchemas"
+const OperationSharedApprovalManagePlusPrepareMyAttachment = "/api.shared.approval.SharedApprovalManagePlus/PrepareMyAttachment"
 const OperationSharedApprovalManagePlusPreviewAttachment = "/api.shared.approval.SharedApprovalManagePlus/PreviewAttachment"
 const OperationSharedApprovalManagePlusPublishProcessDraft = "/api.shared.approval.SharedApprovalManagePlus/PublishProcessDraft"
+const OperationSharedApprovalManagePlusReadManagedApproval = "/api.shared.approval.SharedApprovalManagePlus/ReadManagedApproval"
 const OperationSharedApprovalManagePlusReadMyApproval = "/api.shared.approval.SharedApprovalManagePlus/ReadMyApproval"
+const OperationSharedApprovalManagePlusReferenceProcess = "/api.shared.approval.SharedApprovalManagePlus/ReferenceProcess"
 const OperationSharedApprovalManagePlusRestoreProcess = "/api.shared.approval.SharedApprovalManagePlus/RestoreProcess"
+const OperationSharedApprovalManagePlusRetryDelivery = "/api.shared.approval.SharedApprovalManagePlus/RetryDelivery"
+const OperationSharedApprovalManagePlusSaveMyDraft = "/api.shared.approval.SharedApprovalManagePlus/SaveMyDraft"
 const OperationSharedApprovalManagePlusSetProcessVisibility = "/api.shared.approval.SharedApprovalManagePlus/SetProcessVisibility"
+const OperationSharedApprovalManagePlusSubmitMyApplication = "/api.shared.approval.SharedApprovalManagePlus/SubmitMyApplication"
+const OperationSharedApprovalManagePlusTrialProcess = "/api.shared.approval.SharedApprovalManagePlus/TrialProcess"
 
 type SharedApprovalManagePlusHTTPServer interface {
 	// ActOnApproval [免权限] 处理本人申请或审核任务
@@ -62,6 +74,14 @@ type SharedApprovalManagePlusHTTPServer interface {
 	EditProcessDraft(context.Context, *EditProcessDraftRequest) (*ProcessDetailReply, error)
 	// EnableProcess 批量启用审批流程（本租户）
 	EnableProcess(context.Context, *MultiProcessRequest) (*v1.BigNum, error)
+	// ExportManagedApprovals 按治理筛选条件导出脱敏摘要，逐页留痕
+	ExportManagedApprovals(context.Context, *ApprovalListRequest) (*ApprovalListReply, error)
+	// GetDeliveries 查询本租户指定申请的投递状态
+	GetDeliveries(context.Context, *ApprovalDetailRequest) (*DeliveryStatusReply, error)
+	// GovernApproval 重派或终止本租户异常申请
+	GovernApproval(context.Context, *ApprovalCommand) (*ApprovalReceipt, error)
+	// ListManagedApprovals 查询本租户治理范围内的申请
+	ListManagedApprovals(context.Context, *ApprovalListRequest) (*ApprovalListReply, error)
 	// ListMyApprovals [免权限] 我的审批列表
 	ListMyApprovals(context.Context, *ApprovalListRequest) (*ApprovalListReply, error)
 	// ListProcess 获取审批流程列表（本租户）
@@ -70,24 +90,40 @@ type SharedApprovalManagePlusHTTPServer interface {
 	ListProcessVersion(context.Context, *ListProcessVersionRequest) (*ProcessVersionListReply, error)
 	// ListPublishedProcesses [免权限] 查询本租户可见的已发布审批模板
 	ListPublishedProcesses(context.Context, *ProcessCatalogRequest) (*ProcessCatalogReply, error)
-	// PreviewAttachment [免权限] 对当前轮次详情中的受控附件重新鉴权，再向来源请求短时预览。
+	// ListSharedSchemas 按当前租户和渠道查找可复用表单
+	ListSharedSchemas(context.Context, *ProcessCatalogRequest) (*SharedSchemasReply, error)
+	// PrepareMyAttachment [免权限] 申请本次私有上传凭证
+	PrepareMyAttachment(context.Context, *AttachmentUploadRequest) (*AttachmentUploadReply, error)
+	// PreviewAttachment [免权限] 对当前轮次详情中的受控附件重新鉴权，再向 Base 请求短时预览。
 	PreviewAttachment(context.Context, *ApprovalAttachmentRequest) (*ApprovalAttachmentPreview, error)
 	// PublishProcessDraft 发布当前草稿（本租户）
 	PublishProcessDraft(context.Context, *PublishProcessDraftRequest) (*ProcessDetailReply, error)
+	// ReadManagedApproval 读取本租户申请材料并记录审计
+	ReadManagedApproval(context.Context, *ApprovalDetailRequest) (*ApprovalDetailView, error)
 	// ReadMyApproval [免权限] 查阅审批与动作历史
 	ReadMyApproval(context.Context, *ApprovalDetailRequest) (*ApprovalDetailView, error)
+	// ReferenceProcess 按已发布版本引用共享流程，为本租户生成仅含角色映射的草稿
+	ReferenceProcess(context.Context, *ReferenceProcessRequest) (*ProcessDetailReply, error)
 	// RestoreProcess 从已确认的中央删除归档恢复原流程。
 	RestoreProcess(context.Context, *RestoreApprovalProcessRequest) (*ProcessDetailReply, error)
+	// RetryDelivery 重试本租户已耗尽的单项投递
+	RetryDelivery(context.Context, *RetryDeliveryRequest) (*v1.Bool, error)
+	// SaveMyDraft [免权限] 保存本人原生申请草稿
+	SaveMyDraft(context.Context, *ApplicationInput) (*ApprovalReceipt, error)
 	// SetProcessVisibility 修改本租户流程共享范围，立即应用于所有版本的目录可见性。
 	SetProcessVisibility(context.Context, *ProcessVisibilityRequest) (*ProcessDetailReply, error)
+	// SubmitMyApplication [免权限] 提交或补正本人原生申请
+	SubmitMyApplication(context.Context, *ApplicationInput) (*ApprovalReceipt, error)
+	// TrialProcess 试算流程路径与候选人数
+	TrialProcess(context.Context, *ProcessTrialRequest) (*ProcessTrialReply, error)
 }
 
 func RegisterSharedApprovalManagePlusHTTPServer(s *http.Server, srv SharedApprovalManagePlusHTTPServer) {
 	r := s.Route("/")
-	r.Handle("POST", "/api/shared/approval/manage/my/list", _SharedApprovalManagePlus_ListMyApprovals0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/approval/manage/my/detail", _SharedApprovalManagePlus_ReadMyApproval0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/approval/manage/my/action", _SharedApprovalManagePlus_ActOnApproval0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/approval/manage/processes", _SharedApprovalManagePlus_ListPublishedProcesses0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/my/list", _SharedApprovalManagePlus_ListMyApprovals1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/my/detail", _SharedApprovalManagePlus_ReadMyApproval1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/my/action", _SharedApprovalManagePlus_ActOnApproval1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/processes", _SharedApprovalManagePlus_ListPublishedProcesses1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/approval/manage/templates/addProcess", _SharedApprovalManagePlus_AddProcess0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/approval/manage/templates/addProcessDraft", _SharedApprovalManagePlus_AddProcessDraft0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/approval/manage/templates/editProcessDraft", _SharedApprovalManagePlus_EditProcessDraft0_HTTP_Handler(srv))
@@ -103,10 +139,22 @@ func RegisterSharedApprovalManagePlusHTTPServer(s *http.Server, srv SharedApprov
 	r.Handle("POST", "/api/shared/approval/manage/templates/visibility", _SharedApprovalManagePlus_SetProcessVisibility0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/approval/manage/templates/archive", _SharedApprovalManagePlus_ArchiveProcess0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/approval/manage/templates/restore", _SharedApprovalManagePlus_RestoreProcess0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/approval/manage/my/attachment", _SharedApprovalManagePlus_PreviewAttachment0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/my/attachment", _SharedApprovalManagePlus_PreviewAttachment1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/my/draft", _SharedApprovalManagePlus_SaveMyDraft1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/my/submit", _SharedApprovalManagePlus_SubmitMyApplication1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/my/upload", _SharedApprovalManagePlus_PrepareMyAttachment1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/governance/list", _SharedApprovalManagePlus_ListManagedApprovals0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/governance/detail", _SharedApprovalManagePlus_ReadManagedApproval0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/governance/action", _SharedApprovalManagePlus_GovernApproval0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/governance/deliveries", _SharedApprovalManagePlus_GetDeliveries0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/governance/retry", _SharedApprovalManagePlus_RetryDelivery0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/governance/export", _SharedApprovalManagePlus_ExportManagedApprovals0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/templates/trial", _SharedApprovalManagePlus_TrialProcess0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/templates/schemas", _SharedApprovalManagePlus_ListSharedSchemas0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/approval/manage/templates/reference", _SharedApprovalManagePlus_ReferenceProcess0_HTTP_Handler(srv))
 }
 
-func _SharedApprovalManagePlus_ListMyApprovals0_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
+func _SharedApprovalManagePlus_ListMyApprovals1_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ApprovalListRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -125,7 +173,7 @@ func _SharedApprovalManagePlus_ListMyApprovals0_HTTP_Handler(srv SharedApprovalM
 	}
 }
 
-func _SharedApprovalManagePlus_ReadMyApproval0_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
+func _SharedApprovalManagePlus_ReadMyApproval1_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ApprovalDetailRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -144,7 +192,7 @@ func _SharedApprovalManagePlus_ReadMyApproval0_HTTP_Handler(srv SharedApprovalMa
 	}
 }
 
-func _SharedApprovalManagePlus_ActOnApproval0_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
+func _SharedApprovalManagePlus_ActOnApproval1_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ApprovalCommand
 		if err := ctx.Bind(&in); err != nil {
@@ -163,7 +211,7 @@ func _SharedApprovalManagePlus_ActOnApproval0_HTTP_Handler(srv SharedApprovalMan
 	}
 }
 
-func _SharedApprovalManagePlus_ListPublishedProcesses0_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
+func _SharedApprovalManagePlus_ListPublishedProcesses1_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ProcessCatalogRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -467,7 +515,7 @@ func _SharedApprovalManagePlus_RestoreProcess0_HTTP_Handler(srv SharedApprovalMa
 	}
 }
 
-func _SharedApprovalManagePlus_PreviewAttachment0_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
+func _SharedApprovalManagePlus_PreviewAttachment1_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ApprovalAttachmentRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -482,6 +530,234 @@ func _SharedApprovalManagePlus_PreviewAttachment0_HTTP_Handler(srv SharedApprova
 			return err
 		}
 		reply := out.(*ApprovalAttachmentPreview)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedApprovalManagePlus_SaveMyDraft1_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ApplicationInput
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedApprovalManagePlusSaveMyDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SaveMyDraft(ctx, req.(*ApplicationInput))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ApprovalReceipt)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedApprovalManagePlus_SubmitMyApplication1_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ApplicationInput
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedApprovalManagePlusSubmitMyApplication)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SubmitMyApplication(ctx, req.(*ApplicationInput))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ApprovalReceipt)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedApprovalManagePlus_PrepareMyAttachment1_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AttachmentUploadRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedApprovalManagePlusPrepareMyAttachment)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PrepareMyAttachment(ctx, req.(*AttachmentUploadRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AttachmentUploadReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedApprovalManagePlus_ListManagedApprovals0_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ApprovalListRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedApprovalManagePlusListManagedApprovals)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListManagedApprovals(ctx, req.(*ApprovalListRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ApprovalListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedApprovalManagePlus_ReadManagedApproval0_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ApprovalDetailRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedApprovalManagePlusReadManagedApproval)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ReadManagedApproval(ctx, req.(*ApprovalDetailRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ApprovalDetailView)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedApprovalManagePlus_GovernApproval0_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ApprovalCommand
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedApprovalManagePlusGovernApproval)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GovernApproval(ctx, req.(*ApprovalCommand))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ApprovalReceipt)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedApprovalManagePlus_GetDeliveries0_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ApprovalDetailRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedApprovalManagePlusGetDeliveries)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetDeliveries(ctx, req.(*ApprovalDetailRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DeliveryStatusReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedApprovalManagePlus_RetryDelivery0_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in RetryDeliveryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedApprovalManagePlusRetryDelivery)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RetryDelivery(ctx, req.(*RetryDeliveryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.Bool)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedApprovalManagePlus_ExportManagedApprovals0_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ApprovalListRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedApprovalManagePlusExportManagedApprovals)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ExportManagedApprovals(ctx, req.(*ApprovalListRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ApprovalListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedApprovalManagePlus_TrialProcess0_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ProcessTrialRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedApprovalManagePlusTrialProcess)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.TrialProcess(ctx, req.(*ProcessTrialRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ProcessTrialReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedApprovalManagePlus_ListSharedSchemas0_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ProcessCatalogRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedApprovalManagePlusListSharedSchemas)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListSharedSchemas(ctx, req.(*ProcessCatalogRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SharedSchemasReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedApprovalManagePlus_ReferenceProcess0_HTTP_Handler(srv SharedApprovalManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ReferenceProcessRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedApprovalManagePlusReferenceProcess)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ReferenceProcess(ctx, req.(*ReferenceProcessRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ProcessDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -509,6 +785,14 @@ type SharedApprovalManagePlusHTTPClient interface {
 	EditProcessDraft(ctx context.Context, req *EditProcessDraftRequest, opts ...http.CallOption) (rsp *ProcessDetailReply, err error)
 	// EnableProcess 批量启用审批流程（本租户）
 	EnableProcess(ctx context.Context, req *MultiProcessRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// ExportManagedApprovals 按治理筛选条件导出脱敏摘要，逐页留痕
+	ExportManagedApprovals(ctx context.Context, req *ApprovalListRequest, opts ...http.CallOption) (rsp *ApprovalListReply, err error)
+	// GetDeliveries 查询本租户指定申请的投递状态
+	GetDeliveries(ctx context.Context, req *ApprovalDetailRequest, opts ...http.CallOption) (rsp *DeliveryStatusReply, err error)
+	// GovernApproval 重派或终止本租户异常申请
+	GovernApproval(ctx context.Context, req *ApprovalCommand, opts ...http.CallOption) (rsp *ApprovalReceipt, err error)
+	// ListManagedApprovals 查询本租户治理范围内的申请
+	ListManagedApprovals(ctx context.Context, req *ApprovalListRequest, opts ...http.CallOption) (rsp *ApprovalListReply, err error)
 	// ListMyApprovals [免权限] 我的审批列表
 	ListMyApprovals(ctx context.Context, req *ApprovalListRequest, opts ...http.CallOption) (rsp *ApprovalListReply, err error)
 	// ListProcess 获取审批流程列表（本租户）
@@ -517,16 +801,32 @@ type SharedApprovalManagePlusHTTPClient interface {
 	ListProcessVersion(ctx context.Context, req *ListProcessVersionRequest, opts ...http.CallOption) (rsp *ProcessVersionListReply, err error)
 	// ListPublishedProcesses [免权限] 查询本租户可见的已发布审批模板
 	ListPublishedProcesses(ctx context.Context, req *ProcessCatalogRequest, opts ...http.CallOption) (rsp *ProcessCatalogReply, err error)
-	// PreviewAttachment [免权限] 对当前轮次详情中的受控附件重新鉴权，再向来源请求短时预览。
+	// ListSharedSchemas 按当前租户和渠道查找可复用表单
+	ListSharedSchemas(ctx context.Context, req *ProcessCatalogRequest, opts ...http.CallOption) (rsp *SharedSchemasReply, err error)
+	// PrepareMyAttachment [免权限] 申请本次私有上传凭证
+	PrepareMyAttachment(ctx context.Context, req *AttachmentUploadRequest, opts ...http.CallOption) (rsp *AttachmentUploadReply, err error)
+	// PreviewAttachment [免权限] 对当前轮次详情中的受控附件重新鉴权，再向 Base 请求短时预览。
 	PreviewAttachment(ctx context.Context, req *ApprovalAttachmentRequest, opts ...http.CallOption) (rsp *ApprovalAttachmentPreview, err error)
 	// PublishProcessDraft 发布当前草稿（本租户）
 	PublishProcessDraft(ctx context.Context, req *PublishProcessDraftRequest, opts ...http.CallOption) (rsp *ProcessDetailReply, err error)
+	// ReadManagedApproval 读取本租户申请材料并记录审计
+	ReadManagedApproval(ctx context.Context, req *ApprovalDetailRequest, opts ...http.CallOption) (rsp *ApprovalDetailView, err error)
 	// ReadMyApproval [免权限] 查阅审批与动作历史
 	ReadMyApproval(ctx context.Context, req *ApprovalDetailRequest, opts ...http.CallOption) (rsp *ApprovalDetailView, err error)
+	// ReferenceProcess 按已发布版本引用共享流程，为本租户生成仅含角色映射的草稿
+	ReferenceProcess(ctx context.Context, req *ReferenceProcessRequest, opts ...http.CallOption) (rsp *ProcessDetailReply, err error)
 	// RestoreProcess 从已确认的中央删除归档恢复原流程。
 	RestoreProcess(ctx context.Context, req *RestoreApprovalProcessRequest, opts ...http.CallOption) (rsp *ProcessDetailReply, err error)
+	// RetryDelivery 重试本租户已耗尽的单项投递
+	RetryDelivery(ctx context.Context, req *RetryDeliveryRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	// SaveMyDraft [免权限] 保存本人原生申请草稿
+	SaveMyDraft(ctx context.Context, req *ApplicationInput, opts ...http.CallOption) (rsp *ApprovalReceipt, err error)
 	// SetProcessVisibility 修改本租户流程共享范围，立即应用于所有版本的目录可见性。
 	SetProcessVisibility(ctx context.Context, req *ProcessVisibilityRequest, opts ...http.CallOption) (rsp *ProcessDetailReply, err error)
+	// SubmitMyApplication [免权限] 提交或补正本人原生申请
+	SubmitMyApplication(ctx context.Context, req *ApplicationInput, opts ...http.CallOption) (rsp *ApprovalReceipt, err error)
+	// TrialProcess 试算流程路径与候选人数
+	TrialProcess(ctx context.Context, req *ProcessTrialRequest, opts ...http.CallOption) (rsp *ProcessTrialReply, err error)
 }
 
 type SharedApprovalManagePlusHTTPClientImpl struct {
@@ -735,6 +1035,78 @@ func (c *SharedApprovalManagePlusHTTPClientImpl) EnableProcess(ctx context.Conte
 	return &out, nil
 }
 
+// ExportManagedApprovals 按治理筛选条件导出脱敏摘要，逐页留痕
+func (c *SharedApprovalManagePlusHTTPClientImpl) ExportManagedApprovals(ctx context.Context, in *ApprovalListRequest, opts ...http.CallOption) (*ApprovalListReply, error) {
+	var out ApprovalListReply
+	pattern := "/api/shared/approval/manage/governance/export"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedApprovalManagePlusExportManagedApprovals),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetDeliveries 查询本租户指定申请的投递状态
+func (c *SharedApprovalManagePlusHTTPClientImpl) GetDeliveries(ctx context.Context, in *ApprovalDetailRequest, opts ...http.CallOption) (*DeliveryStatusReply, error) {
+	var out DeliveryStatusReply
+	pattern := "/api/shared/approval/manage/governance/deliveries"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedApprovalManagePlusGetDeliveries),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GovernApproval 重派或终止本租户异常申请
+func (c *SharedApprovalManagePlusHTTPClientImpl) GovernApproval(ctx context.Context, in *ApprovalCommand, opts ...http.CallOption) (*ApprovalReceipt, error) {
+	var out ApprovalReceipt
+	pattern := "/api/shared/approval/manage/governance/action"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedApprovalManagePlusGovernApproval),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListManagedApprovals 查询本租户治理范围内的申请
+func (c *SharedApprovalManagePlusHTTPClientImpl) ListManagedApprovals(ctx context.Context, in *ApprovalListRequest, opts ...http.CallOption) (*ApprovalListReply, error) {
+	var out ApprovalListReply
+	pattern := "/api/shared/approval/manage/governance/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedApprovalManagePlusListManagedApprovals),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ListMyApprovals [免权限] 我的审批列表
 func (c *SharedApprovalManagePlusHTTPClientImpl) ListMyApprovals(ctx context.Context, in *ApprovalListRequest, opts ...http.CallOption) (*ApprovalListReply, error) {
 	var out ApprovalListReply
@@ -807,7 +1179,43 @@ func (c *SharedApprovalManagePlusHTTPClientImpl) ListPublishedProcesses(ctx cont
 	return &out, nil
 }
 
-// PreviewAttachment [免权限] 对当前轮次详情中的受控附件重新鉴权，再向来源请求短时预览。
+// ListSharedSchemas 按当前租户和渠道查找可复用表单
+func (c *SharedApprovalManagePlusHTTPClientImpl) ListSharedSchemas(ctx context.Context, in *ProcessCatalogRequest, opts ...http.CallOption) (*SharedSchemasReply, error) {
+	var out SharedSchemasReply
+	pattern := "/api/shared/approval/manage/templates/schemas"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedApprovalManagePlusListSharedSchemas),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PrepareMyAttachment [免权限] 申请本次私有上传凭证
+func (c *SharedApprovalManagePlusHTTPClientImpl) PrepareMyAttachment(ctx context.Context, in *AttachmentUploadRequest, opts ...http.CallOption) (*AttachmentUploadReply, error) {
+	var out AttachmentUploadReply
+	pattern := "/api/shared/approval/manage/my/upload"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedApprovalManagePlusPrepareMyAttachment),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PreviewAttachment [免权限] 对当前轮次详情中的受控附件重新鉴权，再向 Base 请求短时预览。
 func (c *SharedApprovalManagePlusHTTPClientImpl) PreviewAttachment(ctx context.Context, in *ApprovalAttachmentRequest, opts ...http.CallOption) (*ApprovalAttachmentPreview, error) {
 	var out ApprovalAttachmentPreview
 	pattern := "/api/shared/approval/manage/my/attachment"
@@ -843,6 +1251,24 @@ func (c *SharedApprovalManagePlusHTTPClientImpl) PublishProcessDraft(ctx context
 	return &out, nil
 }
 
+// ReadManagedApproval 读取本租户申请材料并记录审计
+func (c *SharedApprovalManagePlusHTTPClientImpl) ReadManagedApproval(ctx context.Context, in *ApprovalDetailRequest, opts ...http.CallOption) (*ApprovalDetailView, error) {
+	var out ApprovalDetailView
+	pattern := "/api/shared/approval/manage/governance/detail"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedApprovalManagePlusReadManagedApproval),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ReadMyApproval [免权限] 查阅审批与动作历史
 func (c *SharedApprovalManagePlusHTTPClientImpl) ReadMyApproval(ctx context.Context, in *ApprovalDetailRequest, opts ...http.CallOption) (*ApprovalDetailView, error) {
 	var out ApprovalDetailView
@@ -852,6 +1278,24 @@ func (c *SharedApprovalManagePlusHTTPClientImpl) ReadMyApproval(ctx context.Cont
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedApprovalManagePlusReadMyApproval),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ReferenceProcess 按已发布版本引用共享流程，为本租户生成仅含角色映射的草稿
+func (c *SharedApprovalManagePlusHTTPClientImpl) ReferenceProcess(ctx context.Context, in *ReferenceProcessRequest, opts ...http.CallOption) (*ProcessDetailReply, error) {
+	var out ProcessDetailReply
+	pattern := "/api/shared/approval/manage/templates/reference"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedApprovalManagePlusReferenceProcess),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -879,6 +1323,42 @@ func (c *SharedApprovalManagePlusHTTPClientImpl) RestoreProcess(ctx context.Cont
 	return &out, nil
 }
 
+// RetryDelivery 重试本租户已耗尽的单项投递
+func (c *SharedApprovalManagePlusHTTPClientImpl) RetryDelivery(ctx context.Context, in *RetryDeliveryRequest, opts ...http.CallOption) (*v1.Bool, error) {
+	var out v1.Bool
+	pattern := "/api/shared/approval/manage/governance/retry"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedApprovalManagePlusRetryDelivery),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SaveMyDraft [免权限] 保存本人原生申请草稿
+func (c *SharedApprovalManagePlusHTTPClientImpl) SaveMyDraft(ctx context.Context, in *ApplicationInput, opts ...http.CallOption) (*ApprovalReceipt, error) {
+	var out ApprovalReceipt
+	pattern := "/api/shared/approval/manage/my/draft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedApprovalManagePlusSaveMyDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // SetProcessVisibility 修改本租户流程共享范围，立即应用于所有版本的目录可见性。
 func (c *SharedApprovalManagePlusHTTPClientImpl) SetProcessVisibility(ctx context.Context, in *ProcessVisibilityRequest, opts ...http.CallOption) (*ProcessDetailReply, error) {
 	var out ProcessDetailReply
@@ -888,6 +1368,42 @@ func (c *SharedApprovalManagePlusHTTPClientImpl) SetProcessVisibility(ctx contex
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedApprovalManagePlusSetProcessVisibility),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SubmitMyApplication [免权限] 提交或补正本人原生申请
+func (c *SharedApprovalManagePlusHTTPClientImpl) SubmitMyApplication(ctx context.Context, in *ApplicationInput, opts ...http.CallOption) (*ApprovalReceipt, error) {
+	var out ApprovalReceipt
+	pattern := "/api/shared/approval/manage/my/submit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedApprovalManagePlusSubmitMyApplication),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// TrialProcess 试算流程路径与候选人数
+func (c *SharedApprovalManagePlusHTTPClientImpl) TrialProcess(ctx context.Context, in *ProcessTrialRequest, opts ...http.CallOption) (*ProcessTrialReply, error) {
+	var out ProcessTrialReply
+	pattern := "/api/shared/approval/manage/templates/trial"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedApprovalManagePlusTrialProcess),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

@@ -1,0 +1,17 @@
+# 审批的其他 gRPC 依赖也必须支持统一 mTLS。按各服务证书的 DNS SAN 配置 serverNames。
+gateway:
+  manageHost: staff.dev.example.com
+  portalHost: member.dev.example.com
+services:
+  approval:
+    enabled: true
+    image: registry.example.com/shared-approval:approval-release
+    config:
+      workflow: {namespace: dev-base}
+      grpcClientTLS:
+        certFile: /run/service-secret/tls.crt
+        keyFile: /run/service-secret/tls.key
+        caFile: /run/service-secret/ca.crt
+        serverNames: {base-workflow: base-workflow}
+      extra:
+        auditProducer: {unscopedTenant: '1000'}

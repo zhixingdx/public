@@ -1,0 +1,33 @@
+# 与 task-ingress.yaml 一起使用。仅在授权项目同步本人待办的部署中追加同命名空间的来源。
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: shared-task-from-project
+  namespace: dev-shared
+spec:
+  podSelector:
+    matchLabels: {app.kubernetes.io/name: shared-task}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {app.kubernetes.io/name: shared-project}
+      ports:
+        - {protocol: TCP, port: 10107}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: shared-project
+  namespace: dev-shared
+spec:
+  podSelector:
+    matchLabels: {app.kubernetes.io/name: shared-project}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: gateway}
+      ports:
+        - {protocol: TCP, port: 11115}
+        - {protocol: TCP, port: 12115}

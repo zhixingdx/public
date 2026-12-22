@@ -26,17 +26,12 @@ var File_shared_approval_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_shared_approval_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"%shared/approval/v1/plus_service.proto\x12\x13api.shared.approval\x1a\x1cgoogle/api/annotations.proto\x1a%shared/approval/v1/plus_message.proto\x1a%shared/approval/v1/auto_message.proto\x1a\x19apicommon/v1/common.proto2\xa9\x1e\n" +
+	"%shared/approval/v1/plus_service.proto\x12\x13api.shared.approval\x1a\x1cgoogle/api/annotations.proto\x1a%shared/approval/v1/plus_message.proto\x1a%shared/approval/v1/auto_message.proto\x1a\x19apicommon/v1/common.proto2\xa1/\n" +
 	"\x18SharedApprovalManagePlus\x12\x93\x01\n" +
 	"\x0fListMyApprovals\x12(.api.shared.approval.ApprovalListRequest\x1a&.api.shared.approval.ApprovalListReply\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/shared/approval/manage/my/list\x12\x97\x01\n" +
 	"\x0eReadMyApproval\x12*.api.shared.approval.ApprovalDetailRequest\x1a'.api.shared.approval.ApprovalDetailView\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/shared/approval/manage/my/detail\x12\x8d\x01\n" +
 	"\rActOnApproval\x12$.api.shared.approval.ApprovalCommand\x1a$.api.shared.approval.ApprovalReceipt\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/shared/approval/manage/my/action\x12\xa0\x01\n" +
-	"\x16ListPublishedProcesses\x12*.api.shared.approval.ProcessCatalogRequest\x1a(.api.shared.approval.ProcessCatalogReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/shared/approval/manage/processes\x12m\n" +
-	"\x13ListSourceProcesses\x12*.api.shared.approval.ProcessCatalogRequest\x1a(.api.shared.approval.ProcessCatalogReply\"\x00\x12d\n" +
-	"\x0eSubmitApproval\x12*.api.shared.approval.SubmitApprovalRequest\x1a$.api.shared.approval.ApprovalReceipt\"\x00\x12n\n" +
-	"\x13ReadSourceApprovals\x12*.api.shared.approval.SourceApprovalRequest\x1a).api.shared.approval.SourceApprovalsReply\"\x00\x12t\n" +
-	"\x18BatchReadSourceDecisions\x12+.api.shared.approval.SourceDecisionsRequest\x1a).api.shared.approval.SourceDecisionsReply\"\x00\x12c\n" +
-	"\x13ActOnSourceApproval\x12$.api.shared.approval.ApprovalCommand\x1a$.api.shared.approval.ApprovalReceipt\"\x00\x12\x9a\x01\n" +
+	"\x16ListPublishedProcesses\x12*.api.shared.approval.ProcessCatalogRequest\x1a(.api.shared.approval.ProcessCatalogReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/shared/approval/manage/processes\x12\x9a\x01\n" +
 	"\n" +
 	"AddProcess\x12&.api.shared.approval.AddProcessRequest\x1a'.api.shared.approval.ProcessDetailReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/approval/manage/templates/addProcess\x12\xa9\x01\n" +
 	"\x0fAddProcessDraft\x12+.api.shared.approval.AddProcessDraftRequest\x1a'.api.shared.approval.ProcessDetailReply\"@\x82\xd3\xe4\x93\x02::\x01*\"5/api/shared/approval/manage/templates/addProcessDraft\x12\xac\x01\n" +
@@ -53,7 +48,27 @@ const file_shared_approval_v1_plus_service_proto_rawDesc = "" +
 	"\x14SetProcessVisibility\x12-.api.shared.approval.ProcessVisibilityRequest\x1a'.api.shared.approval.ProcessDetailReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/approval/manage/templates/visibility\x12\x87\x01\n" +
 	"\x0eArchiveProcess\x12&.api.shared.approval.OneProcessRequest\x1a\x13.api.apicommon.Bool\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/approval/manage/templates/archive\x12\xa7\x01\n" +
 	"\x0eRestoreProcess\x122.api.shared.approval.RestoreApprovalProcessRequest\x1a'.api.shared.approval.ProcessDetailReply\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/approval/manage/templates/restore\x12\xa9\x01\n" +
-	"\x11PreviewAttachment\x12..api.shared.approval.ApprovalAttachmentRequest\x1a..api.shared.approval.ApprovalAttachmentPreview\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/approval/manage/my/attachmentBT\n" +
+	"\x11PreviewAttachment\x12..api.shared.approval.ApprovalAttachmentRequest\x1a..api.shared.approval.ApprovalAttachmentPreview\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/shared/approval/manage/my/attachment\x12\x8b\x01\n" +
+	"\vSaveMyDraft\x12%.api.shared.approval.ApplicationInput\x1a$.api.shared.approval.ApprovalReceipt\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/shared/approval/manage/my/draft\x12\x94\x01\n" +
+	"\x13SubmitMyApplication\x12%.api.shared.approval.ApplicationInput\x1a$.api.shared.approval.ApprovalReceipt\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/shared/approval/manage/my/submit\x12\xa1\x01\n" +
+	"\x13PrepareMyAttachment\x12,.api.shared.approval.AttachmentUploadRequest\x1a*.api.shared.approval.AttachmentUploadReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/shared/approval/manage/my/upload\x12\xa0\x01\n" +
+	"\x14ListManagedApprovals\x12(.api.shared.approval.ApprovalListRequest\x1a&.api.shared.approval.ApprovalListReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/approval/manage/governance/list\x12\xa4\x01\n" +
+	"\x13ReadManagedApproval\x12*.api.shared.approval.ApprovalDetailRequest\x1a'.api.shared.approval.ApprovalDetailView\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/approval/manage/governance/detail\x12\x96\x01\n" +
+	"\x0eGovernApproval\x12$.api.shared.approval.ApprovalCommand\x1a$.api.shared.approval.ApprovalReceipt\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/approval/manage/governance/action\x12\xa3\x01\n" +
+	"\rGetDeliveries\x12*.api.shared.approval.ApprovalDetailRequest\x1a(.api.shared.approval.DeliveryStatusReply\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/approval/manage/governance/deliveries\x12\x88\x01\n" +
+	"\rRetryDelivery\x12).api.shared.approval.RetryDeliveryRequest\x1a\x13.api.apicommon.Bool\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/approval/manage/governance/retry\x12\xa4\x01\n" +
+	"\x16ExportManagedApprovals\x12(.api.shared.approval.ApprovalListRequest\x1a&.api.shared.approval.ApprovalListReply\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/approval/manage/governance/export\x12\x98\x01\n" +
+	"\fTrialProcess\x12(.api.shared.approval.ProcessTrialRequest\x1a&.api.shared.approval.ProcessTrialReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/approval/manage/templates/trial\x12\xa2\x01\n" +
+	"\x11ListSharedSchemas\x12*.api.shared.approval.ProcessCatalogRequest\x1a'.api.shared.approval.SharedSchemasReply\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/approval/manage/templates/schemas\x12\xa5\x01\n" +
+	"\x10ReferenceProcess\x12,.api.shared.approval.ReferenceProcessRequest\x1a'.api.shared.approval.ProcessDetailReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/approval/manage/templates/reference\x12b\n" +
+	"\x0eResolveBinding\x12*.api.shared.approval.ResolveBindingRequest\x1a\".api.shared.approval.SourceBinding\"\x00\x12\\\n" +
+	"\x06Submit\x12*.api.shared.approval.SubmitApprovalRequest\x1a$.api.shared.approval.ApprovalReceipt\"\x00\x12^\n" +
+	"\bResubmit\x12*.api.shared.approval.SubmitApprovalRequest\x1a$.api.shared.approval.ApprovalReceipt\"\x00\x12^\n" +
+	"\bWithdraw\x12*.api.shared.approval.SourceWithdrawRequest\x1a$.api.shared.approval.ApprovalReceipt\"\x00\x12f\n" +
+	"\vGetProgress\x12*.api.shared.approval.SourceApprovalRequest\x1a).api.shared.approval.SourceApprovalsReply\"\x00\x12n\n" +
+	"\x12BatchReadDecisions\x12+.api.shared.approval.SourceDecisionsRequest\x1a).api.shared.approval.SourceDecisionsReply\"\x00\x12_\n" +
+	"\x0fReportExecution\x12$.api.shared.approval.ExecutionReport\x1a$.api.shared.approval.ApprovalReceipt\"\x00\x12o\n" +
+	"\x11PrepareAttachment\x12,.api.shared.approval.AttachmentUploadRequest\x1a*.api.shared.approval.AttachmentUploadReply\"\x00BT\n" +
 	"\x13api.shared.approvalP\x01Z;github.com/zhixingdx/public/api/shared/approval/v1;approvalb\x06proto3"
 
 var file_shared_approval_v1_plus_service_proto_goTypes = []any{
@@ -61,89 +76,132 @@ var file_shared_approval_v1_plus_service_proto_goTypes = []any{
 	(*ApprovalDetailRequest)(nil),         // 1: api.shared.approval.ApprovalDetailRequest
 	(*ApprovalCommand)(nil),               // 2: api.shared.approval.ApprovalCommand
 	(*ProcessCatalogRequest)(nil),         // 3: api.shared.approval.ProcessCatalogRequest
-	(*SubmitApprovalRequest)(nil),         // 4: api.shared.approval.SubmitApprovalRequest
-	(*SourceApprovalRequest)(nil),         // 5: api.shared.approval.SourceApprovalRequest
-	(*SourceDecisionsRequest)(nil),        // 6: api.shared.approval.SourceDecisionsRequest
-	(*AddProcessRequest)(nil),             // 7: api.shared.approval.AddProcessRequest
-	(*AddProcessDraftRequest)(nil),        // 8: api.shared.approval.AddProcessDraftRequest
-	(*EditProcessDraftRequest)(nil),       // 9: api.shared.approval.EditProcessDraftRequest
-	(*PublishProcessDraftRequest)(nil),    // 10: api.shared.approval.PublishProcessDraftRequest
-	(*DelProcessDraftRequest)(nil),        // 11: api.shared.approval.DelProcessDraftRequest
-	(*OneProcessVersionRequest)(nil),      // 12: api.shared.approval.OneProcessVersionRequest
-	(*ActivateProcessVersionRequest)(nil), // 13: api.shared.approval.ActivateProcessVersionRequest
-	(*OneProcessRequest)(nil),             // 14: api.shared.approval.OneProcessRequest
-	(*ListProcessRequest)(nil),            // 15: api.shared.approval.ListProcessRequest
-	(*ListProcessVersionRequest)(nil),     // 16: api.shared.approval.ListProcessVersionRequest
-	(*MultiProcessRequest)(nil),           // 17: api.shared.approval.MultiProcessRequest
-	(*ProcessVisibilityRequest)(nil),      // 18: api.shared.approval.ProcessVisibilityRequest
-	(*RestoreApprovalProcessRequest)(nil), // 19: api.shared.approval.RestoreApprovalProcessRequest
-	(*ApprovalAttachmentRequest)(nil),     // 20: api.shared.approval.ApprovalAttachmentRequest
-	(*ApprovalListReply)(nil),             // 21: api.shared.approval.ApprovalListReply
-	(*ApprovalDetailView)(nil),            // 22: api.shared.approval.ApprovalDetailView
-	(*ApprovalReceipt)(nil),               // 23: api.shared.approval.ApprovalReceipt
-	(*ProcessCatalogReply)(nil),           // 24: api.shared.approval.ProcessCatalogReply
-	(*SourceApprovalsReply)(nil),          // 25: api.shared.approval.SourceApprovalsReply
-	(*SourceDecisionsReply)(nil),          // 26: api.shared.approval.SourceDecisionsReply
-	(*ProcessDetailReply)(nil),            // 27: api.shared.approval.ProcessDetailReply
-	(*ProcessListReply)(nil),              // 28: api.shared.approval.ProcessListReply
-	(*ProcessVersionListReply)(nil),       // 29: api.shared.approval.ProcessVersionListReply
-	(*v1.BigNum)(nil),                     // 30: api.apicommon.BigNum
-	(*v1.Bool)(nil),                       // 31: api.apicommon.Bool
-	(*ApprovalAttachmentPreview)(nil),     // 32: api.shared.approval.ApprovalAttachmentPreview
+	(*AddProcessRequest)(nil),             // 4: api.shared.approval.AddProcessRequest
+	(*AddProcessDraftRequest)(nil),        // 5: api.shared.approval.AddProcessDraftRequest
+	(*EditProcessDraftRequest)(nil),       // 6: api.shared.approval.EditProcessDraftRequest
+	(*PublishProcessDraftRequest)(nil),    // 7: api.shared.approval.PublishProcessDraftRequest
+	(*DelProcessDraftRequest)(nil),        // 8: api.shared.approval.DelProcessDraftRequest
+	(*OneProcessVersionRequest)(nil),      // 9: api.shared.approval.OneProcessVersionRequest
+	(*ActivateProcessVersionRequest)(nil), // 10: api.shared.approval.ActivateProcessVersionRequest
+	(*OneProcessRequest)(nil),             // 11: api.shared.approval.OneProcessRequest
+	(*ListProcessRequest)(nil),            // 12: api.shared.approval.ListProcessRequest
+	(*ListProcessVersionRequest)(nil),     // 13: api.shared.approval.ListProcessVersionRequest
+	(*MultiProcessRequest)(nil),           // 14: api.shared.approval.MultiProcessRequest
+	(*ProcessVisibilityRequest)(nil),      // 15: api.shared.approval.ProcessVisibilityRequest
+	(*RestoreApprovalProcessRequest)(nil), // 16: api.shared.approval.RestoreApprovalProcessRequest
+	(*ApprovalAttachmentRequest)(nil),     // 17: api.shared.approval.ApprovalAttachmentRequest
+	(*ApplicationInput)(nil),              // 18: api.shared.approval.ApplicationInput
+	(*AttachmentUploadRequest)(nil),       // 19: api.shared.approval.AttachmentUploadRequest
+	(*RetryDeliveryRequest)(nil),          // 20: api.shared.approval.RetryDeliveryRequest
+	(*ProcessTrialRequest)(nil),           // 21: api.shared.approval.ProcessTrialRequest
+	(*ReferenceProcessRequest)(nil),       // 22: api.shared.approval.ReferenceProcessRequest
+	(*ResolveBindingRequest)(nil),         // 23: api.shared.approval.ResolveBindingRequest
+	(*SubmitApprovalRequest)(nil),         // 24: api.shared.approval.SubmitApprovalRequest
+	(*SourceWithdrawRequest)(nil),         // 25: api.shared.approval.SourceWithdrawRequest
+	(*SourceApprovalRequest)(nil),         // 26: api.shared.approval.SourceApprovalRequest
+	(*SourceDecisionsRequest)(nil),        // 27: api.shared.approval.SourceDecisionsRequest
+	(*ExecutionReport)(nil),               // 28: api.shared.approval.ExecutionReport
+	(*ApprovalListReply)(nil),             // 29: api.shared.approval.ApprovalListReply
+	(*ApprovalDetailView)(nil),            // 30: api.shared.approval.ApprovalDetailView
+	(*ApprovalReceipt)(nil),               // 31: api.shared.approval.ApprovalReceipt
+	(*ProcessCatalogReply)(nil),           // 32: api.shared.approval.ProcessCatalogReply
+	(*ProcessDetailReply)(nil),            // 33: api.shared.approval.ProcessDetailReply
+	(*ProcessListReply)(nil),              // 34: api.shared.approval.ProcessListReply
+	(*ProcessVersionListReply)(nil),       // 35: api.shared.approval.ProcessVersionListReply
+	(*v1.BigNum)(nil),                     // 36: api.apicommon.BigNum
+	(*v1.Bool)(nil),                       // 37: api.apicommon.Bool
+	(*ApprovalAttachmentPreview)(nil),     // 38: api.shared.approval.ApprovalAttachmentPreview
+	(*AttachmentUploadReply)(nil),         // 39: api.shared.approval.AttachmentUploadReply
+	(*DeliveryStatusReply)(nil),           // 40: api.shared.approval.DeliveryStatusReply
+	(*ProcessTrialReply)(nil),             // 41: api.shared.approval.ProcessTrialReply
+	(*SharedSchemasReply)(nil),            // 42: api.shared.approval.SharedSchemasReply
+	(*SourceBinding)(nil),                 // 43: api.shared.approval.SourceBinding
+	(*SourceApprovalsReply)(nil),          // 44: api.shared.approval.SourceApprovalsReply
+	(*SourceDecisionsReply)(nil),          // 45: api.shared.approval.SourceDecisionsReply
 }
 var file_shared_approval_v1_plus_service_proto_depIdxs = []int32{
 	0,  // 0: api.shared.approval.SharedApprovalManagePlus.ListMyApprovals:input_type -> api.shared.approval.ApprovalListRequest
 	1,  // 1: api.shared.approval.SharedApprovalManagePlus.ReadMyApproval:input_type -> api.shared.approval.ApprovalDetailRequest
 	2,  // 2: api.shared.approval.SharedApprovalManagePlus.ActOnApproval:input_type -> api.shared.approval.ApprovalCommand
 	3,  // 3: api.shared.approval.SharedApprovalManagePlus.ListPublishedProcesses:input_type -> api.shared.approval.ProcessCatalogRequest
-	3,  // 4: api.shared.approval.SharedApprovalManagePlus.ListSourceProcesses:input_type -> api.shared.approval.ProcessCatalogRequest
-	4,  // 5: api.shared.approval.SharedApprovalManagePlus.SubmitApproval:input_type -> api.shared.approval.SubmitApprovalRequest
-	5,  // 6: api.shared.approval.SharedApprovalManagePlus.ReadSourceApprovals:input_type -> api.shared.approval.SourceApprovalRequest
-	6,  // 7: api.shared.approval.SharedApprovalManagePlus.BatchReadSourceDecisions:input_type -> api.shared.approval.SourceDecisionsRequest
-	2,  // 8: api.shared.approval.SharedApprovalManagePlus.ActOnSourceApproval:input_type -> api.shared.approval.ApprovalCommand
-	7,  // 9: api.shared.approval.SharedApprovalManagePlus.AddProcess:input_type -> api.shared.approval.AddProcessRequest
-	8,  // 10: api.shared.approval.SharedApprovalManagePlus.AddProcessDraft:input_type -> api.shared.approval.AddProcessDraftRequest
-	9,  // 11: api.shared.approval.SharedApprovalManagePlus.EditProcessDraft:input_type -> api.shared.approval.EditProcessDraftRequest
-	10, // 12: api.shared.approval.SharedApprovalManagePlus.PublishProcessDraft:input_type -> api.shared.approval.PublishProcessDraftRequest
-	11, // 13: api.shared.approval.SharedApprovalManagePlus.DelProcessDraft:input_type -> api.shared.approval.DelProcessDraftRequest
-	12, // 14: api.shared.approval.SharedApprovalManagePlus.DeprecateProcessVersion:input_type -> api.shared.approval.OneProcessVersionRequest
-	13, // 15: api.shared.approval.SharedApprovalManagePlus.ActivateProcessVersion:input_type -> api.shared.approval.ActivateProcessVersionRequest
-	14, // 16: api.shared.approval.SharedApprovalManagePlus.DetailProcess:input_type -> api.shared.approval.OneProcessRequest
-	15, // 17: api.shared.approval.SharedApprovalManagePlus.ListProcess:input_type -> api.shared.approval.ListProcessRequest
-	16, // 18: api.shared.approval.SharedApprovalManagePlus.ListProcessVersion:input_type -> api.shared.approval.ListProcessVersionRequest
-	17, // 19: api.shared.approval.SharedApprovalManagePlus.EnableProcess:input_type -> api.shared.approval.MultiProcessRequest
-	17, // 20: api.shared.approval.SharedApprovalManagePlus.DisableProcess:input_type -> api.shared.approval.MultiProcessRequest
-	18, // 21: api.shared.approval.SharedApprovalManagePlus.SetProcessVisibility:input_type -> api.shared.approval.ProcessVisibilityRequest
-	14, // 22: api.shared.approval.SharedApprovalManagePlus.ArchiveProcess:input_type -> api.shared.approval.OneProcessRequest
-	19, // 23: api.shared.approval.SharedApprovalManagePlus.RestoreProcess:input_type -> api.shared.approval.RestoreApprovalProcessRequest
-	20, // 24: api.shared.approval.SharedApprovalManagePlus.PreviewAttachment:input_type -> api.shared.approval.ApprovalAttachmentRequest
-	21, // 25: api.shared.approval.SharedApprovalManagePlus.ListMyApprovals:output_type -> api.shared.approval.ApprovalListReply
-	22, // 26: api.shared.approval.SharedApprovalManagePlus.ReadMyApproval:output_type -> api.shared.approval.ApprovalDetailView
-	23, // 27: api.shared.approval.SharedApprovalManagePlus.ActOnApproval:output_type -> api.shared.approval.ApprovalReceipt
-	24, // 28: api.shared.approval.SharedApprovalManagePlus.ListPublishedProcesses:output_type -> api.shared.approval.ProcessCatalogReply
-	24, // 29: api.shared.approval.SharedApprovalManagePlus.ListSourceProcesses:output_type -> api.shared.approval.ProcessCatalogReply
-	23, // 30: api.shared.approval.SharedApprovalManagePlus.SubmitApproval:output_type -> api.shared.approval.ApprovalReceipt
-	25, // 31: api.shared.approval.SharedApprovalManagePlus.ReadSourceApprovals:output_type -> api.shared.approval.SourceApprovalsReply
-	26, // 32: api.shared.approval.SharedApprovalManagePlus.BatchReadSourceDecisions:output_type -> api.shared.approval.SourceDecisionsReply
-	23, // 33: api.shared.approval.SharedApprovalManagePlus.ActOnSourceApproval:output_type -> api.shared.approval.ApprovalReceipt
-	27, // 34: api.shared.approval.SharedApprovalManagePlus.AddProcess:output_type -> api.shared.approval.ProcessDetailReply
-	27, // 35: api.shared.approval.SharedApprovalManagePlus.AddProcessDraft:output_type -> api.shared.approval.ProcessDetailReply
-	27, // 36: api.shared.approval.SharedApprovalManagePlus.EditProcessDraft:output_type -> api.shared.approval.ProcessDetailReply
-	27, // 37: api.shared.approval.SharedApprovalManagePlus.PublishProcessDraft:output_type -> api.shared.approval.ProcessDetailReply
-	27, // 38: api.shared.approval.SharedApprovalManagePlus.DelProcessDraft:output_type -> api.shared.approval.ProcessDetailReply
-	27, // 39: api.shared.approval.SharedApprovalManagePlus.DeprecateProcessVersion:output_type -> api.shared.approval.ProcessDetailReply
-	27, // 40: api.shared.approval.SharedApprovalManagePlus.ActivateProcessVersion:output_type -> api.shared.approval.ProcessDetailReply
-	27, // 41: api.shared.approval.SharedApprovalManagePlus.DetailProcess:output_type -> api.shared.approval.ProcessDetailReply
-	28, // 42: api.shared.approval.SharedApprovalManagePlus.ListProcess:output_type -> api.shared.approval.ProcessListReply
-	29, // 43: api.shared.approval.SharedApprovalManagePlus.ListProcessVersion:output_type -> api.shared.approval.ProcessVersionListReply
-	30, // 44: api.shared.approval.SharedApprovalManagePlus.EnableProcess:output_type -> api.apicommon.BigNum
-	30, // 45: api.shared.approval.SharedApprovalManagePlus.DisableProcess:output_type -> api.apicommon.BigNum
-	27, // 46: api.shared.approval.SharedApprovalManagePlus.SetProcessVisibility:output_type -> api.shared.approval.ProcessDetailReply
-	31, // 47: api.shared.approval.SharedApprovalManagePlus.ArchiveProcess:output_type -> api.apicommon.Bool
-	27, // 48: api.shared.approval.SharedApprovalManagePlus.RestoreProcess:output_type -> api.shared.approval.ProcessDetailReply
-	32, // 49: api.shared.approval.SharedApprovalManagePlus.PreviewAttachment:output_type -> api.shared.approval.ApprovalAttachmentPreview
-	25, // [25:50] is the sub-list for method output_type
-	0,  // [0:25] is the sub-list for method input_type
+	4,  // 4: api.shared.approval.SharedApprovalManagePlus.AddProcess:input_type -> api.shared.approval.AddProcessRequest
+	5,  // 5: api.shared.approval.SharedApprovalManagePlus.AddProcessDraft:input_type -> api.shared.approval.AddProcessDraftRequest
+	6,  // 6: api.shared.approval.SharedApprovalManagePlus.EditProcessDraft:input_type -> api.shared.approval.EditProcessDraftRequest
+	7,  // 7: api.shared.approval.SharedApprovalManagePlus.PublishProcessDraft:input_type -> api.shared.approval.PublishProcessDraftRequest
+	8,  // 8: api.shared.approval.SharedApprovalManagePlus.DelProcessDraft:input_type -> api.shared.approval.DelProcessDraftRequest
+	9,  // 9: api.shared.approval.SharedApprovalManagePlus.DeprecateProcessVersion:input_type -> api.shared.approval.OneProcessVersionRequest
+	10, // 10: api.shared.approval.SharedApprovalManagePlus.ActivateProcessVersion:input_type -> api.shared.approval.ActivateProcessVersionRequest
+	11, // 11: api.shared.approval.SharedApprovalManagePlus.DetailProcess:input_type -> api.shared.approval.OneProcessRequest
+	12, // 12: api.shared.approval.SharedApprovalManagePlus.ListProcess:input_type -> api.shared.approval.ListProcessRequest
+	13, // 13: api.shared.approval.SharedApprovalManagePlus.ListProcessVersion:input_type -> api.shared.approval.ListProcessVersionRequest
+	14, // 14: api.shared.approval.SharedApprovalManagePlus.EnableProcess:input_type -> api.shared.approval.MultiProcessRequest
+	14, // 15: api.shared.approval.SharedApprovalManagePlus.DisableProcess:input_type -> api.shared.approval.MultiProcessRequest
+	15, // 16: api.shared.approval.SharedApprovalManagePlus.SetProcessVisibility:input_type -> api.shared.approval.ProcessVisibilityRequest
+	11, // 17: api.shared.approval.SharedApprovalManagePlus.ArchiveProcess:input_type -> api.shared.approval.OneProcessRequest
+	16, // 18: api.shared.approval.SharedApprovalManagePlus.RestoreProcess:input_type -> api.shared.approval.RestoreApprovalProcessRequest
+	17, // 19: api.shared.approval.SharedApprovalManagePlus.PreviewAttachment:input_type -> api.shared.approval.ApprovalAttachmentRequest
+	18, // 20: api.shared.approval.SharedApprovalManagePlus.SaveMyDraft:input_type -> api.shared.approval.ApplicationInput
+	18, // 21: api.shared.approval.SharedApprovalManagePlus.SubmitMyApplication:input_type -> api.shared.approval.ApplicationInput
+	19, // 22: api.shared.approval.SharedApprovalManagePlus.PrepareMyAttachment:input_type -> api.shared.approval.AttachmentUploadRequest
+	0,  // 23: api.shared.approval.SharedApprovalManagePlus.ListManagedApprovals:input_type -> api.shared.approval.ApprovalListRequest
+	1,  // 24: api.shared.approval.SharedApprovalManagePlus.ReadManagedApproval:input_type -> api.shared.approval.ApprovalDetailRequest
+	2,  // 25: api.shared.approval.SharedApprovalManagePlus.GovernApproval:input_type -> api.shared.approval.ApprovalCommand
+	1,  // 26: api.shared.approval.SharedApprovalManagePlus.GetDeliveries:input_type -> api.shared.approval.ApprovalDetailRequest
+	20, // 27: api.shared.approval.SharedApprovalManagePlus.RetryDelivery:input_type -> api.shared.approval.RetryDeliveryRequest
+	0,  // 28: api.shared.approval.SharedApprovalManagePlus.ExportManagedApprovals:input_type -> api.shared.approval.ApprovalListRequest
+	21, // 29: api.shared.approval.SharedApprovalManagePlus.TrialProcess:input_type -> api.shared.approval.ProcessTrialRequest
+	3,  // 30: api.shared.approval.SharedApprovalManagePlus.ListSharedSchemas:input_type -> api.shared.approval.ProcessCatalogRequest
+	22, // 31: api.shared.approval.SharedApprovalManagePlus.ReferenceProcess:input_type -> api.shared.approval.ReferenceProcessRequest
+	23, // 32: api.shared.approval.SharedApprovalManagePlus.ResolveBinding:input_type -> api.shared.approval.ResolveBindingRequest
+	24, // 33: api.shared.approval.SharedApprovalManagePlus.Submit:input_type -> api.shared.approval.SubmitApprovalRequest
+	24, // 34: api.shared.approval.SharedApprovalManagePlus.Resubmit:input_type -> api.shared.approval.SubmitApprovalRequest
+	25, // 35: api.shared.approval.SharedApprovalManagePlus.Withdraw:input_type -> api.shared.approval.SourceWithdrawRequest
+	26, // 36: api.shared.approval.SharedApprovalManagePlus.GetProgress:input_type -> api.shared.approval.SourceApprovalRequest
+	27, // 37: api.shared.approval.SharedApprovalManagePlus.BatchReadDecisions:input_type -> api.shared.approval.SourceDecisionsRequest
+	28, // 38: api.shared.approval.SharedApprovalManagePlus.ReportExecution:input_type -> api.shared.approval.ExecutionReport
+	19, // 39: api.shared.approval.SharedApprovalManagePlus.PrepareAttachment:input_type -> api.shared.approval.AttachmentUploadRequest
+	29, // 40: api.shared.approval.SharedApprovalManagePlus.ListMyApprovals:output_type -> api.shared.approval.ApprovalListReply
+	30, // 41: api.shared.approval.SharedApprovalManagePlus.ReadMyApproval:output_type -> api.shared.approval.ApprovalDetailView
+	31, // 42: api.shared.approval.SharedApprovalManagePlus.ActOnApproval:output_type -> api.shared.approval.ApprovalReceipt
+	32, // 43: api.shared.approval.SharedApprovalManagePlus.ListPublishedProcesses:output_type -> api.shared.approval.ProcessCatalogReply
+	33, // 44: api.shared.approval.SharedApprovalManagePlus.AddProcess:output_type -> api.shared.approval.ProcessDetailReply
+	33, // 45: api.shared.approval.SharedApprovalManagePlus.AddProcessDraft:output_type -> api.shared.approval.ProcessDetailReply
+	33, // 46: api.shared.approval.SharedApprovalManagePlus.EditProcessDraft:output_type -> api.shared.approval.ProcessDetailReply
+	33, // 47: api.shared.approval.SharedApprovalManagePlus.PublishProcessDraft:output_type -> api.shared.approval.ProcessDetailReply
+	33, // 48: api.shared.approval.SharedApprovalManagePlus.DelProcessDraft:output_type -> api.shared.approval.ProcessDetailReply
+	33, // 49: api.shared.approval.SharedApprovalManagePlus.DeprecateProcessVersion:output_type -> api.shared.approval.ProcessDetailReply
+	33, // 50: api.shared.approval.SharedApprovalManagePlus.ActivateProcessVersion:output_type -> api.shared.approval.ProcessDetailReply
+	33, // 51: api.shared.approval.SharedApprovalManagePlus.DetailProcess:output_type -> api.shared.approval.ProcessDetailReply
+	34, // 52: api.shared.approval.SharedApprovalManagePlus.ListProcess:output_type -> api.shared.approval.ProcessListReply
+	35, // 53: api.shared.approval.SharedApprovalManagePlus.ListProcessVersion:output_type -> api.shared.approval.ProcessVersionListReply
+	36, // 54: api.shared.approval.SharedApprovalManagePlus.EnableProcess:output_type -> api.apicommon.BigNum
+	36, // 55: api.shared.approval.SharedApprovalManagePlus.DisableProcess:output_type -> api.apicommon.BigNum
+	33, // 56: api.shared.approval.SharedApprovalManagePlus.SetProcessVisibility:output_type -> api.shared.approval.ProcessDetailReply
+	37, // 57: api.shared.approval.SharedApprovalManagePlus.ArchiveProcess:output_type -> api.apicommon.Bool
+	33, // 58: api.shared.approval.SharedApprovalManagePlus.RestoreProcess:output_type -> api.shared.approval.ProcessDetailReply
+	38, // 59: api.shared.approval.SharedApprovalManagePlus.PreviewAttachment:output_type -> api.shared.approval.ApprovalAttachmentPreview
+	31, // 60: api.shared.approval.SharedApprovalManagePlus.SaveMyDraft:output_type -> api.shared.approval.ApprovalReceipt
+	31, // 61: api.shared.approval.SharedApprovalManagePlus.SubmitMyApplication:output_type -> api.shared.approval.ApprovalReceipt
+	39, // 62: api.shared.approval.SharedApprovalManagePlus.PrepareMyAttachment:output_type -> api.shared.approval.AttachmentUploadReply
+	29, // 63: api.shared.approval.SharedApprovalManagePlus.ListManagedApprovals:output_type -> api.shared.approval.ApprovalListReply
+	30, // 64: api.shared.approval.SharedApprovalManagePlus.ReadManagedApproval:output_type -> api.shared.approval.ApprovalDetailView
+	31, // 65: api.shared.approval.SharedApprovalManagePlus.GovernApproval:output_type -> api.shared.approval.ApprovalReceipt
+	40, // 66: api.shared.approval.SharedApprovalManagePlus.GetDeliveries:output_type -> api.shared.approval.DeliveryStatusReply
+	37, // 67: api.shared.approval.SharedApprovalManagePlus.RetryDelivery:output_type -> api.apicommon.Bool
+	29, // 68: api.shared.approval.SharedApprovalManagePlus.ExportManagedApprovals:output_type -> api.shared.approval.ApprovalListReply
+	41, // 69: api.shared.approval.SharedApprovalManagePlus.TrialProcess:output_type -> api.shared.approval.ProcessTrialReply
+	42, // 70: api.shared.approval.SharedApprovalManagePlus.ListSharedSchemas:output_type -> api.shared.approval.SharedSchemasReply
+	33, // 71: api.shared.approval.SharedApprovalManagePlus.ReferenceProcess:output_type -> api.shared.approval.ProcessDetailReply
+	43, // 72: api.shared.approval.SharedApprovalManagePlus.ResolveBinding:output_type -> api.shared.approval.SourceBinding
+	31, // 73: api.shared.approval.SharedApprovalManagePlus.Submit:output_type -> api.shared.approval.ApprovalReceipt
+	31, // 74: api.shared.approval.SharedApprovalManagePlus.Resubmit:output_type -> api.shared.approval.ApprovalReceipt
+	31, // 75: api.shared.approval.SharedApprovalManagePlus.Withdraw:output_type -> api.shared.approval.ApprovalReceipt
+	44, // 76: api.shared.approval.SharedApprovalManagePlus.GetProgress:output_type -> api.shared.approval.SourceApprovalsReply
+	45, // 77: api.shared.approval.SharedApprovalManagePlus.BatchReadDecisions:output_type -> api.shared.approval.SourceDecisionsReply
+	31, // 78: api.shared.approval.SharedApprovalManagePlus.ReportExecution:output_type -> api.shared.approval.ApprovalReceipt
+	39, // 79: api.shared.approval.SharedApprovalManagePlus.PrepareAttachment:output_type -> api.shared.approval.AttachmentUploadReply
+	40, // [40:80] is the sub-list for method output_type
+	0,  // [0:40] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

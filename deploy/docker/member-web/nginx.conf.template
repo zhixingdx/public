@@ -1,4 +1,9 @@
 # 单个成员域名的 TLS 入口。域名、租户、渠道均由部署指定，客户端不能覆盖。
+# 本地人工复验别名仅在显式注册 localhost 时生效。上游仍按已注册的正式成员域名核验租户。
+map $host $member_host {
+    default $host;
+    localhost "${MEMBER_SITE_LABEL}-m.${MEMBER_DOMAIN_SUFFIX}";
+}
 map $host $site_suffix {
     default "";
     ${MEMBER_SITE_LABEL}-m.${MEMBER_DOMAIN_SUFFIX} "${MEMBER_DOMAIN_SUFFIX}";
@@ -20,7 +25,7 @@ server {
     add_header X-Content-Type-Options nosniff always;
     proxy_pass_request_headers off;
     proxy_hide_header Set-Cookie;
-    proxy_set_header Host $host;
+    proxy_set_header Host $member_host;
     proxy_set_header User-Agent $http_user_agent;
     proxy_set_header Content-Type $http_content_type;
     proxy_set_header Authorization $http_authorization;
@@ -36,6 +41,12 @@ server {
     }
     location /api/shared/frontend/portal/public/ { proxy_pass http://shared-frontend:12101; }
     location ~ ^/api/shared/member/portal/(id/create|password/key|login/password|my/logout)$ { proxy_pass http://shared-member:12114; }
+    location ~ ^/api/shared/project/portal/project/(?:acceptInvitation|applyToJoin|archiveProject|askProject|assignWorkItem|attachFile|bindDependency|blockWorkItem|cancelDeliverable|cancelInvitation|cancelMilestone|cancelOffer|cancelWorkItem|capabilities|changeRole|checkClosure|closeProject|completeWorkItem|confirmSelfManagedDelivery|createDeliverable|createPhase|createProject|createWorkItem|decideDeliverable|declineInvitation|detailMyProject|downloadAttachment|draftProgress|enableDiscussion|finishPhase|inviteParticipant|linkTaskToDeliverable|listComments|listInvitations|listMyProjects|listPublishedReleases|offerRelease|pauseProject|planMilestone|postComment|previewPlan|recordHandover|recordMilestone|recordProgress|reopenDeliverable|reopenProject|reopenWorkItem|reportConcern|resolveProjectDuty|resumeProject|revokeParticipant|startPhase|startProject|startWorkItem|submitDeliverable|terminateProject|transferOwner|unbindDependency|updateConcern|updateDeliverable|updateProject|uploadTicket|withdrawSubmission)$ {
+        set $project shared-project:12115;
+        resolver 127.0.0.11 valid=10s;
+        proxy_read_timeout 610s;
+        proxy_pass http://$project;
+    }
     location ~ ^/api/shared/task/portal/my/(?:list|count|detail|start|draft|submit|complete|hide)$ {
         set $tasks shared-task:12107;
         resolver 127.0.0.11 valid=10s;
@@ -69,6 +80,11 @@ server {
         set $studio shared-studio:12208;
         resolver 127.0.0.11 valid=30s;
         proxy_pass http://$studio;
+    }
+    location ~ ^/api/shared/approval/portal/(processes|my/(list|detail|action|attachment|draft|submit|upload))$ {
+        set $approval shared-approval:12106;
+        resolver 127.0.0.11 valid=10s;
+        proxy_pass http://$approval;
     }
     location /api/ { return 404; }
     location /assets/ { try_files $uri =404; }

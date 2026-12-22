@@ -2,6 +2,8 @@ map $http_origin $domain_file_origin {
     default "";
     "https://${OIPIVOT_LOCAL_DOMAIN}" $http_origin;
     "https://platform.${OIPIVOT_LOCAL_DOMAIN}" $http_origin;
+    # 域名模式下仍允许本机的员工站和独立成员站使用同一份短签。
+    "~^https://localhost(?::[0-9]+)?$" $http_origin;
 }
 map $http_upgrade $domain_connection {
     default upgrade;
@@ -38,6 +40,9 @@ server {
 
     location / { proxy_pass https://$platform_web; }
     location ^~ /platform-files/ {
+        # 与内层对象网关一致，避免域名入口提前拒绝直传或缓冲整个文件。
+        client_max_body_size 8g;
+        proxy_request_buffering off;
         proxy_hide_header Access-Control-Allow-Origin;
         add_header Access-Control-Allow-Origin $domain_file_origin always;
         proxy_pass https://$platform_web;

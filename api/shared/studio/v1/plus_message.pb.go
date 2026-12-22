@@ -689,9 +689,11 @@ func (x *ChangeInput) GetAudience() *Audience {
 }
 
 type ChangeKey struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	StudioID      string                 `protobuf:"bytes,1,opt,name=studioID,proto3" json:"studioID,omitempty"`
-	ChangeID      string                 `protobuf:"bytes,2,opt,name=changeID,proto3" json:"changeID,omitempty"`
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	StudioID string                 `protobuf:"bytes,1,opt,name=studioID,proto3" json:"studioID,omitempty"`
+	ChangeID string                 `protobuf:"bytes,2,opt,name=changeID,proto3" json:"changeID,omitempty"`
+	// 查进度可省略。撤回必须匹配当前轮的送审命令。
+	CommandID     string `protobuf:"bytes,3,opt,name=commandID,proto3" json:"commandID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -740,15 +742,27 @@ func (x *ChangeKey) GetChangeID() string {
 	return ""
 }
 
+func (x *ChangeKey) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
 type ChangeReceipt struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Key           *ChangeKey             `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
-	State         string                 `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`
-	InstanceID    string                 `protobuf:"bytes,3,opt,name=instanceID,proto3" json:"instanceID,omitempty"`
-	Round         int64                  `protobuf:"varint,4,opt,name=round,proto3" json:"round,omitempty"`
-	Sequence      int64                  `protobuf:"varint,5,opt,name=sequence,proto3" json:"sequence,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	Key        *ChangeKey             `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	State      string                 `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`
+	InstanceID string                 `protobuf:"bytes,3,opt,name=instanceID,proto3" json:"instanceID,omitempty"`
+	Round      int64                  `protobuf:"varint,4,opt,name=round,proto3" json:"round,omitempty"`
+	Sequence   int64                  `protobuf:"varint,5,opt,name=sequence,proto3" json:"sequence,omitempty"`
+	// 审批结论与来源执行分别投影，state 保留来源综合进度。
+	ApprovalState     string `protobuf:"bytes,6,opt,name=approvalState,proto3" json:"approvalState,omitempty"`
+	ExecutionState    string `protobuf:"bytes,7,opt,name=executionState,proto3" json:"executionState,omitempty"`
+	ExecutionRevision int64  `protobuf:"varint,8,opt,name=executionRevision,proto3" json:"executionRevision,omitempty"`
+	DecisionID        string `protobuf:"bytes,9,opt,name=decisionID,proto3" json:"decisionID,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *ChangeReceipt) Reset() {
@@ -814,6 +828,34 @@ func (x *ChangeReceipt) GetSequence() int64 {
 		return x.Sequence
 	}
 	return 0
+}
+
+func (x *ChangeReceipt) GetApprovalState() string {
+	if x != nil {
+		return x.ApprovalState
+	}
+	return ""
+}
+
+func (x *ChangeReceipt) GetExecutionState() string {
+	if x != nil {
+		return x.ExecutionState
+	}
+	return ""
+}
+
+func (x *ChangeReceipt) GetExecutionRevision() int64 {
+	if x != nil {
+		return x.ExecutionRevision
+	}
+	return 0
+}
+
+func (x *ChangeReceipt) GetDecisionID() string {
+	if x != nil {
+		return x.DecisionID
+	}
+	return ""
 }
 
 type Restriction struct {
@@ -2338,10 +2380,11 @@ const file_shared_studio_v1_plus_message_proto_rawDesc = "" +
 	"\x0echangeRevision\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x0echangeRevision\x12/\n" +
 	"\x0eaccessRevision\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x0eaccessRevision\x12!\n" +
 	"\x06digest\x18\x05 \x01(\tB\t\xbaH\x06r\x04 \x01(@R\x06digest\x127\n" +
-	"\baudience\x18\x06 \x01(\v2\x1b.api.shared.studio.AudienceR\baudience\"Y\n" +
+	"\baudience\x18\x06 \x01(\v2\x1b.api.shared.studio.AudienceR\baudience\"\x80\x01\n" +
 	"\tChangeKey\x12%\n" +
 	"\bstudioID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bstudioID\x12%\n" +
-	"\bchangeID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bchangeID\"\xa7\x01\n" +
+	"\bchangeID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bchangeID\x12%\n" +
+	"\tcommandID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(@R\tcommandID\"\xc3\x02\n" +
 	"\rChangeReceipt\x12.\n" +
 	"\x03key\x18\x01 \x01(\v2\x1c.api.shared.studio.ChangeKeyR\x03key\x12\x14\n" +
 	"\x05state\x18\x02 \x01(\tR\x05state\x12\x1e\n" +
@@ -2349,7 +2392,13 @@ const file_shared_studio_v1_plus_message_proto_rawDesc = "" +
 	"instanceID\x18\x03 \x01(\tR\n" +
 	"instanceID\x12\x14\n" +
 	"\x05round\x18\x04 \x01(\x03R\x05round\x12\x1a\n" +
-	"\bsequence\x18\x05 \x01(\x03R\bsequence\"\xb8\x01\n" +
+	"\bsequence\x18\x05 \x01(\x03R\bsequence\x12$\n" +
+	"\rapprovalState\x18\x06 \x01(\tR\rapprovalState\x12&\n" +
+	"\x0eexecutionState\x18\a \x01(\tR\x0eexecutionState\x12,\n" +
+	"\x11executionRevision\x18\b \x01(\x03R\x11executionRevision\x12\x1e\n" +
+	"\n" +
+	"decisionID\x18\t \x01(\tR\n" +
+	"decisionID\"\xb8\x01\n" +
 	"\vRestriction\x12%\n" +
 	"\bstudioID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bstudioID\x12/\n" +
 	"\x0eaccessRevision\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x0eaccessRevision\x127\n" +

@@ -1,6 +1,6 @@
 # Shared 服务部署
 
-每个环境在独立命名空间安装一份 release，例如 dev-shared。租户员工从 manageHost 访问 Manage，成员从 portalHost 访问 Portal。员工 IAM、审计和其他 Base 依赖从同环境的 Base 命名空间解析。任务、运营和成员服务均提供独立的 Manage 和 Portal。任务来源同步仅走内网 gRPC。
+每个环境在独立命名空间安装一份 release，例如 dev-shared。租户员工从 manageHost 访问 Manage，成员从 portalHost 访问 Portal。员工 IAM、审计和其他 Base 依赖从同环境的 Base 命名空间解析。任务、运营、项目和成员服务均提供独立的 Manage 和 Portal。任务来源同步仅走内网 gRPC。
 
 在目标命名空间准备 shared-<服务>-runtime Secret，config.yaml 仅包含该服务专用的 MySQL DSN、服务密钥及所需的 Redis 凭据。部署账号仅获授本库权限。成员 Secret 还需要 fields.json 和 password.pem，按成员服务的密钥格式生成并在升级时复用。路由 Job 从 shared-route-admin Secret 的 admin 键读取网关凭据。运行容器只挂载本服务的 Secret。
 
@@ -22,7 +22,9 @@ helm upgrade --install shared deploy/k8s/shared -n dev-shared --create-namespace
 
 命名空间前缀用于推导环境和 Base 命名空间，支持通过 environment 和 baseNamespace 覆盖。dev、test、poc 默认分别使用 Redis DB 1、6、11，缓存前缀含命名空间和服务名。各环境独立配置域名。路由随安装、升级和回滚同步，单服务可通过 routes.manage 和 routes.portal 关闭对应路由。平台域名由平台应用管理。
 
-审批服务使用员工 Manage 和内网来源服务 gRPC。评论通过内网 gRPC 提供给业务服务，两个 HTTP 健康监听仅供集群探测。审批和评论启用前，在 Temporal 建立与 release 命名空间同名的业务命名空间，历史保留 30 天。评论 Secret 的 config.yaml 还需提供 data.search.user 和 password，授权索引为 <命名空间>_shared-comment-comments。将 OpenSearch 的 CA 公共证书放入同一 Secret 的 search-ca.crt。
+审批提供员工 Manage、成员 Portal 和内网来源服务 gRPC。审批与工作流使用同一 Temporal 地址和命名空间，历史保留 30 天。按[审批 mTLS 示例](../examples/approval/README.md)配置工作流连接与网络策略。
+
+评论通过内网 gRPC 提供给业务服务，两个 HTTP 健康监听仅供集群探测。启用前在 Temporal 建立与 release 命名空间同名的业务命名空间，历史保留 30 天。评论 Secret 的 config.yaml 还需提供 data.search.user 和 password，授权索引为 <命名空间>_shared-comment-comments。将 OpenSearch 的 CA 公共证书放入同一 Secret 的 search-ca.crt。
 
 ## HTTP 入口与镜像匹配
 
@@ -30,7 +32,7 @@ helm upgrade --install shared deploy/k8s/shared -n dev-shared --create-namespace
 
 | 服务 | 路由与授权 |
 | --- | --- |
-| task | 员工 Manage 11107，成员 Portal 12107 仅开放本人任务。来源投递及查询限 shared-operations 使用内网 gRPC 10107。见下方联动部署 |
+| task | 员工 Manage 11107，成员 Portal 12107 仅开放本人任务。来源投递及查询限已授权的 shared-operations、shared-project 使用内网 gRPC 10107。见下方联动部署 |
 | calendar | 当前 Chart 把员工 Manage 改写到 Portal 12109，请先核对锁定镜像的监听器。新版 shared-calendar 已使用 Manage 11109。切换到该版前须配套更新端口、上游前缀及路径清单，单换镜像会导致路由不匹配 |
 | resource | 员工访问 Manage。成员资料读取通过受信业务网关和内网 gRPC |
 | content | 按 Manage 与 Portal 前缀分别转发。员工和成员按本次核验的租户账号点赞收藏，评论沿用独立的账号认证 |
@@ -39,9 +41,16 @@ helm upgrade --install shared deploy/k8s/shared -n dev-shared --create-namespace
 | frontend | 员工编辑、发布和读取配置走 Manage。成员按域名、站点租户和当前身份读取发布内容，核对 `extra.domains` |
 | assessment | 设置 `services.assessment.image` 和 `enabled`。`shared-assessment-runtime` 需含 `config.yaml`、`fields.json`。员工与成员分别暴露 91 和 16 条业务路径，10209 只在内网开放。核对[审批、元数据与 AI 许可](../../../backend/shared/assessment/README.md) |
 | elearning | 员工与成员各走本端清单，运行时 Secret 提供各副本一致的 `extra.ticketKey`。另核对审批流程、媒体和行业回调 |
+| project | 员工 Manage 11115，成员 Portal 12115，内网探测 10115。使用独立 `shared-project-runtime` 和项目库，按下方示例核对入口和授权 |
 | studio | 员工与成员各走本端清单，核对审批流程所有者、私有文件、AI 和知识库依赖 |
 
 AI 需使用支持双监听器的镜像和同环境的 shared-member。公共模型配置放在 shared-ai-runtime Secret 的 config.yaml 下的 `extra.publicModels`，不要写进 ConfigMap。员工卡片默认指向内网 Manage。成员卡片使用托管网关的 `portalHost`，未配置时指向内网 Portal。使用其他网关时分别设置 `services.ai.config.extra.publicBaseURL` 和 `memberBaseURL`。
+
+## 项目协作部署
+
+在下方任务示例之后叠加 [Base 项目授权](../examples/project-base-values.yaml)、[Shared 项目配置](../examples/project-shared-values.yaml) 和 [项目入站策略](../examples/project-ingress.yaml)。示例按 `dev-base` 与 `dev-shared` 分离。合并列表时保留其他已授权工作负载。项目入口只放行网关，任务 10107 另允许项目 Pod。已有默认拒绝策略的集群还须按[服务清单](catalog.yaml)放行项目到成员、审批、评论和 AI 的内部端口。
+
+先升级支持项目来源的任务镜像。成员仅允许名单核验，IM 只允许同单位员工通知。办理租户在审批中心引用、发布并启用 `shared-project:releasePublish` 对应的流程与表单版本，安排独立员工审核。AI 需要服务绑定、租户开关和智能体授权。未启用的可选依赖在 `services.project.config.services` 下将对应地址设为空字符串。员工和成员分别核对管理动作与本人权限。终止联动前先回读、核销或撤销在途职责并保留原业务库。
 
 ## 任务、成员和运营联动部署
 
@@ -52,7 +61,7 @@ AI 需使用支持双监听器的镜像和同环境的 shared-member。公共模
 3. 部署任务服务。按租户设置 `memberTenants` 开放本人使用，按需增加 `memberDispatchTenants` 开放派发，`suspendedTenants` 可紧急暂停访问。任何租户具备 `SetTemplateVisibility` 权限的员工均可将本单位已发布模板共享给同渠道指定单位（`cross`）或全部单位（`public`）。未配置 `extra.flows` 时普通任务和员工提醒仍可用。启用自动段前，在[巡检联调说明](../../../backend/shared/task/test/inspection/README.md)中核对已发布的流程、节点版本及摘要，按消费租户和渠道填写配置。将 `services.task.config.workflow.namespace` 和 `temporal.address` 对齐 base-workflow 的实际命名空间与地址。Shared 其他服务可继续使用各自命名空间。
 4. 最后为运营设置 `services.operations.config.services.shared-task`。未设置时运营只在本地保留待投递记录。接入前核对运营自身的审批、AI、统计和对象存储依赖，见[运营服务配置](../../../backend/shared/operations/README.md)。任务服务与运营服务分别使用 `shared-task-runtime` 与 `shared-operations-runtime`，不得复用成员凭证。
 
-三个服务的运行 Secret 都通过只读挂载提供 `config.yaml`。如使用工作负载双向 TLS，服务端配置 `server.grpc.mtls`，出站配置 `grpcClientTLS`，分别指向本服务 `/run/service-secret/` 下的证书、私钥和 CA 文件。按所有上游的服务名配置 SNI，证书身份须与调用服务一致。使用受信内网明文连接时，参照[任务入站策略](../examples/task-ingress.yaml)隔离来源，限制 10107 仅允许运营 Pod，员工与成员 HTTP 端口只面向网关命名空间。该独立清单需按集群实际标签和命名空间调整，再单独安装。更新 Secret 后滚动重启相关服务。
+三个服务的运行 Secret 都通过只读挂载提供 `config.yaml`。如使用工作负载双向 TLS，服务端配置 `server.grpc.mtls`，出站配置 `grpcClientTLS`，分别指向本服务 `/run/service-secret/` 下的证书、私钥和 CA 文件。按所有上游的服务名配置 SNI，证书身份须与调用服务一致。使用受信内网明文连接时，参照[任务入站策略](../examples/task-ingress.yaml)隔离来源，限制 10107 仅允许已授权的运营和项目 Pod，员工与成员 HTTP 端口只面向网关命名空间。该独立清单需按集群实际标签和命名空间调整，再单独安装。更新 Secret 后滚动重启相关服务。
 
 升级任务服务前，删除 Helm 有效值中的 `services.task.config.extra.officialTenantID`，同时检查 `shared-task-runtime` 的 `config.yaml`，移除其中的 `extra.officialTenantID`。复用历史 Helm 值时也要检查渲染结果，新镜像会拒绝含旧键的任务配置。保留其他服务的同名配置。
 

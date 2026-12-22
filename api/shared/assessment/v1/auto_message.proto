@@ -127,6 +127,41 @@ message MultiAppealRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
+message ApprovalExecutionDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+
+  // 边
+}
+
+message ApprovalExecutionMultiReply {
+  repeated ApprovalExecutionDetailReply data = 1;
+}
+
+message ApprovalExecutionListReply {
+  // 数据
+  repeated ApprovalExecutionDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneApprovalExecutionRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiApprovalExecutionRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
 message AssignmentDetailReply {
   // ID
   string id = 1;

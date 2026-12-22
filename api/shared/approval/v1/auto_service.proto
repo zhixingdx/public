@@ -19,6 +19,123 @@ service SharedApprovalManage {
     option (google.api.http) = {get: "/api/shared/approval/manage/health"};
   }
 
+  // 编辑数据 Schema
+  rpc EditDataSchema(EditDataSchemaRequest) returns (DataSchemaDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/approval/manage/dataSchema/edit"
+      body: "*"
+    };
+  }
+
+  // 获取数据 Schema详情
+  rpc DetailDataSchema(OneDataSchemaRequest) returns (DataSchemaDetailReply) {
+    option (google.api.http) = {get: "/api/shared/approval/manage/dataSchema/detail"};
+  }
+
+  // 获取多个数据 Schema详情
+  rpc MultiDataSchema(MultiDataSchemaRequest) returns (DataSchemaMultiReply) {
+    option (google.api.http) = {get: "/api/shared/approval/manage/dataSchema/multi"};
+  }
+
+  // 查询单个数据 Schema
+  rpc QueryOneDataSchema(QueryDataSchemaRequest) returns (DataSchemaDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/approval/manage/dataSchema/queryOne"
+      body: "*"
+    };
+  }
+
+  // 查询数据 Schema
+  rpc QueryDataSchema(QueryDataSchemaRequest) returns (DataSchemaRowsReply) {
+    option (google.api.http) = {
+      post: "/api/shared/approval/manage/dataSchema/query"
+      body: "*"
+    };
+  }
+
+  // 查询数据 Schema数量
+  rpc CountDataSchema(QueryDataSchemaRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/approval/manage/dataSchema/count"
+      body: "*"
+    };
+  }
+
+  // 获取数据 Schema列表
+  rpc ListDataSchema(ListDataSchemaRequest) returns (DataSchemaListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/approval/manage/dataSchema/list"
+      body: "*"
+    };
+  }
+
+  // 批量启用数据 Schema
+  rpc EnableDataSchema(MultiDataSchemaRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/approval/manage/dataSchema/enable"
+      body: "*"
+    };
+  }
+
+  // 批量禁用数据 Schema
+  rpc DisableDataSchema(MultiDataSchemaRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/approval/manage/dataSchema/disable"
+      body: "*"
+    };
+  }
+
+  // 创建资源及首个草稿
+  rpc AddDataSchema(AddDataSchemaRequest) returns (DataSchemaDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/approval/manage/dataSchema/add"
+      body: "*"
+    };
+  }
+  // 创建或克隆新草稿
+  rpc AddDataSchemaDraft(AddDataSchemaDraftRequest) returns (DataSchemaDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/approval/manage/dataSchema/addDraft"
+      body: "*"
+    };
+  }
+  // 完整编辑当前草稿
+  rpc EditDataSchemaDraft(EditDataSchemaDraftRequest) returns (DataSchemaDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/approval/manage/dataSchema/editDraft"
+      body: "*"
+    };
+  }
+  // 发布当前草稿
+  rpc PublishDataSchemaDraft(PublishDataSchemaDraftRequest) returns (DataSchemaDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/approval/manage/dataSchema/publishDraft"
+      body: "*"
+    };
+  }
+  // 删除当前草稿
+  rpc DelDataSchemaDraft(DelDataSchemaDraftRequest) returns (DataSchemaDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/approval/manage/dataSchema/delDraft"
+      body: "*"
+    };
+  }
+  // 废弃历史发布版本
+  rpc DeprecateDataSchemaVersion(OneSchemaVersionRequest) returns (DataSchemaDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/approval/manage/dataSchema/deprecateVersion"
+      body: "*"
+    };
+  }
+
+  // 激活历史发布版本，保留原修订号和当前草稿
+  rpc ActivateDataSchemaVersion(ActivateDataSchemaVersionRequest) returns (DataSchemaDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/approval/manage/dataSchema/activateVersion"
+      body: "*"
+    };
+  }
+
   // 创建资源及首个草稿
   rpc AddProcess(AddProcessRequest) returns (ProcessDetailReply) {}
   // 创建或克隆新草稿
@@ -34,4 +151,52 @@ service SharedApprovalManage {
 
   // 激活历史发布版本，保留原修订号和当前草稿
   rpc ActivateProcessVersion(ActivateProcessVersionRequest) returns (ProcessDetailReply) {}
+
+  // 编辑版本控制元数据
+  rpc EditProcessVersionMetadata(EditProcessVersionMetadataRequest) returns (ProcessVersionDetailReply) {}
+
+  // 获取Schema 版本详情
+  rpc DetailSchemaVersion(OneSchemaVersionRequest) returns (SchemaVersionDetailReply) {
+    option (google.api.http) = {get: "/api/shared/approval/manage/schemaVersion/detail"};
+  }
+
+  // 获取多个Schema 版本详情
+  rpc MultiSchemaVersion(MultiSchemaVersionRequest) returns (SchemaVersionMultiReply) {
+    option (google.api.http) = {get: "/api/shared/approval/manage/schemaVersion/multi"};
+  }
+
+  // 查询单个Schema 版本
+  rpc QueryOneSchemaVersion(QuerySchemaVersionRequest) returns (SchemaVersionDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/approval/manage/schemaVersion/queryOne"
+      body: "*"
+    };
+  }
+
+  // 查询Schema 版本
+  rpc QuerySchemaVersion(QuerySchemaVersionRequest) returns (SchemaVersionRowsReply) {
+    option (google.api.http) = {
+      post: "/api/shared/approval/manage/schemaVersion/query"
+      body: "*"
+    };
+  }
+
+  // 查询Schema 版本数量
+  rpc CountSchemaVersion(QuerySchemaVersionRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/approval/manage/schemaVersion/count"
+      body: "*"
+    };
+  }
+
+  // 获取Schema 版本列表
+  rpc ListSchemaVersion(ListSchemaVersionRequest) returns (SchemaVersionListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/approval/manage/schemaVersion/list"
+      body: "*"
+    };
+  }
+
+  // 编辑版本控制元数据
+  rpc EditSchemaVersionMetadata(EditSchemaVersionMetadataRequest) returns (SchemaVersionDetailReply) {}
 }

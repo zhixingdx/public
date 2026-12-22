@@ -24,14 +24,38 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SharedApprovalManage_Health_FullMethodName                  = "/api.shared.approval.SharedApprovalManage/Health"
-	SharedApprovalManage_AddProcess_FullMethodName              = "/api.shared.approval.SharedApprovalManage/AddProcess"
-	SharedApprovalManage_AddProcessDraft_FullMethodName         = "/api.shared.approval.SharedApprovalManage/AddProcessDraft"
-	SharedApprovalManage_EditProcessDraft_FullMethodName        = "/api.shared.approval.SharedApprovalManage/EditProcessDraft"
-	SharedApprovalManage_PublishProcessDraft_FullMethodName     = "/api.shared.approval.SharedApprovalManage/PublishProcessDraft"
-	SharedApprovalManage_DelProcessDraft_FullMethodName         = "/api.shared.approval.SharedApprovalManage/DelProcessDraft"
-	SharedApprovalManage_DeprecateProcessVersion_FullMethodName = "/api.shared.approval.SharedApprovalManage/DeprecateProcessVersion"
-	SharedApprovalManage_ActivateProcessVersion_FullMethodName  = "/api.shared.approval.SharedApprovalManage/ActivateProcessVersion"
+	SharedApprovalManage_Health_FullMethodName                     = "/api.shared.approval.SharedApprovalManage/Health"
+	SharedApprovalManage_EditDataSchema_FullMethodName             = "/api.shared.approval.SharedApprovalManage/EditDataSchema"
+	SharedApprovalManage_DetailDataSchema_FullMethodName           = "/api.shared.approval.SharedApprovalManage/DetailDataSchema"
+	SharedApprovalManage_MultiDataSchema_FullMethodName            = "/api.shared.approval.SharedApprovalManage/MultiDataSchema"
+	SharedApprovalManage_QueryOneDataSchema_FullMethodName         = "/api.shared.approval.SharedApprovalManage/QueryOneDataSchema"
+	SharedApprovalManage_QueryDataSchema_FullMethodName            = "/api.shared.approval.SharedApprovalManage/QueryDataSchema"
+	SharedApprovalManage_CountDataSchema_FullMethodName            = "/api.shared.approval.SharedApprovalManage/CountDataSchema"
+	SharedApprovalManage_ListDataSchema_FullMethodName             = "/api.shared.approval.SharedApprovalManage/ListDataSchema"
+	SharedApprovalManage_EnableDataSchema_FullMethodName           = "/api.shared.approval.SharedApprovalManage/EnableDataSchema"
+	SharedApprovalManage_DisableDataSchema_FullMethodName          = "/api.shared.approval.SharedApprovalManage/DisableDataSchema"
+	SharedApprovalManage_AddDataSchema_FullMethodName              = "/api.shared.approval.SharedApprovalManage/AddDataSchema"
+	SharedApprovalManage_AddDataSchemaDraft_FullMethodName         = "/api.shared.approval.SharedApprovalManage/AddDataSchemaDraft"
+	SharedApprovalManage_EditDataSchemaDraft_FullMethodName        = "/api.shared.approval.SharedApprovalManage/EditDataSchemaDraft"
+	SharedApprovalManage_PublishDataSchemaDraft_FullMethodName     = "/api.shared.approval.SharedApprovalManage/PublishDataSchemaDraft"
+	SharedApprovalManage_DelDataSchemaDraft_FullMethodName         = "/api.shared.approval.SharedApprovalManage/DelDataSchemaDraft"
+	SharedApprovalManage_DeprecateDataSchemaVersion_FullMethodName = "/api.shared.approval.SharedApprovalManage/DeprecateDataSchemaVersion"
+	SharedApprovalManage_ActivateDataSchemaVersion_FullMethodName  = "/api.shared.approval.SharedApprovalManage/ActivateDataSchemaVersion"
+	SharedApprovalManage_AddProcess_FullMethodName                 = "/api.shared.approval.SharedApprovalManage/AddProcess"
+	SharedApprovalManage_AddProcessDraft_FullMethodName            = "/api.shared.approval.SharedApprovalManage/AddProcessDraft"
+	SharedApprovalManage_EditProcessDraft_FullMethodName           = "/api.shared.approval.SharedApprovalManage/EditProcessDraft"
+	SharedApprovalManage_PublishProcessDraft_FullMethodName        = "/api.shared.approval.SharedApprovalManage/PublishProcessDraft"
+	SharedApprovalManage_DelProcessDraft_FullMethodName            = "/api.shared.approval.SharedApprovalManage/DelProcessDraft"
+	SharedApprovalManage_DeprecateProcessVersion_FullMethodName    = "/api.shared.approval.SharedApprovalManage/DeprecateProcessVersion"
+	SharedApprovalManage_ActivateProcessVersion_FullMethodName     = "/api.shared.approval.SharedApprovalManage/ActivateProcessVersion"
+	SharedApprovalManage_EditProcessVersionMetadata_FullMethodName = "/api.shared.approval.SharedApprovalManage/EditProcessVersionMetadata"
+	SharedApprovalManage_DetailSchemaVersion_FullMethodName        = "/api.shared.approval.SharedApprovalManage/DetailSchemaVersion"
+	SharedApprovalManage_MultiSchemaVersion_FullMethodName         = "/api.shared.approval.SharedApprovalManage/MultiSchemaVersion"
+	SharedApprovalManage_QueryOneSchemaVersion_FullMethodName      = "/api.shared.approval.SharedApprovalManage/QueryOneSchemaVersion"
+	SharedApprovalManage_QuerySchemaVersion_FullMethodName         = "/api.shared.approval.SharedApprovalManage/QuerySchemaVersion"
+	SharedApprovalManage_CountSchemaVersion_FullMethodName         = "/api.shared.approval.SharedApprovalManage/CountSchemaVersion"
+	SharedApprovalManage_ListSchemaVersion_FullMethodName          = "/api.shared.approval.SharedApprovalManage/ListSchemaVersion"
+	SharedApprovalManage_EditSchemaVersionMetadata_FullMethodName  = "/api.shared.approval.SharedApprovalManage/EditSchemaVersionMetadata"
 )
 
 // SharedApprovalManageClient is the client API for SharedApprovalManage service.
@@ -40,6 +64,38 @@ const (
 type SharedApprovalManageClient interface {
 	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
+	// 编辑数据 Schema
+	EditDataSchema(ctx context.Context, in *EditDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error)
+	// 获取数据 Schema详情
+	DetailDataSchema(ctx context.Context, in *OneDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error)
+	// 获取多个数据 Schema详情
+	MultiDataSchema(ctx context.Context, in *MultiDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaMultiReply, error)
+	// 查询单个数据 Schema
+	QueryOneDataSchema(ctx context.Context, in *QueryDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error)
+	// 查询数据 Schema
+	QueryDataSchema(ctx context.Context, in *QueryDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaRowsReply, error)
+	// 查询数据 Schema数量
+	CountDataSchema(ctx context.Context, in *QueryDataSchemaRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取数据 Schema列表
+	ListDataSchema(ctx context.Context, in *ListDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaListReply, error)
+	// 批量启用数据 Schema
+	EnableDataSchema(ctx context.Context, in *MultiDataSchemaRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 批量禁用数据 Schema
+	DisableDataSchema(ctx context.Context, in *MultiDataSchemaRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 创建资源及首个草稿
+	AddDataSchema(ctx context.Context, in *AddDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error)
+	// 创建或克隆新草稿
+	AddDataSchemaDraft(ctx context.Context, in *AddDataSchemaDraftRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error)
+	// 完整编辑当前草稿
+	EditDataSchemaDraft(ctx context.Context, in *EditDataSchemaDraftRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error)
+	// 发布当前草稿
+	PublishDataSchemaDraft(ctx context.Context, in *PublishDataSchemaDraftRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error)
+	// 删除当前草稿
+	DelDataSchemaDraft(ctx context.Context, in *DelDataSchemaDraftRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error)
+	// 废弃历史发布版本
+	DeprecateDataSchemaVersion(ctx context.Context, in *OneSchemaVersionRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error)
+	// 激活历史发布版本，保留原修订号和当前草稿
+	ActivateDataSchemaVersion(ctx context.Context, in *ActivateDataSchemaVersionRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error)
 	// 创建资源及首个草稿
 	AddProcess(ctx context.Context, in *AddProcessRequest, opts ...grpc.CallOption) (*ProcessDetailReply, error)
 	// 创建或克隆新草稿
@@ -54,6 +110,22 @@ type SharedApprovalManageClient interface {
 	DeprecateProcessVersion(ctx context.Context, in *OneProcessVersionRequest, opts ...grpc.CallOption) (*ProcessDetailReply, error)
 	// 激活历史发布版本，保留原修订号和当前草稿
 	ActivateProcessVersion(ctx context.Context, in *ActivateProcessVersionRequest, opts ...grpc.CallOption) (*ProcessDetailReply, error)
+	// 编辑版本控制元数据
+	EditProcessVersionMetadata(ctx context.Context, in *EditProcessVersionMetadataRequest, opts ...grpc.CallOption) (*ProcessVersionDetailReply, error)
+	// 获取Schema 版本详情
+	DetailSchemaVersion(ctx context.Context, in *OneSchemaVersionRequest, opts ...grpc.CallOption) (*SchemaVersionDetailReply, error)
+	// 获取多个Schema 版本详情
+	MultiSchemaVersion(ctx context.Context, in *MultiSchemaVersionRequest, opts ...grpc.CallOption) (*SchemaVersionMultiReply, error)
+	// 查询单个Schema 版本
+	QueryOneSchemaVersion(ctx context.Context, in *QuerySchemaVersionRequest, opts ...grpc.CallOption) (*SchemaVersionDetailReply, error)
+	// 查询Schema 版本
+	QuerySchemaVersion(ctx context.Context, in *QuerySchemaVersionRequest, opts ...grpc.CallOption) (*SchemaVersionRowsReply, error)
+	// 查询Schema 版本数量
+	CountSchemaVersion(ctx context.Context, in *QuerySchemaVersionRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取Schema 版本列表
+	ListSchemaVersion(ctx context.Context, in *ListSchemaVersionRequest, opts ...grpc.CallOption) (*SchemaVersionListReply, error)
+	// 编辑版本控制元数据
+	EditSchemaVersionMetadata(ctx context.Context, in *EditSchemaVersionMetadataRequest, opts ...grpc.CallOption) (*SchemaVersionDetailReply, error)
 }
 
 type sharedApprovalManageClient struct {
@@ -68,6 +140,166 @@ func (c *sharedApprovalManageClient) Health(ctx context.Context, in *emptypb.Emp
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.Bool)
 	err := c.cc.Invoke(ctx, SharedApprovalManage_Health_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManageClient) EditDataSchema(ctx context.Context, in *EditDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DataSchemaDetailReply)
+	err := c.cc.Invoke(ctx, SharedApprovalManage_EditDataSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManageClient) DetailDataSchema(ctx context.Context, in *OneDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DataSchemaDetailReply)
+	err := c.cc.Invoke(ctx, SharedApprovalManage_DetailDataSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManageClient) MultiDataSchema(ctx context.Context, in *MultiDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DataSchemaMultiReply)
+	err := c.cc.Invoke(ctx, SharedApprovalManage_MultiDataSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManageClient) QueryOneDataSchema(ctx context.Context, in *QueryDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DataSchemaDetailReply)
+	err := c.cc.Invoke(ctx, SharedApprovalManage_QueryOneDataSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManageClient) QueryDataSchema(ctx context.Context, in *QueryDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaRowsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DataSchemaRowsReply)
+	err := c.cc.Invoke(ctx, SharedApprovalManage_QueryDataSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManageClient) CountDataSchema(ctx context.Context, in *QueryDataSchemaRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedApprovalManage_CountDataSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManageClient) ListDataSchema(ctx context.Context, in *ListDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DataSchemaListReply)
+	err := c.cc.Invoke(ctx, SharedApprovalManage_ListDataSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManageClient) EnableDataSchema(ctx context.Context, in *MultiDataSchemaRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedApprovalManage_EnableDataSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManageClient) DisableDataSchema(ctx context.Context, in *MultiDataSchemaRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedApprovalManage_DisableDataSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManageClient) AddDataSchema(ctx context.Context, in *AddDataSchemaRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DataSchemaDetailReply)
+	err := c.cc.Invoke(ctx, SharedApprovalManage_AddDataSchema_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManageClient) AddDataSchemaDraft(ctx context.Context, in *AddDataSchemaDraftRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DataSchemaDetailReply)
+	err := c.cc.Invoke(ctx, SharedApprovalManage_AddDataSchemaDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManageClient) EditDataSchemaDraft(ctx context.Context, in *EditDataSchemaDraftRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DataSchemaDetailReply)
+	err := c.cc.Invoke(ctx, SharedApprovalManage_EditDataSchemaDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManageClient) PublishDataSchemaDraft(ctx context.Context, in *PublishDataSchemaDraftRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DataSchemaDetailReply)
+	err := c.cc.Invoke(ctx, SharedApprovalManage_PublishDataSchemaDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManageClient) DelDataSchemaDraft(ctx context.Context, in *DelDataSchemaDraftRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DataSchemaDetailReply)
+	err := c.cc.Invoke(ctx, SharedApprovalManage_DelDataSchemaDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManageClient) DeprecateDataSchemaVersion(ctx context.Context, in *OneSchemaVersionRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DataSchemaDetailReply)
+	err := c.cc.Invoke(ctx, SharedApprovalManage_DeprecateDataSchemaVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManageClient) ActivateDataSchemaVersion(ctx context.Context, in *ActivateDataSchemaVersionRequest, opts ...grpc.CallOption) (*DataSchemaDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DataSchemaDetailReply)
+	err := c.cc.Invoke(ctx, SharedApprovalManage_ActivateDataSchemaVersion_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -144,12 +376,124 @@ func (c *sharedApprovalManageClient) ActivateProcessVersion(ctx context.Context,
 	return out, nil
 }
 
+func (c *sharedApprovalManageClient) EditProcessVersionMetadata(ctx context.Context, in *EditProcessVersionMetadataRequest, opts ...grpc.CallOption) (*ProcessVersionDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ProcessVersionDetailReply)
+	err := c.cc.Invoke(ctx, SharedApprovalManage_EditProcessVersionMetadata_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManageClient) DetailSchemaVersion(ctx context.Context, in *OneSchemaVersionRequest, opts ...grpc.CallOption) (*SchemaVersionDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SchemaVersionDetailReply)
+	err := c.cc.Invoke(ctx, SharedApprovalManage_DetailSchemaVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManageClient) MultiSchemaVersion(ctx context.Context, in *MultiSchemaVersionRequest, opts ...grpc.CallOption) (*SchemaVersionMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SchemaVersionMultiReply)
+	err := c.cc.Invoke(ctx, SharedApprovalManage_MultiSchemaVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManageClient) QueryOneSchemaVersion(ctx context.Context, in *QuerySchemaVersionRequest, opts ...grpc.CallOption) (*SchemaVersionDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SchemaVersionDetailReply)
+	err := c.cc.Invoke(ctx, SharedApprovalManage_QueryOneSchemaVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManageClient) QuerySchemaVersion(ctx context.Context, in *QuerySchemaVersionRequest, opts ...grpc.CallOption) (*SchemaVersionRowsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SchemaVersionRowsReply)
+	err := c.cc.Invoke(ctx, SharedApprovalManage_QuerySchemaVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManageClient) CountSchemaVersion(ctx context.Context, in *QuerySchemaVersionRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedApprovalManage_CountSchemaVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManageClient) ListSchemaVersion(ctx context.Context, in *ListSchemaVersionRequest, opts ...grpc.CallOption) (*SchemaVersionListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SchemaVersionListReply)
+	err := c.cc.Invoke(ctx, SharedApprovalManage_ListSchemaVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedApprovalManageClient) EditSchemaVersionMetadata(ctx context.Context, in *EditSchemaVersionMetadataRequest, opts ...grpc.CallOption) (*SchemaVersionDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SchemaVersionDetailReply)
+	err := c.cc.Invoke(ctx, SharedApprovalManage_EditSchemaVersionMetadata_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedApprovalManageServer is the server API for SharedApprovalManage service.
 // All implementations must embed UnimplementedSharedApprovalManageServer
 // for forward compatibility.
 type SharedApprovalManageServer interface {
 	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
+	// 编辑数据 Schema
+	EditDataSchema(context.Context, *EditDataSchemaRequest) (*DataSchemaDetailReply, error)
+	// 获取数据 Schema详情
+	DetailDataSchema(context.Context, *OneDataSchemaRequest) (*DataSchemaDetailReply, error)
+	// 获取多个数据 Schema详情
+	MultiDataSchema(context.Context, *MultiDataSchemaRequest) (*DataSchemaMultiReply, error)
+	// 查询单个数据 Schema
+	QueryOneDataSchema(context.Context, *QueryDataSchemaRequest) (*DataSchemaDetailReply, error)
+	// 查询数据 Schema
+	QueryDataSchema(context.Context, *QueryDataSchemaRequest) (*DataSchemaRowsReply, error)
+	// 查询数据 Schema数量
+	CountDataSchema(context.Context, *QueryDataSchemaRequest) (*v1.BigNum, error)
+	// 获取数据 Schema列表
+	ListDataSchema(context.Context, *ListDataSchemaRequest) (*DataSchemaListReply, error)
+	// 批量启用数据 Schema
+	EnableDataSchema(context.Context, *MultiDataSchemaRequest) (*v1.BigNum, error)
+	// 批量禁用数据 Schema
+	DisableDataSchema(context.Context, *MultiDataSchemaRequest) (*v1.BigNum, error)
+	// 创建资源及首个草稿
+	AddDataSchema(context.Context, *AddDataSchemaRequest) (*DataSchemaDetailReply, error)
+	// 创建或克隆新草稿
+	AddDataSchemaDraft(context.Context, *AddDataSchemaDraftRequest) (*DataSchemaDetailReply, error)
+	// 完整编辑当前草稿
+	EditDataSchemaDraft(context.Context, *EditDataSchemaDraftRequest) (*DataSchemaDetailReply, error)
+	// 发布当前草稿
+	PublishDataSchemaDraft(context.Context, *PublishDataSchemaDraftRequest) (*DataSchemaDetailReply, error)
+	// 删除当前草稿
+	DelDataSchemaDraft(context.Context, *DelDataSchemaDraftRequest) (*DataSchemaDetailReply, error)
+	// 废弃历史发布版本
+	DeprecateDataSchemaVersion(context.Context, *OneSchemaVersionRequest) (*DataSchemaDetailReply, error)
+	// 激活历史发布版本，保留原修订号和当前草稿
+	ActivateDataSchemaVersion(context.Context, *ActivateDataSchemaVersionRequest) (*DataSchemaDetailReply, error)
 	// 创建资源及首个草稿
 	AddProcess(context.Context, *AddProcessRequest) (*ProcessDetailReply, error)
 	// 创建或克隆新草稿
@@ -164,6 +508,22 @@ type SharedApprovalManageServer interface {
 	DeprecateProcessVersion(context.Context, *OneProcessVersionRequest) (*ProcessDetailReply, error)
 	// 激活历史发布版本，保留原修订号和当前草稿
 	ActivateProcessVersion(context.Context, *ActivateProcessVersionRequest) (*ProcessDetailReply, error)
+	// 编辑版本控制元数据
+	EditProcessVersionMetadata(context.Context, *EditProcessVersionMetadataRequest) (*ProcessVersionDetailReply, error)
+	// 获取Schema 版本详情
+	DetailSchemaVersion(context.Context, *OneSchemaVersionRequest) (*SchemaVersionDetailReply, error)
+	// 获取多个Schema 版本详情
+	MultiSchemaVersion(context.Context, *MultiSchemaVersionRequest) (*SchemaVersionMultiReply, error)
+	// 查询单个Schema 版本
+	QueryOneSchemaVersion(context.Context, *QuerySchemaVersionRequest) (*SchemaVersionDetailReply, error)
+	// 查询Schema 版本
+	QuerySchemaVersion(context.Context, *QuerySchemaVersionRequest) (*SchemaVersionRowsReply, error)
+	// 查询Schema 版本数量
+	CountSchemaVersion(context.Context, *QuerySchemaVersionRequest) (*v1.BigNum, error)
+	// 获取Schema 版本列表
+	ListSchemaVersion(context.Context, *ListSchemaVersionRequest) (*SchemaVersionListReply, error)
+	// 编辑版本控制元数据
+	EditSchemaVersionMetadata(context.Context, *EditSchemaVersionMetadataRequest) (*SchemaVersionDetailReply, error)
 	mustEmbedUnimplementedSharedApprovalManageServer()
 }
 
@@ -176,6 +536,54 @@ type UnimplementedSharedApprovalManageServer struct{}
 
 func (UnimplementedSharedApprovalManageServer) Health(context.Context, *emptypb.Empty) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method Health not implemented")
+}
+func (UnimplementedSharedApprovalManageServer) EditDataSchema(context.Context, *EditDataSchemaRequest) (*DataSchemaDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditDataSchema not implemented")
+}
+func (UnimplementedSharedApprovalManageServer) DetailDataSchema(context.Context, *OneDataSchemaRequest) (*DataSchemaDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailDataSchema not implemented")
+}
+func (UnimplementedSharedApprovalManageServer) MultiDataSchema(context.Context, *MultiDataSchemaRequest) (*DataSchemaMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MultiDataSchema not implemented")
+}
+func (UnimplementedSharedApprovalManageServer) QueryOneDataSchema(context.Context, *QueryDataSchemaRequest) (*DataSchemaDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryOneDataSchema not implemented")
+}
+func (UnimplementedSharedApprovalManageServer) QueryDataSchema(context.Context, *QueryDataSchemaRequest) (*DataSchemaRowsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryDataSchema not implemented")
+}
+func (UnimplementedSharedApprovalManageServer) CountDataSchema(context.Context, *QueryDataSchemaRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountDataSchema not implemented")
+}
+func (UnimplementedSharedApprovalManageServer) ListDataSchema(context.Context, *ListDataSchemaRequest) (*DataSchemaListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListDataSchema not implemented")
+}
+func (UnimplementedSharedApprovalManageServer) EnableDataSchema(context.Context, *MultiDataSchemaRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method EnableDataSchema not implemented")
+}
+func (UnimplementedSharedApprovalManageServer) DisableDataSchema(context.Context, *MultiDataSchemaRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DisableDataSchema not implemented")
+}
+func (UnimplementedSharedApprovalManageServer) AddDataSchema(context.Context, *AddDataSchemaRequest) (*DataSchemaDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddDataSchema not implemented")
+}
+func (UnimplementedSharedApprovalManageServer) AddDataSchemaDraft(context.Context, *AddDataSchemaDraftRequest) (*DataSchemaDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddDataSchemaDraft not implemented")
+}
+func (UnimplementedSharedApprovalManageServer) EditDataSchemaDraft(context.Context, *EditDataSchemaDraftRequest) (*DataSchemaDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditDataSchemaDraft not implemented")
+}
+func (UnimplementedSharedApprovalManageServer) PublishDataSchemaDraft(context.Context, *PublishDataSchemaDraftRequest) (*DataSchemaDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method PublishDataSchemaDraft not implemented")
+}
+func (UnimplementedSharedApprovalManageServer) DelDataSchemaDraft(context.Context, *DelDataSchemaDraftRequest) (*DataSchemaDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelDataSchemaDraft not implemented")
+}
+func (UnimplementedSharedApprovalManageServer) DeprecateDataSchemaVersion(context.Context, *OneSchemaVersionRequest) (*DataSchemaDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeprecateDataSchemaVersion not implemented")
+}
+func (UnimplementedSharedApprovalManageServer) ActivateDataSchemaVersion(context.Context, *ActivateDataSchemaVersionRequest) (*DataSchemaDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ActivateDataSchemaVersion not implemented")
 }
 func (UnimplementedSharedApprovalManageServer) AddProcess(context.Context, *AddProcessRequest) (*ProcessDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AddProcess not implemented")
@@ -197,6 +605,30 @@ func (UnimplementedSharedApprovalManageServer) DeprecateProcessVersion(context.C
 }
 func (UnimplementedSharedApprovalManageServer) ActivateProcessVersion(context.Context, *ActivateProcessVersionRequest) (*ProcessDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ActivateProcessVersion not implemented")
+}
+func (UnimplementedSharedApprovalManageServer) EditProcessVersionMetadata(context.Context, *EditProcessVersionMetadataRequest) (*ProcessVersionDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditProcessVersionMetadata not implemented")
+}
+func (UnimplementedSharedApprovalManageServer) DetailSchemaVersion(context.Context, *OneSchemaVersionRequest) (*SchemaVersionDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailSchemaVersion not implemented")
+}
+func (UnimplementedSharedApprovalManageServer) MultiSchemaVersion(context.Context, *MultiSchemaVersionRequest) (*SchemaVersionMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MultiSchemaVersion not implemented")
+}
+func (UnimplementedSharedApprovalManageServer) QueryOneSchemaVersion(context.Context, *QuerySchemaVersionRequest) (*SchemaVersionDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryOneSchemaVersion not implemented")
+}
+func (UnimplementedSharedApprovalManageServer) QuerySchemaVersion(context.Context, *QuerySchemaVersionRequest) (*SchemaVersionRowsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QuerySchemaVersion not implemented")
+}
+func (UnimplementedSharedApprovalManageServer) CountSchemaVersion(context.Context, *QuerySchemaVersionRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountSchemaVersion not implemented")
+}
+func (UnimplementedSharedApprovalManageServer) ListSchemaVersion(context.Context, *ListSchemaVersionRequest) (*SchemaVersionListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListSchemaVersion not implemented")
+}
+func (UnimplementedSharedApprovalManageServer) EditSchemaVersionMetadata(context.Context, *EditSchemaVersionMetadataRequest) (*SchemaVersionDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditSchemaVersionMetadata not implemented")
 }
 func (UnimplementedSharedApprovalManageServer) mustEmbedUnimplementedSharedApprovalManageServer() {}
 func (UnimplementedSharedApprovalManageServer) testEmbeddedByValue()                              {}
@@ -233,6 +665,294 @@ func _SharedApprovalManage_Health_Handler(srv interface{}, ctx context.Context, 
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedApprovalManageServer).Health(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManage_EditDataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditDataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManageServer).EditDataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManage_EditDataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManageServer).EditDataSchema(ctx, req.(*EditDataSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManage_DetailDataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneDataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManageServer).DetailDataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManage_DetailDataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManageServer).DetailDataSchema(ctx, req.(*OneDataSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManage_MultiDataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiDataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManageServer).MultiDataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManage_MultiDataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManageServer).MultiDataSchema(ctx, req.(*MultiDataSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManage_QueryOneDataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryDataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManageServer).QueryOneDataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManage_QueryOneDataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManageServer).QueryOneDataSchema(ctx, req.(*QueryDataSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManage_QueryDataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryDataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManageServer).QueryDataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManage_QueryDataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManageServer).QueryDataSchema(ctx, req.(*QueryDataSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManage_CountDataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryDataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManageServer).CountDataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManage_CountDataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManageServer).CountDataSchema(ctx, req.(*QueryDataSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManage_ListDataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListDataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManageServer).ListDataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManage_ListDataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManageServer).ListDataSchema(ctx, req.(*ListDataSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManage_EnableDataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiDataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManageServer).EnableDataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManage_EnableDataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManageServer).EnableDataSchema(ctx, req.(*MultiDataSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManage_DisableDataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiDataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManageServer).DisableDataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManage_DisableDataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManageServer).DisableDataSchema(ctx, req.(*MultiDataSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManage_AddDataSchema_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddDataSchemaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManageServer).AddDataSchema(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManage_AddDataSchema_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManageServer).AddDataSchema(ctx, req.(*AddDataSchemaRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManage_AddDataSchemaDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddDataSchemaDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManageServer).AddDataSchemaDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManage_AddDataSchemaDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManageServer).AddDataSchemaDraft(ctx, req.(*AddDataSchemaDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManage_EditDataSchemaDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditDataSchemaDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManageServer).EditDataSchemaDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManage_EditDataSchemaDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManageServer).EditDataSchemaDraft(ctx, req.(*EditDataSchemaDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManage_PublishDataSchemaDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PublishDataSchemaDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManageServer).PublishDataSchemaDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManage_PublishDataSchemaDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManageServer).PublishDataSchemaDraft(ctx, req.(*PublishDataSchemaDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManage_DelDataSchemaDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DelDataSchemaDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManageServer).DelDataSchemaDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManage_DelDataSchemaDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManageServer).DelDataSchemaDraft(ctx, req.(*DelDataSchemaDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManage_DeprecateDataSchemaVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneSchemaVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManageServer).DeprecateDataSchemaVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManage_DeprecateDataSchemaVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManageServer).DeprecateDataSchemaVersion(ctx, req.(*OneSchemaVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManage_ActivateDataSchemaVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ActivateDataSchemaVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManageServer).ActivateDataSchemaVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManage_ActivateDataSchemaVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManageServer).ActivateDataSchemaVersion(ctx, req.(*ActivateDataSchemaVersionRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -363,6 +1083,150 @@ func _SharedApprovalManage_ActivateProcessVersion_Handler(srv interface{}, ctx c
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedApprovalManage_EditProcessVersionMetadata_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditProcessVersionMetadataRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManageServer).EditProcessVersionMetadata(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManage_EditProcessVersionMetadata_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManageServer).EditProcessVersionMetadata(ctx, req.(*EditProcessVersionMetadataRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManage_DetailSchemaVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneSchemaVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManageServer).DetailSchemaVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManage_DetailSchemaVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManageServer).DetailSchemaVersion(ctx, req.(*OneSchemaVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManage_MultiSchemaVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiSchemaVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManageServer).MultiSchemaVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManage_MultiSchemaVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManageServer).MultiSchemaVersion(ctx, req.(*MultiSchemaVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManage_QueryOneSchemaVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QuerySchemaVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManageServer).QueryOneSchemaVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManage_QueryOneSchemaVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManageServer).QueryOneSchemaVersion(ctx, req.(*QuerySchemaVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManage_QuerySchemaVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QuerySchemaVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManageServer).QuerySchemaVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManage_QuerySchemaVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManageServer).QuerySchemaVersion(ctx, req.(*QuerySchemaVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManage_CountSchemaVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QuerySchemaVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManageServer).CountSchemaVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManage_CountSchemaVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManageServer).CountSchemaVersion(ctx, req.(*QuerySchemaVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManage_ListSchemaVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListSchemaVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManageServer).ListSchemaVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManage_ListSchemaVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManageServer).ListSchemaVersion(ctx, req.(*ListSchemaVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedApprovalManage_EditSchemaVersionMetadata_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditSchemaVersionMetadataRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedApprovalManageServer).EditSchemaVersionMetadata(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedApprovalManage_EditSchemaVersionMetadata_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedApprovalManageServer).EditSchemaVersionMetadata(ctx, req.(*EditSchemaVersionMetadataRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedApprovalManage_ServiceDesc is the grpc.ServiceDesc for SharedApprovalManage service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -373,6 +1237,70 @@ var SharedApprovalManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Health",
 			Handler:    _SharedApprovalManage_Health_Handler,
+		},
+		{
+			MethodName: "EditDataSchema",
+			Handler:    _SharedApprovalManage_EditDataSchema_Handler,
+		},
+		{
+			MethodName: "DetailDataSchema",
+			Handler:    _SharedApprovalManage_DetailDataSchema_Handler,
+		},
+		{
+			MethodName: "MultiDataSchema",
+			Handler:    _SharedApprovalManage_MultiDataSchema_Handler,
+		},
+		{
+			MethodName: "QueryOneDataSchema",
+			Handler:    _SharedApprovalManage_QueryOneDataSchema_Handler,
+		},
+		{
+			MethodName: "QueryDataSchema",
+			Handler:    _SharedApprovalManage_QueryDataSchema_Handler,
+		},
+		{
+			MethodName: "CountDataSchema",
+			Handler:    _SharedApprovalManage_CountDataSchema_Handler,
+		},
+		{
+			MethodName: "ListDataSchema",
+			Handler:    _SharedApprovalManage_ListDataSchema_Handler,
+		},
+		{
+			MethodName: "EnableDataSchema",
+			Handler:    _SharedApprovalManage_EnableDataSchema_Handler,
+		},
+		{
+			MethodName: "DisableDataSchema",
+			Handler:    _SharedApprovalManage_DisableDataSchema_Handler,
+		},
+		{
+			MethodName: "AddDataSchema",
+			Handler:    _SharedApprovalManage_AddDataSchema_Handler,
+		},
+		{
+			MethodName: "AddDataSchemaDraft",
+			Handler:    _SharedApprovalManage_AddDataSchemaDraft_Handler,
+		},
+		{
+			MethodName: "EditDataSchemaDraft",
+			Handler:    _SharedApprovalManage_EditDataSchemaDraft_Handler,
+		},
+		{
+			MethodName: "PublishDataSchemaDraft",
+			Handler:    _SharedApprovalManage_PublishDataSchemaDraft_Handler,
+		},
+		{
+			MethodName: "DelDataSchemaDraft",
+			Handler:    _SharedApprovalManage_DelDataSchemaDraft_Handler,
+		},
+		{
+			MethodName: "DeprecateDataSchemaVersion",
+			Handler:    _SharedApprovalManage_DeprecateDataSchemaVersion_Handler,
+		},
+		{
+			MethodName: "ActivateDataSchemaVersion",
+			Handler:    _SharedApprovalManage_ActivateDataSchemaVersion_Handler,
 		},
 		{
 			MethodName: "AddProcess",
@@ -401,6 +1329,38 @@ var SharedApprovalManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ActivateProcessVersion",
 			Handler:    _SharedApprovalManage_ActivateProcessVersion_Handler,
+		},
+		{
+			MethodName: "EditProcessVersionMetadata",
+			Handler:    _SharedApprovalManage_EditProcessVersionMetadata_Handler,
+		},
+		{
+			MethodName: "DetailSchemaVersion",
+			Handler:    _SharedApprovalManage_DetailSchemaVersion_Handler,
+		},
+		{
+			MethodName: "MultiSchemaVersion",
+			Handler:    _SharedApprovalManage_MultiSchemaVersion_Handler,
+		},
+		{
+			MethodName: "QueryOneSchemaVersion",
+			Handler:    _SharedApprovalManage_QueryOneSchemaVersion_Handler,
+		},
+		{
+			MethodName: "QuerySchemaVersion",
+			Handler:    _SharedApprovalManage_QuerySchemaVersion_Handler,
+		},
+		{
+			MethodName: "CountSchemaVersion",
+			Handler:    _SharedApprovalManage_CountSchemaVersion_Handler,
+		},
+		{
+			MethodName: "ListSchemaVersion",
+			Handler:    _SharedApprovalManage_ListSchemaVersion_Handler,
+		},
+		{
+			MethodName: "EditSchemaVersionMetadata",
+			Handler:    _SharedApprovalManage_EditSchemaVersionMetadata_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

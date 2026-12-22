@@ -1,0 +1,19 @@
+# 仅对 dev-base 的 Helm 渲染结果 NetworkPolicy/base-workflow 应用一次 JSON Patch。
+- op: test
+  path: /metadata/name
+  value: base-workflow
+- op: test
+  path: /spec/ingress/0
+  value: {from: [{podSelector: {}}]}
+- op: add
+  path: /spec/ingress/0/ports
+  value: [{protocol: TCP, port: 10010}, {protocol: TCP, port: 11010}]
+- op: add
+  path: /spec/ingress/-
+  value:
+    from:
+      - namespaceSelector:
+          matchLabels: {kubernetes.io/metadata.name: dev-shared}
+        podSelector:
+          matchLabels: {app.kubernetes.io/instance: shared, app.kubernetes.io/name: shared-approval}
+    ports: [{protocol: TCP, port: 13010}]

@@ -622,6 +622,11 @@ message PublicationReceipt {
   string state = 5 [(buf.validate.field).string.max_bytes = 255];
   bool applied = 6;
   string errorCode = 7 [(buf.validate.field).string.max_bytes = 255];
+  // 审批结论与来源执行分别投影，state 保留来源综合进度。
+  string approvalState = 8;
+  string executionState = 9;
+  int64 executionRevision = 10;
+  string decisionID = 11;
 }
 message MistakePolicy {
   bool includePartial = 1;

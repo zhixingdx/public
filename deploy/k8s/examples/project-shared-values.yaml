@@ -1,0 +1,26 @@
+# 在现有 dev-shared 上启用项目协作。先部署兼容项目职责来源的任务镜像和新版成员、审批、AI 服务。
+# 下游是否启用沿用主部署配置。Helm 会替换整个数组，应用前先合并本站额外授权。
+gateway:
+  manageHost: staff.dev.example.com
+  portalHost: member.dev.example.com
+services:
+  project:
+    enabled: true
+    image: registry.example.com/shared-project:project-release
+  approval:
+    config:
+      extra:
+        officialTenantID: "10000"
+        initProcesses: {file: /usr/share/oipivot/approval/processes.json}
+  member:
+    config:
+      extra:
+        allowedMemberValidationCallers: [shared-task, shared-operations, shared-project]
+  ai:
+    config:
+      extra:
+        boundCallers: [shared-studio, shared-operations, shared-project]
+  task:
+    config:
+      extra:
+        memberTenants: [example-school]

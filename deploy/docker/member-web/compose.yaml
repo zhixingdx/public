@@ -1,0 +1,28 @@
+# 叠加在本地 base Compose 上。固定本地演示站点，保留生产同构域名并支持 localhost 人工复验。
+services:
+  member-web: &member-web
+    image: nginx:1.30.8
+    pull_policy: never
+    environment:
+      MEMBER_TENANT_ID: ${MEMBER_TENANT_ID:-tw-local-east}
+      MEMBER_SITE_LABEL: ${MEMBER_SITE_LABEL:-tw-local-east}
+      MEMBER_DOMAIN_SUFFIX: ${MEMBER_DOMAIN_SUFFIX:-ops.test}
+      MEMBER_REALM: ${MEMBER_REALM:-default}
+      MEMBER_ALIASES: localhost
+    ports:
+      - "127.0.0.1:${MEMBER_PORT:-8013}:443"
+    volumes:
+      - ../../../frontend/project/member-web/dist:/usr/share/nginx/html:ro
+      - ../member-web/nginx.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/web-tls:/tls:ro
+
+  member-web-west:
+    <<: *member-web
+    environment:
+      MEMBER_TENANT_ID: tw-local-west
+      MEMBER_SITE_LABEL: tw-local-west
+      MEMBER_DOMAIN_SUFFIX: ${MEMBER_DOMAIN_SUFFIX:-ops.test}
+      MEMBER_REALM: ${MEMBER_REALM:-default}
+      MEMBER_ALIASES: localhost
+    ports:
+      - "127.0.0.1:${MEMBER_WEST_PORT:-8014}:443"

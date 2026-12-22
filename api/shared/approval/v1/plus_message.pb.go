@@ -9,7 +9,6 @@ package approval
 import (
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	v1 "github.com/zhixingdx/public/api/apicommon/v1"
-	v11 "go.temporal.io/api/workflowservice/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	structpb "google.golang.org/protobuf/types/known/structpb"
@@ -33,13 +32,19 @@ type SubmitApprovalRequest struct {
 	Title     string                 `protobuf:"bytes,4,opt,name=title,proto3" json:"title,omitempty"`
 	Material  *structpb.Struct       `protobuf:"bytes,5,opt,name=material,proto3" json:"material,omitempty"`
 	ExpiresAt int64                  `protobuf:"varint,6,opt,name=expiresAt,proto3" json:"expiresAt,omitempty"`
-	// 支持来源自己的 taskQueue、工作流超时与 retryPolicy。工作流类型、参数及幂等 ID 由审批服务产生。
-	Callback *v11.StartWorkflowExecutionRequest `protobuf:"bytes,7,opt,name=callback,proto3" json:"callback,omitempty"`
 	// 再提交须绑定原申请与调用方所见的动作序号。
 	PreviousInstanceID string `protobuf:"bytes,8,opt,name=previousInstanceID,proto3" json:"previousInstanceID,omitempty"`
 	ExpectedSequence   int64  `protobuf:"varint,9,opt,name=expectedSequence,proto3" json:"expectedSequence,omitempty"`
 	// 启用后仅允许申请人以外的审核员工决策，后续轮次不得更改。
-	IndependentReview bool `protobuf:"varint,10,opt,name=independentReview,proto3" json:"independentReview,omitempty"`
+	IndependentReview bool               `protobuf:"varint,10,opt,name=independentReview,proto3" json:"independentReview,omitempty"`
+	Binding           *SourceBinding     `protobuf:"bytes,11,opt,name=binding,proto3" json:"binding,omitempty"`
+	Applicant         *AccountRef        `protobuf:"bytes,12,opt,name=applicant,proto3" json:"applicant,omitempty"`
+	Submitter         *AccountRef        `protobuf:"bytes,13,opt,name=submitter,proto3" json:"submitter,omitempty"`
+	RequestDigest     string             `protobuf:"bytes,14,opt,name=requestDigest,proto3" json:"requestDigest,omitempty"`
+	MaterialDigest    string             `protobuf:"bytes,15,opt,name=materialDigest,proto3" json:"materialDigest,omitempty"`
+	PreviousRound     int64              `protobuf:"varint,16,opt,name=previousRound,proto3" json:"previousRound,omitempty"`
+	RelatedInstanceID string             `protobuf:"bytes,17,opt,name=relatedInstanceID,proto3" json:"relatedInstanceID,omitempty"`
+	Attachments       []*AttachmentInput `protobuf:"bytes,18,rep,name=attachments,proto3" json:"attachments,omitempty"`
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
@@ -116,13 +121,6 @@ func (x *SubmitApprovalRequest) GetExpiresAt() int64 {
 	return 0
 }
 
-func (x *SubmitApprovalRequest) GetCallback() *v11.StartWorkflowExecutionRequest {
-	if x != nil {
-		return x.Callback
-	}
-	return nil
-}
-
 func (x *SubmitApprovalRequest) GetPreviousInstanceID() string {
 	if x != nil {
 		return x.PreviousInstanceID
@@ -144,6 +142,62 @@ func (x *SubmitApprovalRequest) GetIndependentReview() bool {
 	return false
 }
 
+func (x *SubmitApprovalRequest) GetBinding() *SourceBinding {
+	if x != nil {
+		return x.Binding
+	}
+	return nil
+}
+
+func (x *SubmitApprovalRequest) GetApplicant() *AccountRef {
+	if x != nil {
+		return x.Applicant
+	}
+	return nil
+}
+
+func (x *SubmitApprovalRequest) GetSubmitter() *AccountRef {
+	if x != nil {
+		return x.Submitter
+	}
+	return nil
+}
+
+func (x *SubmitApprovalRequest) GetRequestDigest() string {
+	if x != nil {
+		return x.RequestDigest
+	}
+	return ""
+}
+
+func (x *SubmitApprovalRequest) GetMaterialDigest() string {
+	if x != nil {
+		return x.MaterialDigest
+	}
+	return ""
+}
+
+func (x *SubmitApprovalRequest) GetPreviousRound() int64 {
+	if x != nil {
+		return x.PreviousRound
+	}
+	return 0
+}
+
+func (x *SubmitApprovalRequest) GetRelatedInstanceID() string {
+	if x != nil {
+		return x.RelatedInstanceID
+	}
+	return ""
+}
+
+func (x *SubmitApprovalRequest) GetAttachments() []*AttachmentInput {
+	if x != nil {
+		return x.Attachments
+	}
+	return nil
+}
+
 type ApprovalCommand struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
 	InstanceID       string                 `protobuf:"bytes,1,opt,name=instanceID,proto3" json:"instanceID,omitempty"`
@@ -151,6 +205,11 @@ type ApprovalCommand struct {
 	ExpectedSequence int64                  `protobuf:"varint,3,opt,name=expectedSequence,proto3" json:"expectedSequence,omitempty"`
 	Action           string                 `protobuf:"bytes,4,opt,name=action,proto3" json:"action,omitempty"`
 	Opinion          string                 `protobuf:"bytes,5,opt,name=opinion,proto3" json:"opinion,omitempty"`
+	TaskID           string                 `protobuf:"bytes,6,opt,name=taskID,proto3" json:"taskID,omitempty"`
+	ExpectedRevision int64                  `protobuf:"varint,7,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	Round            int64                  `protobuf:"varint,8,opt,name=round,proto3" json:"round,omitempty"`
+	TargetStaffID    string                 `protobuf:"bytes,9,opt,name=targetStaffID,proto3" json:"targetStaffID,omitempty"`
+	InternalNote     string                 `protobuf:"bytes,10,opt,name=internalNote,proto3" json:"internalNote,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -220,15 +279,53 @@ func (x *ApprovalCommand) GetOpinion() string {
 	return ""
 }
 
+func (x *ApprovalCommand) GetTaskID() string {
+	if x != nil {
+		return x.TaskID
+	}
+	return ""
+}
+
+func (x *ApprovalCommand) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *ApprovalCommand) GetRound() int64 {
+	if x != nil {
+		return x.Round
+	}
+	return 0
+}
+
+func (x *ApprovalCommand) GetTargetStaffID() string {
+	if x != nil {
+		return x.TargetStaffID
+	}
+	return ""
+}
+
+func (x *ApprovalCommand) GetInternalNote() string {
+	if x != nil {
+		return x.InternalNote
+	}
+	return ""
+}
+
 type ApprovalReceipt struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	InstanceID    string                 `protobuf:"bytes,1,opt,name=instanceID,proto3" json:"instanceID,omitempty"`
-	RecordID      string                 `protobuf:"bytes,2,opt,name=recordID,proto3" json:"recordID,omitempty"`
-	State         string                 `protobuf:"bytes,3,opt,name=state,proto3" json:"state,omitempty"`
-	Sequence      int64                  `protobuf:"varint,4,opt,name=sequence,proto3" json:"sequence,omitempty"`
-	Round         int64                  `protobuf:"varint,5,opt,name=round,proto3" json:"round,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	InstanceID        string                 `protobuf:"bytes,1,opt,name=instanceID,proto3" json:"instanceID,omitempty"`
+	RecordID          string                 `protobuf:"bytes,2,opt,name=recordID,proto3" json:"recordID,omitempty"`
+	State             string                 `protobuf:"bytes,3,opt,name=state,proto3" json:"state,omitempty"`
+	Sequence          int64                  `protobuf:"varint,4,opt,name=sequence,proto3" json:"sequence,omitempty"`
+	Round             int64                  `protobuf:"varint,5,opt,name=round,proto3" json:"round,omitempty"`
+	DecisionID        string                 `protobuf:"bytes,6,opt,name=decisionID,proto3" json:"decisionID,omitempty"`
+	ExecutionState    string                 `protobuf:"bytes,7,opt,name=executionState,proto3" json:"executionState,omitempty"`
+	ExecutionRevision int64                  `protobuf:"varint,8,opt,name=executionRevision,proto3" json:"executionRevision,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *ApprovalReceipt) Reset() {
@@ -296,6 +393,27 @@ func (x *ApprovalReceipt) GetRound() int64 {
 	return 0
 }
 
+func (x *ApprovalReceipt) GetDecisionID() string {
+	if x != nil {
+		return x.DecisionID
+	}
+	return ""
+}
+
+func (x *ApprovalReceipt) GetExecutionState() string {
+	if x != nil {
+		return x.ExecutionState
+	}
+	return ""
+}
+
+func (x *ApprovalReceipt) GetExecutionRevision() int64 {
+	if x != nil {
+		return x.ExecutionRevision
+	}
+	return 0
+}
+
 type ApprovalListRequest struct {
 	state     protoimpl.MessageState `protogen:"open.v1"`
 	Tab       string                 `protobuf:"bytes,1,opt,name=tab,proto3" json:"tab,omitempty"`
@@ -304,11 +422,13 @@ type ApprovalListRequest struct {
 	ProcessID string                 `protobuf:"bytes,4,opt,name=processID,proto3" json:"processID,omitempty"`
 	State     string                 `protobuf:"bytes,5,opt,name=state,proto3" json:"state,omitempty"`
 	// 标题子串；申请时间为毫秒，含两端。
-	TitleLike     string `protobuf:"bytes,6,opt,name=titleLike,proto3" json:"titleLike,omitempty"`
-	CreateTimeGte *int64 `protobuf:"varint,7,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
-	CreateTimeLte *int64 `protobuf:"varint,8,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	TitleLike          string `protobuf:"bytes,6,opt,name=titleLike,proto3" json:"titleLike,omitempty"`
+	CreateTimeGte      *int64 `protobuf:"varint,7,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
+	CreateTimeLte      *int64 `protobuf:"varint,8,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
+	OverdueOnly        bool   `protobuf:"varint,9,opt,name=overdueOnly,proto3" json:"overdueOnly,omitempty"`
+	DeliveryFailedOnly bool   `protobuf:"varint,10,opt,name=deliveryFailedOnly,proto3" json:"deliveryFailedOnly,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *ApprovalListRequest) Reset() {
@@ -397,6 +517,20 @@ func (x *ApprovalListRequest) GetCreateTimeLte() int64 {
 	return 0
 }
 
+func (x *ApprovalListRequest) GetOverdueOnly() bool {
+	if x != nil {
+		return x.OverdueOnly
+	}
+	return false
+}
+
+func (x *ApprovalListRequest) GetDeliveryFailedOnly() bool {
+	if x != nil {
+		return x.DeliveryFailedOnly
+	}
+	return false
+}
+
 type ApprovalDetailRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	InstanceID    string                 `protobuf:"bytes,1,opt,name=instanceID,proto3" json:"instanceID,omitempty"`
@@ -460,6 +594,18 @@ type ApprovalView struct {
 	// 仅用于实时资料缺失时回显，历史单据可能为空。
 	ApplicantNameSnap   string `protobuf:"bytes,15,opt,name=applicantNameSnap,proto3" json:"applicantNameSnap,omitempty"`
 	ApplicantAvatarSnap string `protobuf:"bytes,16,opt,name=applicantAvatarSnap,proto3" json:"applicantAvatarSnap,omitempty"`
+	ApplicantType       string `protobuf:"bytes,17,opt,name=applicantType,proto3" json:"applicantType,omitempty"`
+	TaskID              string `protobuf:"bytes,18,opt,name=taskID,proto3" json:"taskID,omitempty"`
+	TaskRevision        int64  `protobuf:"varint,19,opt,name=taskRevision,proto3" json:"taskRevision,omitempty"`
+	StepTitle           string `protobuf:"bytes,20,opt,name=stepTitle,proto3" json:"stepTitle,omitempty"`
+	ExecutionState      string `protobuf:"bytes,21,opt,name=executionState,proto3" json:"executionState,omitempty"`
+	ReasonCode          string `protobuf:"bytes,22,opt,name=reasonCode,proto3" json:"reasonCode,omitempty"`
+	Mode                string `protobuf:"bytes,23,opt,name=mode,proto3" json:"mode,omitempty"`
+	SourceService       string `protobuf:"bytes,24,opt,name=sourceService,proto3" json:"sourceService,omitempty"`
+	BusinessID          string `protobuf:"bytes,25,opt,name=businessID,proto3" json:"businessID,omitempty"`
+	ExpiresAt           int64  `protobuf:"varint,26,opt,name=expiresAt,proto3" json:"expiresAt,omitempty"`
+	DecisionID          string `protobuf:"bytes,27,opt,name=decisionID,proto3" json:"decisionID,omitempty"`
+	BusinessRef         string `protobuf:"bytes,28,opt,name=businessRef,proto3" json:"businessRef,omitempty"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
@@ -606,6 +752,90 @@ func (x *ApprovalView) GetApplicantAvatarSnap() string {
 	return ""
 }
 
+func (x *ApprovalView) GetApplicantType() string {
+	if x != nil {
+		return x.ApplicantType
+	}
+	return ""
+}
+
+func (x *ApprovalView) GetTaskID() string {
+	if x != nil {
+		return x.TaskID
+	}
+	return ""
+}
+
+func (x *ApprovalView) GetTaskRevision() int64 {
+	if x != nil {
+		return x.TaskRevision
+	}
+	return 0
+}
+
+func (x *ApprovalView) GetStepTitle() string {
+	if x != nil {
+		return x.StepTitle
+	}
+	return ""
+}
+
+func (x *ApprovalView) GetExecutionState() string {
+	if x != nil {
+		return x.ExecutionState
+	}
+	return ""
+}
+
+func (x *ApprovalView) GetReasonCode() string {
+	if x != nil {
+		return x.ReasonCode
+	}
+	return ""
+}
+
+func (x *ApprovalView) GetMode() string {
+	if x != nil {
+		return x.Mode
+	}
+	return ""
+}
+
+func (x *ApprovalView) GetSourceService() string {
+	if x != nil {
+		return x.SourceService
+	}
+	return ""
+}
+
+func (x *ApprovalView) GetBusinessID() string {
+	if x != nil {
+		return x.BusinessID
+	}
+	return ""
+}
+
+func (x *ApprovalView) GetExpiresAt() int64 {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return 0
+}
+
+func (x *ApprovalView) GetDecisionID() string {
+	if x != nil {
+		return x.DecisionID
+	}
+	return ""
+}
+
+func (x *ApprovalView) GetBusinessRef() string {
+	if x != nil {
+		return x.BusinessRef
+	}
+	return ""
+}
+
 type ApprovalListReply struct {
 	state   protoimpl.MessageState      `protogen:"open.v1"`
 	Data    []*ApprovalView             `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
@@ -690,6 +920,9 @@ type ApprovalRecordView struct {
 	OperatorAvatar     string                 `protobuf:"bytes,11,opt,name=operatorAvatar,proto3" json:"operatorAvatar,omitempty"`
 	OperatorNameSnap   string                 `protobuf:"bytes,12,opt,name=operatorNameSnap,proto3" json:"operatorNameSnap,omitempty"`
 	OperatorAvatarSnap string                 `protobuf:"bytes,13,opt,name=operatorAvatarSnap,proto3" json:"operatorAvatarSnap,omitempty"`
+	InternalNote       string                 `protobuf:"bytes,14,opt,name=internalNote,proto3" json:"internalNote,omitempty"`
+	StepTitle          string                 `protobuf:"bytes,15,opt,name=stepTitle,proto3" json:"stepTitle,omitempty"`
+	TaskID             string                 `protobuf:"bytes,16,opt,name=taskID,proto3" json:"taskID,omitempty"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
@@ -815,6 +1048,27 @@ func (x *ApprovalRecordView) GetOperatorAvatarSnap() string {
 	return ""
 }
 
+func (x *ApprovalRecordView) GetInternalNote() string {
+	if x != nil {
+		return x.InternalNote
+	}
+	return ""
+}
+
+func (x *ApprovalRecordView) GetStepTitle() string {
+	if x != nil {
+		return x.StepTitle
+	}
+	return ""
+}
+
+func (x *ApprovalRecordView) GetTaskID() string {
+	if x != nil {
+		return x.TaskID
+	}
+	return ""
+}
+
 // 审批流程中仅展示员工身份与头像，不外发 IAM 联系资料或角色。
 type ApprovalApprover struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -891,6 +1145,10 @@ type ApprovalDetailView struct {
 	Records  []*ApprovalRecordView  `protobuf:"bytes,3,rep,name=records,proto3" json:"records,omitempty"`
 	// 仅待审核的详情返回，动作提交仍须实时鉴权。
 	AuthorizedApprovers []*ApprovalApprover `protobuf:"bytes,4,rep,name=authorizedApprovers,proto3" json:"authorizedApprovers,omitempty"`
+	Rounds              []*RoundView        `protobuf:"bytes,5,rep,name=rounds,proto3" json:"rounds,omitempty"`
+	Tasks               []*TaskView         `protobuf:"bytes,6,rep,name=tasks,proto3" json:"tasks,omitempty"`
+	Process             *PublishedProcess   `protobuf:"bytes,7,opt,name=process,proto3" json:"process,omitempty"`
+	Attachments         []*AttachmentView   `protobuf:"bytes,8,rep,name=attachments,proto3" json:"attachments,omitempty"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
@@ -949,6 +1207,34 @@ func (x *ApprovalDetailView) GetRecords() []*ApprovalRecordView {
 func (x *ApprovalDetailView) GetAuthorizedApprovers() []*ApprovalApprover {
 	if x != nil {
 		return x.AuthorizedApprovers
+	}
+	return nil
+}
+
+func (x *ApprovalDetailView) GetRounds() []*RoundView {
+	if x != nil {
+		return x.Rounds
+	}
+	return nil
+}
+
+func (x *ApprovalDetailView) GetTasks() []*TaskView {
+	if x != nil {
+		return x.Tasks
+	}
+	return nil
+}
+
+func (x *ApprovalDetailView) GetProcess() *PublishedProcess {
+	if x != nil {
+		return x.Process
+	}
+	return nil
+}
+
+func (x *ApprovalDetailView) GetAttachments() []*AttachmentView {
+	if x != nil {
+		return x.Attachments
 	}
 	return nil
 }
@@ -1150,6 +1436,7 @@ type SourceDecisionKey struct {
 	InstanceID       string                 `protobuf:"bytes,4,opt,name=instanceID,proto3" json:"instanceID,omitempty"`
 	Round            int64                  `protobuf:"varint,5,opt,name=round,proto3" json:"round,omitempty"`
 	CallbackRecordID string                 `protobuf:"bytes,6,opt,name=callbackRecordID,proto3" json:"callbackRecordID,omitempty"`
+	Applicant        *AccountRef            `protobuf:"bytes,7,opt,name=applicant,proto3" json:"applicant,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -1226,6 +1513,13 @@ func (x *SourceDecisionKey) GetCallbackRecordID() string {
 	return ""
 }
 
+func (x *SourceDecisionKey) GetApplicant() *AccountRef {
+	if x != nil {
+		return x.Applicant
+	}
+	return nil
+}
+
 type SourceDecisionsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Keys          []*SourceDecisionKey   `protobuf:"bytes,1,rep,name=keys,proto3" json:"keys,omitempty"`
@@ -1272,17 +1566,24 @@ func (x *SourceDecisionsRequest) GetKeys() []*SourceDecisionKey {
 
 // 未命中、过期轮次、无权访问或证据不完整均返回空项，不披露审批材料。
 type SourceDecision struct {
-	state             protoimpl.MessageState `protogen:"open.v1"`
-	Key               *SourceDecisionKey     `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
-	Receipt           *ApprovalReceipt       `protobuf:"bytes,2,opt,name=receipt,proto3" json:"receipt,omitempty"`
-	ProcessID         string                 `protobuf:"bytes,3,opt,name=processID,proto3" json:"processID,omitempty"`
-	ProcessVersionID  string                 `protobuf:"bytes,4,opt,name=processVersionID,proto3" json:"processVersionID,omitempty"`
-	Operation         string                 `protobuf:"bytes,5,opt,name=operation,proto3" json:"operation,omitempty"`
-	ActorID           string                 `protobuf:"bytes,6,opt,name=actorID,proto3" json:"actorID,omitempty"`
-	ActorKind         string                 `protobuf:"bytes,7,opt,name=actorKind,proto3" json:"actorKind,omitempty"`
-	IndependentReview bool                   `protobuf:"varint,8,opt,name=independentReview,proto3" json:"independentReview,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	state                protoimpl.MessageState `protogen:"open.v1"`
+	Key                  *SourceDecisionKey     `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Receipt              *ApprovalReceipt       `protobuf:"bytes,2,opt,name=receipt,proto3" json:"receipt,omitempty"`
+	ProcessID            string                 `protobuf:"bytes,3,opt,name=processID,proto3" json:"processID,omitempty"`
+	ProcessVersionID     string                 `protobuf:"bytes,4,opt,name=processVersionID,proto3" json:"processVersionID,omitempty"`
+	Operation            string                 `protobuf:"bytes,5,opt,name=operation,proto3" json:"operation,omitempty"`
+	ActorID              string                 `protobuf:"bytes,6,opt,name=actorID,proto3" json:"actorID,omitempty"`
+	ActorKind            string                 `protobuf:"bytes,7,opt,name=actorKind,proto3" json:"actorKind,omitempty"`
+	IndependentReview    bool                   `protobuf:"varint,8,opt,name=independentReview,proto3" json:"independentReview,omitempty"`
+	DecisionID           string                 `protobuf:"bytes,9,opt,name=decisionID,proto3" json:"decisionID,omitempty"`
+	RequestDigest        string                 `protobuf:"bytes,10,opt,name=requestDigest,proto3" json:"requestDigest,omitempty"`
+	MaterialDigest       string                 `protobuf:"bytes,11,opt,name=materialDigest,proto3" json:"materialDigest,omitempty"`
+	Binding              *SourceBinding         `protobuf:"bytes,12,opt,name=binding,proto3" json:"binding,omitempty"`
+	IndependentSatisfied bool                   `protobuf:"varint,13,opt,name=independentSatisfied,proto3" json:"independentSatisfied,omitempty"`
+	ExecutionAllowed     bool                   `protobuf:"varint,14,opt,name=executionAllowed,proto3" json:"executionAllowed,omitempty"`
+	EvidenceHash         string                 `protobuf:"bytes,15,opt,name=evidenceHash,proto3" json:"evidenceHash,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
 }
 
 func (x *SourceDecision) Reset() {
@@ -1371,6 +1672,55 @@ func (x *SourceDecision) GetIndependentReview() bool {
 	return false
 }
 
+func (x *SourceDecision) GetDecisionID() string {
+	if x != nil {
+		return x.DecisionID
+	}
+	return ""
+}
+
+func (x *SourceDecision) GetRequestDigest() string {
+	if x != nil {
+		return x.RequestDigest
+	}
+	return ""
+}
+
+func (x *SourceDecision) GetMaterialDigest() string {
+	if x != nil {
+		return x.MaterialDigest
+	}
+	return ""
+}
+
+func (x *SourceDecision) GetBinding() *SourceBinding {
+	if x != nil {
+		return x.Binding
+	}
+	return nil
+}
+
+func (x *SourceDecision) GetIndependentSatisfied() bool {
+	if x != nil {
+		return x.IndependentSatisfied
+	}
+	return false
+}
+
+func (x *SourceDecision) GetExecutionAllowed() bool {
+	if x != nil {
+		return x.ExecutionAllowed
+	}
+	return false
+}
+
+func (x *SourceDecision) GetEvidenceHash() string {
+	if x != nil {
+		return x.EvidenceHash
+	}
+	return ""
+}
+
 type SourceDecisionsReply struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Data          []*SourceDecision      `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
@@ -1416,13 +1766,15 @@ func (x *SourceDecisionsReply) GetData() []*SourceDecision {
 }
 
 type ProcessCatalogRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Page          int32                  `protobuf:"varint,1,opt,name=page,proto3" json:"page,omitempty"`
-	PageSize      int32                  `protobuf:"varint,2,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
-	OwnerTenantID string                 `protobuf:"bytes,3,opt,name=ownerTenantID,proto3" json:"ownerTenantID,omitempty"`
-	Code          string                 `protobuf:"bytes,4,opt,name=code,proto3" json:"code,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Page            int32                  `protobuf:"varint,1,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize        int32                  `protobuf:"varint,2,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	OwnerTenantID   string                 `protobuf:"bytes,3,opt,name=ownerTenantID,proto3" json:"ownerTenantID,omitempty"`
+	Code            string                 `protobuf:"bytes,4,opt,name=code,proto3" json:"code,omitempty"`
+	SchemaVersionID string                 `protobuf:"bytes,5,opt,name=schemaVersionID,proto3" json:"schemaVersionID,omitempty"`
+	ProcessID       string                 `protobuf:"bytes,6,opt,name=processID,proto3" json:"processID,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *ProcessCatalogRequest) Reset() {
@@ -1483,19 +1835,40 @@ func (x *ProcessCatalogRequest) GetCode() string {
 	return ""
 }
 
+func (x *ProcessCatalogRequest) GetSchemaVersionID() string {
+	if x != nil {
+		return x.SchemaVersionID
+	}
+	return ""
+}
+
+func (x *ProcessCatalogRequest) GetProcessID() string {
+	if x != nil {
+		return x.ProcessID
+	}
+	return ""
+}
+
 type PublishedProcess struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	Id             string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Code           string                 `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
-	Title          string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
-	VersionID      string                 `protobuf:"bytes,4,opt,name=versionID,proto3" json:"versionID,omitempty"`
-	Revision       int64                  `protobuf:"varint,5,opt,name=revision,proto3" json:"revision,omitempty"`
-	MaterialSchema *structpb.Struct       `protobuf:"bytes,6,opt,name=materialSchema,proto3" json:"materialSchema,omitempty"`
-	ListSchema     *structpb.Struct       `protobuf:"bytes,7,opt,name=listSchema,proto3" json:"listSchema,omitempty"`
-	DetailSchema   *structpb.Struct       `protobuf:"bytes,8,opt,name=detailSchema,proto3" json:"detailSchema,omitempty"`
-	OwnerTenantID  string                 `protobuf:"bytes,9,opt,name=ownerTenantID,proto3" json:"ownerTenantID,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Id               string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Code             string                 `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
+	Title            string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
+	VersionID        string                 `protobuf:"bytes,4,opt,name=versionID,proto3" json:"versionID,omitempty"`
+	Revision         int64                  `protobuf:"varint,5,opt,name=revision,proto3" json:"revision,omitempty"`
+	MaterialSchema   *structpb.Struct       `protobuf:"bytes,6,opt,name=materialSchema,proto3" json:"materialSchema,omitempty"`
+	ListSchema       *structpb.Struct       `protobuf:"bytes,7,opt,name=listSchema,proto3" json:"listSchema,omitempty"`
+	DetailSchema     *structpb.Struct       `protobuf:"bytes,8,opt,name=detailSchema,proto3" json:"detailSchema,omitempty"`
+	OwnerTenantID    string                 `protobuf:"bytes,9,opt,name=ownerTenantID,proto3" json:"ownerTenantID,omitempty"`
+	Mode             string                 `protobuf:"bytes,10,opt,name=mode,proto3" json:"mode,omitempty"`
+	Form             *structpb.Struct       `protobuf:"bytes,11,opt,name=form,proto3" json:"form,omitempty"`
+	CorrectionFields []string               `protobuf:"bytes,12,rep,name=correctionFields,proto3" json:"correctionFields,omitempty"`
+	SourceService    string                 `protobuf:"bytes,13,opt,name=sourceService,proto3" json:"sourceService,omitempty"`
+	SourceAction     string                 `protobuf:"bytes,14,opt,name=sourceAction,proto3" json:"sourceAction,omitempty"`
+	SchemaVersionID  string                 `protobuf:"bytes,15,opt,name=schemaVersionID,proto3" json:"schemaVersionID,omitempty"`
+	RoleKeys         []string               `protobuf:"bytes,16,rep,name=roleKeys,proto3" json:"roleKeys,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *PublishedProcess) Reset() {
@@ -1589,6 +1962,55 @@ func (x *PublishedProcess) GetOwnerTenantID() string {
 		return x.OwnerTenantID
 	}
 	return ""
+}
+
+func (x *PublishedProcess) GetMode() string {
+	if x != nil {
+		return x.Mode
+	}
+	return ""
+}
+
+func (x *PublishedProcess) GetForm() *structpb.Struct {
+	if x != nil {
+		return x.Form
+	}
+	return nil
+}
+
+func (x *PublishedProcess) GetCorrectionFields() []string {
+	if x != nil {
+		return x.CorrectionFields
+	}
+	return nil
+}
+
+func (x *PublishedProcess) GetSourceService() string {
+	if x != nil {
+		return x.SourceService
+	}
+	return ""
+}
+
+func (x *PublishedProcess) GetSourceAction() string {
+	if x != nil {
+		return x.SourceAction
+	}
+	return ""
+}
+
+func (x *PublishedProcess) GetSchemaVersionID() string {
+	if x != nil {
+		return x.SchemaVersionID
+	}
+	return ""
+}
+
+func (x *PublishedProcess) GetRoleKeys() []string {
+	if x != nil {
+		return x.RoleKeys
+	}
+	return nil
 }
 
 type ProcessCatalogReply struct {
@@ -1876,11 +2298,1577 @@ func (x *ApprovalAttachmentPreview) GetExpiresAt() int64 {
 	return 0
 }
 
+// 内网主体必须由来源验证，外部用户入口不接受此参数。
+type AccountRef struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantID      string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Type          string                 `protobuf:"bytes,2,opt,name=type,proto3" json:"type,omitempty"`
+	Id            string                 `protobuf:"bytes,3,opt,name=id,proto3" json:"id,omitempty"`
+	IdentityCode  string                 `protobuf:"bytes,4,opt,name=identityCode,proto3" json:"identityCode,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AccountRef) Reset() {
+	*x = AccountRef{}
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AccountRef) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AccountRef) ProtoMessage() {}
+
+func (x *AccountRef) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AccountRef.ProtoReflect.Descriptor instead.
+func (*AccountRef) Descriptor() ([]byte, []int) {
+	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *AccountRef) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *AccountRef) GetType() string {
+	if x != nil {
+		return x.Type
+	}
+	return ""
+}
+
+func (x *AccountRef) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *AccountRef) GetIdentityCode() string {
+	if x != nil {
+		return x.IdentityCode
+	}
+	return ""
+}
+
+type ResolveBindingRequest struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Code            string                 `protobuf:"bytes,1,opt,name=code,proto3" json:"code,omitempty"`
+	Action          string                 `protobuf:"bytes,2,opt,name=action,proto3" json:"action,omitempty"`
+	MaterialVersion string                 `protobuf:"bytes,3,opt,name=materialVersion,proto3" json:"materialVersion,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *ResolveBindingRequest) Reset() {
+	*x = ResolveBindingRequest{}
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResolveBindingRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResolveBindingRequest) ProtoMessage() {}
+
+func (x *ResolveBindingRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResolveBindingRequest.ProtoReflect.Descriptor instead.
+func (*ResolveBindingRequest) Descriptor() ([]byte, []int) {
+	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *ResolveBindingRequest) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+func (x *ResolveBindingRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *ResolveBindingRequest) GetMaterialVersion() string {
+	if x != nil {
+		return x.MaterialVersion
+	}
+	return ""
+}
+
+type SourceBinding struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	ProcessID         string                 `protobuf:"bytes,1,opt,name=processID,proto3" json:"processID,omitempty"`
+	ProcessVersionID  string                 `protobuf:"bytes,2,opt,name=processVersionID,proto3" json:"processVersionID,omitempty"`
+	SchemaVersionID   string                 `protobuf:"bytes,3,opt,name=schemaVersionID,proto3" json:"schemaVersionID,omitempty"`
+	BindingHash       string                 `protobuf:"bytes,4,opt,name=bindingHash,proto3" json:"bindingHash,omitempty"`
+	ApplyMode         string                 `protobuf:"bytes,5,opt,name=applyMode,proto3" json:"applyMode,omitempty"`
+	MaterialVersion   string                 `protobuf:"bytes,6,opt,name=materialVersion,proto3" json:"materialVersion,omitempty"`
+	IndependentReview bool                   `protobuf:"varint,7,opt,name=independentReview,proto3" json:"independentReview,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *SourceBinding) Reset() {
+	*x = SourceBinding{}
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SourceBinding) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SourceBinding) ProtoMessage() {}
+
+func (x *SourceBinding) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SourceBinding.ProtoReflect.Descriptor instead.
+func (*SourceBinding) Descriptor() ([]byte, []int) {
+	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *SourceBinding) GetProcessID() string {
+	if x != nil {
+		return x.ProcessID
+	}
+	return ""
+}
+
+func (x *SourceBinding) GetProcessVersionID() string {
+	if x != nil {
+		return x.ProcessVersionID
+	}
+	return ""
+}
+
+func (x *SourceBinding) GetSchemaVersionID() string {
+	if x != nil {
+		return x.SchemaVersionID
+	}
+	return ""
+}
+
+func (x *SourceBinding) GetBindingHash() string {
+	if x != nil {
+		return x.BindingHash
+	}
+	return ""
+}
+
+func (x *SourceBinding) GetApplyMode() string {
+	if x != nil {
+		return x.ApplyMode
+	}
+	return ""
+}
+
+func (x *SourceBinding) GetMaterialVersion() string {
+	if x != nil {
+		return x.MaterialVersion
+	}
+	return ""
+}
+
+func (x *SourceBinding) GetIndependentReview() bool {
+	if x != nil {
+		return x.IndependentReview
+	}
+	return false
+}
+
+type SourceWithdrawRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Key              *SourceDecisionKey     `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	CommandID        string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	ExpectedSequence int64                  `protobuf:"varint,3,opt,name=expectedSequence,proto3" json:"expectedSequence,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *SourceWithdrawRequest) Reset() {
+	*x = SourceWithdrawRequest{}
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SourceWithdrawRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SourceWithdrawRequest) ProtoMessage() {}
+
+func (x *SourceWithdrawRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SourceWithdrawRequest.ProtoReflect.Descriptor instead.
+func (*SourceWithdrawRequest) Descriptor() ([]byte, []int) {
+	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *SourceWithdrawRequest) GetKey() *SourceDecisionKey {
+	if x != nil {
+		return x.Key
+	}
+	return nil
+}
+
+func (x *SourceWithdrawRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *SourceWithdrawRequest) GetExpectedSequence() int64 {
+	if x != nil {
+		return x.ExpectedSequence
+	}
+	return 0
+}
+
+type ExecutionReport struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Key           *SourceDecisionKey     `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	DecisionID    string                 `protobuf:"bytes,2,opt,name=decisionID,proto3" json:"decisionID,omitempty"`
+	State         string                 `protobuf:"bytes,3,opt,name=state,proto3" json:"state,omitempty"`
+	ReasonCode    string                 `protobuf:"bytes,4,opt,name=reasonCode,proto3" json:"reasonCode,omitempty"`
+	BusinessRef   string                 `protobuf:"bytes,5,opt,name=businessRef,proto3" json:"businessRef,omitempty"`
+	RequestDigest string                 `protobuf:"bytes,6,opt,name=requestDigest,proto3" json:"requestDigest,omitempty"`
+	Revision      int64                  `protobuf:"varint,7,opt,name=revision,proto3" json:"revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ExecutionReport) Reset() {
+	*x = ExecutionReport{}
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExecutionReport) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExecutionReport) ProtoMessage() {}
+
+func (x *ExecutionReport) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ExecutionReport.ProtoReflect.Descriptor instead.
+func (*ExecutionReport) Descriptor() ([]byte, []int) {
+	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *ExecutionReport) GetKey() *SourceDecisionKey {
+	if x != nil {
+		return x.Key
+	}
+	return nil
+}
+
+func (x *ExecutionReport) GetDecisionID() string {
+	if x != nil {
+		return x.DecisionID
+	}
+	return ""
+}
+
+func (x *ExecutionReport) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *ExecutionReport) GetReasonCode() string {
+	if x != nil {
+		return x.ReasonCode
+	}
+	return ""
+}
+
+func (x *ExecutionReport) GetBusinessRef() string {
+	if x != nil {
+		return x.BusinessRef
+	}
+	return ""
+}
+
+func (x *ExecutionReport) GetRequestDigest() string {
+	if x != nil {
+		return x.RequestDigest
+	}
+	return ""
+}
+
+func (x *ExecutionReport) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+type AttachmentInput struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	TemporaryURL  string                 `protobuf:"bytes,3,opt,name=temporaryURL,proto3" json:"temporaryURL,omitempty"`
+	Sha256        string                 `protobuf:"bytes,4,opt,name=sha256,proto3" json:"sha256,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AttachmentInput) Reset() {
+	*x = AttachmentInput{}
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AttachmentInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AttachmentInput) ProtoMessage() {}
+
+func (x *AttachmentInput) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AttachmentInput.ProtoReflect.Descriptor instead.
+func (*AttachmentInput) Descriptor() ([]byte, []int) {
+	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *AttachmentInput) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *AttachmentInput) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *AttachmentInput) GetTemporaryURL() string {
+	if x != nil {
+		return x.TemporaryURL
+	}
+	return ""
+}
+
+func (x *AttachmentInput) GetSha256() string {
+	if x != nil {
+		return x.Sha256
+	}
+	return ""
+}
+
+type AttachmentView struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	ContentType   string                 `protobuf:"bytes,3,opt,name=contentType,proto3" json:"contentType,omitempty"`
+	Size          int64                  `protobuf:"varint,4,opt,name=size,proto3" json:"size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AttachmentView) Reset() {
+	*x = AttachmentView{}
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AttachmentView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AttachmentView) ProtoMessage() {}
+
+func (x *AttachmentView) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AttachmentView.ProtoReflect.Descriptor instead.
+func (*AttachmentView) Descriptor() ([]byte, []int) {
+	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *AttachmentView) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *AttachmentView) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *AttachmentView) GetContentType() string {
+	if x != nil {
+		return x.ContentType
+	}
+	return ""
+}
+
+func (x *AttachmentView) GetSize() int64 {
+	if x != nil {
+		return x.Size
+	}
+	return 0
+}
+
+type AttachmentUploadRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ProcessID     string                 `protobuf:"bytes,1,opt,name=processID,proto3" json:"processID,omitempty"`
+	CommandID     string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	Field         string                 `protobuf:"bytes,4,opt,name=field,proto3" json:"field,omitempty"`
+	InstanceID    string                 `protobuf:"bytes,5,opt,name=instanceID,proto3" json:"instanceID,omitempty"`
+	BizCall       *v1.BizCallRequest     `protobuf:"bytes,6,opt,name=bizCall,proto3" json:"bizCall,omitempty"`
+	Applicant     *AccountRef            `protobuf:"bytes,7,opt,name=applicant,proto3" json:"applicant,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AttachmentUploadRequest) Reset() {
+	*x = AttachmentUploadRequest{}
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AttachmentUploadRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AttachmentUploadRequest) ProtoMessage() {}
+
+func (x *AttachmentUploadRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AttachmentUploadRequest.ProtoReflect.Descriptor instead.
+func (*AttachmentUploadRequest) Descriptor() ([]byte, []int) {
+	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *AttachmentUploadRequest) GetProcessID() string {
+	if x != nil {
+		return x.ProcessID
+	}
+	return ""
+}
+
+func (x *AttachmentUploadRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *AttachmentUploadRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *AttachmentUploadRequest) GetField() string {
+	if x != nil {
+		return x.Field
+	}
+	return ""
+}
+
+func (x *AttachmentUploadRequest) GetInstanceID() string {
+	if x != nil {
+		return x.InstanceID
+	}
+	return ""
+}
+
+func (x *AttachmentUploadRequest) GetBizCall() *v1.BizCallRequest {
+	if x != nil {
+		return x.BizCall
+	}
+	return nil
+}
+
+func (x *AttachmentUploadRequest) GetApplicant() *AccountRef {
+	if x != nil {
+		return x.Applicant
+	}
+	return nil
+}
+
+type AttachmentUploadReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	UploadURL     string                 `protobuf:"bytes,2,opt,name=uploadURL,proto3" json:"uploadURL,omitempty"`
+	TemporaryURL  string                 `protobuf:"bytes,3,opt,name=temporaryURL,proto3" json:"temporaryURL,omitempty"`
+	ExpiresAt     int64                  `protobuf:"varint,4,opt,name=expiresAt,proto3" json:"expiresAt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AttachmentUploadReply) Reset() {
+	*x = AttachmentUploadReply{}
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AttachmentUploadReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AttachmentUploadReply) ProtoMessage() {}
+
+func (x *AttachmentUploadReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AttachmentUploadReply.ProtoReflect.Descriptor instead.
+func (*AttachmentUploadReply) Descriptor() ([]byte, []int) {
+	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *AttachmentUploadReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *AttachmentUploadReply) GetUploadURL() string {
+	if x != nil {
+		return x.UploadURL
+	}
+	return ""
+}
+
+func (x *AttachmentUploadReply) GetTemporaryURL() string {
+	if x != nil {
+		return x.TemporaryURL
+	}
+	return ""
+}
+
+func (x *AttachmentUploadReply) GetExpiresAt() int64 {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return 0
+}
+
+type ApplicationInput struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	InstanceID        string                 `protobuf:"bytes,1,opt,name=instanceID,proto3" json:"instanceID,omitempty"`
+	ProcessID         string                 `protobuf:"bytes,2,opt,name=processID,proto3" json:"processID,omitempty"`
+	ProcessVersionID  string                 `protobuf:"bytes,3,opt,name=processVersionID,proto3" json:"processVersionID,omitempty"`
+	CommandID         string                 `protobuf:"bytes,4,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	ExpectedSequence  int64                  `protobuf:"varint,5,opt,name=expectedSequence,proto3" json:"expectedSequence,omitempty"`
+	Title             string                 `protobuf:"bytes,6,opt,name=title,proto3" json:"title,omitempty"`
+	Material          *structpb.Struct       `protobuf:"bytes,7,opt,name=material,proto3" json:"material,omitempty"`
+	Attachments       []*AttachmentInput     `protobuf:"bytes,8,rep,name=attachments,proto3" json:"attachments,omitempty"`
+	RelatedInstanceID string                 `protobuf:"bytes,9,opt,name=relatedInstanceID,proto3" json:"relatedInstanceID,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *ApplicationInput) Reset() {
+	*x = ApplicationInput{}
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ApplicationInput) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ApplicationInput) ProtoMessage() {}
+
+func (x *ApplicationInput) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ApplicationInput.ProtoReflect.Descriptor instead.
+func (*ApplicationInput) Descriptor() ([]byte, []int) {
+	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *ApplicationInput) GetInstanceID() string {
+	if x != nil {
+		return x.InstanceID
+	}
+	return ""
+}
+
+func (x *ApplicationInput) GetProcessID() string {
+	if x != nil {
+		return x.ProcessID
+	}
+	return ""
+}
+
+func (x *ApplicationInput) GetProcessVersionID() string {
+	if x != nil {
+		return x.ProcessVersionID
+	}
+	return ""
+}
+
+func (x *ApplicationInput) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *ApplicationInput) GetExpectedSequence() int64 {
+	if x != nil {
+		return x.ExpectedSequence
+	}
+	return 0
+}
+
+func (x *ApplicationInput) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *ApplicationInput) GetMaterial() *structpb.Struct {
+	if x != nil {
+		return x.Material
+	}
+	return nil
+}
+
+func (x *ApplicationInput) GetAttachments() []*AttachmentInput {
+	if x != nil {
+		return x.Attachments
+	}
+	return nil
+}
+
+func (x *ApplicationInput) GetRelatedInstanceID() string {
+	if x != nil {
+		return x.RelatedInstanceID
+	}
+	return ""
+}
+
+type RoundView struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Round            int64                  `protobuf:"varint,1,opt,name=round,proto3" json:"round,omitempty"`
+	State            string                 `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`
+	Schema           *structpb.Struct       `protobuf:"bytes,3,opt,name=schema,proto3" json:"schema,omitempty"`
+	Values           *structpb.Struct       `protobuf:"bytes,4,opt,name=values,proto3" json:"values,omitempty"`
+	Attachments      []*AttachmentView      `protobuf:"bytes,5,rep,name=attachments,proto3" json:"attachments,omitempty"`
+	SubmittedAt      int64                  `protobuf:"varint,6,opt,name=submittedAt,proto3" json:"submittedAt,omitempty"`
+	EndedAt          int64                  `protobuf:"varint,7,opt,name=endedAt,proto3" json:"endedAt,omitempty"`
+	ProcessVersionID string                 `protobuf:"bytes,8,opt,name=processVersionID,proto3" json:"processVersionID,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *RoundView) Reset() {
+	*x = RoundView{}
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RoundView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RoundView) ProtoMessage() {}
+
+func (x *RoundView) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RoundView.ProtoReflect.Descriptor instead.
+func (*RoundView) Descriptor() ([]byte, []int) {
+	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *RoundView) GetRound() int64 {
+	if x != nil {
+		return x.Round
+	}
+	return 0
+}
+
+func (x *RoundView) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *RoundView) GetSchema() *structpb.Struct {
+	if x != nil {
+		return x.Schema
+	}
+	return nil
+}
+
+func (x *RoundView) GetValues() *structpb.Struct {
+	if x != nil {
+		return x.Values
+	}
+	return nil
+}
+
+func (x *RoundView) GetAttachments() []*AttachmentView {
+	if x != nil {
+		return x.Attachments
+	}
+	return nil
+}
+
+func (x *RoundView) GetSubmittedAt() int64 {
+	if x != nil {
+		return x.SubmittedAt
+	}
+	return 0
+}
+
+func (x *RoundView) GetEndedAt() int64 {
+	if x != nil {
+		return x.EndedAt
+	}
+	return 0
+}
+
+func (x *RoundView) GetProcessVersionID() string {
+	if x != nil {
+		return x.ProcessVersionID
+	}
+	return ""
+}
+
+type TaskView struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	StepTitle     string                 `protobuf:"bytes,2,opt,name=stepTitle,proto3" json:"stepTitle,omitempty"`
+	State         string                 `protobuf:"bytes,3,opt,name=state,proto3" json:"state,omitempty"`
+	Revision      int64                  `protobuf:"varint,4,opt,name=revision,proto3" json:"revision,omitempty"`
+	Round         int64                  `protobuf:"varint,5,opt,name=round,proto3" json:"round,omitempty"`
+	StaffID       string                 `protobuf:"bytes,6,opt,name=staffID,proto3" json:"staffID,omitempty"`
+	DueAt         int64                  `protobuf:"varint,7,opt,name=dueAt,proto3" json:"dueAt,omitempty"`
+	Purpose       string                 `protobuf:"bytes,8,opt,name=purpose,proto3" json:"purpose,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TaskView) Reset() {
+	*x = TaskView{}
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TaskView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TaskView) ProtoMessage() {}
+
+func (x *TaskView) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TaskView.ProtoReflect.Descriptor instead.
+func (*TaskView) Descriptor() ([]byte, []int) {
+	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *TaskView) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *TaskView) GetStepTitle() string {
+	if x != nil {
+		return x.StepTitle
+	}
+	return ""
+}
+
+func (x *TaskView) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *TaskView) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *TaskView) GetRound() int64 {
+	if x != nil {
+		return x.Round
+	}
+	return 0
+}
+
+func (x *TaskView) GetStaffID() string {
+	if x != nil {
+		return x.StaffID
+	}
+	return ""
+}
+
+func (x *TaskView) GetDueAt() int64 {
+	if x != nil {
+		return x.DueAt
+	}
+	return 0
+}
+
+func (x *TaskView) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
+	}
+	return ""
+}
+
+type ProcessTrialRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	ProcessID        string                 `protobuf:"bytes,1,opt,name=processID,proto3" json:"processID,omitempty"`
+	ProcessVersionID string                 `protobuf:"bytes,2,opt,name=processVersionID,proto3" json:"processVersionID,omitempty"`
+	Material         *structpb.Struct       `protobuf:"bytes,3,opt,name=material,proto3" json:"material,omitempty"`
+	Policy           *structpb.Struct       `protobuf:"bytes,4,opt,name=policy,proto3" json:"policy,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ProcessTrialRequest) Reset() {
+	*x = ProcessTrialRequest{}
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProcessTrialRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProcessTrialRequest) ProtoMessage() {}
+
+func (x *ProcessTrialRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProcessTrialRequest.ProtoReflect.Descriptor instead.
+func (*ProcessTrialRequest) Descriptor() ([]byte, []int) {
+	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *ProcessTrialRequest) GetProcessID() string {
+	if x != nil {
+		return x.ProcessID
+	}
+	return ""
+}
+
+func (x *ProcessTrialRequest) GetProcessVersionID() string {
+	if x != nil {
+		return x.ProcessVersionID
+	}
+	return ""
+}
+
+func (x *ProcessTrialRequest) GetMaterial() *structpb.Struct {
+	if x != nil {
+		return x.Material
+	}
+	return nil
+}
+
+func (x *ProcessTrialRequest) GetPolicy() *structpb.Struct {
+	if x != nil {
+		return x.Policy
+	}
+	return nil
+}
+
+type ProcessTrialReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*TrialStep           `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Workflow      *structpb.Struct       `protobuf:"bytes,2,opt,name=workflow,proto3" json:"workflow,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ProcessTrialReply) Reset() {
+	*x = ProcessTrialReply{}
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[37]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProcessTrialReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProcessTrialReply) ProtoMessage() {}
+
+func (x *ProcessTrialReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[37]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProcessTrialReply.ProtoReflect.Descriptor instead.
+func (*ProcessTrialReply) Descriptor() ([]byte, []int) {
+	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{37}
+}
+
+func (x *ProcessTrialReply) GetData() []*TrialStep {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ProcessTrialReply) GetWorkflow() *structpb.Struct {
+	if x != nil {
+		return x.Workflow
+	}
+	return nil
+}
+
+type TrialStep struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Key           string                 `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Title         string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
+	Candidates    int32                  `protobuf:"varint,3,opt,name=candidates,proto3" json:"candidates,omitempty"`
+	Active        bool                   `protobuf:"varint,4,opt,name=active,proto3" json:"active,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TrialStep) Reset() {
+	*x = TrialStep{}
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[38]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TrialStep) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TrialStep) ProtoMessage() {}
+
+func (x *TrialStep) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[38]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TrialStep.ProtoReflect.Descriptor instead.
+func (*TrialStep) Descriptor() ([]byte, []int) {
+	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{38}
+}
+
+func (x *TrialStep) GetKey() string {
+	if x != nil {
+		return x.Key
+	}
+	return ""
+}
+
+func (x *TrialStep) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *TrialStep) GetCandidates() int32 {
+	if x != nil {
+		return x.Candidates
+	}
+	return 0
+}
+
+func (x *TrialStep) GetActive() bool {
+	if x != nil {
+		return x.Active
+	}
+	return false
+}
+
+type ReferenceProcessRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	ProcessID      string                 `protobuf:"bytes,1,opt,name=processID,proto3" json:"processID,omitempty"`
+	VersionID      string                 `protobuf:"bytes,2,opt,name=versionID,proto3" json:"versionID,omitempty"`
+	RoleMapping    map[string]string      `protobuf:"bytes,3,rep,name=roleMapping,proto3" json:"roleMapping,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	LocalProcessID string                 `protobuf:"bytes,4,opt,name=localProcessID,proto3" json:"localProcessID,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ReferenceProcessRequest) Reset() {
+	*x = ReferenceProcessRequest{}
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[39]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReferenceProcessRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReferenceProcessRequest) ProtoMessage() {}
+
+func (x *ReferenceProcessRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[39]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReferenceProcessRequest.ProtoReflect.Descriptor instead.
+func (*ReferenceProcessRequest) Descriptor() ([]byte, []int) {
+	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{39}
+}
+
+func (x *ReferenceProcessRequest) GetProcessID() string {
+	if x != nil {
+		return x.ProcessID
+	}
+	return ""
+}
+
+func (x *ReferenceProcessRequest) GetVersionID() string {
+	if x != nil {
+		return x.VersionID
+	}
+	return ""
+}
+
+func (x *ReferenceProcessRequest) GetRoleMapping() map[string]string {
+	if x != nil {
+		return x.RoleMapping
+	}
+	return nil
+}
+
+func (x *ReferenceProcessRequest) GetLocalProcessID() string {
+	if x != nil {
+		return x.LocalProcessID
+	}
+	return ""
+}
+
+type DeliveryView struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Channel       string                 `protobuf:"bytes,2,opt,name=channel,proto3" json:"channel,omitempty"`
+	State         string                 `protobuf:"bytes,3,opt,name=state,proto3" json:"state,omitempty"`
+	Attempts      int64                  `protobuf:"varint,4,opt,name=attempts,proto3" json:"attempts,omitempty"`
+	NextAttemptAt int64                  `protobuf:"varint,5,opt,name=nextAttemptAt,proto3" json:"nextAttemptAt,omitempty"`
+	LastError     string                 `protobuf:"bytes,6,opt,name=lastError,proto3" json:"lastError,omitempty"`
+	Round         int64                  `protobuf:"varint,7,opt,name=round,proto3" json:"round,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeliveryView) Reset() {
+	*x = DeliveryView{}
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[40]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeliveryView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeliveryView) ProtoMessage() {}
+
+func (x *DeliveryView) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[40]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeliveryView.ProtoReflect.Descriptor instead.
+func (*DeliveryView) Descriptor() ([]byte, []int) {
+	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *DeliveryView) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *DeliveryView) GetChannel() string {
+	if x != nil {
+		return x.Channel
+	}
+	return ""
+}
+
+func (x *DeliveryView) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *DeliveryView) GetAttempts() int64 {
+	if x != nil {
+		return x.Attempts
+	}
+	return 0
+}
+
+func (x *DeliveryView) GetNextAttemptAt() int64 {
+	if x != nil {
+		return x.NextAttemptAt
+	}
+	return 0
+}
+
+func (x *DeliveryView) GetLastError() string {
+	if x != nil {
+		return x.LastError
+	}
+	return ""
+}
+
+func (x *DeliveryView) GetRound() int64 {
+	if x != nil {
+		return x.Round
+	}
+	return 0
+}
+
+type DeliveryStatusReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*DeliveryView        `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeliveryStatusReply) Reset() {
+	*x = DeliveryStatusReply{}
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[41]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeliveryStatusReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeliveryStatusReply) ProtoMessage() {}
+
+func (x *DeliveryStatusReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[41]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeliveryStatusReply.ProtoReflect.Descriptor instead.
+func (*DeliveryStatusReply) Descriptor() ([]byte, []int) {
+	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{41}
+}
+
+func (x *DeliveryStatusReply) GetData() []*DeliveryView {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type RetryDeliveryRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Attempts      int64                  `protobuf:"varint,2,opt,name=attempts,proto3" json:"attempts,omitempty"`
+	Reason        string                 `protobuf:"bytes,3,opt,name=reason,proto3" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RetryDeliveryRequest) Reset() {
+	*x = RetryDeliveryRequest{}
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[42]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RetryDeliveryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RetryDeliveryRequest) ProtoMessage() {}
+
+func (x *RetryDeliveryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[42]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RetryDeliveryRequest.ProtoReflect.Descriptor instead.
+func (*RetryDeliveryRequest) Descriptor() ([]byte, []int) {
+	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{42}
+}
+
+func (x *RetryDeliveryRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *RetryDeliveryRequest) GetAttempts() int64 {
+	if x != nil {
+		return x.Attempts
+	}
+	return 0
+}
+
+func (x *RetryDeliveryRequest) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+// 目录仅提供对员工可见的发布版本，不附草稿、内部绑定、操作人或共享租户名单。
+type SharedSchema struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	VersionID     string                 `protobuf:"bytes,2,opt,name=versionID,proto3" json:"versionID,omitempty"`
+	Title         string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
+	OwnerTenantID string                 `protobuf:"bytes,4,opt,name=ownerTenantID,proto3" json:"ownerTenantID,omitempty"`
+	Schema        *structpb.Struct       `protobuf:"bytes,5,opt,name=schema,proto3" json:"schema,omitempty"`
+	ContentHash   string                 `protobuf:"bytes,6,opt,name=contentHash,proto3" json:"contentHash,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SharedSchema) Reset() {
+	*x = SharedSchema{}
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[43]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SharedSchema) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SharedSchema) ProtoMessage() {}
+
+func (x *SharedSchema) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[43]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SharedSchema.ProtoReflect.Descriptor instead.
+func (*SharedSchema) Descriptor() ([]byte, []int) {
+	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{43}
+}
+
+func (x *SharedSchema) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *SharedSchema) GetVersionID() string {
+	if x != nil {
+		return x.VersionID
+	}
+	return ""
+}
+
+func (x *SharedSchema) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *SharedSchema) GetOwnerTenantID() string {
+	if x != nil {
+		return x.OwnerTenantID
+	}
+	return ""
+}
+
+func (x *SharedSchema) GetSchema() *structpb.Struct {
+	if x != nil {
+		return x.Schema
+	}
+	return nil
+}
+
+func (x *SharedSchema) GetContentHash() string {
+	if x != nil {
+		return x.ContentHash
+	}
+	return ""
+}
+
+type SharedSchemasReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*SharedSchema        `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	HasMore       bool                   `protobuf:"varint,2,opt,name=hasMore,proto3" json:"hasMore,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SharedSchemasReply) Reset() {
+	*x = SharedSchemasReply{}
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[44]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SharedSchemasReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SharedSchemasReply) ProtoMessage() {}
+
+func (x *SharedSchemasReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_approval_v1_plus_message_proto_msgTypes[44]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SharedSchemasReply.ProtoReflect.Descriptor instead.
+func (*SharedSchemasReply) Descriptor() ([]byte, []int) {
+	return file_shared_approval_v1_plus_message_proto_rawDescGZIP(), []int{44}
+}
+
+func (x *SharedSchemasReply) GetData() []*SharedSchema {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *SharedSchemasReply) GetHasMore() bool {
+	if x != nil {
+		return x.HasMore
+	}
+	return false
+}
+
 var File_shared_approval_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_approval_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
-	"%shared/approval/v1/plus_message.proto\x12\x13api.shared.approval\x1a\x1bapicommon/v1/biz_call.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a6temporal/api/workflowservice/v1/request_response.proto\"\xa8\x04\n" +
+	"%shared/approval/v1/plus_message.proto\x12\x13api.shared.approval\x1a\x1bapicommon/v1/biz_call.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\"\xca\a\n" +
 	"\x15SubmitApprovalRequest\x12'\n" +
 	"\tcommandID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\tcommandID\x12'\n" +
 	"\tprocessID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\tprocessID\x12?\n" +
@@ -1888,12 +3876,19 @@ const file_shared_approval_v1_plus_message_proto_rawDesc = "" +
 	"\x05title\x18\x04 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\xff\x03R\x05title\x12;\n" +
 	"\bmaterial\x18\x05 \x01(\v2\x17.google.protobuf.StructB\x06\xbaH\x03\xc8\x01\x01R\bmaterial\x12%\n" +
-	"\texpiresAt\x18\x06 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\texpiresAt\x12Z\n" +
-	"\bcallback\x18\a \x01(\v2>.temporal.api.workflowservice.v1.StartWorkflowExecutionRequestR\bcallback\x127\n" +
+	"\texpiresAt\x18\x06 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\texpiresAt\x127\n" +
 	"\x12previousInstanceID\x18\b \x01(\tB\a\xbaH\x04r\x02\x18?R\x12previousInstanceID\x123\n" +
 	"\x10expectedSequence\x18\t \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x10expectedSequence\x12,\n" +
 	"\x11independentReview\x18\n" +
-	" \x01(\bR\x11independentReview\"\xe1\x01\n" +
+	" \x01(\bR\x11independentReview\x12D\n" +
+	"\abinding\x18\v \x01(\v2\".api.shared.approval.SourceBindingB\x06\xbaH\x03\xc8\x01\x01R\abinding\x12E\n" +
+	"\tapplicant\x18\f \x01(\v2\x1f.api.shared.approval.AccountRefB\x06\xbaH\x03\xc8\x01\x01R\tapplicant\x12E\n" +
+	"\tsubmitter\x18\r \x01(\v2\x1f.api.shared.approval.AccountRefB\x06\xbaH\x03\xc8\x01\x01R\tsubmitter\x12.\n" +
+	"\rrequestDigest\x18\x0e \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\rrequestDigest\x120\n" +
+	"\x0ematerialDigest\x18\x0f \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\x0ematerialDigest\x12-\n" +
+	"\rpreviousRound\x18\x10 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\rpreviousRound\x125\n" +
+	"\x11relatedInstanceID\x18\x11 \x01(\tB\a\xbaH\x04r\x02(?R\x11relatedInstanceID\x12P\n" +
+	"\vattachments\x18\x12 \x03(\v2$.api.shared.approval.AttachmentInputB\b\xbaH\x05\x92\x01\x02\x10\x14R\vattachmentsJ\x04\b\a\x10\bR\bcallback\"\xb3\x03\n" +
 	"\x0fApprovalCommand\x12)\n" +
 	"\n" +
 	"instanceID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\n" +
@@ -1901,7 +3896,13 @@ const file_shared_approval_v1_plus_message_proto_rawDesc = "" +
 	"\tcommandID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\tcommandID\x123\n" +
 	"\x10expectedSequence\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x10expectedSequence\x12!\n" +
 	"\x06action\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(\x1fR\x06action\x12\"\n" +
-	"\aopinion\x18\x05 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x10R\aopinion\"\x95\x01\n" +
+	"\aopinion\x18\x05 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x10R\aopinion\x12\x1f\n" +
+	"\x06taskID\x18\x06 \x01(\tB\a\xbaH\x04r\x02(?R\x06taskID\x123\n" +
+	"\x10expectedRevision\x18\a \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x10expectedRevision\x12\x1d\n" +
+	"\x05round\x18\b \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x05round\x12-\n" +
+	"\rtargetStaffID\x18\t \x01(\tB\a\xbaH\x04r\x02(?R\rtargetStaffID\x12,\n" +
+	"\finternalNote\x18\n" +
+	" \x01(\tB\b\xbaH\x05r\x03\x18\x80\x10R\finternalNote\"\x8b\x02\n" +
 	"\x0fApprovalReceipt\x12\x1e\n" +
 	"\n" +
 	"instanceID\x18\x01 \x01(\tR\n" +
@@ -1909,7 +3910,12 @@ const file_shared_approval_v1_plus_message_proto_rawDesc = "" +
 	"\brecordID\x18\x02 \x01(\tR\brecordID\x12\x14\n" +
 	"\x05state\x18\x03 \x01(\tR\x05state\x12\x1a\n" +
 	"\bsequence\x18\x04 \x01(\x03R\bsequence\x12\x14\n" +
-	"\x05round\x18\x05 \x01(\x03R\x05round\"\xe2\x02\n" +
+	"\x05round\x18\x05 \x01(\x03R\x05round\x12\x1e\n" +
+	"\n" +
+	"decisionID\x18\x06 \x01(\tR\n" +
+	"decisionID\x12&\n" +
+	"\x0eexecutionState\x18\a \x01(\tR\x0eexecutionState\x12,\n" +
+	"\x11executionRevision\x18\b \x01(\x03R\x11executionRevision\"\xb4\x03\n" +
 	"\x13ApprovalListRequest\x12\x1b\n" +
 	"\x03tab\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x1fR\x03tab\x12\x1f\n" +
 	"\x04page\x18\x02 \x01(\x05B\v\xbaH\b\x1a\x06\x18\xc0\x84=(\x00R\x04page\x12%\n" +
@@ -1918,13 +3924,16 @@ const file_shared_approval_v1_plus_message_proto_rawDesc = "" +
 	"\x05state\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18\x1fR\x05state\x12&\n" +
 	"\ttitleLike\x18\x06 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03R\ttitleLike\x12)\n" +
 	"\rcreateTimeGte\x18\a \x01(\x03H\x00R\rcreateTimeGte\x88\x01\x01\x12)\n" +
-	"\rcreateTimeLte\x18\b \x01(\x03H\x01R\rcreateTimeLte\x88\x01\x01B\x10\n" +
+	"\rcreateTimeLte\x18\b \x01(\x03H\x01R\rcreateTimeLte\x88\x01\x01\x12 \n" +
+	"\voverdueOnly\x18\t \x01(\bR\voverdueOnly\x12.\n" +
+	"\x12deliveryFailedOnly\x18\n" +
+	" \x01(\bR\x12deliveryFailedOnlyB\x10\n" +
 	"\x0e_createTimeGteB\x10\n" +
 	"\x0e_createTimeLte\"B\n" +
 	"\x15ApprovalDetailRequest\x12)\n" +
 	"\n" +
 	"instanceID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\n" +
-	"instanceID\"\xaf\x04\n" +
+	"instanceID\"\xb1\a\n" +
 	"\fApprovalView\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12\x14\n" +
@@ -1944,7 +3953,25 @@ const file_shared_approval_v1_plus_message_proto_rawDesc = "" +
 	"updateTime\x18\x0e \x01(\x03R\n" +
 	"updateTime\x12,\n" +
 	"\x11applicantNameSnap\x18\x0f \x01(\tR\x11applicantNameSnap\x120\n" +
-	"\x13applicantAvatarSnap\x18\x10 \x01(\tR\x13applicantAvatarSnap\"\x9e\x02\n" +
+	"\x13applicantAvatarSnap\x18\x10 \x01(\tR\x13applicantAvatarSnap\x12$\n" +
+	"\rapplicantType\x18\x11 \x01(\tR\rapplicantType\x12\x16\n" +
+	"\x06taskID\x18\x12 \x01(\tR\x06taskID\x12\"\n" +
+	"\ftaskRevision\x18\x13 \x01(\x03R\ftaskRevision\x12\x1c\n" +
+	"\tstepTitle\x18\x14 \x01(\tR\tstepTitle\x12&\n" +
+	"\x0eexecutionState\x18\x15 \x01(\tR\x0eexecutionState\x12\x1e\n" +
+	"\n" +
+	"reasonCode\x18\x16 \x01(\tR\n" +
+	"reasonCode\x12\x12\n" +
+	"\x04mode\x18\x17 \x01(\tR\x04mode\x12$\n" +
+	"\rsourceService\x18\x18 \x01(\tR\rsourceService\x12\x1e\n" +
+	"\n" +
+	"businessID\x18\x19 \x01(\tR\n" +
+	"businessID\x12\x1c\n" +
+	"\texpiresAt\x18\x1a \x01(\x03R\texpiresAt\x12\x1e\n" +
+	"\n" +
+	"decisionID\x18\x1b \x01(\tR\n" +
+	"decisionID\x12 \n" +
+	"\vbusinessRef\x18\x1c \x01(\tR\vbusinessRef\"\x9e\x02\n" +
 	"\x11ApprovalListReply\x125\n" +
 	"\x04data\x18\x01 \x03(\v2!.api.shared.approval.ApprovalViewR\x04data\x12M\n" +
 	"\aschemas\x18\x02 \x03(\v23.api.shared.approval.ApprovalListReply.SchemasEntryR\aschemas\x12\x18\n" +
@@ -1952,7 +3979,7 @@ const file_shared_approval_v1_plus_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x1aS\n" +
 	"\fSchemasEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12-\n" +
-	"\x05value\x18\x02 \x01(\v2\x17.google.protobuf.StructR\x05value:\x028\x01\"\xb4\x03\n" +
+	"\x05value\x18\x02 \x01(\v2\x17.google.protobuf.StructR\x05value:\x028\x01\"\x8e\x04\n" +
 	"\x12ApprovalRecordView\x12\x1a\n" +
 	"\brecordID\x18\x01 \x01(\tR\brecordID\x12\x18\n" +
 	"\aactorID\x18\x02 \x01(\tR\aactorID\x12\x1c\n" +
@@ -1969,17 +3996,24 @@ const file_shared_approval_v1_plus_message_proto_rawDesc = "" +
 	" \x01(\tR\foperatorName\x12&\n" +
 	"\x0eoperatorAvatar\x18\v \x01(\tR\x0eoperatorAvatar\x12*\n" +
 	"\x10operatorNameSnap\x18\f \x01(\tR\x10operatorNameSnap\x12.\n" +
-	"\x12operatorAvatarSnap\x18\r \x01(\tR\x12operatorAvatarSnap\"j\n" +
+	"\x12operatorAvatarSnap\x18\r \x01(\tR\x12operatorAvatarSnap\x12\"\n" +
+	"\finternalNote\x18\x0e \x01(\tR\finternalNote\x12\x1c\n" +
+	"\tstepTitle\x18\x0f \x01(\tR\tstepTitle\x12\x16\n" +
+	"\x06taskID\x18\x10 \x01(\tR\x06taskID\"j\n" +
 	"\x10ApprovalApprover\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1a\n" +
 	"\brealName\x18\x03 \x01(\tR\brealName\x12\x16\n" +
-	"\x06avatar\x18\x04 \x01(\tR\x06avatar\"\xa0\x02\n" +
+	"\x06avatar\x18\x04 \x01(\tR\x06avatar\"\x95\x04\n" +
 	"\x12ApprovalDetailView\x12=\n" +
 	"\bapproval\x18\x01 \x01(\v2!.api.shared.approval.ApprovalViewR\bapproval\x12/\n" +
 	"\x06schema\x18\x02 \x01(\v2\x17.google.protobuf.StructR\x06schema\x12A\n" +
 	"\arecords\x18\x03 \x03(\v2'.api.shared.approval.ApprovalRecordViewR\arecords\x12W\n" +
-	"\x13authorizedApprovers\x18\x04 \x03(\v2%.api.shared.approval.ApprovalApproverR\x13authorizedApprovers\"\xc1\x01\n" +
+	"\x13authorizedApprovers\x18\x04 \x03(\v2%.api.shared.approval.ApprovalApproverR\x13authorizedApprovers\x126\n" +
+	"\x06rounds\x18\x05 \x03(\v2\x1e.api.shared.approval.RoundViewR\x06rounds\x123\n" +
+	"\x05tasks\x18\x06 \x03(\v2\x1d.api.shared.approval.TaskViewR\x05tasks\x12?\n" +
+	"\aprocess\x18\a \x01(\v2%.api.shared.approval.PublishedProcessR\aprocess\x12E\n" +
+	"\vattachments\x18\b \x03(\v2#.api.shared.approval.AttachmentViewR\vattachments\"\xc1\x01\n" +
 	"\x15SourceApprovalRequest\x127\n" +
 	"\abizCall\x18\x01 \x01(\v2\x1d.api.apicommon.BizCallRequestR\abizCall\x12'\n" +
 	"\n" +
@@ -1994,7 +4028,7 @@ const file_shared_approval_v1_plus_message_proto_rawDesc = "" +
 	"\arecords\x18\x04 \x03(\v2'.api.shared.approval.ApprovalRecordViewR\arecords\"i\n" +
 	"\x14SourceApprovalsReply\x127\n" +
 	"\x04data\x18\x01 \x03(\v2#.api.shared.approval.SourceApprovalR\x04data\x12\x18\n" +
-	"\ahasMore\x18\x02 \x01(\bR\ahasMore\"\xa7\x02\n" +
+	"\ahasMore\x18\x02 \x01(\bR\ahasMore\"\xe6\x02\n" +
 	"\x11SourceDecisionKey\x12?\n" +
 	"\abizCall\x18\x01 \x01(\v2\x1d.api.apicommon.BizCallRequestB\x06\xbaH\x03\xc8\x01\x01R\abizCall\x12+\n" +
 	"\vapplicantID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\vapplicantID\x12'\n" +
@@ -2003,10 +4037,11 @@ const file_shared_approval_v1_plus_message_proto_rawDesc = "" +
 	"instanceID\x18\x04 \x01(\tB\a\xbaH\x04r\x02(?R\n" +
 	"instanceID\x12\x1d\n" +
 	"\x05round\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x05round\x123\n" +
-	"\x10callbackRecordID\x18\x06 \x01(\tB\a\xbaH\x04r\x02(?R\x10callbackRecordID\"`\n" +
+	"\x10callbackRecordID\x18\x06 \x01(\tB\a\xbaH\x04r\x02(?R\x10callbackRecordID\x12=\n" +
+	"\tapplicant\x18\a \x01(\v2\x1f.api.shared.approval.AccountRefR\tapplicant\"`\n" +
 	"\x16SourceDecisionsRequest\x12F\n" +
 	"\x04keys\x18\x01 \x03(\v2&.api.shared.approval.SourceDecisionKeyB\n" +
-	"\xbaH\a\x92\x01\x04\b\x01\x102R\x04keys\"\xd8\x02\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x102R\x04keys\"\x88\x05\n" +
 	"\x0eSourceDecision\x128\n" +
 	"\x03key\x18\x01 \x01(\v2&.api.shared.approval.SourceDecisionKeyR\x03key\x12>\n" +
 	"\areceipt\x18\x02 \x01(\v2$.api.shared.approval.ApprovalReceiptR\areceipt\x12\x1c\n" +
@@ -2015,14 +4050,26 @@ const file_shared_approval_v1_plus_message_proto_rawDesc = "" +
 	"\toperation\x18\x05 \x01(\tR\toperation\x12\x18\n" +
 	"\aactorID\x18\x06 \x01(\tR\aactorID\x12\x1c\n" +
 	"\tactorKind\x18\a \x01(\tR\tactorKind\x12,\n" +
-	"\x11independentReview\x18\b \x01(\bR\x11independentReview\"O\n" +
+	"\x11independentReview\x18\b \x01(\bR\x11independentReview\x12\x1e\n" +
+	"\n" +
+	"decisionID\x18\t \x01(\tR\n" +
+	"decisionID\x12$\n" +
+	"\rrequestDigest\x18\n" +
+	" \x01(\tR\rrequestDigest\x12&\n" +
+	"\x0ematerialDigest\x18\v \x01(\tR\x0ematerialDigest\x12<\n" +
+	"\abinding\x18\f \x01(\v2\".api.shared.approval.SourceBindingR\abinding\x122\n" +
+	"\x14independentSatisfied\x18\r \x01(\bR\x14independentSatisfied\x12*\n" +
+	"\x10executionAllowed\x18\x0e \x01(\bR\x10executionAllowed\x12\"\n" +
+	"\fevidenceHash\x18\x0f \x01(\tR\fevidenceHash\"O\n" +
 	"\x14SourceDecisionsReply\x127\n" +
-	"\x04data\x18\x01 \x03(\v2#.api.shared.approval.SourceDecisionR\x04data\"\xab\x01\n" +
+	"\x04data\x18\x01 \x03(\v2#.api.shared.approval.SourceDecisionR\x04data\"\xf3\x01\n" +
 	"\x15ProcessCatalogRequest\x12\x1f\n" +
 	"\x04page\x18\x01 \x01(\x05B\v\xbaH\b\x1a\x06\x18\xc0\x84=(\x00R\x04page\x12%\n" +
 	"\bpageSize\x18\x02 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12-\n" +
 	"\rownerTenantID\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18?R\rownerTenantID\x12\x1b\n" +
-	"\x04code\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x04code\"\xe3\x02\n" +
+	"\x04code\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x04code\x12(\n" +
+	"\x0fschemaVersionID\x18\x05 \x01(\tR\x0fschemaVersionID\x12\x1c\n" +
+	"\tprocessID\x18\x06 \x01(\tR\tprocessID\"\xe0\x04\n" +
 	"\x10PublishedProcess\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04code\x18\x02 \x01(\tR\x04code\x12\x14\n" +
@@ -2034,7 +4081,15 @@ const file_shared_approval_v1_plus_message_proto_rawDesc = "" +
 	"listSchema\x18\a \x01(\v2\x17.google.protobuf.StructR\n" +
 	"listSchema\x12;\n" +
 	"\fdetailSchema\x18\b \x01(\v2\x17.google.protobuf.StructR\fdetailSchema\x12$\n" +
-	"\rownerTenantID\x18\t \x01(\tR\rownerTenantID\"j\n" +
+	"\rownerTenantID\x18\t \x01(\tR\rownerTenantID\x12\x12\n" +
+	"\x04mode\x18\n" +
+	" \x01(\tR\x04mode\x12+\n" +
+	"\x04form\x18\v \x01(\v2\x17.google.protobuf.StructR\x04form\x12*\n" +
+	"\x10correctionFields\x18\f \x03(\tR\x10correctionFields\x12$\n" +
+	"\rsourceService\x18\r \x01(\tR\rsourceService\x12\"\n" +
+	"\fsourceAction\x18\x0e \x01(\tR\fsourceAction\x12(\n" +
+	"\x0fschemaVersionID\x18\x0f \x01(\tR\x0fschemaVersionID\x12\x1a\n" +
+	"\broleKeys\x18\x10 \x03(\tR\broleKeys\"j\n" +
 	"\x13ProcessCatalogReply\x129\n" +
 	"\x04data\x18\x01 \x03(\v2%.api.shared.approval.PublishedProcessR\x04data\x12\x18\n" +
 	"\ahasMore\x18\x02 \x01(\bR\ahasMore\"\xc0\x01\n" +
@@ -2055,7 +4110,146 @@ const file_shared_approval_v1_plus_message_proto_rawDesc = "" +
 	"\fattachmentID\x18\x04 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x7fR\fattachmentID\"K\n" +
 	"\x19ApprovalAttachmentPreview\x12\x10\n" +
 	"\x03url\x18\x01 \x01(\tR\x03url\x12\x1c\n" +
-	"\texpiresAt\x18\x02 \x01(\x03R\texpiresAtBT\n" +
+	"\texpiresAt\x18\x02 \x01(\x03R\texpiresAt\"\xa5\x01\n" +
+	"\n" +
+	"AccountRef\x12%\n" +
+	"\btenantID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\btenantID\x12(\n" +
+	"\x04type\x18\x02 \x01(\tB\x14\xbaH\x11r\x0fR\x05staffR\x06memberR\x04type\x12\x19\n" +
+	"\x02id\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x02id\x12+\n" +
+	"\fidentityCode\x18\x04 \x01(\tB\a\xbaH\x04r\x02(?R\fidentityCode\"\x8e\x01\n" +
+	"\x15ResolveBindingRequest\x12\x1d\n" +
+	"\x04code\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\x04code\x12!\n" +
+	"\x06action\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\x06action\x123\n" +
+	"\x0fmaterialVersion\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x0fmaterialVersion\"\x9b\x02\n" +
+	"\rSourceBinding\x12\x1c\n" +
+	"\tprocessID\x18\x01 \x01(\tR\tprocessID\x12*\n" +
+	"\x10processVersionID\x18\x02 \x01(\tR\x10processVersionID\x12(\n" +
+	"\x0fschemaVersionID\x18\x03 \x01(\tR\x0fschemaVersionID\x12 \n" +
+	"\vbindingHash\x18\x04 \x01(\tR\vbindingHash\x12\x1c\n" +
+	"\tapplyMode\x18\x05 \x01(\tR\tapplyMode\x12(\n" +
+	"\x0fmaterialVersion\x18\x06 \x01(\tR\x0fmaterialVersion\x12,\n" +
+	"\x11independentReview\x18\a \x01(\bR\x11independentReview\"\xb7\x01\n" +
+	"\x15SourceWithdrawRequest\x12@\n" +
+	"\x03key\x18\x01 \x01(\v2&.api.shared.approval.SourceDecisionKeyB\x06\xbaH\x03\xc8\x01\x01R\x03key\x12'\n" +
+	"\tcommandID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\tcommandID\x123\n" +
+	"\x10expectedSequence\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x10expectedSequence\"\xc9\x02\n" +
+	"\x0fExecutionReport\x12@\n" +
+	"\x03key\x18\x01 \x01(\v2&.api.shared.approval.SourceDecisionKeyB\x06\xbaH\x03\xc8\x01\x01R\x03key\x12)\n" +
+	"\n" +
+	"decisionID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\n" +
+	"decisionID\x12\x1f\n" +
+	"\x05state\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(\x1fR\x05state\x12'\n" +
+	"\n" +
+	"reasonCode\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x7fR\n" +
+	"reasonCode\x12*\n" +
+	"\vbusinessRef\x18\x05 \x01(\tB\b\xbaH\x05r\x03(\xff\x03R\vbusinessRef\x12.\n" +
+	"\rrequestDigest\x18\x06 \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\rrequestDigest\x12#\n" +
+	"\brevision\x18\a \x01(\x03B\a\xbaH\x04\"\x02(\x01R\brevision\"\x98\x01\n" +
+	"\x0fAttachmentInput\x12\x18\n" +
+	"\x02id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\x02id\x12\x1c\n" +
+	"\x04name\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x04name\x12,\n" +
+	"\ftemporaryURL\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\x80 R\ftemporaryURL\x12\x1f\n" +
+	"\x06sha256\x18\x04 \x01(\tB\a\xbaH\x04r\x02(@R\x06sha256\"j\n" +
+	"\x0eAttachmentView\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12 \n" +
+	"\vcontentType\x18\x03 \x01(\tR\vcontentType\x12\x12\n" +
+	"\x04size\x18\x04 \x01(\x03R\x04size\"\xcd\x02\n" +
+	"\x17AttachmentUploadRequest\x12'\n" +
+	"\tprocessID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\tprocessID\x12'\n" +
+	"\tcommandID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\tcommandID\x12\x1e\n" +
+	"\x04name\x18\x03 \x01(\tB\n" +
+	"\xbaH\ar\x05 \x01(\xff\x01R\x04name\x12\x1f\n" +
+	"\x05field\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\x05field\x12'\n" +
+	"\n" +
+	"instanceID\x18\x05 \x01(\tB\a\xbaH\x04r\x02(?R\n" +
+	"instanceID\x127\n" +
+	"\abizCall\x18\x06 \x01(\v2\x1d.api.apicommon.BizCallRequestR\abizCall\x12=\n" +
+	"\tapplicant\x18\a \x01(\v2\x1f.api.shared.approval.AccountRefR\tapplicant\"\x87\x01\n" +
+	"\x15AttachmentUploadReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1c\n" +
+	"\tuploadURL\x18\x02 \x01(\tR\tuploadURL\x12\"\n" +
+	"\ftemporaryURL\x18\x03 \x01(\tR\ftemporaryURL\x12\x1c\n" +
+	"\texpiresAt\x18\x04 \x01(\x03R\texpiresAt\"\xe1\x03\n" +
+	"\x10ApplicationInput\x12'\n" +
+	"\n" +
+	"instanceID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\n" +
+	"instanceID\x12'\n" +
+	"\tprocessID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\tprocessID\x125\n" +
+	"\x10processVersionID\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x10processVersionID\x12'\n" +
+	"\tcommandID\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\tcommandID\x123\n" +
+	"\x10expectedSequence\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x10expectedSequence\x12 \n" +
+	"\x05title\x18\x06 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x03R\x05title\x12;\n" +
+	"\bmaterial\x18\a \x01(\v2\x17.google.protobuf.StructB\x06\xbaH\x03\xc8\x01\x01R\bmaterial\x12P\n" +
+	"\vattachments\x18\b \x03(\v2$.api.shared.approval.AttachmentInputB\b\xbaH\x05\x92\x01\x02\x10\x14R\vattachments\x125\n" +
+	"\x11relatedInstanceID\x18\t \x01(\tB\a\xbaH\x04r\x02(?R\x11relatedInstanceID\"\xc8\x02\n" +
+	"\tRoundView\x12\x14\n" +
+	"\x05round\x18\x01 \x01(\x03R\x05round\x12\x14\n" +
+	"\x05state\x18\x02 \x01(\tR\x05state\x12/\n" +
+	"\x06schema\x18\x03 \x01(\v2\x17.google.protobuf.StructR\x06schema\x12/\n" +
+	"\x06values\x18\x04 \x01(\v2\x17.google.protobuf.StructR\x06values\x12E\n" +
+	"\vattachments\x18\x05 \x03(\v2#.api.shared.approval.AttachmentViewR\vattachments\x12 \n" +
+	"\vsubmittedAt\x18\x06 \x01(\x03R\vsubmittedAt\x12\x18\n" +
+	"\aendedAt\x18\a \x01(\x03R\aendedAt\x12*\n" +
+	"\x10processVersionID\x18\b \x01(\tR\x10processVersionID\"\xca\x01\n" +
+	"\bTaskView\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1c\n" +
+	"\tstepTitle\x18\x02 \x01(\tR\tstepTitle\x12\x14\n" +
+	"\x05state\x18\x03 \x01(\tR\x05state\x12\x1a\n" +
+	"\brevision\x18\x04 \x01(\x03R\brevision\x12\x14\n" +
+	"\x05round\x18\x05 \x01(\x03R\x05round\x12\x18\n" +
+	"\astaffID\x18\x06 \x01(\tR\astaffID\x12\x14\n" +
+	"\x05dueAt\x18\a \x01(\x03R\x05dueAt\x12\x18\n" +
+	"\apurpose\x18\b \x01(\tR\apurpose\"\xd7\x01\n" +
+	"\x13ProcessTrialRequest\x12%\n" +
+	"\tprocessID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\tprocessID\x123\n" +
+	"\x10processVersionID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(?R\x10processVersionID\x123\n" +
+	"\bmaterial\x18\x03 \x01(\v2\x17.google.protobuf.StructR\bmaterial\x12/\n" +
+	"\x06policy\x18\x04 \x01(\v2\x17.google.protobuf.StructR\x06policy\"|\n" +
+	"\x11ProcessTrialReply\x122\n" +
+	"\x04data\x18\x01 \x03(\v2\x1e.api.shared.approval.TrialStepR\x04data\x123\n" +
+	"\bworkflow\x18\x02 \x01(\v2\x17.google.protobuf.StructR\bworkflow\"k\n" +
+	"\tTrialStep\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05title\x18\x02 \x01(\tR\x05title\x12\x1e\n" +
+	"\n" +
+	"candidates\x18\x03 \x01(\x05R\n" +
+	"candidates\x12\x16\n" +
+	"\x06active\x18\x04 \x01(\bR\x06active\"\xc8\x02\n" +
+	"\x17ReferenceProcessRequest\x12'\n" +
+	"\tprocessID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\tprocessID\x12'\n" +
+	"\tversionID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\tversionID\x12j\n" +
+	"\vroleMapping\x18\x03 \x03(\v2=.api.shared.approval.ReferenceProcessRequest.RoleMappingEntryB\t\xbaH\x06\x9a\x01\x03\x10\x80\x06R\vroleMapping\x12/\n" +
+	"\x0elocalProcessID\x18\x04 \x01(\tB\a\xbaH\x04r\x02(?R\x0elocalProcessID\x1a>\n" +
+	"\x10RoleMappingEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xc4\x01\n" +
+	"\fDeliveryView\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x18\n" +
+	"\achannel\x18\x02 \x01(\tR\achannel\x12\x14\n" +
+	"\x05state\x18\x03 \x01(\tR\x05state\x12\x1a\n" +
+	"\battempts\x18\x04 \x01(\x03R\battempts\x12$\n" +
+	"\rnextAttemptAt\x18\x05 \x01(\x03R\rnextAttemptAt\x12\x1c\n" +
+	"\tlastError\x18\x06 \x01(\tR\tlastError\x12\x14\n" +
+	"\x05round\x18\a \x01(\x03R\x05round\"L\n" +
+	"\x13DeliveryStatusReply\x125\n" +
+	"\x04data\x18\x01 \x03(\v2!.api.shared.approval.DeliveryViewR\x04data\"z\n" +
+	"\x14RetryDeliveryRequest\x12\x19\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x02id\x12#\n" +
+	"\battempts\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\battempts\x12\"\n" +
+	"\x06reason\x18\x03 \x01(\tB\n" +
+	"\xbaH\ar\x05 \x01(\x80\x04R\x06reason\"\xcb\x01\n" +
+	"\fSharedSchema\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1c\n" +
+	"\tversionID\x18\x02 \x01(\tR\tversionID\x12\x14\n" +
+	"\x05title\x18\x03 \x01(\tR\x05title\x12$\n" +
+	"\rownerTenantID\x18\x04 \x01(\tR\rownerTenantID\x12/\n" +
+	"\x06schema\x18\x05 \x01(\v2\x17.google.protobuf.StructR\x06schema\x12 \n" +
+	"\vcontentHash\x18\x06 \x01(\tR\vcontentHash\"e\n" +
+	"\x12SharedSchemasReply\x125\n" +
+	"\x04data\x18\x01 \x03(\v2!.api.shared.approval.SharedSchemaR\x04data\x12\x18\n" +
+	"\ahasMore\x18\x02 \x01(\bR\ahasMoreBT\n" +
 	"\x13api.shared.approvalP\x01Z;github.com/zhixingdx/public/api/shared/approval/v1;approvalb\x06proto3"
 
 var (
@@ -2070,69 +4264,117 @@ func file_shared_approval_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_approval_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_approval_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 25)
+var file_shared_approval_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 47)
 var file_shared_approval_v1_plus_message_proto_goTypes = []any{
-	(*SubmitApprovalRequest)(nil),             // 0: api.shared.approval.SubmitApprovalRequest
-	(*ApprovalCommand)(nil),                   // 1: api.shared.approval.ApprovalCommand
-	(*ApprovalReceipt)(nil),                   // 2: api.shared.approval.ApprovalReceipt
-	(*ApprovalListRequest)(nil),               // 3: api.shared.approval.ApprovalListRequest
-	(*ApprovalDetailRequest)(nil),             // 4: api.shared.approval.ApprovalDetailRequest
-	(*ApprovalView)(nil),                      // 5: api.shared.approval.ApprovalView
-	(*ApprovalListReply)(nil),                 // 6: api.shared.approval.ApprovalListReply
-	(*ApprovalRecordView)(nil),                // 7: api.shared.approval.ApprovalRecordView
-	(*ApprovalApprover)(nil),                  // 8: api.shared.approval.ApprovalApprover
-	(*ApprovalDetailView)(nil),                // 9: api.shared.approval.ApprovalDetailView
-	(*SourceApprovalRequest)(nil),             // 10: api.shared.approval.SourceApprovalRequest
-	(*SourceApproval)(nil),                    // 11: api.shared.approval.SourceApproval
-	(*SourceApprovalsReply)(nil),              // 12: api.shared.approval.SourceApprovalsReply
-	(*SourceDecisionKey)(nil),                 // 13: api.shared.approval.SourceDecisionKey
-	(*SourceDecisionsRequest)(nil),            // 14: api.shared.approval.SourceDecisionsRequest
-	(*SourceDecision)(nil),                    // 15: api.shared.approval.SourceDecision
-	(*SourceDecisionsReply)(nil),              // 16: api.shared.approval.SourceDecisionsReply
-	(*ProcessCatalogRequest)(nil),             // 17: api.shared.approval.ProcessCatalogRequest
-	(*PublishedProcess)(nil),                  // 18: api.shared.approval.PublishedProcess
-	(*ProcessCatalogReply)(nil),               // 19: api.shared.approval.ProcessCatalogReply
-	(*ProcessVisibilityRequest)(nil),          // 20: api.shared.approval.ProcessVisibilityRequest
-	(*RestoreApprovalProcessRequest)(nil),     // 21: api.shared.approval.RestoreApprovalProcessRequest
-	(*ApprovalAttachmentRequest)(nil),         // 22: api.shared.approval.ApprovalAttachmentRequest
-	(*ApprovalAttachmentPreview)(nil),         // 23: api.shared.approval.ApprovalAttachmentPreview
-	nil,                                       // 24: api.shared.approval.ApprovalListReply.SchemasEntry
-	(*v1.BizCallRequest)(nil),                 // 25: api.apicommon.BizCallRequest
-	(*structpb.Struct)(nil),                   // 26: google.protobuf.Struct
-	(*v11.StartWorkflowExecutionRequest)(nil), // 27: temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
-	(*v1.BizCall)(nil),                        // 28: api.apicommon.BizCall
+	(*SubmitApprovalRequest)(nil),         // 0: api.shared.approval.SubmitApprovalRequest
+	(*ApprovalCommand)(nil),               // 1: api.shared.approval.ApprovalCommand
+	(*ApprovalReceipt)(nil),               // 2: api.shared.approval.ApprovalReceipt
+	(*ApprovalListRequest)(nil),           // 3: api.shared.approval.ApprovalListRequest
+	(*ApprovalDetailRequest)(nil),         // 4: api.shared.approval.ApprovalDetailRequest
+	(*ApprovalView)(nil),                  // 5: api.shared.approval.ApprovalView
+	(*ApprovalListReply)(nil),             // 6: api.shared.approval.ApprovalListReply
+	(*ApprovalRecordView)(nil),            // 7: api.shared.approval.ApprovalRecordView
+	(*ApprovalApprover)(nil),              // 8: api.shared.approval.ApprovalApprover
+	(*ApprovalDetailView)(nil),            // 9: api.shared.approval.ApprovalDetailView
+	(*SourceApprovalRequest)(nil),         // 10: api.shared.approval.SourceApprovalRequest
+	(*SourceApproval)(nil),                // 11: api.shared.approval.SourceApproval
+	(*SourceApprovalsReply)(nil),          // 12: api.shared.approval.SourceApprovalsReply
+	(*SourceDecisionKey)(nil),             // 13: api.shared.approval.SourceDecisionKey
+	(*SourceDecisionsRequest)(nil),        // 14: api.shared.approval.SourceDecisionsRequest
+	(*SourceDecision)(nil),                // 15: api.shared.approval.SourceDecision
+	(*SourceDecisionsReply)(nil),          // 16: api.shared.approval.SourceDecisionsReply
+	(*ProcessCatalogRequest)(nil),         // 17: api.shared.approval.ProcessCatalogRequest
+	(*PublishedProcess)(nil),              // 18: api.shared.approval.PublishedProcess
+	(*ProcessCatalogReply)(nil),           // 19: api.shared.approval.ProcessCatalogReply
+	(*ProcessVisibilityRequest)(nil),      // 20: api.shared.approval.ProcessVisibilityRequest
+	(*RestoreApprovalProcessRequest)(nil), // 21: api.shared.approval.RestoreApprovalProcessRequest
+	(*ApprovalAttachmentRequest)(nil),     // 22: api.shared.approval.ApprovalAttachmentRequest
+	(*ApprovalAttachmentPreview)(nil),     // 23: api.shared.approval.ApprovalAttachmentPreview
+	(*AccountRef)(nil),                    // 24: api.shared.approval.AccountRef
+	(*ResolveBindingRequest)(nil),         // 25: api.shared.approval.ResolveBindingRequest
+	(*SourceBinding)(nil),                 // 26: api.shared.approval.SourceBinding
+	(*SourceWithdrawRequest)(nil),         // 27: api.shared.approval.SourceWithdrawRequest
+	(*ExecutionReport)(nil),               // 28: api.shared.approval.ExecutionReport
+	(*AttachmentInput)(nil),               // 29: api.shared.approval.AttachmentInput
+	(*AttachmentView)(nil),                // 30: api.shared.approval.AttachmentView
+	(*AttachmentUploadRequest)(nil),       // 31: api.shared.approval.AttachmentUploadRequest
+	(*AttachmentUploadReply)(nil),         // 32: api.shared.approval.AttachmentUploadReply
+	(*ApplicationInput)(nil),              // 33: api.shared.approval.ApplicationInput
+	(*RoundView)(nil),                     // 34: api.shared.approval.RoundView
+	(*TaskView)(nil),                      // 35: api.shared.approval.TaskView
+	(*ProcessTrialRequest)(nil),           // 36: api.shared.approval.ProcessTrialRequest
+	(*ProcessTrialReply)(nil),             // 37: api.shared.approval.ProcessTrialReply
+	(*TrialStep)(nil),                     // 38: api.shared.approval.TrialStep
+	(*ReferenceProcessRequest)(nil),       // 39: api.shared.approval.ReferenceProcessRequest
+	(*DeliveryView)(nil),                  // 40: api.shared.approval.DeliveryView
+	(*DeliveryStatusReply)(nil),           // 41: api.shared.approval.DeliveryStatusReply
+	(*RetryDeliveryRequest)(nil),          // 42: api.shared.approval.RetryDeliveryRequest
+	(*SharedSchema)(nil),                  // 43: api.shared.approval.SharedSchema
+	(*SharedSchemasReply)(nil),            // 44: api.shared.approval.SharedSchemasReply
+	nil,                                   // 45: api.shared.approval.ApprovalListReply.SchemasEntry
+	nil,                                   // 46: api.shared.approval.ReferenceProcessRequest.RoleMappingEntry
+	(*v1.BizCallRequest)(nil),             // 47: api.apicommon.BizCallRequest
+	(*structpb.Struct)(nil),               // 48: google.protobuf.Struct
+	(*v1.BizCall)(nil),                    // 49: api.apicommon.BizCall
 }
 var file_shared_approval_v1_plus_message_proto_depIdxs = []int32{
-	25, // 0: api.shared.approval.SubmitApprovalRequest.bizCall:type_name -> api.apicommon.BizCallRequest
-	26, // 1: api.shared.approval.SubmitApprovalRequest.material:type_name -> google.protobuf.Struct
-	27, // 2: api.shared.approval.SubmitApprovalRequest.callback:type_name -> temporal.api.workflowservice.v1.StartWorkflowExecutionRequest
-	26, // 3: api.shared.approval.ApprovalView.values:type_name -> google.protobuf.Struct
-	5,  // 4: api.shared.approval.ApprovalListReply.data:type_name -> api.shared.approval.ApprovalView
-	24, // 5: api.shared.approval.ApprovalListReply.schemas:type_name -> api.shared.approval.ApprovalListReply.SchemasEntry
-	5,  // 6: api.shared.approval.ApprovalDetailView.approval:type_name -> api.shared.approval.ApprovalView
-	26, // 7: api.shared.approval.ApprovalDetailView.schema:type_name -> google.protobuf.Struct
-	7,  // 8: api.shared.approval.ApprovalDetailView.records:type_name -> api.shared.approval.ApprovalRecordView
-	8,  // 9: api.shared.approval.ApprovalDetailView.authorizedApprovers:type_name -> api.shared.approval.ApprovalApprover
-	25, // 10: api.shared.approval.SourceApprovalRequest.bizCall:type_name -> api.apicommon.BizCallRequest
-	2,  // 11: api.shared.approval.SourceApproval.receipt:type_name -> api.shared.approval.ApprovalReceipt
-	28, // 12: api.shared.approval.SourceApproval.bizCall:type_name -> api.apicommon.BizCall
-	7,  // 13: api.shared.approval.SourceApproval.records:type_name -> api.shared.approval.ApprovalRecordView
-	11, // 14: api.shared.approval.SourceApprovalsReply.data:type_name -> api.shared.approval.SourceApproval
-	25, // 15: api.shared.approval.SourceDecisionKey.bizCall:type_name -> api.apicommon.BizCallRequest
-	13, // 16: api.shared.approval.SourceDecisionsRequest.keys:type_name -> api.shared.approval.SourceDecisionKey
-	13, // 17: api.shared.approval.SourceDecision.key:type_name -> api.shared.approval.SourceDecisionKey
-	2,  // 18: api.shared.approval.SourceDecision.receipt:type_name -> api.shared.approval.ApprovalReceipt
-	15, // 19: api.shared.approval.SourceDecisionsReply.data:type_name -> api.shared.approval.SourceDecision
-	26, // 20: api.shared.approval.PublishedProcess.materialSchema:type_name -> google.protobuf.Struct
-	26, // 21: api.shared.approval.PublishedProcess.listSchema:type_name -> google.protobuf.Struct
-	26, // 22: api.shared.approval.PublishedProcess.detailSchema:type_name -> google.protobuf.Struct
-	18, // 23: api.shared.approval.ProcessCatalogReply.data:type_name -> api.shared.approval.PublishedProcess
-	26, // 24: api.shared.approval.ApprovalListReply.SchemasEntry.value:type_name -> google.protobuf.Struct
-	25, // [25:25] is the sub-list for method output_type
-	25, // [25:25] is the sub-list for method input_type
-	25, // [25:25] is the sub-list for extension type_name
-	25, // [25:25] is the sub-list for extension extendee
-	0,  // [0:25] is the sub-list for field type_name
+	47, // 0: api.shared.approval.SubmitApprovalRequest.bizCall:type_name -> api.apicommon.BizCallRequest
+	48, // 1: api.shared.approval.SubmitApprovalRequest.material:type_name -> google.protobuf.Struct
+	26, // 2: api.shared.approval.SubmitApprovalRequest.binding:type_name -> api.shared.approval.SourceBinding
+	24, // 3: api.shared.approval.SubmitApprovalRequest.applicant:type_name -> api.shared.approval.AccountRef
+	24, // 4: api.shared.approval.SubmitApprovalRequest.submitter:type_name -> api.shared.approval.AccountRef
+	29, // 5: api.shared.approval.SubmitApprovalRequest.attachments:type_name -> api.shared.approval.AttachmentInput
+	48, // 6: api.shared.approval.ApprovalView.values:type_name -> google.protobuf.Struct
+	5,  // 7: api.shared.approval.ApprovalListReply.data:type_name -> api.shared.approval.ApprovalView
+	45, // 8: api.shared.approval.ApprovalListReply.schemas:type_name -> api.shared.approval.ApprovalListReply.SchemasEntry
+	5,  // 9: api.shared.approval.ApprovalDetailView.approval:type_name -> api.shared.approval.ApprovalView
+	48, // 10: api.shared.approval.ApprovalDetailView.schema:type_name -> google.protobuf.Struct
+	7,  // 11: api.shared.approval.ApprovalDetailView.records:type_name -> api.shared.approval.ApprovalRecordView
+	8,  // 12: api.shared.approval.ApprovalDetailView.authorizedApprovers:type_name -> api.shared.approval.ApprovalApprover
+	34, // 13: api.shared.approval.ApprovalDetailView.rounds:type_name -> api.shared.approval.RoundView
+	35, // 14: api.shared.approval.ApprovalDetailView.tasks:type_name -> api.shared.approval.TaskView
+	18, // 15: api.shared.approval.ApprovalDetailView.process:type_name -> api.shared.approval.PublishedProcess
+	30, // 16: api.shared.approval.ApprovalDetailView.attachments:type_name -> api.shared.approval.AttachmentView
+	47, // 17: api.shared.approval.SourceApprovalRequest.bizCall:type_name -> api.apicommon.BizCallRequest
+	2,  // 18: api.shared.approval.SourceApproval.receipt:type_name -> api.shared.approval.ApprovalReceipt
+	49, // 19: api.shared.approval.SourceApproval.bizCall:type_name -> api.apicommon.BizCall
+	7,  // 20: api.shared.approval.SourceApproval.records:type_name -> api.shared.approval.ApprovalRecordView
+	11, // 21: api.shared.approval.SourceApprovalsReply.data:type_name -> api.shared.approval.SourceApproval
+	47, // 22: api.shared.approval.SourceDecisionKey.bizCall:type_name -> api.apicommon.BizCallRequest
+	24, // 23: api.shared.approval.SourceDecisionKey.applicant:type_name -> api.shared.approval.AccountRef
+	13, // 24: api.shared.approval.SourceDecisionsRequest.keys:type_name -> api.shared.approval.SourceDecisionKey
+	13, // 25: api.shared.approval.SourceDecision.key:type_name -> api.shared.approval.SourceDecisionKey
+	2,  // 26: api.shared.approval.SourceDecision.receipt:type_name -> api.shared.approval.ApprovalReceipt
+	26, // 27: api.shared.approval.SourceDecision.binding:type_name -> api.shared.approval.SourceBinding
+	15, // 28: api.shared.approval.SourceDecisionsReply.data:type_name -> api.shared.approval.SourceDecision
+	48, // 29: api.shared.approval.PublishedProcess.materialSchema:type_name -> google.protobuf.Struct
+	48, // 30: api.shared.approval.PublishedProcess.listSchema:type_name -> google.protobuf.Struct
+	48, // 31: api.shared.approval.PublishedProcess.detailSchema:type_name -> google.protobuf.Struct
+	48, // 32: api.shared.approval.PublishedProcess.form:type_name -> google.protobuf.Struct
+	18, // 33: api.shared.approval.ProcessCatalogReply.data:type_name -> api.shared.approval.PublishedProcess
+	13, // 34: api.shared.approval.SourceWithdrawRequest.key:type_name -> api.shared.approval.SourceDecisionKey
+	13, // 35: api.shared.approval.ExecutionReport.key:type_name -> api.shared.approval.SourceDecisionKey
+	47, // 36: api.shared.approval.AttachmentUploadRequest.bizCall:type_name -> api.apicommon.BizCallRequest
+	24, // 37: api.shared.approval.AttachmentUploadRequest.applicant:type_name -> api.shared.approval.AccountRef
+	48, // 38: api.shared.approval.ApplicationInput.material:type_name -> google.protobuf.Struct
+	29, // 39: api.shared.approval.ApplicationInput.attachments:type_name -> api.shared.approval.AttachmentInput
+	48, // 40: api.shared.approval.RoundView.schema:type_name -> google.protobuf.Struct
+	48, // 41: api.shared.approval.RoundView.values:type_name -> google.protobuf.Struct
+	30, // 42: api.shared.approval.RoundView.attachments:type_name -> api.shared.approval.AttachmentView
+	48, // 43: api.shared.approval.ProcessTrialRequest.material:type_name -> google.protobuf.Struct
+	48, // 44: api.shared.approval.ProcessTrialRequest.policy:type_name -> google.protobuf.Struct
+	38, // 45: api.shared.approval.ProcessTrialReply.data:type_name -> api.shared.approval.TrialStep
+	48, // 46: api.shared.approval.ProcessTrialReply.workflow:type_name -> google.protobuf.Struct
+	46, // 47: api.shared.approval.ReferenceProcessRequest.roleMapping:type_name -> api.shared.approval.ReferenceProcessRequest.RoleMappingEntry
+	40, // 48: api.shared.approval.DeliveryStatusReply.data:type_name -> api.shared.approval.DeliveryView
+	48, // 49: api.shared.approval.SharedSchema.schema:type_name -> google.protobuf.Struct
+	43, // 50: api.shared.approval.SharedSchemasReply.data:type_name -> api.shared.approval.SharedSchema
+	48, // 51: api.shared.approval.ApprovalListReply.SchemasEntry.value:type_name -> google.protobuf.Struct
+	52, // [52:52] is the sub-list for method output_type
+	52, // [52:52] is the sub-list for method input_type
+	52, // [52:52] is the sub-list for extension type_name
+	52, // [52:52] is the sub-list for extension extendee
+	0,  // [0:52] is the sub-list for field type_name
 }
 
 func init() { file_shared_approval_v1_plus_message_proto_init() }
@@ -2147,7 +4389,7 @@ func file_shared_approval_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_approval_v1_plus_message_proto_rawDesc), len(file_shared_approval_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   25,
+			NumMessages:   47,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

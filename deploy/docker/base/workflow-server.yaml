@@ -1,0 +1,8 @@
+extra:
+  approvalSPIFFEID: "spiffe://oipivot.local/service/shared-approval"
+  approvalGRPC:
+    addr: "0.0.0.0:13010"
+    mtls:
+      certFile: /workflow-tls/cert.pem
+      keyFile: /workflow-tls/key.pem
+      clientCAFile: /workflow-tls/ca.pem

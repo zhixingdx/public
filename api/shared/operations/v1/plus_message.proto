@@ -337,6 +337,11 @@ message OpportunityProgress {
   string commandID = 3;
   string instanceID = 4;
   string versionID = 5;
+  // 审批结论与来源执行分别投影，state 保留来源综合进度。
+  string approvalState = 6;
+  string executionState = 7;
+  int64 executionRevision = 8;
+  string decisionID = 9;
 }
 message OpportunityView {
   string id = 1;

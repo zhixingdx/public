@@ -30,7 +30,7 @@ deploy/docker/base/start.sh all
 
 本机首次启动 `shared-elearning` 时需要同版 `base-stat` 镜像。新环境用独立的 `engagement-redis`，只在测试策略下自动注册并激活 `shared-elearning / lesson-watch`，仅计员工和成员的有效观看。启动中断可重跑同一命令。人工排空的路由须按统计控制面状态处理，启动脚本不会将其重新激活。测试策略不可用于生产。在 shared-approval 中核对 `shared-elearning:coursePublish` 流程，并给独立审核员分配 `r:course-publish-approver` 或适用的全局审批角色。
 
-工作室、课程和审批种子共用 `APPROVAL_PROCESS_OWNER`。未设置时读取 `ELEARNING_PROCESS_OWNER`，默认值为 `1000`。工作室行业元数据空间由 `STUDIO_METADATA_SPACE` 指定，默认留空。工作室向索引服务提交本地桶的内网地址。联调前核对 `shared-studio:profilePublish` 流程，为独立审核员分配 `r:studio-publish-approver`。在 shared-ai 的 `extra.boundCallers` 和 base-rag 的 `extra.runtimeCallers` 中检查 shared-studio 授权，另行核对智能体、索引及归档读取权限。
+`APPROVAL_PROCESS_OWNER` 指定官方审批模板的建立单位，默认使用业务官方单位 `10000`。工作室、课程和项目从办理租户的本地已发布引用解析审批。工作室行业元数据空间由 `STUDIO_METADATA_SPACE` 指定，默认留空。工作室向索引服务提交本地桶的内网地址。联调前核对 `shared-studio:profilePublish` 流程，为独立审核员分配 `r:studio-publish-approver`。在 shared-ai 的 `extra.boundCallers` 和 base-rag 的 `extra.runtimeCallers` 中检查 shared-studio 授权，另行核对智能体、索引及归档读取权限。
 
 扩展服务的覆盖配置位于 `.local/extended/<服务>/config.yaml`（`base-*` 使用短名如 `device`，`shared-*` 使用部署名如 `shared-ai`）。各数据库账号和微信字段密钥首次随机生成并保留。`base-device` 仅开放内网 gRPC（`:10020`）并默认允许 `shared-facility` 调用，租户终端台账与在线统计经由 `shared-facility`（员工与设备均使用 Manage `:11113`）提供。CRDT 默认沿用文档归属服务名 `shared-resource:10108`，同时放行平台与租户本机来源。RTC 音视频、OpenIM、微信、短信、设备云、支付渠道、模型推理、向量检索及统计查询源，按对应功能填写自己的服务地址与授权。媒体处理任务还需在 Artifact 登记处理器及限于 `base-analysis` 前缀的调用策略。编辑后从相同入口重新启动，必要时执行 `docker compose restart <服务>` 以重新加载配置。
 
@@ -41,6 +41,20 @@ deploy/docker/base/start.sh all
 新建平台租户的时区默认为 `Asia/Shanghai`。升级现有部署时，检查 `.local/iam/login.local.yaml` 的 `extra.initTenants.data[].timezone` 是否已填写该单位的 IANA 时区。
 
 `shared-ai` 的外部 HTTP 请求默认只允许公网目标。需要访问私有服务时，在 `.local/extended/shared-ai/config.yaml` 的 `extra.privateTargets` 中，以该服务的完整域名为键、允许的私网 CIDR 列表为值。旧版生成的 `{"object-store": ["9000"]}` 需删除或替换为实际部署值。
+
+## 项目协作
+
+新环境在本地初始化时生成 `.local/extended/shared-project/config.yaml` 和独立数据库账号。员工通过租户网关访问 11115，成员通过本站网关访问 12115。10115 只供内网探测。启动项目前先升级任务服务，确保识别项目来源。以下命令在仓库根执行。
+
+```sh
+# 已有脚本生成的本地环境可显式补齐项目所需调用方和审批配置
+OIPIVOT_ENABLE_PROJECT=1 python3 deploy/docker/base/init-local.py
+deploy/docker/tenant-web/start.sh shared-project shared-task base-im shared-approval shared-comment shared-ai
+```
+
+启用补齐时移除项目服务过期的 `extra.processOwner`，保留其余配置和密钥。自定义 YAML 需手工合并。升级统一审批时使用独立新库，旧版审批与新版来源服务分开运行。若已启动的容器挂载旧文件，须重建该容器以读取新配置。检查 `shared-member.extra.allowedMemberValidationCallers`、`base-im.extra.notifyCallers`、`shared-ai.extra.boundCallers` 含 `shared-project`。授权只用于成员有效性核验、同单位员工通知和受控智能体调用。AI 需另配单位开关、智能体及使用权限。未启用的可选依赖从项目配置的 `services` 中移除，保留 IAM、租户、成员和审计。成员清单按任务服务 `memberTenants` 开放。
+
+成员站按[域名网关部署说明](../../../frontend/project/member-web/README.md)挂载。启动后用 [seed-menus.sh](../tenant-web/seed-menus.sh) 核对菜单与操作登记。管理员按职责分配项目管理、工作台及具体操作权限。成员自建由单位另行开启。成果发布使用 `shared-project:releasePublish`，由办理租户引用和发布相应流程版本与表单，启用本地绑定，给独立审核员工分配 `r:project-release-approver`，核对[审批角色和流程](../../../backend/shared/approval/README.md)。
 
 ## 独立卷试验
 
@@ -81,4 +95,4 @@ crane digest "$image"
 
 ### 题库与测评
 
-扩展服务 shared-assessment 使用独立数据库，首次生成 `.local/extended/shared-assessment/fields.json`，须与业务数据一并备份。同一审批流程所有者由 `APPROVAL_PROCESS_OWNER` 指定。`ASSESSMENT_METADATA_TENANT` 默认取 10000，示例为该租户登记 `edu.assessment` 空间的 subject、competency。启用前为独立审核员授予 `r:assessment-publish-approver`。测评面向员工与成员的端口分别是 11209 和 12209。默认关闭 AI 和行业来源，按[测评服务说明](../../../backend/shared/assessment/README.md)配置。与其他服务共用 MySQL 时，先按[并发与数据库连接预算](../../../backend/shared/assessment/README.md#并发与数据库连接预算)核对实例总量，特别是双副本部署和滚动更新期间。
+扩展服务 shared-assessment 使用独立数据库，首次生成 `.local/extended/shared-assessment/fields.json`，须与业务数据一并备份。测评四项发布分别引用对应官方模板，角色映射和版本切换由办理租户管理。`ASSESSMENT_METADATA_TENANT` 默认取 10000，示例为该租户登记 `edu.assessment` 空间的 subject、competency。启用前为独立审核员授予 `r:assessment-publish-approver`。测评面向员工与成员的端口分别是 11209 和 12209。默认关闭 AI 和行业来源，按[测评服务说明](../../../backend/shared/assessment/README.md)配置。与其他服务共用 MySQL 时，先按[并发与数据库连接预算](../../../backend/shared/assessment/README.md#并发与数据库连接预算)核对实例总量，特别是双副本部署和滚动更新期间。

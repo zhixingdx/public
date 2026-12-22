@@ -1,4 +1,7 @@
 services:
+  shared-project:
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/domains/${OIPIVOT_LOCAL_DOMAIN}/project.yaml:/etc/oipivot/project/zzz-domain.yaml:ro
   base-static:
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/domains/${OIPIVOT_LOCAL_DOMAIN}/static.yaml:/etc/oipivot/static/zzz-domain.yaml:ro

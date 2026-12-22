@@ -106,6 +106,7 @@ def configure(root, domain):
     resource = settings(extended / "shared-resource/config.yaml")
     files = {
         "static": {"storage": {"platform": {"bucket": {"endpoint": platform}}}},
+        "project": {"filePublicOrigin": platform, "fileInternalOrigin": "http://object-store:9000"},
         "crdt": {"crdt": {"allowedOrigins": list(dict.fromkeys([*crdt.get("allowedOrigins", []), tenant, platform]))}},
         "ai": {"publicBaseURL": tenant, "trustedAttachmentURLPrefixes": list(dict.fromkeys(
             [*ai.get("trustedAttachmentURLPrefixes", []), platform + "/platform-files"]))},

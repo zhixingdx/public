@@ -201,6 +201,10 @@ message SubmissionItem {
   string instanceID = 7;
   int64 size = 8;
   string mimeType = 9;
+  string approvalState = 10;
+  string executionState = 11;
+  int64 executionRevision = 12;
+  string decisionID = 13;
 }
 message SubmissionPage {
   repeated SubmissionItem items = 1;

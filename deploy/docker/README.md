@@ -34,6 +34,8 @@ docker compose --env-file .env.local -f compose.yaml up -d --no-deps --force-rec
 
 ## 内网 gRPC
 
+审批对工作流的受控调用强制使用平台双向 TLS。运行本机初始化时会在私有配置目录生成两套独立的证书材料。工作流只读挂载 `workflow-server-tls`，审批只读挂载 `workflow-client-tls`。内部端口 13010 校验审批证书的 SPIFFE 身份，10010 仍供任务、RAG 等调用。已有本机环境先运行 `python3 deploy/docker/base/init-local.py`，再重建两个服务的容器。测试证书仅供本机使用。
+
 默认部署使用当前 Compose 项目的受信网络，后端 gRPC 端口仅在项目网络内访问。只将受信容器加入该网络。服务镜像负责发送调用方身份；平台和租户页面仍通过 HTTPS 与 IAM 登录。需要强工作负载身份的环境可单独配置接收端 `server.grpc.mtls` 和调用端 `grpcClientTLS`，并为各工作负载签发匹配其服务身份的 SPIFFE 证书。
 
 升级到统一 gRPC 身份头时，同批更新 Static、Analysis 和 Artifact，以及 RAG 和 Workflow。业务方应使用同一批部署包内锁定的镜像。平台桶的远程转存使用 `base-static:platform-files` 策略，只授权 `remote_transfer` 写入 `platform-files` 的 `artifact-transfer/tenants` 前缀。初始化会更新旧包的原始默认清单。自定义清单需按实际 Profile、操作和目标目录核对；已登记的数据库策略保留原设置。若升级时复用正在运行的同一 Artifact 镜像，请在初始化后执行以下命令，让容器重新挂载更新后的配置并载入新增策略。

@@ -2,6 +2,7 @@ package approval
 
 import (
 	"context"
+	"math"
 	"slices"
 	"sync"
 	"time"
@@ -12,8 +13,19 @@ import (
 	"go.temporal.io/sdk/workflow"
 )
 
-func ActiveStates() []string   { return []string{"sending", "pending", "in", "suspended", "approved"} }
+func ActiveStates() []string   { return []string{"sending", "in_review", "blocked", "approved"} }
 func Active(state string) bool { return slices.Contains(ActiveStates(), state) }
+
+// ReconcileStates 包含仍可关闭的退回单。退回不占用业务资源，但须继续核对撤回、终止与过期。
+func ReconcileStates() []string { return append(ActiveStates(), "returned") }
+
+// SupersededRetryAt 在新补正轮事务中停止原行扫描，历史状态与票据保持不变。
+const SupersededRetryAt int64 = math.MaxInt64
+
+// ReturnUpdate 仅接受同轮退回后的状态推进，防止迟到的审核中或批准回执复活旧轮。
+func ReturnUpdate(state string) bool {
+	return state == "returned" || state == "withdrawn" || state == "expired" || state == "terminated"
+}
 
 // Job 将领域校验、短事务和存储操作留给来源服务。Scan 不持锁，Claim 按原租约和命令条件更新。
 type Job[T any] struct {
@@ -52,10 +64,11 @@ func (j Job[T]) Tick(ctx context.Context) {
 			if r.State == "sending" {
 				v = j.Resolve(call, r, j.Frozen(p), false)
 			} else {
-				v = j.advance(call, r, decisions[i], false)
+				v = decisions[i]
 			}
 			e = v.Err
-			if e == nil {
+			unchangedReturn := r.State == "returned" && v.Receipt.GetState() == "returned" && v.Receipt.Sequence == r.Sequence
+			if e == nil && !unchangedReturn {
 				e = j.Commit(call, p, v)
 			}
 		}
@@ -122,7 +135,7 @@ func (j Job[T]) HandleCallback(ctx context.Context, p *T, tenant, instance, reco
 	if !j.Callback || record == "" || instance == "" || r.Tenant != tenant || r.InstanceID != instance {
 		return ErrEvidence
 	}
-	if !Active(r.State) || r.State == "sending" {
+	if !slices.Contains(ReconcileStates(), r.State) || r.State == "sending" {
 		return nil
 	}
 	v := j.read(ctx, []Ref{r}, record)[0]
@@ -130,4 +143,9 @@ func (j Job[T]) HandleCallback(ctx context.Context, p *T, tenant, instance, reco
 		return v.Err
 	}
 	return j.Commit(ctx, p, v)
+}
+
+// Withdrawable 包含已退回但仍可由本人撤回的申请，已批准的待执行操作不得撤回。
+func Withdrawable(state string) bool {
+	return state == "sending" || state == "in_review" || state == "blocked" || state == "returned"
 }

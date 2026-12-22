@@ -7,7 +7,6 @@ option java_package = "api.shared.approval";
 import "apicommon/v1/biz_call.proto";
 import "buf/validate/validate.proto";
 import "google/protobuf/struct.proto";
-import "temporal/api/workflowservice/v1/request_response.proto";
 
 message SubmitApprovalRequest {
   string commandID = 1 [(buf.validate.field).string = {
@@ -25,13 +24,21 @@ message SubmitApprovalRequest {
   }];
   google.protobuf.Struct material = 5 [(buf.validate.field).required = true];
   int64 expiresAt = 6 [(buf.validate.field).int64 = {gte: 0}];
-  // 支持来源自己的 taskQueue、工作流超时与 retryPolicy。工作流类型、参数及幂等 ID 由审批服务产生。
-  temporal.api.workflowservice.v1.StartWorkflowExecutionRequest callback = 7;
+  reserved 7;
+  reserved "callback";
   // 再提交须绑定原申请与调用方所见的动作序号。
   string previousInstanceID = 8 [(buf.validate.field).string = {max_len: 63}];
   int64 expectedSequence = 9 [(buf.validate.field).int64 = {gte: 0}];
   // 启用后仅允许申请人以外的审核员工决策，后续轮次不得更改。
   bool independentReview = 10;
+  SourceBinding binding = 11 [(buf.validate.field).required = true];
+  AccountRef applicant = 12 [(buf.validate.field).required = true];
+  AccountRef submitter = 13 [(buf.validate.field).required = true];
+  string requestDigest = 14 [(buf.validate.field).string.len = 64];
+  string materialDigest = 15 [(buf.validate.field).string.len = 64];
+  int64 previousRound = 16 [(buf.validate.field).int64.gte = 0];
+  string relatedInstanceID = 17 [(buf.validate.field).string = {max_bytes: 63}];
+  repeated AttachmentInput attachments = 18 [(buf.validate.field).repeated.max_items = 20];
 }
 
 message ApprovalCommand {
@@ -49,6 +56,11 @@ message ApprovalCommand {
     max_bytes: 31
   }];
   string opinion = 5 [(buf.validate.field).string = {max_len: 2048}];
+  string taskID = 6 [(buf.validate.field).string = {max_bytes: 63}];
+  int64 expectedRevision = 7 [(buf.validate.field).int64.gte = 0];
+  int64 round = 8 [(buf.validate.field).int64.gte = 0];
+  string targetStaffID = 9 [(buf.validate.field).string = {max_bytes: 63}];
+  string internalNote = 10 [(buf.validate.field).string.max_len = 2048];
 }
 
 message ApprovalReceipt {
@@ -57,6 +69,9 @@ message ApprovalReceipt {
   string state = 3;
   int64 sequence = 4;
   int64 round = 5;
+  string decisionID = 6;
+  string executionState = 7;
+  int64 executionRevision = 8;
 }
 
 message ApprovalListRequest {
@@ -78,6 +93,8 @@ message ApprovalListRequest {
   string titleLike = 6 [(buf.validate.field).string = {max_len: 511}];
   optional int64 createTimeGte = 7;
   optional int64 createTimeLte = 8;
+  bool overdueOnly = 9;
+  bool deliveryFailedOnly = 10;
 }
 
 message ApprovalDetailRequest {
@@ -105,6 +122,18 @@ message ApprovalView {
   // 仅用于实时资料缺失时回显，历史单据可能为空。
   string applicantNameSnap = 15;
   string applicantAvatarSnap = 16;
+  string applicantType = 17;
+  string taskID = 18;
+  int64 taskRevision = 19;
+  string stepTitle = 20;
+  string executionState = 21;
+  string reasonCode = 22;
+  string mode = 23;
+  string sourceService = 24;
+  string businessID = 25;
+  int64 expiresAt = 26;
+  string decisionID = 27;
+  string businessRef = 28;
 }
 
 message ApprovalListReply {
@@ -129,6 +158,9 @@ message ApprovalRecordView {
   string operatorAvatar = 11;
   string operatorNameSnap = 12;
   string operatorAvatarSnap = 13;
+  string internalNote = 14;
+  string stepTitle = 15;
+  string taskID = 16;
 }
 
 // 审批流程中仅展示员工身份与头像，不外发 IAM 联系资料或角色。
@@ -145,6 +177,10 @@ message ApprovalDetailView {
   repeated ApprovalRecordView records = 3;
   // 仅待审核的详情返回，动作提交仍须实时鉴权。
   repeated ApprovalApprover authorizedApprovers = 4;
+  repeated RoundView rounds = 5;
+  repeated TaskView tasks = 6;
+  PublishedProcess process = 7;
+  repeated AttachmentView attachments = 8;
 }
 
 message SourceApprovalRequest {
@@ -180,6 +216,7 @@ message SourceDecisionKey {
   string instanceID = 4 [(buf.validate.field).string = {max_bytes: 63}];
   int64 round = 5 [(buf.validate.field).int64 = {gte: 1}];
   string callbackRecordID = 6 [(buf.validate.field).string = {max_bytes: 63}];
+  AccountRef applicant = 7;
 }
 
 message SourceDecisionsRequest {
@@ -196,6 +233,13 @@ message SourceDecision {
   string actorID = 6;
   string actorKind = 7;
   bool independentReview = 8;
+  string decisionID = 9;
+  string requestDigest = 10;
+  string materialDigest = 11;
+  SourceBinding binding = 12;
+  bool independentSatisfied = 13;
+  bool executionAllowed = 14;
+  string evidenceHash = 15;
 }
 
 message SourceDecisionsReply {
@@ -213,6 +257,8 @@ message ProcessCatalogRequest {
   }];
   string ownerTenantID = 3 [(buf.validate.field).string = {max_len: 63}];
   string code = 4 [(buf.validate.field).string = {max_len: 127}];
+  string schemaVersionID = 5;
+  string processID = 6;
 }
 
 message PublishedProcess {
@@ -225,6 +271,13 @@ message PublishedProcess {
   google.protobuf.Struct listSchema = 7;
   google.protobuf.Struct detailSchema = 8;
   string ownerTenantID = 9;
+  string mode = 10;
+  google.protobuf.Struct form = 11;
+  repeated string correctionFields = 12;
+  string sourceService = 13;
+  string sourceAction = 14;
+  string schemaVersionID = 15;
+  repeated string roleKeys = 16;
 }
 
 message ProcessCatalogReply {
@@ -287,4 +340,152 @@ message ApprovalAttachmentPreview {
   string url = 1;
   // 服务端签发的 HTTPS 地址，毫秒时间戳，最多五分钟。
   int64 expiresAt = 2;
+}
+
+// 内网主体必须由来源验证，外部用户入口不接受此参数。
+message AccountRef {
+  string tenantID = 1 [(buf.validate.field).string = {min_bytes: 1 max_bytes: 63}];
+  string type = 2 [(buf.validate.field).string = {in: ["staff", "member"]}];
+  string id = 3 [(buf.validate.field).string = {min_bytes: 1 max_bytes: 63}];
+  string identityCode = 4 [(buf.validate.field).string = {max_bytes: 63}];
+}
+message ResolveBindingRequest {
+  string code = 1 [(buf.validate.field).string = {min_bytes: 1 max_bytes: 127}];
+  string action = 2 [(buf.validate.field).string = {min_bytes: 1 max_bytes: 127}];
+  string materialVersion = 3 [(buf.validate.field).string = {min_bytes: 1 max_bytes: 63}];
+}
+message SourceBinding {
+  string processID = 1;
+  string processVersionID = 2;
+  string schemaVersionID = 3;
+  string bindingHash = 4;
+  string applyMode = 5;
+  string materialVersion = 6;
+  bool independentReview = 7;
+}
+message SourceWithdrawRequest {
+  SourceDecisionKey key = 1 [(buf.validate.field).required = true];
+  string commandID = 2 [(buf.validate.field).string = {min_bytes: 1 max_bytes: 127}];
+  int64 expectedSequence = 3 [(buf.validate.field).int64.gte = 1];
+}
+message ExecutionReport {
+  SourceDecisionKey key = 1 [(buf.validate.field).required = true];
+  string decisionID = 2 [(buf.validate.field).string = {min_bytes: 1 max_bytes: 63}];
+  string state = 3 [(buf.validate.field).string = {min_bytes: 1 max_bytes: 31}];
+  string reasonCode = 4 [(buf.validate.field).string = {max_bytes: 127}];
+  string businessRef = 5 [(buf.validate.field).string = {max_bytes: 511}];
+  string requestDigest = 6 [(buf.validate.field).string.len = 64];
+  int64 revision = 7 [(buf.validate.field).int64.gte = 1];
+}
+message AttachmentInput {
+  string id = 1 [(buf.validate.field).string.len = 64];
+  string name = 2 [(buf.validate.field).string = {max_bytes: 255}];
+  string temporaryURL = 3 [(buf.validate.field).string = {max_bytes: 4096}];
+  string sha256 = 4 [(buf.validate.field).string = {max_bytes: 64}];
+}
+message AttachmentView {
+  string id = 1;
+  string name = 2;
+  string contentType = 3;
+  int64 size = 4;
+}
+message AttachmentUploadRequest {
+  string processID = 1 [(buf.validate.field).string = {min_bytes: 1 max_bytes: 63}];
+  string commandID = 2 [(buf.validate.field).string = {min_bytes: 1 max_bytes: 127}];
+  string name = 3 [(buf.validate.field).string = {min_bytes: 1 max_bytes: 255}];
+  string field = 4 [(buf.validate.field).string = {min_bytes: 1 max_bytes: 127}];
+  string instanceID = 5 [(buf.validate.field).string = {max_bytes: 63}];
+  api.apicommon.BizCallRequest bizCall = 6;
+  AccountRef applicant = 7;
+}
+message AttachmentUploadReply {
+  string id = 1;
+  string uploadURL = 2;
+  string temporaryURL = 3;
+  int64 expiresAt = 4;
+}
+message ApplicationInput {
+  string instanceID = 1 [(buf.validate.field).string = {max_bytes: 63}];
+  string processID = 2 [(buf.validate.field).string = {min_bytes: 1 max_bytes: 63}];
+  string processVersionID = 3 [(buf.validate.field).string = {min_bytes: 1 max_bytes: 63}];
+  string commandID = 4 [(buf.validate.field).string = {min_bytes: 1 max_bytes: 127}];
+  int64 expectedSequence = 5 [(buf.validate.field).int64.gte = 0];
+  string title = 6 [(buf.validate.field).string = {min_len: 1 max_len: 511}];
+  google.protobuf.Struct material = 7 [(buf.validate.field).required = true];
+  repeated AttachmentInput attachments = 8 [(buf.validate.field).repeated.max_items = 20];
+  string relatedInstanceID = 9 [(buf.validate.field).string = {max_bytes: 63}];
+}
+message RoundView {
+  int64 round = 1;
+  string state = 2;
+  google.protobuf.Struct schema = 3;
+  google.protobuf.Struct values = 4;
+  repeated AttachmentView attachments = 5;
+  int64 submittedAt = 6;
+  int64 endedAt = 7;
+  string processVersionID = 8;
+}
+message TaskView {
+  string id = 1;
+  string stepTitle = 2;
+  string state = 3;
+  int64 revision = 4;
+  int64 round = 5;
+  string staffID = 6;
+  int64 dueAt = 7;
+  string purpose = 8;
+}
+message ProcessTrialRequest {
+  string processID = 1 [(buf.validate.field).string = {max_bytes: 63}];
+  string processVersionID = 2 [(buf.validate.field).string = {max_bytes: 63}];
+  google.protobuf.Struct material = 3;
+  google.protobuf.Struct policy = 4;
+}
+message ProcessTrialReply {
+  repeated TrialStep data = 1;
+  google.protobuf.Struct workflow = 2;
+}
+message TrialStep {
+  string key = 1;
+  string title = 2;
+  int32 candidates = 3;
+  bool active = 4;
+}
+message ReferenceProcessRequest {
+  string processID = 1 [(buf.validate.field).string = {min_bytes: 1 max_bytes: 63}];
+  string versionID = 2 [(buf.validate.field).string = {min_bytes: 1 max_bytes: 63}];
+  map<string,string> roleMapping = 3 [(buf.validate.field).map.max_pairs = 768];
+  string localProcessID = 4 [(buf.validate.field).string = {max_bytes: 63}];
+}
+
+message DeliveryView {
+  string id = 1;
+  string channel = 2;
+  string state = 3;
+  int64 attempts = 4;
+  int64 nextAttemptAt = 5;
+  string lastError = 6;
+  int64 round = 7;
+}
+message DeliveryStatusReply {
+  repeated DeliveryView data = 1;
+}
+message RetryDeliveryRequest {
+  string id = 1 [(buf.validate.field).string = {min_bytes: 1 max_bytes: 63}];
+  int64 attempts = 2 [(buf.validate.field).int64.gte = 1];
+  string reason = 3 [(buf.validate.field).string = {min_bytes: 1 max_bytes: 512}];
+}
+
+// 目录仅提供对员工可见的发布版本，不附草稿、内部绑定、操作人或共享租户名单。
+message SharedSchema {
+  string id = 1;
+  string versionID = 2;
+  string title = 3;
+  string ownerTenantID = 4;
+  google.protobuf.Struct schema = 5;
+  string contentHash = 6;
+}
+message SharedSchemasReply {
+  repeated SharedSchema data = 1;
+  bool hasMore = 2;
 }
