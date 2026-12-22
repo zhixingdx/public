@@ -30,6 +30,7 @@ map $uri $content_accept_language {
     ~^/api/shared/operations/(?:manage|portal)/announcement/accessible/ $http_accept_language;
 }
 map $uri $resource_tenant {
+    /api/shared/member/manage/member/list $http_x_md_global_tenantid;
     /api/base/tenant/portal/crossTenant/query $http_x_md_global_tenantid;
     ~^/api/base/tenant/portal/coop $http_x_md_global_tenantid;
     default "";
@@ -38,7 +39,7 @@ map $uri $resource_tenant {
     ~^/api/shared/facility/manage/(?:pairing/(?:begin|poll)$|preRegistration/claim$|terminal/) "";
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_tenantid;
     ~^/api/shared/(?:ai|approval|assessment|calendar|content|elearning|studio|facility|frontend|operations|resource|task)/manage/ $http_x_md_global_tenantid;
-    ~^/api/shared/(?:ai|payment|content|member|operations)/portal/ $http_x_md_global_tenantid;
+    ~^/api/shared/(?:ai|payment|content|member|operations|task)/portal/ $http_x_md_global_tenantid;
     ~^/api/base/(?:iam/portal/|tenant/portal/(?:tenant|site)/|(?:dataset|stat|static|audit|im|notify|ontology|rag|subscription|wechat)/portal/) $http_x_md_global_tenantid;
 }
 # 渠道读取使用部署的站点身份，宿主可显式读取 default 作为回退。
@@ -47,9 +48,10 @@ map $arg_name $profile_realm {
     ~^default$ default;
 }
 map $uri $resource_realm {
+    /api/shared/member/manage/member/list $http_x_md_global_realm;
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_realm;
     ~^/api/shared/(?:ai|approval|assessment|calendar|content|elearning|studio|facility|frontend|operations|resource|task)/manage/ $http_x_md_global_realm;
-    ~^/api/shared/(?:ai|payment|content|member|operations)/portal/ $http_x_md_global_realm;
+    ~^/api/shared/(?:ai|payment|content|member|operations|task)/portal/ $http_x_md_global_realm;
     default default;
     /api/base/tenant/portal/realm/current $profile_realm;
     # 单位目录只使用部署站点的渠道，不接受浏览器指定查询渠道。
@@ -59,7 +61,7 @@ map $uri $resource_realm {
 }
 map $uri $member_identity {
     default "";
-    ~^/api/shared/operations/portal/ $http_x_md_global_identity;
+    ~^/api/shared/(?:operations|task)/portal/ $http_x_md_global_identity;
     ~^/api/shared/(?:ai|content|frontend)/portal/ $http_x_md_global_identity;
 }
 map $http_x_md_global_app $menu_app {
@@ -252,6 +254,11 @@ server {
         set $service shared-operations:11103;
         proxy_pass http://$service;
     }
+    # 员工名册读取仍须独立通过 IAM ListMember 权限，不开放其他管理动作。
+    location = /api/shared/member/manage/member/list {
+        set $service shared-member:11114;
+        proxy_pass http://$service;
+    }
     location ~ ^/api/shared/member/portal/(?:id/create|password/key|login/password|oauth/third/(?:authorize|loginByCode)|my/logout)$ {
         set $service shared-member:12114;
         proxy_pass http://$service;
@@ -306,6 +313,10 @@ server {
     }
     location /api/shared/task/manage/ {
         set $service shared-task:11107;
+        proxy_pass http://$service;
+    }
+    location /api/shared/task/portal/ {
+        set $service shared-task:12107;
         proxy_pass http://$service;
     }
     location /api/shared/approval/manage/ {

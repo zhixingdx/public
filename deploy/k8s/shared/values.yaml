@@ -25,7 +25,8 @@ services:
     config: {}
   task:
     enabled: false
-    image: "" # 使用已迁移到 Manage 的服务镜像摘要
+    image: "" # 使用员工 Manage、成员 Portal 和来源 gRPC 分离的镜像摘要。
+    # 启用 extra.flows 时将 config.workflow.namespace 设为 base-workflow 的 Temporal 命名空间。
     config: {}
   comment:
     enabled: false
@@ -38,6 +39,7 @@ services:
   operations:
     enabled: false
     image: "" # 使用已拆分 Manage 和 Portal 监听器的运营镜像
+    # 配置 config.services.shared-task 后才投递运营待办。示例见 ../examples/task-shared-values.yaml。
     config: {}
   studio:
     enabled: false

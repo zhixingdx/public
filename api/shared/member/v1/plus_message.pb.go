@@ -3470,6 +3470,59 @@ func (x *ListActiveMemberIDsReply) GetHasMore() bool {
 	return false
 }
 
+// 按上下文租户核验点选名单。每个启用账号须有任一指定的启用身份，未指定时仅要求有启用身份。
+type ValidateActiveMembersRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	MemberIDs     []string               `protobuf:"bytes,1,rep,name=memberIDs,proto3" json:"memberIDs,omitempty"`
+	IdentityCodes []string               `protobuf:"bytes,2,rep,name=identityCodes,proto3" json:"identityCodes,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ValidateActiveMembersRequest) Reset() {
+	*x = ValidateActiveMembersRequest{}
+	mi := &file_shared_member_v1_plus_message_proto_msgTypes[50]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ValidateActiveMembersRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ValidateActiveMembersRequest) ProtoMessage() {}
+
+func (x *ValidateActiveMembersRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_member_v1_plus_message_proto_msgTypes[50]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ValidateActiveMembersRequest.ProtoReflect.Descriptor instead.
+func (*ValidateActiveMembersRequest) Descriptor() ([]byte, []int) {
+	return file_shared_member_v1_plus_message_proto_rawDescGZIP(), []int{50}
+}
+
+func (x *ValidateActiveMembersRequest) GetMemberIDs() []string {
+	if x != nil {
+		return x.MemberIDs
+	}
+	return nil
+}
+
+func (x *ValidateActiveMembersRequest) GetIdentityCodes() []string {
+	if x != nil {
+		return x.IdentityCodes
+	}
+	return nil
+}
+
 var File_shared_member_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_member_v1_plus_message_proto_rawDesc = "" +
@@ -3781,7 +3834,10 @@ const file_shared_member_v1_plus_message_proto_rawDesc = "" +
 	"\xbaH\a\x1a\x05\x18\xf4\x03(\x01R\x05limit\"F\n" +
 	"\x18ListActiveMemberIDsReply\x12\x10\n" +
 	"\x03ids\x18\x01 \x03(\tR\x03ids\x12\x18\n" +
-	"\ahasMore\x18\x02 \x01(\bR\ahasMoreBN\n" +
+	"\ahasMore\x18\x02 \x01(\bR\ahasMore\"\x8c\x01\n" +
+	"\x1cValidateActiveMembersRequest\x122\n" +
+	"\tmemberIDs\x18\x01 \x03(\tB\x14\xbaH\x11\x92\x01\x0e\b\x01\x10d\x18\x01\"\x06r\x04 \x01(\x0fR\tmemberIDs\x128\n" +
+	"\ridentityCodes\x18\x02 \x03(\tB\x12\xbaH\x0f\x92\x01\f\x10d\x18\x01\"\x06r\x04 \x01(?R\ridentityCodesBN\n" +
 	"\x11api.shared.memberP\x01Z7github.com/zhixingdx/public/api/shared/member/v1;memberb\x06proto3"
 
 var (
@@ -3796,7 +3852,7 @@ func file_shared_member_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_member_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_member_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 51)
+var file_shared_member_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 52)
 var file_shared_member_v1_plus_message_proto_goTypes = []any{
 	(*RegisterConfig)(nil),                 // 0: api.shared.member.RegisterConfig
 	(*LoginConfig)(nil),                    // 1: api.shared.member.LoginConfig
@@ -3848,14 +3904,15 @@ var file_shared_member_v1_plus_message_proto_goTypes = []any{
 	(*QueryMemberKeyRequest)(nil),          // 47: api.shared.member.QueryMemberKeyRequest
 	(*ListActiveMemberIDsRequest)(nil),     // 48: api.shared.member.ListActiveMemberIDsRequest
 	(*ListActiveMemberIDsReply)(nil),       // 49: api.shared.member.ListActiveMemberIDsReply
-	nil,                                    // 50: api.shared.member.AvatarUploadCredentialReply.HeadersEntry
-	(*timestamppb.Timestamp)(nil),          // 51: google.protobuf.Timestamp
-	(*structpb.Struct)(nil),                // 52: google.protobuf.Struct
+	(*ValidateActiveMembersRequest)(nil),   // 50: api.shared.member.ValidateActiveMembersRequest
+	nil,                                    // 51: api.shared.member.AvatarUploadCredentialReply.HeadersEntry
+	(*timestamppb.Timestamp)(nil),          // 52: google.protobuf.Timestamp
+	(*structpb.Struct)(nil),                // 53: google.protobuf.Struct
 }
 var file_shared_member_v1_plus_message_proto_depIdxs = []int32{
 	0,  // 0: api.shared.member.AuthSettingReply.register:type_name -> api.shared.member.RegisterConfig
 	1,  // 1: api.shared.member.AuthSettingReply.login:type_name -> api.shared.member.LoginConfig
-	51, // 2: api.shared.member.AuthSettingReply.updateTime:type_name -> google.protobuf.Timestamp
+	52, // 2: api.shared.member.AuthSettingReply.updateTime:type_name -> google.protobuf.Timestamp
 	0,  // 3: api.shared.member.SaveAuthRequest.register:type_name -> api.shared.member.RegisterConfig
 	1,  // 4: api.shared.member.SaveAuthRequest.login:type_name -> api.shared.member.LoginConfig
 	4,  // 5: api.shared.member.OAuthConfig.endpoints:type_name -> api.shared.member.OAuthEndpoints
@@ -3863,21 +3920,21 @@ var file_shared_member_v1_plus_message_proto_depIdxs = []int32{
 	0,  // 7: api.shared.member.PublicAuthConfigReply.register:type_name -> api.shared.member.RegisterConfig
 	1,  // 8: api.shared.member.PublicAuthConfigReply.login:type_name -> api.shared.member.LoginConfig
 	7,  // 9: api.shared.member.PublicAuthConfigReply.providers:type_name -> api.shared.member.PublicProviderView
-	52, // 10: api.shared.member.IdentityView.extra:type_name -> google.protobuf.Struct
-	51, // 11: api.shared.member.MemberView.createTime:type_name -> google.protobuf.Timestamp
-	51, // 12: api.shared.member.MemberView.updateTime:type_name -> google.protobuf.Timestamp
+	53, // 10: api.shared.member.IdentityView.extra:type_name -> google.protobuf.Struct
+	52, // 11: api.shared.member.MemberView.createTime:type_name -> google.protobuf.Timestamp
+	52, // 12: api.shared.member.MemberView.updateTime:type_name -> google.protobuf.Timestamp
 	15, // 13: api.shared.member.MemberAuthReply.member:type_name -> api.shared.member.MemberView
 	14, // 14: api.shared.member.MemberAuthReply.currentIdentity:type_name -> api.shared.member.IdentityView
 	14, // 15: api.shared.member.MemberAuthReply.identities:type_name -> api.shared.member.IdentityView
 	16, // 16: api.shared.member.ThirdLoginReply.auth:type_name -> api.shared.member.MemberAuthReply
-	52, // 17: api.shared.member.UpdateMyIdentityRequest.extra:type_name -> google.protobuf.Struct
-	50, // 18: api.shared.member.AvatarUploadCredentialReply.headers:type_name -> api.shared.member.AvatarUploadCredentialReply.HeadersEntry
-	51, // 19: api.shared.member.MyBindingView.lastLoginTime:type_name -> google.protobuf.Timestamp
-	51, // 20: api.shared.member.MyBindingView.createTime:type_name -> google.protobuf.Timestamp
+	53, // 17: api.shared.member.UpdateMyIdentityRequest.extra:type_name -> google.protobuf.Struct
+	51, // 18: api.shared.member.AvatarUploadCredentialReply.headers:type_name -> api.shared.member.AvatarUploadCredentialReply.HeadersEntry
+	52, // 19: api.shared.member.MyBindingView.lastLoginTime:type_name -> google.protobuf.Timestamp
+	52, // 20: api.shared.member.MyBindingView.createTime:type_name -> google.protobuf.Timestamp
 	35, // 21: api.shared.member.ListMyBindingsReply.data:type_name -> api.shared.member.MyBindingView
 	42, // 22: api.shared.member.BatchGetIdentityDisplayRequest.items:type_name -> api.shared.member.IdentityDisplayQuery
 	14, // 23: api.shared.member.BatchGetIdentityDisplayReply.data:type_name -> api.shared.member.IdentityView
-	52, // 24: api.shared.member.GrantIdentityRequest.extra:type_name -> google.protobuf.Struct
+	53, // 24: api.shared.member.GrantIdentityRequest.extra:type_name -> google.protobuf.Struct
 	25, // [25:25] is the sub-list for method output_type
 	25, // [25:25] is the sub-list for method input_type
 	25, // [25:25] is the sub-list for extension type_name
@@ -3898,7 +3955,7 @@ func file_shared_member_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_member_v1_plus_message_proto_rawDesc), len(file_shared_member_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   51,
+			NumMessages:   52,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

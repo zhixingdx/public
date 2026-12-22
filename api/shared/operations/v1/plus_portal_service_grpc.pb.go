@@ -19,6 +19,7 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	SharedOperationsPortalPlus_DetailMyAnnouncement_FullMethodName         = "/api.shared.operations.SharedOperationsPortalPlus/DetailMyAnnouncement"
 	SharedOperationsPortalPlus_GuestAddActivityRegistration_FullMethodName = "/api.shared.operations.SharedOperationsPortalPlus/GuestAddActivityRegistration"
 	SharedOperationsPortalPlus_GuestAddCollectionSubmission_FullMethodName = "/api.shared.operations.SharedOperationsPortalPlus/GuestAddCollectionSubmission"
 	SharedOperationsPortalPlus_WithdrawMyWork_FullMethodName               = "/api.shared.operations.SharedOperationsPortalPlus/WithdrawMyWork"
@@ -32,6 +33,8 @@ const (
 //
 // 成员门户提供站点查询、报名和答卷。
 type SharedOperationsPortalPlusClient interface {
+	// [免权限] 通过本站成员待办打开本人应收的指定版本公告
+	DetailMyAnnouncement(ctx context.Context, in *VersionKey, opts ...grpc.CallOption) (*AnnouncementView, error)
 	// [免鉴权] 游客活动报名
 	GuestAddActivityRegistration(ctx context.Context, in *AnswerInput, opts ...grpc.CallOption) (*GuestReceipt, error)
 	// [免鉴权] 游客填写表单
@@ -50,6 +53,16 @@ type sharedOperationsPortalPlusClient struct {
 
 func NewSharedOperationsPortalPlusClient(cc grpc.ClientConnInterface) SharedOperationsPortalPlusClient {
 	return &sharedOperationsPortalPlusClient{cc}
+}
+
+func (c *sharedOperationsPortalPlusClient) DetailMyAnnouncement(ctx context.Context, in *VersionKey, opts ...grpc.CallOption) (*AnnouncementView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnnouncementView)
+	err := c.cc.Invoke(ctx, SharedOperationsPortalPlus_DetailMyAnnouncement_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *sharedOperationsPortalPlusClient) GuestAddActivityRegistration(ctx context.Context, in *AnswerInput, opts ...grpc.CallOption) (*GuestReceipt, error) {
@@ -108,6 +121,8 @@ func (c *sharedOperationsPortalPlusClient) DetailMyWork(ctx context.Context, in 
 //
 // 成员门户提供站点查询、报名和答卷。
 type SharedOperationsPortalPlusServer interface {
+	// [免权限] 通过本站成员待办打开本人应收的指定版本公告
+	DetailMyAnnouncement(context.Context, *VersionKey) (*AnnouncementView, error)
 	// [免鉴权] 游客活动报名
 	GuestAddActivityRegistration(context.Context, *AnswerInput) (*GuestReceipt, error)
 	// [免鉴权] 游客填写表单
@@ -128,6 +143,9 @@ type SharedOperationsPortalPlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSharedOperationsPortalPlusServer struct{}
 
+func (UnimplementedSharedOperationsPortalPlusServer) DetailMyAnnouncement(context.Context, *VersionKey) (*AnnouncementView, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailMyAnnouncement not implemented")
+}
 func (UnimplementedSharedOperationsPortalPlusServer) GuestAddActivityRegistration(context.Context, *AnswerInput) (*GuestReceipt, error) {
 	return nil, status.Error(codes.Unimplemented, "method GuestAddActivityRegistration not implemented")
 }
@@ -163,6 +181,24 @@ func RegisterSharedOperationsPortalPlusServer(s grpc.ServiceRegistrar, srv Share
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&SharedOperationsPortalPlus_ServiceDesc, srv)
+}
+
+func _SharedOperationsPortalPlus_DetailMyAnnouncement_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(VersionKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsPortalPlusServer).DetailMyAnnouncement(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsPortalPlus_DetailMyAnnouncement_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsPortalPlusServer).DetailMyAnnouncement(ctx, req.(*VersionKey))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _SharedOperationsPortalPlus_GuestAddActivityRegistration_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -262,6 +298,10 @@ var SharedOperationsPortalPlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.shared.operations.SharedOperationsPortalPlus",
 	HandlerType: (*SharedOperationsPortalPlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "DetailMyAnnouncement",
+			Handler:    _SharedOperationsPortalPlus_DetailMyAnnouncement_Handler,
+		},
 		{
 			MethodName: "GuestAddActivityRegistration",
 			Handler:    _SharedOperationsPortalPlus_GuestAddActivityRegistration_Handler,

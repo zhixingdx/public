@@ -769,3 +769,70 @@ assessment:
       - mistake/my/list
       - mistake/my/practice
       - result/my/detail
+task:
+  manage:
+    listener: manage
+    upstreamPrefix: manage
+    paths:
+      - assigned/adjust
+      - assigned/assign
+      - assigned/batch
+      - assigned/detail
+      - assigned/handover
+      - assigned/list
+      - assigned/member
+      - assigned/memberBatch
+      - assigned/reassign
+      - assigned/remind
+      - assigned/reopen
+      - assigned/result
+      - assigned/takeover
+      - assigned/withdraw
+      - flows/history
+      - flows/list
+      - flows/retry
+      - my/complete
+      - my/count
+      - my/detail
+      - my/draft
+      - my/hide
+      - my/list
+      - my/start
+      - my/submit
+      - template/activateVersion
+      - template/add
+      - template/addDraft
+      - template/count
+      - template/delDraft
+      - template/deprecateVersion
+      - template/detail
+      - template/disable
+      - template/editDraft
+      - template/enable
+      - template/list
+      - template/multi
+      - template/publishDraft
+      - template/query
+      - template/queryOne
+      - templateVersion/count
+      - templateVersion/detail
+      - templateVersion/list
+      - templateVersion/multi
+      - templateVersion/query
+      - templateVersion/queryOne
+      - templates/accessible
+      - templates/delete
+      - templates/restore
+      - templates/visibility
+  portal:
+    listener: portal
+    upstreamPrefix: portal
+    paths:
+      - my/complete
+      - my/count
+      - my/detail
+      - my/draft
+      - my/hide
+      - my/list
+      - my/start
+      - my/submit

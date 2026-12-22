@@ -459,3 +459,18 @@ message ListActiveMemberIDsReply {
   repeated string ids = 1;
   bool hasMore = 2;
 }
+
+// 按上下文租户核验点选名单。每个启用账号须有任一指定的启用身份，未指定时仅要求有启用身份。
+message ValidateActiveMembersRequest {
+  repeated string memberIDs = 1 [ (buf.validate.field).repeated = {
+    unique: true,
+    min_items: 1,
+    max_items: 100,
+    items: {string: {min_bytes: 1, max_bytes: 15}}
+  } ];
+  repeated string identityCodes = 2 [ (buf.validate.field).repeated = {
+    unique: true,
+    max_items: 100,
+    items: {string: {min_bytes: 1, max_bytes: 63}}
+  } ];
+}

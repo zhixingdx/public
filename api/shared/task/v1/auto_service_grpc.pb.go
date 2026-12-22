@@ -24,7 +24,29 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SharedTaskManage_Health_FullMethodName = "/api.shared.task.SharedTaskManage/Health"
+	SharedTaskManage_Health_FullMethodName                      = "/api.shared.task.SharedTaskManage/Health"
+	SharedTaskManage_DetailTemplate_FullMethodName              = "/api.shared.task.SharedTaskManage/DetailTemplate"
+	SharedTaskManage_MultiTemplate_FullMethodName               = "/api.shared.task.SharedTaskManage/MultiTemplate"
+	SharedTaskManage_QueryOneTemplate_FullMethodName            = "/api.shared.task.SharedTaskManage/QueryOneTemplate"
+	SharedTaskManage_QueryTemplate_FullMethodName               = "/api.shared.task.SharedTaskManage/QueryTemplate"
+	SharedTaskManage_CountTemplate_FullMethodName               = "/api.shared.task.SharedTaskManage/CountTemplate"
+	SharedTaskManage_ListTemplate_FullMethodName                = "/api.shared.task.SharedTaskManage/ListTemplate"
+	SharedTaskManage_EnableTemplate_FullMethodName              = "/api.shared.task.SharedTaskManage/EnableTemplate"
+	SharedTaskManage_DisableTemplate_FullMethodName             = "/api.shared.task.SharedTaskManage/DisableTemplate"
+	SharedTaskManage_AddTemplate_FullMethodName                 = "/api.shared.task.SharedTaskManage/AddTemplate"
+	SharedTaskManage_AddTemplateDraft_FullMethodName            = "/api.shared.task.SharedTaskManage/AddTemplateDraft"
+	SharedTaskManage_EditTemplateDraft_FullMethodName           = "/api.shared.task.SharedTaskManage/EditTemplateDraft"
+	SharedTaskManage_PublishTemplateDraft_FullMethodName        = "/api.shared.task.SharedTaskManage/PublishTemplateDraft"
+	SharedTaskManage_DelTemplateDraft_FullMethodName            = "/api.shared.task.SharedTaskManage/DelTemplateDraft"
+	SharedTaskManage_DeprecateTemplateVersion_FullMethodName    = "/api.shared.task.SharedTaskManage/DeprecateTemplateVersion"
+	SharedTaskManage_ActivateTemplateVersion_FullMethodName     = "/api.shared.task.SharedTaskManage/ActivateTemplateVersion"
+	SharedTaskManage_DetailTemplateVersion_FullMethodName       = "/api.shared.task.SharedTaskManage/DetailTemplateVersion"
+	SharedTaskManage_MultiTemplateVersion_FullMethodName        = "/api.shared.task.SharedTaskManage/MultiTemplateVersion"
+	SharedTaskManage_QueryOneTemplateVersion_FullMethodName     = "/api.shared.task.SharedTaskManage/QueryOneTemplateVersion"
+	SharedTaskManage_QueryTemplateVersion_FullMethodName        = "/api.shared.task.SharedTaskManage/QueryTemplateVersion"
+	SharedTaskManage_CountTemplateVersion_FullMethodName        = "/api.shared.task.SharedTaskManage/CountTemplateVersion"
+	SharedTaskManage_ListTemplateVersion_FullMethodName         = "/api.shared.task.SharedTaskManage/ListTemplateVersion"
+	SharedTaskManage_EditTemplateVersionMetadata_FullMethodName = "/api.shared.task.SharedTaskManage/EditTemplateVersionMetadata"
 )
 
 // SharedTaskManageClient is the client API for SharedTaskManage service.
@@ -33,6 +55,50 @@ const (
 type SharedTaskManageClient interface {
 	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
+	// 获取任务模板详情
+	DetailTemplate(ctx context.Context, in *OneTemplateRequest, opts ...grpc.CallOption) (*TemplateDetailReply, error)
+	// 获取多个任务模板详情
+	MultiTemplate(ctx context.Context, in *MultiTemplateRequest, opts ...grpc.CallOption) (*TemplateMultiReply, error)
+	// 查询单个任务模板
+	QueryOneTemplate(ctx context.Context, in *QueryTemplateRequest, opts ...grpc.CallOption) (*TemplateDetailReply, error)
+	// 查询任务模板
+	QueryTemplate(ctx context.Context, in *QueryTemplateRequest, opts ...grpc.CallOption) (*TemplateRowsReply, error)
+	// 查询任务模板数量
+	CountTemplate(ctx context.Context, in *QueryTemplateRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取任务模板列表
+	ListTemplate(ctx context.Context, in *ListTemplateRequest, opts ...grpc.CallOption) (*TemplateListReply, error)
+	// 批量启用任务模板
+	EnableTemplate(ctx context.Context, in *MultiTemplateRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 批量禁用任务模板
+	DisableTemplate(ctx context.Context, in *MultiTemplateRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 创建资源及首个草稿
+	AddTemplate(ctx context.Context, in *AddTemplateRequest, opts ...grpc.CallOption) (*TemplateDetailReply, error)
+	// 创建或克隆新草稿
+	AddTemplateDraft(ctx context.Context, in *AddTemplateDraftRequest, opts ...grpc.CallOption) (*TemplateDetailReply, error)
+	// 完整编辑当前草稿
+	EditTemplateDraft(ctx context.Context, in *EditTemplateDraftRequest, opts ...grpc.CallOption) (*TemplateDetailReply, error)
+	// 发布当前草稿
+	PublishTemplateDraft(ctx context.Context, in *PublishTemplateDraftRequest, opts ...grpc.CallOption) (*TemplateDetailReply, error)
+	// 删除当前草稿
+	DelTemplateDraft(ctx context.Context, in *DelTemplateDraftRequest, opts ...grpc.CallOption) (*TemplateDetailReply, error)
+	// 废弃历史发布版本
+	DeprecateTemplateVersion(ctx context.Context, in *OneTemplateVersionRequest, opts ...grpc.CallOption) (*TemplateDetailReply, error)
+	// 激活历史发布版本，保留原修订号和当前草稿
+	ActivateTemplateVersion(ctx context.Context, in *ActivateTemplateVersionRequest, opts ...grpc.CallOption) (*TemplateDetailReply, error)
+	// 获取模板版本详情
+	DetailTemplateVersion(ctx context.Context, in *OneTemplateVersionRequest, opts ...grpc.CallOption) (*TemplateVersionDetailReply, error)
+	// 获取多个模板版本详情
+	MultiTemplateVersion(ctx context.Context, in *MultiTemplateVersionRequest, opts ...grpc.CallOption) (*TemplateVersionMultiReply, error)
+	// 查询单个模板版本
+	QueryOneTemplateVersion(ctx context.Context, in *QueryTemplateVersionRequest, opts ...grpc.CallOption) (*TemplateVersionDetailReply, error)
+	// 查询模板版本
+	QueryTemplateVersion(ctx context.Context, in *QueryTemplateVersionRequest, opts ...grpc.CallOption) (*TemplateVersionRowsReply, error)
+	// 查询模板版本数量
+	CountTemplateVersion(ctx context.Context, in *QueryTemplateVersionRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	// 获取模板版本列表
+	ListTemplateVersion(ctx context.Context, in *ListTemplateVersionRequest, opts ...grpc.CallOption) (*TemplateVersionListReply, error)
+	// 编辑版本控制元数据
+	EditTemplateVersionMetadata(ctx context.Context, in *EditTemplateVersionMetadataRequest, opts ...grpc.CallOption) (*TemplateVersionDetailReply, error)
 }
 
 type sharedTaskManageClient struct {
@@ -53,12 +119,276 @@ func (c *sharedTaskManageClient) Health(ctx context.Context, in *emptypb.Empty, 
 	return out, nil
 }
 
+func (c *sharedTaskManageClient) DetailTemplate(ctx context.Context, in *OneTemplateRequest, opts ...grpc.CallOption) (*TemplateDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TemplateDetailReply)
+	err := c.cc.Invoke(ctx, SharedTaskManage_DetailTemplate_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManageClient) MultiTemplate(ctx context.Context, in *MultiTemplateRequest, opts ...grpc.CallOption) (*TemplateMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TemplateMultiReply)
+	err := c.cc.Invoke(ctx, SharedTaskManage_MultiTemplate_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManageClient) QueryOneTemplate(ctx context.Context, in *QueryTemplateRequest, opts ...grpc.CallOption) (*TemplateDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TemplateDetailReply)
+	err := c.cc.Invoke(ctx, SharedTaskManage_QueryOneTemplate_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManageClient) QueryTemplate(ctx context.Context, in *QueryTemplateRequest, opts ...grpc.CallOption) (*TemplateRowsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TemplateRowsReply)
+	err := c.cc.Invoke(ctx, SharedTaskManage_QueryTemplate_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManageClient) CountTemplate(ctx context.Context, in *QueryTemplateRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedTaskManage_CountTemplate_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManageClient) ListTemplate(ctx context.Context, in *ListTemplateRequest, opts ...grpc.CallOption) (*TemplateListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TemplateListReply)
+	err := c.cc.Invoke(ctx, SharedTaskManage_ListTemplate_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManageClient) EnableTemplate(ctx context.Context, in *MultiTemplateRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedTaskManage_EnableTemplate_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManageClient) DisableTemplate(ctx context.Context, in *MultiTemplateRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedTaskManage_DisableTemplate_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManageClient) AddTemplate(ctx context.Context, in *AddTemplateRequest, opts ...grpc.CallOption) (*TemplateDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TemplateDetailReply)
+	err := c.cc.Invoke(ctx, SharedTaskManage_AddTemplate_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManageClient) AddTemplateDraft(ctx context.Context, in *AddTemplateDraftRequest, opts ...grpc.CallOption) (*TemplateDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TemplateDetailReply)
+	err := c.cc.Invoke(ctx, SharedTaskManage_AddTemplateDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManageClient) EditTemplateDraft(ctx context.Context, in *EditTemplateDraftRequest, opts ...grpc.CallOption) (*TemplateDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TemplateDetailReply)
+	err := c.cc.Invoke(ctx, SharedTaskManage_EditTemplateDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManageClient) PublishTemplateDraft(ctx context.Context, in *PublishTemplateDraftRequest, opts ...grpc.CallOption) (*TemplateDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TemplateDetailReply)
+	err := c.cc.Invoke(ctx, SharedTaskManage_PublishTemplateDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManageClient) DelTemplateDraft(ctx context.Context, in *DelTemplateDraftRequest, opts ...grpc.CallOption) (*TemplateDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TemplateDetailReply)
+	err := c.cc.Invoke(ctx, SharedTaskManage_DelTemplateDraft_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManageClient) DeprecateTemplateVersion(ctx context.Context, in *OneTemplateVersionRequest, opts ...grpc.CallOption) (*TemplateDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TemplateDetailReply)
+	err := c.cc.Invoke(ctx, SharedTaskManage_DeprecateTemplateVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManageClient) ActivateTemplateVersion(ctx context.Context, in *ActivateTemplateVersionRequest, opts ...grpc.CallOption) (*TemplateDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TemplateDetailReply)
+	err := c.cc.Invoke(ctx, SharedTaskManage_ActivateTemplateVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManageClient) DetailTemplateVersion(ctx context.Context, in *OneTemplateVersionRequest, opts ...grpc.CallOption) (*TemplateVersionDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TemplateVersionDetailReply)
+	err := c.cc.Invoke(ctx, SharedTaskManage_DetailTemplateVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManageClient) MultiTemplateVersion(ctx context.Context, in *MultiTemplateVersionRequest, opts ...grpc.CallOption) (*TemplateVersionMultiReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TemplateVersionMultiReply)
+	err := c.cc.Invoke(ctx, SharedTaskManage_MultiTemplateVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManageClient) QueryOneTemplateVersion(ctx context.Context, in *QueryTemplateVersionRequest, opts ...grpc.CallOption) (*TemplateVersionDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TemplateVersionDetailReply)
+	err := c.cc.Invoke(ctx, SharedTaskManage_QueryOneTemplateVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManageClient) QueryTemplateVersion(ctx context.Context, in *QueryTemplateVersionRequest, opts ...grpc.CallOption) (*TemplateVersionRowsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TemplateVersionRowsReply)
+	err := c.cc.Invoke(ctx, SharedTaskManage_QueryTemplateVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManageClient) CountTemplateVersion(ctx context.Context, in *QueryTemplateVersionRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedTaskManage_CountTemplateVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManageClient) ListTemplateVersion(ctx context.Context, in *ListTemplateVersionRequest, opts ...grpc.CallOption) (*TemplateVersionListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TemplateVersionListReply)
+	err := c.cc.Invoke(ctx, SharedTaskManage_ListTemplateVersion_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTaskManageClient) EditTemplateVersionMetadata(ctx context.Context, in *EditTemplateVersionMetadataRequest, opts ...grpc.CallOption) (*TemplateVersionDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TemplateVersionDetailReply)
+	err := c.cc.Invoke(ctx, SharedTaskManage_EditTemplateVersionMetadata_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedTaskManageServer is the server API for SharedTaskManage service.
 // All implementations must embed UnimplementedSharedTaskManageServer
 // for forward compatibility.
 type SharedTaskManageServer interface {
 	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
+	// 获取任务模板详情
+	DetailTemplate(context.Context, *OneTemplateRequest) (*TemplateDetailReply, error)
+	// 获取多个任务模板详情
+	MultiTemplate(context.Context, *MultiTemplateRequest) (*TemplateMultiReply, error)
+	// 查询单个任务模板
+	QueryOneTemplate(context.Context, *QueryTemplateRequest) (*TemplateDetailReply, error)
+	// 查询任务模板
+	QueryTemplate(context.Context, *QueryTemplateRequest) (*TemplateRowsReply, error)
+	// 查询任务模板数量
+	CountTemplate(context.Context, *QueryTemplateRequest) (*v1.BigNum, error)
+	// 获取任务模板列表
+	ListTemplate(context.Context, *ListTemplateRequest) (*TemplateListReply, error)
+	// 批量启用任务模板
+	EnableTemplate(context.Context, *MultiTemplateRequest) (*v1.BigNum, error)
+	// 批量禁用任务模板
+	DisableTemplate(context.Context, *MultiTemplateRequest) (*v1.BigNum, error)
+	// 创建资源及首个草稿
+	AddTemplate(context.Context, *AddTemplateRequest) (*TemplateDetailReply, error)
+	// 创建或克隆新草稿
+	AddTemplateDraft(context.Context, *AddTemplateDraftRequest) (*TemplateDetailReply, error)
+	// 完整编辑当前草稿
+	EditTemplateDraft(context.Context, *EditTemplateDraftRequest) (*TemplateDetailReply, error)
+	// 发布当前草稿
+	PublishTemplateDraft(context.Context, *PublishTemplateDraftRequest) (*TemplateDetailReply, error)
+	// 删除当前草稿
+	DelTemplateDraft(context.Context, *DelTemplateDraftRequest) (*TemplateDetailReply, error)
+	// 废弃历史发布版本
+	DeprecateTemplateVersion(context.Context, *OneTemplateVersionRequest) (*TemplateDetailReply, error)
+	// 激活历史发布版本，保留原修订号和当前草稿
+	ActivateTemplateVersion(context.Context, *ActivateTemplateVersionRequest) (*TemplateDetailReply, error)
+	// 获取模板版本详情
+	DetailTemplateVersion(context.Context, *OneTemplateVersionRequest) (*TemplateVersionDetailReply, error)
+	// 获取多个模板版本详情
+	MultiTemplateVersion(context.Context, *MultiTemplateVersionRequest) (*TemplateVersionMultiReply, error)
+	// 查询单个模板版本
+	QueryOneTemplateVersion(context.Context, *QueryTemplateVersionRequest) (*TemplateVersionDetailReply, error)
+	// 查询模板版本
+	QueryTemplateVersion(context.Context, *QueryTemplateVersionRequest) (*TemplateVersionRowsReply, error)
+	// 查询模板版本数量
+	CountTemplateVersion(context.Context, *QueryTemplateVersionRequest) (*v1.BigNum, error)
+	// 获取模板版本列表
+	ListTemplateVersion(context.Context, *ListTemplateVersionRequest) (*TemplateVersionListReply, error)
+	// 编辑版本控制元数据
+	EditTemplateVersionMetadata(context.Context, *EditTemplateVersionMetadataRequest) (*TemplateVersionDetailReply, error)
 	mustEmbedUnimplementedSharedTaskManageServer()
 }
 
@@ -71,6 +401,72 @@ type UnimplementedSharedTaskManageServer struct{}
 
 func (UnimplementedSharedTaskManageServer) Health(context.Context, *emptypb.Empty) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method Health not implemented")
+}
+func (UnimplementedSharedTaskManageServer) DetailTemplate(context.Context, *OneTemplateRequest) (*TemplateDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailTemplate not implemented")
+}
+func (UnimplementedSharedTaskManageServer) MultiTemplate(context.Context, *MultiTemplateRequest) (*TemplateMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MultiTemplate not implemented")
+}
+func (UnimplementedSharedTaskManageServer) QueryOneTemplate(context.Context, *QueryTemplateRequest) (*TemplateDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryOneTemplate not implemented")
+}
+func (UnimplementedSharedTaskManageServer) QueryTemplate(context.Context, *QueryTemplateRequest) (*TemplateRowsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryTemplate not implemented")
+}
+func (UnimplementedSharedTaskManageServer) CountTemplate(context.Context, *QueryTemplateRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountTemplate not implemented")
+}
+func (UnimplementedSharedTaskManageServer) ListTemplate(context.Context, *ListTemplateRequest) (*TemplateListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListTemplate not implemented")
+}
+func (UnimplementedSharedTaskManageServer) EnableTemplate(context.Context, *MultiTemplateRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method EnableTemplate not implemented")
+}
+func (UnimplementedSharedTaskManageServer) DisableTemplate(context.Context, *MultiTemplateRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method DisableTemplate not implemented")
+}
+func (UnimplementedSharedTaskManageServer) AddTemplate(context.Context, *AddTemplateRequest) (*TemplateDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddTemplate not implemented")
+}
+func (UnimplementedSharedTaskManageServer) AddTemplateDraft(context.Context, *AddTemplateDraftRequest) (*TemplateDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddTemplateDraft not implemented")
+}
+func (UnimplementedSharedTaskManageServer) EditTemplateDraft(context.Context, *EditTemplateDraftRequest) (*TemplateDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditTemplateDraft not implemented")
+}
+func (UnimplementedSharedTaskManageServer) PublishTemplateDraft(context.Context, *PublishTemplateDraftRequest) (*TemplateDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method PublishTemplateDraft not implemented")
+}
+func (UnimplementedSharedTaskManageServer) DelTemplateDraft(context.Context, *DelTemplateDraftRequest) (*TemplateDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DelTemplateDraft not implemented")
+}
+func (UnimplementedSharedTaskManageServer) DeprecateTemplateVersion(context.Context, *OneTemplateVersionRequest) (*TemplateDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeprecateTemplateVersion not implemented")
+}
+func (UnimplementedSharedTaskManageServer) ActivateTemplateVersion(context.Context, *ActivateTemplateVersionRequest) (*TemplateDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ActivateTemplateVersion not implemented")
+}
+func (UnimplementedSharedTaskManageServer) DetailTemplateVersion(context.Context, *OneTemplateVersionRequest) (*TemplateVersionDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailTemplateVersion not implemented")
+}
+func (UnimplementedSharedTaskManageServer) MultiTemplateVersion(context.Context, *MultiTemplateVersionRequest) (*TemplateVersionMultiReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MultiTemplateVersion not implemented")
+}
+func (UnimplementedSharedTaskManageServer) QueryOneTemplateVersion(context.Context, *QueryTemplateVersionRequest) (*TemplateVersionDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryOneTemplateVersion not implemented")
+}
+func (UnimplementedSharedTaskManageServer) QueryTemplateVersion(context.Context, *QueryTemplateVersionRequest) (*TemplateVersionRowsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryTemplateVersion not implemented")
+}
+func (UnimplementedSharedTaskManageServer) CountTemplateVersion(context.Context, *QueryTemplateVersionRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method CountTemplateVersion not implemented")
+}
+func (UnimplementedSharedTaskManageServer) ListTemplateVersion(context.Context, *ListTemplateVersionRequest) (*TemplateVersionListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListTemplateVersion not implemented")
+}
+func (UnimplementedSharedTaskManageServer) EditTemplateVersionMetadata(context.Context, *EditTemplateVersionMetadataRequest) (*TemplateVersionDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method EditTemplateVersionMetadata not implemented")
 }
 func (UnimplementedSharedTaskManageServer) mustEmbedUnimplementedSharedTaskManageServer() {}
 func (UnimplementedSharedTaskManageServer) testEmbeddedByValue()                          {}
@@ -111,6 +507,402 @@ func _SharedTaskManage_Health_Handler(srv interface{}, ctx context.Context, dec 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedTaskManage_DetailTemplate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneTemplateRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManageServer).DetailTemplate(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManage_DetailTemplate_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManageServer).DetailTemplate(ctx, req.(*OneTemplateRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManage_MultiTemplate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiTemplateRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManageServer).MultiTemplate(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManage_MultiTemplate_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManageServer).MultiTemplate(ctx, req.(*MultiTemplateRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManage_QueryOneTemplate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryTemplateRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManageServer).QueryOneTemplate(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManage_QueryOneTemplate_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManageServer).QueryOneTemplate(ctx, req.(*QueryTemplateRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManage_QueryTemplate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryTemplateRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManageServer).QueryTemplate(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManage_QueryTemplate_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManageServer).QueryTemplate(ctx, req.(*QueryTemplateRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManage_CountTemplate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryTemplateRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManageServer).CountTemplate(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManage_CountTemplate_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManageServer).CountTemplate(ctx, req.(*QueryTemplateRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManage_ListTemplate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListTemplateRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManageServer).ListTemplate(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManage_ListTemplate_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManageServer).ListTemplate(ctx, req.(*ListTemplateRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManage_EnableTemplate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiTemplateRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManageServer).EnableTemplate(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManage_EnableTemplate_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManageServer).EnableTemplate(ctx, req.(*MultiTemplateRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManage_DisableTemplate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiTemplateRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManageServer).DisableTemplate(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManage_DisableTemplate_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManageServer).DisableTemplate(ctx, req.(*MultiTemplateRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManage_AddTemplate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddTemplateRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManageServer).AddTemplate(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManage_AddTemplate_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManageServer).AddTemplate(ctx, req.(*AddTemplateRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManage_AddTemplateDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddTemplateDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManageServer).AddTemplateDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManage_AddTemplateDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManageServer).AddTemplateDraft(ctx, req.(*AddTemplateDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManage_EditTemplateDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditTemplateDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManageServer).EditTemplateDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManage_EditTemplateDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManageServer).EditTemplateDraft(ctx, req.(*EditTemplateDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManage_PublishTemplateDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PublishTemplateDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManageServer).PublishTemplateDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManage_PublishTemplateDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManageServer).PublishTemplateDraft(ctx, req.(*PublishTemplateDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManage_DelTemplateDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DelTemplateDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManageServer).DelTemplateDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManage_DelTemplateDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManageServer).DelTemplateDraft(ctx, req.(*DelTemplateDraftRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManage_DeprecateTemplateVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneTemplateVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManageServer).DeprecateTemplateVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManage_DeprecateTemplateVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManageServer).DeprecateTemplateVersion(ctx, req.(*OneTemplateVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManage_ActivateTemplateVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ActivateTemplateVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManageServer).ActivateTemplateVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManage_ActivateTemplateVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManageServer).ActivateTemplateVersion(ctx, req.(*ActivateTemplateVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManage_DetailTemplateVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneTemplateVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManageServer).DetailTemplateVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManage_DetailTemplateVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManageServer).DetailTemplateVersion(ctx, req.(*OneTemplateVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManage_MultiTemplateVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MultiTemplateVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManageServer).MultiTemplateVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManage_MultiTemplateVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManageServer).MultiTemplateVersion(ctx, req.(*MultiTemplateVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManage_QueryOneTemplateVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryTemplateVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManageServer).QueryOneTemplateVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManage_QueryOneTemplateVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManageServer).QueryOneTemplateVersion(ctx, req.(*QueryTemplateVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManage_QueryTemplateVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryTemplateVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManageServer).QueryTemplateVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManage_QueryTemplateVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManageServer).QueryTemplateVersion(ctx, req.(*QueryTemplateVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManage_CountTemplateVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QueryTemplateVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManageServer).CountTemplateVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManage_CountTemplateVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManageServer).CountTemplateVersion(ctx, req.(*QueryTemplateVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManage_ListTemplateVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListTemplateVersionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManageServer).ListTemplateVersion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManage_ListTemplateVersion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManageServer).ListTemplateVersion(ctx, req.(*ListTemplateVersionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTaskManage_EditTemplateVersionMetadata_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditTemplateVersionMetadataRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTaskManageServer).EditTemplateVersionMetadata(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTaskManage_EditTemplateVersionMetadata_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTaskManageServer).EditTemplateVersionMetadata(ctx, req.(*EditTemplateVersionMetadataRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedTaskManage_ServiceDesc is the grpc.ServiceDesc for SharedTaskManage service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -121,6 +913,94 @@ var SharedTaskManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Health",
 			Handler:    _SharedTaskManage_Health_Handler,
+		},
+		{
+			MethodName: "DetailTemplate",
+			Handler:    _SharedTaskManage_DetailTemplate_Handler,
+		},
+		{
+			MethodName: "MultiTemplate",
+			Handler:    _SharedTaskManage_MultiTemplate_Handler,
+		},
+		{
+			MethodName: "QueryOneTemplate",
+			Handler:    _SharedTaskManage_QueryOneTemplate_Handler,
+		},
+		{
+			MethodName: "QueryTemplate",
+			Handler:    _SharedTaskManage_QueryTemplate_Handler,
+		},
+		{
+			MethodName: "CountTemplate",
+			Handler:    _SharedTaskManage_CountTemplate_Handler,
+		},
+		{
+			MethodName: "ListTemplate",
+			Handler:    _SharedTaskManage_ListTemplate_Handler,
+		},
+		{
+			MethodName: "EnableTemplate",
+			Handler:    _SharedTaskManage_EnableTemplate_Handler,
+		},
+		{
+			MethodName: "DisableTemplate",
+			Handler:    _SharedTaskManage_DisableTemplate_Handler,
+		},
+		{
+			MethodName: "AddTemplate",
+			Handler:    _SharedTaskManage_AddTemplate_Handler,
+		},
+		{
+			MethodName: "AddTemplateDraft",
+			Handler:    _SharedTaskManage_AddTemplateDraft_Handler,
+		},
+		{
+			MethodName: "EditTemplateDraft",
+			Handler:    _SharedTaskManage_EditTemplateDraft_Handler,
+		},
+		{
+			MethodName: "PublishTemplateDraft",
+			Handler:    _SharedTaskManage_PublishTemplateDraft_Handler,
+		},
+		{
+			MethodName: "DelTemplateDraft",
+			Handler:    _SharedTaskManage_DelTemplateDraft_Handler,
+		},
+		{
+			MethodName: "DeprecateTemplateVersion",
+			Handler:    _SharedTaskManage_DeprecateTemplateVersion_Handler,
+		},
+		{
+			MethodName: "ActivateTemplateVersion",
+			Handler:    _SharedTaskManage_ActivateTemplateVersion_Handler,
+		},
+		{
+			MethodName: "DetailTemplateVersion",
+			Handler:    _SharedTaskManage_DetailTemplateVersion_Handler,
+		},
+		{
+			MethodName: "MultiTemplateVersion",
+			Handler:    _SharedTaskManage_MultiTemplateVersion_Handler,
+		},
+		{
+			MethodName: "QueryOneTemplateVersion",
+			Handler:    _SharedTaskManage_QueryOneTemplateVersion_Handler,
+		},
+		{
+			MethodName: "QueryTemplateVersion",
+			Handler:    _SharedTaskManage_QueryTemplateVersion_Handler,
+		},
+		{
+			MethodName: "CountTemplateVersion",
+			Handler:    _SharedTaskManage_CountTemplateVersion_Handler,
+		},
+		{
+			MethodName: "ListTemplateVersion",
+			Handler:    _SharedTaskManage_ListTemplateVersion_Handler,
+		},
+		{
+			MethodName: "EditTemplateVersionMetadata",
+			Handler:    _SharedTaskManage_EditTemplateVersionMetadata_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -451,7 +451,9 @@ VALUES ('lcl-mbr-east','tw-local-east',1,'{verifier}',NOW(),NOW(),'member-east',
        ('lcl-mbr-west','tw-local-west',1,'{verifier}',NOW(),NOW(),'member-west',1)
 ON DUPLICATE KEY UPDATE password=VALUES(password),`switch`=1,verified=1;
 INSERT INTO shared_member.identities (id,tenant_id,`switch`,create_time,update_time,code,nickname,bio,source,member_id)
-VALUES ('lcl-id-east1','tw-local-east',1,NOW(),NOW(),'student','华东学员','','system','lcl-mbr-east'),
+VALUES ('lcl-id-east0','tw-local-east',1,NOW(),NOW(),'default','华东成员','','system','lcl-mbr-east'),
+       ('lcl-id-west0','tw-local-west',1,NOW(),NOW(),'default','西部成员','','system','lcl-mbr-west'),
+       ('lcl-id-east1','tw-local-east',1,NOW(),NOW(),'student','华东学员','','system','lcl-mbr-east'),
        ('lcl-id-east2','tw-local-east',1,NOW(),NOW(),'creator','华东创作者','','system','lcl-mbr-east'),
        ('lcl-id-west1','tw-local-west',1,NOW(),NOW(),'student','西部学员','','system','lcl-mbr-west')
 ON DUPLICATE KEY UPDATE `switch`=1,nickname=VALUES(nickname);
@@ -463,7 +465,7 @@ def build_clean_sql():
     """仅按主键清理 local-seed 写入的 lcl-* 与 tw-admin-* 验收账号，保留 demo.py 与用户原有数据。"""
     return {
         "member": (
-            "DELETE FROM shared_member.identities WHERE id IN ('lcl-id-east1','lcl-id-east2','lcl-id-west1');\n"
+            "DELETE FROM shared_member.identities WHERE id IN ('lcl-id-east0','lcl-id-west0','lcl-id-east1','lcl-id-east2','lcl-id-west1');\n"
             "DELETE FROM shared_member.members WHERE id IN ('lcl-mbr-east','lcl-mbr-west');\n"
             "DELETE FROM shared_member.auths WHERE id IN ('lcl-auth-east','lcl-auth-west');"
         ),

@@ -19,19 +19,103 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
+const OperationSharedTaskManageActivateTemplateVersion = "/api.shared.task.SharedTaskManage/ActivateTemplateVersion"
+const OperationSharedTaskManageAddTemplate = "/api.shared.task.SharedTaskManage/AddTemplate"
+const OperationSharedTaskManageAddTemplateDraft = "/api.shared.task.SharedTaskManage/AddTemplateDraft"
+const OperationSharedTaskManageCountTemplate = "/api.shared.task.SharedTaskManage/CountTemplate"
+const OperationSharedTaskManageCountTemplateVersion = "/api.shared.task.SharedTaskManage/CountTemplateVersion"
+const OperationSharedTaskManageDelTemplateDraft = "/api.shared.task.SharedTaskManage/DelTemplateDraft"
+const OperationSharedTaskManageDeprecateTemplateVersion = "/api.shared.task.SharedTaskManage/DeprecateTemplateVersion"
+const OperationSharedTaskManageDetailTemplate = "/api.shared.task.SharedTaskManage/DetailTemplate"
+const OperationSharedTaskManageDetailTemplateVersion = "/api.shared.task.SharedTaskManage/DetailTemplateVersion"
+const OperationSharedTaskManageDisableTemplate = "/api.shared.task.SharedTaskManage/DisableTemplate"
+const OperationSharedTaskManageEditTemplateDraft = "/api.shared.task.SharedTaskManage/EditTemplateDraft"
+const OperationSharedTaskManageEnableTemplate = "/api.shared.task.SharedTaskManage/EnableTemplate"
 const OperationSharedTaskManageHealth = "/api.shared.task.SharedTaskManage/Health"
+const OperationSharedTaskManageListTemplate = "/api.shared.task.SharedTaskManage/ListTemplate"
+const OperationSharedTaskManageListTemplateVersion = "/api.shared.task.SharedTaskManage/ListTemplateVersion"
+const OperationSharedTaskManageMultiTemplate = "/api.shared.task.SharedTaskManage/MultiTemplate"
+const OperationSharedTaskManageMultiTemplateVersion = "/api.shared.task.SharedTaskManage/MultiTemplateVersion"
+const OperationSharedTaskManagePublishTemplateDraft = "/api.shared.task.SharedTaskManage/PublishTemplateDraft"
+const OperationSharedTaskManageQueryOneTemplate = "/api.shared.task.SharedTaskManage/QueryOneTemplate"
+const OperationSharedTaskManageQueryOneTemplateVersion = "/api.shared.task.SharedTaskManage/QueryOneTemplateVersion"
+const OperationSharedTaskManageQueryTemplate = "/api.shared.task.SharedTaskManage/QueryTemplate"
+const OperationSharedTaskManageQueryTemplateVersion = "/api.shared.task.SharedTaskManage/QueryTemplateVersion"
 
 type SharedTaskManageHTTPServer interface {
+	// ActivateTemplateVersion 激活历史发布版本，保留原修订号和当前草稿
+	ActivateTemplateVersion(context.Context, *ActivateTemplateVersionRequest) (*TemplateDetailReply, error)
+	// AddTemplate 创建资源及首个草稿
+	AddTemplate(context.Context, *AddTemplateRequest) (*TemplateDetailReply, error)
+	// AddTemplateDraft 创建或克隆新草稿
+	AddTemplateDraft(context.Context, *AddTemplateDraftRequest) (*TemplateDetailReply, error)
+	// CountTemplate 查询任务模板数量
+	CountTemplate(context.Context, *QueryTemplateRequest) (*v1.BigNum, error)
+	// CountTemplateVersion 查询模板版本数量
+	CountTemplateVersion(context.Context, *QueryTemplateVersionRequest) (*v1.BigNum, error)
+	// DelTemplateDraft 删除当前草稿
+	DelTemplateDraft(context.Context, *DelTemplateDraftRequest) (*TemplateDetailReply, error)
+	// DeprecateTemplateVersion 废弃历史发布版本
+	DeprecateTemplateVersion(context.Context, *OneTemplateVersionRequest) (*TemplateDetailReply, error)
+	// DetailTemplate 获取任务模板详情
+	DetailTemplate(context.Context, *OneTemplateRequest) (*TemplateDetailReply, error)
+	// DetailTemplateVersion 获取模板版本详情
+	DetailTemplateVersion(context.Context, *OneTemplateVersionRequest) (*TemplateVersionDetailReply, error)
+	// DisableTemplate 批量禁用任务模板
+	DisableTemplate(context.Context, *MultiTemplateRequest) (*v1.BigNum, error)
+	// EditTemplateDraft 完整编辑当前草稿
+	EditTemplateDraft(context.Context, *EditTemplateDraftRequest) (*TemplateDetailReply, error)
+	// EnableTemplate 批量启用任务模板
+	EnableTemplate(context.Context, *MultiTemplateRequest) (*v1.BigNum, error)
 	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
+	// ListTemplate 获取任务模板列表
+	ListTemplate(context.Context, *ListTemplateRequest) (*TemplateListReply, error)
+	// ListTemplateVersion 获取模板版本列表
+	ListTemplateVersion(context.Context, *ListTemplateVersionRequest) (*TemplateVersionListReply, error)
+	// MultiTemplate 获取多个任务模板详情
+	MultiTemplate(context.Context, *MultiTemplateRequest) (*TemplateMultiReply, error)
+	// MultiTemplateVersion 获取多个模板版本详情
+	MultiTemplateVersion(context.Context, *MultiTemplateVersionRequest) (*TemplateVersionMultiReply, error)
+	// PublishTemplateDraft 发布当前草稿
+	PublishTemplateDraft(context.Context, *PublishTemplateDraftRequest) (*TemplateDetailReply, error)
+	// QueryOneTemplate 查询单个任务模板
+	QueryOneTemplate(context.Context, *QueryTemplateRequest) (*TemplateDetailReply, error)
+	// QueryOneTemplateVersion 查询单个模板版本
+	QueryOneTemplateVersion(context.Context, *QueryTemplateVersionRequest) (*TemplateVersionDetailReply, error)
+	// QueryTemplate 查询任务模板
+	QueryTemplate(context.Context, *QueryTemplateRequest) (*TemplateRowsReply, error)
+	// QueryTemplateVersion 查询模板版本
+	QueryTemplateVersion(context.Context, *QueryTemplateVersionRequest) (*TemplateVersionRowsReply, error)
 }
 
 func RegisterSharedTaskManageHTTPServer(s *http.Server, srv SharedTaskManageHTTPServer) {
 	r := s.Route("/")
-	r.Handle("GET", "/api/shared/task/manage/health", _SharedTaskManage_Health0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/task/manage/health", _SharedTaskManage_Health1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/task/manage/template/detail", _SharedTaskManage_DetailTemplate0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/task/manage/template/multi", _SharedTaskManage_MultiTemplate0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/template/queryOne", _SharedTaskManage_QueryOneTemplate0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/template/query", _SharedTaskManage_QueryTemplate0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/template/count", _SharedTaskManage_CountTemplate0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/template/list", _SharedTaskManage_ListTemplate0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/template/enable", _SharedTaskManage_EnableTemplate0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/template/disable", _SharedTaskManage_DisableTemplate0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/template/add", _SharedTaskManage_AddTemplate0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/template/addDraft", _SharedTaskManage_AddTemplateDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/template/editDraft", _SharedTaskManage_EditTemplateDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/template/publishDraft", _SharedTaskManage_PublishTemplateDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/template/delDraft", _SharedTaskManage_DelTemplateDraft0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/template/deprecateVersion", _SharedTaskManage_DeprecateTemplateVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/template/activateVersion", _SharedTaskManage_ActivateTemplateVersion0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/task/manage/templateVersion/detail", _SharedTaskManage_DetailTemplateVersion0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/task/manage/templateVersion/multi", _SharedTaskManage_MultiTemplateVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/templateVersion/queryOne", _SharedTaskManage_QueryOneTemplateVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/templateVersion/query", _SharedTaskManage_QueryTemplateVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/templateVersion/count", _SharedTaskManage_CountTemplateVersion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/templateVersion/list", _SharedTaskManage_ListTemplateVersion0_HTTP_Handler(srv))
 }
 
-func _SharedTaskManage_Health0_HTTP_Handler(srv SharedTaskManageHTTPServer) func(ctx http.Context) error {
+func _SharedTaskManage_Health1_HTTP_Handler(srv SharedTaskManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in emptypb.Empty
 		if err := ctx.BindQuery(&in); err != nil {
@@ -50,9 +134,450 @@ func _SharedTaskManage_Health0_HTTP_Handler(srv SharedTaskManageHTTPServer) func
 	}
 }
 
+func _SharedTaskManage_DetailTemplate0_HTTP_Handler(srv SharedTaskManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneTemplateRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTaskManageDetailTemplate)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailTemplate(ctx, req.(*OneTemplateRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TemplateDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTaskManage_MultiTemplate0_HTTP_Handler(srv SharedTaskManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiTemplateRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTaskManageMultiTemplate)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MultiTemplate(ctx, req.(*MultiTemplateRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TemplateMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTaskManage_QueryOneTemplate0_HTTP_Handler(srv SharedTaskManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryTemplateRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTaskManageQueryOneTemplate)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryOneTemplate(ctx, req.(*QueryTemplateRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TemplateDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTaskManage_QueryTemplate0_HTTP_Handler(srv SharedTaskManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryTemplateRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTaskManageQueryTemplate)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryTemplate(ctx, req.(*QueryTemplateRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TemplateRowsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTaskManage_CountTemplate0_HTTP_Handler(srv SharedTaskManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryTemplateRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTaskManageCountTemplate)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CountTemplate(ctx, req.(*QueryTemplateRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTaskManage_ListTemplate0_HTTP_Handler(srv SharedTaskManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListTemplateRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTaskManageListTemplate)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListTemplate(ctx, req.(*ListTemplateRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TemplateListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTaskManage_EnableTemplate0_HTTP_Handler(srv SharedTaskManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiTemplateRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTaskManageEnableTemplate)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EnableTemplate(ctx, req.(*MultiTemplateRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTaskManage_DisableTemplate0_HTTP_Handler(srv SharedTaskManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiTemplateRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTaskManageDisableTemplate)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DisableTemplate(ctx, req.(*MultiTemplateRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTaskManage_AddTemplate0_HTTP_Handler(srv SharedTaskManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddTemplateRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTaskManageAddTemplate)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddTemplate(ctx, req.(*AddTemplateRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TemplateDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTaskManage_AddTemplateDraft0_HTTP_Handler(srv SharedTaskManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AddTemplateDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTaskManageAddTemplateDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AddTemplateDraft(ctx, req.(*AddTemplateDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TemplateDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTaskManage_EditTemplateDraft0_HTTP_Handler(srv SharedTaskManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EditTemplateDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTaskManageEditTemplateDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EditTemplateDraft(ctx, req.(*EditTemplateDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TemplateDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTaskManage_PublishTemplateDraft0_HTTP_Handler(srv SharedTaskManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PublishTemplateDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTaskManagePublishTemplateDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PublishTemplateDraft(ctx, req.(*PublishTemplateDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TemplateDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTaskManage_DelTemplateDraft0_HTTP_Handler(srv SharedTaskManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DelTemplateDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTaskManageDelTemplateDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DelTemplateDraft(ctx, req.(*DelTemplateDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TemplateDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTaskManage_DeprecateTemplateVersion0_HTTP_Handler(srv SharedTaskManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneTemplateVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTaskManageDeprecateTemplateVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DeprecateTemplateVersion(ctx, req.(*OneTemplateVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TemplateDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTaskManage_ActivateTemplateVersion0_HTTP_Handler(srv SharedTaskManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ActivateTemplateVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTaskManageActivateTemplateVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ActivateTemplateVersion(ctx, req.(*ActivateTemplateVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TemplateDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTaskManage_DetailTemplateVersion0_HTTP_Handler(srv SharedTaskManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneTemplateVersionRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTaskManageDetailTemplateVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailTemplateVersion(ctx, req.(*OneTemplateVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TemplateVersionDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTaskManage_MultiTemplateVersion0_HTTP_Handler(srv SharedTaskManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MultiTemplateVersionRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTaskManageMultiTemplateVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MultiTemplateVersion(ctx, req.(*MultiTemplateVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TemplateVersionMultiReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTaskManage_QueryOneTemplateVersion0_HTTP_Handler(srv SharedTaskManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryTemplateVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTaskManageQueryOneTemplateVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryOneTemplateVersion(ctx, req.(*QueryTemplateVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TemplateVersionDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTaskManage_QueryTemplateVersion0_HTTP_Handler(srv SharedTaskManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryTemplateVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTaskManageQueryTemplateVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.QueryTemplateVersion(ctx, req.(*QueryTemplateVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TemplateVersionRowsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTaskManage_CountTemplateVersion0_HTTP_Handler(srv SharedTaskManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryTemplateVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTaskManageCountTemplateVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CountTemplateVersion(ctx, req.(*QueryTemplateVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTaskManage_ListTemplateVersion0_HTTP_Handler(srv SharedTaskManageHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListTemplateVersionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTaskManageListTemplateVersion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListTemplateVersion(ctx, req.(*ListTemplateVersionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TemplateVersionListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
 type SharedTaskManageHTTPClient interface {
+	// ActivateTemplateVersion 激活历史发布版本，保留原修订号和当前草稿
+	ActivateTemplateVersion(ctx context.Context, req *ActivateTemplateVersionRequest, opts ...http.CallOption) (rsp *TemplateDetailReply, err error)
+	// AddTemplate 创建资源及首个草稿
+	AddTemplate(ctx context.Context, req *AddTemplateRequest, opts ...http.CallOption) (rsp *TemplateDetailReply, err error)
+	// AddTemplateDraft 创建或克隆新草稿
+	AddTemplateDraft(ctx context.Context, req *AddTemplateDraftRequest, opts ...http.CallOption) (rsp *TemplateDetailReply, err error)
+	// CountTemplate 查询任务模板数量
+	CountTemplate(ctx context.Context, req *QueryTemplateRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// CountTemplateVersion 查询模板版本数量
+	CountTemplateVersion(ctx context.Context, req *QueryTemplateVersionRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// DelTemplateDraft 删除当前草稿
+	DelTemplateDraft(ctx context.Context, req *DelTemplateDraftRequest, opts ...http.CallOption) (rsp *TemplateDetailReply, err error)
+	// DeprecateTemplateVersion 废弃历史发布版本
+	DeprecateTemplateVersion(ctx context.Context, req *OneTemplateVersionRequest, opts ...http.CallOption) (rsp *TemplateDetailReply, err error)
+	// DetailTemplate 获取任务模板详情
+	DetailTemplate(ctx context.Context, req *OneTemplateRequest, opts ...http.CallOption) (rsp *TemplateDetailReply, err error)
+	// DetailTemplateVersion 获取模板版本详情
+	DetailTemplateVersion(ctx context.Context, req *OneTemplateVersionRequest, opts ...http.CallOption) (rsp *TemplateVersionDetailReply, err error)
+	// DisableTemplate 批量禁用任务模板
+	DisableTemplate(ctx context.Context, req *MultiTemplateRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// EditTemplateDraft 完整编辑当前草稿
+	EditTemplateDraft(ctx context.Context, req *EditTemplateDraftRequest, opts ...http.CallOption) (rsp *TemplateDetailReply, err error)
+	// EnableTemplate 批量启用任务模板
+	EnableTemplate(ctx context.Context, req *MultiTemplateRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	// ListTemplate 获取任务模板列表
+	ListTemplate(ctx context.Context, req *ListTemplateRequest, opts ...http.CallOption) (rsp *TemplateListReply, err error)
+	// ListTemplateVersion 获取模板版本列表
+	ListTemplateVersion(ctx context.Context, req *ListTemplateVersionRequest, opts ...http.CallOption) (rsp *TemplateVersionListReply, err error)
+	// MultiTemplate 获取多个任务模板详情
+	MultiTemplate(ctx context.Context, req *MultiTemplateRequest, opts ...http.CallOption) (rsp *TemplateMultiReply, err error)
+	// MultiTemplateVersion 获取多个模板版本详情
+	MultiTemplateVersion(ctx context.Context, req *MultiTemplateVersionRequest, opts ...http.CallOption) (rsp *TemplateVersionMultiReply, err error)
+	// PublishTemplateDraft 发布当前草稿
+	PublishTemplateDraft(ctx context.Context, req *PublishTemplateDraftRequest, opts ...http.CallOption) (rsp *TemplateDetailReply, err error)
+	// QueryOneTemplate 查询单个任务模板
+	QueryOneTemplate(ctx context.Context, req *QueryTemplateRequest, opts ...http.CallOption) (rsp *TemplateDetailReply, err error)
+	// QueryOneTemplateVersion 查询单个模板版本
+	QueryOneTemplateVersion(ctx context.Context, req *QueryTemplateVersionRequest, opts ...http.CallOption) (rsp *TemplateVersionDetailReply, err error)
+	// QueryTemplate 查询任务模板
+	QueryTemplate(ctx context.Context, req *QueryTemplateRequest, opts ...http.CallOption) (rsp *TemplateRowsReply, err error)
+	// QueryTemplateVersion 查询模板版本
+	QueryTemplateVersion(ctx context.Context, req *QueryTemplateVersionRequest, opts ...http.CallOption) (rsp *TemplateVersionRowsReply, err error)
 }
 
 type SharedTaskManageHTTPClientImpl struct {
@@ -61,6 +586,220 @@ type SharedTaskManageHTTPClientImpl struct {
 
 func NewSharedTaskManageHTTPClient(client *http.Client) SharedTaskManageHTTPClient {
 	return &SharedTaskManageHTTPClientImpl{client}
+}
+
+// ActivateTemplateVersion 激活历史发布版本，保留原修订号和当前草稿
+func (c *SharedTaskManageHTTPClientImpl) ActivateTemplateVersion(ctx context.Context, in *ActivateTemplateVersionRequest, opts ...http.CallOption) (*TemplateDetailReply, error) {
+	var out TemplateDetailReply
+	pattern := "/api/shared/task/manage/template/activateVersion"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTaskManageActivateTemplateVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddTemplate 创建资源及首个草稿
+func (c *SharedTaskManageHTTPClientImpl) AddTemplate(ctx context.Context, in *AddTemplateRequest, opts ...http.CallOption) (*TemplateDetailReply, error) {
+	var out TemplateDetailReply
+	pattern := "/api/shared/task/manage/template/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTaskManageAddTemplate),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AddTemplateDraft 创建或克隆新草稿
+func (c *SharedTaskManageHTTPClientImpl) AddTemplateDraft(ctx context.Context, in *AddTemplateDraftRequest, opts ...http.CallOption) (*TemplateDetailReply, error) {
+	var out TemplateDetailReply
+	pattern := "/api/shared/task/manage/template/addDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTaskManageAddTemplateDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CountTemplate 查询任务模板数量
+func (c *SharedTaskManageHTTPClientImpl) CountTemplate(ctx context.Context, in *QueryTemplateRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/task/manage/template/count"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTaskManageCountTemplate),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CountTemplateVersion 查询模板版本数量
+func (c *SharedTaskManageHTTPClientImpl) CountTemplateVersion(ctx context.Context, in *QueryTemplateVersionRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/task/manage/templateVersion/count"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTaskManageCountTemplateVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DelTemplateDraft 删除当前草稿
+func (c *SharedTaskManageHTTPClientImpl) DelTemplateDraft(ctx context.Context, in *DelTemplateDraftRequest, opts ...http.CallOption) (*TemplateDetailReply, error) {
+	var out TemplateDetailReply
+	pattern := "/api/shared/task/manage/template/delDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTaskManageDelTemplateDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DeprecateTemplateVersion 废弃历史发布版本
+func (c *SharedTaskManageHTTPClientImpl) DeprecateTemplateVersion(ctx context.Context, in *OneTemplateVersionRequest, opts ...http.CallOption) (*TemplateDetailReply, error) {
+	var out TemplateDetailReply
+	pattern := "/api/shared/task/manage/template/deprecateVersion"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTaskManageDeprecateTemplateVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailTemplate 获取任务模板详情
+func (c *SharedTaskManageHTTPClientImpl) DetailTemplate(ctx context.Context, in *OneTemplateRequest, opts ...http.CallOption) (*TemplateDetailReply, error) {
+	var out TemplateDetailReply
+	pattern := "/api/shared/task/manage/template/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedTaskManageDetailTemplate),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailTemplateVersion 获取模板版本详情
+func (c *SharedTaskManageHTTPClientImpl) DetailTemplateVersion(ctx context.Context, in *OneTemplateVersionRequest, opts ...http.CallOption) (*TemplateVersionDetailReply, error) {
+	var out TemplateVersionDetailReply
+	pattern := "/api/shared/task/manage/templateVersion/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedTaskManageDetailTemplateVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DisableTemplate 批量禁用任务模板
+func (c *SharedTaskManageHTTPClientImpl) DisableTemplate(ctx context.Context, in *MultiTemplateRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/task/manage/template/disable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTaskManageDisableTemplate),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EditTemplateDraft 完整编辑当前草稿
+func (c *SharedTaskManageHTTPClientImpl) EditTemplateDraft(ctx context.Context, in *EditTemplateDraftRequest, opts ...http.CallOption) (*TemplateDetailReply, error) {
+	var out TemplateDetailReply
+	pattern := "/api/shared/task/manage/template/editDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTaskManageEditTemplateDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EnableTemplate 批量启用任务模板
+func (c *SharedTaskManageHTTPClientImpl) EnableTemplate(ctx context.Context, in *MultiTemplateRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/task/manage/template/enable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTaskManageEnableTemplate),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
 }
 
 // Health [免鉴权] 健康检查 Health
@@ -74,6 +813,166 @@ func (c *SharedTaskManageHTTPClientImpl) Health(ctx context.Context, in *emptypb
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListTemplate 获取任务模板列表
+func (c *SharedTaskManageHTTPClientImpl) ListTemplate(ctx context.Context, in *ListTemplateRequest, opts ...http.CallOption) (*TemplateListReply, error) {
+	var out TemplateListReply
+	pattern := "/api/shared/task/manage/template/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTaskManageListTemplate),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListTemplateVersion 获取模板版本列表
+func (c *SharedTaskManageHTTPClientImpl) ListTemplateVersion(ctx context.Context, in *ListTemplateVersionRequest, opts ...http.CallOption) (*TemplateVersionListReply, error) {
+	var out TemplateVersionListReply
+	pattern := "/api/shared/task/manage/templateVersion/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTaskManageListTemplateVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MultiTemplate 获取多个任务模板详情
+func (c *SharedTaskManageHTTPClientImpl) MultiTemplate(ctx context.Context, in *MultiTemplateRequest, opts ...http.CallOption) (*TemplateMultiReply, error) {
+	var out TemplateMultiReply
+	pattern := "/api/shared/task/manage/template/multi"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedTaskManageMultiTemplate),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MultiTemplateVersion 获取多个模板版本详情
+func (c *SharedTaskManageHTTPClientImpl) MultiTemplateVersion(ctx context.Context, in *MultiTemplateVersionRequest, opts ...http.CallOption) (*TemplateVersionMultiReply, error) {
+	var out TemplateVersionMultiReply
+	pattern := "/api/shared/task/manage/templateVersion/multi"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedTaskManageMultiTemplateVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PublishTemplateDraft 发布当前草稿
+func (c *SharedTaskManageHTTPClientImpl) PublishTemplateDraft(ctx context.Context, in *PublishTemplateDraftRequest, opts ...http.CallOption) (*TemplateDetailReply, error) {
+	var out TemplateDetailReply
+	pattern := "/api/shared/task/manage/template/publishDraft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTaskManagePublishTemplateDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryOneTemplate 查询单个任务模板
+func (c *SharedTaskManageHTTPClientImpl) QueryOneTemplate(ctx context.Context, in *QueryTemplateRequest, opts ...http.CallOption) (*TemplateDetailReply, error) {
+	var out TemplateDetailReply
+	pattern := "/api/shared/task/manage/template/queryOne"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTaskManageQueryOneTemplate),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryOneTemplateVersion 查询单个模板版本
+func (c *SharedTaskManageHTTPClientImpl) QueryOneTemplateVersion(ctx context.Context, in *QueryTemplateVersionRequest, opts ...http.CallOption) (*TemplateVersionDetailReply, error) {
+	var out TemplateVersionDetailReply
+	pattern := "/api/shared/task/manage/templateVersion/queryOne"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTaskManageQueryOneTemplateVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryTemplate 查询任务模板
+func (c *SharedTaskManageHTTPClientImpl) QueryTemplate(ctx context.Context, in *QueryTemplateRequest, opts ...http.CallOption) (*TemplateRowsReply, error) {
+	var out TemplateRowsReply
+	pattern := "/api/shared/task/manage/template/query"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTaskManageQueryTemplate),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// QueryTemplateVersion 查询模板版本
+func (c *SharedTaskManageHTTPClientImpl) QueryTemplateVersion(ctx context.Context, in *QueryTemplateVersionRequest, opts ...http.CallOption) (*TemplateVersionRowsReply, error) {
+	var out TemplateVersionRowsReply
+	pattern := "/api/shared/task/manage/templateVersion/query"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTaskManageQueryTemplateVersion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

@@ -17,6 +17,8 @@ from state import (local_watch_policy, CORE_SERVICES, EXTENDED_SERVICES, PROJECT
                    upgrade_artifact_seeds, upgrade_local_service_config)
 
 here = Path(__file__).resolve().parent
+# 任务模板由业务 IAM 的官方单位维护，平台审计仍使用平台租户。
+BUSINESS_OFFICIAL_TENANT_ID = "10000"
 
 
 def write(path, content, mode=0o444):
@@ -139,9 +141,9 @@ def configure_official_tenant(root, phone=""):
     if not isinstance(seeds, dict) or set(seeds) != {"data"}:
         return
     for item in seeds["data"]:
-        if str(item.get("id")) == "10000":
+        if str(item.get("id")) == BUSINESS_OFFICIAL_TENANT_ID:
             if item.get("kind") != "official" or item.get("realm", "default") != "default":
-                raise SystemExit("业务 IAM 租户 10000 已配置为其他类型或渠道，无法初始化官方单位。")
+                raise SystemExit(f"业务 IAM 租户 {BUSINESS_OFFICIAL_TENANT_ID} 已配置为其他类型或渠道，无法初始化官方单位。")
             return
     if not phone:
         login = (root / "iam/login.local.yaml").read_text()
@@ -152,7 +154,7 @@ def configure_official_tenant(root, phone=""):
     if not re.fullmatch(r"[0-9]{6,15}", phone):
         raise SystemExit("OIPIVOT_OFFICIAL_ADMIN_PHONE 需填写 6 至 15 位数字。")
     seeds["data"].append({
-        "id": "10000", "name": "官方单位", "realm": "default", "kind": "official",
+        "id": BUSINESS_OFFICIAL_TENANT_ID, "name": "官方单位", "realm": "default", "kind": "official",
         "timezone": "Asia/Shanghai", "adminPhone": phone, "adminPassword": secrets.token_urlsafe(24),
         "tenantModules": ["admin"], "staffRoles": ["admin"],
     })
@@ -242,7 +244,7 @@ def prepare_extended(folder, name):
         if name in PROJECT_EXTENDED_SERVICES:
             extra["project"] = "oipivot-local"
         if name == "im":
-            extra["notifyCallers"] = ["shared-approval"]
+            extra["notifyCallers"] = ["shared-approval", "shared-task"]
         # 审批种子与各来源使用同一流程所属租户。
         approval_owner = os.getenv("APPROVAL_PROCESS_OWNER") or os.getenv("ELEARNING_PROCESS_OWNER", "1000")
         if name == "shared-approval":
@@ -283,6 +285,12 @@ def prepare_extended(folder, name):
             extra["runtimeCallers"] = ["shared-ai", "shared-studio"]
         if name == "shared-member":
             extra["allowedMemberIDCallers"] = ["shared-operations"]
+            extra["allowedMemberValidationCallers"] = ["shared-task", "shared-operations"]
+        if name == "shared-task":
+            extra["officialTenantID"] = BUSINESS_OFFICIAL_TENANT_ID
+            # 仅为仓库自带的两个演示租户开放成员办理，生产环境需显式授权。
+            extra["memberTenants"] = ["tw-local-east", "tw-local-west"]
+            extra["memberDispatchTenants"] = ["tw-local-east", "tw-local-west"]
         if name == "shared-ai":
             extra["tokenIssuers"] = ["shared-facility"]
             extra["boundCallers"] = ["shared-studio", "shared-operations"]
@@ -309,6 +317,10 @@ def prepare_extended(folder, name):
         if name in REDIS_OVERRIDE_EXTENDED_SERVICES:
             data["redis"] = {"isSingle": True, "addr": "redis:6379"}
         config = {"extra": extra, "data": data}
+        if name == "shared-task":
+            config["services"] = {"base-im": "base-im:10018"}
+        if name == "shared-operations":
+            config["services"] = {"shared-task": "shared-task:10107"}
         if name == "stat":
             # 只适用于本机测试库，禁止将测试拓扑声明注入部署环境。
             config["server"] = {"env": "test"}

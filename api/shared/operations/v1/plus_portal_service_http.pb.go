@@ -17,6 +17,7 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
+const OperationSharedOperationsPortalPlusDetailMyAnnouncement = "/api.shared.operations.SharedOperationsPortalPlus/DetailMyAnnouncement"
 const OperationSharedOperationsPortalPlusDetailMyWork = "/api.shared.operations.SharedOperationsPortalPlus/DetailMyWork"
 const OperationSharedOperationsPortalPlusGuestAddActivityRegistration = "/api.shared.operations.SharedOperationsPortalPlus/GuestAddActivityRegistration"
 const OperationSharedOperationsPortalPlusGuestAddCollectionSubmission = "/api.shared.operations.SharedOperationsPortalPlus/GuestAddCollectionSubmission"
@@ -24,6 +25,8 @@ const OperationSharedOperationsPortalPlusListMyWorks = "/api.shared.operations.S
 const OperationSharedOperationsPortalPlusWithdrawMyWork = "/api.shared.operations.SharedOperationsPortalPlus/WithdrawMyWork"
 
 type SharedOperationsPortalPlusHTTPServer interface {
+	// DetailMyAnnouncement [免权限] 通过本站成员待办打开本人应收的指定版本公告
+	DetailMyAnnouncement(context.Context, *VersionKey) (*AnnouncementView, error)
 	// DetailMyWork [免权限] 读取本人作品与已发布结果
 	DetailMyWork(context.Context, *ResourceKey) (*WorkView, error)
 	// GuestAddActivityRegistration [免鉴权] 游客活动报名
@@ -38,11 +41,31 @@ type SharedOperationsPortalPlusHTTPServer interface {
 
 func RegisterSharedOperationsPortalPlusHTTPServer(s *http.Server, srv SharedOperationsPortalPlusHTTPServer) {
 	r := s.Route("/")
+	r.Handle("POST", "/api/shared/operations/portal/announcement/my/detail", _SharedOperationsPortalPlus_DetailMyAnnouncement0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/portal/activityRegistration/guest/add", _SharedOperationsPortalPlus_GuestAddActivityRegistration0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/portal/collectionSubmission/guest/add", _SharedOperationsPortalPlus_GuestAddCollectionSubmission0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/portal/activitySubmission/my/withdraw", _SharedOperationsPortalPlus_WithdrawMyWork0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/portal/activitySubmission/my/list", _SharedOperationsPortalPlus_ListMyWorks1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/portal/activitySubmission/my/detail", _SharedOperationsPortalPlus_DetailMyWork1_HTTP_Handler(srv))
+}
+
+func _SharedOperationsPortalPlus_DetailMyAnnouncement0_HTTP_Handler(srv SharedOperationsPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in VersionKey
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsPortalPlusDetailMyAnnouncement)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailMyAnnouncement(ctx, req.(*VersionKey))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AnnouncementView)
+		return ctx.Result(200, reply)
+	}
 }
 
 func _SharedOperationsPortalPlus_GuestAddActivityRegistration0_HTTP_Handler(srv SharedOperationsPortalPlusHTTPServer) func(ctx http.Context) error {
@@ -141,6 +164,8 @@ func _SharedOperationsPortalPlus_DetailMyWork1_HTTP_Handler(srv SharedOperations
 }
 
 type SharedOperationsPortalPlusHTTPClient interface {
+	// DetailMyAnnouncement [免权限] 通过本站成员待办打开本人应收的指定版本公告
+	DetailMyAnnouncement(ctx context.Context, req *VersionKey, opts ...http.CallOption) (rsp *AnnouncementView, err error)
 	// DetailMyWork [免权限] 读取本人作品与已发布结果
 	DetailMyWork(ctx context.Context, req *ResourceKey, opts ...http.CallOption) (rsp *WorkView, err error)
 	// GuestAddActivityRegistration [免鉴权] 游客活动报名
@@ -159,6 +184,24 @@ type SharedOperationsPortalPlusHTTPClientImpl struct {
 
 func NewSharedOperationsPortalPlusHTTPClient(client *http.Client) SharedOperationsPortalPlusHTTPClient {
 	return &SharedOperationsPortalPlusHTTPClientImpl{client}
+}
+
+// DetailMyAnnouncement [免权限] 通过本站成员待办打开本人应收的指定版本公告
+func (c *SharedOperationsPortalPlusHTTPClientImpl) DetailMyAnnouncement(ctx context.Context, in *VersionKey, opts ...http.CallOption) (*AnnouncementView, error) {
+	var out AnnouncementView
+	pattern := "/api/shared/operations/portal/announcement/my/detail"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsPortalPlusDetailMyAnnouncement),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
 }
 
 // DetailMyWork [免权限] 读取本人作品与已发布结果

@@ -3,8 +3,10 @@ member:
   ports: {grpc: 10114, manage: 11114, portal: 12114}
   dependencies: {base-audit: 10012, base-safe: 10003, base-static: 10004, base-wechat: 10001, base-user: 10007, base-iam: 10006}
 task:
-  ports: {grpc: 10107, manage: 11107}
-  dependencies: {base-audit: 10012, base-iam: 10006}
+  ports: {grpc: 10107, manage: 11107, portal: 12107}
+  employeeListener: manage
+  temporal: true
+  dependencies: {base-audit: 10012, base-iam: 10006, base-tenant: 10017, shared-member: 10114, base-im: 10018, base-workflow: 10010}
 comment:
   ports: {grpc: 10112}
   temporal: true

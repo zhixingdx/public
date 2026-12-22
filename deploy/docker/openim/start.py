@@ -93,7 +93,7 @@ def main():
     peer = ipaddress.IPv4Address(networks[NETWORK]["IPAddress"])
     extra["openim"] = vendor
     extra["im_moderation"] = dict(moderation, allowedCIDRs=[f"{peer}/32"])
-    callers = set(extra.get("notifyCallers", [])) | {"shared-approval"}
+    callers = set(extra.get("notifyCallers", [])) | {"shared-approval", "shared-task"}
     if args.invitation_service:
         callers.add(args.invitation_service)
         extra["notificationReaders"] = sorted(set(extra.get("notificationReaders", [])) | {args.invitation_service})

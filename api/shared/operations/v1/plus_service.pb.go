@@ -26,8 +26,9 @@ var File_shared_operations_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_shared_operations_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"'shared/operations/v1/plus_service.proto\x12\x15api.shared.operations\x1a\x1cgoogle/api/annotations.proto\x1a$apicommon/v1/resource_metadata.proto\x1a'shared/operations/v1/plus_message.proto\x1a'shared/operations/v1/auto_message.proto2\x82)\n" +
-	"\x1aSharedOperationsManagePlus\x12\xa3\x01\n" +
+	"'shared/operations/v1/plus_service.proto\x12\x15api.shared.operations\x1a\x1cgoogle/api/annotations.proto\x1a$apicommon/v1/resource_metadata.proto\x1a\x19apicommon/v1/common.proto\x1a'shared/operations/v1/plus_message.proto\x1a'shared/operations/v1/auto_message.proto2\x95*\n" +
+	"\x1aSharedOperationsManagePlus\x12\x90\x01\n" +
+	"\x11RetryTodoDelivery\x12'.api.shared.operations.TodoRetryRequest\x1a\x15.api.apicommon.BigNum\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/operations/manage/todoDelivery/retry\x12\xa3\x01\n" +
 	"\x0eWithdrawMyWork\x12\".api.shared.operations.ResourceKey\x1a$.api.shared.operations.ActionReceipt\"G\x82\xd3\xe4\x93\x02A:\x01*\"</api/shared/operations/manage/activitySubmission/my/withdraw\x12\xa4\x01\n" +
 	"\x11ScoreMyEvaluation\x12#.api.shared.operations.ScoreRequest\x1a$.api.shared.operations.ActionReceipt\"D\x82\xd3\xe4\x93\x02>:\x01*\"9/api/shared/operations/manage/activityEvaluation/my/score\x12\xa8\x01\n" +
 	"\x11SaveMyOpportunity\x12-.api.shared.operations.OpportunitySaveRequest\x1a&.api.shared.operations.OpportunityView\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/operations/manage/opportunity/my/save\x12\x9d\x01\n" +
@@ -62,100 +63,104 @@ const file_shared_operations_v1_plus_service_proto_rawDesc = "" +
 	"\x15api.shared.operationsP\x01Z?github.com/zhixingdx/public/api/shared/operations/v1;operationsb\x06proto3"
 
 var file_shared_operations_v1_plus_service_proto_goTypes = []any{
-	(*ResourceKey)(nil),               // 0: api.shared.operations.ResourceKey
-	(*ScoreRequest)(nil),              // 1: api.shared.operations.ScoreRequest
-	(*OpportunitySaveRequest)(nil),    // 2: api.shared.operations.OpportunitySaveRequest
-	(*ManagedActivitySearch)(nil),     // 3: api.shared.operations.ManagedActivitySearch
-	(*DecisionRequest)(nil),           // 4: api.shared.operations.DecisionRequest
-	(*OpportunityPublishRequest)(nil), // 5: api.shared.operations.OpportunityPublishRequest
-	(*OpportunityKey)(nil),            // 6: api.shared.operations.OpportunityKey
-	(*AudienceReportRequest)(nil),     // 7: api.shared.operations.AudienceReportRequest
-	(*CancelActivityRequest)(nil),     // 8: api.shared.operations.CancelActivityRequest
-	(*CheckinRequest)(nil),            // 9: api.shared.operations.CheckinRequest
-	(*AssignRequest)(nil),             // 10: api.shared.operations.AssignRequest
-	(*ResultRequest)(nil),             // 11: api.shared.operations.ResultRequest
-	(*EntryPage)(nil),                 // 12: api.shared.operations.EntryPage
-	(*MetadataKey)(nil),               // 13: api.shared.operations.MetadataKey
-	(*MetadataChange)(nil),            // 14: api.shared.operations.MetadataChange
-	(*MetadataFilter)(nil),            // 15: api.shared.operations.MetadataFilter
-	(*ActionReceipt)(nil),             // 16: api.shared.operations.ActionReceipt
-	(*OpportunityView)(nil),           // 17: api.shared.operations.OpportunityView
-	(*ActivityListReply)(nil),         // 18: api.shared.operations.ActivityListReply
-	(*OpportunityProgress)(nil),       // 19: api.shared.operations.OpportunityProgress
-	(*AudienceReport)(nil),            // 20: api.shared.operations.AudienceReport
-	(*CollectionReport)(nil),          // 21: api.shared.operations.CollectionReport
-	(*SchemaUsage)(nil),               // 22: api.shared.operations.SchemaUsage
-	(*CheckinCode)(nil),               // 23: api.shared.operations.CheckinCode
-	(*EvaluationView)(nil),            // 24: api.shared.operations.EvaluationView
-	(*OpportunityFeed)(nil),           // 25: api.shared.operations.OpportunityFeed
-	(*v1.ResourceMetadataSpace)(nil),  // 26: api.apicommon.ResourceMetadataSpace
-	(*MatchingResources)(nil),         // 27: api.shared.operations.MatchingResources
+	(*TodoRetryRequest)(nil),          // 0: api.shared.operations.TodoRetryRequest
+	(*ResourceKey)(nil),               // 1: api.shared.operations.ResourceKey
+	(*ScoreRequest)(nil),              // 2: api.shared.operations.ScoreRequest
+	(*OpportunitySaveRequest)(nil),    // 3: api.shared.operations.OpportunitySaveRequest
+	(*ManagedActivitySearch)(nil),     // 4: api.shared.operations.ManagedActivitySearch
+	(*DecisionRequest)(nil),           // 5: api.shared.operations.DecisionRequest
+	(*OpportunityPublishRequest)(nil), // 6: api.shared.operations.OpportunityPublishRequest
+	(*OpportunityKey)(nil),            // 7: api.shared.operations.OpportunityKey
+	(*AudienceReportRequest)(nil),     // 8: api.shared.operations.AudienceReportRequest
+	(*CancelActivityRequest)(nil),     // 9: api.shared.operations.CancelActivityRequest
+	(*CheckinRequest)(nil),            // 10: api.shared.operations.CheckinRequest
+	(*AssignRequest)(nil),             // 11: api.shared.operations.AssignRequest
+	(*ResultRequest)(nil),             // 12: api.shared.operations.ResultRequest
+	(*EntryPage)(nil),                 // 13: api.shared.operations.EntryPage
+	(*MetadataKey)(nil),               // 14: api.shared.operations.MetadataKey
+	(*MetadataChange)(nil),            // 15: api.shared.operations.MetadataChange
+	(*MetadataFilter)(nil),            // 16: api.shared.operations.MetadataFilter
+	(*v1.BigNum)(nil),                 // 17: api.apicommon.BigNum
+	(*ActionReceipt)(nil),             // 18: api.shared.operations.ActionReceipt
+	(*OpportunityView)(nil),           // 19: api.shared.operations.OpportunityView
+	(*ActivityListReply)(nil),         // 20: api.shared.operations.ActivityListReply
+	(*OpportunityProgress)(nil),       // 21: api.shared.operations.OpportunityProgress
+	(*AudienceReport)(nil),            // 22: api.shared.operations.AudienceReport
+	(*CollectionReport)(nil),          // 23: api.shared.operations.CollectionReport
+	(*SchemaUsage)(nil),               // 24: api.shared.operations.SchemaUsage
+	(*CheckinCode)(nil),               // 25: api.shared.operations.CheckinCode
+	(*EvaluationView)(nil),            // 26: api.shared.operations.EvaluationView
+	(*OpportunityFeed)(nil),           // 27: api.shared.operations.OpportunityFeed
+	(*v1.ResourceMetadataSpace)(nil),  // 28: api.apicommon.ResourceMetadataSpace
+	(*MatchingResources)(nil),         // 29: api.shared.operations.MatchingResources
 }
 var file_shared_operations_v1_plus_service_proto_depIdxs = []int32{
-	0,  // 0: api.shared.operations.SharedOperationsManagePlus.WithdrawMyWork:input_type -> api.shared.operations.ResourceKey
-	1,  // 1: api.shared.operations.SharedOperationsManagePlus.ScoreMyEvaluation:input_type -> api.shared.operations.ScoreRequest
-	2,  // 2: api.shared.operations.SharedOperationsManagePlus.SaveMyOpportunity:input_type -> api.shared.operations.OpportunitySaveRequest
-	0,  // 3: api.shared.operations.SharedOperationsManagePlus.CloseMyOpportunity:input_type -> api.shared.operations.ResourceKey
-	0,  // 4: api.shared.operations.SharedOperationsManagePlus.WithdrawMyInterest:input_type -> api.shared.operations.ResourceKey
-	3,  // 5: api.shared.operations.SharedOperationsManagePlus.SearchManagedActivities:input_type -> api.shared.operations.ManagedActivitySearch
-	4,  // 6: api.shared.operations.SharedOperationsManagePlus.ProcessInterest:input_type -> api.shared.operations.DecisionRequest
-	5,  // 7: api.shared.operations.SharedOperationsManagePlus.PublishMyOpportunity:input_type -> api.shared.operations.OpportunityPublishRequest
-	6,  // 8: api.shared.operations.SharedOperationsManagePlus.WithdrawMyOpportunity:input_type -> api.shared.operations.OpportunityKey
-	6,  // 9: api.shared.operations.SharedOperationsManagePlus.GetMyOpportunityProgress:input_type -> api.shared.operations.OpportunityKey
-	7,  // 10: api.shared.operations.SharedOperationsManagePlus.ReportAnnouncement:input_type -> api.shared.operations.AudienceReportRequest
-	0,  // 11: api.shared.operations.SharedOperationsManagePlus.ReportCollection:input_type -> api.shared.operations.ResourceKey
-	0,  // 12: api.shared.operations.SharedOperationsManagePlus.GetSchemaUsage:input_type -> api.shared.operations.ResourceKey
-	4,  // 13: api.shared.operations.SharedOperationsManagePlus.ReviewRegistration:input_type -> api.shared.operations.DecisionRequest
-	8,  // 14: api.shared.operations.SharedOperationsManagePlus.CancelActivity:input_type -> api.shared.operations.CancelActivityRequest
-	0,  // 15: api.shared.operations.SharedOperationsManagePlus.IssueCheckinCode:input_type -> api.shared.operations.ResourceKey
-	9,  // 16: api.shared.operations.SharedOperationsManagePlus.RecordCheckin:input_type -> api.shared.operations.CheckinRequest
-	10, // 17: api.shared.operations.SharedOperationsManagePlus.AssignEvaluators:input_type -> api.shared.operations.AssignRequest
-	0,  // 18: api.shared.operations.SharedOperationsManagePlus.EvaluateWithAI:input_type -> api.shared.operations.ResourceKey
-	11, // 19: api.shared.operations.SharedOperationsManagePlus.ConfirmResult:input_type -> api.shared.operations.ResultRequest
-	0,  // 20: api.shared.operations.SharedOperationsManagePlus.PublishResult:input_type -> api.shared.operations.ResourceKey
-	5,  // 21: api.shared.operations.SharedOperationsManagePlus.PublishManagedOpportunity:input_type -> api.shared.operations.OpportunityPublishRequest
-	12, // 22: api.shared.operations.SharedOperationsManagePlus.ListManagedOpportunities:input_type -> api.shared.operations.EntryPage
-	0,  // 23: api.shared.operations.SharedOperationsManagePlus.DetailManagedOpportunity:input_type -> api.shared.operations.ResourceKey
-	0,  // 24: api.shared.operations.SharedOperationsManagePlus.CloseManagedOpportunity:input_type -> api.shared.operations.ResourceKey
-	13, // 25: api.shared.operations.SharedOperationsManagePlus.GetActivityMetadata:input_type -> api.shared.operations.MetadataKey
-	14, // 26: api.shared.operations.SharedOperationsManagePlus.ReplaceActivityMetadata:input_type -> api.shared.operations.MetadataChange
-	15, // 27: api.shared.operations.SharedOperationsManagePlus.QueryActivityIDsByMetadata:input_type -> api.shared.operations.MetadataFilter
-	13, // 28: api.shared.operations.SharedOperationsManagePlus.GetOpportunityMetadata:input_type -> api.shared.operations.MetadataKey
-	14, // 29: api.shared.operations.SharedOperationsManagePlus.ReplaceOpportunityMetadata:input_type -> api.shared.operations.MetadataChange
-	15, // 30: api.shared.operations.SharedOperationsManagePlus.QueryOpportunityIDsByMetadata:input_type -> api.shared.operations.MetadataFilter
-	16, // 31: api.shared.operations.SharedOperationsManagePlus.WithdrawMyWork:output_type -> api.shared.operations.ActionReceipt
-	16, // 32: api.shared.operations.SharedOperationsManagePlus.ScoreMyEvaluation:output_type -> api.shared.operations.ActionReceipt
-	17, // 33: api.shared.operations.SharedOperationsManagePlus.SaveMyOpportunity:output_type -> api.shared.operations.OpportunityView
-	16, // 34: api.shared.operations.SharedOperationsManagePlus.CloseMyOpportunity:output_type -> api.shared.operations.ActionReceipt
-	16, // 35: api.shared.operations.SharedOperationsManagePlus.WithdrawMyInterest:output_type -> api.shared.operations.ActionReceipt
-	18, // 36: api.shared.operations.SharedOperationsManagePlus.SearchManagedActivities:output_type -> api.shared.operations.ActivityListReply
-	16, // 37: api.shared.operations.SharedOperationsManagePlus.ProcessInterest:output_type -> api.shared.operations.ActionReceipt
-	19, // 38: api.shared.operations.SharedOperationsManagePlus.PublishMyOpportunity:output_type -> api.shared.operations.OpportunityProgress
-	19, // 39: api.shared.operations.SharedOperationsManagePlus.WithdrawMyOpportunity:output_type -> api.shared.operations.OpportunityProgress
-	19, // 40: api.shared.operations.SharedOperationsManagePlus.GetMyOpportunityProgress:output_type -> api.shared.operations.OpportunityProgress
-	20, // 41: api.shared.operations.SharedOperationsManagePlus.ReportAnnouncement:output_type -> api.shared.operations.AudienceReport
-	21, // 42: api.shared.operations.SharedOperationsManagePlus.ReportCollection:output_type -> api.shared.operations.CollectionReport
-	22, // 43: api.shared.operations.SharedOperationsManagePlus.GetSchemaUsage:output_type -> api.shared.operations.SchemaUsage
-	16, // 44: api.shared.operations.SharedOperationsManagePlus.ReviewRegistration:output_type -> api.shared.operations.ActionReceipt
-	16, // 45: api.shared.operations.SharedOperationsManagePlus.CancelActivity:output_type -> api.shared.operations.ActionReceipt
-	23, // 46: api.shared.operations.SharedOperationsManagePlus.IssueCheckinCode:output_type -> api.shared.operations.CheckinCode
-	16, // 47: api.shared.operations.SharedOperationsManagePlus.RecordCheckin:output_type -> api.shared.operations.ActionReceipt
-	16, // 48: api.shared.operations.SharedOperationsManagePlus.AssignEvaluators:output_type -> api.shared.operations.ActionReceipt
-	24, // 49: api.shared.operations.SharedOperationsManagePlus.EvaluateWithAI:output_type -> api.shared.operations.EvaluationView
-	16, // 50: api.shared.operations.SharedOperationsManagePlus.ConfirmResult:output_type -> api.shared.operations.ActionReceipt
-	16, // 51: api.shared.operations.SharedOperationsManagePlus.PublishResult:output_type -> api.shared.operations.ActionReceipt
-	19, // 52: api.shared.operations.SharedOperationsManagePlus.PublishManagedOpportunity:output_type -> api.shared.operations.OpportunityProgress
-	25, // 53: api.shared.operations.SharedOperationsManagePlus.ListManagedOpportunities:output_type -> api.shared.operations.OpportunityFeed
-	17, // 54: api.shared.operations.SharedOperationsManagePlus.DetailManagedOpportunity:output_type -> api.shared.operations.OpportunityView
-	16, // 55: api.shared.operations.SharedOperationsManagePlus.CloseManagedOpportunity:output_type -> api.shared.operations.ActionReceipt
-	26, // 56: api.shared.operations.SharedOperationsManagePlus.GetActivityMetadata:output_type -> api.apicommon.ResourceMetadataSpace
-	26, // 57: api.shared.operations.SharedOperationsManagePlus.ReplaceActivityMetadata:output_type -> api.apicommon.ResourceMetadataSpace
-	27, // 58: api.shared.operations.SharedOperationsManagePlus.QueryActivityIDsByMetadata:output_type -> api.shared.operations.MatchingResources
-	26, // 59: api.shared.operations.SharedOperationsManagePlus.GetOpportunityMetadata:output_type -> api.apicommon.ResourceMetadataSpace
-	26, // 60: api.shared.operations.SharedOperationsManagePlus.ReplaceOpportunityMetadata:output_type -> api.apicommon.ResourceMetadataSpace
-	27, // 61: api.shared.operations.SharedOperationsManagePlus.QueryOpportunityIDsByMetadata:output_type -> api.shared.operations.MatchingResources
-	31, // [31:62] is the sub-list for method output_type
-	0,  // [0:31] is the sub-list for method input_type
+	0,  // 0: api.shared.operations.SharedOperationsManagePlus.RetryTodoDelivery:input_type -> api.shared.operations.TodoRetryRequest
+	1,  // 1: api.shared.operations.SharedOperationsManagePlus.WithdrawMyWork:input_type -> api.shared.operations.ResourceKey
+	2,  // 2: api.shared.operations.SharedOperationsManagePlus.ScoreMyEvaluation:input_type -> api.shared.operations.ScoreRequest
+	3,  // 3: api.shared.operations.SharedOperationsManagePlus.SaveMyOpportunity:input_type -> api.shared.operations.OpportunitySaveRequest
+	1,  // 4: api.shared.operations.SharedOperationsManagePlus.CloseMyOpportunity:input_type -> api.shared.operations.ResourceKey
+	1,  // 5: api.shared.operations.SharedOperationsManagePlus.WithdrawMyInterest:input_type -> api.shared.operations.ResourceKey
+	4,  // 6: api.shared.operations.SharedOperationsManagePlus.SearchManagedActivities:input_type -> api.shared.operations.ManagedActivitySearch
+	5,  // 7: api.shared.operations.SharedOperationsManagePlus.ProcessInterest:input_type -> api.shared.operations.DecisionRequest
+	6,  // 8: api.shared.operations.SharedOperationsManagePlus.PublishMyOpportunity:input_type -> api.shared.operations.OpportunityPublishRequest
+	7,  // 9: api.shared.operations.SharedOperationsManagePlus.WithdrawMyOpportunity:input_type -> api.shared.operations.OpportunityKey
+	7,  // 10: api.shared.operations.SharedOperationsManagePlus.GetMyOpportunityProgress:input_type -> api.shared.operations.OpportunityKey
+	8,  // 11: api.shared.operations.SharedOperationsManagePlus.ReportAnnouncement:input_type -> api.shared.operations.AudienceReportRequest
+	1,  // 12: api.shared.operations.SharedOperationsManagePlus.ReportCollection:input_type -> api.shared.operations.ResourceKey
+	1,  // 13: api.shared.operations.SharedOperationsManagePlus.GetSchemaUsage:input_type -> api.shared.operations.ResourceKey
+	5,  // 14: api.shared.operations.SharedOperationsManagePlus.ReviewRegistration:input_type -> api.shared.operations.DecisionRequest
+	9,  // 15: api.shared.operations.SharedOperationsManagePlus.CancelActivity:input_type -> api.shared.operations.CancelActivityRequest
+	1,  // 16: api.shared.operations.SharedOperationsManagePlus.IssueCheckinCode:input_type -> api.shared.operations.ResourceKey
+	10, // 17: api.shared.operations.SharedOperationsManagePlus.RecordCheckin:input_type -> api.shared.operations.CheckinRequest
+	11, // 18: api.shared.operations.SharedOperationsManagePlus.AssignEvaluators:input_type -> api.shared.operations.AssignRequest
+	1,  // 19: api.shared.operations.SharedOperationsManagePlus.EvaluateWithAI:input_type -> api.shared.operations.ResourceKey
+	12, // 20: api.shared.operations.SharedOperationsManagePlus.ConfirmResult:input_type -> api.shared.operations.ResultRequest
+	1,  // 21: api.shared.operations.SharedOperationsManagePlus.PublishResult:input_type -> api.shared.operations.ResourceKey
+	6,  // 22: api.shared.operations.SharedOperationsManagePlus.PublishManagedOpportunity:input_type -> api.shared.operations.OpportunityPublishRequest
+	13, // 23: api.shared.operations.SharedOperationsManagePlus.ListManagedOpportunities:input_type -> api.shared.operations.EntryPage
+	1,  // 24: api.shared.operations.SharedOperationsManagePlus.DetailManagedOpportunity:input_type -> api.shared.operations.ResourceKey
+	1,  // 25: api.shared.operations.SharedOperationsManagePlus.CloseManagedOpportunity:input_type -> api.shared.operations.ResourceKey
+	14, // 26: api.shared.operations.SharedOperationsManagePlus.GetActivityMetadata:input_type -> api.shared.operations.MetadataKey
+	15, // 27: api.shared.operations.SharedOperationsManagePlus.ReplaceActivityMetadata:input_type -> api.shared.operations.MetadataChange
+	16, // 28: api.shared.operations.SharedOperationsManagePlus.QueryActivityIDsByMetadata:input_type -> api.shared.operations.MetadataFilter
+	14, // 29: api.shared.operations.SharedOperationsManagePlus.GetOpportunityMetadata:input_type -> api.shared.operations.MetadataKey
+	15, // 30: api.shared.operations.SharedOperationsManagePlus.ReplaceOpportunityMetadata:input_type -> api.shared.operations.MetadataChange
+	16, // 31: api.shared.operations.SharedOperationsManagePlus.QueryOpportunityIDsByMetadata:input_type -> api.shared.operations.MetadataFilter
+	17, // 32: api.shared.operations.SharedOperationsManagePlus.RetryTodoDelivery:output_type -> api.apicommon.BigNum
+	18, // 33: api.shared.operations.SharedOperationsManagePlus.WithdrawMyWork:output_type -> api.shared.operations.ActionReceipt
+	18, // 34: api.shared.operations.SharedOperationsManagePlus.ScoreMyEvaluation:output_type -> api.shared.operations.ActionReceipt
+	19, // 35: api.shared.operations.SharedOperationsManagePlus.SaveMyOpportunity:output_type -> api.shared.operations.OpportunityView
+	18, // 36: api.shared.operations.SharedOperationsManagePlus.CloseMyOpportunity:output_type -> api.shared.operations.ActionReceipt
+	18, // 37: api.shared.operations.SharedOperationsManagePlus.WithdrawMyInterest:output_type -> api.shared.operations.ActionReceipt
+	20, // 38: api.shared.operations.SharedOperationsManagePlus.SearchManagedActivities:output_type -> api.shared.operations.ActivityListReply
+	18, // 39: api.shared.operations.SharedOperationsManagePlus.ProcessInterest:output_type -> api.shared.operations.ActionReceipt
+	21, // 40: api.shared.operations.SharedOperationsManagePlus.PublishMyOpportunity:output_type -> api.shared.operations.OpportunityProgress
+	21, // 41: api.shared.operations.SharedOperationsManagePlus.WithdrawMyOpportunity:output_type -> api.shared.operations.OpportunityProgress
+	21, // 42: api.shared.operations.SharedOperationsManagePlus.GetMyOpportunityProgress:output_type -> api.shared.operations.OpportunityProgress
+	22, // 43: api.shared.operations.SharedOperationsManagePlus.ReportAnnouncement:output_type -> api.shared.operations.AudienceReport
+	23, // 44: api.shared.operations.SharedOperationsManagePlus.ReportCollection:output_type -> api.shared.operations.CollectionReport
+	24, // 45: api.shared.operations.SharedOperationsManagePlus.GetSchemaUsage:output_type -> api.shared.operations.SchemaUsage
+	18, // 46: api.shared.operations.SharedOperationsManagePlus.ReviewRegistration:output_type -> api.shared.operations.ActionReceipt
+	18, // 47: api.shared.operations.SharedOperationsManagePlus.CancelActivity:output_type -> api.shared.operations.ActionReceipt
+	25, // 48: api.shared.operations.SharedOperationsManagePlus.IssueCheckinCode:output_type -> api.shared.operations.CheckinCode
+	18, // 49: api.shared.operations.SharedOperationsManagePlus.RecordCheckin:output_type -> api.shared.operations.ActionReceipt
+	18, // 50: api.shared.operations.SharedOperationsManagePlus.AssignEvaluators:output_type -> api.shared.operations.ActionReceipt
+	26, // 51: api.shared.operations.SharedOperationsManagePlus.EvaluateWithAI:output_type -> api.shared.operations.EvaluationView
+	18, // 52: api.shared.operations.SharedOperationsManagePlus.ConfirmResult:output_type -> api.shared.operations.ActionReceipt
+	18, // 53: api.shared.operations.SharedOperationsManagePlus.PublishResult:output_type -> api.shared.operations.ActionReceipt
+	21, // 54: api.shared.operations.SharedOperationsManagePlus.PublishManagedOpportunity:output_type -> api.shared.operations.OpportunityProgress
+	27, // 55: api.shared.operations.SharedOperationsManagePlus.ListManagedOpportunities:output_type -> api.shared.operations.OpportunityFeed
+	19, // 56: api.shared.operations.SharedOperationsManagePlus.DetailManagedOpportunity:output_type -> api.shared.operations.OpportunityView
+	18, // 57: api.shared.operations.SharedOperationsManagePlus.CloseManagedOpportunity:output_type -> api.shared.operations.ActionReceipt
+	28, // 58: api.shared.operations.SharedOperationsManagePlus.GetActivityMetadata:output_type -> api.apicommon.ResourceMetadataSpace
+	28, // 59: api.shared.operations.SharedOperationsManagePlus.ReplaceActivityMetadata:output_type -> api.apicommon.ResourceMetadataSpace
+	29, // 60: api.shared.operations.SharedOperationsManagePlus.QueryActivityIDsByMetadata:output_type -> api.shared.operations.MatchingResources
+	28, // 61: api.shared.operations.SharedOperationsManagePlus.GetOpportunityMetadata:output_type -> api.apicommon.ResourceMetadataSpace
+	28, // 62: api.shared.operations.SharedOperationsManagePlus.ReplaceOpportunityMetadata:output_type -> api.apicommon.ResourceMetadataSpace
+	29, // 63: api.shared.operations.SharedOperationsManagePlus.QueryOpportunityIDsByMetadata:output_type -> api.shared.operations.MatchingResources
+	32, // [32:64] is the sub-list for method output_type
+	0,  // [0:32] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

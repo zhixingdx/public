@@ -25,8 +25,9 @@ var File_shared_operations_v1_plus_portal_service_proto protoreflect.FileDescrip
 
 const file_shared_operations_v1_plus_portal_service_proto_rawDesc = "" +
 	"\n" +
-	".shared/operations/v1/plus_portal_service.proto\x12\x15api.shared.operations\x1a\x1cgoogle/api/annotations.proto\x1a'shared/operations/v1/plus_message.proto2\xe5\x06\n" +
-	"\x1aSharedOperationsPortalPlus\x12\xb0\x01\n" +
+	".shared/operations/v1/plus_portal_service.proto\x12\x15api.shared.operations\x1a\x1cgoogle/api/annotations.proto\x1a'shared/operations/v1/plus_message.proto2\x8b\b\n" +
+	"\x1aSharedOperationsPortalPlus\x12\xa3\x01\n" +
+	"\x14DetailMyAnnouncement\x12!.api.shared.operations.VersionKey\x1a'.api.shared.operations.AnnouncementView\"?\x82\xd3\xe4\x93\x029:\x01*\"4/api/shared/operations/portal/announcement/my/detail\x12\xb0\x01\n" +
 	"\x1cGuestAddActivityRegistration\x12\".api.shared.operations.AnswerInput\x1a#.api.shared.operations.GuestReceipt\"G\x82\xd3\xe4\x93\x02A:\x01*\"</api/shared/operations/portal/activityRegistration/guest/add\x12\xb0\x01\n" +
 	"\x1cGuestAddCollectionSubmission\x12\".api.shared.operations.AnswerInput\x1a#.api.shared.operations.GuestReceipt\"G\x82\xd3\xe4\x93\x02A:\x01*\"</api/shared/operations/portal/collectionSubmission/guest/add\x12\xa3\x01\n" +
 	"\x0eWithdrawMyWork\x12\".api.shared.operations.ResourceKey\x1a$.api.shared.operations.ActionReceipt\"G\x82\xd3\xe4\x93\x02A:\x01*\"</api/shared/operations/portal/activitySubmission/my/withdraw\x12\x9d\x01\n" +
@@ -35,27 +36,31 @@ const file_shared_operations_v1_plus_portal_service_proto_rawDesc = "" +
 	"\x15api.shared.operationsP\x01Z?github.com/zhixingdx/public/api/shared/operations/v1;operationsb\x06proto3"
 
 var file_shared_operations_v1_plus_portal_service_proto_goTypes = []any{
-	(*AnswerInput)(nil),       // 0: api.shared.operations.AnswerInput
-	(*ResourceKey)(nil),       // 1: api.shared.operations.ResourceKey
-	(*ParticipationPage)(nil), // 2: api.shared.operations.ParticipationPage
-	(*GuestReceipt)(nil),      // 3: api.shared.operations.GuestReceipt
-	(*ActionReceipt)(nil),     // 4: api.shared.operations.ActionReceipt
-	(*WorkPage)(nil),          // 5: api.shared.operations.WorkPage
-	(*WorkView)(nil),          // 6: api.shared.operations.WorkView
+	(*VersionKey)(nil),        // 0: api.shared.operations.VersionKey
+	(*AnswerInput)(nil),       // 1: api.shared.operations.AnswerInput
+	(*ResourceKey)(nil),       // 2: api.shared.operations.ResourceKey
+	(*ParticipationPage)(nil), // 3: api.shared.operations.ParticipationPage
+	(*AnnouncementView)(nil),  // 4: api.shared.operations.AnnouncementView
+	(*GuestReceipt)(nil),      // 5: api.shared.operations.GuestReceipt
+	(*ActionReceipt)(nil),     // 6: api.shared.operations.ActionReceipt
+	(*WorkPage)(nil),          // 7: api.shared.operations.WorkPage
+	(*WorkView)(nil),          // 8: api.shared.operations.WorkView
 }
 var file_shared_operations_v1_plus_portal_service_proto_depIdxs = []int32{
-	0, // 0: api.shared.operations.SharedOperationsPortalPlus.GuestAddActivityRegistration:input_type -> api.shared.operations.AnswerInput
-	0, // 1: api.shared.operations.SharedOperationsPortalPlus.GuestAddCollectionSubmission:input_type -> api.shared.operations.AnswerInput
-	1, // 2: api.shared.operations.SharedOperationsPortalPlus.WithdrawMyWork:input_type -> api.shared.operations.ResourceKey
-	2, // 3: api.shared.operations.SharedOperationsPortalPlus.ListMyWorks:input_type -> api.shared.operations.ParticipationPage
-	1, // 4: api.shared.operations.SharedOperationsPortalPlus.DetailMyWork:input_type -> api.shared.operations.ResourceKey
-	3, // 5: api.shared.operations.SharedOperationsPortalPlus.GuestAddActivityRegistration:output_type -> api.shared.operations.GuestReceipt
-	3, // 6: api.shared.operations.SharedOperationsPortalPlus.GuestAddCollectionSubmission:output_type -> api.shared.operations.GuestReceipt
-	4, // 7: api.shared.operations.SharedOperationsPortalPlus.WithdrawMyWork:output_type -> api.shared.operations.ActionReceipt
-	5, // 8: api.shared.operations.SharedOperationsPortalPlus.ListMyWorks:output_type -> api.shared.operations.WorkPage
-	6, // 9: api.shared.operations.SharedOperationsPortalPlus.DetailMyWork:output_type -> api.shared.operations.WorkView
-	5, // [5:10] is the sub-list for method output_type
-	0, // [0:5] is the sub-list for method input_type
+	0, // 0: api.shared.operations.SharedOperationsPortalPlus.DetailMyAnnouncement:input_type -> api.shared.operations.VersionKey
+	1, // 1: api.shared.operations.SharedOperationsPortalPlus.GuestAddActivityRegistration:input_type -> api.shared.operations.AnswerInput
+	1, // 2: api.shared.operations.SharedOperationsPortalPlus.GuestAddCollectionSubmission:input_type -> api.shared.operations.AnswerInput
+	2, // 3: api.shared.operations.SharedOperationsPortalPlus.WithdrawMyWork:input_type -> api.shared.operations.ResourceKey
+	3, // 4: api.shared.operations.SharedOperationsPortalPlus.ListMyWorks:input_type -> api.shared.operations.ParticipationPage
+	2, // 5: api.shared.operations.SharedOperationsPortalPlus.DetailMyWork:input_type -> api.shared.operations.ResourceKey
+	4, // 6: api.shared.operations.SharedOperationsPortalPlus.DetailMyAnnouncement:output_type -> api.shared.operations.AnnouncementView
+	5, // 7: api.shared.operations.SharedOperationsPortalPlus.GuestAddActivityRegistration:output_type -> api.shared.operations.GuestReceipt
+	5, // 8: api.shared.operations.SharedOperationsPortalPlus.GuestAddCollectionSubmission:output_type -> api.shared.operations.GuestReceipt
+	6, // 9: api.shared.operations.SharedOperationsPortalPlus.WithdrawMyWork:output_type -> api.shared.operations.ActionReceipt
+	7, // 10: api.shared.operations.SharedOperationsPortalPlus.ListMyWorks:output_type -> api.shared.operations.WorkPage
+	8, // 11: api.shared.operations.SharedOperationsPortalPlus.DetailMyWork:output_type -> api.shared.operations.WorkView
+	6, // [6:12] is the sub-list for method output_type
+	0, // [0:6] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name

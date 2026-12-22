@@ -20,6 +20,7 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	SharedOperationsManagePlus_RetryTodoDelivery_FullMethodName             = "/api.shared.operations.SharedOperationsManagePlus/RetryTodoDelivery"
 	SharedOperationsManagePlus_WithdrawMyWork_FullMethodName                = "/api.shared.operations.SharedOperationsManagePlus/WithdrawMyWork"
 	SharedOperationsManagePlus_ScoreMyEvaluation_FullMethodName             = "/api.shared.operations.SharedOperationsManagePlus/ScoreMyEvaluation"
 	SharedOperationsManagePlus_SaveMyOpportunity_FullMethodName             = "/api.shared.operations.SharedOperationsManagePlus/SaveMyOpportunity"
@@ -59,6 +60,8 @@ const (
 //
 // 运营治理、员工参与、评委任务与合作发布。
 type SharedOperationsManagePlusClient interface {
+	// 重新调度本租户公告或活动的待办投递，返回本次入队数量
+	RetryTodoDelivery(ctx context.Context, in *TodoRetryRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// [免权限] 撤回本人未评审作品
 	WithdrawMyWork(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*ActionReceipt, error)
 	// [免权限] 保存或提交本人评分
@@ -129,6 +132,16 @@ type sharedOperationsManagePlusClient struct {
 
 func NewSharedOperationsManagePlusClient(cc grpc.ClientConnInterface) SharedOperationsManagePlusClient {
 	return &sharedOperationsManagePlusClient{cc}
+}
+
+func (c *sharedOperationsManagePlusClient) RetryTodoDelivery(ctx context.Context, in *TodoRetryRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.BigNum)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_RetryTodoDelivery_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *sharedOperationsManagePlusClient) WithdrawMyWork(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*ActionReceipt, error) {
@@ -447,6 +460,8 @@ func (c *sharedOperationsManagePlusClient) QueryOpportunityIDsByMetadata(ctx con
 //
 // 运营治理、员工参与、评委任务与合作发布。
 type SharedOperationsManagePlusServer interface {
+	// 重新调度本租户公告或活动的待办投递，返回本次入队数量
+	RetryTodoDelivery(context.Context, *TodoRetryRequest) (*v1.BigNum, error)
 	// [免权限] 撤回本人未评审作品
 	WithdrawMyWork(context.Context, *ResourceKey) (*ActionReceipt, error)
 	// [免权限] 保存或提交本人评分
@@ -519,6 +534,9 @@ type SharedOperationsManagePlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSharedOperationsManagePlusServer struct{}
 
+func (UnimplementedSharedOperationsManagePlusServer) RetryTodoDelivery(context.Context, *TodoRetryRequest) (*v1.BigNum, error) {
+	return nil, status.Error(codes.Unimplemented, "method RetryTodoDelivery not implemented")
+}
 func (UnimplementedSharedOperationsManagePlusServer) WithdrawMyWork(context.Context, *ResourceKey) (*ActionReceipt, error) {
 	return nil, status.Error(codes.Unimplemented, "method WithdrawMyWork not implemented")
 }
@@ -632,6 +650,24 @@ func RegisterSharedOperationsManagePlusServer(s grpc.ServiceRegistrar, srv Share
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&SharedOperationsManagePlus_ServiceDesc, srv)
+}
+
+func _SharedOperationsManagePlus_RetryTodoDelivery_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TodoRetryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).RetryTodoDelivery(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_RetryTodoDelivery_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).RetryTodoDelivery(ctx, req.(*TodoRetryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _SharedOperationsManagePlus_WithdrawMyWork_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -1199,6 +1235,10 @@ var SharedOperationsManagePlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.shared.operations.SharedOperationsManagePlus",
 	HandlerType: (*SharedOperationsManagePlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "RetryTodoDelivery",
+			Handler:    _SharedOperationsManagePlus_RetryTodoDelivery_Handler,
+		},
 		{
 			MethodName: "WithdrawMyWork",
 			Handler:    _SharedOperationsManagePlus_WithdrawMyWork_Handler,

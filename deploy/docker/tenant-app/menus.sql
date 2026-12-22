@@ -56,8 +56,14 @@ INSERT INTO mobile_action (menu,level,name,title) VALUES
   ('mobile-activities', 'read', '/api.shared.operations.SharedOperationsManage/ListActivity', '查看活动管理'),
   ('mobile-orders', 'read', '/api.shared.payment.SharedPaymentPortalPlus/ListMyOrders', '查看我的订单'),
   ('mobile-resources', 'read', '/api.shared.resource.SharedResourceManagePlus/ListLibrary', '查看组织资料'),
-  ('mobile-tasks', 'read', '/api.shared.task.SharedTaskManagePlus/ListMyTasks', '查看我的任务'),
-  ('mobile-tasks', 'write', '/api.shared.task.SharedTaskManagePlus/CompleteMyTask', '完成我的任务');
+  ('mobile-tasks', 'read', '/api.shared.task.SharedTaskManagePlus/ListMyTasks', '查询本人任务'),
+  ('mobile-tasks', 'read', '/api.shared.task.SharedTaskManagePlus/CountMyTasks', '统计本人任务'),
+  ('mobile-tasks', 'read', '/api.shared.task.SharedTaskManagePlus/ReadMyTask', '读取本人指派详情并标记已读'),
+  ('mobile-tasks', 'write', '/api.shared.task.SharedTaskManagePlus/CompleteMyTask', '确认本人简单任务'),
+  ('mobile-tasks', 'write', '/api.shared.task.SharedTaskManagePlus/StartMyTask', '开始办理本人任务'),
+  ('mobile-tasks', 'write', '/api.shared.task.SharedTaskManagePlus/SaveMyDraft', '保存本人表单草稿'),
+  ('mobile-tasks', 'write', '/api.shared.task.SharedTaskManagePlus/SubmitMyTask', '正式提交本人表单'),
+  ('mobile-tasks', 'write', '/api.shared.task.SharedTaskManagePlus/HideMyTask', '收纳本人已结束任务');
 
 DELETE FROM mobile_menu WHERE NOT FIND_IN_SET(service,@services);
 DELETE a FROM mobile_action a LEFT JOIN mobile_menu m ON m.name=a.menu WHERE m.name IS NULL;
@@ -78,7 +84,12 @@ SET @added = @added + ROW_COUNT();
 
 INSERT INTO policies (id,name,title,level,service,root_id,parent_id,sort,`switch`,create_time,update_time)
 SELECT CONCAT('ma',LEFT(SHA2(a.policy,256),13)),a.policy,a.title,a.level,m.service,@root,m.id,10,1,NOW(),NOW()
-FROM mobile_action a JOIN policies m ON m.name=a.menu LEFT JOIN policies p ON p.name=a.policy
+-- 同一页面的多个本人命令共用读写策略，每个操作仍逐一关联至该策略。
+FROM (
+  SELECT menu,level,policy,CASE WHEN COUNT(*)=1 THEN MAX(title)
+    WHEN level='read' THEN '查看我的任务' ELSE '办理我的任务' END AS title
+  FROM mobile_action GROUP BY menu,level,policy
+) a JOIN policies m ON m.name=a.menu LEFT JOIN policies p ON p.name=a.policy
 WHERE p.id IS NULL AND @root IS NOT NULL;
 SET @added = @added + ROW_COUNT();
 

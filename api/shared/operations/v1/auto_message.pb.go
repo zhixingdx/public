@@ -29571,6 +29571,283 @@ func (x *EditSchemaVersionMetadataRequest) GetRemark() string {
 	return ""
 }
 
+type TodoDeliveryDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TodoDeliveryDetailReply) Reset() {
+	*x = TodoDeliveryDetailReply{}
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[206]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TodoDeliveryDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TodoDeliveryDetailReply) ProtoMessage() {}
+
+func (x *TodoDeliveryDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[206]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TodoDeliveryDetailReply.ProtoReflect.Descriptor instead.
+func (*TodoDeliveryDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{206}
+}
+
+func (x *TodoDeliveryDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *TodoDeliveryDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *TodoDeliveryDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+type TodoDeliveryMultiReply struct {
+	state         protoimpl.MessageState     `protogen:"open.v1"`
+	Data          []*TodoDeliveryDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TodoDeliveryMultiReply) Reset() {
+	*x = TodoDeliveryMultiReply{}
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[207]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TodoDeliveryMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TodoDeliveryMultiReply) ProtoMessage() {}
+
+func (x *TodoDeliveryMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[207]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TodoDeliveryMultiReply.ProtoReflect.Descriptor instead.
+func (*TodoDeliveryMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{207}
+}
+
+func (x *TodoDeliveryMultiReply) GetData() []*TodoDeliveryDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type TodoDeliveryListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*TodoDeliveryDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TodoDeliveryListReply) Reset() {
+	*x = TodoDeliveryListReply{}
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[208]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TodoDeliveryListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TodoDeliveryListReply) ProtoMessage() {}
+
+func (x *TodoDeliveryListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[208]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TodoDeliveryListReply.ProtoReflect.Descriptor instead.
+func (*TodoDeliveryListReply) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{208}
+}
+
+func (x *TodoDeliveryListReply) GetData() []*TodoDeliveryDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *TodoDeliveryListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *TodoDeliveryListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *TodoDeliveryListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *TodoDeliveryListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneTodoDeliveryRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneTodoDeliveryRequest) Reset() {
+	*x = OneTodoDeliveryRequest{}
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[209]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneTodoDeliveryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneTodoDeliveryRequest) ProtoMessage() {}
+
+func (x *OneTodoDeliveryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[209]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneTodoDeliveryRequest.ProtoReflect.Descriptor instead.
+func (*OneTodoDeliveryRequest) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{209}
+}
+
+func (x *OneTodoDeliveryRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiTodoDeliveryRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiTodoDeliveryRequest) Reset() {
+	*x = MultiTodoDeliveryRequest{}
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[210]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiTodoDeliveryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiTodoDeliveryRequest) ProtoMessage() {}
+
+func (x *MultiTodoDeliveryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_auto_message_proto_msgTypes[210]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiTodoDeliveryRequest.ProtoReflect.Descriptor instead.
+func (*MultiTodoDeliveryRequest) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_auto_message_proto_rawDescGZIP(), []int{210}
+}
+
+func (x *MultiTodoDeliveryRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
 var File_shared_operations_v1_auto_message_proto protoreflect.FileDescriptor
 
 const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
@@ -34535,7 +34812,29 @@ const file_shared_operations_v1_auto_message_proto_rawDesc = "" +
 	" EditSchemaVersionMetadataRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12&\n" +
 	"\x06remark\x18\xd6\x01 \x01(\tB\b\xbaH\x05r\x03\x18\xff\aH\x00R\x06remark\x88\x01\x01B\t\n" +
-	"\a_remarkBZ\n" +
+	"\a_remark\"k\n" +
+	"\x17TodoDeliveryDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\"\\\n" +
+	"\x16TodoDeliveryMultiReply\x12B\n" +
+	"\x04data\x18\x01 \x03(\v2..api.shared.operations.TodoDeliveryDetailReplyR\x04data\"\xc1\x01\n" +
+	"\x15TodoDeliveryListReply\x12B\n" +
+	"\x04data\x18\x01 \x03(\v2..api.shared.operations.TodoDeliveryDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"1\n" +
+	"\x16OneTodoDeliveryRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"6\n" +
+	"\x18MultiTodoDeliveryRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03idsBZ\n" +
 	"\x15api.shared.operationsP\x01Z?github.com/zhixingdx/public/api/shared/operations/v1;operationsb\x06proto3"
 
 var (
@@ -34550,7 +34849,7 @@ func file_shared_operations_v1_auto_message_proto_rawDescGZIP() []byte {
 	return file_shared_operations_v1_auto_message_proto_rawDescData
 }
 
-var file_shared_operations_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 298)
+var file_shared_operations_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 303)
 var file_shared_operations_v1_auto_message_proto_goTypes = []any{
 	(*RestoreActivityRequest)(nil),               // 0: api.shared.operations.RestoreActivityRequest
 	(*ActivityDetailReply)(nil),                  // 1: api.shared.operations.ActivityDetailReply
@@ -34758,101 +35057,106 @@ var file_shared_operations_v1_auto_message_proto_goTypes = []any{
 	(*QuerySchemaVersionRequest)(nil),            // 203: api.shared.operations.QuerySchemaVersionRequest
 	(*ListSchemaVersionRequest)(nil),             // 204: api.shared.operations.ListSchemaVersionRequest
 	(*EditSchemaVersionMetadataRequest)(nil),     // 205: api.shared.operations.EditSchemaVersionMetadataRequest
-	nil,                                          // 206: api.shared.operations.ActivityDraftInput.ContentI18nEntry
-	nil,                                          // 207: api.shared.operations.ActivityDraftInput.CoverI18nEntry
-	nil,                                          // 208: api.shared.operations.ActivityDraftInput.SummaryI18nEntry
-	nil,                                          // 209: api.shared.operations.ActivityDraftInput.TitleI18nEntry
-	nil,                                          // 210: api.shared.operations.ActivityCategoryDetailReply.NameI18nEntry
-	nil,                                          // 211: api.shared.operations.ActivityCategoryDetailReply.ExtraI18nEntry
-	nil,                                          // 212: api.shared.operations.ActivityCategoryDetailReply.SummaryI18nEntry
-	nil,                                          // 213: api.shared.operations.ActivityCategoryDetailReply.CoverI18nEntry
-	nil,                                          // 214: api.shared.operations.ActivityCategoryTreeItem.NameI18nEntry
-	nil,                                          // 215: api.shared.operations.ActivityCategoryTreeItem.ExtraI18nEntry
-	nil,                                          // 216: api.shared.operations.ActivityCategoryTreeItem.SummaryI18nEntry
-	nil,                                          // 217: api.shared.operations.ActivityCategoryTreeItem.CoverI18nEntry
-	nil,                                          // 218: api.shared.operations.AddActivityCategoryRequest.NameI18nEntry
-	nil,                                          // 219: api.shared.operations.AddActivityCategoryRequest.ExtraI18nEntry
-	nil,                                          // 220: api.shared.operations.AddActivityCategoryRequest.SummaryI18nEntry
-	nil,                                          // 221: api.shared.operations.AddActivityCategoryRequest.CoverI18nEntry
-	nil,                                          // 222: api.shared.operations.EditActivityCategoryRequest.NameI18nEntry
-	nil,                                          // 223: api.shared.operations.EditActivityCategoryRequest.ExtraI18nEntry
-	nil,                                          // 224: api.shared.operations.EditActivityCategoryRequest.SummaryI18nEntry
-	nil,                                          // 225: api.shared.operations.EditActivityCategoryRequest.CoverI18nEntry
-	nil,                                          // 226: api.shared.operations.QueryActivityCategoryRequest.NameI18nEntry
-	nil,                                          // 227: api.shared.operations.QueryActivityCategoryRequest.NameI18nLikeEntry
-	nil,                                          // 228: api.shared.operations.QueryActivityCategoryRequest.NameI18nNotLikeEntry
-	nil,                                          // 229: api.shared.operations.ListActivityCategoryRequest.NameI18nEntry
-	nil,                                          // 230: api.shared.operations.ListActivityCategoryRequest.NameI18nLikeEntry
-	nil,                                          // 231: api.shared.operations.ListActivityCategoryRequest.NameI18nNotLikeEntry
-	nil,                                          // 232: api.shared.operations.AllActivityCategoryRequest.NameI18nEntry
-	nil,                                          // 233: api.shared.operations.AllActivityCategoryRequest.NameI18nLikeEntry
-	nil,                                          // 234: api.shared.operations.AllActivityCategoryRequest.NameI18nNotLikeEntry
-	nil,                                          // 235: api.shared.operations.ActivityVersionDetailReply.ContentI18nEntry
-	nil,                                          // 236: api.shared.operations.ActivityVersionDetailReply.SummaryI18nEntry
-	nil,                                          // 237: api.shared.operations.ActivityVersionDetailReply.CoverI18nEntry
-	nil,                                          // 238: api.shared.operations.ActivityVersionDetailReply.TitleI18nEntry
-	nil,                                          // 239: api.shared.operations.ActivityVersionRowsItem.SummaryI18nEntry
-	nil,                                          // 240: api.shared.operations.ActivityVersionRowsItem.CoverI18nEntry
-	nil,                                          // 241: api.shared.operations.ActivityVersionRowsItem.TitleI18nEntry
-	nil,                                          // 242: api.shared.operations.QueryActivityVersionRequest.TitleI18nEntry
-	nil,                                          // 243: api.shared.operations.QueryActivityVersionRequest.TitleI18nLikeEntry
-	nil,                                          // 244: api.shared.operations.QueryActivityVersionRequest.TitleI18nNotLikeEntry
-	nil,                                          // 245: api.shared.operations.ListActivityVersionRequest.TitleI18nEntry
-	nil,                                          // 246: api.shared.operations.ListActivityVersionRequest.TitleI18nLikeEntry
-	nil,                                          // 247: api.shared.operations.ListActivityVersionRequest.TitleI18nNotLikeEntry
-	nil,                                          // 248: api.shared.operations.AnnouncementDraftInput.ContentI18nEntry
-	nil,                                          // 249: api.shared.operations.AnnouncementDraftInput.TitleI18nEntry
-	nil,                                          // 250: api.shared.operations.AnnouncementVersionDetailReply.ContentI18nEntry
-	nil,                                          // 251: api.shared.operations.AnnouncementVersionDetailReply.TitleI18nEntry
-	nil,                                          // 252: api.shared.operations.AnnouncementVersionRowsItem.TitleI18nEntry
-	nil,                                          // 253: api.shared.operations.QueryAnnouncementVersionRequest.TitleI18nEntry
-	nil,                                          // 254: api.shared.operations.QueryAnnouncementVersionRequest.TitleI18nLikeEntry
-	nil,                                          // 255: api.shared.operations.QueryAnnouncementVersionRequest.TitleI18nNotLikeEntry
-	nil,                                          // 256: api.shared.operations.ListAnnouncementVersionRequest.TitleI18nEntry
-	nil,                                          // 257: api.shared.operations.ListAnnouncementVersionRequest.TitleI18nLikeEntry
-	nil,                                          // 258: api.shared.operations.ListAnnouncementVersionRequest.TitleI18nNotLikeEntry
-	nil,                                          // 259: api.shared.operations.CollectionDetailReply.ExtraI18nEntry
-	nil,                                          // 260: api.shared.operations.CollectionDetailReply.SummaryI18nEntry
-	nil,                                          // 261: api.shared.operations.CollectionDetailReply.CoverI18nEntry
-	nil,                                          // 262: api.shared.operations.CollectionDetailReply.TitleI18nEntry
-	nil,                                          // 263: api.shared.operations.CollectionRowsItem.ExtraI18nEntry
-	nil,                                          // 264: api.shared.operations.CollectionRowsItem.SummaryI18nEntry
-	nil,                                          // 265: api.shared.operations.CollectionRowsItem.CoverI18nEntry
-	nil,                                          // 266: api.shared.operations.CollectionRowsItem.TitleI18nEntry
-	nil,                                          // 267: api.shared.operations.AddCollectionRequest.ExtraI18nEntry
-	nil,                                          // 268: api.shared.operations.AddCollectionRequest.SummaryI18nEntry
-	nil,                                          // 269: api.shared.operations.AddCollectionRequest.CoverI18nEntry
-	nil,                                          // 270: api.shared.operations.AddCollectionRequest.TitleI18nEntry
-	nil,                                          // 271: api.shared.operations.EditCollectionRequest.ExtraI18nEntry
-	nil,                                          // 272: api.shared.operations.EditCollectionRequest.SummaryI18nEntry
-	nil,                                          // 273: api.shared.operations.EditCollectionRequest.CoverI18nEntry
-	nil,                                          // 274: api.shared.operations.EditCollectionRequest.TitleI18nEntry
-	nil,                                          // 275: api.shared.operations.QueryCollectionRequest.TitleI18nEntry
-	nil,                                          // 276: api.shared.operations.QueryCollectionRequest.TitleI18nLikeEntry
-	nil,                                          // 277: api.shared.operations.QueryCollectionRequest.TitleI18nNotLikeEntry
-	nil,                                          // 278: api.shared.operations.ListCollectionRequest.TitleI18nEntry
-	nil,                                          // 279: api.shared.operations.ListCollectionRequest.TitleI18nLikeEntry
-	nil,                                          // 280: api.shared.operations.ListCollectionRequest.TitleI18nNotLikeEntry
-	nil,                                          // 281: api.shared.operations.DataSchemaDraftInput.TitleI18nEntry
-	nil,                                          // 282: api.shared.operations.OpportunityDraftInput.ContentI18nEntry
-	nil,                                          // 283: api.shared.operations.OpportunityDraftInput.CoverI18nEntry
-	nil,                                          // 284: api.shared.operations.OpportunityDraftInput.TitleI18nEntry
-	nil,                                          // 285: api.shared.operations.OpportunityVersionDetailReply.ContentI18nEntry
-	nil,                                          // 286: api.shared.operations.OpportunityVersionDetailReply.CoverI18nEntry
-	nil,                                          // 287: api.shared.operations.OpportunityVersionDetailReply.TitleI18nEntry
-	nil,                                          // 288: api.shared.operations.OpportunityVersionRowsItem.CoverI18nEntry
-	nil,                                          // 289: api.shared.operations.OpportunityVersionRowsItem.TitleI18nEntry
-	nil,                                          // 290: api.shared.operations.SchemaVersionDetailReply.TitleI18nEntry
-	nil,                                          // 291: api.shared.operations.SchemaVersionRowsItem.TitleI18nEntry
-	nil,                                          // 292: api.shared.operations.QuerySchemaVersionRequest.TitleI18nEntry
-	nil,                                          // 293: api.shared.operations.QuerySchemaVersionRequest.TitleI18nLikeEntry
-	nil,                                          // 294: api.shared.operations.QuerySchemaVersionRequest.TitleI18nNotLikeEntry
-	nil,                                          // 295: api.shared.operations.ListSchemaVersionRequest.TitleI18nEntry
-	nil,                                          // 296: api.shared.operations.ListSchemaVersionRequest.TitleI18nLikeEntry
-	nil,                                          // 297: api.shared.operations.ListSchemaVersionRequest.TitleI18nNotLikeEntry
-	(*v1.SortOrder)(nil),                         // 298: api.apicommon.SortOrder
-	(*v1.FileAttachment)(nil),                    // 299: api.apicommon.FileAttachment
-	(*structpb.Struct)(nil),                      // 300: google.protobuf.Struct
+	(*TodoDeliveryDetailReply)(nil),              // 206: api.shared.operations.TodoDeliveryDetailReply
+	(*TodoDeliveryMultiReply)(nil),               // 207: api.shared.operations.TodoDeliveryMultiReply
+	(*TodoDeliveryListReply)(nil),                // 208: api.shared.operations.TodoDeliveryListReply
+	(*OneTodoDeliveryRequest)(nil),               // 209: api.shared.operations.OneTodoDeliveryRequest
+	(*MultiTodoDeliveryRequest)(nil),             // 210: api.shared.operations.MultiTodoDeliveryRequest
+	nil,                                          // 211: api.shared.operations.ActivityDraftInput.ContentI18nEntry
+	nil,                                          // 212: api.shared.operations.ActivityDraftInput.CoverI18nEntry
+	nil,                                          // 213: api.shared.operations.ActivityDraftInput.SummaryI18nEntry
+	nil,                                          // 214: api.shared.operations.ActivityDraftInput.TitleI18nEntry
+	nil,                                          // 215: api.shared.operations.ActivityCategoryDetailReply.NameI18nEntry
+	nil,                                          // 216: api.shared.operations.ActivityCategoryDetailReply.ExtraI18nEntry
+	nil,                                          // 217: api.shared.operations.ActivityCategoryDetailReply.SummaryI18nEntry
+	nil,                                          // 218: api.shared.operations.ActivityCategoryDetailReply.CoverI18nEntry
+	nil,                                          // 219: api.shared.operations.ActivityCategoryTreeItem.NameI18nEntry
+	nil,                                          // 220: api.shared.operations.ActivityCategoryTreeItem.ExtraI18nEntry
+	nil,                                          // 221: api.shared.operations.ActivityCategoryTreeItem.SummaryI18nEntry
+	nil,                                          // 222: api.shared.operations.ActivityCategoryTreeItem.CoverI18nEntry
+	nil,                                          // 223: api.shared.operations.AddActivityCategoryRequest.NameI18nEntry
+	nil,                                          // 224: api.shared.operations.AddActivityCategoryRequest.ExtraI18nEntry
+	nil,                                          // 225: api.shared.operations.AddActivityCategoryRequest.SummaryI18nEntry
+	nil,                                          // 226: api.shared.operations.AddActivityCategoryRequest.CoverI18nEntry
+	nil,                                          // 227: api.shared.operations.EditActivityCategoryRequest.NameI18nEntry
+	nil,                                          // 228: api.shared.operations.EditActivityCategoryRequest.ExtraI18nEntry
+	nil,                                          // 229: api.shared.operations.EditActivityCategoryRequest.SummaryI18nEntry
+	nil,                                          // 230: api.shared.operations.EditActivityCategoryRequest.CoverI18nEntry
+	nil,                                          // 231: api.shared.operations.QueryActivityCategoryRequest.NameI18nEntry
+	nil,                                          // 232: api.shared.operations.QueryActivityCategoryRequest.NameI18nLikeEntry
+	nil,                                          // 233: api.shared.operations.QueryActivityCategoryRequest.NameI18nNotLikeEntry
+	nil,                                          // 234: api.shared.operations.ListActivityCategoryRequest.NameI18nEntry
+	nil,                                          // 235: api.shared.operations.ListActivityCategoryRequest.NameI18nLikeEntry
+	nil,                                          // 236: api.shared.operations.ListActivityCategoryRequest.NameI18nNotLikeEntry
+	nil,                                          // 237: api.shared.operations.AllActivityCategoryRequest.NameI18nEntry
+	nil,                                          // 238: api.shared.operations.AllActivityCategoryRequest.NameI18nLikeEntry
+	nil,                                          // 239: api.shared.operations.AllActivityCategoryRequest.NameI18nNotLikeEntry
+	nil,                                          // 240: api.shared.operations.ActivityVersionDetailReply.ContentI18nEntry
+	nil,                                          // 241: api.shared.operations.ActivityVersionDetailReply.SummaryI18nEntry
+	nil,                                          // 242: api.shared.operations.ActivityVersionDetailReply.CoverI18nEntry
+	nil,                                          // 243: api.shared.operations.ActivityVersionDetailReply.TitleI18nEntry
+	nil,                                          // 244: api.shared.operations.ActivityVersionRowsItem.SummaryI18nEntry
+	nil,                                          // 245: api.shared.operations.ActivityVersionRowsItem.CoverI18nEntry
+	nil,                                          // 246: api.shared.operations.ActivityVersionRowsItem.TitleI18nEntry
+	nil,                                          // 247: api.shared.operations.QueryActivityVersionRequest.TitleI18nEntry
+	nil,                                          // 248: api.shared.operations.QueryActivityVersionRequest.TitleI18nLikeEntry
+	nil,                                          // 249: api.shared.operations.QueryActivityVersionRequest.TitleI18nNotLikeEntry
+	nil,                                          // 250: api.shared.operations.ListActivityVersionRequest.TitleI18nEntry
+	nil,                                          // 251: api.shared.operations.ListActivityVersionRequest.TitleI18nLikeEntry
+	nil,                                          // 252: api.shared.operations.ListActivityVersionRequest.TitleI18nNotLikeEntry
+	nil,                                          // 253: api.shared.operations.AnnouncementDraftInput.ContentI18nEntry
+	nil,                                          // 254: api.shared.operations.AnnouncementDraftInput.TitleI18nEntry
+	nil,                                          // 255: api.shared.operations.AnnouncementVersionDetailReply.ContentI18nEntry
+	nil,                                          // 256: api.shared.operations.AnnouncementVersionDetailReply.TitleI18nEntry
+	nil,                                          // 257: api.shared.operations.AnnouncementVersionRowsItem.TitleI18nEntry
+	nil,                                          // 258: api.shared.operations.QueryAnnouncementVersionRequest.TitleI18nEntry
+	nil,                                          // 259: api.shared.operations.QueryAnnouncementVersionRequest.TitleI18nLikeEntry
+	nil,                                          // 260: api.shared.operations.QueryAnnouncementVersionRequest.TitleI18nNotLikeEntry
+	nil,                                          // 261: api.shared.operations.ListAnnouncementVersionRequest.TitleI18nEntry
+	nil,                                          // 262: api.shared.operations.ListAnnouncementVersionRequest.TitleI18nLikeEntry
+	nil,                                          // 263: api.shared.operations.ListAnnouncementVersionRequest.TitleI18nNotLikeEntry
+	nil,                                          // 264: api.shared.operations.CollectionDetailReply.ExtraI18nEntry
+	nil,                                          // 265: api.shared.operations.CollectionDetailReply.SummaryI18nEntry
+	nil,                                          // 266: api.shared.operations.CollectionDetailReply.CoverI18nEntry
+	nil,                                          // 267: api.shared.operations.CollectionDetailReply.TitleI18nEntry
+	nil,                                          // 268: api.shared.operations.CollectionRowsItem.ExtraI18nEntry
+	nil,                                          // 269: api.shared.operations.CollectionRowsItem.SummaryI18nEntry
+	nil,                                          // 270: api.shared.operations.CollectionRowsItem.CoverI18nEntry
+	nil,                                          // 271: api.shared.operations.CollectionRowsItem.TitleI18nEntry
+	nil,                                          // 272: api.shared.operations.AddCollectionRequest.ExtraI18nEntry
+	nil,                                          // 273: api.shared.operations.AddCollectionRequest.SummaryI18nEntry
+	nil,                                          // 274: api.shared.operations.AddCollectionRequest.CoverI18nEntry
+	nil,                                          // 275: api.shared.operations.AddCollectionRequest.TitleI18nEntry
+	nil,                                          // 276: api.shared.operations.EditCollectionRequest.ExtraI18nEntry
+	nil,                                          // 277: api.shared.operations.EditCollectionRequest.SummaryI18nEntry
+	nil,                                          // 278: api.shared.operations.EditCollectionRequest.CoverI18nEntry
+	nil,                                          // 279: api.shared.operations.EditCollectionRequest.TitleI18nEntry
+	nil,                                          // 280: api.shared.operations.QueryCollectionRequest.TitleI18nEntry
+	nil,                                          // 281: api.shared.operations.QueryCollectionRequest.TitleI18nLikeEntry
+	nil,                                          // 282: api.shared.operations.QueryCollectionRequest.TitleI18nNotLikeEntry
+	nil,                                          // 283: api.shared.operations.ListCollectionRequest.TitleI18nEntry
+	nil,                                          // 284: api.shared.operations.ListCollectionRequest.TitleI18nLikeEntry
+	nil,                                          // 285: api.shared.operations.ListCollectionRequest.TitleI18nNotLikeEntry
+	nil,                                          // 286: api.shared.operations.DataSchemaDraftInput.TitleI18nEntry
+	nil,                                          // 287: api.shared.operations.OpportunityDraftInput.ContentI18nEntry
+	nil,                                          // 288: api.shared.operations.OpportunityDraftInput.CoverI18nEntry
+	nil,                                          // 289: api.shared.operations.OpportunityDraftInput.TitleI18nEntry
+	nil,                                          // 290: api.shared.operations.OpportunityVersionDetailReply.ContentI18nEntry
+	nil,                                          // 291: api.shared.operations.OpportunityVersionDetailReply.CoverI18nEntry
+	nil,                                          // 292: api.shared.operations.OpportunityVersionDetailReply.TitleI18nEntry
+	nil,                                          // 293: api.shared.operations.OpportunityVersionRowsItem.CoverI18nEntry
+	nil,                                          // 294: api.shared.operations.OpportunityVersionRowsItem.TitleI18nEntry
+	nil,                                          // 295: api.shared.operations.SchemaVersionDetailReply.TitleI18nEntry
+	nil,                                          // 296: api.shared.operations.SchemaVersionRowsItem.TitleI18nEntry
+	nil,                                          // 297: api.shared.operations.QuerySchemaVersionRequest.TitleI18nEntry
+	nil,                                          // 298: api.shared.operations.QuerySchemaVersionRequest.TitleI18nLikeEntry
+	nil,                                          // 299: api.shared.operations.QuerySchemaVersionRequest.TitleI18nNotLikeEntry
+	nil,                                          // 300: api.shared.operations.ListSchemaVersionRequest.TitleI18nEntry
+	nil,                                          // 301: api.shared.operations.ListSchemaVersionRequest.TitleI18nLikeEntry
+	nil,                                          // 302: api.shared.operations.ListSchemaVersionRequest.TitleI18nNotLikeEntry
+	(*v1.SortOrder)(nil),                         // 303: api.apicommon.SortOrder
+	(*v1.FileAttachment)(nil),                    // 304: api.apicommon.FileAttachment
+	(*structpb.Struct)(nil),                      // 305: google.protobuf.Struct
 }
 var file_shared_operations_v1_auto_message_proto_depIdxs = []int32{
 	68,  // 0: api.shared.operations.ActivityDetailReply.draftVersion:type_name -> api.shared.operations.ActivityVersionDetailReply
@@ -34862,101 +35166,101 @@ var file_shared_operations_v1_auto_message_proto_depIdxs = []int32{
 	70,  // 4: api.shared.operations.ActivityRowsItem.publishedVersion:type_name -> api.shared.operations.ActivityVersionRowsItem
 	3,   // 5: api.shared.operations.ActivityRowsReply.data:type_name -> api.shared.operations.ActivityRowsItem
 	3,   // 6: api.shared.operations.ActivityListReply.data:type_name -> api.shared.operations.ActivityRowsItem
-	298, // 7: api.shared.operations.QueryActivityRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	298, // 8: api.shared.operations.ListActivityRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	299, // 9: api.shared.operations.ActivityDraftInput.attachments:type_name -> api.apicommon.FileAttachment
-	300, // 10: api.shared.operations.ActivityDraftInput.attachmentsI18n:type_name -> google.protobuf.Struct
-	206, // 11: api.shared.operations.ActivityDraftInput.contentI18n:type_name -> api.shared.operations.ActivityDraftInput.ContentI18nEntry
-	207, // 12: api.shared.operations.ActivityDraftInput.coverI18n:type_name -> api.shared.operations.ActivityDraftInput.CoverI18nEntry
-	300, // 13: api.shared.operations.ActivityDraftInput.placeI18n:type_name -> google.protobuf.Struct
-	208, // 14: api.shared.operations.ActivityDraftInput.summaryI18n:type_name -> api.shared.operations.ActivityDraftInput.SummaryI18nEntry
-	209, // 15: api.shared.operations.ActivityDraftInput.titleI18n:type_name -> api.shared.operations.ActivityDraftInput.TitleI18nEntry
+	303, // 7: api.shared.operations.QueryActivityRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	303, // 8: api.shared.operations.ListActivityRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	304, // 9: api.shared.operations.ActivityDraftInput.attachments:type_name -> api.apicommon.FileAttachment
+	305, // 10: api.shared.operations.ActivityDraftInput.attachmentsI18n:type_name -> google.protobuf.Struct
+	211, // 11: api.shared.operations.ActivityDraftInput.contentI18n:type_name -> api.shared.operations.ActivityDraftInput.ContentI18nEntry
+	212, // 12: api.shared.operations.ActivityDraftInput.coverI18n:type_name -> api.shared.operations.ActivityDraftInput.CoverI18nEntry
+	305, // 13: api.shared.operations.ActivityDraftInput.placeI18n:type_name -> google.protobuf.Struct
+	213, // 14: api.shared.operations.ActivityDraftInput.summaryI18n:type_name -> api.shared.operations.ActivityDraftInput.SummaryI18nEntry
+	214, // 15: api.shared.operations.ActivityDraftInput.titleI18n:type_name -> api.shared.operations.ActivityDraftInput.TitleI18nEntry
 	11,  // 16: api.shared.operations.AddActivityRequest.draft:type_name -> api.shared.operations.ActivityDraftInput
 	11,  // 17: api.shared.operations.AddActivityDraftRequest.draft:type_name -> api.shared.operations.ActivityDraftInput
 	11,  // 18: api.shared.operations.EditActivityDraftRequest.draft:type_name -> api.shared.operations.ActivityDraftInput
-	210, // 19: api.shared.operations.ActivityCategoryDetailReply.nameI18n:type_name -> api.shared.operations.ActivityCategoryDetailReply.NameI18nEntry
-	300, // 20: api.shared.operations.ActivityCategoryDetailReply.extra:type_name -> google.protobuf.Struct
-	211, // 21: api.shared.operations.ActivityCategoryDetailReply.extraI18n:type_name -> api.shared.operations.ActivityCategoryDetailReply.ExtraI18nEntry
-	212, // 22: api.shared.operations.ActivityCategoryDetailReply.summaryI18n:type_name -> api.shared.operations.ActivityCategoryDetailReply.SummaryI18nEntry
-	213, // 23: api.shared.operations.ActivityCategoryDetailReply.coverI18n:type_name -> api.shared.operations.ActivityCategoryDetailReply.CoverI18nEntry
+	215, // 19: api.shared.operations.ActivityCategoryDetailReply.nameI18n:type_name -> api.shared.operations.ActivityCategoryDetailReply.NameI18nEntry
+	305, // 20: api.shared.operations.ActivityCategoryDetailReply.extra:type_name -> google.protobuf.Struct
+	216, // 21: api.shared.operations.ActivityCategoryDetailReply.extraI18n:type_name -> api.shared.operations.ActivityCategoryDetailReply.ExtraI18nEntry
+	217, // 22: api.shared.operations.ActivityCategoryDetailReply.summaryI18n:type_name -> api.shared.operations.ActivityCategoryDetailReply.SummaryI18nEntry
+	218, // 23: api.shared.operations.ActivityCategoryDetailReply.coverI18n:type_name -> api.shared.operations.ActivityCategoryDetailReply.CoverI18nEntry
 	19,  // 24: api.shared.operations.ActivityCategoryMultiReply.data:type_name -> api.shared.operations.ActivityCategoryDetailReply
 	19,  // 25: api.shared.operations.ActivityCategoryListReply.data:type_name -> api.shared.operations.ActivityCategoryDetailReply
-	214, // 26: api.shared.operations.ActivityCategoryTreeItem.nameI18n:type_name -> api.shared.operations.ActivityCategoryTreeItem.NameI18nEntry
-	300, // 27: api.shared.operations.ActivityCategoryTreeItem.extra:type_name -> google.protobuf.Struct
-	215, // 28: api.shared.operations.ActivityCategoryTreeItem.extraI18n:type_name -> api.shared.operations.ActivityCategoryTreeItem.ExtraI18nEntry
-	216, // 29: api.shared.operations.ActivityCategoryTreeItem.summaryI18n:type_name -> api.shared.operations.ActivityCategoryTreeItem.SummaryI18nEntry
-	217, // 30: api.shared.operations.ActivityCategoryTreeItem.coverI18n:type_name -> api.shared.operations.ActivityCategoryTreeItem.CoverI18nEntry
+	219, // 26: api.shared.operations.ActivityCategoryTreeItem.nameI18n:type_name -> api.shared.operations.ActivityCategoryTreeItem.NameI18nEntry
+	305, // 27: api.shared.operations.ActivityCategoryTreeItem.extra:type_name -> google.protobuf.Struct
+	220, // 28: api.shared.operations.ActivityCategoryTreeItem.extraI18n:type_name -> api.shared.operations.ActivityCategoryTreeItem.ExtraI18nEntry
+	221, // 29: api.shared.operations.ActivityCategoryTreeItem.summaryI18n:type_name -> api.shared.operations.ActivityCategoryTreeItem.SummaryI18nEntry
+	222, // 30: api.shared.operations.ActivityCategoryTreeItem.coverI18n:type_name -> api.shared.operations.ActivityCategoryTreeItem.CoverI18nEntry
 	22,  // 31: api.shared.operations.ActivityCategoryTreeItem.children:type_name -> api.shared.operations.ActivityCategoryTreeItem
 	22,  // 32: api.shared.operations.ActivityCategoryTreeReply.data:type_name -> api.shared.operations.ActivityCategoryTreeItem
-	218, // 33: api.shared.operations.AddActivityCategoryRequest.nameI18n:type_name -> api.shared.operations.AddActivityCategoryRequest.NameI18nEntry
-	300, // 34: api.shared.operations.AddActivityCategoryRequest.extra:type_name -> google.protobuf.Struct
-	219, // 35: api.shared.operations.AddActivityCategoryRequest.extraI18n:type_name -> api.shared.operations.AddActivityCategoryRequest.ExtraI18nEntry
-	220, // 36: api.shared.operations.AddActivityCategoryRequest.summaryI18n:type_name -> api.shared.operations.AddActivityCategoryRequest.SummaryI18nEntry
-	221, // 37: api.shared.operations.AddActivityCategoryRequest.coverI18n:type_name -> api.shared.operations.AddActivityCategoryRequest.CoverI18nEntry
+	223, // 33: api.shared.operations.AddActivityCategoryRequest.nameI18n:type_name -> api.shared.operations.AddActivityCategoryRequest.NameI18nEntry
+	305, // 34: api.shared.operations.AddActivityCategoryRequest.extra:type_name -> google.protobuf.Struct
+	224, // 35: api.shared.operations.AddActivityCategoryRequest.extraI18n:type_name -> api.shared.operations.AddActivityCategoryRequest.ExtraI18nEntry
+	225, // 36: api.shared.operations.AddActivityCategoryRequest.summaryI18n:type_name -> api.shared.operations.AddActivityCategoryRequest.SummaryI18nEntry
+	226, // 37: api.shared.operations.AddActivityCategoryRequest.coverI18n:type_name -> api.shared.operations.AddActivityCategoryRequest.CoverI18nEntry
 	26,  // 38: api.shared.operations.BatchAddActivityCategoryRequest.data:type_name -> api.shared.operations.AddActivityCategoryRequest
-	222, // 39: api.shared.operations.EditActivityCategoryRequest.nameI18n:type_name -> api.shared.operations.EditActivityCategoryRequest.NameI18nEntry
-	300, // 40: api.shared.operations.EditActivityCategoryRequest.extra:type_name -> google.protobuf.Struct
-	223, // 41: api.shared.operations.EditActivityCategoryRequest.extraI18n:type_name -> api.shared.operations.EditActivityCategoryRequest.ExtraI18nEntry
-	224, // 42: api.shared.operations.EditActivityCategoryRequest.summaryI18n:type_name -> api.shared.operations.EditActivityCategoryRequest.SummaryI18nEntry
-	225, // 43: api.shared.operations.EditActivityCategoryRequest.coverI18n:type_name -> api.shared.operations.EditActivityCategoryRequest.CoverI18nEntry
+	227, // 39: api.shared.operations.EditActivityCategoryRequest.nameI18n:type_name -> api.shared.operations.EditActivityCategoryRequest.NameI18nEntry
+	305, // 40: api.shared.operations.EditActivityCategoryRequest.extra:type_name -> google.protobuf.Struct
+	228, // 41: api.shared.operations.EditActivityCategoryRequest.extraI18n:type_name -> api.shared.operations.EditActivityCategoryRequest.ExtraI18nEntry
+	229, // 42: api.shared.operations.EditActivityCategoryRequest.summaryI18n:type_name -> api.shared.operations.EditActivityCategoryRequest.SummaryI18nEntry
+	230, // 43: api.shared.operations.EditActivityCategoryRequest.coverI18n:type_name -> api.shared.operations.EditActivityCategoryRequest.CoverI18nEntry
 	28,  // 44: api.shared.operations.BatchEditActivityCategoryRequest.data:type_name -> api.shared.operations.EditActivityCategoryRequest
-	226, // 45: api.shared.operations.QueryActivityCategoryRequest.nameI18n:type_name -> api.shared.operations.QueryActivityCategoryRequest.NameI18nEntry
-	227, // 46: api.shared.operations.QueryActivityCategoryRequest.nameI18nLike:type_name -> api.shared.operations.QueryActivityCategoryRequest.NameI18nLikeEntry
-	228, // 47: api.shared.operations.QueryActivityCategoryRequest.nameI18nNotLike:type_name -> api.shared.operations.QueryActivityCategoryRequest.NameI18nNotLikeEntry
-	298, // 48: api.shared.operations.QueryActivityCategoryRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	229, // 49: api.shared.operations.ListActivityCategoryRequest.nameI18n:type_name -> api.shared.operations.ListActivityCategoryRequest.NameI18nEntry
-	230, // 50: api.shared.operations.ListActivityCategoryRequest.nameI18nLike:type_name -> api.shared.operations.ListActivityCategoryRequest.NameI18nLikeEntry
-	231, // 51: api.shared.operations.ListActivityCategoryRequest.nameI18nNotLike:type_name -> api.shared.operations.ListActivityCategoryRequest.NameI18nNotLikeEntry
-	298, // 52: api.shared.operations.ListActivityCategoryRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	231, // 45: api.shared.operations.QueryActivityCategoryRequest.nameI18n:type_name -> api.shared.operations.QueryActivityCategoryRequest.NameI18nEntry
+	232, // 46: api.shared.operations.QueryActivityCategoryRequest.nameI18nLike:type_name -> api.shared.operations.QueryActivityCategoryRequest.NameI18nLikeEntry
+	233, // 47: api.shared.operations.QueryActivityCategoryRequest.nameI18nNotLike:type_name -> api.shared.operations.QueryActivityCategoryRequest.NameI18nNotLikeEntry
+	303, // 48: api.shared.operations.QueryActivityCategoryRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	234, // 49: api.shared.operations.ListActivityCategoryRequest.nameI18n:type_name -> api.shared.operations.ListActivityCategoryRequest.NameI18nEntry
+	235, // 50: api.shared.operations.ListActivityCategoryRequest.nameI18nLike:type_name -> api.shared.operations.ListActivityCategoryRequest.NameI18nLikeEntry
+	236, // 51: api.shared.operations.ListActivityCategoryRequest.nameI18nNotLike:type_name -> api.shared.operations.ListActivityCategoryRequest.NameI18nNotLikeEntry
+	303, // 52: api.shared.operations.ListActivityCategoryRequest.sortOrder:type_name -> api.apicommon.SortOrder
 	33,  // 53: api.shared.operations.AccessibleAllActivityCategoryRequest.query:type_name -> api.shared.operations.AllActivityCategoryRequest
-	232, // 54: api.shared.operations.AllActivityCategoryRequest.nameI18n:type_name -> api.shared.operations.AllActivityCategoryRequest.NameI18nEntry
-	233, // 55: api.shared.operations.AllActivityCategoryRequest.nameI18nLike:type_name -> api.shared.operations.AllActivityCategoryRequest.NameI18nLikeEntry
-	234, // 56: api.shared.operations.AllActivityCategoryRequest.nameI18nNotLike:type_name -> api.shared.operations.AllActivityCategoryRequest.NameI18nNotLikeEntry
-	298, // 57: api.shared.operations.AllActivityCategoryRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	237, // 54: api.shared.operations.AllActivityCategoryRequest.nameI18n:type_name -> api.shared.operations.AllActivityCategoryRequest.NameI18nEntry
+	238, // 55: api.shared.operations.AllActivityCategoryRequest.nameI18nLike:type_name -> api.shared.operations.AllActivityCategoryRequest.NameI18nLikeEntry
+	239, // 56: api.shared.operations.AllActivityCategoryRequest.nameI18nNotLike:type_name -> api.shared.operations.AllActivityCategoryRequest.NameI18nNotLikeEntry
+	303, // 57: api.shared.operations.AllActivityCategoryRequest.sortOrder:type_name -> api.apicommon.SortOrder
 	34,  // 58: api.shared.operations.ActivityCheckinMultiReply.data:type_name -> api.shared.operations.ActivityCheckinDetailReply
 	34,  // 59: api.shared.operations.ActivityCheckinListReply.data:type_name -> api.shared.operations.ActivityCheckinDetailReply
-	298, // 60: api.shared.operations.QueryActivityCheckinRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	298, // 61: api.shared.operations.ListActivityCheckinRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	300, // 62: api.shared.operations.ActivityEvaluationDetailReply.content:type_name -> google.protobuf.Struct
+	303, // 60: api.shared.operations.QueryActivityCheckinRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	303, // 61: api.shared.operations.ListActivityCheckinRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	305, // 62: api.shared.operations.ActivityEvaluationDetailReply.content:type_name -> google.protobuf.Struct
 	41,  // 63: api.shared.operations.ActivityEvaluationMultiReply.data:type_name -> api.shared.operations.ActivityEvaluationDetailReply
 	43,  // 64: api.shared.operations.ActivityEvaluationRowsReply.data:type_name -> api.shared.operations.ActivityEvaluationRowsItem
 	43,  // 65: api.shared.operations.ActivityEvaluationListReply.data:type_name -> api.shared.operations.ActivityEvaluationRowsItem
-	298, // 66: api.shared.operations.QueryActivityEvaluationRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	298, // 67: api.shared.operations.ListActivityEvaluationRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	300, // 68: api.shared.operations.ActivityRegistrationDetailReply.content:type_name -> google.protobuf.Struct
+	303, // 66: api.shared.operations.QueryActivityEvaluationRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	303, // 67: api.shared.operations.ListActivityEvaluationRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	305, // 68: api.shared.operations.ActivityRegistrationDetailReply.content:type_name -> google.protobuf.Struct
 	196, // 69: api.shared.operations.ActivityRegistrationDetailReply.schemaVersion:type_name -> api.shared.operations.SchemaVersionDetailReply
 	50,  // 70: api.shared.operations.ActivityRegistrationMultiReply.data:type_name -> api.shared.operations.ActivityRegistrationDetailReply
 	52,  // 71: api.shared.operations.ActivityRegistrationRowsReply.data:type_name -> api.shared.operations.ActivityRegistrationRowsItem
 	52,  // 72: api.shared.operations.ActivityRegistrationListReply.data:type_name -> api.shared.operations.ActivityRegistrationRowsItem
-	298, // 73: api.shared.operations.QueryActivityRegistrationRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	298, // 74: api.shared.operations.ListActivityRegistrationRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	300, // 75: api.shared.operations.ActivitySubmissionDetailReply.content:type_name -> google.protobuf.Struct
+	303, // 73: api.shared.operations.QueryActivityRegistrationRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	303, // 74: api.shared.operations.ListActivityRegistrationRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	305, // 75: api.shared.operations.ActivitySubmissionDetailReply.content:type_name -> google.protobuf.Struct
 	59,  // 76: api.shared.operations.ActivitySubmissionMultiReply.data:type_name -> api.shared.operations.ActivitySubmissionDetailReply
 	61,  // 77: api.shared.operations.ActivitySubmissionRowsReply.data:type_name -> api.shared.operations.ActivitySubmissionRowsItem
 	61,  // 78: api.shared.operations.ActivitySubmissionListReply.data:type_name -> api.shared.operations.ActivitySubmissionRowsItem
-	298, // 79: api.shared.operations.QueryActivitySubmissionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	298, // 80: api.shared.operations.ListActivitySubmissionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	300, // 81: api.shared.operations.ActivityVersionDetailReply.placeI18n:type_name -> google.protobuf.Struct
-	299, // 82: api.shared.operations.ActivityVersionDetailReply.attachments:type_name -> api.apicommon.FileAttachment
-	235, // 83: api.shared.operations.ActivityVersionDetailReply.contentI18n:type_name -> api.shared.operations.ActivityVersionDetailReply.ContentI18nEntry
-	236, // 84: api.shared.operations.ActivityVersionDetailReply.summaryI18n:type_name -> api.shared.operations.ActivityVersionDetailReply.SummaryI18nEntry
-	237, // 85: api.shared.operations.ActivityVersionDetailReply.coverI18n:type_name -> api.shared.operations.ActivityVersionDetailReply.CoverI18nEntry
-	238, // 86: api.shared.operations.ActivityVersionDetailReply.titleI18n:type_name -> api.shared.operations.ActivityVersionDetailReply.TitleI18nEntry
-	300, // 87: api.shared.operations.ActivityVersionDetailReply.attachmentsI18n:type_name -> google.protobuf.Struct
+	303, // 79: api.shared.operations.QueryActivitySubmissionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	303, // 80: api.shared.operations.ListActivitySubmissionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	305, // 81: api.shared.operations.ActivityVersionDetailReply.placeI18n:type_name -> google.protobuf.Struct
+	304, // 82: api.shared.operations.ActivityVersionDetailReply.attachments:type_name -> api.apicommon.FileAttachment
+	240, // 83: api.shared.operations.ActivityVersionDetailReply.contentI18n:type_name -> api.shared.operations.ActivityVersionDetailReply.ContentI18nEntry
+	241, // 84: api.shared.operations.ActivityVersionDetailReply.summaryI18n:type_name -> api.shared.operations.ActivityVersionDetailReply.SummaryI18nEntry
+	242, // 85: api.shared.operations.ActivityVersionDetailReply.coverI18n:type_name -> api.shared.operations.ActivityVersionDetailReply.CoverI18nEntry
+	243, // 86: api.shared.operations.ActivityVersionDetailReply.titleI18n:type_name -> api.shared.operations.ActivityVersionDetailReply.TitleI18nEntry
+	305, // 87: api.shared.operations.ActivityVersionDetailReply.attachmentsI18n:type_name -> google.protobuf.Struct
 	68,  // 88: api.shared.operations.ActivityVersionMultiReply.data:type_name -> api.shared.operations.ActivityVersionDetailReply
-	239, // 89: api.shared.operations.ActivityVersionRowsItem.summaryI18n:type_name -> api.shared.operations.ActivityVersionRowsItem.SummaryI18nEntry
-	240, // 90: api.shared.operations.ActivityVersionRowsItem.coverI18n:type_name -> api.shared.operations.ActivityVersionRowsItem.CoverI18nEntry
-	241, // 91: api.shared.operations.ActivityVersionRowsItem.titleI18n:type_name -> api.shared.operations.ActivityVersionRowsItem.TitleI18nEntry
+	244, // 89: api.shared.operations.ActivityVersionRowsItem.summaryI18n:type_name -> api.shared.operations.ActivityVersionRowsItem.SummaryI18nEntry
+	245, // 90: api.shared.operations.ActivityVersionRowsItem.coverI18n:type_name -> api.shared.operations.ActivityVersionRowsItem.CoverI18nEntry
+	246, // 91: api.shared.operations.ActivityVersionRowsItem.titleI18n:type_name -> api.shared.operations.ActivityVersionRowsItem.TitleI18nEntry
 	70,  // 92: api.shared.operations.ActivityVersionRowsReply.data:type_name -> api.shared.operations.ActivityVersionRowsItem
 	70,  // 93: api.shared.operations.ActivityVersionListReply.data:type_name -> api.shared.operations.ActivityVersionRowsItem
-	242, // 94: api.shared.operations.QueryActivityVersionRequest.titleI18n:type_name -> api.shared.operations.QueryActivityVersionRequest.TitleI18nEntry
-	243, // 95: api.shared.operations.QueryActivityVersionRequest.titleI18nLike:type_name -> api.shared.operations.QueryActivityVersionRequest.TitleI18nLikeEntry
-	244, // 96: api.shared.operations.QueryActivityVersionRequest.titleI18nNotLike:type_name -> api.shared.operations.QueryActivityVersionRequest.TitleI18nNotLikeEntry
-	298, // 97: api.shared.operations.QueryActivityVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	245, // 98: api.shared.operations.ListActivityVersionRequest.titleI18n:type_name -> api.shared.operations.ListActivityVersionRequest.TitleI18nEntry
-	246, // 99: api.shared.operations.ListActivityVersionRequest.titleI18nLike:type_name -> api.shared.operations.ListActivityVersionRequest.TitleI18nLikeEntry
-	247, // 100: api.shared.operations.ListActivityVersionRequest.titleI18nNotLike:type_name -> api.shared.operations.ListActivityVersionRequest.TitleI18nNotLikeEntry
-	298, // 101: api.shared.operations.ListActivityVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	247, // 94: api.shared.operations.QueryActivityVersionRequest.titleI18n:type_name -> api.shared.operations.QueryActivityVersionRequest.TitleI18nEntry
+	248, // 95: api.shared.operations.QueryActivityVersionRequest.titleI18nLike:type_name -> api.shared.operations.QueryActivityVersionRequest.TitleI18nLikeEntry
+	249, // 96: api.shared.operations.QueryActivityVersionRequest.titleI18nNotLike:type_name -> api.shared.operations.QueryActivityVersionRequest.TitleI18nNotLikeEntry
+	303, // 97: api.shared.operations.QueryActivityVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	250, // 98: api.shared.operations.ListActivityVersionRequest.titleI18n:type_name -> api.shared.operations.ListActivityVersionRequest.TitleI18nEntry
+	251, // 99: api.shared.operations.ListActivityVersionRequest.titleI18nLike:type_name -> api.shared.operations.ListActivityVersionRequest.TitleI18nLikeEntry
+	252, // 100: api.shared.operations.ListActivityVersionRequest.titleI18nNotLike:type_name -> api.shared.operations.ListActivityVersionRequest.TitleI18nNotLikeEntry
+	303, // 101: api.shared.operations.ListActivityVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
 	111, // 102: api.shared.operations.AnnouncementDetailReply.draftVersion:type_name -> api.shared.operations.AnnouncementVersionDetailReply
 	111, // 103: api.shared.operations.AnnouncementDetailReply.publishedVersion:type_name -> api.shared.operations.AnnouncementVersionDetailReply
 	78,  // 104: api.shared.operations.AnnouncementMultiReply.data:type_name -> api.shared.operations.AnnouncementDetailReply
@@ -34964,88 +35268,88 @@ var file_shared_operations_v1_auto_message_proto_depIdxs = []int32{
 	113, // 106: api.shared.operations.AnnouncementRowsItem.publishedVersion:type_name -> api.shared.operations.AnnouncementVersionRowsItem
 	80,  // 107: api.shared.operations.AnnouncementRowsReply.data:type_name -> api.shared.operations.AnnouncementRowsItem
 	80,  // 108: api.shared.operations.AnnouncementListReply.data:type_name -> api.shared.operations.AnnouncementRowsItem
-	298, // 109: api.shared.operations.QueryAnnouncementRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	298, // 110: api.shared.operations.ListAnnouncementRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	299, // 111: api.shared.operations.AnnouncementDraftInput.attachments:type_name -> api.apicommon.FileAttachment
-	300, // 112: api.shared.operations.AnnouncementDraftInput.attachmentsI18n:type_name -> google.protobuf.Struct
-	248, // 113: api.shared.operations.AnnouncementDraftInput.contentI18n:type_name -> api.shared.operations.AnnouncementDraftInput.ContentI18nEntry
-	249, // 114: api.shared.operations.AnnouncementDraftInput.titleI18n:type_name -> api.shared.operations.AnnouncementDraftInput.TitleI18nEntry
+	303, // 109: api.shared.operations.QueryAnnouncementRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	303, // 110: api.shared.operations.ListAnnouncementRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	304, // 111: api.shared.operations.AnnouncementDraftInput.attachments:type_name -> api.apicommon.FileAttachment
+	305, // 112: api.shared.operations.AnnouncementDraftInput.attachmentsI18n:type_name -> google.protobuf.Struct
+	253, // 113: api.shared.operations.AnnouncementDraftInput.contentI18n:type_name -> api.shared.operations.AnnouncementDraftInput.ContentI18nEntry
+	254, // 114: api.shared.operations.AnnouncementDraftInput.titleI18n:type_name -> api.shared.operations.AnnouncementDraftInput.TitleI18nEntry
 	88,  // 115: api.shared.operations.AddAnnouncementRequest.draft:type_name -> api.shared.operations.AnnouncementDraftInput
 	88,  // 116: api.shared.operations.AddAnnouncementDraftRequest.draft:type_name -> api.shared.operations.AnnouncementDraftInput
 	88,  // 117: api.shared.operations.EditAnnouncementDraftRequest.draft:type_name -> api.shared.operations.AnnouncementDraftInput
-	300, // 118: api.shared.operations.AnnouncementReceiptDetailReply.content:type_name -> google.protobuf.Struct
+	305, // 118: api.shared.operations.AnnouncementReceiptDetailReply.content:type_name -> google.protobuf.Struct
 	95,  // 119: api.shared.operations.AnnouncementReceiptMultiReply.data:type_name -> api.shared.operations.AnnouncementReceiptDetailReply
 	97,  // 120: api.shared.operations.AnnouncementReceiptRowsReply.data:type_name -> api.shared.operations.AnnouncementReceiptRowsItem
 	97,  // 121: api.shared.operations.AnnouncementReceiptListReply.data:type_name -> api.shared.operations.AnnouncementReceiptRowsItem
-	298, // 122: api.shared.operations.QueryAnnouncementReceiptRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	298, // 123: api.shared.operations.ListAnnouncementReceiptRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	303, // 122: api.shared.operations.QueryAnnouncementReceiptRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	303, // 123: api.shared.operations.ListAnnouncementReceiptRequest.sortOrder:type_name -> api.apicommon.SortOrder
 	104, // 124: api.shared.operations.AnnouncementRecipientMultiReply.data:type_name -> api.shared.operations.AnnouncementRecipientDetailReply
 	104, // 125: api.shared.operations.AnnouncementRecipientListReply.data:type_name -> api.shared.operations.AnnouncementRecipientDetailReply
-	298, // 126: api.shared.operations.QueryAnnouncementRecipientRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	298, // 127: api.shared.operations.ListAnnouncementRecipientRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	299, // 128: api.shared.operations.AnnouncementVersionDetailReply.attachments:type_name -> api.apicommon.FileAttachment
-	250, // 129: api.shared.operations.AnnouncementVersionDetailReply.contentI18n:type_name -> api.shared.operations.AnnouncementVersionDetailReply.ContentI18nEntry
-	251, // 130: api.shared.operations.AnnouncementVersionDetailReply.titleI18n:type_name -> api.shared.operations.AnnouncementVersionDetailReply.TitleI18nEntry
-	300, // 131: api.shared.operations.AnnouncementVersionDetailReply.attachmentsI18n:type_name -> google.protobuf.Struct
+	303, // 126: api.shared.operations.QueryAnnouncementRecipientRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	303, // 127: api.shared.operations.ListAnnouncementRecipientRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	304, // 128: api.shared.operations.AnnouncementVersionDetailReply.attachments:type_name -> api.apicommon.FileAttachment
+	255, // 129: api.shared.operations.AnnouncementVersionDetailReply.contentI18n:type_name -> api.shared.operations.AnnouncementVersionDetailReply.ContentI18nEntry
+	256, // 130: api.shared.operations.AnnouncementVersionDetailReply.titleI18n:type_name -> api.shared.operations.AnnouncementVersionDetailReply.TitleI18nEntry
+	305, // 131: api.shared.operations.AnnouncementVersionDetailReply.attachmentsI18n:type_name -> google.protobuf.Struct
 	111, // 132: api.shared.operations.AnnouncementVersionMultiReply.data:type_name -> api.shared.operations.AnnouncementVersionDetailReply
-	252, // 133: api.shared.operations.AnnouncementVersionRowsItem.titleI18n:type_name -> api.shared.operations.AnnouncementVersionRowsItem.TitleI18nEntry
+	257, // 133: api.shared.operations.AnnouncementVersionRowsItem.titleI18n:type_name -> api.shared.operations.AnnouncementVersionRowsItem.TitleI18nEntry
 	113, // 134: api.shared.operations.AnnouncementVersionRowsReply.data:type_name -> api.shared.operations.AnnouncementVersionRowsItem
 	113, // 135: api.shared.operations.AnnouncementVersionListReply.data:type_name -> api.shared.operations.AnnouncementVersionRowsItem
-	253, // 136: api.shared.operations.QueryAnnouncementVersionRequest.titleI18n:type_name -> api.shared.operations.QueryAnnouncementVersionRequest.TitleI18nEntry
-	254, // 137: api.shared.operations.QueryAnnouncementVersionRequest.titleI18nLike:type_name -> api.shared.operations.QueryAnnouncementVersionRequest.TitleI18nLikeEntry
-	255, // 138: api.shared.operations.QueryAnnouncementVersionRequest.titleI18nNotLike:type_name -> api.shared.operations.QueryAnnouncementVersionRequest.TitleI18nNotLikeEntry
-	298, // 139: api.shared.operations.QueryAnnouncementVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	256, // 140: api.shared.operations.ListAnnouncementVersionRequest.titleI18n:type_name -> api.shared.operations.ListAnnouncementVersionRequest.TitleI18nEntry
-	257, // 141: api.shared.operations.ListAnnouncementVersionRequest.titleI18nLike:type_name -> api.shared.operations.ListAnnouncementVersionRequest.TitleI18nLikeEntry
-	258, // 142: api.shared.operations.ListAnnouncementVersionRequest.titleI18nNotLike:type_name -> api.shared.operations.ListAnnouncementVersionRequest.TitleI18nNotLikeEntry
-	298, // 143: api.shared.operations.ListAnnouncementVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	300, // 144: api.shared.operations.CollectionDetailReply.extra:type_name -> google.protobuf.Struct
-	299, // 145: api.shared.operations.CollectionDetailReply.attachments:type_name -> api.apicommon.FileAttachment
-	259, // 146: api.shared.operations.CollectionDetailReply.extraI18n:type_name -> api.shared.operations.CollectionDetailReply.ExtraI18nEntry
-	260, // 147: api.shared.operations.CollectionDetailReply.summaryI18n:type_name -> api.shared.operations.CollectionDetailReply.SummaryI18nEntry
-	261, // 148: api.shared.operations.CollectionDetailReply.coverI18n:type_name -> api.shared.operations.CollectionDetailReply.CoverI18nEntry
-	262, // 149: api.shared.operations.CollectionDetailReply.titleI18n:type_name -> api.shared.operations.CollectionDetailReply.TitleI18nEntry
-	300, // 150: api.shared.operations.CollectionDetailReply.attachmentsI18n:type_name -> google.protobuf.Struct
+	258, // 136: api.shared.operations.QueryAnnouncementVersionRequest.titleI18n:type_name -> api.shared.operations.QueryAnnouncementVersionRequest.TitleI18nEntry
+	259, // 137: api.shared.operations.QueryAnnouncementVersionRequest.titleI18nLike:type_name -> api.shared.operations.QueryAnnouncementVersionRequest.TitleI18nLikeEntry
+	260, // 138: api.shared.operations.QueryAnnouncementVersionRequest.titleI18nNotLike:type_name -> api.shared.operations.QueryAnnouncementVersionRequest.TitleI18nNotLikeEntry
+	303, // 139: api.shared.operations.QueryAnnouncementVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	261, // 140: api.shared.operations.ListAnnouncementVersionRequest.titleI18n:type_name -> api.shared.operations.ListAnnouncementVersionRequest.TitleI18nEntry
+	262, // 141: api.shared.operations.ListAnnouncementVersionRequest.titleI18nLike:type_name -> api.shared.operations.ListAnnouncementVersionRequest.TitleI18nLikeEntry
+	263, // 142: api.shared.operations.ListAnnouncementVersionRequest.titleI18nNotLike:type_name -> api.shared.operations.ListAnnouncementVersionRequest.TitleI18nNotLikeEntry
+	303, // 143: api.shared.operations.ListAnnouncementVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	305, // 144: api.shared.operations.CollectionDetailReply.extra:type_name -> google.protobuf.Struct
+	304, // 145: api.shared.operations.CollectionDetailReply.attachments:type_name -> api.apicommon.FileAttachment
+	264, // 146: api.shared.operations.CollectionDetailReply.extraI18n:type_name -> api.shared.operations.CollectionDetailReply.ExtraI18nEntry
+	265, // 147: api.shared.operations.CollectionDetailReply.summaryI18n:type_name -> api.shared.operations.CollectionDetailReply.SummaryI18nEntry
+	266, // 148: api.shared.operations.CollectionDetailReply.coverI18n:type_name -> api.shared.operations.CollectionDetailReply.CoverI18nEntry
+	267, // 149: api.shared.operations.CollectionDetailReply.titleI18n:type_name -> api.shared.operations.CollectionDetailReply.TitleI18nEntry
+	305, // 150: api.shared.operations.CollectionDetailReply.attachmentsI18n:type_name -> google.protobuf.Struct
 	196, // 151: api.shared.operations.CollectionDetailReply.schemaVersion:type_name -> api.shared.operations.SchemaVersionDetailReply
 	121, // 152: api.shared.operations.CollectionMultiReply.data:type_name -> api.shared.operations.CollectionDetailReply
-	300, // 153: api.shared.operations.CollectionRowsItem.extra:type_name -> google.protobuf.Struct
-	263, // 154: api.shared.operations.CollectionRowsItem.extraI18n:type_name -> api.shared.operations.CollectionRowsItem.ExtraI18nEntry
-	264, // 155: api.shared.operations.CollectionRowsItem.summaryI18n:type_name -> api.shared.operations.CollectionRowsItem.SummaryI18nEntry
-	265, // 156: api.shared.operations.CollectionRowsItem.coverI18n:type_name -> api.shared.operations.CollectionRowsItem.CoverI18nEntry
-	266, // 157: api.shared.operations.CollectionRowsItem.titleI18n:type_name -> api.shared.operations.CollectionRowsItem.TitleI18nEntry
+	305, // 153: api.shared.operations.CollectionRowsItem.extra:type_name -> google.protobuf.Struct
+	268, // 154: api.shared.operations.CollectionRowsItem.extraI18n:type_name -> api.shared.operations.CollectionRowsItem.ExtraI18nEntry
+	269, // 155: api.shared.operations.CollectionRowsItem.summaryI18n:type_name -> api.shared.operations.CollectionRowsItem.SummaryI18nEntry
+	270, // 156: api.shared.operations.CollectionRowsItem.coverI18n:type_name -> api.shared.operations.CollectionRowsItem.CoverI18nEntry
+	271, // 157: api.shared.operations.CollectionRowsItem.titleI18n:type_name -> api.shared.operations.CollectionRowsItem.TitleI18nEntry
 	123, // 158: api.shared.operations.CollectionRowsReply.data:type_name -> api.shared.operations.CollectionRowsItem
 	123, // 159: api.shared.operations.CollectionListReply.data:type_name -> api.shared.operations.CollectionRowsItem
-	300, // 160: api.shared.operations.AddCollectionRequest.extra:type_name -> google.protobuf.Struct
-	299, // 161: api.shared.operations.AddCollectionRequest.attachments:type_name -> api.apicommon.FileAttachment
-	267, // 162: api.shared.operations.AddCollectionRequest.extraI18n:type_name -> api.shared.operations.AddCollectionRequest.ExtraI18nEntry
-	268, // 163: api.shared.operations.AddCollectionRequest.summaryI18n:type_name -> api.shared.operations.AddCollectionRequest.SummaryI18nEntry
-	269, // 164: api.shared.operations.AddCollectionRequest.coverI18n:type_name -> api.shared.operations.AddCollectionRequest.CoverI18nEntry
-	270, // 165: api.shared.operations.AddCollectionRequest.titleI18n:type_name -> api.shared.operations.AddCollectionRequest.TitleI18nEntry
-	300, // 166: api.shared.operations.AddCollectionRequest.attachmentsI18n:type_name -> google.protobuf.Struct
+	305, // 160: api.shared.operations.AddCollectionRequest.extra:type_name -> google.protobuf.Struct
+	304, // 161: api.shared.operations.AddCollectionRequest.attachments:type_name -> api.apicommon.FileAttachment
+	272, // 162: api.shared.operations.AddCollectionRequest.extraI18n:type_name -> api.shared.operations.AddCollectionRequest.ExtraI18nEntry
+	273, // 163: api.shared.operations.AddCollectionRequest.summaryI18n:type_name -> api.shared.operations.AddCollectionRequest.SummaryI18nEntry
+	274, // 164: api.shared.operations.AddCollectionRequest.coverI18n:type_name -> api.shared.operations.AddCollectionRequest.CoverI18nEntry
+	275, // 165: api.shared.operations.AddCollectionRequest.titleI18n:type_name -> api.shared.operations.AddCollectionRequest.TitleI18nEntry
+	305, // 166: api.shared.operations.AddCollectionRequest.attachmentsI18n:type_name -> google.protobuf.Struct
 	128, // 167: api.shared.operations.BatchAddCollectionRequest.data:type_name -> api.shared.operations.AddCollectionRequest
-	300, // 168: api.shared.operations.EditCollectionRequest.extra:type_name -> google.protobuf.Struct
-	299, // 169: api.shared.operations.EditCollectionRequest.attachments:type_name -> api.apicommon.FileAttachment
-	271, // 170: api.shared.operations.EditCollectionRequest.extraI18n:type_name -> api.shared.operations.EditCollectionRequest.ExtraI18nEntry
-	272, // 171: api.shared.operations.EditCollectionRequest.summaryI18n:type_name -> api.shared.operations.EditCollectionRequest.SummaryI18nEntry
-	273, // 172: api.shared.operations.EditCollectionRequest.coverI18n:type_name -> api.shared.operations.EditCollectionRequest.CoverI18nEntry
-	274, // 173: api.shared.operations.EditCollectionRequest.titleI18n:type_name -> api.shared.operations.EditCollectionRequest.TitleI18nEntry
-	300, // 174: api.shared.operations.EditCollectionRequest.attachmentsI18n:type_name -> google.protobuf.Struct
+	305, // 168: api.shared.operations.EditCollectionRequest.extra:type_name -> google.protobuf.Struct
+	304, // 169: api.shared.operations.EditCollectionRequest.attachments:type_name -> api.apicommon.FileAttachment
+	276, // 170: api.shared.operations.EditCollectionRequest.extraI18n:type_name -> api.shared.operations.EditCollectionRequest.ExtraI18nEntry
+	277, // 171: api.shared.operations.EditCollectionRequest.summaryI18n:type_name -> api.shared.operations.EditCollectionRequest.SummaryI18nEntry
+	278, // 172: api.shared.operations.EditCollectionRequest.coverI18n:type_name -> api.shared.operations.EditCollectionRequest.CoverI18nEntry
+	279, // 173: api.shared.operations.EditCollectionRequest.titleI18n:type_name -> api.shared.operations.EditCollectionRequest.TitleI18nEntry
+	305, // 174: api.shared.operations.EditCollectionRequest.attachmentsI18n:type_name -> google.protobuf.Struct
 	130, // 175: api.shared.operations.BatchEditCollectionRequest.data:type_name -> api.shared.operations.EditCollectionRequest
-	275, // 176: api.shared.operations.QueryCollectionRequest.titleI18n:type_name -> api.shared.operations.QueryCollectionRequest.TitleI18nEntry
-	276, // 177: api.shared.operations.QueryCollectionRequest.titleI18nLike:type_name -> api.shared.operations.QueryCollectionRequest.TitleI18nLikeEntry
-	277, // 178: api.shared.operations.QueryCollectionRequest.titleI18nNotLike:type_name -> api.shared.operations.QueryCollectionRequest.TitleI18nNotLikeEntry
-	298, // 179: api.shared.operations.QueryCollectionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	278, // 180: api.shared.operations.ListCollectionRequest.titleI18n:type_name -> api.shared.operations.ListCollectionRequest.TitleI18nEntry
-	279, // 181: api.shared.operations.ListCollectionRequest.titleI18nLike:type_name -> api.shared.operations.ListCollectionRequest.TitleI18nLikeEntry
-	280, // 182: api.shared.operations.ListCollectionRequest.titleI18nNotLike:type_name -> api.shared.operations.ListCollectionRequest.TitleI18nNotLikeEntry
-	298, // 183: api.shared.operations.ListCollectionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	300, // 184: api.shared.operations.CollectionSubmissionDetailReply.content:type_name -> google.protobuf.Struct
+	280, // 176: api.shared.operations.QueryCollectionRequest.titleI18n:type_name -> api.shared.operations.QueryCollectionRequest.TitleI18nEntry
+	281, // 177: api.shared.operations.QueryCollectionRequest.titleI18nLike:type_name -> api.shared.operations.QueryCollectionRequest.TitleI18nLikeEntry
+	282, // 178: api.shared.operations.QueryCollectionRequest.titleI18nNotLike:type_name -> api.shared.operations.QueryCollectionRequest.TitleI18nNotLikeEntry
+	303, // 179: api.shared.operations.QueryCollectionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	283, // 180: api.shared.operations.ListCollectionRequest.titleI18n:type_name -> api.shared.operations.ListCollectionRequest.TitleI18nEntry
+	284, // 181: api.shared.operations.ListCollectionRequest.titleI18nLike:type_name -> api.shared.operations.ListCollectionRequest.TitleI18nLikeEntry
+	285, // 182: api.shared.operations.ListCollectionRequest.titleI18nNotLike:type_name -> api.shared.operations.ListCollectionRequest.TitleI18nNotLikeEntry
+	303, // 183: api.shared.operations.ListCollectionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	305, // 184: api.shared.operations.CollectionSubmissionDetailReply.content:type_name -> google.protobuf.Struct
 	196, // 185: api.shared.operations.CollectionSubmissionDetailReply.schemaVersion:type_name -> api.shared.operations.SchemaVersionDetailReply
 	134, // 186: api.shared.operations.CollectionSubmissionMultiReply.data:type_name -> api.shared.operations.CollectionSubmissionDetailReply
 	136, // 187: api.shared.operations.CollectionSubmissionRowsReply.data:type_name -> api.shared.operations.CollectionSubmissionRowsItem
 	136, // 188: api.shared.operations.CollectionSubmissionListReply.data:type_name -> api.shared.operations.CollectionSubmissionRowsItem
-	298, // 189: api.shared.operations.QueryCollectionSubmissionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	298, // 190: api.shared.operations.ListCollectionSubmissionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	303, // 189: api.shared.operations.QueryCollectionSubmissionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	303, // 190: api.shared.operations.ListCollectionSubmissionRequest.sortOrder:type_name -> api.apicommon.SortOrder
 	196, // 191: api.shared.operations.DataSchemaDetailReply.draftVersion:type_name -> api.shared.operations.SchemaVersionDetailReply
 	196, // 192: api.shared.operations.DataSchemaDetailReply.publishedVersion:type_name -> api.shared.operations.SchemaVersionDetailReply
 	143, // 193: api.shared.operations.DataSchemaMultiReply.data:type_name -> api.shared.operations.DataSchemaDetailReply
@@ -35053,10 +35357,10 @@ var file_shared_operations_v1_auto_message_proto_depIdxs = []int32{
 	198, // 195: api.shared.operations.DataSchemaRowsItem.publishedVersion:type_name -> api.shared.operations.SchemaVersionRowsItem
 	145, // 196: api.shared.operations.DataSchemaRowsReply.data:type_name -> api.shared.operations.DataSchemaRowsItem
 	145, // 197: api.shared.operations.DataSchemaListReply.data:type_name -> api.shared.operations.DataSchemaRowsItem
-	298, // 198: api.shared.operations.QueryDataSchemaRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	298, // 199: api.shared.operations.ListDataSchemaRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	300, // 200: api.shared.operations.DataSchemaDraftInput.schema:type_name -> google.protobuf.Struct
-	281, // 201: api.shared.operations.DataSchemaDraftInput.titleI18n:type_name -> api.shared.operations.DataSchemaDraftInput.TitleI18nEntry
+	303, // 198: api.shared.operations.QueryDataSchemaRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	303, // 199: api.shared.operations.ListDataSchemaRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	305, // 200: api.shared.operations.DataSchemaDraftInput.schema:type_name -> google.protobuf.Struct
+	286, // 201: api.shared.operations.DataSchemaDraftInput.titleI18n:type_name -> api.shared.operations.DataSchemaDraftInput.TitleI18nEntry
 	153, // 202: api.shared.operations.AddDataSchemaRequest.draft:type_name -> api.shared.operations.DataSchemaDraftInput
 	153, // 203: api.shared.operations.AddDataSchemaDraftRequest.draft:type_name -> api.shared.operations.DataSchemaDraftInput
 	153, // 204: api.shared.operations.EditDataSchemaDraftRequest.draft:type_name -> api.shared.operations.DataSchemaDraftInput
@@ -35069,57 +35373,59 @@ var file_shared_operations_v1_auto_message_proto_depIdxs = []int32{
 	191, // 211: api.shared.operations.OpportunityRowsItem.publishedVersion:type_name -> api.shared.operations.OpportunityVersionRowsItem
 	168, // 212: api.shared.operations.OpportunityRowsReply.data:type_name -> api.shared.operations.OpportunityRowsItem
 	168, // 213: api.shared.operations.OpportunityListReply.data:type_name -> api.shared.operations.OpportunityRowsItem
-	299, // 214: api.shared.operations.OpportunityDraftInput.attachments:type_name -> api.apicommon.FileAttachment
-	300, // 215: api.shared.operations.OpportunityDraftInput.attachmentsI18n:type_name -> google.protobuf.Struct
-	282, // 216: api.shared.operations.OpportunityDraftInput.contentI18n:type_name -> api.shared.operations.OpportunityDraftInput.ContentI18nEntry
-	283, // 217: api.shared.operations.OpportunityDraftInput.coverI18n:type_name -> api.shared.operations.OpportunityDraftInput.CoverI18nEntry
-	284, // 218: api.shared.operations.OpportunityDraftInput.titleI18n:type_name -> api.shared.operations.OpportunityDraftInput.TitleI18nEntry
+	304, // 214: api.shared.operations.OpportunityDraftInput.attachments:type_name -> api.apicommon.FileAttachment
+	305, // 215: api.shared.operations.OpportunityDraftInput.attachmentsI18n:type_name -> google.protobuf.Struct
+	287, // 216: api.shared.operations.OpportunityDraftInput.contentI18n:type_name -> api.shared.operations.OpportunityDraftInput.ContentI18nEntry
+	288, // 217: api.shared.operations.OpportunityDraftInput.coverI18n:type_name -> api.shared.operations.OpportunityDraftInput.CoverI18nEntry
+	289, // 218: api.shared.operations.OpportunityDraftInput.titleI18n:type_name -> api.shared.operations.OpportunityDraftInput.TitleI18nEntry
 	173, // 219: api.shared.operations.AddOpportunityRequest.draft:type_name -> api.shared.operations.OpportunityDraftInput
 	173, // 220: api.shared.operations.AddOpportunityDraftRequest.draft:type_name -> api.shared.operations.OpportunityDraftInput
 	173, // 221: api.shared.operations.EditOpportunityDraftRequest.draft:type_name -> api.shared.operations.OpportunityDraftInput
-	300, // 222: api.shared.operations.OpportunityInterestDetailReply.content:type_name -> google.protobuf.Struct
+	305, // 222: api.shared.operations.OpportunityInterestDetailReply.content:type_name -> google.protobuf.Struct
 	180, // 223: api.shared.operations.OpportunityInterestMultiReply.data:type_name -> api.shared.operations.OpportunityInterestDetailReply
 	182, // 224: api.shared.operations.OpportunityInterestRowsReply.data:type_name -> api.shared.operations.OpportunityInterestRowsItem
 	182, // 225: api.shared.operations.OpportunityInterestListReply.data:type_name -> api.shared.operations.OpportunityInterestRowsItem
-	298, // 226: api.shared.operations.QueryOpportunityInterestRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	298, // 227: api.shared.operations.ListOpportunityInterestRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	299, // 228: api.shared.operations.OpportunityVersionDetailReply.attachments:type_name -> api.apicommon.FileAttachment
-	285, // 229: api.shared.operations.OpportunityVersionDetailReply.contentI18n:type_name -> api.shared.operations.OpportunityVersionDetailReply.ContentI18nEntry
-	286, // 230: api.shared.operations.OpportunityVersionDetailReply.coverI18n:type_name -> api.shared.operations.OpportunityVersionDetailReply.CoverI18nEntry
-	287, // 231: api.shared.operations.OpportunityVersionDetailReply.titleI18n:type_name -> api.shared.operations.OpportunityVersionDetailReply.TitleI18nEntry
-	300, // 232: api.shared.operations.OpportunityVersionDetailReply.attachmentsI18n:type_name -> google.protobuf.Struct
+	303, // 226: api.shared.operations.QueryOpportunityInterestRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	303, // 227: api.shared.operations.ListOpportunityInterestRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	304, // 228: api.shared.operations.OpportunityVersionDetailReply.attachments:type_name -> api.apicommon.FileAttachment
+	290, // 229: api.shared.operations.OpportunityVersionDetailReply.contentI18n:type_name -> api.shared.operations.OpportunityVersionDetailReply.ContentI18nEntry
+	291, // 230: api.shared.operations.OpportunityVersionDetailReply.coverI18n:type_name -> api.shared.operations.OpportunityVersionDetailReply.CoverI18nEntry
+	292, // 231: api.shared.operations.OpportunityVersionDetailReply.titleI18n:type_name -> api.shared.operations.OpportunityVersionDetailReply.TitleI18nEntry
+	305, // 232: api.shared.operations.OpportunityVersionDetailReply.attachmentsI18n:type_name -> google.protobuf.Struct
 	189, // 233: api.shared.operations.OpportunityVersionMultiReply.data:type_name -> api.shared.operations.OpportunityVersionDetailReply
-	288, // 234: api.shared.operations.OpportunityVersionRowsItem.coverI18n:type_name -> api.shared.operations.OpportunityVersionRowsItem.CoverI18nEntry
-	289, // 235: api.shared.operations.OpportunityVersionRowsItem.titleI18n:type_name -> api.shared.operations.OpportunityVersionRowsItem.TitleI18nEntry
+	293, // 234: api.shared.operations.OpportunityVersionRowsItem.coverI18n:type_name -> api.shared.operations.OpportunityVersionRowsItem.CoverI18nEntry
+	294, // 235: api.shared.operations.OpportunityVersionRowsItem.titleI18n:type_name -> api.shared.operations.OpportunityVersionRowsItem.TitleI18nEntry
 	191, // 236: api.shared.operations.OpportunityVersionRowsReply.data:type_name -> api.shared.operations.OpportunityVersionRowsItem
 	191, // 237: api.shared.operations.OpportunityVersionListReply.data:type_name -> api.shared.operations.OpportunityVersionRowsItem
-	300, // 238: api.shared.operations.SchemaVersionDetailReply.schema:type_name -> google.protobuf.Struct
-	290, // 239: api.shared.operations.SchemaVersionDetailReply.titleI18n:type_name -> api.shared.operations.SchemaVersionDetailReply.TitleI18nEntry
+	305, // 238: api.shared.operations.SchemaVersionDetailReply.schema:type_name -> google.protobuf.Struct
+	295, // 239: api.shared.operations.SchemaVersionDetailReply.titleI18n:type_name -> api.shared.operations.SchemaVersionDetailReply.TitleI18nEntry
 	196, // 240: api.shared.operations.SchemaVersionMultiReply.data:type_name -> api.shared.operations.SchemaVersionDetailReply
-	291, // 241: api.shared.operations.SchemaVersionRowsItem.titleI18n:type_name -> api.shared.operations.SchemaVersionRowsItem.TitleI18nEntry
+	296, // 241: api.shared.operations.SchemaVersionRowsItem.titleI18n:type_name -> api.shared.operations.SchemaVersionRowsItem.TitleI18nEntry
 	198, // 242: api.shared.operations.SchemaVersionRowsReply.data:type_name -> api.shared.operations.SchemaVersionRowsItem
 	198, // 243: api.shared.operations.SchemaVersionListReply.data:type_name -> api.shared.operations.SchemaVersionRowsItem
-	292, // 244: api.shared.operations.QuerySchemaVersionRequest.titleI18n:type_name -> api.shared.operations.QuerySchemaVersionRequest.TitleI18nEntry
-	293, // 245: api.shared.operations.QuerySchemaVersionRequest.titleI18nLike:type_name -> api.shared.operations.QuerySchemaVersionRequest.TitleI18nLikeEntry
-	294, // 246: api.shared.operations.QuerySchemaVersionRequest.titleI18nNotLike:type_name -> api.shared.operations.QuerySchemaVersionRequest.TitleI18nNotLikeEntry
-	298, // 247: api.shared.operations.QuerySchemaVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	295, // 248: api.shared.operations.ListSchemaVersionRequest.titleI18n:type_name -> api.shared.operations.ListSchemaVersionRequest.TitleI18nEntry
-	296, // 249: api.shared.operations.ListSchemaVersionRequest.titleI18nLike:type_name -> api.shared.operations.ListSchemaVersionRequest.TitleI18nLikeEntry
-	297, // 250: api.shared.operations.ListSchemaVersionRequest.titleI18nNotLike:type_name -> api.shared.operations.ListSchemaVersionRequest.TitleI18nNotLikeEntry
-	298, // 251: api.shared.operations.ListSchemaVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	300, // 252: api.shared.operations.ActivityCategoryDetailReply.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	300, // 253: api.shared.operations.ActivityCategoryTreeItem.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	300, // 254: api.shared.operations.AddActivityCategoryRequest.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	300, // 255: api.shared.operations.EditActivityCategoryRequest.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	300, // 256: api.shared.operations.CollectionDetailReply.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	300, // 257: api.shared.operations.CollectionRowsItem.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	300, // 258: api.shared.operations.AddCollectionRequest.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	300, // 259: api.shared.operations.EditCollectionRequest.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
-	260, // [260:260] is the sub-list for method output_type
-	260, // [260:260] is the sub-list for method input_type
-	260, // [260:260] is the sub-list for extension type_name
-	260, // [260:260] is the sub-list for extension extendee
-	0,   // [0:260] is the sub-list for field type_name
+	297, // 244: api.shared.operations.QuerySchemaVersionRequest.titleI18n:type_name -> api.shared.operations.QuerySchemaVersionRequest.TitleI18nEntry
+	298, // 245: api.shared.operations.QuerySchemaVersionRequest.titleI18nLike:type_name -> api.shared.operations.QuerySchemaVersionRequest.TitleI18nLikeEntry
+	299, // 246: api.shared.operations.QuerySchemaVersionRequest.titleI18nNotLike:type_name -> api.shared.operations.QuerySchemaVersionRequest.TitleI18nNotLikeEntry
+	303, // 247: api.shared.operations.QuerySchemaVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	300, // 248: api.shared.operations.ListSchemaVersionRequest.titleI18n:type_name -> api.shared.operations.ListSchemaVersionRequest.TitleI18nEntry
+	301, // 249: api.shared.operations.ListSchemaVersionRequest.titleI18nLike:type_name -> api.shared.operations.ListSchemaVersionRequest.TitleI18nLikeEntry
+	302, // 250: api.shared.operations.ListSchemaVersionRequest.titleI18nNotLike:type_name -> api.shared.operations.ListSchemaVersionRequest.TitleI18nNotLikeEntry
+	303, // 251: api.shared.operations.ListSchemaVersionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	206, // 252: api.shared.operations.TodoDeliveryMultiReply.data:type_name -> api.shared.operations.TodoDeliveryDetailReply
+	206, // 253: api.shared.operations.TodoDeliveryListReply.data:type_name -> api.shared.operations.TodoDeliveryDetailReply
+	305, // 254: api.shared.operations.ActivityCategoryDetailReply.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	305, // 255: api.shared.operations.ActivityCategoryTreeItem.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	305, // 256: api.shared.operations.AddActivityCategoryRequest.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	305, // 257: api.shared.operations.EditActivityCategoryRequest.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	305, // 258: api.shared.operations.CollectionDetailReply.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	305, // 259: api.shared.operations.CollectionRowsItem.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	305, // 260: api.shared.operations.AddCollectionRequest.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	305, // 261: api.shared.operations.EditCollectionRequest.ExtraI18nEntry.value:type_name -> google.protobuf.Struct
+	262, // [262:262] is the sub-list for method output_type
+	262, // [262:262] is the sub-list for method input_type
+	262, // [262:262] is the sub-list for extension type_name
+	262, // [262:262] is the sub-list for extension extendee
+	0,   // [0:262] is the sub-list for field type_name
 }
 
 func init() { file_shared_operations_v1_auto_message_proto_init() }
@@ -35222,7 +35528,7 @@ func file_shared_operations_v1_auto_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_operations_v1_auto_message_proto_rawDesc), len(file_shared_operations_v1_auto_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   298,
+			NumMessages:   303,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

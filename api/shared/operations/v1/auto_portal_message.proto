@@ -3926,3 +3926,7 @@ message SchemaVersionPortalListReply {
   int64 count = 4;
   int32 totalPages = 5;
 }
+
+// 查询字段相同 使用 TodoDeliveryQueryRequest
+
+// 查询字段相同 使用 ListTodoDeliveryRequest

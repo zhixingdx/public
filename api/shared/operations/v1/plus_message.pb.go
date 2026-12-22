@@ -4118,6 +4118,59 @@ func (x *MatchingResources) GetIds() []string {
 	return nil
 }
 
+// 以公告或活动为范围，重新调度一批已失败的本租户投递。
+type TodoRetryRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Kind          string                 `protobuf:"bytes,2,opt,name=kind,proto3" json:"kind,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TodoRetryRequest) Reset() {
+	*x = TodoRetryRequest{}
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[52]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TodoRetryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TodoRetryRequest) ProtoMessage() {}
+
+func (x *TodoRetryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_operations_v1_plus_message_proto_msgTypes[52]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TodoRetryRequest.ProtoReflect.Descriptor instead.
+func (*TodoRetryRequest) Descriptor() ([]byte, []int) {
+	return file_shared_operations_v1_plus_message_proto_rawDescGZIP(), []int{52}
+}
+
+func (x *TodoRetryRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *TodoRetryRequest) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
 var File_shared_operations_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_operations_v1_plus_message_proto_rawDesc = "" +
@@ -4542,7 +4595,10 @@ const file_shared_operations_v1_plus_message_proto_rawDesc = "" +
 	"expression\x18\x02 \x01(\v2).api.apicommon.ResourceMetadataExpressionB\x06\xbaH\x03\xc8\x01\x01R\n" +
 	"expression\"%\n" +
 	"\x11MatchingResources\x12\x10\n" +
-	"\x03ids\x18\x01 \x03(\tR\x03idsBZ\n" +
+	"\x03ids\x18\x01 \x03(\tR\x03ids\"`\n" +
+	"\x10TodoRetryRequest\x12\x19\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\x121\n" +
+	"\x04kind\x18\x02 \x01(\tB\x1d\xbaH\x1ar\x18R\fannouncementR\bactivityR\x04kindBZ\n" +
 	"\x15api.shared.operationsP\x01Z?github.com/zhixingdx/public/api/shared/operations/v1;operationsb\x06proto3"
 
 var (
@@ -4557,7 +4613,7 @@ func file_shared_operations_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_operations_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_operations_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 62)
+var file_shared_operations_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 63)
 var file_shared_operations_v1_plus_message_proto_goTypes = []any{
 	(*CollectionNameRequest)(nil),         // 0: api.shared.operations.CollectionNameRequest
 	(*EntryPage)(nil),                     // 1: api.shared.operations.EntryPage
@@ -4611,68 +4667,69 @@ var file_shared_operations_v1_plus_message_proto_goTypes = []any{
 	(*MetadataChange)(nil),                // 49: api.shared.operations.MetadataChange
 	(*MetadataFilter)(nil),                // 50: api.shared.operations.MetadataFilter
 	(*MatchingResources)(nil),             // 51: api.shared.operations.MatchingResources
-	nil,                                   // 52: api.shared.operations.CollectionReport.ByDayEntry
-	nil,                                   // 53: api.shared.operations.FieldAggregate.DistributionEntry
-	nil,                                   // 54: api.shared.operations.SchemaUsage.CountsEntry
-	nil,                                   // 55: api.shared.operations.OpportunityView.CountsEntry
-	nil,                                   // 56: api.shared.operations.OpportunityView.TitleI18nEntry
-	nil,                                   // 57: api.shared.operations.OpportunityView.ContentI18nEntry
-	nil,                                   // 58: api.shared.operations.OpportunityView.CoverI18nEntry
-	nil,                                   // 59: api.shared.operations.OpportunitySaveRequest.TitleI18nEntry
-	nil,                                   // 60: api.shared.operations.OpportunitySaveRequest.ContentI18nEntry
-	nil,                                   // 61: api.shared.operations.OpportunitySaveRequest.CoverI18nEntry
-	(*structpb.Struct)(nil),               // 62: google.protobuf.Struct
-	(*v1.FileAttachment)(nil),             // 63: api.apicommon.FileAttachment
-	(*ListActivityRequest)(nil),           // 64: api.shared.operations.ListActivityRequest
-	(*v1.ResourceMetadataSpace)(nil),      // 65: api.apicommon.ResourceMetadataSpace
-	(*v1.ResourceMetadataExpression)(nil), // 66: api.apicommon.ResourceMetadataExpression
+	(*TodoRetryRequest)(nil),              // 52: api.shared.operations.TodoRetryRequest
+	nil,                                   // 53: api.shared.operations.CollectionReport.ByDayEntry
+	nil,                                   // 54: api.shared.operations.FieldAggregate.DistributionEntry
+	nil,                                   // 55: api.shared.operations.SchemaUsage.CountsEntry
+	nil,                                   // 56: api.shared.operations.OpportunityView.CountsEntry
+	nil,                                   // 57: api.shared.operations.OpportunityView.TitleI18nEntry
+	nil,                                   // 58: api.shared.operations.OpportunityView.ContentI18nEntry
+	nil,                                   // 59: api.shared.operations.OpportunityView.CoverI18nEntry
+	nil,                                   // 60: api.shared.operations.OpportunitySaveRequest.TitleI18nEntry
+	nil,                                   // 61: api.shared.operations.OpportunitySaveRequest.ContentI18nEntry
+	nil,                                   // 62: api.shared.operations.OpportunitySaveRequest.CoverI18nEntry
+	(*structpb.Struct)(nil),               // 63: google.protobuf.Struct
+	(*v1.FileAttachment)(nil),             // 64: api.apicommon.FileAttachment
+	(*ListActivityRequest)(nil),           // 65: api.shared.operations.ListActivityRequest
+	(*v1.ResourceMetadataSpace)(nil),      // 66: api.apicommon.ResourceMetadataSpace
+	(*v1.ResourceMetadataExpression)(nil), // 67: api.apicommon.ResourceMetadataExpression
 }
 var file_shared_operations_v1_plus_message_proto_depIdxs = []int32{
-	62, // 0: api.shared.operations.AnswerInput.content:type_name -> google.protobuf.Struct
-	62, // 1: api.shared.operations.AnswerView.content:type_name -> google.protobuf.Struct
-	62, // 2: api.shared.operations.AnswerView.schema:type_name -> google.protobuf.Struct
-	63, // 3: api.shared.operations.AnnouncementView.attachments:type_name -> api.apicommon.FileAttachment
-	62, // 4: api.shared.operations.AnnouncementView.feedbackSchema:type_name -> google.protobuf.Struct
+	63, // 0: api.shared.operations.AnswerInput.content:type_name -> google.protobuf.Struct
+	63, // 1: api.shared.operations.AnswerView.content:type_name -> google.protobuf.Struct
+	63, // 2: api.shared.operations.AnswerView.schema:type_name -> google.protobuf.Struct
+	64, // 3: api.shared.operations.AnnouncementView.attachments:type_name -> api.apicommon.FileAttachment
+	63, // 4: api.shared.operations.AnnouncementView.feedbackSchema:type_name -> google.protobuf.Struct
 	30, // 5: api.shared.operations.AnnouncementView.receipt:type_name -> api.shared.operations.ReceiptView
 	6,  // 6: api.shared.operations.AnnouncementFeed.data:type_name -> api.shared.operations.AnnouncementView
-	63, // 7: api.shared.operations.ActivityView.attachments:type_name -> api.apicommon.FileAttachment
-	62, // 8: api.shared.operations.ActivityView.registrationSchema:type_name -> google.protobuf.Struct
-	62, // 9: api.shared.operations.ActivityView.submissionSchema:type_name -> google.protobuf.Struct
+	64, // 7: api.shared.operations.ActivityView.attachments:type_name -> api.apicommon.FileAttachment
+	63, // 8: api.shared.operations.ActivityView.registrationSchema:type_name -> google.protobuf.Struct
+	63, // 9: api.shared.operations.ActivityView.submissionSchema:type_name -> google.protobuf.Struct
 	8,  // 10: api.shared.operations.ActivityFeed.data:type_name -> api.shared.operations.ActivityView
-	62, // 11: api.shared.operations.WorkRequest.content:type_name -> google.protobuf.Struct
-	62, // 12: api.shared.operations.WorkView.content:type_name -> google.protobuf.Struct
-	62, // 13: api.shared.operations.WorkView.schema:type_name -> google.protobuf.Struct
+	63, // 11: api.shared.operations.WorkRequest.content:type_name -> google.protobuf.Struct
+	63, // 12: api.shared.operations.WorkView.content:type_name -> google.protobuf.Struct
+	63, // 13: api.shared.operations.WorkView.schema:type_name -> google.protobuf.Struct
 	21, // 14: api.shared.operations.PublishedResultPage.data:type_name -> api.shared.operations.PublishedResult
 	19, // 15: api.shared.operations.WorkPage.data:type_name -> api.shared.operations.WorkView
-	62, // 16: api.shared.operations.ScoreRequest.content:type_name -> google.protobuf.Struct
+	63, // 16: api.shared.operations.ScoreRequest.content:type_name -> google.protobuf.Struct
 	19, // 17: api.shared.operations.EvaluationView.work:type_name -> api.shared.operations.WorkView
-	62, // 18: api.shared.operations.EvaluationView.schema:type_name -> google.protobuf.Struct
-	62, // 19: api.shared.operations.EvaluationView.content:type_name -> google.protobuf.Struct
+	63, // 18: api.shared.operations.EvaluationView.schema:type_name -> google.protobuf.Struct
+	63, // 19: api.shared.operations.EvaluationView.content:type_name -> google.protobuf.Struct
 	26, // 20: api.shared.operations.EvaluationPage.data:type_name -> api.shared.operations.EvaluationView
-	62, // 21: api.shared.operations.ReceiptRequest.content:type_name -> google.protobuf.Struct
-	62, // 22: api.shared.operations.ReceiptView.content:type_name -> google.protobuf.Struct
-	64, // 23: api.shared.operations.ManagedActivitySearch.filter:type_name -> api.shared.operations.ListActivityRequest
+	63, // 21: api.shared.operations.ReceiptRequest.content:type_name -> google.protobuf.Struct
+	63, // 22: api.shared.operations.ReceiptView.content:type_name -> google.protobuf.Struct
+	65, // 23: api.shared.operations.ManagedActivitySearch.filter:type_name -> api.shared.operations.ListActivityRequest
 	34, // 24: api.shared.operations.AudienceReport.missing:type_name -> api.shared.operations.RecipientRef
-	52, // 25: api.shared.operations.CollectionReport.byDay:type_name -> api.shared.operations.CollectionReport.ByDayEntry
+	53, // 25: api.shared.operations.CollectionReport.byDay:type_name -> api.shared.operations.CollectionReport.ByDayEntry
 	37, // 26: api.shared.operations.CollectionReport.fields:type_name -> api.shared.operations.FieldAggregate
-	53, // 27: api.shared.operations.FieldAggregate.distribution:type_name -> api.shared.operations.FieldAggregate.DistributionEntry
-	54, // 28: api.shared.operations.SchemaUsage.counts:type_name -> api.shared.operations.SchemaUsage.CountsEntry
-	63, // 29: api.shared.operations.OpportunityView.attachments:type_name -> api.apicommon.FileAttachment
-	62, // 30: api.shared.operations.OpportunityView.interestSchema:type_name -> google.protobuf.Struct
-	55, // 31: api.shared.operations.OpportunityView.counts:type_name -> api.shared.operations.OpportunityView.CountsEntry
-	56, // 32: api.shared.operations.OpportunityView.titleI18n:type_name -> api.shared.operations.OpportunityView.TitleI18nEntry
-	57, // 33: api.shared.operations.OpportunityView.contentI18n:type_name -> api.shared.operations.OpportunityView.ContentI18nEntry
-	58, // 34: api.shared.operations.OpportunityView.coverI18n:type_name -> api.shared.operations.OpportunityView.CoverI18nEntry
+	54, // 27: api.shared.operations.FieldAggregate.distribution:type_name -> api.shared.operations.FieldAggregate.DistributionEntry
+	55, // 28: api.shared.operations.SchemaUsage.counts:type_name -> api.shared.operations.SchemaUsage.CountsEntry
+	64, // 29: api.shared.operations.OpportunityView.attachments:type_name -> api.apicommon.FileAttachment
+	63, // 30: api.shared.operations.OpportunityView.interestSchema:type_name -> google.protobuf.Struct
+	56, // 31: api.shared.operations.OpportunityView.counts:type_name -> api.shared.operations.OpportunityView.CountsEntry
+	57, // 32: api.shared.operations.OpportunityView.titleI18n:type_name -> api.shared.operations.OpportunityView.TitleI18nEntry
+	58, // 33: api.shared.operations.OpportunityView.contentI18n:type_name -> api.shared.operations.OpportunityView.ContentI18nEntry
+	59, // 34: api.shared.operations.OpportunityView.coverI18n:type_name -> api.shared.operations.OpportunityView.CoverI18nEntry
 	42, // 35: api.shared.operations.OpportunityFeed.data:type_name -> api.shared.operations.OpportunityView
-	62, // 36: api.shared.operations.InterestRequest.content:type_name -> google.protobuf.Struct
-	62, // 37: api.shared.operations.InterestView.content:type_name -> google.protobuf.Struct
+	63, // 36: api.shared.operations.InterestRequest.content:type_name -> google.protobuf.Struct
+	63, // 37: api.shared.operations.InterestView.content:type_name -> google.protobuf.Struct
 	45, // 38: api.shared.operations.InterestPage.data:type_name -> api.shared.operations.InterestView
-	63, // 39: api.shared.operations.OpportunitySaveRequest.attachments:type_name -> api.apicommon.FileAttachment
-	59, // 40: api.shared.operations.OpportunitySaveRequest.titleI18n:type_name -> api.shared.operations.OpportunitySaveRequest.TitleI18nEntry
-	60, // 41: api.shared.operations.OpportunitySaveRequest.contentI18n:type_name -> api.shared.operations.OpportunitySaveRequest.ContentI18nEntry
-	61, // 42: api.shared.operations.OpportunitySaveRequest.coverI18n:type_name -> api.shared.operations.OpportunitySaveRequest.CoverI18nEntry
-	65, // 43: api.shared.operations.MetadataChange.metadata:type_name -> api.apicommon.ResourceMetadataSpace
-	66, // 44: api.shared.operations.MetadataFilter.expression:type_name -> api.apicommon.ResourceMetadataExpression
+	64, // 39: api.shared.operations.OpportunitySaveRequest.attachments:type_name -> api.apicommon.FileAttachment
+	60, // 40: api.shared.operations.OpportunitySaveRequest.titleI18n:type_name -> api.shared.operations.OpportunitySaveRequest.TitleI18nEntry
+	61, // 41: api.shared.operations.OpportunitySaveRequest.contentI18n:type_name -> api.shared.operations.OpportunitySaveRequest.ContentI18nEntry
+	62, // 42: api.shared.operations.OpportunitySaveRequest.coverI18n:type_name -> api.shared.operations.OpportunitySaveRequest.CoverI18nEntry
+	66, // 43: api.shared.operations.MetadataChange.metadata:type_name -> api.apicommon.ResourceMetadataSpace
+	67, // 44: api.shared.operations.MetadataFilter.expression:type_name -> api.apicommon.ResourceMetadataExpression
 	45, // [45:45] is the sub-list for method output_type
 	45, // [45:45] is the sub-list for method input_type
 	45, // [45:45] is the sub-list for extension type_name
@@ -4698,7 +4755,7 @@ func file_shared_operations_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_operations_v1_plus_message_proto_rawDesc), len(file_shared_operations_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   62,
+			NumMessages:   63,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -4,6 +4,7 @@
 syntax = "proto3";
 package api.shared.task;
 
+import "apicommon/v1/common.proto";
 import "buf/validate/validate.proto";
 import "google/protobuf/struct.proto";
 
@@ -11,67 +12,284 @@ option go_package = "github.com/zhixingdx/public/api/shared/task/v1;task";
 option java_multiple_files = true;
 option java_package = "api.shared.task";
 
-message TaskDetailReply {
+message AssignmentDetailReply {
   // ID
   string id = 1;
-  // 归属渠道
-  string realm = 2;
-  // 分配员工
-  string creatorID = 3;
-  // 根任务
-  string rootID = 4;
-  // 父任务
-  optional string parentID = 5;
-  // 派发命令
-  string dispatchID = 6;
-  // 命令内稳定节点标识
-  string dispatchSlot = 7;
-  // 派发请求摘要
-  string commandHash = 8;
-  // 当前处理人员
-  repeated string handlerIDs = 9;
-  // 处理人完成规则
-  string handlerCompleteRule = 10;
-  // 子节点完成规则
-  string childCompleteRule = 11;
-  // 当前状态
-  string status = 12;
-  // 处理轮次
-  int64 round = 13;
-  // 节点排序
-  int32 sort = 14;
-  // 模板名称
-  optional string template = 15;
-  // 生效时间秒
-  int64 startTime = 16;
-  // 截止时间秒
-  int64 endTime = 17;
-  // 完成时间秒
-  int64 completedTime = 18;
-  // 修改序号
-  int64 revision = 19;
-  // 同一删除事务的恢复组
-  optional string archiveBatch = 20;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
-  // 备注
-  optional string remark = 214;
-  // 扩展信息
-  google.protobuf.Struct extra = 215;
-  // 简介
-  optional string summary = 217;
-  // 标题
-  string title = 219;
+  // 账号所属租户
+  string recipientTenantID = 254;
+  // 账号类型
+  string recipientType = 255;
+  // 账号 ID
+  string recipientID = 256;
+
+  // 边
+}
+
+message AssignmentMultiReply {
+  repeated AssignmentDetailReply data = 1;
+}
+
+message AssignmentListReply {
+  // 数据
+  repeated AssignmentDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneAssignmentRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiAssignmentRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message BatchDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message BatchMultiReply {
+  repeated BatchDetailReply data = 1;
+}
+
+message BatchListReply {
+  // 数据
+  repeated BatchDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneBatchRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiBatchRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message CommandReceiptDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message CommandReceiptMultiReply {
+  repeated CommandReceiptDetailReply data = 1;
+}
+
+message CommandReceiptListReply {
+  // 数据
+  repeated CommandReceiptDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneCommandReceiptRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiCommandReceiptRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message EventDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message EventMultiReply {
+  repeated EventDetailReply data = 1;
+}
+
+message EventListReply {
+  // 数据
+  repeated EventDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneEventRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiEventRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message FlowRunDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message FlowRunMultiReply {
+  repeated FlowRunDetailReply data = 1;
+}
+
+message FlowRunListReply {
+  // 数据
+  repeated FlowRunDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneFlowRunRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiFlowRunRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message OutboxDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message OutboxMultiReply {
+  repeated OutboxDetailReply data = 1;
+}
+
+message OutboxListReply {
+  // 数据
+  repeated OutboxDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneOutboxRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiOutboxRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message SubmissionDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message SubmissionMultiReply {
+  repeated SubmissionDetailReply data = 1;
+}
+
+message SubmissionListReply {
+  // 数据
+  repeated SubmissionDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneSubmissionRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiSubmissionRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message TaskDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
   // 服务
-  optional string service = 227;
+  string service = 227;
   // 操作
-  optional string action = 228;
+  string action = 228;
   // 业务 ID
   optional string bizID = 229;
-  // 国际化标题
-  map<string, string> titleI18n = 304;
 
   // 边
 }
@@ -99,91 +317,40 @@ message OneTaskRequest {
 }
 
 message MultiTaskRequest {
-  repeated string ids = 1 [(buf.validate.field).repeated = {
-    min_items: 1
-    max_items: 100
-  }];
-}
-
-message TaskOperateDetailReply {
-  // ID
-  string id = 1;
-  // 归属渠道
-  string realm = 2;
-  // 对应任务
-  string taskID = 3;
-  // 操作轮次
-  int64 round = 4;
-  // 操作员工所在单位
-  string actorTenantID = 5;
-  // 真实操作人
-  string actorID = 6;
-  // 发起动作的服务
-  string source = 7;
-  // 操作类型
-  string operation = 8;
-  // 命令标识
-  string requestID = 9;
-  // 用于识别相同命令的不同内容
-  optional string requestHash = 10;
-  // 创建时间
-  int64 createTime = 201;
-  // 更新时间
-  int64 updateTime = 202;
-
-  // 边
-}
-
-message TaskOperateMultiReply {
-  repeated TaskOperateDetailReply data = 1;
-}
-
-message TaskOperateListReply {
-  // 数据
-  repeated TaskOperateDetailReply data = 1;
-  // 当前页
-  int32 page = 2;
-  // 每页条数
-  int32 pageSize = 3;
-  // 总条数
-  int64 count = 4;
-  // 总页数
-  int32 totalPages = 5;
-}
-
-message OneTaskOperateRequest {
-  // ID
-  string id = 1 [(buf.validate.field).string = {min_len: 1}];
-}
-
-message MultiTaskOperateRequest {
-  repeated string ids = 1 [(buf.validate.field).repeated = {
-    min_items: 1
-    max_items: 100
-  }];
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
 message TemplateDetailReply {
+  // 已迁出 Head 的历史字段号，禁止复用。
+  reserved 2, 4, 5, 217, 219;
+
   // ID
   string id = 1;
-  // 归属渠道
-  string realm = 2;
-  // 模板编码
+  // 租户内模板编码
   string name = 3;
-  // 默认处理人完成规则
-  string handlerCompleteRule = 4;
-  // 默认子节点完成规则
-  string childCompleteRule = 5;
+  // 当前草稿版本 ID
+  optional string draftVersionID = 6;
+  // 当前发布版本 ID
+  optional string publishedVersionID = 7;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
   // 开关
   bool switch = 213;
-  // 简介
-  optional string summary = 217;
-  // 标题
-  string title = 219;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+  // 租户可见范围
+  optional string visibilityScope = 231;
+  // 可见租户
+  repeated string visibleTenants = 232;
+
+  // 当前草稿版本
+  optional TemplateVersionDetailReply draftVersion = 20;
+  // 当前发布版本
+  optional TemplateVersionDetailReply publishedVersion = 21;
 
   // 边
 }
@@ -192,9 +359,48 @@ message TemplateMultiReply {
   repeated TemplateDetailReply data = 1;
 }
 
+message TemplateRowsItem {
+  // 已迁出 Head 的历史字段号，禁止复用。
+  reserved 2, 4, 5, 217, 219;
+
+  // ID
+  string id = 1;
+  // 租户内模板编码
+  string name = 3;
+  // 当前草稿版本 ID
+  optional string draftVersionID = 6;
+  // 当前发布版本 ID
+  optional string publishedVersionID = 7;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 开关
+  bool switch = 213;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+  // 租户可见范围
+  optional string visibilityScope = 231;
+  // 可见租户
+  repeated string visibleTenants = 232;
+
+  // 当前草稿版本
+  optional TemplateVersionRowsItem draftVersion = 20;
+  // 当前发布版本
+  optional TemplateVersionRowsItem publishedVersion = 21;
+
+  // 边
+}
+
+message TemplateRowsReply {
+  repeated TemplateRowsItem data = 1;
+}
+
 message TemplateListReply {
   // 数据
-  repeated TemplateDetailReply data = 1;
+  repeated TemplateRowsItem data = 1;
   // 当前页
   int32 page = 2;
   // 每页条数
@@ -215,4 +421,741 @@ message MultiTemplateRequest {
     min_items: 1
     max_items: 100
   }];
+}
+
+message QueryTemplateRequest {
+  // ID
+  optional string id = 1;
+  // 租户内模板编码
+  optional string name = 3;
+  // 当前草稿版本 ID
+  optional string draftVersionID = 6;
+  // 当前发布版本 ID
+  optional string publishedVersionID = 7;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 开关
+  optional bool switch = 213;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+  // 租户可见范围 取值:internal,cross,public,none
+  optional string visibilityScope = 231 [(buf.validate.field).string = {
+    in: [
+      "internal",
+      "cross",
+      "public",
+      "none"
+    ]
+  }];
+  // 可见租户
+  repeated string visibleTenants = 232;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 租户内模板编码 包含
+  repeated string nameIn = 561;
+  // 当前草稿版本 ID 包含
+  repeated string draftVersionIDIn = 621;
+  // 当前发布版本 ID 包含
+  repeated string publishedVersionIDIn = 641;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+  // 创建人 不等于
+  optional string creatorByStaffNot = 4900;
+  // 创建人 包含
+  repeated string creatorByStaffIn = 4901;
+  // 创建人 不包含
+  repeated string creatorByStaffNotIn = 4902;
+  // 更新人 不等于
+  optional string updaterByStaffNot = 4920;
+  // 更新人 包含
+  repeated string updaterByStaffIn = 4921;
+  // 更新人 不包含
+  repeated string updaterByStaffNotIn = 4922;
+  // 租户可见范围 包含 单项取值:internal,cross,public,none
+  repeated string visibilityScopeIn = 5121;
+  // 租户可见范围 不包含 单项取值:internal,cross,public,none
+  repeated string visibilityScopeNotIn = 5122;
+  // 可见租户 包含且
+  repeated string visibleTenantsAnd = 5149;
+
+  // 条数
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 偏移数
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message ListTemplateRequest {
+  // ID
+  optional string id = 1;
+  // 租户内模板编码
+  optional string name = 3;
+  // 当前草稿版本 ID
+  optional string draftVersionID = 6;
+  // 当前发布版本 ID
+  optional string publishedVersionID = 7;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 开关
+  optional bool switch = 213;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+  // 租户可见范围 取值:internal,cross,public,none
+  optional string visibilityScope = 231 [(buf.validate.field).string = {
+    in: [
+      "internal",
+      "cross",
+      "public",
+      "none"
+    ]
+  }];
+  // 可见租户
+  repeated string visibleTenants = 232;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 租户内模板编码 包含
+  repeated string nameIn = 561;
+  // 当前草稿版本 ID 包含
+  repeated string draftVersionIDIn = 621;
+  // 当前发布版本 ID 包含
+  repeated string publishedVersionIDIn = 641;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+  // 创建人 不等于
+  optional string creatorByStaffNot = 4900;
+  // 创建人 包含
+  repeated string creatorByStaffIn = 4901;
+  // 创建人 不包含
+  repeated string creatorByStaffNotIn = 4902;
+  // 更新人 不等于
+  optional string updaterByStaffNot = 4920;
+  // 更新人 包含
+  repeated string updaterByStaffIn = 4921;
+  // 更新人 不包含
+  repeated string updaterByStaffNotIn = 4922;
+  // 租户可见范围 包含 单项取值:internal,cross,public,none
+  repeated string visibilityScopeIn = 5121;
+  // 租户可见范围 不包含 单项取值:internal,cross,public,none
+  repeated string visibilityScopeNotIn = 5122;
+  // 可见租户 包含且
+  repeated string visibleTenantsAnd = 5149;
+
+  // 页码
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
+  // 每页条数
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message TemplateDraftInput {
+  // 后续流程版本
+  string after = 11 [(buf.validate.field).string = {max_bytes: 15}];
+  // 后续流程编译摘要
+  string afterHash = 12 [(buf.validate.field).string = {max_bytes: 64}];
+  // 任务说明
+  string description = 6 [(buf.validate.field).string = {max_bytes: 4096}];
+  // JSON Schema 正文
+  google.protobuf.Struct formSchema = 5;
+  // 准备流程版本
+  string prepare = 9 [(buf.validate.field).string = {max_bytes: 15}];
+  // 准备流程编译摘要
+  string prepareHash = 10 [(buf.validate.field).string = {max_bytes: 64}];
+  // 默认优先级
+  string priority = 7 [(buf.validate.field).string = {max_bytes: 15}];
+  // 流程结果枚举字段
+  string resultField = 8 [(buf.validate.field).string = {max_bytes: 63}];
+  // [必填] 标题
+  string title = 219 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_len: 511}
+  ];
+  // 国际化标题
+  map<string, string> titleI18n = 304 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+    values: {
+      string: {max_len: 511}
+    }
+  }];
+}
+
+message AddTemplateRequest {
+  // [必填] 租户内模板编码
+  string name = 3 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {
+      min_bytes: 1
+      max_bytes: 63
+    }
+  ];
+  // 开关
+  bool switch = 213;
+  // 租户可见范围 取值:internal,cross,public,none
+  optional string visibilityScope = 231 [(buf.validate.field).string = {
+    in: [
+      "internal",
+      "cross",
+      "public",
+      "none"
+    ]
+  }];
+  // 可见租户
+  repeated string visibleTenants = 232 [(buf.validate.field).repeated = {
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 63
+        pattern: "^[!-~]([ -~]*[!-~])?$"
+      }
+    }
+  }];
+
+  // 首个草稿完整 payload
+  TemplateDraftInput draft = 20 [(buf.validate.field).required = true];
+  // 备注
+  optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
+}
+
+message AddTemplateDraftRequest {
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  optional string sourceVersionID = 2 [(buf.validate.field).string = {min_len: 1}];
+  TemplateDraftInput draft = 20;
+  // 备注
+  optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
+}
+
+message EditTemplateDraftRequest {
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string expectedContentHash = 2 [(buf.validate.field).string = {len: 64}];
+  TemplateDraftInput draft = 20 [(buf.validate.field).required = true];
+  // 备注
+  optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
+}
+
+message PublishTemplateDraftRequest {
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string expectedContentHash = 2 [(buf.validate.field).string = {len: 64}];
+}
+
+message DelTemplateDraftRequest {
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string expectedContentHash = 2 [(buf.validate.field).string = {len: 64}];
+}
+
+message ActivateTemplateVersionRequest {
+  // 目标历史版本 ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  // 操作开始时观察到的生效版本，防止并发覆盖。
+  string expectedPublishedVersionID = 2 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message TemplateVersionDetailReply {
+  // ID
+  string id = 1;
+  // Template ID
+  string templateID = 2;
+  // JSON Schema 正文
+  google.protobuf.Struct formSchema = 5;
+  // 任务说明
+  string description = 6;
+  // 默认优先级
+  string priority = 7;
+  // 流程结果枚举字段
+  string resultField = 8;
+  // 准备流程版本
+  string prepare = 9;
+  // 准备流程编译摘要
+  string prepareHash = 10;
+  // 后续流程版本
+  string after = 11;
+  // 后续流程编译摘要
+  string afterHash = 12;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 备注
+  optional string remark = 214;
+  // 标题
+  string title = 219;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+  // 资源内单调递增修订号
+  int64 revision = 239;
+  // 版本生命周期
+  string status = 240;
+  // 完整 payload 规范化 SHA-256
+  string contentHash = 241;
+  // 发布时间
+  optional int64 publishedTime = 242;
+  // 发布员工 ID
+  optional string publishedByStaff = 243;
+  // 国际化标题
+  map<string, string> titleI18n = 304;
+
+  // 边
+}
+
+message TemplateVersionMultiReply {
+  repeated TemplateVersionDetailReply data = 1;
+}
+
+message TemplateVersionRowsItem {
+  // ID
+  string id = 1;
+  // Template ID
+  string templateID = 2;
+  // 任务说明
+  string description = 6;
+  // 默认优先级
+  string priority = 7;
+  // 流程结果枚举字段
+  string resultField = 8;
+  // 准备流程版本
+  string prepare = 9;
+  // 准备流程编译摘要
+  string prepareHash = 10;
+  // 后续流程版本
+  string after = 11;
+  // 后续流程编译摘要
+  string afterHash = 12;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 备注
+  optional string remark = 214;
+  // 标题
+  string title = 219;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+  // 资源内单调递增修订号
+  int64 revision = 239;
+  // 版本生命周期
+  string status = 240;
+  // 完整 payload 规范化 SHA-256
+  string contentHash = 241;
+  // 发布时间
+  optional int64 publishedTime = 242;
+  // 发布员工 ID
+  optional string publishedByStaff = 243;
+  // 国际化标题
+  map<string, string> titleI18n = 304;
+
+  // 边
+}
+
+message TemplateVersionRowsReply {
+  repeated TemplateVersionRowsItem data = 1;
+}
+
+message TemplateVersionListReply {
+  // 数据
+  repeated TemplateVersionRowsItem data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneTemplateVersionRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiTemplateVersionRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 100
+  }];
+}
+
+message QueryTemplateVersionRequest {
+  // ID
+  optional string id = 1;
+  // Template ID
+  optional string templateID = 2;
+  // 任务说明
+  optional string description = 6;
+  // 默认优先级
+  optional string priority = 7;
+  // 流程结果枚举字段
+  optional string resultField = 8;
+  // 准备流程版本
+  optional string prepare = 9;
+  // 准备流程编译摘要
+  optional string prepareHash = 10;
+  // 后续流程版本
+  optional string after = 11;
+  // 后续流程编译摘要
+  optional string afterHash = 12;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 备注
+  optional string remark = 214;
+  // 标题
+  optional string title = 219;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+  // 资源内单调递增修订号
+  optional int64 revision = 239;
+  // 版本生命周期 取值:draft,published,deprecated
+  optional string status = 240 [(buf.validate.field).string = {
+    in: [
+      "draft",
+      "published",
+      "deprecated"
+    ]
+  }];
+  // 完整 payload 规范化 SHA-256
+  optional string contentHash = 241;
+  // 发布时间
+  optional int64 publishedTime = 242;
+  // 发布员工 ID
+  optional string publishedByStaff = 243;
+  // 国际化标题
+  map<string, string> titleI18n = 304 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // Template ID 包含
+  repeated string templateIDIn = 541;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+  // 备注 模糊匹配
+  optional string remarkLike = 4787;
+  // 标题 模糊匹配
+  optional string titleLike = 4887;
+  // 标题 模糊不匹配
+  optional string titleNotLike = 4888;
+  // 创建人 不等于
+  optional string creatorByStaffNot = 4900;
+  // 创建人 包含
+  repeated string creatorByStaffIn = 4901;
+  // 创建人 不包含
+  repeated string creatorByStaffNotIn = 4902;
+  // 更新人 不等于
+  optional string updaterByStaffNot = 4920;
+  // 更新人 包含
+  repeated string updaterByStaffIn = 4921;
+  // 更新人 不包含
+  repeated string updaterByStaffNotIn = 4922;
+  // 资源内单调递增修订号 包含
+  repeated int64 revisionIn = 5281;
+  // 资源内单调递增修订号 不包含
+  repeated int64 revisionNotIn = 5282;
+  // 资源内单调递增修订号 大于
+  optional int64 revisionGt = 5283;
+  // 资源内单调递增修订号 大于等于
+  optional int64 revisionGte = 5284;
+  // 资源内单调递增修订号 小于
+  optional int64 revisionLt = 5285;
+  // 资源内单调递增修订号 小于等于
+  optional int64 revisionLte = 5286;
+  // 版本生命周期 包含 单项取值:draft,published,deprecated
+  repeated string statusIn = 5301;
+  // 版本生命周期 不包含 单项取值:draft,published,deprecated
+  repeated string statusNotIn = 5302;
+  // 完整 payload 规范化 SHA-256 包含
+  repeated string contentHashIn = 5321;
+  // 发布时间 大于
+  optional int64 publishedTimeGt = 5343;
+  // 发布时间 大于等于
+  optional int64 publishedTimeGte = 5344;
+  // 发布时间 小于
+  optional int64 publishedTimeLt = 5345;
+  // 发布时间 小于等于
+  optional int64 publishedTimeLte = 5346;
+  // 国际化标题 模糊匹配
+  map<string, string> titleI18nLike = 6587 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
+  // 国际化标题 模糊不匹配
+  map<string, string> titleI18nNotLike = 6588 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
+
+  // 条数
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 偏移数
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message ListTemplateVersionRequest {
+  // ID
+  optional string id = 1;
+  // Template ID
+  optional string templateID = 2;
+  // 任务说明
+  optional string description = 6;
+  // 默认优先级
+  optional string priority = 7;
+  // 流程结果枚举字段
+  optional string resultField = 8;
+  // 准备流程版本
+  optional string prepare = 9;
+  // 准备流程编译摘要
+  optional string prepareHash = 10;
+  // 后续流程版本
+  optional string after = 11;
+  // 后续流程编译摘要
+  optional string afterHash = 12;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 备注
+  optional string remark = 214;
+  // 标题
+  optional string title = 219;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+  // 资源内单调递增修订号
+  optional int64 revision = 239;
+  // 版本生命周期 取值:draft,published,deprecated
+  optional string status = 240 [(buf.validate.field).string = {
+    in: [
+      "draft",
+      "published",
+      "deprecated"
+    ]
+  }];
+  // 完整 payload 规范化 SHA-256
+  optional string contentHash = 241;
+  // 发布时间
+  optional int64 publishedTime = 242;
+  // 发布员工 ID
+  optional string publishedByStaff = 243;
+  // 国际化标题
+  map<string, string> titleI18n = 304 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // Template ID 包含
+  repeated string templateIDIn = 541;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+  // 备注 模糊匹配
+  optional string remarkLike = 4787;
+  // 标题 模糊匹配
+  optional string titleLike = 4887;
+  // 标题 模糊不匹配
+  optional string titleNotLike = 4888;
+  // 创建人 不等于
+  optional string creatorByStaffNot = 4900;
+  // 创建人 包含
+  repeated string creatorByStaffIn = 4901;
+  // 创建人 不包含
+  repeated string creatorByStaffNotIn = 4902;
+  // 更新人 不等于
+  optional string updaterByStaffNot = 4920;
+  // 更新人 包含
+  repeated string updaterByStaffIn = 4921;
+  // 更新人 不包含
+  repeated string updaterByStaffNotIn = 4922;
+  // 资源内单调递增修订号 包含
+  repeated int64 revisionIn = 5281;
+  // 资源内单调递增修订号 不包含
+  repeated int64 revisionNotIn = 5282;
+  // 资源内单调递增修订号 大于
+  optional int64 revisionGt = 5283;
+  // 资源内单调递增修订号 大于等于
+  optional int64 revisionGte = 5284;
+  // 资源内单调递增修订号 小于
+  optional int64 revisionLt = 5285;
+  // 资源内单调递增修订号 小于等于
+  optional int64 revisionLte = 5286;
+  // 版本生命周期 包含 单项取值:draft,published,deprecated
+  repeated string statusIn = 5301;
+  // 版本生命周期 不包含 单项取值:draft,published,deprecated
+  repeated string statusNotIn = 5302;
+  // 完整 payload 规范化 SHA-256 包含
+  repeated string contentHashIn = 5321;
+  // 发布时间 大于
+  optional int64 publishedTimeGt = 5343;
+  // 发布时间 大于等于
+  optional int64 publishedTimeGte = 5344;
+  // 发布时间 小于
+  optional int64 publishedTimeLt = 5345;
+  // 发布时间 小于等于
+  optional int64 publishedTimeLte = 5346;
+  // 国际化标题 模糊匹配
+  map<string, string> titleI18nLike = 6587 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
+  // 国际化标题 模糊不匹配
+  map<string, string> titleI18nNotLike = 6588 [(buf.validate.field).map = {
+    keys: {
+      string: {
+        min_len: 1
+        max_len: 35
+        pattern: "^[A-Za-z0-9_-]+$"
+      }
+    }
+  }];
+
+  // 页码
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
+  // 每页条数
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message EditTemplateVersionMetadataRequest {
+  // Version ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  // 备注
+  optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
 }

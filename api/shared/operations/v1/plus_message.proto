@@ -423,3 +423,9 @@ message MetadataFilter {
  api.apicommon.ResourceMetadataExpression expression=2 [(buf.validate.field).required=true];
 }
 message MatchingResources {repeated string ids=1;}
+
+// 以公告或活动为范围，重新调度一批已失败的本租户投递。
+message TodoRetryRequest {
+  string id = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string kind = 2 [(buf.validate.field).string = {in:["announcement","activity"]}];
+}

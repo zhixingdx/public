@@ -65,6 +65,10 @@ service SharedMemberManagePlus {
   rpc ListActiveMemberIDs(ListActiveMemberIDsRequest)
       returns (ListActiveMemberIDsReply);
 
+  // 内网 gRPC 仅返回整批名单是否符合条件。调用方须独立授权并事先核验操作者的业务及成员目录权限。
+  rpc ValidateActiveMembers(ValidateActiveMembersRequest)
+      returns (api.apicommon.Bool);
+
   // 内部 gRPC：业务服务为成员开通或更新业务身份及展示详情
   rpc GrantIdentity(GrantIdentityRequest) returns (IdentityView);
 

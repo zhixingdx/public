@@ -1,353 +1,275 @@
 syntax = "proto3";
 
 package api.shared.task;
+
+import "apicommon/v1/biz_call.proto";
+import "buf/validate/validate.proto";
+import "google/protobuf/struct.proto";
+
 option go_package = "github.com/zhixingdx/public/api/shared/task/v1;task";
 option java_multiple_files = true;
 option java_package = "api.shared.task";
 
-import "apicommon/v1/biz_call.proto";
-import "apicommon/v1/cross_tenant.proto";
-import "buf/validate/validate.proto";
-import "google/protobuf/struct.proto";
-
-// TaskNode 描述任务派发或子树编排节点；新建节点分配独立 ID，引用既有节点时仅允许归属同一棵任务树。
-message TaskNode {
-  string id = 1 [(buf.validate.field).string = {max_bytes: 63}];
-  string title = 2 [(buf.validate.field).string = {max_bytes: 511}];
-  string summary = 3 [(buf.validate.field).string = {max_bytes: 2048}];
-  repeated api.apicommon.CrossTenantStaffRequest handlers = 4 [(buf.validate.field).repeated = {max_items: 100}];
-  string handler_rule = 5 [(buf.validate.field).string = {
-    in: [
-      "",
-      "any",
-      "all",
-      "none"
-    ]
-  }];
-  string child_rule = 6 [(buf.validate.field).string = {
-    in: [
-      "",
-      "any",
-      "all",
-      "none"
-    ]
-  }];
-  repeated TaskNode children = 7 [(buf.validate.field).repeated = {max_items: 100}];
-  api.apicommon.BizCall business = 8;
-  int64 start_time = 9 [(buf.validate.field).int64 = {gte: 0}];
-  int64 end_time = 10 [(buf.validate.field).int64 = {gte: 0}];
-  string remark = 11 [(buf.validate.field).string = {max_bytes: 1023}];
-  google.protobuf.Struct extra = 12;
-  map<string, string> title_i18n = 13 [(buf.validate.field).map = {
-    max_pairs: 32
-    keys: {
-      string: {
-        min_bytes: 1
-        max_bytes: 16
-      }
-    }
-    values: {
-      string: {max_bytes: 511}
-    }
-  }];
-  string template = 14 [(buf.validate.field).string = {max_bytes: 63}];
+// Account 只表示租户内账号，当前身份通过受信会话另行核验。
+message Account {
+  string tenantID = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:63}];
+  string type = 2 [(buf.validate.field).string = {in:["staff","member"]}];
+  string id = 3 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
 }
 
-// DispatchRequest 请求按幂等命令标识派发单条原生任务或来源业务任务树。
-message DispatchRequest {
-  string command_id = 1 [(buf.validate.field).string = {
-    min_bytes: 1
-    max_bytes: 63
-  }];
-  TaskNode task = 2 [(buf.validate.field).required = true];
+// SourceKey 按业务调用与独立职责定位，查询时 generation=0 表示最新一轮。
+message SourceKey {
+  api.apicommon.BizCall call = 1 [(buf.validate.field).required = true];
+  string responsibilityID = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:127}];
+  int64 generation = 3 [(buf.validate.field).int64.gte = 0];
 }
 
-// AcceptTaskRequest 请求由受信业务来源为受邀员工建立定向任务待办。
-message AcceptTaskRequest {
-  string command_id = 1 [(buf.validate.field).string = {
-    min_bytes: 1
-    max_bytes: 63
-  }];
-  TaskNode task = 2 [(buf.validate.field).required = true];
-  api.apicommon.CrossTenantStaffRequest creator = 3 [(buf.validate.field).required = true];
+message SourceKeys {
+  repeated SourceKey keys = 1 [(buf.validate.field).repeated = {min_items:1,max_items:100}];
 }
 
-// TreeChangeRequest 请求按预期修订号替换根下子树或向指定节点追加子节点。
-message TreeChangeRequest {
-  string task_id = 1 [(buf.validate.field).string = {
-    min_bytes: 1
-    max_bytes: 63
-  }];
-  int64 expected_revision = 2 [(buf.validate.field).int64 = {gte: 1}];
-  repeated TaskNode children = 3 [(buf.validate.field).repeated = {max_items: 100}];
-  string command_id = 4 [(buf.validate.field).string = {
-    min_bytes: 1
-    max_bytes: 63
-  }];
+// SourceTodo 只同步本人职责。业务材料、评分、正文与跳转地址均不接受。
+message SourceTodo {
+  SourceKey key = 1 [(buf.validate.field).required = true];
+  string eventID = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:127}];
+  int64 sourceRevision = 3 [(buf.validate.field).int64.gt = 0];
+  Account recipient = 4 [(buf.validate.field).required = true];
+  repeated string identityCodes = 5 [(buf.validate.field).repeated = {max_items:64,unique:true,items:{string:{min_bytes:1,max_bytes:63}}}];
+  string versionID = 6 [(buf.validate.field).string.max_bytes = 63];
+  string status = 7 [(buf.validate.field).string = {in:["pending","completed","cancelled","revoked","expired","unneeded"]}];
+  int64 startsAt = 8;
+  int64 dueAt = 9;
+  int64 completedAt = 10;
+  Account actor = 11;
 }
 
-// TaskSelection 定义任务列表与查询筛选条件；page_size 为 0 时使用安全默认值，最大不超过 1000。
-message TaskSelection {
-  string task_id = 1 [(buf.validate.field).string = {max_bytes: 63}];
-  repeated string ids = 2 [(buf.validate.field).repeated = {
-    max_items: 100
-    items: {
-      string: {
-        min_bytes: 1
-        max_bytes: 63
-      }
-    }
-  }];
-  repeated string root_ids = 3 [(buf.validate.field).repeated = {
-    max_items: 100
-    items: {
-      string: {
-        min_bytes: 1
-        max_bytes: 63
-      }
-    }
-  }];
-  repeated string parent_ids = 4 [(buf.validate.field).repeated = {
-    max_items: 100
-    items: {
-      string: {max_bytes: 63}
-    }
-  }];
-  api.apicommon.BizCall business = 5;
-  string status = 6 [(buf.validate.field).string = {max_bytes: 16}];
-  string dispatch_id = 7 [(buf.validate.field).string = {max_bytes: 63}];
-  int32 page = 8 [(buf.validate.field).int32 = {
-    gte: 0
-    lte: 1000000
-  }];
-  int32 page_size = 9 [(buf.validate.field).int32 = {
-    gte: 0
-    lte: 1000
-  }];
-  repeated api.apicommon.CrossTenantStaffRequest handlers = 10 [(buf.validate.field).repeated = {max_items: 100}];
-  optional int64 start_from = 11 [(buf.validate.field).int64 = {gte: 0}];
-  optional int64 end_before = 12 [(buf.validate.field).int64 = {gte: 0}];
+message SourceReceipt {
+  string taskID = 1;
+  string status = 2;
+  int64 generation = 3;
+  int64 sourceRevision = 4;
+  bool replayed = 5;
+  bool missing = 6;
+  string eventID = 7;
 }
 
-// TaskKey 按单个任务 ID 定位目标节点。
-message TaskKey {
-  string task_id = 1 [(buf.validate.field).string = {
-    min_bytes: 1
-    max_bytes: 63
-  }];
+message SourceReceipts {
+  repeated SourceReceipt data = 1;
 }
 
-// TaskCommand 携带绑定当前轮次与幂等命令标识的任务流转动作。
-message TaskCommand {
-  string task_id = 1 [(buf.validate.field).string = {
-    min_bytes: 1
-    max_bytes: 63
-  }];
-  string command_id = 2 [(buf.validate.field).string = {
-    min_bytes: 1
-    max_bytes: 63
-  }];
-  int64 round = 3 [(buf.validate.field).int64 = {gte: 1}];
+message Identify {
+  string id = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:63}];
 }
 
-// TaskEdit 请求编辑原生派发任务的标题、摘要、有效期或同批处理人员；省略的可选字段保持原值。
-message TaskEdit {
-  string task_id = 1 [(buf.validate.field).string = {
-    min_bytes: 1
-    max_bytes: 63
-  }];
-  int64 expected_revision = 2 [(buf.validate.field).int64 = {gte: 1}];
-  optional string title = 3 [(buf.validate.field).string = {
-    min_bytes: 1
-    max_bytes: 511
-  }];
-  optional string summary = 4 [(buf.validate.field).string = {max_bytes: 2048}];
-  optional int64 start_time = 5 [(buf.validate.field).int64 = {gte: 0}];
-  optional int64 end_time = 6 [(buf.validate.field).int64 = {gte: 0}];
-  repeated api.apicommon.CrossTenantStaffRequest handlers = 7 [(buf.validate.field).repeated = {max_items: 100}];
-  string command_id = 8 [(buf.validate.field).string = {
-    min_bytes: 1
-    max_bytes: 63
-  }];
+message PageFilter {
+  string cursor = 1 [(buf.validate.field).string.max_bytes = 512];
+  int32 pageSize = 2 [(buf.validate.field).int32 = {gte:0,lte:100}];
+  // 分组 pending、upcoming、completed、ended、hidden，默认 pending。
+  string scope = 3 [(buf.validate.field).string.max_bytes = 15];
+  string priority = 4 [(buf.validate.field).string.max_bytes = 15];
+  string service = 5 [(buf.validate.field).string.max_bytes = 127];
+  bool overdue = 6;
+  int64 dueFrom = 7;
+  int64 dueTo = 8;
+  string keyword = 9 [(buf.validate.field).string.max_len = 64];
 }
 
-// TaskDelete 请求按任务 ID 集合执行删除前永久归档与源表清理。
-message TaskDelete {
-  repeated string task_ids = 1 [(buf.validate.field).repeated = {
-    min_items: 1
-    max_items: 100
-    unique: true
-    items: {
-      string: {
-        min_bytes: 1
-        max_bytes: 63
-      }
-    }
-  }];
+// IssueRequest 仅允许在已发布版本的约束下派发；不接受自由 DSL。
+message IssueRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:63}];
+  repeated Account recipients = 2 [(buf.validate.field).repeated = {min_items:1,max_items:100}];
+  repeated string identityCodes = 3 [(buf.validate.field).repeated = {max_items:64,unique:true,items:{string:{min_bytes:1,max_bytes:63}}}];
+  string templateVersionID = 4 [(buf.validate.field).string.max_bytes = 15];
+  string title = 5 [(buf.validate.field).string.max_bytes = 511];
+  string description = 6 [(buf.validate.field).string.max_bytes = 4096];
+  string priority = 7 [(buf.validate.field).string.max_bytes = 15];
+  int64 startsAt = 8;
+  int64 dueAt = 9;
+  string dueDate = 10 [(buf.validate.field).string.max_len = 10];
+  string timeZone = 11 [(buf.validate.field).string.max_len = 63];
 }
 
-// TaskPatch 请求由受信业务来源批量更新所属任务的展示字段、有效期或终态；省略字段保持原值。
-message TaskPatch {
-  repeated string task_ids = 1 [(buf.validate.field).repeated = {
-    min_items: 1
-    max_items: 100
-    unique: true
-    items: {
-      string: {
-        min_bytes: 1
-        max_bytes: 63
-      }
-    }
-  }];
-  optional string title = 2 [(buf.validate.field).string = {
-    min_bytes: 1
-    max_bytes: 511
-  }];
-  optional string summary = 3 [(buf.validate.field).string = {max_bytes: 2048}];
-  optional string status = 4 [(buf.validate.field).string = {
-    in: [
-      "completed",
-      "cancelled"
-    ]
-  }];
-  optional int64 start_time = 5 [(buf.validate.field).int64 = {gte: 0}];
-  optional int64 end_time = 6 [(buf.validate.field).int64 = {gte: 0}];
-  optional string remark = 7 [(buf.validate.field).string = {max_bytes: 1023}];
-  google.protobuf.Struct extra = 8;
-  string command_id = 9 [(buf.validate.field).string = {
-    min_bytes: 1
-    max_bytes: 63
-  }];
+message SourceRef {
+  string service = 1;
+  string action = 2;
+  string bizID = 3;
+  string responsibilityID = 4;
+  string versionID = 5;
 }
 
-// TaskView 为任务对外投影视图；个人视角仅暴露本人相关字段，分配方与来源所有者返回完整治理字段。
-message TaskView {
+message TimelineEntry {
+  string action = 1;
+  int64 at = 2;
+  int64 round = 3;
+  string reason = 4;
+  string actorID = 5;
+  string actorType = 6;
+}
+
+message WorkItem {
   string id = 1;
-  string root_id = 2;
-  string parent_id = 3;
+  string taskID = 2;
+  string batchID = 3;
   string title = 4;
-  string summary = 5;
-  string status = 6;
-  int64 round = 7;
-  int64 revision = 8;
-  int64 completed_time = 9;
-  int64 start_time = 10;
-  int64 end_time = 11;
-  api.apicommon.BizCall business = 12;
-  repeated api.apicommon.CrossTenantStaffRequest handlers = 13;
-  string handler_rule = 14;
-  string child_rule = 15;
-  string owner_tenant_id = 16;
-  string creator_id = 17;
-  string dispatch_id = 18;
-  int32 sort = 19;
-  string template = 20;
-  bool my_completed = 21;
-  string remark = 22;
-  google.protobuf.Struct extra = 23;
-  map<string, string> title_i18n = 24;
-  int64 create_time = 25;
+  string description = 5;
+  string priority = 6;
+  int64 startsAt = 7;
+  int64 dueAt = 8;
+  string status = 9;
+  int64 round = 10;
+  int64 revision = 11;
+  int64 taskRevision = 12;
+  string templateVersionID = 13;
+  google.protobuf.Struct formSchema = 14;
+  google.protobuf.Struct content = 15;
+  int64 draftRevision = 16;
+  int64 completedAt = 17;
+  int64 readAt = 18;
+  bool overdue = 19;
+  SourceRef source = 20;
+  repeated string allowedActions = 21;
+  repeated TimelineEntry events = 22;
+  Account recipient = 23;
+  repeated string identityCodes = 24;
+  string dueDate = 25;
+  string timeZone = 26;
+  string receiptID = 27;
+  string flowStatus = 28;
+  string taskStatus = 29;
+  int64 startedAt = 30;
 }
 
-// TaskPage 返回带总条数的任务分页结果。
-message TaskPage {
-  repeated TaskView data = 1;
-  int64 count = 2;
-  int32 page = 3;
-  int32 page_size = 4;
+message WorkList {
+  repeated WorkItem data = 1;
+  int64 total = 2;
+  string nextCursor = 3;
 }
 
-// TaskViews 返回有界任务视图列表。
-message TaskViews {
-  repeated TaskView data = 1;
+message WorkCount {
+  int64 total = 1;
 }
 
-// TaskTemplateInput 描述新增或编辑租户任务模板的参数。
-message TaskTemplateInput {
-  string id = 1 [(buf.validate.field).string = {max_bytes: 63}];
-  string name = 2 [(buf.validate.field).string = {
-    min_bytes: 1
-    max_bytes: 63
-  }];
-  string title = 3 [(buf.validate.field).string = {
-    min_bytes: 1
-    max_bytes: 511
-  }];
-  string summary = 4 [(buf.validate.field).string = {max_bytes: 2048}];
-  string handler_rule = 5 [(buf.validate.field).string = {
-    in: [
-      "",
-      "any",
-      "all",
-      "none"
-    ]
-  }];
-  string child_rule = 6 [(buf.validate.field).string = {
-    in: [
-      "",
-      "any",
-      "all",
-      "none"
-    ]
-  }];
+// WorkCommand 以指派 ID 和个人修订定位当前账号的这一轮办理。
+message WorkCommand {
+  string id = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string commandID = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:63}];
+  int64 round = 3 [(buf.validate.field).int64.gt = 0];
+  int64 expectedRevision = 4 [(buf.validate.field).int64.gt = 0];
+  string templateVersionID = 5 [(buf.validate.field).string.max_bytes = 15];
+  int64 expectedDraftRevision = 6 [(buf.validate.field).int64.gte = 0];
+  google.protobuf.Struct content = 7;
 }
 
-// TemplateSelection 定义任务模板查询、单条详情与批量启停删除条件。
-message TemplateSelection {
-  string id = 1 [(buf.validate.field).string = {max_bytes: 63}];
-  repeated string ids = 2 [(buf.validate.field).repeated = {
-    max_items: 100
-    unique: true
-    items: {
-      string: {
-        min_bytes: 1
-        max_bytes: 63
-      }
-    }
-  }];
-  int32 page = 3 [(buf.validate.field).int32 = {
-    gte: 0
-    lte: 1000000
-  }];
-  int32 page_size = 4 [(buf.validate.field).int32 = {
-    gte: 0
-    lte: 1000
-  }];
-  optional bool enabled = 5;
+message BatchView {
+  string id = 1;
+  string title = 2;
+  string status = 3;
+  int64 revision = 4;
+  string creatorID = 5;
+  string ownerID = 6;
+  int64 createdAt = 7;
+  int64 activatedAt = 8;
+  int32 size = 9;
+  int32 completed = 10;
+  int32 cancelled = 11;
+  repeated WorkItem items = 12;
+  repeated string allowedActions = 13;
+  repeated TimelineEntry events = 14;
+  string templateVersionID = 15;
+  string flowStatus = 16;
 }
 
-// TaskTemplateView 为租户任务模板对外展示视图。
-message TaskTemplateView {
+message BatchPage {
+  repeated BatchView data = 1;
+  int64 total = 2;
+  string nextCursor = 3;
+}
+
+message Target {
+  string taskID = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  int64 expectedRevision = 2 [(buf.validate.field).int64.gt = 0];
+}
+
+// Govern targets 按明确选中的事项精确执行，原因归入治理履历。
+message Govern {
+  string batchID = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string commandID = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:63}];
+  int64 expectedBatchRevision = 3 [(buf.validate.field).int64.gt = 0];
+  repeated Target targets = 4 [(buf.validate.field).repeated.max_items = 100];
+  string reason = 5 [(buf.validate.field).string.max_bytes = 511];
+  Account recipient = 6;
+  string ownerID = 7 [(buf.validate.field).string.max_bytes = 15];
+  string priority = 8 [(buf.validate.field).string.max_bytes = 15];
+  optional int64 dueAt = 9;
+  string dueDate = 10 [(buf.validate.field).string.max_len = 10];
+  string timeZone = 11 [(buf.validate.field).string.max_len = 63];
+  string flowRunID = 12 [(buf.validate.field).string.max_bytes = 15];
+}
+
+message FlowOption {
+  string phase = 1;
+  string definitionVersionID = 2;
+  string contentHash = 3;
+  string title = 4;
+}
+
+message FlowOptions {
+  repeated FlowOption data = 1;
+}
+
+message FlowView {
+  string id = 1;
+  string phase = 2;
+  string status = 3;
+  string taskID = 4;
+  int64 round = 5;
+  int32 attempt = 6;
+  string errorCode = 7;
+  int64 createdAt = 8;
+  string batchID = 9;
+  string receiptID = 10;
+}
+
+message FlowHistory {
+  repeated FlowView data = 1;
+}
+
+message ArchiveKey {
+  string archiveID = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:63}];
+  string commandID = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:63}];
+}
+
+message TemplateKey {
+  string id = 1;
+}
+
+message NoFilter {}
+
+// TemplateVisibility 独立于版本正文，只有官方租户可向其他租户开放。
+message TemplateVisibility {
+  string id = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string visibilityScope = 2 [(buf.validate.field).string = {in:["none","internal","cross","public"]}];
+  repeated string visibleTenants = 3 [(buf.validate.field).repeated = {max_items:100,unique:true,items:{string:{min_bytes:1,max_bytes:63}}}];
+}
+
+// TemplateOption 仅展示当前可用版的派发信息，不包含草稿、受众、操作人或自动化定义。
+message TemplateOption {
   string id = 1;
   string name = 2;
-  string title = 3;
-  string summary = 4;
-  string handler_rule = 5;
-  string child_rule = 6;
-  bool enabled = 7;
+  string tenantID = 3;
+  string templateVersionID = 4;
+  int64 revision = 5;
+  string title = 6;
+  string description = 7;
+  string priority = 8;
+  bool hasForm = 9;
+  bool hasPrepare = 10;
+  bool hasAfter = 11;
 }
 
-// TaskTemplates 返回租户任务模板列表及总条数。
-message TaskTemplates {
-  repeated TaskTemplateView data = 1;
-  int64 count = 2;
-}
-
-// TaskRestore 请求根据已确认的中央删除归档记录 ID 列表与用途说明执行原主键恢复。
-message TaskRestore {
-  repeated string record_ids = 1 [(buf.validate.field).repeated = {
-    min_items: 1
-    max_items: 100
-    unique: true
-    items: {
-      string: {
-        min_bytes: 1
-        max_bytes: 63
-      }
-    }
-  }];
-  string purpose = 2 [(buf.validate.field).string = {
-    min_bytes: 1
-    max_bytes: 512
-  }];
+message TemplateOptions {
+  repeated TemplateOption data = 1;
+  string nextCursor = 2;
+  int64 total = 3;
+  bool canShare = 4;
 }

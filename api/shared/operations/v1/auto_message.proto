@@ -6773,3 +6773,40 @@ message EditSchemaVersionMetadataRequest {
   // 备注
   optional string remark = 214 [(buf.validate.field).string = {max_len: 1023}];
 }
+
+message TodoDeliveryDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message TodoDeliveryMultiReply {
+  repeated TodoDeliveryDetailReply data = 1;
+}
+
+message TodoDeliveryListReply {
+  // 数据
+  repeated TodoDeliveryDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneTodoDeliveryRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiTodoDeliveryRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}

@@ -7,13 +7,169 @@ package api.shared.task;
 import "apicommon/v1/common.proto";
 import "google/api/annotations.proto";
 import "google/protobuf/empty.proto";
+import "shared/task/v1/auto_message.proto";
 
 option go_package = "github.com/zhixingdx/public/api/shared/task/v1;task";
 option java_multiple_files = true;
 option java_package = "api.shared.task";
+
 service SharedTaskManage {
   // [免鉴权] 健康检查 Health
   rpc Health(google.protobuf.Empty) returns (api.apicommon.Bool) {
     option (google.api.http) = {get: "/api/shared/task/manage/health"};
   }
+
+  // 获取任务模板详情
+  rpc DetailTemplate(OneTemplateRequest) returns (TemplateDetailReply) {
+    option (google.api.http) = {get: "/api/shared/task/manage/template/detail"};
+  }
+
+  // 获取多个任务模板详情
+  rpc MultiTemplate(MultiTemplateRequest) returns (TemplateMultiReply) {
+    option (google.api.http) = {get: "/api/shared/task/manage/template/multi"};
+  }
+
+  // 查询单个任务模板
+  rpc QueryOneTemplate(QueryTemplateRequest) returns (TemplateDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/task/manage/template/queryOne"
+      body: "*"
+    };
+  }
+
+  // 查询任务模板
+  rpc QueryTemplate(QueryTemplateRequest) returns (TemplateRowsReply) {
+    option (google.api.http) = {
+      post: "/api/shared/task/manage/template/query"
+      body: "*"
+    };
+  }
+
+  // 查询任务模板数量
+  rpc CountTemplate(QueryTemplateRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/task/manage/template/count"
+      body: "*"
+    };
+  }
+
+  // 获取任务模板列表
+  rpc ListTemplate(ListTemplateRequest) returns (TemplateListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/task/manage/template/list"
+      body: "*"
+    };
+  }
+
+  // 批量启用任务模板
+  rpc EnableTemplate(MultiTemplateRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/task/manage/template/enable"
+      body: "*"
+    };
+  }
+
+  // 批量禁用任务模板
+  rpc DisableTemplate(MultiTemplateRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/task/manage/template/disable"
+      body: "*"
+    };
+  }
+
+  // 创建资源及首个草稿
+  rpc AddTemplate(AddTemplateRequest) returns (TemplateDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/task/manage/template/add"
+      body: "*"
+    };
+  }
+  // 创建或克隆新草稿
+  rpc AddTemplateDraft(AddTemplateDraftRequest) returns (TemplateDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/task/manage/template/addDraft"
+      body: "*"
+    };
+  }
+  // 完整编辑当前草稿
+  rpc EditTemplateDraft(EditTemplateDraftRequest) returns (TemplateDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/task/manage/template/editDraft"
+      body: "*"
+    };
+  }
+  // 发布当前草稿
+  rpc PublishTemplateDraft(PublishTemplateDraftRequest) returns (TemplateDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/task/manage/template/publishDraft"
+      body: "*"
+    };
+  }
+  // 删除当前草稿
+  rpc DelTemplateDraft(DelTemplateDraftRequest) returns (TemplateDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/task/manage/template/delDraft"
+      body: "*"
+    };
+  }
+  // 废弃历史发布版本
+  rpc DeprecateTemplateVersion(OneTemplateVersionRequest) returns (TemplateDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/task/manage/template/deprecateVersion"
+      body: "*"
+    };
+  }
+
+  // 激活历史发布版本，保留原修订号和当前草稿
+  rpc ActivateTemplateVersion(ActivateTemplateVersionRequest) returns (TemplateDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/task/manage/template/activateVersion"
+      body: "*"
+    };
+  }
+
+  // 获取模板版本详情
+  rpc DetailTemplateVersion(OneTemplateVersionRequest) returns (TemplateVersionDetailReply) {
+    option (google.api.http) = {get: "/api/shared/task/manage/templateVersion/detail"};
+  }
+
+  // 获取多个模板版本详情
+  rpc MultiTemplateVersion(MultiTemplateVersionRequest) returns (TemplateVersionMultiReply) {
+    option (google.api.http) = {get: "/api/shared/task/manage/templateVersion/multi"};
+  }
+
+  // 查询单个模板版本
+  rpc QueryOneTemplateVersion(QueryTemplateVersionRequest) returns (TemplateVersionDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/task/manage/templateVersion/queryOne"
+      body: "*"
+    };
+  }
+
+  // 查询模板版本
+  rpc QueryTemplateVersion(QueryTemplateVersionRequest) returns (TemplateVersionRowsReply) {
+    option (google.api.http) = {
+      post: "/api/shared/task/manage/templateVersion/query"
+      body: "*"
+    };
+  }
+
+  // 查询模板版本数量
+  rpc CountTemplateVersion(QueryTemplateVersionRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/task/manage/templateVersion/count"
+      body: "*"
+    };
+  }
+
+  // 获取模板版本列表
+  rpc ListTemplateVersion(ListTemplateVersionRequest) returns (TemplateVersionListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/task/manage/templateVersion/list"
+      body: "*"
+    };
+  }
+
+  // 编辑版本控制元数据
+  rpc EditTemplateVersionMetadata(EditTemplateVersionMetadataRequest) returns (TemplateVersionDetailReply) {}
 }

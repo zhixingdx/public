@@ -9,7 +9,6 @@ package task
 import (
 	context "context"
 	http "github.com/go-kratos/kratos/v3/transport/http"
-	v1 "github.com/zhixingdx/public/api/apicommon/v1"
 )
 
 // This is a compile-time assertion to ensure that this generated file
@@ -18,465 +17,740 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
-const OperationSharedTaskManagePlusAddTemplate = "/api.shared.task.SharedTaskManagePlus/AddTemplate"
+const OperationSharedTaskManagePlusAdjustTasks = "/api.shared.task.SharedTaskManagePlus/AdjustTasks"
+const OperationSharedTaskManagePlusAssignMemberBatch = "/api.shared.task.SharedTaskManagePlus/AssignMemberBatch"
+const OperationSharedTaskManagePlusAssignMemberTasks = "/api.shared.task.SharedTaskManagePlus/AssignMemberTasks"
+const OperationSharedTaskManagePlusAssignStaffBatch = "/api.shared.task.SharedTaskManagePlus/AssignStaffBatch"
 const OperationSharedTaskManagePlusAssignTasks = "/api.shared.task.SharedTaskManagePlus/AssignTasks"
 const OperationSharedTaskManagePlusCompleteMyTask = "/api.shared.task.SharedTaskManagePlus/CompleteMyTask"
-const OperationSharedTaskManagePlusDeleteAssignedTasks = "/api.shared.task.SharedTaskManagePlus/DeleteAssignedTasks"
-const OperationSharedTaskManagePlusDeleteTemplates = "/api.shared.task.SharedTaskManagePlus/DeleteTemplates"
-const OperationSharedTaskManagePlusDisableTemplates = "/api.shared.task.SharedTaskManagePlus/DisableTemplates"
-const OperationSharedTaskManagePlusEditAssignedTask = "/api.shared.task.SharedTaskManagePlus/EditAssignedTask"
-const OperationSharedTaskManagePlusEditTemplate = "/api.shared.task.SharedTaskManagePlus/EditTemplate"
-const OperationSharedTaskManagePlusEnableTemplates = "/api.shared.task.SharedTaskManagePlus/EnableTemplates"
-const OperationSharedTaskManagePlusListAssignedTasks = "/api.shared.task.SharedTaskManagePlus/ListAssignedTasks"
+const OperationSharedTaskManagePlusCountMyTasks = "/api.shared.task.SharedTaskManagePlus/CountMyTasks"
+const OperationSharedTaskManagePlusDeleteTemplate = "/api.shared.task.SharedTaskManagePlus/DeleteTemplate"
+const OperationSharedTaskManagePlusHandOverBatch = "/api.shared.task.SharedTaskManagePlus/HandOverBatch"
+const OperationSharedTaskManagePlusHideMyTask = "/api.shared.task.SharedTaskManagePlus/HideMyTask"
+const OperationSharedTaskManagePlusListAccessibleTemplates = "/api.shared.task.SharedTaskManagePlus/ListAccessibleTemplates"
+const OperationSharedTaskManagePlusListBatches = "/api.shared.task.SharedTaskManagePlus/ListBatches"
+const OperationSharedTaskManagePlusListFlows = "/api.shared.task.SharedTaskManagePlus/ListFlows"
 const OperationSharedTaskManagePlusListMyTasks = "/api.shared.task.SharedTaskManagePlus/ListMyTasks"
-const OperationSharedTaskManagePlusListTemplates = "/api.shared.task.SharedTaskManagePlus/ListTemplates"
-const OperationSharedTaskManagePlusReadAssignedTask = "/api.shared.task.SharedTaskManagePlus/ReadAssignedTask"
+const OperationSharedTaskManagePlusReadBatch = "/api.shared.task.SharedTaskManagePlus/ReadBatch"
+const OperationSharedTaskManagePlusReadFlowRuns = "/api.shared.task.SharedTaskManagePlus/ReadFlowRuns"
 const OperationSharedTaskManagePlusReadMyTask = "/api.shared.task.SharedTaskManagePlus/ReadMyTask"
-const OperationSharedTaskManagePlusReadTemplate = "/api.shared.task.SharedTaskManagePlus/ReadTemplate"
-const OperationSharedTaskManagePlusRestoreAssignedTasks = "/api.shared.task.SharedTaskManagePlus/RestoreAssignedTasks"
-const OperationSharedTaskManagePlusRestoreTemplates = "/api.shared.task.SharedTaskManagePlus/RestoreTemplates"
-const OperationSharedTaskManagePlusWithdrawAssignedTask = "/api.shared.task.SharedTaskManagePlus/WithdrawAssignedTask"
+const OperationSharedTaskManagePlusReadResult = "/api.shared.task.SharedTaskManagePlus/ReadResult"
+const OperationSharedTaskManagePlusReassignTask = "/api.shared.task.SharedTaskManagePlus/ReassignTask"
+const OperationSharedTaskManagePlusRemindTasks = "/api.shared.task.SharedTaskManagePlus/RemindTasks"
+const OperationSharedTaskManagePlusReopenTask = "/api.shared.task.SharedTaskManagePlus/ReopenTask"
+const OperationSharedTaskManagePlusRestoreTemplate = "/api.shared.task.SharedTaskManagePlus/RestoreTemplate"
+const OperationSharedTaskManagePlusRetryFlow = "/api.shared.task.SharedTaskManagePlus/RetryFlow"
+const OperationSharedTaskManagePlusSaveMyDraft = "/api.shared.task.SharedTaskManagePlus/SaveMyDraft"
+const OperationSharedTaskManagePlusSetTemplateVisibility = "/api.shared.task.SharedTaskManagePlus/SetTemplateVisibility"
+const OperationSharedTaskManagePlusStartMyTask = "/api.shared.task.SharedTaskManagePlus/StartMyTask"
+const OperationSharedTaskManagePlusSubmitMyTask = "/api.shared.task.SharedTaskManagePlus/SubmitMyTask"
+const OperationSharedTaskManagePlusTakeOverBatch = "/api.shared.task.SharedTaskManagePlus/TakeOverBatch"
+const OperationSharedTaskManagePlusWithdrawTasks = "/api.shared.task.SharedTaskManagePlus/WithdrawTasks"
 
 type SharedTaskManagePlusHTTPServer interface {
-	// AddTemplate 新增本租户任务模板
-	AddTemplate(context.Context, *TaskTemplateInput) (*TaskTemplateView, error)
-	// AssignTasks 派发原生任务给一个或多个员工
-	AssignTasks(context.Context, *DispatchRequest) (*TaskViews, error)
-	// CompleteMyTask [免权限] 本人完成原生任务
-	CompleteMyTask(context.Context, *TaskCommand) (*v1.Bool, error)
-	// DeleteAssignedTasks 归档删除我分配的任务
-	DeleteAssignedTasks(context.Context, *TaskDelete) (*v1.BigNum, error)
-	// DeleteTemplates 归档删除本租户任务模板
-	DeleteTemplates(context.Context, *TemplateSelection) (*v1.BigNum, error)
-	// DisableTemplates 停用本租户任务模板
-	DisableTemplates(context.Context, *TemplateSelection) (*v1.BigNum, error)
-	// EditAssignedTask 编辑我分配的任务及调整同批处理人
-	EditAssignedTask(context.Context, *TaskEdit) (*TaskViews, error)
-	// EditTemplate 编辑本租户任务模板
-	EditTemplate(context.Context, *TaskTemplateInput) (*TaskTemplateView, error)
-	// EnableTemplates 启用本租户任务模板
-	EnableTemplates(context.Context, *TemplateSelection) (*v1.BigNum, error)
-	// ListAssignedTasks 查询我分配的任务列表
-	ListAssignedTasks(context.Context, *TaskSelection) (*TaskPage, error)
-	// ListMyTasks [免权限] 查询我的任务列表
-	ListMyTasks(context.Context, *TaskSelection) (*TaskPage, error)
-	// ListTemplates 查询本租户任务模板列表
-	ListTemplates(context.Context, *TemplateSelection) (*TaskTemplates, error)
-	// ReadAssignedTask 查询我分配的任务详情
-	ReadAssignedTask(context.Context, *TaskKey) (*TaskView, error)
-	// ReadMyTask [免权限] 查询本人任务详情
-	ReadMyTask(context.Context, *TaskKey) (*TaskView, error)
-	// ReadTemplate 查询本租户任务模板详情
-	ReadTemplate(context.Context, *TemplateSelection) (*TaskTemplateView, error)
-	// RestoreAssignedTasks 从已确认归档恢复我分配的任务
-	RestoreAssignedTasks(context.Context, *TaskRestore) (*TaskViews, error)
-	// RestoreTemplates 从已确认归档恢复停用任务模板
-	RestoreTemplates(context.Context, *TaskRestore) (*TaskTemplates, error)
-	// WithdrawAssignedTask 撤回我分配的单个任务
-	WithdrawAssignedTask(context.Context, *TaskCommand) (*v1.Bool, error)
+	// AdjustTasks 调整未结事项的优先级或截止时间
+	AdjustTasks(context.Context, *Govern) (*BatchView, error)
+	// AssignMemberBatch 批量派发本站成员任务
+	AssignMemberBatch(context.Context, *IssueRequest) (*BatchView, error)
+	// AssignMemberTasks 派发单个本站成员任务
+	AssignMemberTasks(context.Context, *IssueRequest) (*BatchView, error)
+	// AssignStaffBatch 批量派发员工任务
+	AssignStaffBatch(context.Context, *IssueRequest) (*BatchView, error)
+	// AssignTasks 派发单个员工任务
+	AssignTasks(context.Context, *IssueRequest) (*BatchView, error)
+	// CompleteMyTask [免权限] 确认本人简单任务
+	CompleteMyTask(context.Context, *WorkCommand) (*WorkItem, error)
+	// CountMyTasks [免权限] 统计本人任务
+	CountMyTasks(context.Context, *PageFilter) (*WorkCount, error)
+	// DeleteTemplate 归档删除无版本的空模板
+	DeleteTemplate(context.Context, *Identify) (*TemplateKey, error)
+	// HandOverBatch 交接本人负责的批次
+	HandOverBatch(context.Context, *Govern) (*BatchView, error)
+	// HideMyTask [免权限] 收纳本人已结束任务
+	HideMyTask(context.Context, *WorkCommand) (*WorkItem, error)
+	// ListAccessibleTemplates 查询员工可直接引用的当前发布版
+	ListAccessibleTemplates(context.Context, *PageFilter) (*TemplateOptions, error)
+	// ListBatches 查看负责的批次
+	ListBatches(context.Context, *PageFilter) (*BatchPage, error)
+	// ListFlows 读取获准绑定的流程
+	ListFlows(context.Context, *NoFilter) (*FlowOptions, error)
+	// ListMyTasks [免权限] 查询本人任务
+	ListMyTasks(context.Context, *PageFilter) (*WorkList, error)
+	// ReadBatch 查看负责的派发进度
+	ReadBatch(context.Context, *Identify) (*BatchView, error)
+	// ReadFlowRuns 核对负责批次的自动处理记录
+	ReadFlowRuns(context.Context, *Identify) (*FlowHistory, error)
+	// ReadMyTask [免权限] 读取本人指派详情并标记已读
+	ReadMyTask(context.Context, *Identify) (*WorkItem, error)
+	// ReadResult 查看已提交的办理回执
+	ReadResult(context.Context, *Identify) (*WorkItem, error)
+	// ReassignTask 改派单项任务
+	ReassignTask(context.Context, *Govern) (*BatchView, error)
+	// RemindTasks 提醒尚未办理的员工
+	RemindTasks(context.Context, *Govern) (*BatchView, error)
+	// ReopenTask 重开已办任务
+	ReopenTask(context.Context, *Govern) (*BatchView, error)
+	// RestoreTemplate 恢复已归档的空模板
+	RestoreTemplate(context.Context, *ArchiveKey) (*TemplateKey, error)
+	// RetryFlow 重试已核实失败的执行
+	RetryFlow(context.Context, *Govern) (*FlowView, error)
+	// SaveMyDraft [免权限] 保存本人表单草稿
+	SaveMyDraft(context.Context, *WorkCommand) (*WorkItem, error)
+	// SetTemplateVisibility 维护本租户模板的员工可见范围
+	SetTemplateVisibility(context.Context, *TemplateVisibility) (*TemplateKey, error)
+	// StartMyTask [免权限] 开始办理本人任务
+	StartMyTask(context.Context, *WorkCommand) (*WorkItem, error)
+	// SubmitMyTask [免权限] 正式提交本人表单
+	SubmitMyTask(context.Context, *WorkCommand) (*WorkItem, error)
+	// TakeOverBatch 受控接管本单位的批次
+	TakeOverBatch(context.Context, *Govern) (*BatchView, error)
+	// WithdrawTasks 撤回选中的未结事项
+	WithdrawTasks(context.Context, *Govern) (*BatchView, error)
 }
 
 func RegisterSharedTaskManagePlusHTTPServer(s *http.Server, srv SharedTaskManagePlusHTTPServer) {
 	r := s.Route("/")
-	r.Handle("POST", "/api/shared/task/manage/my/list", _SharedTaskManagePlus_ListMyTasks0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/task/manage/my/detail", _SharedTaskManagePlus_ReadMyTask0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/task/manage/my/complete", _SharedTaskManagePlus_CompleteMyTask0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/my/list", _SharedTaskManagePlus_ListMyTasks1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/my/count", _SharedTaskManagePlus_CountMyTasks1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/my/detail", _SharedTaskManagePlus_ReadMyTask1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/my/start", _SharedTaskManagePlus_StartMyTask1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/my/draft", _SharedTaskManagePlus_SaveMyDraft1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/my/submit", _SharedTaskManagePlus_SubmitMyTask1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/my/complete", _SharedTaskManagePlus_CompleteMyTask1_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/my/hide", _SharedTaskManagePlus_HideMyTask1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/task/manage/assigned/assign", _SharedTaskManagePlus_AssignTasks0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/task/manage/assigned/list", _SharedTaskManagePlus_ListAssignedTasks0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/task/manage/assigned/detail", _SharedTaskManagePlus_ReadAssignedTask0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/task/manage/assigned/edit", _SharedTaskManagePlus_EditAssignedTask0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/task/manage/assigned/withdraw", _SharedTaskManagePlus_WithdrawAssignedTask0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/task/manage/assigned/delete", _SharedTaskManagePlus_DeleteAssignedTasks0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/task/manage/assigned/restore", _SharedTaskManagePlus_RestoreAssignedTasks0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/task/manage/templates/list", _SharedTaskManagePlus_ListTemplates0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/task/manage/templates/detail", _SharedTaskManagePlus_ReadTemplate0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/task/manage/templates/add", _SharedTaskManagePlus_AddTemplate0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/task/manage/templates/edit", _SharedTaskManagePlus_EditTemplate0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/task/manage/templates/enable", _SharedTaskManagePlus_EnableTemplates0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/task/manage/templates/disable", _SharedTaskManagePlus_DisableTemplates0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/task/manage/templates/delete", _SharedTaskManagePlus_DeleteTemplates0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/task/manage/templates/restore", _SharedTaskManagePlus_RestoreTemplates0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/assigned/batch", _SharedTaskManagePlus_AssignStaffBatch0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/assigned/member", _SharedTaskManagePlus_AssignMemberTasks0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/assigned/memberBatch", _SharedTaskManagePlus_AssignMemberBatch0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/assigned/list", _SharedTaskManagePlus_ListBatches0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/assigned/detail", _SharedTaskManagePlus_ReadBatch0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/assigned/result", _SharedTaskManagePlus_ReadResult0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/assigned/adjust", _SharedTaskManagePlus_AdjustTasks0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/assigned/withdraw", _SharedTaskManagePlus_WithdrawTasks0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/assigned/reassign", _SharedTaskManagePlus_ReassignTask0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/assigned/reopen", _SharedTaskManagePlus_ReopenTask0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/assigned/remind", _SharedTaskManagePlus_RemindTasks0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/assigned/handover", _SharedTaskManagePlus_HandOverBatch0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/assigned/takeover", _SharedTaskManagePlus_TakeOverBatch0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/flows/list", _SharedTaskManagePlus_ListFlows0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/flows/history", _SharedTaskManagePlus_ReadFlowRuns0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/flows/retry", _SharedTaskManagePlus_RetryFlow0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/templates/delete", _SharedTaskManagePlus_DeleteTemplate0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/templates/restore", _SharedTaskManagePlus_RestoreTemplate0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/templates/accessible", _SharedTaskManagePlus_ListAccessibleTemplates0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/task/manage/templates/visibility", _SharedTaskManagePlus_SetTemplateVisibility0_HTTP_Handler(srv))
 }
 
-func _SharedTaskManagePlus_ListMyTasks0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
+func _SharedTaskManagePlus_ListMyTasks1_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in TaskSelection
+		var in PageFilter
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationSharedTaskManagePlusListMyTasks)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListMyTasks(ctx, req.(*TaskSelection))
+			return srv.ListMyTasks(ctx, req.(*PageFilter))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*TaskPage)
+		reply := out.(*WorkList)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _SharedTaskManagePlus_ReadMyTask0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
+func _SharedTaskManagePlus_CountMyTasks1_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in TaskKey
+		var in PageFilter
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTaskManagePlusCountMyTasks)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CountMyTasks(ctx, req.(*PageFilter))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*WorkCount)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTaskManagePlus_ReadMyTask1_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in Identify
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationSharedTaskManagePlusReadMyTask)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ReadMyTask(ctx, req.(*TaskKey))
+			return srv.ReadMyTask(ctx, req.(*Identify))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*TaskView)
+		reply := out.(*WorkItem)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _SharedTaskManagePlus_CompleteMyTask0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
+func _SharedTaskManagePlus_StartMyTask1_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in TaskCommand
+		var in WorkCommand
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTaskManagePlusStartMyTask)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.StartMyTask(ctx, req.(*WorkCommand))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*WorkItem)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTaskManagePlus_SaveMyDraft1_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in WorkCommand
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTaskManagePlusSaveMyDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SaveMyDraft(ctx, req.(*WorkCommand))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*WorkItem)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTaskManagePlus_SubmitMyTask1_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in WorkCommand
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTaskManagePlusSubmitMyTask)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SubmitMyTask(ctx, req.(*WorkCommand))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*WorkItem)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTaskManagePlus_CompleteMyTask1_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in WorkCommand
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationSharedTaskManagePlusCompleteMyTask)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.CompleteMyTask(ctx, req.(*TaskCommand))
+			return srv.CompleteMyTask(ctx, req.(*WorkCommand))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.Bool)
+		reply := out.(*WorkItem)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTaskManagePlus_HideMyTask1_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in WorkCommand
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTaskManagePlusHideMyTask)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.HideMyTask(ctx, req.(*WorkCommand))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*WorkItem)
 		return ctx.Result(200, reply)
 	}
 }
 
 func _SharedTaskManagePlus_AssignTasks0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in DispatchRequest
+		var in IssueRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationSharedTaskManagePlusAssignTasks)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AssignTasks(ctx, req.(*DispatchRequest))
+			return srv.AssignTasks(ctx, req.(*IssueRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*TaskViews)
+		reply := out.(*BatchView)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _SharedTaskManagePlus_ListAssignedTasks0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
+func _SharedTaskManagePlus_AssignStaffBatch0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in TaskSelection
+		var in IssueRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedTaskManagePlusListAssignedTasks)
+		http.SetOperation(ctx, OperationSharedTaskManagePlusAssignStaffBatch)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListAssignedTasks(ctx, req.(*TaskSelection))
+			return srv.AssignStaffBatch(ctx, req.(*IssueRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*TaskPage)
+		reply := out.(*BatchView)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _SharedTaskManagePlus_ReadAssignedTask0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
+func _SharedTaskManagePlus_AssignMemberTasks0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in TaskKey
+		var in IssueRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedTaskManagePlusReadAssignedTask)
+		http.SetOperation(ctx, OperationSharedTaskManagePlusAssignMemberTasks)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ReadAssignedTask(ctx, req.(*TaskKey))
+			return srv.AssignMemberTasks(ctx, req.(*IssueRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*TaskView)
+		reply := out.(*BatchView)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _SharedTaskManagePlus_EditAssignedTask0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
+func _SharedTaskManagePlus_AssignMemberBatch0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in TaskEdit
+		var in IssueRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedTaskManagePlusEditAssignedTask)
+		http.SetOperation(ctx, OperationSharedTaskManagePlusAssignMemberBatch)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EditAssignedTask(ctx, req.(*TaskEdit))
+			return srv.AssignMemberBatch(ctx, req.(*IssueRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*TaskViews)
+		reply := out.(*BatchView)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _SharedTaskManagePlus_WithdrawAssignedTask0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
+func _SharedTaskManagePlus_ListBatches0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in TaskCommand
+		var in PageFilter
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedTaskManagePlusWithdrawAssignedTask)
+		http.SetOperation(ctx, OperationSharedTaskManagePlusListBatches)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.WithdrawAssignedTask(ctx, req.(*TaskCommand))
+			return srv.ListBatches(ctx, req.(*PageFilter))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.Bool)
+		reply := out.(*BatchPage)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _SharedTaskManagePlus_DeleteAssignedTasks0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
+func _SharedTaskManagePlus_ReadBatch0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in TaskDelete
+		var in Identify
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedTaskManagePlusDeleteAssignedTasks)
+		http.SetOperation(ctx, OperationSharedTaskManagePlusReadBatch)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DeleteAssignedTasks(ctx, req.(*TaskDelete))
+			return srv.ReadBatch(ctx, req.(*Identify))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.BigNum)
+		reply := out.(*BatchView)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _SharedTaskManagePlus_RestoreAssignedTasks0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
+func _SharedTaskManagePlus_ReadResult0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in TaskRestore
+		var in Identify
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedTaskManagePlusRestoreAssignedTasks)
+		http.SetOperation(ctx, OperationSharedTaskManagePlusReadResult)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.RestoreAssignedTasks(ctx, req.(*TaskRestore))
+			return srv.ReadResult(ctx, req.(*Identify))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*TaskViews)
+		reply := out.(*WorkItem)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _SharedTaskManagePlus_ListTemplates0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
+func _SharedTaskManagePlus_AdjustTasks0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in TemplateSelection
+		var in Govern
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedTaskManagePlusListTemplates)
+		http.SetOperation(ctx, OperationSharedTaskManagePlusAdjustTasks)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListTemplates(ctx, req.(*TemplateSelection))
+			return srv.AdjustTasks(ctx, req.(*Govern))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*TaskTemplates)
+		reply := out.(*BatchView)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _SharedTaskManagePlus_ReadTemplate0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
+func _SharedTaskManagePlus_WithdrawTasks0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in TemplateSelection
+		var in Govern
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedTaskManagePlusReadTemplate)
+		http.SetOperation(ctx, OperationSharedTaskManagePlusWithdrawTasks)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ReadTemplate(ctx, req.(*TemplateSelection))
+			return srv.WithdrawTasks(ctx, req.(*Govern))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*TaskTemplateView)
+		reply := out.(*BatchView)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _SharedTaskManagePlus_AddTemplate0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
+func _SharedTaskManagePlus_ReassignTask0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in TaskTemplateInput
+		var in Govern
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedTaskManagePlusAddTemplate)
+		http.SetOperation(ctx, OperationSharedTaskManagePlusReassignTask)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AddTemplate(ctx, req.(*TaskTemplateInput))
+			return srv.ReassignTask(ctx, req.(*Govern))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*TaskTemplateView)
+		reply := out.(*BatchView)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _SharedTaskManagePlus_EditTemplate0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
+func _SharedTaskManagePlus_ReopenTask0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in TaskTemplateInput
+		var in Govern
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedTaskManagePlusEditTemplate)
+		http.SetOperation(ctx, OperationSharedTaskManagePlusReopenTask)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EditTemplate(ctx, req.(*TaskTemplateInput))
+			return srv.ReopenTask(ctx, req.(*Govern))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*TaskTemplateView)
+		reply := out.(*BatchView)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _SharedTaskManagePlus_EnableTemplates0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
+func _SharedTaskManagePlus_RemindTasks0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in TemplateSelection
+		var in Govern
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedTaskManagePlusEnableTemplates)
+		http.SetOperation(ctx, OperationSharedTaskManagePlusRemindTasks)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EnableTemplates(ctx, req.(*TemplateSelection))
+			return srv.RemindTasks(ctx, req.(*Govern))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.BigNum)
+		reply := out.(*BatchView)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _SharedTaskManagePlus_DisableTemplates0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
+func _SharedTaskManagePlus_HandOverBatch0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in TemplateSelection
+		var in Govern
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedTaskManagePlusDisableTemplates)
+		http.SetOperation(ctx, OperationSharedTaskManagePlusHandOverBatch)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DisableTemplates(ctx, req.(*TemplateSelection))
+			return srv.HandOverBatch(ctx, req.(*Govern))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.BigNum)
+		reply := out.(*BatchView)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _SharedTaskManagePlus_DeleteTemplates0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
+func _SharedTaskManagePlus_TakeOverBatch0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in TemplateSelection
+		var in Govern
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedTaskManagePlusDeleteTemplates)
+		http.SetOperation(ctx, OperationSharedTaskManagePlusTakeOverBatch)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DeleteTemplates(ctx, req.(*TemplateSelection))
+			return srv.TakeOverBatch(ctx, req.(*Govern))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.BigNum)
+		reply := out.(*BatchView)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _SharedTaskManagePlus_RestoreTemplates0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
+func _SharedTaskManagePlus_ListFlows0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in TaskRestore
+		var in NoFilter
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedTaskManagePlusRestoreTemplates)
+		http.SetOperation(ctx, OperationSharedTaskManagePlusListFlows)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.RestoreTemplates(ctx, req.(*TaskRestore))
+			return srv.ListFlows(ctx, req.(*NoFilter))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*TaskTemplates)
+		reply := out.(*FlowOptions)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTaskManagePlus_ReadFlowRuns0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in Identify
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTaskManagePlusReadFlowRuns)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ReadFlowRuns(ctx, req.(*Identify))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*FlowHistory)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTaskManagePlus_RetryFlow0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in Govern
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTaskManagePlusRetryFlow)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RetryFlow(ctx, req.(*Govern))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*FlowView)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTaskManagePlus_DeleteTemplate0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in Identify
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTaskManagePlusDeleteTemplate)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DeleteTemplate(ctx, req.(*Identify))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TemplateKey)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTaskManagePlus_RestoreTemplate0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ArchiveKey
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTaskManagePlusRestoreTemplate)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RestoreTemplate(ctx, req.(*ArchiveKey))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TemplateKey)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTaskManagePlus_ListAccessibleTemplates0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PageFilter
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTaskManagePlusListAccessibleTemplates)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListAccessibleTemplates(ctx, req.(*PageFilter))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TemplateOptions)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedTaskManagePlus_SetTemplateVisibility0_HTTP_Handler(srv SharedTaskManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in TemplateVisibility
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedTaskManagePlusSetTemplateVisibility)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SetTemplateVisibility(ctx, req.(*TemplateVisibility))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TemplateKey)
 		return ctx.Result(200, reply)
 	}
 }
 
 type SharedTaskManagePlusHTTPClient interface {
-	// AddTemplate 新增本租户任务模板
-	AddTemplate(ctx context.Context, req *TaskTemplateInput, opts ...http.CallOption) (rsp *TaskTemplateView, err error)
-	// AssignTasks 派发原生任务给一个或多个员工
-	AssignTasks(ctx context.Context, req *DispatchRequest, opts ...http.CallOption) (rsp *TaskViews, err error)
-	// CompleteMyTask [免权限] 本人完成原生任务
-	CompleteMyTask(ctx context.Context, req *TaskCommand, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// DeleteAssignedTasks 归档删除我分配的任务
-	DeleteAssignedTasks(ctx context.Context, req *TaskDelete, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DeleteTemplates 归档删除本租户任务模板
-	DeleteTemplates(ctx context.Context, req *TemplateSelection, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DisableTemplates 停用本租户任务模板
-	DisableTemplates(ctx context.Context, req *TemplateSelection, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// EditAssignedTask 编辑我分配的任务及调整同批处理人
-	EditAssignedTask(ctx context.Context, req *TaskEdit, opts ...http.CallOption) (rsp *TaskViews, err error)
-	// EditTemplate 编辑本租户任务模板
-	EditTemplate(ctx context.Context, req *TaskTemplateInput, opts ...http.CallOption) (rsp *TaskTemplateView, err error)
-	// EnableTemplates 启用本租户任务模板
-	EnableTemplates(ctx context.Context, req *TemplateSelection, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// ListAssignedTasks 查询我分配的任务列表
-	ListAssignedTasks(ctx context.Context, req *TaskSelection, opts ...http.CallOption) (rsp *TaskPage, err error)
-	// ListMyTasks [免权限] 查询我的任务列表
-	ListMyTasks(ctx context.Context, req *TaskSelection, opts ...http.CallOption) (rsp *TaskPage, err error)
-	// ListTemplates 查询本租户任务模板列表
-	ListTemplates(ctx context.Context, req *TemplateSelection, opts ...http.CallOption) (rsp *TaskTemplates, err error)
-	// ReadAssignedTask 查询我分配的任务详情
-	ReadAssignedTask(ctx context.Context, req *TaskKey, opts ...http.CallOption) (rsp *TaskView, err error)
-	// ReadMyTask [免权限] 查询本人任务详情
-	ReadMyTask(ctx context.Context, req *TaskKey, opts ...http.CallOption) (rsp *TaskView, err error)
-	// ReadTemplate 查询本租户任务模板详情
-	ReadTemplate(ctx context.Context, req *TemplateSelection, opts ...http.CallOption) (rsp *TaskTemplateView, err error)
-	// RestoreAssignedTasks 从已确认归档恢复我分配的任务
-	RestoreAssignedTasks(ctx context.Context, req *TaskRestore, opts ...http.CallOption) (rsp *TaskViews, err error)
-	// RestoreTemplates 从已确认归档恢复停用任务模板
-	RestoreTemplates(ctx context.Context, req *TaskRestore, opts ...http.CallOption) (rsp *TaskTemplates, err error)
-	// WithdrawAssignedTask 撤回我分配的单个任务
-	WithdrawAssignedTask(ctx context.Context, req *TaskCommand, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	// AdjustTasks 调整未结事项的优先级或截止时间
+	AdjustTasks(ctx context.Context, req *Govern, opts ...http.CallOption) (rsp *BatchView, err error)
+	// AssignMemberBatch 批量派发本站成员任务
+	AssignMemberBatch(ctx context.Context, req *IssueRequest, opts ...http.CallOption) (rsp *BatchView, err error)
+	// AssignMemberTasks 派发单个本站成员任务
+	AssignMemberTasks(ctx context.Context, req *IssueRequest, opts ...http.CallOption) (rsp *BatchView, err error)
+	// AssignStaffBatch 批量派发员工任务
+	AssignStaffBatch(ctx context.Context, req *IssueRequest, opts ...http.CallOption) (rsp *BatchView, err error)
+	// AssignTasks 派发单个员工任务
+	AssignTasks(ctx context.Context, req *IssueRequest, opts ...http.CallOption) (rsp *BatchView, err error)
+	// CompleteMyTask [免权限] 确认本人简单任务
+	CompleteMyTask(ctx context.Context, req *WorkCommand, opts ...http.CallOption) (rsp *WorkItem, err error)
+	// CountMyTasks [免权限] 统计本人任务
+	CountMyTasks(ctx context.Context, req *PageFilter, opts ...http.CallOption) (rsp *WorkCount, err error)
+	// DeleteTemplate 归档删除无版本的空模板
+	DeleteTemplate(ctx context.Context, req *Identify, opts ...http.CallOption) (rsp *TemplateKey, err error)
+	// HandOverBatch 交接本人负责的批次
+	HandOverBatch(ctx context.Context, req *Govern, opts ...http.CallOption) (rsp *BatchView, err error)
+	// HideMyTask [免权限] 收纳本人已结束任务
+	HideMyTask(ctx context.Context, req *WorkCommand, opts ...http.CallOption) (rsp *WorkItem, err error)
+	// ListAccessibleTemplates 查询员工可直接引用的当前发布版
+	ListAccessibleTemplates(ctx context.Context, req *PageFilter, opts ...http.CallOption) (rsp *TemplateOptions, err error)
+	// ListBatches 查看负责的批次
+	ListBatches(ctx context.Context, req *PageFilter, opts ...http.CallOption) (rsp *BatchPage, err error)
+	// ListFlows 读取获准绑定的流程
+	ListFlows(ctx context.Context, req *NoFilter, opts ...http.CallOption) (rsp *FlowOptions, err error)
+	// ListMyTasks [免权限] 查询本人任务
+	ListMyTasks(ctx context.Context, req *PageFilter, opts ...http.CallOption) (rsp *WorkList, err error)
+	// ReadBatch 查看负责的派发进度
+	ReadBatch(ctx context.Context, req *Identify, opts ...http.CallOption) (rsp *BatchView, err error)
+	// ReadFlowRuns 核对负责批次的自动处理记录
+	ReadFlowRuns(ctx context.Context, req *Identify, opts ...http.CallOption) (rsp *FlowHistory, err error)
+	// ReadMyTask [免权限] 读取本人指派详情并标记已读
+	ReadMyTask(ctx context.Context, req *Identify, opts ...http.CallOption) (rsp *WorkItem, err error)
+	// ReadResult 查看已提交的办理回执
+	ReadResult(ctx context.Context, req *Identify, opts ...http.CallOption) (rsp *WorkItem, err error)
+	// ReassignTask 改派单项任务
+	ReassignTask(ctx context.Context, req *Govern, opts ...http.CallOption) (rsp *BatchView, err error)
+	// RemindTasks 提醒尚未办理的员工
+	RemindTasks(ctx context.Context, req *Govern, opts ...http.CallOption) (rsp *BatchView, err error)
+	// ReopenTask 重开已办任务
+	ReopenTask(ctx context.Context, req *Govern, opts ...http.CallOption) (rsp *BatchView, err error)
+	// RestoreTemplate 恢复已归档的空模板
+	RestoreTemplate(ctx context.Context, req *ArchiveKey, opts ...http.CallOption) (rsp *TemplateKey, err error)
+	// RetryFlow 重试已核实失败的执行
+	RetryFlow(ctx context.Context, req *Govern, opts ...http.CallOption) (rsp *FlowView, err error)
+	// SaveMyDraft [免权限] 保存本人表单草稿
+	SaveMyDraft(ctx context.Context, req *WorkCommand, opts ...http.CallOption) (rsp *WorkItem, err error)
+	// SetTemplateVisibility 维护本租户模板的员工可见范围
+	SetTemplateVisibility(ctx context.Context, req *TemplateVisibility, opts ...http.CallOption) (rsp *TemplateKey, err error)
+	// StartMyTask [免权限] 开始办理本人任务
+	StartMyTask(ctx context.Context, req *WorkCommand, opts ...http.CallOption) (rsp *WorkItem, err error)
+	// SubmitMyTask [免权限] 正式提交本人表单
+	SubmitMyTask(ctx context.Context, req *WorkCommand, opts ...http.CallOption) (rsp *WorkItem, err error)
+	// TakeOverBatch 受控接管本单位的批次
+	TakeOverBatch(ctx context.Context, req *Govern, opts ...http.CallOption) (rsp *BatchView, err error)
+	// WithdrawTasks 撤回选中的未结事项
+	WithdrawTasks(ctx context.Context, req *Govern, opts ...http.CallOption) (rsp *BatchView, err error)
 }
 
 type SharedTaskManagePlusHTTPClientImpl struct {
@@ -487,15 +761,15 @@ func NewSharedTaskManagePlusHTTPClient(client *http.Client) SharedTaskManagePlus
 	return &SharedTaskManagePlusHTTPClientImpl{client}
 }
 
-// AddTemplate 新增本租户任务模板
-func (c *SharedTaskManagePlusHTTPClientImpl) AddTemplate(ctx context.Context, in *TaskTemplateInput, opts ...http.CallOption) (*TaskTemplateView, error) {
-	var out TaskTemplateView
-	pattern := "/api/shared/task/manage/templates/add"
+// AdjustTasks 调整未结事项的优先级或截止时间
+func (c *SharedTaskManagePlusHTTPClientImpl) AdjustTasks(ctx context.Context, in *Govern, opts ...http.CallOption) (*BatchView, error) {
+	var out BatchView
+	pattern := "/api/shared/task/manage/assigned/adjust"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedTaskManagePlusAddTemplate),
+		http.Operation(OperationSharedTaskManagePlusAdjustTasks),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -505,9 +779,63 @@ func (c *SharedTaskManagePlusHTTPClientImpl) AddTemplate(ctx context.Context, in
 	return &out, nil
 }
 
-// AssignTasks 派发原生任务给一个或多个员工
-func (c *SharedTaskManagePlusHTTPClientImpl) AssignTasks(ctx context.Context, in *DispatchRequest, opts ...http.CallOption) (*TaskViews, error) {
-	var out TaskViews
+// AssignMemberBatch 批量派发本站成员任务
+func (c *SharedTaskManagePlusHTTPClientImpl) AssignMemberBatch(ctx context.Context, in *IssueRequest, opts ...http.CallOption) (*BatchView, error) {
+	var out BatchView
+	pattern := "/api/shared/task/manage/assigned/memberBatch"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTaskManagePlusAssignMemberBatch),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AssignMemberTasks 派发单个本站成员任务
+func (c *SharedTaskManagePlusHTTPClientImpl) AssignMemberTasks(ctx context.Context, in *IssueRequest, opts ...http.CallOption) (*BatchView, error) {
+	var out BatchView
+	pattern := "/api/shared/task/manage/assigned/member"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTaskManagePlusAssignMemberTasks),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AssignStaffBatch 批量派发员工任务
+func (c *SharedTaskManagePlusHTTPClientImpl) AssignStaffBatch(ctx context.Context, in *IssueRequest, opts ...http.CallOption) (*BatchView, error) {
+	var out BatchView
+	pattern := "/api/shared/task/manage/assigned/batch"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTaskManagePlusAssignStaffBatch),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AssignTasks 派发单个员工任务
+func (c *SharedTaskManagePlusHTTPClientImpl) AssignTasks(ctx context.Context, in *IssueRequest, opts ...http.CallOption) (*BatchView, error) {
+	var out BatchView
 	pattern := "/api/shared/task/manage/assigned/assign"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
@@ -523,9 +851,9 @@ func (c *SharedTaskManagePlusHTTPClientImpl) AssignTasks(ctx context.Context, in
 	return &out, nil
 }
 
-// CompleteMyTask [免权限] 本人完成原生任务
-func (c *SharedTaskManagePlusHTTPClientImpl) CompleteMyTask(ctx context.Context, in *TaskCommand, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
+// CompleteMyTask [免权限] 确认本人简单任务
+func (c *SharedTaskManagePlusHTTPClientImpl) CompleteMyTask(ctx context.Context, in *WorkCommand, opts ...http.CallOption) (*WorkItem, error) {
+	var out WorkItem
 	pattern := "/api/shared/task/manage/my/complete"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
@@ -541,15 +869,15 @@ func (c *SharedTaskManagePlusHTTPClientImpl) CompleteMyTask(ctx context.Context,
 	return &out, nil
 }
 
-// DeleteAssignedTasks 归档删除我分配的任务
-func (c *SharedTaskManagePlusHTTPClientImpl) DeleteAssignedTasks(ctx context.Context, in *TaskDelete, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/shared/task/manage/assigned/delete"
+// CountMyTasks [免权限] 统计本人任务
+func (c *SharedTaskManagePlusHTTPClientImpl) CountMyTasks(ctx context.Context, in *PageFilter, opts ...http.CallOption) (*WorkCount, error) {
+	var out WorkCount
+	pattern := "/api/shared/task/manage/my/count"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedTaskManagePlusDeleteAssignedTasks),
+		http.Operation(OperationSharedTaskManagePlusCountMyTasks),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -559,15 +887,15 @@ func (c *SharedTaskManagePlusHTTPClientImpl) DeleteAssignedTasks(ctx context.Con
 	return &out, nil
 }
 
-// DeleteTemplates 归档删除本租户任务模板
-func (c *SharedTaskManagePlusHTTPClientImpl) DeleteTemplates(ctx context.Context, in *TemplateSelection, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
+// DeleteTemplate 归档删除无版本的空模板
+func (c *SharedTaskManagePlusHTTPClientImpl) DeleteTemplate(ctx context.Context, in *Identify, opts ...http.CallOption) (*TemplateKey, error) {
+	var out TemplateKey
 	pattern := "/api/shared/task/manage/templates/delete"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedTaskManagePlusDeleteTemplates),
+		http.Operation(OperationSharedTaskManagePlusDeleteTemplate),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -577,15 +905,15 @@ func (c *SharedTaskManagePlusHTTPClientImpl) DeleteTemplates(ctx context.Context
 	return &out, nil
 }
 
-// DisableTemplates 停用本租户任务模板
-func (c *SharedTaskManagePlusHTTPClientImpl) DisableTemplates(ctx context.Context, in *TemplateSelection, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/shared/task/manage/templates/disable"
+// HandOverBatch 交接本人负责的批次
+func (c *SharedTaskManagePlusHTTPClientImpl) HandOverBatch(ctx context.Context, in *Govern, opts ...http.CallOption) (*BatchView, error) {
+	var out BatchView
+	pattern := "/api/shared/task/manage/assigned/handover"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedTaskManagePlusDisableTemplates),
+		http.Operation(OperationSharedTaskManagePlusHandOverBatch),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -595,15 +923,15 @@ func (c *SharedTaskManagePlusHTTPClientImpl) DisableTemplates(ctx context.Contex
 	return &out, nil
 }
 
-// EditAssignedTask 编辑我分配的任务及调整同批处理人
-func (c *SharedTaskManagePlusHTTPClientImpl) EditAssignedTask(ctx context.Context, in *TaskEdit, opts ...http.CallOption) (*TaskViews, error) {
-	var out TaskViews
-	pattern := "/api/shared/task/manage/assigned/edit"
+// HideMyTask [免权限] 收纳本人已结束任务
+func (c *SharedTaskManagePlusHTTPClientImpl) HideMyTask(ctx context.Context, in *WorkCommand, opts ...http.CallOption) (*WorkItem, error) {
+	var out WorkItem
+	pattern := "/api/shared/task/manage/my/hide"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedTaskManagePlusEditAssignedTask),
+		http.Operation(OperationSharedTaskManagePlusHideMyTask),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -613,15 +941,15 @@ func (c *SharedTaskManagePlusHTTPClientImpl) EditAssignedTask(ctx context.Contex
 	return &out, nil
 }
 
-// EditTemplate 编辑本租户任务模板
-func (c *SharedTaskManagePlusHTTPClientImpl) EditTemplate(ctx context.Context, in *TaskTemplateInput, opts ...http.CallOption) (*TaskTemplateView, error) {
-	var out TaskTemplateView
-	pattern := "/api/shared/task/manage/templates/edit"
+// ListAccessibleTemplates 查询员工可直接引用的当前发布版
+func (c *SharedTaskManagePlusHTTPClientImpl) ListAccessibleTemplates(ctx context.Context, in *PageFilter, opts ...http.CallOption) (*TemplateOptions, error) {
+	var out TemplateOptions
+	pattern := "/api/shared/task/manage/templates/accessible"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedTaskManagePlusEditTemplate),
+		http.Operation(OperationSharedTaskManagePlusListAccessibleTemplates),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -631,33 +959,15 @@ func (c *SharedTaskManagePlusHTTPClientImpl) EditTemplate(ctx context.Context, i
 	return &out, nil
 }
 
-// EnableTemplates 启用本租户任务模板
-func (c *SharedTaskManagePlusHTTPClientImpl) EnableTemplates(ctx context.Context, in *TemplateSelection, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/shared/task/manage/templates/enable"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedTaskManagePlusEnableTemplates),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// ListAssignedTasks 查询我分配的任务列表
-func (c *SharedTaskManagePlusHTTPClientImpl) ListAssignedTasks(ctx context.Context, in *TaskSelection, opts ...http.CallOption) (*TaskPage, error) {
-	var out TaskPage
+// ListBatches 查看负责的批次
+func (c *SharedTaskManagePlusHTTPClientImpl) ListBatches(ctx context.Context, in *PageFilter, opts ...http.CallOption) (*BatchPage, error) {
+	var out BatchPage
 	pattern := "/api/shared/task/manage/assigned/list"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedTaskManagePlusListAssignedTasks),
+		http.Operation(OperationSharedTaskManagePlusListBatches),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -667,9 +977,27 @@ func (c *SharedTaskManagePlusHTTPClientImpl) ListAssignedTasks(ctx context.Conte
 	return &out, nil
 }
 
-// ListMyTasks [免权限] 查询我的任务列表
-func (c *SharedTaskManagePlusHTTPClientImpl) ListMyTasks(ctx context.Context, in *TaskSelection, opts ...http.CallOption) (*TaskPage, error) {
-	var out TaskPage
+// ListFlows 读取获准绑定的流程
+func (c *SharedTaskManagePlusHTTPClientImpl) ListFlows(ctx context.Context, in *NoFilter, opts ...http.CallOption) (*FlowOptions, error) {
+	var out FlowOptions
+	pattern := "/api/shared/task/manage/flows/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTaskManagePlusListFlows),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListMyTasks [免权限] 查询本人任务
+func (c *SharedTaskManagePlusHTTPClientImpl) ListMyTasks(ctx context.Context, in *PageFilter, opts ...http.CallOption) (*WorkList, error) {
+	var out WorkList
 	pattern := "/api/shared/task/manage/my/list"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
@@ -685,33 +1013,15 @@ func (c *SharedTaskManagePlusHTTPClientImpl) ListMyTasks(ctx context.Context, in
 	return &out, nil
 }
 
-// ListTemplates 查询本租户任务模板列表
-func (c *SharedTaskManagePlusHTTPClientImpl) ListTemplates(ctx context.Context, in *TemplateSelection, opts ...http.CallOption) (*TaskTemplates, error) {
-	var out TaskTemplates
-	pattern := "/api/shared/task/manage/templates/list"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedTaskManagePlusListTemplates),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// ReadAssignedTask 查询我分配的任务详情
-func (c *SharedTaskManagePlusHTTPClientImpl) ReadAssignedTask(ctx context.Context, in *TaskKey, opts ...http.CallOption) (*TaskView, error) {
-	var out TaskView
+// ReadBatch 查看负责的派发进度
+func (c *SharedTaskManagePlusHTTPClientImpl) ReadBatch(ctx context.Context, in *Identify, opts ...http.CallOption) (*BatchView, error) {
+	var out BatchView
 	pattern := "/api/shared/task/manage/assigned/detail"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedTaskManagePlusReadAssignedTask),
+		http.Operation(OperationSharedTaskManagePlusReadBatch),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -721,9 +1031,27 @@ func (c *SharedTaskManagePlusHTTPClientImpl) ReadAssignedTask(ctx context.Contex
 	return &out, nil
 }
 
-// ReadMyTask [免权限] 查询本人任务详情
-func (c *SharedTaskManagePlusHTTPClientImpl) ReadMyTask(ctx context.Context, in *TaskKey, opts ...http.CallOption) (*TaskView, error) {
-	var out TaskView
+// ReadFlowRuns 核对负责批次的自动处理记录
+func (c *SharedTaskManagePlusHTTPClientImpl) ReadFlowRuns(ctx context.Context, in *Identify, opts ...http.CallOption) (*FlowHistory, error) {
+	var out FlowHistory
+	pattern := "/api/shared/task/manage/flows/history"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTaskManagePlusReadFlowRuns),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ReadMyTask [免权限] 读取本人指派详情并标记已读
+func (c *SharedTaskManagePlusHTTPClientImpl) ReadMyTask(ctx context.Context, in *Identify, opts ...http.CallOption) (*WorkItem, error) {
+	var out WorkItem
 	pattern := "/api/shared/task/manage/my/detail"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
@@ -739,15 +1067,15 @@ func (c *SharedTaskManagePlusHTTPClientImpl) ReadMyTask(ctx context.Context, in 
 	return &out, nil
 }
 
-// ReadTemplate 查询本租户任务模板详情
-func (c *SharedTaskManagePlusHTTPClientImpl) ReadTemplate(ctx context.Context, in *TemplateSelection, opts ...http.CallOption) (*TaskTemplateView, error) {
-	var out TaskTemplateView
-	pattern := "/api/shared/task/manage/templates/detail"
+// ReadResult 查看已提交的办理回执
+func (c *SharedTaskManagePlusHTTPClientImpl) ReadResult(ctx context.Context, in *Identify, opts ...http.CallOption) (*WorkItem, error) {
+	var out WorkItem
+	pattern := "/api/shared/task/manage/assigned/result"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedTaskManagePlusReadTemplate),
+		http.Operation(OperationSharedTaskManagePlusReadResult),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -757,15 +1085,15 @@ func (c *SharedTaskManagePlusHTTPClientImpl) ReadTemplate(ctx context.Context, i
 	return &out, nil
 }
 
-// RestoreAssignedTasks 从已确认归档恢复我分配的任务
-func (c *SharedTaskManagePlusHTTPClientImpl) RestoreAssignedTasks(ctx context.Context, in *TaskRestore, opts ...http.CallOption) (*TaskViews, error) {
-	var out TaskViews
-	pattern := "/api/shared/task/manage/assigned/restore"
+// ReassignTask 改派单项任务
+func (c *SharedTaskManagePlusHTTPClientImpl) ReassignTask(ctx context.Context, in *Govern, opts ...http.CallOption) (*BatchView, error) {
+	var out BatchView
+	pattern := "/api/shared/task/manage/assigned/reassign"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedTaskManagePlusRestoreAssignedTasks),
+		http.Operation(OperationSharedTaskManagePlusReassignTask),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -775,15 +1103,51 @@ func (c *SharedTaskManagePlusHTTPClientImpl) RestoreAssignedTasks(ctx context.Co
 	return &out, nil
 }
 
-// RestoreTemplates 从已确认归档恢复停用任务模板
-func (c *SharedTaskManagePlusHTTPClientImpl) RestoreTemplates(ctx context.Context, in *TaskRestore, opts ...http.CallOption) (*TaskTemplates, error) {
-	var out TaskTemplates
+// RemindTasks 提醒尚未办理的员工
+func (c *SharedTaskManagePlusHTTPClientImpl) RemindTasks(ctx context.Context, in *Govern, opts ...http.CallOption) (*BatchView, error) {
+	var out BatchView
+	pattern := "/api/shared/task/manage/assigned/remind"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTaskManagePlusRemindTasks),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ReopenTask 重开已办任务
+func (c *SharedTaskManagePlusHTTPClientImpl) ReopenTask(ctx context.Context, in *Govern, opts ...http.CallOption) (*BatchView, error) {
+	var out BatchView
+	pattern := "/api/shared/task/manage/assigned/reopen"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTaskManagePlusReopenTask),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RestoreTemplate 恢复已归档的空模板
+func (c *SharedTaskManagePlusHTTPClientImpl) RestoreTemplate(ctx context.Context, in *ArchiveKey, opts ...http.CallOption) (*TemplateKey, error) {
+	var out TemplateKey
 	pattern := "/api/shared/task/manage/templates/restore"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedTaskManagePlusRestoreTemplates),
+		http.Operation(OperationSharedTaskManagePlusRestoreTemplate),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -793,15 +1157,123 @@ func (c *SharedTaskManagePlusHTTPClientImpl) RestoreTemplates(ctx context.Contex
 	return &out, nil
 }
 
-// WithdrawAssignedTask 撤回我分配的单个任务
-func (c *SharedTaskManagePlusHTTPClientImpl) WithdrawAssignedTask(ctx context.Context, in *TaskCommand, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
+// RetryFlow 重试已核实失败的执行
+func (c *SharedTaskManagePlusHTTPClientImpl) RetryFlow(ctx context.Context, in *Govern, opts ...http.CallOption) (*FlowView, error) {
+	var out FlowView
+	pattern := "/api/shared/task/manage/flows/retry"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTaskManagePlusRetryFlow),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SaveMyDraft [免权限] 保存本人表单草稿
+func (c *SharedTaskManagePlusHTTPClientImpl) SaveMyDraft(ctx context.Context, in *WorkCommand, opts ...http.CallOption) (*WorkItem, error) {
+	var out WorkItem
+	pattern := "/api/shared/task/manage/my/draft"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTaskManagePlusSaveMyDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SetTemplateVisibility 维护本租户模板的员工可见范围
+func (c *SharedTaskManagePlusHTTPClientImpl) SetTemplateVisibility(ctx context.Context, in *TemplateVisibility, opts ...http.CallOption) (*TemplateKey, error) {
+	var out TemplateKey
+	pattern := "/api/shared/task/manage/templates/visibility"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTaskManagePlusSetTemplateVisibility),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// StartMyTask [免权限] 开始办理本人任务
+func (c *SharedTaskManagePlusHTTPClientImpl) StartMyTask(ctx context.Context, in *WorkCommand, opts ...http.CallOption) (*WorkItem, error) {
+	var out WorkItem
+	pattern := "/api/shared/task/manage/my/start"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTaskManagePlusStartMyTask),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SubmitMyTask [免权限] 正式提交本人表单
+func (c *SharedTaskManagePlusHTTPClientImpl) SubmitMyTask(ctx context.Context, in *WorkCommand, opts ...http.CallOption) (*WorkItem, error) {
+	var out WorkItem
+	pattern := "/api/shared/task/manage/my/submit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTaskManagePlusSubmitMyTask),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// TakeOverBatch 受控接管本单位的批次
+func (c *SharedTaskManagePlusHTTPClientImpl) TakeOverBatch(ctx context.Context, in *Govern, opts ...http.CallOption) (*BatchView, error) {
+	var out BatchView
+	pattern := "/api/shared/task/manage/assigned/takeover"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedTaskManagePlusTakeOverBatch),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// WithdrawTasks 撤回选中的未结事项
+func (c *SharedTaskManagePlusHTTPClientImpl) WithdrawTasks(ctx context.Context, in *Govern, opts ...http.CallOption) (*BatchView, error) {
+	var out BatchView
 	pattern := "/api/shared/task/manage/assigned/withdraw"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedTaskManagePlusWithdrawAssignedTask),
+		http.Operation(OperationSharedTaskManagePlusWithdrawTasks),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

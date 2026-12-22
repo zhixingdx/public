@@ -106,6 +106,10 @@ class OfficialTenantTest(unittest.TestCase):
             existing, official = result["extra"]["initTenants"]["data"]
             self.assertEqual(existing, {"id": "existing"})
             self.assertEqual((official["id"], official["kind"], official["realm"]), ("10000", "official", "default"))
+            INIT_LOCAL.initialize_extended(root, ("shared-task",))
+            task = json.loads((root / "extended/shared-task/config.yaml").read_text())["extra"]
+            self.assertEqual(task["officialTenantID"], official["id"])
+            self.assertEqual(task["auditProducer"]["unscopedTenant"], "1000")
             self.assertEqual(official["adminPhone"], "13800000000")
             self.assertNotEqual(official["adminPassword"], "platform-password")
             INIT_LOCAL.configure_official_tenant(root, "13900000000")
@@ -232,10 +236,14 @@ class LocalServiceConfigTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
             with patch.dict("os.environ", ELEARNING_PROCESS_OWNER="school"):
-                INIT_LOCAL.initialize_extended(root, ("stat", "im", "shared-approval", "shared-elearning", "shared-assessment"))
+                INIT_LOCAL.initialize_extended(root, ("stat", "im", "shared-approval", "shared-elearning", "shared-assessment", "shared-member", "shared-task", "shared-operations"))
             def config(service):
                 return json.loads((root / "extended" / service / "config.yaml").read_text())
-            self.assertEqual(config("im")["extra"]["notifyCallers"], ["shared-approval"])
+            self.assertEqual(config("im")["extra"]["notifyCallers"], ["shared-approval", "shared-task"])
+            self.assertEqual(config("shared-task")["extra"]["officialTenantID"], "10000")
+            self.assertEqual(config("shared-task")["services"]["base-im"], "base-im:10018")
+            self.assertEqual(config("shared-operations")["services"]["shared-task"], "shared-task:10107")
+            self.assertEqual(config("shared-member")["extra"]["allowedMemberValidationCallers"], ["shared-task", "shared-operations"])
             self.assertEqual(config("shared-approval")["extra"]["officialTenantID"], "school")
             self.assertEqual(config("shared-elearning")["extra"]["processOwner"], "school")
             self.assertEqual(config("shared-assessment")["extra"]["processOwner"], "school")

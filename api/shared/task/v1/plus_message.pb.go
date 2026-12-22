@@ -24,41 +24,30 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// TaskNode 描述任务派发或子树编排节点；新建节点分配独立 ID，引用既有节点时仅允许归属同一棵任务树。
-type TaskNode struct {
-	state         protoimpl.MessageState        `protogen:"open.v1"`
-	Id            string                        `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Title         string                        `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
-	Summary       string                        `protobuf:"bytes,3,opt,name=summary,proto3" json:"summary,omitempty"`
-	Handlers      []*v1.CrossTenantStaffRequest `protobuf:"bytes,4,rep,name=handlers,proto3" json:"handlers,omitempty"`
-	HandlerRule   string                        `protobuf:"bytes,5,opt,name=handler_rule,json=handlerRule,proto3" json:"handler_rule,omitempty"`
-	ChildRule     string                        `protobuf:"bytes,6,opt,name=child_rule,json=childRule,proto3" json:"child_rule,omitempty"`
-	Children      []*TaskNode                   `protobuf:"bytes,7,rep,name=children,proto3" json:"children,omitempty"`
-	Business      *v1.BizCall                   `protobuf:"bytes,8,opt,name=business,proto3" json:"business,omitempty"`
-	StartTime     int64                         `protobuf:"varint,9,opt,name=start_time,json=startTime,proto3" json:"start_time,omitempty"`
-	EndTime       int64                         `protobuf:"varint,10,opt,name=end_time,json=endTime,proto3" json:"end_time,omitempty"`
-	Remark        string                        `protobuf:"bytes,11,opt,name=remark,proto3" json:"remark,omitempty"`
-	Extra         *structpb.Struct              `protobuf:"bytes,12,opt,name=extra,proto3" json:"extra,omitempty"`
-	TitleI18N     map[string]string             `protobuf:"bytes,13,rep,name=title_i18n,json=titleI18n,proto3" json:"title_i18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	Template      string                        `protobuf:"bytes,14,opt,name=template,proto3" json:"template,omitempty"`
+// Account 只表示租户内账号，当前身份通过受信会话另行核验。
+type Account struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantID      string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Type          string                 `protobuf:"bytes,2,opt,name=type,proto3" json:"type,omitempty"`
+	Id            string                 `protobuf:"bytes,3,opt,name=id,proto3" json:"id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *TaskNode) Reset() {
-	*x = TaskNode{}
+func (x *Account) Reset() {
+	*x = Account{}
 	mi := &file_shared_task_v1_plus_message_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *TaskNode) String() string {
+func (x *Account) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*TaskNode) ProtoMessage() {}
+func (*Account) ProtoMessage() {}
 
-func (x *TaskNode) ProtoReflect() protoreflect.Message {
+func (x *Account) ProtoReflect() protoreflect.Message {
 	mi := &file_shared_task_v1_plus_message_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -70,249 +59,57 @@ func (x *TaskNode) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use TaskNode.ProtoReflect.Descriptor instead.
-func (*TaskNode) Descriptor() ([]byte, []int) {
+// Deprecated: Use Account.ProtoReflect.Descriptor instead.
+func (*Account) Descriptor() ([]byte, []int) {
 	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *TaskNode) GetId() string {
+func (x *Account) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *Account) GetType() string {
+	if x != nil {
+		return x.Type
+	}
+	return ""
+}
+
+func (x *Account) GetId() string {
 	if x != nil {
 		return x.Id
 	}
 	return ""
 }
 
-func (x *TaskNode) GetTitle() string {
-	if x != nil {
-		return x.Title
-	}
-	return ""
-}
-
-func (x *TaskNode) GetSummary() string {
-	if x != nil {
-		return x.Summary
-	}
-	return ""
-}
-
-func (x *TaskNode) GetHandlers() []*v1.CrossTenantStaffRequest {
-	if x != nil {
-		return x.Handlers
-	}
-	return nil
-}
-
-func (x *TaskNode) GetHandlerRule() string {
-	if x != nil {
-		return x.HandlerRule
-	}
-	return ""
-}
-
-func (x *TaskNode) GetChildRule() string {
-	if x != nil {
-		return x.ChildRule
-	}
-	return ""
-}
-
-func (x *TaskNode) GetChildren() []*TaskNode {
-	if x != nil {
-		return x.Children
-	}
-	return nil
-}
-
-func (x *TaskNode) GetBusiness() *v1.BizCall {
-	if x != nil {
-		return x.Business
-	}
-	return nil
-}
-
-func (x *TaskNode) GetStartTime() int64 {
-	if x != nil {
-		return x.StartTime
-	}
-	return 0
-}
-
-func (x *TaskNode) GetEndTime() int64 {
-	if x != nil {
-		return x.EndTime
-	}
-	return 0
-}
-
-func (x *TaskNode) GetRemark() string {
-	if x != nil {
-		return x.Remark
-	}
-	return ""
-}
-
-func (x *TaskNode) GetExtra() *structpb.Struct {
-	if x != nil {
-		return x.Extra
-	}
-	return nil
-}
-
-func (x *TaskNode) GetTitleI18N() map[string]string {
-	if x != nil {
-		return x.TitleI18N
-	}
-	return nil
-}
-
-func (x *TaskNode) GetTemplate() string {
-	if x != nil {
-		return x.Template
-	}
-	return ""
-}
-
-// DispatchRequest 请求按幂等命令标识派发单条原生任务或来源业务任务树。
-type DispatchRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	CommandId     string                 `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
-	Task          *TaskNode              `protobuf:"bytes,2,opt,name=task,proto3" json:"task,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *DispatchRequest) Reset() {
-	*x = DispatchRequest{}
-	mi := &file_shared_task_v1_plus_message_proto_msgTypes[1]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *DispatchRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*DispatchRequest) ProtoMessage() {}
-
-func (x *DispatchRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_task_v1_plus_message_proto_msgTypes[1]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use DispatchRequest.ProtoReflect.Descriptor instead.
-func (*DispatchRequest) Descriptor() ([]byte, []int) {
-	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{1}
-}
-
-func (x *DispatchRequest) GetCommandId() string {
-	if x != nil {
-		return x.CommandId
-	}
-	return ""
-}
-
-func (x *DispatchRequest) GetTask() *TaskNode {
-	if x != nil {
-		return x.Task
-	}
-	return nil
-}
-
-// AcceptTaskRequest 请求由受信业务来源为受邀员工建立定向任务待办。
-type AcceptTaskRequest struct {
-	state         protoimpl.MessageState      `protogen:"open.v1"`
-	CommandId     string                      `protobuf:"bytes,1,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
-	Task          *TaskNode                   `protobuf:"bytes,2,opt,name=task,proto3" json:"task,omitempty"`
-	Creator       *v1.CrossTenantStaffRequest `protobuf:"bytes,3,opt,name=creator,proto3" json:"creator,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *AcceptTaskRequest) Reset() {
-	*x = AcceptTaskRequest{}
-	mi := &file_shared_task_v1_plus_message_proto_msgTypes[2]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AcceptTaskRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AcceptTaskRequest) ProtoMessage() {}
-
-func (x *AcceptTaskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_task_v1_plus_message_proto_msgTypes[2]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AcceptTaskRequest.ProtoReflect.Descriptor instead.
-func (*AcceptTaskRequest) Descriptor() ([]byte, []int) {
-	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{2}
-}
-
-func (x *AcceptTaskRequest) GetCommandId() string {
-	if x != nil {
-		return x.CommandId
-	}
-	return ""
-}
-
-func (x *AcceptTaskRequest) GetTask() *TaskNode {
-	if x != nil {
-		return x.Task
-	}
-	return nil
-}
-
-func (x *AcceptTaskRequest) GetCreator() *v1.CrossTenantStaffRequest {
-	if x != nil {
-		return x.Creator
-	}
-	return nil
-}
-
-// TreeChangeRequest 请求按预期修订号替换根下子树或向指定节点追加子节点。
-type TreeChangeRequest struct {
+// SourceKey 按业务调用与独立职责定位，查询时 generation=0 表示最新一轮。
+type SourceKey struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
-	TaskId           string                 `protobuf:"bytes,1,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
-	ExpectedRevision int64                  `protobuf:"varint,2,opt,name=expected_revision,json=expectedRevision,proto3" json:"expected_revision,omitempty"`
-	Children         []*TaskNode            `protobuf:"bytes,3,rep,name=children,proto3" json:"children,omitempty"`
-	CommandId        string                 `protobuf:"bytes,4,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
+	Call             *v1.BizCall            `protobuf:"bytes,1,opt,name=call,proto3" json:"call,omitempty"`
+	ResponsibilityID string                 `protobuf:"bytes,2,opt,name=responsibilityID,proto3" json:"responsibilityID,omitempty"`
+	Generation       int64                  `protobuf:"varint,3,opt,name=generation,proto3" json:"generation,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
 
-func (x *TreeChangeRequest) Reset() {
-	*x = TreeChangeRequest{}
-	mi := &file_shared_task_v1_plus_message_proto_msgTypes[3]
+func (x *SourceKey) Reset() {
+	*x = SourceKey{}
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *TreeChangeRequest) String() string {
+func (x *SourceKey) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*TreeChangeRequest) ProtoMessage() {}
+func (*SourceKey) ProtoMessage() {}
 
-func (x *TreeChangeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_task_v1_plus_message_proto_msgTypes[3]
+func (x *SourceKey) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -323,73 +120,54 @@ func (x *TreeChangeRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use TreeChangeRequest.ProtoReflect.Descriptor instead.
-func (*TreeChangeRequest) Descriptor() ([]byte, []int) {
-	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{3}
+// Deprecated: Use SourceKey.ProtoReflect.Descriptor instead.
+func (*SourceKey) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *TreeChangeRequest) GetTaskId() string {
+func (x *SourceKey) GetCall() *v1.BizCall {
 	if x != nil {
-		return x.TaskId
+		return x.Call
+	}
+	return nil
+}
+
+func (x *SourceKey) GetResponsibilityID() string {
+	if x != nil {
+		return x.ResponsibilityID
 	}
 	return ""
 }
 
-func (x *TreeChangeRequest) GetExpectedRevision() int64 {
+func (x *SourceKey) GetGeneration() int64 {
 	if x != nil {
-		return x.ExpectedRevision
+		return x.Generation
 	}
 	return 0
 }
 
-func (x *TreeChangeRequest) GetChildren() []*TaskNode {
-	if x != nil {
-		return x.Children
-	}
-	return nil
-}
-
-func (x *TreeChangeRequest) GetCommandId() string {
-	if x != nil {
-		return x.CommandId
-	}
-	return ""
-}
-
-// TaskSelection 定义任务列表与查询筛选条件；page_size 为 0 时使用安全默认值，最大不超过 1000。
-type TaskSelection struct {
-	state         protoimpl.MessageState        `protogen:"open.v1"`
-	TaskId        string                        `protobuf:"bytes,1,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
-	Ids           []string                      `protobuf:"bytes,2,rep,name=ids,proto3" json:"ids,omitempty"`
-	RootIds       []string                      `protobuf:"bytes,3,rep,name=root_ids,json=rootIds,proto3" json:"root_ids,omitempty"`
-	ParentIds     []string                      `protobuf:"bytes,4,rep,name=parent_ids,json=parentIds,proto3" json:"parent_ids,omitempty"`
-	Business      *v1.BizCall                   `protobuf:"bytes,5,opt,name=business,proto3" json:"business,omitempty"`
-	Status        string                        `protobuf:"bytes,6,opt,name=status,proto3" json:"status,omitempty"`
-	DispatchId    string                        `protobuf:"bytes,7,opt,name=dispatch_id,json=dispatchId,proto3" json:"dispatch_id,omitempty"`
-	Page          int32                         `protobuf:"varint,8,opt,name=page,proto3" json:"page,omitempty"`
-	PageSize      int32                         `protobuf:"varint,9,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	Handlers      []*v1.CrossTenantStaffRequest `protobuf:"bytes,10,rep,name=handlers,proto3" json:"handlers,omitempty"`
-	StartFrom     *int64                        `protobuf:"varint,11,opt,name=start_from,json=startFrom,proto3,oneof" json:"start_from,omitempty"`
-	EndBefore     *int64                        `protobuf:"varint,12,opt,name=end_before,json=endBefore,proto3,oneof" json:"end_before,omitempty"`
+type SourceKeys struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Keys          []*SourceKey           `protobuf:"bytes,1,rep,name=keys,proto3" json:"keys,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *TaskSelection) Reset() {
-	*x = TaskSelection{}
-	mi := &file_shared_task_v1_plus_message_proto_msgTypes[4]
+func (x *SourceKeys) Reset() {
+	*x = SourceKeys{}
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *TaskSelection) String() string {
+func (x *SourceKeys) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*TaskSelection) ProtoMessage() {}
+func (*SourceKeys) ProtoMessage() {}
 
-func (x *TaskSelection) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_task_v1_plus_message_proto_msgTypes[4]
+func (x *SourceKeys) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -400,324 +178,464 @@ func (x *TaskSelection) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use TaskSelection.ProtoReflect.Descriptor instead.
-func (*TaskSelection) Descriptor() ([]byte, []int) {
-	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{4}
+// Deprecated: Use SourceKeys.ProtoReflect.Descriptor instead.
+func (*SourceKeys) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *TaskSelection) GetTaskId() string {
+func (x *SourceKeys) GetKeys() []*SourceKey {
 	if x != nil {
-		return x.TaskId
+		return x.Keys
+	}
+	return nil
+}
+
+// SourceTodo 只同步本人职责。业务材料、评分、正文与跳转地址均不接受。
+type SourceTodo struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Key            *SourceKey             `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	EventID        string                 `protobuf:"bytes,2,opt,name=eventID,proto3" json:"eventID,omitempty"`
+	SourceRevision int64                  `protobuf:"varint,3,opt,name=sourceRevision,proto3" json:"sourceRevision,omitempty"`
+	Recipient      *Account               `protobuf:"bytes,4,opt,name=recipient,proto3" json:"recipient,omitempty"`
+	IdentityCodes  []string               `protobuf:"bytes,5,rep,name=identityCodes,proto3" json:"identityCodes,omitempty"`
+	VersionID      string                 `protobuf:"bytes,6,opt,name=versionID,proto3" json:"versionID,omitempty"`
+	Status         string                 `protobuf:"bytes,7,opt,name=status,proto3" json:"status,omitempty"`
+	StartsAt       int64                  `protobuf:"varint,8,opt,name=startsAt,proto3" json:"startsAt,omitempty"`
+	DueAt          int64                  `protobuf:"varint,9,opt,name=dueAt,proto3" json:"dueAt,omitempty"`
+	CompletedAt    int64                  `protobuf:"varint,10,opt,name=completedAt,proto3" json:"completedAt,omitempty"`
+	Actor          *Account               `protobuf:"bytes,11,opt,name=actor,proto3" json:"actor,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *SourceTodo) Reset() {
+	*x = SourceTodo{}
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SourceTodo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SourceTodo) ProtoMessage() {}
+
+func (x *SourceTodo) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SourceTodo.ProtoReflect.Descriptor instead.
+func (*SourceTodo) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *SourceTodo) GetKey() *SourceKey {
+	if x != nil {
+		return x.Key
+	}
+	return nil
+}
+
+func (x *SourceTodo) GetEventID() string {
+	if x != nil {
+		return x.EventID
 	}
 	return ""
 }
 
-func (x *TaskSelection) GetIds() []string {
+func (x *SourceTodo) GetSourceRevision() int64 {
 	if x != nil {
-		return x.Ids
+		return x.SourceRevision
+	}
+	return 0
+}
+
+func (x *SourceTodo) GetRecipient() *Account {
+	if x != nil {
+		return x.Recipient
 	}
 	return nil
 }
 
-func (x *TaskSelection) GetRootIds() []string {
+func (x *SourceTodo) GetIdentityCodes() []string {
 	if x != nil {
-		return x.RootIds
+		return x.IdentityCodes
 	}
 	return nil
 }
 
-func (x *TaskSelection) GetParentIds() []string {
+func (x *SourceTodo) GetVersionID() string {
 	if x != nil {
-		return x.ParentIds
+		return x.VersionID
 	}
-	return nil
+	return ""
 }
 
-func (x *TaskSelection) GetBusiness() *v1.BizCall {
-	if x != nil {
-		return x.Business
-	}
-	return nil
-}
-
-func (x *TaskSelection) GetStatus() string {
+func (x *SourceTodo) GetStatus() string {
 	if x != nil {
 		return x.Status
 	}
 	return ""
 }
 
-func (x *TaskSelection) GetDispatchId() string {
+func (x *SourceTodo) GetStartsAt() int64 {
 	if x != nil {
-		return x.DispatchId
-	}
-	return ""
-}
-
-func (x *TaskSelection) GetPage() int32 {
-	if x != nil {
-		return x.Page
+		return x.StartsAt
 	}
 	return 0
 }
 
-func (x *TaskSelection) GetPageSize() int32 {
+func (x *SourceTodo) GetDueAt() int64 {
+	if x != nil {
+		return x.DueAt
+	}
+	return 0
+}
+
+func (x *SourceTodo) GetCompletedAt() int64 {
+	if x != nil {
+		return x.CompletedAt
+	}
+	return 0
+}
+
+func (x *SourceTodo) GetActor() *Account {
+	if x != nil {
+		return x.Actor
+	}
+	return nil
+}
+
+type SourceReceipt struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	TaskID         string                 `protobuf:"bytes,1,opt,name=taskID,proto3" json:"taskID,omitempty"`
+	Status         string                 `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"`
+	Generation     int64                  `protobuf:"varint,3,opt,name=generation,proto3" json:"generation,omitempty"`
+	SourceRevision int64                  `protobuf:"varint,4,opt,name=sourceRevision,proto3" json:"sourceRevision,omitempty"`
+	Replayed       bool                   `protobuf:"varint,5,opt,name=replayed,proto3" json:"replayed,omitempty"`
+	Missing        bool                   `protobuf:"varint,6,opt,name=missing,proto3" json:"missing,omitempty"`
+	EventID        string                 `protobuf:"bytes,7,opt,name=eventID,proto3" json:"eventID,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *SourceReceipt) Reset() {
+	*x = SourceReceipt{}
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SourceReceipt) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SourceReceipt) ProtoMessage() {}
+
+func (x *SourceReceipt) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SourceReceipt.ProtoReflect.Descriptor instead.
+func (*SourceReceipt) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *SourceReceipt) GetTaskID() string {
+	if x != nil {
+		return x.TaskID
+	}
+	return ""
+}
+
+func (x *SourceReceipt) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *SourceReceipt) GetGeneration() int64 {
+	if x != nil {
+		return x.Generation
+	}
+	return 0
+}
+
+func (x *SourceReceipt) GetSourceRevision() int64 {
+	if x != nil {
+		return x.SourceRevision
+	}
+	return 0
+}
+
+func (x *SourceReceipt) GetReplayed() bool {
+	if x != nil {
+		return x.Replayed
+	}
+	return false
+}
+
+func (x *SourceReceipt) GetMissing() bool {
+	if x != nil {
+		return x.Missing
+	}
+	return false
+}
+
+func (x *SourceReceipt) GetEventID() string {
+	if x != nil {
+		return x.EventID
+	}
+	return ""
+}
+
+type SourceReceipts struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*SourceReceipt       `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SourceReceipts) Reset() {
+	*x = SourceReceipts{}
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SourceReceipts) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SourceReceipts) ProtoMessage() {}
+
+func (x *SourceReceipts) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SourceReceipts.ProtoReflect.Descriptor instead.
+func (*SourceReceipts) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *SourceReceipts) GetData() []*SourceReceipt {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type Identify struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Identify) Reset() {
+	*x = Identify{}
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Identify) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Identify) ProtoMessage() {}
+
+func (x *Identify) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Identify.ProtoReflect.Descriptor instead.
+func (*Identify) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *Identify) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type PageFilter struct {
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	Cursor   string                 `protobuf:"bytes,1,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	PageSize int32                  `protobuf:"varint,2,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 分组 pending、upcoming、completed、ended、hidden，默认 pending。
+	Scope         string `protobuf:"bytes,3,opt,name=scope,proto3" json:"scope,omitempty"`
+	Priority      string `protobuf:"bytes,4,opt,name=priority,proto3" json:"priority,omitempty"`
+	Service       string `protobuf:"bytes,5,opt,name=service,proto3" json:"service,omitempty"`
+	Overdue       bool   `protobuf:"varint,6,opt,name=overdue,proto3" json:"overdue,omitempty"`
+	DueFrom       int64  `protobuf:"varint,7,opt,name=dueFrom,proto3" json:"dueFrom,omitempty"`
+	DueTo         int64  `protobuf:"varint,8,opt,name=dueTo,proto3" json:"dueTo,omitempty"`
+	Keyword       string `protobuf:"bytes,9,opt,name=keyword,proto3" json:"keyword,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PageFilter) Reset() {
+	*x = PageFilter{}
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PageFilter) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PageFilter) ProtoMessage() {}
+
+func (x *PageFilter) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PageFilter.ProtoReflect.Descriptor instead.
+func (*PageFilter) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *PageFilter) GetCursor() string {
+	if x != nil {
+		return x.Cursor
+	}
+	return ""
+}
+
+func (x *PageFilter) GetPageSize() int32 {
 	if x != nil {
 		return x.PageSize
 	}
 	return 0
 }
 
-func (x *TaskSelection) GetHandlers() []*v1.CrossTenantStaffRequest {
+func (x *PageFilter) GetScope() string {
 	if x != nil {
-		return x.Handlers
+		return x.Scope
 	}
-	return nil
+	return ""
 }
 
-func (x *TaskSelection) GetStartFrom() int64 {
-	if x != nil && x.StartFrom != nil {
-		return *x.StartFrom
+func (x *PageFilter) GetPriority() string {
+	if x != nil {
+		return x.Priority
+	}
+	return ""
+}
+
+func (x *PageFilter) GetService() string {
+	if x != nil {
+		return x.Service
+	}
+	return ""
+}
+
+func (x *PageFilter) GetOverdue() bool {
+	if x != nil {
+		return x.Overdue
+	}
+	return false
+}
+
+func (x *PageFilter) GetDueFrom() int64 {
+	if x != nil {
+		return x.DueFrom
 	}
 	return 0
 }
 
-func (x *TaskSelection) GetEndBefore() int64 {
-	if x != nil && x.EndBefore != nil {
-		return *x.EndBefore
+func (x *PageFilter) GetDueTo() int64 {
+	if x != nil {
+		return x.DueTo
 	}
 	return 0
 }
 
-// TaskKey 按单个任务 ID 定位目标节点。
-type TaskKey struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	TaskId        string                 `protobuf:"bytes,1,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *TaskKey) Reset() {
-	*x = TaskKey{}
-	mi := &file_shared_task_v1_plus_message_proto_msgTypes[5]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *TaskKey) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*TaskKey) ProtoMessage() {}
-
-func (x *TaskKey) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_task_v1_plus_message_proto_msgTypes[5]
+func (x *PageFilter) GetKeyword() string {
 	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use TaskKey.ProtoReflect.Descriptor instead.
-func (*TaskKey) Descriptor() ([]byte, []int) {
-	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{5}
-}
-
-func (x *TaskKey) GetTaskId() string {
-	if x != nil {
-		return x.TaskId
+		return x.Keyword
 	}
 	return ""
 }
 
-// TaskCommand 携带绑定当前轮次与幂等命令标识的任务流转动作。
-type TaskCommand struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	TaskId        string                 `protobuf:"bytes,1,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
-	CommandId     string                 `protobuf:"bytes,2,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
-	Round         int64                  `protobuf:"varint,3,opt,name=round,proto3" json:"round,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+// IssueRequest 仅允许在已发布版本的约束下派发；不接受自由 DSL。
+type IssueRequest struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	CommandID         string                 `protobuf:"bytes,1,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	Recipients        []*Account             `protobuf:"bytes,2,rep,name=recipients,proto3" json:"recipients,omitempty"`
+	IdentityCodes     []string               `protobuf:"bytes,3,rep,name=identityCodes,proto3" json:"identityCodes,omitempty"`
+	TemplateVersionID string                 `protobuf:"bytes,4,opt,name=templateVersionID,proto3" json:"templateVersionID,omitempty"`
+	Title             string                 `protobuf:"bytes,5,opt,name=title,proto3" json:"title,omitempty"`
+	Description       string                 `protobuf:"bytes,6,opt,name=description,proto3" json:"description,omitempty"`
+	Priority          string                 `protobuf:"bytes,7,opt,name=priority,proto3" json:"priority,omitempty"`
+	StartsAt          int64                  `protobuf:"varint,8,opt,name=startsAt,proto3" json:"startsAt,omitempty"`
+	DueAt             int64                  `protobuf:"varint,9,opt,name=dueAt,proto3" json:"dueAt,omitempty"`
+	DueDate           string                 `protobuf:"bytes,10,opt,name=dueDate,proto3" json:"dueDate,omitempty"`
+	TimeZone          string                 `protobuf:"bytes,11,opt,name=timeZone,proto3" json:"timeZone,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
-func (x *TaskCommand) Reset() {
-	*x = TaskCommand{}
-	mi := &file_shared_task_v1_plus_message_proto_msgTypes[6]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *TaskCommand) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*TaskCommand) ProtoMessage() {}
-
-func (x *TaskCommand) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_task_v1_plus_message_proto_msgTypes[6]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use TaskCommand.ProtoReflect.Descriptor instead.
-func (*TaskCommand) Descriptor() ([]byte, []int) {
-	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{6}
-}
-
-func (x *TaskCommand) GetTaskId() string {
-	if x != nil {
-		return x.TaskId
-	}
-	return ""
-}
-
-func (x *TaskCommand) GetCommandId() string {
-	if x != nil {
-		return x.CommandId
-	}
-	return ""
-}
-
-func (x *TaskCommand) GetRound() int64 {
-	if x != nil {
-		return x.Round
-	}
-	return 0
-}
-
-// TaskEdit 请求编辑原生派发任务的标题、摘要、有效期或同批处理人员；省略的可选字段保持原值。
-type TaskEdit struct {
-	state            protoimpl.MessageState        `protogen:"open.v1"`
-	TaskId           string                        `protobuf:"bytes,1,opt,name=task_id,json=taskId,proto3" json:"task_id,omitempty"`
-	ExpectedRevision int64                         `protobuf:"varint,2,opt,name=expected_revision,json=expectedRevision,proto3" json:"expected_revision,omitempty"`
-	Title            *string                       `protobuf:"bytes,3,opt,name=title,proto3,oneof" json:"title,omitempty"`
-	Summary          *string                       `protobuf:"bytes,4,opt,name=summary,proto3,oneof" json:"summary,omitempty"`
-	StartTime        *int64                        `protobuf:"varint,5,opt,name=start_time,json=startTime,proto3,oneof" json:"start_time,omitempty"`
-	EndTime          *int64                        `protobuf:"varint,6,opt,name=end_time,json=endTime,proto3,oneof" json:"end_time,omitempty"`
-	Handlers         []*v1.CrossTenantStaffRequest `protobuf:"bytes,7,rep,name=handlers,proto3" json:"handlers,omitempty"`
-	CommandId        string                        `protobuf:"bytes,8,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
-}
-
-func (x *TaskEdit) Reset() {
-	*x = TaskEdit{}
-	mi := &file_shared_task_v1_plus_message_proto_msgTypes[7]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *TaskEdit) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*TaskEdit) ProtoMessage() {}
-
-func (x *TaskEdit) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_task_v1_plus_message_proto_msgTypes[7]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use TaskEdit.ProtoReflect.Descriptor instead.
-func (*TaskEdit) Descriptor() ([]byte, []int) {
-	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{7}
-}
-
-func (x *TaskEdit) GetTaskId() string {
-	if x != nil {
-		return x.TaskId
-	}
-	return ""
-}
-
-func (x *TaskEdit) GetExpectedRevision() int64 {
-	if x != nil {
-		return x.ExpectedRevision
-	}
-	return 0
-}
-
-func (x *TaskEdit) GetTitle() string {
-	if x != nil && x.Title != nil {
-		return *x.Title
-	}
-	return ""
-}
-
-func (x *TaskEdit) GetSummary() string {
-	if x != nil && x.Summary != nil {
-		return *x.Summary
-	}
-	return ""
-}
-
-func (x *TaskEdit) GetStartTime() int64 {
-	if x != nil && x.StartTime != nil {
-		return *x.StartTime
-	}
-	return 0
-}
-
-func (x *TaskEdit) GetEndTime() int64 {
-	if x != nil && x.EndTime != nil {
-		return *x.EndTime
-	}
-	return 0
-}
-
-func (x *TaskEdit) GetHandlers() []*v1.CrossTenantStaffRequest {
-	if x != nil {
-		return x.Handlers
-	}
-	return nil
-}
-
-func (x *TaskEdit) GetCommandId() string {
-	if x != nil {
-		return x.CommandId
-	}
-	return ""
-}
-
-// TaskDelete 请求按任务 ID 集合执行删除前永久归档与源表清理。
-type TaskDelete struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	TaskIds       []string               `protobuf:"bytes,1,rep,name=task_ids,json=taskIds,proto3" json:"task_ids,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *TaskDelete) Reset() {
-	*x = TaskDelete{}
+func (x *IssueRequest) Reset() {
+	*x = IssueRequest{}
 	mi := &file_shared_task_v1_plus_message_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *TaskDelete) String() string {
+func (x *IssueRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*TaskDelete) ProtoMessage() {}
+func (*IssueRequest) ProtoMessage() {}
 
-func (x *TaskDelete) ProtoReflect() protoreflect.Message {
+func (x *IssueRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_shared_task_v1_plus_message_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -729,455 +647,547 @@ func (x *TaskDelete) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use TaskDelete.ProtoReflect.Descriptor instead.
-func (*TaskDelete) Descriptor() ([]byte, []int) {
+// Deprecated: Use IssueRequest.ProtoReflect.Descriptor instead.
+func (*IssueRequest) Descriptor() ([]byte, []int) {
 	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{8}
 }
 
-func (x *TaskDelete) GetTaskIds() []string {
+func (x *IssueRequest) GetCommandID() string {
 	if x != nil {
-		return x.TaskIds
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *IssueRequest) GetRecipients() []*Account {
+	if x != nil {
+		return x.Recipients
 	}
 	return nil
 }
 
-// TaskPatch 请求由受信业务来源批量更新所属任务的展示字段、有效期或终态；省略字段保持原值。
-type TaskPatch struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	TaskIds       []string               `protobuf:"bytes,1,rep,name=task_ids,json=taskIds,proto3" json:"task_ids,omitempty"`
-	Title         *string                `protobuf:"bytes,2,opt,name=title,proto3,oneof" json:"title,omitempty"`
-	Summary       *string                `protobuf:"bytes,3,opt,name=summary,proto3,oneof" json:"summary,omitempty"`
-	Status        *string                `protobuf:"bytes,4,opt,name=status,proto3,oneof" json:"status,omitempty"`
-	StartTime     *int64                 `protobuf:"varint,5,opt,name=start_time,json=startTime,proto3,oneof" json:"start_time,omitempty"`
-	EndTime       *int64                 `protobuf:"varint,6,opt,name=end_time,json=endTime,proto3,oneof" json:"end_time,omitempty"`
-	Remark        *string                `protobuf:"bytes,7,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
-	Extra         *structpb.Struct       `protobuf:"bytes,8,opt,name=extra,proto3" json:"extra,omitempty"`
-	CommandId     string                 `protobuf:"bytes,9,opt,name=command_id,json=commandId,proto3" json:"command_id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *TaskPatch) Reset() {
-	*x = TaskPatch{}
-	mi := &file_shared_task_v1_plus_message_proto_msgTypes[9]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *TaskPatch) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*TaskPatch) ProtoMessage() {}
-
-func (x *TaskPatch) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_task_v1_plus_message_proto_msgTypes[9]
+func (x *IssueRequest) GetIdentityCodes() []string {
 	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use TaskPatch.ProtoReflect.Descriptor instead.
-func (*TaskPatch) Descriptor() ([]byte, []int) {
-	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{9}
-}
-
-func (x *TaskPatch) GetTaskIds() []string {
-	if x != nil {
-		return x.TaskIds
+		return x.IdentityCodes
 	}
 	return nil
 }
 
-func (x *TaskPatch) GetTitle() string {
-	if x != nil && x.Title != nil {
-		return *x.Title
-	}
-	return ""
-}
-
-func (x *TaskPatch) GetSummary() string {
-	if x != nil && x.Summary != nil {
-		return *x.Summary
-	}
-	return ""
-}
-
-func (x *TaskPatch) GetStatus() string {
-	if x != nil && x.Status != nil {
-		return *x.Status
-	}
-	return ""
-}
-
-func (x *TaskPatch) GetStartTime() int64 {
-	if x != nil && x.StartTime != nil {
-		return *x.StartTime
-	}
-	return 0
-}
-
-func (x *TaskPatch) GetEndTime() int64 {
-	if x != nil && x.EndTime != nil {
-		return *x.EndTime
-	}
-	return 0
-}
-
-func (x *TaskPatch) GetRemark() string {
-	if x != nil && x.Remark != nil {
-		return *x.Remark
-	}
-	return ""
-}
-
-func (x *TaskPatch) GetExtra() *structpb.Struct {
+func (x *IssueRequest) GetTemplateVersionID() string {
 	if x != nil {
-		return x.Extra
-	}
-	return nil
-}
-
-func (x *TaskPatch) GetCommandId() string {
-	if x != nil {
-		return x.CommandId
+		return x.TemplateVersionID
 	}
 	return ""
 }
 
-// TaskView 为任务对外投影视图；个人视角仅暴露本人相关字段，分配方与来源所有者返回完整治理字段。
-type TaskView struct {
-	state         protoimpl.MessageState        `protogen:"open.v1"`
-	Id            string                        `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	RootId        string                        `protobuf:"bytes,2,opt,name=root_id,json=rootId,proto3" json:"root_id,omitempty"`
-	ParentId      string                        `protobuf:"bytes,3,opt,name=parent_id,json=parentId,proto3" json:"parent_id,omitempty"`
-	Title         string                        `protobuf:"bytes,4,opt,name=title,proto3" json:"title,omitempty"`
-	Summary       string                        `protobuf:"bytes,5,opt,name=summary,proto3" json:"summary,omitempty"`
-	Status        string                        `protobuf:"bytes,6,opt,name=status,proto3" json:"status,omitempty"`
-	Round         int64                         `protobuf:"varint,7,opt,name=round,proto3" json:"round,omitempty"`
-	Revision      int64                         `protobuf:"varint,8,opt,name=revision,proto3" json:"revision,omitempty"`
-	CompletedTime int64                         `protobuf:"varint,9,opt,name=completed_time,json=completedTime,proto3" json:"completed_time,omitempty"`
-	StartTime     int64                         `protobuf:"varint,10,opt,name=start_time,json=startTime,proto3" json:"start_time,omitempty"`
-	EndTime       int64                         `protobuf:"varint,11,opt,name=end_time,json=endTime,proto3" json:"end_time,omitempty"`
-	Business      *v1.BizCall                   `protobuf:"bytes,12,opt,name=business,proto3" json:"business,omitempty"`
-	Handlers      []*v1.CrossTenantStaffRequest `protobuf:"bytes,13,rep,name=handlers,proto3" json:"handlers,omitempty"`
-	HandlerRule   string                        `protobuf:"bytes,14,opt,name=handler_rule,json=handlerRule,proto3" json:"handler_rule,omitempty"`
-	ChildRule     string                        `protobuf:"bytes,15,opt,name=child_rule,json=childRule,proto3" json:"child_rule,omitempty"`
-	OwnerTenantId string                        `protobuf:"bytes,16,opt,name=owner_tenant_id,json=ownerTenantId,proto3" json:"owner_tenant_id,omitempty"`
-	CreatorId     string                        `protobuf:"bytes,17,opt,name=creator_id,json=creatorId,proto3" json:"creator_id,omitempty"`
-	DispatchId    string                        `protobuf:"bytes,18,opt,name=dispatch_id,json=dispatchId,proto3" json:"dispatch_id,omitempty"`
-	Sort          int32                         `protobuf:"varint,19,opt,name=sort,proto3" json:"sort,omitempty"`
-	Template      string                        `protobuf:"bytes,20,opt,name=template,proto3" json:"template,omitempty"`
-	MyCompleted   bool                          `protobuf:"varint,21,opt,name=my_completed,json=myCompleted,proto3" json:"my_completed,omitempty"`
-	Remark        string                        `protobuf:"bytes,22,opt,name=remark,proto3" json:"remark,omitempty"`
-	Extra         *structpb.Struct              `protobuf:"bytes,23,opt,name=extra,proto3" json:"extra,omitempty"`
-	TitleI18N     map[string]string             `protobuf:"bytes,24,rep,name=title_i18n,json=titleI18n,proto3" json:"title_i18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	CreateTime    int64                         `protobuf:"varint,25,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *TaskView) Reset() {
-	*x = TaskView{}
-	mi := &file_shared_task_v1_plus_message_proto_msgTypes[10]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *TaskView) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*TaskView) ProtoMessage() {}
-
-func (x *TaskView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_task_v1_plus_message_proto_msgTypes[10]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use TaskView.ProtoReflect.Descriptor instead.
-func (*TaskView) Descriptor() ([]byte, []int) {
-	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{10}
-}
-
-func (x *TaskView) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *TaskView) GetRootId() string {
-	if x != nil {
-		return x.RootId
-	}
-	return ""
-}
-
-func (x *TaskView) GetParentId() string {
-	if x != nil {
-		return x.ParentId
-	}
-	return ""
-}
-
-func (x *TaskView) GetTitle() string {
+func (x *IssueRequest) GetTitle() string {
 	if x != nil {
 		return x.Title
 	}
 	return ""
 }
 
-func (x *TaskView) GetSummary() string {
+func (x *IssueRequest) GetDescription() string {
 	if x != nil {
-		return x.Summary
+		return x.Description
 	}
 	return ""
 }
 
-func (x *TaskView) GetStatus() string {
+func (x *IssueRequest) GetPriority() string {
 	if x != nil {
-		return x.Status
+		return x.Priority
 	}
 	return ""
 }
 
-func (x *TaskView) GetRound() int64 {
+func (x *IssueRequest) GetStartsAt() int64 {
+	if x != nil {
+		return x.StartsAt
+	}
+	return 0
+}
+
+func (x *IssueRequest) GetDueAt() int64 {
+	if x != nil {
+		return x.DueAt
+	}
+	return 0
+}
+
+func (x *IssueRequest) GetDueDate() string {
+	if x != nil {
+		return x.DueDate
+	}
+	return ""
+}
+
+func (x *IssueRequest) GetTimeZone() string {
+	if x != nil {
+		return x.TimeZone
+	}
+	return ""
+}
+
+type SourceRef struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Service          string                 `protobuf:"bytes,1,opt,name=service,proto3" json:"service,omitempty"`
+	Action           string                 `protobuf:"bytes,2,opt,name=action,proto3" json:"action,omitempty"`
+	BizID            string                 `protobuf:"bytes,3,opt,name=bizID,proto3" json:"bizID,omitempty"`
+	ResponsibilityID string                 `protobuf:"bytes,4,opt,name=responsibilityID,proto3" json:"responsibilityID,omitempty"`
+	VersionID        string                 `protobuf:"bytes,5,opt,name=versionID,proto3" json:"versionID,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *SourceRef) Reset() {
+	*x = SourceRef{}
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SourceRef) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SourceRef) ProtoMessage() {}
+
+func (x *SourceRef) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SourceRef.ProtoReflect.Descriptor instead.
+func (*SourceRef) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *SourceRef) GetService() string {
+	if x != nil {
+		return x.Service
+	}
+	return ""
+}
+
+func (x *SourceRef) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *SourceRef) GetBizID() string {
+	if x != nil {
+		return x.BizID
+	}
+	return ""
+}
+
+func (x *SourceRef) GetResponsibilityID() string {
+	if x != nil {
+		return x.ResponsibilityID
+	}
+	return ""
+}
+
+func (x *SourceRef) GetVersionID() string {
+	if x != nil {
+		return x.VersionID
+	}
+	return ""
+}
+
+type TimelineEntry struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Action        string                 `protobuf:"bytes,1,opt,name=action,proto3" json:"action,omitempty"`
+	At            int64                  `protobuf:"varint,2,opt,name=at,proto3" json:"at,omitempty"`
+	Round         int64                  `protobuf:"varint,3,opt,name=round,proto3" json:"round,omitempty"`
+	Reason        string                 `protobuf:"bytes,4,opt,name=reason,proto3" json:"reason,omitempty"`
+	ActorID       string                 `protobuf:"bytes,5,opt,name=actorID,proto3" json:"actorID,omitempty"`
+	ActorType     string                 `protobuf:"bytes,6,opt,name=actorType,proto3" json:"actorType,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TimelineEntry) Reset() {
+	*x = TimelineEntry{}
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TimelineEntry) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TimelineEntry) ProtoMessage() {}
+
+func (x *TimelineEntry) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TimelineEntry.ProtoReflect.Descriptor instead.
+func (*TimelineEntry) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *TimelineEntry) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *TimelineEntry) GetAt() int64 {
+	if x != nil {
+		return x.At
+	}
+	return 0
+}
+
+func (x *TimelineEntry) GetRound() int64 {
 	if x != nil {
 		return x.Round
 	}
 	return 0
 }
 
-func (x *TaskView) GetRevision() int64 {
+func (x *TimelineEntry) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *TimelineEntry) GetActorID() string {
+	if x != nil {
+		return x.ActorID
+	}
+	return ""
+}
+
+func (x *TimelineEntry) GetActorType() string {
+	if x != nil {
+		return x.ActorType
+	}
+	return ""
+}
+
+type WorkItem struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	Id                string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TaskID            string                 `protobuf:"bytes,2,opt,name=taskID,proto3" json:"taskID,omitempty"`
+	BatchID           string                 `protobuf:"bytes,3,opt,name=batchID,proto3" json:"batchID,omitempty"`
+	Title             string                 `protobuf:"bytes,4,opt,name=title,proto3" json:"title,omitempty"`
+	Description       string                 `protobuf:"bytes,5,opt,name=description,proto3" json:"description,omitempty"`
+	Priority          string                 `protobuf:"bytes,6,opt,name=priority,proto3" json:"priority,omitempty"`
+	StartsAt          int64                  `protobuf:"varint,7,opt,name=startsAt,proto3" json:"startsAt,omitempty"`
+	DueAt             int64                  `protobuf:"varint,8,opt,name=dueAt,proto3" json:"dueAt,omitempty"`
+	Status            string                 `protobuf:"bytes,9,opt,name=status,proto3" json:"status,omitempty"`
+	Round             int64                  `protobuf:"varint,10,opt,name=round,proto3" json:"round,omitempty"`
+	Revision          int64                  `protobuf:"varint,11,opt,name=revision,proto3" json:"revision,omitempty"`
+	TaskRevision      int64                  `protobuf:"varint,12,opt,name=taskRevision,proto3" json:"taskRevision,omitempty"`
+	TemplateVersionID string                 `protobuf:"bytes,13,opt,name=templateVersionID,proto3" json:"templateVersionID,omitempty"`
+	FormSchema        *structpb.Struct       `protobuf:"bytes,14,opt,name=formSchema,proto3" json:"formSchema,omitempty"`
+	Content           *structpb.Struct       `protobuf:"bytes,15,opt,name=content,proto3" json:"content,omitempty"`
+	DraftRevision     int64                  `protobuf:"varint,16,opt,name=draftRevision,proto3" json:"draftRevision,omitempty"`
+	CompletedAt       int64                  `protobuf:"varint,17,opt,name=completedAt,proto3" json:"completedAt,omitempty"`
+	ReadAt            int64                  `protobuf:"varint,18,opt,name=readAt,proto3" json:"readAt,omitempty"`
+	Overdue           bool                   `protobuf:"varint,19,opt,name=overdue,proto3" json:"overdue,omitempty"`
+	Source            *SourceRef             `protobuf:"bytes,20,opt,name=source,proto3" json:"source,omitempty"`
+	AllowedActions    []string               `protobuf:"bytes,21,rep,name=allowedActions,proto3" json:"allowedActions,omitempty"`
+	Events            []*TimelineEntry       `protobuf:"bytes,22,rep,name=events,proto3" json:"events,omitempty"`
+	Recipient         *Account               `protobuf:"bytes,23,opt,name=recipient,proto3" json:"recipient,omitempty"`
+	IdentityCodes     []string               `protobuf:"bytes,24,rep,name=identityCodes,proto3" json:"identityCodes,omitempty"`
+	DueDate           string                 `protobuf:"bytes,25,opt,name=dueDate,proto3" json:"dueDate,omitempty"`
+	TimeZone          string                 `protobuf:"bytes,26,opt,name=timeZone,proto3" json:"timeZone,omitempty"`
+	ReceiptID         string                 `protobuf:"bytes,27,opt,name=receiptID,proto3" json:"receiptID,omitempty"`
+	FlowStatus        string                 `protobuf:"bytes,28,opt,name=flowStatus,proto3" json:"flowStatus,omitempty"`
+	TaskStatus        string                 `protobuf:"bytes,29,opt,name=taskStatus,proto3" json:"taskStatus,omitempty"`
+	StartedAt         int64                  `protobuf:"varint,30,opt,name=startedAt,proto3" json:"startedAt,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *WorkItem) Reset() {
+	*x = WorkItem{}
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WorkItem) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WorkItem) ProtoMessage() {}
+
+func (x *WorkItem) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WorkItem.ProtoReflect.Descriptor instead.
+func (*WorkItem) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *WorkItem) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *WorkItem) GetTaskID() string {
+	if x != nil {
+		return x.TaskID
+	}
+	return ""
+}
+
+func (x *WorkItem) GetBatchID() string {
+	if x != nil {
+		return x.BatchID
+	}
+	return ""
+}
+
+func (x *WorkItem) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *WorkItem) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
+func (x *WorkItem) GetPriority() string {
+	if x != nil {
+		return x.Priority
+	}
+	return ""
+}
+
+func (x *WorkItem) GetStartsAt() int64 {
+	if x != nil {
+		return x.StartsAt
+	}
+	return 0
+}
+
+func (x *WorkItem) GetDueAt() int64 {
+	if x != nil {
+		return x.DueAt
+	}
+	return 0
+}
+
+func (x *WorkItem) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *WorkItem) GetRound() int64 {
+	if x != nil {
+		return x.Round
+	}
+	return 0
+}
+
+func (x *WorkItem) GetRevision() int64 {
 	if x != nil {
 		return x.Revision
 	}
 	return 0
 }
 
-func (x *TaskView) GetCompletedTime() int64 {
+func (x *WorkItem) GetTaskRevision() int64 {
 	if x != nil {
-		return x.CompletedTime
+		return x.TaskRevision
 	}
 	return 0
 }
 
-func (x *TaskView) GetStartTime() int64 {
+func (x *WorkItem) GetTemplateVersionID() string {
 	if x != nil {
-		return x.StartTime
+		return x.TemplateVersionID
 	}
-	return 0
+	return ""
 }
 
-func (x *TaskView) GetEndTime() int64 {
+func (x *WorkItem) GetFormSchema() *structpb.Struct {
 	if x != nil {
-		return x.EndTime
-	}
-	return 0
-}
-
-func (x *TaskView) GetBusiness() *v1.BizCall {
-	if x != nil {
-		return x.Business
+		return x.FormSchema
 	}
 	return nil
 }
 
-func (x *TaskView) GetHandlers() []*v1.CrossTenantStaffRequest {
+func (x *WorkItem) GetContent() *structpb.Struct {
 	if x != nil {
-		return x.Handlers
+		return x.Content
 	}
 	return nil
 }
 
-func (x *TaskView) GetHandlerRule() string {
+func (x *WorkItem) GetDraftRevision() int64 {
 	if x != nil {
-		return x.HandlerRule
-	}
-	return ""
-}
-
-func (x *TaskView) GetChildRule() string {
-	if x != nil {
-		return x.ChildRule
-	}
-	return ""
-}
-
-func (x *TaskView) GetOwnerTenantId() string {
-	if x != nil {
-		return x.OwnerTenantId
-	}
-	return ""
-}
-
-func (x *TaskView) GetCreatorId() string {
-	if x != nil {
-		return x.CreatorId
-	}
-	return ""
-}
-
-func (x *TaskView) GetDispatchId() string {
-	if x != nil {
-		return x.DispatchId
-	}
-	return ""
-}
-
-func (x *TaskView) GetSort() int32 {
-	if x != nil {
-		return x.Sort
+		return x.DraftRevision
 	}
 	return 0
 }
 
-func (x *TaskView) GetTemplate() string {
+func (x *WorkItem) GetCompletedAt() int64 {
 	if x != nil {
-		return x.Template
+		return x.CompletedAt
 	}
-	return ""
+	return 0
 }
 
-func (x *TaskView) GetMyCompleted() bool {
+func (x *WorkItem) GetReadAt() int64 {
 	if x != nil {
-		return x.MyCompleted
+		return x.ReadAt
+	}
+	return 0
+}
+
+func (x *WorkItem) GetOverdue() bool {
+	if x != nil {
+		return x.Overdue
 	}
 	return false
 }
 
-func (x *TaskView) GetRemark() string {
+func (x *WorkItem) GetSource() *SourceRef {
 	if x != nil {
-		return x.Remark
+		return x.Source
+	}
+	return nil
+}
+
+func (x *WorkItem) GetAllowedActions() []string {
+	if x != nil {
+		return x.AllowedActions
+	}
+	return nil
+}
+
+func (x *WorkItem) GetEvents() []*TimelineEntry {
+	if x != nil {
+		return x.Events
+	}
+	return nil
+}
+
+func (x *WorkItem) GetRecipient() *Account {
+	if x != nil {
+		return x.Recipient
+	}
+	return nil
+}
+
+func (x *WorkItem) GetIdentityCodes() []string {
+	if x != nil {
+		return x.IdentityCodes
+	}
+	return nil
+}
+
+func (x *WorkItem) GetDueDate() string {
+	if x != nil {
+		return x.DueDate
 	}
 	return ""
 }
 
-func (x *TaskView) GetExtra() *structpb.Struct {
+func (x *WorkItem) GetTimeZone() string {
 	if x != nil {
-		return x.Extra
+		return x.TimeZone
 	}
-	return nil
+	return ""
 }
 
-func (x *TaskView) GetTitleI18N() map[string]string {
+func (x *WorkItem) GetReceiptID() string {
 	if x != nil {
-		return x.TitleI18N
+		return x.ReceiptID
 	}
-	return nil
+	return ""
 }
 
-func (x *TaskView) GetCreateTime() int64 {
+func (x *WorkItem) GetFlowStatus() string {
 	if x != nil {
-		return x.CreateTime
+		return x.FlowStatus
+	}
+	return ""
+}
+
+func (x *WorkItem) GetTaskStatus() string {
+	if x != nil {
+		return x.TaskStatus
+	}
+	return ""
+}
+
+func (x *WorkItem) GetStartedAt() int64 {
+	if x != nil {
+		return x.StartedAt
 	}
 	return 0
 }
 
-// TaskPage 返回带总条数的任务分页结果。
-type TaskPage struct {
+type WorkList struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*TaskView            `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	Count         int64                  `protobuf:"varint,2,opt,name=count,proto3" json:"count,omitempty"`
-	Page          int32                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
-	PageSize      int32                  `protobuf:"varint,4,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	Data          []*WorkItem            `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Total         int64                  `protobuf:"varint,2,opt,name=total,proto3" json:"total,omitempty"`
+	NextCursor    string                 `protobuf:"bytes,3,opt,name=nextCursor,proto3" json:"nextCursor,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *TaskPage) Reset() {
-	*x = TaskPage{}
-	mi := &file_shared_task_v1_plus_message_proto_msgTypes[11]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *TaskPage) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*TaskPage) ProtoMessage() {}
-
-func (x *TaskPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_task_v1_plus_message_proto_msgTypes[11]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use TaskPage.ProtoReflect.Descriptor instead.
-func (*TaskPage) Descriptor() ([]byte, []int) {
-	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{11}
-}
-
-func (x *TaskPage) GetData() []*TaskView {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-func (x *TaskPage) GetCount() int64 {
-	if x != nil {
-		return x.Count
-	}
-	return 0
-}
-
-func (x *TaskPage) GetPage() int32 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *TaskPage) GetPageSize() int32 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-// TaskViews 返回有界任务视图列表。
-type TaskViews struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*TaskView            `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *TaskViews) Reset() {
-	*x = TaskViews{}
+func (x *WorkList) Reset() {
+	*x = WorkList{}
 	mi := &file_shared_task_v1_plus_message_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *TaskViews) String() string {
+func (x *WorkList) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*TaskViews) ProtoMessage() {}
+func (*WorkList) ProtoMessage() {}
 
-func (x *TaskViews) ProtoReflect() protoreflect.Message {
+func (x *WorkList) ProtoReflect() protoreflect.Message {
 	mi := &file_shared_task_v1_plus_message_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -1189,45 +1199,53 @@ func (x *TaskViews) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use TaskViews.ProtoReflect.Descriptor instead.
-func (*TaskViews) Descriptor() ([]byte, []int) {
+// Deprecated: Use WorkList.ProtoReflect.Descriptor instead.
+func (*WorkList) Descriptor() ([]byte, []int) {
 	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{12}
 }
 
-func (x *TaskViews) GetData() []*TaskView {
+func (x *WorkList) GetData() []*WorkItem {
 	if x != nil {
 		return x.Data
 	}
 	return nil
 }
 
-// TaskTemplateInput 描述新增或编辑租户任务模板的参数。
-type TaskTemplateInput struct {
+func (x *WorkList) GetTotal() int64 {
+	if x != nil {
+		return x.Total
+	}
+	return 0
+}
+
+func (x *WorkList) GetNextCursor() string {
+	if x != nil {
+		return x.NextCursor
+	}
+	return ""
+}
+
+type WorkCount struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Title         string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
-	Summary       string                 `protobuf:"bytes,4,opt,name=summary,proto3" json:"summary,omitempty"`
-	HandlerRule   string                 `protobuf:"bytes,5,opt,name=handler_rule,json=handlerRule,proto3" json:"handler_rule,omitempty"`
-	ChildRule     string                 `protobuf:"bytes,6,opt,name=child_rule,json=childRule,proto3" json:"child_rule,omitempty"`
+	Total         int64                  `protobuf:"varint,1,opt,name=total,proto3" json:"total,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *TaskTemplateInput) Reset() {
-	*x = TaskTemplateInput{}
+func (x *WorkCount) Reset() {
+	*x = WorkCount{}
 	mi := &file_shared_task_v1_plus_message_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *TaskTemplateInput) String() string {
+func (x *WorkCount) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*TaskTemplateInput) ProtoMessage() {}
+func (*WorkCount) ProtoMessage() {}
 
-func (x *TaskTemplateInput) ProtoReflect() protoreflect.Message {
+func (x *WorkCount) ProtoReflect() protoreflect.Message {
 	mi := &file_shared_task_v1_plus_message_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -1239,79 +1257,46 @@ func (x *TaskTemplateInput) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use TaskTemplateInput.ProtoReflect.Descriptor instead.
-func (*TaskTemplateInput) Descriptor() ([]byte, []int) {
+// Deprecated: Use WorkCount.ProtoReflect.Descriptor instead.
+func (*WorkCount) Descriptor() ([]byte, []int) {
 	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{13}
 }
 
-func (x *TaskTemplateInput) GetId() string {
+func (x *WorkCount) GetTotal() int64 {
 	if x != nil {
-		return x.Id
+		return x.Total
 	}
-	return ""
+	return 0
 }
 
-func (x *TaskTemplateInput) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
+// WorkCommand 以指派 ID 和个人修订定位当前账号的这一轮办理。
+type WorkCommand struct {
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	Id                    string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	CommandID             string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	Round                 int64                  `protobuf:"varint,3,opt,name=round,proto3" json:"round,omitempty"`
+	ExpectedRevision      int64                  `protobuf:"varint,4,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	TemplateVersionID     string                 `protobuf:"bytes,5,opt,name=templateVersionID,proto3" json:"templateVersionID,omitempty"`
+	ExpectedDraftRevision int64                  `protobuf:"varint,6,opt,name=expectedDraftRevision,proto3" json:"expectedDraftRevision,omitempty"`
+	Content               *structpb.Struct       `protobuf:"bytes,7,opt,name=content,proto3" json:"content,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
 }
 
-func (x *TaskTemplateInput) GetTitle() string {
-	if x != nil {
-		return x.Title
-	}
-	return ""
-}
-
-func (x *TaskTemplateInput) GetSummary() string {
-	if x != nil {
-		return x.Summary
-	}
-	return ""
-}
-
-func (x *TaskTemplateInput) GetHandlerRule() string {
-	if x != nil {
-		return x.HandlerRule
-	}
-	return ""
-}
-
-func (x *TaskTemplateInput) GetChildRule() string {
-	if x != nil {
-		return x.ChildRule
-	}
-	return ""
-}
-
-// TemplateSelection 定义任务模板查询、单条详情与批量启停删除条件。
-type TemplateSelection struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Ids           []string               `protobuf:"bytes,2,rep,name=ids,proto3" json:"ids,omitempty"`
-	Page          int32                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
-	PageSize      int32                  `protobuf:"varint,4,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	Enabled       *bool                  `protobuf:"varint,5,opt,name=enabled,proto3,oneof" json:"enabled,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *TemplateSelection) Reset() {
-	*x = TemplateSelection{}
+func (x *WorkCommand) Reset() {
+	*x = WorkCommand{}
 	mi := &file_shared_task_v1_plus_message_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *TemplateSelection) String() string {
+func (x *WorkCommand) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*TemplateSelection) ProtoMessage() {}
+func (*WorkCommand) ProtoMessage() {}
 
-func (x *TemplateSelection) ProtoReflect() protoreflect.Message {
+func (x *WorkCommand) ProtoReflect() protoreflect.Message {
 	mi := &file_shared_task_v1_plus_message_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -1323,74 +1308,96 @@ func (x *TemplateSelection) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use TemplateSelection.ProtoReflect.Descriptor instead.
-func (*TemplateSelection) Descriptor() ([]byte, []int) {
+// Deprecated: Use WorkCommand.ProtoReflect.Descriptor instead.
+func (*WorkCommand) Descriptor() ([]byte, []int) {
 	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{14}
 }
 
-func (x *TemplateSelection) GetId() string {
+func (x *WorkCommand) GetId() string {
 	if x != nil {
 		return x.Id
 	}
 	return ""
 }
 
-func (x *TemplateSelection) GetIds() []string {
+func (x *WorkCommand) GetCommandID() string {
 	if x != nil {
-		return x.Ids
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *WorkCommand) GetRound() int64 {
+	if x != nil {
+		return x.Round
+	}
+	return 0
+}
+
+func (x *WorkCommand) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *WorkCommand) GetTemplateVersionID() string {
+	if x != nil {
+		return x.TemplateVersionID
+	}
+	return ""
+}
+
+func (x *WorkCommand) GetExpectedDraftRevision() int64 {
+	if x != nil {
+		return x.ExpectedDraftRevision
+	}
+	return 0
+}
+
+func (x *WorkCommand) GetContent() *structpb.Struct {
+	if x != nil {
+		return x.Content
 	}
 	return nil
 }
 
-func (x *TemplateSelection) GetPage() int32 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
+type BatchView struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	Id                string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Title             string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
+	Status            string                 `protobuf:"bytes,3,opt,name=status,proto3" json:"status,omitempty"`
+	Revision          int64                  `protobuf:"varint,4,opt,name=revision,proto3" json:"revision,omitempty"`
+	CreatorID         string                 `protobuf:"bytes,5,opt,name=creatorID,proto3" json:"creatorID,omitempty"`
+	OwnerID           string                 `protobuf:"bytes,6,opt,name=ownerID,proto3" json:"ownerID,omitempty"`
+	CreatedAt         int64                  `protobuf:"varint,7,opt,name=createdAt,proto3" json:"createdAt,omitempty"`
+	ActivatedAt       int64                  `protobuf:"varint,8,opt,name=activatedAt,proto3" json:"activatedAt,omitempty"`
+	Size              int32                  `protobuf:"varint,9,opt,name=size,proto3" json:"size,omitempty"`
+	Completed         int32                  `protobuf:"varint,10,opt,name=completed,proto3" json:"completed,omitempty"`
+	Cancelled         int32                  `protobuf:"varint,11,opt,name=cancelled,proto3" json:"cancelled,omitempty"`
+	Items             []*WorkItem            `protobuf:"bytes,12,rep,name=items,proto3" json:"items,omitempty"`
+	AllowedActions    []string               `protobuf:"bytes,13,rep,name=allowedActions,proto3" json:"allowedActions,omitempty"`
+	Events            []*TimelineEntry       `protobuf:"bytes,14,rep,name=events,proto3" json:"events,omitempty"`
+	TemplateVersionID string                 `protobuf:"bytes,15,opt,name=templateVersionID,proto3" json:"templateVersionID,omitempty"`
+	FlowStatus        string                 `protobuf:"bytes,16,opt,name=flowStatus,proto3" json:"flowStatus,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
-func (x *TemplateSelection) GetPageSize() int32 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *TemplateSelection) GetEnabled() bool {
-	if x != nil && x.Enabled != nil {
-		return *x.Enabled
-	}
-	return false
-}
-
-// TaskTemplateView 为租户任务模板对外展示视图。
-type TaskTemplateView struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Title         string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
-	Summary       string                 `protobuf:"bytes,4,opt,name=summary,proto3" json:"summary,omitempty"`
-	HandlerRule   string                 `protobuf:"bytes,5,opt,name=handler_rule,json=handlerRule,proto3" json:"handler_rule,omitempty"`
-	ChildRule     string                 `protobuf:"bytes,6,opt,name=child_rule,json=childRule,proto3" json:"child_rule,omitempty"`
-	Enabled       bool                   `protobuf:"varint,7,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *TaskTemplateView) Reset() {
-	*x = TaskTemplateView{}
+func (x *BatchView) Reset() {
+	*x = BatchView{}
 	mi := &file_shared_task_v1_plus_message_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *TaskTemplateView) String() string {
+func (x *BatchView) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*TaskTemplateView) ProtoMessage() {}
+func (*BatchView) ProtoMessage() {}
 
-func (x *TaskTemplateView) ProtoReflect() protoreflect.Message {
+func (x *BatchView) ProtoReflect() protoreflect.Message {
 	mi := &file_shared_task_v1_plus_message_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -1402,83 +1409,146 @@ func (x *TaskTemplateView) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use TaskTemplateView.ProtoReflect.Descriptor instead.
-func (*TaskTemplateView) Descriptor() ([]byte, []int) {
+// Deprecated: Use BatchView.ProtoReflect.Descriptor instead.
+func (*BatchView) Descriptor() ([]byte, []int) {
 	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{15}
 }
 
-func (x *TaskTemplateView) GetId() string {
+func (x *BatchView) GetId() string {
 	if x != nil {
 		return x.Id
 	}
 	return ""
 }
 
-func (x *TaskTemplateView) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-func (x *TaskTemplateView) GetTitle() string {
+func (x *BatchView) GetTitle() string {
 	if x != nil {
 		return x.Title
 	}
 	return ""
 }
 
-func (x *TaskTemplateView) GetSummary() string {
+func (x *BatchView) GetStatus() string {
 	if x != nil {
-		return x.Summary
+		return x.Status
 	}
 	return ""
 }
 
-func (x *TaskTemplateView) GetHandlerRule() string {
+func (x *BatchView) GetRevision() int64 {
 	if x != nil {
-		return x.HandlerRule
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *BatchView) GetCreatorID() string {
+	if x != nil {
+		return x.CreatorID
 	}
 	return ""
 }
 
-func (x *TaskTemplateView) GetChildRule() string {
+func (x *BatchView) GetOwnerID() string {
 	if x != nil {
-		return x.ChildRule
+		return x.OwnerID
 	}
 	return ""
 }
 
-func (x *TaskTemplateView) GetEnabled() bool {
+func (x *BatchView) GetCreatedAt() int64 {
 	if x != nil {
-		return x.Enabled
+		return x.CreatedAt
 	}
-	return false
+	return 0
 }
 
-// TaskTemplates 返回租户任务模板列表及总条数。
-type TaskTemplates struct {
+func (x *BatchView) GetActivatedAt() int64 {
+	if x != nil {
+		return x.ActivatedAt
+	}
+	return 0
+}
+
+func (x *BatchView) GetSize() int32 {
+	if x != nil {
+		return x.Size
+	}
+	return 0
+}
+
+func (x *BatchView) GetCompleted() int32 {
+	if x != nil {
+		return x.Completed
+	}
+	return 0
+}
+
+func (x *BatchView) GetCancelled() int32 {
+	if x != nil {
+		return x.Cancelled
+	}
+	return 0
+}
+
+func (x *BatchView) GetItems() []*WorkItem {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *BatchView) GetAllowedActions() []string {
+	if x != nil {
+		return x.AllowedActions
+	}
+	return nil
+}
+
+func (x *BatchView) GetEvents() []*TimelineEntry {
+	if x != nil {
+		return x.Events
+	}
+	return nil
+}
+
+func (x *BatchView) GetTemplateVersionID() string {
+	if x != nil {
+		return x.TemplateVersionID
+	}
+	return ""
+}
+
+func (x *BatchView) GetFlowStatus() string {
+	if x != nil {
+		return x.FlowStatus
+	}
+	return ""
+}
+
+type BatchPage struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*TaskTemplateView    `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	Count         int64                  `protobuf:"varint,2,opt,name=count,proto3" json:"count,omitempty"`
+	Data          []*BatchView           `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Total         int64                  `protobuf:"varint,2,opt,name=total,proto3" json:"total,omitempty"`
+	NextCursor    string                 `protobuf:"bytes,3,opt,name=nextCursor,proto3" json:"nextCursor,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *TaskTemplates) Reset() {
-	*x = TaskTemplates{}
+func (x *BatchPage) Reset() {
+	*x = BatchPage{}
 	mi := &file_shared_task_v1_plus_message_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *TaskTemplates) String() string {
+func (x *BatchPage) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*TaskTemplates) ProtoMessage() {}
+func (*BatchPage) ProtoMessage() {}
 
-func (x *TaskTemplates) ProtoReflect() protoreflect.Message {
+func (x *BatchPage) ProtoReflect() protoreflect.Message {
 	mi := &file_shared_task_v1_plus_message_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -1490,48 +1560,54 @@ func (x *TaskTemplates) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use TaskTemplates.ProtoReflect.Descriptor instead.
-func (*TaskTemplates) Descriptor() ([]byte, []int) {
+// Deprecated: Use BatchPage.ProtoReflect.Descriptor instead.
+func (*BatchPage) Descriptor() ([]byte, []int) {
 	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{16}
 }
 
-func (x *TaskTemplates) GetData() []*TaskTemplateView {
+func (x *BatchPage) GetData() []*BatchView {
 	if x != nil {
 		return x.Data
 	}
 	return nil
 }
 
-func (x *TaskTemplates) GetCount() int64 {
+func (x *BatchPage) GetTotal() int64 {
 	if x != nil {
-		return x.Count
+		return x.Total
 	}
 	return 0
 }
 
-// TaskRestore 请求根据已确认的中央删除归档记录 ID 列表与用途说明执行原主键恢复。
-type TaskRestore struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	RecordIds     []string               `protobuf:"bytes,1,rep,name=record_ids,json=recordIds,proto3" json:"record_ids,omitempty"`
-	Purpose       string                 `protobuf:"bytes,2,opt,name=purpose,proto3" json:"purpose,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+func (x *BatchPage) GetNextCursor() string {
+	if x != nil {
+		return x.NextCursor
+	}
+	return ""
 }
 
-func (x *TaskRestore) Reset() {
-	*x = TaskRestore{}
+type Target struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	TaskID           string                 `protobuf:"bytes,1,opt,name=taskID,proto3" json:"taskID,omitempty"`
+	ExpectedRevision int64                  `protobuf:"varint,2,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *Target) Reset() {
+	*x = Target{}
 	mi := &file_shared_task_v1_plus_message_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *TaskRestore) String() string {
+func (x *Target) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*TaskRestore) ProtoMessage() {}
+func (*Target) ProtoMessage() {}
 
-func (x *TaskRestore) ProtoReflect() protoreflect.Message {
+func (x *Target) ProtoReflect() protoreflect.Message {
 	mi := &file_shared_task_v1_plus_message_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -1543,215 +1619,1059 @@ func (x *TaskRestore) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use TaskRestore.ProtoReflect.Descriptor instead.
-func (*TaskRestore) Descriptor() ([]byte, []int) {
+// Deprecated: Use Target.ProtoReflect.Descriptor instead.
+func (*Target) Descriptor() ([]byte, []int) {
 	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{17}
 }
 
-func (x *TaskRestore) GetRecordIds() []string {
+func (x *Target) GetTaskID() string {
 	if x != nil {
-		return x.RecordIds
+		return x.TaskID
+	}
+	return ""
+}
+
+func (x *Target) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+// Govern targets 按明确选中的事项精确执行，原因归入治理履历。
+type Govern struct {
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	BatchID               string                 `protobuf:"bytes,1,opt,name=batchID,proto3" json:"batchID,omitempty"`
+	CommandID             string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	ExpectedBatchRevision int64                  `protobuf:"varint,3,opt,name=expectedBatchRevision,proto3" json:"expectedBatchRevision,omitempty"`
+	Targets               []*Target              `protobuf:"bytes,4,rep,name=targets,proto3" json:"targets,omitempty"`
+	Reason                string                 `protobuf:"bytes,5,opt,name=reason,proto3" json:"reason,omitempty"`
+	Recipient             *Account               `protobuf:"bytes,6,opt,name=recipient,proto3" json:"recipient,omitempty"`
+	OwnerID               string                 `protobuf:"bytes,7,opt,name=ownerID,proto3" json:"ownerID,omitempty"`
+	Priority              string                 `protobuf:"bytes,8,opt,name=priority,proto3" json:"priority,omitempty"`
+	DueAt                 *int64                 `protobuf:"varint,9,opt,name=dueAt,proto3,oneof" json:"dueAt,omitempty"`
+	DueDate               string                 `protobuf:"bytes,10,opt,name=dueDate,proto3" json:"dueDate,omitempty"`
+	TimeZone              string                 `protobuf:"bytes,11,opt,name=timeZone,proto3" json:"timeZone,omitempty"`
+	FlowRunID             string                 `protobuf:"bytes,12,opt,name=flowRunID,proto3" json:"flowRunID,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
+}
+
+func (x *Govern) Reset() {
+	*x = Govern{}
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Govern) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Govern) ProtoMessage() {}
+
+func (x *Govern) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Govern.ProtoReflect.Descriptor instead.
+func (*Govern) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *Govern) GetBatchID() string {
+	if x != nil {
+		return x.BatchID
+	}
+	return ""
+}
+
+func (x *Govern) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *Govern) GetExpectedBatchRevision() int64 {
+	if x != nil {
+		return x.ExpectedBatchRevision
+	}
+	return 0
+}
+
+func (x *Govern) GetTargets() []*Target {
+	if x != nil {
+		return x.Targets
 	}
 	return nil
 }
 
-func (x *TaskRestore) GetPurpose() string {
+func (x *Govern) GetReason() string {
 	if x != nil {
-		return x.Purpose
+		return x.Reason
 	}
 	return ""
+}
+
+func (x *Govern) GetRecipient() *Account {
+	if x != nil {
+		return x.Recipient
+	}
+	return nil
+}
+
+func (x *Govern) GetOwnerID() string {
+	if x != nil {
+		return x.OwnerID
+	}
+	return ""
+}
+
+func (x *Govern) GetPriority() string {
+	if x != nil {
+		return x.Priority
+	}
+	return ""
+}
+
+func (x *Govern) GetDueAt() int64 {
+	if x != nil && x.DueAt != nil {
+		return *x.DueAt
+	}
+	return 0
+}
+
+func (x *Govern) GetDueDate() string {
+	if x != nil {
+		return x.DueDate
+	}
+	return ""
+}
+
+func (x *Govern) GetTimeZone() string {
+	if x != nil {
+		return x.TimeZone
+	}
+	return ""
+}
+
+func (x *Govern) GetFlowRunID() string {
+	if x != nil {
+		return x.FlowRunID
+	}
+	return ""
+}
+
+type FlowOption struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Phase               string                 `protobuf:"bytes,1,opt,name=phase,proto3" json:"phase,omitempty"`
+	DefinitionVersionID string                 `protobuf:"bytes,2,opt,name=definitionVersionID,proto3" json:"definitionVersionID,omitempty"`
+	ContentHash         string                 `protobuf:"bytes,3,opt,name=contentHash,proto3" json:"contentHash,omitempty"`
+	Title               string                 `protobuf:"bytes,4,opt,name=title,proto3" json:"title,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *FlowOption) Reset() {
+	*x = FlowOption{}
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FlowOption) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FlowOption) ProtoMessage() {}
+
+func (x *FlowOption) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FlowOption.ProtoReflect.Descriptor instead.
+func (*FlowOption) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *FlowOption) GetPhase() string {
+	if x != nil {
+		return x.Phase
+	}
+	return ""
+}
+
+func (x *FlowOption) GetDefinitionVersionID() string {
+	if x != nil {
+		return x.DefinitionVersionID
+	}
+	return ""
+}
+
+func (x *FlowOption) GetContentHash() string {
+	if x != nil {
+		return x.ContentHash
+	}
+	return ""
+}
+
+func (x *FlowOption) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+type FlowOptions struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*FlowOption          `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FlowOptions) Reset() {
+	*x = FlowOptions{}
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FlowOptions) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FlowOptions) ProtoMessage() {}
+
+func (x *FlowOptions) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FlowOptions.ProtoReflect.Descriptor instead.
+func (*FlowOptions) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *FlowOptions) GetData() []*FlowOption {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type FlowView struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Phase         string                 `protobuf:"bytes,2,opt,name=phase,proto3" json:"phase,omitempty"`
+	Status        string                 `protobuf:"bytes,3,opt,name=status,proto3" json:"status,omitempty"`
+	TaskID        string                 `protobuf:"bytes,4,opt,name=taskID,proto3" json:"taskID,omitempty"`
+	Round         int64                  `protobuf:"varint,5,opt,name=round,proto3" json:"round,omitempty"`
+	Attempt       int32                  `protobuf:"varint,6,opt,name=attempt,proto3" json:"attempt,omitempty"`
+	ErrorCode     string                 `protobuf:"bytes,7,opt,name=errorCode,proto3" json:"errorCode,omitempty"`
+	CreatedAt     int64                  `protobuf:"varint,8,opt,name=createdAt,proto3" json:"createdAt,omitempty"`
+	BatchID       string                 `protobuf:"bytes,9,opt,name=batchID,proto3" json:"batchID,omitempty"`
+	ReceiptID     string                 `protobuf:"bytes,10,opt,name=receiptID,proto3" json:"receiptID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FlowView) Reset() {
+	*x = FlowView{}
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FlowView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FlowView) ProtoMessage() {}
+
+func (x *FlowView) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FlowView.ProtoReflect.Descriptor instead.
+func (*FlowView) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *FlowView) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *FlowView) GetPhase() string {
+	if x != nil {
+		return x.Phase
+	}
+	return ""
+}
+
+func (x *FlowView) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *FlowView) GetTaskID() string {
+	if x != nil {
+		return x.TaskID
+	}
+	return ""
+}
+
+func (x *FlowView) GetRound() int64 {
+	if x != nil {
+		return x.Round
+	}
+	return 0
+}
+
+func (x *FlowView) GetAttempt() int32 {
+	if x != nil {
+		return x.Attempt
+	}
+	return 0
+}
+
+func (x *FlowView) GetErrorCode() string {
+	if x != nil {
+		return x.ErrorCode
+	}
+	return ""
+}
+
+func (x *FlowView) GetCreatedAt() int64 {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return 0
+}
+
+func (x *FlowView) GetBatchID() string {
+	if x != nil {
+		return x.BatchID
+	}
+	return ""
+}
+
+func (x *FlowView) GetReceiptID() string {
+	if x != nil {
+		return x.ReceiptID
+	}
+	return ""
+}
+
+type FlowHistory struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*FlowView            `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FlowHistory) Reset() {
+	*x = FlowHistory{}
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FlowHistory) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FlowHistory) ProtoMessage() {}
+
+func (x *FlowHistory) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FlowHistory.ProtoReflect.Descriptor instead.
+func (*FlowHistory) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *FlowHistory) GetData() []*FlowView {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type ArchiveKey struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ArchiveID     string                 `protobuf:"bytes,1,opt,name=archiveID,proto3" json:"archiveID,omitempty"`
+	CommandID     string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ArchiveKey) Reset() {
+	*x = ArchiveKey{}
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ArchiveKey) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ArchiveKey) ProtoMessage() {}
+
+func (x *ArchiveKey) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ArchiveKey.ProtoReflect.Descriptor instead.
+func (*ArchiveKey) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *ArchiveKey) GetArchiveID() string {
+	if x != nil {
+		return x.ArchiveID
+	}
+	return ""
+}
+
+func (x *ArchiveKey) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+type TemplateKey struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TemplateKey) Reset() {
+	*x = TemplateKey{}
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TemplateKey) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TemplateKey) ProtoMessage() {}
+
+func (x *TemplateKey) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TemplateKey.ProtoReflect.Descriptor instead.
+func (*TemplateKey) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *TemplateKey) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type NoFilter struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *NoFilter) Reset() {
+	*x = NoFilter{}
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NoFilter) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NoFilter) ProtoMessage() {}
+
+func (x *NoFilter) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NoFilter.ProtoReflect.Descriptor instead.
+func (*NoFilter) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{25}
+}
+
+// TemplateVisibility 独立于版本正文，只有官方租户可向其他租户开放。
+type TemplateVisibility struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Id              string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	VisibilityScope string                 `protobuf:"bytes,2,opt,name=visibilityScope,proto3" json:"visibilityScope,omitempty"`
+	VisibleTenants  []string               `protobuf:"bytes,3,rep,name=visibleTenants,proto3" json:"visibleTenants,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *TemplateVisibility) Reset() {
+	*x = TemplateVisibility{}
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TemplateVisibility) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TemplateVisibility) ProtoMessage() {}
+
+func (x *TemplateVisibility) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TemplateVisibility.ProtoReflect.Descriptor instead.
+func (*TemplateVisibility) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *TemplateVisibility) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *TemplateVisibility) GetVisibilityScope() string {
+	if x != nil {
+		return x.VisibilityScope
+	}
+	return ""
+}
+
+func (x *TemplateVisibility) GetVisibleTenants() []string {
+	if x != nil {
+		return x.VisibleTenants
+	}
+	return nil
+}
+
+// TemplateOption 仅展示当前可用版的派发信息，不包含草稿、受众、操作人或自动化定义。
+type TemplateOption struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	Id                string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name              string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	TenantID          string                 `protobuf:"bytes,3,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	TemplateVersionID string                 `protobuf:"bytes,4,opt,name=templateVersionID,proto3" json:"templateVersionID,omitempty"`
+	Revision          int64                  `protobuf:"varint,5,opt,name=revision,proto3" json:"revision,omitempty"`
+	Title             string                 `protobuf:"bytes,6,opt,name=title,proto3" json:"title,omitempty"`
+	Description       string                 `protobuf:"bytes,7,opt,name=description,proto3" json:"description,omitempty"`
+	Priority          string                 `protobuf:"bytes,8,opt,name=priority,proto3" json:"priority,omitempty"`
+	HasForm           bool                   `protobuf:"varint,9,opt,name=hasForm,proto3" json:"hasForm,omitempty"`
+	HasPrepare        bool                   `protobuf:"varint,10,opt,name=hasPrepare,proto3" json:"hasPrepare,omitempty"`
+	HasAfter          bool                   `protobuf:"varint,11,opt,name=hasAfter,proto3" json:"hasAfter,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *TemplateOption) Reset() {
+	*x = TemplateOption{}
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TemplateOption) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TemplateOption) ProtoMessage() {}
+
+func (x *TemplateOption) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TemplateOption.ProtoReflect.Descriptor instead.
+func (*TemplateOption) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *TemplateOption) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *TemplateOption) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *TemplateOption) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *TemplateOption) GetTemplateVersionID() string {
+	if x != nil {
+		return x.TemplateVersionID
+	}
+	return ""
+}
+
+func (x *TemplateOption) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *TemplateOption) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *TemplateOption) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
+func (x *TemplateOption) GetPriority() string {
+	if x != nil {
+		return x.Priority
+	}
+	return ""
+}
+
+func (x *TemplateOption) GetHasForm() bool {
+	if x != nil {
+		return x.HasForm
+	}
+	return false
+}
+
+func (x *TemplateOption) GetHasPrepare() bool {
+	if x != nil {
+		return x.HasPrepare
+	}
+	return false
+}
+
+func (x *TemplateOption) GetHasAfter() bool {
+	if x != nil {
+		return x.HasAfter
+	}
+	return false
+}
+
+type TemplateOptions struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*TemplateOption      `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	NextCursor    string                 `protobuf:"bytes,2,opt,name=nextCursor,proto3" json:"nextCursor,omitempty"`
+	Total         int64                  `protobuf:"varint,3,opt,name=total,proto3" json:"total,omitempty"`
+	CanShare      bool                   `protobuf:"varint,4,opt,name=canShare,proto3" json:"canShare,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TemplateOptions) Reset() {
+	*x = TemplateOptions{}
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TemplateOptions) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TemplateOptions) ProtoMessage() {}
+
+func (x *TemplateOptions) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_task_v1_plus_message_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TemplateOptions.ProtoReflect.Descriptor instead.
+func (*TemplateOptions) Descriptor() ([]byte, []int) {
+	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *TemplateOptions) GetData() []*TemplateOption {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *TemplateOptions) GetNextCursor() string {
+	if x != nil {
+		return x.NextCursor
+	}
+	return ""
+}
+
+func (x *TemplateOptions) GetTotal() int64 {
+	if x != nil {
+		return x.Total
+	}
+	return 0
+}
+
+func (x *TemplateOptions) GetCanShare() bool {
+	if x != nil {
+		return x.CanShare
+	}
+	return false
 }
 
 var File_shared_task_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_task_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
-	"!shared/task/v1/plus_message.proto\x12\x0fapi.shared.task\x1a\x1bapicommon/v1/biz_call.proto\x1a\x1fapicommon/v1/cross_tenant.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\"\x80\x06\n" +
-	"\bTaskNode\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\x02id\x12\x1e\n" +
-	"\x05title\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\xff\x03R\x05title\x12\"\n" +
-	"\asummary\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\x80\x10R\asummary\x12L\n" +
-	"\bhandlers\x18\x04 \x03(\v2&.api.apicommon.CrossTenantStaffRequestB\b\xbaH\x05\x92\x01\x02\x10dR\bhandlers\x12:\n" +
-	"\fhandler_rule\x18\x05 \x01(\tB\x17\xbaH\x14r\x12R\x00R\x03anyR\x03allR\x04noneR\vhandlerRule\x126\n" +
+	"!shared/task/v1/plus_message.proto\x12\x0fapi.shared.task\x1a\x1bapicommon/v1/biz_call.proto\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\"u\n" +
+	"\aAccount\x12%\n" +
+	"\btenantID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\btenantID\x12(\n" +
+	"\x04type\x18\x02 \x01(\tB\x14\xbaH\x11r\x0fR\x05staffR\x06memberR\x04type\x12\x19\n" +
+	"\x02id\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\"\x9f\x01\n" +
+	"\tSourceKey\x122\n" +
+	"\x04call\x18\x01 \x01(\v2\x16.api.apicommon.BizCallB\x06\xbaH\x03\xc8\x01\x01R\x04call\x125\n" +
+	"\x10responsibilityID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\x10responsibilityID\x12'\n" +
 	"\n" +
-	"child_rule\x18\x06 \x01(\tB\x17\xbaH\x14r\x12R\x00R\x03anyR\x03allR\x04noneR\tchildRule\x12?\n" +
-	"\bchildren\x18\a \x03(\v2\x19.api.shared.task.TaskNodeB\b\xbaH\x05\x92\x01\x02\x10dR\bchildren\x122\n" +
-	"\bbusiness\x18\b \x01(\v2\x16.api.apicommon.BizCallR\bbusiness\x12&\n" +
+	"generation\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\n" +
+	"generation\"H\n" +
 	"\n" +
-	"start_time\x18\t \x01(\x03B\a\xbaH\x04\"\x02(\x00R\tstartTime\x12\"\n" +
-	"\bend_time\x18\n" +
-	" \x01(\x03B\a\xbaH\x04\"\x02(\x00R\aendTime\x12 \n" +
-	"\x06remark\x18\v \x01(\tB\b\xbaH\x05r\x03(\xff\aR\x06remark\x12-\n" +
-	"\x05extra\x18\f \x01(\v2\x17.google.protobuf.StructR\x05extra\x12`\n" +
+	"SourceKeys\x12:\n" +
+	"\x04keys\x18\x01 \x03(\v2\x1a.api.shared.task.SourceKeyB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\x04keys\"\x97\x04\n" +
 	"\n" +
-	"title_i18n\x18\r \x03(\v2(.api.shared.task.TaskNode.TitleI18nEntryB\x17\xbaH\x14\x9a\x01\x11\x10 \"\x06r\x04 \x01(\x10*\x05r\x03(\xff\x03R\ttitleI18n\x12#\n" +
-	"\btemplate\x18\x0e \x01(\tB\a\xbaH\x04r\x02(?R\btemplate\x1a<\n" +
-	"\x0eTitleI18nEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"r\n" +
-	"\x0fDispatchRequest\x12(\n" +
+	"SourceTodo\x124\n" +
+	"\x03key\x18\x01 \x01(\v2\x1a.api.shared.task.SourceKeyB\x06\xbaH\x03\xc8\x01\x01R\x03key\x12#\n" +
+	"\aeventID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\aeventID\x12/\n" +
+	"\x0esourceRevision\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x0esourceRevision\x12>\n" +
+	"\trecipient\x18\x04 \x01(\v2\x18.api.shared.task.AccountB\x06\xbaH\x03\xc8\x01\x01R\trecipient\x128\n" +
+	"\ridentityCodes\x18\x05 \x03(\tB\x12\xbaH\x0f\x92\x01\f\x10@\x18\x01\"\x06r\x04 \x01(?R\ridentityCodes\x12%\n" +
+	"\tversionID\x18\x06 \x01(\tB\a\xbaH\x04r\x02(?R\tversionID\x12X\n" +
+	"\x06status\x18\a \x01(\tB@\xbaH=r;R\apendingR\tcompletedR\tcancelledR\arevokedR\aexpiredR\bunneededR\x06status\x12\x1a\n" +
+	"\bstartsAt\x18\b \x01(\x03R\bstartsAt\x12\x14\n" +
+	"\x05dueAt\x18\t \x01(\x03R\x05dueAt\x12 \n" +
+	"\vcompletedAt\x18\n" +
+	" \x01(\x03R\vcompletedAt\x12.\n" +
+	"\x05actor\x18\v \x01(\v2\x18.api.shared.task.AccountR\x05actor\"\xd7\x01\n" +
+	"\rSourceReceipt\x12\x16\n" +
+	"\x06taskID\x18\x01 \x01(\tR\x06taskID\x12\x16\n" +
+	"\x06status\x18\x02 \x01(\tR\x06status\x12\x1e\n" +
 	"\n" +
-	"command_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\tcommandId\x125\n" +
-	"\x04task\x18\x02 \x01(\v2\x19.api.shared.task.TaskNodeB\x06\xbaH\x03\xc8\x01\x01R\x04task\"\xbe\x01\n" +
-	"\x11AcceptTaskRequest\x12(\n" +
+	"generation\x18\x03 \x01(\x03R\n" +
+	"generation\x12&\n" +
+	"\x0esourceRevision\x18\x04 \x01(\x03R\x0esourceRevision\x12\x1a\n" +
+	"\breplayed\x18\x05 \x01(\bR\breplayed\x12\x18\n" +
+	"\amissing\x18\x06 \x01(\bR\amissing\x12\x18\n" +
+	"\aeventID\x18\a \x01(\tR\aeventID\"D\n" +
+	"\x0eSourceReceipts\x122\n" +
+	"\x04data\x18\x01 \x03(\v2\x1e.api.shared.task.SourceReceiptR\x04data\"%\n" +
+	"\bIdentify\x12\x19\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x02id\"\xa9\x02\n" +
 	"\n" +
-	"command_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\tcommandId\x125\n" +
-	"\x04task\x18\x02 \x01(\v2\x19.api.shared.task.TaskNodeB\x06\xbaH\x03\xc8\x01\x01R\x04task\x12H\n" +
-	"\acreator\x18\x03 \x01(\v2&.api.apicommon.CrossTenantStaffRequestB\x06\xbaH\x03\xc8\x01\x01R\acreator\"\xd8\x01\n" +
-	"\x11TreeChangeRequest\x12\"\n" +
-	"\atask_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x06taskId\x124\n" +
-	"\x11expected_revision\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x10expectedRevision\x12?\n" +
-	"\bchildren\x18\x03 \x03(\v2\x19.api.shared.task.TaskNodeB\b\xbaH\x05\x92\x01\x02\x10dR\bchildren\x12(\n" +
+	"PageFilter\x12 \n" +
+	"\x06cursor\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\x80\x04R\x06cursor\x12%\n" +
+	"\bpageSize\x18\x02 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12\x1d\n" +
+	"\x05scope\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x05scope\x12#\n" +
+	"\bpriority\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x0fR\bpriority\x12!\n" +
+	"\aservice\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x7fR\aservice\x12\x18\n" +
+	"\aoverdue\x18\x06 \x01(\bR\aoverdue\x12\x18\n" +
+	"\adueFrom\x18\a \x01(\x03R\adueFrom\x12\x14\n" +
+	"\x05dueTo\x18\b \x01(\x03R\x05dueTo\x12!\n" +
+	"\akeyword\x18\t \x01(\tB\a\xbaH\x04r\x02\x18@R\akeyword\"\xd9\x03\n" +
+	"\fIssueRequest\x12'\n" +
+	"\tcommandID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\tcommandID\x12D\n" +
 	"\n" +
-	"command_id\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\tcommandId\"\xc0\x04\n" +
-	"\rTaskSelection\x12 \n" +
-	"\atask_id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\x06taskId\x12\"\n" +
-	"\x03ids\x18\x02 \x03(\tB\x10\xbaH\r\x92\x01\n" +
-	"\x10d\"\x06r\x04 \x01(?R\x03ids\x12+\n" +
-	"\broot_ids\x18\x03 \x03(\tB\x10\xbaH\r\x92\x01\n" +
-	"\x10d\"\x06r\x04 \x01(?R\arootIds\x12-\n" +
+	"recipients\x18\x02 \x03(\v2\x18.api.shared.task.AccountB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x10dR\n" +
+	"recipients\x128\n" +
+	"\ridentityCodes\x18\x03 \x03(\tB\x12\xbaH\x0f\x92\x01\f\x10@\x18\x01\"\x06r\x04 \x01(?R\ridentityCodes\x125\n" +
+	"\x11templateVersionID\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x11templateVersionID\x12\x1e\n" +
+	"\x05title\x18\x05 \x01(\tB\b\xbaH\x05r\x03(\xff\x03R\x05title\x12*\n" +
+	"\vdescription\x18\x06 \x01(\tB\b\xbaH\x05r\x03(\x80 R\vdescription\x12#\n" +
+	"\bpriority\x18\a \x01(\tB\a\xbaH\x04r\x02(\x0fR\bpriority\x12\x1a\n" +
+	"\bstartsAt\x18\b \x01(\x03R\bstartsAt\x12\x14\n" +
+	"\x05dueAt\x18\t \x01(\x03R\x05dueAt\x12!\n" +
+	"\adueDate\x18\n" +
+	" \x01(\tB\a\xbaH\x04r\x02\x18\n" +
+	"R\adueDate\x12#\n" +
+	"\btimeZone\x18\v \x01(\tB\a\xbaH\x04r\x02\x18?R\btimeZone\"\x9d\x01\n" +
+	"\tSourceRef\x12\x18\n" +
+	"\aservice\x18\x01 \x01(\tR\aservice\x12\x16\n" +
+	"\x06action\x18\x02 \x01(\tR\x06action\x12\x14\n" +
+	"\x05bizID\x18\x03 \x01(\tR\x05bizID\x12*\n" +
+	"\x10responsibilityID\x18\x04 \x01(\tR\x10responsibilityID\x12\x1c\n" +
+	"\tversionID\x18\x05 \x01(\tR\tversionID\"\x9d\x01\n" +
+	"\rTimelineEntry\x12\x16\n" +
+	"\x06action\x18\x01 \x01(\tR\x06action\x12\x0e\n" +
+	"\x02at\x18\x02 \x01(\x03R\x02at\x12\x14\n" +
+	"\x05round\x18\x03 \x01(\x03R\x05round\x12\x16\n" +
+	"\x06reason\x18\x04 \x01(\tR\x06reason\x12\x18\n" +
+	"\aactorID\x18\x05 \x01(\tR\aactorID\x12\x1c\n" +
+	"\tactorType\x18\x06 \x01(\tR\tactorType\"\xf8\a\n" +
+	"\bWorkItem\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
+	"\x06taskID\x18\x02 \x01(\tR\x06taskID\x12\x18\n" +
+	"\abatchID\x18\x03 \x01(\tR\abatchID\x12\x14\n" +
+	"\x05title\x18\x04 \x01(\tR\x05title\x12 \n" +
+	"\vdescription\x18\x05 \x01(\tR\vdescription\x12\x1a\n" +
+	"\bpriority\x18\x06 \x01(\tR\bpriority\x12\x1a\n" +
+	"\bstartsAt\x18\a \x01(\x03R\bstartsAt\x12\x14\n" +
+	"\x05dueAt\x18\b \x01(\x03R\x05dueAt\x12\x16\n" +
+	"\x06status\x18\t \x01(\tR\x06status\x12\x14\n" +
+	"\x05round\x18\n" +
+	" \x01(\x03R\x05round\x12\x1a\n" +
+	"\brevision\x18\v \x01(\x03R\brevision\x12\"\n" +
+	"\ftaskRevision\x18\f \x01(\x03R\ftaskRevision\x12,\n" +
+	"\x11templateVersionID\x18\r \x01(\tR\x11templateVersionID\x127\n" +
 	"\n" +
-	"parent_ids\x18\x04 \x03(\tB\x0e\xbaH\v\x92\x01\b\x10d\"\x04r\x02(?R\tparentIds\x122\n" +
-	"\bbusiness\x18\x05 \x01(\v2\x16.api.apicommon.BizCallR\bbusiness\x12\x1f\n" +
-	"\x06status\x18\x06 \x01(\tB\a\xbaH\x04r\x02(\x10R\x06status\x12(\n" +
-	"\vdispatch_id\x18\a \x01(\tB\a\xbaH\x04r\x02(?R\n" +
-	"dispatchId\x12\x1f\n" +
-	"\x04page\x18\b \x01(\x05B\v\xbaH\b\x1a\x06\x18\xc0\x84=(\x00R\x04page\x12'\n" +
-	"\tpage_size\x18\t \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xe8\a(\x00R\bpageSize\x12L\n" +
-	"\bhandlers\x18\n" +
-	" \x03(\v2&.api.apicommon.CrossTenantStaffRequestB\b\xbaH\x05\x92\x01\x02\x10dR\bhandlers\x12+\n" +
+	"formSchema\x18\x0e \x01(\v2\x17.google.protobuf.StructR\n" +
+	"formSchema\x121\n" +
+	"\acontent\x18\x0f \x01(\v2\x17.google.protobuf.StructR\acontent\x12$\n" +
+	"\rdraftRevision\x18\x10 \x01(\x03R\rdraftRevision\x12 \n" +
+	"\vcompletedAt\x18\x11 \x01(\x03R\vcompletedAt\x12\x16\n" +
+	"\x06readAt\x18\x12 \x01(\x03R\x06readAt\x12\x18\n" +
+	"\aoverdue\x18\x13 \x01(\bR\aoverdue\x122\n" +
+	"\x06source\x18\x14 \x01(\v2\x1a.api.shared.task.SourceRefR\x06source\x12&\n" +
+	"\x0eallowedActions\x18\x15 \x03(\tR\x0eallowedActions\x126\n" +
+	"\x06events\x18\x16 \x03(\v2\x1e.api.shared.task.TimelineEntryR\x06events\x126\n" +
+	"\trecipient\x18\x17 \x01(\v2\x18.api.shared.task.AccountR\trecipient\x12$\n" +
+	"\ridentityCodes\x18\x18 \x03(\tR\ridentityCodes\x12\x18\n" +
+	"\adueDate\x18\x19 \x01(\tR\adueDate\x12\x1a\n" +
+	"\btimeZone\x18\x1a \x01(\tR\btimeZone\x12\x1c\n" +
+	"\treceiptID\x18\x1b \x01(\tR\treceiptID\x12\x1e\n" +
 	"\n" +
-	"start_from\x18\v \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x00R\tstartFrom\x88\x01\x01\x12+\n" +
+	"flowStatus\x18\x1c \x01(\tR\n" +
+	"flowStatus\x12\x1e\n" +
 	"\n" +
-	"end_before\x18\f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x01R\tendBefore\x88\x01\x01B\r\n" +
-	"\v_start_fromB\r\n" +
-	"\v_end_before\"-\n" +
-	"\aTaskKey\x12\"\n" +
-	"\atask_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x06taskId\"z\n" +
-	"\vTaskCommand\x12\"\n" +
-	"\atask_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x06taskId\x12(\n" +
+	"taskStatus\x18\x1d \x01(\tR\n" +
+	"taskStatus\x12\x1c\n" +
+	"\tstartedAt\x18\x1e \x01(\x03R\tstartedAt\"o\n" +
+	"\bWorkList\x12-\n" +
+	"\x04data\x18\x01 \x03(\v2\x19.api.shared.task.WorkItemR\x04data\x12\x14\n" +
+	"\x05total\x18\x02 \x01(\x03R\x05total\x12\x1e\n" +
 	"\n" +
-	"command_id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\tcommandId\x12\x1d\n" +
-	"\x05round\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x05round\"\xb4\x03\n" +
-	"\bTaskEdit\x12\"\n" +
-	"\atask_id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x06taskId\x124\n" +
-	"\x11expected_revision\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x10expectedRevision\x12%\n" +
-	"\x05title\x18\x03 \x01(\tB\n" +
-	"\xbaH\ar\x05 \x01(\xff\x03H\x00R\x05title\x88\x01\x01\x12'\n" +
-	"\asummary\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\x80\x10H\x01R\asummary\x88\x01\x01\x12+\n" +
+	"nextCursor\x18\x03 \x01(\tR\n" +
+	"nextCursor\"!\n" +
+	"\tWorkCount\x12\x14\n" +
+	"\x05total\x18\x01 \x01(\x03R\x05total\"\xce\x02\n" +
+	"\vWorkCommand\x12\x19\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\x12'\n" +
+	"\tcommandID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\tcommandID\x12\x1d\n" +
+	"\x05round\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x05round\x123\n" +
+	"\x10expectedRevision\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x10expectedRevision\x125\n" +
+	"\x11templateVersionID\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x11templateVersionID\x12=\n" +
+	"\x15expectedDraftRevision\x18\x06 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x15expectedDraftRevision\x121\n" +
+	"\acontent\x18\a \x01(\v2\x17.google.protobuf.StructR\acontent\"\x8c\x04\n" +
+	"\tBatchView\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
+	"\x05title\x18\x02 \x01(\tR\x05title\x12\x16\n" +
+	"\x06status\x18\x03 \x01(\tR\x06status\x12\x1a\n" +
+	"\brevision\x18\x04 \x01(\x03R\brevision\x12\x1c\n" +
+	"\tcreatorID\x18\x05 \x01(\tR\tcreatorID\x12\x18\n" +
+	"\aownerID\x18\x06 \x01(\tR\aownerID\x12\x1c\n" +
+	"\tcreatedAt\x18\a \x01(\x03R\tcreatedAt\x12 \n" +
+	"\vactivatedAt\x18\b \x01(\x03R\vactivatedAt\x12\x12\n" +
+	"\x04size\x18\t \x01(\x05R\x04size\x12\x1c\n" +
+	"\tcompleted\x18\n" +
+	" \x01(\x05R\tcompleted\x12\x1c\n" +
+	"\tcancelled\x18\v \x01(\x05R\tcancelled\x12/\n" +
+	"\x05items\x18\f \x03(\v2\x19.api.shared.task.WorkItemR\x05items\x12&\n" +
+	"\x0eallowedActions\x18\r \x03(\tR\x0eallowedActions\x126\n" +
+	"\x06events\x18\x0e \x03(\v2\x1e.api.shared.task.TimelineEntryR\x06events\x12,\n" +
+	"\x11templateVersionID\x18\x0f \x01(\tR\x11templateVersionID\x12\x1e\n" +
 	"\n" +
-	"start_time\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x02R\tstartTime\x88\x01\x01\x12'\n" +
-	"\bend_time\x18\x06 \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x03R\aendTime\x88\x01\x01\x12L\n" +
-	"\bhandlers\x18\a \x03(\v2&.api.apicommon.CrossTenantStaffRequestB\b\xbaH\x05\x92\x01\x02\x10dR\bhandlers\x12(\n" +
+	"flowStatus\x18\x10 \x01(\tR\n" +
+	"flowStatus\"q\n" +
+	"\tBatchPage\x12.\n" +
+	"\x04data\x18\x01 \x03(\v2\x1a.api.shared.task.BatchViewR\x04data\x12\x14\n" +
+	"\x05total\x18\x02 \x01(\x03R\x05total\x12\x1e\n" +
 	"\n" +
-	"command_id\x18\b \x01(\tB\t\xbaH\x06r\x04 \x01(?R\tcommandIdB\b\n" +
-	"\x06_titleB\n" +
+	"nextCursor\x18\x03 \x01(\tR\n" +
+	"nextCursor\"`\n" +
+	"\x06Target\x12!\n" +
+	"\x06taskID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x06taskID\x123\n" +
+	"\x10expectedRevision\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x10expectedRevision\"\x88\x04\n" +
+	"\x06Govern\x12#\n" +
+	"\abatchID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\abatchID\x12'\n" +
+	"\tcommandID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\tcommandID\x12=\n" +
+	"\x15expectedBatchRevision\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x15expectedBatchRevision\x12;\n" +
+	"\atargets\x18\x04 \x03(\v2\x17.api.shared.task.TargetB\b\xbaH\x05\x92\x01\x02\x10dR\atargets\x12 \n" +
+	"\x06reason\x18\x05 \x01(\tB\b\xbaH\x05r\x03(\xff\x03R\x06reason\x126\n" +
+	"\trecipient\x18\x06 \x01(\v2\x18.api.shared.task.AccountR\trecipient\x12!\n" +
+	"\aownerID\x18\a \x01(\tB\a\xbaH\x04r\x02(\x0fR\aownerID\x12#\n" +
+	"\bpriority\x18\b \x01(\tB\a\xbaH\x04r\x02(\x0fR\bpriority\x12\x19\n" +
+	"\x05dueAt\x18\t \x01(\x03H\x00R\x05dueAt\x88\x01\x01\x12!\n" +
+	"\adueDate\x18\n" +
+	" \x01(\tB\a\xbaH\x04r\x02\x18\n" +
+	"R\adueDate\x12#\n" +
+	"\btimeZone\x18\v \x01(\tB\a\xbaH\x04r\x02\x18?R\btimeZone\x12%\n" +
+	"\tflowRunID\x18\f \x01(\tB\a\xbaH\x04r\x02(\x0fR\tflowRunIDB\b\n" +
+	"\x06_dueAt\"\x8c\x01\n" +
 	"\n" +
-	"\b_summaryB\r\n" +
-	"\v_start_timeB\v\n" +
-	"\t_end_time\"=\n" +
+	"FlowOption\x12\x14\n" +
+	"\x05phase\x18\x01 \x01(\tR\x05phase\x120\n" +
+	"\x13definitionVersionID\x18\x02 \x01(\tR\x13definitionVersionID\x12 \n" +
+	"\vcontentHash\x18\x03 \x01(\tR\vcontentHash\x12\x14\n" +
+	"\x05title\x18\x04 \x01(\tR\x05title\">\n" +
+	"\vFlowOptions\x12/\n" +
+	"\x04data\x18\x01 \x03(\v2\x1b.api.shared.task.FlowOptionR\x04data\"\x84\x02\n" +
+	"\bFlowView\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
+	"\x05phase\x18\x02 \x01(\tR\x05phase\x12\x16\n" +
+	"\x06status\x18\x03 \x01(\tR\x06status\x12\x16\n" +
+	"\x06taskID\x18\x04 \x01(\tR\x06taskID\x12\x14\n" +
+	"\x05round\x18\x05 \x01(\x03R\x05round\x12\x18\n" +
+	"\aattempt\x18\x06 \x01(\x05R\aattempt\x12\x1c\n" +
+	"\terrorCode\x18\a \x01(\tR\terrorCode\x12\x1c\n" +
+	"\tcreatedAt\x18\b \x01(\x03R\tcreatedAt\x12\x18\n" +
+	"\abatchID\x18\t \x01(\tR\abatchID\x12\x1c\n" +
+	"\treceiptID\x18\n" +
+	" \x01(\tR\treceiptID\"<\n" +
+	"\vFlowHistory\x12-\n" +
+	"\x04data\x18\x01 \x03(\v2\x19.api.shared.task.FlowViewR\x04data\"^\n" +
 	"\n" +
-	"TaskDelete\x12/\n" +
-	"\btask_ids\x18\x01 \x03(\tB\x14\xbaH\x11\x92\x01\x0e\b\x01\x10d\x18\x01\"\x06r\x04 \x01(?R\ataskIds\"\xe4\x03\n" +
-	"\tTaskPatch\x12/\n" +
-	"\btask_ids\x18\x01 \x03(\tB\x14\xbaH\x11\x92\x01\x0e\b\x01\x10d\x18\x01\"\x06r\x04 \x01(?R\ataskIds\x12%\n" +
-	"\x05title\x18\x02 \x01(\tB\n" +
-	"\xbaH\ar\x05 \x01(\xff\x03H\x00R\x05title\x88\x01\x01\x12'\n" +
-	"\asummary\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\x80\x10H\x01R\asummary\x88\x01\x01\x128\n" +
-	"\x06status\x18\x04 \x01(\tB\x1b\xbaH\x18r\x16R\tcompletedR\tcancelledH\x02R\x06status\x88\x01\x01\x12+\n" +
+	"ArchiveKey\x12'\n" +
+	"\tarchiveID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\tarchiveID\x12'\n" +
+	"\tcommandID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\tcommandID\"\x1d\n" +
+	"\vTemplateKey\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"\n" +
 	"\n" +
-	"start_time\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x03R\tstartTime\x88\x01\x01\x12'\n" +
-	"\bend_time\x18\x06 \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x04R\aendTime\x88\x01\x01\x12%\n" +
-	"\x06remark\x18\a \x01(\tB\b\xbaH\x05r\x03(\xff\aH\x05R\x06remark\x88\x01\x01\x12-\n" +
-	"\x05extra\x18\b \x01(\v2\x17.google.protobuf.StructR\x05extra\x12(\n" +
-	"\n" +
-	"command_id\x18\t \x01(\tB\t\xbaH\x06r\x04 \x01(?R\tcommandIdB\b\n" +
-	"\x06_titleB\n" +
-	"\n" +
-	"\b_summaryB\t\n" +
-	"\a_statusB\r\n" +
-	"\v_start_timeB\v\n" +
-	"\t_end_timeB\t\n" +
-	"\a_remark\"\x8f\a\n" +
-	"\bTaskView\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
-	"\aroot_id\x18\x02 \x01(\tR\x06rootId\x12\x1b\n" +
-	"\tparent_id\x18\x03 \x01(\tR\bparentId\x12\x14\n" +
-	"\x05title\x18\x04 \x01(\tR\x05title\x12\x18\n" +
-	"\asummary\x18\x05 \x01(\tR\asummary\x12\x16\n" +
-	"\x06status\x18\x06 \x01(\tR\x06status\x12\x14\n" +
-	"\x05round\x18\a \x01(\x03R\x05round\x12\x1a\n" +
-	"\brevision\x18\b \x01(\x03R\brevision\x12%\n" +
-	"\x0ecompleted_time\x18\t \x01(\x03R\rcompletedTime\x12\x1d\n" +
-	"\n" +
-	"start_time\x18\n" +
-	" \x01(\x03R\tstartTime\x12\x19\n" +
-	"\bend_time\x18\v \x01(\x03R\aendTime\x122\n" +
-	"\bbusiness\x18\f \x01(\v2\x16.api.apicommon.BizCallR\bbusiness\x12B\n" +
-	"\bhandlers\x18\r \x03(\v2&.api.apicommon.CrossTenantStaffRequestR\bhandlers\x12!\n" +
-	"\fhandler_rule\x18\x0e \x01(\tR\vhandlerRule\x12\x1d\n" +
-	"\n" +
-	"child_rule\x18\x0f \x01(\tR\tchildRule\x12&\n" +
-	"\x0fowner_tenant_id\x18\x10 \x01(\tR\rownerTenantId\x12\x1d\n" +
-	"\n" +
-	"creator_id\x18\x11 \x01(\tR\tcreatorId\x12\x1f\n" +
-	"\vdispatch_id\x18\x12 \x01(\tR\n" +
-	"dispatchId\x12\x12\n" +
-	"\x04sort\x18\x13 \x01(\x05R\x04sort\x12\x1a\n" +
-	"\btemplate\x18\x14 \x01(\tR\btemplate\x12!\n" +
-	"\fmy_completed\x18\x15 \x01(\bR\vmyCompleted\x12\x16\n" +
-	"\x06remark\x18\x16 \x01(\tR\x06remark\x12-\n" +
-	"\x05extra\x18\x17 \x01(\v2\x17.google.protobuf.StructR\x05extra\x12G\n" +
-	"\n" +
-	"title_i18n\x18\x18 \x03(\v2(.api.shared.task.TaskView.TitleI18nEntryR\ttitleI18n\x12\x1f\n" +
-	"\vcreate_time\x18\x19 \x01(\x03R\n" +
-	"createTime\x1a<\n" +
-	"\x0eTitleI18nEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x80\x01\n" +
-	"\bTaskPage\x12-\n" +
-	"\x04data\x18\x01 \x03(\v2\x19.api.shared.task.TaskViewR\x04data\x12\x14\n" +
-	"\x05count\x18\x02 \x01(\x03R\x05count\x12\x12\n" +
-	"\x04page\x18\x03 \x01(\x05R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\x04 \x01(\x05R\bpageSize\":\n" +
-	"\tTaskViews\x12-\n" +
-	"\x04data\x18\x01 \x03(\v2\x19.api.shared.task.TaskViewR\x04data\"\x85\x02\n" +
-	"\x11TaskTemplateInput\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\x02id\x12\x1d\n" +
-	"\x04name\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x04name\x12 \n" +
-	"\x05title\x18\x03 \x01(\tB\n" +
-	"\xbaH\ar\x05 \x01(\xff\x03R\x05title\x12\"\n" +
-	"\asummary\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\x80\x10R\asummary\x12:\n" +
-	"\fhandler_rule\x18\x05 \x01(\tB\x17\xbaH\x14r\x12R\x00R\x03anyR\x03allR\x04noneR\vhandlerRule\x126\n" +
-	"\n" +
-	"child_rule\x18\x06 \x01(\tB\x17\xbaH\x14r\x12R\x00R\x03anyR\x03allR\x04noneR\tchildRule\"\xc7\x01\n" +
-	"\x11TemplateSelection\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\x02id\x12$\n" +
-	"\x03ids\x18\x02 \x03(\tB\x12\xbaH\x0f\x92\x01\f\x10d\x18\x01\"\x06r\x04 \x01(?R\x03ids\x12\x1f\n" +
-	"\x04page\x18\x03 \x01(\x05B\v\xbaH\b\x1a\x06\x18\xc0\x84=(\x00R\x04page\x12'\n" +
-	"\tpage_size\x18\x04 \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xe8\a(\x00R\bpageSize\x12\x1d\n" +
-	"\aenabled\x18\x05 \x01(\bH\x00R\aenabled\x88\x01\x01B\n" +
-	"\n" +
-	"\b_enabled\"\xc2\x01\n" +
-	"\x10TaskTemplateView\x12\x0e\n" +
+	"\bNoFilter\"\xbb\x01\n" +
+	"\x12TemplateVisibility\x12\x19\n" +
+	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\x12N\n" +
+	"\x0fvisibilityScope\x18\x02 \x01(\tB$\xbaH!r\x1fR\x04noneR\binternalR\x05crossR\x06publicR\x0fvisibilityScope\x12:\n" +
+	"\x0evisibleTenants\x18\x03 \x03(\tB\x12\xbaH\x0f\x92\x01\f\x10d\x18\x01\"\x06r\x04 \x01(?R\x0evisibleTenants\"\xc4\x02\n" +
+	"\x0eTemplateOption\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12\x14\n" +
-	"\x05title\x18\x03 \x01(\tR\x05title\x12\x18\n" +
-	"\asummary\x18\x04 \x01(\tR\asummary\x12!\n" +
-	"\fhandler_rule\x18\x05 \x01(\tR\vhandlerRule\x12\x1d\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1a\n" +
+	"\btenantID\x18\x03 \x01(\tR\btenantID\x12,\n" +
+	"\x11templateVersionID\x18\x04 \x01(\tR\x11templateVersionID\x12\x1a\n" +
+	"\brevision\x18\x05 \x01(\x03R\brevision\x12\x14\n" +
+	"\x05title\x18\x06 \x01(\tR\x05title\x12 \n" +
+	"\vdescription\x18\a \x01(\tR\vdescription\x12\x1a\n" +
+	"\bpriority\x18\b \x01(\tR\bpriority\x12\x18\n" +
+	"\ahasForm\x18\t \x01(\bR\ahasForm\x12\x1e\n" +
 	"\n" +
-	"child_rule\x18\x06 \x01(\tR\tchildRule\x12\x18\n" +
-	"\aenabled\x18\a \x01(\bR\aenabled\"\\\n" +
-	"\rTaskTemplates\x125\n" +
-	"\x04data\x18\x01 \x03(\v2!.api.shared.task.TaskTemplateViewR\x04data\x12\x14\n" +
-	"\x05count\x18\x02 \x01(\x03R\x05count\"h\n" +
-	"\vTaskRestore\x123\n" +
+	"hasPrepare\x18\n" +
+	" \x01(\bR\n" +
+	"hasPrepare\x12\x1a\n" +
+	"\bhasAfter\x18\v \x01(\bR\bhasAfter\"\x98\x01\n" +
+	"\x0fTemplateOptions\x123\n" +
+	"\x04data\x18\x01 \x03(\v2\x1f.api.shared.task.TemplateOptionR\x04data\x12\x1e\n" +
 	"\n" +
-	"record_ids\x18\x01 \x03(\tB\x14\xbaH\x11\x92\x01\x0e\b\x01\x10d\x18\x01\"\x06r\x04 \x01(?R\trecordIds\x12$\n" +
-	"\apurpose\x18\x02 \x01(\tB\n" +
-	"\xbaH\ar\x05 \x01(\x80\x04R\apurposeBH\n" +
+	"nextCursor\x18\x02 \x01(\tR\n" +
+	"nextCursor\x12\x14\n" +
+	"\x05total\x18\x03 \x01(\x03R\x05total\x12\x1a\n" +
+	"\bcanShare\x18\x04 \x01(\bR\bcanShareBH\n" +
 	"\x0fapi.shared.taskP\x01Z3github.com/zhixingdx/public/api/shared/task/v1;taskb\x06proto3"
 
 var (
@@ -1766,58 +2686,68 @@ func file_shared_task_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_task_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_task_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 20)
+var file_shared_task_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 29)
 var file_shared_task_v1_plus_message_proto_goTypes = []any{
-	(*TaskNode)(nil),                   // 0: api.shared.task.TaskNode
-	(*DispatchRequest)(nil),            // 1: api.shared.task.DispatchRequest
-	(*AcceptTaskRequest)(nil),          // 2: api.shared.task.AcceptTaskRequest
-	(*TreeChangeRequest)(nil),          // 3: api.shared.task.TreeChangeRequest
-	(*TaskSelection)(nil),              // 4: api.shared.task.TaskSelection
-	(*TaskKey)(nil),                    // 5: api.shared.task.TaskKey
-	(*TaskCommand)(nil),                // 6: api.shared.task.TaskCommand
-	(*TaskEdit)(nil),                   // 7: api.shared.task.TaskEdit
-	(*TaskDelete)(nil),                 // 8: api.shared.task.TaskDelete
-	(*TaskPatch)(nil),                  // 9: api.shared.task.TaskPatch
-	(*TaskView)(nil),                   // 10: api.shared.task.TaskView
-	(*TaskPage)(nil),                   // 11: api.shared.task.TaskPage
-	(*TaskViews)(nil),                  // 12: api.shared.task.TaskViews
-	(*TaskTemplateInput)(nil),          // 13: api.shared.task.TaskTemplateInput
-	(*TemplateSelection)(nil),          // 14: api.shared.task.TemplateSelection
-	(*TaskTemplateView)(nil),           // 15: api.shared.task.TaskTemplateView
-	(*TaskTemplates)(nil),              // 16: api.shared.task.TaskTemplates
-	(*TaskRestore)(nil),                // 17: api.shared.task.TaskRestore
-	nil,                                // 18: api.shared.task.TaskNode.TitleI18nEntry
-	nil,                                // 19: api.shared.task.TaskView.TitleI18nEntry
-	(*v1.CrossTenantStaffRequest)(nil), // 20: api.apicommon.CrossTenantStaffRequest
-	(*v1.BizCall)(nil),                 // 21: api.apicommon.BizCall
-	(*structpb.Struct)(nil),            // 22: google.protobuf.Struct
+	(*Account)(nil),            // 0: api.shared.task.Account
+	(*SourceKey)(nil),          // 1: api.shared.task.SourceKey
+	(*SourceKeys)(nil),         // 2: api.shared.task.SourceKeys
+	(*SourceTodo)(nil),         // 3: api.shared.task.SourceTodo
+	(*SourceReceipt)(nil),      // 4: api.shared.task.SourceReceipt
+	(*SourceReceipts)(nil),     // 5: api.shared.task.SourceReceipts
+	(*Identify)(nil),           // 6: api.shared.task.Identify
+	(*PageFilter)(nil),         // 7: api.shared.task.PageFilter
+	(*IssueRequest)(nil),       // 8: api.shared.task.IssueRequest
+	(*SourceRef)(nil),          // 9: api.shared.task.SourceRef
+	(*TimelineEntry)(nil),      // 10: api.shared.task.TimelineEntry
+	(*WorkItem)(nil),           // 11: api.shared.task.WorkItem
+	(*WorkList)(nil),           // 12: api.shared.task.WorkList
+	(*WorkCount)(nil),          // 13: api.shared.task.WorkCount
+	(*WorkCommand)(nil),        // 14: api.shared.task.WorkCommand
+	(*BatchView)(nil),          // 15: api.shared.task.BatchView
+	(*BatchPage)(nil),          // 16: api.shared.task.BatchPage
+	(*Target)(nil),             // 17: api.shared.task.Target
+	(*Govern)(nil),             // 18: api.shared.task.Govern
+	(*FlowOption)(nil),         // 19: api.shared.task.FlowOption
+	(*FlowOptions)(nil),        // 20: api.shared.task.FlowOptions
+	(*FlowView)(nil),           // 21: api.shared.task.FlowView
+	(*FlowHistory)(nil),        // 22: api.shared.task.FlowHistory
+	(*ArchiveKey)(nil),         // 23: api.shared.task.ArchiveKey
+	(*TemplateKey)(nil),        // 24: api.shared.task.TemplateKey
+	(*NoFilter)(nil),           // 25: api.shared.task.NoFilter
+	(*TemplateVisibility)(nil), // 26: api.shared.task.TemplateVisibility
+	(*TemplateOption)(nil),     // 27: api.shared.task.TemplateOption
+	(*TemplateOptions)(nil),    // 28: api.shared.task.TemplateOptions
+	(*v1.BizCall)(nil),         // 29: api.apicommon.BizCall
+	(*structpb.Struct)(nil),    // 30: google.protobuf.Struct
 }
 var file_shared_task_v1_plus_message_proto_depIdxs = []int32{
-	20, // 0: api.shared.task.TaskNode.handlers:type_name -> api.apicommon.CrossTenantStaffRequest
-	0,  // 1: api.shared.task.TaskNode.children:type_name -> api.shared.task.TaskNode
-	21, // 2: api.shared.task.TaskNode.business:type_name -> api.apicommon.BizCall
-	22, // 3: api.shared.task.TaskNode.extra:type_name -> google.protobuf.Struct
-	18, // 4: api.shared.task.TaskNode.title_i18n:type_name -> api.shared.task.TaskNode.TitleI18nEntry
-	0,  // 5: api.shared.task.DispatchRequest.task:type_name -> api.shared.task.TaskNode
-	0,  // 6: api.shared.task.AcceptTaskRequest.task:type_name -> api.shared.task.TaskNode
-	20, // 7: api.shared.task.AcceptTaskRequest.creator:type_name -> api.apicommon.CrossTenantStaffRequest
-	0,  // 8: api.shared.task.TreeChangeRequest.children:type_name -> api.shared.task.TaskNode
-	21, // 9: api.shared.task.TaskSelection.business:type_name -> api.apicommon.BizCall
-	20, // 10: api.shared.task.TaskSelection.handlers:type_name -> api.apicommon.CrossTenantStaffRequest
-	20, // 11: api.shared.task.TaskEdit.handlers:type_name -> api.apicommon.CrossTenantStaffRequest
-	22, // 12: api.shared.task.TaskPatch.extra:type_name -> google.protobuf.Struct
-	21, // 13: api.shared.task.TaskView.business:type_name -> api.apicommon.BizCall
-	20, // 14: api.shared.task.TaskView.handlers:type_name -> api.apicommon.CrossTenantStaffRequest
-	22, // 15: api.shared.task.TaskView.extra:type_name -> google.protobuf.Struct
-	19, // 16: api.shared.task.TaskView.title_i18n:type_name -> api.shared.task.TaskView.TitleI18nEntry
-	10, // 17: api.shared.task.TaskPage.data:type_name -> api.shared.task.TaskView
-	10, // 18: api.shared.task.TaskViews.data:type_name -> api.shared.task.TaskView
-	15, // 19: api.shared.task.TaskTemplates.data:type_name -> api.shared.task.TaskTemplateView
-	20, // [20:20] is the sub-list for method output_type
-	20, // [20:20] is the sub-list for method input_type
-	20, // [20:20] is the sub-list for extension type_name
-	20, // [20:20] is the sub-list for extension extendee
-	0,  // [0:20] is the sub-list for field type_name
+	29, // 0: api.shared.task.SourceKey.call:type_name -> api.apicommon.BizCall
+	1,  // 1: api.shared.task.SourceKeys.keys:type_name -> api.shared.task.SourceKey
+	1,  // 2: api.shared.task.SourceTodo.key:type_name -> api.shared.task.SourceKey
+	0,  // 3: api.shared.task.SourceTodo.recipient:type_name -> api.shared.task.Account
+	0,  // 4: api.shared.task.SourceTodo.actor:type_name -> api.shared.task.Account
+	4,  // 5: api.shared.task.SourceReceipts.data:type_name -> api.shared.task.SourceReceipt
+	0,  // 6: api.shared.task.IssueRequest.recipients:type_name -> api.shared.task.Account
+	30, // 7: api.shared.task.WorkItem.formSchema:type_name -> google.protobuf.Struct
+	30, // 8: api.shared.task.WorkItem.content:type_name -> google.protobuf.Struct
+	9,  // 9: api.shared.task.WorkItem.source:type_name -> api.shared.task.SourceRef
+	10, // 10: api.shared.task.WorkItem.events:type_name -> api.shared.task.TimelineEntry
+	0,  // 11: api.shared.task.WorkItem.recipient:type_name -> api.shared.task.Account
+	11, // 12: api.shared.task.WorkList.data:type_name -> api.shared.task.WorkItem
+	30, // 13: api.shared.task.WorkCommand.content:type_name -> google.protobuf.Struct
+	11, // 14: api.shared.task.BatchView.items:type_name -> api.shared.task.WorkItem
+	10, // 15: api.shared.task.BatchView.events:type_name -> api.shared.task.TimelineEntry
+	15, // 16: api.shared.task.BatchPage.data:type_name -> api.shared.task.BatchView
+	17, // 17: api.shared.task.Govern.targets:type_name -> api.shared.task.Target
+	0,  // 18: api.shared.task.Govern.recipient:type_name -> api.shared.task.Account
+	19, // 19: api.shared.task.FlowOptions.data:type_name -> api.shared.task.FlowOption
+	21, // 20: api.shared.task.FlowHistory.data:type_name -> api.shared.task.FlowView
+	27, // 21: api.shared.task.TemplateOptions.data:type_name -> api.shared.task.TemplateOption
+	22, // [22:22] is the sub-list for method output_type
+	22, // [22:22] is the sub-list for method input_type
+	22, // [22:22] is the sub-list for extension type_name
+	22, // [22:22] is the sub-list for extension extendee
+	0,  // [0:22] is the sub-list for field type_name
 }
 
 func init() { file_shared_task_v1_plus_message_proto_init() }
@@ -1825,17 +2755,14 @@ func file_shared_task_v1_plus_message_proto_init() {
 	if File_shared_task_v1_plus_message_proto != nil {
 		return
 	}
-	file_shared_task_v1_plus_message_proto_msgTypes[4].OneofWrappers = []any{}
-	file_shared_task_v1_plus_message_proto_msgTypes[7].OneofWrappers = []any{}
-	file_shared_task_v1_plus_message_proto_msgTypes[9].OneofWrappers = []any{}
-	file_shared_task_v1_plus_message_proto_msgTypes[14].OneofWrappers = []any{}
+	file_shared_task_v1_plus_message_proto_msgTypes[18].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_task_v1_plus_message_proto_rawDesc), len(file_shared_task_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   20,
+			NumMessages:   29,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

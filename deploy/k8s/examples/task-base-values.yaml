@@ -1,0 +1,71 @@
+# 叠加到 dev-base 的环境 values。跨命名空间仅允许所列工作负载访问指定 gRPC 端口。
+# Helm 数组整体替换。安装前将本环境已授权的调用方和 extraIngress 规则一并保留。
+services:
+  audit:
+    extraIngress:
+      - from: &allThree
+          - namespaceSelector: &shared
+              matchLabels: {kubernetes.io/metadata.name: dev-shared}
+            podSelector:
+              matchExpressions:
+                - {key: app.kubernetes.io/name, operator: In, values: [shared-member, shared-task, shared-operations]}
+        ports: [{protocol: TCP, port: 10012}]
+  iam:
+    extraIngress:
+      - from: *allThree
+        ports: [{protocol: TCP, port: 10006}]
+  tenant:
+    extraIngress:
+      - from:
+          - namespaceSelector: *shared
+            podSelector:
+              matchExpressions:
+                - {key: app.kubernetes.io/name, operator: In, values: [shared-task, shared-operations]}
+        ports: [{protocol: TCP, port: 10017}]
+  workflow:
+    config:
+      extra:
+        runtimeCallers: [base-rag, shared-task]
+    extraIngress:
+      - from: &task
+          - namespaceSelector: *shared
+            podSelector:
+              matchLabels: {app.kubernetes.io/name: shared-task}
+        ports: [{protocol: TCP, port: 10010}]
+  im:
+    config:
+      extra:
+        notifyCallers: [shared-approval, shared-task]
+    extraIngress:
+      - from: *task
+        ports: [{protocol: TCP, port: 10018}]
+  safe:
+    extraIngress:
+      - from: &member
+          - namespaceSelector: *shared
+            podSelector:
+              matchLabels: {app.kubernetes.io/name: shared-member}
+        ports: [{protocol: TCP, port: 10003}]
+  user:
+    extraIngress:
+      - from: *member
+        ports: [{protocol: TCP, port: 10007}]
+  wechat:
+    extraIngress:
+      - from: *member
+        ports: [{protocol: TCP, port: 10001}]
+  static:
+    extraIngress:
+      - from:
+          - namespaceSelector: *shared
+            podSelector:
+              matchExpressions:
+                - {key: app.kubernetes.io/name, operator: In, values: [shared-member, shared-operations]}
+        ports: [{protocol: TCP, port: 10004}]
+  stat:
+    extraIngress:
+      - from:
+          - namespaceSelector: *shared
+            podSelector:
+              matchLabels: {app.kubernetes.io/name: shared-operations}
+        ports: [{protocol: TCP, port: 10005}]

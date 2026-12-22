@@ -36,7 +36,12 @@ server {
     }
     location /api/shared/frontend/portal/public/ { proxy_pass http://shared-frontend:12101; }
     location ~ ^/api/shared/member/portal/(id/create|password/key|login/password|my/logout)$ { proxy_pass http://shared-member:12114; }
-    location ~ ^/api/shared/operations/portal/(?:announcement/accessible/(?:list|detail)|announcementReceipt/my/add|activity/accessible/(?:list|detail)|activityCategory/accessible/list|activityCheckin/my/(?:add|detail|count|list)|activityRegistration/(?:guest/add|my/(?:add|detail|list|count|del))|activitySubmission/(?:accessible/list|my/(?:add|detail|list|withdraw))|collection/accessible/(?:list|detail|queryOne)|collectionSubmission/(?:guest/add|my/(?:add|edit|del|count|list|detail))|opportunity/accessible/(?:list|detail))$ {
+    location ~ ^/api/shared/task/portal/my/(?:list|count|detail|start|draft|submit|complete|hide)$ {
+        set $tasks shared-task:12107;
+        resolver 127.0.0.11 valid=10s;
+        proxy_pass http://$tasks;
+    }
+    location ~ ^/api/shared/operations/portal/(?:announcement/my/detail|announcement/accessible/(?:list|detail)|announcementReceipt/my/add|activity/accessible/(?:list|detail)|activityCategory/accessible/list|activityCheckin/my/(?:add|detail|count|list)|activityRegistration/(?:guest/add|my/(?:add|detail|list|count|del))|activitySubmission/(?:accessible/list|my/(?:add|detail|list|withdraw))|collection/accessible/(?:list|detail|queryOne)|collectionSubmission/(?:guest/add|my/(?:add|edit|del|count|list|detail))|opportunity/accessible/(?:list|detail))$ {
         set $operations shared-operations:12103;
         resolver 127.0.0.11 valid=10s;
         proxy_pass http://$operations;

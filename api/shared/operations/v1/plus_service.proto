@@ -3,6 +3,7 @@ package api.shared.operations;
 
 import "google/api/annotations.proto";
 import "apicommon/v1/resource_metadata.proto";
+import "apicommon/v1/common.proto";
 import "shared/operations/v1/plus_message.proto";
 
 import "shared/operations/v1/auto_message.proto";
@@ -13,6 +14,13 @@ option java_package = "api.shared.operations";
 
 // 运营治理、员工参与、评委任务与合作发布。
 service SharedOperationsManagePlus {
+  // 重新调度本租户公告或活动的待办投递，返回本次入队数量
+  rpc RetryTodoDelivery(TodoRetryRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/todoDelivery/retry"
+      body: "*"
+    };
+  }
   // [免权限] 撤回本人未评审作品
   rpc WithdrawMyWork(ResourceKey) returns (ActionReceipt) {
     option (google.api.http) = {

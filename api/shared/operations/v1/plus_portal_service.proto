@@ -10,6 +10,13 @@ option java_package = "api.shared.operations";
 
 // 成员门户提供站点查询、报名和答卷。
 service SharedOperationsPortalPlus {
+  // [免权限] 通过本站成员待办打开本人应收的指定版本公告
+  rpc DetailMyAnnouncement(VersionKey) returns (AnnouncementView) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/portal/announcement/my/detail"
+      body: "*"
+    };
+  }
   // [免鉴权] 游客活动报名
   rpc GuestAddActivityRegistration(AnswerInput) returns (GuestReceipt) {
     option (google.api.http) = {

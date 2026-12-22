@@ -1,0 +1,36 @@
+# dev-shared 示例。替换镜像、域名、Redis 和租户，预置三个独立的运行 Secret。
+gateway:
+  manageHost: staff.dev.example.com
+  portalHost: member.dev.example.com
+redis:
+  address: redis.example.internal:6379
+services:
+  member:
+    enabled: true
+    image: registry.example.com/shared-member:task-release
+    config:
+      extra:
+        allowedMemberIDCallers: [shared-operations]
+        allowedMemberValidationCallers: [shared-task, shared-operations]
+  task:
+    enabled: true
+    image: registry.example.com/shared-task:task-release
+    config:
+      workflow:
+        # 和同环境 base-workflow 使用同一个 Temporal 命名空间。
+        namespace: dev-base
+      extra:
+        # 需要引用官方模板时指定发布租户，消费租户的自动化授权仍须独立配置。
+        # officialTenantID: "10000"
+        memberTenants: [example-school]
+        memberDispatchTenants: [example-school]
+        suspendedTenants: []
+        # 按消费租户审批版本后，将 inspection publish 输出的 flows 数组填在此处。
+        flows: []
+  operations:
+    enabled: true
+    image: registry.example.com/shared-operations:task-release
+    config:
+      services:
+        # 未部署任务服务时移除该项，运营继续在本地保留待投递记录。
+        shared-task: shared-task.dev-shared.svc.cluster.local:10107

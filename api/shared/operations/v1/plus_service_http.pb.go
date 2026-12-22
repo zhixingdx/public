@@ -42,6 +42,7 @@ const OperationSharedOperationsManagePlusReplaceActivityMetadata = "/api.shared.
 const OperationSharedOperationsManagePlusReplaceOpportunityMetadata = "/api.shared.operations.SharedOperationsManagePlus/ReplaceOpportunityMetadata"
 const OperationSharedOperationsManagePlusReportAnnouncement = "/api.shared.operations.SharedOperationsManagePlus/ReportAnnouncement"
 const OperationSharedOperationsManagePlusReportCollection = "/api.shared.operations.SharedOperationsManagePlus/ReportCollection"
+const OperationSharedOperationsManagePlusRetryTodoDelivery = "/api.shared.operations.SharedOperationsManagePlus/RetryTodoDelivery"
 const OperationSharedOperationsManagePlusReviewRegistration = "/api.shared.operations.SharedOperationsManagePlus/ReviewRegistration"
 const OperationSharedOperationsManagePlusSaveMyOpportunity = "/api.shared.operations.SharedOperationsManagePlus/SaveMyOpportunity"
 const OperationSharedOperationsManagePlusScoreMyEvaluation = "/api.shared.operations.SharedOperationsManagePlus/ScoreMyEvaluation"
@@ -99,6 +100,8 @@ type SharedOperationsManagePlusHTTPServer interface {
 	ReportAnnouncement(context.Context, *AudienceReportRequest) (*AudienceReport, error)
 	// ReportCollection 汇总有效答卷与字段统计
 	ReportCollection(context.Context, *ResourceKey) (*CollectionReport, error)
+	// RetryTodoDelivery 重新调度本租户公告或活动的待办投递，返回本次入队数量
+	RetryTodoDelivery(context.Context, *TodoRetryRequest) (*v1.BigNum, error)
 	// ReviewRegistration 审核活动报名
 	ReviewRegistration(context.Context, *DecisionRequest) (*ActionReceipt, error)
 	// SaveMyOpportunity [免权限] 创建或修改本人合作草稿
@@ -117,6 +120,7 @@ type SharedOperationsManagePlusHTTPServer interface {
 
 func RegisterSharedOperationsManagePlusHTTPServer(s *http.Server, srv SharedOperationsManagePlusHTTPServer) {
 	r := s.Route("/")
+	r.Handle("POST", "/api/shared/operations/manage/todoDelivery/retry", _SharedOperationsManagePlus_RetryTodoDelivery0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/manage/activitySubmission/my/withdraw", _SharedOperationsManagePlus_WithdrawMyWork1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/manage/activityEvaluation/my/score", _SharedOperationsManagePlus_ScoreMyEvaluation0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/manage/opportunity/my/save", _SharedOperationsManagePlus_SaveMyOpportunity0_HTTP_Handler(srv))
@@ -148,6 +152,25 @@ func RegisterSharedOperationsManagePlusHTTPServer(s *http.Server, srv SharedOper
 	r.Handle("POST", "/api/shared/operations/manage/opportunity/metadata/get", _SharedOperationsManagePlus_GetOpportunityMetadata0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/manage/opportunity/metadata/replace", _SharedOperationsManagePlus_ReplaceOpportunityMetadata0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/manage/opportunity/metadata/search", _SharedOperationsManagePlus_QueryOpportunityIDsByMetadata0_HTTP_Handler(srv))
+}
+
+func _SharedOperationsManagePlus_RetryTodoDelivery0_HTTP_Handler(srv SharedOperationsManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in TodoRetryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManagePlusRetryTodoDelivery)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RetryTodoDelivery(ctx, req.(*TodoRetryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
 }
 
 func _SharedOperationsManagePlus_WithdrawMyWork1_HTTP_Handler(srv SharedOperationsManagePlusHTTPServer) func(ctx http.Context) error {
@@ -788,6 +811,8 @@ type SharedOperationsManagePlusHTTPClient interface {
 	ReportAnnouncement(ctx context.Context, req *AudienceReportRequest, opts ...http.CallOption) (rsp *AudienceReport, err error)
 	// ReportCollection 汇总有效答卷与字段统计
 	ReportCollection(ctx context.Context, req *ResourceKey, opts ...http.CallOption) (rsp *CollectionReport, err error)
+	// RetryTodoDelivery 重新调度本租户公告或活动的待办投递，返回本次入队数量
+	RetryTodoDelivery(ctx context.Context, req *TodoRetryRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// ReviewRegistration 审核活动报名
 	ReviewRegistration(ctx context.Context, req *DecisionRequest, opts ...http.CallOption) (rsp *ActionReceipt, err error)
 	// SaveMyOpportunity [免权限] 创建或修改本人合作草稿
@@ -1235,6 +1260,24 @@ func (c *SharedOperationsManagePlusHTTPClientImpl) ReportCollection(ctx context.
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedOperationsManagePlusReportCollection),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RetryTodoDelivery 重新调度本租户公告或活动的待办投递，返回本次入队数量
+func (c *SharedOperationsManagePlusHTTPClientImpl) RetryTodoDelivery(ctx context.Context, in *TodoRetryRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/operations/manage/todoDelivery/retry"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManagePlusRetryTodoDelivery),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
