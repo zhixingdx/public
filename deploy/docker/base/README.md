@@ -42,6 +42,28 @@ deploy/docker/base/start.sh all
 
 `shared-ai` 的外部 HTTP 请求默认只允许公网目标。需要访问私有服务时，在 `.local/extended/shared-ai/config.yaml` 的 `extra.privateTargets` 中，以该服务的完整域名为键、允许的私网 CIDR 列表为值。旧版生成的 `{"object-store": ["9000"]}` 需删除或替换为实际部署值。
 
+## 员工与成员日历
+
+新环境初始化时，成员服务允许 `shared-calendar` 按已知 ID 核验成员。旧环境会保留已有配置。启用日历前检查实际挂载的成员配置（默认 `.local/extended/shared-member/config.yaml`），向 `extra.allowedMemberValidationCallers` 追加 `shared-calendar`，保留原列表。无须为日历添加 `allowedMemberIDCallers` 或 `allowedUnmaskCallers`。更新后重建成员容器，核对日历能访问同环境的成员、单位、IAM 和审计服务。
+
+员工经租户网关访问 11109，成员经成员网关访问 12109。旧镜像曾用 12109 承接员工流量，升级时同步切换日历镜像和两端网关。登记菜单后再按[员工日历授权](../../../frontend/project/tenant-web/README.md#我的日历与单位排程)开通单位与员工角色。
+
+## 商品目录
+
+本地初始化为 `shared-catalog` 创建独立库配置。默认 `extra.sellerScopes` 为空，不开放经营。启动前在 `.local/extended/shared-catalog/config.yaml` 的现有 `extra` 下合并以下示例，保留审计配置。示例使用 `make local-seed` 的东区管理员，其他环境请换成已获授权的租户和员工。
+
+```yaml
+sellerScopes:
+  - realm: default
+    sellerTenantID: tw-local-east
+    shopCode: main
+    operatorStaffIDs: [tw-admin-east]
+```
+
+镜像已就绪时，在仓库根运行 `deploy/docker/tenant-web/start.sh shared-catalog`。该命令启动 IAM、租户、成员和审计依赖，按运行服务载入租户菜单。经营员工还需获得相应 IAM 操作授权。先在 `/t/tw-local-east/admin/catalog` 登记停用店，再将返回的 `shopID` 填入同一配置项并重建目录容器。确认绑定后启用店铺，发布商品并按两端受众上架。
+
+员工通过租户网关的 `/t/tw-local-west/workspace/catalog?sellerTenantID=tw-local-east&shopID=店铺编号` 选购。成员登录[本站](../../../frontend/project/member-web/README.md)后使用 `/zh/member/catalog?shopID=店铺编号`。更新网关模板后重建相应的 Web 容器。两端仅代理各自的 HTTP 路径，本地 10116 缺少双向证书时只注册探针。带证书的内部核价见[隔离验收](../../../docker/acceptance/catalog/README.md)。
+
 ## 项目协作
 
 新环境在本地初始化时生成 `.local/extended/shared-project/config.yaml` 和独立数据库账号。员工通过租户网关访问 11115，成员通过本站网关访问 12115。10115 只供内网探测。启动项目前先升级任务服务，确保识别项目来源。以下命令在仓库根执行。

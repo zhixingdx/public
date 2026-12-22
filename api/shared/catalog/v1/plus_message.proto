@@ -1,0 +1,418 @@
+syntax = "proto3";
+
+package api.shared.catalog;
+
+option go_package = "github.com/zhixingdx/public/api/shared/catalog/v1;catalog";
+option java_multiple_files = true;
+option java_package = "api.shared.catalog";
+
+import "buf/validate/validate.proto";
+
+// 所有归属与操作人由受信入口确定。金额单位为分，时间边界为 UTC 秒。
+message Spec {
+  string name = 1 [(buf.validate.field).string.max_len = 32];
+  string value = 2 [(buf.validate.field).string.max_len = 64];
+}
+
+message SKUInput {
+  string skuCode = 1 [(buf.validate.field).string = {max_bytes: 63}];
+  repeated Spec specs = 2 [(buf.validate.field).repeated = {max_items: 3}];
+}
+
+message SKUView {
+  string skuID = 1;
+  string skuCode = 2;
+  repeated Spec specs = 3;
+}
+
+message PriceInput {
+  int64 validFrom = 1 [(buf.validate.field).int64 = {gte: 0}];
+  int64 validUntil = 2 [(buf.validate.field).int64 = {gte: 0}];
+  int64 unitAmount = 3 [(buf.validate.field).int64 = {gte: 0}];
+  string currency = 4 [(buf.validate.field).string = {max_bytes: 3}];
+}
+
+message CommandResult {
+  string shopID = 1;
+  string categoryID = 2;
+  string productID = 3;
+  string draftVersionID = 4;
+  string publishedVersionID = 5;
+  string listingID = 6;
+  repeated string priceIDs = 7;
+  int64 revision = 8;
+  int64 priceRevision = 9;
+  string contentHash = 10;
+}
+
+message ShopView {
+  string shopID = 1;
+  string code = 2;
+  string name = 3;
+  string realm = 4;
+  bool switch = 5;
+  int64 revision = 6;
+  bool bound = 7;
+}
+
+message CategoryView {
+  string shopID = 1;
+  string categoryID = 2;
+  string code = 3;
+  string name = 4;
+  int32 sort = 5;
+  bool switch = 6;
+  int64 revision = 7;
+}
+
+message ProductView {
+  string shopID = 1;
+  string productID = 2;
+  string code = 3;
+  string draftVersionID = 4;
+  string publishedVersionID = 5;
+  string draftTitle = 6;
+  string publishedTitle = 7;
+}
+
+message VersionView {
+  string shopID = 1;
+  string productID = 2;
+  string productVersionID = 3;
+  string categoryID = 4;
+  int64 revision = 5;
+  string title = 6;
+  string status = 7;
+  string contentHash = 8;
+  int64 publishedTime = 9;
+  string fulfillmentKind = 10;
+  string serviceTerms = 11;
+  repeated SKUView skus = 12;
+}
+
+message ListingView {
+  string shopID = 1;
+  string listingID = 2;
+  string productID = 3;
+  string productVersionID = 4;
+  string skuID = 5;
+  string realm = 6;
+  string visibilityScope = 7;
+  repeated string visibleTenants = 8;
+  int64 startAt = 9;
+  int64 endAt = 10;
+  int32 minQuantity = 11;
+  int32 maxQuantity = 12;
+  bool switch = 13;
+  int64 revision = 14;
+  int64 priceRevision = 15;
+  string title = 16;
+  SKUView sku = 17;
+  repeated PriceView prices = 18;
+  bool sellable = 19;
+  string memberScope = 20;
+  repeated string identityCodes = 21;
+}
+
+message PriceView {
+  string listingID = 1;
+  string priceID = 2;
+  int64 priceRevision = 3;
+  int64 validFrom = 4;
+  int64 validUntil = 5;
+  int64 unitAmount = 6;
+  string currency = 7;
+}
+
+message OfferItem {
+  string listingID = 1 [(buf.validate.field).string = {max_bytes: 15}];
+  string skuID = 2 [(buf.validate.field).string = {max_bytes: 15}];
+  int32 quantity = 3 [(buf.validate.field).int32 = {gte: 1, lte: 999}];
+  string expectedOfferRevision = 4 [(buf.validate.field).string = {max_bytes: 64}];
+}
+
+message Offer {
+  string listingID = 1;
+  string productID = 2;
+  string productVersionID = 3;
+  string categoryID = 4;
+  string categoryName = 5;
+  string skuID = 6;
+  string skuCode = 7;
+  string title = 8;
+  repeated Spec specs = 9;
+  int32 minQuantity = 10;
+  int32 maxQuantity = 11;
+  int64 unitAmount = 12;
+  string currency = 13;
+  int64 saleUntil = 14;
+  string fulfillmentKind = 15;
+  string serviceTerms = 16;
+}
+
+message OfferPage {
+  string sellerTenantID = 1;
+  string shopID = 2;
+  string shopName = 3;
+  int64 checkedAt = 4;
+  repeated Offer data = 5;
+  string nextCursor = 6;
+}
+
+message OfferDetail {
+  string sellerTenantID = 1;
+  string shopID = 2;
+  string shopName = 3;
+  int64 checkedAt = 4;
+  Offer item = 5;
+}
+
+message ResolvedOffer {
+  string listingID = 1;
+  string productID = 2;
+  string productVersionID = 3;
+  string skuID = 4;
+  string skuCode = 5;
+  string priceID = 6;
+  string title = 7;
+  repeated Spec specs = 8;
+  string serviceTerms = 9;
+  int32 quantity = 10;
+  int32 minQuantity = 11;
+  int32 maxQuantity = 12;
+  int64 unitAmount = 13;
+  string currency = 14;
+  string fulfillmentKind = 15;
+  string offerRevision = 16;
+  int64 saleUntil = 17;
+}
+
+message ResolveOffersReply {
+  string realm = 1;
+  string buyerTenantID = 2;
+  string buyerStaffID = 3;
+  string sellerTenantID = 4;
+  string shopID = 5;
+  string shopName = 6;
+  int64 checkedAt = 7;
+  repeated ResolvedOffer items = 8;
+  string buyerMemberID = 9;
+  string identityCode = 10;
+}
+
+message ShopPage {
+  repeated ShopView data = 1;
+  string nextCursor = 2;
+}
+
+message CategoryPage {
+  repeated CategoryView data = 1;
+  string nextCursor = 2;
+}
+
+message ProductPage {
+  repeated ProductView data = 1;
+  string nextCursor = 2;
+}
+
+message VersionPage {
+  repeated VersionView data = 1;
+  string nextCursor = 2;
+}
+
+message ListingPage {
+  repeated ListingView data = 1;
+  string nextCursor = 2;
+}
+
+message PricePage {
+  repeated PriceView data = 1;
+  string nextCursor = 2;
+}
+
+message CreateShopRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];
+  string code = 2 [(buf.validate.field).string = {max_bytes: 63}];
+  string name = 3 [(buf.validate.field).string.max_len = 127];
+}
+
+message ListManagedShopsRequest {
+  string cursor = 1 [(buf.validate.field).string = {max_bytes: 512}];
+  int32 pageSize = 2 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+  string code = 3 [(buf.validate.field).string = {max_bytes: 63}];
+}
+
+message SetShopEnabledRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];
+  string shopID = 2 [(buf.validate.field).string = {max_bytes: 15}];
+  bool switch = 3;
+  int64 expectedRevision = 4 [(buf.validate.field).int64 = {gte: 0}];
+  string reasonCode = 5 [(buf.validate.field).string = {max_bytes: 31}];
+  string caseID = 6 [(buf.validate.field).string = {max_bytes: 63}];
+}
+
+message SaveCategoryRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];
+  string shopID = 2 [(buf.validate.field).string = {max_bytes: 15}];
+  string categoryID = 3 [(buf.validate.field).string = {max_bytes: 15}];
+  string code = 4 [(buf.validate.field).string = {max_bytes: 63}];
+  string name = 5 [(buf.validate.field).string.max_len = 127];
+  int32 sort = 6;
+  int64 expectedRevision = 7 [(buf.validate.field).int64 = {gte: 0}];
+}
+
+message SetCategoryEnabledRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];
+  string shopID = 2 [(buf.validate.field).string = {max_bytes: 15}];
+  bool switch = 3;
+  int64 expectedRevision = 4 [(buf.validate.field).int64 = {gte: 0}];
+  string reasonCode = 5 [(buf.validate.field).string = {max_bytes: 31}];
+  string caseID = 6 [(buf.validate.field).string = {max_bytes: 63}];
+  string categoryID = 7 [(buf.validate.field).string = {max_bytes: 15}];
+}
+
+message ListManagedCategoriesRequest {
+  string shopID = 1 [(buf.validate.field).string = {max_bytes: 15}];
+  string cursor = 2 [(buf.validate.field).string = {max_bytes: 512}];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+  optional bool switch = 4;
+}
+
+message SaveProductDraftRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];
+  string shopID = 2 [(buf.validate.field).string = {max_bytes: 15}];
+  string productID = 3 [(buf.validate.field).string = {max_bytes: 15}];
+  string code = 4 [(buf.validate.field).string = {max_bytes: 63}];
+  string expectedPublishedVersionID = 5 [(buf.validate.field).string = {max_bytes: 15}];
+  string expectedDraftVersionID = 6 [(buf.validate.field).string = {max_bytes: 15}];
+  string expectedContentHash = 7 [(buf.validate.field).string = {max_bytes: 64}];
+  string categoryID = 8 [(buf.validate.field).string = {max_bytes: 15}];
+  string title = 9 [(buf.validate.field).string.max_len = 120];
+  string serviceTerms = 10 [(buf.validate.field).string.max_len = 1024];
+  repeated SKUInput skus = 11 [(buf.validate.field).repeated = {min_items: 1, max_items: 100}];
+}
+
+message PublishProductRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];
+  string shopID = 2 [(buf.validate.field).string = {max_bytes: 15}];
+  string productID = 3 [(buf.validate.field).string = {max_bytes: 15}];
+  string draftVersionID = 4 [(buf.validate.field).string = {max_bytes: 15}];
+  string expectedContentHash = 5 [(buf.validate.field).string = {max_bytes: 64}];
+}
+
+message ListManagedProductsRequest {
+  string shopID = 1 [(buf.validate.field).string = {max_bytes: 15}];
+  string cursor = 2 [(buf.validate.field).string = {max_bytes: 512}];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+  string code = 4 [(buf.validate.field).string = {max_bytes: 63}];
+}
+
+message ListProductVersionsRequest {
+  string shopID = 1 [(buf.validate.field).string = {max_bytes: 15}];
+  string cursor = 2 [(buf.validate.field).string = {max_bytes: 512}];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+  string productID = 4 [(buf.validate.field).string = {max_bytes: 15}];
+}
+
+message GetProductVersionRequest {
+  string shopID = 1 [(buf.validate.field).string = {max_bytes: 15}];
+  string productID = 2 [(buf.validate.field).string = {max_bytes: 15}];
+  string productVersionID = 3 [(buf.validate.field).string = {max_bytes: 15}];
+}
+
+message SaveListingRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];
+  string shopID = 2 [(buf.validate.field).string = {max_bytes: 15}];
+  string listingID = 3 [(buf.validate.field).string = {max_bytes: 15}];
+  string productID = 4 [(buf.validate.field).string = {max_bytes: 15}];
+  string productVersionID = 5 [(buf.validate.field).string = {max_bytes: 15}];
+  string skuID = 6 [(buf.validate.field).string = {max_bytes: 15}];
+  string visibilityScope = 7 [(buf.validate.field).string = {max_bytes: 31}];
+  repeated string visibleTenants = 8 [(buf.validate.field).repeated = {max_items: 100, unique: true, items: {string: {min_bytes: 1, max_bytes: 15}}}];
+  int64 startAt = 9 [(buf.validate.field).int64 = {gte: 0}];
+  int64 endAt = 10 [(buf.validate.field).int64 = {gte: 0}];
+  int32 minQuantity = 11 [(buf.validate.field).int32 = {gte: 0, lte: 999}];
+  int32 maxQuantity = 12 [(buf.validate.field).int32 = {gte: 0, lte: 999}];
+  int64 expectedRevision = 13 [(buf.validate.field).int64 = {gte: 0}];
+  string memberScope = 14 [(buf.validate.field).string = {max_bytes: 31}];
+  repeated string identityCodes = 15 [(buf.validate.field).repeated = {max_items: 64, unique: true, items: {string: {min_bytes: 1, max_bytes: 63}}}];
+}
+
+message ReplacePricesRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];
+  string shopID = 2 [(buf.validate.field).string = {max_bytes: 15}];
+  string listingID = 3 [(buf.validate.field).string = {max_bytes: 15}];
+  int64 expectedRevision = 4 [(buf.validate.field).int64 = {gte: 0}];
+  int64 expectedPriceRevision = 5 [(buf.validate.field).int64 = {gte: 0}];
+  repeated PriceInput prices = 6 [(buf.validate.field).repeated = {min_items: 1, max_items: 32}];
+}
+
+message SetListingEnabledRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];
+  string shopID = 2 [(buf.validate.field).string = {max_bytes: 15}];
+  bool switch = 3;
+  int64 expectedRevision = 4 [(buf.validate.field).int64 = {gte: 0}];
+  string reasonCode = 5 [(buf.validate.field).string = {max_bytes: 31}];
+  string caseID = 6 [(buf.validate.field).string = {max_bytes: 63}];
+  string listingID = 7 [(buf.validate.field).string = {max_bytes: 15}];
+}
+
+message ListManagedListingsRequest {
+  string shopID = 1 [(buf.validate.field).string = {max_bytes: 15}];
+  string cursor = 2 [(buf.validate.field).string = {max_bytes: 512}];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+  string productID = 4 [(buf.validate.field).string = {max_bytes: 15}];
+  string skuID = 5 [(buf.validate.field).string = {max_bytes: 15}];
+  optional bool switch = 6;
+}
+
+message GetManagedListingRequest {
+  string shopID = 1 [(buf.validate.field).string = {max_bytes: 15}];
+  string listingID = 2 [(buf.validate.field).string = {max_bytes: 15}];
+}
+
+message ListPricesRequest {
+  string shopID = 1 [(buf.validate.field).string = {max_bytes: 15}];
+  string cursor = 2 [(buf.validate.field).string = {max_bytes: 512}];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+  string listingID = 4 [(buf.validate.field).string = {max_bytes: 15}];
+  int64 priceRevision = 5 [(buf.validate.field).int64 = {gte: 0}];
+}
+
+message ListAccessibleListingsRequest {
+  string shopID = 1 [(buf.validate.field).string = {max_bytes: 15}];
+  string cursor = 2 [(buf.validate.field).string = {max_bytes: 512}];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+  string sellerTenantID = 4 [(buf.validate.field).string = {max_bytes: 15}];
+  string categoryID = 5 [(buf.validate.field).string = {max_bytes: 15}];
+}
+
+message DetailAccessibleListingRequest {
+  string sellerTenantID = 1 [(buf.validate.field).string = {max_bytes: 15}];
+  string shopID = 2 [(buf.validate.field).string = {max_bytes: 15}];
+  string listingID = 3 [(buf.validate.field).string = {max_bytes: 15}];
+  string skuID = 4 [(buf.validate.field).string = {max_bytes: 15}];
+}
+
+message ResolveOffersRequest {
+  string realm = 1 [(buf.validate.field).string = {max_bytes: 31}];
+  string buyerStaffID = 2 [(buf.validate.field).string = {max_bytes: 15}];
+  string sellerTenantID = 3 [(buf.validate.field).string = {max_bytes: 15}];
+  string shopID = 4 [(buf.validate.field).string = {max_bytes: 15}];
+  repeated OfferItem items = 5 [(buf.validate.field).repeated = {min_items: 1, max_items: 50}];
+  string buyerMemberID = 6 [(buf.validate.field).string = {max_bytes: 15}];
+  string identityCode = 7 [(buf.validate.field).string = {max_bytes: 63}];
+}
+
+message ListMemberListingsRequest {
+  string shopID = 1 [(buf.validate.field).string = {max_bytes: 15}];
+  string cursor = 2 [(buf.validate.field).string = {max_bytes: 512}];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+  string categoryID = 4 [(buf.validate.field).string = {max_bytes: 15}];
+}
+
+message DetailMemberListingRequest {
+  string shopID = 1 [(buf.validate.field).string = {max_bytes: 15}];
+  string listingID = 2 [(buf.validate.field).string = {max_bytes: 15}];
+  string skuID = 3 [(buf.validate.field).string = {max_bytes: 15}];
+}

@@ -2,6 +2,10 @@ member:
   redis: true
   ports: {grpc: 10114, manage: 11114, portal: 12114}
   dependencies: {base-audit: 10012, base-safe: 10003, base-static: 10004, base-wechat: 10001, base-user: 10007, base-iam: 10006}
+catalog:
+  ports: {grpc: 10116, manage: 11116, portal: 12116}
+  employeeListener: manage
+  dependencies: {base-audit: 10012, base-iam: 10006, base-tenant: 10017, shared-member: 10114}
 project:
   ports: {grpc: 10115, manage: 11115, portal: 12115}
   employeeListener: manage
@@ -28,10 +32,10 @@ frontend:
   employeeListener: manage
   dependencies: {base-audit: 10012, base-iam: 10006, shared-member: 10114}
 calendar:
-  ports: {grpc: 10109, portal: 12109}
-  employeeListener: portal
+  ports: {grpc: 10109, manage: 11109, portal: 12109}
+  employeeListener: manage
   temporal: true
-  dependencies: {base-audit: 10012, base-iam: 10006}
+  dependencies: {base-audit: 10012, base-iam: 10006, base-tenant: 10017, shared-member: 10114}
 resource:
   ports: {grpc: 10108, manage: 11108}
   employeeListener: manage

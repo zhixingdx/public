@@ -20,11 +20,22 @@
 {{- $disabled := dict "id" $id "enabled" false "resource" "routes" }}
 {{- $rule := $disabled }}
 {{- $host := index $g (printf "%sHost" $role) }}
+{{- $catalogPortal := and (eq $service "catalog") (eq $role "portal") }}
+{{- $site := $item.memberSite | default dict }}
+{{- if and $catalogPortal (not (or $site.tenantID $site.realm)) }}{{ $host = "" }}{{ end }}
 {{- if and $item.enabled $host (dig "routes" $role true $item) (or $route (not $spec.employeeListener)) }}
 {{- $prefix := printf "/api/shared/%s/" $service }}
 {{- $headers := list "X-Md-Global-Staff-Id" "X-Md-Global-User-Id" "X-Md-Global-Student-Id" "X-Md-Global-Member-Id" "X-Md-Global-Service-Id" "X-Md-Global-Auth" "X-Md-Global-Sign" }}
 {{- if eq $role "manage" }}{{ $headers = append $headers "X-Md-Global-Identity" }}{{ end }}
 {{- $rewrite := dict "headers" (dict "remove" $headers) }}
+{{- if $catalogPortal }}
+{{- $validTenant := and (kindIs "string" $site.tenantID) (regexMatch "^[!-~]{1,15}$" $site.tenantID) (ne $site.tenantID "0") (not (hasPrefix "r:" $site.tenantID)) (not (contains "*" $site.tenantID)) (not (contains "$" $site.tenantID)) }}
+{{- $validRealm := and (kindIs "string" $site.realm) (regexMatch "^[a-z][a-z0-9-]{1,30}$" $site.realm) }}
+{{- if or (not $validTenant) (not $validRealm) (contains "*" $host) }}
+{{- fail "目录成员入口须绑定具体 portalHost 和有效的 services.catalog.memberSite.tenantID、realm 字符串" }}
+{{- end }}
+{{- $_ := set $rewrite.headers "set" (dict "X-Md-Global-Tenantid" $site.tenantID "X-Md-Global-Realm" $site.realm) }}
+{{- end }}
 {{- $value := dict "plugins" (dict "proxy-rewrite" $rewrite) }}
 {{- if $route }}
 {{- $uris := list }}
@@ -35,6 +46,7 @@
 {{- end }}
 {{- $node := dict "host" (printf "shared-%s.%s.svc.%s" $service $.Release.Namespace $.Values.clusterDomain) "port" (required "缺少上游 Service 端口" $port) "weight" 1 }}
 {{- $_ := set $value "uris" $uris }}
+{{- if eq $service "catalog" }}{{- $_ := set $value "methods" (list "POST") }}{{- end }}
 {{- $_ := set $value "hosts" (list $host) }}
 {{- $_ := set $value "priority" 10 }}
 {{- $_ := set $value "upstream" (dict "type" "roundrobin" "scheme" "http" "pass_host" "pass" "nodes" (list $node)) }}

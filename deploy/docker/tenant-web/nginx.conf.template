@@ -25,6 +25,7 @@ map $uri $upstream_host {
 }
 # 内容门户沿用 Accept-Language 选择发布语言，宿主显式语言仍由服务优先处理。
 map $uri $content_accept_language {
+    ~^/api/shared/catalog/manage/ $http_accept_language;
     default "";
     ~^/api/shared/content/portal/ $http_accept_language;
     ~^/api/shared/operations/(?:manage|portal)/announcement/accessible/ $http_accept_language;
@@ -38,7 +39,7 @@ map $uri $resource_tenant {
     ~^/api/base/iam/portal/(?:staff/userBind|staff/platformUser/autoCreate|loginByUser)$ "";
     ~^/api/shared/facility/manage/(?:pairing/(?:begin|poll)$|preRegistration/claim$|terminal/) "";
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_tenantid;
-    ~^/api/shared/(?:ai|approval|assessment|calendar|content|elearning|studio|facility|frontend|operations|project|resource|task)/manage/ $http_x_md_global_tenantid;
+    ~^/api/shared/(?:ai|approval|assessment|calendar|catalog|content|elearning|studio|facility|frontend|operations|project|resource|task)/manage/ $http_x_md_global_tenantid;
     ~^/api/shared/(?:ai|payment|content|member|operations|task)/portal/ $http_x_md_global_tenantid;
     ~^/api/base/(?:iam/portal/|tenant/portal/(?:tenant|site)/|(?:dataset|stat|static|audit|im|notify|ontology|rag|subscription|wechat)/portal/) $http_x_md_global_tenantid;
 }
@@ -50,7 +51,7 @@ map $arg_name $profile_realm {
 map $uri $resource_realm {
     /api/shared/member/manage/member/list $http_x_md_global_realm;
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_realm;
-    ~^/api/shared/(?:ai|approval|assessment|calendar|content|elearning|studio|facility|frontend|operations|project|resource|task)/manage/ $http_x_md_global_realm;
+    ~^/api/shared/(?:ai|approval|assessment|calendar|catalog|content|elearning|studio|facility|frontend|operations|project|resource|task)/manage/ $http_x_md_global_realm;
     ~^/api/shared/(?:ai|payment|content|member|operations|task)/portal/ $http_x_md_global_realm;
     default default;
     /api/base/tenant/portal/realm/current $profile_realm;
@@ -309,6 +310,11 @@ server {
     }
     location /api/shared/frontend/portal/ {
         set $service shared-frontend:12101;
+        proxy_pass http://$service;
+    }
+    location ~ ^/api/shared/catalog/manage/(?:category/(?:enable|list|save)|listing/(?:accessible/(?:detail|list)|detail|enable|list|price/(?:list|replace)|save)|product/(?:draft/save|list|publish|version/(?:detail|list))|shop/(?:create|enable|list))$ {
+        limit_except POST { deny all; }
+        set $service shared-catalog:11116;
         proxy_pass http://$service;
     }
     location /api/shared/project/manage/ {

@@ -1,0 +1,19 @@
+# 目录只接收员工与成员网关的业务 HTTP 与同环境交易服务的 mTLS gRPC。
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: shared-catalog
+  namespace: dev-shared
+spec:
+  podSelector:
+    matchLabels: {app.kubernetes.io/name: shared-catalog}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: gateway}
+      ports: [{protocol: TCP, port: 11116}, {protocol: TCP, port: 12116}]
+    - from:
+        - podSelector:
+            matchLabels: {app.kubernetes.io/name: shared-trade}
+      ports: [{protocol: TCP, port: 10116}]

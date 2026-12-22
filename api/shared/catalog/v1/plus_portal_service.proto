@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package api.shared.catalog;
+
+option go_package = "github.com/zhixingdx/public/api/shared/catalog/v1;catalog";
+option java_multiple_files = true;
+option java_package = "api.shared.catalog";
+
+import "google/api/annotations.proto";
+import "shared/catalog/v1/plus_message.proto";
+
+service SharedCatalogPortalPlus {
+  // [免权限] 浏览当前成员身份在本站可购的商品
+  rpc ListMemberListings(ListMemberListingsRequest) returns (OfferPage) {
+    option (google.api.http) = {post: "/api/shared/catalog/portal/listing/accessible/list" body: "*"};
+  }
+  // [免权限] 查看当前成员身份在本站可购的商品详情
+  rpc DetailMemberListing(DetailMemberListingRequest) returns (OfferDetail) {
+    option (google.api.http) = {post: "/api/shared/catalog/portal/listing/accessible/detail" body: "*"};
+  }
+}

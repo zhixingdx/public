@@ -30,6 +30,155 @@ class SharedChartTest(unittest.TestCase):
                 self.assertEqual(services["shared-ai"], "shared-ai.dev-shared.svc.cluster.local:10105")
 
 
+    def test_catalog_audience_routes_and_internal_pricing(self):
+        rendered = subprocess.check_output([
+            "helm", "template", "shared", str(CHART), "-n", "dev-shared",
+            "--set", "services.catalog.enabled=true,services.catalog.image=shared-catalog:test",
+            "--set", "gateway.manageHost=manage.test,gateway.portalHost=member.test",
+            "--set-string", "services.catalog.memberSite.tenantID=seller,services.catalog.memberSite.realm=default",
+        ], text=True)
+        docs = {(d["kind"], d["metadata"]["name"]): d for d in yaml.safe_load_all(rendered) if d}
+        cfg = yaml.safe_load(docs["ConfigMap", "shared-catalog-config"]["data"]["config.yaml"])
+        expected = {"base-iam": 10006, "base-audit": 10012, "base-tenant": 10017}
+        addresses = {name: f"{name}.dev-base.svc.cluster.local:{port}" for name, port in expected.items()}
+        addresses["shared-member"] = "shared-member.dev-shared.svc.cluster.local:10114"
+        self.assertEqual(cfg["services"], addresses)
+        self.assertEqual(cfg["manageAuth"], {"type": "iam", "addr": cfg["services"]["base-iam"]})
+        self.assertTrue(cfg["data"]["noCreateSchema"])
+        base = yaml.safe_load((CHART.parent / "examples/catalog-base-values.yaml").read_text())
+        self.assertEqual(set(base["services"]), {key.removeprefix("base-") for key in expected})
+        for service, config in base["services"].items():
+            rule, = config["extraIngress"]
+            self.assertEqual(rule["ports"], [{"protocol": "TCP", "port": expected["base-" + service]}])
+            self.assertEqual(rule["from"], [{
+                "namespaceSelector": {"matchLabels": {"kubernetes.io/metadata.name": "dev-shared"}},
+                "podSelector": {"matchLabels": {"app.kubernetes.io/name": "shared-catalog"}},
+            }])
+        policy = yaml.safe_load((CHART.parent / "examples/catalog-ingress.yaml").read_text())
+        http, grpc = policy["spec"]["ingress"]
+        self.assertCountEqual([p["port"] for p in http["ports"]], [11116, 12116])
+        self.assertEqual(grpc["ports"], [{"protocol": "TCP", "port": 10116}])
+        self.assertEqual(grpc["from"], [{"podSelector": {"matchLabels": {"app.kubernetes.io/name": "shared-trade"}}}])
+        ports = docs["Service", "shared-catalog"]["spec"]["ports"]
+        self.assertCountEqual([p["port"] for p in ports], [10116, 11116, 12116])
+        rules = json.loads(docs["ConfigMap", "shared-routes"]["data"]["apply.json"])["rules"]
+        active = {r["id"]: r["value"] for r in rules if r["enabled"]}
+        self.assertEqual(set(active), {"shared-catalog-manage", "shared-catalog-portal"})
+        for route in active.values():
+            self.assertEqual(route["methods"], ["POST"])
+        route = active["shared-catalog-manage"]
+        self.assertEqual(route["hosts"], ["manage.test"])
+        self.assertEqual(route["upstream"]["nodes"][0]["port"], 11116)
+        self.assertIn("X-Md-Global-Service-Id", route["plugins"]["proxy-rewrite"]["headers"]["remove"])
+        self.assertNotIn("set", route["plugins"]["proxy-rewrite"]["headers"])
+        root = CHART.parents[2]
+        proto = (root / "backend/api/shared/catalog/v1/plus_service.proto").read_text()
+        paths = re.findall(r'post\s*:\s*"([^"]+)"', proto)
+        self.assertEqual(len(paths), 19)
+        self.assertCountEqual(route["uris"], paths)
+        policies = (root / "deploy/docker/tenant-web/menus.sql").read_text()
+        assigned = re.findall(r"'/api\.shared\.catalog\.SharedCatalogManagePlus/(\w+)'", policies)
+        actions = re.findall(r"rpc (\w+)\([^\n]+\{", proto)
+        self.assertEqual(len(actions), len(paths))
+        self.assertCountEqual(assigned, actions)
+        for filename in ("nginx.conf.template", "site.local.conf"):
+            gateway = (root / "deploy/docker/tenant-web" / filename).read_text()
+            prefix = "/api/shared/catalog/manage/"
+            pattern = next(line.split()[2] for line in gateway.splitlines() if "location ~ ^" + prefix in line)
+            self.assertIn("limit_except POST { deny all; }", gateway.split(pattern)[1].split("set $service")[0])
+            self.assertTrue(all(re.fullmatch(pattern, path) for path in paths))
+            for action in ("health", "resolveOffers", "listing/add", "shop/delete"):
+                self.assertIsNone(re.fullmatch(pattern, prefix + action))
+
+        route = active["shared-catalog-portal"]
+        self.assertEqual(route["hosts"], ["member.test"])
+        self.assertEqual(route["upstream"]["nodes"][0]["port"], 12116)
+        self.assertNotIn("X-Md-Global-Identity", route["plugins"]["proxy-rewrite"]["headers"]["remove"])
+        self.assertEqual(route["plugins"]["proxy-rewrite"]["headers"]["set"], {
+            "X-Md-Global-Tenantid": "seller", "X-Md-Global-Realm": "default",
+        })
+        proto = (root / "backend/api/shared/catalog/v1/plus_portal_service.proto").read_text()
+        paths = re.findall(r'post\s*:\s*"([^"]+)"', proto)
+        self.assertEqual(len(paths), 2)
+        self.assertCountEqual(route["uris"], paths)
+        gateway = (root / "deploy/docker/member-web/nginx.conf.template").read_text()
+        pattern = next(line.split()[2] for line in gateway.splitlines() if "location ~ ^/api/shared/catalog/" in line)
+        self.assertIn("limit_except POST { deny all; }", gateway.split(pattern)[1].split("set $catalog")[0])
+        self.assertTrue(all(re.fullmatch(pattern, path) for path in paths))
+        self.assertIsNone(re.fullmatch(pattern, "/api/shared/catalog/manage/listing/accessible/list"))
+
+    def test_catalog_member_route_requires_fixed_site(self):
+        args = [
+            "helm", "template", "shared", str(CHART), "-n", "dev-shared",
+            "--set", "services.catalog.enabled=true,services.catalog.image=shared-catalog:test",
+            "--set", "gateway.manageHost=manage.test,gateway.portalHost=member.test",
+        ]
+        rendered = subprocess.check_output(args, text=True)
+        config = next(doc for doc in yaml.safe_load_all(rendered) if doc and doc["metadata"]["name"] == "shared-routes")
+        active = [rule["id"] for rule in json.loads(config["data"]["apply.json"])["rules"] if rule["enabled"]]
+        self.assertEqual(active, ["shared-catalog-manage"])
+        for invalid in (
+            "services.catalog.memberSite.tenantID=seller",
+            "services.catalog.memberSite.tenantID=$host,services.catalog.memberSite.realm=default",
+            "services.catalog.memberSite.tenantID=seller,services.catalog.memberSite.realm=default,gateway.portalHost=*.test",
+        ):
+            with self.subTest(invalid=invalid):
+                result = subprocess.run([*args, "--set-string", invalid], capture_output=True, text=True)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("services.catalog.memberSite", result.stderr)
+
+    def test_calendar_staff_and_member_routes(self):
+        rendered = subprocess.check_output([
+            "helm", "template", "shared", str(CHART), "-n", "dev-shared",
+            "-f", str(CHART.parent / "examples/calendar-shared-values.yaml"),
+        ], text=True)
+        docs = {(d["kind"], d["metadata"]["name"]): d for d in yaml.safe_load_all(rendered) if d}
+        member = yaml.safe_load(docs["ConfigMap", "shared-member-config"]["data"]["config.yaml"])["extra"]
+        self.assertEqual(member["allowedMemberValidationCallers"], ["shared-calendar"])
+        for permission in ("allowedMemberIDCallers", "allowedUnmaskCallers"):
+            self.assertNotIn("shared-calendar", member.get(permission, []))
+        config = yaml.safe_load(docs["ConfigMap", "shared-calendar-config"]["data"]["config.yaml"])
+        self.assertEqual(config["manageAuth"], {"type": "iam", "addr": "base-iam.dev-base.svc.cluster.local:10006"})
+        self.assertNotIn("portalAuth", config)
+        self.assertEqual(config["services"]["shared-member"], "shared-member.dev-shared.svc.cluster.local:10114")
+        self.assertEqual(config["services"]["base-tenant"], "base-tenant.dev-base.svc.cluster.local:10017")
+        ports = docs["Service", "shared-calendar"]["spec"]["ports"]
+        self.assertEqual({p["name"]: p["port"] for p in ports}, {"grpc": 10109, "manage": 11109, "portal": 12109})
+        rules = json.loads(docs["ConfigMap", "shared-routes"]["data"]["apply.json"])["rules"]
+        active = {r["id"]: r["value"] for r in rules if r["enabled"] and r["id"].startswith("shared-calendar-")}
+        self.assertEqual(set(active), {"shared-calendar-manage", "shared-calendar-portal"})
+        root = CHART.parents[2]
+        api = root / "backend/api/shared/calendar/v1"
+        for role, host, port in (("manage", "staff", 11109), ("portal", "member", 12109)):
+            route = active["shared-calendar-" + role]
+            prefix = f"/api/shared/calendar/{role}/"
+            paths = [path for file in api.glob("*service.proto") for path in
+                     re.findall(r'post\s*:\s*"([^"]+)"', file.read_text()) if path.startswith(prefix)]
+            self.assertIn(prefix + "my/occurrences", paths)
+            self.assertCountEqual(route["uris"], paths)
+            self.assertEqual(route["upstream"]["nodes"][0]["port"], port)
+            self.assertEqual(route["hosts"], [host + ".dev.example.com"])
+            rewrite = route["plugins"]["proxy-rewrite"]
+            self.assertNotIn("regex_uri", rewrite)
+            self.assertEqual("X-Md-Global-Identity" in rewrite["headers"]["remove"], role == "manage")
+            if role == "portal":
+                self.assertTrue(all(path.startswith(prefix + "my/") for path in paths))
+                self.assertIn(prefix + "my/invitee/lookup", paths)
+                self.assertFalse(any(path.endswith("/attachments") for path in paths))
+        example = yaml.safe_load((root / "backend/shared/calendar/configs/examples/iam-rbac.yaml.example").read_text())
+        self.assertEqual(example["extra"]["default_staff_roles"], ["r:calendar-personal-read", "r:calendar-personal-write"])
+        rbac = example["extra"]["syncRBAC"]
+        policies = {p["name"]: p for p in rbac["policies"]["data"]}
+        actions = {r["v2"]: r["v0"] for r in rbac["casbinRules"]["data"]}
+        self.assertCountEqual(actions, [o["name"] for o in rbac["operations"]["data"]])
+        for operation, policy in actions.items():
+            self.assertTrue(operation.startswith("/api.shared.calendar.SharedCalendarManagePlus/"))
+            self.assertIn(policy.removeprefix("p:"), policies)
+        self.assertIn("p:personal-calendar-write", actions.values())
+        self.assertNotIn("p:personal-calendar-write", [
+            p for op, p in actions.items() if op.endswith(("/PublishAllEventDrafts", "/RestoreEvent", "/CancelEvent"))
+        ])
+
     def test_project_contracts_match_public_listeners_and_iam(self):
         rendered = subprocess.check_output([
             "helm", "template", "shared", str(CHART), "-n", "dev-shared",

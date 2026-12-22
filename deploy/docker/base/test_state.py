@@ -290,7 +290,7 @@ class LocalServiceConfigTest(unittest.TestCase):
             self.assertEqual(task["memberDispatchTenants"], ["tw-local-east", "tw-local-west"])
             self.assertEqual(config("shared-task")["services"]["base-im"], "base-im:10018")
             self.assertEqual(config("shared-operations")["services"]["shared-task"], "shared-task:10107")
-            self.assertEqual(config("shared-member")["extra"]["allowedMemberValidationCallers"], ["shared-task", "shared-operations", "shared-project"])
+            self.assertEqual(config("shared-member")["extra"]["allowedMemberValidationCallers"], ["shared-task", "shared-operations", "shared-project", "shared-calendar"])
             self.assertNotIn("processOwner", config("shared-project")["extra"])
             self.assertEqual(config("shared-project")["extra"]["fileInternalOrigin"], "http://object-store:9000")
             self.assertEqual(config("shared-project")["services"]["shared-task"], "shared-task:10107")
@@ -358,11 +358,15 @@ class ExtendedServicesUpgradeTest(unittest.TestCase):
                 self.assertNotIn(db_name, seen_dbs)
                 seen_dbs.add(db_name)
                 self.assertIn(f"/{db_name}?parseTime=true", dsn)
-                if name == "shared-calendar":
+                if name in ("shared-calendar", "shared-catalog"):
                     self.assertIn("loc=UTC", dsn)
 
                 sql = (folder / "setup.sql").read_text()
-                self.assertIn(f"CREATE DATABASE IF NOT EXISTS `{db_name}`;", sql)
+                if name == "shared-catalog":
+                    self.assertIn(f"CREATE DATABASE IF NOT EXISTS `{db_name}` CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;", sql)
+                    self.assertEqual(cfg["extra"]["sellerScopes"], [])
+                else:
+                    self.assertIn(f"CREATE DATABASE IF NOT EXISTS `{db_name}`;", sql)
                 if name in PROJECT_EXTENDED_SERVICES:
                     self.assertEqual(cfg["extra"].get("project"), "oipivot-local", name)
                 else:
@@ -413,7 +417,7 @@ class ExtendedServicesUpgradeTest(unittest.TestCase):
             self.assertEqual(stat.S_IMODE(legacy_im.stat().st_mode), 0o444)
             self.assertEqual(custom_ontology.read_text(), custom_yaml)
 
-            for added in ("device", "shared-ai", "shared-approval", "shared-assessment", "shared-calendar", "shared-comment",
+            for added in ("device", "shared-ai", "shared-approval", "shared-assessment", "shared-calendar", "shared-catalog", "shared-comment",
                           "shared-content", "shared-elearning", "shared-facility", "shared-frontend", "shared-member", "shared-operations",
                           "shared-payment", "shared-project", "shared-resource", "shared-studio", "shared-task"):
                 self.assertTrue((root / "extended" / added / "config.yaml").is_file(), added)

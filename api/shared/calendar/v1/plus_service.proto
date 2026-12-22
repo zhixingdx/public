@@ -321,4 +321,32 @@ service SharedCalendarManagePlus {
   rpc RescheduleMyOccurrence(RescheduleOccurrenceRequest) returns (WriteReply) {
     option (google.api.http) = {post: "/api/shared/calendar/manage/my/occurrence/reschedule" body: "*"};
   }
+  // 在本人原生日历中更新整组日程的标题、内容、地点及可见性。
+  rpc UpdateMyEventContent(UpdateEventContentRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/my/event/updateContent" body: "*"};
+  }
+  // 在本人原生日历中调整未拆分日程的时间，保留循环锚点和规则。
+  rpc UpdateMyEventSchedule(UpdateEventScheduleRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/my/event/updateSchedule" body: "*"};
+  }
+  // 取消本人原生日历中的整组日程。
+  rpc CancelMyEvent(EventIDRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/my/event/cancel" body: "*"};
+  }
+  // 恢复本人原生日历中已整组取消的日程。
+  rpc RestoreMyEvent(EventIDRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/my/event/restore" body: "*"};
+  }
+  // 更新本人原生日历中某一次日程的内容。
+  rpc UpdateMyOccurrenceContent(UpdateOccurrenceContentRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/my/occurrence/updateContent" body: "*"};
+  }
+  // 取消本人原生日历中的单次日程。
+  rpc CancelMyOccurrence(OccurrenceIDRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/my/occurrence/cancel" body: "*"};
+  }
+  // 恢复本人原生日历中已显式取消的单次日程。
+  rpc RestoreMyOccurrence(OccurrenceIDRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/manage/my/occurrence/restore" body: "*"};
+  }
 }

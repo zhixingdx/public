@@ -1,5 +1,9 @@
 # 单个成员域名的 TLS 入口。域名、租户、渠道均由部署指定，客户端不能覆盖。
 # 本地人工复验别名仅在显式注册 localhost 时生效。上游仍按已注册的正式成员域名核验租户。
+map $uri $member_calendar_key {
+    default "";
+    ~^/api/shared/calendar/portal/my/ $http_idempotency_key;
+}
 map $host $member_host {
     default $host;
     localhost "${MEMBER_SITE_LABEL}-m.${MEMBER_DOMAIN_SUFFIX}";
@@ -28,6 +32,7 @@ server {
     proxy_set_header Host $member_host;
     proxy_set_header User-Agent $http_user_agent;
     proxy_set_header Content-Type $http_content_type;
+    proxy_set_header Idempotency-Key $member_calendar_key;
     proxy_set_header Authorization $http_authorization;
     proxy_set_header X-Md-Global-Client-Id $http_x_md_global_client_id;
     proxy_set_header X-Md-Global-Language $http_x_md_global_language;
@@ -41,11 +46,22 @@ server {
     }
     location /api/shared/frontend/portal/public/ { proxy_pass http://shared-frontend:12101; }
     location ~ ^/api/shared/member/portal/(id/create|password/key|login/password|my/logout)$ { proxy_pass http://shared-member:12114; }
+    location ~ ^/api/shared/catalog/portal/listing/accessible/(?:detail|list)$ {
+        limit_except POST { deny all; }
+        set $catalog shared-catalog:12116;
+        resolver 127.0.0.11 valid=10s;
+        proxy_pass http://$catalog;
+    }
     location ~ ^/api/shared/project/portal/project/(?:acceptInvitation|applyToJoin|archiveProject|askProject|assignWorkItem|attachFile|bindDependency|blockWorkItem|cancelDeliverable|cancelInvitation|cancelMilestone|cancelOffer|cancelWorkItem|capabilities|changeRole|checkClosure|closeProject|completeWorkItem|confirmSelfManagedDelivery|createDeliverable|createPhase|createProject|createWorkItem|decideDeliverable|declineInvitation|detailMyProject|downloadAttachment|draftProgress|enableDiscussion|finishPhase|inviteParticipant|linkTaskToDeliverable|listComments|listInvitations|listMyProjects|listPublishedReleases|offerRelease|pauseProject|planMilestone|postComment|previewPlan|recordHandover|recordMilestone|recordProgress|reopenDeliverable|reopenProject|reopenWorkItem|reportConcern|resolveProjectDuty|resumeProject|revokeParticipant|startPhase|startProject|startWorkItem|submitDeliverable|terminateProject|transferOwner|unbindDependency|updateConcern|updateDeliverable|updateProject|uploadTicket|withdrawSubmission)$ {
         set $project shared-project:12115;
         resolver 127.0.0.11 valid=10s;
         proxy_read_timeout 610s;
         proxy_pass http://$project;
+    }
+    location ~ ^/api/shared/calendar/portal/my/(?:calendars|calendar/(?:create|update|archive|activate|detail)|occurrences|occurrence/(?:detail|reschedule|updateContent|cancel|restore)|event/(?:create|updateSchedule|updateContent|cancel|restore)|invitation/(?:event|occurrence)/respond|freeBusy|invitee/lookup)$ {
+        set $calendar shared-calendar:12109;
+        resolver 127.0.0.11 valid=10s;
+        proxy_pass http://$calendar;
     }
     location ~ ^/api/shared/task/portal/my/(?:list|count|detail|start|draft|submit|complete|hide)$ {
         set $tasks shared-task:12107;

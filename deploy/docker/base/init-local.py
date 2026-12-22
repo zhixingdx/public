@@ -246,7 +246,7 @@ def prepare_extended(folder, name):
     else:
         password = secrets.token_hex(24)
         db_name = name.replace("-", "_")
-        dsn_params = "parseTime=true&loc=UTC" if name == "shared-calendar" else "parseTime=true"
+        dsn_params = "parseTime=true&loc=UTC" if name in ("shared-calendar", "shared-catalog") else "parseTime=true"
         extra = {"auditProducer": {"unscopedTenant": "1000"}}
         if name in PROJECT_EXTENDED_SERVICES:
             extra["project"] = "oipivot-local"
@@ -259,6 +259,9 @@ def prepare_extended(folder, name):
         if name == "shared-project":
             extra["filePublicOrigin"] = os.getenv("PLATFORM_STORAGE_ORIGIN", "https://localhost:8002").rstrip("/")
             extra["fileInternalOrigin"] = "http://object-store:9000"
+        if name == "shared-catalog":
+            # 员工操作与店铺范围分别授权，初始化不授予任何租户经营权。
+            extra["sellerScopes"] = []
         if name == "shared-assessment":
             keys = ["subject", "competency"]
             tenant = os.getenv("ASSESSMENT_METADATA_TENANT", "10000")
@@ -291,7 +294,7 @@ def prepare_extended(folder, name):
             extra["runtimeCallers"] = ["shared-ai", "shared-studio"]
         if name == "shared-member":
             extra["allowedMemberIDCallers"] = ["shared-operations"]
-            extra["allowedMemberValidationCallers"] = ["shared-task", "shared-operations", "shared-project"]
+            extra["allowedMemberValidationCallers"] = ["shared-task", "shared-operations", "shared-project", "shared-calendar"]
         if name == "shared-task":
             # 仅为仓库自带的两个演示租户开放成员办理，生产环境需显式授权。
             extra["memberTenants"] = ["tw-local-east", "tw-local-west"]
@@ -333,7 +336,8 @@ def prepare_extended(folder, name):
             config["server"] = {"env": "test"}
             data["database"].update(maxOpenConns=20, maxIdleConns=5)
             extra["engagement"] = local_watch_policy()
-        sql = [f"CREATE DATABASE IF NOT EXISTS `{db_name}`;",
+        collation = " CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin" if name == "shared-catalog" else ""
+        sql = [f"CREATE DATABASE IF NOT EXISTS `{db_name}`{collation};",
                f"CREATE USER IF NOT EXISTS '{db_name}'@'%' IDENTIFIED BY '{password}';",
                f"GRANT ALL ON `{db_name}`.* TO '{db_name}'@'%';"]
         write(folder / "setup.sql", "\n".join(sql) + "\n", 0o600)

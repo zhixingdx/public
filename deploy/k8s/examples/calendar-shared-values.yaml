@@ -1,0 +1,18 @@
+# dev-shared 独立日历示例。请替换镜像、域名和 Redis 地址，预置两份运行时 Secret。
+# 已有环境要先合并成员服务的调用方列表。Helm 会覆盖数组，保留原已授权服务。
+gateway:
+  manageHost: staff.dev.example.com
+  portalHost: member.dev.example.com
+redis:
+  address: redis.example.internal:6379
+services:
+  member:
+    enabled: true
+    image: registry.example.com/shared-member:calendar-release
+    config:
+      extra:
+        # 只允许按已知成员 ID 核验有效性，不授予枚举和明文读取。
+        allowedMemberValidationCallers: [shared-calendar]
+  calendar:
+    enabled: true
+    image: registry.example.com/shared-calendar:calendar-release

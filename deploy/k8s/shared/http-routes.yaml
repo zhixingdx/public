@@ -1,4 +1,34 @@
 # 现有镜像对外开放的相对路径。新增入口须先核对服务端身份校验。
+catalog:
+  manage:
+    listener: manage
+    upstreamPrefix: manage
+    paths:
+      - category/enable
+      - category/list
+      - category/save
+      - listing/accessible/detail
+      - listing/accessible/list
+      - listing/detail
+      - listing/enable
+      - listing/list
+      - listing/price/list
+      - listing/price/replace
+      - listing/save
+      - product/draft/save
+      - product/list
+      - product/publish
+      - product/version/detail
+      - product/version/list
+      - shop/create
+      - shop/enable
+      - shop/list
+  portal:
+    listener: portal
+    upstreamPrefix: portal
+    paths:
+      - listing/accessible/detail
+      - listing/accessible/list
 ai:
   manage:
     listener: manage
@@ -206,8 +236,8 @@ ai:
       - agentPublication/*
 calendar:
   manage:
-    listener: portal
-    upstreamPrefix: portal
+    listener: manage
+    upstreamPrefix: manage
     paths:
       - accessible/event/attachments
       - accessible/occurrence/attachments
@@ -246,13 +276,45 @@ calendar:
       - my/calendar/update
       - my/calendars
       - my/event/attachments
+      - my/event/cancel
       - my/event/create
+      - my/event/restore
+      - my/event/updateContent
+      - my/event/updateSchedule
       - my/freeBusy
       - my/invitation/event/respond
       - my/invitation/occurrence/respond
       - my/occurrence/attachments
+      - my/occurrence/cancel
       - my/occurrence/detail
       - my/occurrence/reschedule
+      - my/occurrence/restore
+      - my/occurrence/updateContent
+      - my/occurrences
+  portal:
+    listener: portal
+    upstreamPrefix: portal
+    paths:
+      - my/calendar/activate
+      - my/calendar/archive
+      - my/calendar/create
+      - my/calendar/detail
+      - my/calendar/update
+      - my/calendars
+      - my/event/cancel
+      - my/event/create
+      - my/event/restore
+      - my/event/updateContent
+      - my/event/updateSchedule
+      - my/freeBusy
+      - my/invitation/event/respond
+      - my/invitation/occurrence/respond
+      - my/invitee/lookup
+      - my/occurrence/cancel
+      - my/occurrence/detail
+      - my/occurrence/reschedule
+      - my/occurrence/restore
+      - my/occurrence/updateContent
       - my/occurrences
 facility:
   manage:

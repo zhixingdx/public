@@ -268,6 +268,8 @@ services:
     depends_on:
       base-audit: {condition: service_started}
       base-iam: {condition: service_started}
+      base-tenant: {condition: service_started}
+      shared-member: {condition: service_started}
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-calendar/config.yaml:/etc/oipivot/calendar/zz.local.yaml:ro
   shared-comment:
@@ -401,6 +403,17 @@ services:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-member/config.yaml:/etc/oipivot/member/zz.local.yaml:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-member/fields.json:/run/fields.json:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-member/password.pem:/run/password.pem:ro
+  shared-catalog:
+    <<: *service
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-catalog:${OIPIVOT_TAG:-dev}
+    depends_on:
+      base-audit: {condition: service_started}
+      base-iam: {condition: service_started}
+      base-tenant: {condition: service_started}
+      shared-member: {condition: service_started}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-catalog/config.yaml:/etc/oipivot/catalog/zz.local.yaml:ro
   shared-project:
     <<: *service
     profiles: [extended]

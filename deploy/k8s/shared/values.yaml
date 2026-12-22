@@ -23,6 +23,11 @@ services:
     enabled: false
     image: registry.cn-gdgz1.ctyun.cn/zhixingdx/shared-member@sha256:024cfc04208046aadd2415c8beb1d694682e972711c41f2b9def2b82a2617b19
     config: {}
+  catalog:
+    enabled: false
+    image: "" # 启用前指定目录镜像并在本服务 Secret 中配置经营清单和 gRPC 双向证书。
+    memberSite: {tenantID: "", realm: ""} # 绑定 portalHost 对应的唯一成员站。留空不开放成员路由。
+    config: {data: {noCreateSchema: true}}
   project:
     enabled: false
     image: "" # 启用前锁定项目服务镜像并为需要的下游配置调用授权。
@@ -73,7 +78,7 @@ services:
     config: {}
   calendar:
     enabled: false
-    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/shared-calendar@sha256:beba705cd88e9b8674d333039b84540e315697b975c9115991aff0b162fb5f1f
+    image: "" # 启用前锁定员工 Manage 和成员 Portal 分离的日历镜像。
     config: {}
   facility:
     enabled: false

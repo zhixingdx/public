@@ -1,0 +1,100 @@
+syntax = "proto3";
+
+package api.shared.calendar;
+
+option go_package = "github.com/zhixingdx/public/api/shared/calendar/v1;calendar";
+option java_multiple_files = true;
+option java_package = "api.shared.calendar";
+
+import "google/api/annotations.proto";
+import "shared/calendar/v1/plus_message.proto";
+
+// SharedCalendarPortalPlus 仅在成员 HTTP 注册，成员会话与当前身份逐请求核验。
+service SharedCalendarPortalPlus {
+  // [免权限] 按完整成员编号核验可邀请的同租户账号，不返回成员资料。
+  rpc LookupMyInvitee(Subject) returns (Subject) {
+    option (google.api.http) = {post: "/api/shared/calendar/portal/my/invitee/lookup" body: "*"};
+  }
+  // [免权限] 为当前成员创建个人日历。
+  rpc CreateMyCalendar(CreateMyCalendarRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/portal/my/calendar/create" body: "*"};
+  }
+  // [免权限] 分页查询当前成员拥有的个人日历。
+  rpc ListMyCalendars(ListCalendarsRequest) returns (CalendarPageReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/portal/my/calendars" body: "*"};
+  }
+  // [免权限] 获取当前成员拥有的单个个人日历。
+  rpc GetMyCalendar(CalendarIDRequest) returns (CalendarReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/portal/my/calendar/detail" body: "*"};
+  }
+  // [免权限] 更新当前成员拥有的个人日历。
+  rpc UpdateMyCalendar(UpdateCalendarRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/portal/my/calendar/update" body: "*"};
+  }
+  // [免权限] 归档当前成员拥有的个人日历。
+  rpc ArchiveMyCalendar(CalendarIDRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/portal/my/calendar/archive" body: "*"};
+  }
+  // [免权限] 重新启用当前成员拥有的已归档日历。
+  rpc ActivateMyCalendar(CalendarIDRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/portal/my/calendar/activate" body: "*"};
+  }
+  // [免权限] 查询当前成员拥有日历中的日程实例。
+  rpc ListMyOccurrences(ListOccurrencesRequest) returns (OccurrenceListReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/portal/my/occurrences" body: "*"};
+  }
+  // [免权限] 获取当前成员拥有日历中的单个日程实例。
+  rpc GetMyOccurrence(OccurrenceIDRequest) returns (OccurrenceReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/portal/my/occurrence/detail" body: "*"};
+  }
+  // [免权限] 计算当前成员在指定窗口内的忙闲状态。
+  rpc GetMyFreeBusy(FreeBusyRequest) returns (FreeBusyReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/portal/my/freeBusy" body: "*"};
+  }
+  // [免权限] 更新当前成员对整个 Event family 的邀请响应。
+  rpc RespondToMyEventInvitation(RespondInvitationRequest)
+      returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/portal/my/invitation/event/respond" body: "*"};
+  }
+  // [免权限] 更新当前成员对单个日程实例的邀请响应。
+  rpc RespondToMyOccurrenceInvitation(RespondInvitationRequest)
+      returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/portal/my/invitation/occurrence/respond" body: "*"};
+  }
+  // [免权限] 在指定日历中创建单次或重复 Event family。
+  rpc CreateMyEvent(CreateEventRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/portal/my/event/create" body: "*"};
+  }
+  // [免权限] 仅调整指定日程实例的时间并保留系列其他实例。
+  rpc RescheduleMyOccurrence(RescheduleOccurrenceRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/portal/my/occurrence/reschedule" body: "*"};
+  }
+  // [免权限] 在本人原生日历中更新整组日程的标题、内容、地点及可见性。
+  rpc UpdateMyEventContent(UpdateEventContentRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/portal/my/event/updateContent" body: "*"};
+  }
+  // [免权限] 在本人原生日历中调整未拆分日程的时间，保留循环锚点和规则。
+  rpc UpdateMyEventSchedule(UpdateEventScheduleRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/portal/my/event/updateSchedule" body: "*"};
+  }
+  // [免权限] 取消本人原生日历中的整组日程。
+  rpc CancelMyEvent(EventIDRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/portal/my/event/cancel" body: "*"};
+  }
+  // [免权限] 恢复本人原生日历中已整组取消的日程。
+  rpc RestoreMyEvent(EventIDRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/portal/my/event/restore" body: "*"};
+  }
+  // [免权限] 更新本人原生日历中某一次日程的内容。
+  rpc UpdateMyOccurrenceContent(UpdateOccurrenceContentRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/portal/my/occurrence/updateContent" body: "*"};
+  }
+  // [免权限] 取消本人原生日历中的单次日程。
+  rpc CancelMyOccurrence(OccurrenceIDRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/portal/my/occurrence/cancel" body: "*"};
+  }
+  // [免权限] 恢复本人原生日历中已显式取消的单次日程。
+  rpc RestoreMyOccurrence(OccurrenceIDRequest) returns (WriteReply) {
+    option (google.api.http) = {post: "/api/shared/calendar/portal/my/occurrence/restore" body: "*"};
+  }
+}

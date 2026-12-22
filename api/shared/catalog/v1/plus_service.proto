@@ -1,0 +1,91 @@
+syntax = "proto3";
+
+package api.shared.catalog;
+
+option go_package = "github.com/zhixingdx/public/api/shared/catalog/v1;catalog";
+option java_multiple_files = true;
+option java_package = "api.shared.catalog";
+
+import "google/api/annotations.proto";
+import "shared/catalog/v1/plus_message.proto";
+
+service SharedCatalogManagePlus {
+  // 登记停用店铺
+  rpc CreateShop(CreateShopRequest) returns (CommandResult) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/shop/create" body: "*"};
+  }
+  // 查看获准店铺
+  rpc ListManagedShops(ListManagedShopsRequest) returns (ShopPage) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/shop/list" body: "*"};
+  }
+  // 启用或停用店铺
+  rpc SetShopEnabled(SetShopEnabledRequest) returns (CommandResult) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/shop/enable" body: "*"};
+  }
+  // 保存商品类目
+  rpc SaveCategory(SaveCategoryRequest) returns (CommandResult) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/category/save" body: "*"};
+  }
+  // 启用或停用类目
+  rpc SetCategoryEnabled(SetCategoryEnabledRequest) returns (CommandResult) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/category/enable" body: "*"};
+  }
+  // 查看经营类目
+  rpc ListManagedCategories(ListManagedCategoriesRequest) returns (CategoryPage) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/category/list" body: "*"};
+  }
+  // 保存商品和规格草稿
+  rpc SaveProductDraft(SaveProductDraftRequest) returns (CommandResult) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/product/draft/save" body: "*"};
+  }
+  // 发布指定商品版本
+  rpc PublishProduct(PublishProductRequest) returns (CommandResult) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/product/publish" body: "*"};
+  }
+  // 查看经营商品
+  rpc ListManagedProducts(ListManagedProductsRequest) returns (ProductPage) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/product/list" body: "*"};
+  }
+  // 查看商品版本历史
+  rpc ListProductVersions(ListProductVersionsRequest) returns (VersionPage) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/product/version/list" body: "*"};
+  }
+  // 查看商品版本详情
+  rpc GetProductVersion(GetProductVersionRequest) returns (VersionView) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/product/version/detail" body: "*"};
+  }
+  // 保存指定规格上架条件
+  rpc SaveListing(SaveListingRequest) returns (CommandResult) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/listing/save" body: "*"};
+  }
+  // 替换上架项价格时段
+  rpc ReplacePrices(ReplacePricesRequest) returns (CommandResult) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/listing/price/replace" body: "*"};
+  }
+  // 上架或下架商品规格
+  rpc SetListingEnabled(SetListingEnabledRequest) returns (CommandResult) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/listing/enable" body: "*"};
+  }
+  // 查看经营上架记录
+  rpc ListManagedListings(ListManagedListingsRequest) returns (ListingPage) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/listing/list" body: "*"};
+  }
+  // 查看上架详情与可售条件
+  rpc GetManagedListing(GetManagedListingRequest) returns (ListingView) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/listing/detail" body: "*"};
+  }
+  // 查看价格历史
+  rpc ListPrices(ListPricesRequest) returns (PricePage) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/listing/price/list" body: "*"};
+  }
+  // 浏览可采购商品
+  rpc ListAccessibleListings(ListAccessibleListingsRequest) returns (OfferPage) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/listing/accessible/list" body: "*"};
+  }
+  // 查看可采购商品详情
+  rpc DetailAccessibleListing(DetailAccessibleListingRequest) returns (OfferDetail) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/listing/accessible/detail" body: "*"};
+  }
+  // 仅限内网 shared-trade 按受信买方身份批量核价
+  rpc ResolveOffers(ResolveOffersRequest) returns (ResolveOffersReply);
+}

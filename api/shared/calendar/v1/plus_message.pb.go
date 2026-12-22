@@ -924,8 +924,10 @@ type Attendee struct {
 	ScheduleEffect string                 `protobuf:"bytes,3,opt,name=scheduleEffect,proto3" json:"scheduleEffect,omitempty"`
 	ResponseStatus string                 `protobuf:"bytes,4,opt,name=responseStatus,proto3" json:"responseStatus,omitempty"`
 	Visibility     string                 `protobuf:"bytes,5,opt,name=visibility,proto3" json:"visibility,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// 受邀员工所属单位，留空表示日程所属单位。
+	TenantID      string `protobuf:"bytes,6,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *Attendee) Reset() {
@@ -989,6 +991,13 @@ func (x *Attendee) GetResponseStatus() string {
 func (x *Attendee) GetVisibility() string {
 	if x != nil {
 		return x.Visibility
+	}
+	return ""
+}
+
+func (x *Attendee) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
 	}
 	return ""
 }
@@ -1762,7 +1771,15 @@ type Occurrence struct {
 	Metadata   []*v1.ResourceMetadataSpace `protobuf:"bytes,11,rep,name=metadata,proto3" json:"metadata,omitempty"`
 	// 仅 Manageable 视图返回当前物理 Event 的参与者；My/Accessible
 	// 不暴露他人主体。
-	Attendees     []*Attendee `protobuf:"bytes,12,rep,name=attendees,proto3" json:"attendees,omitempty"`
+	Attendees []*Attendee `protobuf:"bytes,12,rep,name=attendees,proto3" json:"attendees,omitempty"`
+	// 本人列表和详情在可看明细时返回本人关系。owner 表示日历所有者。
+	MyRole           string `protobuf:"bytes,13,opt,name=myRole,proto3" json:"myRole,omitempty"`
+	MyResponseStatus string `protobuf:"bytes,14,opt,name=myResponseStatus,proto3" json:"myResponseStatus,omitempty"`
+	// 对象状态允许的 RPC 方法名，执行时仍须通过员工授权或成员身份核验。
+	MyActions    []string `protobuf:"bytes,15,rep,name=myActions,proto3" json:"myActions,omitempty"`
+	Transparency string   `protobuf:"bytes,16,opt,name=transparency,proto3" json:"transparency,omitempty"`
+	// 跨单位邀请的来源单位，本单位留空。
+	EventTenantID string `protobuf:"bytes,17,opt,name=eventTenantID,proto3" json:"eventTenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1879,6 +1896,41 @@ func (x *Occurrence) GetAttendees() []*Attendee {
 		return x.Attendees
 	}
 	return nil
+}
+
+func (x *Occurrence) GetMyRole() string {
+	if x != nil {
+		return x.MyRole
+	}
+	return ""
+}
+
+func (x *Occurrence) GetMyResponseStatus() string {
+	if x != nil {
+		return x.MyResponseStatus
+	}
+	return ""
+}
+
+func (x *Occurrence) GetMyActions() []string {
+	if x != nil {
+		return x.MyActions
+	}
+	return nil
+}
+
+func (x *Occurrence) GetTransparency() string {
+	if x != nil {
+		return x.Transparency
+	}
+	return ""
+}
+
+func (x *Occurrence) GetEventTenantID() string {
+	if x != nil {
+		return x.EventTenantID
+	}
+	return ""
 }
 
 // Page 使用密封 keyset cursor，不公开 offset；limit=0 时由服务端归一默认 50。
@@ -3266,7 +3318,9 @@ type OccurrenceReply struct {
 	state      protoimpl.MessageState `protogen:"open.v1"`
 	Occurrence *Occurrence            `protobuf:"bytes,1,opt,name=occurrence,proto3" json:"occurrence,omitempty"`
 	// 有权查看详情时提供 family CAS 版本，供单次改时和邀请答复复核。
-	EventVersion  int64 `protobuf:"varint,2,opt,name=eventVersion,proto3" json:"eventVersion,omitempty"`
+	EventVersion int64 `protobuf:"varint,2,opt,name=eventVersion,proto3" json:"eventVersion,omitempty"`
+	// 仅个人日历所有者调用 GetMyOccurrence 时返回。
+	MyEvent       *MyEventInfo `protobuf:"bytes,3,opt,name=myEvent,proto3" json:"myEvent,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -3315,6 +3369,139 @@ func (x *OccurrenceReply) GetEventVersion() int64 {
 	return 0
 }
 
+func (x *OccurrenceReply) GetMyEvent() *MyEventInfo {
+	if x != nil {
+		return x.MyEvent
+	}
+	return nil
+}
+
+// MyEventInfo 提供整组编辑的根日程原值，避免用某次覆盖值覆盖全组。
+type MyEventInfo struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Title           string                 `protobuf:"bytes,1,opt,name=title,proto3" json:"title,omitempty"`
+	Content         string                 `protobuf:"bytes,2,opt,name=content,proto3" json:"content,omitempty"`
+	Location        string                 `protobuf:"bytes,3,opt,name=location,proto3" json:"location,omitempty"`
+	Visibility      string                 `protobuf:"bytes,4,opt,name=visibility,proto3" json:"visibility,omitempty"`
+	Time            *EventTime             `protobuf:"bytes,5,opt,name=time,proto3" json:"time,omitempty"`
+	Transparency    string                 `protobuf:"bytes,6,opt,name=transparency,proto3" json:"transparency,omitempty"`
+	Timezone        string                 `protobuf:"bytes,7,opt,name=timezone,proto3" json:"timezone,omitempty"`
+	TimezoneVersion string                 `protobuf:"bytes,8,opt,name=timezoneVersion,proto3" json:"timezoneVersion,omitempty"`
+	IsRecurring     bool                   `protobuf:"varint,9,opt,name=isRecurring,proto3" json:"isRecurring,omitempty"`
+	IsSplit         bool                   `protobuf:"varint,10,opt,name=isSplit,proto3" json:"isSplit,omitempty"`
+	// 仅本人发起的日程可见当前单次的邀请和答复。
+	Attendees     []*Attendee `protobuf:"bytes,11,rep,name=attendees,proto3" json:"attendees,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MyEventInfo) Reset() {
+	*x = MyEventInfo{}
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[42]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MyEventInfo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MyEventInfo) ProtoMessage() {}
+
+func (x *MyEventInfo) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[42]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MyEventInfo.ProtoReflect.Descriptor instead.
+func (*MyEventInfo) Descriptor() ([]byte, []int) {
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{42}
+}
+
+func (x *MyEventInfo) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *MyEventInfo) GetContent() string {
+	if x != nil {
+		return x.Content
+	}
+	return ""
+}
+
+func (x *MyEventInfo) GetLocation() string {
+	if x != nil {
+		return x.Location
+	}
+	return ""
+}
+
+func (x *MyEventInfo) GetVisibility() string {
+	if x != nil {
+		return x.Visibility
+	}
+	return ""
+}
+
+func (x *MyEventInfo) GetTime() *EventTime {
+	if x != nil {
+		return x.Time
+	}
+	return nil
+}
+
+func (x *MyEventInfo) GetTransparency() string {
+	if x != nil {
+		return x.Transparency
+	}
+	return ""
+}
+
+func (x *MyEventInfo) GetTimezone() string {
+	if x != nil {
+		return x.Timezone
+	}
+	return ""
+}
+
+func (x *MyEventInfo) GetTimezoneVersion() string {
+	if x != nil {
+		return x.TimezoneVersion
+	}
+	return ""
+}
+
+func (x *MyEventInfo) GetIsRecurring() bool {
+	if x != nil {
+		return x.IsRecurring
+	}
+	return false
+}
+
+func (x *MyEventInfo) GetIsSplit() bool {
+	if x != nil {
+		return x.IsSplit
+	}
+	return false
+}
+
+func (x *MyEventInfo) GetAttendees() []*Attendee {
+	if x != nil {
+		return x.Attendees
+	}
+	return nil
+}
+
 type OccurrenceListReply struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Occurrences   []*Occurrence          `protobuf:"bytes,1,rep,name=occurrences,proto3" json:"occurrences,omitempty"`
@@ -3325,7 +3512,7 @@ type OccurrenceListReply struct {
 
 func (x *OccurrenceListReply) Reset() {
 	*x = OccurrenceListReply{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[42]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3337,7 +3524,7 @@ func (x *OccurrenceListReply) String() string {
 func (*OccurrenceListReply) ProtoMessage() {}
 
 func (x *OccurrenceListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[42]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3350,7 +3537,7 @@ func (x *OccurrenceListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OccurrenceListReply.ProtoReflect.Descriptor instead.
 func (*OccurrenceListReply) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{42}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *OccurrenceListReply) GetOccurrences() []*Occurrence {
@@ -3378,7 +3565,7 @@ type BatchItemError struct {
 
 func (x *BatchItemError) Reset() {
 	*x = BatchItemError{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[43]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3390,7 +3577,7 @@ func (x *BatchItemError) String() string {
 func (*BatchItemError) ProtoMessage() {}
 
 func (x *BatchItemError) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[43]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3403,7 +3590,7 @@ func (x *BatchItemError) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchItemError.ProtoReflect.Descriptor instead.
 func (*BatchItemError) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{43}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *BatchItemError) GetCode() string {
@@ -3435,7 +3622,7 @@ type BatchGetEventResult struct {
 
 func (x *BatchGetEventResult) Reset() {
 	*x = BatchGetEventResult{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[44]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3447,7 +3634,7 @@ func (x *BatchGetEventResult) String() string {
 func (*BatchGetEventResult) ProtoMessage() {}
 
 func (x *BatchGetEventResult) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[44]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3460,7 +3647,7 @@ func (x *BatchGetEventResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetEventResult.ProtoReflect.Descriptor instead.
 func (*BatchGetEventResult) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{44}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *BatchGetEventResult) GetEventID() string {
@@ -3521,7 +3708,7 @@ type BatchGetEventsReply struct {
 
 func (x *BatchGetEventsReply) Reset() {
 	*x = BatchGetEventsReply{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[45]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3533,7 +3720,7 @@ func (x *BatchGetEventsReply) String() string {
 func (*BatchGetEventsReply) ProtoMessage() {}
 
 func (x *BatchGetEventsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[45]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3546,7 +3733,7 @@ func (x *BatchGetEventsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetEventsReply.ProtoReflect.Descriptor instead.
 func (*BatchGetEventsReply) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{45}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *BatchGetEventsReply) GetData() []*BatchGetEventResult {
@@ -3572,7 +3759,7 @@ type BatchGetOccurrenceResult struct {
 
 func (x *BatchGetOccurrenceResult) Reset() {
 	*x = BatchGetOccurrenceResult{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[46]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3584,7 +3771,7 @@ func (x *BatchGetOccurrenceResult) String() string {
 func (*BatchGetOccurrenceResult) ProtoMessage() {}
 
 func (x *BatchGetOccurrenceResult) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[46]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3597,7 +3784,7 @@ func (x *BatchGetOccurrenceResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetOccurrenceResult.ProtoReflect.Descriptor instead.
 func (*BatchGetOccurrenceResult) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{46}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *BatchGetOccurrenceResult) GetOccurrenceID() string {
@@ -3658,7 +3845,7 @@ type BatchGetOccurrencesReply struct {
 
 func (x *BatchGetOccurrencesReply) Reset() {
 	*x = BatchGetOccurrencesReply{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[47]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3670,7 +3857,7 @@ func (x *BatchGetOccurrencesReply) String() string {
 func (*BatchGetOccurrencesReply) ProtoMessage() {}
 
 func (x *BatchGetOccurrencesReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[47]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3683,7 +3870,7 @@ func (x *BatchGetOccurrencesReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetOccurrencesReply.ProtoReflect.Descriptor instead.
 func (*BatchGetOccurrencesReply) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{47}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *BatchGetOccurrencesReply) GetData() []*BatchGetOccurrenceResult {
@@ -3702,7 +3889,7 @@ type AttachmentListReply struct {
 
 func (x *AttachmentListReply) Reset() {
 	*x = AttachmentListReply{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[48]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3714,7 +3901,7 @@ func (x *AttachmentListReply) String() string {
 func (*AttachmentListReply) ProtoMessage() {}
 
 func (x *AttachmentListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[48]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3727,7 +3914,7 @@ func (x *AttachmentListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AttachmentListReply.ProtoReflect.Descriptor instead.
 func (*AttachmentListReply) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{48}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *AttachmentListReply) GetAttachments() []*Attachment {
@@ -3746,7 +3933,7 @@ type FreeBusyReply struct {
 
 func (x *FreeBusyReply) Reset() {
 	*x = FreeBusyReply{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[49]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3758,7 +3945,7 @@ func (x *FreeBusyReply) String() string {
 func (*FreeBusyReply) ProtoMessage() {}
 
 func (x *FreeBusyReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[49]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3771,7 +3958,7 @@ func (x *FreeBusyReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FreeBusyReply.ProtoReflect.Descriptor instead.
 func (*FreeBusyReply) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{49}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *FreeBusyReply) GetBusy() []*BusyInterval {
@@ -3790,7 +3977,7 @@ type FreeSlotsReply struct {
 
 func (x *FreeSlotsReply) Reset() {
 	*x = FreeSlotsReply{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[50]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3802,7 +3989,7 @@ func (x *FreeSlotsReply) String() string {
 func (*FreeSlotsReply) ProtoMessage() {}
 
 func (x *FreeSlotsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[50]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3815,7 +4002,7 @@ func (x *FreeSlotsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FreeSlotsReply.ProtoReflect.Descriptor instead.
 func (*FreeSlotsReply) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{50}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *FreeSlotsReply) GetSlots() []*BusyInterval {
@@ -3835,7 +4022,7 @@ type ConflictReply struct {
 
 func (x *ConflictReply) Reset() {
 	*x = ConflictReply{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[51]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3847,7 +4034,7 @@ func (x *ConflictReply) String() string {
 func (*ConflictReply) ProtoMessage() {}
 
 func (x *ConflictReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[51]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3860,7 +4047,7 @@ func (x *ConflictReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConflictReply.ProtoReflect.Descriptor instead.
 func (*ConflictReply) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{51}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *ConflictReply) GetConflict() bool {
@@ -3894,7 +4081,7 @@ type PreviewReply struct {
 
 func (x *PreviewReply) Reset() {
 	*x = PreviewReply{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[52]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3906,7 +4093,7 @@ func (x *PreviewReply) String() string {
 func (*PreviewReply) ProtoMessage() {}
 
 func (x *PreviewReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[52]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3919,7 +4106,7 @@ func (x *PreviewReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewReply.ProtoReflect.Descriptor instead.
 func (*PreviewReply) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{52}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *PreviewReply) GetPreviewVersion() string {
@@ -3994,7 +4181,7 @@ type CreateCalendarRequest struct {
 
 func (x *CreateCalendarRequest) Reset() {
 	*x = CreateCalendarRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[53]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4006,7 +4193,7 @@ func (x *CreateCalendarRequest) String() string {
 func (*CreateCalendarRequest) ProtoMessage() {}
 
 func (x *CreateCalendarRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[53]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4019,7 +4206,7 @@ func (x *CreateCalendarRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateCalendarRequest.ProtoReflect.Descriptor instead.
 func (*CreateCalendarRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{53}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *CreateCalendarRequest) GetCalendar() *CalendarWrite {
@@ -4038,7 +4225,7 @@ type CreateMyCalendarRequest struct {
 
 func (x *CreateMyCalendarRequest) Reset() {
 	*x = CreateMyCalendarRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[54]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4050,7 +4237,7 @@ func (x *CreateMyCalendarRequest) String() string {
 func (*CreateMyCalendarRequest) ProtoMessage() {}
 
 func (x *CreateMyCalendarRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[54]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4063,7 +4250,7 @@ func (x *CreateMyCalendarRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateMyCalendarRequest.ProtoReflect.Descriptor instead.
 func (*CreateMyCalendarRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{54}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *CreateMyCalendarRequest) GetCalendar() *CalendarWrite {
@@ -4085,7 +4272,7 @@ type UpdateCalendarRequest struct {
 
 func (x *UpdateCalendarRequest) Reset() {
 	*x = UpdateCalendarRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[55]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4097,7 +4284,7 @@ func (x *UpdateCalendarRequest) String() string {
 func (*UpdateCalendarRequest) ProtoMessage() {}
 
 func (x *UpdateCalendarRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[55]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4110,7 +4297,7 @@ func (x *UpdateCalendarRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateCalendarRequest.ProtoReflect.Descriptor instead.
 func (*UpdateCalendarRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{55}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *UpdateCalendarRequest) GetCalendarID() string {
@@ -4151,7 +4338,7 @@ type CalendarIDRequest struct {
 
 func (x *CalendarIDRequest) Reset() {
 	*x = CalendarIDRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[56]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4163,7 +4350,7 @@ func (x *CalendarIDRequest) String() string {
 func (*CalendarIDRequest) ProtoMessage() {}
 
 func (x *CalendarIDRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[56]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4176,7 +4363,7 @@ func (x *CalendarIDRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CalendarIDRequest.ProtoReflect.Descriptor instead.
 func (*CalendarIDRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{56}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *CalendarIDRequest) GetCalendarID() string {
@@ -4202,7 +4389,7 @@ type ListCalendarsRequest struct {
 
 func (x *ListCalendarsRequest) Reset() {
 	*x = ListCalendarsRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[57]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4214,7 +4401,7 @@ func (x *ListCalendarsRequest) String() string {
 func (*ListCalendarsRequest) ProtoMessage() {}
 
 func (x *ListCalendarsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[57]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4227,7 +4414,7 @@ func (x *ListCalendarsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListCalendarsRequest.ProtoReflect.Descriptor instead.
 func (*ListCalendarsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{57}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *ListCalendarsRequest) GetPage() *Page {
@@ -4246,7 +4433,7 @@ type CreateEventRequest struct {
 
 func (x *CreateEventRequest) Reset() {
 	*x = CreateEventRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[58]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4258,7 +4445,7 @@ func (x *CreateEventRequest) String() string {
 func (*CreateEventRequest) ProtoMessage() {}
 
 func (x *CreateEventRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[58]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4271,7 +4458,7 @@ func (x *CreateEventRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateEventRequest.ProtoReflect.Descriptor instead.
 func (*CreateEventRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{58}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *CreateEventRequest) GetEvent() *EventWrite {
@@ -4296,7 +4483,7 @@ type SaveEventDraftRequest struct {
 
 func (x *SaveEventDraftRequest) Reset() {
 	*x = SaveEventDraftRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[59]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4308,7 +4495,7 @@ func (x *SaveEventDraftRequest) String() string {
 func (*SaveEventDraftRequest) ProtoMessage() {}
 
 func (x *SaveEventDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[59]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4321,7 +4508,7 @@ func (x *SaveEventDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SaveEventDraftRequest.ProtoReflect.Descriptor instead.
 func (*SaveEventDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{59}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *SaveEventDraftRequest) GetBizCall() *BizCall {
@@ -4377,7 +4564,7 @@ type StageOccurrenceDraftRequest struct {
 
 func (x *StageOccurrenceDraftRequest) Reset() {
 	*x = StageOccurrenceDraftRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[60]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4389,7 +4576,7 @@ func (x *StageOccurrenceDraftRequest) String() string {
 func (*StageOccurrenceDraftRequest) ProtoMessage() {}
 
 func (x *StageOccurrenceDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[60]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4402,7 +4589,7 @@ func (x *StageOccurrenceDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StageOccurrenceDraftRequest.ProtoReflect.Descriptor instead.
 func (*StageOccurrenceDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{60}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *StageOccurrenceDraftRequest) GetBizCall() *BizCall {
@@ -4479,7 +4666,7 @@ type StageFollowingDraftRequest struct {
 
 func (x *StageFollowingDraftRequest) Reset() {
 	*x = StageFollowingDraftRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[61]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4491,7 +4678,7 @@ func (x *StageFollowingDraftRequest) String() string {
 func (*StageFollowingDraftRequest) ProtoMessage() {}
 
 func (x *StageFollowingDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[61]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4504,7 +4691,7 @@ func (x *StageFollowingDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StageFollowingDraftRequest.ProtoReflect.Descriptor instead.
 func (*StageFollowingDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{61}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *StageFollowingDraftRequest) GetBizCall() *BizCall {
@@ -4584,7 +4771,7 @@ type StageCancelFutureDraftRequest struct {
 
 func (x *StageCancelFutureDraftRequest) Reset() {
 	*x = StageCancelFutureDraftRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[62]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4596,7 +4783,7 @@ func (x *StageCancelFutureDraftRequest) String() string {
 func (*StageCancelFutureDraftRequest) ProtoMessage() {}
 
 func (x *StageCancelFutureDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[62]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4609,7 +4796,7 @@ func (x *StageCancelFutureDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StageCancelFutureDraftRequest.ProtoReflect.Descriptor instead.
 func (*StageCancelFutureDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{62}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *StageCancelFutureDraftRequest) GetBizCall() *BizCall {
@@ -4657,7 +4844,7 @@ type ListEventDraftsRequest struct {
 
 func (x *ListEventDraftsRequest) Reset() {
 	*x = ListEventDraftsRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[63]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4669,7 +4856,7 @@ func (x *ListEventDraftsRequest) String() string {
 func (*ListEventDraftsRequest) ProtoMessage() {}
 
 func (x *ListEventDraftsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[63]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4682,7 +4869,7 @@ func (x *ListEventDraftsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListEventDraftsRequest.ProtoReflect.Descriptor instead.
 func (*ListEventDraftsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{63}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *ListEventDraftsRequest) GetCalendarID() string {
@@ -4712,7 +4899,7 @@ type ListDraftOccurrencesRequest struct {
 
 func (x *ListDraftOccurrencesRequest) Reset() {
 	*x = ListDraftOccurrencesRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[64]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4724,7 +4911,7 @@ func (x *ListDraftOccurrencesRequest) String() string {
 func (*ListDraftOccurrencesRequest) ProtoMessage() {}
 
 func (x *ListDraftOccurrencesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[64]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4737,7 +4924,7 @@ func (x *ListDraftOccurrencesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDraftOccurrencesRequest.ProtoReflect.Descriptor instead.
 func (*ListDraftOccurrencesRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{64}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *ListDraftOccurrencesRequest) GetCalendarID() string {
@@ -4785,7 +4972,7 @@ type PublishEventDraftRequest struct {
 
 func (x *PublishEventDraftRequest) Reset() {
 	*x = PublishEventDraftRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[65]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4797,7 +4984,7 @@ func (x *PublishEventDraftRequest) String() string {
 func (*PublishEventDraftRequest) ProtoMessage() {}
 
 func (x *PublishEventDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[65]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4810,7 +4997,7 @@ func (x *PublishEventDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublishEventDraftRequest.ProtoReflect.Descriptor instead.
 func (*PublishEventDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{65}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *PublishEventDraftRequest) GetBizCall() *BizCall {
@@ -4837,7 +5024,7 @@ type EventDraftPublishItem struct {
 
 func (x *EventDraftPublishItem) Reset() {
 	*x = EventDraftPublishItem{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[66]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4849,7 +5036,7 @@ func (x *EventDraftPublishItem) String() string {
 func (*EventDraftPublishItem) ProtoMessage() {}
 
 func (x *EventDraftPublishItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[66]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4862,7 +5049,7 @@ func (x *EventDraftPublishItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EventDraftPublishItem.ProtoReflect.Descriptor instead.
 func (*EventDraftPublishItem) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{66}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *EventDraftPublishItem) GetBizCall() *BizCall {
@@ -4890,7 +5077,7 @@ type BatchPublishEventDraftsRequest struct {
 
 func (x *BatchPublishEventDraftsRequest) Reset() {
 	*x = BatchPublishEventDraftsRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[67]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4902,7 +5089,7 @@ func (x *BatchPublishEventDraftsRequest) String() string {
 func (*BatchPublishEventDraftsRequest) ProtoMessage() {}
 
 func (x *BatchPublishEventDraftsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[67]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4915,7 +5102,7 @@ func (x *BatchPublishEventDraftsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchPublishEventDraftsRequest.ProtoReflect.Descriptor instead.
 func (*BatchPublishEventDraftsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{67}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *BatchPublishEventDraftsRequest) GetCalendarID() string {
@@ -4945,7 +5132,7 @@ type PublishAllEventDraftsRequest struct {
 
 func (x *PublishAllEventDraftsRequest) Reset() {
 	*x = PublishAllEventDraftsRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[68]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4957,7 +5144,7 @@ func (x *PublishAllEventDraftsRequest) String() string {
 func (*PublishAllEventDraftsRequest) ProtoMessage() {}
 
 func (x *PublishAllEventDraftsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[68]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4970,7 +5157,7 @@ func (x *PublishAllEventDraftsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PublishAllEventDraftsRequest.ProtoReflect.Descriptor instead.
 func (*PublishAllEventDraftsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{68}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *PublishAllEventDraftsRequest) GetCalendarID() string {
@@ -5011,7 +5198,7 @@ type DiscardEventDraftRequest struct {
 
 func (x *DiscardEventDraftRequest) Reset() {
 	*x = DiscardEventDraftRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[69]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5023,7 +5210,7 @@ func (x *DiscardEventDraftRequest) String() string {
 func (*DiscardEventDraftRequest) ProtoMessage() {}
 
 func (x *DiscardEventDraftRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[69]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5036,7 +5223,7 @@ func (x *DiscardEventDraftRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DiscardEventDraftRequest.ProtoReflect.Descriptor instead.
 func (*DiscardEventDraftRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{69}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *DiscardEventDraftRequest) GetBizCall() *BizCall {
@@ -5063,7 +5250,7 @@ type EventIDRequest struct {
 
 func (x *EventIDRequest) Reset() {
 	*x = EventIDRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[70]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5075,7 +5262,7 @@ func (x *EventIDRequest) String() string {
 func (*EventIDRequest) ProtoMessage() {}
 
 func (x *EventIDRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[70]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5088,7 +5275,7 @@ func (x *EventIDRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EventIDRequest.ProtoReflect.Descriptor instead.
 func (*EventIDRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{70}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *EventIDRequest) GetEventID() string {
@@ -5115,7 +5302,7 @@ type ListEventsRequest struct {
 
 func (x *ListEventsRequest) Reset() {
 	*x = ListEventsRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[71]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5127,7 +5314,7 @@ func (x *ListEventsRequest) String() string {
 func (*ListEventsRequest) ProtoMessage() {}
 
 func (x *ListEventsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[71]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5140,7 +5327,7 @@ func (x *ListEventsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListEventsRequest.ProtoReflect.Descriptor instead.
 func (*ListEventsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{71}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *ListEventsRequest) GetCalendarID() string {
@@ -5166,7 +5353,7 @@ type BatchGetEventsRequest struct {
 
 func (x *BatchGetEventsRequest) Reset() {
 	*x = BatchGetEventsRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[72]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5178,7 +5365,7 @@ func (x *BatchGetEventsRequest) String() string {
 func (*BatchGetEventsRequest) ProtoMessage() {}
 
 func (x *BatchGetEventsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[72]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5191,7 +5378,7 @@ func (x *BatchGetEventsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetEventsRequest.ProtoReflect.Descriptor instead.
 func (*BatchGetEventsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{72}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *BatchGetEventsRequest) GetEventIDs() []string {
@@ -5215,7 +5402,7 @@ type UpdateEventContentRequest struct {
 
 func (x *UpdateEventContentRequest) Reset() {
 	*x = UpdateEventContentRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[73]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5227,7 +5414,7 @@ func (x *UpdateEventContentRequest) String() string {
 func (*UpdateEventContentRequest) ProtoMessage() {}
 
 func (x *UpdateEventContentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[73]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5240,7 +5427,7 @@ func (x *UpdateEventContentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateEventContentRequest.ProtoReflect.Descriptor instead.
 func (*UpdateEventContentRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{73}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *UpdateEventContentRequest) GetEventID() string {
@@ -5296,7 +5483,7 @@ type UpdateEventScheduleRequest struct {
 
 func (x *UpdateEventScheduleRequest) Reset() {
 	*x = UpdateEventScheduleRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[74]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5308,7 +5495,7 @@ func (x *UpdateEventScheduleRequest) String() string {
 func (*UpdateEventScheduleRequest) ProtoMessage() {}
 
 func (x *UpdateEventScheduleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[74]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5321,7 +5508,7 @@ func (x *UpdateEventScheduleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateEventScheduleRequest.ProtoReflect.Descriptor instead.
 func (*UpdateEventScheduleRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{74}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *UpdateEventScheduleRequest) GetEventID() string {
@@ -5356,7 +5543,7 @@ type MoveEventToCalendarRequest struct {
 
 func (x *MoveEventToCalendarRequest) Reset() {
 	*x = MoveEventToCalendarRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[75]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5368,7 +5555,7 @@ func (x *MoveEventToCalendarRequest) String() string {
 func (*MoveEventToCalendarRequest) ProtoMessage() {}
 
 func (x *MoveEventToCalendarRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[75]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5381,7 +5568,7 @@ func (x *MoveEventToCalendarRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MoveEventToCalendarRequest.ProtoReflect.Descriptor instead.
 func (*MoveEventToCalendarRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{75}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *MoveEventToCalendarRequest) GetEventID() string {
@@ -5419,7 +5606,7 @@ type PreviewConvertEventRequest struct {
 
 func (x *PreviewConvertEventRequest) Reset() {
 	*x = PreviewConvertEventRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[76]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5431,7 +5618,7 @@ func (x *PreviewConvertEventRequest) String() string {
 func (*PreviewConvertEventRequest) ProtoMessage() {}
 
 func (x *PreviewConvertEventRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[76]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5444,7 +5631,7 @@ func (x *PreviewConvertEventRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewConvertEventRequest.ProtoReflect.Descriptor instead.
 func (*PreviewConvertEventRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{76}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *PreviewConvertEventRequest) GetEventID() string {
@@ -5504,7 +5691,7 @@ type CommitConvertEventRequest struct {
 
 func (x *CommitConvertEventRequest) Reset() {
 	*x = CommitConvertEventRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[77]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5516,7 +5703,7 @@ func (x *CommitConvertEventRequest) String() string {
 func (*CommitConvertEventRequest) ProtoMessage() {}
 
 func (x *CommitConvertEventRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[77]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5529,7 +5716,7 @@ func (x *CommitConvertEventRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CommitConvertEventRequest.ProtoReflect.Descriptor instead.
 func (*CommitConvertEventRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{77}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *CommitConvertEventRequest) GetEventID() string {
@@ -5595,7 +5782,7 @@ type PreviewFollowingRequest struct {
 
 func (x *PreviewFollowingRequest) Reset() {
 	*x = PreviewFollowingRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[78]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5607,7 +5794,7 @@ func (x *PreviewFollowingRequest) String() string {
 func (*PreviewFollowingRequest) ProtoMessage() {}
 
 func (x *PreviewFollowingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[78]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5620,7 +5807,7 @@ func (x *PreviewFollowingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewFollowingRequest.ProtoReflect.Descriptor instead.
 func (*PreviewFollowingRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{78}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *PreviewFollowingRequest) GetEventID() string {
@@ -5680,7 +5867,7 @@ type CommitFollowingRequest struct {
 
 func (x *CommitFollowingRequest) Reset() {
 	*x = CommitFollowingRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[79]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5692,7 +5879,7 @@ func (x *CommitFollowingRequest) String() string {
 func (*CommitFollowingRequest) ProtoMessage() {}
 
 func (x *CommitFollowingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[79]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5705,7 +5892,7 @@ func (x *CommitFollowingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CommitFollowingRequest.ProtoReflect.Descriptor instead.
 func (*CommitFollowingRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{79}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *CommitFollowingRequest) GetEventID() string {
@@ -5769,7 +5956,7 @@ type ReplaceAttendeesRequest struct {
 
 func (x *ReplaceAttendeesRequest) Reset() {
 	*x = ReplaceAttendeesRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[80]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5781,7 +5968,7 @@ func (x *ReplaceAttendeesRequest) String() string {
 func (*ReplaceAttendeesRequest) ProtoMessage() {}
 
 func (x *ReplaceAttendeesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[80]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5794,7 +5981,7 @@ func (x *ReplaceAttendeesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReplaceAttendeesRequest.ProtoReflect.Descriptor instead.
 func (*ReplaceAttendeesRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{80}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *ReplaceAttendeesRequest) GetEventID() string {
@@ -5837,7 +6024,7 @@ type ReplaceRemindersRequest struct {
 
 func (x *ReplaceRemindersRequest) Reset() {
 	*x = ReplaceRemindersRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[81]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5849,7 +6036,7 @@ func (x *ReplaceRemindersRequest) String() string {
 func (*ReplaceRemindersRequest) ProtoMessage() {}
 
 func (x *ReplaceRemindersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[81]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5862,7 +6049,7 @@ func (x *ReplaceRemindersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReplaceRemindersRequest.ProtoReflect.Descriptor instead.
 func (*ReplaceRemindersRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{81}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *ReplaceRemindersRequest) GetEventID() string {
@@ -5898,13 +6085,15 @@ type OccurrenceIDRequest struct {
 	OccurrenceID    string                 `protobuf:"bytes,1,opt,name=occurrenceID,proto3" json:"occurrenceID,omitempty"`
 	EventID         string                 `protobuf:"bytes,2,opt,name=eventID,proto3" json:"eventID,omitempty"`
 	ExpectedVersion int64                  `protobuf:"varint,3,opt,name=expectedVersion,proto3" json:"expectedVersion,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// 仅本人查询外部邀请时指定来源单位。
+	EventTenantID string `protobuf:"bytes,4,opt,name=eventTenantID,proto3" json:"eventTenantID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *OccurrenceIDRequest) Reset() {
 	*x = OccurrenceIDRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[82]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5916,7 +6105,7 @@ func (x *OccurrenceIDRequest) String() string {
 func (*OccurrenceIDRequest) ProtoMessage() {}
 
 func (x *OccurrenceIDRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[82]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5929,7 +6118,7 @@ func (x *OccurrenceIDRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OccurrenceIDRequest.ProtoReflect.Descriptor instead.
 func (*OccurrenceIDRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{82}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *OccurrenceIDRequest) GetOccurrenceID() string {
@@ -5953,6 +6142,13 @@ func (x *OccurrenceIDRequest) GetExpectedVersion() int64 {
 	return 0
 }
 
+func (x *OccurrenceIDRequest) GetEventTenantID() string {
+	if x != nil {
+		return x.EventTenantID
+	}
+	return ""
+}
+
 // OccurrenceSession 只记录实际开始的发生项执行事实，不随循环投影预建。
 type OccurrenceSession struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -5968,7 +6164,7 @@ type OccurrenceSession struct {
 
 func (x *OccurrenceSession) Reset() {
 	*x = OccurrenceSession{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[83]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5980,7 +6176,7 @@ func (x *OccurrenceSession) String() string {
 func (*OccurrenceSession) ProtoMessage() {}
 
 func (x *OccurrenceSession) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[83]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5993,7 +6189,7 @@ func (x *OccurrenceSession) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OccurrenceSession.ProtoReflect.Descriptor instead.
 func (*OccurrenceSession) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{83}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *OccurrenceSession) GetId() string {
@@ -6048,7 +6244,7 @@ type OccurrenceSessionRequest struct {
 
 func (x *OccurrenceSessionRequest) Reset() {
 	*x = OccurrenceSessionRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[84]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6060,7 +6256,7 @@ func (x *OccurrenceSessionRequest) String() string {
 func (*OccurrenceSessionRequest) ProtoMessage() {}
 
 func (x *OccurrenceSessionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[84]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6073,7 +6269,7 @@ func (x *OccurrenceSessionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OccurrenceSessionRequest.ProtoReflect.Descriptor instead.
 func (*OccurrenceSessionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{84}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *OccurrenceSessionRequest) GetOccurrenceID() string {
@@ -6093,7 +6289,7 @@ type OccurrenceSessionReply struct {
 
 func (x *OccurrenceSessionReply) Reset() {
 	*x = OccurrenceSessionReply{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[85]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6105,7 +6301,7 @@ func (x *OccurrenceSessionReply) String() string {
 func (*OccurrenceSessionReply) ProtoMessage() {}
 
 func (x *OccurrenceSessionReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[85]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6118,7 +6314,7 @@ func (x *OccurrenceSessionReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OccurrenceSessionReply.ProtoReflect.Descriptor instead.
 func (*OccurrenceSessionReply) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{85}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *OccurrenceSessionReply) GetSession() *OccurrenceSession {
@@ -6138,7 +6334,7 @@ type BatchGetOccurrenceSessionsRequest struct {
 
 func (x *BatchGetOccurrenceSessionsRequest) Reset() {
 	*x = BatchGetOccurrenceSessionsRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[86]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6150,7 +6346,7 @@ func (x *BatchGetOccurrenceSessionsRequest) String() string {
 func (*BatchGetOccurrenceSessionsRequest) ProtoMessage() {}
 
 func (x *BatchGetOccurrenceSessionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[86]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6163,7 +6359,7 @@ func (x *BatchGetOccurrenceSessionsRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use BatchGetOccurrenceSessionsRequest.ProtoReflect.Descriptor instead.
 func (*BatchGetOccurrenceSessionsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{86}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *BatchGetOccurrenceSessionsRequest) GetOccurrenceIDs() []string {
@@ -6184,7 +6380,7 @@ type BatchGetOccurrenceSessionsReply struct {
 
 func (x *BatchGetOccurrenceSessionsReply) Reset() {
 	*x = BatchGetOccurrenceSessionsReply{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[87]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6196,7 +6392,7 @@ func (x *BatchGetOccurrenceSessionsReply) String() string {
 func (*BatchGetOccurrenceSessionsReply) ProtoMessage() {}
 
 func (x *BatchGetOccurrenceSessionsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[87]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6209,7 +6405,7 @@ func (x *BatchGetOccurrenceSessionsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetOccurrenceSessionsReply.ProtoReflect.Descriptor instead.
 func (*BatchGetOccurrenceSessionsReply) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{87}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *BatchGetOccurrenceSessionsReply) GetData() []*OccurrenceSession {
@@ -6228,7 +6424,7 @@ type BatchGetOccurrencesRequest struct {
 
 func (x *BatchGetOccurrencesRequest) Reset() {
 	*x = BatchGetOccurrencesRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[88]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6240,7 +6436,7 @@ func (x *BatchGetOccurrencesRequest) String() string {
 func (*BatchGetOccurrencesRequest) ProtoMessage() {}
 
 func (x *BatchGetOccurrencesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[88]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6253,7 +6449,7 @@ func (x *BatchGetOccurrencesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchGetOccurrencesRequest.ProtoReflect.Descriptor instead.
 func (*BatchGetOccurrencesRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{88}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *BatchGetOccurrencesRequest) GetOccurrenceIDs() []string {
@@ -6278,7 +6474,7 @@ type ListOccurrencesRequest struct {
 
 func (x *ListOccurrencesRequest) Reset() {
 	*x = ListOccurrencesRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[89]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6290,7 +6486,7 @@ func (x *ListOccurrencesRequest) String() string {
 func (*ListOccurrencesRequest) ProtoMessage() {}
 
 func (x *ListOccurrencesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[89]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6303,7 +6499,7 @@ func (x *ListOccurrencesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListOccurrencesRequest.ProtoReflect.Descriptor instead.
 func (*ListOccurrencesRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{89}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *ListOccurrencesRequest) GetWindow() *Window {
@@ -6365,7 +6561,7 @@ type ListOccurrencesByAttendeeRequest struct {
 
 func (x *ListOccurrencesByAttendeeRequest) Reset() {
 	*x = ListOccurrencesByAttendeeRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[90]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6377,7 +6573,7 @@ func (x *ListOccurrencesByAttendeeRequest) String() string {
 func (*ListOccurrencesByAttendeeRequest) ProtoMessage() {}
 
 func (x *ListOccurrencesByAttendeeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[90]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6390,7 +6586,7 @@ func (x *ListOccurrencesByAttendeeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListOccurrencesByAttendeeRequest.ProtoReflect.Descriptor instead.
 func (*ListOccurrencesByAttendeeRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{90}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *ListOccurrencesByAttendeeRequest) GetSubject() *Subject {
@@ -6453,7 +6649,7 @@ type FreeBusyRequest struct {
 
 func (x *FreeBusyRequest) Reset() {
 	*x = FreeBusyRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[91]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6465,7 +6661,7 @@ func (x *FreeBusyRequest) String() string {
 func (*FreeBusyRequest) ProtoMessage() {}
 
 func (x *FreeBusyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[91]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6478,7 +6674,7 @@ func (x *FreeBusyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FreeBusyRequest.ProtoReflect.Descriptor instead.
 func (*FreeBusyRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{91}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *FreeBusyRequest) GetWindow() *Window {
@@ -6512,7 +6708,7 @@ type ManageableFreeBusyRequest struct {
 
 func (x *ManageableFreeBusyRequest) Reset() {
 	*x = ManageableFreeBusyRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[92]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6524,7 +6720,7 @@ func (x *ManageableFreeBusyRequest) String() string {
 func (*ManageableFreeBusyRequest) ProtoMessage() {}
 
 func (x *ManageableFreeBusyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[92]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6537,7 +6733,7 @@ func (x *ManageableFreeBusyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ManageableFreeBusyRequest.ProtoReflect.Descriptor instead.
 func (*ManageableFreeBusyRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{92}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *ManageableFreeBusyRequest) GetWindow() *Window {
@@ -6565,7 +6761,7 @@ type FindFreeSlotsRequest struct {
 
 func (x *FindFreeSlotsRequest) Reset() {
 	*x = FindFreeSlotsRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[93]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6577,7 +6773,7 @@ func (x *FindFreeSlotsRequest) String() string {
 func (*FindFreeSlotsRequest) ProtoMessage() {}
 
 func (x *FindFreeSlotsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[93]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6590,7 +6786,7 @@ func (x *FindFreeSlotsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FindFreeSlotsRequest.ProtoReflect.Descriptor instead.
 func (*FindFreeSlotsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{93}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *FindFreeSlotsRequest) GetWindow() *Window {
@@ -6626,7 +6822,7 @@ type RescheduleOccurrenceRequest struct {
 
 func (x *RescheduleOccurrenceRequest) Reset() {
 	*x = RescheduleOccurrenceRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[94]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6638,7 +6834,7 @@ func (x *RescheduleOccurrenceRequest) String() string {
 func (*RescheduleOccurrenceRequest) ProtoMessage() {}
 
 func (x *RescheduleOccurrenceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[94]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6651,7 +6847,7 @@ func (x *RescheduleOccurrenceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RescheduleOccurrenceRequest.ProtoReflect.Descriptor instead.
 func (*RescheduleOccurrenceRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{94}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *RescheduleOccurrenceRequest) GetEventID() string {
@@ -6697,7 +6893,7 @@ type UpdateOccurrenceContentRequest struct {
 
 func (x *UpdateOccurrenceContentRequest) Reset() {
 	*x = UpdateOccurrenceContentRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[95]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6709,7 +6905,7 @@ func (x *UpdateOccurrenceContentRequest) String() string {
 func (*UpdateOccurrenceContentRequest) ProtoMessage() {}
 
 func (x *UpdateOccurrenceContentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[95]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6722,7 +6918,7 @@ func (x *UpdateOccurrenceContentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateOccurrenceContentRequest.ProtoReflect.Descriptor instead.
 func (*UpdateOccurrenceContentRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{95}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *UpdateOccurrenceContentRequest) GetEventID() string {
@@ -6780,13 +6976,15 @@ type RespondInvitationRequest struct {
 	OccurrenceID    string                 `protobuf:"bytes,2,opt,name=occurrenceID,proto3" json:"occurrenceID,omitempty"`
 	ExpectedVersion int64                  `protobuf:"varint,3,opt,name=expectedVersion,proto3" json:"expectedVersion,omitempty"`
 	ResponseStatus  string                 `protobuf:"bytes,4,opt,name=responseStatus,proto3" json:"responseStatus,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// 仅回复外部邀请时指定来源单位。
+	EventTenantID string `protobuf:"bytes,5,opt,name=eventTenantID,proto3" json:"eventTenantID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *RespondInvitationRequest) Reset() {
 	*x = RespondInvitationRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[96]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6798,7 +6996,7 @@ func (x *RespondInvitationRequest) String() string {
 func (*RespondInvitationRequest) ProtoMessage() {}
 
 func (x *RespondInvitationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[96]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6811,7 +7009,7 @@ func (x *RespondInvitationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RespondInvitationRequest.ProtoReflect.Descriptor instead.
 func (*RespondInvitationRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{96}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *RespondInvitationRequest) GetEventID() string {
@@ -6842,6 +7040,13 @@ func (x *RespondInvitationRequest) GetResponseStatus() string {
 	return ""
 }
 
+func (x *RespondInvitationRequest) GetEventTenantID() string {
+	if x != nil {
+		return x.EventTenantID
+	}
+	return ""
+}
+
 type BizCallRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	BizCall       *BizCall               `protobuf:"bytes,1,opt,name=bizCall,proto3" json:"bizCall,omitempty"`
@@ -6851,7 +7056,7 @@ type BizCallRequest struct {
 
 func (x *BizCallRequest) Reset() {
 	*x = BizCallRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[97]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6863,7 +7068,7 @@ func (x *BizCallRequest) String() string {
 func (*BizCallRequest) ProtoMessage() {}
 
 func (x *BizCallRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[97]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6876,7 +7081,7 @@ func (x *BizCallRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BizCallRequest.ProtoReflect.Descriptor instead.
 func (*BizCallRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{97}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *BizCallRequest) GetBizCall() *BizCall {
@@ -6898,7 +7103,7 @@ type UpsertCalendarByBizCallRequest struct {
 
 func (x *UpsertCalendarByBizCallRequest) Reset() {
 	*x = UpsertCalendarByBizCallRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[98]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6910,7 +7115,7 @@ func (x *UpsertCalendarByBizCallRequest) String() string {
 func (*UpsertCalendarByBizCallRequest) ProtoMessage() {}
 
 func (x *UpsertCalendarByBizCallRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[98]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6923,7 +7128,7 @@ func (x *UpsertCalendarByBizCallRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpsertCalendarByBizCallRequest.ProtoReflect.Descriptor instead.
 func (*UpsertCalendarByBizCallRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{98}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *UpsertCalendarByBizCallRequest) GetBizCall() *BizCall {
@@ -6966,7 +7171,7 @@ type UpsertEventByBizCallRequest struct {
 
 func (x *UpsertEventByBizCallRequest) Reset() {
 	*x = UpsertEventByBizCallRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[99]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6978,7 +7183,7 @@ func (x *UpsertEventByBizCallRequest) String() string {
 func (*UpsertEventByBizCallRequest) ProtoMessage() {}
 
 func (x *UpsertEventByBizCallRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[99]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6991,7 +7196,7 @@ func (x *UpsertEventByBizCallRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpsertEventByBizCallRequest.ProtoReflect.Descriptor instead.
 func (*UpsertEventByBizCallRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{99}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *UpsertEventByBizCallRequest) GetBizCall() *BizCall {
@@ -7033,7 +7238,7 @@ type AddEventAttachmentRequest struct {
 
 func (x *AddEventAttachmentRequest) Reset() {
 	*x = AddEventAttachmentRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[100]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7045,7 +7250,7 @@ func (x *AddEventAttachmentRequest) String() string {
 func (*AddEventAttachmentRequest) ProtoMessage() {}
 
 func (x *AddEventAttachmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[100]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7058,7 +7263,7 @@ func (x *AddEventAttachmentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddEventAttachmentRequest.ProtoReflect.Descriptor instead.
 func (*AddEventAttachmentRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{100}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *AddEventAttachmentRequest) GetEventID() string {
@@ -7094,7 +7299,7 @@ type AddOccurrenceAttachmentRequest struct {
 
 func (x *AddOccurrenceAttachmentRequest) Reset() {
 	*x = AddOccurrenceAttachmentRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[101]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7106,7 +7311,7 @@ func (x *AddOccurrenceAttachmentRequest) String() string {
 func (*AddOccurrenceAttachmentRequest) ProtoMessage() {}
 
 func (x *AddOccurrenceAttachmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[101]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7119,7 +7324,7 @@ func (x *AddOccurrenceAttachmentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddOccurrenceAttachmentRequest.ProtoReflect.Descriptor instead.
 func (*AddOccurrenceAttachmentRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{101}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *AddOccurrenceAttachmentRequest) GetEventID() string {
@@ -7162,7 +7367,7 @@ type RemoveAttachmentRequest struct {
 
 func (x *RemoveAttachmentRequest) Reset() {
 	*x = RemoveAttachmentRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[102]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7174,7 +7379,7 @@ func (x *RemoveAttachmentRequest) String() string {
 func (*RemoveAttachmentRequest) ProtoMessage() {}
 
 func (x *RemoveAttachmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[102]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7187,7 +7392,7 @@ func (x *RemoveAttachmentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveAttachmentRequest.ProtoReflect.Descriptor instead.
 func (*RemoveAttachmentRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{102}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *RemoveAttachmentRequest) GetEventID() string {
@@ -7227,7 +7432,7 @@ type ListEventAttachmentsRequest struct {
 
 func (x *ListEventAttachmentsRequest) Reset() {
 	*x = ListEventAttachmentsRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[103]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7239,7 +7444,7 @@ func (x *ListEventAttachmentsRequest) String() string {
 func (*ListEventAttachmentsRequest) ProtoMessage() {}
 
 func (x *ListEventAttachmentsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[103]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7252,7 +7457,7 @@ func (x *ListEventAttachmentsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListEventAttachmentsRequest.ProtoReflect.Descriptor instead.
 func (*ListEventAttachmentsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{103}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *ListEventAttachmentsRequest) GetEventID() string {
@@ -7271,7 +7476,7 @@ type ListOccurrenceAttachmentsRequest struct {
 
 func (x *ListOccurrenceAttachmentsRequest) Reset() {
 	*x = ListOccurrenceAttachmentsRequest{}
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[104]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7283,7 +7488,7 @@ func (x *ListOccurrenceAttachmentsRequest) String() string {
 func (*ListOccurrenceAttachmentsRequest) ProtoMessage() {}
 
 func (x *ListOccurrenceAttachmentsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[104]
+	mi := &file_shared_calendar_v1_plus_message_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7296,7 +7501,7 @@ func (x *ListOccurrenceAttachmentsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListOccurrenceAttachmentsRequest.ProtoReflect.Descriptor instead.
 func (*ListOccurrenceAttachmentsRequest) Descriptor() ([]byte, []int) {
-	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{104}
+	return file_shared_calendar_v1_plus_message_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *ListOccurrenceAttachmentsRequest) GetOccurrenceID() string {
@@ -7367,7 +7572,7 @@ const file_shared_calendar_v1_plus_message_proto_rawDesc = "" +
 	"\bschedule\x18\x03 \x01(\v2\".api.shared.calendar.EventScheduleR\bschedule\"\x8e\x01\n" +
 	"\x15NonStructuralSchedule\x122\n" +
 	"\x04time\x18\x01 \x01(\v2\x1e.api.shared.calendar.EventTimeR\x04time\x12A\n" +
-	"\ftransparency\x18\x02 \x01(\tB\x1d\xbaH\x1a\xd8\x01\x01r\x15R\x06opaqueR\vtransparentR\ftransparency\"\x84\x03\n" +
+	"\ftransparency\x18\x02 \x01(\tB\x1d\xbaH\x1a\xd8\x01\x01r\x15R\x06opaqueR\vtransparentR\ftransparency\"\xa9\x03\n" +
 	"\bAttendee\x12>\n" +
 	"\asubject\x18\x01 \x01(\v2\x1c.api.shared.calendar.SubjectB\x06\xbaH\x03\xc8\x01\x01R\asubject\x12;\n" +
 	"\x04role\x18\x02 \x01(\tB'\xbaH$\xd8\x01\x01r\x1fR\torganizerR\brequiredR\boptionalR\x04role\x12C\n" +
@@ -7375,7 +7580,8 @@ const file_shared_calendar_v1_plus_message_proto_rawDesc = "" +
 	"\x0eresponseStatus\x18\x04 \x01(\tBC\xbaH@\xd8\x01\x01r;R\fnot_requiredR\fneeds_actionR\bacceptedR\bdeclinedR\ttentativeR\x0eresponseStatus\x12I\n" +
 	"\n" +
 	"visibility\x18\x05 \x01(\tB)\xbaH&\xd8\x01\x01r!R\adetailsR\x0efree_busy_onlyR\x06hiddenR\n" +
-	"visibility\"\xc0\x01\n" +
+	"visibility\x12#\n" +
+	"\btenantID\x18\x06 \x01(\tB\a\xbaH\x04r\x02(?R\btenantID\"\xc0\x01\n" +
 	"\bReminder\x12=\n" +
 	"\achannel\x18\x01 \x01(\tB#\xbaH r\x1e\x10\x01\x18?2\x18^[a-z][a-z0-9_.-]{0,62}$R\achannel\x121\n" +
 	"\rminutesBefore\x18\x02 \x01(\x05B\v\xbaH\b\x1a\x06\x18\xa0\x8a (\x00R\rminutesBefore\x12B\n" +
@@ -7453,7 +7659,7 @@ const file_shared_calendar_v1_plus_message_proto_rawDesc = "" +
 	"\treminders\x18\v \x03(\v2\x1d.api.shared.calendar.ReminderR\treminders\x12@\n" +
 	"\bmetadata\x18\f \x03(\v2$.api.apicommon.ResourceMetadataSpaceR\bmetadata\x126\n" +
 	"\abizCall\x18\r \x01(\v2\x1c.api.shared.calendar.BizCallR\abizCall\x12O\n" +
-	"\x0eschedulePhases\x18\x0e \x03(\v2'.api.shared.calendar.EventSchedulePhaseR\x0eschedulePhases\"\xad\x03\n" +
+	"\x0eschedulePhases\x18\x0e \x03(\v2'.api.shared.calendar.EventSchedulePhaseR\x0eschedulePhases\"\xd9\x04\n" +
 	"\n" +
 	"Occurrence\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x18\n" +
@@ -7474,7 +7680,12 @@ const file_shared_calendar_v1_plus_message_proto_rawDesc = "" +
 	"\x04time\x18\n" +
 	" \x01(\v2\x1e.api.shared.calendar.EventTimeR\x04time\x12@\n" +
 	"\bmetadata\x18\v \x03(\v2$.api.apicommon.ResourceMetadataSpaceR\bmetadata\x12;\n" +
-	"\tattendees\x18\f \x03(\v2\x1d.api.shared.calendar.AttendeeR\tattendees\"M\n" +
+	"\tattendees\x18\f \x03(\v2\x1d.api.shared.calendar.AttendeeR\tattendees\x12\x16\n" +
+	"\x06myRole\x18\r \x01(\tR\x06myRole\x12*\n" +
+	"\x10myResponseStatus\x18\x0e \x01(\tR\x10myResponseStatus\x12\x1c\n" +
+	"\tmyActions\x18\x0f \x03(\tR\tmyActions\x12\"\n" +
+	"\ftransparency\x18\x10 \x01(\tR\ftransparency\x12$\n" +
+	"\reventTenantID\x18\x11 \x01(\tR\reventTenantID\"M\n" +
 	"\x04Page\x12#\n" +
 	"\x05limit\x18\x01 \x01(\x05B\r\xbaH\n" +
 	"\xd8\x01\x01\x1a\x05\x18\xc8\x01(\x01R\x05limit\x12 \n" +
@@ -7585,12 +7796,28 @@ const file_shared_calendar_v1_plus_message_proto_rawDesc = "" +
 	"\x05event\x18\x01 \x01(\v2\x1a.api.shared.calendar.EventR\x05event\"y\n" +
 	"\x0eEventPageReply\x122\n" +
 	"\x06events\x18\x01 \x03(\v2\x1a.api.shared.calendar.EventR\x06events\x123\n" +
-	"\x04page\x18\x02 \x01(\v2\x1f.api.shared.calendar.PageResultR\x04page\"v\n" +
+	"\x04page\x18\x02 \x01(\v2\x1f.api.shared.calendar.PageResultR\x04page\"\xb2\x01\n" +
 	"\x0fOccurrenceReply\x12?\n" +
 	"\n" +
 	"occurrence\x18\x01 \x01(\v2\x1f.api.shared.calendar.OccurrenceR\n" +
 	"occurrence\x12\"\n" +
-	"\feventVersion\x18\x02 \x01(\x03R\feventVersion\"\x8d\x01\n" +
+	"\feventVersion\x18\x02 \x01(\x03R\feventVersion\x12:\n" +
+	"\amyEvent\x18\x03 \x01(\v2 .api.shared.calendar.MyEventInfoR\amyEvent\"\x90\x03\n" +
+	"\vMyEventInfo\x12\x14\n" +
+	"\x05title\x18\x01 \x01(\tR\x05title\x12\x18\n" +
+	"\acontent\x18\x02 \x01(\tR\acontent\x12\x1a\n" +
+	"\blocation\x18\x03 \x01(\tR\blocation\x12\x1e\n" +
+	"\n" +
+	"visibility\x18\x04 \x01(\tR\n" +
+	"visibility\x122\n" +
+	"\x04time\x18\x05 \x01(\v2\x1e.api.shared.calendar.EventTimeR\x04time\x12\"\n" +
+	"\ftransparency\x18\x06 \x01(\tR\ftransparency\x12\x1a\n" +
+	"\btimezone\x18\a \x01(\tR\btimezone\x12(\n" +
+	"\x0ftimezoneVersion\x18\b \x01(\tR\x0ftimezoneVersion\x12 \n" +
+	"\visRecurring\x18\t \x01(\bR\visRecurring\x12\x18\n" +
+	"\aisSplit\x18\n" +
+	" \x01(\bR\aisSplit\x12;\n" +
+	"\tattendees\x18\v \x03(\v2\x1d.api.shared.calendar.AttendeeR\tattendees\"\x8d\x01\n" +
 	"\x13OccurrenceListReply\x12A\n" +
 	"\voccurrences\x18\x01 \x03(\v2\x1f.api.shared.calendar.OccurrenceR\voccurrences\x123\n" +
 	"\x04page\x18\x02 \x01(\v2\x1f.api.shared.calendar.PageResultR\x04page\">\n" +
@@ -7806,11 +8033,12 @@ const file_shared_calendar_v1_plus_message_proto_rawDesc = "" +
 	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\aeventID\x12+\n" +
 	"\foccurrenceID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(HR\foccurrenceID\x121\n" +
 	"\x0fexpectedVersion\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x0fexpectedVersion\x12E\n" +
-	"\treminders\x18\x04 \x03(\v2\x1d.api.shared.calendar.ReminderB\b\xbaH\x05\x92\x01\x02\x10\x14R\treminders\"\x9a\x01\n" +
+	"\treminders\x18\x04 \x03(\v2\x1d.api.shared.calendar.ReminderB\b\xbaH\x05\x92\x01\x02\x10\x14R\treminders\"\xc9\x01\n" +
 	"\x13OccurrenceIDRequest\x12-\n" +
 	"\foccurrenceID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(HR\foccurrenceID\x12!\n" +
 	"\aeventID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\aeventID\x121\n" +
-	"\x0fexpectedVersion\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x0fexpectedVersion\"\x8b\x02\n" +
+	"\x0fexpectedVersion\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x0fexpectedVersion\x12-\n" +
+	"\reventTenantID\x18\x04 \x01(\tB\a\xbaH\x04r\x02(?R\reventTenantID\"\x8b\x02\n" +
 	"\x11OccurrenceSession\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\"\n" +
 	"\foccurrenceID\x18\x02 \x01(\tR\foccurrenceID\x12\x16\n" +
@@ -7881,12 +8109,13 @@ const file_shared_calendar_v1_plus_message_proto_rawDesc = "" +
 	"\blocation\x18\x06 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03R\blocation\x12]\n" +
 	"\n" +
 	"visibility\x18\a \x01(\tB=\xbaH:\xd8\x01\x01r5R\ainheritR\aprivateR\tattendeesR\x06tenantR\x0efree_busy_onlyR\n" +
-	"visibility\"\xed\x01\n" +
+	"visibility\"\x9c\x02\n" +
 	"\x18RespondInvitationRequest\x12#\n" +
 	"\aeventID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\aeventID\x12+\n" +
 	"\foccurrenceID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(HR\foccurrenceID\x121\n" +
 	"\x0fexpectedVersion\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x0fexpectedVersion\x12L\n" +
-	"\x0eresponseStatus\x18\x04 \x01(\tB$\xbaH!r\x1fR\bacceptedR\bdeclinedR\ttentativeR\x0eresponseStatus\"P\n" +
+	"\x0eresponseStatus\x18\x04 \x01(\tB$\xbaH!r\x1fR\bacceptedR\bdeclinedR\ttentativeR\x0eresponseStatus\x12-\n" +
+	"\reventTenantID\x18\x05 \x01(\tB\a\xbaH\x04r\x02(?R\reventTenantID\"P\n" +
 	"\x0eBizCallRequest\x12>\n" +
 	"\abizCall\x18\x01 \x01(\v2\x1c.api.shared.calendar.BizCallB\x06\xbaH\x03\xc8\x01\x01R\abizCall\"\xae\x02\n" +
 	"\x1eUpsertCalendarByBizCallRequest\x12>\n" +
@@ -7951,7 +8180,7 @@ func file_shared_calendar_v1_plus_message_proto_rawDescGZIP() []byte {
 }
 
 var file_shared_calendar_v1_plus_message_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_shared_calendar_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 105)
+var file_shared_calendar_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 106)
 var file_shared_calendar_v1_plus_message_proto_goTypes = []any{
 	(IdentityPolicy)(0),                       // 0: api.shared.calendar.IdentityPolicy
 	(ExceptionPolicy)(0),                      // 1: api.shared.calendar.ExceptionPolicy
@@ -7998,84 +8227,85 @@ var file_shared_calendar_v1_plus_message_proto_goTypes = []any{
 	(*EventReply)(nil),                        // 42: api.shared.calendar.EventReply
 	(*EventPageReply)(nil),                    // 43: api.shared.calendar.EventPageReply
 	(*OccurrenceReply)(nil),                   // 44: api.shared.calendar.OccurrenceReply
-	(*OccurrenceListReply)(nil),               // 45: api.shared.calendar.OccurrenceListReply
-	(*BatchItemError)(nil),                    // 46: api.shared.calendar.BatchItemError
-	(*BatchGetEventResult)(nil),               // 47: api.shared.calendar.BatchGetEventResult
-	(*BatchGetEventsReply)(nil),               // 48: api.shared.calendar.BatchGetEventsReply
-	(*BatchGetOccurrenceResult)(nil),          // 49: api.shared.calendar.BatchGetOccurrenceResult
-	(*BatchGetOccurrencesReply)(nil),          // 50: api.shared.calendar.BatchGetOccurrencesReply
-	(*AttachmentListReply)(nil),               // 51: api.shared.calendar.AttachmentListReply
-	(*FreeBusyReply)(nil),                     // 52: api.shared.calendar.FreeBusyReply
-	(*FreeSlotsReply)(nil),                    // 53: api.shared.calendar.FreeSlotsReply
-	(*ConflictReply)(nil),                     // 54: api.shared.calendar.ConflictReply
-	(*PreviewReply)(nil),                      // 55: api.shared.calendar.PreviewReply
-	(*CreateCalendarRequest)(nil),             // 56: api.shared.calendar.CreateCalendarRequest
-	(*CreateMyCalendarRequest)(nil),           // 57: api.shared.calendar.CreateMyCalendarRequest
-	(*UpdateCalendarRequest)(nil),             // 58: api.shared.calendar.UpdateCalendarRequest
-	(*CalendarIDRequest)(nil),                 // 59: api.shared.calendar.CalendarIDRequest
-	(*ListCalendarsRequest)(nil),              // 60: api.shared.calendar.ListCalendarsRequest
-	(*CreateEventRequest)(nil),                // 61: api.shared.calendar.CreateEventRequest
-	(*SaveEventDraftRequest)(nil),             // 62: api.shared.calendar.SaveEventDraftRequest
-	(*StageOccurrenceDraftRequest)(nil),       // 63: api.shared.calendar.StageOccurrenceDraftRequest
-	(*StageFollowingDraftRequest)(nil),        // 64: api.shared.calendar.StageFollowingDraftRequest
-	(*StageCancelFutureDraftRequest)(nil),     // 65: api.shared.calendar.StageCancelFutureDraftRequest
-	(*ListEventDraftsRequest)(nil),            // 66: api.shared.calendar.ListEventDraftsRequest
-	(*ListDraftOccurrencesRequest)(nil),       // 67: api.shared.calendar.ListDraftOccurrencesRequest
-	(*PublishEventDraftRequest)(nil),          // 68: api.shared.calendar.PublishEventDraftRequest
-	(*EventDraftPublishItem)(nil),             // 69: api.shared.calendar.EventDraftPublishItem
-	(*BatchPublishEventDraftsRequest)(nil),    // 70: api.shared.calendar.BatchPublishEventDraftsRequest
-	(*PublishAllEventDraftsRequest)(nil),      // 71: api.shared.calendar.PublishAllEventDraftsRequest
-	(*DiscardEventDraftRequest)(nil),          // 72: api.shared.calendar.DiscardEventDraftRequest
-	(*EventIDRequest)(nil),                    // 73: api.shared.calendar.EventIDRequest
-	(*ListEventsRequest)(nil),                 // 74: api.shared.calendar.ListEventsRequest
-	(*BatchGetEventsRequest)(nil),             // 75: api.shared.calendar.BatchGetEventsRequest
-	(*UpdateEventContentRequest)(nil),         // 76: api.shared.calendar.UpdateEventContentRequest
-	(*UpdateEventScheduleRequest)(nil),        // 77: api.shared.calendar.UpdateEventScheduleRequest
-	(*MoveEventToCalendarRequest)(nil),        // 78: api.shared.calendar.MoveEventToCalendarRequest
-	(*PreviewConvertEventRequest)(nil),        // 79: api.shared.calendar.PreviewConvertEventRequest
-	(*CommitConvertEventRequest)(nil),         // 80: api.shared.calendar.CommitConvertEventRequest
-	(*PreviewFollowingRequest)(nil),           // 81: api.shared.calendar.PreviewFollowingRequest
-	(*CommitFollowingRequest)(nil),            // 82: api.shared.calendar.CommitFollowingRequest
-	(*ReplaceAttendeesRequest)(nil),           // 83: api.shared.calendar.ReplaceAttendeesRequest
-	(*ReplaceRemindersRequest)(nil),           // 84: api.shared.calendar.ReplaceRemindersRequest
-	(*OccurrenceIDRequest)(nil),               // 85: api.shared.calendar.OccurrenceIDRequest
-	(*OccurrenceSession)(nil),                 // 86: api.shared.calendar.OccurrenceSession
-	(*OccurrenceSessionRequest)(nil),          // 87: api.shared.calendar.OccurrenceSessionRequest
-	(*OccurrenceSessionReply)(nil),            // 88: api.shared.calendar.OccurrenceSessionReply
-	(*BatchGetOccurrenceSessionsRequest)(nil), // 89: api.shared.calendar.BatchGetOccurrenceSessionsRequest
-	(*BatchGetOccurrenceSessionsReply)(nil),   // 90: api.shared.calendar.BatchGetOccurrenceSessionsReply
-	(*BatchGetOccurrencesRequest)(nil),        // 91: api.shared.calendar.BatchGetOccurrencesRequest
-	(*ListOccurrencesRequest)(nil),            // 92: api.shared.calendar.ListOccurrencesRequest
-	(*ListOccurrencesByAttendeeRequest)(nil),  // 93: api.shared.calendar.ListOccurrencesByAttendeeRequest
-	(*FreeBusyRequest)(nil),                   // 94: api.shared.calendar.FreeBusyRequest
-	(*ManageableFreeBusyRequest)(nil),         // 95: api.shared.calendar.ManageableFreeBusyRequest
-	(*FindFreeSlotsRequest)(nil),              // 96: api.shared.calendar.FindFreeSlotsRequest
-	(*RescheduleOccurrenceRequest)(nil),       // 97: api.shared.calendar.RescheduleOccurrenceRequest
-	(*UpdateOccurrenceContentRequest)(nil),    // 98: api.shared.calendar.UpdateOccurrenceContentRequest
-	(*RespondInvitationRequest)(nil),          // 99: api.shared.calendar.RespondInvitationRequest
-	(*BizCallRequest)(nil),                    // 100: api.shared.calendar.BizCallRequest
-	(*UpsertCalendarByBizCallRequest)(nil),    // 101: api.shared.calendar.UpsertCalendarByBizCallRequest
-	(*UpsertEventByBizCallRequest)(nil),       // 102: api.shared.calendar.UpsertEventByBizCallRequest
-	(*AddEventAttachmentRequest)(nil),         // 103: api.shared.calendar.AddEventAttachmentRequest
-	(*AddOccurrenceAttachmentRequest)(nil),    // 104: api.shared.calendar.AddOccurrenceAttachmentRequest
-	(*RemoveAttachmentRequest)(nil),           // 105: api.shared.calendar.RemoveAttachmentRequest
-	(*ListEventAttachmentsRequest)(nil),       // 106: api.shared.calendar.ListEventAttachmentsRequest
-	(*ListOccurrenceAttachmentsRequest)(nil),  // 107: api.shared.calendar.ListOccurrenceAttachmentsRequest
-	(*timestamppb.Timestamp)(nil),             // 108: google.protobuf.Timestamp
-	(*structpb.Struct)(nil),                   // 109: google.protobuf.Struct
-	(*v1.ResourceMetadataSpace)(nil),          // 110: api.apicommon.ResourceMetadataSpace
-	(*v1.ResourceMetadataPredicate)(nil),      // 111: api.apicommon.ResourceMetadataPredicate
-	(*fieldmaskpb.FieldMask)(nil),             // 112: google.protobuf.FieldMask
-	(*v1.ResourceMetadataExpression)(nil),     // 113: api.apicommon.ResourceMetadataExpression
+	(*MyEventInfo)(nil),                       // 45: api.shared.calendar.MyEventInfo
+	(*OccurrenceListReply)(nil),               // 46: api.shared.calendar.OccurrenceListReply
+	(*BatchItemError)(nil),                    // 47: api.shared.calendar.BatchItemError
+	(*BatchGetEventResult)(nil),               // 48: api.shared.calendar.BatchGetEventResult
+	(*BatchGetEventsReply)(nil),               // 49: api.shared.calendar.BatchGetEventsReply
+	(*BatchGetOccurrenceResult)(nil),          // 50: api.shared.calendar.BatchGetOccurrenceResult
+	(*BatchGetOccurrencesReply)(nil),          // 51: api.shared.calendar.BatchGetOccurrencesReply
+	(*AttachmentListReply)(nil),               // 52: api.shared.calendar.AttachmentListReply
+	(*FreeBusyReply)(nil),                     // 53: api.shared.calendar.FreeBusyReply
+	(*FreeSlotsReply)(nil),                    // 54: api.shared.calendar.FreeSlotsReply
+	(*ConflictReply)(nil),                     // 55: api.shared.calendar.ConflictReply
+	(*PreviewReply)(nil),                      // 56: api.shared.calendar.PreviewReply
+	(*CreateCalendarRequest)(nil),             // 57: api.shared.calendar.CreateCalendarRequest
+	(*CreateMyCalendarRequest)(nil),           // 58: api.shared.calendar.CreateMyCalendarRequest
+	(*UpdateCalendarRequest)(nil),             // 59: api.shared.calendar.UpdateCalendarRequest
+	(*CalendarIDRequest)(nil),                 // 60: api.shared.calendar.CalendarIDRequest
+	(*ListCalendarsRequest)(nil),              // 61: api.shared.calendar.ListCalendarsRequest
+	(*CreateEventRequest)(nil),                // 62: api.shared.calendar.CreateEventRequest
+	(*SaveEventDraftRequest)(nil),             // 63: api.shared.calendar.SaveEventDraftRequest
+	(*StageOccurrenceDraftRequest)(nil),       // 64: api.shared.calendar.StageOccurrenceDraftRequest
+	(*StageFollowingDraftRequest)(nil),        // 65: api.shared.calendar.StageFollowingDraftRequest
+	(*StageCancelFutureDraftRequest)(nil),     // 66: api.shared.calendar.StageCancelFutureDraftRequest
+	(*ListEventDraftsRequest)(nil),            // 67: api.shared.calendar.ListEventDraftsRequest
+	(*ListDraftOccurrencesRequest)(nil),       // 68: api.shared.calendar.ListDraftOccurrencesRequest
+	(*PublishEventDraftRequest)(nil),          // 69: api.shared.calendar.PublishEventDraftRequest
+	(*EventDraftPublishItem)(nil),             // 70: api.shared.calendar.EventDraftPublishItem
+	(*BatchPublishEventDraftsRequest)(nil),    // 71: api.shared.calendar.BatchPublishEventDraftsRequest
+	(*PublishAllEventDraftsRequest)(nil),      // 72: api.shared.calendar.PublishAllEventDraftsRequest
+	(*DiscardEventDraftRequest)(nil),          // 73: api.shared.calendar.DiscardEventDraftRequest
+	(*EventIDRequest)(nil),                    // 74: api.shared.calendar.EventIDRequest
+	(*ListEventsRequest)(nil),                 // 75: api.shared.calendar.ListEventsRequest
+	(*BatchGetEventsRequest)(nil),             // 76: api.shared.calendar.BatchGetEventsRequest
+	(*UpdateEventContentRequest)(nil),         // 77: api.shared.calendar.UpdateEventContentRequest
+	(*UpdateEventScheduleRequest)(nil),        // 78: api.shared.calendar.UpdateEventScheduleRequest
+	(*MoveEventToCalendarRequest)(nil),        // 79: api.shared.calendar.MoveEventToCalendarRequest
+	(*PreviewConvertEventRequest)(nil),        // 80: api.shared.calendar.PreviewConvertEventRequest
+	(*CommitConvertEventRequest)(nil),         // 81: api.shared.calendar.CommitConvertEventRequest
+	(*PreviewFollowingRequest)(nil),           // 82: api.shared.calendar.PreviewFollowingRequest
+	(*CommitFollowingRequest)(nil),            // 83: api.shared.calendar.CommitFollowingRequest
+	(*ReplaceAttendeesRequest)(nil),           // 84: api.shared.calendar.ReplaceAttendeesRequest
+	(*ReplaceRemindersRequest)(nil),           // 85: api.shared.calendar.ReplaceRemindersRequest
+	(*OccurrenceIDRequest)(nil),               // 86: api.shared.calendar.OccurrenceIDRequest
+	(*OccurrenceSession)(nil),                 // 87: api.shared.calendar.OccurrenceSession
+	(*OccurrenceSessionRequest)(nil),          // 88: api.shared.calendar.OccurrenceSessionRequest
+	(*OccurrenceSessionReply)(nil),            // 89: api.shared.calendar.OccurrenceSessionReply
+	(*BatchGetOccurrenceSessionsRequest)(nil), // 90: api.shared.calendar.BatchGetOccurrenceSessionsRequest
+	(*BatchGetOccurrenceSessionsReply)(nil),   // 91: api.shared.calendar.BatchGetOccurrenceSessionsReply
+	(*BatchGetOccurrencesRequest)(nil),        // 92: api.shared.calendar.BatchGetOccurrencesRequest
+	(*ListOccurrencesRequest)(nil),            // 93: api.shared.calendar.ListOccurrencesRequest
+	(*ListOccurrencesByAttendeeRequest)(nil),  // 94: api.shared.calendar.ListOccurrencesByAttendeeRequest
+	(*FreeBusyRequest)(nil),                   // 95: api.shared.calendar.FreeBusyRequest
+	(*ManageableFreeBusyRequest)(nil),         // 96: api.shared.calendar.ManageableFreeBusyRequest
+	(*FindFreeSlotsRequest)(nil),              // 97: api.shared.calendar.FindFreeSlotsRequest
+	(*RescheduleOccurrenceRequest)(nil),       // 98: api.shared.calendar.RescheduleOccurrenceRequest
+	(*UpdateOccurrenceContentRequest)(nil),    // 99: api.shared.calendar.UpdateOccurrenceContentRequest
+	(*RespondInvitationRequest)(nil),          // 100: api.shared.calendar.RespondInvitationRequest
+	(*BizCallRequest)(nil),                    // 101: api.shared.calendar.BizCallRequest
+	(*UpsertCalendarByBizCallRequest)(nil),    // 102: api.shared.calendar.UpsertCalendarByBizCallRequest
+	(*UpsertEventByBizCallRequest)(nil),       // 103: api.shared.calendar.UpsertEventByBizCallRequest
+	(*AddEventAttachmentRequest)(nil),         // 104: api.shared.calendar.AddEventAttachmentRequest
+	(*AddOccurrenceAttachmentRequest)(nil),    // 105: api.shared.calendar.AddOccurrenceAttachmentRequest
+	(*RemoveAttachmentRequest)(nil),           // 106: api.shared.calendar.RemoveAttachmentRequest
+	(*ListEventAttachmentsRequest)(nil),       // 107: api.shared.calendar.ListEventAttachmentsRequest
+	(*ListOccurrenceAttachmentsRequest)(nil),  // 108: api.shared.calendar.ListOccurrenceAttachmentsRequest
+	(*timestamppb.Timestamp)(nil),             // 109: google.protobuf.Timestamp
+	(*structpb.Struct)(nil),                   // 110: google.protobuf.Struct
+	(*v1.ResourceMetadataSpace)(nil),          // 111: api.apicommon.ResourceMetadataSpace
+	(*v1.ResourceMetadataPredicate)(nil),      // 112: api.apicommon.ResourceMetadataPredicate
+	(*fieldmaskpb.FieldMask)(nil),             // 113: google.protobuf.FieldMask
+	(*v1.ResourceMetadataExpression)(nil),     // 114: api.apicommon.ResourceMetadataExpression
 }
 var file_shared_calendar_v1_plus_message_proto_depIdxs = []int32{
-	108, // 0: api.shared.calendar.TimedRange.start:type_name -> google.protobuf.Timestamp
-	108, // 1: api.shared.calendar.TimedRange.end:type_name -> google.protobuf.Timestamp
+	109, // 0: api.shared.calendar.TimedRange.start:type_name -> google.protobuf.Timestamp
+	109, // 1: api.shared.calendar.TimedRange.end:type_name -> google.protobuf.Timestamp
 	5,   // 2: api.shared.calendar.AllDayRange.start:type_name -> api.shared.calendar.Date
 	5,   // 3: api.shared.calendar.AllDayRange.end:type_name -> api.shared.calendar.Date
 	6,   // 4: api.shared.calendar.EventTime.timed:type_name -> api.shared.calendar.TimedRange
 	7,   // 5: api.shared.calendar.EventTime.allDay:type_name -> api.shared.calendar.AllDayRange
-	108, // 6: api.shared.calendar.RecurrenceDate.dateTime:type_name -> google.protobuf.Timestamp
+	109, // 6: api.shared.calendar.RecurrenceDate.dateTime:type_name -> google.protobuf.Timestamp
 	5,   // 7: api.shared.calendar.RecurrenceDate.date:type_name -> api.shared.calendar.Date
 	9,   // 8: api.shared.calendar.Recurrence.dates:type_name -> api.shared.calendar.RecurrenceDate
 	8,   // 9: api.shared.calendar.EventSchedule.time:type_name -> api.shared.calendar.EventTime
@@ -8084,8 +8314,8 @@ var file_shared_calendar_v1_plus_message_proto_depIdxs = []int32{
 	8,   // 12: api.shared.calendar.NonStructuralSchedule.time:type_name -> api.shared.calendar.EventTime
 	3,   // 13: api.shared.calendar.Attendee.subject:type_name -> api.shared.calendar.Subject
 	3,   // 14: api.shared.calendar.Reminder.recipient:type_name -> api.shared.calendar.Subject
-	109, // 15: api.shared.calendar.EmbeddedAttachment.payload:type_name -> google.protobuf.Struct
-	109, // 16: api.shared.calendar.ReferenceAttachment.snapshot:type_name -> google.protobuf.Struct
+	110, // 15: api.shared.calendar.EmbeddedAttachment.payload:type_name -> google.protobuf.Struct
+	110, // 16: api.shared.calendar.ReferenceAttachment.snapshot:type_name -> google.protobuf.Struct
 	16,  // 17: api.shared.calendar.Attachment.file:type_name -> api.shared.calendar.FileAttachment
 	17,  // 18: api.shared.calendar.Attachment.embedded:type_name -> api.shared.calendar.EmbeddedAttachment
 	18,  // 19: api.shared.calendar.Attachment.reference:type_name -> api.shared.calendar.ReferenceAttachment
@@ -8094,28 +8324,28 @@ var file_shared_calendar_v1_plus_message_proto_depIdxs = []int32{
 	11,  // 22: api.shared.calendar.Event.schedule:type_name -> api.shared.calendar.EventSchedule
 	14,  // 23: api.shared.calendar.Event.attendees:type_name -> api.shared.calendar.Attendee
 	15,  // 24: api.shared.calendar.Event.reminders:type_name -> api.shared.calendar.Reminder
-	110, // 25: api.shared.calendar.Event.metadata:type_name -> api.apicommon.ResourceMetadataSpace
+	111, // 25: api.shared.calendar.Event.metadata:type_name -> api.apicommon.ResourceMetadataSpace
 	4,   // 26: api.shared.calendar.Event.bizCall:type_name -> api.shared.calendar.BizCall
 	12,  // 27: api.shared.calendar.Event.schedulePhases:type_name -> api.shared.calendar.EventSchedulePhase
 	8,   // 28: api.shared.calendar.Occurrence.time:type_name -> api.shared.calendar.EventTime
-	110, // 29: api.shared.calendar.Occurrence.metadata:type_name -> api.apicommon.ResourceMetadataSpace
+	111, // 29: api.shared.calendar.Occurrence.metadata:type_name -> api.apicommon.ResourceMetadataSpace
 	14,  // 30: api.shared.calendar.Occurrence.attendees:type_name -> api.shared.calendar.Attendee
-	108, // 31: api.shared.calendar.Window.start:type_name -> google.protobuf.Timestamp
-	108, // 32: api.shared.calendar.Window.end:type_name -> google.protobuf.Timestamp
+	109, // 31: api.shared.calendar.Window.start:type_name -> google.protobuf.Timestamp
+	109, // 32: api.shared.calendar.Window.end:type_name -> google.protobuf.Timestamp
 	3,   // 33: api.shared.calendar.FreeBusyCondition.subject:type_name -> api.shared.calendar.Subject
-	111, // 34: api.shared.calendar.FreeBusyCondition.metadata:type_name -> api.apicommon.ResourceMetadataPredicate
+	112, // 34: api.shared.calendar.FreeBusyCondition.metadata:type_name -> api.apicommon.ResourceMetadataPredicate
 	28,  // 35: api.shared.calendar.FreeBusyExpression.allOf:type_name -> api.shared.calendar.FreeBusyExpressions
 	28,  // 36: api.shared.calendar.FreeBusyExpression.anyOf:type_name -> api.shared.calendar.FreeBusyExpressions
 	26,  // 37: api.shared.calendar.FreeBusyExpression.condition:type_name -> api.shared.calendar.FreeBusyCondition
 	27,  // 38: api.shared.calendar.FreeBusyExpressions.expressions:type_name -> api.shared.calendar.FreeBusyExpression
-	108, // 39: api.shared.calendar.BusyInterval.start:type_name -> google.protobuf.Timestamp
-	108, // 40: api.shared.calendar.BusyInterval.end:type_name -> google.protobuf.Timestamp
+	109, // 39: api.shared.calendar.BusyInterval.start:type_name -> google.protobuf.Timestamp
+	109, // 40: api.shared.calendar.BusyInterval.end:type_name -> google.protobuf.Timestamp
 	3,   // 41: api.shared.calendar.CalendarWrite.owner:type_name -> api.shared.calendar.Subject
 	4,   // 42: api.shared.calendar.CalendarWrite.bizCall:type_name -> api.shared.calendar.BizCall
 	11,  // 43: api.shared.calendar.EventWrite.schedule:type_name -> api.shared.calendar.EventSchedule
 	14,  // 44: api.shared.calendar.EventWrite.attendees:type_name -> api.shared.calendar.Attendee
 	15,  // 45: api.shared.calendar.EventWrite.reminders:type_name -> api.shared.calendar.Reminder
-	110, // 46: api.shared.calendar.EventWrite.metadata:type_name -> api.apicommon.ResourceMetadataSpace
+	111, // 46: api.shared.calendar.EventWrite.metadata:type_name -> api.apicommon.ResourceMetadataSpace
 	4,   // 47: api.shared.calendar.EventWrite.bizCall:type_name -> api.shared.calendar.BizCall
 	4,   // 48: api.shared.calendar.EventDraft.bizCall:type_name -> api.shared.calendar.BizCall
 	2,   // 49: api.shared.calendar.EventDraft.operation:type_name -> api.shared.calendar.EventDraftOperation
@@ -8136,92 +8366,95 @@ var file_shared_calendar_v1_plus_message_proto_depIdxs = []int32{
 	21,  // 64: api.shared.calendar.EventPageReply.events:type_name -> api.shared.calendar.Event
 	24,  // 65: api.shared.calendar.EventPageReply.page:type_name -> api.shared.calendar.PageResult
 	22,  // 66: api.shared.calendar.OccurrenceReply.occurrence:type_name -> api.shared.calendar.Occurrence
-	22,  // 67: api.shared.calendar.OccurrenceListReply.occurrences:type_name -> api.shared.calendar.Occurrence
-	24,  // 68: api.shared.calendar.OccurrenceListReply.page:type_name -> api.shared.calendar.PageResult
-	21,  // 69: api.shared.calendar.BatchGetEventResult.value:type_name -> api.shared.calendar.Event
-	46,  // 70: api.shared.calendar.BatchGetEventResult.error:type_name -> api.shared.calendar.BatchItemError
-	47,  // 71: api.shared.calendar.BatchGetEventsReply.data:type_name -> api.shared.calendar.BatchGetEventResult
-	22,  // 72: api.shared.calendar.BatchGetOccurrenceResult.value:type_name -> api.shared.calendar.Occurrence
-	46,  // 73: api.shared.calendar.BatchGetOccurrenceResult.error:type_name -> api.shared.calendar.BatchItemError
-	49,  // 74: api.shared.calendar.BatchGetOccurrencesReply.data:type_name -> api.shared.calendar.BatchGetOccurrenceResult
-	19,  // 75: api.shared.calendar.AttachmentListReply.attachments:type_name -> api.shared.calendar.Attachment
-	29,  // 76: api.shared.calendar.FreeBusyReply.busy:type_name -> api.shared.calendar.BusyInterval
-	29,  // 77: api.shared.calendar.FreeSlotsReply.slots:type_name -> api.shared.calendar.BusyInterval
-	29,  // 78: api.shared.calendar.ConflictReply.overlaps:type_name -> api.shared.calendar.BusyInterval
-	0,   // 79: api.shared.calendar.PreviewReply.identityPolicy:type_name -> api.shared.calendar.IdentityPolicy
-	1,   // 80: api.shared.calendar.PreviewReply.exceptionPolicy:type_name -> api.shared.calendar.ExceptionPolicy
-	30,  // 81: api.shared.calendar.PreviewReply.impact:type_name -> api.shared.calendar.WriteImpact
-	54,  // 82: api.shared.calendar.PreviewReply.conflict:type_name -> api.shared.calendar.ConflictReply
-	31,  // 83: api.shared.calendar.CreateCalendarRequest.calendar:type_name -> api.shared.calendar.CalendarWrite
-	31,  // 84: api.shared.calendar.CreateMyCalendarRequest.calendar:type_name -> api.shared.calendar.CalendarWrite
-	31,  // 85: api.shared.calendar.UpdateCalendarRequest.calendar:type_name -> api.shared.calendar.CalendarWrite
-	112, // 86: api.shared.calendar.UpdateCalendarRequest.updateMask:type_name -> google.protobuf.FieldMask
-	23,  // 87: api.shared.calendar.ListCalendarsRequest.page:type_name -> api.shared.calendar.Page
-	32,  // 88: api.shared.calendar.CreateEventRequest.event:type_name -> api.shared.calendar.EventWrite
-	4,   // 89: api.shared.calendar.SaveEventDraftRequest.bizCall:type_name -> api.shared.calendar.BizCall
-	2,   // 90: api.shared.calendar.SaveEventDraftRequest.operation:type_name -> api.shared.calendar.EventDraftOperation
-	32,  // 91: api.shared.calendar.SaveEventDraftRequest.event:type_name -> api.shared.calendar.EventWrite
-	4,   // 92: api.shared.calendar.StageOccurrenceDraftRequest.bizCall:type_name -> api.shared.calendar.BizCall
-	8,   // 93: api.shared.calendar.StageOccurrenceDraftRequest.time:type_name -> api.shared.calendar.EventTime
-	4,   // 94: api.shared.calendar.StageFollowingDraftRequest.bizCall:type_name -> api.shared.calendar.BizCall
-	11,  // 95: api.shared.calendar.StageFollowingDraftRequest.schedule:type_name -> api.shared.calendar.EventSchedule
-	0,   // 96: api.shared.calendar.StageFollowingDraftRequest.identityPolicy:type_name -> api.shared.calendar.IdentityPolicy
-	1,   // 97: api.shared.calendar.StageFollowingDraftRequest.exceptionPolicy:type_name -> api.shared.calendar.ExceptionPolicy
-	4,   // 98: api.shared.calendar.StageCancelFutureDraftRequest.bizCall:type_name -> api.shared.calendar.BizCall
-	23,  // 99: api.shared.calendar.ListEventDraftsRequest.page:type_name -> api.shared.calendar.Page
-	25,  // 100: api.shared.calendar.ListDraftOccurrencesRequest.window:type_name -> api.shared.calendar.Window
-	23,  // 101: api.shared.calendar.ListDraftOccurrencesRequest.page:type_name -> api.shared.calendar.Page
-	113, // 102: api.shared.calendar.ListDraftOccurrencesRequest.metadata:type_name -> api.apicommon.ResourceMetadataExpression
-	3,   // 103: api.shared.calendar.ListDraftOccurrencesRequest.subject:type_name -> api.shared.calendar.Subject
-	4,   // 104: api.shared.calendar.PublishEventDraftRequest.bizCall:type_name -> api.shared.calendar.BizCall
-	4,   // 105: api.shared.calendar.EventDraftPublishItem.bizCall:type_name -> api.shared.calendar.BizCall
-	69,  // 106: api.shared.calendar.BatchPublishEventDraftsRequest.data:type_name -> api.shared.calendar.EventDraftPublishItem
-	4,   // 107: api.shared.calendar.DiscardEventDraftRequest.bizCall:type_name -> api.shared.calendar.BizCall
-	23,  // 108: api.shared.calendar.ListEventsRequest.page:type_name -> api.shared.calendar.Page
-	13,  // 109: api.shared.calendar.UpdateEventScheduleRequest.schedule:type_name -> api.shared.calendar.NonStructuralSchedule
-	11,  // 110: api.shared.calendar.PreviewConvertEventRequest.schedule:type_name -> api.shared.calendar.EventSchedule
-	0,   // 111: api.shared.calendar.PreviewConvertEventRequest.identityPolicy:type_name -> api.shared.calendar.IdentityPolicy
-	11,  // 112: api.shared.calendar.CommitConvertEventRequest.schedule:type_name -> api.shared.calendar.EventSchedule
-	0,   // 113: api.shared.calendar.CommitConvertEventRequest.identityPolicy:type_name -> api.shared.calendar.IdentityPolicy
-	11,  // 114: api.shared.calendar.PreviewFollowingRequest.schedule:type_name -> api.shared.calendar.EventSchedule
-	0,   // 115: api.shared.calendar.PreviewFollowingRequest.identityPolicy:type_name -> api.shared.calendar.IdentityPolicy
-	1,   // 116: api.shared.calendar.PreviewFollowingRequest.exceptionPolicy:type_name -> api.shared.calendar.ExceptionPolicy
-	11,  // 117: api.shared.calendar.CommitFollowingRequest.schedule:type_name -> api.shared.calendar.EventSchedule
-	0,   // 118: api.shared.calendar.CommitFollowingRequest.identityPolicy:type_name -> api.shared.calendar.IdentityPolicy
-	1,   // 119: api.shared.calendar.CommitFollowingRequest.exceptionPolicy:type_name -> api.shared.calendar.ExceptionPolicy
-	14,  // 120: api.shared.calendar.ReplaceAttendeesRequest.attendees:type_name -> api.shared.calendar.Attendee
-	15,  // 121: api.shared.calendar.ReplaceRemindersRequest.reminders:type_name -> api.shared.calendar.Reminder
-	108, // 122: api.shared.calendar.OccurrenceSession.startedAt:type_name -> google.protobuf.Timestamp
-	108, // 123: api.shared.calendar.OccurrenceSession.endedAt:type_name -> google.protobuf.Timestamp
-	3,   // 124: api.shared.calendar.OccurrenceSession.startedBy:type_name -> api.shared.calendar.Subject
-	86,  // 125: api.shared.calendar.OccurrenceSessionReply.session:type_name -> api.shared.calendar.OccurrenceSession
-	86,  // 126: api.shared.calendar.BatchGetOccurrenceSessionsReply.data:type_name -> api.shared.calendar.OccurrenceSession
-	25,  // 127: api.shared.calendar.ListOccurrencesRequest.window:type_name -> api.shared.calendar.Window
-	23,  // 128: api.shared.calendar.ListOccurrencesRequest.page:type_name -> api.shared.calendar.Page
-	113, // 129: api.shared.calendar.ListOccurrencesRequest.metadata:type_name -> api.apicommon.ResourceMetadataExpression
-	3,   // 130: api.shared.calendar.ListOccurrencesByAttendeeRequest.subject:type_name -> api.shared.calendar.Subject
-	25,  // 131: api.shared.calendar.ListOccurrencesByAttendeeRequest.window:type_name -> api.shared.calendar.Window
-	23,  // 132: api.shared.calendar.ListOccurrencesByAttendeeRequest.page:type_name -> api.shared.calendar.Page
-	113, // 133: api.shared.calendar.ListOccurrencesByAttendeeRequest.metadata:type_name -> api.apicommon.ResourceMetadataExpression
-	25,  // 134: api.shared.calendar.FreeBusyRequest.window:type_name -> api.shared.calendar.Window
-	3,   // 135: api.shared.calendar.FreeBusyRequest.subject:type_name -> api.shared.calendar.Subject
-	25,  // 136: api.shared.calendar.ManageableFreeBusyRequest.window:type_name -> api.shared.calendar.Window
-	27,  // 137: api.shared.calendar.ManageableFreeBusyRequest.expression:type_name -> api.shared.calendar.FreeBusyExpression
-	25,  // 138: api.shared.calendar.FindFreeSlotsRequest.window:type_name -> api.shared.calendar.Window
-	27,  // 139: api.shared.calendar.FindFreeSlotsRequest.expression:type_name -> api.shared.calendar.FreeBusyExpression
-	8,   // 140: api.shared.calendar.RescheduleOccurrenceRequest.time:type_name -> api.shared.calendar.EventTime
-	4,   // 141: api.shared.calendar.BizCallRequest.bizCall:type_name -> api.shared.calendar.BizCall
-	4,   // 142: api.shared.calendar.UpsertCalendarByBizCallRequest.bizCall:type_name -> api.shared.calendar.BizCall
-	31,  // 143: api.shared.calendar.UpsertCalendarByBizCallRequest.calendar:type_name -> api.shared.calendar.CalendarWrite
-	4,   // 144: api.shared.calendar.UpsertEventByBizCallRequest.bizCall:type_name -> api.shared.calendar.BizCall
-	32,  // 145: api.shared.calendar.UpsertEventByBizCallRequest.event:type_name -> api.shared.calendar.EventWrite
-	19,  // 146: api.shared.calendar.AddEventAttachmentRequest.attachment:type_name -> api.shared.calendar.Attachment
-	19,  // 147: api.shared.calendar.AddOccurrenceAttachmentRequest.attachment:type_name -> api.shared.calendar.Attachment
-	148, // [148:148] is the sub-list for method output_type
-	148, // [148:148] is the sub-list for method input_type
-	148, // [148:148] is the sub-list for extension type_name
-	148, // [148:148] is the sub-list for extension extendee
-	0,   // [0:148] is the sub-list for field type_name
+	45,  // 67: api.shared.calendar.OccurrenceReply.myEvent:type_name -> api.shared.calendar.MyEventInfo
+	8,   // 68: api.shared.calendar.MyEventInfo.time:type_name -> api.shared.calendar.EventTime
+	14,  // 69: api.shared.calendar.MyEventInfo.attendees:type_name -> api.shared.calendar.Attendee
+	22,  // 70: api.shared.calendar.OccurrenceListReply.occurrences:type_name -> api.shared.calendar.Occurrence
+	24,  // 71: api.shared.calendar.OccurrenceListReply.page:type_name -> api.shared.calendar.PageResult
+	21,  // 72: api.shared.calendar.BatchGetEventResult.value:type_name -> api.shared.calendar.Event
+	47,  // 73: api.shared.calendar.BatchGetEventResult.error:type_name -> api.shared.calendar.BatchItemError
+	48,  // 74: api.shared.calendar.BatchGetEventsReply.data:type_name -> api.shared.calendar.BatchGetEventResult
+	22,  // 75: api.shared.calendar.BatchGetOccurrenceResult.value:type_name -> api.shared.calendar.Occurrence
+	47,  // 76: api.shared.calendar.BatchGetOccurrenceResult.error:type_name -> api.shared.calendar.BatchItemError
+	50,  // 77: api.shared.calendar.BatchGetOccurrencesReply.data:type_name -> api.shared.calendar.BatchGetOccurrenceResult
+	19,  // 78: api.shared.calendar.AttachmentListReply.attachments:type_name -> api.shared.calendar.Attachment
+	29,  // 79: api.shared.calendar.FreeBusyReply.busy:type_name -> api.shared.calendar.BusyInterval
+	29,  // 80: api.shared.calendar.FreeSlotsReply.slots:type_name -> api.shared.calendar.BusyInterval
+	29,  // 81: api.shared.calendar.ConflictReply.overlaps:type_name -> api.shared.calendar.BusyInterval
+	0,   // 82: api.shared.calendar.PreviewReply.identityPolicy:type_name -> api.shared.calendar.IdentityPolicy
+	1,   // 83: api.shared.calendar.PreviewReply.exceptionPolicy:type_name -> api.shared.calendar.ExceptionPolicy
+	30,  // 84: api.shared.calendar.PreviewReply.impact:type_name -> api.shared.calendar.WriteImpact
+	55,  // 85: api.shared.calendar.PreviewReply.conflict:type_name -> api.shared.calendar.ConflictReply
+	31,  // 86: api.shared.calendar.CreateCalendarRequest.calendar:type_name -> api.shared.calendar.CalendarWrite
+	31,  // 87: api.shared.calendar.CreateMyCalendarRequest.calendar:type_name -> api.shared.calendar.CalendarWrite
+	31,  // 88: api.shared.calendar.UpdateCalendarRequest.calendar:type_name -> api.shared.calendar.CalendarWrite
+	113, // 89: api.shared.calendar.UpdateCalendarRequest.updateMask:type_name -> google.protobuf.FieldMask
+	23,  // 90: api.shared.calendar.ListCalendarsRequest.page:type_name -> api.shared.calendar.Page
+	32,  // 91: api.shared.calendar.CreateEventRequest.event:type_name -> api.shared.calendar.EventWrite
+	4,   // 92: api.shared.calendar.SaveEventDraftRequest.bizCall:type_name -> api.shared.calendar.BizCall
+	2,   // 93: api.shared.calendar.SaveEventDraftRequest.operation:type_name -> api.shared.calendar.EventDraftOperation
+	32,  // 94: api.shared.calendar.SaveEventDraftRequest.event:type_name -> api.shared.calendar.EventWrite
+	4,   // 95: api.shared.calendar.StageOccurrenceDraftRequest.bizCall:type_name -> api.shared.calendar.BizCall
+	8,   // 96: api.shared.calendar.StageOccurrenceDraftRequest.time:type_name -> api.shared.calendar.EventTime
+	4,   // 97: api.shared.calendar.StageFollowingDraftRequest.bizCall:type_name -> api.shared.calendar.BizCall
+	11,  // 98: api.shared.calendar.StageFollowingDraftRequest.schedule:type_name -> api.shared.calendar.EventSchedule
+	0,   // 99: api.shared.calendar.StageFollowingDraftRequest.identityPolicy:type_name -> api.shared.calendar.IdentityPolicy
+	1,   // 100: api.shared.calendar.StageFollowingDraftRequest.exceptionPolicy:type_name -> api.shared.calendar.ExceptionPolicy
+	4,   // 101: api.shared.calendar.StageCancelFutureDraftRequest.bizCall:type_name -> api.shared.calendar.BizCall
+	23,  // 102: api.shared.calendar.ListEventDraftsRequest.page:type_name -> api.shared.calendar.Page
+	25,  // 103: api.shared.calendar.ListDraftOccurrencesRequest.window:type_name -> api.shared.calendar.Window
+	23,  // 104: api.shared.calendar.ListDraftOccurrencesRequest.page:type_name -> api.shared.calendar.Page
+	114, // 105: api.shared.calendar.ListDraftOccurrencesRequest.metadata:type_name -> api.apicommon.ResourceMetadataExpression
+	3,   // 106: api.shared.calendar.ListDraftOccurrencesRequest.subject:type_name -> api.shared.calendar.Subject
+	4,   // 107: api.shared.calendar.PublishEventDraftRequest.bizCall:type_name -> api.shared.calendar.BizCall
+	4,   // 108: api.shared.calendar.EventDraftPublishItem.bizCall:type_name -> api.shared.calendar.BizCall
+	70,  // 109: api.shared.calendar.BatchPublishEventDraftsRequest.data:type_name -> api.shared.calendar.EventDraftPublishItem
+	4,   // 110: api.shared.calendar.DiscardEventDraftRequest.bizCall:type_name -> api.shared.calendar.BizCall
+	23,  // 111: api.shared.calendar.ListEventsRequest.page:type_name -> api.shared.calendar.Page
+	13,  // 112: api.shared.calendar.UpdateEventScheduleRequest.schedule:type_name -> api.shared.calendar.NonStructuralSchedule
+	11,  // 113: api.shared.calendar.PreviewConvertEventRequest.schedule:type_name -> api.shared.calendar.EventSchedule
+	0,   // 114: api.shared.calendar.PreviewConvertEventRequest.identityPolicy:type_name -> api.shared.calendar.IdentityPolicy
+	11,  // 115: api.shared.calendar.CommitConvertEventRequest.schedule:type_name -> api.shared.calendar.EventSchedule
+	0,   // 116: api.shared.calendar.CommitConvertEventRequest.identityPolicy:type_name -> api.shared.calendar.IdentityPolicy
+	11,  // 117: api.shared.calendar.PreviewFollowingRequest.schedule:type_name -> api.shared.calendar.EventSchedule
+	0,   // 118: api.shared.calendar.PreviewFollowingRequest.identityPolicy:type_name -> api.shared.calendar.IdentityPolicy
+	1,   // 119: api.shared.calendar.PreviewFollowingRequest.exceptionPolicy:type_name -> api.shared.calendar.ExceptionPolicy
+	11,  // 120: api.shared.calendar.CommitFollowingRequest.schedule:type_name -> api.shared.calendar.EventSchedule
+	0,   // 121: api.shared.calendar.CommitFollowingRequest.identityPolicy:type_name -> api.shared.calendar.IdentityPolicy
+	1,   // 122: api.shared.calendar.CommitFollowingRequest.exceptionPolicy:type_name -> api.shared.calendar.ExceptionPolicy
+	14,  // 123: api.shared.calendar.ReplaceAttendeesRequest.attendees:type_name -> api.shared.calendar.Attendee
+	15,  // 124: api.shared.calendar.ReplaceRemindersRequest.reminders:type_name -> api.shared.calendar.Reminder
+	109, // 125: api.shared.calendar.OccurrenceSession.startedAt:type_name -> google.protobuf.Timestamp
+	109, // 126: api.shared.calendar.OccurrenceSession.endedAt:type_name -> google.protobuf.Timestamp
+	3,   // 127: api.shared.calendar.OccurrenceSession.startedBy:type_name -> api.shared.calendar.Subject
+	87,  // 128: api.shared.calendar.OccurrenceSessionReply.session:type_name -> api.shared.calendar.OccurrenceSession
+	87,  // 129: api.shared.calendar.BatchGetOccurrenceSessionsReply.data:type_name -> api.shared.calendar.OccurrenceSession
+	25,  // 130: api.shared.calendar.ListOccurrencesRequest.window:type_name -> api.shared.calendar.Window
+	23,  // 131: api.shared.calendar.ListOccurrencesRequest.page:type_name -> api.shared.calendar.Page
+	114, // 132: api.shared.calendar.ListOccurrencesRequest.metadata:type_name -> api.apicommon.ResourceMetadataExpression
+	3,   // 133: api.shared.calendar.ListOccurrencesByAttendeeRequest.subject:type_name -> api.shared.calendar.Subject
+	25,  // 134: api.shared.calendar.ListOccurrencesByAttendeeRequest.window:type_name -> api.shared.calendar.Window
+	23,  // 135: api.shared.calendar.ListOccurrencesByAttendeeRequest.page:type_name -> api.shared.calendar.Page
+	114, // 136: api.shared.calendar.ListOccurrencesByAttendeeRequest.metadata:type_name -> api.apicommon.ResourceMetadataExpression
+	25,  // 137: api.shared.calendar.FreeBusyRequest.window:type_name -> api.shared.calendar.Window
+	3,   // 138: api.shared.calendar.FreeBusyRequest.subject:type_name -> api.shared.calendar.Subject
+	25,  // 139: api.shared.calendar.ManageableFreeBusyRequest.window:type_name -> api.shared.calendar.Window
+	27,  // 140: api.shared.calendar.ManageableFreeBusyRequest.expression:type_name -> api.shared.calendar.FreeBusyExpression
+	25,  // 141: api.shared.calendar.FindFreeSlotsRequest.window:type_name -> api.shared.calendar.Window
+	27,  // 142: api.shared.calendar.FindFreeSlotsRequest.expression:type_name -> api.shared.calendar.FreeBusyExpression
+	8,   // 143: api.shared.calendar.RescheduleOccurrenceRequest.time:type_name -> api.shared.calendar.EventTime
+	4,   // 144: api.shared.calendar.BizCallRequest.bizCall:type_name -> api.shared.calendar.BizCall
+	4,   // 145: api.shared.calendar.UpsertCalendarByBizCallRequest.bizCall:type_name -> api.shared.calendar.BizCall
+	31,  // 146: api.shared.calendar.UpsertCalendarByBizCallRequest.calendar:type_name -> api.shared.calendar.CalendarWrite
+	4,   // 147: api.shared.calendar.UpsertEventByBizCallRequest.bizCall:type_name -> api.shared.calendar.BizCall
+	32,  // 148: api.shared.calendar.UpsertEventByBizCallRequest.event:type_name -> api.shared.calendar.EventWrite
+	19,  // 149: api.shared.calendar.AddEventAttachmentRequest.attachment:type_name -> api.shared.calendar.Attachment
+	19,  // 150: api.shared.calendar.AddOccurrenceAttachmentRequest.attachment:type_name -> api.shared.calendar.Attachment
+	151, // [151:151] is the sub-list for method output_type
+	151, // [151:151] is the sub-list for method input_type
+	151, // [151:151] is the sub-list for extension type_name
+	151, // [151:151] is the sub-list for extension extendee
+	0,   // [0:151] is the sub-list for field type_name
 }
 
 func init() { file_shared_calendar_v1_plus_message_proto_init() }
@@ -8254,11 +8487,11 @@ func file_shared_calendar_v1_plus_message_proto_init() {
 		(*FreeBusyExpression_AnyOf)(nil),
 		(*FreeBusyExpression_Condition)(nil),
 	}
-	file_shared_calendar_v1_plus_message_proto_msgTypes[44].OneofWrappers = []any{
+	file_shared_calendar_v1_plus_message_proto_msgTypes[45].OneofWrappers = []any{
 		(*BatchGetEventResult_Value)(nil),
 		(*BatchGetEventResult_Error)(nil),
 	}
-	file_shared_calendar_v1_plus_message_proto_msgTypes[46].OneofWrappers = []any{
+	file_shared_calendar_v1_plus_message_proto_msgTypes[47].OneofWrappers = []any{
 		(*BatchGetOccurrenceResult_Value)(nil),
 		(*BatchGetOccurrenceResult_Error)(nil),
 	}
@@ -8268,7 +8501,7 @@ func file_shared_calendar_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_calendar_v1_plus_message_proto_rawDesc), len(file_shared_calendar_v1_plus_message_proto_rawDesc)),
 			NumEnums:      3,
-			NumMessages:   105,
+			NumMessages:   106,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

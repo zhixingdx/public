@@ -1,6 +1,6 @@
 # Shared 服务部署
 
-每个环境在独立命名空间安装一份 release，例如 dev-shared。租户员工从 manageHost 访问 Manage，成员从 portalHost 访问 Portal。员工 IAM、审计和其他 Base 依赖从同环境的 Base 命名空间解析。任务、运营、项目和成员服务均提供独立的 Manage 和 Portal。任务来源同步仅走内网 gRPC。
+每个环境在独立命名空间安装一份 release，例如 dev-shared。租户员工从 manageHost 访问 Manage，成员从 portalHost 访问 Portal。员工 IAM、审计和其他 Base 依赖从同环境的 Base 命名空间解析。日历、任务、运营、项目和成员服务均提供独立的 Manage 和 Portal。任务来源同步仅走内网 gRPC。
 
 在目标命名空间准备 shared-<服务>-runtime Secret，config.yaml 仅包含该服务专用的 MySQL DSN、服务密钥及所需的 Redis 凭据。部署账号仅获授本库权限。成员 Secret 还需要 fields.json 和 password.pem，按成员服务的密钥格式生成并在升级时复用。路由 Job 从 shared-route-admin Secret 的 admin 键读取网关凭据。运行容器只挂载本服务的 Secret。
 
@@ -32,8 +32,9 @@ helm upgrade --install shared deploy/k8s/shared -n dev-shared --create-namespace
 
 | 服务 | 路由与授权 |
 | --- | --- |
+| catalog | 员工 Manage 11116，成员 Portal 12116。10116 仅开放内网探针和经双向证书核验的交易服务核价 |
 | task | 员工 Manage 11107，成员 Portal 12107 仅开放本人任务。来源投递及查询限已授权的 shared-operations、shared-project 使用内网 gRPC 10107。见下方联动部署 |
-| calendar | 当前 Chart 把员工 Manage 改写到 Portal 12109，请先核对锁定镜像的监听器。新版 shared-calendar 已使用 Manage 11109。切换到该版前须配套更新端口、上游前缀及路径清单，单换镜像会导致路由不匹配 |
+| calendar | 须指定支持双入口的 services.calendar.image。员工个人日历与单位排程走 Manage 11109，成员本人日历走 Portal 12109，来源服务走内网 gRPC 10109。先开通[员工权限](../../../backend/shared/calendar/configs/examples/iam-rbac.yaml.example)，核对成员与单位服务地址。旧镜像的 Portal 曾承接员工请求，升级和回退均须成组切换镜像与路由 |
 | resource | 员工访问 Manage。成员资料读取通过受信业务网关和内网 gRPC |
 | content | 按 Manage 与 Portal 前缀分别转发。员工和成员按本次核验的租户账号点赞收藏，评论沿用独立的账号认证 |
 | facility | 员工台账走 Manage。设备配对、心跳、终端凭据和终端业务走内网同一监听器 |
@@ -45,6 +46,20 @@ helm upgrade --install shared deploy/k8s/shared -n dev-shared --create-namespace
 | studio | 员工与成员各走本端清单，核对审批流程所有者、私有文件、AI 和知识库依赖 |
 
 AI 需使用支持双监听器的镜像和同环境的 shared-member。公共模型配置放在 shared-ai-runtime Secret 的 config.yaml 下的 `extra.publicModels`，不要写进 ConfigMap。员工卡片默认指向内网 Manage。成员卡片使用托管网关的 `portalHost`，未配置时指向内网 Portal。使用其他网关时分别设置 `services.ai.config.extra.publicBaseURL` 和 `memberBaseURL`。
+
+## 商品目录部署
+
+启用 `services.catalog` 前指定目录镜像，使用受控账号在独立 MySQL 库建表并检查 `utf8mb4_0900_bin` 排序规则。运行账号仅授权本库 SELECT、INSERT、UPDATE，保留 `data.noCreateSchema: true`。在 `shared-catalog-runtime` 的 `config.yaml` 配置数据库、审计和[经营范围](../../docker/base/README.md#商品目录)。经营清单变更后更新全部副本。按[目录入站策略](../examples/catalog-ingress.yaml)限定网关和交易来源。将 [Base 入口示例](../examples/catalog-base-values.yaml) 中的 IAM、租户、审计授权追加到现有列表，避免 Helm 覆盖原授权。成员服务另放行本环境目录 Pod 到 10114 的会话核验。
+
+托管网关只在指定 `services.catalog.memberSite: {tenantID: "10000", realm: default}` 后开放目录成员路径。将示例改为 `gateway.portalHost` 对应的唯一站点，网关覆盖客户端提交的租户和渠道。多个成员站需分域部署外部网关并逐站固定租户和渠道，关闭托管的目录成员路由。IAM 仅授予员工 HTTP 对应的操作。
+
+启用内部核价时将目录服务证书、私钥、客户端 CA 放入本服务 Secret，在 `server.grpc.mtls` 下分别指定 `certFile`、`keyFile` 和 `clientCAFile` 到 `/run/service-secret/` 下的相应文件。未配置时只注册探针。核价只授权工作负载 `shared-trade`，禁止通过公网网关转发。
+
+## 日历部署
+
+[独立日历示例](../examples/calendar-shared-values.yaml)启用日历和成员服务。替换示例域名、Redis 地址和镜像，准备独立的 `shared-calendar-runtime` 和 `shared-member-runtime`。日历数据库连接使用 UTC 和 `parseTime=true`，保留原日历密钥。员工日历和单位排程按[员工日历授权说明](../../../frontend/project/tenant-web/README.md#我的日历与单位排程)配置。
+
+日历服务通过 10114 调用成员服务的 `ValidateActiveMembers`，仅需把 `shared-calendar` 追加到 `services.member.config.extra.allowedMemberValidationCallers`。Helm 叠加配置时会覆盖整个数组，已有任务、运营和项目的环境应先合并为 `[shared-task, shared-operations, shared-project, shared-calendar]`，同时保留本站其他授权。成员枚举和明文读取保持原授权范围。启用默认拒绝网络策略的集群还需允许日历访问[服务清单](catalog.yaml)中登记的内网依赖。
 
 ## 项目协作部署
 
@@ -70,5 +85,6 @@ AI 需使用支持双监听器的镜像和同环境的 shared-member。公共模
 ```sh
 helm lint deploy/k8s/base --namespace dev-base -f deploy/k8s/examples/base-values.yaml -f deploy/k8s/examples/task-base-values.yaml
 helm lint deploy/k8s/shared --namespace dev-shared -f deploy/k8s/examples/task-shared-values.yaml
+helm lint deploy/k8s/shared --namespace dev-shared -f deploy/k8s/examples/calendar-shared-values.yaml
 python3 -m unittest discover -s deploy/k8s/shared/tests
 ```
