@@ -24,20 +24,19 @@ helm upgrade --install shared deploy/k8s/shared -n dev-shared --create-namespace
 
 审批服务使用员工 Manage 和内网来源服务 gRPC。评论通过内网 gRPC 提供给业务服务，两个 HTTP 健康监听仅供集群探测。审批和评论启用前，在 Temporal 建立与 release 命名空间同名的业务命名空间，历史保留 30 天。评论 Secret 的 config.yaml 还需提供 data.search.user 和 password，授权索引为 <命名空间>_shared-comment-comments。将 OpenSearch 的 CA 公共证书放入同一 Secret 的 search-ca.crt。
 
-## 现有镜像的 HTTP 入口
+## HTTP 入口与镜像匹配
 
-`http-routes.yaml` 是日历、资源、内容、设施、前端配置、课程和 AI 七个服务的公网路径清单。每个路径相对于 `/api/shared/<服务>/<manage 或 portal>/`。Helm 的路由 Job 将同一服务、同一受众的路径合成一条固定 ID 的 APISIX 路由。员工通过 `gateway.manageHost` 访问，APISIX 将路径改写为镜像原生路径，保留员工会话交给租户 IAM 校验。成员域名由 `gateway.portalHost` 配置。
+[服务清单](catalog.yaml)定义端口和依赖，[路由模板](templates/routes.yaml)根据启用状态、域名和 routes 开关生成规则。设置了 `employeeListener` 的服务在[路径清单](http-routes.yaml)中按端列出开放接口。其他服务按角色前缀转发。IAM 授权使用上游实际注册的 RPC 名称。升级前对照目标镜像、监听端口、路径和会话校验，确认管理和成员域名分离。
 
-| 服务 | 员工 Manage 上游 | 成员入口及待处理事项 |
-| --- | --- | --- |
-| calendar | 日历的员工 Portal 监听器 | 当前个人日历也以员工身份为主体。成员日历需独立定义访问权限。 |
-| resource | 27 个员工动作直达 Manage 11108 | 成员资料库有受信内网 gRPC 契约。对外提供成员读取需要接入 shared-member。 |
-| content | 员工域名直达 Manage 11102，站点域名直达 Portal 12102 | 配置完成租户鉴权迁移的镜像后启用。员工 IAM 按当前租户及动作授权。成员可见性依赖 shared-member，互动账号仍依赖 base-user。 |
-| facility | 43 个员工动作直达 Manage 11113 | 设备配对、心跳、终端凭据和终端运行业务通过内网 Service 的同一 Manage 监听器访问。 |
-| ai | 员工配置和个人业务走 Manage 11105，保留原有员工公网清单。员工 A2A 与语音运行入口保留在内网。 | 成员域名转发到 Portal 12105，仅开放广场列表和详情、上架项卡片与 A2A、本人历史查询。 |
-| frontend | 配套镜像的 Manage 11101 提供配置编辑、发布及员工读取 | Portal 12101 在站点域名上提供五个发布态读取接口，携带令牌时通过 shared-member 核验本站成员及当前身份。服务根据 HTTP Host 在 `extra.domains` 中查找站点所属租户；部署方为独占站点配置映射，共用域名留空时服务拒绝读取。 |
-
-员工接口的镜像原生 RPC 名称用于 IAM 授权。新增公网路径应先核对镜像的实际鉴权，再更新清单。设备凭据、受信 gRPC 和平台管理监听器各自沿用服务端的身份机制。
-
+| 服务 | 路由与授权 |
+| --- | --- |
+| calendar | 当前 Chart 把员工 Manage 改写到 Portal 12109，请先核对锁定镜像的监听器。新版 shared-calendar 已使用 Manage 11109。切换到该版前须配套更新端口、上游前缀及路径清单，单换镜像会导致路由不匹配 |
+| resource | 员工访问 Manage。成员资料读取通过受信业务网关和内网 gRPC |
+| content | 按 Manage 与 Portal 前缀分别转发。员工和成员按本次核验的租户账号点赞收藏，评论沿用独立的账号认证 |
+| facility | 员工台账走 Manage。设备配对、心跳、终端凭据和终端业务走内网同一监听器 |
+| ai | 员工配置与个人业务走 Manage。成员 Portal 仅提供清单开放的广场、上架项对话和本人历史 |
+| frontend | 员工编辑、发布和读取配置走 Manage。成员按域名、站点租户和当前身份读取发布内容，核对 `extra.domains` |
+| elearning | 员工与成员各走本端清单，运行时 Secret 提供各副本一致的 `extra.ticketKey`。另核对审批流程、媒体和行业回调 |
+| studio | 员工与成员各走本端清单，核对审批流程所有者、私有文件、AI 和知识库依赖 |
 
 AI 需使用支持双监听器的镜像和同环境的 shared-member。公共模型配置放在 shared-ai-runtime Secret 的 config.yaml 下的 `extra.publicModels`，不要写进 ConfigMap。员工卡片默认指向内网 Manage。成员卡片使用托管网关的 `portalHost`，未配置时指向内网 Portal。使用其他网关时分别设置 `services.ai.config.extra.publicBaseURL` 和 `memberBaseURL`。

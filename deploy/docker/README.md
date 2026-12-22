@@ -1,6 +1,6 @@
 # OIPivot Docker 部署包
 
-工作台通知依赖 base-im 和 [本地 OpenIM](openim/README.md)。
+工作台通知依赖 base-im 和 OpenIM。独立部署包不包含 OpenIM，联调脚本和说明见公共仓同版本的 `deploy/docker/openim/`。
 
 业务方可在公共仓的 `deploy/docker/` 直接运行以下命令，或在固定版本的部署包中运行。需要 Docker（支持 linux/amd64）、支持 `config --no-env-resolution` 的 Docker Compose、Bash、Python 3.9 或以上版本、OpenSSL、mkcert 和 curl，并能通过 HTTPS 从默认镜像仓库 `registry.cn-gdgz1.ctyun.cn` 拉取镜像。首次启动前执行 `mkcert -install`，让本机浏览器信任本地证书。平台与租户页面使用已编译的公开镜像。MySQL 初始化只分配库和账号，各后端启动时创建自己的表、索引并读取业务种子。
 
@@ -26,7 +26,7 @@ python3 init-local.py
 docker compose --env-file .env.local -f compose.yaml up -d --no-deps --force-recreate base-dataset base-artifact base-static
 ```
 
-再次执行相同的启动命令即可复用密码、加密密钥和数据卷。单项示例为 `./base/start.sh base-notify` 或 `./base/start.sh shared-ai`，`./base/start.sh all` 启动全部 34 个已接入后端（20 个 `base-*` 与 14 个 `shared-*`）。租户宿主无参数调用 `./tenant-web/start.sh` 仅快速拉起默认核心依赖与 `tenant-web`；联调扩展或共享业务时可传入 `./tenant-web/start.sh shared-ai shared-facility` 或 `./tenant-web/start.sh --extended`（等价于 `all`），自动初始化对应 MySQL 库账号并拉起所选后端与 `tenant-web`。扩展服务所需的短信、RTC、设备云、支付渠道、模型或其他外部供应商凭据由业务方填写。部署包按 digest 固定本次打包的后端和基础镜像，升级前保留当前部署包和配套备份。
+再次执行相同的启动命令即可复用密码、加密密钥和数据卷。单项示例为 `./base/start.sh base-notify` 或 `./base/start.sh shared-ai`，`./base/start.sh all` 启动当前部署版本编排的全部后端。租户宿主无参数调用 `./tenant-web/start.sh` 仅快速拉起默认核心依赖与 `tenant-web`；联调扩展或共享业务时可传入 `./tenant-web/start.sh shared-ai shared-facility` 或 `./tenant-web/start.sh --extended`（等价于 `all`），自动初始化对应 MySQL 库账号并拉起所选后端与 `tenant-web`。扩展服务所需的短信、RTC、设备云、支付渠道、模型或其他外部供应商凭据由业务方填写。部署包按 digest 固定本次打包的后端和基础镜像，升级前保留当前部署包和配套备份。
 
 ## 前端运行配置
 

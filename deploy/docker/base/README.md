@@ -1,8 +1,8 @@
 # 本地 Docker 部署
 
-后端默认从 `registry.cn-gdgz1.ctyun.cn/zhixingdx` 拉取 `linux/amd64` 的 `dev` 镜像。Apple Silicon 需要 Docker 的 amd64 模拟支持。每次启动检查所选后端的最新标签，已存在的镜像层由 Docker 复用。这里沿用 Qiyun `release/3.0.0@b3ceccc3` 的国内镜像和按需组合方式。本机密钥、数据库、平台 IAM 与租户 IAM 由 OIPivot 独立初始化。
+后端默认从 `registry.cn-gdgz1.ctyun.cn/zhixingdx` 拉取 `linux/amd64` 的 `dev` 镜像。Apple Silicon 需要 Docker 的 amd64 模拟支持。每次启动检查所选后端的最新标签，已存在的镜像层由 Docker 复用。本机密钥、数据库、平台 IAM 与租户 IAM 由 OIPivot 独立初始化。
 
-`deploy/docker/base` 编排后端和工作台，引用 `deploy/docker/paas` 的基础组件。两套 IAM 使用相同的 base-iam 镜像。业务服务沿用 `manageAuth` 向 `platform-base-iam` 核验租户 `1000` 的员工，沿用 `portalAuth` 向 `base-iam` 核验请求租户的员工。二者使用各自的员工库和凭据密钥，共用一个按租户隔离会话、邀请和风控数据的 `base-safe`。租户前端通过全局无租户的 `base-user` 完成自然人登录，再选择业务单位。后续 `shared-*` 按服务部署一份，业务租户按授权读取官方租户发布的共享数据。
+`deploy/docker/base` 编排后端和工作台，引用 `deploy/docker/paas` 的基础组件。两套 IAM 运行同一 base-iam 镜像，分开保存员工库和凭据密钥，共用按租户隔离的 base-safe。平台管理请求由 `platform-base-iam` 核验平台租户 `1000` 的员工。租户员工可直接登录 `base-iam`，也可先用 `base-user` 通行证关联单位。员工通常访问 base Portal 和 shared Manage，成员通过 `shared-member` 登录后访问 shared Portal。实际启用的端和依赖以服务配置为准。
 
 旧部署升级前，在旧目录使用原 Compose 项目执行 `docker compose --env-file .env.local down` 保留卷。首次初始化会把旧目录下的配置及密钥移到新目录，并在本机环境文件中保留旧项目名以复用命名卷。从旧版专用 safe 切换到共享 safe 时，普通租户的旧会话和邀请需要重新登录或签发。仅迁移部署目录时会沿用原有会话存储。新安装默认项目名为 `oipivot-base`。
 
@@ -24,13 +24,13 @@ deploy/docker/base/start.sh all
 | --- | --- |
 | 指定 `base-*`、`shared-*` 或 `platform-base-iam` | 所选服务与 Compose 声明的依赖 |
 | 无参数 | 平台管理门户、audit、safe、user、tenant、iam、dataset、static、artifact |
-| `all` | 工作台及全部 34 个后端。扩展 `base-*` 为 analysis、crdt、device、im、notify、ontology、rag、rtc、stat、subscription、wechat、workflow。扩展 `shared-*` 为 ai、approval、calendar、comment、content、elearning、facility、frontend、member、operations、payment、resource、studio、task |
+| `all` | 工作台及所有接入本地编排的后端。执行 `docker compose --env-file deploy/docker/base/.env.example -f deploy/docker/base/compose.yaml --profile extended config --no-env-resolution --services` 查看完整清单 |
 
 `deploy/docker/base/.env.local` 可设置 `OIPIVOT_TAG`、`OIPIVOT_REGISTRY` 和 `PLATFORM_PORT`。使用与目标镜像版本对应的仓库配置和迁移。单个服务的 release 标签仅对该服务有效。开发机只向回环地址发布工作台端口，其他服务可从同一 Compose 网络按服务名及各自 README 中的端口访问。管理和租户 HTTP 接口需要对应的 IAM，在单服务联调时按需同时启动工作台或通过 `deploy/docker/tenant-web/start.sh [--extended | all | base-* | shared-* ...]` 一并拉起租户宿主。
 
-本机首次启动 `shared-elearning` 时需要同版 `base-stat` 镜像。新环境用独立的 `engagement-redis`，只在测试策略下自动注册并激活 `shared-elearning / lesson-watch`，仅计员工和成员的有效观看。启动中断可重跑同一命令。人工排空的路由须按统计控制面状态处理，启动脚本不会将其重新激活。测试策略不可用于生产。课程发布、审批角色和行业接入见[共享课程](../../../backend/shared/elearning/README.md)。
+本机首次启动 `shared-elearning` 时需要同版 `base-stat` 镜像。新环境用独立的 `engagement-redis`，只在测试策略下自动注册并激活 `shared-elearning / lesson-watch`，仅计员工和成员的有效观看。启动中断可重跑同一命令。人工排空的路由须按统计控制面状态处理，启动脚本不会将其重新激活。测试策略不可用于生产。在 shared-approval 中核对 `shared-elearning:coursePublish` 流程，并给独立审核员分配 `r:course-publish-approver` 或适用的全局审批角色。
 
-工作室、课程和审批种子共用 `APPROVAL_PROCESS_OWNER`。未设置时读取 `ELEARNING_PROCESS_OWNER`，默认值为 `1000`。工作室行业元数据空间由 `STUDIO_METADATA_SPACE` 指定，默认留空。工作室向索引服务提交本地桶的内网地址。联调前按[工作室说明](../../../backend/shared/studio/README.md)配置审批角色、智能体、索引及归档读取权限。
+工作室、课程和审批种子共用 `APPROVAL_PROCESS_OWNER`。未设置时读取 `ELEARNING_PROCESS_OWNER`，默认值为 `1000`。工作室行业元数据空间由 `STUDIO_METADATA_SPACE` 指定，默认留空。工作室向索引服务提交本地桶的内网地址。联调前核对 `shared-studio:profilePublish` 流程，为独立审核员分配 `r:studio-publish-approver`。在 shared-ai 的 `extra.boundCallers` 和 base-rag 的 `extra.runtimeCallers` 中检查 shared-studio 授权，另行核对智能体、索引及归档读取权限。
 
 扩展服务的覆盖配置位于 `.local/extended/<服务>/config.yaml`（`base-*` 使用短名如 `device`，`shared-*` 使用部署名如 `shared-ai`）。各数据库账号和微信字段密钥首次随机生成并保留。`base-device` 仅开放内网 gRPC（`:10020`）并默认允许 `shared-facility` 调用，租户终端台账与在线统计经由 `shared-facility`（员工与设备均使用 Manage `:11113`）提供。CRDT 默认沿用文档归属服务名 `shared-resource:10108`，同时放行平台与租户本机来源。RTC 音视频、OpenIM、微信、短信、设备云、支付渠道、模型推理、向量检索及统计查询源，按对应功能填写自己的服务地址与授权。媒体处理任务还需在 Artifact 登记处理器及限于 `base-analysis` 前缀的调用策略。编辑后从相同入口重新启动，必要时执行 `docker compose restart <服务>` 以重新加载配置。
 

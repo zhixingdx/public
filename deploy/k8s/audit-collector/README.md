@@ -70,7 +70,7 @@ kubectl -n audit create secret generic audit-lts --from-file=credentials.json=/s
 
 按名称初始化时，Collector 会在指定父项目内查询单元，缺少时创建并回读保留期。LTS 默认配置保留 90 天，已有单元保留期冲突时启动失败。如果当前用户按名称列举返回空，可在目标日志项目的「单元详情」核对单元 ID、原始名称与保留期，设置 `lts.unitCode: "<单元 ID>"`。此时 Collector 直接投递至指定单元，保留期由云侧管理。
 
-主题创建与字段索引是两个独立操作。首次接入请在新日志单元检查字段索引，按 [base-audit 的查询契约](../../../backend/base/audit/README.md) 为业务检索字段建立精确文本索引，并为按事件排查加入 `event_id`。保留已有自定义字段和全文检索设置。在天翼云控制台选择日志单元，打开「设置 → 查询配置 → JSON 样例解析」，可一次添加以下文本字段。
+主题创建与字段索引是两个独立操作。首次接入请在新日志单元检查字段索引，为下列 base-audit 业务检索字段建立精确文本索引，并为按事件排查加入 `event_id`。保留已有自定义字段和全文检索设置。在天翼云控制台选择日志单元，打开「设置 → 查询配置 → JSON 样例解析」，可一次添加以下文本字段。
 
 ```json
 {
@@ -84,4 +84,4 @@ kubectl -n audit create secret generic audit-lts --from-file=credentials.json=/s
 
 索引生效后，通过 base-audit 写入一条新事件，并在 LTS 按项目、租户和事件 ID 查回。Collector 的成功投递指标表明云侧已接收，字段可检索性需要在 LTS 单独验证。
 
-通过 Pod 端口转发访问 `8888/metrics` 查看队列和云投递指标。验收时还应确认 Pod 重启后 PVC、日志单元 ID 及保留期一致。[字段映射与指标](../../../backend/base/audit/collector/README.md)
+通过 Pod 端口转发访问 `8888/metrics` 查看队列和云投递指标。验收时还应确认 Pod 重启后 PVC、日志单元 ID 及保留期一致。天翼云投递成功看 `oipivot_audit_ctyun_delivered_records`，丢弃看 `oipivot_audit_ctyun_dropped_records`。原生 sent 指标可能包含已处理的永久拒绝。
