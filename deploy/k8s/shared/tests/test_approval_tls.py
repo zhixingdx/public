@@ -40,8 +40,10 @@ class ApprovalTLSTest(unittest.TestCase):
             self.assertEqual((mount["name"], mount["subPath"]), (source, "config.yaml"))
         routes = docs["ConfigMap", service.split("-")[0] + "-routes"]["data"]["apply.json"]
         rules = [r for r in json.loads(routes)["rules"] if r["enabled"] and r["id"].startswith(service)]
-        self.assertEqual({r["parameters"]["port"] for r in rules},
-                         {11010} if service == "base-workflow" else {11106, 12106})
+        self.assertEqual(
+            {r.get("parameters", {}).get("port") or r["value"]["upstream"]["nodes"][0]["port"] for r in rules},
+            {11010} if service == "base-workflow" else {11106, 12106},
+        )
         self.assertNotIn("13010", routes)
         return template["metadata"]["labels"]
 

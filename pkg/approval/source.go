@@ -268,9 +268,22 @@ func (s Source) Resolve(ctx context.Context, r Ref, frozen []byte, withdraw bool
 	return s.Read(ctx, []Ref{r})[0]
 }
 
+func validReportCode(s string, maxLen int) bool {
+	if len(s) > maxLen {
+		return false
+	}
+	for i := 0; i < len(s); i++ {
+		ch := s[i]
+		if !(ch >= 'a' && ch <= 'z' || ch >= 'A' && ch <= 'Z' || ch >= '0' && ch <= '9' || ch == '_' || ch == '.' || ch == '/' || ch == ':' || ch == '-') {
+			return false
+		}
+	}
+	return true
+}
+
 // Execution 构建最小回报。来源须在同一业务事务内保存，提交后再调用 Report。
 func (s Source) Execution(r Ref, state, reasonCode, businessRef string, revision int64) (*pb.ExecutionReport, error) {
-	if !s.bound(r) || r.InstanceID == "" || r.DecisionID == "" || revision < 1 {
+	if !s.bound(r) || r.InstanceID == "" || r.DecisionID == "" || revision < 1 || !validReportCode(reasonCode, 63) || !validReportCode(businessRef, 127) {
 		return nil, ErrEvidence
 	}
 	switch state {

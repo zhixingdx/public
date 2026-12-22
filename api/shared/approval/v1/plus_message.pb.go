@@ -3888,21 +3888,21 @@ const file_shared_approval_v1_plus_message_proto_rawDesc = "" +
 	"\x0ematerialDigest\x18\x0f \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\x0ematerialDigest\x12-\n" +
 	"\rpreviousRound\x18\x10 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\rpreviousRound\x125\n" +
 	"\x11relatedInstanceID\x18\x11 \x01(\tB\a\xbaH\x04r\x02(?R\x11relatedInstanceID\x12P\n" +
-	"\vattachments\x18\x12 \x03(\v2$.api.shared.approval.AttachmentInputB\b\xbaH\x05\x92\x01\x02\x10\x14R\vattachmentsJ\x04\b\a\x10\bR\bcallback\"\xb3\x03\n" +
+	"\vattachments\x18\x12 \x03(\v2$.api.shared.approval.AttachmentInputB\b\xbaH\x05\x92\x01\x02\x10\x14R\vattachmentsJ\x04\b\a\x10\bR\bcallback\"\xb9\x03\n" +
 	"\x0fApprovalCommand\x12)\n" +
 	"\n" +
 	"instanceID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\n" +
 	"instanceID\x12'\n" +
 	"\tcommandID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\tcommandID\x123\n" +
 	"\x10expectedSequence\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x10expectedSequence\x12!\n" +
-	"\x06action\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(\x1fR\x06action\x12\"\n" +
-	"\aopinion\x18\x05 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x10R\aopinion\x12\x1f\n" +
+	"\x06action\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(\x1fR\x06action\x12%\n" +
+	"\aopinion\x18\x05 \x01(\tB\v\xbaH\br\x06\x18\x80\x10(\x80@R\aopinion\x12\x1f\n" +
 	"\x06taskID\x18\x06 \x01(\tB\a\xbaH\x04r\x02(?R\x06taskID\x123\n" +
 	"\x10expectedRevision\x18\a \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x10expectedRevision\x12\x1d\n" +
 	"\x05round\x18\b \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x05round\x12-\n" +
-	"\rtargetStaffID\x18\t \x01(\tB\a\xbaH\x04r\x02(?R\rtargetStaffID\x12,\n" +
+	"\rtargetStaffID\x18\t \x01(\tB\a\xbaH\x04r\x02(?R\rtargetStaffID\x12/\n" +
 	"\finternalNote\x18\n" +
-	" \x01(\tB\b\xbaH\x05r\x03\x18\x80\x10R\finternalNote\"\x8b\x02\n" +
+	" \x01(\tB\v\xbaH\br\x06\x18\x80\x10(\x80@R\finternalNote\"\x8b\x02\n" +
 	"\x0fApprovalReceipt\x12\x1e\n" +
 	"\n" +
 	"instanceID\x18\x01 \x01(\tR\n" +
@@ -3915,16 +3915,16 @@ const file_shared_approval_v1_plus_message_proto_rawDesc = "" +
 	"decisionID\x18\x06 \x01(\tR\n" +
 	"decisionID\x12&\n" +
 	"\x0eexecutionState\x18\a \x01(\tR\x0eexecutionState\x12,\n" +
-	"\x11executionRevision\x18\b \x01(\x03R\x11executionRevision\"\xb4\x03\n" +
+	"\x11executionRevision\x18\b \x01(\x03R\x11executionRevision\"\xc6\x03\n" +
 	"\x13ApprovalListRequest\x12\x1b\n" +
 	"\x03tab\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x1fR\x03tab\x12\x1f\n" +
 	"\x04page\x18\x02 \x01(\x05B\v\xbaH\b\x1a\x06\x18\xc0\x84=(\x00R\x04page\x12%\n" +
 	"\bpageSize\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12%\n" +
 	"\tprocessID\x18\x04 \x01(\tB\a\xbaH\x04r\x02(?R\tprocessID\x12\x1d\n" +
 	"\x05state\x18\x05 \x01(\tB\a\xbaH\x04r\x02\x18\x1fR\x05state\x12&\n" +
-	"\ttitleLike\x18\x06 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03R\ttitleLike\x12)\n" +
-	"\rcreateTimeGte\x18\a \x01(\x03H\x00R\rcreateTimeGte\x88\x01\x01\x12)\n" +
-	"\rcreateTimeLte\x18\b \x01(\x03H\x01R\rcreateTimeLte\x88\x01\x01\x12 \n" +
+	"\ttitleLike\x18\x06 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03R\ttitleLike\x122\n" +
+	"\rcreateTimeGte\x18\a \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x00R\rcreateTimeGte\x88\x01\x01\x122\n" +
+	"\rcreateTimeLte\x18\b \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x01R\rcreateTimeLte\x88\x01\x01\x12 \n" +
 	"\voverdueOnly\x18\t \x01(\bR\voverdueOnly\x12.\n" +
 	"\x12deliveryFailedOnly\x18\n" +
 	" \x01(\bR\x12deliveryFailedOnlyB\x10\n" +
@@ -4062,14 +4062,14 @@ const file_shared_approval_v1_plus_message_proto_rawDesc = "" +
 	"\x10executionAllowed\x18\x0e \x01(\bR\x10executionAllowed\x12\"\n" +
 	"\fevidenceHash\x18\x0f \x01(\tR\fevidenceHash\"O\n" +
 	"\x14SourceDecisionsReply\x127\n" +
-	"\x04data\x18\x01 \x03(\v2#.api.shared.approval.SourceDecisionR\x04data\"\xf3\x01\n" +
+	"\x04data\x18\x01 \x03(\v2#.api.shared.approval.SourceDecisionR\x04data\"\x85\x02\n" +
 	"\x15ProcessCatalogRequest\x12\x1f\n" +
 	"\x04page\x18\x01 \x01(\x05B\v\xbaH\b\x1a\x06\x18\xc0\x84=(\x00R\x04page\x12%\n" +
 	"\bpageSize\x18\x02 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12-\n" +
 	"\rownerTenantID\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18?R\rownerTenantID\x12\x1b\n" +
-	"\x04code\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x04code\x12(\n" +
-	"\x0fschemaVersionID\x18\x05 \x01(\tR\x0fschemaVersionID\x12\x1c\n" +
-	"\tprocessID\x18\x06 \x01(\tR\tprocessID\"\xe0\x04\n" +
+	"\x04code\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x04code\x121\n" +
+	"\x0fschemaVersionID\x18\x05 \x01(\tB\a\xbaH\x04r\x02(?R\x0fschemaVersionID\x12%\n" +
+	"\tprocessID\x18\x06 \x01(\tB\a\xbaH\x04r\x02(?R\tprocessID\"\xe0\x04\n" +
 	"\x10PublishedProcess\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04code\x18\x02 \x01(\tR\x04code\x12\x14\n" +
@@ -4216,11 +4216,11 @@ const file_shared_approval_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
 	"candidates\x18\x03 \x01(\x05R\n" +
 	"candidates\x12\x16\n" +
-	"\x06active\x18\x04 \x01(\bR\x06active\"\xc8\x02\n" +
+	"\x06active\x18\x04 \x01(\bR\x06active\"\xd8\x02\n" +
 	"\x17ReferenceProcessRequest\x12'\n" +
 	"\tprocessID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\tprocessID\x12'\n" +
-	"\tversionID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\tversionID\x12j\n" +
-	"\vroleMapping\x18\x03 \x03(\v2=.api.shared.approval.ReferenceProcessRequest.RoleMappingEntryB\t\xbaH\x06\x9a\x01\x03\x10\x80\x06R\vroleMapping\x12/\n" +
+	"\tversionID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\tversionID\x12z\n" +
+	"\vroleMapping\x18\x03 \x03(\v2=.api.shared.approval.ReferenceProcessRequest.RoleMappingEntryB\x19\xbaH\x16\x9a\x01\x13\x10\x80\x06\"\x06r\x04 \x01(?*\x06r\x04 \x01(?R\vroleMapping\x12/\n" +
 	"\x0elocalProcessID\x18\x04 \x01(\tB\a\xbaH\x04r\x02(?R\x0elocalProcessID\x1a>\n" +
 	"\x10RoleMappingEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +

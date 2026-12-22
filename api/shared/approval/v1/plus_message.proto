@@ -55,12 +55,18 @@ message ApprovalCommand {
     min_bytes: 1
     max_bytes: 31
   }];
-  string opinion = 5 [(buf.validate.field).string = {max_len: 2048}];
+  string opinion = 5 [(buf.validate.field).string = {
+    max_len: 2048
+    max_bytes: 8192
+  }];
   string taskID = 6 [(buf.validate.field).string = {max_bytes: 63}];
   int64 expectedRevision = 7 [(buf.validate.field).int64.gte = 0];
   int64 round = 8 [(buf.validate.field).int64.gte = 0];
   string targetStaffID = 9 [(buf.validate.field).string = {max_bytes: 63}];
-  string internalNote = 10 [(buf.validate.field).string.max_len = 2048];
+  string internalNote = 10 [(buf.validate.field).string = {
+    max_len: 2048
+    max_bytes: 8192
+  }];
 }
 
 message ApprovalReceipt {
@@ -91,8 +97,8 @@ message ApprovalListRequest {
   string state = 5 [(buf.validate.field).string = {max_len: 31}];
   // 标题子串；申请时间为毫秒，含两端。
   string titleLike = 6 [(buf.validate.field).string = {max_len: 511}];
-  optional int64 createTimeGte = 7;
-  optional int64 createTimeLte = 8;
+  optional int64 createTimeGte = 7 [(buf.validate.field).int64.gte = 0];
+  optional int64 createTimeLte = 8 [(buf.validate.field).int64.gte = 0];
   bool overdueOnly = 9;
   bool deliveryFailedOnly = 10;
 }
@@ -257,8 +263,8 @@ message ProcessCatalogRequest {
   }];
   string ownerTenantID = 3 [(buf.validate.field).string = {max_len: 63}];
   string code = 4 [(buf.validate.field).string = {max_len: 127}];
-  string schemaVersionID = 5;
-  string processID = 6;
+  string schemaVersionID = 5 [(buf.validate.field).string = {max_bytes: 63}];
+  string processID = 6 [(buf.validate.field).string = {max_bytes: 63}];
 }
 
 message PublishedProcess {
@@ -454,7 +460,21 @@ message TrialStep {
 message ReferenceProcessRequest {
   string processID = 1 [(buf.validate.field).string = {min_bytes: 1 max_bytes: 63}];
   string versionID = 2 [(buf.validate.field).string = {min_bytes: 1 max_bytes: 63}];
-  map<string,string> roleMapping = 3 [(buf.validate.field).map.max_pairs = 768];
+  map<string,string> roleMapping = 3 [(buf.validate.field).map = {
+    max_pairs: 768
+    keys: {
+      string: {
+        min_bytes: 1
+        max_bytes: 63
+      }
+    }
+    values: {
+      string: {
+        min_bytes: 1
+        max_bytes: 63
+      }
+    }
+  }];
   string localProcessID = 4 [(buf.validate.field).string = {max_bytes: 63}];
 }
 

@@ -130,22 +130,22 @@ type SharedApprovalManagePlusClient interface {
 	ListSharedSchemas(ctx context.Context, in *ProcessCatalogRequest, opts ...grpc.CallOption) (*SharedSchemasReply, error)
 	// 按已发布版本引用共享流程，为本租户生成仅含角色映射的草稿
 	ReferenceProcess(ctx context.Context, in *ReferenceProcessRequest, opts ...grpc.CallOption) (*ProcessDetailReply, error)
-	// 以下方法仅向已登记工作负载提供，不绑定 HTTP 路由。
-	// 内网来源查找本租户已发布的受控绑定。
+	// 以下方法仅向已登记来源工作负载开放（caller.Server 白名单核验，禁止 HTTP 暴露）。
+	// [内部 gRPC · 工作负载身份] 已认证来源服务按当前租户与渠道查找已发布的受控流程绑定。
 	ResolveBinding(ctx context.Context, in *ResolveBindingRequest, opts ...grpc.CallOption) (*SourceBinding, error)
-	// 已核验来源代本人提交冻结材料。
+	// [内部 gRPC · 工作负载+申请人元数据] 已认证来源服务（匹配 bizCall.service）携带经核验的员工/成员上下文代本人提交冻结材料。
 	Submit(ctx context.Context, in *SubmitApprovalRequest, opts ...grpc.CallOption) (*ApprovalReceipt, error)
-	// 原来源按上一轮裁决补正。
+	// [内部 gRPC · 工作负载+申请人元数据] 原来源服务携带经核验的申请人上下文按上一轮退回裁决提交补正。
 	Resubmit(ctx context.Context, in *SubmitApprovalRequest, opts ...grpc.CallOption) (*ApprovalReceipt, error)
-	// 原来源代经核验的本人撤回。
+	// [内部 gRPC · 工作负载+申请人元数据] 原来源服务携带经核验的申请人上下文代本人撤回在途审批。
 	Withdraw(ctx context.Context, in *SourceWithdrawRequest, opts ...grpc.CallOption) (*ApprovalReceipt, error)
-	// 原来源按业务引用查询办理状态。
+	// [内部 gRPC · 工作负载身份] 原来源服务（匹配 bizCall.service）按业务引用查询本租户办理进度。
 	GetProgress(ctx context.Context, in *SourceApprovalRequest, opts ...grpc.CallOption) (*SourceApprovalsReply, error)
-	// 原来源批量核验指定轮次的权威决定。
+	// [内部 gRPC · 工作负载身份] 原来源服务（匹配各 key.bizCall.service）批量核验指定轮次的权威审批决定。
 	BatchReadDecisions(ctx context.Context, in *SourceDecisionsRequest, opts ...grpc.CallOption) (*SourceDecisionsReply, error)
-	// 原来源回报实际执行结果。
+	// [内部 gRPC · 工作负载身份] 原来源服务（匹配 key.bizCall.service）幂等回报审批决定的实际执行结果。
 	ReportExecution(ctx context.Context, in *ExecutionReport, opts ...grpc.CallOption) (*ApprovalReceipt, error)
-	// 原来源申请本次业务附件的临时上传凭证。
+	// [内部 gRPC · 工作负载+申请人元数据] 原来源服务携带经核验的申请人上下文申请本次业务附件临时上传凭证。
 	PrepareAttachment(ctx context.Context, in *AttachmentUploadRequest, opts ...grpc.CallOption) (*AttachmentUploadReply, error)
 }
 
@@ -625,22 +625,22 @@ type SharedApprovalManagePlusServer interface {
 	ListSharedSchemas(context.Context, *ProcessCatalogRequest) (*SharedSchemasReply, error)
 	// 按已发布版本引用共享流程，为本租户生成仅含角色映射的草稿
 	ReferenceProcess(context.Context, *ReferenceProcessRequest) (*ProcessDetailReply, error)
-	// 以下方法仅向已登记工作负载提供，不绑定 HTTP 路由。
-	// 内网来源查找本租户已发布的受控绑定。
+	// 以下方法仅向已登记来源工作负载开放（caller.Server 白名单核验，禁止 HTTP 暴露）。
+	// [内部 gRPC · 工作负载身份] 已认证来源服务按当前租户与渠道查找已发布的受控流程绑定。
 	ResolveBinding(context.Context, *ResolveBindingRequest) (*SourceBinding, error)
-	// 已核验来源代本人提交冻结材料。
+	// [内部 gRPC · 工作负载+申请人元数据] 已认证来源服务（匹配 bizCall.service）携带经核验的员工/成员上下文代本人提交冻结材料。
 	Submit(context.Context, *SubmitApprovalRequest) (*ApprovalReceipt, error)
-	// 原来源按上一轮裁决补正。
+	// [内部 gRPC · 工作负载+申请人元数据] 原来源服务携带经核验的申请人上下文按上一轮退回裁决提交补正。
 	Resubmit(context.Context, *SubmitApprovalRequest) (*ApprovalReceipt, error)
-	// 原来源代经核验的本人撤回。
+	// [内部 gRPC · 工作负载+申请人元数据] 原来源服务携带经核验的申请人上下文代本人撤回在途审批。
 	Withdraw(context.Context, *SourceWithdrawRequest) (*ApprovalReceipt, error)
-	// 原来源按业务引用查询办理状态。
+	// [内部 gRPC · 工作负载身份] 原来源服务（匹配 bizCall.service）按业务引用查询本租户办理进度。
 	GetProgress(context.Context, *SourceApprovalRequest) (*SourceApprovalsReply, error)
-	// 原来源批量核验指定轮次的权威决定。
+	// [内部 gRPC · 工作负载身份] 原来源服务（匹配各 key.bizCall.service）批量核验指定轮次的权威审批决定。
 	BatchReadDecisions(context.Context, *SourceDecisionsRequest) (*SourceDecisionsReply, error)
-	// 原来源回报实际执行结果。
+	// [内部 gRPC · 工作负载身份] 原来源服务（匹配 key.bizCall.service）幂等回报审批决定的实际执行结果。
 	ReportExecution(context.Context, *ExecutionReport) (*ApprovalReceipt, error)
-	// 原来源申请本次业务附件的临时上传凭证。
+	// [内部 gRPC · 工作负载+申请人元数据] 原来源服务携带经核验的申请人上下文申请本次业务附件临时上传凭证。
 	PrepareAttachment(context.Context, *AttachmentUploadRequest) (*AttachmentUploadReply, error)
 	mustEmbedUnimplementedSharedApprovalManagePlusServer()
 }

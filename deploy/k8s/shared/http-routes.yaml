@@ -1401,3 +1401,74 @@ operations:
       - collectionSubmission/my/list
       - opportunity/accessible/detail
       - opportunity/accessible/list
+approval:
+  manage:
+    listener: manage
+    upstreamPrefix: manage
+    paths:
+      - dataSchema/activateVersion
+      - dataSchema/add
+      - dataSchema/addDraft
+      - dataSchema/count
+      - dataSchema/delDraft
+      - dataSchema/deprecateVersion
+      - dataSchema/detail
+      - dataSchema/disable
+      - dataSchema/edit
+      - dataSchema/editDraft
+      - dataSchema/enable
+      - dataSchema/list
+      - dataSchema/multi
+      - dataSchema/publishDraft
+      - dataSchema/query
+      - dataSchema/queryOne
+      - governance/action
+      - governance/deliveries
+      - governance/detail
+      - governance/export
+      - governance/list
+      - governance/retry
+      - my/action
+      - my/attachment
+      - my/detail
+      - my/draft
+      - my/list
+      - my/submit
+      - my/upload
+      - processes
+      - schemaVersion/count
+      - schemaVersion/detail
+      - schemaVersion/list
+      - schemaVersion/multi
+      - schemaVersion/query
+      - schemaVersion/queryOne
+      - templates/activateProcessVersion
+      - templates/addProcess
+      - templates/addProcessDraft
+      - templates/archive
+      - templates/delProcessDraft
+      - templates/deprecateProcessVersion
+      - templates/detailProcess
+      - templates/disableProcess
+      - templates/editProcessDraft
+      - templates/enableProcess
+      - templates/listProcess
+      - templates/listProcessVersion
+      - templates/publishProcessDraft
+      - templates/reference
+      - templates/restore
+      - templates/schemas
+      - templates/trial
+      - templates/visibility
+  portal:
+    listener: portal
+    upstreamPrefix: portal
+    paths:
+      - my/action
+      - my/attachment
+      - my/detail
+      - my/draft
+      - my/list
+      - my/submit
+      - my/upload
+      - processes

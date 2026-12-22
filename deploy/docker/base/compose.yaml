@@ -250,6 +250,8 @@ services:
     profiles: [extended]
     image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-approval:${OIPIVOT_TAG:-dev}
     depends_on:
+      mysql: {condition: service_healthy}
+      base-tenant: {condition: service_started}
       base-workflow: {condition: service_started}
       base-static: {condition: service_started}
       shared-member: {condition: service_started}

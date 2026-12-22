@@ -471,3 +471,37 @@ class SharedChartTest(unittest.TestCase):
         for source in ("auto_service.proto", "plus_service.proto"):
             paths.update(re.findall(r'(?:get|post|put|delete|patch)\s*:\s*"([^"]+)"', (api / source).read_text()))
         self.assertEqual(set(route["uris"]), paths - {"/api/shared/resource/manage/health"})
+
+    def test_approval_restricts_both_gateways_to_public_http(self):
+        rendered = subprocess.check_output([
+            "helm", "template", "shared", str(CHART), "-n", "dev-shared",
+            "--set", "services.approval.enabled=true,services.approval.image=shared-approval:test",
+            "--set", "gateway.manageHost=manage.test,gateway.portalHost=portal.test",
+        ], text=True)
+        docs = {(d["kind"], d["metadata"]["name"]): d for d in yaml.safe_load_all(rendered) if d}
+        cfg = yaml.safe_load(docs["ConfigMap", "shared-approval-config"]["data"]["config.yaml"])
+        self.assertTrue(cfg["data"]["noCreateSchema"])
+        self.assertEqual(cfg["manageAuth"], {"type": "iam", "addr": cfg["services"]["base-iam"]})
+        ports = docs["Service", "shared-approval"]["spec"]["ports"]
+        self.assertCountEqual([p["port"] for p in ports], [10106, 11106, 12106])
+        rules = json.loads(docs["ConfigMap", "shared-routes"]["data"]["apply.json"])["rules"]
+        by_id = {rule["id"]: rule for rule in rules}
+        root = CHART.parents[2]
+        api = root / "backend/api/shared/approval/v1"
+        paths = {path for src in api.glob("*service.proto") for path in
+                 re.findall(r'(?:get|post|put|delete|patch)\s*:\s*"([^"]+)"', src.read_text())}
+        for role, port, count in (("manage", 11106, 54), ("portal", 12106, 8)):
+            route = by_id["shared-approval-" + role]["value"]
+            prefix = "/api/shared/approval/" + role + "/"
+            expected = {p for p in paths if p.startswith(prefix)} - {prefix + "health"}
+            self.assertEqual(len(expected), count)
+            self.assertCountEqual(route["uris"], expected)
+            self.assertEqual(route["hosts"], [role + ".test"])
+            self.assertEqual(route["upstream"]["nodes"][0]["port"], port)
+            self.assertNotIn("regex_uri", route["plugins"]["proxy-rewrite"])
+            stripped = route["plugins"]["proxy-rewrite"]["headers"]["remove"]
+            self.assertEqual("X-Md-Global-Identity" in stripped, role == "manage")
+            if role == "portal":
+                gateway = (root / "deploy/docker/member-web/nginx.conf.template").read_text()
+                pattern = next(line.split()[2] for line in gateway.splitlines() if "location ~ ^" + prefix in line)
+                self.assertTrue(all(re.fullmatch(pattern, path) for path in expected))

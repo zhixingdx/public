@@ -55,7 +55,7 @@ services:
   approval:
     enabled: false
     image: "" # 使用提供员工 Manage 和成员 Portal 的审批镜像摘要
-    config: {}
+    config: {data: {noCreateSchema: true}}
   operations:
     enabled: false
     image: "" # 使用已拆分 Manage 和 Portal 监听器的运营镜像
