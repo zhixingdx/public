@@ -80,6 +80,7 @@ class SharedChartTest(unittest.TestCase):
         cfg = yaml.safe_load(docs["ConfigMap", "shared-assessment-config"]["data"]["config.yaml"])
         self.assertEqual(cfg["services"]["shared-ai"], "shared-ai.dev-shared.svc.cluster.local:10105")
         self.assertEqual(cfg["manageAuth"], {"type": "iam", "addr": cfg["services"]["base-iam"]})
+        self.assertTrue(cfg["data"]["noCreateSchema"])
         self.assertEqual(cfg["extra"]["fieldKeyFile"], "/run/service-secret/fields.json")
         ports = docs["Service", "shared-assessment"]["spec"]["ports"]
         self.assertCountEqual([p["port"] for p in ports], [10209, 11209, 12209])

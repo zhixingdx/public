@@ -39,7 +39,7 @@ helm upgrade --install shared deploy/k8s/shared -n dev-shared --create-namespace
 | facility | 员工台账走 Manage。设备配对、心跳、终端凭据和终端业务走内网同一监听器 |
 | ai | 员工配置与个人业务走 Manage。成员 Portal 仅提供清单开放的广场、上架项对话和本人历史 |
 | frontend | 员工编辑、发布和读取配置走 Manage。成员按域名、站点租户和当前身份读取发布内容，核对 `extra.domains` |
-| assessment | 设置 `services.assessment.image` 和 `enabled`。`shared-assessment-runtime` 需含 `config.yaml`、`fields.json`。员工与成员分别暴露 91 和 16 条业务路径，10209 只在内网开放。核对[审批、元数据与 AI 许可](../../../backend/shared/assessment/README.md) |
+| assessment | 设置 `services.assessment.image` 和 `enabled`。`shared-assessment-runtime` 需含 `config.yaml`、`fields.json`。Chart 默认开启 `data.noCreateSchema: true`，上线前先用受控初始化账号建表并核对索引。员工与成员分别暴露 91 和 16 条业务路径，10209 只在内网开放。核对[审批、元数据与 AI 许可](../../../backend/shared/assessment/README.md) |
 | elearning | 员工与成员各走本端清单，运行时 Secret 提供各副本一致的 `extra.ticketKey`。另核对审批流程、媒体和行业回调 |
 | project | 员工 Manage 11115，成员 Portal 12115，内网探测 10115。使用独立 `shared-project-runtime` 和项目库，按下方示例核对入口和授权 |
 | studio | 员工与成员各走本端清单，核对审批流程所有者、私有文件、AI 和知识库依赖 |

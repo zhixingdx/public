@@ -52,7 +52,7 @@ services:
   assessment:
     enabled: false
     image: "" # 上线时指定测评镜像摘要，fields.json 来自本服务的运行时 Secret。
-    config: {extra: {fieldKeyFile: /run/service-secret/fields.json}}
+    config: {data: {noCreateSchema: true}, extra: {fieldKeyFile: /run/service-secret/fields.json}}
   elearning:
     enabled: false
     image: registry.cn-gdgz1.ctyun.cn/zhixingdx/shared-elearning:dev
