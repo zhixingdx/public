@@ -7,6 +7,7 @@
 package elearning
 
 import (
+	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	v1 "github.com/zhixingdx/public/api/apicommon/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -2590,48 +2591,49 @@ var File_shared_elearning_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_elearning_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
-	"&shared/elearning/v1/plus_message.proto\x12\x14api.shared.elearning\x1a$apicommon/v1/resource_metadata.proto\"U\n" +
-	"\tCourseKey\x12\x1a\n" +
-	"\btenantID\x18\x01 \x01(\tR\btenantID\x12\x0e\n" +
-	"\x02id\x18\x02 \x01(\tR\x02id\x12\x1c\n" +
-	"\tversionID\x18\x03 \x01(\tR\tversionID\"`\n" +
+	"&shared/elearning/v1/plus_message.proto\x12\x14api.shared.elearning\x1a$apicommon/v1/resource_metadata.proto\x1a\x1bbuf/validate/validate.proto\"p\n" +
+	"\tCourseKey\x12#\n" +
+	"\btenantID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\btenantID\x12\x17\n" +
+	"\x02id\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12%\n" +
+	"\tversionID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tversionID\"i\n" +
 	"\tLessonKey\x127\n" +
-	"\x06course\x18\x01 \x01(\v2\x1f.api.shared.elearning.CourseKeyR\x06course\x12\x1a\n" +
-	"\blessonID\x18\x02 \x01(\tR\blessonID\"\x96\x01\n" +
-	"\x0eCourseAudience\x12\x1e\n" +
+	"\x06course\x18\x01 \x01(\v2\x1f.api.shared.elearning.CourseKeyR\x06course\x12#\n" +
+	"\blessonID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\blessonID\"\x9d\x02\n" +
+	"\x0eCourseAudience\x12F\n" +
 	"\n" +
-	"staffScope\x18\x01 \x01(\tR\n" +
-	"staffScope\x12\x1c\n" +
-	"\ttenantIDs\x18\x02 \x03(\tR\ttenantIDs\x12 \n" +
-	"\vmemberScope\x18\x03 \x01(\tR\vmemberScope\x12$\n" +
-	"\ridentityCodes\x18\x04 \x03(\tR\ridentityCodes\"T\n" +
-	"\fMediaLicense\x12\x18\n" +
-	"\aservice\x18\x01 \x01(\tR\aservice\x12\x0e\n" +
-	"\x02id\x18\x02 \x01(\tR\x02id\x12\x1a\n" +
-	"\brevision\x18\x03 \x01(\tR\brevision\"\xe2\x04\n" +
+	"staffScope\x18\x01 \x01(\tB&\xbaH#r!R\x00R\binternalR\x06publicR\x05crossR\x04noneR\n" +
+	"staffScope\x12.\n" +
+	"\ttenantIDs\x18\x02 \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\x10d\"\x06r\x04 \x01(?R\ttenantIDs\x12C\n" +
+	"\vmemberScope\x18\x03 \x01(\tB!\xbaH\x1er\x1cR\x00R\binternalR\bidentityR\x04noneR\vmemberScope\x12N\n" +
+	"\ridentityCodes\x18\x04 \x03(\tB(\xbaH%\x92\x01\"\x10@\"\x1er\x1c2\x1a^[a-z0-9][a-z0-9_-]{0,62}$R\ridentityCodes\"p\n" +
+	"\fMediaLicense\x12!\n" +
+	"\aservice\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\aservice\x12\x18\n" +
+	"\x02id\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\x02id\x12#\n" +
+	"\brevision\x18\x03 \x01(\tB\a\xbaH\x04r\x02(?R\brevision\"\xed\x05\n" +
 	"\n" +
-	"LessonView\x12\x1a\n" +
-	"\blessonID\x18\x01 \x01(\tR\blessonID\x12\x14\n" +
-	"\x05title\x18\x02 \x01(\tR\x05title\x12\x12\n" +
-	"\x04kind\x18\x03 \x01(\tR\x04kind\x12\x12\n" +
-	"\x04body\x18\x04 \x01(\tR\x04body\x12 \n" +
-	"\vattachments\x18\x05 \x03(\tR\vattachments\x12\x18\n" +
-	"\astartAt\x18\x06 \x01(\x03R\astartAt\x12\x14\n" +
-	"\x05endAt\x18\a \x01(\x03R\x05endAt\x12\x1f\n" +
+	"LessonView\x12#\n" +
+	"\blessonID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\blessonID\x12!\n" +
+	"\x05title\x18\x02 \x01(\tB\v\xbaH\br\x06\x18\xff\x01(\xfc\aR\x05title\x12+\n" +
+	"\x04kind\x18\x03 \x01(\tB\x17\xbaH\x14r\x12R\x00R\bordinaryR\x04liveR\x04kind\x12\x1d\n" +
+	"\x04body\x18\x04 \x01(\tB\t\xbaH\x06r\x04(\xe0\xd4\x03R\x04body\x123\n" +
+	"\vattachments\x18\x05 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10d\"\ar\x05 \x01(\x80\bR\vattachments\x12!\n" +
+	"\astartAt\x18\x06 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\astartAt\x12\x1d\n" +
+	"\x05endAt\x18\a \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x05endAt\x12\x1f\n" +
 	"\bcomments\x18\b \x01(\bH\x00R\bcomments\x88\x01\x01\x128\n" +
-	"\x05media\x18\t \x01(\v2\".api.shared.elearning.MediaLicenseR\x05media\x12,\n" +
+	"\x05media\x18\t \x01(\v2\".api.shared.elearning.MediaLicenseR\x05media\x125\n" +
 	"\x11presenterTenantID\x18\n" +
-	" \x01(\tR\x11presenterTenantID\x12 \n" +
-	"\vpresenterID\x18\v \x01(\tR\vpresenterID\x12;\n" +
-	"\bmetadata\x18\f \x01(\v2\x1f.api.apicommon.ResourceMetadataR\bmetadata\x12V\n" +
-	"\ftranslations\x18\r \x03(\v22.api.shared.elearning.LessonView.TranslationsEntryR\ftranslations\x12\x1a\n" +
+	" \x01(\tB\a\xbaH\x04r\x02(\x0fR\x11presenterTenantID\x12)\n" +
+	"\vpresenterID\x18\v \x01(\tB\a\xbaH\x04r\x02(\x0fR\vpresenterID\x12;\n" +
+	"\bmetadata\x18\f \x01(\v2\x1f.api.apicommon.ResourceMetadataR\bmetadata\x12p\n" +
+	"\ftranslations\x18\r \x03(\v22.api.shared.elearning.LessonView.TranslationsEntryB\x18\xbaH\x15\x9a\x01\x12\x10 \"\x06r\x04 \x02(#*\x06r\x04(\xe0\xd4\x03R\ftranslations\x12\x1a\n" +
 	"\bhasMedia\x18\x0e \x01(\bR\bhasMedia\x1a?\n" +
 	"\x11TranslationsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\v\n" +
-	"\t_comments\"A\n" +
-	"\tLessonSet\x124\n" +
-	"\x04data\x18\x01 \x03(\v2 .api.shared.elearning.LessonViewR\x04data\"\xf4\a\n" +
+	"\t_comments\"L\n" +
+	"\tLessonSet\x12?\n" +
+	"\x04data\x18\x01 \x03(\v2 .api.shared.elearning.LessonViewB\t\xbaH\x06\x92\x01\x03\x10\xc8\x01R\x04data\"\xf4\a\n" +
 	"\n" +
 	"CourseView\x121\n" +
 	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.CourseKeyR\x03key\x12\x14\n" +
@@ -2663,67 +2665,68 @@ const file_shared_elearning_v1_plus_message_proto_rawDesc = "" +
 	"\beditable\x18\x18 \x01(\bR\beditable\x1a?\n" +
 	"\x11TranslationsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xd6\x03\n" +
-	"\fCourseFilter\x12\x12\n" +
-	"\x04page\x18\x01 \x01(\x05R\x04page\x12\x1a\n" +
-	"\bpageSize\x18\x02 \x01(\x05R\bpageSize\x12\x18\n" +
-	"\akeyword\x18\x03 \x01(\tR\akeyword\x12\x1a\n" +
-	"\bcategory\x18\x04 \x01(\tR\bcategory\x12\x12\n" +
-	"\x04live\x18\x05 \x01(\bR\x04live\x12\x12\n" +
-	"\x04from\x18\x06 \x01(\x03R\x04from\x12\x14\n" +
-	"\x05until\x18\a \x01(\x03R\x05until\x12E\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xe0\x04\n" +
+	"\fCourseFilter\x12\x1f\n" +
+	"\x04page\x18\x01 \x01(\x05B\v\xbaH\b\x1a\x06\x18\xc0\x84=(\x00R\x04page\x12%\n" +
+	"\bpageSize\x18\x02 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12\"\n" +
+	"\akeyword\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\akeyword\x12#\n" +
+	"\bcategory\x18\x04 \x01(\tB\a\xbaH\x04r\x02(?R\bcategory\x12\x12\n" +
+	"\x04live\x18\x05 \x01(\bR\x04live\x12\x1b\n" +
+	"\x04from\x18\x06 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x04from\x12\x1d\n" +
+	"\x05until\x18\a \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x05until\x12E\n" +
 	"\bmetadata\x18\b \x01(\v2).api.apicommon.ResourceMetadataExpressionR\bmetadata\x12Q\n" +
-	"\x0elessonMetadata\x18\t \x01(\v2).api.apicommon.ResourceMetadataExpressionR\x0elessonMetadata\x12\x1a\n" +
+	"\x0elessonMetadata\x18\t \x01(\v2).api.apicommon.ResourceMetadataExpressionR\x0elessonMetadata\x12#\n" +
 	"\btenantID\x18\n" +
-	" \x01(\tR\btenantID\x12\x10\n" +
-	"\x03ids\x18\v \x03(\tR\x03ids\x12\x1a\n" +
-	"\bsourceID\x18\f \x01(\tR\bsourceID\x12\x1e\n" +
+	" \x01(\tB\a\xbaH\x04r\x02(?R\btenantID\x12\"\n" +
+	"\x03ids\x18\v \x03(\tB\x10\xbaH\r\x92\x01\n" +
+	"\x10d\"\x06r\x04 \x01(\x0fR\x03ids\x12$\n" +
+	"\bsourceID\x18\f \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\bsourceID\x12\x1e\n" +
 	"\n" +
 	"appendable\x18\r \x01(\bR\n" +
-	"appendable\x12\x1e\n" +
+	"appendable\x12F\n" +
 	"\n" +
-	"staffScope\x18\x0e \x01(\tR\n" +
+	"staffScope\x18\x0e \x01(\tB&\xbaH#r!R\x00R\binternalR\x05crossR\x06publicR\x04noneR\n" +
 	"staffScope\"X\n" +
 	"\n" +
 	"CoursePage\x124\n" +
 	"\x04data\x18\x01 \x03(\v2 .api.shared.elearning.CourseViewR\x04data\x12\x14\n" +
-	"\x05total\x18\x02 \x01(\x03R\x05total\"\xe5\x04\n" +
+	"\x05total\x18\x02 \x01(\x03R\x05total\"\xad\x05\n" +
 	"\x16SaveCourseDraftRequest\x121\n" +
-	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.CourseKeyR\x03key\x12&\n" +
-	"\x0eexpectedDigest\x18\x02 \x01(\tR\x0eexpectedDigest\x12\x19\n" +
-	"\x05title\x18\x03 \x01(\tH\x00R\x05title\x88\x01\x01\x12\x1d\n" +
-	"\asummary\x18\x04 \x01(\tH\x01R\asummary\x88\x01\x01\x12\x1d\n" +
-	"\acontent\x18\x05 \x01(\tH\x02R\acontent\x88\x01\x01\x12\x19\n" +
-	"\x05cover\x18\x06 \x01(\tH\x03R\x05cover\x88\x01\x01\x12\x1f\n" +
-	"\bcategory\x18\a \x01(\tH\x04R\bcategory\x88\x01\x01\x12F\n" +
+	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.CourseKeyR\x03key\x12/\n" +
+	"\x0eexpectedDigest\x18\x02 \x01(\tB\a\xbaH\x04r\x02(@R\x0eexpectedDigest\x12&\n" +
+	"\x05title\x18\x03 \x01(\tB\v\xbaH\br\x06\x18\xff\x01(\xfc\aH\x00R\x05title\x88\x01\x01\x12'\n" +
+	"\asummary\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\x80\x10H\x01R\asummary\x88\x01\x01\x12(\n" +
+	"\acontent\x18\x05 \x01(\tB\t\xbaH\x06r\x04(\xe0\xd4\x03H\x02R\acontent\x88\x01\x01\x12#\n" +
+	"\x05cover\x18\x06 \x01(\tB\b\xbaH\x05r\x03(\xff\x01H\x03R\x05cover\x88\x01\x01\x12(\n" +
+	"\bcategory\x18\a \x01(\tB\a\xbaH\x04r\x02(?H\x04R\bcategory\x88\x01\x01\x12F\n" +
 	"\vattachments\x18\b \x01(\v2$.api.shared.elearning.FileReferencesR\vattachments\x12F\n" +
 	"\ftranslations\x18\t \x01(\v2\".api.shared.elearning.TranslationsR\ftranslations\x129\n" +
 	"\alessons\x18\n" +
 	" \x01(\v2\x1f.api.shared.elearning.LessonSetR\alessons\x12;\n" +
-	"\bmetadata\x18\v \x01(\v2\x1f.api.apicommon.ResourceMetadataR\bmetadata\x12\x1a\n" +
-	"\bsourceID\x18\f \x01(\tR\bsourceIDB\b\n" +
+	"\bmetadata\x18\v \x01(\v2\x1f.api.apicommon.ResourceMetadataR\bmetadata\x12$\n" +
+	"\bsourceID\x18\f \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\bsourceIDB\b\n" +
 	"\x06_titleB\n" +
 	"\n" +
 	"\b_summaryB\n" +
 	"\n" +
 	"\b_contentB\b\n" +
 	"\x06_coverB\v\n" +
-	"\t_category\"$\n" +
-	"\x0eFileReferences\x12\x12\n" +
-	"\x04data\x18\x01 \x03(\tR\x04data\"\x89\x01\n" +
-	"\fTranslations\x12@\n" +
-	"\x04data\x18\x01 \x03(\v2,.api.shared.elearning.Translations.DataEntryR\x04data\x1a7\n" +
+	"\t_category\"7\n" +
+	"\x0eFileReferences\x12%\n" +
+	"\x04data\x18\x01 \x03(\tB\x11\xbaH\x0e\x92\x01\v\x10d\"\ar\x05 \x01(\x80\bR\x04data\"\xa3\x01\n" +
+	"\fTranslations\x12Z\n" +
+	"\x04data\x18\x01 \x03(\v2,.api.shared.elearning.Translations.DataEntryB\x18\xbaH\x15\x9a\x01\x12\x10 \"\x06r\x04 \x02(#*\x06r\x04(\xe0\xd4\x03R\x04data\x1a7\n" +
 	"\tDataEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x87\x02\n" +
-	"\x12PublicationRequest\x121\n" +
-	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.CourseKeyR\x03key\x12\x16\n" +
-	"\x06digest\x18\x02 \x01(\tR\x06digest\x12&\n" +
-	"\x0eaccessRevision\x18\x03 \x01(\x03R\x0eaccessRevision\x12@\n" +
-	"\baudience\x18\x04 \x01(\v2$.api.shared.elearning.CourseAudienceR\baudience\x12\x1c\n" +
-	"\tcommandID\x18\x05 \x01(\tR\tcommandID\x12\x1e\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xb7\x02\n" +
+	"\x12PublicationRequest\x129\n" +
+	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.CourseKeyB\x06\xbaH\x03\xc8\x01\x01R\x03key\x12!\n" +
+	"\x06digest\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(@R\x06digest\x12/\n" +
+	"\x0eaccessRevision\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x0eaccessRevision\x12@\n" +
+	"\baudience\x18\x04 \x01(\v2$.api.shared.elearning.CourseAudienceR\baudience\x12'\n" +
+	"\tcommandID\x18\x05 \x01(\tB\t\xbaH\x06r\x04 \x10(@R\tcommandID\x12'\n" +
 	"\n" +
-	"previousID\x18\x06 \x01(\tR\n" +
+	"previousID\x18\x06 \x01(\tB\a\xbaH\x04r\x02(\x0fR\n" +
 	"previousID\"\xbf\x01\n" +
 	"\x12PublicationReceipt\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
@@ -2733,38 +2736,42 @@ const file_shared_elearning_v1_plus_message_proto_rawDesc = "" +
 	"instanceID\x12\x14\n" +
 	"\x05round\x18\x04 \x01(\x03R\x05round\x12\x1a\n" +
 	"\bsequence\x18\x05 \x01(\x03R\bsequence\x121\n" +
-	"\x03key\x18\x06 \x01(\v2\x1f.api.shared.elearning.CourseKeyR\x03key\"q\n" +
-	"\fDraftCommand\x121\n" +
-	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.CourseKeyR\x03key\x12\x16\n" +
-	"\x06digest\x18\x02 \x01(\tR\x06digest\x12\x16\n" +
-	"\x06reason\x18\x03 \x01(\tR\x06reason\"Y\n" +
-	"\x0ePublicationKey\x127\n" +
-	"\x06course\x18\x01 \x01(\v2\x1f.api.shared.elearning.CourseKeyR\x06course\x12\x0e\n" +
-	"\x02id\x18\x02 \x01(\tR\x02id\"\xce\x01\n" +
-	"\x15RestrictCourseRequest\x121\n" +
-	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.CourseKeyR\x03key\x12&\n" +
-	"\x0eaccessRevision\x18\x02 \x01(\x03R\x0eaccessRevision\x12@\n" +
+	"\x03key\x18\x06 \x01(\v2\x1f.api.shared.elearning.CourseKeyR\x03key\"\x8e\x01\n" +
+	"\fDraftCommand\x129\n" +
+	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.CourseKeyB\x06\xbaH\x03\xc8\x01\x01R\x03key\x12!\n" +
+	"\x06digest\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(@R\x06digest\x12 \n" +
+	"\x06reason\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\x80\x04R\x06reason\"l\n" +
+	"\x0ePublicationKey\x12?\n" +
+	"\x06course\x18\x01 \x01(\v2\x1f.api.shared.elearning.CourseKeyB\x06\xbaH\x03\xc8\x01\x01R\x06course\x12\x19\n" +
+	"\x02id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\"\xdf\x01\n" +
+	"\x15RestrictCourseRequest\x129\n" +
+	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.CourseKeyB\x06\xbaH\x03\xc8\x01\x01R\x03key\x12/\n" +
+	"\x0eaccessRevision\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x0eaccessRevision\x12@\n" +
 	"\baudience\x18\x03 \x01(\v2$.api.shared.elearning.CourseAudienceR\baudience\x12\x18\n" +
 	"\adisable\x18\x04 \x01(\bR\adisable\"(\n" +
 	"\fCourseResult\x12\x18\n" +
-	"\asuccess\x18\x01 \x01(\bR\asuccess\"\x8d\x01\n" +
-	"\fCommentQuery\x121\n" +
-	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.LessonKeyR\x03key\x12\x16\n" +
-	"\x06cursor\x18\x02 \x01(\tR\x06cursor\x12\x1a\n" +
-	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x16\n" +
-	"\x06member\x18\x04 \x01(\bR\x06member\"s\n" +
-	"\fCommentInput\x121\n" +
-	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.LessonKeyR\x03key\x12\x12\n" +
-	"\x04body\x18\x02 \x01(\tR\x04body\x12\x1c\n" +
-	"\tcommandID\x18\x03 \x01(\tR\tcommandID\"\xd2\x01\n" +
-	"\x11CommentModeration\x121\n" +
-	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.LessonKeyR\x03key\x12\x16\n" +
-	"\x06member\x18\x02 \x01(\bR\x06member\x12\x0e\n" +
-	"\x02id\x18\x03 \x01(\tR\x02id\x12\x18\n" +
-	"\aversion\x18\x04 \x01(\x03R\aversion\x12\x12\n" +
-	"\x04hide\x18\x05 \x01(\bR\x04hide\x12\x16\n" +
-	"\x06reason\x18\x06 \x01(\tR\x06reason\x12\x1c\n" +
-	"\tcommandID\x18\a \x01(\tR\tcommandID\"\x9f\x01\n" +
+	"\asuccess\x18\x01 \x01(\bR\asuccess\"\xaa\x01\n" +
+	"\fCommentQuery\x129\n" +
+	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.LessonKeyB\x06\xbaH\x03\xc8\x01\x01R\x03key\x12 \n" +
+	"\x06cursor\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\x80\x10R\x06cursor\x12%\n" +
+	"\bpageSize\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12\x16\n" +
+	"\x06member\x18\x04 \x01(\bR\x06member\"\x97\x01\n" +
+	"\fCommentInput\x129\n" +
+	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.LessonKeyB\x06\xbaH\x03\xc8\x01\x01R\x03key\x12\"\n" +
+	"\x04body\x18\x02 \x01(\tB\x0e\xbaH\vr\t\x10\x01\x18\x90N(\x80\x80\x01R\x04body\x12(\n" +
+	"\tcommandID\x18\x03 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x10\x18\x80\x01R\tcommandID\"\x87\x02\n" +
+	"\x11CommentModeration\x129\n" +
+	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.LessonKeyB\x06\xbaH\x03\xc8\x01\x01R\x03key\x12\x16\n" +
+	"\x06member\x18\x02 \x01(\bR\x06member\x12\x1a\n" +
+	"\x02id\x18\x03 \x01(\tB\n" +
+	"\xbaH\ar\x05 \x01(\x80\x01R\x02id\x12!\n" +
+	"\aversion\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\aversion\x12\x12\n" +
+	"\x04hide\x18\x05 \x01(\bR\x04hide\x12\"\n" +
+	"\x06reason\x18\x06 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01(\x80 R\x06reason\x12(\n" +
+	"\tcommandID\x18\a \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x10\x18\x80\x01R\tcommandID\"\x9f\x01\n" +
 	"\x11LessonCommentView\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04body\x18\x02 \x01(\tR\x04body\x12\x1c\n" +
@@ -2776,21 +2783,22 @@ const file_shared_elearning_v1_plus_message_proto_rawDesc = "" +
 	"\x04data\x18\x01 \x03(\v2'.api.shared.elearning.LessonCommentViewR\x04data\x12\x1e\n" +
 	"\n" +
 	"nextCursor\x18\x02 \x01(\tR\n" +
-	"nextCursor\"b\n" +
-	"\x0fPlaybackRequest\x121\n" +
-	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.LessonKeyR\x03key\x12\x1c\n" +
-	"\tcommandID\x18\x02 \x01(\tR\tcommandID\"\x90\x01\n" +
+	"nextCursor\"t\n" +
+	"\x0fPlaybackRequest\x129\n" +
+	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.LessonKeyB\x06\xbaH\x03\xc8\x01\x01R\x03key\x12&\n" +
+	"\tcommandID\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\x80\x01R\tcommandID\"\x90\x01\n" +
 	"\bPlayback\x12\x10\n" +
 	"\x03url\x18\x01 \x01(\tR\x03url\x12\x1c\n" +
 	"\texpiresAt\x18\x02 \x01(\x03R\texpiresAt\x126\n" +
 	"\x05watch\x18\x03 \x01(\v2 .api.shared.elearning.WatchStateR\x05watch\x12\x1c\n" +
-	"\tuntracked\x18\x04 \x01(\bR\tuntracked\"\x8d\x01\n" +
+	"\tuntracked\x18\x04 \x01(\bR\tuntracked\"\xb4\x01\n" +
 	"\n" +
-	"WatchEvent\x121\n" +
-	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.LessonKeyR\x03key\x12\x16\n" +
-	"\x06ticket\x18\x02 \x01(\tR\x06ticket\x12\x16\n" +
-	"\x06signal\x18\x03 \x01(\tR\x06signal\x12\x1c\n" +
-	"\tcommandID\x18\x04 \x01(\tR\tcommandID\"\xa0\x01\n" +
+	"WatchEvent\x129\n" +
+	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.LessonKeyB\x06\xbaH\x03\xc8\x01\x01R\x03key\x12\"\n" +
+	"\x06ticket\x18\x02 \x01(\tB\n" +
+	"\xbaH\ar\x05 \x01(\x80@R\x06ticket\x12\x1f\n" +
+	"\x06signal\x18\x03 \x01(\tB\a\xbaH\x04r\x02( R\x06signal\x12&\n" +
+	"\tcommandID\x18\x04 \x01(\tB\b\xbaH\x05r\x03(\x80\x01R\tcommandID\"\xa0\x01\n" +
 	"\n" +
 	"WatchState\x12\x16\n" +
 	"\x06ticket\x18\x01 \x01(\tR\x06ticket\x12 \n" +
@@ -2799,12 +2807,12 @@ const file_shared_elearning_v1_plus_message_proto_rawDesc = "" +
 	"durationMS\x18\x03 \x01(\x03R\n" +
 	"durationMS\x12\x1a\n" +
 	"\bterminal\x18\x04 \x01(\bR\bterminal\x12\x1c\n" +
-	"\trefreshAt\x18\x05 \x01(\x03R\trefreshAt\"s\n" +
+	"\trefreshAt\x18\x05 \x01(\x03R\trefreshAt\"\x88\x01\n" +
 	"\n" +
 	"WatchQuery\x121\n" +
-	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.LessonKeyR\x03key\x12\x16\n" +
-	"\x06cursor\x18\x02 \x01(\tR\x06cursor\x12\x1a\n" +
-	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\"\xd4\x01\n" +
+	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.LessonKeyR\x03key\x12 \n" +
+	"\x06cursor\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\x80\x10R\x06cursor\x12%\n" +
+	"\bpageSize\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\"\xd4\x01\n" +
 	"\vWatchRecord\x121\n" +
 	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.LessonKeyR\x03key\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12\x14\n" +
@@ -2831,12 +2839,12 @@ const file_shared_elearning_v1_plus_message_proto_rawDesc = "" +
 	"\voperationID\x18\x01 \x01(\tR\voperationID\x127\n" +
 	"\x05staff\x18\x02 \x03(\v2!.api.shared.elearning.WatchRecordR\x05staff\x12<\n" +
 	"\asummary\x18\x03 \x01(\v2\".api.shared.elearning.WatchSummaryR\asummary\x12C\n" +
-	"\bcomments\x18\x04 \x03(\v2'.api.shared.elearning.LessonCommentViewR\bcomments\"\xbf\x01\n" +
-	"\x12MediaAccessRequest\x121\n" +
-	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.LessonKeyR\x03key\x12<\n" +
-	"\alicense\x18\x02 \x01(\v2\".api.shared.elearning.MediaLicenseR\alicense\x12\x1c\n" +
-	"\tcreatorID\x18\x03 \x01(\tR\tcreatorID\x12\x1a\n" +
-	"\bnotAfter\x18\x04 \x01(\x03R\bnotAfter\"\\\n" +
+	"\bcomments\x18\x04 \x03(\v2'.api.shared.elearning.LessonCommentViewR\bcomments\"\xe1\x01\n" +
+	"\x12MediaAccessRequest\x129\n" +
+	"\x03key\x18\x01 \x01(\v2\x1f.api.shared.elearning.LessonKeyB\x06\xbaH\x03\xc8\x01\x01R\x03key\x12D\n" +
+	"\alicense\x18\x02 \x01(\v2\".api.shared.elearning.MediaLicenseB\x06\xbaH\x03\xc8\x01\x01R\alicense\x12%\n" +
+	"\tcreatorID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tcreatorID\x12#\n" +
+	"\bnotAfter\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\bnotAfter\"\\\n" +
 	"\x10MediaAccessReply\x12\x18\n" +
 	"\aallowed\x18\x01 \x01(\bR\aallowed\x12\x10\n" +
 	"\x03url\x18\x02 \x01(\tR\x03url\x12\x1c\n" +

@@ -7,38 +7,67 @@ option java_multiple_files = true;
 option java_package = "api.shared.elearning";
 
 import "apicommon/v1/resource_metadata.proto";
+import "buf/validate/validate.proto";
 
 // tenantID 始终标识资源租户，不是当前账号租户。
-message CourseKey { string tenantID = 1; string id = 2; string versionID = 3; }
-message LessonKey { CourseKey course = 1; string lessonID = 2; }
+message CourseKey {
+  string tenantID = 1 [(buf.validate.field).string = {max_bytes: 63}];
+  string id = 2 [(buf.validate.field).string = {max_bytes: 15}];
+  string versionID = 3 [(buf.validate.field).string = {max_bytes: 15}];
+}
+message LessonKey {
+  CourseKey course = 1;
+  string lessonID = 2 [(buf.validate.field).string = {max_bytes: 15}];
+}
 message CourseAudience {
-  string staffScope = 1;
-  repeated string tenantIDs = 2;
-  string memberScope = 3;
-  repeated string identityCodes = 4;
+  string staffScope = 1 [(buf.validate.field).string = {
+    in: ["", "internal", "public", "cross", "none"]
+  }];
+  repeated string tenantIDs = 2 [(buf.validate.field).repeated = {
+    max_items: 100
+    items: {string: {min_bytes: 1, max_bytes: 63}}
+  }];
+  string memberScope = 3 [(buf.validate.field).string = {
+    in: ["", "internal", "identity", "none"]
+  }];
+  repeated string identityCodes = 4 [(buf.validate.field).repeated = {
+    max_items: 64
+    items: {string: {pattern: "^[a-z0-9][a-z0-9_-]{0,62}$"}}
+  }];
 }
 message MediaLicense {
-  string service = 1;
-  string id = 2;
-  string revision = 3;
+  string service = 1 [(buf.validate.field).string = {max_bytes: 63}];
+  string id = 2 [(buf.validate.field).string = {max_bytes: 255}];
+  string revision = 3 [(buf.validate.field).string = {max_bytes: 63}];
 }
 message LessonView {
-  string lessonID = 1;
-  string title = 2;
-  string kind = 3;
-  string body = 4;
-  repeated string attachments = 5;
-  int64 startAt = 6;
-  int64 endAt = 7;
+  string lessonID = 1 [(buf.validate.field).string = {max_bytes: 15}];
+  string title = 2 [(buf.validate.field).string = {max_len: 255, max_bytes: 1020}];
+  string kind = 3 [(buf.validate.field).string = {
+    in: ["", "ordinary", "live"]
+  }];
+  string body = 4 [(buf.validate.field).string = {max_bytes: 60000}];
+  repeated string attachments = 5 [(buf.validate.field).repeated = {
+    max_items: 100
+    items: {string: {min_bytes: 1, max_bytes: 1024}}
+  }];
+  int64 startAt = 6 [(buf.validate.field).int64 = {gte: 0}];
+  int64 endAt = 7 [(buf.validate.field).int64 = {gte: 0}];
   optional bool comments = 8;
   MediaLicense media = 9;
-  string presenterTenantID = 10;
-  string presenterID = 11;
+  string presenterTenantID = 10 [(buf.validate.field).string = {max_bytes: 15}];
+  string presenterID = 11 [(buf.validate.field).string = {max_bytes: 15}];
   api.apicommon.ResourceMetadata metadata = 12;
-  map<string,string> translations = 13;
+  map<string,string> translations = 13 [(buf.validate.field).map = {
+    max_pairs: 32
+    keys: {string: {min_bytes: 2, max_bytes: 35}}
+    values: {string: {max_bytes: 60000}}
+  }];
   bool hasMedia = 14;
 }
-message LessonSet { repeated LessonView data = 1; }
+message LessonSet {
+  repeated LessonView data = 1 [(buf.validate.field).repeated = {max_items: 200}];
+}
 message CourseView {
   CourseKey key = 1;
   string title = 2;
@@ -66,47 +95,63 @@ message CourseView {
   bool editable = 24;
 }
 message CourseFilter {
-  int32 page = 1;
-  int32 pageSize = 2;
-  string keyword = 3;
-  string category = 4;
+  int32 page = 1 [(buf.validate.field).int32 = {gte: 0, lte: 1000000}];
+  int32 pageSize = 2 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+  string keyword = 3 [(buf.validate.field).string = {max_bytes: 255}];
+  string category = 4 [(buf.validate.field).string = {max_bytes: 63}];
   bool live = 5;
-  int64 from = 6;
-  int64 until = 7;
+  int64 from = 6 [(buf.validate.field).int64 = {gte: 0}];
+  int64 until = 7 [(buf.validate.field).int64 = {gte: 0}];
   api.apicommon.ResourceMetadataExpression metadata = 8;
   api.apicommon.ResourceMetadataExpression lessonMetadata = 9;
-  string tenantID = 10;
-  repeated string ids = 11;
-  string sourceID = 12;
+  string tenantID = 10 [(buf.validate.field).string = {max_bytes: 63}];
+  repeated string ids = 11 [(buf.validate.field).repeated = {
+    max_items: 100
+    items: {string: {min_bytes: 1, max_bytes: 15}}
+  }];
+  string sourceID = 12 [(buf.validate.field).string = {max_bytes: 255}];
   // 受信来源的本人可追加作品，在分页前排除其他来源、主讲和已有改稿的作品。
   bool appendable = 13;
   // 仅限本人来源作品按当前员工共享范围筛选。
-  string staffScope = 14;
+  string staffScope = 14 [(buf.validate.field).string = {
+    in: ["", "internal", "cross", "public", "none"]
+  }];
 }
 message CoursePage { repeated CourseView data = 1; int64 total = 2; }
 message SaveCourseDraftRequest {
   CourseKey key = 1;
-  string expectedDigest = 2;
-  optional string title = 3;
-  optional string summary = 4;
-  optional string content = 5;
-  optional string cover = 6;
-  optional string category = 7;
+  string expectedDigest = 2 [(buf.validate.field).string = {max_bytes: 64}];
+  optional string title = 3 [(buf.validate.field).string = {max_len: 255, max_bytes: 1020}];
+  optional string summary = 4 [(buf.validate.field).string = {max_bytes: 2048}];
+  optional string content = 5 [(buf.validate.field).string = {max_bytes: 60000}];
+  optional string cover = 6 [(buf.validate.field).string = {max_bytes: 255}];
+  optional string category = 7 [(buf.validate.field).string = {max_bytes: 63}];
   FileReferences attachments = 8;
   Translations translations = 9;
   LessonSet lessons = 10;
   api.apicommon.ResourceMetadata metadata = 11;
-  string sourceID = 12;
+  string sourceID = 12 [(buf.validate.field).string = {max_bytes: 255}];
 }
-message FileReferences { repeated string data = 1; }
-message Translations { map<string,string> data = 1; }
+message FileReferences {
+  repeated string data = 1 [(buf.validate.field).repeated = {
+    max_items: 100
+    items: {string: {min_bytes: 1, max_bytes: 1024}}
+  }];
+}
+message Translations {
+  map<string,string> data = 1 [(buf.validate.field).map = {
+    max_pairs: 32
+    keys: {string: {min_bytes: 2, max_bytes: 35}}
+    values: {string: {max_bytes: 60000}}
+  }];
+}
 message PublicationRequest {
-  CourseKey key = 1;
-  string digest = 2;
-  int64 accessRevision = 3;
+  CourseKey key = 1 [(buf.validate.field).required = true];
+  string digest = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];
+  int64 accessRevision = 3 [(buf.validate.field).int64 = {gte: 0}];
   CourseAudience audience = 4;
-  string commandID = 5;
-  string previousID = 6;
+  string commandID = 5 [(buf.validate.field).string = {min_bytes: 16, max_bytes: 64}];
+  string previousID = 6 [(buf.validate.field).string = {max_bytes: 15}];
 }
 message PublicationReceipt {
   string id = 1;
@@ -116,20 +161,65 @@ message PublicationReceipt {
   int64 sequence = 5;
   CourseKey key = 6;
 }
-message DraftCommand { CourseKey key = 1; string digest = 2; string reason = 3; }
-message PublicationKey { CourseKey course = 1; string id = 2; }
-message RestrictCourseRequest { CourseKey key = 1; int64 accessRevision = 2; CourseAudience audience = 3; bool disable = 4; }
+message DraftCommand {
+  CourseKey key = 1 [(buf.validate.field).required = true];
+  string digest = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];
+  string reason = 3 [(buf.validate.field).string = {max_bytes: 512}];
+}
+message PublicationKey {
+  CourseKey course = 1 [(buf.validate.field).required = true];
+  string id = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+}
+message RestrictCourseRequest {
+  CourseKey key = 1 [(buf.validate.field).required = true];
+  int64 accessRevision = 2 [(buf.validate.field).int64 = {gte: 0}];
+  CourseAudience audience = 3;
+  bool disable = 4;
+}
 message CourseResult { bool success = 1; }
-message CommentQuery { LessonKey key = 1; string cursor = 2; int32 pageSize = 3; bool member = 4; }
-message CommentInput { LessonKey key = 1; string body = 2; string commandID = 3; }
-message CommentModeration { LessonKey key = 1; bool member = 2; string id = 3; int64 version = 4; bool hide = 5; string reason = 6; string commandID = 7; }
+message CommentQuery {
+  LessonKey key = 1 [(buf.validate.field).required = true];
+  string cursor = 2 [(buf.validate.field).string = {max_bytes: 2048}];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+  bool member = 4;
+}
+message CommentInput {
+  LessonKey key = 1 [(buf.validate.field).required = true];
+  string body = 2 [(buf.validate.field).string = {
+    min_len: 1
+    max_len: 10000
+    max_bytes: 16384
+  }];
+  string commandID = 3 [(buf.validate.field).string = {min_len: 16, max_len: 128}];
+}
+message CommentModeration {
+  LessonKey key = 1 [(buf.validate.field).required = true];
+  bool member = 2;
+  string id = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 128}];
+  int64 version = 4 [(buf.validate.field).int64 = {gt: 0}];
+  bool hide = 5;
+  string reason = 6 [(buf.validate.field).string = {min_len: 1, max_bytes: 4096}];
+  string commandID = 7 [(buf.validate.field).string = {min_len: 16, max_len: 128}];
+}
 message LessonCommentView { string id = 1; string body = 2; int64 createdAt = 3; string author = 4; int64 version = 5; bool hidden = 6; }
 message LessonCommentPage { repeated LessonCommentView data = 1; string nextCursor = 2; }
-message PlaybackRequest { LessonKey key = 1; string commandID = 2; }
+message PlaybackRequest {
+  LessonKey key = 1 [(buf.validate.field).required = true];
+  string commandID = 2 [(buf.validate.field).string = {max_bytes: 128}];
+}
 message Playback { string url = 1; int64 expiresAt = 2; WatchState watch = 3; bool untracked = 4; }
-message WatchEvent { LessonKey key = 1; string ticket = 2; string signal = 3; string commandID = 4; }
+message WatchEvent {
+  LessonKey key = 1 [(buf.validate.field).required = true];
+  string ticket = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 8192}];
+  string signal = 3 [(buf.validate.field).string = {max_bytes: 32}];
+  string commandID = 4 [(buf.validate.field).string = {max_bytes: 128}];
+}
 message WatchState { string ticket = 1; int64 heartbeatMS = 2; int64 durationMS = 3; bool terminal = 4; int64 refreshAt = 5; }
-message WatchQuery { LessonKey key = 1; string cursor = 2; int32 pageSize = 3; }
+message WatchQuery {
+  LessonKey key = 1;
+  string cursor = 2 [(buf.validate.field).string = {max_bytes: 2048}];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+}
 message WatchRecord { LessonKey key = 1; string title = 2; string actor = 3; int64 durationMS = 4; int64 asOf = 5; string revision = 6; bool member = 7; }
 message WatchPage { repeated WatchRecord data = 1; string nextCursor = 2; }
 message WatchSummary { int64 viewers = 1; int64 durationMS = 2; int64 members = 3; int64 memberDurationMS = 4; }
@@ -137,9 +227,9 @@ message WatchExport { string operationID = 1; repeated WatchRecord staff = 2; Wa
 
 // 媒体服务必须核验许可归属和修订，禁止以地址替代许可。
 message MediaAccessRequest {
-  LessonKey key = 1;
-  MediaLicense license = 2;
-  string creatorID = 3;
-  int64 notAfter = 4;
+  LessonKey key = 1 [(buf.validate.field).required = true];
+  MediaLicense license = 2 [(buf.validate.field).required = true];
+  string creatorID = 3 [(buf.validate.field).string = {max_bytes: 15}];
+  int64 notAfter = 4 [(buf.validate.field).int64 = {gte: 0}];
 }
 message MediaAccessReply { bool allowed = 1; string url = 2; int64 expiresAt = 3; }

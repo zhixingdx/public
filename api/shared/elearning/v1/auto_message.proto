@@ -316,7 +316,7 @@ message MultiCoursePublicationRequest {
 message CourseVersionDetailReply {
   // ID
   string id = 1;
-  //
+  // 所属课程 ID
   string courseID = 2;
   // 简介
   string summary = 3;
@@ -365,7 +365,7 @@ message CourseVersionMultiReply {
 message CourseVersionRowsItem {
   // ID
   string id = 1;
-  //
+  // 所属课程 ID
   string courseID = 2;
   // 简介
   string summary = 3;
