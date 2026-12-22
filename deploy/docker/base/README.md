@@ -36,6 +36,8 @@ deploy/docker/base/start.sh all
 
 业务 IAM 通过 `.local/tenant-identity/iam/config.local.yaml` 的 `extra.initTenants.data` 初始化官方单位 `10000`（`kind=official`、`realm=default`），与平台租户 `1000` 分开。首次初始化可通过环境变量 `OIPIVOT_OFFICIAL_ADMIN_PHONE` 指定管理员手机号，未设置时使用 `.local/iam/login.local.yaml` 中已配置的管理员手机号，口令独立生成。再次运行保留已有种子。已有本机部署重新运行初始化并重启 `base-iam` 后生效。使用自定义 YAML 或外部租户种子时请在对应来源维护官方单位。
 
+所有租户都可由具备 `SetTemplateVisibility` 权限的员工共享本单位任务模板。升级 `shared-task` 前，从实际挂载的任务配置（默认 `.local/extended/shared-task/config.yaml`）删除 `extra.officialTenantID`。初始化会保留已有配置，新镜像遇到旧键会拒绝启动。保留成员开关、流程授权和数据库连接，更新镜像与配置后重建任务容器。业务 IAM 的官方单位、审批和 AI 服务的配置不受影响。
+
 新建平台租户的时区默认为 `Asia/Shanghai`。升级现有部署时，检查 `.local/iam/login.local.yaml` 的 `extra.initTenants.data[].timezone` 是否已填写该单位的 IANA 时区。
 
 `shared-ai` 的外部 HTTP 请求默认只允许公网目标。需要访问私有服务时，在 `.local/extended/shared-ai/config.yaml` 的 `extra.privateTargets` 中，以该服务的完整域名为键、允许的私网 CIDR 列表为值。旧版生成的 `{"object-store": ["9000"]}` 需删除或替换为实际部署值。

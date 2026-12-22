@@ -384,7 +384,6 @@ INSERT INTO action_seed (menu,level,name,title) VALUES
   ('task-templates', 'read', '/api.shared.task.SharedTaskManage/DetailTemplate', '获取任务模板详情'),
   ('task-templates', 'read', '/api.shared.task.SharedTaskManage/ListTemplateVersion', '获取模板版本列表'),
   ('task-templates', 'read', '/api.shared.task.SharedTaskManage/DetailTemplateVersion', '获取模板版本详情'),
-  ('task-templates', 'read', '/api.shared.task.SharedTaskManagePlus/ListAccessibleTemplates', '查询员工可直接引用的当前发布版'),
   ('task-templates', 'manage', '/api.shared.task.SharedTaskManagePlus/SetTemplateVisibility', '维护本租户模板的员工可见范围'),
   ('task-templates', 'read', '/api.base.tenant.BaseTenantPortalPlus/QueryCrossTenant', '按单位名称查询目录'),
   ('task-templates', 'read', '/api.shared.task.SharedTaskManagePlus/ListFlows', '读取获准绑定的流程'),

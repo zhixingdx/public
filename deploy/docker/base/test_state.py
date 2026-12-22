@@ -106,10 +106,6 @@ class OfficialTenantTest(unittest.TestCase):
             existing, official = result["extra"]["initTenants"]["data"]
             self.assertEqual(existing, {"id": "existing"})
             self.assertEqual((official["id"], official["kind"], official["realm"]), ("10000", "official", "default"))
-            INIT_LOCAL.initialize_extended(root, ("shared-task",))
-            task = json.loads((root / "extended/shared-task/config.yaml").read_text())["extra"]
-            self.assertEqual(task["officialTenantID"], official["id"])
-            self.assertEqual(task["auditProducer"]["unscopedTenant"], "1000")
             self.assertEqual(official["adminPhone"], "13800000000")
             self.assertNotEqual(official["adminPassword"], "platform-password")
             INIT_LOCAL.configure_official_tenant(root, "13900000000")
@@ -240,7 +236,11 @@ class LocalServiceConfigTest(unittest.TestCase):
             def config(service):
                 return json.loads((root / "extended" / service / "config.yaml").read_text())
             self.assertEqual(config("im")["extra"]["notifyCallers"], ["shared-approval", "shared-task"])
-            self.assertEqual(config("shared-task")["extra"]["officialTenantID"], "10000")
+            task = config("shared-task")["extra"]
+            self.assertNotIn("officialTenantID", task)
+            self.assertEqual(task["auditProducer"]["unscopedTenant"], "1000")
+            self.assertEqual(task["memberTenants"], ["tw-local-east", "tw-local-west"])
+            self.assertEqual(task["memberDispatchTenants"], ["tw-local-east", "tw-local-west"])
             self.assertEqual(config("shared-task")["services"]["base-im"], "base-im:10018")
             self.assertEqual(config("shared-operations")["services"]["shared-task"], "shared-task:10107")
             self.assertEqual(config("shared-member")["extra"]["allowedMemberValidationCallers"], ["shared-task", "shared-operations"])

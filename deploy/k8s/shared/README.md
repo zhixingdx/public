@@ -49,10 +49,12 @@ AI 需使用支持双监听器的镜像和同环境的 shared-member。公共模
 
 1. 先部署 Base 依赖。示例只放通指定 Shared 工作负载到对应的 Base gRPC 端口。用 `extra.runtimeCallers` 允许任务调用工作流，用 `extra.notifyCallers` 允许任务发送本租户员工提醒。无需授予跨租户通知。网关和业务 Pod 的凭证分开。OpenIM 地址与环境在 Base IM 配置中，供应商密钥仅写入 `base-im-runtime` 的 `config.yaml` 下的 `extra.openim.secret`。
 2. 部署成员服务。运行 Secret 提供数据库、Redis、`data.secret`、`fields.json` 和 `password.pem`。验证码凭证 `extra.authCodeToken` 与 base-safe 对应调用方一致。只允许运营枚举成员编号，名单核验另授予运营和任务。不开放明文读取。详见[成员服务配置](../../../backend/shared/member/configs/examples/zz-deployment.yaml.example)。
-3. 部署任务服务。按租户设置 `memberTenants` 开放本人使用，按需增加 `memberDispatchTenants` 开放派发，`suspendedTenants` 可紧急暂停访问。开启官方模板引用时设置 `officialTenantID`，由该租户另行发布并开放共享范围。未配置 `extra.flows` 时普通任务和员工提醒仍可用。启用自动段前，在[巡检联调说明](../../../backend/shared/task/test/inspection/README.md)中核对已发布的流程、节点版本及摘要，按消费租户和渠道填写配置。将 `services.task.config.workflow.namespace` 和 `temporal.address` 对齐 base-workflow 的实际命名空间与地址。Shared 其他服务可继续使用各自命名空间。
+3. 部署任务服务。按租户设置 `memberTenants` 开放本人使用，按需增加 `memberDispatchTenants` 开放派发，`suspendedTenants` 可紧急暂停访问。任何租户具备 `SetTemplateVisibility` 权限的员工均可将本单位已发布模板共享给同渠道指定单位（`cross`）或全部单位（`public`）。未配置 `extra.flows` 时普通任务和员工提醒仍可用。启用自动段前，在[巡检联调说明](../../../backend/shared/task/test/inspection/README.md)中核对已发布的流程、节点版本及摘要，按消费租户和渠道填写配置。将 `services.task.config.workflow.namespace` 和 `temporal.address` 对齐 base-workflow 的实际命名空间与地址。Shared 其他服务可继续使用各自命名空间。
 4. 最后为运营设置 `services.operations.config.services.shared-task`。未设置时运营只在本地保留待投递记录。接入前核对运营自身的审批、AI、统计和对象存储依赖，见[运营服务配置](../../../backend/shared/operations/README.md)。任务服务与运营服务分别使用 `shared-task-runtime` 与 `shared-operations-runtime`，不得复用成员凭证。
 
 三个服务的运行 Secret 都通过只读挂载提供 `config.yaml`。如使用工作负载双向 TLS，服务端配置 `server.grpc.mtls`，出站配置 `grpcClientTLS`，分别指向本服务 `/run/service-secret/` 下的证书、私钥和 CA 文件。按所有上游的服务名配置 SNI，证书身份须与调用服务一致。使用受信内网明文连接时，参照[任务入站策略](../examples/task-ingress.yaml)隔离来源，限制 10107 仅允许运营 Pod，员工与成员 HTTP 端口只面向网关命名空间。该独立清单需按集群实际标签和命名空间调整，再单独安装。更新 Secret 后滚动重启相关服务。
+
+升级任务服务前，删除 Helm 有效值中的 `services.task.config.extra.officialTenantID`，同时检查 `shared-task-runtime` 的 `config.yaml`，移除其中的 `extra.officialTenantID`。复用历史 Helm 值时也要检查渲染结果，新镜像会拒绝含旧键的任务配置。保留其他服务的同名配置。
 
 在仓库根执行以下命令做本地渲染验证。示例镜像与主机名只用于渲染。
 

@@ -245,7 +245,7 @@ message TemplateKey {
 
 message NoFilter {}
 
-// TemplateVisibility 独立于版本正文，只有官方租户可向其他租户开放。
+// TemplateVisibility 独立于版本正文，由各租户获授权的员工维护本租户模板的共享范围。
 message TemplateVisibility {
   string id = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
   string visibilityScope = 2 [(buf.validate.field).string = {in:["none","internal","cross","public"]}];
@@ -271,5 +271,6 @@ message TemplateOptions {
   repeated TemplateOption data = 1;
   string nextCursor = 2;
   int64 total = 3;
-  bool canShare = 4;
+  reserved 4;
+  reserved "canShare";
 }

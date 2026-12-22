@@ -2175,7 +2175,7 @@ func (*NoFilter) Descriptor() ([]byte, []int) {
 	return file_shared_task_v1_plus_message_proto_rawDescGZIP(), []int{25}
 }
 
-// TemplateVisibility 独立于版本正文，只有官方租户可向其他租户开放。
+// TemplateVisibility 独立于版本正文，由各租户获授权的员工维护本租户模板的共享范围。
 type TemplateVisibility struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	Id              string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -2366,7 +2366,6 @@ type TemplateOptions struct {
 	Data          []*TemplateOption      `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
 	NextCursor    string                 `protobuf:"bytes,2,opt,name=nextCursor,proto3" json:"nextCursor,omitempty"`
 	Total         int64                  `protobuf:"varint,3,opt,name=total,proto3" json:"total,omitempty"`
-	CanShare      bool                   `protobuf:"varint,4,opt,name=canShare,proto3" json:"canShare,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2420,13 +2419,6 @@ func (x *TemplateOptions) GetTotal() int64 {
 		return x.Total
 	}
 	return 0
-}
-
-func (x *TemplateOptions) GetCanShare() bool {
-	if x != nil {
-		return x.CanShare
-	}
-	return false
 }
 
 var File_shared_task_v1_plus_message_proto protoreflect.FileDescriptor
@@ -2664,14 +2656,13 @@ const file_shared_task_v1_plus_message_proto_rawDesc = "" +
 	"hasPrepare\x18\n" +
 	" \x01(\bR\n" +
 	"hasPrepare\x12\x1a\n" +
-	"\bhasAfter\x18\v \x01(\bR\bhasAfter\"\x98\x01\n" +
+	"\bhasAfter\x18\v \x01(\bR\bhasAfter\"\x8c\x01\n" +
 	"\x0fTemplateOptions\x123\n" +
 	"\x04data\x18\x01 \x03(\v2\x1f.api.shared.task.TemplateOptionR\x04data\x12\x1e\n" +
 	"\n" +
 	"nextCursor\x18\x02 \x01(\tR\n" +
 	"nextCursor\x12\x14\n" +
-	"\x05total\x18\x03 \x01(\x03R\x05total\x12\x1a\n" +
-	"\bcanShare\x18\x04 \x01(\bR\bcanShareBH\n" +
+	"\x05total\x18\x03 \x01(\x03R\x05totalJ\x04\b\x04\x10\x05R\bcanShareBH\n" +
 	"\x0fapi.shared.taskP\x01Z3github.com/zhixingdx/public/api/shared/task/v1;taskb\x06proto3"
 
 var (

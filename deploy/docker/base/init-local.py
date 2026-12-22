@@ -17,7 +17,7 @@ from state import (local_watch_policy, CORE_SERVICES, EXTENDED_SERVICES, PROJECT
                    upgrade_artifact_seeds, upgrade_local_service_config)
 
 here = Path(__file__).resolve().parent
-# 任务模板由业务 IAM 的官方单位维护，平台审计仍使用平台租户。
+# 业务 IAM 的官方单位与平台审计租户分别初始化。
 BUSINESS_OFFICIAL_TENANT_ID = "10000"
 
 
@@ -287,7 +287,6 @@ def prepare_extended(folder, name):
             extra["allowedMemberIDCallers"] = ["shared-operations"]
             extra["allowedMemberValidationCallers"] = ["shared-task", "shared-operations"]
         if name == "shared-task":
-            extra["officialTenantID"] = BUSINESS_OFFICIAL_TENANT_ID
             # 仅为仓库自带的两个演示租户开放成员办理，生产环境需显式授权。
             extra["memberTenants"] = ["tw-local-east", "tw-local-west"]
             extra["memberDispatchTenants"] = ["tw-local-east", "tw-local-west"]

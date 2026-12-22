@@ -103,6 +103,16 @@ class TaskChartTest(unittest.TestCase):
             else:
                 self.assertIn("shared-task", selector["matchExpressions"][0]["values"])
 
+    def test_task_examples_keep_member_access_independent_of_template_sharing(self):
+        example = K8S.parents[1] / "backend/shared/task/configs/examples/zz-deployment.yaml.example"
+        for cfg, tenant in ((config(self.shared, "shared-task"), "example-school"),
+                            (yaml.safe_load(example.read_text()), "school")):
+            with self.subTest(tenant=tenant):
+                extra = cfg["extra"]
+                self.assertNotIn("officialTenantID", extra)
+                self.assertEqual(extra["memberTenants"], [tenant])
+                self.assertEqual(extra["memberDispatchTenants"], [tenant])
+
     def test_task_ingress_separates_grpc_and_public_ports(self):
         manifest = yaml.safe_load((K8S / "examples/task-ingress.yaml").read_text())
         self.assertEqual(manifest["metadata"]["namespace"], "dev-shared")
