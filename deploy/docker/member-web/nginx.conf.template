@@ -52,7 +52,7 @@ server {
         resolver 127.0.0.11 valid=10s;
         proxy_pass http://$catalog;
     }
-    location ~ ^/api/shared/trade/portal/(?:buyer/delivery/accept|buyer/my/detail|buyer/my/list|buyer/order/cancel|buyer/order/confirm|buyer/payment/detail|buyer/payment/resume|buyer/payment/start|buyer/quote/create|buyer/quote/detail)$ {
+    location ~ ^/api/shared/trade/portal/(?:buyer/afterSale/detail|buyer/afterSale/request|buyer/afterSale/withdraw|buyer/delivery/accept|buyer/my/detail|buyer/my/list|buyer/order/cancel|buyer/order/confirm|buyer/payment/detail|buyer/payment/resume|buyer/payment/start|buyer/quote/create|buyer/quote/detail)$ {
         limit_except POST { deny all; }
         set $trade shared-trade:12117;
         resolver 127.0.0.11 valid=10s;

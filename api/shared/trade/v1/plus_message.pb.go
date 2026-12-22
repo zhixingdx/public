@@ -2193,6 +2193,1603 @@ func (x *ShopGateView) GetRevision() int64 {
 	return 0
 }
 
+// 售后申请沿用原订单身份和行余额，复核与实际出款分离。
+type RequestAfterSaleRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	CommandID        string                 `protobuf:"bytes,1,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	OrderID          string                 `protobuf:"bytes,2,opt,name=orderID,proto3" json:"orderID,omitempty"`
+	ExpectedRevision int64                  `protobuf:"varint,3,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	LineIDs          []string               `protobuf:"bytes,4,rep,name=lineIDs,proto3" json:"lineIDs,omitempty"`
+	ReasonCode       string                 `protobuf:"bytes,5,opt,name=reasonCode,proto3" json:"reasonCode,omitempty"`
+	Note             string                 `protobuf:"bytes,6,opt,name=note,proto3" json:"note,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *RequestAfterSaleRequest) Reset() {
+	*x = RequestAfterSaleRequest{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RequestAfterSaleRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RequestAfterSaleRequest) ProtoMessage() {}
+
+func (x *RequestAfterSaleRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RequestAfterSaleRequest.ProtoReflect.Descriptor instead.
+func (*RequestAfterSaleRequest) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *RequestAfterSaleRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *RequestAfterSaleRequest) GetOrderID() string {
+	if x != nil {
+		return x.OrderID
+	}
+	return ""
+}
+
+func (x *RequestAfterSaleRequest) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *RequestAfterSaleRequest) GetLineIDs() []string {
+	if x != nil {
+		return x.LineIDs
+	}
+	return nil
+}
+
+func (x *RequestAfterSaleRequest) GetReasonCode() string {
+	if x != nil {
+		return x.ReasonCode
+	}
+	return ""
+}
+
+func (x *RequestAfterSaleRequest) GetNote() string {
+	if x != nil {
+		return x.Note
+	}
+	return ""
+}
+
+type WithdrawAfterSaleRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	CommandID        string                 `protobuf:"bytes,1,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	AfterSaleID      string                 `protobuf:"bytes,2,opt,name=afterSaleID,proto3" json:"afterSaleID,omitempty"`
+	ExpectedRevision int64                  `protobuf:"varint,3,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *WithdrawAfterSaleRequest) Reset() {
+	*x = WithdrawAfterSaleRequest{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WithdrawAfterSaleRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WithdrawAfterSaleRequest) ProtoMessage() {}
+
+func (x *WithdrawAfterSaleRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WithdrawAfterSaleRequest.ProtoReflect.Descriptor instead.
+func (*WithdrawAfterSaleRequest) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *WithdrawAfterSaleRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *WithdrawAfterSaleRequest) GetAfterSaleID() string {
+	if x != nil {
+		return x.AfterSaleID
+	}
+	return ""
+}
+
+func (x *WithdrawAfterSaleRequest) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+type AfterSaleKey struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AfterSaleID   string                 `protobuf:"bytes,1,opt,name=afterSaleID,proto3" json:"afterSaleID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AfterSaleKey) Reset() {
+	*x = AfterSaleKey{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AfterSaleKey) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AfterSaleKey) ProtoMessage() {}
+
+func (x *AfterSaleKey) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AfterSaleKey.ProtoReflect.Descriptor instead.
+func (*AfterSaleKey) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *AfterSaleKey) GetAfterSaleID() string {
+	if x != nil {
+		return x.AfterSaleID
+	}
+	return ""
+}
+
+type ListAfterSalesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ShopID        string                 `protobuf:"bytes,1,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	Cursor        string                 `protobuf:"bytes,2,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	PageSize      int32                  `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	State         string                 `protobuf:"bytes,4,opt,name=state,proto3" json:"state,omitempty"`
+	From          int64                  `protobuf:"varint,5,opt,name=from,proto3" json:"from,omitempty"`
+	Until         int64                  `protobuf:"varint,6,opt,name=until,proto3" json:"until,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListAfterSalesRequest) Reset() {
+	*x = ListAfterSalesRequest{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListAfterSalesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListAfterSalesRequest) ProtoMessage() {}
+
+func (x *ListAfterSalesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListAfterSalesRequest.ProtoReflect.Descriptor instead.
+func (*ListAfterSalesRequest) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *ListAfterSalesRequest) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *ListAfterSalesRequest) GetCursor() string {
+	if x != nil {
+		return x.Cursor
+	}
+	return ""
+}
+
+func (x *ListAfterSalesRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListAfterSalesRequest) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *ListAfterSalesRequest) GetFrom() int64 {
+	if x != nil {
+		return x.From
+	}
+	return 0
+}
+
+func (x *ListAfterSalesRequest) GetUntil() int64 {
+	if x != nil {
+		return x.Until
+	}
+	return 0
+}
+
+type RecordAfterSaleRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	CommandID        string                 `protobuf:"bytes,1,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	OrderID          string                 `protobuf:"bytes,2,opt,name=orderID,proto3" json:"orderID,omitempty"`
+	ExpectedRevision int64                  `protobuf:"varint,3,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	LineIDs          []string               `protobuf:"bytes,4,rep,name=lineIDs,proto3" json:"lineIDs,omitempty"`
+	ReasonCode       string                 `protobuf:"bytes,5,opt,name=reasonCode,proto3" json:"reasonCode,omitempty"`
+	Note             string                 `protobuf:"bytes,6,opt,name=note,proto3" json:"note,omitempty"`
+	CustomerRef      string                 `protobuf:"bytes,7,opt,name=customerRef,proto3" json:"customerRef,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *RecordAfterSaleRequest) Reset() {
+	*x = RecordAfterSaleRequest{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecordAfterSaleRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecordAfterSaleRequest) ProtoMessage() {}
+
+func (x *RecordAfterSaleRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecordAfterSaleRequest.ProtoReflect.Descriptor instead.
+func (*RecordAfterSaleRequest) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *RecordAfterSaleRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *RecordAfterSaleRequest) GetOrderID() string {
+	if x != nil {
+		return x.OrderID
+	}
+	return ""
+}
+
+func (x *RecordAfterSaleRequest) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *RecordAfterSaleRequest) GetLineIDs() []string {
+	if x != nil {
+		return x.LineIDs
+	}
+	return nil
+}
+
+func (x *RecordAfterSaleRequest) GetReasonCode() string {
+	if x != nil {
+		return x.ReasonCode
+	}
+	return ""
+}
+
+func (x *RecordAfterSaleRequest) GetNote() string {
+	if x != nil {
+		return x.Note
+	}
+	return ""
+}
+
+func (x *RecordAfterSaleRequest) GetCustomerRef() string {
+	if x != nil {
+		return x.CustomerRef
+	}
+	return ""
+}
+
+type ReviewAfterSaleRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	CommandID        string                 `protobuf:"bytes,1,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	AfterSaleID      string                 `protobuf:"bytes,2,opt,name=afterSaleID,proto3" json:"afterSaleID,omitempty"`
+	ExpectedRevision int64                  `protobuf:"varint,3,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	Decision         string                 `protobuf:"bytes,4,opt,name=decision,proto3" json:"decision,omitempty"`
+	DecisionNote     string                 `protobuf:"bytes,5,opt,name=decisionNote,proto3" json:"decisionNote,omitempty"`
+	ServiceStopped   bool                   `protobuf:"varint,6,opt,name=serviceStopped,proto3" json:"serviceStopped,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ReviewAfterSaleRequest) Reset() {
+	*x = ReviewAfterSaleRequest{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReviewAfterSaleRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReviewAfterSaleRequest) ProtoMessage() {}
+
+func (x *ReviewAfterSaleRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReviewAfterSaleRequest.ProtoReflect.Descriptor instead.
+func (*ReviewAfterSaleRequest) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *ReviewAfterSaleRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *ReviewAfterSaleRequest) GetAfterSaleID() string {
+	if x != nil {
+		return x.AfterSaleID
+	}
+	return ""
+}
+
+func (x *ReviewAfterSaleRequest) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *ReviewAfterSaleRequest) GetDecision() string {
+	if x != nil {
+		return x.Decision
+	}
+	return ""
+}
+
+func (x *ReviewAfterSaleRequest) GetDecisionNote() string {
+	if x != nil {
+		return x.DecisionNote
+	}
+	return ""
+}
+
+func (x *ReviewAfterSaleRequest) GetServiceStopped() bool {
+	if x != nil {
+		return x.ServiceStopped
+	}
+	return false
+}
+
+type ListIssuesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ShopID        string                 `protobuf:"bytes,1,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	Cursor        string                 `protobuf:"bytes,2,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	PageSize      int32                  `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	State         string                 `protobuf:"bytes,4,opt,name=state,proto3" json:"state,omitempty"`
+	From          int64                  `protobuf:"varint,5,opt,name=from,proto3" json:"from,omitempty"`
+	Until         int64                  `protobuf:"varint,6,opt,name=until,proto3" json:"until,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListIssuesRequest) Reset() {
+	*x = ListIssuesRequest{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListIssuesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListIssuesRequest) ProtoMessage() {}
+
+func (x *ListIssuesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListIssuesRequest.ProtoReflect.Descriptor instead.
+func (*ListIssuesRequest) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *ListIssuesRequest) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *ListIssuesRequest) GetCursor() string {
+	if x != nil {
+		return x.Cursor
+	}
+	return ""
+}
+
+func (x *ListIssuesRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListIssuesRequest) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *ListIssuesRequest) GetFrom() int64 {
+	if x != nil {
+		return x.From
+	}
+	return 0
+}
+
+func (x *ListIssuesRequest) GetUntil() int64 {
+	if x != nil {
+		return x.Until
+	}
+	return 0
+}
+
+type IssueKey struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	IssueID       string                 `protobuf:"bytes,1,opt,name=issueID,proto3" json:"issueID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *IssueKey) Reset() {
+	*x = IssueKey{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IssueKey) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IssueKey) ProtoMessage() {}
+
+func (x *IssueKey) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use IssueKey.ProtoReflect.Descriptor instead.
+func (*IssueKey) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *IssueKey) GetIssueID() string {
+	if x != nil {
+		return x.IssueID
+	}
+	return ""
+}
+
+type ReviewIssueRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	CommandID        string                 `protobuf:"bytes,1,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	IssueID          string                 `protobuf:"bytes,2,opt,name=issueID,proto3" json:"issueID,omitempty"`
+	ExpectedRevision int64                  `protobuf:"varint,3,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	Action           string                 `protobuf:"bytes,4,opt,name=action,proto3" json:"action,omitempty"`
+	Reason           string                 `protobuf:"bytes,5,opt,name=reason,proto3" json:"reason,omitempty"`
+	EvidenceRef      string                 `protobuf:"bytes,6,opt,name=evidenceRef,proto3" json:"evidenceRef,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ReviewIssueRequest) Reset() {
+	*x = ReviewIssueRequest{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReviewIssueRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReviewIssueRequest) ProtoMessage() {}
+
+func (x *ReviewIssueRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReviewIssueRequest.ProtoReflect.Descriptor instead.
+func (*ReviewIssueRequest) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *ReviewIssueRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *ReviewIssueRequest) GetIssueID() string {
+	if x != nil {
+		return x.IssueID
+	}
+	return ""
+}
+
+func (x *ReviewIssueRequest) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *ReviewIssueRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *ReviewIssueRequest) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *ReviewIssueRequest) GetEvidenceRef() string {
+	if x != nil {
+		return x.EvidenceRef
+	}
+	return ""
+}
+
+type ListChecksRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ShopID        string                 `protobuf:"bytes,1,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	Cursor        string                 `protobuf:"bytes,2,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	PageSize      int32                  `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	BillDate      string                 `protobuf:"bytes,4,opt,name=billDate,proto3" json:"billDate,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListChecksRequest) Reset() {
+	*x = ListChecksRequest{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[37]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListChecksRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListChecksRequest) ProtoMessage() {}
+
+func (x *ListChecksRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[37]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListChecksRequest.ProtoReflect.Descriptor instead.
+func (*ListChecksRequest) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{37}
+}
+
+func (x *ListChecksRequest) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *ListChecksRequest) GetCursor() string {
+	if x != nil {
+		return x.Cursor
+	}
+	return ""
+}
+
+func (x *ListChecksRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListChecksRequest) GetBillDate() string {
+	if x != nil {
+		return x.BillDate
+	}
+	return ""
+}
+
+type RecheckDayRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CommandID     string                 `protobuf:"bytes,1,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	ShopID        string                 `protobuf:"bytes,2,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	BillDate      string                 `protobuf:"bytes,3,opt,name=billDate,proto3" json:"billDate,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RecheckDayRequest) Reset() {
+	*x = RecheckDayRequest{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[38]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RecheckDayRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RecheckDayRequest) ProtoMessage() {}
+
+func (x *RecheckDayRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[38]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RecheckDayRequest.ProtoReflect.Descriptor instead.
+func (*RecheckDayRequest) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{38}
+}
+
+func (x *RecheckDayRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *RecheckDayRequest) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *RecheckDayRequest) GetBillDate() string {
+	if x != nil {
+		return x.BillDate
+	}
+	return ""
+}
+
+type CaseLine struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	LineID        string                 `protobuf:"bytes,1,opt,name=lineID,proto3" json:"lineID,omitempty"`
+	Quantity      int32                  `protobuf:"varint,2,opt,name=quantity,proto3" json:"quantity,omitempty"`
+	Amount        int64                  `protobuf:"varint,3,opt,name=amount,proto3" json:"amount,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CaseLine) Reset() {
+	*x = CaseLine{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[39]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CaseLine) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CaseLine) ProtoMessage() {}
+
+func (x *CaseLine) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[39]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CaseLine.ProtoReflect.Descriptor instead.
+func (*CaseLine) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{39}
+}
+
+func (x *CaseLine) GetLineID() string {
+	if x != nil {
+		return x.LineID
+	}
+	return ""
+}
+
+func (x *CaseLine) GetQuantity() int32 {
+	if x != nil {
+		return x.Quantity
+	}
+	return 0
+}
+
+func (x *CaseLine) GetAmount() int64 {
+	if x != nil {
+		return x.Amount
+	}
+	return 0
+}
+
+type CaseView struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AfterSaleID   string                 `protobuf:"bytes,1,opt,name=afterSaleID,proto3" json:"afterSaleID,omitempty"`
+	OrderID       string                 `protobuf:"bytes,2,opt,name=orderID,proto3" json:"orderID,omitempty"`
+	Revision      int64                  `protobuf:"varint,3,opt,name=revision,proto3" json:"revision,omitempty"`
+	State         string                 `protobuf:"bytes,4,opt,name=state,proto3" json:"state,omitempty"`
+	Lines         []*CaseLine            `protobuf:"bytes,5,rep,name=lines,proto3" json:"lines,omitempty"`
+	Amount        int64                  `protobuf:"varint,6,opt,name=amount,proto3" json:"amount,omitempty"`
+	Currency      string                 `protobuf:"bytes,7,opt,name=currency,proto3" json:"currency,omitempty"`
+	ReasonCode    string                 `protobuf:"bytes,8,opt,name=reasonCode,proto3" json:"reasonCode,omitempty"`
+	DecisionNote  string                 `protobuf:"bytes,9,opt,name=decisionNote,proto3" json:"decisionNote,omitempty"`
+	RefundPhase   string                 `protobuf:"bytes,10,opt,name=refundPhase,proto3" json:"refundPhase,omitempty"`
+	RefundedAt    int64                  `protobuf:"varint,11,opt,name=refundedAt,proto3" json:"refundedAt,omitempty"`
+	Intake        string                 `protobuf:"bytes,12,opt,name=intake,proto3" json:"intake,omitempty"`
+	Note          string                 `protobuf:"bytes,13,opt,name=note,proto3" json:"note,omitempty"`
+	CreatedAt     int64                  `protobuf:"varint,14,opt,name=createdAt,proto3" json:"createdAt,omitempty"`
+	ReviewedAt    int64                  `protobuf:"varint,15,opt,name=reviewedAt,proto3" json:"reviewedAt,omitempty"`
+	EndedAt       int64                  `protobuf:"varint,16,opt,name=endedAt,proto3" json:"endedAt,omitempty"`
+	CustomerRef   string                 `protobuf:"bytes,17,opt,name=customerRef,proto3" json:"customerRef,omitempty"`
+	CanWithdraw   bool                   `protobuf:"varint,18,opt,name=canWithdraw,proto3" json:"canWithdraw,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CaseView) Reset() {
+	*x = CaseView{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[40]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CaseView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CaseView) ProtoMessage() {}
+
+func (x *CaseView) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[40]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CaseView.ProtoReflect.Descriptor instead.
+func (*CaseView) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *CaseView) GetAfterSaleID() string {
+	if x != nil {
+		return x.AfterSaleID
+	}
+	return ""
+}
+
+func (x *CaseView) GetOrderID() string {
+	if x != nil {
+		return x.OrderID
+	}
+	return ""
+}
+
+func (x *CaseView) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *CaseView) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *CaseView) GetLines() []*CaseLine {
+	if x != nil {
+		return x.Lines
+	}
+	return nil
+}
+
+func (x *CaseView) GetAmount() int64 {
+	if x != nil {
+		return x.Amount
+	}
+	return 0
+}
+
+func (x *CaseView) GetCurrency() string {
+	if x != nil {
+		return x.Currency
+	}
+	return ""
+}
+
+func (x *CaseView) GetReasonCode() string {
+	if x != nil {
+		return x.ReasonCode
+	}
+	return ""
+}
+
+func (x *CaseView) GetDecisionNote() string {
+	if x != nil {
+		return x.DecisionNote
+	}
+	return ""
+}
+
+func (x *CaseView) GetRefundPhase() string {
+	if x != nil {
+		return x.RefundPhase
+	}
+	return ""
+}
+
+func (x *CaseView) GetRefundedAt() int64 {
+	if x != nil {
+		return x.RefundedAt
+	}
+	return 0
+}
+
+func (x *CaseView) GetIntake() string {
+	if x != nil {
+		return x.Intake
+	}
+	return ""
+}
+
+func (x *CaseView) GetNote() string {
+	if x != nil {
+		return x.Note
+	}
+	return ""
+}
+
+func (x *CaseView) GetCreatedAt() int64 {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return 0
+}
+
+func (x *CaseView) GetReviewedAt() int64 {
+	if x != nil {
+		return x.ReviewedAt
+	}
+	return 0
+}
+
+func (x *CaseView) GetEndedAt() int64 {
+	if x != nil {
+		return x.EndedAt
+	}
+	return 0
+}
+
+func (x *CaseView) GetCustomerRef() string {
+	if x != nil {
+		return x.CustomerRef
+	}
+	return ""
+}
+
+func (x *CaseView) GetCanWithdraw() bool {
+	if x != nil {
+		return x.CanWithdraw
+	}
+	return false
+}
+
+type CasePage struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*CaseView            `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	NextCursor    string                 `protobuf:"bytes,2,opt,name=nextCursor,proto3" json:"nextCursor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CasePage) Reset() {
+	*x = CasePage{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[41]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CasePage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CasePage) ProtoMessage() {}
+
+func (x *CasePage) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[41]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CasePage.ProtoReflect.Descriptor instead.
+func (*CasePage) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{41}
+}
+
+func (x *CasePage) GetData() []*CaseView {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *CasePage) GetNextCursor() string {
+	if x != nil {
+		return x.NextCursor
+	}
+	return ""
+}
+
+type IssueEvidence struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	At            int64                  `protobuf:"varint,1,opt,name=at,proto3" json:"at,omitempty"`
+	Action        string                 `protobuf:"bytes,2,opt,name=action,proto3" json:"action,omitempty"`
+	Outcome       string                 `protobuf:"bytes,3,opt,name=outcome,proto3" json:"outcome,omitempty"`
+	Reason        string                 `protobuf:"bytes,4,opt,name=reason,proto3" json:"reason,omitempty"`
+	EvidenceRef   string                 `protobuf:"bytes,5,opt,name=evidenceRef,proto3" json:"evidenceRef,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *IssueEvidence) Reset() {
+	*x = IssueEvidence{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[42]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IssueEvidence) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IssueEvidence) ProtoMessage() {}
+
+func (x *IssueEvidence) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[42]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use IssueEvidence.ProtoReflect.Descriptor instead.
+func (*IssueEvidence) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{42}
+}
+
+func (x *IssueEvidence) GetAt() int64 {
+	if x != nil {
+		return x.At
+	}
+	return 0
+}
+
+func (x *IssueEvidence) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *IssueEvidence) GetOutcome() string {
+	if x != nil {
+		return x.Outcome
+	}
+	return ""
+}
+
+func (x *IssueEvidence) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *IssueEvidence) GetEvidenceRef() string {
+	if x != nil {
+		return x.EvidenceRef
+	}
+	return ""
+}
+
+type IssueView struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	IssueID          string                 `protobuf:"bytes,1,opt,name=issueID,proto3" json:"issueID,omitempty"`
+	Revision         int64                  `protobuf:"varint,2,opt,name=revision,proto3" json:"revision,omitempty"`
+	Kind             string                 `protobuf:"bytes,3,opt,name=kind,proto3" json:"kind,omitempty"`
+	OrderID          string                 `protobuf:"bytes,4,opt,name=orderID,proto3" json:"orderID,omitempty"`
+	Expected         int64                  `protobuf:"varint,5,opt,name=expected,proto3" json:"expected,omitempty"`
+	Observed         int64                  `protobuf:"varint,6,opt,name=observed,proto3" json:"observed,omitempty"`
+	State            string                 `protobuf:"bytes,7,opt,name=state,proto3" json:"state,omitempty"`
+	NextAction       string                 `protobuf:"bytes,8,opt,name=nextAction,proto3" json:"nextAction,omitempty"`
+	AttemptID        string                 `protobuf:"bytes,9,opt,name=attemptID,proto3" json:"attemptID,omitempty"`
+	PaymentID        string                 `protobuf:"bytes,10,opt,name=paymentID,proto3" json:"paymentID,omitempty"`
+	WinningAttemptID string                 `protobuf:"bytes,11,opt,name=winningAttemptID,proto3" json:"winningAttemptID,omitempty"`
+	ClosedAt         int64                  `protobuf:"varint,12,opt,name=closedAt,proto3" json:"closedAt,omitempty"`
+	NoAcceptAfter    int64                  `protobuf:"varint,13,opt,name=noAcceptAfter,proto3" json:"noAcceptAfter,omitempty"`
+	DecisionAt       int64                  `protobuf:"varint,14,opt,name=decisionAt,proto3" json:"decisionAt,omitempty"`
+	CurrentReturnID  string                 `protobuf:"bytes,15,opt,name=currentReturnID,proto3" json:"currentReturnID,omitempty"`
+	EvidenceRef      string                 `protobuf:"bytes,16,opt,name=evidenceRef,proto3" json:"evidenceRef,omitempty"`
+	Evidence         []*IssueEvidence       `protobuf:"bytes,17,rep,name=evidence,proto3" json:"evidence,omitempty"`
+	CreatedAt        int64                  `protobuf:"varint,18,opt,name=createdAt,proto3" json:"createdAt,omitempty"`
+	Reason           string                 `protobuf:"bytes,19,opt,name=reason,proto3" json:"reason,omitempty"`
+	RefundAttemptID  string                 `protobuf:"bytes,20,opt,name=refundAttemptID,proto3" json:"refundAttemptID,omitempty"`
+	ResolvedAt       int64                  `protobuf:"varint,21,opt,name=resolvedAt,proto3" json:"resolvedAt,omitempty"`
+	RunID            string                 `protobuf:"bytes,22,opt,name=runID,proto3" json:"runID,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *IssueView) Reset() {
+	*x = IssueView{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[43]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IssueView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IssueView) ProtoMessage() {}
+
+func (x *IssueView) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[43]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use IssueView.ProtoReflect.Descriptor instead.
+func (*IssueView) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{43}
+}
+
+func (x *IssueView) GetIssueID() string {
+	if x != nil {
+		return x.IssueID
+	}
+	return ""
+}
+
+func (x *IssueView) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *IssueView) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *IssueView) GetOrderID() string {
+	if x != nil {
+		return x.OrderID
+	}
+	return ""
+}
+
+func (x *IssueView) GetExpected() int64 {
+	if x != nil {
+		return x.Expected
+	}
+	return 0
+}
+
+func (x *IssueView) GetObserved() int64 {
+	if x != nil {
+		return x.Observed
+	}
+	return 0
+}
+
+func (x *IssueView) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *IssueView) GetNextAction() string {
+	if x != nil {
+		return x.NextAction
+	}
+	return ""
+}
+
+func (x *IssueView) GetAttemptID() string {
+	if x != nil {
+		return x.AttemptID
+	}
+	return ""
+}
+
+func (x *IssueView) GetPaymentID() string {
+	if x != nil {
+		return x.PaymentID
+	}
+	return ""
+}
+
+func (x *IssueView) GetWinningAttemptID() string {
+	if x != nil {
+		return x.WinningAttemptID
+	}
+	return ""
+}
+
+func (x *IssueView) GetClosedAt() int64 {
+	if x != nil {
+		return x.ClosedAt
+	}
+	return 0
+}
+
+func (x *IssueView) GetNoAcceptAfter() int64 {
+	if x != nil {
+		return x.NoAcceptAfter
+	}
+	return 0
+}
+
+func (x *IssueView) GetDecisionAt() int64 {
+	if x != nil {
+		return x.DecisionAt
+	}
+	return 0
+}
+
+func (x *IssueView) GetCurrentReturnID() string {
+	if x != nil {
+		return x.CurrentReturnID
+	}
+	return ""
+}
+
+func (x *IssueView) GetEvidenceRef() string {
+	if x != nil {
+		return x.EvidenceRef
+	}
+	return ""
+}
+
+func (x *IssueView) GetEvidence() []*IssueEvidence {
+	if x != nil {
+		return x.Evidence
+	}
+	return nil
+}
+
+func (x *IssueView) GetCreatedAt() int64 {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return 0
+}
+
+func (x *IssueView) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *IssueView) GetRefundAttemptID() string {
+	if x != nil {
+		return x.RefundAttemptID
+	}
+	return ""
+}
+
+func (x *IssueView) GetResolvedAt() int64 {
+	if x != nil {
+		return x.ResolvedAt
+	}
+	return 0
+}
+
+func (x *IssueView) GetRunID() string {
+	if x != nil {
+		return x.RunID
+	}
+	return ""
+}
+
+type IssuePage struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*IssueView           `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	NextCursor    string                 `protobuf:"bytes,2,opt,name=nextCursor,proto3" json:"nextCursor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *IssuePage) Reset() {
+	*x = IssuePage{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[44]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IssuePage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IssuePage) ProtoMessage() {}
+
+func (x *IssuePage) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[44]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use IssuePage.ProtoReflect.Descriptor instead.
+func (*IssuePage) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{44}
+}
+
+func (x *IssuePage) GetData() []*IssueView {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *IssuePage) GetNextCursor() string {
+	if x != nil {
+		return x.NextCursor
+	}
+	return ""
+}
+
+type CheckView struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	RunID           string                 `protobuf:"bytes,1,opt,name=runID,proto3" json:"runID,omitempty"`
+	BillDate        string                 `protobuf:"bytes,2,opt,name=billDate,proto3" json:"billDate,omitempty"`
+	Pass            int32                  `protobuf:"varint,3,opt,name=pass,proto3" json:"pass,omitempty"`
+	State           string                 `protobuf:"bytes,4,opt,name=state,proto3" json:"state,omitempty"`
+	ReceivedCount   int64                  `protobuf:"varint,5,opt,name=receivedCount,proto3" json:"receivedCount,omitempty"`
+	ReceivedAmount  int64                  `protobuf:"varint,6,opt,name=receivedAmount,proto3" json:"receivedAmount,omitempty"`
+	ReturnedCount   int64                  `protobuf:"varint,7,opt,name=returnedCount,proto3" json:"returnedCount,omitempty"`
+	ReturnedAmount  int64                  `protobuf:"varint,8,opt,name=returnedAmount,proto3" json:"returnedAmount,omitempty"`
+	DifferenceCount int64                  `protobuf:"varint,9,opt,name=differenceCount,proto3" json:"differenceCount,omitempty"`
+	FinishedAt      int64                  `protobuf:"varint,10,opt,name=finishedAt,proto3" json:"finishedAt,omitempty"`
+	DayRevision     int64                  `protobuf:"varint,11,opt,name=dayRevision,proto3" json:"dayRevision,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *CheckView) Reset() {
+	*x = CheckView{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[45]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CheckView) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CheckView) ProtoMessage() {}
+
+func (x *CheckView) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[45]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CheckView.ProtoReflect.Descriptor instead.
+func (*CheckView) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{45}
+}
+
+func (x *CheckView) GetRunID() string {
+	if x != nil {
+		return x.RunID
+	}
+	return ""
+}
+
+func (x *CheckView) GetBillDate() string {
+	if x != nil {
+		return x.BillDate
+	}
+	return ""
+}
+
+func (x *CheckView) GetPass() int32 {
+	if x != nil {
+		return x.Pass
+	}
+	return 0
+}
+
+func (x *CheckView) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *CheckView) GetReceivedCount() int64 {
+	if x != nil {
+		return x.ReceivedCount
+	}
+	return 0
+}
+
+func (x *CheckView) GetReceivedAmount() int64 {
+	if x != nil {
+		return x.ReceivedAmount
+	}
+	return 0
+}
+
+func (x *CheckView) GetReturnedCount() int64 {
+	if x != nil {
+		return x.ReturnedCount
+	}
+	return 0
+}
+
+func (x *CheckView) GetReturnedAmount() int64 {
+	if x != nil {
+		return x.ReturnedAmount
+	}
+	return 0
+}
+
+func (x *CheckView) GetDifferenceCount() int64 {
+	if x != nil {
+		return x.DifferenceCount
+	}
+	return 0
+}
+
+func (x *CheckView) GetFinishedAt() int64 {
+	if x != nil {
+		return x.FinishedAt
+	}
+	return 0
+}
+
+func (x *CheckView) GetDayRevision() int64 {
+	if x != nil {
+		return x.DayRevision
+	}
+	return 0
+}
+
+type CheckPage struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*CheckView           `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	NextCursor    string                 `protobuf:"bytes,2,opt,name=nextCursor,proto3" json:"nextCursor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CheckPage) Reset() {
+	*x = CheckPage{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[46]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CheckPage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CheckPage) ProtoMessage() {}
+
+func (x *CheckPage) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[46]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CheckPage.ProtoReflect.Descriptor instead.
+func (*CheckPage) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{46}
+}
+
+func (x *CheckPage) GetData() []*CheckView {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *CheckPage) GetNextCursor() string {
+	if x != nil {
+		return x.NextCursor
+	}
+	return ""
+}
+
 var File_shared_trade_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
@@ -2399,7 +3996,172 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\fShopGateView\x12\x16\n" +
 	"\x06shopID\x18\x01 \x01(\tR\x06shopID\x12\x14\n" +
 	"\x05state\x18\x02 \x01(\tR\x05state\x12\x1a\n" +
-	"\brevision\x18\x03 \x01(\x03R\brevisionBK\n" +
+	"\brevision\x18\x03 \x01(\x03R\brevision\"\x9f\x02\n" +
+	"\x17RequestAfterSaleRequest\x121\n" +
+	"\tcommandID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e\x18@ \x012\b^[!-~]+$R\tcommandID\x12#\n" +
+	"\aorderID\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x18\x0f \x01R\aorderID\x123\n" +
+	"\x10expectedRevision\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x10expectedRevision\x12.\n" +
+	"\alineIDs\x18\x04 \x03(\tB\x14\xbaH\x11\x92\x01\x0e\b\x01\x102\x18\x01\"\x06r\x04\x18\x0f \x01R\alineIDs\x12)\n" +
+	"\n" +
+	"reasonCode\x18\x05 \x01(\tB\t\xbaH\x06r\x04\x18\x1f \x01R\n" +
+	"reasonCode\x12\x1c\n" +
+	"\x04note\x18\x06 \x01(\tB\b\xbaH\x05r\x03\x18\xf4\x03R\x04note\"\xaf\x01\n" +
+	"\x18WithdrawAfterSaleRequest\x121\n" +
+	"\tcommandID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e\x18@ \x012\b^[!-~]+$R\tcommandID\x12+\n" +
+	"\vafterSaleID\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x18\x0f \x01R\vafterSaleID\x123\n" +
+	"\x10expectedRevision\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x10expectedRevision\";\n" +
+	"\fAfterSaleKey\x12+\n" +
+	"\vafterSaleID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x18\x0f \x01R\vafterSaleID\"\xde\x01\n" +
+	"\x15ListAfterSalesRequest\x12!\n" +
+	"\x06shopID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x18\x0f \x01R\x06shopID\x12 \n" +
+	"\x06cursor\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\x80\x10R\x06cursor\x12%\n" +
+	"\bpageSize\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12\x1d\n" +
+	"\x05state\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x1fR\x05state\x12\x1b\n" +
+	"\x04from\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x04from\x12\x1d\n" +
+	"\x05until\x18\x06 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x05until\"\xcd\x02\n" +
+	"\x16RecordAfterSaleRequest\x121\n" +
+	"\tcommandID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e\x18@ \x012\b^[!-~]+$R\tcommandID\x12#\n" +
+	"\aorderID\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x18\x0f \x01R\aorderID\x123\n" +
+	"\x10expectedRevision\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x10expectedRevision\x12.\n" +
+	"\alineIDs\x18\x04 \x03(\tB\x14\xbaH\x11\x92\x01\x0e\b\x01\x102\x18\x01\"\x06r\x04\x18\x0f \x01R\alineIDs\x12)\n" +
+	"\n" +
+	"reasonCode\x18\x05 \x01(\tB\t\xbaH\x06r\x04\x18\x1f \x01R\n" +
+	"reasonCode\x12\x1e\n" +
+	"\x04note\x18\x06 \x01(\tB\n" +
+	"\xbaH\ar\x05\x18\xf4\x03 \x01R\x04note\x12+\n" +
+	"\vcustomerRef\x18\a \x01(\tB\t\xbaH\x06r\x04\x18\x7f \x01R\vcustomerRef\"\xac\x02\n" +
+	"\x16ReviewAfterSaleRequest\x121\n" +
+	"\tcommandID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e\x18@ \x012\b^[!-~]+$R\tcommandID\x12+\n" +
+	"\vafterSaleID\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x18\x0f \x01R\vafterSaleID\x123\n" +
+	"\x10expectedRevision\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x10expectedRevision\x12%\n" +
+	"\bdecision\x18\x04 \x01(\tB\t\xbaH\x06r\x04\x18\x1f \x01R\bdecision\x12.\n" +
+	"\fdecisionNote\x18\x05 \x01(\tB\n" +
+	"\xbaH\ar\x05\x18\xf4\x03 \x01R\fdecisionNote\x12&\n" +
+	"\x0eserviceStopped\x18\x06 \x01(\bR\x0eserviceStopped\"\xda\x01\n" +
+	"\x11ListIssuesRequest\x12!\n" +
+	"\x06shopID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x18\x0f \x01R\x06shopID\x12 \n" +
+	"\x06cursor\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\x80\x10R\x06cursor\x12%\n" +
+	"\bpageSize\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12\x1d\n" +
+	"\x05state\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x1fR\x05state\x12\x1b\n" +
+	"\x04from\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x04from\x12\x1d\n" +
+	"\x05until\x18\x06 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x05until\"/\n" +
+	"\bIssueKey\x12#\n" +
+	"\aissueID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x18\x0f \x01R\aissueID\"\x95\x02\n" +
+	"\x12ReviewIssueRequest\x121\n" +
+	"\tcommandID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e\x18@ \x012\b^[!-~]+$R\tcommandID\x12#\n" +
+	"\aissueID\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x18\x0f \x01R\aissueID\x123\n" +
+	"\x10expectedRevision\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x10expectedRevision\x12!\n" +
+	"\x06action\x18\x04 \x01(\tB\t\xbaH\x06r\x04\x18\x1f \x01R\x06action\x12\"\n" +
+	"\x06reason\x18\x05 \x01(\tB\n" +
+	"\xbaH\ar\x05\x18\xff\x01 \x01R\x06reason\x12+\n" +
+	"\vevidenceRef\x18\x06 \x01(\tB\t\xbaH\x06r\x04\x18\x7f \x01R\vevidenceRef\"\xa4\x01\n" +
+	"\x11ListChecksRequest\x12!\n" +
+	"\x06shopID\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x18\x0f \x01R\x06shopID\x12 \n" +
+	"\x06cursor\x18\x02 \x01(\tB\b\xbaH\x05r\x03(\x80\x10R\x06cursor\x12%\n" +
+	"\bpageSize\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12#\n" +
+	"\bbillDate\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\n" +
+	"R\bbillDate\"\x90\x01\n" +
+	"\x11RecheckDayRequest\x121\n" +
+	"\tcommandID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e\x18@ \x012\b^[!-~]+$R\tcommandID\x12!\n" +
+	"\x06shopID\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x18\x0f \x01R\x06shopID\x12%\n" +
+	"\bbillDate\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x18\n" +
+	" \x01R\bbillDate\"V\n" +
+	"\bCaseLine\x12\x16\n" +
+	"\x06lineID\x18\x01 \x01(\tR\x06lineID\x12\x1a\n" +
+	"\bquantity\x18\x02 \x01(\x05R\bquantity\x12\x16\n" +
+	"\x06amount\x18\x03 \x01(\x03R\x06amount\"\xac\x04\n" +
+	"\bCaseView\x12 \n" +
+	"\vafterSaleID\x18\x01 \x01(\tR\vafterSaleID\x12\x18\n" +
+	"\aorderID\x18\x02 \x01(\tR\aorderID\x12\x1a\n" +
+	"\brevision\x18\x03 \x01(\x03R\brevision\x12\x14\n" +
+	"\x05state\x18\x04 \x01(\tR\x05state\x120\n" +
+	"\x05lines\x18\x05 \x03(\v2\x1a.api.shared.trade.CaseLineR\x05lines\x12\x16\n" +
+	"\x06amount\x18\x06 \x01(\x03R\x06amount\x12\x1a\n" +
+	"\bcurrency\x18\a \x01(\tR\bcurrency\x12\x1e\n" +
+	"\n" +
+	"reasonCode\x18\b \x01(\tR\n" +
+	"reasonCode\x12\"\n" +
+	"\fdecisionNote\x18\t \x01(\tR\fdecisionNote\x12 \n" +
+	"\vrefundPhase\x18\n" +
+	" \x01(\tR\vrefundPhase\x12\x1e\n" +
+	"\n" +
+	"refundedAt\x18\v \x01(\x03R\n" +
+	"refundedAt\x12\x16\n" +
+	"\x06intake\x18\f \x01(\tR\x06intake\x12\x12\n" +
+	"\x04note\x18\r \x01(\tR\x04note\x12\x1c\n" +
+	"\tcreatedAt\x18\x0e \x01(\x03R\tcreatedAt\x12\x1e\n" +
+	"\n" +
+	"reviewedAt\x18\x0f \x01(\x03R\n" +
+	"reviewedAt\x12\x18\n" +
+	"\aendedAt\x18\x10 \x01(\x03R\aendedAt\x12 \n" +
+	"\vcustomerRef\x18\x11 \x01(\tR\vcustomerRef\x12 \n" +
+	"\vcanWithdraw\x18\x12 \x01(\bR\vcanWithdraw\"Z\n" +
+	"\bCasePage\x12.\n" +
+	"\x04data\x18\x01 \x03(\v2\x1a.api.shared.trade.CaseViewR\x04data\x12\x1e\n" +
+	"\n" +
+	"nextCursor\x18\x02 \x01(\tR\n" +
+	"nextCursor\"\x8b\x01\n" +
+	"\rIssueEvidence\x12\x0e\n" +
+	"\x02at\x18\x01 \x01(\x03R\x02at\x12\x16\n" +
+	"\x06action\x18\x02 \x01(\tR\x06action\x12\x18\n" +
+	"\aoutcome\x18\x03 \x01(\tR\aoutcome\x12\x16\n" +
+	"\x06reason\x18\x04 \x01(\tR\x06reason\x12 \n" +
+	"\vevidenceRef\x18\x05 \x01(\tR\vevidenceRef\"\xc6\x05\n" +
+	"\tIssueView\x12\x18\n" +
+	"\aissueID\x18\x01 \x01(\tR\aissueID\x12\x1a\n" +
+	"\brevision\x18\x02 \x01(\x03R\brevision\x12\x12\n" +
+	"\x04kind\x18\x03 \x01(\tR\x04kind\x12\x18\n" +
+	"\aorderID\x18\x04 \x01(\tR\aorderID\x12\x1a\n" +
+	"\bexpected\x18\x05 \x01(\x03R\bexpected\x12\x1a\n" +
+	"\bobserved\x18\x06 \x01(\x03R\bobserved\x12\x14\n" +
+	"\x05state\x18\a \x01(\tR\x05state\x12\x1e\n" +
+	"\n" +
+	"nextAction\x18\b \x01(\tR\n" +
+	"nextAction\x12\x1c\n" +
+	"\tattemptID\x18\t \x01(\tR\tattemptID\x12\x1c\n" +
+	"\tpaymentID\x18\n" +
+	" \x01(\tR\tpaymentID\x12*\n" +
+	"\x10winningAttemptID\x18\v \x01(\tR\x10winningAttemptID\x12\x1a\n" +
+	"\bclosedAt\x18\f \x01(\x03R\bclosedAt\x12$\n" +
+	"\rnoAcceptAfter\x18\r \x01(\x03R\rnoAcceptAfter\x12\x1e\n" +
+	"\n" +
+	"decisionAt\x18\x0e \x01(\x03R\n" +
+	"decisionAt\x12(\n" +
+	"\x0fcurrentReturnID\x18\x0f \x01(\tR\x0fcurrentReturnID\x12 \n" +
+	"\vevidenceRef\x18\x10 \x01(\tR\vevidenceRef\x12;\n" +
+	"\bevidence\x18\x11 \x03(\v2\x1f.api.shared.trade.IssueEvidenceR\bevidence\x12\x1c\n" +
+	"\tcreatedAt\x18\x12 \x01(\x03R\tcreatedAt\x12\x16\n" +
+	"\x06reason\x18\x13 \x01(\tR\x06reason\x12(\n" +
+	"\x0frefundAttemptID\x18\x14 \x01(\tR\x0frefundAttemptID\x12\x1e\n" +
+	"\n" +
+	"resolvedAt\x18\x15 \x01(\x03R\n" +
+	"resolvedAt\x12\x14\n" +
+	"\x05runID\x18\x16 \x01(\tR\x05runID\"\\\n" +
+	"\tIssuePage\x12/\n" +
+	"\x04data\x18\x01 \x03(\v2\x1b.api.shared.trade.IssueViewR\x04data\x12\x1e\n" +
+	"\n" +
+	"nextCursor\x18\x02 \x01(\tR\n" +
+	"nextCursor\"\xef\x02\n" +
+	"\tCheckView\x12\x14\n" +
+	"\x05runID\x18\x01 \x01(\tR\x05runID\x12\x1a\n" +
+	"\bbillDate\x18\x02 \x01(\tR\bbillDate\x12\x12\n" +
+	"\x04pass\x18\x03 \x01(\x05R\x04pass\x12\x14\n" +
+	"\x05state\x18\x04 \x01(\tR\x05state\x12$\n" +
+	"\rreceivedCount\x18\x05 \x01(\x03R\rreceivedCount\x12&\n" +
+	"\x0ereceivedAmount\x18\x06 \x01(\x03R\x0ereceivedAmount\x12$\n" +
+	"\rreturnedCount\x18\a \x01(\x03R\rreturnedCount\x12&\n" +
+	"\x0ereturnedAmount\x18\b \x01(\x03R\x0ereturnedAmount\x12(\n" +
+	"\x0fdifferenceCount\x18\t \x01(\x03R\x0fdifferenceCount\x12\x1e\n" +
+	"\n" +
+	"finishedAt\x18\n" +
+	" \x01(\x03R\n" +
+	"finishedAt\x12 \n" +
+	"\vdayRevision\x18\v \x01(\x03R\vdayRevision\"\\\n" +
+	"\tCheckPage\x12/\n" +
+	"\x04data\x18\x01 \x03(\v2\x1b.api.shared.trade.CheckViewR\x04data\x12\x1e\n" +
+	"\n" +
+	"nextCursor\x18\x02 \x01(\tR\n" +
+	"nextCursorBK\n" +
 	"\x10api.shared.tradeP\x01Z5github.com/zhixingdx/public/api/shared/trade/v1;tradeb\x06proto3"
 
 var (
@@ -2414,7 +4176,7 @@ func file_shared_trade_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_trade_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_trade_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 28)
+var file_shared_trade_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 47)
 var file_shared_trade_v1_plus_message_proto_goTypes = []any{
 	(*QuoteItem)(nil),                // 0: api.shared.trade.QuoteItem
 	(*CreateQuoteRequest)(nil),       // 1: api.shared.trade.CreateQuoteRequest
@@ -2444,6 +4206,25 @@ var file_shared_trade_v1_plus_message_proto_goTypes = []any{
 	(*PaymentAction)(nil),            // 25: api.shared.trade.PaymentAction
 	(*DeliveryView)(nil),             // 26: api.shared.trade.DeliveryView
 	(*ShopGateView)(nil),             // 27: api.shared.trade.ShopGateView
+	(*RequestAfterSaleRequest)(nil),  // 28: api.shared.trade.RequestAfterSaleRequest
+	(*WithdrawAfterSaleRequest)(nil), // 29: api.shared.trade.WithdrawAfterSaleRequest
+	(*AfterSaleKey)(nil),             // 30: api.shared.trade.AfterSaleKey
+	(*ListAfterSalesRequest)(nil),    // 31: api.shared.trade.ListAfterSalesRequest
+	(*RecordAfterSaleRequest)(nil),   // 32: api.shared.trade.RecordAfterSaleRequest
+	(*ReviewAfterSaleRequest)(nil),   // 33: api.shared.trade.ReviewAfterSaleRequest
+	(*ListIssuesRequest)(nil),        // 34: api.shared.trade.ListIssuesRequest
+	(*IssueKey)(nil),                 // 35: api.shared.trade.IssueKey
+	(*ReviewIssueRequest)(nil),       // 36: api.shared.trade.ReviewIssueRequest
+	(*ListChecksRequest)(nil),        // 37: api.shared.trade.ListChecksRequest
+	(*RecheckDayRequest)(nil),        // 38: api.shared.trade.RecheckDayRequest
+	(*CaseLine)(nil),                 // 39: api.shared.trade.CaseLine
+	(*CaseView)(nil),                 // 40: api.shared.trade.CaseView
+	(*CasePage)(nil),                 // 41: api.shared.trade.CasePage
+	(*IssueEvidence)(nil),            // 42: api.shared.trade.IssueEvidence
+	(*IssueView)(nil),                // 43: api.shared.trade.IssueView
+	(*IssuePage)(nil),                // 44: api.shared.trade.IssuePage
+	(*CheckView)(nil),                // 45: api.shared.trade.CheckView
+	(*CheckPage)(nil),                // 46: api.shared.trade.CheckPage
 }
 var file_shared_trade_v1_plus_message_proto_depIdxs = []int32{
 	0,  // 0: api.shared.trade.CreateQuoteRequest.items:type_name -> api.shared.trade.QuoteItem
@@ -2459,11 +4240,16 @@ var file_shared_trade_v1_plus_message_proto_depIdxs = []int32{
 	21, // 10: api.shared.trade.OrderView.lines:type_name -> api.shared.trade.OrderLineView
 	22, // 11: api.shared.trade.OrderView.activities:type_name -> api.shared.trade.Activity
 	24, // 12: api.shared.trade.PaymentAction.payment:type_name -> api.shared.trade.PaymentView
-	13, // [13:13] is the sub-list for method output_type
-	13, // [13:13] is the sub-list for method input_type
-	13, // [13:13] is the sub-list for extension type_name
-	13, // [13:13] is the sub-list for extension extendee
-	0,  // [0:13] is the sub-list for field type_name
+	39, // 13: api.shared.trade.CaseView.lines:type_name -> api.shared.trade.CaseLine
+	40, // 14: api.shared.trade.CasePage.data:type_name -> api.shared.trade.CaseView
+	42, // 15: api.shared.trade.IssueView.evidence:type_name -> api.shared.trade.IssueEvidence
+	43, // 16: api.shared.trade.IssuePage.data:type_name -> api.shared.trade.IssueView
+	45, // 17: api.shared.trade.CheckPage.data:type_name -> api.shared.trade.CheckView
+	18, // [18:18] is the sub-list for method output_type
+	18, // [18:18] is the sub-list for method input_type
+	18, // [18:18] is the sub-list for extension type_name
+	18, // [18:18] is the sub-list for extension extendee
+	0,  // [0:18] is the sub-list for field type_name
 }
 
 func init() { file_shared_trade_v1_plus_message_proto_init() }
@@ -2477,7 +4263,7 @@ func file_shared_trade_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_trade_v1_plus_message_proto_rawDesc), len(file_shared_trade_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   28,
+			NumMessages:   47,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

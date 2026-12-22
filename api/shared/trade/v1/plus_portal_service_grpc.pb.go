@@ -19,16 +19,19 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SharedTradePortalPlus_CreateQuote_FullMethodName    = "/api.shared.trade.SharedTradePortalPlus/CreateQuote"
-	SharedTradePortalPlus_GetQuote_FullMethodName       = "/api.shared.trade.SharedTradePortalPlus/GetQuote"
-	SharedTradePortalPlus_ConfirmQuote_FullMethodName   = "/api.shared.trade.SharedTradePortalPlus/ConfirmQuote"
-	SharedTradePortalPlus_ListMyOrders_FullMethodName   = "/api.shared.trade.SharedTradePortalPlus/ListMyOrders"
-	SharedTradePortalPlus_GetMyOrder_FullMethodName     = "/api.shared.trade.SharedTradePortalPlus/GetMyOrder"
-	SharedTradePortalPlus_StartPayment_FullMethodName   = "/api.shared.trade.SharedTradePortalPlus/StartPayment"
-	SharedTradePortalPlus_GetPayment_FullMethodName     = "/api.shared.trade.SharedTradePortalPlus/GetPayment"
-	SharedTradePortalPlus_ResumePayment_FullMethodName  = "/api.shared.trade.SharedTradePortalPlus/ResumePayment"
-	SharedTradePortalPlus_CancelOrder_FullMethodName    = "/api.shared.trade.SharedTradePortalPlus/CancelOrder"
-	SharedTradePortalPlus_AcceptDelivery_FullMethodName = "/api.shared.trade.SharedTradePortalPlus/AcceptDelivery"
+	SharedTradePortalPlus_CreateQuote_FullMethodName          = "/api.shared.trade.SharedTradePortalPlus/CreateQuote"
+	SharedTradePortalPlus_GetQuote_FullMethodName             = "/api.shared.trade.SharedTradePortalPlus/GetQuote"
+	SharedTradePortalPlus_ConfirmQuote_FullMethodName         = "/api.shared.trade.SharedTradePortalPlus/ConfirmQuote"
+	SharedTradePortalPlus_ListMyOrders_FullMethodName         = "/api.shared.trade.SharedTradePortalPlus/ListMyOrders"
+	SharedTradePortalPlus_GetMyOrder_FullMethodName           = "/api.shared.trade.SharedTradePortalPlus/GetMyOrder"
+	SharedTradePortalPlus_StartPayment_FullMethodName         = "/api.shared.trade.SharedTradePortalPlus/StartPayment"
+	SharedTradePortalPlus_GetPayment_FullMethodName           = "/api.shared.trade.SharedTradePortalPlus/GetPayment"
+	SharedTradePortalPlus_ResumePayment_FullMethodName        = "/api.shared.trade.SharedTradePortalPlus/ResumePayment"
+	SharedTradePortalPlus_CancelOrder_FullMethodName          = "/api.shared.trade.SharedTradePortalPlus/CancelOrder"
+	SharedTradePortalPlus_AcceptDelivery_FullMethodName       = "/api.shared.trade.SharedTradePortalPlus/AcceptDelivery"
+	SharedTradePortalPlus_RequestAfterSale_FullMethodName     = "/api.shared.trade.SharedTradePortalPlus/RequestAfterSale"
+	SharedTradePortalPlus_WithdrawAfterSale_FullMethodName    = "/api.shared.trade.SharedTradePortalPlus/WithdrawAfterSale"
+	SharedTradePortalPlus_GetPurchaseAfterSale_FullMethodName = "/api.shared.trade.SharedTradePortalPlus/GetPurchaseAfterSale"
 )
 
 // SharedTradePortalPlusClient is the client API for SharedTradePortalPlus service.
@@ -55,6 +58,12 @@ type SharedTradePortalPlusClient interface {
 	CancelOrder(ctx context.Context, in *CancelOrderRequest, opts ...grpc.CallOption) (*OrderView, error)
 	// [免权限] 本站成员主动查收已举证的服务
 	AcceptDelivery(ctx context.Context, in *DeliveryRequest, opts ...grpc.CallOption) (*DeliveryView, error)
+	// [免权限] 本站成员按订单行申请售后
+	RequestAfterSale(ctx context.Context, in *RequestAfterSaleRequest, opts ...grpc.CallOption) (*CaseView, error)
+	// [免权限] 本站成员撤回本人申请
+	WithdrawAfterSale(ctx context.Context, in *WithdrawAfterSaleRequest, opts ...grpc.CallOption) (*CaseView, error)
+	// [免权限] 本站成员查询原单售后进度
+	GetPurchaseAfterSale(ctx context.Context, in *AfterSaleKey, opts ...grpc.CallOption) (*CaseView, error)
 }
 
 type sharedTradePortalPlusClient struct {
@@ -165,6 +174,36 @@ func (c *sharedTradePortalPlusClient) AcceptDelivery(ctx context.Context, in *De
 	return out, nil
 }
 
+func (c *sharedTradePortalPlusClient) RequestAfterSale(ctx context.Context, in *RequestAfterSaleRequest, opts ...grpc.CallOption) (*CaseView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CaseView)
+	err := c.cc.Invoke(ctx, SharedTradePortalPlus_RequestAfterSale_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradePortalPlusClient) WithdrawAfterSale(ctx context.Context, in *WithdrawAfterSaleRequest, opts ...grpc.CallOption) (*CaseView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CaseView)
+	err := c.cc.Invoke(ctx, SharedTradePortalPlus_WithdrawAfterSale_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradePortalPlusClient) GetPurchaseAfterSale(ctx context.Context, in *AfterSaleKey, opts ...grpc.CallOption) (*CaseView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CaseView)
+	err := c.cc.Invoke(ctx, SharedTradePortalPlus_GetPurchaseAfterSale_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedTradePortalPlusServer is the server API for SharedTradePortalPlus service.
 // All implementations must embed UnimplementedSharedTradePortalPlusServer
 // for forward compatibility.
@@ -189,6 +228,12 @@ type SharedTradePortalPlusServer interface {
 	CancelOrder(context.Context, *CancelOrderRequest) (*OrderView, error)
 	// [免权限] 本站成员主动查收已举证的服务
 	AcceptDelivery(context.Context, *DeliveryRequest) (*DeliveryView, error)
+	// [免权限] 本站成员按订单行申请售后
+	RequestAfterSale(context.Context, *RequestAfterSaleRequest) (*CaseView, error)
+	// [免权限] 本站成员撤回本人申请
+	WithdrawAfterSale(context.Context, *WithdrawAfterSaleRequest) (*CaseView, error)
+	// [免权限] 本站成员查询原单售后进度
+	GetPurchaseAfterSale(context.Context, *AfterSaleKey) (*CaseView, error)
 	mustEmbedUnimplementedSharedTradePortalPlusServer()
 }
 
@@ -228,6 +273,15 @@ func (UnimplementedSharedTradePortalPlusServer) CancelOrder(context.Context, *Ca
 }
 func (UnimplementedSharedTradePortalPlusServer) AcceptDelivery(context.Context, *DeliveryRequest) (*DeliveryView, error) {
 	return nil, status.Error(codes.Unimplemented, "method AcceptDelivery not implemented")
+}
+func (UnimplementedSharedTradePortalPlusServer) RequestAfterSale(context.Context, *RequestAfterSaleRequest) (*CaseView, error) {
+	return nil, status.Error(codes.Unimplemented, "method RequestAfterSale not implemented")
+}
+func (UnimplementedSharedTradePortalPlusServer) WithdrawAfterSale(context.Context, *WithdrawAfterSaleRequest) (*CaseView, error) {
+	return nil, status.Error(codes.Unimplemented, "method WithdrawAfterSale not implemented")
+}
+func (UnimplementedSharedTradePortalPlusServer) GetPurchaseAfterSale(context.Context, *AfterSaleKey) (*CaseView, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetPurchaseAfterSale not implemented")
 }
 func (UnimplementedSharedTradePortalPlusServer) mustEmbedUnimplementedSharedTradePortalPlusServer() {}
 func (UnimplementedSharedTradePortalPlusServer) testEmbeddedByValue()                               {}
@@ -430,6 +484,60 @@ func _SharedTradePortalPlus_AcceptDelivery_Handler(srv interface{}, ctx context.
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedTradePortalPlus_RequestAfterSale_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RequestAfterSaleRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradePortalPlusServer).RequestAfterSale(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradePortalPlus_RequestAfterSale_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradePortalPlusServer).RequestAfterSale(ctx, req.(*RequestAfterSaleRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradePortalPlus_WithdrawAfterSale_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(WithdrawAfterSaleRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradePortalPlusServer).WithdrawAfterSale(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradePortalPlus_WithdrawAfterSale_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradePortalPlusServer).WithdrawAfterSale(ctx, req.(*WithdrawAfterSaleRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradePortalPlus_GetPurchaseAfterSale_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AfterSaleKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradePortalPlusServer).GetPurchaseAfterSale(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradePortalPlus_GetPurchaseAfterSale_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradePortalPlusServer).GetPurchaseAfterSale(ctx, req.(*AfterSaleKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedTradePortalPlus_ServiceDesc is the grpc.ServiceDesc for SharedTradePortalPlus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -476,6 +584,18 @@ var SharedTradePortalPlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "AcceptDelivery",
 			Handler:    _SharedTradePortalPlus_AcceptDelivery_Handler,
+		},
+		{
+			MethodName: "RequestAfterSale",
+			Handler:    _SharedTradePortalPlus_RequestAfterSale_Handler,
+		},
+		{
+			MethodName: "WithdrawAfterSale",
+			Handler:    _SharedTradePortalPlus_WithdrawAfterSale_Handler,
+		},
+		{
+			MethodName: "GetPurchaseAfterSale",
+			Handler:    _SharedTradePortalPlus_GetPurchaseAfterSale_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

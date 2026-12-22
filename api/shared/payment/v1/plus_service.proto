@@ -39,4 +39,10 @@ service SharedPaymentManagePlus {
       body: "*"
     };
   }
+  // [内网 gRPC] 按原付款及业务审核结论发起托管退款
+  rpc RequestTradeRefund(RequestTradeRefundRequest) returns (TradeRefundView);
+  // [内网 gRPC] 按原尝试及退款号恢复托管退款状态
+  rpc GetTradeRefund(GetTradeRefundRequest) returns (TradeRefundView);
+  // [内网 gRPC] 按原店铺、账期和资金修订核对交易收付
+  rpc ListTradeFunds(ListTradeFundsRequest) returns (TradeFundsPage);
 }

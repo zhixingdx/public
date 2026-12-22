@@ -31,6 +31,9 @@ const (
 	SharedPaymentManagePlus_CancelSubscription_FullMethodName = "/api.shared.payment.SharedPaymentManagePlus/CancelSubscription"
 	SharedPaymentManagePlus_ToggleAutoRenew_FullMethodName    = "/api.shared.payment.SharedPaymentManagePlus/ToggleAutoRenew"
 	SharedPaymentManagePlus_InspectOrder_FullMethodName       = "/api.shared.payment.SharedPaymentManagePlus/InspectOrder"
+	SharedPaymentManagePlus_RequestTradeRefund_FullMethodName = "/api.shared.payment.SharedPaymentManagePlus/RequestTradeRefund"
+	SharedPaymentManagePlus_GetTradeRefund_FullMethodName     = "/api.shared.payment.SharedPaymentManagePlus/GetTradeRefund"
+	SharedPaymentManagePlus_ListTradeFunds_FullMethodName     = "/api.shared.payment.SharedPaymentManagePlus/ListTradeFunds"
 )
 
 // SharedPaymentManagePlusClient is the client API for SharedPaymentManagePlus service.
@@ -61,6 +64,12 @@ type SharedPaymentManagePlusClient interface {
 	ToggleAutoRenew(ctx context.Context, in *OwnerChoice, opts ...grpc.CallOption) (*SubscriptionView, error)
 	// [平台 Manage HTTP] 平台员工按显式用途查询目标租户脱敏订单（必达安全读审计）
 	InspectOrder(ctx context.Context, in *SupportQuery, opts ...grpc.CallOption) (*OrderView, error)
+	// [内网 gRPC] 按原付款及业务审核结论发起托管退款
+	RequestTradeRefund(ctx context.Context, in *RequestTradeRefundRequest, opts ...grpc.CallOption) (*TradeRefundView, error)
+	// [内网 gRPC] 按原尝试及退款号恢复托管退款状态
+	GetTradeRefund(ctx context.Context, in *GetTradeRefundRequest, opts ...grpc.CallOption) (*TradeRefundView, error)
+	// [内网 gRPC] 按原店铺、账期和资金修订核对交易收付
+	ListTradeFunds(ctx context.Context, in *ListTradeFundsRequest, opts ...grpc.CallOption) (*TradeFundsPage, error)
 }
 
 type sharedPaymentManagePlusClient struct {
@@ -191,6 +200,36 @@ func (c *sharedPaymentManagePlusClient) InspectOrder(ctx context.Context, in *Su
 	return out, nil
 }
 
+func (c *sharedPaymentManagePlusClient) RequestTradeRefund(ctx context.Context, in *RequestTradeRefundRequest, opts ...grpc.CallOption) (*TradeRefundView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TradeRefundView)
+	err := c.cc.Invoke(ctx, SharedPaymentManagePlus_RequestTradeRefund_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPaymentManagePlusClient) GetTradeRefund(ctx context.Context, in *GetTradeRefundRequest, opts ...grpc.CallOption) (*TradeRefundView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TradeRefundView)
+	err := c.cc.Invoke(ctx, SharedPaymentManagePlus_GetTradeRefund_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPaymentManagePlusClient) ListTradeFunds(ctx context.Context, in *ListTradeFundsRequest, opts ...grpc.CallOption) (*TradeFundsPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TradeFundsPage)
+	err := c.cc.Invoke(ctx, SharedPaymentManagePlus_ListTradeFunds_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedPaymentManagePlusServer is the server API for SharedPaymentManagePlus service.
 // All implementations must embed UnimplementedSharedPaymentManagePlusServer
 // for forward compatibility.
@@ -219,6 +258,12 @@ type SharedPaymentManagePlusServer interface {
 	ToggleAutoRenew(context.Context, *OwnerChoice) (*SubscriptionView, error)
 	// [平台 Manage HTTP] 平台员工按显式用途查询目标租户脱敏订单（必达安全读审计）
 	InspectOrder(context.Context, *SupportQuery) (*OrderView, error)
+	// [内网 gRPC] 按原付款及业务审核结论发起托管退款
+	RequestTradeRefund(context.Context, *RequestTradeRefundRequest) (*TradeRefundView, error)
+	// [内网 gRPC] 按原尝试及退款号恢复托管退款状态
+	GetTradeRefund(context.Context, *GetTradeRefundRequest) (*TradeRefundView, error)
+	// [内网 gRPC] 按原店铺、账期和资金修订核对交易收付
+	ListTradeFunds(context.Context, *ListTradeFundsRequest) (*TradeFundsPage, error)
 	mustEmbedUnimplementedSharedPaymentManagePlusServer()
 }
 
@@ -264,6 +309,15 @@ func (UnimplementedSharedPaymentManagePlusServer) ToggleAutoRenew(context.Contex
 }
 func (UnimplementedSharedPaymentManagePlusServer) InspectOrder(context.Context, *SupportQuery) (*OrderView, error) {
 	return nil, status.Error(codes.Unimplemented, "method InspectOrder not implemented")
+}
+func (UnimplementedSharedPaymentManagePlusServer) RequestTradeRefund(context.Context, *RequestTradeRefundRequest) (*TradeRefundView, error) {
+	return nil, status.Error(codes.Unimplemented, "method RequestTradeRefund not implemented")
+}
+func (UnimplementedSharedPaymentManagePlusServer) GetTradeRefund(context.Context, *GetTradeRefundRequest) (*TradeRefundView, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetTradeRefund not implemented")
+}
+func (UnimplementedSharedPaymentManagePlusServer) ListTradeFunds(context.Context, *ListTradeFundsRequest) (*TradeFundsPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListTradeFunds not implemented")
 }
 func (UnimplementedSharedPaymentManagePlusServer) mustEmbedUnimplementedSharedPaymentManagePlusServer() {
 }
@@ -503,6 +557,60 @@ func _SharedPaymentManagePlus_InspectOrder_Handler(srv interface{}, ctx context.
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedPaymentManagePlus_RequestTradeRefund_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RequestTradeRefundRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentManagePlusServer).RequestTradeRefund(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentManagePlus_RequestTradeRefund_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentManagePlusServer).RequestTradeRefund(ctx, req.(*RequestTradeRefundRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPaymentManagePlus_GetTradeRefund_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetTradeRefundRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentManagePlusServer).GetTradeRefund(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentManagePlus_GetTradeRefund_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentManagePlusServer).GetTradeRefund(ctx, req.(*GetTradeRefundRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPaymentManagePlus_ListTradeFunds_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListTradeFundsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentManagePlusServer).ListTradeFunds(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentManagePlus_ListTradeFunds_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentManagePlusServer).ListTradeFunds(ctx, req.(*ListTradeFundsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedPaymentManagePlus_ServiceDesc is the grpc.ServiceDesc for SharedPaymentManagePlus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -557,6 +665,18 @@ var SharedPaymentManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "InspectOrder",
 			Handler:    _SharedPaymentManagePlus_InspectOrder_Handler,
+		},
+		{
+			MethodName: "RequestTradeRefund",
+			Handler:    _SharedPaymentManagePlus_RequestTradeRefund_Handler,
+		},
+		{
+			MethodName: "GetTradeRefund",
+			Handler:    _SharedPaymentManagePlus_GetTradeRefund_Handler,
+		},
+		{
+			MethodName: "ListTradeFunds",
+			Handler:    _SharedPaymentManagePlus_ListTradeFunds_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

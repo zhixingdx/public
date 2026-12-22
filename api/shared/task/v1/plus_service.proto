@@ -11,11 +11,11 @@ option java_package = "api.shared.task";
 
 // 管理端员工命令与受信来源同步严格分离。
 service SharedTaskManagePlus {
-  // 受信来源按职责同步完整状态
+  // 受信来源（仅限内网 gRPC 10107 白名单 shared-operations、shared-project）按职责同步完整状态
   rpc SyncSourceTodo(SourceTodo) returns (SourceReceipt);
-  // 受信来源核对本来源职责
+  // 受信来源（仅限内网 gRPC 10107 白名单 shared-operations、shared-project）核对本来源职责
   rpc GetSourceTodo(SourceKey) returns (SourceReceipt);
-  // 受信来源按输入顺序核对本来源职责
+  // 受信来源（仅限内网 gRPC 10107 白名单 shared-operations、shared-project）按输入顺序核对本来源职责
   rpc BatchGetSourceTodos(SourceKeys) returns (SourceReceipts);
   // [免权限] 查询本人任务
   rpc ListMyTasks(PageFilter) returns (WorkList) {

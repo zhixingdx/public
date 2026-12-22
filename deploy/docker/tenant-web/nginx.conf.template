@@ -40,7 +40,7 @@ map $uri $resource_tenant {
     ~^/api/shared/facility/manage/(?:pairing/(?:begin|poll)$|preRegistration/claim$|terminal/) "";
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_tenantid;
     ~^/api/shared/(?:ai|approval|assessment|calendar|catalog|content|elearning|studio|facility|frontend|operations|project|resource|task|trade)/manage/ $http_x_md_global_tenantid;
-    ~^/api/shared/(?:ai|payment|content|member|operations|task)/portal/ $http_x_md_global_tenantid;
+    ~^/api/shared/(?:ai|payment|content|member|operations)/portal/ $http_x_md_global_tenantid;
     ~^/api/base/(?:iam/portal/|tenant/portal/(?:tenant|site)/|(?:dataset|stat|static|audit|im|notify|ontology|rag|subscription|wechat)/portal/) $http_x_md_global_tenantid;
 }
 # 渠道读取使用部署的站点身份，宿主可显式读取 default 作为回退。
@@ -52,7 +52,7 @@ map $uri $resource_realm {
     /api/shared/member/manage/member/list $http_x_md_global_realm;
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_realm;
     ~^/api/shared/(?:ai|approval|assessment|calendar|catalog|content|elearning|studio|facility|frontend|operations|project|resource|task|trade)/manage/ $http_x_md_global_realm;
-    ~^/api/shared/(?:ai|payment|content|member|operations|task)/portal/ $http_x_md_global_realm;
+    ~^/api/shared/(?:ai|payment|content|member|operations)/portal/ $http_x_md_global_realm;
     default default;
     /api/base/tenant/portal/realm/current $profile_realm;
     # 单位目录只使用部署站点的渠道，不接受浏览器指定查询渠道。
@@ -62,7 +62,7 @@ map $uri $resource_realm {
 }
 map $uri $member_identity {
     default "";
-    ~^/api/shared/(?:operations|task)/portal/ $http_x_md_global_identity;
+    ~^/api/shared/operations/portal/ $http_x_md_global_identity;
     ~^/api/shared/(?:ai|content|frontend)/portal/ $http_x_md_global_identity;
 }
 map $http_x_md_global_app $menu_app {
@@ -230,6 +230,12 @@ server {
         set $service shared-content:12102;
         proxy_pass http://$service;
     }
+    location ~ ^/api/shared/payment/portal/trade/(?:differences/list|differences/review|payments/list|refunds/list|refunds/review)$ {
+        limit_except POST { deny all; }
+        set $service shared-payment:12111;
+        proxy_pass http://$service;
+    }
+    location /api/shared/payment/portal/trade/ { return 404; }
     location /api/shared/payment/portal/ {
         set $service shared-payment:12111;
         proxy_pass http://$service;
@@ -317,7 +323,7 @@ server {
         set $service shared-catalog:11116;
         proxy_pass http://$service;
     }
-    location ~ ^/api/shared/trade/manage/(?:buyer/delivery/accept|buyer/my/detail|buyer/my/list|buyer/order/cancel|buyer/order/confirm|buyer/order/detail|buyer/order/list|buyer/payment/detail|buyer/payment/resume|buyer/payment/start|buyer/quote/create|buyer/quote/detail|seller/delivery/start|seller/delivery/submit|seller/gate/detail|seller/gate/set|seller/order/detail|seller/order/list)$ {
+    location ~ ^/api/shared/trade/manage/(?:buyer/afterSale/detail|buyer/afterSale/request|buyer/afterSale/withdraw|buyer/delivery/accept|buyer/my/detail|buyer/my/list|buyer/order/cancel|buyer/order/confirm|buyer/order/detail|buyer/order/list|buyer/payment/detail|buyer/payment/resume|buyer/payment/start|buyer/quote/create|buyer/quote/detail|seller/afterSale/detail|seller/afterSale/list|seller/afterSale/record|seller/afterSale/review|seller/check/list|seller/check/retry|seller/delivery/start|seller/delivery/submit|seller/gate/detail|seller/gate/set|seller/issue/detail|seller/issue/list|seller/issue/review|seller/order/detail|seller/order/list)$ {
         limit_except POST { deny all; }
         set $service shared-trade:11117;
         proxy_pass http://$service;
@@ -329,10 +335,6 @@ server {
     }
     location /api/shared/task/manage/ {
         set $service shared-task:11107;
-        proxy_pass http://$service;
-    }
-    location /api/shared/task/portal/ {
-        set $service shared-task:12107;
         proxy_pass http://$service;
     }
     location /api/shared/approval/manage/ {

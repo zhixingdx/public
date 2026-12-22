@@ -4,6 +4,9 @@ trade:
     listener: manage
     upstreamPrefix: manage
     paths:
+      - buyer/afterSale/detail
+      - buyer/afterSale/request
+      - buyer/afterSale/withdraw
       - buyer/delivery/accept
       - buyer/my/detail
       - buyer/my/list
@@ -16,16 +19,28 @@ trade:
       - buyer/payment/start
       - buyer/quote/create
       - buyer/quote/detail
+      - seller/afterSale/detail
+      - seller/afterSale/list
+      - seller/afterSale/record
+      - seller/afterSale/review
+      - seller/check/list
+      - seller/check/retry
       - seller/delivery/start
       - seller/delivery/submit
       - seller/gate/detail
       - seller/gate/set
+      - seller/issue/detail
+      - seller/issue/list
+      - seller/issue/review
       - seller/order/detail
       - seller/order/list
   portal:
     listener: portal
     upstreamPrefix: portal
     paths:
+      - buyer/afterSale/detail
+      - buyer/afterSale/request
+      - buyer/afterSale/withdraw
       - buyer/delivery/accept
       - buyer/my/detail
       - buyer/my/list
@@ -92,6 +107,11 @@ payment:
       - subscriptions/cancel
       - subscriptions/mine
       - subscriptions/renewal
+      - trade/differences/list
+      - trade/differences/review
+      - trade/payments/list
+      - trade/refunds/list
+      - trade/refunds/review
   callback: # 签名回调与员工共用端口，仅匹配渠道 ID 和版本两段。
     listener: portal
     pattern: '[A-Za-z0-9_-]{1,15}/[1-9][0-9]{0,18}'

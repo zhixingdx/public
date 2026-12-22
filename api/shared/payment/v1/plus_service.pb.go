@@ -25,7 +25,7 @@ var File_shared_payment_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_shared_payment_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"$shared/payment/v1/plus_service.proto\x12\x12api.shared.payment\x1a\x1cgoogle/api/annotations.proto\x1a$shared/payment/v1/plus_message.proto2\x98\t\n" +
+	"$shared/payment/v1/plus_service.proto\x12\x12api.shared.payment\x1a\x1cgoogle/api/annotations.proto\x1a$shared/payment/v1/plus_message.proto2\xc5\v\n" +
 	"\x17SharedPaymentManagePlus\x12p\n" +
 	"\x12CreateTradePayment\x12-.api.shared.payment.CreateTradePaymentRequest\x1a+.api.shared.payment.CreateTradePaymentReply\x12\\\n" +
 	"\x0fGetTradePayment\x12#.api.shared.payment.TradePaymentKey\x1a$.api.shared.payment.TradePaymentView\x12^\n" +
@@ -38,7 +38,10 @@ const file_shared_payment_v1_plus_service_proto_rawDesc = "" +
 	"\x11CheckSubscription\x12\x1c.api.shared.payment.OwnerKey\x1a$.api.shared.payment.SubscriptionView\x12X\n" +
 	"\x12CancelSubscription\x12\x1c.api.shared.payment.OwnerKey\x1a$.api.shared.payment.SubscriptionView\x12X\n" +
 	"\x0fToggleAutoRenew\x12\x1f.api.shared.payment.OwnerChoice\x1a$.api.shared.payment.SubscriptionView\x12\x84\x01\n" +
-	"\fInspectOrder\x12 .api.shared.payment.SupportQuery\x1a\x1d.api.shared.payment.OrderView\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/payment/manage/order/inspectBQ\n" +
+	"\fInspectOrder\x12 .api.shared.payment.SupportQuery\x1a\x1d.api.shared.payment.OrderView\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/payment/manage/order/inspect\x12h\n" +
+	"\x12RequestTradeRefund\x12-.api.shared.payment.RequestTradeRefundRequest\x1a#.api.shared.payment.TradeRefundView\x12`\n" +
+	"\x0eGetTradeRefund\x12).api.shared.payment.GetTradeRefundRequest\x1a#.api.shared.payment.TradeRefundView\x12_\n" +
+	"\x0eListTradeFunds\x12).api.shared.payment.ListTradeFundsRequest\x1a\".api.shared.payment.TradeFundsPageBQ\n" +
 	"\x12api.shared.paymentP\x01Z9github.com/zhixingdx/public/api/shared/payment/v1;paymentb\x06proto3"
 
 var file_shared_payment_v1_plus_service_proto_goTypes = []any{
@@ -50,12 +53,17 @@ var file_shared_payment_v1_plus_service_proto_goTypes = []any{
 	(*OpenSubscriptionRequest)(nil),   // 5: api.shared.payment.OpenSubscriptionRequest
 	(*OwnerChoice)(nil),               // 6: api.shared.payment.OwnerChoice
 	(*SupportQuery)(nil),              // 7: api.shared.payment.SupportQuery
-	(*CreateTradePaymentReply)(nil),   // 8: api.shared.payment.CreateTradePaymentReply
-	(*TradePaymentView)(nil),          // 9: api.shared.payment.TradePaymentView
-	(*CreatedOrder)(nil),              // 10: api.shared.payment.CreatedOrder
-	(*OrderView)(nil),                 // 11: api.shared.payment.OrderView
-	(*RefundView)(nil),                // 12: api.shared.payment.RefundView
-	(*SubscriptionView)(nil),          // 13: api.shared.payment.SubscriptionView
+	(*RequestTradeRefundRequest)(nil), // 8: api.shared.payment.RequestTradeRefundRequest
+	(*GetTradeRefundRequest)(nil),     // 9: api.shared.payment.GetTradeRefundRequest
+	(*ListTradeFundsRequest)(nil),     // 10: api.shared.payment.ListTradeFundsRequest
+	(*CreateTradePaymentReply)(nil),   // 11: api.shared.payment.CreateTradePaymentReply
+	(*TradePaymentView)(nil),          // 12: api.shared.payment.TradePaymentView
+	(*CreatedOrder)(nil),              // 13: api.shared.payment.CreatedOrder
+	(*OrderView)(nil),                 // 14: api.shared.payment.OrderView
+	(*RefundView)(nil),                // 15: api.shared.payment.RefundView
+	(*SubscriptionView)(nil),          // 16: api.shared.payment.SubscriptionView
+	(*TradeRefundView)(nil),           // 17: api.shared.payment.TradeRefundView
+	(*TradeFundsPage)(nil),            // 18: api.shared.payment.TradeFundsPage
 }
 var file_shared_payment_v1_plus_service_proto_depIdxs = []int32{
 	0,  // 0: api.shared.payment.SharedPaymentManagePlus.CreateTradePayment:input_type -> api.shared.payment.CreateTradePaymentRequest
@@ -70,20 +78,26 @@ var file_shared_payment_v1_plus_service_proto_depIdxs = []int32{
 	3,  // 9: api.shared.payment.SharedPaymentManagePlus.CancelSubscription:input_type -> api.shared.payment.OwnerKey
 	6,  // 10: api.shared.payment.SharedPaymentManagePlus.ToggleAutoRenew:input_type -> api.shared.payment.OwnerChoice
 	7,  // 11: api.shared.payment.SharedPaymentManagePlus.InspectOrder:input_type -> api.shared.payment.SupportQuery
-	8,  // 12: api.shared.payment.SharedPaymentManagePlus.CreateTradePayment:output_type -> api.shared.payment.CreateTradePaymentReply
-	9,  // 13: api.shared.payment.SharedPaymentManagePlus.GetTradePayment:output_type -> api.shared.payment.TradePaymentView
-	9,  // 14: api.shared.payment.SharedPaymentManagePlus.CloseTradePayment:output_type -> api.shared.payment.TradePaymentView
-	10, // 15: api.shared.payment.SharedPaymentManagePlus.CreatePaymentOrder:output_type -> api.shared.payment.CreatedOrder
-	11, // 16: api.shared.payment.SharedPaymentManagePlus.GetOrderStatus:output_type -> api.shared.payment.OrderView
-	11, // 17: api.shared.payment.SharedPaymentManagePlus.CancelOrder:output_type -> api.shared.payment.OrderView
-	12, // 18: api.shared.payment.SharedPaymentManagePlus.RequestRefund:output_type -> api.shared.payment.RefundView
-	13, // 19: api.shared.payment.SharedPaymentManagePlus.OpenSubscription:output_type -> api.shared.payment.SubscriptionView
-	13, // 20: api.shared.payment.SharedPaymentManagePlus.CheckSubscription:output_type -> api.shared.payment.SubscriptionView
-	13, // 21: api.shared.payment.SharedPaymentManagePlus.CancelSubscription:output_type -> api.shared.payment.SubscriptionView
-	13, // 22: api.shared.payment.SharedPaymentManagePlus.ToggleAutoRenew:output_type -> api.shared.payment.SubscriptionView
-	11, // 23: api.shared.payment.SharedPaymentManagePlus.InspectOrder:output_type -> api.shared.payment.OrderView
-	12, // [12:24] is the sub-list for method output_type
-	0,  // [0:12] is the sub-list for method input_type
+	8,  // 12: api.shared.payment.SharedPaymentManagePlus.RequestTradeRefund:input_type -> api.shared.payment.RequestTradeRefundRequest
+	9,  // 13: api.shared.payment.SharedPaymentManagePlus.GetTradeRefund:input_type -> api.shared.payment.GetTradeRefundRequest
+	10, // 14: api.shared.payment.SharedPaymentManagePlus.ListTradeFunds:input_type -> api.shared.payment.ListTradeFundsRequest
+	11, // 15: api.shared.payment.SharedPaymentManagePlus.CreateTradePayment:output_type -> api.shared.payment.CreateTradePaymentReply
+	12, // 16: api.shared.payment.SharedPaymentManagePlus.GetTradePayment:output_type -> api.shared.payment.TradePaymentView
+	12, // 17: api.shared.payment.SharedPaymentManagePlus.CloseTradePayment:output_type -> api.shared.payment.TradePaymentView
+	13, // 18: api.shared.payment.SharedPaymentManagePlus.CreatePaymentOrder:output_type -> api.shared.payment.CreatedOrder
+	14, // 19: api.shared.payment.SharedPaymentManagePlus.GetOrderStatus:output_type -> api.shared.payment.OrderView
+	14, // 20: api.shared.payment.SharedPaymentManagePlus.CancelOrder:output_type -> api.shared.payment.OrderView
+	15, // 21: api.shared.payment.SharedPaymentManagePlus.RequestRefund:output_type -> api.shared.payment.RefundView
+	16, // 22: api.shared.payment.SharedPaymentManagePlus.OpenSubscription:output_type -> api.shared.payment.SubscriptionView
+	16, // 23: api.shared.payment.SharedPaymentManagePlus.CheckSubscription:output_type -> api.shared.payment.SubscriptionView
+	16, // 24: api.shared.payment.SharedPaymentManagePlus.CancelSubscription:output_type -> api.shared.payment.SubscriptionView
+	16, // 25: api.shared.payment.SharedPaymentManagePlus.ToggleAutoRenew:output_type -> api.shared.payment.SubscriptionView
+	14, // 26: api.shared.payment.SharedPaymentManagePlus.InspectOrder:output_type -> api.shared.payment.OrderView
+	17, // 27: api.shared.payment.SharedPaymentManagePlus.RequestTradeRefund:output_type -> api.shared.payment.TradeRefundView
+	17, // 28: api.shared.payment.SharedPaymentManagePlus.GetTradeRefund:output_type -> api.shared.payment.TradeRefundView
+	18, // 29: api.shared.payment.SharedPaymentManagePlus.ListTradeFunds:output_type -> api.shared.payment.TradeFundsPage
+	15, // [15:30] is the sub-list for method output_type
+	0,  // [0:15] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

@@ -59,11 +59,11 @@ const (
 //
 // 管理端员工命令与受信来源同步严格分离。
 type SharedTaskManagePlusClient interface {
-	// 受信来源按职责同步完整状态
+	// 受信来源（仅限内网 gRPC 10107 白名单 shared-operations、shared-project）按职责同步完整状态
 	SyncSourceTodo(ctx context.Context, in *SourceTodo, opts ...grpc.CallOption) (*SourceReceipt, error)
-	// 受信来源核对本来源职责
+	// 受信来源（仅限内网 gRPC 10107 白名单 shared-operations、shared-project）核对本来源职责
 	GetSourceTodo(ctx context.Context, in *SourceKey, opts ...grpc.CallOption) (*SourceReceipt, error)
-	// 受信来源按输入顺序核对本来源职责
+	// 受信来源（仅限内网 gRPC 10107 白名单 shared-operations、shared-project）按输入顺序核对本来源职责
 	BatchGetSourceTodos(ctx context.Context, in *SourceKeys, opts ...grpc.CallOption) (*SourceReceipts, error)
 	// [免权限] 查询本人任务
 	ListMyTasks(ctx context.Context, in *PageFilter, opts ...grpc.CallOption) (*WorkList, error)
@@ -459,11 +459,11 @@ func (c *sharedTaskManagePlusClient) SetTemplateVisibility(ctx context.Context, 
 //
 // 管理端员工命令与受信来源同步严格分离。
 type SharedTaskManagePlusServer interface {
-	// 受信来源按职责同步完整状态
+	// 受信来源（仅限内网 gRPC 10107 白名单 shared-operations、shared-project）按职责同步完整状态
 	SyncSourceTodo(context.Context, *SourceTodo) (*SourceReceipt, error)
-	// 受信来源核对本来源职责
+	// 受信来源（仅限内网 gRPC 10107 白名单 shared-operations、shared-project）核对本来源职责
 	GetSourceTodo(context.Context, *SourceKey) (*SourceReceipt, error)
-	// 受信来源按输入顺序核对本来源职责
+	// 受信来源（仅限内网 gRPC 10107 白名单 shared-operations、shared-project）按输入顺序核对本来源职责
 	BatchGetSourceTodos(context.Context, *SourceKeys) (*SourceReceipts, error)
 	// [免权限] 查询本人任务
 	ListMyTasks(context.Context, *PageFilter) (*WorkList, error)

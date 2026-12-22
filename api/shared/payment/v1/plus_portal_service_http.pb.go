@@ -27,11 +27,16 @@ const OperationSharedPaymentPortalPlusListChannels = "/api.shared.payment.Shared
 const OperationSharedPaymentPortalPlusListMyOrders = "/api.shared.payment.SharedPaymentPortalPlus/ListMyOrders"
 const OperationSharedPaymentPortalPlusListMyRefunds = "/api.shared.payment.SharedPaymentPortalPlus/ListMyRefunds"
 const OperationSharedPaymentPortalPlusListMySubscriptions = "/api.shared.payment.SharedPaymentPortalPlus/ListMySubscriptions"
+const OperationSharedPaymentPortalPlusListTradeDifferences = "/api.shared.payment.SharedPaymentPortalPlus/ListTradeDifferences"
+const OperationSharedPaymentPortalPlusListTradePayments = "/api.shared.payment.SharedPaymentPortalPlus/ListTradePayments"
+const OperationSharedPaymentPortalPlusListTradeRefunds = "/api.shared.payment.SharedPaymentPortalPlus/ListTradeRefunds"
 const OperationSharedPaymentPortalPlusOrderStats = "/api.shared.payment.SharedPaymentPortalPlus/OrderStats"
 const OperationSharedPaymentPortalPlusReadMyOrder = "/api.shared.payment.SharedPaymentPortalPlus/ReadMyOrder"
 const OperationSharedPaymentPortalPlusReconcileRefund = "/api.shared.payment.SharedPaymentPortalPlus/ReconcileRefund"
 const OperationSharedPaymentPortalPlusRequestMyRefund = "/api.shared.payment.SharedPaymentPortalPlus/RequestMyRefund"
 const OperationSharedPaymentPortalPlusReviewRefund = "/api.shared.payment.SharedPaymentPortalPlus/ReviewRefund"
+const OperationSharedPaymentPortalPlusReviewTradeDifference = "/api.shared.payment.SharedPaymentPortalPlus/ReviewTradeDifference"
+const OperationSharedPaymentPortalPlusReviewTradeRefund = "/api.shared.payment.SharedPaymentPortalPlus/ReviewTradeRefund"
 const OperationSharedPaymentPortalPlusSaveChannel = "/api.shared.payment.SharedPaymentPortalPlus/SaveChannel"
 const OperationSharedPaymentPortalPlusSetChannelEnabled = "/api.shared.payment.SharedPaymentPortalPlus/SetChannelEnabled"
 const OperationSharedPaymentPortalPlusSetMyAutoRenew = "/api.shared.payment.SharedPaymentPortalPlus/SetMyAutoRenew"
@@ -55,6 +60,12 @@ type SharedPaymentPortalPlusHTTPServer interface {
 	ListMyRefunds(context.Context, *Page) (*RefundPage, error)
 	// ListMySubscriptions 查询本人计费订阅列表
 	ListMySubscriptions(context.Context, *Page) (*SubscriptionPage, error)
+	// ListTradeDifferences 按店铺或独立的商户总账权限查看差异
+	ListTradeDifferences(context.Context, *ListTradeDifferencesRequest) (*TradeDifferencesPage, error)
+	// ListTradePayments 按员工获权店铺查询托管支付
+	ListTradePayments(context.Context, *ListTradePaymentsRequest) (*TradePaymentsPage, error)
+	// ListTradeRefunds 查询本店退款及待审核明细
+	ListTradeRefunds(context.Context, *ListTradeRefundsRequest) (*TradeRefundsPage, error)
 	// OrderStats 财务按币种统计收支与有效订阅
 	OrderStats(context.Context, *StatsWindow) (*StatsReply, error)
 	// ReadMyOrder 读取本人订单详情
@@ -65,6 +76,10 @@ type SharedPaymentPortalPlusHTTPServer interface {
 	RequestMyRefund(context.Context, *RefundApplication) (*RefundView, error)
 	// ReviewRefund 财务审批本租户退款申请
 	ReviewRefund(context.Context, *RefundReview) (*RefundView, error)
+	// ReviewTradeDifference 登记差异证据或由另一人复核
+	ReviewTradeDifference(context.Context, *ReviewTradeDifferenceRequest) (*TradeDifferenceView, error)
+	// ReviewTradeRefund 由独立财务员工审核托管退款
+	ReviewTradeRefund(context.Context, *ReviewTradeRefundRequest) (*TradeRefundDetail, error)
 	// SaveChannel 新增或轮换本租户支付渠道配置
 	SaveChannel(context.Context, *ChannelInput) (*ChannelView, error)
 	// SetChannelEnabled 启停本租户支付渠道
@@ -92,6 +107,11 @@ func RegisterSharedPaymentPortalPlusHTTPServer(s *http.Server, srv SharedPayment
 	r.Handle("POST", "/api/shared/payment/portal/channels/save", _SharedPaymentPortalPlus_SaveChannel0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/channels/switch", _SharedPaymentPortalPlus_SetChannelEnabled0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/channels/delete", _SharedPaymentPortalPlus_DeleteChannel0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/payment/portal/trade/payments/list", _SharedPaymentPortalPlus_ListTradePayments0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/payment/portal/trade/refunds/list", _SharedPaymentPortalPlus_ListTradeRefunds0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/payment/portal/trade/refunds/review", _SharedPaymentPortalPlus_ReviewTradeRefund0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/payment/portal/trade/differences/list", _SharedPaymentPortalPlus_ListTradeDifferences0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/payment/portal/trade/differences/review", _SharedPaymentPortalPlus_ReviewTradeDifference0_HTTP_Handler(srv))
 }
 
 func _SharedPaymentPortalPlus_ListMyOrders0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
@@ -417,6 +437,101 @@ func _SharedPaymentPortalPlus_DeleteChannel0_HTTP_Handler(srv SharedPaymentPorta
 	}
 }
 
+func _SharedPaymentPortalPlus_ListTradePayments0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListTradePaymentsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedPaymentPortalPlusListTradePayments)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListTradePayments(ctx, req.(*ListTradePaymentsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TradePaymentsPage)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedPaymentPortalPlus_ListTradeRefunds0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListTradeRefundsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedPaymentPortalPlusListTradeRefunds)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListTradeRefunds(ctx, req.(*ListTradeRefundsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TradeRefundsPage)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedPaymentPortalPlus_ReviewTradeRefund0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ReviewTradeRefundRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedPaymentPortalPlusReviewTradeRefund)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ReviewTradeRefund(ctx, req.(*ReviewTradeRefundRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TradeRefundDetail)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedPaymentPortalPlus_ListTradeDifferences0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListTradeDifferencesRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedPaymentPortalPlusListTradeDifferences)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListTradeDifferences(ctx, req.(*ListTradeDifferencesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TradeDifferencesPage)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedPaymentPortalPlus_ReviewTradeDifference0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ReviewTradeDifferenceRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedPaymentPortalPlusReviewTradeDifference)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ReviewTradeDifference(ctx, req.(*ReviewTradeDifferenceRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TradeDifferenceView)
+		return ctx.Result(200, reply)
+	}
+}
+
 type SharedPaymentPortalPlusHTTPClient interface {
 	// CancelMySubscription 取消本人计费订阅
 	CancelMySubscription(ctx context.Context, req *Key, opts ...http.CallOption) (rsp *SubscriptionView, err error)
@@ -436,6 +551,12 @@ type SharedPaymentPortalPlusHTTPClient interface {
 	ListMyRefunds(ctx context.Context, req *Page, opts ...http.CallOption) (rsp *RefundPage, err error)
 	// ListMySubscriptions 查询本人计费订阅列表
 	ListMySubscriptions(ctx context.Context, req *Page, opts ...http.CallOption) (rsp *SubscriptionPage, err error)
+	// ListTradeDifferences 按店铺或独立的商户总账权限查看差异
+	ListTradeDifferences(ctx context.Context, req *ListTradeDifferencesRequest, opts ...http.CallOption) (rsp *TradeDifferencesPage, err error)
+	// ListTradePayments 按员工获权店铺查询托管支付
+	ListTradePayments(ctx context.Context, req *ListTradePaymentsRequest, opts ...http.CallOption) (rsp *TradePaymentsPage, err error)
+	// ListTradeRefunds 查询本店退款及待审核明细
+	ListTradeRefunds(ctx context.Context, req *ListTradeRefundsRequest, opts ...http.CallOption) (rsp *TradeRefundsPage, err error)
 	// OrderStats 财务按币种统计收支与有效订阅
 	OrderStats(ctx context.Context, req *StatsWindow, opts ...http.CallOption) (rsp *StatsReply, err error)
 	// ReadMyOrder 读取本人订单详情
@@ -446,6 +567,10 @@ type SharedPaymentPortalPlusHTTPClient interface {
 	RequestMyRefund(ctx context.Context, req *RefundApplication, opts ...http.CallOption) (rsp *RefundView, err error)
 	// ReviewRefund 财务审批本租户退款申请
 	ReviewRefund(ctx context.Context, req *RefundReview, opts ...http.CallOption) (rsp *RefundView, err error)
+	// ReviewTradeDifference 登记差异证据或由另一人复核
+	ReviewTradeDifference(ctx context.Context, req *ReviewTradeDifferenceRequest, opts ...http.CallOption) (rsp *TradeDifferenceView, err error)
+	// ReviewTradeRefund 由独立财务员工审核托管退款
+	ReviewTradeRefund(ctx context.Context, req *ReviewTradeRefundRequest, opts ...http.CallOption) (rsp *TradeRefundDetail, err error)
 	// SaveChannel 新增或轮换本租户支付渠道配置
 	SaveChannel(ctx context.Context, req *ChannelInput, opts ...http.CallOption) (rsp *ChannelView, err error)
 	// SetChannelEnabled 启停本租户支付渠道
@@ -624,6 +749,60 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) ListMySubscriptions(ctx context.
 	return &out, nil
 }
 
+// ListTradeDifferences 按店铺或独立的商户总账权限查看差异
+func (c *SharedPaymentPortalPlusHTTPClientImpl) ListTradeDifferences(ctx context.Context, in *ListTradeDifferencesRequest, opts ...http.CallOption) (*TradeDifferencesPage, error) {
+	var out TradeDifferencesPage
+	pattern := "/api/shared/payment/portal/trade/differences/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedPaymentPortalPlusListTradeDifferences),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListTradePayments 按员工获权店铺查询托管支付
+func (c *SharedPaymentPortalPlusHTTPClientImpl) ListTradePayments(ctx context.Context, in *ListTradePaymentsRequest, opts ...http.CallOption) (*TradePaymentsPage, error) {
+	var out TradePaymentsPage
+	pattern := "/api/shared/payment/portal/trade/payments/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedPaymentPortalPlusListTradePayments),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListTradeRefunds 查询本店退款及待审核明细
+func (c *SharedPaymentPortalPlusHTTPClientImpl) ListTradeRefunds(ctx context.Context, in *ListTradeRefundsRequest, opts ...http.CallOption) (*TradeRefundsPage, error) {
+	var out TradeRefundsPage
+	pattern := "/api/shared/payment/portal/trade/refunds/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedPaymentPortalPlusListTradeRefunds),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // OrderStats 财务按币种统计收支与有效订阅
 func (c *SharedPaymentPortalPlusHTTPClientImpl) OrderStats(ctx context.Context, in *StatsWindow, opts ...http.CallOption) (*StatsReply, error) {
 	var out StatsReply
@@ -705,6 +884,42 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) ReviewRefund(ctx context.Context
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedPaymentPortalPlusReviewRefund),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ReviewTradeDifference 登记差异证据或由另一人复核
+func (c *SharedPaymentPortalPlusHTTPClientImpl) ReviewTradeDifference(ctx context.Context, in *ReviewTradeDifferenceRequest, opts ...http.CallOption) (*TradeDifferenceView, error) {
+	var out TradeDifferenceView
+	pattern := "/api/shared/payment/portal/trade/differences/review"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedPaymentPortalPlusReviewTradeDifference),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ReviewTradeRefund 由独立财务员工审核托管退款
+func (c *SharedPaymentPortalPlusHTTPClientImpl) ReviewTradeRefund(ctx context.Context, in *ReviewTradeRefundRequest, opts ...http.CallOption) (*TradeRefundDetail, error) {
+	var out TradeRefundDetail
+	pattern := "/api/shared/payment/portal/trade/refunds/review"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedPaymentPortalPlusReviewTradeRefund),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

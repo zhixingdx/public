@@ -239,3 +239,175 @@ message ShopGateView {
   string state = 2;
   int64 revision = 3;
 }
+
+// 售后申请沿用原订单身份和行余额，复核与实际出款分离。
+message RequestAfterSaleRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 64, pattern: "^[!-~]+$"}];
+  string orderID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  int64 expectedRevision = 3 [(buf.validate.field).int64.gte = 1];
+  repeated string lineIDs = 4 [(buf.validate.field).repeated = {min_items: 1, max_items: 50, unique: true, items: {string: {min_bytes: 1, max_len: 15}}}];
+  string reasonCode = 5 [(buf.validate.field).string = {min_bytes: 1, max_len: 31}];
+  string note = 6 [(buf.validate.field).string = {max_len: 500}];
+}
+
+message WithdrawAfterSaleRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 64, pattern: "^[!-~]+$"}];
+  string afterSaleID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  int64 expectedRevision = 3 [(buf.validate.field).int64.gte = 1];
+}
+
+message AfterSaleKey {
+  string afterSaleID = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+}
+
+message ListAfterSalesRequest {
+  string shopID = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  string cursor = 2 [(buf.validate.field).string = {max_bytes: 2048}];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+  string state = 4 [(buf.validate.field).string = {max_len: 31}];
+  int64 from = 5 [(buf.validate.field).int64.gte = 0];
+  int64 until = 6 [(buf.validate.field).int64.gte = 0];
+}
+
+message RecordAfterSaleRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 64, pattern: "^[!-~]+$"}];
+  string orderID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  int64 expectedRevision = 3 [(buf.validate.field).int64.gte = 1];
+  repeated string lineIDs = 4 [(buf.validate.field).repeated = {min_items: 1, max_items: 50, unique: true, items: {string: {min_bytes: 1, max_len: 15}}}];
+  string reasonCode = 5 [(buf.validate.field).string = {min_bytes: 1, max_len: 31}];
+  string note = 6 [(buf.validate.field).string = {min_bytes: 1, max_len: 500}];
+  string customerRef = 7 [(buf.validate.field).string = {min_bytes: 1, max_len: 127}];
+}
+
+message ReviewAfterSaleRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 64, pattern: "^[!-~]+$"}];
+  string afterSaleID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  int64 expectedRevision = 3 [(buf.validate.field).int64.gte = 1];
+  string decision = 4 [(buf.validate.field).string = {min_bytes: 1, max_len: 31}];
+  string decisionNote = 5 [(buf.validate.field).string = {min_bytes: 1, max_len: 500}];
+  bool serviceStopped = 6;
+}
+
+message ListIssuesRequest {
+  string shopID = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  string cursor = 2 [(buf.validate.field).string = {max_bytes: 2048}];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+  string state = 4 [(buf.validate.field).string = {max_len: 31}];
+  int64 from = 5 [(buf.validate.field).int64.gte = 0];
+  int64 until = 6 [(buf.validate.field).int64.gte = 0];
+}
+
+message IssueKey {
+  string issueID = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+}
+
+message ReviewIssueRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 64, pattern: "^[!-~]+$"}];
+  string issueID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  int64 expectedRevision = 3 [(buf.validate.field).int64.gte = 1];
+  string action = 4 [(buf.validate.field).string = {min_bytes: 1, max_len: 31}];
+  string reason = 5 [(buf.validate.field).string = {min_bytes: 1, max_len: 255}];
+  string evidenceRef = 6 [(buf.validate.field).string = {min_bytes: 1, max_len: 127}];
+}
+
+message ListChecksRequest {
+  string shopID = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  string cursor = 2 [(buf.validate.field).string = {max_bytes: 2048}];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+  string billDate = 4 [(buf.validate.field).string = {max_len: 10}];
+}
+
+message RecheckDayRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 64, pattern: "^[!-~]+$"}];
+  string shopID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  string billDate = 3 [(buf.validate.field).string = {min_bytes: 1, max_len: 10}];
+}
+
+message CaseLine {
+  string lineID = 1;
+  int32 quantity = 2;
+  int64 amount = 3;
+}
+
+message CaseView {
+  string afterSaleID = 1;
+  string orderID = 2;
+  int64 revision = 3;
+  string state = 4;
+  repeated CaseLine lines = 5;
+  int64 amount = 6;
+  string currency = 7;
+  string reasonCode = 8;
+  string decisionNote = 9;
+  string refundPhase = 10;
+  int64 refundedAt = 11;
+  string intake = 12;
+  string note = 13;
+  int64 createdAt = 14;
+  int64 reviewedAt = 15;
+  int64 endedAt = 16;
+  string customerRef = 17;
+  bool canWithdraw = 18;
+}
+
+message CasePage {
+  repeated CaseView data = 1;
+  string nextCursor = 2;
+}
+
+message IssueEvidence {
+  int64 at = 1;
+  string action = 2;
+  string outcome = 3;
+  string reason = 4;
+  string evidenceRef = 5;
+}
+
+message IssueView {
+  string issueID = 1;
+  int64 revision = 2;
+  string kind = 3;
+  string orderID = 4;
+  int64 expected = 5;
+  int64 observed = 6;
+  string state = 7;
+  string nextAction = 8;
+  string attemptID = 9;
+  string paymentID = 10;
+  string winningAttemptID = 11;
+  int64 closedAt = 12;
+  int64 noAcceptAfter = 13;
+  int64 decisionAt = 14;
+  string currentReturnID = 15;
+  string evidenceRef = 16;
+  repeated IssueEvidence evidence = 17;
+  int64 createdAt = 18;
+  string reason = 19;
+  string refundAttemptID = 20;
+  int64 resolvedAt = 21;
+  string runID = 22;
+}
+
+message IssuePage {
+  repeated IssueView data = 1;
+  string nextCursor = 2;
+}
+
+message CheckView {
+  string runID = 1;
+  string billDate = 2;
+  int32 pass = 3;
+  string state = 4;
+  int64 receivedCount = 5;
+  int64 receivedAmount = 6;
+  int64 returnedCount = 7;
+  int64 returnedAmount = 8;
+  int64 differenceCount = 9;
+  int64 finishedAt = 10;
+  int64 dayRevision = 11;
+}
+
+message CheckPage {
+  repeated CheckView data = 1;
+  string nextCursor = 2;
+}

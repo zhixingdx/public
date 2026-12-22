@@ -16,6 +16,8 @@ services:
     enabled: true
     image: registry.example.com/shared-task:task-release
     config:
+      data:
+        noCreateSchema: true
       workflow:
         # 和同环境 base-workflow 使用同一个 Temporal 命名空间。
         namespace: dev-base

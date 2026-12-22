@@ -20,23 +20,28 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SharedPaymentPortalPlus_ListMyOrders_FullMethodName         = "/api.shared.payment.SharedPaymentPortalPlus/ListMyOrders"
-	SharedPaymentPortalPlus_ReadMyOrder_FullMethodName          = "/api.shared.payment.SharedPaymentPortalPlus/ReadMyOrder"
-	SharedPaymentPortalPlus_RequestMyRefund_FullMethodName      = "/api.shared.payment.SharedPaymentPortalPlus/RequestMyRefund"
-	SharedPaymentPortalPlus_ListMyRefunds_FullMethodName        = "/api.shared.payment.SharedPaymentPortalPlus/ListMyRefunds"
-	SharedPaymentPortalPlus_ListMySubscriptions_FullMethodName  = "/api.shared.payment.SharedPaymentPortalPlus/ListMySubscriptions"
-	SharedPaymentPortalPlus_CancelMySubscription_FullMethodName = "/api.shared.payment.SharedPaymentPortalPlus/CancelMySubscription"
-	SharedPaymentPortalPlus_SetMyAutoRenew_FullMethodName       = "/api.shared.payment.SharedPaymentPortalPlus/SetMyAutoRenew"
-	SharedPaymentPortalPlus_FinanceOrders_FullMethodName        = "/api.shared.payment.SharedPaymentPortalPlus/FinanceOrders"
-	SharedPaymentPortalPlus_FinanceRefunds_FullMethodName       = "/api.shared.payment.SharedPaymentPortalPlus/FinanceRefunds"
-	SharedPaymentPortalPlus_FinanceSubscriptions_FullMethodName = "/api.shared.payment.SharedPaymentPortalPlus/FinanceSubscriptions"
-	SharedPaymentPortalPlus_ReviewRefund_FullMethodName         = "/api.shared.payment.SharedPaymentPortalPlus/ReviewRefund"
-	SharedPaymentPortalPlus_ReconcileRefund_FullMethodName      = "/api.shared.payment.SharedPaymentPortalPlus/ReconcileRefund"
-	SharedPaymentPortalPlus_OrderStats_FullMethodName           = "/api.shared.payment.SharedPaymentPortalPlus/OrderStats"
-	SharedPaymentPortalPlus_ListChannels_FullMethodName         = "/api.shared.payment.SharedPaymentPortalPlus/ListChannels"
-	SharedPaymentPortalPlus_SaveChannel_FullMethodName          = "/api.shared.payment.SharedPaymentPortalPlus/SaveChannel"
-	SharedPaymentPortalPlus_SetChannelEnabled_FullMethodName    = "/api.shared.payment.SharedPaymentPortalPlus/SetChannelEnabled"
-	SharedPaymentPortalPlus_DeleteChannel_FullMethodName        = "/api.shared.payment.SharedPaymentPortalPlus/DeleteChannel"
+	SharedPaymentPortalPlus_ListMyOrders_FullMethodName          = "/api.shared.payment.SharedPaymentPortalPlus/ListMyOrders"
+	SharedPaymentPortalPlus_ReadMyOrder_FullMethodName           = "/api.shared.payment.SharedPaymentPortalPlus/ReadMyOrder"
+	SharedPaymentPortalPlus_RequestMyRefund_FullMethodName       = "/api.shared.payment.SharedPaymentPortalPlus/RequestMyRefund"
+	SharedPaymentPortalPlus_ListMyRefunds_FullMethodName         = "/api.shared.payment.SharedPaymentPortalPlus/ListMyRefunds"
+	SharedPaymentPortalPlus_ListMySubscriptions_FullMethodName   = "/api.shared.payment.SharedPaymentPortalPlus/ListMySubscriptions"
+	SharedPaymentPortalPlus_CancelMySubscription_FullMethodName  = "/api.shared.payment.SharedPaymentPortalPlus/CancelMySubscription"
+	SharedPaymentPortalPlus_SetMyAutoRenew_FullMethodName        = "/api.shared.payment.SharedPaymentPortalPlus/SetMyAutoRenew"
+	SharedPaymentPortalPlus_FinanceOrders_FullMethodName         = "/api.shared.payment.SharedPaymentPortalPlus/FinanceOrders"
+	SharedPaymentPortalPlus_FinanceRefunds_FullMethodName        = "/api.shared.payment.SharedPaymentPortalPlus/FinanceRefunds"
+	SharedPaymentPortalPlus_FinanceSubscriptions_FullMethodName  = "/api.shared.payment.SharedPaymentPortalPlus/FinanceSubscriptions"
+	SharedPaymentPortalPlus_ReviewRefund_FullMethodName          = "/api.shared.payment.SharedPaymentPortalPlus/ReviewRefund"
+	SharedPaymentPortalPlus_ReconcileRefund_FullMethodName       = "/api.shared.payment.SharedPaymentPortalPlus/ReconcileRefund"
+	SharedPaymentPortalPlus_OrderStats_FullMethodName            = "/api.shared.payment.SharedPaymentPortalPlus/OrderStats"
+	SharedPaymentPortalPlus_ListChannels_FullMethodName          = "/api.shared.payment.SharedPaymentPortalPlus/ListChannels"
+	SharedPaymentPortalPlus_SaveChannel_FullMethodName           = "/api.shared.payment.SharedPaymentPortalPlus/SaveChannel"
+	SharedPaymentPortalPlus_SetChannelEnabled_FullMethodName     = "/api.shared.payment.SharedPaymentPortalPlus/SetChannelEnabled"
+	SharedPaymentPortalPlus_DeleteChannel_FullMethodName         = "/api.shared.payment.SharedPaymentPortalPlus/DeleteChannel"
+	SharedPaymentPortalPlus_ListTradePayments_FullMethodName     = "/api.shared.payment.SharedPaymentPortalPlus/ListTradePayments"
+	SharedPaymentPortalPlus_ListTradeRefunds_FullMethodName      = "/api.shared.payment.SharedPaymentPortalPlus/ListTradeRefunds"
+	SharedPaymentPortalPlus_ReviewTradeRefund_FullMethodName     = "/api.shared.payment.SharedPaymentPortalPlus/ReviewTradeRefund"
+	SharedPaymentPortalPlus_ListTradeDifferences_FullMethodName  = "/api.shared.payment.SharedPaymentPortalPlus/ListTradeDifferences"
+	SharedPaymentPortalPlus_ReviewTradeDifference_FullMethodName = "/api.shared.payment.SharedPaymentPortalPlus/ReviewTradeDifference"
 )
 
 // SharedPaymentPortalPlusClient is the client API for SharedPaymentPortalPlus service.
@@ -77,6 +82,16 @@ type SharedPaymentPortalPlusClient interface {
 	SetChannelEnabled(ctx context.Context, in *ChannelSwitch, opts ...grpc.CallOption) (*ChannelView, error)
 	// 归档删除无订单引用的停用渠道
 	DeleteChannel(ctx context.Context, in *Key, opts ...grpc.CallOption) (*v1.Bool, error)
+	// 按员工获权店铺查询托管支付
+	ListTradePayments(ctx context.Context, in *ListTradePaymentsRequest, opts ...grpc.CallOption) (*TradePaymentsPage, error)
+	// 查询本店退款及待审核明细
+	ListTradeRefunds(ctx context.Context, in *ListTradeRefundsRequest, opts ...grpc.CallOption) (*TradeRefundsPage, error)
+	// 由独立财务员工审核托管退款
+	ReviewTradeRefund(ctx context.Context, in *ReviewTradeRefundRequest, opts ...grpc.CallOption) (*TradeRefundDetail, error)
+	// 按店铺或独立的商户总账权限查看差异
+	ListTradeDifferences(ctx context.Context, in *ListTradeDifferencesRequest, opts ...grpc.CallOption) (*TradeDifferencesPage, error)
+	// 登记差异证据或由另一人复核
+	ReviewTradeDifference(ctx context.Context, in *ReviewTradeDifferenceRequest, opts ...grpc.CallOption) (*TradeDifferenceView, error)
 }
 
 type sharedPaymentPortalPlusClient struct {
@@ -257,6 +272,56 @@ func (c *sharedPaymentPortalPlusClient) DeleteChannel(ctx context.Context, in *K
 	return out, nil
 }
 
+func (c *sharedPaymentPortalPlusClient) ListTradePayments(ctx context.Context, in *ListTradePaymentsRequest, opts ...grpc.CallOption) (*TradePaymentsPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TradePaymentsPage)
+	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_ListTradePayments_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPaymentPortalPlusClient) ListTradeRefunds(ctx context.Context, in *ListTradeRefundsRequest, opts ...grpc.CallOption) (*TradeRefundsPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TradeRefundsPage)
+	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_ListTradeRefunds_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPaymentPortalPlusClient) ReviewTradeRefund(ctx context.Context, in *ReviewTradeRefundRequest, opts ...grpc.CallOption) (*TradeRefundDetail, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TradeRefundDetail)
+	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_ReviewTradeRefund_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPaymentPortalPlusClient) ListTradeDifferences(ctx context.Context, in *ListTradeDifferencesRequest, opts ...grpc.CallOption) (*TradeDifferencesPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TradeDifferencesPage)
+	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_ListTradeDifferences_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPaymentPortalPlusClient) ReviewTradeDifference(ctx context.Context, in *ReviewTradeDifferenceRequest, opts ...grpc.CallOption) (*TradeDifferenceView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TradeDifferenceView)
+	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_ReviewTradeDifference_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedPaymentPortalPlusServer is the server API for SharedPaymentPortalPlus service.
 // All implementations must embed UnimplementedSharedPaymentPortalPlusServer
 // for forward compatibility.
@@ -295,6 +360,16 @@ type SharedPaymentPortalPlusServer interface {
 	SetChannelEnabled(context.Context, *ChannelSwitch) (*ChannelView, error)
 	// 归档删除无订单引用的停用渠道
 	DeleteChannel(context.Context, *Key) (*v1.Bool, error)
+	// 按员工获权店铺查询托管支付
+	ListTradePayments(context.Context, *ListTradePaymentsRequest) (*TradePaymentsPage, error)
+	// 查询本店退款及待审核明细
+	ListTradeRefunds(context.Context, *ListTradeRefundsRequest) (*TradeRefundsPage, error)
+	// 由独立财务员工审核托管退款
+	ReviewTradeRefund(context.Context, *ReviewTradeRefundRequest) (*TradeRefundDetail, error)
+	// 按店铺或独立的商户总账权限查看差异
+	ListTradeDifferences(context.Context, *ListTradeDifferencesRequest) (*TradeDifferencesPage, error)
+	// 登记差异证据或由另一人复核
+	ReviewTradeDifference(context.Context, *ReviewTradeDifferenceRequest) (*TradeDifferenceView, error)
 	mustEmbedUnimplementedSharedPaymentPortalPlusServer()
 }
 
@@ -355,6 +430,21 @@ func (UnimplementedSharedPaymentPortalPlusServer) SetChannelEnabled(context.Cont
 }
 func (UnimplementedSharedPaymentPortalPlusServer) DeleteChannel(context.Context, *Key) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method DeleteChannel not implemented")
+}
+func (UnimplementedSharedPaymentPortalPlusServer) ListTradePayments(context.Context, *ListTradePaymentsRequest) (*TradePaymentsPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListTradePayments not implemented")
+}
+func (UnimplementedSharedPaymentPortalPlusServer) ListTradeRefunds(context.Context, *ListTradeRefundsRequest) (*TradeRefundsPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListTradeRefunds not implemented")
+}
+func (UnimplementedSharedPaymentPortalPlusServer) ReviewTradeRefund(context.Context, *ReviewTradeRefundRequest) (*TradeRefundDetail, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReviewTradeRefund not implemented")
+}
+func (UnimplementedSharedPaymentPortalPlusServer) ListTradeDifferences(context.Context, *ListTradeDifferencesRequest) (*TradeDifferencesPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListTradeDifferences not implemented")
+}
+func (UnimplementedSharedPaymentPortalPlusServer) ReviewTradeDifference(context.Context, *ReviewTradeDifferenceRequest) (*TradeDifferenceView, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReviewTradeDifference not implemented")
 }
 func (UnimplementedSharedPaymentPortalPlusServer) mustEmbedUnimplementedSharedPaymentPortalPlusServer() {
 }
@@ -684,6 +774,96 @@ func _SharedPaymentPortalPlus_DeleteChannel_Handler(srv interface{}, ctx context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedPaymentPortalPlus_ListTradePayments_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListTradePaymentsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentPortalPlusServer).ListTradePayments(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentPortalPlus_ListTradePayments_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentPortalPlusServer).ListTradePayments(ctx, req.(*ListTradePaymentsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPaymentPortalPlus_ListTradeRefunds_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListTradeRefundsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentPortalPlusServer).ListTradeRefunds(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentPortalPlus_ListTradeRefunds_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentPortalPlusServer).ListTradeRefunds(ctx, req.(*ListTradeRefundsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPaymentPortalPlus_ReviewTradeRefund_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReviewTradeRefundRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentPortalPlusServer).ReviewTradeRefund(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentPortalPlus_ReviewTradeRefund_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentPortalPlusServer).ReviewTradeRefund(ctx, req.(*ReviewTradeRefundRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPaymentPortalPlus_ListTradeDifferences_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListTradeDifferencesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentPortalPlusServer).ListTradeDifferences(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentPortalPlus_ListTradeDifferences_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentPortalPlusServer).ListTradeDifferences(ctx, req.(*ListTradeDifferencesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPaymentPortalPlus_ReviewTradeDifference_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReviewTradeDifferenceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentPortalPlusServer).ReviewTradeDifference(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentPortalPlus_ReviewTradeDifference_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentPortalPlusServer).ReviewTradeDifference(ctx, req.(*ReviewTradeDifferenceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedPaymentPortalPlus_ServiceDesc is the grpc.ServiceDesc for SharedPaymentPortalPlus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -758,6 +938,26 @@ var SharedPaymentPortalPlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DeleteChannel",
 			Handler:    _SharedPaymentPortalPlus_DeleteChannel_Handler,
+		},
+		{
+			MethodName: "ListTradePayments",
+			Handler:    _SharedPaymentPortalPlus_ListTradePayments_Handler,
+		},
+		{
+			MethodName: "ListTradeRefunds",
+			Handler:    _SharedPaymentPortalPlus_ListTradeRefunds_Handler,
+		},
+		{
+			MethodName: "ReviewTradeRefund",
+			Handler:    _SharedPaymentPortalPlus_ReviewTradeRefund_Handler,
+		},
+		{
+			MethodName: "ListTradeDifferences",
+			Handler:    _SharedPaymentPortalPlus_ListTradeDifferences_Handler,
+		},
+		{
+			MethodName: "ReviewTradeDifference",
+			Handler:    _SharedPaymentPortalPlus_ReviewTradeDifference_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -420,3 +420,217 @@ message CreateTradePaymentReply {
   TradePaymentView payment = 1;
   string codeURL = 2;
 }
+
+// 托管退款按原付款键办理。账期以北京时间自然日为准。
+message RequestTradeRefundRequest {
+  TradePaymentKey key = 1 [(buf.validate.field).required = true];
+  string refundAttemptID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  string afterSaleID = 3 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  int64 amount = 4 [(buf.validate.field).int64.gte = 1];
+  string currency = 5 [(buf.validate.field).string = {min_bytes: 1, max_len: 3}];
+  string businessReviewerStaffID = 6 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  string reasonCode = 7 [(buf.validate.field).string = {min_bytes: 1, max_len: 31}];
+  string issueID = 8 [(buf.validate.field).string = {max_len: 15}];
+  string winningAttemptID = 9 [(buf.validate.field).string = {max_len: 15}];
+  int64 closedAt = 10 [(buf.validate.field).int64.gte = 0];
+  int64 noAcceptAfter = 11 [(buf.validate.field).int64.gte = 0];
+}
+
+message GetTradeRefundRequest {
+  TradePaymentKey key = 1 [(buf.validate.field).required = true];
+  string refundAttemptID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+}
+
+message TradeRefundView {
+  TradePaymentKey key = 1;
+  string paymentID = 2;
+  string refundID = 3;
+  string refundNo = 4;
+  string refundAttemptID = 5;
+  string afterSaleID = 6;
+  string issueID = 7;
+  int64 amount = 8;
+  string currency = 9;
+  string status = 10;
+  int64 refundedAt = 11;
+  int64 revision = 12;
+  string reconcile = 13;
+}
+
+message ListTradeFundsRequest {
+  string realm = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 31}];
+  string shopID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  string mode = 3 [(buf.validate.field).string = {min_bytes: 1, max_len: 31}];
+  string billDate = 4 [(buf.validate.field).string = {max_len: 10}];
+  optional int64 expectedRevision = 5 [(buf.validate.field).int64.gte = 0];
+  string cursor = 6 [(buf.validate.field).string = {max_bytes: 2048}];
+  int32 pageSize = 7 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+}
+
+message TradeFundsDay {
+  string billDate = 1;
+  int64 revision = 2;
+}
+
+message TradeFundsEntry {
+  TradePaymentKey key = 1;
+  string kind = 2;
+  string paymentID = 3;
+  string refundAttemptID = 4;
+  int64 amount = 5;
+  string currency = 6;
+  int64 occurredAt = 7;
+  int64 revision = 8;
+  string reconcile = 9;
+}
+
+message TradeFundsPage {
+  repeated TradeFundsDay days = 1;
+  repeated TradeFundsEntry data = 2;
+  int64 dayRevision = 3;
+  string nextCursor = 4;
+}
+
+message ListTradePaymentsRequest {
+  string realm = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 31}];
+  string shopID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  int64 from = 3 [(buf.validate.field).int64.gte = 0];
+  int64 until = 4 [(buf.validate.field).int64.gte = 0];
+  string status = 5 [(buf.validate.field).string = {max_len: 31}];
+  string orderNo = 6 [(buf.validate.field).string = {max_len: 63}];
+  string cursor = 7 [(buf.validate.field).string = {max_bytes: 2048}];
+  int32 pageSize = 8 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+}
+
+message TradePaymentDetail {
+  string paymentID = 1;
+  string orderNo = 2;
+  string orderID = 3;
+  string attemptID = 4;
+  string status = 5;
+  string currency = 6;
+  int64 amount = 7;
+  int64 refundedAmount = 8;
+  int64 paidAt = 9;
+  string reconcile = 10;
+  int64 createdAt = 11;
+}
+
+message TradePaymentsPage {
+  repeated TradePaymentDetail data = 1;
+  string nextCursor = 2;
+}
+
+message ListTradeRefundsRequest {
+  string realm = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 31}];
+  string shopID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  int64 from = 3 [(buf.validate.field).int64.gte = 0];
+  int64 until = 4 [(buf.validate.field).int64.gte = 0];
+  string status = 5 [(buf.validate.field).string = {max_len: 31}];
+  string refundNo = 6 [(buf.validate.field).string = {max_len: 63}];
+  string paymentID = 7 [(buf.validate.field).string = {max_len: 15}];
+  string cursor = 8 [(buf.validate.field).string = {max_bytes: 2048}];
+  int32 pageSize = 9 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+}
+
+message TradeRefundDetail {
+  string paymentID = 1;
+  string orderNo = 2;
+  string orderID = 3;
+  string attemptID = 4;
+  string refundID = 5;
+  string refundNo = 6;
+  string refundAttemptID = 7;
+  string afterSaleID = 8;
+  string issueID = 9;
+  string winningAttemptID = 10;
+  int64 amount = 11;
+  string currency = 12;
+  string status = 13;
+  int64 refundedAt = 14;
+  int64 revision = 15;
+  string reconcile = 16;
+  string reasonCode = 17;
+  int64 closedAt = 18;
+  int64 noAcceptAfter = 19;
+  int64 createdAt = 20;
+  int64 paidAt = 21;
+  string decisionCode = 22;
+}
+
+message TradeRefundsPage {
+  repeated TradeRefundDetail data = 1;
+  string nextCursor = 2;
+}
+
+message ReviewTradeRefundRequest {
+  string realm = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 31}];
+  string shopID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  string refundID = 3 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  int64 expectedRevision = 4 [(buf.validate.field).int64.gte = 1];
+  optional bool approved = 5 [(buf.validate.field).required = true];
+  string decisionCode = 6 [(buf.validate.field).string = {min_bytes: 1, max_len: 31}];
+}
+
+message ListTradeDifferencesRequest {
+  string scope = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 31}];
+  string realm = 2 [(buf.validate.field).string = {max_len: 31}];
+  string shopID = 3 [(buf.validate.field).string = {max_len: 15}];
+  string merchantRef = 4 [(buf.validate.field).string = {max_len: 63}];
+  string billDate = 5 [(buf.validate.field).string = {min_bytes: 1, max_len: 10}];
+  string status = 6 [(buf.validate.field).string = {max_len: 31}];
+  string cursor = 7 [(buf.validate.field).string = {max_bytes: 2048}];
+  int32 pageSize = 8 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+}
+
+message TradeDifferenceView {
+  string differenceID = 1;
+  int64 revision = 2;
+  string kind = 3;
+  string status = 4;
+  string billDate = 5;
+  string reference = 6;
+  string paymentID = 7;
+  string refundID = 8;
+  optional int64 localAmount = 9;
+  optional int64 remoteAmount = 10;
+  string resolutionCode = 11;
+  string evidenceRef = 12;
+  int64 createdAt = 13;
+  int64 resolvedAt = 14;
+  int64 updatedAt = 15;
+}
+
+message TradeDifferencesPage {
+  repeated TradeDifferenceView data = 1;
+  string nextCursor = 2;
+  string scope = 3;
+  string billDate = 4;
+  string realm = 5;
+  string shopID = 6;
+  string merchantRef = 7;
+  TradeStatementSummary statement = 8;
+}
+
+message ReviewTradeDifferenceRequest {
+  string scope = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 31}];
+  string realm = 2 [(buf.validate.field).string = {max_len: 31}];
+  string shopID = 3 [(buf.validate.field).string = {max_len: 15}];
+  string merchantRef = 4 [(buf.validate.field).string = {max_len: 63}];
+  string differenceID = 5 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  int64 expectedRevision = 6 [(buf.validate.field).int64.gte = 1];
+  string action = 7 [(buf.validate.field).string = {min_bytes: 1, max_len: 31}];
+  string resolutionCode = 8 [(buf.validate.field).string = {min_bytes: 1, max_len: 31}];
+  string evidenceRef = 9 [(buf.validate.field).string = {min_bytes: 1, max_len: 127}];
+}
+
+message TradeStatementSummary {
+  string status = 1;
+  int64 paidCount = 2;
+  int64 paidAmount = 3;
+  int64 refundCount = 4;
+  int64 refundAmount = 5;
+  bool dirty = 6;
+  int64 checkedAt = 7;
+  int64 revision = 8;
+}

@@ -75,6 +75,7 @@ class TaskChartTest(unittest.TestCase):
         self.assertCountEqual(member["allowedMemberValidationCallers"], ["shared-task", "shared-operations"])
         self.assertNotIn("allowedUnmaskCallers", member)
         task = config(self.shared, "shared-task")
+        self.assertTrue(task["data"]["noCreateSchema"])
         self.assertEqual(task["extra"]["flows"], [])
         self.assertEqual(task["workflow"], config(self.base, "base-workflow")["workflow"])
         self.assertIn("shared-task", config(self.base, "base-workflow")["extra"]["runtimeCallers"])

@@ -47,7 +47,7 @@ services:
     enabled: false
     image: "" # 使用员工 Manage、成员 Portal 和来源 gRPC 分离的镜像摘要。
     # 启用 extra.flows 时将 config.workflow.namespace 设为 base-workflow 的 Temporal 命名空间。
-    config: {}
+    config: {data: {noCreateSchema: true}}
   comment:
     enabled: false
     image: registry.cn-gdgz1.ctyun.cn/zhixingdx/shared-comment:dev

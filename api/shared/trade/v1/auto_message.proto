@@ -10,6 +10,121 @@ option go_package = "github.com/zhixingdx/public/api/shared/trade/v1;trade";
 option java_multiple_files = true;
 option java_package = "api.shared.trade";
 
+message AfterSaleDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 账号所属租户
+  string buyerTenantID = 254;
+  // 账号类型
+  string buyerType = 255;
+  // 账号 ID
+  string buyerID = 256;
+
+  // 边
+}
+
+message AfterSaleMultiReply {
+  repeated AfterSaleDetailReply data = 1;
+}
+
+message AfterSaleListReply {
+  // 数据
+  repeated AfterSaleDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneAfterSaleRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiAfterSaleRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message AfterSaleLineDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+
+  // 边
+}
+
+message AfterSaleLineMultiReply {
+  repeated AfterSaleLineDetailReply data = 1;
+}
+
+message AfterSaleLineListReply {
+  // 数据
+  repeated AfterSaleLineDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneAfterSaleLineRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiAfterSaleLineRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message CheckRunDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message CheckRunMultiReply {
+  repeated CheckRunDetailReply data = 1;
+}
+
+message CheckRunListReply {
+  // 数据
+  repeated CheckRunDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneCheckRunRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiCheckRunRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
 message CommandReceiptDetailReply {
   // ID
   string id = 1;
@@ -79,6 +194,43 @@ message OneDeliveryRequest {
 }
 
 message MultiDeliveryRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message IssueDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message IssueMultiReply {
+  repeated IssueDetailReply data = 1;
+}
+
+message IssueListReply {
+  // 数据
+  repeated IssueDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneIssueRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiIssueRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
@@ -237,6 +389,43 @@ message OneQuoteLineRequest {
 }
 
 message MultiQuoteLineRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message RefundAttemptDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message RefundAttemptMultiReply {
+  repeated RefundAttemptDetailReply data = 1;
+}
+
+message RefundAttemptListReply {
+  // 数据
+  repeated RefundAttemptDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneRefundAttemptRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiRefundAttemptRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 

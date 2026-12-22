@@ -59,6 +59,14 @@ message ChannelPortalListReply {
   int32 totalPages = 5;
 }
 
+// 查询字段相同 使用 DifferenceQueryRequest
+
+// 查询字段相同 使用 ListDifferenceRequest
+
+// 查询字段相同 使用 DifferenceDecisionQueryRequest
+
+// 查询字段相同 使用 ListDifferenceDecisionRequest
+
 // 查询字段相同 使用 FundsDayQueryRequest
 
 // 查询字段相同 使用 ListFundsDayRequest
@@ -70,6 +78,10 @@ message ChannelPortalListReply {
 // 查询字段相同 使用 RefundQueryRequest
 
 // 查询字段相同 使用 ListRefundRequest
+
+// 查询字段相同 使用 StatementQueryRequest
+
+// 查询字段相同 使用 ListStatementRequest
 
 // 查询字段相同 使用 SubscriptionQueryRequest
 

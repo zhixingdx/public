@@ -383,6 +383,560 @@ func (x *MultiChannelRequest) GetIds() []string {
 	return nil
 }
 
+type DifferenceDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DifferenceDetailReply) Reset() {
+	*x = DifferenceDetailReply{}
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DifferenceDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DifferenceDetailReply) ProtoMessage() {}
+
+func (x *DifferenceDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DifferenceDetailReply.ProtoReflect.Descriptor instead.
+func (*DifferenceDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *DifferenceDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *DifferenceDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *DifferenceDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+type DifferenceMultiReply struct {
+	state         protoimpl.MessageState   `protogen:"open.v1"`
+	Data          []*DifferenceDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DifferenceMultiReply) Reset() {
+	*x = DifferenceMultiReply{}
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DifferenceMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DifferenceMultiReply) ProtoMessage() {}
+
+func (x *DifferenceMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DifferenceMultiReply.ProtoReflect.Descriptor instead.
+func (*DifferenceMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *DifferenceMultiReply) GetData() []*DifferenceDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type DifferenceListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*DifferenceDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DifferenceListReply) Reset() {
+	*x = DifferenceListReply{}
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DifferenceListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DifferenceListReply) ProtoMessage() {}
+
+func (x *DifferenceListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DifferenceListReply.ProtoReflect.Descriptor instead.
+func (*DifferenceListReply) Descriptor() ([]byte, []int) {
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *DifferenceListReply) GetData() []*DifferenceDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *DifferenceListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *DifferenceListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *DifferenceListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *DifferenceListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneDifferenceRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneDifferenceRequest) Reset() {
+	*x = OneDifferenceRequest{}
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneDifferenceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneDifferenceRequest) ProtoMessage() {}
+
+func (x *OneDifferenceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneDifferenceRequest.ProtoReflect.Descriptor instead.
+func (*OneDifferenceRequest) Descriptor() ([]byte, []int) {
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *OneDifferenceRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiDifferenceRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiDifferenceRequest) Reset() {
+	*x = MultiDifferenceRequest{}
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiDifferenceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiDifferenceRequest) ProtoMessage() {}
+
+func (x *MultiDifferenceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiDifferenceRequest.ProtoReflect.Descriptor instead.
+func (*MultiDifferenceRequest) Descriptor() ([]byte, []int) {
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *MultiDifferenceRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type DifferenceDecisionDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DifferenceDecisionDetailReply) Reset() {
+	*x = DifferenceDecisionDetailReply{}
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DifferenceDecisionDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DifferenceDecisionDetailReply) ProtoMessage() {}
+
+func (x *DifferenceDecisionDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DifferenceDecisionDetailReply.ProtoReflect.Descriptor instead.
+func (*DifferenceDecisionDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *DifferenceDecisionDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *DifferenceDecisionDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *DifferenceDecisionDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+type DifferenceDecisionMultiReply struct {
+	state         protoimpl.MessageState           `protogen:"open.v1"`
+	Data          []*DifferenceDecisionDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DifferenceDecisionMultiReply) Reset() {
+	*x = DifferenceDecisionMultiReply{}
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DifferenceDecisionMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DifferenceDecisionMultiReply) ProtoMessage() {}
+
+func (x *DifferenceDecisionMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DifferenceDecisionMultiReply.ProtoReflect.Descriptor instead.
+func (*DifferenceDecisionMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *DifferenceDecisionMultiReply) GetData() []*DifferenceDecisionDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type DifferenceDecisionListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*DifferenceDecisionDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DifferenceDecisionListReply) Reset() {
+	*x = DifferenceDecisionListReply{}
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DifferenceDecisionListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DifferenceDecisionListReply) ProtoMessage() {}
+
+func (x *DifferenceDecisionListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DifferenceDecisionListReply.ProtoReflect.Descriptor instead.
+func (*DifferenceDecisionListReply) Descriptor() ([]byte, []int) {
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *DifferenceDecisionListReply) GetData() []*DifferenceDecisionDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *DifferenceDecisionListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *DifferenceDecisionListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *DifferenceDecisionListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *DifferenceDecisionListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneDifferenceDecisionRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneDifferenceDecisionRequest) Reset() {
+	*x = OneDifferenceDecisionRequest{}
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneDifferenceDecisionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneDifferenceDecisionRequest) ProtoMessage() {}
+
+func (x *OneDifferenceDecisionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneDifferenceDecisionRequest.ProtoReflect.Descriptor instead.
+func (*OneDifferenceDecisionRequest) Descriptor() ([]byte, []int) {
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *OneDifferenceDecisionRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiDifferenceDecisionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiDifferenceDecisionRequest) Reset() {
+	*x = MultiDifferenceDecisionRequest{}
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiDifferenceDecisionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiDifferenceDecisionRequest) ProtoMessage() {}
+
+func (x *MultiDifferenceDecisionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiDifferenceDecisionRequest.ProtoReflect.Descriptor instead.
+func (*MultiDifferenceDecisionRequest) Descriptor() ([]byte, []int) {
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *MultiDifferenceDecisionRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
 type FundsDayDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
@@ -397,7 +951,7 @@ type FundsDayDetailReply struct {
 
 func (x *FundsDayDetailReply) Reset() {
 	*x = FundsDayDetailReply{}
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[5]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -409,7 +963,7 @@ func (x *FundsDayDetailReply) String() string {
 func (*FundsDayDetailReply) ProtoMessage() {}
 
 func (x *FundsDayDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[5]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -422,7 +976,7 @@ func (x *FundsDayDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FundsDayDetailReply.ProtoReflect.Descriptor instead.
 func (*FundsDayDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{5}
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *FundsDayDetailReply) GetId() string {
@@ -455,7 +1009,7 @@ type FundsDayMultiReply struct {
 
 func (x *FundsDayMultiReply) Reset() {
 	*x = FundsDayMultiReply{}
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[6]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -467,7 +1021,7 @@ func (x *FundsDayMultiReply) String() string {
 func (*FundsDayMultiReply) ProtoMessage() {}
 
 func (x *FundsDayMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[6]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -480,7 +1034,7 @@ func (x *FundsDayMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FundsDayMultiReply.ProtoReflect.Descriptor instead.
 func (*FundsDayMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{6}
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *FundsDayMultiReply) GetData() []*FundsDayDetailReply {
@@ -508,7 +1062,7 @@ type FundsDayListReply struct {
 
 func (x *FundsDayListReply) Reset() {
 	*x = FundsDayListReply{}
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[7]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -520,7 +1074,7 @@ func (x *FundsDayListReply) String() string {
 func (*FundsDayListReply) ProtoMessage() {}
 
 func (x *FundsDayListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[7]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -533,7 +1087,7 @@ func (x *FundsDayListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FundsDayListReply.ProtoReflect.Descriptor instead.
 func (*FundsDayListReply) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{7}
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *FundsDayListReply) GetData() []*FundsDayDetailReply {
@@ -581,7 +1135,7 @@ type OneFundsDayRequest struct {
 
 func (x *OneFundsDayRequest) Reset() {
 	*x = OneFundsDayRequest{}
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[8]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -593,7 +1147,7 @@ func (x *OneFundsDayRequest) String() string {
 func (*OneFundsDayRequest) ProtoMessage() {}
 
 func (x *OneFundsDayRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[8]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -606,7 +1160,7 @@ func (x *OneFundsDayRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneFundsDayRequest.ProtoReflect.Descriptor instead.
 func (*OneFundsDayRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{8}
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *OneFundsDayRequest) GetId() string {
@@ -625,7 +1179,7 @@ type MultiFundsDayRequest struct {
 
 func (x *MultiFundsDayRequest) Reset() {
 	*x = MultiFundsDayRequest{}
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[9]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -637,7 +1191,7 @@ func (x *MultiFundsDayRequest) String() string {
 func (*MultiFundsDayRequest) ProtoMessage() {}
 
 func (x *MultiFundsDayRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[9]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -650,7 +1204,7 @@ func (x *MultiFundsDayRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiFundsDayRequest.ProtoReflect.Descriptor instead.
 func (*MultiFundsDayRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{9}
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *MultiFundsDayRequest) GetIds() []string {
@@ -704,7 +1258,7 @@ type OrderDetailReply struct {
 
 func (x *OrderDetailReply) Reset() {
 	*x = OrderDetailReply{}
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[10]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -716,7 +1270,7 @@ func (x *OrderDetailReply) String() string {
 func (*OrderDetailReply) ProtoMessage() {}
 
 func (x *OrderDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[10]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -729,7 +1283,7 @@ func (x *OrderDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrderDetailReply.ProtoReflect.Descriptor instead.
 func (*OrderDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{10}
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *OrderDetailReply) GetId() string {
@@ -867,7 +1421,7 @@ type OrderMultiReply struct {
 
 func (x *OrderMultiReply) Reset() {
 	*x = OrderMultiReply{}
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[11]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -879,7 +1433,7 @@ func (x *OrderMultiReply) String() string {
 func (*OrderMultiReply) ProtoMessage() {}
 
 func (x *OrderMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[11]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -892,7 +1446,7 @@ func (x *OrderMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrderMultiReply.ProtoReflect.Descriptor instead.
 func (*OrderMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{11}
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *OrderMultiReply) GetData() []*OrderDetailReply {
@@ -920,7 +1474,7 @@ type OrderListReply struct {
 
 func (x *OrderListReply) Reset() {
 	*x = OrderListReply{}
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[12]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -932,7 +1486,7 @@ func (x *OrderListReply) String() string {
 func (*OrderListReply) ProtoMessage() {}
 
 func (x *OrderListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[12]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -945,7 +1499,7 @@ func (x *OrderListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrderListReply.ProtoReflect.Descriptor instead.
 func (*OrderListReply) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{12}
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *OrderListReply) GetData() []*OrderDetailReply {
@@ -993,7 +1547,7 @@ type OneOrderRequest struct {
 
 func (x *OneOrderRequest) Reset() {
 	*x = OneOrderRequest{}
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[13]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1005,7 +1559,7 @@ func (x *OneOrderRequest) String() string {
 func (*OneOrderRequest) ProtoMessage() {}
 
 func (x *OneOrderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[13]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1018,7 +1572,7 @@ func (x *OneOrderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneOrderRequest.ProtoReflect.Descriptor instead.
 func (*OneOrderRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{13}
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *OneOrderRequest) GetId() string {
@@ -1037,7 +1591,7 @@ type MultiOrderRequest struct {
 
 func (x *MultiOrderRequest) Reset() {
 	*x = MultiOrderRequest{}
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[14]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1049,7 +1603,7 @@ func (x *MultiOrderRequest) String() string {
 func (*MultiOrderRequest) ProtoMessage() {}
 
 func (x *MultiOrderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[14]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1062,7 +1616,7 @@ func (x *MultiOrderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiOrderRequest.ProtoReflect.Descriptor instead.
 func (*MultiOrderRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{14}
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *MultiOrderRequest) GetIds() []string {
@@ -1102,7 +1656,7 @@ type RefundDetailReply struct {
 
 func (x *RefundDetailReply) Reset() {
 	*x = RefundDetailReply{}
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[15]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1114,7 +1668,7 @@ func (x *RefundDetailReply) String() string {
 func (*RefundDetailReply) ProtoMessage() {}
 
 func (x *RefundDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[15]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1127,7 +1681,7 @@ func (x *RefundDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RefundDetailReply.ProtoReflect.Descriptor instead.
 func (*RefundDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{15}
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *RefundDetailReply) GetId() string {
@@ -1216,7 +1770,7 @@ type RefundMultiReply struct {
 
 func (x *RefundMultiReply) Reset() {
 	*x = RefundMultiReply{}
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[16]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1228,7 +1782,7 @@ func (x *RefundMultiReply) String() string {
 func (*RefundMultiReply) ProtoMessage() {}
 
 func (x *RefundMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[16]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1241,7 +1795,7 @@ func (x *RefundMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RefundMultiReply.ProtoReflect.Descriptor instead.
 func (*RefundMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{16}
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *RefundMultiReply) GetData() []*RefundDetailReply {
@@ -1269,7 +1823,7 @@ type RefundListReply struct {
 
 func (x *RefundListReply) Reset() {
 	*x = RefundListReply{}
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[17]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1281,7 +1835,7 @@ func (x *RefundListReply) String() string {
 func (*RefundListReply) ProtoMessage() {}
 
 func (x *RefundListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[17]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1294,7 +1848,7 @@ func (x *RefundListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RefundListReply.ProtoReflect.Descriptor instead.
 func (*RefundListReply) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{17}
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *RefundListReply) GetData() []*RefundDetailReply {
@@ -1342,7 +1896,7 @@ type OneRefundRequest struct {
 
 func (x *OneRefundRequest) Reset() {
 	*x = OneRefundRequest{}
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[18]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1354,7 +1908,7 @@ func (x *OneRefundRequest) String() string {
 func (*OneRefundRequest) ProtoMessage() {}
 
 func (x *OneRefundRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[18]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1367,7 +1921,7 @@ func (x *OneRefundRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneRefundRequest.ProtoReflect.Descriptor instead.
 func (*OneRefundRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{18}
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *OneRefundRequest) GetId() string {
@@ -1386,7 +1940,7 @@ type MultiRefundRequest struct {
 
 func (x *MultiRefundRequest) Reset() {
 	*x = MultiRefundRequest{}
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[19]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1398,7 +1952,7 @@ func (x *MultiRefundRequest) String() string {
 func (*MultiRefundRequest) ProtoMessage() {}
 
 func (x *MultiRefundRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[19]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1411,10 +1965,287 @@ func (x *MultiRefundRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiRefundRequest.ProtoReflect.Descriptor instead.
 func (*MultiRefundRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{19}
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *MultiRefundRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+type StatementDetailReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StatementDetailReply) Reset() {
+	*x = StatementDetailReply{}
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StatementDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StatementDetailReply) ProtoMessage() {}
+
+func (x *StatementDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StatementDetailReply.ProtoReflect.Descriptor instead.
+func (*StatementDetailReply) Descriptor() ([]byte, []int) {
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *StatementDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *StatementDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *StatementDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+type StatementMultiReply struct {
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	Data          []*StatementDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StatementMultiReply) Reset() {
+	*x = StatementMultiReply{}
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StatementMultiReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StatementMultiReply) ProtoMessage() {}
+
+func (x *StatementMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StatementMultiReply.ProtoReflect.Descriptor instead.
+func (*StatementMultiReply) Descriptor() ([]byte, []int) {
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *StatementMultiReply) GetData() []*StatementDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+type StatementListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*StatementDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StatementListReply) Reset() {
+	*x = StatementListReply{}
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StatementListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StatementListReply) ProtoMessage() {}
+
+func (x *StatementListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StatementListReply.ProtoReflect.Descriptor instead.
+func (*StatementListReply) Descriptor() ([]byte, []int) {
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *StatementListReply) GetData() []*StatementDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *StatementListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *StatementListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *StatementListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *StatementListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneStatementRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneStatementRequest) Reset() {
+	*x = OneStatementRequest{}
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneStatementRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneStatementRequest) ProtoMessage() {}
+
+func (x *OneStatementRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneStatementRequest.ProtoReflect.Descriptor instead.
+func (*OneStatementRequest) Descriptor() ([]byte, []int) {
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *OneStatementRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type MultiStatementRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiStatementRequest) Reset() {
+	*x = MultiStatementRequest{}
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiStatementRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiStatementRequest) ProtoMessage() {}
+
+func (x *MultiStatementRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiStatementRequest.ProtoReflect.Descriptor instead.
+func (*MultiStatementRequest) Descriptor() ([]byte, []int) {
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *MultiStatementRequest) GetIds() []string {
 	if x != nil {
 		return x.Ids
 	}
@@ -1459,7 +2290,7 @@ type SubscriptionDetailReply struct {
 
 func (x *SubscriptionDetailReply) Reset() {
 	*x = SubscriptionDetailReply{}
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[20]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1471,7 +2302,7 @@ func (x *SubscriptionDetailReply) String() string {
 func (*SubscriptionDetailReply) ProtoMessage() {}
 
 func (x *SubscriptionDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[20]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1484,7 +2315,7 @@ func (x *SubscriptionDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubscriptionDetailReply.ProtoReflect.Descriptor instead.
 func (*SubscriptionDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{20}
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *SubscriptionDetailReply) GetId() string {
@@ -1601,7 +2432,7 @@ type SubscriptionMultiReply struct {
 
 func (x *SubscriptionMultiReply) Reset() {
 	*x = SubscriptionMultiReply{}
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[21]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1613,7 +2444,7 @@ func (x *SubscriptionMultiReply) String() string {
 func (*SubscriptionMultiReply) ProtoMessage() {}
 
 func (x *SubscriptionMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[21]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1626,7 +2457,7 @@ func (x *SubscriptionMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubscriptionMultiReply.ProtoReflect.Descriptor instead.
 func (*SubscriptionMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{21}
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *SubscriptionMultiReply) GetData() []*SubscriptionDetailReply {
@@ -1654,7 +2485,7 @@ type SubscriptionListReply struct {
 
 func (x *SubscriptionListReply) Reset() {
 	*x = SubscriptionListReply{}
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[22]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1666,7 +2497,7 @@ func (x *SubscriptionListReply) String() string {
 func (*SubscriptionListReply) ProtoMessage() {}
 
 func (x *SubscriptionListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[22]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1679,7 +2510,7 @@ func (x *SubscriptionListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubscriptionListReply.ProtoReflect.Descriptor instead.
 func (*SubscriptionListReply) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{22}
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *SubscriptionListReply) GetData() []*SubscriptionDetailReply {
@@ -1727,7 +2558,7 @@ type OneSubscriptionRequest struct {
 
 func (x *OneSubscriptionRequest) Reset() {
 	*x = OneSubscriptionRequest{}
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[23]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1739,7 +2570,7 @@ func (x *OneSubscriptionRequest) String() string {
 func (*OneSubscriptionRequest) ProtoMessage() {}
 
 func (x *OneSubscriptionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[23]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1752,7 +2583,7 @@ func (x *OneSubscriptionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneSubscriptionRequest.ProtoReflect.Descriptor instead.
 func (*OneSubscriptionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{23}
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *OneSubscriptionRequest) GetId() string {
@@ -1771,7 +2602,7 @@ type MultiSubscriptionRequest struct {
 
 func (x *MultiSubscriptionRequest) Reset() {
 	*x = MultiSubscriptionRequest{}
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[24]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1783,7 +2614,7 @@ func (x *MultiSubscriptionRequest) String() string {
 func (*MultiSubscriptionRequest) ProtoMessage() {}
 
 func (x *MultiSubscriptionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[24]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1796,7 +2627,7 @@ func (x *MultiSubscriptionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiSubscriptionRequest.ProtoReflect.Descriptor instead.
 func (*MultiSubscriptionRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{24}
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *MultiSubscriptionRequest) GetIds() []string {
@@ -1820,7 +2651,7 @@ type TradeAttemptDetailReply struct {
 
 func (x *TradeAttemptDetailReply) Reset() {
 	*x = TradeAttemptDetailReply{}
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[25]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1832,7 +2663,7 @@ func (x *TradeAttemptDetailReply) String() string {
 func (*TradeAttemptDetailReply) ProtoMessage() {}
 
 func (x *TradeAttemptDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[25]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1845,7 +2676,7 @@ func (x *TradeAttemptDetailReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TradeAttemptDetailReply.ProtoReflect.Descriptor instead.
 func (*TradeAttemptDetailReply) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{25}
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *TradeAttemptDetailReply) GetId() string {
@@ -1878,7 +2709,7 @@ type TradeAttemptMultiReply struct {
 
 func (x *TradeAttemptMultiReply) Reset() {
 	*x = TradeAttemptMultiReply{}
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[26]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1890,7 +2721,7 @@ func (x *TradeAttemptMultiReply) String() string {
 func (*TradeAttemptMultiReply) ProtoMessage() {}
 
 func (x *TradeAttemptMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[26]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1903,7 +2734,7 @@ func (x *TradeAttemptMultiReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TradeAttemptMultiReply.ProtoReflect.Descriptor instead.
 func (*TradeAttemptMultiReply) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{26}
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *TradeAttemptMultiReply) GetData() []*TradeAttemptDetailReply {
@@ -1931,7 +2762,7 @@ type TradeAttemptListReply struct {
 
 func (x *TradeAttemptListReply) Reset() {
 	*x = TradeAttemptListReply{}
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[27]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1943,7 +2774,7 @@ func (x *TradeAttemptListReply) String() string {
 func (*TradeAttemptListReply) ProtoMessage() {}
 
 func (x *TradeAttemptListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[27]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1956,7 +2787,7 @@ func (x *TradeAttemptListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TradeAttemptListReply.ProtoReflect.Descriptor instead.
 func (*TradeAttemptListReply) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{27}
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *TradeAttemptListReply) GetData() []*TradeAttemptDetailReply {
@@ -2004,7 +2835,7 @@ type OneTradeAttemptRequest struct {
 
 func (x *OneTradeAttemptRequest) Reset() {
 	*x = OneTradeAttemptRequest{}
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[28]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2016,7 +2847,7 @@ func (x *OneTradeAttemptRequest) String() string {
 func (*OneTradeAttemptRequest) ProtoMessage() {}
 
 func (x *OneTradeAttemptRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[28]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2029,7 +2860,7 @@ func (x *OneTradeAttemptRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OneTradeAttemptRequest.ProtoReflect.Descriptor instead.
 func (*OneTradeAttemptRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{28}
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *OneTradeAttemptRequest) GetId() string {
@@ -2048,7 +2879,7 @@ type MultiTradeAttemptRequest struct {
 
 func (x *MultiTradeAttemptRequest) Reset() {
 	*x = MultiTradeAttemptRequest{}
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[29]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2060,7 +2891,7 @@ func (x *MultiTradeAttemptRequest) String() string {
 func (*MultiTradeAttemptRequest) ProtoMessage() {}
 
 func (x *MultiTradeAttemptRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[29]
+	mi := &file_shared_payment_v1_auto_message_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2073,7 +2904,7 @@ func (x *MultiTradeAttemptRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiTradeAttemptRequest.ProtoReflect.Descriptor instead.
 func (*MultiTradeAttemptRequest) Descriptor() ([]byte, []int) {
-	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{29}
+	return file_shared_payment_v1_auto_message_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *MultiTradeAttemptRequest) GetIds() []string {
@@ -2125,6 +2956,50 @@ const file_shared_payment_v1_auto_message_proto_rawDesc = "" +
 	"\x11OneChannelRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"1\n" +
 	"\x13MultiChannelRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"i\n" +
+	"\x15DifferenceDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\"U\n" +
+	"\x14DifferenceMultiReply\x12=\n" +
+	"\x04data\x18\x01 \x03(\v2).api.shared.payment.DifferenceDetailReplyR\x04data\"\xba\x01\n" +
+	"\x13DifferenceListReply\x12=\n" +
+	"\x04data\x18\x01 \x03(\v2).api.shared.payment.DifferenceDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"/\n" +
+	"\x14OneDifferenceRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"4\n" +
+	"\x16MultiDifferenceRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"q\n" +
+	"\x1dDifferenceDecisionDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\"e\n" +
+	"\x1cDifferenceDecisionMultiReply\x12E\n" +
+	"\x04data\x18\x01 \x03(\v21.api.shared.payment.DifferenceDecisionDetailReplyR\x04data\"\xca\x01\n" +
+	"\x1bDifferenceDecisionListReply\x12E\n" +
+	"\x04data\x18\x01 \x03(\v21.api.shared.payment.DifferenceDecisionDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"7\n" +
+	"\x1cOneDifferenceDecisionRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"<\n" +
+	"\x1eMultiDifferenceDecisionRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"g\n" +
 	"\x13FundsDayDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
@@ -2225,6 +3100,28 @@ const file_shared_payment_v1_auto_message_proto_rawDesc = "" +
 	"\x10OneRefundRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"0\n" +
 	"\x12MultiRefundRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"h\n" +
+	"\x14StatementDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\"S\n" +
+	"\x13StatementMultiReply\x12<\n" +
+	"\x04data\x18\x01 \x03(\v2(.api.shared.payment.StatementDetailReplyR\x04data\"\xb8\x01\n" +
+	"\x12StatementListReply\x12<\n" +
+	"\x04data\x18\x01 \x03(\v2(.api.shared.payment.StatementDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\".\n" +
+	"\x13OneStatementRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"3\n" +
+	"\x15MultiStatementRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xea\x03\n" +
 	"\x17SubscriptionDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
@@ -2300,57 +3197,78 @@ func file_shared_payment_v1_auto_message_proto_rawDescGZIP() []byte {
 	return file_shared_payment_v1_auto_message_proto_rawDescData
 }
 
-var file_shared_payment_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 30)
+var file_shared_payment_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 45)
 var file_shared_payment_v1_auto_message_proto_goTypes = []any{
-	(*ChannelDetailReply)(nil),       // 0: api.shared.payment.ChannelDetailReply
-	(*ChannelMultiReply)(nil),        // 1: api.shared.payment.ChannelMultiReply
-	(*ChannelListReply)(nil),         // 2: api.shared.payment.ChannelListReply
-	(*OneChannelRequest)(nil),        // 3: api.shared.payment.OneChannelRequest
-	(*MultiChannelRequest)(nil),      // 4: api.shared.payment.MultiChannelRequest
-	(*FundsDayDetailReply)(nil),      // 5: api.shared.payment.FundsDayDetailReply
-	(*FundsDayMultiReply)(nil),       // 6: api.shared.payment.FundsDayMultiReply
-	(*FundsDayListReply)(nil),        // 7: api.shared.payment.FundsDayListReply
-	(*OneFundsDayRequest)(nil),       // 8: api.shared.payment.OneFundsDayRequest
-	(*MultiFundsDayRequest)(nil),     // 9: api.shared.payment.MultiFundsDayRequest
-	(*OrderDetailReply)(nil),         // 10: api.shared.payment.OrderDetailReply
-	(*OrderMultiReply)(nil),          // 11: api.shared.payment.OrderMultiReply
-	(*OrderListReply)(nil),           // 12: api.shared.payment.OrderListReply
-	(*OneOrderRequest)(nil),          // 13: api.shared.payment.OneOrderRequest
-	(*MultiOrderRequest)(nil),        // 14: api.shared.payment.MultiOrderRequest
-	(*RefundDetailReply)(nil),        // 15: api.shared.payment.RefundDetailReply
-	(*RefundMultiReply)(nil),         // 16: api.shared.payment.RefundMultiReply
-	(*RefundListReply)(nil),          // 17: api.shared.payment.RefundListReply
-	(*OneRefundRequest)(nil),         // 18: api.shared.payment.OneRefundRequest
-	(*MultiRefundRequest)(nil),       // 19: api.shared.payment.MultiRefundRequest
-	(*SubscriptionDetailReply)(nil),  // 20: api.shared.payment.SubscriptionDetailReply
-	(*SubscriptionMultiReply)(nil),   // 21: api.shared.payment.SubscriptionMultiReply
-	(*SubscriptionListReply)(nil),    // 22: api.shared.payment.SubscriptionListReply
-	(*OneSubscriptionRequest)(nil),   // 23: api.shared.payment.OneSubscriptionRequest
-	(*MultiSubscriptionRequest)(nil), // 24: api.shared.payment.MultiSubscriptionRequest
-	(*TradeAttemptDetailReply)(nil),  // 25: api.shared.payment.TradeAttemptDetailReply
-	(*TradeAttemptMultiReply)(nil),   // 26: api.shared.payment.TradeAttemptMultiReply
-	(*TradeAttemptListReply)(nil),    // 27: api.shared.payment.TradeAttemptListReply
-	(*OneTradeAttemptRequest)(nil),   // 28: api.shared.payment.OneTradeAttemptRequest
-	(*MultiTradeAttemptRequest)(nil), // 29: api.shared.payment.MultiTradeAttemptRequest
+	(*ChannelDetailReply)(nil),             // 0: api.shared.payment.ChannelDetailReply
+	(*ChannelMultiReply)(nil),              // 1: api.shared.payment.ChannelMultiReply
+	(*ChannelListReply)(nil),               // 2: api.shared.payment.ChannelListReply
+	(*OneChannelRequest)(nil),              // 3: api.shared.payment.OneChannelRequest
+	(*MultiChannelRequest)(nil),            // 4: api.shared.payment.MultiChannelRequest
+	(*DifferenceDetailReply)(nil),          // 5: api.shared.payment.DifferenceDetailReply
+	(*DifferenceMultiReply)(nil),           // 6: api.shared.payment.DifferenceMultiReply
+	(*DifferenceListReply)(nil),            // 7: api.shared.payment.DifferenceListReply
+	(*OneDifferenceRequest)(nil),           // 8: api.shared.payment.OneDifferenceRequest
+	(*MultiDifferenceRequest)(nil),         // 9: api.shared.payment.MultiDifferenceRequest
+	(*DifferenceDecisionDetailReply)(nil),  // 10: api.shared.payment.DifferenceDecisionDetailReply
+	(*DifferenceDecisionMultiReply)(nil),   // 11: api.shared.payment.DifferenceDecisionMultiReply
+	(*DifferenceDecisionListReply)(nil),    // 12: api.shared.payment.DifferenceDecisionListReply
+	(*OneDifferenceDecisionRequest)(nil),   // 13: api.shared.payment.OneDifferenceDecisionRequest
+	(*MultiDifferenceDecisionRequest)(nil), // 14: api.shared.payment.MultiDifferenceDecisionRequest
+	(*FundsDayDetailReply)(nil),            // 15: api.shared.payment.FundsDayDetailReply
+	(*FundsDayMultiReply)(nil),             // 16: api.shared.payment.FundsDayMultiReply
+	(*FundsDayListReply)(nil),              // 17: api.shared.payment.FundsDayListReply
+	(*OneFundsDayRequest)(nil),             // 18: api.shared.payment.OneFundsDayRequest
+	(*MultiFundsDayRequest)(nil),           // 19: api.shared.payment.MultiFundsDayRequest
+	(*OrderDetailReply)(nil),               // 20: api.shared.payment.OrderDetailReply
+	(*OrderMultiReply)(nil),                // 21: api.shared.payment.OrderMultiReply
+	(*OrderListReply)(nil),                 // 22: api.shared.payment.OrderListReply
+	(*OneOrderRequest)(nil),                // 23: api.shared.payment.OneOrderRequest
+	(*MultiOrderRequest)(nil),              // 24: api.shared.payment.MultiOrderRequest
+	(*RefundDetailReply)(nil),              // 25: api.shared.payment.RefundDetailReply
+	(*RefundMultiReply)(nil),               // 26: api.shared.payment.RefundMultiReply
+	(*RefundListReply)(nil),                // 27: api.shared.payment.RefundListReply
+	(*OneRefundRequest)(nil),               // 28: api.shared.payment.OneRefundRequest
+	(*MultiRefundRequest)(nil),             // 29: api.shared.payment.MultiRefundRequest
+	(*StatementDetailReply)(nil),           // 30: api.shared.payment.StatementDetailReply
+	(*StatementMultiReply)(nil),            // 31: api.shared.payment.StatementMultiReply
+	(*StatementListReply)(nil),             // 32: api.shared.payment.StatementListReply
+	(*OneStatementRequest)(nil),            // 33: api.shared.payment.OneStatementRequest
+	(*MultiStatementRequest)(nil),          // 34: api.shared.payment.MultiStatementRequest
+	(*SubscriptionDetailReply)(nil),        // 35: api.shared.payment.SubscriptionDetailReply
+	(*SubscriptionMultiReply)(nil),         // 36: api.shared.payment.SubscriptionMultiReply
+	(*SubscriptionListReply)(nil),          // 37: api.shared.payment.SubscriptionListReply
+	(*OneSubscriptionRequest)(nil),         // 38: api.shared.payment.OneSubscriptionRequest
+	(*MultiSubscriptionRequest)(nil),       // 39: api.shared.payment.MultiSubscriptionRequest
+	(*TradeAttemptDetailReply)(nil),        // 40: api.shared.payment.TradeAttemptDetailReply
+	(*TradeAttemptMultiReply)(nil),         // 41: api.shared.payment.TradeAttemptMultiReply
+	(*TradeAttemptListReply)(nil),          // 42: api.shared.payment.TradeAttemptListReply
+	(*OneTradeAttemptRequest)(nil),         // 43: api.shared.payment.OneTradeAttemptRequest
+	(*MultiTradeAttemptRequest)(nil),       // 44: api.shared.payment.MultiTradeAttemptRequest
 }
 var file_shared_payment_v1_auto_message_proto_depIdxs = []int32{
 	0,  // 0: api.shared.payment.ChannelMultiReply.data:type_name -> api.shared.payment.ChannelDetailReply
 	0,  // 1: api.shared.payment.ChannelListReply.data:type_name -> api.shared.payment.ChannelDetailReply
-	5,  // 2: api.shared.payment.FundsDayMultiReply.data:type_name -> api.shared.payment.FundsDayDetailReply
-	5,  // 3: api.shared.payment.FundsDayListReply.data:type_name -> api.shared.payment.FundsDayDetailReply
-	10, // 4: api.shared.payment.OrderMultiReply.data:type_name -> api.shared.payment.OrderDetailReply
-	10, // 5: api.shared.payment.OrderListReply.data:type_name -> api.shared.payment.OrderDetailReply
-	15, // 6: api.shared.payment.RefundMultiReply.data:type_name -> api.shared.payment.RefundDetailReply
-	15, // 7: api.shared.payment.RefundListReply.data:type_name -> api.shared.payment.RefundDetailReply
-	20, // 8: api.shared.payment.SubscriptionMultiReply.data:type_name -> api.shared.payment.SubscriptionDetailReply
-	20, // 9: api.shared.payment.SubscriptionListReply.data:type_name -> api.shared.payment.SubscriptionDetailReply
-	25, // 10: api.shared.payment.TradeAttemptMultiReply.data:type_name -> api.shared.payment.TradeAttemptDetailReply
-	25, // 11: api.shared.payment.TradeAttemptListReply.data:type_name -> api.shared.payment.TradeAttemptDetailReply
-	12, // [12:12] is the sub-list for method output_type
-	12, // [12:12] is the sub-list for method input_type
-	12, // [12:12] is the sub-list for extension type_name
-	12, // [12:12] is the sub-list for extension extendee
-	0,  // [0:12] is the sub-list for field type_name
+	5,  // 2: api.shared.payment.DifferenceMultiReply.data:type_name -> api.shared.payment.DifferenceDetailReply
+	5,  // 3: api.shared.payment.DifferenceListReply.data:type_name -> api.shared.payment.DifferenceDetailReply
+	10, // 4: api.shared.payment.DifferenceDecisionMultiReply.data:type_name -> api.shared.payment.DifferenceDecisionDetailReply
+	10, // 5: api.shared.payment.DifferenceDecisionListReply.data:type_name -> api.shared.payment.DifferenceDecisionDetailReply
+	15, // 6: api.shared.payment.FundsDayMultiReply.data:type_name -> api.shared.payment.FundsDayDetailReply
+	15, // 7: api.shared.payment.FundsDayListReply.data:type_name -> api.shared.payment.FundsDayDetailReply
+	20, // 8: api.shared.payment.OrderMultiReply.data:type_name -> api.shared.payment.OrderDetailReply
+	20, // 9: api.shared.payment.OrderListReply.data:type_name -> api.shared.payment.OrderDetailReply
+	25, // 10: api.shared.payment.RefundMultiReply.data:type_name -> api.shared.payment.RefundDetailReply
+	25, // 11: api.shared.payment.RefundListReply.data:type_name -> api.shared.payment.RefundDetailReply
+	30, // 12: api.shared.payment.StatementMultiReply.data:type_name -> api.shared.payment.StatementDetailReply
+	30, // 13: api.shared.payment.StatementListReply.data:type_name -> api.shared.payment.StatementDetailReply
+	35, // 14: api.shared.payment.SubscriptionMultiReply.data:type_name -> api.shared.payment.SubscriptionDetailReply
+	35, // 15: api.shared.payment.SubscriptionListReply.data:type_name -> api.shared.payment.SubscriptionDetailReply
+	40, // 16: api.shared.payment.TradeAttemptMultiReply.data:type_name -> api.shared.payment.TradeAttemptDetailReply
+	40, // 17: api.shared.payment.TradeAttemptListReply.data:type_name -> api.shared.payment.TradeAttemptDetailReply
+	18, // [18:18] is the sub-list for method output_type
+	18, // [18:18] is the sub-list for method input_type
+	18, // [18:18] is the sub-list for extension type_name
+	18, // [18:18] is the sub-list for extension extendee
+	0,  // [0:18] is the sub-list for field type_name
 }
 
 func init() { file_shared_payment_v1_auto_message_proto_init() }
@@ -2359,16 +3277,16 @@ func file_shared_payment_v1_auto_message_proto_init() {
 		return
 	}
 	file_shared_payment_v1_auto_message_proto_msgTypes[0].OneofWrappers = []any{}
-	file_shared_payment_v1_auto_message_proto_msgTypes[10].OneofWrappers = []any{}
-	file_shared_payment_v1_auto_message_proto_msgTypes[15].OneofWrappers = []any{}
 	file_shared_payment_v1_auto_message_proto_msgTypes[20].OneofWrappers = []any{}
+	file_shared_payment_v1_auto_message_proto_msgTypes[25].OneofWrappers = []any{}
+	file_shared_payment_v1_auto_message_proto_msgTypes[35].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_payment_v1_auto_message_proto_rawDesc), len(file_shared_payment_v1_auto_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   30,
+			NumMessages:   45,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

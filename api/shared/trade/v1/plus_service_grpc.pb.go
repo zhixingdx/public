@@ -19,24 +19,36 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SharedTradeManagePlus_CreateQuote_FullMethodName        = "/api.shared.trade.SharedTradeManagePlus/CreateQuote"
-	SharedTradeManagePlus_GetQuote_FullMethodName           = "/api.shared.trade.SharedTradeManagePlus/GetQuote"
-	SharedTradeManagePlus_ConfirmQuote_FullMethodName       = "/api.shared.trade.SharedTradeManagePlus/ConfirmQuote"
-	SharedTradeManagePlus_ListMyOrders_FullMethodName       = "/api.shared.trade.SharedTradeManagePlus/ListMyOrders"
-	SharedTradeManagePlus_GetMyOrder_FullMethodName         = "/api.shared.trade.SharedTradeManagePlus/GetMyOrder"
-	SharedTradeManagePlus_ListPurchaseOrders_FullMethodName = "/api.shared.trade.SharedTradeManagePlus/ListPurchaseOrders"
-	SharedTradeManagePlus_GetPurchaseOrder_FullMethodName   = "/api.shared.trade.SharedTradeManagePlus/GetPurchaseOrder"
-	SharedTradeManagePlus_StartPayment_FullMethodName       = "/api.shared.trade.SharedTradeManagePlus/StartPayment"
-	SharedTradeManagePlus_GetPayment_FullMethodName         = "/api.shared.trade.SharedTradeManagePlus/GetPayment"
-	SharedTradeManagePlus_ResumePayment_FullMethodName      = "/api.shared.trade.SharedTradeManagePlus/ResumePayment"
-	SharedTradeManagePlus_CancelOrder_FullMethodName        = "/api.shared.trade.SharedTradeManagePlus/CancelOrder"
-	SharedTradeManagePlus_AcceptDelivery_FullMethodName     = "/api.shared.trade.SharedTradeManagePlus/AcceptDelivery"
-	SharedTradeManagePlus_GetShopGate_FullMethodName        = "/api.shared.trade.SharedTradeManagePlus/GetShopGate"
-	SharedTradeManagePlus_SetShopGate_FullMethodName        = "/api.shared.trade.SharedTradeManagePlus/SetShopGate"
-	SharedTradeManagePlus_ListSalesOrders_FullMethodName    = "/api.shared.trade.SharedTradeManagePlus/ListSalesOrders"
-	SharedTradeManagePlus_GetSalesOrder_FullMethodName      = "/api.shared.trade.SharedTradeManagePlus/GetSalesOrder"
-	SharedTradeManagePlus_StartDelivery_FullMethodName      = "/api.shared.trade.SharedTradeManagePlus/StartDelivery"
-	SharedTradeManagePlus_SubmitDelivery_FullMethodName     = "/api.shared.trade.SharedTradeManagePlus/SubmitDelivery"
+	SharedTradeManagePlus_CreateQuote_FullMethodName          = "/api.shared.trade.SharedTradeManagePlus/CreateQuote"
+	SharedTradeManagePlus_GetQuote_FullMethodName             = "/api.shared.trade.SharedTradeManagePlus/GetQuote"
+	SharedTradeManagePlus_ConfirmQuote_FullMethodName         = "/api.shared.trade.SharedTradeManagePlus/ConfirmQuote"
+	SharedTradeManagePlus_ListMyOrders_FullMethodName         = "/api.shared.trade.SharedTradeManagePlus/ListMyOrders"
+	SharedTradeManagePlus_GetMyOrder_FullMethodName           = "/api.shared.trade.SharedTradeManagePlus/GetMyOrder"
+	SharedTradeManagePlus_ListPurchaseOrders_FullMethodName   = "/api.shared.trade.SharedTradeManagePlus/ListPurchaseOrders"
+	SharedTradeManagePlus_GetPurchaseOrder_FullMethodName     = "/api.shared.trade.SharedTradeManagePlus/GetPurchaseOrder"
+	SharedTradeManagePlus_StartPayment_FullMethodName         = "/api.shared.trade.SharedTradeManagePlus/StartPayment"
+	SharedTradeManagePlus_GetPayment_FullMethodName           = "/api.shared.trade.SharedTradeManagePlus/GetPayment"
+	SharedTradeManagePlus_ResumePayment_FullMethodName        = "/api.shared.trade.SharedTradeManagePlus/ResumePayment"
+	SharedTradeManagePlus_CancelOrder_FullMethodName          = "/api.shared.trade.SharedTradeManagePlus/CancelOrder"
+	SharedTradeManagePlus_AcceptDelivery_FullMethodName       = "/api.shared.trade.SharedTradeManagePlus/AcceptDelivery"
+	SharedTradeManagePlus_GetShopGate_FullMethodName          = "/api.shared.trade.SharedTradeManagePlus/GetShopGate"
+	SharedTradeManagePlus_SetShopGate_FullMethodName          = "/api.shared.trade.SharedTradeManagePlus/SetShopGate"
+	SharedTradeManagePlus_ListSalesOrders_FullMethodName      = "/api.shared.trade.SharedTradeManagePlus/ListSalesOrders"
+	SharedTradeManagePlus_GetSalesOrder_FullMethodName        = "/api.shared.trade.SharedTradeManagePlus/GetSalesOrder"
+	SharedTradeManagePlus_StartDelivery_FullMethodName        = "/api.shared.trade.SharedTradeManagePlus/StartDelivery"
+	SharedTradeManagePlus_SubmitDelivery_FullMethodName       = "/api.shared.trade.SharedTradeManagePlus/SubmitDelivery"
+	SharedTradeManagePlus_RequestAfterSale_FullMethodName     = "/api.shared.trade.SharedTradeManagePlus/RequestAfterSale"
+	SharedTradeManagePlus_WithdrawAfterSale_FullMethodName    = "/api.shared.trade.SharedTradeManagePlus/WithdrawAfterSale"
+	SharedTradeManagePlus_GetPurchaseAfterSale_FullMethodName = "/api.shared.trade.SharedTradeManagePlus/GetPurchaseAfterSale"
+	SharedTradeManagePlus_ListAfterSales_FullMethodName       = "/api.shared.trade.SharedTradeManagePlus/ListAfterSales"
+	SharedTradeManagePlus_GetSalesAfterSale_FullMethodName    = "/api.shared.trade.SharedTradeManagePlus/GetSalesAfterSale"
+	SharedTradeManagePlus_RecordAfterSale_FullMethodName      = "/api.shared.trade.SharedTradeManagePlus/RecordAfterSale"
+	SharedTradeManagePlus_ReviewAfterSale_FullMethodName      = "/api.shared.trade.SharedTradeManagePlus/ReviewAfterSale"
+	SharedTradeManagePlus_ListIssues_FullMethodName           = "/api.shared.trade.SharedTradeManagePlus/ListIssues"
+	SharedTradeManagePlus_GetIssue_FullMethodName             = "/api.shared.trade.SharedTradeManagePlus/GetIssue"
+	SharedTradeManagePlus_ReviewIssue_FullMethodName          = "/api.shared.trade.SharedTradeManagePlus/ReviewIssue"
+	SharedTradeManagePlus_ListChecks_FullMethodName           = "/api.shared.trade.SharedTradeManagePlus/ListChecks"
+	SharedTradeManagePlus_RecheckDay_FullMethodName           = "/api.shared.trade.SharedTradeManagePlus/RecheckDay"
 )
 
 // SharedTradeManagePlusClient is the client API for SharedTradeManagePlus service.
@@ -79,6 +91,30 @@ type SharedTradeManagePlusClient interface {
 	StartDelivery(ctx context.Context, in *DeliveryRequest, opts ...grpc.CallOption) (*DeliveryView, error)
 	// 提交本行交付凭证
 	SubmitDelivery(ctx context.Context, in *SubmitDeliveryRequest, opts ...grpc.CallOption) (*DeliveryView, error)
+	// 按订单行申请售后
+	RequestAfterSale(ctx context.Context, in *RequestAfterSaleRequest, opts ...grpc.CallOption) (*CaseView, error)
+	// 撤回本人申请
+	WithdrawAfterSale(ctx context.Context, in *WithdrawAfterSaleRequest, opts ...grpc.CallOption) (*CaseView, error)
+	// 查询原单售后进度
+	GetPurchaseAfterSale(ctx context.Context, in *AfterSaleKey, opts ...grpc.CallOption) (*CaseView, error)
+	// 查询店铺售后
+	ListAfterSales(ctx context.Context, in *ListAfterSalesRequest, opts ...grpc.CallOption) (*CasePage, error)
+	// 读取店铺售后明细
+	GetSalesAfterSale(ctx context.Context, in *AfterSaleKey, opts ...grpc.CallOption) (*CaseView, error)
+	// 在自助期限外按客户凭据代录售后
+	RecordAfterSale(ctx context.Context, in *RecordAfterSaleRequest, opts ...grpc.CallOption) (*CaseView, error)
+	// 独立复核售后与服务处置
+	ReviewAfterSale(ctx context.Context, in *ReviewAfterSaleRequest, opts ...grpc.CallOption) (*CaseView, error)
+	// 列出店铺待处置问题
+	ListIssues(ctx context.Context, in *ListIssuesRequest, opts ...grpc.CallOption) (*IssuePage, error)
+	// 查询异常原单和核验凭据
+	GetIssue(ctx context.Context, in *IssueKey, opts ...grpc.CallOption) (*IssueView, error)
+	// 审核异常或请求复核原始事实
+	ReviewIssue(ctx context.Context, in *ReviewIssueRequest, opts ...grpc.CallOption) (*IssueView, error)
+	// 查询按日核对历史
+	ListChecks(ctx context.Context, in *ListChecksRequest, opts ...grpc.CallOption) (*CheckPage, error)
+	// 发起店铺单日重核
+	RecheckDay(ctx context.Context, in *RecheckDayRequest, opts ...grpc.CallOption) (*CheckView, error)
 }
 
 type sharedTradeManagePlusClient struct {
@@ -269,6 +305,126 @@ func (c *sharedTradeManagePlusClient) SubmitDelivery(ctx context.Context, in *Su
 	return out, nil
 }
 
+func (c *sharedTradeManagePlusClient) RequestAfterSale(ctx context.Context, in *RequestAfterSaleRequest, opts ...grpc.CallOption) (*CaseView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CaseView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_RequestAfterSale_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) WithdrawAfterSale(ctx context.Context, in *WithdrawAfterSaleRequest, opts ...grpc.CallOption) (*CaseView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CaseView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_WithdrawAfterSale_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) GetPurchaseAfterSale(ctx context.Context, in *AfterSaleKey, opts ...grpc.CallOption) (*CaseView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CaseView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_GetPurchaseAfterSale_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) ListAfterSales(ctx context.Context, in *ListAfterSalesRequest, opts ...grpc.CallOption) (*CasePage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CasePage)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_ListAfterSales_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) GetSalesAfterSale(ctx context.Context, in *AfterSaleKey, opts ...grpc.CallOption) (*CaseView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CaseView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_GetSalesAfterSale_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) RecordAfterSale(ctx context.Context, in *RecordAfterSaleRequest, opts ...grpc.CallOption) (*CaseView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CaseView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_RecordAfterSale_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) ReviewAfterSale(ctx context.Context, in *ReviewAfterSaleRequest, opts ...grpc.CallOption) (*CaseView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CaseView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_ReviewAfterSale_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) ListIssues(ctx context.Context, in *ListIssuesRequest, opts ...grpc.CallOption) (*IssuePage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IssuePage)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_ListIssues_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) GetIssue(ctx context.Context, in *IssueKey, opts ...grpc.CallOption) (*IssueView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IssueView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_GetIssue_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) ReviewIssue(ctx context.Context, in *ReviewIssueRequest, opts ...grpc.CallOption) (*IssueView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IssueView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_ReviewIssue_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) ListChecks(ctx context.Context, in *ListChecksRequest, opts ...grpc.CallOption) (*CheckPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CheckPage)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_ListChecks_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) RecheckDay(ctx context.Context, in *RecheckDayRequest, opts ...grpc.CallOption) (*CheckView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CheckView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_RecheckDay_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedTradeManagePlusServer is the server API for SharedTradeManagePlus service.
 // All implementations must embed UnimplementedSharedTradeManagePlusServer
 // for forward compatibility.
@@ -309,6 +465,30 @@ type SharedTradeManagePlusServer interface {
 	StartDelivery(context.Context, *DeliveryRequest) (*DeliveryView, error)
 	// 提交本行交付凭证
 	SubmitDelivery(context.Context, *SubmitDeliveryRequest) (*DeliveryView, error)
+	// 按订单行申请售后
+	RequestAfterSale(context.Context, *RequestAfterSaleRequest) (*CaseView, error)
+	// 撤回本人申请
+	WithdrawAfterSale(context.Context, *WithdrawAfterSaleRequest) (*CaseView, error)
+	// 查询原单售后进度
+	GetPurchaseAfterSale(context.Context, *AfterSaleKey) (*CaseView, error)
+	// 查询店铺售后
+	ListAfterSales(context.Context, *ListAfterSalesRequest) (*CasePage, error)
+	// 读取店铺售后明细
+	GetSalesAfterSale(context.Context, *AfterSaleKey) (*CaseView, error)
+	// 在自助期限外按客户凭据代录售后
+	RecordAfterSale(context.Context, *RecordAfterSaleRequest) (*CaseView, error)
+	// 独立复核售后与服务处置
+	ReviewAfterSale(context.Context, *ReviewAfterSaleRequest) (*CaseView, error)
+	// 列出店铺待处置问题
+	ListIssues(context.Context, *ListIssuesRequest) (*IssuePage, error)
+	// 查询异常原单和核验凭据
+	GetIssue(context.Context, *IssueKey) (*IssueView, error)
+	// 审核异常或请求复核原始事实
+	ReviewIssue(context.Context, *ReviewIssueRequest) (*IssueView, error)
+	// 查询按日核对历史
+	ListChecks(context.Context, *ListChecksRequest) (*CheckPage, error)
+	// 发起店铺单日重核
+	RecheckDay(context.Context, *RecheckDayRequest) (*CheckView, error)
 	mustEmbedUnimplementedSharedTradeManagePlusServer()
 }
 
@@ -372,6 +552,42 @@ func (UnimplementedSharedTradeManagePlusServer) StartDelivery(context.Context, *
 }
 func (UnimplementedSharedTradeManagePlusServer) SubmitDelivery(context.Context, *SubmitDeliveryRequest) (*DeliveryView, error) {
 	return nil, status.Error(codes.Unimplemented, "method SubmitDelivery not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) RequestAfterSale(context.Context, *RequestAfterSaleRequest) (*CaseView, error) {
+	return nil, status.Error(codes.Unimplemented, "method RequestAfterSale not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) WithdrawAfterSale(context.Context, *WithdrawAfterSaleRequest) (*CaseView, error) {
+	return nil, status.Error(codes.Unimplemented, "method WithdrawAfterSale not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) GetPurchaseAfterSale(context.Context, *AfterSaleKey) (*CaseView, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetPurchaseAfterSale not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) ListAfterSales(context.Context, *ListAfterSalesRequest) (*CasePage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListAfterSales not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) GetSalesAfterSale(context.Context, *AfterSaleKey) (*CaseView, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetSalesAfterSale not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) RecordAfterSale(context.Context, *RecordAfterSaleRequest) (*CaseView, error) {
+	return nil, status.Error(codes.Unimplemented, "method RecordAfterSale not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) ReviewAfterSale(context.Context, *ReviewAfterSaleRequest) (*CaseView, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReviewAfterSale not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) ListIssues(context.Context, *ListIssuesRequest) (*IssuePage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListIssues not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) GetIssue(context.Context, *IssueKey) (*IssueView, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetIssue not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) ReviewIssue(context.Context, *ReviewIssueRequest) (*IssueView, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReviewIssue not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) ListChecks(context.Context, *ListChecksRequest) (*CheckPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListChecks not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) RecheckDay(context.Context, *RecheckDayRequest) (*CheckView, error) {
+	return nil, status.Error(codes.Unimplemented, "method RecheckDay not implemented")
 }
 func (UnimplementedSharedTradeManagePlusServer) mustEmbedUnimplementedSharedTradeManagePlusServer() {}
 func (UnimplementedSharedTradeManagePlusServer) testEmbeddedByValue()                               {}
@@ -718,6 +934,222 @@ func _SharedTradeManagePlus_SubmitDelivery_Handler(srv interface{}, ctx context.
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedTradeManagePlus_RequestAfterSale_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RequestAfterSaleRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).RequestAfterSale(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_RequestAfterSale_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).RequestAfterSale(ctx, req.(*RequestAfterSaleRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_WithdrawAfterSale_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(WithdrawAfterSaleRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).WithdrawAfterSale(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_WithdrawAfterSale_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).WithdrawAfterSale(ctx, req.(*WithdrawAfterSaleRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_GetPurchaseAfterSale_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AfterSaleKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).GetPurchaseAfterSale(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_GetPurchaseAfterSale_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).GetPurchaseAfterSale(ctx, req.(*AfterSaleKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_ListAfterSales_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAfterSalesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).ListAfterSales(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_ListAfterSales_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).ListAfterSales(ctx, req.(*ListAfterSalesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_GetSalesAfterSale_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AfterSaleKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).GetSalesAfterSale(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_GetSalesAfterSale_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).GetSalesAfterSale(ctx, req.(*AfterSaleKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_RecordAfterSale_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RecordAfterSaleRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).RecordAfterSale(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_RecordAfterSale_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).RecordAfterSale(ctx, req.(*RecordAfterSaleRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_ReviewAfterSale_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReviewAfterSaleRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).ReviewAfterSale(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_ReviewAfterSale_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).ReviewAfterSale(ctx, req.(*ReviewAfterSaleRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_ListIssues_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListIssuesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).ListIssues(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_ListIssues_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).ListIssues(ctx, req.(*ListIssuesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_GetIssue_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IssueKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).GetIssue(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_GetIssue_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).GetIssue(ctx, req.(*IssueKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_ReviewIssue_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReviewIssueRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).ReviewIssue(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_ReviewIssue_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).ReviewIssue(ctx, req.(*ReviewIssueRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_ListChecks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListChecksRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).ListChecks(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_ListChecks_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).ListChecks(ctx, req.(*ListChecksRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_RecheckDay_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RecheckDayRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).RecheckDay(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_RecheckDay_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).RecheckDay(ctx, req.(*RecheckDayRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedTradeManagePlus_ServiceDesc is the grpc.ServiceDesc for SharedTradeManagePlus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -796,6 +1228,54 @@ var SharedTradeManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SubmitDelivery",
 			Handler:    _SharedTradeManagePlus_SubmitDelivery_Handler,
+		},
+		{
+			MethodName: "RequestAfterSale",
+			Handler:    _SharedTradeManagePlus_RequestAfterSale_Handler,
+		},
+		{
+			MethodName: "WithdrawAfterSale",
+			Handler:    _SharedTradeManagePlus_WithdrawAfterSale_Handler,
+		},
+		{
+			MethodName: "GetPurchaseAfterSale",
+			Handler:    _SharedTradeManagePlus_GetPurchaseAfterSale_Handler,
+		},
+		{
+			MethodName: "ListAfterSales",
+			Handler:    _SharedTradeManagePlus_ListAfterSales_Handler,
+		},
+		{
+			MethodName: "GetSalesAfterSale",
+			Handler:    _SharedTradeManagePlus_GetSalesAfterSale_Handler,
+		},
+		{
+			MethodName: "RecordAfterSale",
+			Handler:    _SharedTradeManagePlus_RecordAfterSale_Handler,
+		},
+		{
+			MethodName: "ReviewAfterSale",
+			Handler:    _SharedTradeManagePlus_ReviewAfterSale_Handler,
+		},
+		{
+			MethodName: "ListIssues",
+			Handler:    _SharedTradeManagePlus_ListIssues_Handler,
+		},
+		{
+			MethodName: "GetIssue",
+			Handler:    _SharedTradeManagePlus_GetIssue_Handler,
+		},
+		{
+			MethodName: "ReviewIssue",
+			Handler:    _SharedTradeManagePlus_ReviewIssue_Handler,
+		},
+		{
+			MethodName: "ListChecks",
+			Handler:    _SharedTradeManagePlus_ListChecks_Handler,
+		},
+		{
+			MethodName: "RecheckDay",
+			Handler:    _SharedTradeManagePlus_RecheckDay_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

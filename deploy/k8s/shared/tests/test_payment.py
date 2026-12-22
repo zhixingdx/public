@@ -79,6 +79,24 @@ class PaymentTest(unittest.TestCase):
         self.assertEqual({m["mountPath"] for m in mounts if m["name"] == "credentials"},
                          {"/run/service-secret", "/etc/oipivot/payment/zz-90-secret.yaml"})
 
+    def test_trade_finance_is_staff_only(self):
+        root = CHART.parents[2]
+        proto = (root / "backend/api/shared/payment/v1/plus_portal_service.proto").read_text()
+        prefix = "/api/shared/payment/portal/trade/"
+        paths = [s for s in re.findall(r'post\s*:\s*"([^"]+)"', proto) if s.startswith(prefix)]
+        self.assertEqual(len(paths), 5)
+        for name in ("nginx.conf.template", "site.local.conf"):
+            source = (root / "deploy/docker/tenant-web" / name).read_text()
+            regex = next(line.split()[2] for line in source.splitlines() if "location ~ ^" + prefix in line)
+            self.assertTrue(all(re.fullmatch(regex, path) for path in paths))
+            self.assertIn("limit_except POST { deny all; }", source.split(regex)[1].split("set $")[0])
+            self.assertIn("location " + prefix + " { return 404; }", source)
+            self.assertIsNone(re.fullmatch(regex, prefix + "refunds/create"))
+        self.assertNotIn("/api/shared/payment/", (root / "deploy/docker/member-web/nginx.conf.template").read_text())
+        policies = (root / "deploy/docker/tenant-web/menus.sql").read_text()
+        for method in ("ListTradePayments", "ListTradeRefunds", "ReviewTradeRefund", "ListTradeDifferences", "ReviewTradeDifference"):
+            self.assertEqual(policies.count("/api.shared.payment.SharedPaymentPortalPlus/" + method + "'"), 1)
+
     def test_payment_http_only(self):
         docs = render(*PAYMENT, *HOSTS)
         routes = {name: r["value"] for name, r in rules(docs).items()}

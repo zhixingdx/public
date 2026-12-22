@@ -130,4 +130,24 @@ service SharedPaymentPortalPlus {
       body: "*"
     };
   }
+  // 按员工获权店铺查询托管支付
+  rpc ListTradePayments(ListTradePaymentsRequest) returns (TradePaymentsPage) {
+    option (google.api.http) = {post: "/api/shared/payment/portal/trade/payments/list" body: "*"};
+  }
+  // 查询本店退款及待审核明细
+  rpc ListTradeRefunds(ListTradeRefundsRequest) returns (TradeRefundsPage) {
+    option (google.api.http) = {post: "/api/shared/payment/portal/trade/refunds/list" body: "*"};
+  }
+  // 由独立财务员工审核托管退款
+  rpc ReviewTradeRefund(ReviewTradeRefundRequest) returns (TradeRefundDetail) {
+    option (google.api.http) = {post: "/api/shared/payment/portal/trade/refunds/review" body: "*"};
+  }
+  // 按店铺或独立的商户总账权限查看差异
+  rpc ListTradeDifferences(ListTradeDifferencesRequest) returns (TradeDifferencesPage) {
+    option (google.api.http) = {post: "/api/shared/payment/portal/trade/differences/list" body: "*"};
+  }
+  // 登记差异证据或由另一人复核
+  rpc ReviewTradeDifference(ReviewTradeDifferenceRequest) returns (TradeDifferenceView) {
+    option (google.api.http) = {post: "/api/shared/payment/portal/trade/differences/review" body: "*"};
+  }
 }
