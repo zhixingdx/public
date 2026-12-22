@@ -442,3 +442,20 @@ message QueryMemberKeyRequest {
   string mail = 5 [ (buf.validate.field).string = {max_len : 63} ];
   string userID = 6 [ (buf.validate.field).string = {max_bytes : 63} ];
 }
+
+// 按已核验的租户上下文查询启用账号。指定身份取并集，未指定时匹配任一启用身份。每个账号仅返回一次。
+message ListActiveMemberIDsRequest {
+  repeated string identityCodes = 1 [ (buf.validate.field).repeated = {
+    unique: true,
+    max_items: 100,
+    items: {string: {min_bytes: 1, max_bytes: 63}}
+  } ];
+  // 按 ID 升序，下一页传上页最后一个 ID，首页留空。
+  string after = 2 [ (buf.validate.field).string.max_bytes = 15 ];
+  int32 limit = 3 [ (buf.validate.field).int32 = {gte: 1, lte: 500} ];
+}
+
+message ListActiveMemberIDsReply {
+  repeated string ids = 1;
+  bool hasMore = 2;
+}

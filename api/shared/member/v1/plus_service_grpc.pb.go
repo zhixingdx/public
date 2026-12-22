@@ -28,6 +28,7 @@ const (
 	SharedMemberManagePlus_DetailMemberWithoutMask_FullMethodName = "/api.shared.member.SharedMemberManagePlus/DetailMemberWithoutMask"
 	SharedMemberManagePlus_VerifySession_FullMethodName           = "/api.shared.member.SharedMemberManagePlus/VerifySession"
 	SharedMemberManagePlus_BatchGetIdentityDisplay_FullMethodName = "/api.shared.member.SharedMemberManagePlus/BatchGetIdentityDisplay"
+	SharedMemberManagePlus_ListActiveMemberIDs_FullMethodName     = "/api.shared.member.SharedMemberManagePlus/ListActiveMemberIDs"
 	SharedMemberManagePlus_GrantIdentity_FullMethodName           = "/api.shared.member.SharedMemberManagePlus/GrantIdentity"
 	SharedMemberManagePlus_DisableIdentity_FullMethodName         = "/api.shared.member.SharedMemberManagePlus/DisableIdentity"
 	SharedMemberManagePlus_QueryOneMemberByKey_FullMethodName     = "/api.shared.member.SharedMemberManagePlus/QueryOneMemberByKey"
@@ -53,6 +54,8 @@ type SharedMemberManagePlusClient interface {
 	VerifySession(ctx context.Context, in *VerifySessionRequest, opts ...grpc.CallOption) (*MemberAuthReply, error)
 	// 内部 gRPC：批量查询成员指定身份或默认身份的头像昵称展示详情
 	BatchGetIdentityDisplay(ctx context.Context, in *BatchGetIdentityDisplayRequest, opts ...grpc.CallOption) (*BatchGetIdentityDisplayReply, error)
+	// 内网 gRPC 按当前租户及身份筛选有效成员，仅返回账号 ID。调用方需单独授权。
+	ListActiveMemberIDs(ctx context.Context, in *ListActiveMemberIDsRequest, opts ...grpc.CallOption) (*ListActiveMemberIDsReply, error)
 	// 内部 gRPC：业务服务为成员开通或更新业务身份及展示详情
 	GrantIdentity(ctx context.Context, in *GrantIdentityRequest, opts ...grpc.CallOption) (*IdentityView, error)
 	// 内部 gRPC：业务服务停用其授予的成员身份
@@ -139,6 +142,16 @@ func (c *sharedMemberManagePlusClient) BatchGetIdentityDisplay(ctx context.Conte
 	return out, nil
 }
 
+func (c *sharedMemberManagePlusClient) ListActiveMemberIDs(ctx context.Context, in *ListActiveMemberIDsRequest, opts ...grpc.CallOption) (*ListActiveMemberIDsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListActiveMemberIDsReply)
+	err := c.cc.Invoke(ctx, SharedMemberManagePlus_ListActiveMemberIDs_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *sharedMemberManagePlusClient) GrantIdentity(ctx context.Context, in *GrantIdentityRequest, opts ...grpc.CallOption) (*IdentityView, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(IdentityView)
@@ -189,6 +202,8 @@ type SharedMemberManagePlusServer interface {
 	VerifySession(context.Context, *VerifySessionRequest) (*MemberAuthReply, error)
 	// 内部 gRPC：批量查询成员指定身份或默认身份的头像昵称展示详情
 	BatchGetIdentityDisplay(context.Context, *BatchGetIdentityDisplayRequest) (*BatchGetIdentityDisplayReply, error)
+	// 内网 gRPC 按当前租户及身份筛选有效成员，仅返回账号 ID。调用方需单独授权。
+	ListActiveMemberIDs(context.Context, *ListActiveMemberIDsRequest) (*ListActiveMemberIDsReply, error)
 	// 内部 gRPC：业务服务为成员开通或更新业务身份及展示详情
 	GrantIdentity(context.Context, *GrantIdentityRequest) (*IdentityView, error)
 	// 内部 gRPC：业务服务停用其授予的成员身份
@@ -225,6 +240,9 @@ func (UnimplementedSharedMemberManagePlusServer) VerifySession(context.Context, 
 }
 func (UnimplementedSharedMemberManagePlusServer) BatchGetIdentityDisplay(context.Context, *BatchGetIdentityDisplayRequest) (*BatchGetIdentityDisplayReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method BatchGetIdentityDisplay not implemented")
+}
+func (UnimplementedSharedMemberManagePlusServer) ListActiveMemberIDs(context.Context, *ListActiveMemberIDsRequest) (*ListActiveMemberIDsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListActiveMemberIDs not implemented")
 }
 func (UnimplementedSharedMemberManagePlusServer) GrantIdentity(context.Context, *GrantIdentityRequest) (*IdentityView, error) {
 	return nil, status.Error(codes.Unimplemented, "method GrantIdentity not implemented")
@@ -383,6 +401,24 @@ func _SharedMemberManagePlus_BatchGetIdentityDisplay_Handler(srv interface{}, ct
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedMemberManagePlus_ListActiveMemberIDs_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListActiveMemberIDsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedMemberManagePlusServer).ListActiveMemberIDs(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedMemberManagePlus_ListActiveMemberIDs_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedMemberManagePlusServer).ListActiveMemberIDs(ctx, req.(*ListActiveMemberIDsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SharedMemberManagePlus_GrantIdentity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GrantIdentityRequest)
 	if err := dec(in); err != nil {
@@ -471,6 +507,10 @@ var SharedMemberManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "BatchGetIdentityDisplay",
 			Handler:    _SharedMemberManagePlus_BatchGetIdentityDisplay_Handler,
+		},
+		{
+			MethodName: "ListActiveMemberIDs",
+			Handler:    _SharedMemberManagePlus_ListActiveMemberIDs_Handler,
 		},
 		{
 			MethodName: "GrantIdentity",

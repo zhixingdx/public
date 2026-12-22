@@ -232,12 +232,19 @@ class LocalServiceConfigTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
             with patch.dict("os.environ", ELEARNING_PROCESS_OWNER="school"):
-                INIT_LOCAL.initialize_extended(root, ("stat", "im", "shared-approval", "shared-elearning"))
+                INIT_LOCAL.initialize_extended(root, ("stat", "im", "shared-approval", "shared-elearning", "shared-assessment"))
             def config(service):
                 return json.loads((root / "extended" / service / "config.yaml").read_text())
             self.assertEqual(config("im")["extra"]["notifyCallers"], ["shared-approval"])
             self.assertEqual(config("shared-approval")["extra"]["officialTenantID"], "school")
             self.assertEqual(config("shared-elearning")["extra"]["processOwner"], "school")
+            self.assertEqual(config("shared-assessment")["extra"]["processOwner"], "school")
+            keys = root / "extended/shared-assessment/fields.json"
+            initial = keys.read_bytes()
+            keyset = json.loads(initial)
+            self.assertNotEqual(keyset["encryption"][keyset["active"]], keyset["index"])
+            INIT_LOCAL.initialize_extended(root, ("shared-assessment",))
+            self.assertEqual(initial, keys.read_bytes())
             self.assertGreaterEqual(len(config("shared-elearning")["extra"]["ticketKey"]), 32)
             profile = config("stat")
             self.assertEqual(profile["server"]["env"], "test")
@@ -346,7 +353,7 @@ class ExtendedServicesUpgradeTest(unittest.TestCase):
             self.assertEqual(stat.S_IMODE(legacy_im.stat().st_mode), 0o444)
             self.assertEqual(custom_ontology.read_text(), custom_yaml)
 
-            for added in ("device", "shared-ai", "shared-approval", "shared-calendar", "shared-comment",
+            for added in ("device", "shared-ai", "shared-approval", "shared-assessment", "shared-calendar", "shared-comment",
                           "shared-content", "shared-elearning", "shared-facility", "shared-frontend", "shared-member", "shared-operations",
                           "shared-payment", "shared-resource", "shared-studio", "shared-task"):
                 self.assertTrue((root / "extended" / added / "config.yaml").is_file(), added)

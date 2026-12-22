@@ -1,9 +1,233 @@
 syntax = "proto3";
 package api.shared.operations;
 
+import "google/api/annotations.proto";
+import "apicommon/v1/resource_metadata.proto";
+import "shared/operations/v1/plus_message.proto";
+
+import "shared/operations/v1/auto_message.proto";
+
 option go_package = "github.com/zhixingdx/public/api/shared/operations/v1;operations";
 option java_multiple_files = true;
 option java_package = "api.shared.operations";
 
-// 员工管理扩展预留服务。
-service SharedOperationsManagePlus {}
+// 运营治理、员工参与、评委任务与合作发布。
+service SharedOperationsManagePlus {
+  // [免权限] 撤回本人未评审作品
+  rpc WithdrawMyWork(ResourceKey) returns (ActionReceipt) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activitySubmission/my/withdraw"
+      body: "*"
+    };
+  }
+  // [免权限] 保存或提交本人评分
+  rpc ScoreMyEvaluation(ScoreRequest) returns (ActionReceipt) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activityEvaluation/my/score"
+      body: "*"
+    };
+  }
+  // [免权限] 创建或修改本人合作草稿
+  rpc SaveMyOpportunity(OpportunitySaveRequest) returns (OpportunityView) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/opportunity/my/save"
+      body: "*"
+    };
+  }
+  // [免权限] 关闭本人招募
+  rpc CloseMyOpportunity(ResourceKey) returns (ActionReceipt) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/opportunity/my/close"
+      body: "*"
+    };
+  }
+  // [免权限] 撤回本人待处理意向
+  rpc WithdrawMyInterest(ResourceKey) returns (ActionReceipt) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/opportunityInterest/my/withdraw"
+      body: "*"
+    };
+  }
+  // 按当前草稿或已发布版本标题分页查询活动
+  rpc SearchManagedActivities(ManagedActivitySearch) returns (ActivityListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activity/search"
+      body: "*"
+    };
+  }
+  // [免权限] 处理本人负责机会的合作意向
+  rpc ProcessInterest(DecisionRequest) returns (ActionReceipt) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/opportunityInterest/received/process"
+      body: "*"
+    };
+  }
+  // [免权限] 发布或送审本人合作草稿
+  rpc PublishMyOpportunity(OpportunityPublishRequest) returns (OpportunityProgress) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/opportunity/my/publish"
+      body: "*"
+    };
+  }
+  // [免权限] 撤回本人在途的合作发布申请
+  rpc WithdrawMyOpportunity(OpportunityKey) returns (OpportunityProgress) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/opportunity/my/withdraw"
+      body: "*"
+    };
+  }
+  // [免权限] 查看本人合作发布审批状态
+  rpc GetMyOpportunityProgress(OpportunityKey) returns (OpportunityProgress) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/opportunity/my/progress"
+      body: "*"
+    };
+  }
+  // 查询回执统计与未响应名单
+  rpc ReportAnnouncement(AudienceReportRequest) returns (AudienceReport) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/announcement/report"
+      body: "*"
+    };
+  }
+  // 汇总有效答卷与字段统计
+  rpc ReportCollection(ResourceKey) returns (CollectionReport) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/collection/report"
+      body: "*"
+    };
+  }
+  // 查询结构版本的关联使用量
+  rpc GetSchemaUsage(ResourceKey) returns (SchemaUsage) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/schemaVersion/usage"
+      body: "*"
+    };
+  }
+  // 审核活动报名
+  rpc ReviewRegistration(DecisionRequest) returns (ActionReceipt) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activityRegistration/review"
+      body: "*"
+    };
+  }
+  // 取消活动并终止后续参与
+  rpc CancelActivity(CancelActivityRequest) returns (ActionReceipt) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activity/cancel"
+      body: "*"
+    };
+  }
+  // 更新现场签到码
+  rpc IssueCheckinCode(ResourceKey) returns (CheckinCode) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activityCheckin/issue"
+      body: "*"
+    };
+  }
+  // 为已通过的参与者代签
+  rpc RecordCheckin(CheckinRequest) returns (ActionReceipt) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activityCheckin/record"
+      body: "*"
+    };
+  }
+  // 分配作品评委
+  rpc AssignEvaluators(AssignRequest) returns (ActionReceipt) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activityEvaluation/assign"
+      body: "*"
+    };
+  }
+  // 执行作品的智能体辅助评分
+  rpc EvaluateWithAI(ResourceKey) returns (EvaluationView) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activityEvaluation/ai"
+      body: "*"
+    };
+  }
+  // 确认最终分数和评定结果
+  rpc ConfirmResult(ResultRequest) returns (ActionReceipt) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activitySubmission/confirm"
+      body: "*"
+    };
+  }
+  // 发布已确认的作品结果
+  rpc PublishResult(ResourceKey) returns (ActionReceipt) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activitySubmission/publish"
+      body: "*"
+    };
+  }
+  // 管理员提交合作发布审批
+  rpc PublishManagedOpportunity(OpportunityPublishRequest) returns (OpportunityProgress) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/opportunity/publish"
+      body: "*"
+    };
+  }
+  // 管理本单位合作机会
+  rpc ListManagedOpportunities(EntryPage) returns (OpportunityFeed) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/opportunity/list"
+      body: "*"
+    };
+  }
+  // 查看本单位合作详情
+  rpc DetailManagedOpportunity(ResourceKey) returns (OpportunityView) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/opportunity/detail"
+      body: "*"
+    };
+  }
+  // 管理员紧急关闭招募
+  rpc CloseManagedOpportunity(ResourceKey) returns (ActionReceipt) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/opportunity/close"
+      body: "*"
+    };
+  }
+  // 获取活动主体元数据
+  rpc GetActivityMetadata(MetadataKey) returns (api.apicommon.ResourceMetadataSpace) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activity/metadata/get"
+      body: "*"
+    };
+  }
+  // 替换活动主体元数据
+  rpc ReplaceActivityMetadata(MetadataChange) returns (api.apicommon.ResourceMetadataSpace) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activity/metadata/replace"
+      body: "*"
+    };
+  }
+  // 检索活动主体元数据
+  rpc QueryActivityIDsByMetadata(MetadataFilter) returns (MatchingResources) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activity/metadata/search"
+      body: "*"
+    };
+  }
+  // 获取合作机会主体元数据
+  rpc GetOpportunityMetadata(MetadataKey) returns (api.apicommon.ResourceMetadataSpace) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/opportunity/metadata/get"
+      body: "*"
+    };
+  }
+  // 替换合作机会主体元数据
+  rpc ReplaceOpportunityMetadata(MetadataChange) returns (api.apicommon.ResourceMetadataSpace) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/opportunity/metadata/replace"
+      body: "*"
+    };
+  }
+  // 检索合作机会主体元数据
+  rpc QueryOpportunityIDsByMetadata(MetadataFilter) returns (MatchingResources) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/opportunity/metadata/search"
+      body: "*"
+    };
+  }
+}

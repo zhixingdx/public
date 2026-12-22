@@ -273,6 +273,19 @@ services:
       temporal: {condition: service_healthy}
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-comment/config.yaml:/etc/oipivot/comment/zz.local.yaml:ro
+  shared-assessment:
+    <<: *service
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-assessment:${OIPIVOT_TAG:-dev}
+    depends_on:
+      base-audit: {condition: service_started}
+      base-tenant: {condition: service_started}
+      base-iam: {condition: service_started}
+      shared-member: {condition: service_started}
+      shared-approval: {condition: service_started}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-assessment/config.yaml:/etc/oipivot/assessment/zz.local.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-assessment/fields.json:/run/secrets/assessment-fields.json:ro
   shared-elearning:
     <<: *service
     profiles: [extended]

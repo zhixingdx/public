@@ -30,11 +30,10 @@ var File_shared_operations_v1_auto_service_proto protoreflect.FileDescriptor
 
 const file_shared_operations_v1_auto_service_proto_rawDesc = "" +
 	"\n" +
-	"'shared/operations/v1/auto_service.proto\x12\x15api.shared.operations\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a'shared/operations/v1/auto_message.proto\x1a'shared/operations/v1/plus_message.proto2\xe0\x9d\x01\n" +
+	"'shared/operations/v1/auto_service.proto\x12\x15api.shared.operations\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a'shared/operations/v1/auto_message.proto\x1a'shared/operations/v1/plus_message.proto2\xc1\x99\x02\n" +
 	"\x16SharedOperationsManage\x12c\n" +
 	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\",\x82\xd3\xe4\x93\x02&\x12$/api/shared/operations/manage/health\x12\xa7\x01\n" +
-	"\x0fRestoreActivity\x12-.api.shared.operations.RestoreActivityRequest\x1a*.api.shared.operations.ActivityDetailReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/operations/manage/activity/restore\x12\x9b\x01\n" +
-	"\vAddActivity\x12).api.shared.operations.AddActivityRequest\x1a*.api.shared.operations.ActivityDetailReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/operations/manage/activity/add\x12\x9e\x01\n" +
+	"\x0fRestoreActivity\x12-.api.shared.operations.RestoreActivityRequest\x1a*.api.shared.operations.ActivityDetailReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/operations/manage/activity/restore\x12\x9e\x01\n" +
 	"\fEditActivity\x12*.api.shared.operations.EditActivityRequest\x1a*.api.shared.operations.ActivityDetailReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/operations/manage/activity/edit\x12\x9e\x01\n" +
 	"\x0eDetailActivity\x12).api.shared.operations.OneActivityRequest\x1a*.api.shared.operations.ActivityDetailReply\"5\x82\xd3\xe4\x93\x02/\x12-/api/shared/operations/manage/activity/detail\x12\x9d\x01\n" +
 	"\rMultiActivity\x12+.api.shared.operations.MultiActivityRequest\x1a).api.shared.operations.ActivityMultiReply\"4\x82\xd3\xe4\x93\x02.\x12,/api/shared/operations/manage/activity/multi\x12\x88\x01\n" +
@@ -44,8 +43,16 @@ const file_shared_operations_v1_auto_service_proto_rawDesc = "" +
 	"\rCountActivity\x12+.api.shared.operations.QueryActivityRequest\x1a\x15.api.apicommon.BigNum\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/operations/manage/activity/count\x12\x9c\x01\n" +
 	"\fListActivity\x12*.api.shared.operations.ListActivityRequest\x1a(.api.shared.operations.ActivityListReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/operations/manage/activity/list\x12\x8e\x01\n" +
 	"\x0eEnableActivity\x12+.api.shared.operations.MultiActivityRequest\x1a\x15.api.apicommon.BigNum\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/operations/manage/activity/enable\x12\x90\x01\n" +
-	"\x0fDisableActivity\x12+.api.shared.operations.MultiActivityRequest\x1a\x15.api.apicommon.BigNum\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/operations/manage/activity/disable\x12\xb3\x01\n" +
-	"\x18AccessibleDetailActivity\x12).api.shared.operations.OneActivityRequest\x1a*.api.shared.operations.ActivityDetailReply\"@\x82\xd3\xe4\x93\x02:\x128/api/shared/operations/manage/activity/accessible/detail\x12\xc7\x01\n" +
+	"\x0fDisableActivity\x12+.api.shared.operations.MultiActivityRequest\x1a\x15.api.apicommon.BigNum\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/operations/manage/activity/disable\x12\xac\x01\n" +
+	"\x18AccessibleDetailActivity\x12).api.shared.operations.OneActivityRequest\x1a#.api.shared.operations.ActivityView\"@\x82\xd3\xe4\x93\x02:\x128/api/shared/operations/manage/activity/accessible/detail\x12\xa2\x01\n" +
+	"\x16AccessibleListActivity\x12 .api.shared.operations.EntryPage\x1a#.api.shared.operations.ActivityFeed\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/operations/manage/activity/accessible/list\x12\x9b\x01\n" +
+	"\vAddActivity\x12).api.shared.operations.AddActivityRequest\x1a*.api.shared.operations.ActivityDetailReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/operations/manage/activity/add\x12\xaa\x01\n" +
+	"\x10AddActivityDraft\x12..api.shared.operations.AddActivityDraftRequest\x1a*.api.shared.operations.ActivityDetailReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/operations/manage/activity/addDraft\x12\xad\x01\n" +
+	"\x11EditActivityDraft\x12/.api.shared.operations.EditActivityDraftRequest\x1a*.api.shared.operations.ActivityDetailReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/operations/manage/activity/editDraft\x12\xb6\x01\n" +
+	"\x14PublishActivityDraft\x122.api.shared.operations.PublishActivityDraftRequest\x1a*.api.shared.operations.ActivityDetailReply\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/operations/manage/activity/publishDraft\x12\xaa\x01\n" +
+	"\x10DelActivityDraft\x12..api.shared.operations.DelActivityDraftRequest\x1a*.api.shared.operations.ActivityDetailReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/operations/manage/activity/delDraft\x12\xbc\x01\n" +
+	"\x18DeprecateActivityVersion\x120.api.shared.operations.OneActivityVersionRequest\x1a*.api.shared.operations.ActivityDetailReply\"B\x82\xd3\xe4\x93\x02<:\x01*\"7/api/shared/operations/manage/activity/deprecateVersion\x12\xbf\x01\n" +
+	"\x17ActivateActivityVersion\x125.api.shared.operations.ActivateActivityVersionRequest\x1a*.api.shared.operations.ActivityDetailReply\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/operations/manage/activity/activateVersion\x12\xc7\x01\n" +
 	"\x17RestoreActivityCategory\x125.api.shared.operations.RestoreActivityCategoryRequest\x1a2.api.shared.operations.ActivityCategoryDetailReply\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/operations/manage/activityCategory/restore\x12\xbb\x01\n" +
 	"\x13AddActivityCategory\x121.api.shared.operations.AddActivityCategoryRequest\x1a2.api.shared.operations.ActivityCategoryDetailReply\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/operations/manage/activityCategory/add\x12\xbe\x01\n" +
 	"\x14EditActivityCategory\x122.api.shared.operations.EditActivityCategoryRequest\x1a2.api.shared.operations.ActivityCategoryDetailReply\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/operations/manage/activityCategory/edit\x12\xbe\x01\n" +
@@ -62,17 +69,51 @@ const file_shared_operations_v1_auto_service_proto_rawDesc = "" +
 	"\x1dAccessibleAllActivityCategory\x12;.api.shared.operations.AccessibleAllActivityCategoryRequest\x1a1.api.shared.operations.ActivityCategoryMultiReply\"H\x82\xd3\xe4\x93\x02B:\x01*\"=/api/shared/operations/manage/activityCategory/accessible/all\x12\xda\x01\n" +
 	"\x1eAccessibleTreeActivityCategory\x12;.api.shared.operations.AccessibleAllActivityCategoryRequest\x1a0.api.shared.operations.ActivityCategoryTreeReply\"I\x82\xd3\xe4\x93\x02C:\x01*\">/api/shared/operations/manage/activityCategory/accessible/tree\x12\xd1\x01\n" +
 	"\x1eAccessibleListActivityCategory\x122.api.shared.operations.ListActivityCategoryRequest\x1a0.api.shared.operations.ActivityCategoryListReply\"I\x82\xd3\xe4\x93\x02C:\x01*\">/api/shared/operations/manage/activityCategory/accessible/list\x12\xba\x01\n" +
-	"\x15DetailActivitySignups\x120.api.shared.operations.OneActivitySignupsRequest\x1a1.api.shared.operations.ActivitySignupsDetailReply\"<\x82\xd3\xe4\x93\x026\x124/api/shared/operations/manage/activitySignups/detail\x12\xb9\x01\n" +
-	"\x14MultiActivitySignups\x122.api.shared.operations.MultiActivitySignupsRequest\x1a0.api.shared.operations.ActivitySignupsMultiReply\";\x82\xd3\xe4\x93\x025\x123/api/shared/operations/manage/activitySignups/multi\x12\xc3\x01\n" +
-	"\x17QueryOneActivitySignups\x122.api.shared.operations.QueryActivitySignupsRequest\x1a1.api.shared.operations.ActivitySignupsDetailReply\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/operations/manage/activitySignups/queryOne\x12\xbb\x01\n" +
-	"\x14QueryActivitySignups\x122.api.shared.operations.QueryActivitySignupsRequest\x1a/.api.shared.operations.ActivitySignupsRowsReply\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/operations/manage/activitySignups/query\x12\xa1\x01\n" +
-	"\x14CountActivitySignups\x122.api.shared.operations.QueryActivitySignupsRequest\x1a\x15.api.apicommon.BigNum\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/operations/manage/activitySignups/count\x12\xb8\x01\n" +
-	"\x13ListActivitySignups\x121.api.shared.operations.ListActivitySignupsRequest\x1a/.api.shared.operations.ActivitySignupsListReply\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/operations/manage/activitySignups/list\x12\xbf\x01\n" +
-	"\x17MyDetailActivitySignups\x120.api.shared.operations.OneActivitySignupsRequest\x1a1.api.shared.operations.ActivitySignupsDetailReply\"?\x82\xd3\xe4\x93\x029\x127/api/shared/operations/manage/activitySignups/my/detail\x12\xa6\x01\n" +
-	"\x16MyCountActivitySignups\x122.api.shared.operations.QueryActivitySignupsRequest\x1a\x15.api.apicommon.BigNum\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/operations/manage/activitySignups/my/count\x12\xbd\x01\n" +
-	"\x15MyListActivitySignups\x121.api.shared.operations.ListActivitySignupsRequest\x1a/.api.shared.operations.ActivitySignupsListReply\"@\x82\xd3\xe4\x93\x02::\x01*\"5/api/shared/operations/manage/activitySignups/my/list\x12\x9e\x01\n" +
-	"\x14MyAddActivitySignups\x12\".api.shared.operations.AnswerInput\x1a!.api.shared.operations.AnswerView\"?\x82\xd3\xe4\x93\x029:\x01*\"4/api/shared/operations/manage/activitySignups/my/add\x12\x9e\x01\n" +
-	"\x14MyDelActivitySignups\x120.api.shared.operations.OneActivitySignupsRequest\x1a\x13.api.apicommon.Bool\"?\x82\xd3\xe4\x93\x029:\x01*\"4/api/shared/operations/manage/activitySignups/my/del\x12\xb7\x01\n" +
+	"\x15DetailActivityCheckin\x120.api.shared.operations.OneActivityCheckinRequest\x1a1.api.shared.operations.ActivityCheckinDetailReply\"<\x82\xd3\xe4\x93\x026\x124/api/shared/operations/manage/activityCheckin/detail\x12\xb9\x01\n" +
+	"\x14MultiActivityCheckin\x122.api.shared.operations.MultiActivityCheckinRequest\x1a0.api.shared.operations.ActivityCheckinMultiReply\";\x82\xd3\xe4\x93\x025\x123/api/shared/operations/manage/activityCheckin/multi\x12\xc3\x01\n" +
+	"\x17QueryOneActivityCheckin\x122.api.shared.operations.QueryActivityCheckinRequest\x1a1.api.shared.operations.ActivityCheckinDetailReply\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/operations/manage/activityCheckin/queryOne\x12\xbc\x01\n" +
+	"\x14QueryActivityCheckin\x122.api.shared.operations.QueryActivityCheckinRequest\x1a0.api.shared.operations.ActivityCheckinMultiReply\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/operations/manage/activityCheckin/query\x12\xa1\x01\n" +
+	"\x14CountActivityCheckin\x122.api.shared.operations.QueryActivityCheckinRequest\x1a\x15.api.apicommon.BigNum\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/operations/manage/activityCheckin/count\x12\xb8\x01\n" +
+	"\x13ListActivityCheckin\x121.api.shared.operations.ListActivityCheckinRequest\x1a/.api.shared.operations.ActivityCheckinListReply\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/operations/manage/activityCheckin/list\x12\xbf\x01\n" +
+	"\x17MyDetailActivityCheckin\x120.api.shared.operations.OneActivityCheckinRequest\x1a1.api.shared.operations.ActivityCheckinDetailReply\"?\x82\xd3\xe4\x93\x029\x127/api/shared/operations/manage/activityCheckin/my/detail\x12\xa6\x01\n" +
+	"\x16MyCountActivityCheckin\x122.api.shared.operations.QueryActivityCheckinRequest\x1a\x15.api.apicommon.BigNum\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/operations/manage/activityCheckin/my/count\x12\xbd\x01\n" +
+	"\x15MyListActivityCheckin\x121.api.shared.operations.ListActivityCheckinRequest\x1a/.api.shared.operations.ActivityCheckinListReply\"@\x82\xd3\xe4\x93\x02::\x01*\"5/api/shared/operations/manage/activityCheckin/my/list\x12\xa4\x01\n" +
+	"\x14MyAddActivityCheckin\x12%.api.shared.operations.CheckinRequest\x1a$.api.shared.operations.ActionReceipt\"?\x82\xd3\xe4\x93\x029:\x01*\"4/api/shared/operations/manage/activityCheckin/my/add\x12\xc6\x01\n" +
+	"\x18DetailActivityEvaluation\x123.api.shared.operations.OneActivityEvaluationRequest\x1a4.api.shared.operations.ActivityEvaluationDetailReply\"?\x82\xd3\xe4\x93\x029\x127/api/shared/operations/manage/activityEvaluation/detail\x12\xc5\x01\n" +
+	"\x17MultiActivityEvaluation\x125.api.shared.operations.MultiActivityEvaluationRequest\x1a3.api.shared.operations.ActivityEvaluationMultiReply\">\x82\xd3\xe4\x93\x028\x126/api/shared/operations/manage/activityEvaluation/multi\x12\xcf\x01\n" +
+	"\x1aQueryOneActivityEvaluation\x125.api.shared.operations.QueryActivityEvaluationRequest\x1a4.api.shared.operations.ActivityEvaluationDetailReply\"D\x82\xd3\xe4\x93\x02>:\x01*\"9/api/shared/operations/manage/activityEvaluation/queryOne\x12\xc7\x01\n" +
+	"\x17QueryActivityEvaluation\x125.api.shared.operations.QueryActivityEvaluationRequest\x1a2.api.shared.operations.ActivityEvaluationRowsReply\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/operations/manage/activityEvaluation/query\x12\xaa\x01\n" +
+	"\x17CountActivityEvaluation\x125.api.shared.operations.QueryActivityEvaluationRequest\x1a\x15.api.apicommon.BigNum\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/operations/manage/activityEvaluation/count\x12\xc4\x01\n" +
+	"\x16ListActivityEvaluation\x124.api.shared.operations.ListActivityEvaluationRequest\x1a2.api.shared.operations.ActivityEvaluationListReply\"@\x82\xd3\xe4\x93\x02::\x01*\"5/api/shared/operations/manage/activityEvaluation/list\x12\xa9\x01\n" +
+	"\x11ListMyEvaluations\x12(.api.shared.operations.ParticipationPage\x1a%.api.shared.operations.EvaluationPage\"C\x82\xd3\xe4\x93\x02=:\x01*\"8/api/shared/operations/manage/activityEvaluation/my/list\x12\xa6\x01\n" +
+	"\x12DetailMyEvaluation\x12\".api.shared.operations.ResourceKey\x1a%.api.shared.operations.EvaluationView\"E\x82\xd3\xe4\x93\x02?:\x01*\":/api/shared/operations/manage/activityEvaluation/my/detail\x12\xce\x01\n" +
+	"\x1aDetailActivityRegistration\x125.api.shared.operations.OneActivityRegistrationRequest\x1a6.api.shared.operations.ActivityRegistrationDetailReply\"A\x82\xd3\xe4\x93\x02;\x129/api/shared/operations/manage/activityRegistration/detail\x12\xcd\x01\n" +
+	"\x19MultiActivityRegistration\x127.api.shared.operations.MultiActivityRegistrationRequest\x1a5.api.shared.operations.ActivityRegistrationMultiReply\"@\x82\xd3\xe4\x93\x02:\x128/api/shared/operations/manage/activityRegistration/multi\x12\xd7\x01\n" +
+	"\x1cQueryOneActivityRegistration\x127.api.shared.operations.QueryActivityRegistrationRequest\x1a6.api.shared.operations.ActivityRegistrationDetailReply\"F\x82\xd3\xe4\x93\x02@:\x01*\";/api/shared/operations/manage/activityRegistration/queryOne\x12\xcf\x01\n" +
+	"\x19QueryActivityRegistration\x127.api.shared.operations.QueryActivityRegistrationRequest\x1a4.api.shared.operations.ActivityRegistrationRowsReply\"C\x82\xd3\xe4\x93\x02=:\x01*\"8/api/shared/operations/manage/activityRegistration/query\x12\xb0\x01\n" +
+	"\x19CountActivityRegistration\x127.api.shared.operations.QueryActivityRegistrationRequest\x1a\x15.api.apicommon.BigNum\"C\x82\xd3\xe4\x93\x02=:\x01*\"8/api/shared/operations/manage/activityRegistration/count\x12\xcc\x01\n" +
+	"\x18ListActivityRegistration\x126.api.shared.operations.ListActivityRegistrationRequest\x1a4.api.shared.operations.ActivityRegistrationListReply\"B\x82\xd3\xe4\x93\x02<:\x01*\"7/api/shared/operations/manage/activityRegistration/list\x12\xd3\x01\n" +
+	"\x1cMyDetailActivityRegistration\x125.api.shared.operations.OneActivityRegistrationRequest\x1a6.api.shared.operations.ActivityRegistrationDetailReply\"D\x82\xd3\xe4\x93\x02>\x12</api/shared/operations/manage/activityRegistration/my/detail\x12\xb5\x01\n" +
+	"\x1bMyCountActivityRegistration\x127.api.shared.operations.QueryActivityRegistrationRequest\x1a\x15.api.apicommon.BigNum\"F\x82\xd3\xe4\x93\x02@:\x01*\";/api/shared/operations/manage/activityRegistration/my/count\x12\xd1\x01\n" +
+	"\x1aMyListActivityRegistration\x126.api.shared.operations.ListActivityRegistrationRequest\x1a4.api.shared.operations.ActivityRegistrationListReply\"E\x82\xd3\xe4\x93\x02?:\x01*\":/api/shared/operations/manage/activityRegistration/my/list\x12\xa8\x01\n" +
+	"\x19MyAddActivityRegistration\x12\".api.shared.operations.AnswerInput\x1a!.api.shared.operations.AnswerView\"D\x82\xd3\xe4\x93\x02>:\x01*\"9/api/shared/operations/manage/activityRegistration/my/add\x12\xad\x01\n" +
+	"\x19MyDelActivityRegistration\x125.api.shared.operations.OneActivityRegistrationRequest\x1a\x13.api.apicommon.Bool\"D\x82\xd3\xe4\x93\x02>:\x01*\"9/api/shared/operations/manage/activityRegistration/my/del\x12\xc6\x01\n" +
+	"\x18DetailActivitySubmission\x123.api.shared.operations.OneActivitySubmissionRequest\x1a4.api.shared.operations.ActivitySubmissionDetailReply\"?\x82\xd3\xe4\x93\x029\x127/api/shared/operations/manage/activitySubmission/detail\x12\xc5\x01\n" +
+	"\x17MultiActivitySubmission\x125.api.shared.operations.MultiActivitySubmissionRequest\x1a3.api.shared.operations.ActivitySubmissionMultiReply\">\x82\xd3\xe4\x93\x028\x126/api/shared/operations/manage/activitySubmission/multi\x12\xcf\x01\n" +
+	"\x1aQueryOneActivitySubmission\x125.api.shared.operations.QueryActivitySubmissionRequest\x1a4.api.shared.operations.ActivitySubmissionDetailReply\"D\x82\xd3\xe4\x93\x02>:\x01*\"9/api/shared/operations/manage/activitySubmission/queryOne\x12\xc7\x01\n" +
+	"\x17QueryActivitySubmission\x125.api.shared.operations.QueryActivitySubmissionRequest\x1a2.api.shared.operations.ActivitySubmissionRowsReply\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/operations/manage/activitySubmission/query\x12\xaa\x01\n" +
+	"\x17CountActivitySubmission\x125.api.shared.operations.QueryActivitySubmissionRequest\x1a\x15.api.apicommon.BigNum\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/operations/manage/activitySubmission/count\x12\xc4\x01\n" +
+	"\x16ListActivitySubmission\x124.api.shared.operations.ListActivitySubmissionRequest\x1a2.api.shared.operations.ActivitySubmissionListReply\"@\x82\xd3\xe4\x93\x02::\x01*\"5/api/shared/operations/manage/activitySubmission/list\x12\xa7\x01\n" +
+	"\x17MyAddActivitySubmission\x12\".api.shared.operations.WorkRequest\x1a$.api.shared.operations.ActionReceipt\"B\x82\xd3\xe4\x93\x02<:\x01*\"7/api/shared/operations/manage/activitySubmission/my/add\x12\xca\x01\n" +
+	" AccessibleListActivitySubmission\x12-.api.shared.operations.PublishedResultRequest\x1a*.api.shared.operations.PublishedResultPage\"K\x82\xd3\xe4\x93\x02E:\x01*\"@/api/shared/operations/manage/activitySubmission/accessible/list\x12\x9d\x01\n" +
+	"\vListMyWorks\x12(.api.shared.operations.ParticipationPage\x1a\x1f.api.shared.operations.WorkPage\"C\x82\xd3\xe4\x93\x02=:\x01*\"8/api/shared/operations/manage/activitySubmission/my/list\x12\x9a\x01\n" +
+	"\fDetailMyWork\x12\".api.shared.operations.ResourceKey\x1a\x1f.api.shared.operations.WorkView\"E\x82\xd3\xe4\x93\x02?:\x01*\":/api/shared/operations/manage/activitySubmission/my/detail\x12\xba\x01\n" +
+	"\x15DetailActivityVersion\x120.api.shared.operations.OneActivityVersionRequest\x1a1.api.shared.operations.ActivityVersionDetailReply\"<\x82\xd3\xe4\x93\x026\x124/api/shared/operations/manage/activityVersion/detail\x12\xb9\x01\n" +
+	"\x14MultiActivityVersion\x122.api.shared.operations.MultiActivityVersionRequest\x1a0.api.shared.operations.ActivityVersionMultiReply\";\x82\xd3\xe4\x93\x025\x123/api/shared/operations/manage/activityVersion/multi\x12\xc3\x01\n" +
+	"\x17QueryOneActivityVersion\x122.api.shared.operations.QueryActivityVersionRequest\x1a1.api.shared.operations.ActivityVersionDetailReply\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/operations/manage/activityVersion/queryOne\x12\xbb\x01\n" +
+	"\x14QueryActivityVersion\x122.api.shared.operations.QueryActivityVersionRequest\x1a/.api.shared.operations.ActivityVersionRowsReply\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/operations/manage/activityVersion/query\x12\xa1\x01\n" +
+	"\x14CountActivityVersion\x122.api.shared.operations.QueryActivityVersionRequest\x1a\x15.api.apicommon.BigNum\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/operations/manage/activityVersion/count\x12\xb8\x01\n" +
+	"\x13ListActivityVersion\x121.api.shared.operations.ListActivityVersionRequest\x1a/.api.shared.operations.ActivityVersionListReply\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/operations/manage/activityVersion/list\x12\xb7\x01\n" +
 	"\x13RestoreAnnouncement\x121.api.shared.operations.RestoreAnnouncementRequest\x1a..api.shared.operations.AnnouncementDetailReply\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/operations/manage/announcement/restore\x12\xae\x01\n" +
 	"\x10EditAnnouncement\x12..api.shared.operations.EditAnnouncementRequest\x1a..api.shared.operations.AnnouncementDetailReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/operations/manage/announcement/edit\x12\xae\x01\n" +
 	"\x12DetailAnnouncement\x12-.api.shared.operations.OneAnnouncementRequest\x1a..api.shared.operations.AnnouncementDetailReply\"9\x82\xd3\xe4\x93\x023\x121/api/shared/operations/manage/announcement/detail\x12\xad\x01\n" +
@@ -93,12 +134,52 @@ const file_shared_operations_v1_auto_service_proto_rawDesc = "" +
 	"\x14DelAnnouncementDraft\x122.api.shared.operations.DelAnnouncementDraftRequest\x1a..api.shared.operations.AnnouncementDetailReply\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/operations/manage/announcement/delDraft\x12\xcc\x01\n" +
 	"\x1cDeprecateAnnouncementVersion\x124.api.shared.operations.OneAnnouncementVersionRequest\x1a..api.shared.operations.AnnouncementDetailReply\"F\x82\xd3\xe4\x93\x02@:\x01*\";/api/shared/operations/manage/announcement/deprecateVersion\x12\xcf\x01\n" +
 	"\x1bActivateAnnouncementVersion\x129.api.shared.operations.ActivateAnnouncementVersionRequest\x1a..api.shared.operations.AnnouncementDetailReply\"E\x82\xd3\xe4\x93\x02?:\x01*\":/api/shared/operations/manage/announcement/activateVersion\x12\xca\x01\n" +
+	"\x19DetailAnnouncementReceipt\x124.api.shared.operations.OneAnnouncementReceiptRequest\x1a5.api.shared.operations.AnnouncementReceiptDetailReply\"@\x82\xd3\xe4\x93\x02:\x128/api/shared/operations/manage/announcementReceipt/detail\x12\xc9\x01\n" +
+	"\x18MultiAnnouncementReceipt\x126.api.shared.operations.MultiAnnouncementReceiptRequest\x1a4.api.shared.operations.AnnouncementReceiptMultiReply\"?\x82\xd3\xe4\x93\x029\x127/api/shared/operations/manage/announcementReceipt/multi\x12\xd3\x01\n" +
+	"\x1bQueryOneAnnouncementReceipt\x126.api.shared.operations.QueryAnnouncementReceiptRequest\x1a5.api.shared.operations.AnnouncementReceiptDetailReply\"E\x82\xd3\xe4\x93\x02?:\x01*\":/api/shared/operations/manage/announcementReceipt/queryOne\x12\xcb\x01\n" +
+	"\x18QueryAnnouncementReceipt\x126.api.shared.operations.QueryAnnouncementReceiptRequest\x1a3.api.shared.operations.AnnouncementReceiptRowsReply\"B\x82\xd3\xe4\x93\x02<:\x01*\"7/api/shared/operations/manage/announcementReceipt/query\x12\xad\x01\n" +
+	"\x18CountAnnouncementReceipt\x126.api.shared.operations.QueryAnnouncementReceiptRequest\x1a\x15.api.apicommon.BigNum\"B\x82\xd3\xe4\x93\x02<:\x01*\"7/api/shared/operations/manage/announcementReceipt/count\x12\xc8\x01\n" +
+	"\x17ListAnnouncementReceipt\x125.api.shared.operations.ListAnnouncementReceiptRequest\x1a3.api.shared.operations.AnnouncementReceiptListReply\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/operations/manage/announcementReceipt/list\x12\xaa\x01\n" +
+	"\x18MyAddAnnouncementReceipt\x12%.api.shared.operations.ReceiptRequest\x1a\".api.shared.operations.ReceiptView\"C\x82\xd3\xe4\x93\x02=:\x01*\"8/api/shared/operations/manage/announcementReceipt/my/add\x12\xd2\x01\n" +
+	"\x1bDetailAnnouncementRecipient\x126.api.shared.operations.OneAnnouncementRecipientRequest\x1a7.api.shared.operations.AnnouncementRecipientDetailReply\"B\x82\xd3\xe4\x93\x02<\x12:/api/shared/operations/manage/announcementRecipient/detail\x12\xd1\x01\n" +
+	"\x1aMultiAnnouncementRecipient\x128.api.shared.operations.MultiAnnouncementRecipientRequest\x1a6.api.shared.operations.AnnouncementRecipientMultiReply\"A\x82\xd3\xe4\x93\x02;\x129/api/shared/operations/manage/announcementRecipient/multi\x12\xdb\x01\n" +
+	"\x1dQueryOneAnnouncementRecipient\x128.api.shared.operations.QueryAnnouncementRecipientRequest\x1a7.api.shared.operations.AnnouncementRecipientDetailReply\"G\x82\xd3\xe4\x93\x02A:\x01*\"</api/shared/operations/manage/announcementRecipient/queryOne\x12\xd4\x01\n" +
+	"\x1aQueryAnnouncementRecipient\x128.api.shared.operations.QueryAnnouncementRecipientRequest\x1a6.api.shared.operations.AnnouncementRecipientMultiReply\"D\x82\xd3\xe4\x93\x02>:\x01*\"9/api/shared/operations/manage/announcementRecipient/query\x12\xb3\x01\n" +
+	"\x1aCountAnnouncementRecipient\x128.api.shared.operations.QueryAnnouncementRecipientRequest\x1a\x15.api.apicommon.BigNum\"D\x82\xd3\xe4\x93\x02>:\x01*\"9/api/shared/operations/manage/announcementRecipient/count\x12\xd0\x01\n" +
+	"\x19ListAnnouncementRecipient\x127.api.shared.operations.ListAnnouncementRecipientRequest\x1a5.api.shared.operations.AnnouncementRecipientListReply\"C\x82\xd3\xe4\x93\x02=:\x01*\"8/api/shared/operations/manage/announcementRecipient/list\x12\xca\x01\n" +
 	"\x19DetailAnnouncementVersion\x124.api.shared.operations.OneAnnouncementVersionRequest\x1a5.api.shared.operations.AnnouncementVersionDetailReply\"@\x82\xd3\xe4\x93\x02:\x128/api/shared/operations/manage/announcementVersion/detail\x12\xc9\x01\n" +
 	"\x18MultiAnnouncementVersion\x126.api.shared.operations.MultiAnnouncementVersionRequest\x1a4.api.shared.operations.AnnouncementVersionMultiReply\"?\x82\xd3\xe4\x93\x029\x127/api/shared/operations/manage/announcementVersion/multi\x12\xd3\x01\n" +
 	"\x1bQueryOneAnnouncementVersion\x126.api.shared.operations.QueryAnnouncementVersionRequest\x1a5.api.shared.operations.AnnouncementVersionDetailReply\"E\x82\xd3\xe4\x93\x02?:\x01*\":/api/shared/operations/manage/announcementVersion/queryOne\x12\xcb\x01\n" +
 	"\x18QueryAnnouncementVersion\x126.api.shared.operations.QueryAnnouncementVersionRequest\x1a3.api.shared.operations.AnnouncementVersionRowsReply\"B\x82\xd3\xe4\x93\x02<:\x01*\"7/api/shared/operations/manage/announcementVersion/query\x12\xad\x01\n" +
 	"\x18CountAnnouncementVersion\x126.api.shared.operations.QueryAnnouncementVersionRequest\x1a\x15.api.apicommon.BigNum\"B\x82\xd3\xe4\x93\x02<:\x01*\"7/api/shared/operations/manage/announcementVersion/count\x12\xc8\x01\n" +
-	"\x17ListAnnouncementVersion\x125.api.shared.operations.ListAnnouncementVersionRequest\x1a3.api.shared.operations.AnnouncementVersionListReply\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/operations/manage/announcementVersion/list\x12\xa6\x01\n" +
+	"\x17ListAnnouncementVersion\x125.api.shared.operations.ListAnnouncementVersionRequest\x1a3.api.shared.operations.AnnouncementVersionListReply\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/operations/manage/announcementVersion/list\x12\xaf\x01\n" +
+	"\x11RestoreCollection\x12/.api.shared.operations.RestoreCollectionRequest\x1a,.api.shared.operations.CollectionDetailReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/operations/manage/collection/restore\x12\xa3\x01\n" +
+	"\rAddCollection\x12+.api.shared.operations.AddCollectionRequest\x1a,.api.shared.operations.CollectionDetailReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/operations/manage/collection/add\x12\xa6\x01\n" +
+	"\x0eEditCollection\x12,.api.shared.operations.EditCollectionRequest\x1a,.api.shared.operations.CollectionDetailReply\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/operations/manage/collection/edit\x12\xa6\x01\n" +
+	"\x10DetailCollection\x12+.api.shared.operations.OneCollectionRequest\x1a,.api.shared.operations.CollectionDetailReply\"7\x82\xd3\xe4\x93\x021\x12//api/shared/operations/manage/collection/detail\x12\xa5\x01\n" +
+	"\x0fMultiCollection\x12-.api.shared.operations.MultiCollectionRequest\x1a+.api.shared.operations.CollectionMultiReply\"6\x82\xd3\xe4\x93\x020\x12./api/shared/operations/manage/collection/multi\x12\x8e\x01\n" +
+	"\rDelCollection\x12-.api.shared.operations.MultiCollectionRequest\x1a\x15.api.apicommon.BigNum\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/operations/manage/collection/del\x12\xaf\x01\n" +
+	"\x12QueryOneCollection\x12-.api.shared.operations.QueryCollectionRequest\x1a,.api.shared.operations.CollectionDetailReply\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/operations/manage/collection/queryOne\x12\xa7\x01\n" +
+	"\x0fQueryCollection\x12-.api.shared.operations.QueryCollectionRequest\x1a*.api.shared.operations.CollectionRowsReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/operations/manage/collection/query\x12\x92\x01\n" +
+	"\x0fCountCollection\x12-.api.shared.operations.QueryCollectionRequest\x1a\x15.api.apicommon.BigNum\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/operations/manage/collection/count\x12\xa4\x01\n" +
+	"\x0eListCollection\x12,.api.shared.operations.ListCollectionRequest\x1a*.api.shared.operations.CollectionListReply\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/operations/manage/collection/list\x12\x94\x01\n" +
+	"\x10EnableCollection\x12-.api.shared.operations.MultiCollectionRequest\x1a\x15.api.apicommon.BigNum\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/operations/manage/collection/enable\x12\x96\x01\n" +
+	"\x11DisableCollection\x12-.api.shared.operations.MultiCollectionRequest\x1a\x15.api.apicommon.BigNum\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/shared/operations/manage/collection/disable\x12\xbb\x01\n" +
+	"\x1aAccessibleDetailCollection\x12+.api.shared.operations.OneCollectionRequest\x1a,.api.shared.operations.CollectionDetailReply\"B\x82\xd3\xe4\x93\x02<\x12:/api/shared/operations/manage/collection/accessible/detail\x12\xc3\x01\n" +
+	"\x1cAccessibleQueryOneCollection\x12,.api.shared.operations.CollectionNameRequest\x1a,.api.shared.operations.CollectionDetailReply\"G\x82\xd3\xe4\x93\x02A:\x01*\"</api/shared/operations/manage/collection/accessible/queryOne\x12\xad\x01\n" +
+	"\x18AccessibleListCollection\x12 .api.shared.operations.EntryPage\x1a*.api.shared.operations.CollectionListReply\"C\x82\xd3\xe4\x93\x02=:\x01*\"8/api/shared/operations/manage/collection/accessible/list\x12\xce\x01\n" +
+	"\x1aDetailCollectionSubmission\x125.api.shared.operations.OneCollectionSubmissionRequest\x1a6.api.shared.operations.CollectionSubmissionDetailReply\"A\x82\xd3\xe4\x93\x02;\x129/api/shared/operations/manage/collectionSubmission/detail\x12\xcd\x01\n" +
+	"\x19MultiCollectionSubmission\x127.api.shared.operations.MultiCollectionSubmissionRequest\x1a5.api.shared.operations.CollectionSubmissionMultiReply\"@\x82\xd3\xe4\x93\x02:\x128/api/shared/operations/manage/collectionSubmission/multi\x12\xd7\x01\n" +
+	"\x1cQueryOneCollectionSubmission\x127.api.shared.operations.QueryCollectionSubmissionRequest\x1a6.api.shared.operations.CollectionSubmissionDetailReply\"F\x82\xd3\xe4\x93\x02@:\x01*\";/api/shared/operations/manage/collectionSubmission/queryOne\x12\xcf\x01\n" +
+	"\x19QueryCollectionSubmission\x127.api.shared.operations.QueryCollectionSubmissionRequest\x1a4.api.shared.operations.CollectionSubmissionRowsReply\"C\x82\xd3\xe4\x93\x02=:\x01*\"8/api/shared/operations/manage/collectionSubmission/query\x12\xb0\x01\n" +
+	"\x19CountCollectionSubmission\x127.api.shared.operations.QueryCollectionSubmissionRequest\x1a\x15.api.apicommon.BigNum\"C\x82\xd3\xe4\x93\x02=:\x01*\"8/api/shared/operations/manage/collectionSubmission/count\x12\xcc\x01\n" +
+	"\x18ListCollectionSubmission\x126.api.shared.operations.ListCollectionSubmissionRequest\x1a4.api.shared.operations.CollectionSubmissionListReply\"B\x82\xd3\xe4\x93\x02<:\x01*\"7/api/shared/operations/manage/collectionSubmission/list\x12\xd3\x01\n" +
+	"\x1cMyDetailCollectionSubmission\x125.api.shared.operations.OneCollectionSubmissionRequest\x1a6.api.shared.operations.CollectionSubmissionDetailReply\"D\x82\xd3\xe4\x93\x02>\x12</api/shared/operations/manage/collectionSubmission/my/detail\x12\xb5\x01\n" +
+	"\x1bMyCountCollectionSubmission\x127.api.shared.operations.QueryCollectionSubmissionRequest\x1a\x15.api.apicommon.BigNum\"F\x82\xd3\xe4\x93\x02@:\x01*\";/api/shared/operations/manage/collectionSubmission/my/count\x12\xd1\x01\n" +
+	"\x1aMyListCollectionSubmission\x126.api.shared.operations.ListCollectionSubmissionRequest\x1a4.api.shared.operations.CollectionSubmissionListReply\"E\x82\xd3\xe4\x93\x02?:\x01*\":/api/shared/operations/manage/collectionSubmission/my/list\x12\xa8\x01\n" +
+	"\x19MyAddCollectionSubmission\x12\".api.shared.operations.AnswerInput\x1a!.api.shared.operations.AnswerView\"D\x82\xd3\xe4\x93\x02>:\x01*\"9/api/shared/operations/manage/collectionSubmission/my/add\x12\xaa\x01\n" +
+	"\x1aMyEditCollectionSubmission\x12\".api.shared.operations.AnswerInput\x1a!.api.shared.operations.AnswerView\"E\x82\xd3\xe4\x93\x02?:\x01*\":/api/shared/operations/manage/collectionSubmission/my/edit\x12\xad\x01\n" +
+	"\x19MyDelCollectionSubmission\x125.api.shared.operations.OneCollectionSubmissionRequest\x1a\x13.api.apicommon.Bool\"D\x82\xd3\xe4\x93\x02>:\x01*\"9/api/shared/operations/manage/collectionSubmission/my/del\x12\xa6\x01\n" +
 	"\x0eEditDataSchema\x12,.api.shared.operations.EditDataSchemaRequest\x1a,.api.shared.operations.DataSchemaDetailReply\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/operations/manage/dataSchema/edit\x12\xa6\x01\n" +
 	"\x10DetailDataSchema\x12+.api.shared.operations.OneDataSchemaRequest\x1a,.api.shared.operations.DataSchemaDetailReply\"7\x82\xd3\xe4\x93\x021\x12//api/shared/operations/manage/dataSchema/detail\x12\xa5\x01\n" +
 	"\x0fMultiDataSchema\x12-.api.shared.operations.MultiDataSchemaRequest\x1a+.api.shared.operations.DataSchemaMultiReply\"6\x82\xd3\xe4\x93\x020\x12./api/shared/operations/manage/dataSchema/multi\x12\xaf\x01\n" +
@@ -114,33 +195,31 @@ const file_shared_operations_v1_auto_service_proto_rawDesc = "" +
 	"\x16PublishDataSchemaDraft\x124.api.shared.operations.PublishDataSchemaDraftRequest\x1a,.api.shared.operations.DataSchemaDetailReply\"@\x82\xd3\xe4\x93\x02::\x01*\"5/api/shared/operations/manage/dataSchema/publishDraft\x12\xb2\x01\n" +
 	"\x12DelDataSchemaDraft\x120.api.shared.operations.DelDataSchemaDraftRequest\x1a,.api.shared.operations.DataSchemaDetailReply\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/operations/manage/dataSchema/delDraft\x12\xc0\x01\n" +
 	"\x1aDeprecateDataSchemaVersion\x12..api.shared.operations.OneSchemaVersionRequest\x1a,.api.shared.operations.DataSchemaDetailReply\"D\x82\xd3\xe4\x93\x02>:\x01*\"9/api/shared/operations/manage/dataSchema/deprecateVersion\x12\xc7\x01\n" +
-	"\x19ActivateDataSchemaVersion\x127.api.shared.operations.ActivateDataSchemaVersionRequest\x1a,.api.shared.operations.DataSchemaDetailReply\"C\x82\xd3\xe4\x93\x02=:\x01*\"8/api/shared/operations/manage/dataSchema/activateVersion\x12\xa7\x01\n" +
-	"\x0fRestoreFormConf\x12-.api.shared.operations.RestoreFormConfRequest\x1a*.api.shared.operations.FormConfDetailReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/operations/manage/formConf/restore\x12\x9b\x01\n" +
-	"\vAddFormConf\x12).api.shared.operations.AddFormConfRequest\x1a*.api.shared.operations.FormConfDetailReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/operations/manage/formConf/add\x12\x9e\x01\n" +
-	"\fEditFormConf\x12*.api.shared.operations.EditFormConfRequest\x1a*.api.shared.operations.FormConfDetailReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/operations/manage/formConf/edit\x12\x9e\x01\n" +
-	"\x0eDetailFormConf\x12).api.shared.operations.OneFormConfRequest\x1a*.api.shared.operations.FormConfDetailReply\"5\x82\xd3\xe4\x93\x02/\x12-/api/shared/operations/manage/formConf/detail\x12\x9d\x01\n" +
-	"\rMultiFormConf\x12+.api.shared.operations.MultiFormConfRequest\x1a).api.shared.operations.FormConfMultiReply\"4\x82\xd3\xe4\x93\x02.\x12,/api/shared/operations/manage/formConf/multi\x12\x88\x01\n" +
-	"\vDelFormConf\x12+.api.shared.operations.MultiFormConfRequest\x1a\x15.api.apicommon.BigNum\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/operations/manage/formConf/del\x12\xa7\x01\n" +
-	"\x10QueryOneFormConf\x12+.api.shared.operations.QueryFormConfRequest\x1a*.api.shared.operations.FormConfDetailReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/operations/manage/formConf/queryOne\x12\x9f\x01\n" +
-	"\rQueryFormConf\x12+.api.shared.operations.QueryFormConfRequest\x1a(.api.shared.operations.FormConfRowsReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/operations/manage/formConf/query\x12\x8c\x01\n" +
-	"\rCountFormConf\x12+.api.shared.operations.QueryFormConfRequest\x1a\x15.api.apicommon.BigNum\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/operations/manage/formConf/count\x12\x9c\x01\n" +
-	"\fListFormConf\x12*.api.shared.operations.ListFormConfRequest\x1a(.api.shared.operations.FormConfListReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/operations/manage/formConf/list\x12\x8e\x01\n" +
-	"\x0eEnableFormConf\x12+.api.shared.operations.MultiFormConfRequest\x1a\x15.api.apicommon.BigNum\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/operations/manage/formConf/enable\x12\x90\x01\n" +
-	"\x0fDisableFormConf\x12+.api.shared.operations.MultiFormConfRequest\x1a\x15.api.apicommon.BigNum\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/operations/manage/formConf/disable\x12\xb3\x01\n" +
-	"\x18AccessibleDetailFormConf\x12).api.shared.operations.OneFormConfRequest\x1a*.api.shared.operations.FormConfDetailReply\"@\x82\xd3\xe4\x93\x02:\x128/api/shared/operations/manage/formConf/accessible/detail\x12\xbb\x01\n" +
-	"\x1aAccessibleQueryOneFormConf\x12*.api.shared.operations.FormConfNameRequest\x1a*.api.shared.operations.FormConfDetailReply\"E\x82\xd3\xe4\x93\x02?:\x01*\":/api/shared/operations/manage/formConf/accessible/queryOne\x12\x9e\x01\n" +
-	"\x0eDetailFormData\x12).api.shared.operations.OneFormDataRequest\x1a*.api.shared.operations.FormDataDetailReply\"5\x82\xd3\xe4\x93\x02/\x12-/api/shared/operations/manage/formData/detail\x12\x9d\x01\n" +
-	"\rMultiFormData\x12+.api.shared.operations.MultiFormDataRequest\x1a).api.shared.operations.FormDataMultiReply\"4\x82\xd3\xe4\x93\x02.\x12,/api/shared/operations/manage/formData/multi\x12\xa7\x01\n" +
-	"\x10QueryOneFormData\x12+.api.shared.operations.QueryFormDataRequest\x1a*.api.shared.operations.FormDataDetailReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/operations/manage/formData/queryOne\x12\x9f\x01\n" +
-	"\rQueryFormData\x12+.api.shared.operations.QueryFormDataRequest\x1a(.api.shared.operations.FormDataRowsReply\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/operations/manage/formData/query\x12\x8c\x01\n" +
-	"\rCountFormData\x12+.api.shared.operations.QueryFormDataRequest\x1a\x15.api.apicommon.BigNum\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/operations/manage/formData/count\x12\x9c\x01\n" +
-	"\fListFormData\x12*.api.shared.operations.ListFormDataRequest\x1a(.api.shared.operations.FormDataListReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/shared/operations/manage/formData/list\x12\xa3\x01\n" +
-	"\x10MyDetailFormData\x12).api.shared.operations.OneFormDataRequest\x1a*.api.shared.operations.FormDataDetailReply\"8\x82\xd3\xe4\x93\x022\x120/api/shared/operations/manage/formData/my/detail\x12\x91\x01\n" +
-	"\x0fMyCountFormData\x12+.api.shared.operations.QueryFormDataRequest\x1a\x15.api.apicommon.BigNum\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/operations/manage/formData/my/count\x12\xa1\x01\n" +
-	"\x0eMyListFormData\x12*.api.shared.operations.ListFormDataRequest\x1a(.api.shared.operations.FormDataListReply\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/operations/manage/formData/my/list\x12\x90\x01\n" +
-	"\rMyAddFormData\x12\".api.shared.operations.AnswerInput\x1a!.api.shared.operations.AnswerView\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/operations/manage/formData/my/add\x12\x92\x01\n" +
-	"\x0eMyEditFormData\x12\".api.shared.operations.AnswerInput\x1a!.api.shared.operations.AnswerView\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/operations/manage/formData/my/edit\x12\x89\x01\n" +
-	"\rMyDelFormData\x12).api.shared.operations.OneFormDataRequest\x1a\x13.api.apicommon.Bool\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/operations/manage/formData/my/del\x12\xb2\x01\n" +
+	"\x19ActivateDataSchemaVersion\x127.api.shared.operations.ActivateDataSchemaVersionRequest\x1a,.api.shared.operations.DataSchemaDetailReply\"C\x82\xd3\xe4\x93\x02=:\x01*\"8/api/shared/operations/manage/dataSchema/activateVersion\x12\xc6\x01\n" +
+	"\x13FavoriteOpportunity\x124.api.shared.operations.OpportunityInteractionRequest\x1a3.api.shared.operations.OpportunityInteractionStatus\"D\x82\xd3\xe4\x93\x02>:\x01*\"9/api/shared/operations/manage/opportunity/my/favorite/add\x12\xc8\x01\n" +
+	"\x15UnfavoriteOpportunity\x124.api.shared.operations.OpportunityInteractionRequest\x1a3.api.shared.operations.OpportunityInteractionStatus\"D\x82\xd3\xe4\x93\x02>:\x01*\"9/api/shared/operations/manage/opportunity/my/favorite/del\x12\xd1\x01\n" +
+	"\x1eGetMyOpportunityFavoriteStatus\x124.api.shared.operations.OpportunityInteractionRequest\x1a3.api.shared.operations.OpportunityInteractionStatus\"D\x82\xd3\xe4\x93\x02>:\x01*\"9/api/shared/operations/manage/opportunity/my/favorite/has\x12\xe0\x01\n" +
+	"%BatchGetMyOpportunityFavoriteStatuses\x125.api.shared.operations.OpportunityInteractionsRequest\x1a5.api.shared.operations.OpportunityInteractionStatuses\"I\x82\xd3\xe4\x93\x02C:\x01*\">/api/shared/operations/manage/opportunity/my/favorite/batchHas\x12\xae\x01\n" +
+	"\x1bListMyFavoriteOpportunities\x12 .api.shared.operations.EntryPage\x1a&.api.shared.operations.OpportunityFeed\"E\x82\xd3\xe4\x93\x02?:\x01*\":/api/shared/operations/manage/opportunity/my/favorite/list\x12\xbe\x01\n" +
+	"\x0fLikeOpportunity\x124.api.shared.operations.OpportunityInteractionRequest\x1a3.api.shared.operations.OpportunityInteractionStatus\"@\x82\xd3\xe4\x93\x02::\x01*\"5/api/shared/operations/manage/opportunity/my/like/add\x12\xc0\x01\n" +
+	"\x11UnlikeOpportunity\x124.api.shared.operations.OpportunityInteractionRequest\x1a3.api.shared.operations.OpportunityInteractionStatus\"@\x82\xd3\xe4\x93\x02::\x01*\"5/api/shared/operations/manage/opportunity/my/like/del\x12\xc9\x01\n" +
+	"\x1aGetMyOpportunityLikeStatus\x124.api.shared.operations.OpportunityInteractionRequest\x1a3.api.shared.operations.OpportunityInteractionStatus\"@\x82\xd3\xe4\x93\x02::\x01*\"5/api/shared/operations/manage/opportunity/my/like/has\x12\xd8\x01\n" +
+	"!BatchGetMyOpportunityLikeStatuses\x125.api.shared.operations.OpportunityInteractionsRequest\x1a5.api.shared.operations.OpportunityInteractionStatuses\"E\x82\xd3\xe4\x93\x02?:\x01*\":/api/shared/operations/manage/opportunity/my/like/batchHas\x12\xa7\x01\n" +
+	"\x18ListMyLikedOpportunities\x12 .api.shared.operations.EntryPage\x1a&.api.shared.operations.OpportunityFeed\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/operations/manage/opportunity/my/like/list\x12\xdb\x01\n" +
+	"!BatchGetMyOpportunityInteractions\x125.api.shared.operations.OpportunityInteractionsRequest\x1a1.api.shared.operations.OpportunityInteractionSets\"L\x82\xd3\xe4\x93\x02F:\x01*\"A/api/shared/operations/manage/opportunity/my/interaction/batchGet\x12\xb8\x01\n" +
+	"\x1bAccessibleDetailOpportunity\x12,.api.shared.operations.OneOpportunityRequest\x1a&.api.shared.operations.OpportunityView\"C\x82\xd3\xe4\x93\x02=\x12;/api/shared/operations/manage/opportunity/accessible/detail\x12\xab\x01\n" +
+	"\x19AccessibleListOpportunity\x12 .api.shared.operations.EntryPage\x1a&.api.shared.operations.OpportunityFeed\"D\x82\xd3\xe4\x93\x02>:\x01*\"9/api/shared/operations/manage/opportunity/accessible/list\x12\x9d\x01\n" +
+	"\x13ListMyOpportunities\x12 .api.shared.operations.EntryPage\x1a&.api.shared.operations.OpportunityFeed\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/operations/manage/opportunity/my/list\x12\xa1\x01\n" +
+	"\x13DetailMyOpportunity\x12\".api.shared.operations.ResourceKey\x1a&.api.shared.operations.OpportunityView\">\x82\xd3\xe4\x93\x028:\x01*\"3/api/shared/operations/manage/opportunity/my/detail\x12\xca\x01\n" +
+	"\x19DetailOpportunityInterest\x124.api.shared.operations.OneOpportunityInterestRequest\x1a5.api.shared.operations.OpportunityInterestDetailReply\"@\x82\xd3\xe4\x93\x02:\x128/api/shared/operations/manage/opportunityInterest/detail\x12\xc9\x01\n" +
+	"\x18MultiOpportunityInterest\x126.api.shared.operations.MultiOpportunityInterestRequest\x1a4.api.shared.operations.OpportunityInterestMultiReply\"?\x82\xd3\xe4\x93\x029\x127/api/shared/operations/manage/opportunityInterest/multi\x12\xd3\x01\n" +
+	"\x1bQueryOneOpportunityInterest\x126.api.shared.operations.QueryOpportunityInterestRequest\x1a5.api.shared.operations.OpportunityInterestDetailReply\"E\x82\xd3\xe4\x93\x02?:\x01*\":/api/shared/operations/manage/opportunityInterest/queryOne\x12\xcb\x01\n" +
+	"\x18QueryOpportunityInterest\x126.api.shared.operations.QueryOpportunityInterestRequest\x1a3.api.shared.operations.OpportunityInterestRowsReply\"B\x82\xd3\xe4\x93\x02<:\x01*\"7/api/shared/operations/manage/opportunityInterest/query\x12\xad\x01\n" +
+	"\x18CountOpportunityInterest\x126.api.shared.operations.QueryOpportunityInterestRequest\x1a\x15.api.apicommon.BigNum\"B\x82\xd3\xe4\x93\x02<:\x01*\"7/api/shared/operations/manage/opportunityInterest/count\x12\xc8\x01\n" +
+	"\x17ListOpportunityInterest\x125.api.shared.operations.ListOpportunityInterestRequest\x1a3.api.shared.operations.OpportunityInterestListReply\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/operations/manage/opportunityInterest/list\x12\xad\x01\n" +
+	"\x18MyAddOpportunityInterest\x12&.api.shared.operations.InterestRequest\x1a$.api.shared.operations.ActionReceipt\"C\x82\xd3\xe4\x93\x02=:\x01*\"8/api/shared/operations/manage/opportunityInterest/my/add\x12\x9e\x01\n" +
+	"\x0fListMyInterests\x12 .api.shared.operations.EntryPage\x1a#.api.shared.operations.InterestPage\"D\x82\xd3\xe4\x93\x02>:\x01*\"9/api/shared/operations/manage/opportunityInterest/my/list\x12\xae\x01\n" +
+	"\x17ListMyReceivedInterests\x12+.api.shared.operations.ReceivedInterestPage\x1a#.api.shared.operations.InterestPage\"A\x82\xd3\xe4\x93\x02;:\x01*\"6/api/shared/operations/manage/receivedInterest/my/list\x12\xb2\x01\n" +
 	"\x13DetailSchemaVersion\x12..api.shared.operations.OneSchemaVersionRequest\x1a/.api.shared.operations.SchemaVersionDetailReply\":\x82\xd3\xe4\x93\x024\x122/api/shared/operations/manage/schemaVersion/detail\x12\xb1\x01\n" +
 	"\x12MultiSchemaVersion\x120.api.shared.operations.MultiSchemaVersionRequest\x1a..api.shared.operations.SchemaVersionMultiReply\"9\x82\xd3\xe4\x93\x023\x121/api/shared/operations/manage/schemaVersion/multi\x12\xbb\x01\n" +
 	"\x15QueryOneSchemaVersion\x120.api.shared.operations.QuerySchemaVersionRequest\x1a/.api.shared.operations.SchemaVersionDetailReply\"?\x82\xd3\xe4\x93\x029:\x01*\"4/api/shared/operations/manage/schemaVersion/queryOne\x12\xb3\x01\n" +
@@ -153,347 +232,591 @@ const file_shared_operations_v1_auto_service_proto_rawDesc = "" +
 var file_shared_operations_v1_auto_service_proto_goTypes = []any{
 	(*emptypb.Empty)(nil),                        // 0: google.protobuf.Empty
 	(*RestoreActivityRequest)(nil),               // 1: api.shared.operations.RestoreActivityRequest
-	(*AddActivityRequest)(nil),                   // 2: api.shared.operations.AddActivityRequest
-	(*EditActivityRequest)(nil),                  // 3: api.shared.operations.EditActivityRequest
-	(*OneActivityRequest)(nil),                   // 4: api.shared.operations.OneActivityRequest
-	(*MultiActivityRequest)(nil),                 // 5: api.shared.operations.MultiActivityRequest
-	(*QueryActivityRequest)(nil),                 // 6: api.shared.operations.QueryActivityRequest
-	(*ListActivityRequest)(nil),                  // 7: api.shared.operations.ListActivityRequest
-	(*RestoreActivityCategoryRequest)(nil),       // 8: api.shared.operations.RestoreActivityCategoryRequest
-	(*AddActivityCategoryRequest)(nil),           // 9: api.shared.operations.AddActivityCategoryRequest
-	(*EditActivityCategoryRequest)(nil),          // 10: api.shared.operations.EditActivityCategoryRequest
-	(*OneActivityCategoryRequest)(nil),           // 11: api.shared.operations.OneActivityCategoryRequest
-	(*MultiActivityCategoryRequest)(nil),         // 12: api.shared.operations.MultiActivityCategoryRequest
-	(*QueryActivityCategoryRequest)(nil),         // 13: api.shared.operations.QueryActivityCategoryRequest
-	(*ListActivityCategoryRequest)(nil),          // 14: api.shared.operations.ListActivityCategoryRequest
-	(*AccessibleAllActivityCategoryRequest)(nil), // 15: api.shared.operations.AccessibleAllActivityCategoryRequest
-	(*OneActivitySignupsRequest)(nil),            // 16: api.shared.operations.OneActivitySignupsRequest
-	(*MultiActivitySignupsRequest)(nil),          // 17: api.shared.operations.MultiActivitySignupsRequest
-	(*QueryActivitySignupsRequest)(nil),          // 18: api.shared.operations.QueryActivitySignupsRequest
-	(*ListActivitySignupsRequest)(nil),           // 19: api.shared.operations.ListActivitySignupsRequest
-	(*AnswerInput)(nil),                          // 20: api.shared.operations.AnswerInput
-	(*RestoreAnnouncementRequest)(nil),           // 21: api.shared.operations.RestoreAnnouncementRequest
-	(*EditAnnouncementRequest)(nil),              // 22: api.shared.operations.EditAnnouncementRequest
-	(*OneAnnouncementRequest)(nil),               // 23: api.shared.operations.OneAnnouncementRequest
-	(*MultiAnnouncementRequest)(nil),             // 24: api.shared.operations.MultiAnnouncementRequest
-	(*QueryAnnouncementRequest)(nil),             // 25: api.shared.operations.QueryAnnouncementRequest
-	(*ListAnnouncementRequest)(nil),              // 26: api.shared.operations.ListAnnouncementRequest
-	(*AnnouncementPage)(nil),                     // 27: api.shared.operations.AnnouncementPage
-	(*AddAnnouncementRequest)(nil),               // 28: api.shared.operations.AddAnnouncementRequest
-	(*AddAnnouncementDraftRequest)(nil),          // 29: api.shared.operations.AddAnnouncementDraftRequest
-	(*EditAnnouncementDraftRequest)(nil),         // 30: api.shared.operations.EditAnnouncementDraftRequest
-	(*PublishAnnouncementDraftRequest)(nil),      // 31: api.shared.operations.PublishAnnouncementDraftRequest
-	(*DelAnnouncementDraftRequest)(nil),          // 32: api.shared.operations.DelAnnouncementDraftRequest
-	(*OneAnnouncementVersionRequest)(nil),        // 33: api.shared.operations.OneAnnouncementVersionRequest
-	(*ActivateAnnouncementVersionRequest)(nil),   // 34: api.shared.operations.ActivateAnnouncementVersionRequest
-	(*MultiAnnouncementVersionRequest)(nil),      // 35: api.shared.operations.MultiAnnouncementVersionRequest
-	(*QueryAnnouncementVersionRequest)(nil),      // 36: api.shared.operations.QueryAnnouncementVersionRequest
-	(*ListAnnouncementVersionRequest)(nil),       // 37: api.shared.operations.ListAnnouncementVersionRequest
-	(*EditDataSchemaRequest)(nil),                // 38: api.shared.operations.EditDataSchemaRequest
-	(*OneDataSchemaRequest)(nil),                 // 39: api.shared.operations.OneDataSchemaRequest
-	(*MultiDataSchemaRequest)(nil),               // 40: api.shared.operations.MultiDataSchemaRequest
-	(*QueryDataSchemaRequest)(nil),               // 41: api.shared.operations.QueryDataSchemaRequest
-	(*ListDataSchemaRequest)(nil),                // 42: api.shared.operations.ListDataSchemaRequest
-	(*AddDataSchemaRequest)(nil),                 // 43: api.shared.operations.AddDataSchemaRequest
-	(*AddDataSchemaDraftRequest)(nil),            // 44: api.shared.operations.AddDataSchemaDraftRequest
-	(*EditDataSchemaDraftRequest)(nil),           // 45: api.shared.operations.EditDataSchemaDraftRequest
-	(*PublishDataSchemaDraftRequest)(nil),        // 46: api.shared.operations.PublishDataSchemaDraftRequest
-	(*DelDataSchemaDraftRequest)(nil),            // 47: api.shared.operations.DelDataSchemaDraftRequest
-	(*OneSchemaVersionRequest)(nil),              // 48: api.shared.operations.OneSchemaVersionRequest
-	(*ActivateDataSchemaVersionRequest)(nil),     // 49: api.shared.operations.ActivateDataSchemaVersionRequest
-	(*RestoreFormConfRequest)(nil),               // 50: api.shared.operations.RestoreFormConfRequest
-	(*AddFormConfRequest)(nil),                   // 51: api.shared.operations.AddFormConfRequest
-	(*EditFormConfRequest)(nil),                  // 52: api.shared.operations.EditFormConfRequest
-	(*OneFormConfRequest)(nil),                   // 53: api.shared.operations.OneFormConfRequest
-	(*MultiFormConfRequest)(nil),                 // 54: api.shared.operations.MultiFormConfRequest
-	(*QueryFormConfRequest)(nil),                 // 55: api.shared.operations.QueryFormConfRequest
-	(*ListFormConfRequest)(nil),                  // 56: api.shared.operations.ListFormConfRequest
-	(*FormConfNameRequest)(nil),                  // 57: api.shared.operations.FormConfNameRequest
-	(*OneFormDataRequest)(nil),                   // 58: api.shared.operations.OneFormDataRequest
-	(*MultiFormDataRequest)(nil),                 // 59: api.shared.operations.MultiFormDataRequest
-	(*QueryFormDataRequest)(nil),                 // 60: api.shared.operations.QueryFormDataRequest
-	(*ListFormDataRequest)(nil),                  // 61: api.shared.operations.ListFormDataRequest
-	(*MultiSchemaVersionRequest)(nil),            // 62: api.shared.operations.MultiSchemaVersionRequest
-	(*QuerySchemaVersionRequest)(nil),            // 63: api.shared.operations.QuerySchemaVersionRequest
-	(*ListSchemaVersionRequest)(nil),             // 64: api.shared.operations.ListSchemaVersionRequest
-	(*EditSchemaVersionMetadataRequest)(nil),     // 65: api.shared.operations.EditSchemaVersionMetadataRequest
-	(*v1.Bool)(nil),                              // 66: api.apicommon.Bool
-	(*ActivityDetailReply)(nil),                  // 67: api.shared.operations.ActivityDetailReply
-	(*ActivityMultiReply)(nil),                   // 68: api.shared.operations.ActivityMultiReply
-	(*v1.BigNum)(nil),                            // 69: api.apicommon.BigNum
-	(*ActivityRowsReply)(nil),                    // 70: api.shared.operations.ActivityRowsReply
-	(*ActivityListReply)(nil),                    // 71: api.shared.operations.ActivityListReply
-	(*ActivityCategoryDetailReply)(nil),          // 72: api.shared.operations.ActivityCategoryDetailReply
-	(*ActivityCategoryMultiReply)(nil),           // 73: api.shared.operations.ActivityCategoryMultiReply
-	(*ActivityCategoryListReply)(nil),            // 74: api.shared.operations.ActivityCategoryListReply
-	(*ActivityCategoryTreeReply)(nil),            // 75: api.shared.operations.ActivityCategoryTreeReply
-	(*ActivitySignupsDetailReply)(nil),           // 76: api.shared.operations.ActivitySignupsDetailReply
-	(*ActivitySignupsMultiReply)(nil),            // 77: api.shared.operations.ActivitySignupsMultiReply
-	(*ActivitySignupsRowsReply)(nil),             // 78: api.shared.operations.ActivitySignupsRowsReply
-	(*ActivitySignupsListReply)(nil),             // 79: api.shared.operations.ActivitySignupsListReply
-	(*AnswerView)(nil),                           // 80: api.shared.operations.AnswerView
-	(*AnnouncementDetailReply)(nil),              // 81: api.shared.operations.AnnouncementDetailReply
-	(*AnnouncementMultiReply)(nil),               // 82: api.shared.operations.AnnouncementMultiReply
-	(*AnnouncementRowsReply)(nil),                // 83: api.shared.operations.AnnouncementRowsReply
-	(*AnnouncementListReply)(nil),                // 84: api.shared.operations.AnnouncementListReply
-	(*AnnouncementView)(nil),                     // 85: api.shared.operations.AnnouncementView
-	(*AnnouncementFeed)(nil),                     // 86: api.shared.operations.AnnouncementFeed
-	(*AnnouncementVersionDetailReply)(nil),       // 87: api.shared.operations.AnnouncementVersionDetailReply
-	(*AnnouncementVersionMultiReply)(nil),        // 88: api.shared.operations.AnnouncementVersionMultiReply
-	(*AnnouncementVersionRowsReply)(nil),         // 89: api.shared.operations.AnnouncementVersionRowsReply
-	(*AnnouncementVersionListReply)(nil),         // 90: api.shared.operations.AnnouncementVersionListReply
-	(*DataSchemaDetailReply)(nil),                // 91: api.shared.operations.DataSchemaDetailReply
-	(*DataSchemaMultiReply)(nil),                 // 92: api.shared.operations.DataSchemaMultiReply
-	(*DataSchemaRowsReply)(nil),                  // 93: api.shared.operations.DataSchemaRowsReply
-	(*DataSchemaListReply)(nil),                  // 94: api.shared.operations.DataSchemaListReply
-	(*FormConfDetailReply)(nil),                  // 95: api.shared.operations.FormConfDetailReply
-	(*FormConfMultiReply)(nil),                   // 96: api.shared.operations.FormConfMultiReply
-	(*FormConfRowsReply)(nil),                    // 97: api.shared.operations.FormConfRowsReply
-	(*FormConfListReply)(nil),                    // 98: api.shared.operations.FormConfListReply
-	(*FormDataDetailReply)(nil),                  // 99: api.shared.operations.FormDataDetailReply
-	(*FormDataMultiReply)(nil),                   // 100: api.shared.operations.FormDataMultiReply
-	(*FormDataRowsReply)(nil),                    // 101: api.shared.operations.FormDataRowsReply
-	(*FormDataListReply)(nil),                    // 102: api.shared.operations.FormDataListReply
-	(*SchemaVersionDetailReply)(nil),             // 103: api.shared.operations.SchemaVersionDetailReply
-	(*SchemaVersionMultiReply)(nil),              // 104: api.shared.operations.SchemaVersionMultiReply
-	(*SchemaVersionRowsReply)(nil),               // 105: api.shared.operations.SchemaVersionRowsReply
-	(*SchemaVersionListReply)(nil),               // 106: api.shared.operations.SchemaVersionListReply
+	(*EditActivityRequest)(nil),                  // 2: api.shared.operations.EditActivityRequest
+	(*OneActivityRequest)(nil),                   // 3: api.shared.operations.OneActivityRequest
+	(*MultiActivityRequest)(nil),                 // 4: api.shared.operations.MultiActivityRequest
+	(*QueryActivityRequest)(nil),                 // 5: api.shared.operations.QueryActivityRequest
+	(*ListActivityRequest)(nil),                  // 6: api.shared.operations.ListActivityRequest
+	(*EntryPage)(nil),                            // 7: api.shared.operations.EntryPage
+	(*AddActivityRequest)(nil),                   // 8: api.shared.operations.AddActivityRequest
+	(*AddActivityDraftRequest)(nil),              // 9: api.shared.operations.AddActivityDraftRequest
+	(*EditActivityDraftRequest)(nil),             // 10: api.shared.operations.EditActivityDraftRequest
+	(*PublishActivityDraftRequest)(nil),          // 11: api.shared.operations.PublishActivityDraftRequest
+	(*DelActivityDraftRequest)(nil),              // 12: api.shared.operations.DelActivityDraftRequest
+	(*OneActivityVersionRequest)(nil),            // 13: api.shared.operations.OneActivityVersionRequest
+	(*ActivateActivityVersionRequest)(nil),       // 14: api.shared.operations.ActivateActivityVersionRequest
+	(*RestoreActivityCategoryRequest)(nil),       // 15: api.shared.operations.RestoreActivityCategoryRequest
+	(*AddActivityCategoryRequest)(nil),           // 16: api.shared.operations.AddActivityCategoryRequest
+	(*EditActivityCategoryRequest)(nil),          // 17: api.shared.operations.EditActivityCategoryRequest
+	(*OneActivityCategoryRequest)(nil),           // 18: api.shared.operations.OneActivityCategoryRequest
+	(*MultiActivityCategoryRequest)(nil),         // 19: api.shared.operations.MultiActivityCategoryRequest
+	(*QueryActivityCategoryRequest)(nil),         // 20: api.shared.operations.QueryActivityCategoryRequest
+	(*ListActivityCategoryRequest)(nil),          // 21: api.shared.operations.ListActivityCategoryRequest
+	(*AccessibleAllActivityCategoryRequest)(nil), // 22: api.shared.operations.AccessibleAllActivityCategoryRequest
+	(*OneActivityCheckinRequest)(nil),            // 23: api.shared.operations.OneActivityCheckinRequest
+	(*MultiActivityCheckinRequest)(nil),          // 24: api.shared.operations.MultiActivityCheckinRequest
+	(*QueryActivityCheckinRequest)(nil),          // 25: api.shared.operations.QueryActivityCheckinRequest
+	(*ListActivityCheckinRequest)(nil),           // 26: api.shared.operations.ListActivityCheckinRequest
+	(*CheckinRequest)(nil),                       // 27: api.shared.operations.CheckinRequest
+	(*OneActivityEvaluationRequest)(nil),         // 28: api.shared.operations.OneActivityEvaluationRequest
+	(*MultiActivityEvaluationRequest)(nil),       // 29: api.shared.operations.MultiActivityEvaluationRequest
+	(*QueryActivityEvaluationRequest)(nil),       // 30: api.shared.operations.QueryActivityEvaluationRequest
+	(*ListActivityEvaluationRequest)(nil),        // 31: api.shared.operations.ListActivityEvaluationRequest
+	(*ParticipationPage)(nil),                    // 32: api.shared.operations.ParticipationPage
+	(*ResourceKey)(nil),                          // 33: api.shared.operations.ResourceKey
+	(*OneActivityRegistrationRequest)(nil),       // 34: api.shared.operations.OneActivityRegistrationRequest
+	(*MultiActivityRegistrationRequest)(nil),     // 35: api.shared.operations.MultiActivityRegistrationRequest
+	(*QueryActivityRegistrationRequest)(nil),     // 36: api.shared.operations.QueryActivityRegistrationRequest
+	(*ListActivityRegistrationRequest)(nil),      // 37: api.shared.operations.ListActivityRegistrationRequest
+	(*AnswerInput)(nil),                          // 38: api.shared.operations.AnswerInput
+	(*OneActivitySubmissionRequest)(nil),         // 39: api.shared.operations.OneActivitySubmissionRequest
+	(*MultiActivitySubmissionRequest)(nil),       // 40: api.shared.operations.MultiActivitySubmissionRequest
+	(*QueryActivitySubmissionRequest)(nil),       // 41: api.shared.operations.QueryActivitySubmissionRequest
+	(*ListActivitySubmissionRequest)(nil),        // 42: api.shared.operations.ListActivitySubmissionRequest
+	(*WorkRequest)(nil),                          // 43: api.shared.operations.WorkRequest
+	(*PublishedResultRequest)(nil),               // 44: api.shared.operations.PublishedResultRequest
+	(*MultiActivityVersionRequest)(nil),          // 45: api.shared.operations.MultiActivityVersionRequest
+	(*QueryActivityVersionRequest)(nil),          // 46: api.shared.operations.QueryActivityVersionRequest
+	(*ListActivityVersionRequest)(nil),           // 47: api.shared.operations.ListActivityVersionRequest
+	(*RestoreAnnouncementRequest)(nil),           // 48: api.shared.operations.RestoreAnnouncementRequest
+	(*EditAnnouncementRequest)(nil),              // 49: api.shared.operations.EditAnnouncementRequest
+	(*OneAnnouncementRequest)(nil),               // 50: api.shared.operations.OneAnnouncementRequest
+	(*MultiAnnouncementRequest)(nil),             // 51: api.shared.operations.MultiAnnouncementRequest
+	(*QueryAnnouncementRequest)(nil),             // 52: api.shared.operations.QueryAnnouncementRequest
+	(*ListAnnouncementRequest)(nil),              // 53: api.shared.operations.ListAnnouncementRequest
+	(*AnnouncementPage)(nil),                     // 54: api.shared.operations.AnnouncementPage
+	(*AddAnnouncementRequest)(nil),               // 55: api.shared.operations.AddAnnouncementRequest
+	(*AddAnnouncementDraftRequest)(nil),          // 56: api.shared.operations.AddAnnouncementDraftRequest
+	(*EditAnnouncementDraftRequest)(nil),         // 57: api.shared.operations.EditAnnouncementDraftRequest
+	(*PublishAnnouncementDraftRequest)(nil),      // 58: api.shared.operations.PublishAnnouncementDraftRequest
+	(*DelAnnouncementDraftRequest)(nil),          // 59: api.shared.operations.DelAnnouncementDraftRequest
+	(*OneAnnouncementVersionRequest)(nil),        // 60: api.shared.operations.OneAnnouncementVersionRequest
+	(*ActivateAnnouncementVersionRequest)(nil),   // 61: api.shared.operations.ActivateAnnouncementVersionRequest
+	(*OneAnnouncementReceiptRequest)(nil),        // 62: api.shared.operations.OneAnnouncementReceiptRequest
+	(*MultiAnnouncementReceiptRequest)(nil),      // 63: api.shared.operations.MultiAnnouncementReceiptRequest
+	(*QueryAnnouncementReceiptRequest)(nil),      // 64: api.shared.operations.QueryAnnouncementReceiptRequest
+	(*ListAnnouncementReceiptRequest)(nil),       // 65: api.shared.operations.ListAnnouncementReceiptRequest
+	(*ReceiptRequest)(nil),                       // 66: api.shared.operations.ReceiptRequest
+	(*OneAnnouncementRecipientRequest)(nil),      // 67: api.shared.operations.OneAnnouncementRecipientRequest
+	(*MultiAnnouncementRecipientRequest)(nil),    // 68: api.shared.operations.MultiAnnouncementRecipientRequest
+	(*QueryAnnouncementRecipientRequest)(nil),    // 69: api.shared.operations.QueryAnnouncementRecipientRequest
+	(*ListAnnouncementRecipientRequest)(nil),     // 70: api.shared.operations.ListAnnouncementRecipientRequest
+	(*MultiAnnouncementVersionRequest)(nil),      // 71: api.shared.operations.MultiAnnouncementVersionRequest
+	(*QueryAnnouncementVersionRequest)(nil),      // 72: api.shared.operations.QueryAnnouncementVersionRequest
+	(*ListAnnouncementVersionRequest)(nil),       // 73: api.shared.operations.ListAnnouncementVersionRequest
+	(*RestoreCollectionRequest)(nil),             // 74: api.shared.operations.RestoreCollectionRequest
+	(*AddCollectionRequest)(nil),                 // 75: api.shared.operations.AddCollectionRequest
+	(*EditCollectionRequest)(nil),                // 76: api.shared.operations.EditCollectionRequest
+	(*OneCollectionRequest)(nil),                 // 77: api.shared.operations.OneCollectionRequest
+	(*MultiCollectionRequest)(nil),               // 78: api.shared.operations.MultiCollectionRequest
+	(*QueryCollectionRequest)(nil),               // 79: api.shared.operations.QueryCollectionRequest
+	(*ListCollectionRequest)(nil),                // 80: api.shared.operations.ListCollectionRequest
+	(*CollectionNameRequest)(nil),                // 81: api.shared.operations.CollectionNameRequest
+	(*OneCollectionSubmissionRequest)(nil),       // 82: api.shared.operations.OneCollectionSubmissionRequest
+	(*MultiCollectionSubmissionRequest)(nil),     // 83: api.shared.operations.MultiCollectionSubmissionRequest
+	(*QueryCollectionSubmissionRequest)(nil),     // 84: api.shared.operations.QueryCollectionSubmissionRequest
+	(*ListCollectionSubmissionRequest)(nil),      // 85: api.shared.operations.ListCollectionSubmissionRequest
+	(*EditDataSchemaRequest)(nil),                // 86: api.shared.operations.EditDataSchemaRequest
+	(*OneDataSchemaRequest)(nil),                 // 87: api.shared.operations.OneDataSchemaRequest
+	(*MultiDataSchemaRequest)(nil),               // 88: api.shared.operations.MultiDataSchemaRequest
+	(*QueryDataSchemaRequest)(nil),               // 89: api.shared.operations.QueryDataSchemaRequest
+	(*ListDataSchemaRequest)(nil),                // 90: api.shared.operations.ListDataSchemaRequest
+	(*AddDataSchemaRequest)(nil),                 // 91: api.shared.operations.AddDataSchemaRequest
+	(*AddDataSchemaDraftRequest)(nil),            // 92: api.shared.operations.AddDataSchemaDraftRequest
+	(*EditDataSchemaDraftRequest)(nil),           // 93: api.shared.operations.EditDataSchemaDraftRequest
+	(*PublishDataSchemaDraftRequest)(nil),        // 94: api.shared.operations.PublishDataSchemaDraftRequest
+	(*DelDataSchemaDraftRequest)(nil),            // 95: api.shared.operations.DelDataSchemaDraftRequest
+	(*OneSchemaVersionRequest)(nil),              // 96: api.shared.operations.OneSchemaVersionRequest
+	(*ActivateDataSchemaVersionRequest)(nil),     // 97: api.shared.operations.ActivateDataSchemaVersionRequest
+	(*OpportunityInteractionRequest)(nil),        // 98: api.shared.operations.OpportunityInteractionRequest
+	(*OpportunityInteractionsRequest)(nil),       // 99: api.shared.operations.OpportunityInteractionsRequest
+	(*OneOpportunityRequest)(nil),                // 100: api.shared.operations.OneOpportunityRequest
+	(*OneOpportunityInterestRequest)(nil),        // 101: api.shared.operations.OneOpportunityInterestRequest
+	(*MultiOpportunityInterestRequest)(nil),      // 102: api.shared.operations.MultiOpportunityInterestRequest
+	(*QueryOpportunityInterestRequest)(nil),      // 103: api.shared.operations.QueryOpportunityInterestRequest
+	(*ListOpportunityInterestRequest)(nil),       // 104: api.shared.operations.ListOpportunityInterestRequest
+	(*InterestRequest)(nil),                      // 105: api.shared.operations.InterestRequest
+	(*ReceivedInterestPage)(nil),                 // 106: api.shared.operations.ReceivedInterestPage
+	(*MultiSchemaVersionRequest)(nil),            // 107: api.shared.operations.MultiSchemaVersionRequest
+	(*QuerySchemaVersionRequest)(nil),            // 108: api.shared.operations.QuerySchemaVersionRequest
+	(*ListSchemaVersionRequest)(nil),             // 109: api.shared.operations.ListSchemaVersionRequest
+	(*EditSchemaVersionMetadataRequest)(nil),     // 110: api.shared.operations.EditSchemaVersionMetadataRequest
+	(*v1.Bool)(nil),                              // 111: api.apicommon.Bool
+	(*ActivityDetailReply)(nil),                  // 112: api.shared.operations.ActivityDetailReply
+	(*ActivityMultiReply)(nil),                   // 113: api.shared.operations.ActivityMultiReply
+	(*v1.BigNum)(nil),                            // 114: api.apicommon.BigNum
+	(*ActivityRowsReply)(nil),                    // 115: api.shared.operations.ActivityRowsReply
+	(*ActivityListReply)(nil),                    // 116: api.shared.operations.ActivityListReply
+	(*ActivityView)(nil),                         // 117: api.shared.operations.ActivityView
+	(*ActivityFeed)(nil),                         // 118: api.shared.operations.ActivityFeed
+	(*ActivityCategoryDetailReply)(nil),          // 119: api.shared.operations.ActivityCategoryDetailReply
+	(*ActivityCategoryMultiReply)(nil),           // 120: api.shared.operations.ActivityCategoryMultiReply
+	(*ActivityCategoryListReply)(nil),            // 121: api.shared.operations.ActivityCategoryListReply
+	(*ActivityCategoryTreeReply)(nil),            // 122: api.shared.operations.ActivityCategoryTreeReply
+	(*ActivityCheckinDetailReply)(nil),           // 123: api.shared.operations.ActivityCheckinDetailReply
+	(*ActivityCheckinMultiReply)(nil),            // 124: api.shared.operations.ActivityCheckinMultiReply
+	(*ActivityCheckinListReply)(nil),             // 125: api.shared.operations.ActivityCheckinListReply
+	(*ActionReceipt)(nil),                        // 126: api.shared.operations.ActionReceipt
+	(*ActivityEvaluationDetailReply)(nil),        // 127: api.shared.operations.ActivityEvaluationDetailReply
+	(*ActivityEvaluationMultiReply)(nil),         // 128: api.shared.operations.ActivityEvaluationMultiReply
+	(*ActivityEvaluationRowsReply)(nil),          // 129: api.shared.operations.ActivityEvaluationRowsReply
+	(*ActivityEvaluationListReply)(nil),          // 130: api.shared.operations.ActivityEvaluationListReply
+	(*EvaluationPage)(nil),                       // 131: api.shared.operations.EvaluationPage
+	(*EvaluationView)(nil),                       // 132: api.shared.operations.EvaluationView
+	(*ActivityRegistrationDetailReply)(nil),      // 133: api.shared.operations.ActivityRegistrationDetailReply
+	(*ActivityRegistrationMultiReply)(nil),       // 134: api.shared.operations.ActivityRegistrationMultiReply
+	(*ActivityRegistrationRowsReply)(nil),        // 135: api.shared.operations.ActivityRegistrationRowsReply
+	(*ActivityRegistrationListReply)(nil),        // 136: api.shared.operations.ActivityRegistrationListReply
+	(*AnswerView)(nil),                           // 137: api.shared.operations.AnswerView
+	(*ActivitySubmissionDetailReply)(nil),        // 138: api.shared.operations.ActivitySubmissionDetailReply
+	(*ActivitySubmissionMultiReply)(nil),         // 139: api.shared.operations.ActivitySubmissionMultiReply
+	(*ActivitySubmissionRowsReply)(nil),          // 140: api.shared.operations.ActivitySubmissionRowsReply
+	(*ActivitySubmissionListReply)(nil),          // 141: api.shared.operations.ActivitySubmissionListReply
+	(*PublishedResultPage)(nil),                  // 142: api.shared.operations.PublishedResultPage
+	(*WorkPage)(nil),                             // 143: api.shared.operations.WorkPage
+	(*WorkView)(nil),                             // 144: api.shared.operations.WorkView
+	(*ActivityVersionDetailReply)(nil),           // 145: api.shared.operations.ActivityVersionDetailReply
+	(*ActivityVersionMultiReply)(nil),            // 146: api.shared.operations.ActivityVersionMultiReply
+	(*ActivityVersionRowsReply)(nil),             // 147: api.shared.operations.ActivityVersionRowsReply
+	(*ActivityVersionListReply)(nil),             // 148: api.shared.operations.ActivityVersionListReply
+	(*AnnouncementDetailReply)(nil),              // 149: api.shared.operations.AnnouncementDetailReply
+	(*AnnouncementMultiReply)(nil),               // 150: api.shared.operations.AnnouncementMultiReply
+	(*AnnouncementRowsReply)(nil),                // 151: api.shared.operations.AnnouncementRowsReply
+	(*AnnouncementListReply)(nil),                // 152: api.shared.operations.AnnouncementListReply
+	(*AnnouncementView)(nil),                     // 153: api.shared.operations.AnnouncementView
+	(*AnnouncementFeed)(nil),                     // 154: api.shared.operations.AnnouncementFeed
+	(*AnnouncementReceiptDetailReply)(nil),       // 155: api.shared.operations.AnnouncementReceiptDetailReply
+	(*AnnouncementReceiptMultiReply)(nil),        // 156: api.shared.operations.AnnouncementReceiptMultiReply
+	(*AnnouncementReceiptRowsReply)(nil),         // 157: api.shared.operations.AnnouncementReceiptRowsReply
+	(*AnnouncementReceiptListReply)(nil),         // 158: api.shared.operations.AnnouncementReceiptListReply
+	(*ReceiptView)(nil),                          // 159: api.shared.operations.ReceiptView
+	(*AnnouncementRecipientDetailReply)(nil),     // 160: api.shared.operations.AnnouncementRecipientDetailReply
+	(*AnnouncementRecipientMultiReply)(nil),      // 161: api.shared.operations.AnnouncementRecipientMultiReply
+	(*AnnouncementRecipientListReply)(nil),       // 162: api.shared.operations.AnnouncementRecipientListReply
+	(*AnnouncementVersionDetailReply)(nil),       // 163: api.shared.operations.AnnouncementVersionDetailReply
+	(*AnnouncementVersionMultiReply)(nil),        // 164: api.shared.operations.AnnouncementVersionMultiReply
+	(*AnnouncementVersionRowsReply)(nil),         // 165: api.shared.operations.AnnouncementVersionRowsReply
+	(*AnnouncementVersionListReply)(nil),         // 166: api.shared.operations.AnnouncementVersionListReply
+	(*CollectionDetailReply)(nil),                // 167: api.shared.operations.CollectionDetailReply
+	(*CollectionMultiReply)(nil),                 // 168: api.shared.operations.CollectionMultiReply
+	(*CollectionRowsReply)(nil),                  // 169: api.shared.operations.CollectionRowsReply
+	(*CollectionListReply)(nil),                  // 170: api.shared.operations.CollectionListReply
+	(*CollectionSubmissionDetailReply)(nil),      // 171: api.shared.operations.CollectionSubmissionDetailReply
+	(*CollectionSubmissionMultiReply)(nil),       // 172: api.shared.operations.CollectionSubmissionMultiReply
+	(*CollectionSubmissionRowsReply)(nil),        // 173: api.shared.operations.CollectionSubmissionRowsReply
+	(*CollectionSubmissionListReply)(nil),        // 174: api.shared.operations.CollectionSubmissionListReply
+	(*DataSchemaDetailReply)(nil),                // 175: api.shared.operations.DataSchemaDetailReply
+	(*DataSchemaMultiReply)(nil),                 // 176: api.shared.operations.DataSchemaMultiReply
+	(*DataSchemaRowsReply)(nil),                  // 177: api.shared.operations.DataSchemaRowsReply
+	(*DataSchemaListReply)(nil),                  // 178: api.shared.operations.DataSchemaListReply
+	(*OpportunityInteractionStatus)(nil),         // 179: api.shared.operations.OpportunityInteractionStatus
+	(*OpportunityInteractionStatuses)(nil),       // 180: api.shared.operations.OpportunityInteractionStatuses
+	(*OpportunityFeed)(nil),                      // 181: api.shared.operations.OpportunityFeed
+	(*OpportunityInteractionSets)(nil),           // 182: api.shared.operations.OpportunityInteractionSets
+	(*OpportunityView)(nil),                      // 183: api.shared.operations.OpportunityView
+	(*OpportunityInterestDetailReply)(nil),       // 184: api.shared.operations.OpportunityInterestDetailReply
+	(*OpportunityInterestMultiReply)(nil),        // 185: api.shared.operations.OpportunityInterestMultiReply
+	(*OpportunityInterestRowsReply)(nil),         // 186: api.shared.operations.OpportunityInterestRowsReply
+	(*OpportunityInterestListReply)(nil),         // 187: api.shared.operations.OpportunityInterestListReply
+	(*InterestPage)(nil),                         // 188: api.shared.operations.InterestPage
+	(*SchemaVersionDetailReply)(nil),             // 189: api.shared.operations.SchemaVersionDetailReply
+	(*SchemaVersionMultiReply)(nil),              // 190: api.shared.operations.SchemaVersionMultiReply
+	(*SchemaVersionRowsReply)(nil),               // 191: api.shared.operations.SchemaVersionRowsReply
+	(*SchemaVersionListReply)(nil),               // 192: api.shared.operations.SchemaVersionListReply
 }
 var file_shared_operations_v1_auto_service_proto_depIdxs = []int32{
 	0,   // 0: api.shared.operations.SharedOperationsManage.Health:input_type -> google.protobuf.Empty
 	1,   // 1: api.shared.operations.SharedOperationsManage.RestoreActivity:input_type -> api.shared.operations.RestoreActivityRequest
-	2,   // 2: api.shared.operations.SharedOperationsManage.AddActivity:input_type -> api.shared.operations.AddActivityRequest
-	3,   // 3: api.shared.operations.SharedOperationsManage.EditActivity:input_type -> api.shared.operations.EditActivityRequest
-	4,   // 4: api.shared.operations.SharedOperationsManage.DetailActivity:input_type -> api.shared.operations.OneActivityRequest
-	5,   // 5: api.shared.operations.SharedOperationsManage.MultiActivity:input_type -> api.shared.operations.MultiActivityRequest
-	5,   // 6: api.shared.operations.SharedOperationsManage.DelActivity:input_type -> api.shared.operations.MultiActivityRequest
-	6,   // 7: api.shared.operations.SharedOperationsManage.QueryOneActivity:input_type -> api.shared.operations.QueryActivityRequest
-	6,   // 8: api.shared.operations.SharedOperationsManage.QueryActivity:input_type -> api.shared.operations.QueryActivityRequest
-	6,   // 9: api.shared.operations.SharedOperationsManage.CountActivity:input_type -> api.shared.operations.QueryActivityRequest
-	7,   // 10: api.shared.operations.SharedOperationsManage.ListActivity:input_type -> api.shared.operations.ListActivityRequest
-	5,   // 11: api.shared.operations.SharedOperationsManage.EnableActivity:input_type -> api.shared.operations.MultiActivityRequest
-	5,   // 12: api.shared.operations.SharedOperationsManage.DisableActivity:input_type -> api.shared.operations.MultiActivityRequest
-	4,   // 13: api.shared.operations.SharedOperationsManage.AccessibleDetailActivity:input_type -> api.shared.operations.OneActivityRequest
-	8,   // 14: api.shared.operations.SharedOperationsManage.RestoreActivityCategory:input_type -> api.shared.operations.RestoreActivityCategoryRequest
-	9,   // 15: api.shared.operations.SharedOperationsManage.AddActivityCategory:input_type -> api.shared.operations.AddActivityCategoryRequest
-	10,  // 16: api.shared.operations.SharedOperationsManage.EditActivityCategory:input_type -> api.shared.operations.EditActivityCategoryRequest
-	11,  // 17: api.shared.operations.SharedOperationsManage.DetailActivityCategory:input_type -> api.shared.operations.OneActivityCategoryRequest
-	12,  // 18: api.shared.operations.SharedOperationsManage.MultiActivityCategory:input_type -> api.shared.operations.MultiActivityCategoryRequest
-	12,  // 19: api.shared.operations.SharedOperationsManage.DelActivityCategory:input_type -> api.shared.operations.MultiActivityCategoryRequest
-	13,  // 20: api.shared.operations.SharedOperationsManage.QueryOneActivityCategory:input_type -> api.shared.operations.QueryActivityCategoryRequest
-	13,  // 21: api.shared.operations.SharedOperationsManage.QueryActivityCategory:input_type -> api.shared.operations.QueryActivityCategoryRequest
-	13,  // 22: api.shared.operations.SharedOperationsManage.CountActivityCategory:input_type -> api.shared.operations.QueryActivityCategoryRequest
-	14,  // 23: api.shared.operations.SharedOperationsManage.ListActivityCategory:input_type -> api.shared.operations.ListActivityCategoryRequest
-	12,  // 24: api.shared.operations.SharedOperationsManage.EnableActivityCategory:input_type -> api.shared.operations.MultiActivityCategoryRequest
-	12,  // 25: api.shared.operations.SharedOperationsManage.DisableActivityCategory:input_type -> api.shared.operations.MultiActivityCategoryRequest
-	11,  // 26: api.shared.operations.SharedOperationsManage.AccessibleDetailActivityCategory:input_type -> api.shared.operations.OneActivityCategoryRequest
-	15,  // 27: api.shared.operations.SharedOperationsManage.AccessibleAllActivityCategory:input_type -> api.shared.operations.AccessibleAllActivityCategoryRequest
-	15,  // 28: api.shared.operations.SharedOperationsManage.AccessibleTreeActivityCategory:input_type -> api.shared.operations.AccessibleAllActivityCategoryRequest
-	14,  // 29: api.shared.operations.SharedOperationsManage.AccessibleListActivityCategory:input_type -> api.shared.operations.ListActivityCategoryRequest
-	16,  // 30: api.shared.operations.SharedOperationsManage.DetailActivitySignups:input_type -> api.shared.operations.OneActivitySignupsRequest
-	17,  // 31: api.shared.operations.SharedOperationsManage.MultiActivitySignups:input_type -> api.shared.operations.MultiActivitySignupsRequest
-	18,  // 32: api.shared.operations.SharedOperationsManage.QueryOneActivitySignups:input_type -> api.shared.operations.QueryActivitySignupsRequest
-	18,  // 33: api.shared.operations.SharedOperationsManage.QueryActivitySignups:input_type -> api.shared.operations.QueryActivitySignupsRequest
-	18,  // 34: api.shared.operations.SharedOperationsManage.CountActivitySignups:input_type -> api.shared.operations.QueryActivitySignupsRequest
-	19,  // 35: api.shared.operations.SharedOperationsManage.ListActivitySignups:input_type -> api.shared.operations.ListActivitySignupsRequest
-	16,  // 36: api.shared.operations.SharedOperationsManage.MyDetailActivitySignups:input_type -> api.shared.operations.OneActivitySignupsRequest
-	18,  // 37: api.shared.operations.SharedOperationsManage.MyCountActivitySignups:input_type -> api.shared.operations.QueryActivitySignupsRequest
-	19,  // 38: api.shared.operations.SharedOperationsManage.MyListActivitySignups:input_type -> api.shared.operations.ListActivitySignupsRequest
-	20,  // 39: api.shared.operations.SharedOperationsManage.MyAddActivitySignups:input_type -> api.shared.operations.AnswerInput
-	16,  // 40: api.shared.operations.SharedOperationsManage.MyDelActivitySignups:input_type -> api.shared.operations.OneActivitySignupsRequest
-	21,  // 41: api.shared.operations.SharedOperationsManage.RestoreAnnouncement:input_type -> api.shared.operations.RestoreAnnouncementRequest
-	22,  // 42: api.shared.operations.SharedOperationsManage.EditAnnouncement:input_type -> api.shared.operations.EditAnnouncementRequest
-	23,  // 43: api.shared.operations.SharedOperationsManage.DetailAnnouncement:input_type -> api.shared.operations.OneAnnouncementRequest
-	24,  // 44: api.shared.operations.SharedOperationsManage.MultiAnnouncement:input_type -> api.shared.operations.MultiAnnouncementRequest
-	24,  // 45: api.shared.operations.SharedOperationsManage.DelAnnouncement:input_type -> api.shared.operations.MultiAnnouncementRequest
-	25,  // 46: api.shared.operations.SharedOperationsManage.QueryOneAnnouncement:input_type -> api.shared.operations.QueryAnnouncementRequest
-	25,  // 47: api.shared.operations.SharedOperationsManage.QueryAnnouncement:input_type -> api.shared.operations.QueryAnnouncementRequest
-	25,  // 48: api.shared.operations.SharedOperationsManage.CountAnnouncement:input_type -> api.shared.operations.QueryAnnouncementRequest
-	26,  // 49: api.shared.operations.SharedOperationsManage.ListAnnouncement:input_type -> api.shared.operations.ListAnnouncementRequest
-	24,  // 50: api.shared.operations.SharedOperationsManage.EnableAnnouncement:input_type -> api.shared.operations.MultiAnnouncementRequest
-	24,  // 51: api.shared.operations.SharedOperationsManage.DisableAnnouncement:input_type -> api.shared.operations.MultiAnnouncementRequest
-	23,  // 52: api.shared.operations.SharedOperationsManage.AccessibleDetailAnnouncement:input_type -> api.shared.operations.OneAnnouncementRequest
-	27,  // 53: api.shared.operations.SharedOperationsManage.AccessibleListAnnouncement:input_type -> api.shared.operations.AnnouncementPage
-	28,  // 54: api.shared.operations.SharedOperationsManage.AddAnnouncement:input_type -> api.shared.operations.AddAnnouncementRequest
-	29,  // 55: api.shared.operations.SharedOperationsManage.AddAnnouncementDraft:input_type -> api.shared.operations.AddAnnouncementDraftRequest
-	30,  // 56: api.shared.operations.SharedOperationsManage.EditAnnouncementDraft:input_type -> api.shared.operations.EditAnnouncementDraftRequest
-	31,  // 57: api.shared.operations.SharedOperationsManage.PublishAnnouncementDraft:input_type -> api.shared.operations.PublishAnnouncementDraftRequest
-	32,  // 58: api.shared.operations.SharedOperationsManage.DelAnnouncementDraft:input_type -> api.shared.operations.DelAnnouncementDraftRequest
-	33,  // 59: api.shared.operations.SharedOperationsManage.DeprecateAnnouncementVersion:input_type -> api.shared.operations.OneAnnouncementVersionRequest
-	34,  // 60: api.shared.operations.SharedOperationsManage.ActivateAnnouncementVersion:input_type -> api.shared.operations.ActivateAnnouncementVersionRequest
-	33,  // 61: api.shared.operations.SharedOperationsManage.DetailAnnouncementVersion:input_type -> api.shared.operations.OneAnnouncementVersionRequest
-	35,  // 62: api.shared.operations.SharedOperationsManage.MultiAnnouncementVersion:input_type -> api.shared.operations.MultiAnnouncementVersionRequest
-	36,  // 63: api.shared.operations.SharedOperationsManage.QueryOneAnnouncementVersion:input_type -> api.shared.operations.QueryAnnouncementVersionRequest
-	36,  // 64: api.shared.operations.SharedOperationsManage.QueryAnnouncementVersion:input_type -> api.shared.operations.QueryAnnouncementVersionRequest
-	36,  // 65: api.shared.operations.SharedOperationsManage.CountAnnouncementVersion:input_type -> api.shared.operations.QueryAnnouncementVersionRequest
-	37,  // 66: api.shared.operations.SharedOperationsManage.ListAnnouncementVersion:input_type -> api.shared.operations.ListAnnouncementVersionRequest
-	38,  // 67: api.shared.operations.SharedOperationsManage.EditDataSchema:input_type -> api.shared.operations.EditDataSchemaRequest
-	39,  // 68: api.shared.operations.SharedOperationsManage.DetailDataSchema:input_type -> api.shared.operations.OneDataSchemaRequest
-	40,  // 69: api.shared.operations.SharedOperationsManage.MultiDataSchema:input_type -> api.shared.operations.MultiDataSchemaRequest
-	41,  // 70: api.shared.operations.SharedOperationsManage.QueryOneDataSchema:input_type -> api.shared.operations.QueryDataSchemaRequest
-	41,  // 71: api.shared.operations.SharedOperationsManage.QueryDataSchema:input_type -> api.shared.operations.QueryDataSchemaRequest
-	41,  // 72: api.shared.operations.SharedOperationsManage.CountDataSchema:input_type -> api.shared.operations.QueryDataSchemaRequest
-	42,  // 73: api.shared.operations.SharedOperationsManage.ListDataSchema:input_type -> api.shared.operations.ListDataSchemaRequest
-	40,  // 74: api.shared.operations.SharedOperationsManage.EnableDataSchema:input_type -> api.shared.operations.MultiDataSchemaRequest
-	40,  // 75: api.shared.operations.SharedOperationsManage.DisableDataSchema:input_type -> api.shared.operations.MultiDataSchemaRequest
-	43,  // 76: api.shared.operations.SharedOperationsManage.AddDataSchema:input_type -> api.shared.operations.AddDataSchemaRequest
-	44,  // 77: api.shared.operations.SharedOperationsManage.AddDataSchemaDraft:input_type -> api.shared.operations.AddDataSchemaDraftRequest
-	45,  // 78: api.shared.operations.SharedOperationsManage.EditDataSchemaDraft:input_type -> api.shared.operations.EditDataSchemaDraftRequest
-	46,  // 79: api.shared.operations.SharedOperationsManage.PublishDataSchemaDraft:input_type -> api.shared.operations.PublishDataSchemaDraftRequest
-	47,  // 80: api.shared.operations.SharedOperationsManage.DelDataSchemaDraft:input_type -> api.shared.operations.DelDataSchemaDraftRequest
-	48,  // 81: api.shared.operations.SharedOperationsManage.DeprecateDataSchemaVersion:input_type -> api.shared.operations.OneSchemaVersionRequest
-	49,  // 82: api.shared.operations.SharedOperationsManage.ActivateDataSchemaVersion:input_type -> api.shared.operations.ActivateDataSchemaVersionRequest
-	50,  // 83: api.shared.operations.SharedOperationsManage.RestoreFormConf:input_type -> api.shared.operations.RestoreFormConfRequest
-	51,  // 84: api.shared.operations.SharedOperationsManage.AddFormConf:input_type -> api.shared.operations.AddFormConfRequest
-	52,  // 85: api.shared.operations.SharedOperationsManage.EditFormConf:input_type -> api.shared.operations.EditFormConfRequest
-	53,  // 86: api.shared.operations.SharedOperationsManage.DetailFormConf:input_type -> api.shared.operations.OneFormConfRequest
-	54,  // 87: api.shared.operations.SharedOperationsManage.MultiFormConf:input_type -> api.shared.operations.MultiFormConfRequest
-	54,  // 88: api.shared.operations.SharedOperationsManage.DelFormConf:input_type -> api.shared.operations.MultiFormConfRequest
-	55,  // 89: api.shared.operations.SharedOperationsManage.QueryOneFormConf:input_type -> api.shared.operations.QueryFormConfRequest
-	55,  // 90: api.shared.operations.SharedOperationsManage.QueryFormConf:input_type -> api.shared.operations.QueryFormConfRequest
-	55,  // 91: api.shared.operations.SharedOperationsManage.CountFormConf:input_type -> api.shared.operations.QueryFormConfRequest
-	56,  // 92: api.shared.operations.SharedOperationsManage.ListFormConf:input_type -> api.shared.operations.ListFormConfRequest
-	54,  // 93: api.shared.operations.SharedOperationsManage.EnableFormConf:input_type -> api.shared.operations.MultiFormConfRequest
-	54,  // 94: api.shared.operations.SharedOperationsManage.DisableFormConf:input_type -> api.shared.operations.MultiFormConfRequest
-	53,  // 95: api.shared.operations.SharedOperationsManage.AccessibleDetailFormConf:input_type -> api.shared.operations.OneFormConfRequest
-	57,  // 96: api.shared.operations.SharedOperationsManage.AccessibleQueryOneFormConf:input_type -> api.shared.operations.FormConfNameRequest
-	58,  // 97: api.shared.operations.SharedOperationsManage.DetailFormData:input_type -> api.shared.operations.OneFormDataRequest
-	59,  // 98: api.shared.operations.SharedOperationsManage.MultiFormData:input_type -> api.shared.operations.MultiFormDataRequest
-	60,  // 99: api.shared.operations.SharedOperationsManage.QueryOneFormData:input_type -> api.shared.operations.QueryFormDataRequest
-	60,  // 100: api.shared.operations.SharedOperationsManage.QueryFormData:input_type -> api.shared.operations.QueryFormDataRequest
-	60,  // 101: api.shared.operations.SharedOperationsManage.CountFormData:input_type -> api.shared.operations.QueryFormDataRequest
-	61,  // 102: api.shared.operations.SharedOperationsManage.ListFormData:input_type -> api.shared.operations.ListFormDataRequest
-	58,  // 103: api.shared.operations.SharedOperationsManage.MyDetailFormData:input_type -> api.shared.operations.OneFormDataRequest
-	60,  // 104: api.shared.operations.SharedOperationsManage.MyCountFormData:input_type -> api.shared.operations.QueryFormDataRequest
-	61,  // 105: api.shared.operations.SharedOperationsManage.MyListFormData:input_type -> api.shared.operations.ListFormDataRequest
-	20,  // 106: api.shared.operations.SharedOperationsManage.MyAddFormData:input_type -> api.shared.operations.AnswerInput
-	20,  // 107: api.shared.operations.SharedOperationsManage.MyEditFormData:input_type -> api.shared.operations.AnswerInput
-	58,  // 108: api.shared.operations.SharedOperationsManage.MyDelFormData:input_type -> api.shared.operations.OneFormDataRequest
-	48,  // 109: api.shared.operations.SharedOperationsManage.DetailSchemaVersion:input_type -> api.shared.operations.OneSchemaVersionRequest
-	62,  // 110: api.shared.operations.SharedOperationsManage.MultiSchemaVersion:input_type -> api.shared.operations.MultiSchemaVersionRequest
-	63,  // 111: api.shared.operations.SharedOperationsManage.QueryOneSchemaVersion:input_type -> api.shared.operations.QuerySchemaVersionRequest
-	63,  // 112: api.shared.operations.SharedOperationsManage.QuerySchemaVersion:input_type -> api.shared.operations.QuerySchemaVersionRequest
-	63,  // 113: api.shared.operations.SharedOperationsManage.CountSchemaVersion:input_type -> api.shared.operations.QuerySchemaVersionRequest
-	64,  // 114: api.shared.operations.SharedOperationsManage.ListSchemaVersion:input_type -> api.shared.operations.ListSchemaVersionRequest
-	65,  // 115: api.shared.operations.SharedOperationsManage.EditSchemaVersionMetadata:input_type -> api.shared.operations.EditSchemaVersionMetadataRequest
-	66,  // 116: api.shared.operations.SharedOperationsManage.Health:output_type -> api.apicommon.Bool
-	67,  // 117: api.shared.operations.SharedOperationsManage.RestoreActivity:output_type -> api.shared.operations.ActivityDetailReply
-	67,  // 118: api.shared.operations.SharedOperationsManage.AddActivity:output_type -> api.shared.operations.ActivityDetailReply
-	67,  // 119: api.shared.operations.SharedOperationsManage.EditActivity:output_type -> api.shared.operations.ActivityDetailReply
-	67,  // 120: api.shared.operations.SharedOperationsManage.DetailActivity:output_type -> api.shared.operations.ActivityDetailReply
-	68,  // 121: api.shared.operations.SharedOperationsManage.MultiActivity:output_type -> api.shared.operations.ActivityMultiReply
-	69,  // 122: api.shared.operations.SharedOperationsManage.DelActivity:output_type -> api.apicommon.BigNum
-	67,  // 123: api.shared.operations.SharedOperationsManage.QueryOneActivity:output_type -> api.shared.operations.ActivityDetailReply
-	70,  // 124: api.shared.operations.SharedOperationsManage.QueryActivity:output_type -> api.shared.operations.ActivityRowsReply
-	69,  // 125: api.shared.operations.SharedOperationsManage.CountActivity:output_type -> api.apicommon.BigNum
-	71,  // 126: api.shared.operations.SharedOperationsManage.ListActivity:output_type -> api.shared.operations.ActivityListReply
-	69,  // 127: api.shared.operations.SharedOperationsManage.EnableActivity:output_type -> api.apicommon.BigNum
-	69,  // 128: api.shared.operations.SharedOperationsManage.DisableActivity:output_type -> api.apicommon.BigNum
-	67,  // 129: api.shared.operations.SharedOperationsManage.AccessibleDetailActivity:output_type -> api.shared.operations.ActivityDetailReply
-	72,  // 130: api.shared.operations.SharedOperationsManage.RestoreActivityCategory:output_type -> api.shared.operations.ActivityCategoryDetailReply
-	72,  // 131: api.shared.operations.SharedOperationsManage.AddActivityCategory:output_type -> api.shared.operations.ActivityCategoryDetailReply
-	72,  // 132: api.shared.operations.SharedOperationsManage.EditActivityCategory:output_type -> api.shared.operations.ActivityCategoryDetailReply
-	72,  // 133: api.shared.operations.SharedOperationsManage.DetailActivityCategory:output_type -> api.shared.operations.ActivityCategoryDetailReply
-	73,  // 134: api.shared.operations.SharedOperationsManage.MultiActivityCategory:output_type -> api.shared.operations.ActivityCategoryMultiReply
-	69,  // 135: api.shared.operations.SharedOperationsManage.DelActivityCategory:output_type -> api.apicommon.BigNum
-	72,  // 136: api.shared.operations.SharedOperationsManage.QueryOneActivityCategory:output_type -> api.shared.operations.ActivityCategoryDetailReply
-	73,  // 137: api.shared.operations.SharedOperationsManage.QueryActivityCategory:output_type -> api.shared.operations.ActivityCategoryMultiReply
-	69,  // 138: api.shared.operations.SharedOperationsManage.CountActivityCategory:output_type -> api.apicommon.BigNum
-	74,  // 139: api.shared.operations.SharedOperationsManage.ListActivityCategory:output_type -> api.shared.operations.ActivityCategoryListReply
-	69,  // 140: api.shared.operations.SharedOperationsManage.EnableActivityCategory:output_type -> api.apicommon.BigNum
-	69,  // 141: api.shared.operations.SharedOperationsManage.DisableActivityCategory:output_type -> api.apicommon.BigNum
-	72,  // 142: api.shared.operations.SharedOperationsManage.AccessibleDetailActivityCategory:output_type -> api.shared.operations.ActivityCategoryDetailReply
-	73,  // 143: api.shared.operations.SharedOperationsManage.AccessibleAllActivityCategory:output_type -> api.shared.operations.ActivityCategoryMultiReply
-	75,  // 144: api.shared.operations.SharedOperationsManage.AccessibleTreeActivityCategory:output_type -> api.shared.operations.ActivityCategoryTreeReply
-	74,  // 145: api.shared.operations.SharedOperationsManage.AccessibleListActivityCategory:output_type -> api.shared.operations.ActivityCategoryListReply
-	76,  // 146: api.shared.operations.SharedOperationsManage.DetailActivitySignups:output_type -> api.shared.operations.ActivitySignupsDetailReply
-	77,  // 147: api.shared.operations.SharedOperationsManage.MultiActivitySignups:output_type -> api.shared.operations.ActivitySignupsMultiReply
-	76,  // 148: api.shared.operations.SharedOperationsManage.QueryOneActivitySignups:output_type -> api.shared.operations.ActivitySignupsDetailReply
-	78,  // 149: api.shared.operations.SharedOperationsManage.QueryActivitySignups:output_type -> api.shared.operations.ActivitySignupsRowsReply
-	69,  // 150: api.shared.operations.SharedOperationsManage.CountActivitySignups:output_type -> api.apicommon.BigNum
-	79,  // 151: api.shared.operations.SharedOperationsManage.ListActivitySignups:output_type -> api.shared.operations.ActivitySignupsListReply
-	76,  // 152: api.shared.operations.SharedOperationsManage.MyDetailActivitySignups:output_type -> api.shared.operations.ActivitySignupsDetailReply
-	69,  // 153: api.shared.operations.SharedOperationsManage.MyCountActivitySignups:output_type -> api.apicommon.BigNum
-	79,  // 154: api.shared.operations.SharedOperationsManage.MyListActivitySignups:output_type -> api.shared.operations.ActivitySignupsListReply
-	80,  // 155: api.shared.operations.SharedOperationsManage.MyAddActivitySignups:output_type -> api.shared.operations.AnswerView
-	66,  // 156: api.shared.operations.SharedOperationsManage.MyDelActivitySignups:output_type -> api.apicommon.Bool
-	81,  // 157: api.shared.operations.SharedOperationsManage.RestoreAnnouncement:output_type -> api.shared.operations.AnnouncementDetailReply
-	81,  // 158: api.shared.operations.SharedOperationsManage.EditAnnouncement:output_type -> api.shared.operations.AnnouncementDetailReply
-	81,  // 159: api.shared.operations.SharedOperationsManage.DetailAnnouncement:output_type -> api.shared.operations.AnnouncementDetailReply
-	82,  // 160: api.shared.operations.SharedOperationsManage.MultiAnnouncement:output_type -> api.shared.operations.AnnouncementMultiReply
-	69,  // 161: api.shared.operations.SharedOperationsManage.DelAnnouncement:output_type -> api.apicommon.BigNum
-	81,  // 162: api.shared.operations.SharedOperationsManage.QueryOneAnnouncement:output_type -> api.shared.operations.AnnouncementDetailReply
-	83,  // 163: api.shared.operations.SharedOperationsManage.QueryAnnouncement:output_type -> api.shared.operations.AnnouncementRowsReply
-	69,  // 164: api.shared.operations.SharedOperationsManage.CountAnnouncement:output_type -> api.apicommon.BigNum
-	84,  // 165: api.shared.operations.SharedOperationsManage.ListAnnouncement:output_type -> api.shared.operations.AnnouncementListReply
-	69,  // 166: api.shared.operations.SharedOperationsManage.EnableAnnouncement:output_type -> api.apicommon.BigNum
-	69,  // 167: api.shared.operations.SharedOperationsManage.DisableAnnouncement:output_type -> api.apicommon.BigNum
-	85,  // 168: api.shared.operations.SharedOperationsManage.AccessibleDetailAnnouncement:output_type -> api.shared.operations.AnnouncementView
-	86,  // 169: api.shared.operations.SharedOperationsManage.AccessibleListAnnouncement:output_type -> api.shared.operations.AnnouncementFeed
-	81,  // 170: api.shared.operations.SharedOperationsManage.AddAnnouncement:output_type -> api.shared.operations.AnnouncementDetailReply
-	81,  // 171: api.shared.operations.SharedOperationsManage.AddAnnouncementDraft:output_type -> api.shared.operations.AnnouncementDetailReply
-	81,  // 172: api.shared.operations.SharedOperationsManage.EditAnnouncementDraft:output_type -> api.shared.operations.AnnouncementDetailReply
-	81,  // 173: api.shared.operations.SharedOperationsManage.PublishAnnouncementDraft:output_type -> api.shared.operations.AnnouncementDetailReply
-	81,  // 174: api.shared.operations.SharedOperationsManage.DelAnnouncementDraft:output_type -> api.shared.operations.AnnouncementDetailReply
-	81,  // 175: api.shared.operations.SharedOperationsManage.DeprecateAnnouncementVersion:output_type -> api.shared.operations.AnnouncementDetailReply
-	81,  // 176: api.shared.operations.SharedOperationsManage.ActivateAnnouncementVersion:output_type -> api.shared.operations.AnnouncementDetailReply
-	87,  // 177: api.shared.operations.SharedOperationsManage.DetailAnnouncementVersion:output_type -> api.shared.operations.AnnouncementVersionDetailReply
-	88,  // 178: api.shared.operations.SharedOperationsManage.MultiAnnouncementVersion:output_type -> api.shared.operations.AnnouncementVersionMultiReply
-	87,  // 179: api.shared.operations.SharedOperationsManage.QueryOneAnnouncementVersion:output_type -> api.shared.operations.AnnouncementVersionDetailReply
-	89,  // 180: api.shared.operations.SharedOperationsManage.QueryAnnouncementVersion:output_type -> api.shared.operations.AnnouncementVersionRowsReply
-	69,  // 181: api.shared.operations.SharedOperationsManage.CountAnnouncementVersion:output_type -> api.apicommon.BigNum
-	90,  // 182: api.shared.operations.SharedOperationsManage.ListAnnouncementVersion:output_type -> api.shared.operations.AnnouncementVersionListReply
-	91,  // 183: api.shared.operations.SharedOperationsManage.EditDataSchema:output_type -> api.shared.operations.DataSchemaDetailReply
-	91,  // 184: api.shared.operations.SharedOperationsManage.DetailDataSchema:output_type -> api.shared.operations.DataSchemaDetailReply
-	92,  // 185: api.shared.operations.SharedOperationsManage.MultiDataSchema:output_type -> api.shared.operations.DataSchemaMultiReply
-	91,  // 186: api.shared.operations.SharedOperationsManage.QueryOneDataSchema:output_type -> api.shared.operations.DataSchemaDetailReply
-	93,  // 187: api.shared.operations.SharedOperationsManage.QueryDataSchema:output_type -> api.shared.operations.DataSchemaRowsReply
-	69,  // 188: api.shared.operations.SharedOperationsManage.CountDataSchema:output_type -> api.apicommon.BigNum
-	94,  // 189: api.shared.operations.SharedOperationsManage.ListDataSchema:output_type -> api.shared.operations.DataSchemaListReply
-	69,  // 190: api.shared.operations.SharedOperationsManage.EnableDataSchema:output_type -> api.apicommon.BigNum
-	69,  // 191: api.shared.operations.SharedOperationsManage.DisableDataSchema:output_type -> api.apicommon.BigNum
-	91,  // 192: api.shared.operations.SharedOperationsManage.AddDataSchema:output_type -> api.shared.operations.DataSchemaDetailReply
-	91,  // 193: api.shared.operations.SharedOperationsManage.AddDataSchemaDraft:output_type -> api.shared.operations.DataSchemaDetailReply
-	91,  // 194: api.shared.operations.SharedOperationsManage.EditDataSchemaDraft:output_type -> api.shared.operations.DataSchemaDetailReply
-	91,  // 195: api.shared.operations.SharedOperationsManage.PublishDataSchemaDraft:output_type -> api.shared.operations.DataSchemaDetailReply
-	91,  // 196: api.shared.operations.SharedOperationsManage.DelDataSchemaDraft:output_type -> api.shared.operations.DataSchemaDetailReply
-	91,  // 197: api.shared.operations.SharedOperationsManage.DeprecateDataSchemaVersion:output_type -> api.shared.operations.DataSchemaDetailReply
-	91,  // 198: api.shared.operations.SharedOperationsManage.ActivateDataSchemaVersion:output_type -> api.shared.operations.DataSchemaDetailReply
-	95,  // 199: api.shared.operations.SharedOperationsManage.RestoreFormConf:output_type -> api.shared.operations.FormConfDetailReply
-	95,  // 200: api.shared.operations.SharedOperationsManage.AddFormConf:output_type -> api.shared.operations.FormConfDetailReply
-	95,  // 201: api.shared.operations.SharedOperationsManage.EditFormConf:output_type -> api.shared.operations.FormConfDetailReply
-	95,  // 202: api.shared.operations.SharedOperationsManage.DetailFormConf:output_type -> api.shared.operations.FormConfDetailReply
-	96,  // 203: api.shared.operations.SharedOperationsManage.MultiFormConf:output_type -> api.shared.operations.FormConfMultiReply
-	69,  // 204: api.shared.operations.SharedOperationsManage.DelFormConf:output_type -> api.apicommon.BigNum
-	95,  // 205: api.shared.operations.SharedOperationsManage.QueryOneFormConf:output_type -> api.shared.operations.FormConfDetailReply
-	97,  // 206: api.shared.operations.SharedOperationsManage.QueryFormConf:output_type -> api.shared.operations.FormConfRowsReply
-	69,  // 207: api.shared.operations.SharedOperationsManage.CountFormConf:output_type -> api.apicommon.BigNum
-	98,  // 208: api.shared.operations.SharedOperationsManage.ListFormConf:output_type -> api.shared.operations.FormConfListReply
-	69,  // 209: api.shared.operations.SharedOperationsManage.EnableFormConf:output_type -> api.apicommon.BigNum
-	69,  // 210: api.shared.operations.SharedOperationsManage.DisableFormConf:output_type -> api.apicommon.BigNum
-	95,  // 211: api.shared.operations.SharedOperationsManage.AccessibleDetailFormConf:output_type -> api.shared.operations.FormConfDetailReply
-	95,  // 212: api.shared.operations.SharedOperationsManage.AccessibleQueryOneFormConf:output_type -> api.shared.operations.FormConfDetailReply
-	99,  // 213: api.shared.operations.SharedOperationsManage.DetailFormData:output_type -> api.shared.operations.FormDataDetailReply
-	100, // 214: api.shared.operations.SharedOperationsManage.MultiFormData:output_type -> api.shared.operations.FormDataMultiReply
-	99,  // 215: api.shared.operations.SharedOperationsManage.QueryOneFormData:output_type -> api.shared.operations.FormDataDetailReply
-	101, // 216: api.shared.operations.SharedOperationsManage.QueryFormData:output_type -> api.shared.operations.FormDataRowsReply
-	69,  // 217: api.shared.operations.SharedOperationsManage.CountFormData:output_type -> api.apicommon.BigNum
-	102, // 218: api.shared.operations.SharedOperationsManage.ListFormData:output_type -> api.shared.operations.FormDataListReply
-	99,  // 219: api.shared.operations.SharedOperationsManage.MyDetailFormData:output_type -> api.shared.operations.FormDataDetailReply
-	69,  // 220: api.shared.operations.SharedOperationsManage.MyCountFormData:output_type -> api.apicommon.BigNum
-	102, // 221: api.shared.operations.SharedOperationsManage.MyListFormData:output_type -> api.shared.operations.FormDataListReply
-	80,  // 222: api.shared.operations.SharedOperationsManage.MyAddFormData:output_type -> api.shared.operations.AnswerView
-	80,  // 223: api.shared.operations.SharedOperationsManage.MyEditFormData:output_type -> api.shared.operations.AnswerView
-	66,  // 224: api.shared.operations.SharedOperationsManage.MyDelFormData:output_type -> api.apicommon.Bool
-	103, // 225: api.shared.operations.SharedOperationsManage.DetailSchemaVersion:output_type -> api.shared.operations.SchemaVersionDetailReply
-	104, // 226: api.shared.operations.SharedOperationsManage.MultiSchemaVersion:output_type -> api.shared.operations.SchemaVersionMultiReply
-	103, // 227: api.shared.operations.SharedOperationsManage.QueryOneSchemaVersion:output_type -> api.shared.operations.SchemaVersionDetailReply
-	105, // 228: api.shared.operations.SharedOperationsManage.QuerySchemaVersion:output_type -> api.shared.operations.SchemaVersionRowsReply
-	69,  // 229: api.shared.operations.SharedOperationsManage.CountSchemaVersion:output_type -> api.apicommon.BigNum
-	106, // 230: api.shared.operations.SharedOperationsManage.ListSchemaVersion:output_type -> api.shared.operations.SchemaVersionListReply
-	103, // 231: api.shared.operations.SharedOperationsManage.EditSchemaVersionMetadata:output_type -> api.shared.operations.SchemaVersionDetailReply
-	116, // [116:232] is the sub-list for method output_type
-	0,   // [0:116] is the sub-list for method input_type
+	2,   // 2: api.shared.operations.SharedOperationsManage.EditActivity:input_type -> api.shared.operations.EditActivityRequest
+	3,   // 3: api.shared.operations.SharedOperationsManage.DetailActivity:input_type -> api.shared.operations.OneActivityRequest
+	4,   // 4: api.shared.operations.SharedOperationsManage.MultiActivity:input_type -> api.shared.operations.MultiActivityRequest
+	4,   // 5: api.shared.operations.SharedOperationsManage.DelActivity:input_type -> api.shared.operations.MultiActivityRequest
+	5,   // 6: api.shared.operations.SharedOperationsManage.QueryOneActivity:input_type -> api.shared.operations.QueryActivityRequest
+	5,   // 7: api.shared.operations.SharedOperationsManage.QueryActivity:input_type -> api.shared.operations.QueryActivityRequest
+	5,   // 8: api.shared.operations.SharedOperationsManage.CountActivity:input_type -> api.shared.operations.QueryActivityRequest
+	6,   // 9: api.shared.operations.SharedOperationsManage.ListActivity:input_type -> api.shared.operations.ListActivityRequest
+	4,   // 10: api.shared.operations.SharedOperationsManage.EnableActivity:input_type -> api.shared.operations.MultiActivityRequest
+	4,   // 11: api.shared.operations.SharedOperationsManage.DisableActivity:input_type -> api.shared.operations.MultiActivityRequest
+	3,   // 12: api.shared.operations.SharedOperationsManage.AccessibleDetailActivity:input_type -> api.shared.operations.OneActivityRequest
+	7,   // 13: api.shared.operations.SharedOperationsManage.AccessibleListActivity:input_type -> api.shared.operations.EntryPage
+	8,   // 14: api.shared.operations.SharedOperationsManage.AddActivity:input_type -> api.shared.operations.AddActivityRequest
+	9,   // 15: api.shared.operations.SharedOperationsManage.AddActivityDraft:input_type -> api.shared.operations.AddActivityDraftRequest
+	10,  // 16: api.shared.operations.SharedOperationsManage.EditActivityDraft:input_type -> api.shared.operations.EditActivityDraftRequest
+	11,  // 17: api.shared.operations.SharedOperationsManage.PublishActivityDraft:input_type -> api.shared.operations.PublishActivityDraftRequest
+	12,  // 18: api.shared.operations.SharedOperationsManage.DelActivityDraft:input_type -> api.shared.operations.DelActivityDraftRequest
+	13,  // 19: api.shared.operations.SharedOperationsManage.DeprecateActivityVersion:input_type -> api.shared.operations.OneActivityVersionRequest
+	14,  // 20: api.shared.operations.SharedOperationsManage.ActivateActivityVersion:input_type -> api.shared.operations.ActivateActivityVersionRequest
+	15,  // 21: api.shared.operations.SharedOperationsManage.RestoreActivityCategory:input_type -> api.shared.operations.RestoreActivityCategoryRequest
+	16,  // 22: api.shared.operations.SharedOperationsManage.AddActivityCategory:input_type -> api.shared.operations.AddActivityCategoryRequest
+	17,  // 23: api.shared.operations.SharedOperationsManage.EditActivityCategory:input_type -> api.shared.operations.EditActivityCategoryRequest
+	18,  // 24: api.shared.operations.SharedOperationsManage.DetailActivityCategory:input_type -> api.shared.operations.OneActivityCategoryRequest
+	19,  // 25: api.shared.operations.SharedOperationsManage.MultiActivityCategory:input_type -> api.shared.operations.MultiActivityCategoryRequest
+	19,  // 26: api.shared.operations.SharedOperationsManage.DelActivityCategory:input_type -> api.shared.operations.MultiActivityCategoryRequest
+	20,  // 27: api.shared.operations.SharedOperationsManage.QueryOneActivityCategory:input_type -> api.shared.operations.QueryActivityCategoryRequest
+	20,  // 28: api.shared.operations.SharedOperationsManage.QueryActivityCategory:input_type -> api.shared.operations.QueryActivityCategoryRequest
+	20,  // 29: api.shared.operations.SharedOperationsManage.CountActivityCategory:input_type -> api.shared.operations.QueryActivityCategoryRequest
+	21,  // 30: api.shared.operations.SharedOperationsManage.ListActivityCategory:input_type -> api.shared.operations.ListActivityCategoryRequest
+	19,  // 31: api.shared.operations.SharedOperationsManage.EnableActivityCategory:input_type -> api.shared.operations.MultiActivityCategoryRequest
+	19,  // 32: api.shared.operations.SharedOperationsManage.DisableActivityCategory:input_type -> api.shared.operations.MultiActivityCategoryRequest
+	18,  // 33: api.shared.operations.SharedOperationsManage.AccessibleDetailActivityCategory:input_type -> api.shared.operations.OneActivityCategoryRequest
+	22,  // 34: api.shared.operations.SharedOperationsManage.AccessibleAllActivityCategory:input_type -> api.shared.operations.AccessibleAllActivityCategoryRequest
+	22,  // 35: api.shared.operations.SharedOperationsManage.AccessibleTreeActivityCategory:input_type -> api.shared.operations.AccessibleAllActivityCategoryRequest
+	21,  // 36: api.shared.operations.SharedOperationsManage.AccessibleListActivityCategory:input_type -> api.shared.operations.ListActivityCategoryRequest
+	23,  // 37: api.shared.operations.SharedOperationsManage.DetailActivityCheckin:input_type -> api.shared.operations.OneActivityCheckinRequest
+	24,  // 38: api.shared.operations.SharedOperationsManage.MultiActivityCheckin:input_type -> api.shared.operations.MultiActivityCheckinRequest
+	25,  // 39: api.shared.operations.SharedOperationsManage.QueryOneActivityCheckin:input_type -> api.shared.operations.QueryActivityCheckinRequest
+	25,  // 40: api.shared.operations.SharedOperationsManage.QueryActivityCheckin:input_type -> api.shared.operations.QueryActivityCheckinRequest
+	25,  // 41: api.shared.operations.SharedOperationsManage.CountActivityCheckin:input_type -> api.shared.operations.QueryActivityCheckinRequest
+	26,  // 42: api.shared.operations.SharedOperationsManage.ListActivityCheckin:input_type -> api.shared.operations.ListActivityCheckinRequest
+	23,  // 43: api.shared.operations.SharedOperationsManage.MyDetailActivityCheckin:input_type -> api.shared.operations.OneActivityCheckinRequest
+	25,  // 44: api.shared.operations.SharedOperationsManage.MyCountActivityCheckin:input_type -> api.shared.operations.QueryActivityCheckinRequest
+	26,  // 45: api.shared.operations.SharedOperationsManage.MyListActivityCheckin:input_type -> api.shared.operations.ListActivityCheckinRequest
+	27,  // 46: api.shared.operations.SharedOperationsManage.MyAddActivityCheckin:input_type -> api.shared.operations.CheckinRequest
+	28,  // 47: api.shared.operations.SharedOperationsManage.DetailActivityEvaluation:input_type -> api.shared.operations.OneActivityEvaluationRequest
+	29,  // 48: api.shared.operations.SharedOperationsManage.MultiActivityEvaluation:input_type -> api.shared.operations.MultiActivityEvaluationRequest
+	30,  // 49: api.shared.operations.SharedOperationsManage.QueryOneActivityEvaluation:input_type -> api.shared.operations.QueryActivityEvaluationRequest
+	30,  // 50: api.shared.operations.SharedOperationsManage.QueryActivityEvaluation:input_type -> api.shared.operations.QueryActivityEvaluationRequest
+	30,  // 51: api.shared.operations.SharedOperationsManage.CountActivityEvaluation:input_type -> api.shared.operations.QueryActivityEvaluationRequest
+	31,  // 52: api.shared.operations.SharedOperationsManage.ListActivityEvaluation:input_type -> api.shared.operations.ListActivityEvaluationRequest
+	32,  // 53: api.shared.operations.SharedOperationsManage.ListMyEvaluations:input_type -> api.shared.operations.ParticipationPage
+	33,  // 54: api.shared.operations.SharedOperationsManage.DetailMyEvaluation:input_type -> api.shared.operations.ResourceKey
+	34,  // 55: api.shared.operations.SharedOperationsManage.DetailActivityRegistration:input_type -> api.shared.operations.OneActivityRegistrationRequest
+	35,  // 56: api.shared.operations.SharedOperationsManage.MultiActivityRegistration:input_type -> api.shared.operations.MultiActivityRegistrationRequest
+	36,  // 57: api.shared.operations.SharedOperationsManage.QueryOneActivityRegistration:input_type -> api.shared.operations.QueryActivityRegistrationRequest
+	36,  // 58: api.shared.operations.SharedOperationsManage.QueryActivityRegistration:input_type -> api.shared.operations.QueryActivityRegistrationRequest
+	36,  // 59: api.shared.operations.SharedOperationsManage.CountActivityRegistration:input_type -> api.shared.operations.QueryActivityRegistrationRequest
+	37,  // 60: api.shared.operations.SharedOperationsManage.ListActivityRegistration:input_type -> api.shared.operations.ListActivityRegistrationRequest
+	34,  // 61: api.shared.operations.SharedOperationsManage.MyDetailActivityRegistration:input_type -> api.shared.operations.OneActivityRegistrationRequest
+	36,  // 62: api.shared.operations.SharedOperationsManage.MyCountActivityRegistration:input_type -> api.shared.operations.QueryActivityRegistrationRequest
+	37,  // 63: api.shared.operations.SharedOperationsManage.MyListActivityRegistration:input_type -> api.shared.operations.ListActivityRegistrationRequest
+	38,  // 64: api.shared.operations.SharedOperationsManage.MyAddActivityRegistration:input_type -> api.shared.operations.AnswerInput
+	34,  // 65: api.shared.operations.SharedOperationsManage.MyDelActivityRegistration:input_type -> api.shared.operations.OneActivityRegistrationRequest
+	39,  // 66: api.shared.operations.SharedOperationsManage.DetailActivitySubmission:input_type -> api.shared.operations.OneActivitySubmissionRequest
+	40,  // 67: api.shared.operations.SharedOperationsManage.MultiActivitySubmission:input_type -> api.shared.operations.MultiActivitySubmissionRequest
+	41,  // 68: api.shared.operations.SharedOperationsManage.QueryOneActivitySubmission:input_type -> api.shared.operations.QueryActivitySubmissionRequest
+	41,  // 69: api.shared.operations.SharedOperationsManage.QueryActivitySubmission:input_type -> api.shared.operations.QueryActivitySubmissionRequest
+	41,  // 70: api.shared.operations.SharedOperationsManage.CountActivitySubmission:input_type -> api.shared.operations.QueryActivitySubmissionRequest
+	42,  // 71: api.shared.operations.SharedOperationsManage.ListActivitySubmission:input_type -> api.shared.operations.ListActivitySubmissionRequest
+	43,  // 72: api.shared.operations.SharedOperationsManage.MyAddActivitySubmission:input_type -> api.shared.operations.WorkRequest
+	44,  // 73: api.shared.operations.SharedOperationsManage.AccessibleListActivitySubmission:input_type -> api.shared.operations.PublishedResultRequest
+	32,  // 74: api.shared.operations.SharedOperationsManage.ListMyWorks:input_type -> api.shared.operations.ParticipationPage
+	33,  // 75: api.shared.operations.SharedOperationsManage.DetailMyWork:input_type -> api.shared.operations.ResourceKey
+	13,  // 76: api.shared.operations.SharedOperationsManage.DetailActivityVersion:input_type -> api.shared.operations.OneActivityVersionRequest
+	45,  // 77: api.shared.operations.SharedOperationsManage.MultiActivityVersion:input_type -> api.shared.operations.MultiActivityVersionRequest
+	46,  // 78: api.shared.operations.SharedOperationsManage.QueryOneActivityVersion:input_type -> api.shared.operations.QueryActivityVersionRequest
+	46,  // 79: api.shared.operations.SharedOperationsManage.QueryActivityVersion:input_type -> api.shared.operations.QueryActivityVersionRequest
+	46,  // 80: api.shared.operations.SharedOperationsManage.CountActivityVersion:input_type -> api.shared.operations.QueryActivityVersionRequest
+	47,  // 81: api.shared.operations.SharedOperationsManage.ListActivityVersion:input_type -> api.shared.operations.ListActivityVersionRequest
+	48,  // 82: api.shared.operations.SharedOperationsManage.RestoreAnnouncement:input_type -> api.shared.operations.RestoreAnnouncementRequest
+	49,  // 83: api.shared.operations.SharedOperationsManage.EditAnnouncement:input_type -> api.shared.operations.EditAnnouncementRequest
+	50,  // 84: api.shared.operations.SharedOperationsManage.DetailAnnouncement:input_type -> api.shared.operations.OneAnnouncementRequest
+	51,  // 85: api.shared.operations.SharedOperationsManage.MultiAnnouncement:input_type -> api.shared.operations.MultiAnnouncementRequest
+	51,  // 86: api.shared.operations.SharedOperationsManage.DelAnnouncement:input_type -> api.shared.operations.MultiAnnouncementRequest
+	52,  // 87: api.shared.operations.SharedOperationsManage.QueryOneAnnouncement:input_type -> api.shared.operations.QueryAnnouncementRequest
+	52,  // 88: api.shared.operations.SharedOperationsManage.QueryAnnouncement:input_type -> api.shared.operations.QueryAnnouncementRequest
+	52,  // 89: api.shared.operations.SharedOperationsManage.CountAnnouncement:input_type -> api.shared.operations.QueryAnnouncementRequest
+	53,  // 90: api.shared.operations.SharedOperationsManage.ListAnnouncement:input_type -> api.shared.operations.ListAnnouncementRequest
+	51,  // 91: api.shared.operations.SharedOperationsManage.EnableAnnouncement:input_type -> api.shared.operations.MultiAnnouncementRequest
+	51,  // 92: api.shared.operations.SharedOperationsManage.DisableAnnouncement:input_type -> api.shared.operations.MultiAnnouncementRequest
+	50,  // 93: api.shared.operations.SharedOperationsManage.AccessibleDetailAnnouncement:input_type -> api.shared.operations.OneAnnouncementRequest
+	54,  // 94: api.shared.operations.SharedOperationsManage.AccessibleListAnnouncement:input_type -> api.shared.operations.AnnouncementPage
+	55,  // 95: api.shared.operations.SharedOperationsManage.AddAnnouncement:input_type -> api.shared.operations.AddAnnouncementRequest
+	56,  // 96: api.shared.operations.SharedOperationsManage.AddAnnouncementDraft:input_type -> api.shared.operations.AddAnnouncementDraftRequest
+	57,  // 97: api.shared.operations.SharedOperationsManage.EditAnnouncementDraft:input_type -> api.shared.operations.EditAnnouncementDraftRequest
+	58,  // 98: api.shared.operations.SharedOperationsManage.PublishAnnouncementDraft:input_type -> api.shared.operations.PublishAnnouncementDraftRequest
+	59,  // 99: api.shared.operations.SharedOperationsManage.DelAnnouncementDraft:input_type -> api.shared.operations.DelAnnouncementDraftRequest
+	60,  // 100: api.shared.operations.SharedOperationsManage.DeprecateAnnouncementVersion:input_type -> api.shared.operations.OneAnnouncementVersionRequest
+	61,  // 101: api.shared.operations.SharedOperationsManage.ActivateAnnouncementVersion:input_type -> api.shared.operations.ActivateAnnouncementVersionRequest
+	62,  // 102: api.shared.operations.SharedOperationsManage.DetailAnnouncementReceipt:input_type -> api.shared.operations.OneAnnouncementReceiptRequest
+	63,  // 103: api.shared.operations.SharedOperationsManage.MultiAnnouncementReceipt:input_type -> api.shared.operations.MultiAnnouncementReceiptRequest
+	64,  // 104: api.shared.operations.SharedOperationsManage.QueryOneAnnouncementReceipt:input_type -> api.shared.operations.QueryAnnouncementReceiptRequest
+	64,  // 105: api.shared.operations.SharedOperationsManage.QueryAnnouncementReceipt:input_type -> api.shared.operations.QueryAnnouncementReceiptRequest
+	64,  // 106: api.shared.operations.SharedOperationsManage.CountAnnouncementReceipt:input_type -> api.shared.operations.QueryAnnouncementReceiptRequest
+	65,  // 107: api.shared.operations.SharedOperationsManage.ListAnnouncementReceipt:input_type -> api.shared.operations.ListAnnouncementReceiptRequest
+	66,  // 108: api.shared.operations.SharedOperationsManage.MyAddAnnouncementReceipt:input_type -> api.shared.operations.ReceiptRequest
+	67,  // 109: api.shared.operations.SharedOperationsManage.DetailAnnouncementRecipient:input_type -> api.shared.operations.OneAnnouncementRecipientRequest
+	68,  // 110: api.shared.operations.SharedOperationsManage.MultiAnnouncementRecipient:input_type -> api.shared.operations.MultiAnnouncementRecipientRequest
+	69,  // 111: api.shared.operations.SharedOperationsManage.QueryOneAnnouncementRecipient:input_type -> api.shared.operations.QueryAnnouncementRecipientRequest
+	69,  // 112: api.shared.operations.SharedOperationsManage.QueryAnnouncementRecipient:input_type -> api.shared.operations.QueryAnnouncementRecipientRequest
+	69,  // 113: api.shared.operations.SharedOperationsManage.CountAnnouncementRecipient:input_type -> api.shared.operations.QueryAnnouncementRecipientRequest
+	70,  // 114: api.shared.operations.SharedOperationsManage.ListAnnouncementRecipient:input_type -> api.shared.operations.ListAnnouncementRecipientRequest
+	60,  // 115: api.shared.operations.SharedOperationsManage.DetailAnnouncementVersion:input_type -> api.shared.operations.OneAnnouncementVersionRequest
+	71,  // 116: api.shared.operations.SharedOperationsManage.MultiAnnouncementVersion:input_type -> api.shared.operations.MultiAnnouncementVersionRequest
+	72,  // 117: api.shared.operations.SharedOperationsManage.QueryOneAnnouncementVersion:input_type -> api.shared.operations.QueryAnnouncementVersionRequest
+	72,  // 118: api.shared.operations.SharedOperationsManage.QueryAnnouncementVersion:input_type -> api.shared.operations.QueryAnnouncementVersionRequest
+	72,  // 119: api.shared.operations.SharedOperationsManage.CountAnnouncementVersion:input_type -> api.shared.operations.QueryAnnouncementVersionRequest
+	73,  // 120: api.shared.operations.SharedOperationsManage.ListAnnouncementVersion:input_type -> api.shared.operations.ListAnnouncementVersionRequest
+	74,  // 121: api.shared.operations.SharedOperationsManage.RestoreCollection:input_type -> api.shared.operations.RestoreCollectionRequest
+	75,  // 122: api.shared.operations.SharedOperationsManage.AddCollection:input_type -> api.shared.operations.AddCollectionRequest
+	76,  // 123: api.shared.operations.SharedOperationsManage.EditCollection:input_type -> api.shared.operations.EditCollectionRequest
+	77,  // 124: api.shared.operations.SharedOperationsManage.DetailCollection:input_type -> api.shared.operations.OneCollectionRequest
+	78,  // 125: api.shared.operations.SharedOperationsManage.MultiCollection:input_type -> api.shared.operations.MultiCollectionRequest
+	78,  // 126: api.shared.operations.SharedOperationsManage.DelCollection:input_type -> api.shared.operations.MultiCollectionRequest
+	79,  // 127: api.shared.operations.SharedOperationsManage.QueryOneCollection:input_type -> api.shared.operations.QueryCollectionRequest
+	79,  // 128: api.shared.operations.SharedOperationsManage.QueryCollection:input_type -> api.shared.operations.QueryCollectionRequest
+	79,  // 129: api.shared.operations.SharedOperationsManage.CountCollection:input_type -> api.shared.operations.QueryCollectionRequest
+	80,  // 130: api.shared.operations.SharedOperationsManage.ListCollection:input_type -> api.shared.operations.ListCollectionRequest
+	78,  // 131: api.shared.operations.SharedOperationsManage.EnableCollection:input_type -> api.shared.operations.MultiCollectionRequest
+	78,  // 132: api.shared.operations.SharedOperationsManage.DisableCollection:input_type -> api.shared.operations.MultiCollectionRequest
+	77,  // 133: api.shared.operations.SharedOperationsManage.AccessibleDetailCollection:input_type -> api.shared.operations.OneCollectionRequest
+	81,  // 134: api.shared.operations.SharedOperationsManage.AccessibleQueryOneCollection:input_type -> api.shared.operations.CollectionNameRequest
+	7,   // 135: api.shared.operations.SharedOperationsManage.AccessibleListCollection:input_type -> api.shared.operations.EntryPage
+	82,  // 136: api.shared.operations.SharedOperationsManage.DetailCollectionSubmission:input_type -> api.shared.operations.OneCollectionSubmissionRequest
+	83,  // 137: api.shared.operations.SharedOperationsManage.MultiCollectionSubmission:input_type -> api.shared.operations.MultiCollectionSubmissionRequest
+	84,  // 138: api.shared.operations.SharedOperationsManage.QueryOneCollectionSubmission:input_type -> api.shared.operations.QueryCollectionSubmissionRequest
+	84,  // 139: api.shared.operations.SharedOperationsManage.QueryCollectionSubmission:input_type -> api.shared.operations.QueryCollectionSubmissionRequest
+	84,  // 140: api.shared.operations.SharedOperationsManage.CountCollectionSubmission:input_type -> api.shared.operations.QueryCollectionSubmissionRequest
+	85,  // 141: api.shared.operations.SharedOperationsManage.ListCollectionSubmission:input_type -> api.shared.operations.ListCollectionSubmissionRequest
+	82,  // 142: api.shared.operations.SharedOperationsManage.MyDetailCollectionSubmission:input_type -> api.shared.operations.OneCollectionSubmissionRequest
+	84,  // 143: api.shared.operations.SharedOperationsManage.MyCountCollectionSubmission:input_type -> api.shared.operations.QueryCollectionSubmissionRequest
+	85,  // 144: api.shared.operations.SharedOperationsManage.MyListCollectionSubmission:input_type -> api.shared.operations.ListCollectionSubmissionRequest
+	38,  // 145: api.shared.operations.SharedOperationsManage.MyAddCollectionSubmission:input_type -> api.shared.operations.AnswerInput
+	38,  // 146: api.shared.operations.SharedOperationsManage.MyEditCollectionSubmission:input_type -> api.shared.operations.AnswerInput
+	82,  // 147: api.shared.operations.SharedOperationsManage.MyDelCollectionSubmission:input_type -> api.shared.operations.OneCollectionSubmissionRequest
+	86,  // 148: api.shared.operations.SharedOperationsManage.EditDataSchema:input_type -> api.shared.operations.EditDataSchemaRequest
+	87,  // 149: api.shared.operations.SharedOperationsManage.DetailDataSchema:input_type -> api.shared.operations.OneDataSchemaRequest
+	88,  // 150: api.shared.operations.SharedOperationsManage.MultiDataSchema:input_type -> api.shared.operations.MultiDataSchemaRequest
+	89,  // 151: api.shared.operations.SharedOperationsManage.QueryOneDataSchema:input_type -> api.shared.operations.QueryDataSchemaRequest
+	89,  // 152: api.shared.operations.SharedOperationsManage.QueryDataSchema:input_type -> api.shared.operations.QueryDataSchemaRequest
+	89,  // 153: api.shared.operations.SharedOperationsManage.CountDataSchema:input_type -> api.shared.operations.QueryDataSchemaRequest
+	90,  // 154: api.shared.operations.SharedOperationsManage.ListDataSchema:input_type -> api.shared.operations.ListDataSchemaRequest
+	88,  // 155: api.shared.operations.SharedOperationsManage.EnableDataSchema:input_type -> api.shared.operations.MultiDataSchemaRequest
+	88,  // 156: api.shared.operations.SharedOperationsManage.DisableDataSchema:input_type -> api.shared.operations.MultiDataSchemaRequest
+	91,  // 157: api.shared.operations.SharedOperationsManage.AddDataSchema:input_type -> api.shared.operations.AddDataSchemaRequest
+	92,  // 158: api.shared.operations.SharedOperationsManage.AddDataSchemaDraft:input_type -> api.shared.operations.AddDataSchemaDraftRequest
+	93,  // 159: api.shared.operations.SharedOperationsManage.EditDataSchemaDraft:input_type -> api.shared.operations.EditDataSchemaDraftRequest
+	94,  // 160: api.shared.operations.SharedOperationsManage.PublishDataSchemaDraft:input_type -> api.shared.operations.PublishDataSchemaDraftRequest
+	95,  // 161: api.shared.operations.SharedOperationsManage.DelDataSchemaDraft:input_type -> api.shared.operations.DelDataSchemaDraftRequest
+	96,  // 162: api.shared.operations.SharedOperationsManage.DeprecateDataSchemaVersion:input_type -> api.shared.operations.OneSchemaVersionRequest
+	97,  // 163: api.shared.operations.SharedOperationsManage.ActivateDataSchemaVersion:input_type -> api.shared.operations.ActivateDataSchemaVersionRequest
+	98,  // 164: api.shared.operations.SharedOperationsManage.FavoriteOpportunity:input_type -> api.shared.operations.OpportunityInteractionRequest
+	98,  // 165: api.shared.operations.SharedOperationsManage.UnfavoriteOpportunity:input_type -> api.shared.operations.OpportunityInteractionRequest
+	98,  // 166: api.shared.operations.SharedOperationsManage.GetMyOpportunityFavoriteStatus:input_type -> api.shared.operations.OpportunityInteractionRequest
+	99,  // 167: api.shared.operations.SharedOperationsManage.BatchGetMyOpportunityFavoriteStatuses:input_type -> api.shared.operations.OpportunityInteractionsRequest
+	7,   // 168: api.shared.operations.SharedOperationsManage.ListMyFavoriteOpportunities:input_type -> api.shared.operations.EntryPage
+	98,  // 169: api.shared.operations.SharedOperationsManage.LikeOpportunity:input_type -> api.shared.operations.OpportunityInteractionRequest
+	98,  // 170: api.shared.operations.SharedOperationsManage.UnlikeOpportunity:input_type -> api.shared.operations.OpportunityInteractionRequest
+	98,  // 171: api.shared.operations.SharedOperationsManage.GetMyOpportunityLikeStatus:input_type -> api.shared.operations.OpportunityInteractionRequest
+	99,  // 172: api.shared.operations.SharedOperationsManage.BatchGetMyOpportunityLikeStatuses:input_type -> api.shared.operations.OpportunityInteractionsRequest
+	7,   // 173: api.shared.operations.SharedOperationsManage.ListMyLikedOpportunities:input_type -> api.shared.operations.EntryPage
+	99,  // 174: api.shared.operations.SharedOperationsManage.BatchGetMyOpportunityInteractions:input_type -> api.shared.operations.OpportunityInteractionsRequest
+	100, // 175: api.shared.operations.SharedOperationsManage.AccessibleDetailOpportunity:input_type -> api.shared.operations.OneOpportunityRequest
+	7,   // 176: api.shared.operations.SharedOperationsManage.AccessibleListOpportunity:input_type -> api.shared.operations.EntryPage
+	7,   // 177: api.shared.operations.SharedOperationsManage.ListMyOpportunities:input_type -> api.shared.operations.EntryPage
+	33,  // 178: api.shared.operations.SharedOperationsManage.DetailMyOpportunity:input_type -> api.shared.operations.ResourceKey
+	101, // 179: api.shared.operations.SharedOperationsManage.DetailOpportunityInterest:input_type -> api.shared.operations.OneOpportunityInterestRequest
+	102, // 180: api.shared.operations.SharedOperationsManage.MultiOpportunityInterest:input_type -> api.shared.operations.MultiOpportunityInterestRequest
+	103, // 181: api.shared.operations.SharedOperationsManage.QueryOneOpportunityInterest:input_type -> api.shared.operations.QueryOpportunityInterestRequest
+	103, // 182: api.shared.operations.SharedOperationsManage.QueryOpportunityInterest:input_type -> api.shared.operations.QueryOpportunityInterestRequest
+	103, // 183: api.shared.operations.SharedOperationsManage.CountOpportunityInterest:input_type -> api.shared.operations.QueryOpportunityInterestRequest
+	104, // 184: api.shared.operations.SharedOperationsManage.ListOpportunityInterest:input_type -> api.shared.operations.ListOpportunityInterestRequest
+	105, // 185: api.shared.operations.SharedOperationsManage.MyAddOpportunityInterest:input_type -> api.shared.operations.InterestRequest
+	7,   // 186: api.shared.operations.SharedOperationsManage.ListMyInterests:input_type -> api.shared.operations.EntryPage
+	106, // 187: api.shared.operations.SharedOperationsManage.ListMyReceivedInterests:input_type -> api.shared.operations.ReceivedInterestPage
+	96,  // 188: api.shared.operations.SharedOperationsManage.DetailSchemaVersion:input_type -> api.shared.operations.OneSchemaVersionRequest
+	107, // 189: api.shared.operations.SharedOperationsManage.MultiSchemaVersion:input_type -> api.shared.operations.MultiSchemaVersionRequest
+	108, // 190: api.shared.operations.SharedOperationsManage.QueryOneSchemaVersion:input_type -> api.shared.operations.QuerySchemaVersionRequest
+	108, // 191: api.shared.operations.SharedOperationsManage.QuerySchemaVersion:input_type -> api.shared.operations.QuerySchemaVersionRequest
+	108, // 192: api.shared.operations.SharedOperationsManage.CountSchemaVersion:input_type -> api.shared.operations.QuerySchemaVersionRequest
+	109, // 193: api.shared.operations.SharedOperationsManage.ListSchemaVersion:input_type -> api.shared.operations.ListSchemaVersionRequest
+	110, // 194: api.shared.operations.SharedOperationsManage.EditSchemaVersionMetadata:input_type -> api.shared.operations.EditSchemaVersionMetadataRequest
+	111, // 195: api.shared.operations.SharedOperationsManage.Health:output_type -> api.apicommon.Bool
+	112, // 196: api.shared.operations.SharedOperationsManage.RestoreActivity:output_type -> api.shared.operations.ActivityDetailReply
+	112, // 197: api.shared.operations.SharedOperationsManage.EditActivity:output_type -> api.shared.operations.ActivityDetailReply
+	112, // 198: api.shared.operations.SharedOperationsManage.DetailActivity:output_type -> api.shared.operations.ActivityDetailReply
+	113, // 199: api.shared.operations.SharedOperationsManage.MultiActivity:output_type -> api.shared.operations.ActivityMultiReply
+	114, // 200: api.shared.operations.SharedOperationsManage.DelActivity:output_type -> api.apicommon.BigNum
+	112, // 201: api.shared.operations.SharedOperationsManage.QueryOneActivity:output_type -> api.shared.operations.ActivityDetailReply
+	115, // 202: api.shared.operations.SharedOperationsManage.QueryActivity:output_type -> api.shared.operations.ActivityRowsReply
+	114, // 203: api.shared.operations.SharedOperationsManage.CountActivity:output_type -> api.apicommon.BigNum
+	116, // 204: api.shared.operations.SharedOperationsManage.ListActivity:output_type -> api.shared.operations.ActivityListReply
+	114, // 205: api.shared.operations.SharedOperationsManage.EnableActivity:output_type -> api.apicommon.BigNum
+	114, // 206: api.shared.operations.SharedOperationsManage.DisableActivity:output_type -> api.apicommon.BigNum
+	117, // 207: api.shared.operations.SharedOperationsManage.AccessibleDetailActivity:output_type -> api.shared.operations.ActivityView
+	118, // 208: api.shared.operations.SharedOperationsManage.AccessibleListActivity:output_type -> api.shared.operations.ActivityFeed
+	112, // 209: api.shared.operations.SharedOperationsManage.AddActivity:output_type -> api.shared.operations.ActivityDetailReply
+	112, // 210: api.shared.operations.SharedOperationsManage.AddActivityDraft:output_type -> api.shared.operations.ActivityDetailReply
+	112, // 211: api.shared.operations.SharedOperationsManage.EditActivityDraft:output_type -> api.shared.operations.ActivityDetailReply
+	112, // 212: api.shared.operations.SharedOperationsManage.PublishActivityDraft:output_type -> api.shared.operations.ActivityDetailReply
+	112, // 213: api.shared.operations.SharedOperationsManage.DelActivityDraft:output_type -> api.shared.operations.ActivityDetailReply
+	112, // 214: api.shared.operations.SharedOperationsManage.DeprecateActivityVersion:output_type -> api.shared.operations.ActivityDetailReply
+	112, // 215: api.shared.operations.SharedOperationsManage.ActivateActivityVersion:output_type -> api.shared.operations.ActivityDetailReply
+	119, // 216: api.shared.operations.SharedOperationsManage.RestoreActivityCategory:output_type -> api.shared.operations.ActivityCategoryDetailReply
+	119, // 217: api.shared.operations.SharedOperationsManage.AddActivityCategory:output_type -> api.shared.operations.ActivityCategoryDetailReply
+	119, // 218: api.shared.operations.SharedOperationsManage.EditActivityCategory:output_type -> api.shared.operations.ActivityCategoryDetailReply
+	119, // 219: api.shared.operations.SharedOperationsManage.DetailActivityCategory:output_type -> api.shared.operations.ActivityCategoryDetailReply
+	120, // 220: api.shared.operations.SharedOperationsManage.MultiActivityCategory:output_type -> api.shared.operations.ActivityCategoryMultiReply
+	114, // 221: api.shared.operations.SharedOperationsManage.DelActivityCategory:output_type -> api.apicommon.BigNum
+	119, // 222: api.shared.operations.SharedOperationsManage.QueryOneActivityCategory:output_type -> api.shared.operations.ActivityCategoryDetailReply
+	120, // 223: api.shared.operations.SharedOperationsManage.QueryActivityCategory:output_type -> api.shared.operations.ActivityCategoryMultiReply
+	114, // 224: api.shared.operations.SharedOperationsManage.CountActivityCategory:output_type -> api.apicommon.BigNum
+	121, // 225: api.shared.operations.SharedOperationsManage.ListActivityCategory:output_type -> api.shared.operations.ActivityCategoryListReply
+	114, // 226: api.shared.operations.SharedOperationsManage.EnableActivityCategory:output_type -> api.apicommon.BigNum
+	114, // 227: api.shared.operations.SharedOperationsManage.DisableActivityCategory:output_type -> api.apicommon.BigNum
+	119, // 228: api.shared.operations.SharedOperationsManage.AccessibleDetailActivityCategory:output_type -> api.shared.operations.ActivityCategoryDetailReply
+	120, // 229: api.shared.operations.SharedOperationsManage.AccessibleAllActivityCategory:output_type -> api.shared.operations.ActivityCategoryMultiReply
+	122, // 230: api.shared.operations.SharedOperationsManage.AccessibleTreeActivityCategory:output_type -> api.shared.operations.ActivityCategoryTreeReply
+	121, // 231: api.shared.operations.SharedOperationsManage.AccessibleListActivityCategory:output_type -> api.shared.operations.ActivityCategoryListReply
+	123, // 232: api.shared.operations.SharedOperationsManage.DetailActivityCheckin:output_type -> api.shared.operations.ActivityCheckinDetailReply
+	124, // 233: api.shared.operations.SharedOperationsManage.MultiActivityCheckin:output_type -> api.shared.operations.ActivityCheckinMultiReply
+	123, // 234: api.shared.operations.SharedOperationsManage.QueryOneActivityCheckin:output_type -> api.shared.operations.ActivityCheckinDetailReply
+	124, // 235: api.shared.operations.SharedOperationsManage.QueryActivityCheckin:output_type -> api.shared.operations.ActivityCheckinMultiReply
+	114, // 236: api.shared.operations.SharedOperationsManage.CountActivityCheckin:output_type -> api.apicommon.BigNum
+	125, // 237: api.shared.operations.SharedOperationsManage.ListActivityCheckin:output_type -> api.shared.operations.ActivityCheckinListReply
+	123, // 238: api.shared.operations.SharedOperationsManage.MyDetailActivityCheckin:output_type -> api.shared.operations.ActivityCheckinDetailReply
+	114, // 239: api.shared.operations.SharedOperationsManage.MyCountActivityCheckin:output_type -> api.apicommon.BigNum
+	125, // 240: api.shared.operations.SharedOperationsManage.MyListActivityCheckin:output_type -> api.shared.operations.ActivityCheckinListReply
+	126, // 241: api.shared.operations.SharedOperationsManage.MyAddActivityCheckin:output_type -> api.shared.operations.ActionReceipt
+	127, // 242: api.shared.operations.SharedOperationsManage.DetailActivityEvaluation:output_type -> api.shared.operations.ActivityEvaluationDetailReply
+	128, // 243: api.shared.operations.SharedOperationsManage.MultiActivityEvaluation:output_type -> api.shared.operations.ActivityEvaluationMultiReply
+	127, // 244: api.shared.operations.SharedOperationsManage.QueryOneActivityEvaluation:output_type -> api.shared.operations.ActivityEvaluationDetailReply
+	129, // 245: api.shared.operations.SharedOperationsManage.QueryActivityEvaluation:output_type -> api.shared.operations.ActivityEvaluationRowsReply
+	114, // 246: api.shared.operations.SharedOperationsManage.CountActivityEvaluation:output_type -> api.apicommon.BigNum
+	130, // 247: api.shared.operations.SharedOperationsManage.ListActivityEvaluation:output_type -> api.shared.operations.ActivityEvaluationListReply
+	131, // 248: api.shared.operations.SharedOperationsManage.ListMyEvaluations:output_type -> api.shared.operations.EvaluationPage
+	132, // 249: api.shared.operations.SharedOperationsManage.DetailMyEvaluation:output_type -> api.shared.operations.EvaluationView
+	133, // 250: api.shared.operations.SharedOperationsManage.DetailActivityRegistration:output_type -> api.shared.operations.ActivityRegistrationDetailReply
+	134, // 251: api.shared.operations.SharedOperationsManage.MultiActivityRegistration:output_type -> api.shared.operations.ActivityRegistrationMultiReply
+	133, // 252: api.shared.operations.SharedOperationsManage.QueryOneActivityRegistration:output_type -> api.shared.operations.ActivityRegistrationDetailReply
+	135, // 253: api.shared.operations.SharedOperationsManage.QueryActivityRegistration:output_type -> api.shared.operations.ActivityRegistrationRowsReply
+	114, // 254: api.shared.operations.SharedOperationsManage.CountActivityRegistration:output_type -> api.apicommon.BigNum
+	136, // 255: api.shared.operations.SharedOperationsManage.ListActivityRegistration:output_type -> api.shared.operations.ActivityRegistrationListReply
+	133, // 256: api.shared.operations.SharedOperationsManage.MyDetailActivityRegistration:output_type -> api.shared.operations.ActivityRegistrationDetailReply
+	114, // 257: api.shared.operations.SharedOperationsManage.MyCountActivityRegistration:output_type -> api.apicommon.BigNum
+	136, // 258: api.shared.operations.SharedOperationsManage.MyListActivityRegistration:output_type -> api.shared.operations.ActivityRegistrationListReply
+	137, // 259: api.shared.operations.SharedOperationsManage.MyAddActivityRegistration:output_type -> api.shared.operations.AnswerView
+	111, // 260: api.shared.operations.SharedOperationsManage.MyDelActivityRegistration:output_type -> api.apicommon.Bool
+	138, // 261: api.shared.operations.SharedOperationsManage.DetailActivitySubmission:output_type -> api.shared.operations.ActivitySubmissionDetailReply
+	139, // 262: api.shared.operations.SharedOperationsManage.MultiActivitySubmission:output_type -> api.shared.operations.ActivitySubmissionMultiReply
+	138, // 263: api.shared.operations.SharedOperationsManage.QueryOneActivitySubmission:output_type -> api.shared.operations.ActivitySubmissionDetailReply
+	140, // 264: api.shared.operations.SharedOperationsManage.QueryActivitySubmission:output_type -> api.shared.operations.ActivitySubmissionRowsReply
+	114, // 265: api.shared.operations.SharedOperationsManage.CountActivitySubmission:output_type -> api.apicommon.BigNum
+	141, // 266: api.shared.operations.SharedOperationsManage.ListActivitySubmission:output_type -> api.shared.operations.ActivitySubmissionListReply
+	126, // 267: api.shared.operations.SharedOperationsManage.MyAddActivitySubmission:output_type -> api.shared.operations.ActionReceipt
+	142, // 268: api.shared.operations.SharedOperationsManage.AccessibleListActivitySubmission:output_type -> api.shared.operations.PublishedResultPage
+	143, // 269: api.shared.operations.SharedOperationsManage.ListMyWorks:output_type -> api.shared.operations.WorkPage
+	144, // 270: api.shared.operations.SharedOperationsManage.DetailMyWork:output_type -> api.shared.operations.WorkView
+	145, // 271: api.shared.operations.SharedOperationsManage.DetailActivityVersion:output_type -> api.shared.operations.ActivityVersionDetailReply
+	146, // 272: api.shared.operations.SharedOperationsManage.MultiActivityVersion:output_type -> api.shared.operations.ActivityVersionMultiReply
+	145, // 273: api.shared.operations.SharedOperationsManage.QueryOneActivityVersion:output_type -> api.shared.operations.ActivityVersionDetailReply
+	147, // 274: api.shared.operations.SharedOperationsManage.QueryActivityVersion:output_type -> api.shared.operations.ActivityVersionRowsReply
+	114, // 275: api.shared.operations.SharedOperationsManage.CountActivityVersion:output_type -> api.apicommon.BigNum
+	148, // 276: api.shared.operations.SharedOperationsManage.ListActivityVersion:output_type -> api.shared.operations.ActivityVersionListReply
+	149, // 277: api.shared.operations.SharedOperationsManage.RestoreAnnouncement:output_type -> api.shared.operations.AnnouncementDetailReply
+	149, // 278: api.shared.operations.SharedOperationsManage.EditAnnouncement:output_type -> api.shared.operations.AnnouncementDetailReply
+	149, // 279: api.shared.operations.SharedOperationsManage.DetailAnnouncement:output_type -> api.shared.operations.AnnouncementDetailReply
+	150, // 280: api.shared.operations.SharedOperationsManage.MultiAnnouncement:output_type -> api.shared.operations.AnnouncementMultiReply
+	114, // 281: api.shared.operations.SharedOperationsManage.DelAnnouncement:output_type -> api.apicommon.BigNum
+	149, // 282: api.shared.operations.SharedOperationsManage.QueryOneAnnouncement:output_type -> api.shared.operations.AnnouncementDetailReply
+	151, // 283: api.shared.operations.SharedOperationsManage.QueryAnnouncement:output_type -> api.shared.operations.AnnouncementRowsReply
+	114, // 284: api.shared.operations.SharedOperationsManage.CountAnnouncement:output_type -> api.apicommon.BigNum
+	152, // 285: api.shared.operations.SharedOperationsManage.ListAnnouncement:output_type -> api.shared.operations.AnnouncementListReply
+	114, // 286: api.shared.operations.SharedOperationsManage.EnableAnnouncement:output_type -> api.apicommon.BigNum
+	114, // 287: api.shared.operations.SharedOperationsManage.DisableAnnouncement:output_type -> api.apicommon.BigNum
+	153, // 288: api.shared.operations.SharedOperationsManage.AccessibleDetailAnnouncement:output_type -> api.shared.operations.AnnouncementView
+	154, // 289: api.shared.operations.SharedOperationsManage.AccessibleListAnnouncement:output_type -> api.shared.operations.AnnouncementFeed
+	149, // 290: api.shared.operations.SharedOperationsManage.AddAnnouncement:output_type -> api.shared.operations.AnnouncementDetailReply
+	149, // 291: api.shared.operations.SharedOperationsManage.AddAnnouncementDraft:output_type -> api.shared.operations.AnnouncementDetailReply
+	149, // 292: api.shared.operations.SharedOperationsManage.EditAnnouncementDraft:output_type -> api.shared.operations.AnnouncementDetailReply
+	149, // 293: api.shared.operations.SharedOperationsManage.PublishAnnouncementDraft:output_type -> api.shared.operations.AnnouncementDetailReply
+	149, // 294: api.shared.operations.SharedOperationsManage.DelAnnouncementDraft:output_type -> api.shared.operations.AnnouncementDetailReply
+	149, // 295: api.shared.operations.SharedOperationsManage.DeprecateAnnouncementVersion:output_type -> api.shared.operations.AnnouncementDetailReply
+	149, // 296: api.shared.operations.SharedOperationsManage.ActivateAnnouncementVersion:output_type -> api.shared.operations.AnnouncementDetailReply
+	155, // 297: api.shared.operations.SharedOperationsManage.DetailAnnouncementReceipt:output_type -> api.shared.operations.AnnouncementReceiptDetailReply
+	156, // 298: api.shared.operations.SharedOperationsManage.MultiAnnouncementReceipt:output_type -> api.shared.operations.AnnouncementReceiptMultiReply
+	155, // 299: api.shared.operations.SharedOperationsManage.QueryOneAnnouncementReceipt:output_type -> api.shared.operations.AnnouncementReceiptDetailReply
+	157, // 300: api.shared.operations.SharedOperationsManage.QueryAnnouncementReceipt:output_type -> api.shared.operations.AnnouncementReceiptRowsReply
+	114, // 301: api.shared.operations.SharedOperationsManage.CountAnnouncementReceipt:output_type -> api.apicommon.BigNum
+	158, // 302: api.shared.operations.SharedOperationsManage.ListAnnouncementReceipt:output_type -> api.shared.operations.AnnouncementReceiptListReply
+	159, // 303: api.shared.operations.SharedOperationsManage.MyAddAnnouncementReceipt:output_type -> api.shared.operations.ReceiptView
+	160, // 304: api.shared.operations.SharedOperationsManage.DetailAnnouncementRecipient:output_type -> api.shared.operations.AnnouncementRecipientDetailReply
+	161, // 305: api.shared.operations.SharedOperationsManage.MultiAnnouncementRecipient:output_type -> api.shared.operations.AnnouncementRecipientMultiReply
+	160, // 306: api.shared.operations.SharedOperationsManage.QueryOneAnnouncementRecipient:output_type -> api.shared.operations.AnnouncementRecipientDetailReply
+	161, // 307: api.shared.operations.SharedOperationsManage.QueryAnnouncementRecipient:output_type -> api.shared.operations.AnnouncementRecipientMultiReply
+	114, // 308: api.shared.operations.SharedOperationsManage.CountAnnouncementRecipient:output_type -> api.apicommon.BigNum
+	162, // 309: api.shared.operations.SharedOperationsManage.ListAnnouncementRecipient:output_type -> api.shared.operations.AnnouncementRecipientListReply
+	163, // 310: api.shared.operations.SharedOperationsManage.DetailAnnouncementVersion:output_type -> api.shared.operations.AnnouncementVersionDetailReply
+	164, // 311: api.shared.operations.SharedOperationsManage.MultiAnnouncementVersion:output_type -> api.shared.operations.AnnouncementVersionMultiReply
+	163, // 312: api.shared.operations.SharedOperationsManage.QueryOneAnnouncementVersion:output_type -> api.shared.operations.AnnouncementVersionDetailReply
+	165, // 313: api.shared.operations.SharedOperationsManage.QueryAnnouncementVersion:output_type -> api.shared.operations.AnnouncementVersionRowsReply
+	114, // 314: api.shared.operations.SharedOperationsManage.CountAnnouncementVersion:output_type -> api.apicommon.BigNum
+	166, // 315: api.shared.operations.SharedOperationsManage.ListAnnouncementVersion:output_type -> api.shared.operations.AnnouncementVersionListReply
+	167, // 316: api.shared.operations.SharedOperationsManage.RestoreCollection:output_type -> api.shared.operations.CollectionDetailReply
+	167, // 317: api.shared.operations.SharedOperationsManage.AddCollection:output_type -> api.shared.operations.CollectionDetailReply
+	167, // 318: api.shared.operations.SharedOperationsManage.EditCollection:output_type -> api.shared.operations.CollectionDetailReply
+	167, // 319: api.shared.operations.SharedOperationsManage.DetailCollection:output_type -> api.shared.operations.CollectionDetailReply
+	168, // 320: api.shared.operations.SharedOperationsManage.MultiCollection:output_type -> api.shared.operations.CollectionMultiReply
+	114, // 321: api.shared.operations.SharedOperationsManage.DelCollection:output_type -> api.apicommon.BigNum
+	167, // 322: api.shared.operations.SharedOperationsManage.QueryOneCollection:output_type -> api.shared.operations.CollectionDetailReply
+	169, // 323: api.shared.operations.SharedOperationsManage.QueryCollection:output_type -> api.shared.operations.CollectionRowsReply
+	114, // 324: api.shared.operations.SharedOperationsManage.CountCollection:output_type -> api.apicommon.BigNum
+	170, // 325: api.shared.operations.SharedOperationsManage.ListCollection:output_type -> api.shared.operations.CollectionListReply
+	114, // 326: api.shared.operations.SharedOperationsManage.EnableCollection:output_type -> api.apicommon.BigNum
+	114, // 327: api.shared.operations.SharedOperationsManage.DisableCollection:output_type -> api.apicommon.BigNum
+	167, // 328: api.shared.operations.SharedOperationsManage.AccessibleDetailCollection:output_type -> api.shared.operations.CollectionDetailReply
+	167, // 329: api.shared.operations.SharedOperationsManage.AccessibleQueryOneCollection:output_type -> api.shared.operations.CollectionDetailReply
+	170, // 330: api.shared.operations.SharedOperationsManage.AccessibleListCollection:output_type -> api.shared.operations.CollectionListReply
+	171, // 331: api.shared.operations.SharedOperationsManage.DetailCollectionSubmission:output_type -> api.shared.operations.CollectionSubmissionDetailReply
+	172, // 332: api.shared.operations.SharedOperationsManage.MultiCollectionSubmission:output_type -> api.shared.operations.CollectionSubmissionMultiReply
+	171, // 333: api.shared.operations.SharedOperationsManage.QueryOneCollectionSubmission:output_type -> api.shared.operations.CollectionSubmissionDetailReply
+	173, // 334: api.shared.operations.SharedOperationsManage.QueryCollectionSubmission:output_type -> api.shared.operations.CollectionSubmissionRowsReply
+	114, // 335: api.shared.operations.SharedOperationsManage.CountCollectionSubmission:output_type -> api.apicommon.BigNum
+	174, // 336: api.shared.operations.SharedOperationsManage.ListCollectionSubmission:output_type -> api.shared.operations.CollectionSubmissionListReply
+	171, // 337: api.shared.operations.SharedOperationsManage.MyDetailCollectionSubmission:output_type -> api.shared.operations.CollectionSubmissionDetailReply
+	114, // 338: api.shared.operations.SharedOperationsManage.MyCountCollectionSubmission:output_type -> api.apicommon.BigNum
+	174, // 339: api.shared.operations.SharedOperationsManage.MyListCollectionSubmission:output_type -> api.shared.operations.CollectionSubmissionListReply
+	137, // 340: api.shared.operations.SharedOperationsManage.MyAddCollectionSubmission:output_type -> api.shared.operations.AnswerView
+	137, // 341: api.shared.operations.SharedOperationsManage.MyEditCollectionSubmission:output_type -> api.shared.operations.AnswerView
+	111, // 342: api.shared.operations.SharedOperationsManage.MyDelCollectionSubmission:output_type -> api.apicommon.Bool
+	175, // 343: api.shared.operations.SharedOperationsManage.EditDataSchema:output_type -> api.shared.operations.DataSchemaDetailReply
+	175, // 344: api.shared.operations.SharedOperationsManage.DetailDataSchema:output_type -> api.shared.operations.DataSchemaDetailReply
+	176, // 345: api.shared.operations.SharedOperationsManage.MultiDataSchema:output_type -> api.shared.operations.DataSchemaMultiReply
+	175, // 346: api.shared.operations.SharedOperationsManage.QueryOneDataSchema:output_type -> api.shared.operations.DataSchemaDetailReply
+	177, // 347: api.shared.operations.SharedOperationsManage.QueryDataSchema:output_type -> api.shared.operations.DataSchemaRowsReply
+	114, // 348: api.shared.operations.SharedOperationsManage.CountDataSchema:output_type -> api.apicommon.BigNum
+	178, // 349: api.shared.operations.SharedOperationsManage.ListDataSchema:output_type -> api.shared.operations.DataSchemaListReply
+	114, // 350: api.shared.operations.SharedOperationsManage.EnableDataSchema:output_type -> api.apicommon.BigNum
+	114, // 351: api.shared.operations.SharedOperationsManage.DisableDataSchema:output_type -> api.apicommon.BigNum
+	175, // 352: api.shared.operations.SharedOperationsManage.AddDataSchema:output_type -> api.shared.operations.DataSchemaDetailReply
+	175, // 353: api.shared.operations.SharedOperationsManage.AddDataSchemaDraft:output_type -> api.shared.operations.DataSchemaDetailReply
+	175, // 354: api.shared.operations.SharedOperationsManage.EditDataSchemaDraft:output_type -> api.shared.operations.DataSchemaDetailReply
+	175, // 355: api.shared.operations.SharedOperationsManage.PublishDataSchemaDraft:output_type -> api.shared.operations.DataSchemaDetailReply
+	175, // 356: api.shared.operations.SharedOperationsManage.DelDataSchemaDraft:output_type -> api.shared.operations.DataSchemaDetailReply
+	175, // 357: api.shared.operations.SharedOperationsManage.DeprecateDataSchemaVersion:output_type -> api.shared.operations.DataSchemaDetailReply
+	175, // 358: api.shared.operations.SharedOperationsManage.ActivateDataSchemaVersion:output_type -> api.shared.operations.DataSchemaDetailReply
+	179, // 359: api.shared.operations.SharedOperationsManage.FavoriteOpportunity:output_type -> api.shared.operations.OpportunityInteractionStatus
+	179, // 360: api.shared.operations.SharedOperationsManage.UnfavoriteOpportunity:output_type -> api.shared.operations.OpportunityInteractionStatus
+	179, // 361: api.shared.operations.SharedOperationsManage.GetMyOpportunityFavoriteStatus:output_type -> api.shared.operations.OpportunityInteractionStatus
+	180, // 362: api.shared.operations.SharedOperationsManage.BatchGetMyOpportunityFavoriteStatuses:output_type -> api.shared.operations.OpportunityInteractionStatuses
+	181, // 363: api.shared.operations.SharedOperationsManage.ListMyFavoriteOpportunities:output_type -> api.shared.operations.OpportunityFeed
+	179, // 364: api.shared.operations.SharedOperationsManage.LikeOpportunity:output_type -> api.shared.operations.OpportunityInteractionStatus
+	179, // 365: api.shared.operations.SharedOperationsManage.UnlikeOpportunity:output_type -> api.shared.operations.OpportunityInteractionStatus
+	179, // 366: api.shared.operations.SharedOperationsManage.GetMyOpportunityLikeStatus:output_type -> api.shared.operations.OpportunityInteractionStatus
+	180, // 367: api.shared.operations.SharedOperationsManage.BatchGetMyOpportunityLikeStatuses:output_type -> api.shared.operations.OpportunityInteractionStatuses
+	181, // 368: api.shared.operations.SharedOperationsManage.ListMyLikedOpportunities:output_type -> api.shared.operations.OpportunityFeed
+	182, // 369: api.shared.operations.SharedOperationsManage.BatchGetMyOpportunityInteractions:output_type -> api.shared.operations.OpportunityInteractionSets
+	183, // 370: api.shared.operations.SharedOperationsManage.AccessibleDetailOpportunity:output_type -> api.shared.operations.OpportunityView
+	181, // 371: api.shared.operations.SharedOperationsManage.AccessibleListOpportunity:output_type -> api.shared.operations.OpportunityFeed
+	181, // 372: api.shared.operations.SharedOperationsManage.ListMyOpportunities:output_type -> api.shared.operations.OpportunityFeed
+	183, // 373: api.shared.operations.SharedOperationsManage.DetailMyOpportunity:output_type -> api.shared.operations.OpportunityView
+	184, // 374: api.shared.operations.SharedOperationsManage.DetailOpportunityInterest:output_type -> api.shared.operations.OpportunityInterestDetailReply
+	185, // 375: api.shared.operations.SharedOperationsManage.MultiOpportunityInterest:output_type -> api.shared.operations.OpportunityInterestMultiReply
+	184, // 376: api.shared.operations.SharedOperationsManage.QueryOneOpportunityInterest:output_type -> api.shared.operations.OpportunityInterestDetailReply
+	186, // 377: api.shared.operations.SharedOperationsManage.QueryOpportunityInterest:output_type -> api.shared.operations.OpportunityInterestRowsReply
+	114, // 378: api.shared.operations.SharedOperationsManage.CountOpportunityInterest:output_type -> api.apicommon.BigNum
+	187, // 379: api.shared.operations.SharedOperationsManage.ListOpportunityInterest:output_type -> api.shared.operations.OpportunityInterestListReply
+	126, // 380: api.shared.operations.SharedOperationsManage.MyAddOpportunityInterest:output_type -> api.shared.operations.ActionReceipt
+	188, // 381: api.shared.operations.SharedOperationsManage.ListMyInterests:output_type -> api.shared.operations.InterestPage
+	188, // 382: api.shared.operations.SharedOperationsManage.ListMyReceivedInterests:output_type -> api.shared.operations.InterestPage
+	189, // 383: api.shared.operations.SharedOperationsManage.DetailSchemaVersion:output_type -> api.shared.operations.SchemaVersionDetailReply
+	190, // 384: api.shared.operations.SharedOperationsManage.MultiSchemaVersion:output_type -> api.shared.operations.SchemaVersionMultiReply
+	189, // 385: api.shared.operations.SharedOperationsManage.QueryOneSchemaVersion:output_type -> api.shared.operations.SchemaVersionDetailReply
+	191, // 386: api.shared.operations.SharedOperationsManage.QuerySchemaVersion:output_type -> api.shared.operations.SchemaVersionRowsReply
+	114, // 387: api.shared.operations.SharedOperationsManage.CountSchemaVersion:output_type -> api.apicommon.BigNum
+	192, // 388: api.shared.operations.SharedOperationsManage.ListSchemaVersion:output_type -> api.shared.operations.SchemaVersionListReply
+	189, // 389: api.shared.operations.SharedOperationsManage.EditSchemaVersionMetadata:output_type -> api.shared.operations.SchemaVersionDetailReply
+	195, // [195:390] is the sub-list for method output_type
+	0,   // [0:195] is the sub-list for method input_type
 	0,   // [0:0] is the sub-list for extension type_name
 	0,   // [0:0] is the sub-list for extension extendee
 	0,   // [0:0] is the sub-list for field type_name

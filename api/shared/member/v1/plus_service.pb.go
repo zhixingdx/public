@@ -27,7 +27,8 @@ var File_shared_member_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_shared_member_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"#shared/member/v1/plus_service.proto\x12\x11api.shared.member\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a#shared/member/v1/plus_message.proto2\xd7\t\n" +
+	"#shared/member/v1/plus_service.proto\x12\x11api.shared.member\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a#shared/member/v1/plus_message.proto2\xca\n" +
+	"\n" +
 	"\x16SharedMemberManagePlus\x12u\n" +
 	"\aGetAuth\x12\x16.google.protobuf.Empty\x1a#.api.shared.member.AuthSettingReply\"-\x82\xd3\xe4\x93\x02'\x12%/api/shared/member/manage/auth/detail\x12\x83\x01\n" +
 	"\bSaveAuth\x12\".api.shared.member.SaveAuthRequest\x1a#.api.shared.member.AuthSettingReply\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/shared/member/manage/auth/save\x12\x95\x01\n" +
@@ -35,7 +36,8 @@ const file_shared_member_v1_plus_service_proto_rawDesc = "" +
 	"\x13ResetMemberPassword\x12-.api.shared.member.ResetMemberPasswordRequest\x1a\x13.api.apicommon.Bool\":\x82\xd3\xe4\x93\x024:\x01*\"//api/shared/member/manage/member/password/reset\x12\xa4\x01\n" +
 	"\x17DetailMemberWithoutMask\x121.api.shared.member.DetailMemberWithoutMaskRequest\x1a\x1d.api.shared.member.MemberView\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/member/manage/member/withoutMask\x12\\\n" +
 	"\rVerifySession\x12'.api.shared.member.VerifySessionRequest\x1a\".api.shared.member.MemberAuthReply\x12}\n" +
-	"\x17BatchGetIdentityDisplay\x121.api.shared.member.BatchGetIdentityDisplayRequest\x1a/.api.shared.member.BatchGetIdentityDisplayReply\x12Y\n" +
+	"\x17BatchGetIdentityDisplay\x121.api.shared.member.BatchGetIdentityDisplayRequest\x1a/.api.shared.member.BatchGetIdentityDisplayReply\x12q\n" +
+	"\x13ListActiveMemberIDs\x12-.api.shared.member.ListActiveMemberIDsRequest\x1a+.api.shared.member.ListActiveMemberIDsReply\x12Y\n" +
 	"\rGrantIdentity\x12'.api.shared.member.GrantIdentityRequest\x1a\x1f.api.shared.member.IdentityView\x12Q\n" +
 	"\x0fDisableIdentity\x12).api.shared.member.DisableIdentityRequest\x1a\x13.api.apicommon.Bool\x12^\n" +
 	"\x13QueryOneMemberByKey\x12(.api.shared.member.QueryMemberKeyRequest\x1a\x1d.api.shared.member.MemberViewBN\n" +
@@ -49,16 +51,18 @@ var file_shared_member_v1_plus_service_proto_goTypes = []any{
 	(*DetailMemberWithoutMaskRequest)(nil), // 4: api.shared.member.DetailMemberWithoutMaskRequest
 	(*VerifySessionRequest)(nil),           // 5: api.shared.member.VerifySessionRequest
 	(*BatchGetIdentityDisplayRequest)(nil), // 6: api.shared.member.BatchGetIdentityDisplayRequest
-	(*GrantIdentityRequest)(nil),           // 7: api.shared.member.GrantIdentityRequest
-	(*DisableIdentityRequest)(nil),         // 8: api.shared.member.DisableIdentityRequest
-	(*QueryMemberKeyRequest)(nil),          // 9: api.shared.member.QueryMemberKeyRequest
-	(*AuthSettingReply)(nil),               // 10: api.shared.member.AuthSettingReply
-	(*PasswordKeyReply)(nil),               // 11: api.shared.member.PasswordKeyReply
-	(*v1.Bool)(nil),                        // 12: api.apicommon.Bool
-	(*MemberView)(nil),                     // 13: api.shared.member.MemberView
-	(*MemberAuthReply)(nil),                // 14: api.shared.member.MemberAuthReply
-	(*BatchGetIdentityDisplayReply)(nil),   // 15: api.shared.member.BatchGetIdentityDisplayReply
-	(*IdentityView)(nil),                   // 16: api.shared.member.IdentityView
+	(*ListActiveMemberIDsRequest)(nil),     // 7: api.shared.member.ListActiveMemberIDsRequest
+	(*GrantIdentityRequest)(nil),           // 8: api.shared.member.GrantIdentityRequest
+	(*DisableIdentityRequest)(nil),         // 9: api.shared.member.DisableIdentityRequest
+	(*QueryMemberKeyRequest)(nil),          // 10: api.shared.member.QueryMemberKeyRequest
+	(*AuthSettingReply)(nil),               // 11: api.shared.member.AuthSettingReply
+	(*PasswordKeyReply)(nil),               // 12: api.shared.member.PasswordKeyReply
+	(*v1.Bool)(nil),                        // 13: api.apicommon.Bool
+	(*MemberView)(nil),                     // 14: api.shared.member.MemberView
+	(*MemberAuthReply)(nil),                // 15: api.shared.member.MemberAuthReply
+	(*BatchGetIdentityDisplayReply)(nil),   // 16: api.shared.member.BatchGetIdentityDisplayReply
+	(*ListActiveMemberIDsReply)(nil),       // 17: api.shared.member.ListActiveMemberIDsReply
+	(*IdentityView)(nil),                   // 18: api.shared.member.IdentityView
 }
 var file_shared_member_v1_plus_service_proto_depIdxs = []int32{
 	0,  // 0: api.shared.member.SharedMemberManagePlus.GetAuth:input_type -> google.protobuf.Empty
@@ -68,21 +72,23 @@ var file_shared_member_v1_plus_service_proto_depIdxs = []int32{
 	4,  // 4: api.shared.member.SharedMemberManagePlus.DetailMemberWithoutMask:input_type -> api.shared.member.DetailMemberWithoutMaskRequest
 	5,  // 5: api.shared.member.SharedMemberManagePlus.VerifySession:input_type -> api.shared.member.VerifySessionRequest
 	6,  // 6: api.shared.member.SharedMemberManagePlus.BatchGetIdentityDisplay:input_type -> api.shared.member.BatchGetIdentityDisplayRequest
-	7,  // 7: api.shared.member.SharedMemberManagePlus.GrantIdentity:input_type -> api.shared.member.GrantIdentityRequest
-	8,  // 8: api.shared.member.SharedMemberManagePlus.DisableIdentity:input_type -> api.shared.member.DisableIdentityRequest
-	9,  // 9: api.shared.member.SharedMemberManagePlus.QueryOneMemberByKey:input_type -> api.shared.member.QueryMemberKeyRequest
-	10, // 10: api.shared.member.SharedMemberManagePlus.GetAuth:output_type -> api.shared.member.AuthSettingReply
-	10, // 11: api.shared.member.SharedMemberManagePlus.SaveAuth:output_type -> api.shared.member.AuthSettingReply
-	11, // 12: api.shared.member.SharedMemberManagePlus.GetManagePasswordKey:output_type -> api.shared.member.PasswordKeyReply
-	12, // 13: api.shared.member.SharedMemberManagePlus.ResetMemberPassword:output_type -> api.apicommon.Bool
-	13, // 14: api.shared.member.SharedMemberManagePlus.DetailMemberWithoutMask:output_type -> api.shared.member.MemberView
-	14, // 15: api.shared.member.SharedMemberManagePlus.VerifySession:output_type -> api.shared.member.MemberAuthReply
-	15, // 16: api.shared.member.SharedMemberManagePlus.BatchGetIdentityDisplay:output_type -> api.shared.member.BatchGetIdentityDisplayReply
-	16, // 17: api.shared.member.SharedMemberManagePlus.GrantIdentity:output_type -> api.shared.member.IdentityView
-	12, // 18: api.shared.member.SharedMemberManagePlus.DisableIdentity:output_type -> api.apicommon.Bool
-	13, // 19: api.shared.member.SharedMemberManagePlus.QueryOneMemberByKey:output_type -> api.shared.member.MemberView
-	10, // [10:20] is the sub-list for method output_type
-	0,  // [0:10] is the sub-list for method input_type
+	7,  // 7: api.shared.member.SharedMemberManagePlus.ListActiveMemberIDs:input_type -> api.shared.member.ListActiveMemberIDsRequest
+	8,  // 8: api.shared.member.SharedMemberManagePlus.GrantIdentity:input_type -> api.shared.member.GrantIdentityRequest
+	9,  // 9: api.shared.member.SharedMemberManagePlus.DisableIdentity:input_type -> api.shared.member.DisableIdentityRequest
+	10, // 10: api.shared.member.SharedMemberManagePlus.QueryOneMemberByKey:input_type -> api.shared.member.QueryMemberKeyRequest
+	11, // 11: api.shared.member.SharedMemberManagePlus.GetAuth:output_type -> api.shared.member.AuthSettingReply
+	11, // 12: api.shared.member.SharedMemberManagePlus.SaveAuth:output_type -> api.shared.member.AuthSettingReply
+	12, // 13: api.shared.member.SharedMemberManagePlus.GetManagePasswordKey:output_type -> api.shared.member.PasswordKeyReply
+	13, // 14: api.shared.member.SharedMemberManagePlus.ResetMemberPassword:output_type -> api.apicommon.Bool
+	14, // 15: api.shared.member.SharedMemberManagePlus.DetailMemberWithoutMask:output_type -> api.shared.member.MemberView
+	15, // 16: api.shared.member.SharedMemberManagePlus.VerifySession:output_type -> api.shared.member.MemberAuthReply
+	16, // 17: api.shared.member.SharedMemberManagePlus.BatchGetIdentityDisplay:output_type -> api.shared.member.BatchGetIdentityDisplayReply
+	17, // 18: api.shared.member.SharedMemberManagePlus.ListActiveMemberIDs:output_type -> api.shared.member.ListActiveMemberIDsReply
+	18, // 19: api.shared.member.SharedMemberManagePlus.GrantIdentity:output_type -> api.shared.member.IdentityView
+	13, // 20: api.shared.member.SharedMemberManagePlus.DisableIdentity:output_type -> api.apicommon.Bool
+	14, // 21: api.shared.member.SharedMemberManagePlus.QueryOneMemberByKey:output_type -> api.shared.member.MemberView
+	11, // [11:22] is the sub-list for method output_type
+	0,  // [0:11] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

@@ -61,6 +61,10 @@ service SharedMemberManagePlus {
   rpc BatchGetIdentityDisplay(BatchGetIdentityDisplayRequest)
       returns (BatchGetIdentityDisplayReply);
 
+  // 内网 gRPC 按当前租户及身份筛选有效成员，仅返回账号 ID。调用方需单独授权。
+  rpc ListActiveMemberIDs(ListActiveMemberIDsRequest)
+      returns (ListActiveMemberIDsReply);
+
   // 内部 gRPC：业务服务为成员开通或更新业务身份及展示详情
   rpc GrantIdentity(GrantIdentityRequest) returns (IdentityView);
 

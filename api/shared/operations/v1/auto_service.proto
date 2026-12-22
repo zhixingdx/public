@@ -28,14 +28,6 @@ service SharedOperationsManage {
     };
   }
 
-  // 添加活动
-  rpc AddActivity(AddActivityRequest) returns (ActivityDetailReply) {
-    option (google.api.http) = {
-      post: "/api/shared/operations/manage/activity/add"
-      body: "*"
-    };
-  }
-
   // 编辑活动
   rpc EditActivity(EditActivityRequest) returns (ActivityDetailReply) {
     option (google.api.http) = {
@@ -111,8 +103,67 @@ service SharedOperationsManage {
   }
 
   // [免权限] 读取可访问的活动
-  rpc AccessibleDetailActivity(OneActivityRequest) returns (api.shared.operations.ActivityDetailReply) {
+  rpc AccessibleDetailActivity(OneActivityRequest) returns (api.shared.operations.ActivityView) {
     option (google.api.http) = {get: "/api/shared/operations/manage/activity/accessible/detail"};
+  }
+
+  // [免权限] 读取可访问的活动
+  rpc AccessibleListActivity(api.shared.operations.EntryPage) returns (api.shared.operations.ActivityFeed) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activity/accessible/list"
+      body: "*"
+    };
+  }
+
+  // 创建资源及首个草稿
+  rpc AddActivity(AddActivityRequest) returns (ActivityDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activity/add"
+      body: "*"
+    };
+  }
+  // 创建或克隆新草稿
+  rpc AddActivityDraft(AddActivityDraftRequest) returns (ActivityDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activity/addDraft"
+      body: "*"
+    };
+  }
+  // 完整编辑当前草稿
+  rpc EditActivityDraft(EditActivityDraftRequest) returns (ActivityDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activity/editDraft"
+      body: "*"
+    };
+  }
+  // 发布当前草稿
+  rpc PublishActivityDraft(PublishActivityDraftRequest) returns (ActivityDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activity/publishDraft"
+      body: "*"
+    };
+  }
+  // 删除当前草稿
+  rpc DelActivityDraft(DelActivityDraftRequest) returns (ActivityDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activity/delDraft"
+      body: "*"
+    };
+  }
+  // 废弃历史发布版本
+  rpc DeprecateActivityVersion(OneActivityVersionRequest) returns (ActivityDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activity/deprecateVersion"
+      body: "*"
+    };
+  }
+
+  // 激活历史发布版本，保留原修订号和当前草稿
+  rpc ActivateActivityVersion(ActivateActivityVersionRequest) returns (ActivityDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activity/activateVersion"
+      body: "*"
+    };
   }
 
   // 恢复活动分类归档
@@ -234,81 +285,326 @@ service SharedOperationsManage {
     };
   }
 
+  // 获取活动签到详情
+  rpc DetailActivityCheckin(OneActivityCheckinRequest) returns (ActivityCheckinDetailReply) {
+    option (google.api.http) = {get: "/api/shared/operations/manage/activityCheckin/detail"};
+  }
+
+  // 获取多个活动签到详情
+  rpc MultiActivityCheckin(MultiActivityCheckinRequest) returns (ActivityCheckinMultiReply) {
+    option (google.api.http) = {get: "/api/shared/operations/manage/activityCheckin/multi"};
+  }
+
+  // 查询单个活动签到
+  rpc QueryOneActivityCheckin(QueryActivityCheckinRequest) returns (ActivityCheckinDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activityCheckin/queryOne"
+      body: "*"
+    };
+  }
+
+  // 查询活动签到
+  rpc QueryActivityCheckin(QueryActivityCheckinRequest) returns (ActivityCheckinMultiReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activityCheckin/query"
+      body: "*"
+    };
+  }
+
+  // 查询活动签到数量
+  rpc CountActivityCheckin(QueryActivityCheckinRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activityCheckin/count"
+      body: "*"
+    };
+  }
+
+  // 获取活动签到列表
+  rpc ListActivityCheckin(ListActivityCheckinRequest) returns (ActivityCheckinListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activityCheckin/list"
+      body: "*"
+    };
+  }
+
+  // [免权限] 获取我的活动签到详情
+  rpc MyDetailActivityCheckin(OneActivityCheckinRequest) returns (ActivityCheckinDetailReply) {
+    option (google.api.http) = {get: "/api/shared/operations/manage/activityCheckin/my/detail"};
+  }
+
+  // [免权限] 查询我的活动签到数量
+  rpc MyCountActivityCheckin(QueryActivityCheckinRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activityCheckin/my/count"
+      body: "*"
+    };
+  }
+
+  // [免权限] 获取我的活动签到列表
+  rpc MyListActivityCheckin(ListActivityCheckinRequest) returns (ActivityCheckinListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activityCheckin/my/list"
+      body: "*"
+    };
+  }
+
+  // [免权限] 创建本人的活动签到
+  rpc MyAddActivityCheckin(api.shared.operations.CheckinRequest) returns (api.shared.operations.ActionReceipt) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activityCheckin/my/add"
+      body: "*"
+    };
+  }
+
+  // 获取活动评审详情
+  rpc DetailActivityEvaluation(OneActivityEvaluationRequest) returns (ActivityEvaluationDetailReply) {
+    option (google.api.http) = {get: "/api/shared/operations/manage/activityEvaluation/detail"};
+  }
+
+  // 获取多个活动评审详情
+  rpc MultiActivityEvaluation(MultiActivityEvaluationRequest) returns (ActivityEvaluationMultiReply) {
+    option (google.api.http) = {get: "/api/shared/operations/manage/activityEvaluation/multi"};
+  }
+
+  // 查询单个活动评审
+  rpc QueryOneActivityEvaluation(QueryActivityEvaluationRequest) returns (ActivityEvaluationDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activityEvaluation/queryOne"
+      body: "*"
+    };
+  }
+
+  // 查询活动评审
+  rpc QueryActivityEvaluation(QueryActivityEvaluationRequest) returns (ActivityEvaluationRowsReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activityEvaluation/query"
+      body: "*"
+    };
+  }
+
+  // 查询活动评审数量
+  rpc CountActivityEvaluation(QueryActivityEvaluationRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activityEvaluation/count"
+      body: "*"
+    };
+  }
+
+  // 获取活动评审列表
+  rpc ListActivityEvaluation(ListActivityEvaluationRequest) returns (ActivityEvaluationListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activityEvaluation/list"
+      body: "*"
+    };
+  }
+
+  // [免权限] 读取我的活动评审
+  rpc ListMyEvaluations(api.shared.operations.ParticipationPage) returns (api.shared.operations.EvaluationPage) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activityEvaluation/my/list"
+      body: "*"
+    };
+  }
+
+  // [免权限] 读取我的活动评审
+  rpc DetailMyEvaluation(api.shared.operations.ResourceKey) returns (api.shared.operations.EvaluationView) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activityEvaluation/my/detail"
+      body: "*"
+    };
+  }
+
   // 获取活动报名详情
-  rpc DetailActivitySignups(OneActivitySignupsRequest) returns (ActivitySignupsDetailReply) {
-    option (google.api.http) = {get: "/api/shared/operations/manage/activitySignups/detail"};
+  rpc DetailActivityRegistration(OneActivityRegistrationRequest) returns (ActivityRegistrationDetailReply) {
+    option (google.api.http) = {get: "/api/shared/operations/manage/activityRegistration/detail"};
   }
 
   // 获取多个活动报名详情
-  rpc MultiActivitySignups(MultiActivitySignupsRequest) returns (ActivitySignupsMultiReply) {
-    option (google.api.http) = {get: "/api/shared/operations/manage/activitySignups/multi"};
+  rpc MultiActivityRegistration(MultiActivityRegistrationRequest) returns (ActivityRegistrationMultiReply) {
+    option (google.api.http) = {get: "/api/shared/operations/manage/activityRegistration/multi"};
   }
 
   // 查询单个活动报名
-  rpc QueryOneActivitySignups(QueryActivitySignupsRequest) returns (ActivitySignupsDetailReply) {
+  rpc QueryOneActivityRegistration(QueryActivityRegistrationRequest) returns (ActivityRegistrationDetailReply) {
     option (google.api.http) = {
-      post: "/api/shared/operations/manage/activitySignups/queryOne"
+      post: "/api/shared/operations/manage/activityRegistration/queryOne"
       body: "*"
     };
   }
 
   // 查询活动报名
-  rpc QueryActivitySignups(QueryActivitySignupsRequest) returns (ActivitySignupsRowsReply) {
+  rpc QueryActivityRegistration(QueryActivityRegistrationRequest) returns (ActivityRegistrationRowsReply) {
     option (google.api.http) = {
-      post: "/api/shared/operations/manage/activitySignups/query"
+      post: "/api/shared/operations/manage/activityRegistration/query"
       body: "*"
     };
   }
 
   // 查询活动报名数量
-  rpc CountActivitySignups(QueryActivitySignupsRequest) returns (api.apicommon.BigNum) {
+  rpc CountActivityRegistration(QueryActivityRegistrationRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
-      post: "/api/shared/operations/manage/activitySignups/count"
+      post: "/api/shared/operations/manage/activityRegistration/count"
       body: "*"
     };
   }
 
   // 获取活动报名列表
-  rpc ListActivitySignups(ListActivitySignupsRequest) returns (ActivitySignupsListReply) {
+  rpc ListActivityRegistration(ListActivityRegistrationRequest) returns (ActivityRegistrationListReply) {
     option (google.api.http) = {
-      post: "/api/shared/operations/manage/activitySignups/list"
+      post: "/api/shared/operations/manage/activityRegistration/list"
       body: "*"
     };
   }
 
   // [免权限] 获取我的活动报名详情
-  rpc MyDetailActivitySignups(OneActivitySignupsRequest) returns (ActivitySignupsDetailReply) {
-    option (google.api.http) = {get: "/api/shared/operations/manage/activitySignups/my/detail"};
+  rpc MyDetailActivityRegistration(OneActivityRegistrationRequest) returns (ActivityRegistrationDetailReply) {
+    option (google.api.http) = {get: "/api/shared/operations/manage/activityRegistration/my/detail"};
   }
 
   // [免权限] 查询我的活动报名数量
-  rpc MyCountActivitySignups(QueryActivitySignupsRequest) returns (api.apicommon.BigNum) {
+  rpc MyCountActivityRegistration(QueryActivityRegistrationRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
-      post: "/api/shared/operations/manage/activitySignups/my/count"
+      post: "/api/shared/operations/manage/activityRegistration/my/count"
       body: "*"
     };
   }
 
   // [免权限] 获取我的活动报名列表
-  rpc MyListActivitySignups(ListActivitySignupsRequest) returns (ActivitySignupsListReply) {
+  rpc MyListActivityRegistration(ListActivityRegistrationRequest) returns (ActivityRegistrationListReply) {
     option (google.api.http) = {
-      post: "/api/shared/operations/manage/activitySignups/my/list"
+      post: "/api/shared/operations/manage/activityRegistration/my/list"
       body: "*"
     };
   }
 
   // [免权限] 创建本人的活动报名
-  rpc MyAddActivitySignups(api.shared.operations.AnswerInput) returns (api.shared.operations.AnswerView) {
+  rpc MyAddActivityRegistration(api.shared.operations.AnswerInput) returns (api.shared.operations.AnswerView) {
     option (google.api.http) = {
-      post: "/api/shared/operations/manage/activitySignups/my/add"
+      post: "/api/shared/operations/manage/activityRegistration/my/add"
       body: "*"
     };
   }
 
   // [免权限] 删除本人的活动报名
-  rpc MyDelActivitySignups(OneActivitySignupsRequest) returns (api.apicommon.Bool) {
+  rpc MyDelActivityRegistration(OneActivityRegistrationRequest) returns (api.apicommon.Bool) {
     option (google.api.http) = {
-      post: "/api/shared/operations/manage/activitySignups/my/del"
+      post: "/api/shared/operations/manage/activityRegistration/my/del"
+      body: "*"
+    };
+  }
+
+  // 获取活动作品详情
+  rpc DetailActivitySubmission(OneActivitySubmissionRequest) returns (ActivitySubmissionDetailReply) {
+    option (google.api.http) = {get: "/api/shared/operations/manage/activitySubmission/detail"};
+  }
+
+  // 获取多个活动作品详情
+  rpc MultiActivitySubmission(MultiActivitySubmissionRequest) returns (ActivitySubmissionMultiReply) {
+    option (google.api.http) = {get: "/api/shared/operations/manage/activitySubmission/multi"};
+  }
+
+  // 查询单个活动作品
+  rpc QueryOneActivitySubmission(QueryActivitySubmissionRequest) returns (ActivitySubmissionDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activitySubmission/queryOne"
+      body: "*"
+    };
+  }
+
+  // 查询活动作品
+  rpc QueryActivitySubmission(QueryActivitySubmissionRequest) returns (ActivitySubmissionRowsReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activitySubmission/query"
+      body: "*"
+    };
+  }
+
+  // 查询活动作品数量
+  rpc CountActivitySubmission(QueryActivitySubmissionRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activitySubmission/count"
+      body: "*"
+    };
+  }
+
+  // 获取活动作品列表
+  rpc ListActivitySubmission(ListActivitySubmissionRequest) returns (ActivitySubmissionListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activitySubmission/list"
+      body: "*"
+    };
+  }
+
+  // [免权限] 创建本人的活动作品
+  rpc MyAddActivitySubmission(api.shared.operations.WorkRequest) returns (api.shared.operations.ActionReceipt) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activitySubmission/my/add"
+      body: "*"
+    };
+  }
+
+  // [免权限] 读取可访问的活动作品
+  rpc AccessibleListActivitySubmission(api.shared.operations.PublishedResultRequest) returns (api.shared.operations.PublishedResultPage) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activitySubmission/accessible/list"
+      body: "*"
+    };
+  }
+
+  // [免权限] 读取我的活动作品
+  rpc ListMyWorks(api.shared.operations.ParticipationPage) returns (api.shared.operations.WorkPage) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activitySubmission/my/list"
+      body: "*"
+    };
+  }
+
+  // [免权限] 读取我的活动作品
+  rpc DetailMyWork(api.shared.operations.ResourceKey) returns (api.shared.operations.WorkView) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activitySubmission/my/detail"
+      body: "*"
+    };
+  }
+
+  // 获取活动版本详情
+  rpc DetailActivityVersion(OneActivityVersionRequest) returns (ActivityVersionDetailReply) {
+    option (google.api.http) = {get: "/api/shared/operations/manage/activityVersion/detail"};
+  }
+
+  // 获取多个活动版本详情
+  rpc MultiActivityVersion(MultiActivityVersionRequest) returns (ActivityVersionMultiReply) {
+    option (google.api.http) = {get: "/api/shared/operations/manage/activityVersion/multi"};
+  }
+
+  // 查询单个活动版本
+  rpc QueryOneActivityVersion(QueryActivityVersionRequest) returns (ActivityVersionDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activityVersion/queryOne"
+      body: "*"
+    };
+  }
+
+  // 查询活动版本
+  rpc QueryActivityVersion(QueryActivityVersionRequest) returns (ActivityVersionRowsReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activityVersion/query"
+      body: "*"
+    };
+  }
+
+  // 查询活动版本数量
+  rpc CountActivityVersion(QueryActivityVersionRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activityVersion/count"
+      body: "*"
+    };
+  }
+
+  // 获取活动版本列表
+  rpc ListActivityVersion(ListActivityVersionRequest) returns (ActivityVersionListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/activityVersion/list"
       body: "*"
     };
   }
@@ -459,6 +755,98 @@ service SharedOperationsManage {
     };
   }
 
+  // 获取公告回执详情
+  rpc DetailAnnouncementReceipt(OneAnnouncementReceiptRequest) returns (AnnouncementReceiptDetailReply) {
+    option (google.api.http) = {get: "/api/shared/operations/manage/announcementReceipt/detail"};
+  }
+
+  // 获取多个公告回执详情
+  rpc MultiAnnouncementReceipt(MultiAnnouncementReceiptRequest) returns (AnnouncementReceiptMultiReply) {
+    option (google.api.http) = {get: "/api/shared/operations/manage/announcementReceipt/multi"};
+  }
+
+  // 查询单个公告回执
+  rpc QueryOneAnnouncementReceipt(QueryAnnouncementReceiptRequest) returns (AnnouncementReceiptDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/announcementReceipt/queryOne"
+      body: "*"
+    };
+  }
+
+  // 查询公告回执
+  rpc QueryAnnouncementReceipt(QueryAnnouncementReceiptRequest) returns (AnnouncementReceiptRowsReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/announcementReceipt/query"
+      body: "*"
+    };
+  }
+
+  // 查询公告回执数量
+  rpc CountAnnouncementReceipt(QueryAnnouncementReceiptRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/announcementReceipt/count"
+      body: "*"
+    };
+  }
+
+  // 获取公告回执列表
+  rpc ListAnnouncementReceipt(ListAnnouncementReceiptRequest) returns (AnnouncementReceiptListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/announcementReceipt/list"
+      body: "*"
+    };
+  }
+
+  // [免权限] 创建本人的公告回执
+  rpc MyAddAnnouncementReceipt(api.shared.operations.ReceiptRequest) returns (api.shared.operations.ReceiptView) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/announcementReceipt/my/add"
+      body: "*"
+    };
+  }
+
+  // 获取公告应收人员详情
+  rpc DetailAnnouncementRecipient(OneAnnouncementRecipientRequest) returns (AnnouncementRecipientDetailReply) {
+    option (google.api.http) = {get: "/api/shared/operations/manage/announcementRecipient/detail"};
+  }
+
+  // 获取多个公告应收人员详情
+  rpc MultiAnnouncementRecipient(MultiAnnouncementRecipientRequest) returns (AnnouncementRecipientMultiReply) {
+    option (google.api.http) = {get: "/api/shared/operations/manage/announcementRecipient/multi"};
+  }
+
+  // 查询单个公告应收人员
+  rpc QueryOneAnnouncementRecipient(QueryAnnouncementRecipientRequest) returns (AnnouncementRecipientDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/announcementRecipient/queryOne"
+      body: "*"
+    };
+  }
+
+  // 查询公告应收人员
+  rpc QueryAnnouncementRecipient(QueryAnnouncementRecipientRequest) returns (AnnouncementRecipientMultiReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/announcementRecipient/query"
+      body: "*"
+    };
+  }
+
+  // 查询公告应收人员数量
+  rpc CountAnnouncementRecipient(QueryAnnouncementRecipientRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/announcementRecipient/count"
+      body: "*"
+    };
+  }
+
+  // 获取公告应收人员列表
+  rpc ListAnnouncementRecipient(ListAnnouncementRecipientRequest) returns (AnnouncementRecipientListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/announcementRecipient/list"
+      body: "*"
+    };
+  }
+
   // 获取公告版本详情
   rpc DetailAnnouncementVersion(OneAnnouncementVersionRequest) returns (AnnouncementVersionDetailReply) {
     option (google.api.http) = {get: "/api/shared/operations/manage/announcementVersion/detail"};
@@ -497,6 +885,204 @@ service SharedOperationsManage {
   rpc ListAnnouncementVersion(ListAnnouncementVersionRequest) returns (AnnouncementVersionListReply) {
     option (google.api.http) = {
       post: "/api/shared/operations/manage/announcementVersion/list"
+      body: "*"
+    };
+  }
+
+  // 恢复收集配置归档
+  rpc RestoreCollection(RestoreCollectionRequest) returns (CollectionDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/collection/restore"
+      body: "*"
+    };
+  }
+
+  // 添加收集配置
+  rpc AddCollection(AddCollectionRequest) returns (CollectionDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/collection/add"
+      body: "*"
+    };
+  }
+
+  // 编辑收集配置
+  rpc EditCollection(EditCollectionRequest) returns (CollectionDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/collection/edit"
+      body: "*"
+    };
+  }
+
+  // 获取收集配置详情
+  rpc DetailCollection(OneCollectionRequest) returns (CollectionDetailReply) {
+    option (google.api.http) = {get: "/api/shared/operations/manage/collection/detail"};
+  }
+
+  // 获取多个收集配置详情
+  rpc MultiCollection(MultiCollectionRequest) returns (CollectionMultiReply) {
+    option (google.api.http) = {get: "/api/shared/operations/manage/collection/multi"};
+  }
+
+  // 批量删除收集配置
+  rpc DelCollection(MultiCollectionRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/collection/del"
+      body: "*"
+    };
+  }
+
+  // 查询单个收集配置
+  rpc QueryOneCollection(QueryCollectionRequest) returns (CollectionDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/collection/queryOne"
+      body: "*"
+    };
+  }
+
+  // 查询收集配置
+  rpc QueryCollection(QueryCollectionRequest) returns (CollectionRowsReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/collection/query"
+      body: "*"
+    };
+  }
+
+  // 查询收集配置数量
+  rpc CountCollection(QueryCollectionRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/collection/count"
+      body: "*"
+    };
+  }
+
+  // 获取收集配置列表
+  rpc ListCollection(ListCollectionRequest) returns (CollectionListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/collection/list"
+      body: "*"
+    };
+  }
+
+  // 批量启用收集配置
+  rpc EnableCollection(MultiCollectionRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/collection/enable"
+      body: "*"
+    };
+  }
+
+  // 批量禁用收集配置
+  rpc DisableCollection(MultiCollectionRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/collection/disable"
+      body: "*"
+    };
+  }
+
+  // [免权限] 读取可访问的收集配置
+  rpc AccessibleDetailCollection(OneCollectionRequest) returns (api.shared.operations.CollectionDetailReply) {
+    option (google.api.http) = {get: "/api/shared/operations/manage/collection/accessible/detail"};
+  }
+
+  // [免权限] 读取可访问的收集配置
+  rpc AccessibleQueryOneCollection(api.shared.operations.CollectionNameRequest) returns (api.shared.operations.CollectionDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/collection/accessible/queryOne"
+      body: "*"
+    };
+  }
+
+  // [免权限] 读取可访问的收集配置
+  rpc AccessibleListCollection(api.shared.operations.EntryPage) returns (api.shared.operations.CollectionListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/collection/accessible/list"
+      body: "*"
+    };
+  }
+
+  // 获取答卷详情
+  rpc DetailCollectionSubmission(OneCollectionSubmissionRequest) returns (CollectionSubmissionDetailReply) {
+    option (google.api.http) = {get: "/api/shared/operations/manage/collectionSubmission/detail"};
+  }
+
+  // 获取多个答卷详情
+  rpc MultiCollectionSubmission(MultiCollectionSubmissionRequest) returns (CollectionSubmissionMultiReply) {
+    option (google.api.http) = {get: "/api/shared/operations/manage/collectionSubmission/multi"};
+  }
+
+  // 查询单个答卷
+  rpc QueryOneCollectionSubmission(QueryCollectionSubmissionRequest) returns (CollectionSubmissionDetailReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/collectionSubmission/queryOne"
+      body: "*"
+    };
+  }
+
+  // 查询答卷
+  rpc QueryCollectionSubmission(QueryCollectionSubmissionRequest) returns (CollectionSubmissionRowsReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/collectionSubmission/query"
+      body: "*"
+    };
+  }
+
+  // 查询答卷数量
+  rpc CountCollectionSubmission(QueryCollectionSubmissionRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/collectionSubmission/count"
+      body: "*"
+    };
+  }
+
+  // 获取答卷列表
+  rpc ListCollectionSubmission(ListCollectionSubmissionRequest) returns (CollectionSubmissionListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/collectionSubmission/list"
+      body: "*"
+    };
+  }
+
+  // [免权限] 获取我的答卷详情
+  rpc MyDetailCollectionSubmission(OneCollectionSubmissionRequest) returns (CollectionSubmissionDetailReply) {
+    option (google.api.http) = {get: "/api/shared/operations/manage/collectionSubmission/my/detail"};
+  }
+
+  // [免权限] 查询我的答卷数量
+  rpc MyCountCollectionSubmission(QueryCollectionSubmissionRequest) returns (api.apicommon.BigNum) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/collectionSubmission/my/count"
+      body: "*"
+    };
+  }
+
+  // [免权限] 获取我的答卷列表
+  rpc MyListCollectionSubmission(ListCollectionSubmissionRequest) returns (CollectionSubmissionListReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/collectionSubmission/my/list"
+      body: "*"
+    };
+  }
+
+  // [免权限] 创建本人的答卷
+  rpc MyAddCollectionSubmission(api.shared.operations.AnswerInput) returns (api.shared.operations.AnswerView) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/collectionSubmission/my/add"
+      body: "*"
+    };
+  }
+
+  // [免权限] 编辑本人的答卷
+  rpc MyEditCollectionSubmission(api.shared.operations.AnswerInput) returns (api.shared.operations.AnswerView) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/collectionSubmission/my/edit"
+      body: "*"
+    };
+  }
+
+  // [免权限] 删除本人的答卷
+  rpc MyDelCollectionSubmission(OneCollectionSubmissionRequest) returns (api.apicommon.Bool) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/collectionSubmission/my/del"
       body: "*"
     };
   }
@@ -618,192 +1204,185 @@ service SharedOperationsManage {
     };
   }
 
-  // 恢复收集配置归档
-  rpc RestoreFormConf(RestoreFormConfRequest) returns (FormConfDetailReply) {
+  // [免权限] 设置本人对合作机会的互动状态（favorite）
+  rpc FavoriteOpportunity(OpportunityInteractionRequest) returns (OpportunityInteractionStatus) {
     option (google.api.http) = {
-      post: "/api/shared/operations/manage/formConf/restore"
+      post: "/api/shared/operations/manage/opportunity/my/favorite/add"
       body: "*"
     };
   }
 
-  // 添加收集配置
-  rpc AddFormConf(AddFormConfRequest) returns (FormConfDetailReply) {
+  // [免权限] 取消本人对合作机会的互动状态（favorite）
+  rpc UnfavoriteOpportunity(OpportunityInteractionRequest) returns (OpportunityInteractionStatus) {
     option (google.api.http) = {
-      post: "/api/shared/operations/manage/formConf/add"
+      post: "/api/shared/operations/manage/opportunity/my/favorite/del"
       body: "*"
     };
   }
 
-  // 编辑收集配置
-  rpc EditFormConf(EditFormConfRequest) returns (FormConfDetailReply) {
+  // [免权限] 查询本人对合作机会的互动状态（favorite）
+  rpc GetMyOpportunityFavoriteStatus(OpportunityInteractionRequest) returns (OpportunityInteractionStatus) {
     option (google.api.http) = {
-      post: "/api/shared/operations/manage/formConf/edit"
+      post: "/api/shared/operations/manage/opportunity/my/favorite/has"
       body: "*"
     };
   }
 
-  // 获取收集配置详情
-  rpc DetailFormConf(OneFormConfRequest) returns (FormConfDetailReply) {
-    option (google.api.http) = {get: "/api/shared/operations/manage/formConf/detail"};
-  }
-
-  // 获取多个收集配置详情
-  rpc MultiFormConf(MultiFormConfRequest) returns (FormConfMultiReply) {
-    option (google.api.http) = {get: "/api/shared/operations/manage/formConf/multi"};
-  }
-
-  // 批量删除收集配置
-  rpc DelFormConf(MultiFormConfRequest) returns (api.apicommon.BigNum) {
+  // [免权限] 批量查询本人对合作机会的互动状态（favorite）
+  rpc BatchGetMyOpportunityFavoriteStatuses(OpportunityInteractionsRequest) returns (OpportunityInteractionStatuses) {
     option (google.api.http) = {
-      post: "/api/shared/operations/manage/formConf/del"
+      post: "/api/shared/operations/manage/opportunity/my/favorite/batchHas"
       body: "*"
     };
   }
 
-  // 查询单个收集配置
-  rpc QueryOneFormConf(QueryFormConfRequest) returns (FormConfDetailReply) {
+  // [免权限] 获取本人互动过的合作机会列表（favorite）
+  rpc ListMyFavoriteOpportunities(EntryPage) returns (OpportunityFeed) {
     option (google.api.http) = {
-      post: "/api/shared/operations/manage/formConf/queryOne"
+      post: "/api/shared/operations/manage/opportunity/my/favorite/list"
       body: "*"
     };
   }
 
-  // 查询收集配置
-  rpc QueryFormConf(QueryFormConfRequest) returns (FormConfRowsReply) {
+  // [免权限] 设置本人对合作机会的互动状态（like）
+  rpc LikeOpportunity(OpportunityInteractionRequest) returns (OpportunityInteractionStatus) {
     option (google.api.http) = {
-      post: "/api/shared/operations/manage/formConf/query"
+      post: "/api/shared/operations/manage/opportunity/my/like/add"
       body: "*"
     };
   }
 
-  // 查询收集配置数量
-  rpc CountFormConf(QueryFormConfRequest) returns (api.apicommon.BigNum) {
+  // [免权限] 取消本人对合作机会的互动状态（like）
+  rpc UnlikeOpportunity(OpportunityInteractionRequest) returns (OpportunityInteractionStatus) {
     option (google.api.http) = {
-      post: "/api/shared/operations/manage/formConf/count"
+      post: "/api/shared/operations/manage/opportunity/my/like/del"
       body: "*"
     };
   }
 
-  // 获取收集配置列表
-  rpc ListFormConf(ListFormConfRequest) returns (FormConfListReply) {
+  // [免权限] 查询本人对合作机会的互动状态（like）
+  rpc GetMyOpportunityLikeStatus(OpportunityInteractionRequest) returns (OpportunityInteractionStatus) {
     option (google.api.http) = {
-      post: "/api/shared/operations/manage/formConf/list"
+      post: "/api/shared/operations/manage/opportunity/my/like/has"
       body: "*"
     };
   }
 
-  // 批量启用收集配置
-  rpc EnableFormConf(MultiFormConfRequest) returns (api.apicommon.BigNum) {
+  // [免权限] 批量查询本人对合作机会的互动状态（like）
+  rpc BatchGetMyOpportunityLikeStatuses(OpportunityInteractionsRequest) returns (OpportunityInteractionStatuses) {
     option (google.api.http) = {
-      post: "/api/shared/operations/manage/formConf/enable"
+      post: "/api/shared/operations/manage/opportunity/my/like/batchHas"
       body: "*"
     };
   }
 
-  // 批量禁用收集配置
-  rpc DisableFormConf(MultiFormConfRequest) returns (api.apicommon.BigNum) {
+  // [免权限] 获取本人互动过的合作机会列表（like）
+  rpc ListMyLikedOpportunities(EntryPage) returns (OpportunityFeed) {
     option (google.api.http) = {
-      post: "/api/shared/operations/manage/formConf/disable"
+      post: "/api/shared/operations/manage/opportunity/my/like/list"
       body: "*"
     };
   }
 
-  // [免权限] 读取可访问的收集配置
-  rpc AccessibleDetailFormConf(OneFormConfRequest) returns (api.shared.operations.FormConfDetailReply) {
-    option (google.api.http) = {get: "/api/shared/operations/manage/formConf/accessible/detail"};
-  }
-
-  // [免权限] 读取可访问的收集配置
-  rpc AccessibleQueryOneFormConf(api.shared.operations.FormConfNameRequest) returns (api.shared.operations.FormConfDetailReply) {
+  // [免权限] 批量查询本人对合作机会的互动状态
+  rpc BatchGetMyOpportunityInteractions(OpportunityInteractionsRequest) returns (OpportunityInteractionSets) {
     option (google.api.http) = {
-      post: "/api/shared/operations/manage/formConf/accessible/queryOne"
+      post: "/api/shared/operations/manage/opportunity/my/interaction/batchGet"
       body: "*"
     };
   }
 
-  // 获取答卷详情
-  rpc DetailFormData(OneFormDataRequest) returns (FormDataDetailReply) {
-    option (google.api.http) = {get: "/api/shared/operations/manage/formData/detail"};
+  // [免权限] 读取可访问的合作机会
+  rpc AccessibleDetailOpportunity(OneOpportunityRequest) returns (api.shared.operations.OpportunityView) {
+    option (google.api.http) = {get: "/api/shared/operations/manage/opportunity/accessible/detail"};
   }
 
-  // 获取多个答卷详情
-  rpc MultiFormData(MultiFormDataRequest) returns (FormDataMultiReply) {
-    option (google.api.http) = {get: "/api/shared/operations/manage/formData/multi"};
-  }
-
-  // 查询单个答卷
-  rpc QueryOneFormData(QueryFormDataRequest) returns (FormDataDetailReply) {
+  // [免权限] 读取可访问的合作机会
+  rpc AccessibleListOpportunity(api.shared.operations.EntryPage) returns (api.shared.operations.OpportunityFeed) {
     option (google.api.http) = {
-      post: "/api/shared/operations/manage/formData/queryOne"
+      post: "/api/shared/operations/manage/opportunity/accessible/list"
       body: "*"
     };
   }
 
-  // 查询答卷
-  rpc QueryFormData(QueryFormDataRequest) returns (FormDataRowsReply) {
+  // [免权限] 读取我的合作机会
+  rpc ListMyOpportunities(api.shared.operations.EntryPage) returns (api.shared.operations.OpportunityFeed) {
     option (google.api.http) = {
-      post: "/api/shared/operations/manage/formData/query"
+      post: "/api/shared/operations/manage/opportunity/my/list"
       body: "*"
     };
   }
 
-  // 查询答卷数量
-  rpc CountFormData(QueryFormDataRequest) returns (api.apicommon.BigNum) {
+  // [免权限] 读取我的合作机会
+  rpc DetailMyOpportunity(api.shared.operations.ResourceKey) returns (api.shared.operations.OpportunityView) {
     option (google.api.http) = {
-      post: "/api/shared/operations/manage/formData/count"
+      post: "/api/shared/operations/manage/opportunity/my/detail"
       body: "*"
     };
   }
 
-  // 获取答卷列表
-  rpc ListFormData(ListFormDataRequest) returns (FormDataListReply) {
+  // 获取合作意向详情
+  rpc DetailOpportunityInterest(OneOpportunityInterestRequest) returns (OpportunityInterestDetailReply) {
+    option (google.api.http) = {get: "/api/shared/operations/manage/opportunityInterest/detail"};
+  }
+
+  // 获取多个合作意向详情
+  rpc MultiOpportunityInterest(MultiOpportunityInterestRequest) returns (OpportunityInterestMultiReply) {
+    option (google.api.http) = {get: "/api/shared/operations/manage/opportunityInterest/multi"};
+  }
+
+  // 查询单个合作意向
+  rpc QueryOneOpportunityInterest(QueryOpportunityInterestRequest) returns (OpportunityInterestDetailReply) {
     option (google.api.http) = {
-      post: "/api/shared/operations/manage/formData/list"
+      post: "/api/shared/operations/manage/opportunityInterest/queryOne"
       body: "*"
     };
   }
 
-  // [免权限] 获取我的答卷详情
-  rpc MyDetailFormData(OneFormDataRequest) returns (FormDataDetailReply) {
-    option (google.api.http) = {get: "/api/shared/operations/manage/formData/my/detail"};
-  }
-
-  // [免权限] 查询我的答卷数量
-  rpc MyCountFormData(QueryFormDataRequest) returns (api.apicommon.BigNum) {
+  // 查询合作意向
+  rpc QueryOpportunityInterest(QueryOpportunityInterestRequest) returns (OpportunityInterestRowsReply) {
     option (google.api.http) = {
-      post: "/api/shared/operations/manage/formData/my/count"
+      post: "/api/shared/operations/manage/opportunityInterest/query"
       body: "*"
     };
   }
 
-  // [免权限] 获取我的答卷列表
-  rpc MyListFormData(ListFormDataRequest) returns (FormDataListReply) {
+  // 查询合作意向数量
+  rpc CountOpportunityInterest(QueryOpportunityInterestRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {
-      post: "/api/shared/operations/manage/formData/my/list"
+      post: "/api/shared/operations/manage/opportunityInterest/count"
       body: "*"
     };
   }
 
-  // [免权限] 创建本人的答卷
-  rpc MyAddFormData(api.shared.operations.AnswerInput) returns (api.shared.operations.AnswerView) {
+  // 获取合作意向列表
+  rpc ListOpportunityInterest(ListOpportunityInterestRequest) returns (OpportunityInterestListReply) {
     option (google.api.http) = {
-      post: "/api/shared/operations/manage/formData/my/add"
+      post: "/api/shared/operations/manage/opportunityInterest/list"
       body: "*"
     };
   }
 
-  // [免权限] 编辑本人的答卷
-  rpc MyEditFormData(api.shared.operations.AnswerInput) returns (api.shared.operations.AnswerView) {
+  // [免权限] 创建本人的合作意向
+  rpc MyAddOpportunityInterest(api.shared.operations.InterestRequest) returns (api.shared.operations.ActionReceipt) {
     option (google.api.http) = {
-      post: "/api/shared/operations/manage/formData/my/edit"
+      post: "/api/shared/operations/manage/opportunityInterest/my/add"
       body: "*"
     };
   }
 
-  // [免权限] 删除本人的答卷
-  rpc MyDelFormData(OneFormDataRequest) returns (api.apicommon.Bool) {
+  // [免权限] 读取我的合作意向
+  rpc ListMyInterests(api.shared.operations.EntryPage) returns (api.shared.operations.InterestPage) {
     option (google.api.http) = {
-      post: "/api/shared/operations/manage/formData/my/del"
+      post: "/api/shared/operations/manage/opportunityInterest/my/list"
+      body: "*"
+    };
+  }
+
+  // [免权限] 读取我的合作意向
+  rpc ListMyReceivedInterests(api.shared.operations.ReceivedInterestPage) returns (api.shared.operations.InterestPage) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/receivedInterest/my/list"
       body: "*"
     };
   }

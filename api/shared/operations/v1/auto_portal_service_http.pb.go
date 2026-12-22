@@ -20,58 +20,94 @@ var _ = new(context.Context)
 const _ = http.SupportPackageIsVersion3
 
 const OperationSharedOperationsPortalAccessibleDetailActivity = "/api.shared.operations.SharedOperationsPortal/AccessibleDetailActivity"
-const OperationSharedOperationsPortalAccessibleDetailFormConf = "/api.shared.operations.SharedOperationsPortal/AccessibleDetailFormConf"
+const OperationSharedOperationsPortalAccessibleDetailAnnouncement = "/api.shared.operations.SharedOperationsPortal/AccessibleDetailAnnouncement"
+const OperationSharedOperationsPortalAccessibleDetailCollection = "/api.shared.operations.SharedOperationsPortal/AccessibleDetailCollection"
+const OperationSharedOperationsPortalAccessibleDetailOpportunity = "/api.shared.operations.SharedOperationsPortal/AccessibleDetailOpportunity"
 const OperationSharedOperationsPortalAccessibleListActivity = "/api.shared.operations.SharedOperationsPortal/AccessibleListActivity"
 const OperationSharedOperationsPortalAccessibleListActivityCategory = "/api.shared.operations.SharedOperationsPortal/AccessibleListActivityCategory"
-const OperationSharedOperationsPortalAccessibleQueryOneFormConf = "/api.shared.operations.SharedOperationsPortal/AccessibleQueryOneFormConf"
+const OperationSharedOperationsPortalAccessibleListActivitySubmission = "/api.shared.operations.SharedOperationsPortal/AccessibleListActivitySubmission"
+const OperationSharedOperationsPortalAccessibleListAnnouncement = "/api.shared.operations.SharedOperationsPortal/AccessibleListAnnouncement"
+const OperationSharedOperationsPortalAccessibleListCollection = "/api.shared.operations.SharedOperationsPortal/AccessibleListCollection"
+const OperationSharedOperationsPortalAccessibleListOpportunity = "/api.shared.operations.SharedOperationsPortal/AccessibleListOpportunity"
+const OperationSharedOperationsPortalAccessibleQueryOneCollection = "/api.shared.operations.SharedOperationsPortal/AccessibleQueryOneCollection"
 const OperationSharedOperationsPortalHealth = "/api.shared.operations.SharedOperationsPortal/Health"
-const OperationSharedOperationsPortalMyAddActivitySignups = "/api.shared.operations.SharedOperationsPortal/MyAddActivitySignups"
-const OperationSharedOperationsPortalMyAddFormData = "/api.shared.operations.SharedOperationsPortal/MyAddFormData"
-const OperationSharedOperationsPortalMyCountActivitySignups = "/api.shared.operations.SharedOperationsPortal/MyCountActivitySignups"
-const OperationSharedOperationsPortalMyCountFormData = "/api.shared.operations.SharedOperationsPortal/MyCountFormData"
-const OperationSharedOperationsPortalMyDelActivitySignups = "/api.shared.operations.SharedOperationsPortal/MyDelActivitySignups"
-const OperationSharedOperationsPortalMyDelFormData = "/api.shared.operations.SharedOperationsPortal/MyDelFormData"
-const OperationSharedOperationsPortalMyDetailActivitySignups = "/api.shared.operations.SharedOperationsPortal/MyDetailActivitySignups"
-const OperationSharedOperationsPortalMyDetailFormData = "/api.shared.operations.SharedOperationsPortal/MyDetailFormData"
-const OperationSharedOperationsPortalMyEditFormData = "/api.shared.operations.SharedOperationsPortal/MyEditFormData"
-const OperationSharedOperationsPortalMyListActivitySignups = "/api.shared.operations.SharedOperationsPortal/MyListActivitySignups"
-const OperationSharedOperationsPortalMyListFormData = "/api.shared.operations.SharedOperationsPortal/MyListFormData"
+const OperationSharedOperationsPortalMyAddActivityCheckin = "/api.shared.operations.SharedOperationsPortal/MyAddActivityCheckin"
+const OperationSharedOperationsPortalMyAddActivityRegistration = "/api.shared.operations.SharedOperationsPortal/MyAddActivityRegistration"
+const OperationSharedOperationsPortalMyAddActivitySubmission = "/api.shared.operations.SharedOperationsPortal/MyAddActivitySubmission"
+const OperationSharedOperationsPortalMyAddAnnouncementReceipt = "/api.shared.operations.SharedOperationsPortal/MyAddAnnouncementReceipt"
+const OperationSharedOperationsPortalMyAddCollectionSubmission = "/api.shared.operations.SharedOperationsPortal/MyAddCollectionSubmission"
+const OperationSharedOperationsPortalMyCountActivityCheckin = "/api.shared.operations.SharedOperationsPortal/MyCountActivityCheckin"
+const OperationSharedOperationsPortalMyCountActivityRegistration = "/api.shared.operations.SharedOperationsPortal/MyCountActivityRegistration"
+const OperationSharedOperationsPortalMyCountCollectionSubmission = "/api.shared.operations.SharedOperationsPortal/MyCountCollectionSubmission"
+const OperationSharedOperationsPortalMyDelActivityRegistration = "/api.shared.operations.SharedOperationsPortal/MyDelActivityRegistration"
+const OperationSharedOperationsPortalMyDelCollectionSubmission = "/api.shared.operations.SharedOperationsPortal/MyDelCollectionSubmission"
+const OperationSharedOperationsPortalMyDetailActivityCheckin = "/api.shared.operations.SharedOperationsPortal/MyDetailActivityCheckin"
+const OperationSharedOperationsPortalMyDetailActivityRegistration = "/api.shared.operations.SharedOperationsPortal/MyDetailActivityRegistration"
+const OperationSharedOperationsPortalMyDetailCollectionSubmission = "/api.shared.operations.SharedOperationsPortal/MyDetailCollectionSubmission"
+const OperationSharedOperationsPortalMyEditCollectionSubmission = "/api.shared.operations.SharedOperationsPortal/MyEditCollectionSubmission"
+const OperationSharedOperationsPortalMyListActivityCheckin = "/api.shared.operations.SharedOperationsPortal/MyListActivityCheckin"
+const OperationSharedOperationsPortalMyListActivityRegistration = "/api.shared.operations.SharedOperationsPortal/MyListActivityRegistration"
+const OperationSharedOperationsPortalMyListCollectionSubmission = "/api.shared.operations.SharedOperationsPortal/MyListCollectionSubmission"
 
 type SharedOperationsPortalHTTPServer interface {
 	// AccessibleDetailActivity [免鉴权] 读取可访问的活动
-	AccessibleDetailActivity(context.Context, *OneActivityRequest) (*ActivityPortalDetailReply, error)
-	// AccessibleDetailFormConf [免鉴权] 读取可访问的收集配置
-	AccessibleDetailFormConf(context.Context, *OneFormConfRequest) (*FormConfPortalDetailReply, error)
+	AccessibleDetailActivity(context.Context, *OneActivityRequest) (*ActivityView, error)
+	// AccessibleDetailAnnouncement [免鉴权] 读取可访问的运营公告
+	AccessibleDetailAnnouncement(context.Context, *OneAnnouncementRequest) (*AnnouncementView, error)
+	// AccessibleDetailCollection [免鉴权] 读取可访问的收集配置
+	AccessibleDetailCollection(context.Context, *OneCollectionRequest) (*CollectionPortalDetailReply, error)
+	// AccessibleDetailOpportunity [免鉴权] 读取可访问的合作机会
+	AccessibleDetailOpportunity(context.Context, *OneOpportunityRequest) (*OpportunityView, error)
 	// AccessibleListActivity [免鉴权] 读取可访问的活动
-	AccessibleListActivity(context.Context, *EntryPage) (*ActivityPortalListReply, error)
+	AccessibleListActivity(context.Context, *EntryPage) (*ActivityFeed, error)
 	// AccessibleListActivityCategory [免鉴权] 读取可访问的活动分类
 	AccessibleListActivityCategory(context.Context, *EntryPage) (*ActivityCategoryPortalListReply, error)
-	// AccessibleQueryOneFormConf [免鉴权] 读取可访问的收集配置
-	AccessibleQueryOneFormConf(context.Context, *FormConfNameRequest) (*FormConfPortalDetailReply, error)
+	// AccessibleListActivitySubmission [免鉴权] 读取可访问的活动作品
+	AccessibleListActivitySubmission(context.Context, *PublishedResultRequest) (*PublishedResultPage, error)
+	// AccessibleListAnnouncement [免鉴权] 读取可访问的运营公告
+	AccessibleListAnnouncement(context.Context, *AnnouncementPage) (*AnnouncementFeed, error)
+	// AccessibleListCollection [免鉴权] 读取可访问的收集配置
+	AccessibleListCollection(context.Context, *EntryPage) (*CollectionPortalListReply, error)
+	// AccessibleListOpportunity [免鉴权] 读取可访问的合作机会
+	AccessibleListOpportunity(context.Context, *EntryPage) (*OpportunityFeed, error)
+	// AccessibleQueryOneCollection [免鉴权] 读取可访问的收集配置
+	AccessibleQueryOneCollection(context.Context, *CollectionNameRequest) (*CollectionPortalDetailReply, error)
 	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
-	// MyAddActivitySignups [免权限] 创建本人的活动报名
-	MyAddActivitySignups(context.Context, *AnswerInput) (*AnswerView, error)
-	// MyAddFormData [免权限] 创建本人的答卷
-	MyAddFormData(context.Context, *AnswerInput) (*AnswerView, error)
-	// MyCountActivitySignups [免权限] 查询我的活动报名数量
-	MyCountActivitySignups(context.Context, *QueryActivitySignupsPortalRequest) (*v1.BigNum, error)
-	// MyCountFormData [免权限] 查询我的答卷数量
-	MyCountFormData(context.Context, *QueryFormDataPortalRequest) (*v1.BigNum, error)
-	// MyDelActivitySignups [免权限] 删除本人的活动报名
-	MyDelActivitySignups(context.Context, *OneActivitySignupsRequest) (*v1.Bool, error)
-	// MyDelFormData [免权限] 删除本人的答卷
-	MyDelFormData(context.Context, *OneFormDataRequest) (*v1.Bool, error)
-	// MyDetailActivitySignups [免权限] 获取我的活动报名详情
-	MyDetailActivitySignups(context.Context, *OneActivitySignupsRequest) (*ActivitySignupsPortalDetailReply, error)
-	// MyDetailFormData [免权限] 获取我的答卷详情
-	MyDetailFormData(context.Context, *OneFormDataRequest) (*FormDataPortalDetailReply, error)
-	// MyEditFormData [免权限] 编辑本人的答卷
-	MyEditFormData(context.Context, *AnswerInput) (*AnswerView, error)
-	// MyListActivitySignups [免权限] 获取我的活动报名列表
-	MyListActivitySignups(context.Context, *ListActivitySignupsPortalRequest) (*ActivitySignupsPortalListReply, error)
-	// MyListFormData [免权限] 获取我的答卷列表
-	MyListFormData(context.Context, *ListFormDataPortalRequest) (*FormDataPortalListReply, error)
+	// MyAddActivityCheckin [免权限] 创建本人的活动签到
+	MyAddActivityCheckin(context.Context, *CheckinRequest) (*ActionReceipt, error)
+	// MyAddActivityRegistration [免权限] 创建本人的活动报名
+	MyAddActivityRegistration(context.Context, *AnswerInput) (*AnswerView, error)
+	// MyAddActivitySubmission [免权限] 创建本人的活动作品
+	MyAddActivitySubmission(context.Context, *WorkRequest) (*ActionReceipt, error)
+	// MyAddAnnouncementReceipt [免权限] 创建本人的公告回执
+	MyAddAnnouncementReceipt(context.Context, *ReceiptRequest) (*ReceiptView, error)
+	// MyAddCollectionSubmission [免权限] 创建本人的答卷
+	MyAddCollectionSubmission(context.Context, *AnswerInput) (*AnswerView, error)
+	// MyCountActivityCheckin [免权限] 查询我的活动签到数量
+	MyCountActivityCheckin(context.Context, *QueryActivityCheckinPortalRequest) (*v1.BigNum, error)
+	// MyCountActivityRegistration [免权限] 查询我的活动报名数量
+	MyCountActivityRegistration(context.Context, *QueryActivityRegistrationPortalRequest) (*v1.BigNum, error)
+	// MyCountCollectionSubmission [免权限] 查询我的答卷数量
+	MyCountCollectionSubmission(context.Context, *QueryCollectionSubmissionPortalRequest) (*v1.BigNum, error)
+	// MyDelActivityRegistration [免权限] 删除本人的活动报名
+	MyDelActivityRegistration(context.Context, *OneActivityRegistrationRequest) (*v1.Bool, error)
+	// MyDelCollectionSubmission [免权限] 删除本人的答卷
+	MyDelCollectionSubmission(context.Context, *OneCollectionSubmissionRequest) (*v1.Bool, error)
+	// MyDetailActivityCheckin [免权限] 获取我的活动签到详情
+	MyDetailActivityCheckin(context.Context, *OneActivityCheckinRequest) (*ActivityCheckinPortalDetailReply, error)
+	// MyDetailActivityRegistration [免权限] 获取我的活动报名详情
+	MyDetailActivityRegistration(context.Context, *OneActivityRegistrationRequest) (*ActivityRegistrationPortalDetailReply, error)
+	// MyDetailCollectionSubmission [免权限] 获取我的答卷详情
+	MyDetailCollectionSubmission(context.Context, *OneCollectionSubmissionRequest) (*CollectionSubmissionPortalDetailReply, error)
+	// MyEditCollectionSubmission [免权限] 编辑本人的答卷
+	MyEditCollectionSubmission(context.Context, *AnswerInput) (*AnswerView, error)
+	// MyListActivityCheckin [免权限] 获取我的活动签到列表
+	MyListActivityCheckin(context.Context, *ListActivityCheckinPortalRequest) (*ActivityCheckinPortalListReply, error)
+	// MyListActivityRegistration [免权限] 获取我的活动报名列表
+	MyListActivityRegistration(context.Context, *ListActivityRegistrationPortalRequest) (*ActivityRegistrationPortalListReply, error)
+	// MyListCollectionSubmission [免权限] 获取我的答卷列表
+	MyListCollectionSubmission(context.Context, *ListCollectionSubmissionPortalRequest) (*CollectionSubmissionPortalListReply, error)
 }
 
 func RegisterSharedOperationsPortalHTTPServer(s *http.Server, srv SharedOperationsPortalHTTPServer) {
@@ -80,19 +116,31 @@ func RegisterSharedOperationsPortalHTTPServer(s *http.Server, srv SharedOperatio
 	r.Handle("GET", "/api/shared/operations/portal/activity/accessible/detail", _SharedOperationsPortal_AccessibleDetailActivity0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/portal/activity/accessible/list", _SharedOperationsPortal_AccessibleListActivity0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/portal/activityCategory/accessible/list", _SharedOperationsPortal_AccessibleListActivityCategory0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/shared/operations/portal/activitySignups/my/detail", _SharedOperationsPortal_MyDetailActivitySignups0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/operations/portal/activitySignups/my/count", _SharedOperationsPortal_MyCountActivitySignups0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/operations/portal/activitySignups/my/list", _SharedOperationsPortal_MyListActivitySignups0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/operations/portal/activitySignups/my/add", _SharedOperationsPortal_MyAddActivitySignups0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/operations/portal/activitySignups/my/del", _SharedOperationsPortal_MyDelActivitySignups0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/shared/operations/portal/formConf/accessible/detail", _SharedOperationsPortal_AccessibleDetailFormConf0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/operations/portal/formConf/accessible/queryOne", _SharedOperationsPortal_AccessibleQueryOneFormConf0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/shared/operations/portal/formData/my/detail", _SharedOperationsPortal_MyDetailFormData0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/operations/portal/formData/my/count", _SharedOperationsPortal_MyCountFormData0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/operations/portal/formData/my/list", _SharedOperationsPortal_MyListFormData0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/operations/portal/formData/my/add", _SharedOperationsPortal_MyAddFormData0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/operations/portal/formData/my/edit", _SharedOperationsPortal_MyEditFormData0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/operations/portal/formData/my/del", _SharedOperationsPortal_MyDelFormData0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/operations/portal/activityCheckin/my/detail", _SharedOperationsPortal_MyDetailActivityCheckin0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/portal/activityCheckin/my/count", _SharedOperationsPortal_MyCountActivityCheckin0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/portal/activityCheckin/my/list", _SharedOperationsPortal_MyListActivityCheckin0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/portal/activityCheckin/my/add", _SharedOperationsPortal_MyAddActivityCheckin0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/operations/portal/activityRegistration/my/detail", _SharedOperationsPortal_MyDetailActivityRegistration0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/portal/activityRegistration/my/count", _SharedOperationsPortal_MyCountActivityRegistration0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/portal/activityRegistration/my/list", _SharedOperationsPortal_MyListActivityRegistration0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/portal/activityRegistration/my/add", _SharedOperationsPortal_MyAddActivityRegistration0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/portal/activityRegistration/my/del", _SharedOperationsPortal_MyDelActivityRegistration0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/portal/activitySubmission/accessible/list", _SharedOperationsPortal_AccessibleListActivitySubmission0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/portal/activitySubmission/my/add", _SharedOperationsPortal_MyAddActivitySubmission0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/operations/portal/announcement/accessible/detail", _SharedOperationsPortal_AccessibleDetailAnnouncement0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/portal/announcement/accessible/list", _SharedOperationsPortal_AccessibleListAnnouncement0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/portal/announcementReceipt/my/add", _SharedOperationsPortal_MyAddAnnouncementReceipt0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/operations/portal/collection/accessible/detail", _SharedOperationsPortal_AccessibleDetailCollection0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/portal/collection/accessible/queryOne", _SharedOperationsPortal_AccessibleQueryOneCollection0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/portal/collection/accessible/list", _SharedOperationsPortal_AccessibleListCollection0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/operations/portal/collectionSubmission/my/detail", _SharedOperationsPortal_MyDetailCollectionSubmission0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/portal/collectionSubmission/my/count", _SharedOperationsPortal_MyCountCollectionSubmission0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/portal/collectionSubmission/my/list", _SharedOperationsPortal_MyListCollectionSubmission0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/portal/collectionSubmission/my/add", _SharedOperationsPortal_MyAddCollectionSubmission0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/portal/collectionSubmission/my/edit", _SharedOperationsPortal_MyEditCollectionSubmission0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/portal/collectionSubmission/my/del", _SharedOperationsPortal_MyDelCollectionSubmission0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/shared/operations/portal/opportunity/accessible/detail", _SharedOperationsPortal_AccessibleDetailOpportunity0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/operations/portal/opportunity/accessible/list", _SharedOperationsPortal_AccessibleListOpportunity0_HTTP_Handler(srv))
 }
 
 func _SharedOperationsPortal_Health0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
@@ -128,7 +176,7 @@ func _SharedOperationsPortal_AccessibleDetailActivity0_HTTP_Handler(srv SharedOp
 		if err != nil {
 			return err
 		}
-		reply := out.(*ActivityPortalDetailReply)
+		reply := out.(*ActivityView)
 		return ctx.Result(200, reply)
 	}
 }
@@ -147,7 +195,7 @@ func _SharedOperationsPortal_AccessibleListActivity0_HTTP_Handler(srv SharedOper
 		if err != nil {
 			return err
 		}
-		reply := out.(*ActivityPortalListReply)
+		reply := out.(*ActivityFeed)
 		return ctx.Result(200, reply)
 	}
 }
@@ -171,34 +219,34 @@ func _SharedOperationsPortal_AccessibleListActivityCategory0_HTTP_Handler(srv Sh
 	}
 }
 
-func _SharedOperationsPortal_MyDetailActivitySignups0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
+func _SharedOperationsPortal_MyDetailActivityCheckin0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in OneActivitySignupsRequest
+		var in OneActivityCheckinRequest
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedOperationsPortalMyDetailActivitySignups)
+		http.SetOperation(ctx, OperationSharedOperationsPortalMyDetailActivityCheckin)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MyDetailActivitySignups(ctx, req.(*OneActivitySignupsRequest))
+			return srv.MyDetailActivityCheckin(ctx, req.(*OneActivityCheckinRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*ActivitySignupsPortalDetailReply)
+		reply := out.(*ActivityCheckinPortalDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _SharedOperationsPortal_MyCountActivitySignups0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
+func _SharedOperationsPortal_MyCountActivityCheckin0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in QueryActivitySignupsPortalRequest
+		var in QueryActivityCheckinPortalRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedOperationsPortalMyCountActivitySignups)
+		http.SetOperation(ctx, OperationSharedOperationsPortalMyCountActivityCheckin)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MyCountActivitySignups(ctx, req.(*QueryActivitySignupsPortalRequest))
+			return srv.MyCountActivityCheckin(ctx, req.(*QueryActivityCheckinPortalRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -209,129 +257,72 @@ func _SharedOperationsPortal_MyCountActivitySignups0_HTTP_Handler(srv SharedOper
 	}
 }
 
-func _SharedOperationsPortal_MyListActivitySignups0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
+func _SharedOperationsPortal_MyListActivityCheckin0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in ListActivitySignupsPortalRequest
+		var in ListActivityCheckinPortalRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedOperationsPortalMyListActivitySignups)
+		http.SetOperation(ctx, OperationSharedOperationsPortalMyListActivityCheckin)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MyListActivitySignups(ctx, req.(*ListActivitySignupsPortalRequest))
+			return srv.MyListActivityCheckin(ctx, req.(*ListActivityCheckinPortalRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*ActivitySignupsPortalListReply)
+		reply := out.(*ActivityCheckinPortalListReply)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _SharedOperationsPortal_MyAddActivitySignups0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
+func _SharedOperationsPortal_MyAddActivityCheckin0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in AnswerInput
+		var in CheckinRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedOperationsPortalMyAddActivitySignups)
+		http.SetOperation(ctx, OperationSharedOperationsPortalMyAddActivityCheckin)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MyAddActivitySignups(ctx, req.(*AnswerInput))
+			return srv.MyAddActivityCheckin(ctx, req.(*CheckinRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*AnswerView)
+		reply := out.(*ActionReceipt)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _SharedOperationsPortal_MyDelActivitySignups0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
+func _SharedOperationsPortal_MyDetailActivityRegistration0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in OneActivitySignupsRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedOperationsPortalMyDelActivitySignups)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MyDelActivitySignups(ctx, req.(*OneActivitySignupsRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedOperationsPortal_AccessibleDetailFormConf0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneFormConfRequest
+		var in OneActivityRegistrationRequest
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedOperationsPortalAccessibleDetailFormConf)
+		http.SetOperation(ctx, OperationSharedOperationsPortalMyDetailActivityRegistration)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AccessibleDetailFormConf(ctx, req.(*OneFormConfRequest))
+			return srv.MyDetailActivityRegistration(ctx, req.(*OneActivityRegistrationRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*FormConfPortalDetailReply)
+		reply := out.(*ActivityRegistrationPortalDetailReply)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _SharedOperationsPortal_AccessibleQueryOneFormConf0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
+func _SharedOperationsPortal_MyCountActivityRegistration0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in FormConfNameRequest
+		var in QueryActivityRegistrationPortalRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedOperationsPortalAccessibleQueryOneFormConf)
+		http.SetOperation(ctx, OperationSharedOperationsPortalMyCountActivityRegistration)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AccessibleQueryOneFormConf(ctx, req.(*FormConfNameRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*FormConfPortalDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedOperationsPortal_MyDetailFormData0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneFormDataRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedOperationsPortalMyDetailFormData)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MyDetailFormData(ctx, req.(*OneFormDataRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*FormDataPortalDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedOperationsPortal_MyCountFormData0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryFormDataPortalRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedOperationsPortalMyCountFormData)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MyCountFormData(ctx, req.(*QueryFormDataPortalRequest))
+			return srv.MyCountActivityRegistration(ctx, req.(*QueryActivityRegistrationPortalRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -342,34 +333,34 @@ func _SharedOperationsPortal_MyCountFormData0_HTTP_Handler(srv SharedOperationsP
 	}
 }
 
-func _SharedOperationsPortal_MyListFormData0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
+func _SharedOperationsPortal_MyListActivityRegistration0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in ListFormDataPortalRequest
+		var in ListActivityRegistrationPortalRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedOperationsPortalMyListFormData)
+		http.SetOperation(ctx, OperationSharedOperationsPortalMyListActivityRegistration)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MyListFormData(ctx, req.(*ListFormDataPortalRequest))
+			return srv.MyListActivityRegistration(ctx, req.(*ListActivityRegistrationPortalRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*FormDataPortalListReply)
+		reply := out.(*ActivityRegistrationPortalListReply)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _SharedOperationsPortal_MyAddFormData0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
+func _SharedOperationsPortal_MyAddActivityRegistration0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AnswerInput
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedOperationsPortalMyAddFormData)
+		http.SetOperation(ctx, OperationSharedOperationsPortalMyAddActivityRegistration)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MyAddFormData(ctx, req.(*AnswerInput))
+			return srv.MyAddActivityRegistration(ctx, req.(*AnswerInput))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -380,79 +371,388 @@ func _SharedOperationsPortal_MyAddFormData0_HTTP_Handler(srv SharedOperationsPor
 	}
 }
 
-func _SharedOperationsPortal_MyEditFormData0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
+func _SharedOperationsPortal_MyDelActivityRegistration0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in AnswerInput
+		var in OneActivityRegistrationRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedOperationsPortalMyEditFormData)
+		http.SetOperation(ctx, OperationSharedOperationsPortalMyDelActivityRegistration)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MyEditFormData(ctx, req.(*AnswerInput))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*AnswerView)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedOperationsPortal_MyDelFormData0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneFormDataRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedOperationsPortalMyDelFormData)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MyDelFormData(ctx, req.(*OneFormDataRequest))
+			return srv.MyDelActivityRegistration(ctx, req.(*OneActivityRegistrationRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
 		reply := out.(*v1.Bool)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsPortal_AccessibleListActivitySubmission0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PublishedResultRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsPortalAccessibleListActivitySubmission)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AccessibleListActivitySubmission(ctx, req.(*PublishedResultRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PublishedResultPage)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsPortal_MyAddActivitySubmission0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in WorkRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsPortalMyAddActivitySubmission)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MyAddActivitySubmission(ctx, req.(*WorkRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ActionReceipt)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsPortal_AccessibleDetailAnnouncement0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneAnnouncementRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsPortalAccessibleDetailAnnouncement)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AccessibleDetailAnnouncement(ctx, req.(*OneAnnouncementRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AnnouncementView)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsPortal_AccessibleListAnnouncement0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AnnouncementPage
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsPortalAccessibleListAnnouncement)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AccessibleListAnnouncement(ctx, req.(*AnnouncementPage))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AnnouncementFeed)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsPortal_MyAddAnnouncementReceipt0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ReceiptRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsPortalMyAddAnnouncementReceipt)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MyAddAnnouncementReceipt(ctx, req.(*ReceiptRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ReceiptView)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsPortal_AccessibleDetailCollection0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneCollectionRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsPortalAccessibleDetailCollection)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AccessibleDetailCollection(ctx, req.(*OneCollectionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CollectionPortalDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsPortal_AccessibleQueryOneCollection0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in CollectionNameRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsPortalAccessibleQueryOneCollection)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AccessibleQueryOneCollection(ctx, req.(*CollectionNameRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CollectionPortalDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsPortal_AccessibleListCollection0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EntryPage
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsPortalAccessibleListCollection)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AccessibleListCollection(ctx, req.(*EntryPage))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CollectionPortalListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsPortal_MyDetailCollectionSubmission0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneCollectionSubmissionRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsPortalMyDetailCollectionSubmission)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MyDetailCollectionSubmission(ctx, req.(*OneCollectionSubmissionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CollectionSubmissionPortalDetailReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsPortal_MyCountCollectionSubmission0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in QueryCollectionSubmissionPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsPortalMyCountCollectionSubmission)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MyCountCollectionSubmission(ctx, req.(*QueryCollectionSubmissionPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.BigNum)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsPortal_MyListCollectionSubmission0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListCollectionSubmissionPortalRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsPortalMyListCollectionSubmission)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MyListCollectionSubmission(ctx, req.(*ListCollectionSubmissionPortalRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CollectionSubmissionPortalListReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsPortal_MyAddCollectionSubmission0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AnswerInput
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsPortalMyAddCollectionSubmission)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MyAddCollectionSubmission(ctx, req.(*AnswerInput))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AnswerView)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsPortal_MyEditCollectionSubmission0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AnswerInput
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsPortalMyEditCollectionSubmission)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MyEditCollectionSubmission(ctx, req.(*AnswerInput))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AnswerView)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsPortal_MyDelCollectionSubmission0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneCollectionSubmissionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsPortalMyDelCollectionSubmission)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MyDelCollectionSubmission(ctx, req.(*OneCollectionSubmissionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.Bool)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsPortal_AccessibleDetailOpportunity0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in OneOpportunityRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsPortalAccessibleDetailOpportunity)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AccessibleDetailOpportunity(ctx, req.(*OneOpportunityRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*OpportunityView)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedOperationsPortal_AccessibleListOpportunity0_HTTP_Handler(srv SharedOperationsPortalHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EntryPage
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsPortalAccessibleListOpportunity)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.AccessibleListOpportunity(ctx, req.(*EntryPage))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*OpportunityFeed)
 		return ctx.Result(200, reply)
 	}
 }
 
 type SharedOperationsPortalHTTPClient interface {
 	// AccessibleDetailActivity [免鉴权] 读取可访问的活动
-	AccessibleDetailActivity(ctx context.Context, req *OneActivityRequest, opts ...http.CallOption) (rsp *ActivityPortalDetailReply, err error)
-	// AccessibleDetailFormConf [免鉴权] 读取可访问的收集配置
-	AccessibleDetailFormConf(ctx context.Context, req *OneFormConfRequest, opts ...http.CallOption) (rsp *FormConfPortalDetailReply, err error)
+	AccessibleDetailActivity(ctx context.Context, req *OneActivityRequest, opts ...http.CallOption) (rsp *ActivityView, err error)
+	// AccessibleDetailAnnouncement [免鉴权] 读取可访问的运营公告
+	AccessibleDetailAnnouncement(ctx context.Context, req *OneAnnouncementRequest, opts ...http.CallOption) (rsp *AnnouncementView, err error)
+	// AccessibleDetailCollection [免鉴权] 读取可访问的收集配置
+	AccessibleDetailCollection(ctx context.Context, req *OneCollectionRequest, opts ...http.CallOption) (rsp *CollectionPortalDetailReply, err error)
+	// AccessibleDetailOpportunity [免鉴权] 读取可访问的合作机会
+	AccessibleDetailOpportunity(ctx context.Context, req *OneOpportunityRequest, opts ...http.CallOption) (rsp *OpportunityView, err error)
 	// AccessibleListActivity [免鉴权] 读取可访问的活动
-	AccessibleListActivity(ctx context.Context, req *EntryPage, opts ...http.CallOption) (rsp *ActivityPortalListReply, err error)
+	AccessibleListActivity(ctx context.Context, req *EntryPage, opts ...http.CallOption) (rsp *ActivityFeed, err error)
 	// AccessibleListActivityCategory [免鉴权] 读取可访问的活动分类
 	AccessibleListActivityCategory(ctx context.Context, req *EntryPage, opts ...http.CallOption) (rsp *ActivityCategoryPortalListReply, err error)
-	// AccessibleQueryOneFormConf [免鉴权] 读取可访问的收集配置
-	AccessibleQueryOneFormConf(ctx context.Context, req *FormConfNameRequest, opts ...http.CallOption) (rsp *FormConfPortalDetailReply, err error)
+	// AccessibleListActivitySubmission [免鉴权] 读取可访问的活动作品
+	AccessibleListActivitySubmission(ctx context.Context, req *PublishedResultRequest, opts ...http.CallOption) (rsp *PublishedResultPage, err error)
+	// AccessibleListAnnouncement [免鉴权] 读取可访问的运营公告
+	AccessibleListAnnouncement(ctx context.Context, req *AnnouncementPage, opts ...http.CallOption) (rsp *AnnouncementFeed, err error)
+	// AccessibleListCollection [免鉴权] 读取可访问的收集配置
+	AccessibleListCollection(ctx context.Context, req *EntryPage, opts ...http.CallOption) (rsp *CollectionPortalListReply, err error)
+	// AccessibleListOpportunity [免鉴权] 读取可访问的合作机会
+	AccessibleListOpportunity(ctx context.Context, req *EntryPage, opts ...http.CallOption) (rsp *OpportunityFeed, err error)
+	// AccessibleQueryOneCollection [免鉴权] 读取可访问的收集配置
+	AccessibleQueryOneCollection(ctx context.Context, req *CollectionNameRequest, opts ...http.CallOption) (rsp *CollectionPortalDetailReply, err error)
 	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// MyAddActivitySignups [免权限] 创建本人的活动报名
-	MyAddActivitySignups(ctx context.Context, req *AnswerInput, opts ...http.CallOption) (rsp *AnswerView, err error)
-	// MyAddFormData [免权限] 创建本人的答卷
-	MyAddFormData(ctx context.Context, req *AnswerInput, opts ...http.CallOption) (rsp *AnswerView, err error)
-	// MyCountActivitySignups [免权限] 查询我的活动报名数量
-	MyCountActivitySignups(ctx context.Context, req *QueryActivitySignupsPortalRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// MyCountFormData [免权限] 查询我的答卷数量
-	MyCountFormData(ctx context.Context, req *QueryFormDataPortalRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// MyDelActivitySignups [免权限] 删除本人的活动报名
-	MyDelActivitySignups(ctx context.Context, req *OneActivitySignupsRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// MyDelFormData [免权限] 删除本人的答卷
-	MyDelFormData(ctx context.Context, req *OneFormDataRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// MyDetailActivitySignups [免权限] 获取我的活动报名详情
-	MyDetailActivitySignups(ctx context.Context, req *OneActivitySignupsRequest, opts ...http.CallOption) (rsp *ActivitySignupsPortalDetailReply, err error)
-	// MyDetailFormData [免权限] 获取我的答卷详情
-	MyDetailFormData(ctx context.Context, req *OneFormDataRequest, opts ...http.CallOption) (rsp *FormDataPortalDetailReply, err error)
-	// MyEditFormData [免权限] 编辑本人的答卷
-	MyEditFormData(ctx context.Context, req *AnswerInput, opts ...http.CallOption) (rsp *AnswerView, err error)
-	// MyListActivitySignups [免权限] 获取我的活动报名列表
-	MyListActivitySignups(ctx context.Context, req *ListActivitySignupsPortalRequest, opts ...http.CallOption) (rsp *ActivitySignupsPortalListReply, err error)
-	// MyListFormData [免权限] 获取我的答卷列表
-	MyListFormData(ctx context.Context, req *ListFormDataPortalRequest, opts ...http.CallOption) (rsp *FormDataPortalListReply, err error)
+	// MyAddActivityCheckin [免权限] 创建本人的活动签到
+	MyAddActivityCheckin(ctx context.Context, req *CheckinRequest, opts ...http.CallOption) (rsp *ActionReceipt, err error)
+	// MyAddActivityRegistration [免权限] 创建本人的活动报名
+	MyAddActivityRegistration(ctx context.Context, req *AnswerInput, opts ...http.CallOption) (rsp *AnswerView, err error)
+	// MyAddActivitySubmission [免权限] 创建本人的活动作品
+	MyAddActivitySubmission(ctx context.Context, req *WorkRequest, opts ...http.CallOption) (rsp *ActionReceipt, err error)
+	// MyAddAnnouncementReceipt [免权限] 创建本人的公告回执
+	MyAddAnnouncementReceipt(ctx context.Context, req *ReceiptRequest, opts ...http.CallOption) (rsp *ReceiptView, err error)
+	// MyAddCollectionSubmission [免权限] 创建本人的答卷
+	MyAddCollectionSubmission(ctx context.Context, req *AnswerInput, opts ...http.CallOption) (rsp *AnswerView, err error)
+	// MyCountActivityCheckin [免权限] 查询我的活动签到数量
+	MyCountActivityCheckin(ctx context.Context, req *QueryActivityCheckinPortalRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// MyCountActivityRegistration [免权限] 查询我的活动报名数量
+	MyCountActivityRegistration(ctx context.Context, req *QueryActivityRegistrationPortalRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// MyCountCollectionSubmission [免权限] 查询我的答卷数量
+	MyCountCollectionSubmission(ctx context.Context, req *QueryCollectionSubmissionPortalRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	// MyDelActivityRegistration [免权限] 删除本人的活动报名
+	MyDelActivityRegistration(ctx context.Context, req *OneActivityRegistrationRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	// MyDelCollectionSubmission [免权限] 删除本人的答卷
+	MyDelCollectionSubmission(ctx context.Context, req *OneCollectionSubmissionRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	// MyDetailActivityCheckin [免权限] 获取我的活动签到详情
+	MyDetailActivityCheckin(ctx context.Context, req *OneActivityCheckinRequest, opts ...http.CallOption) (rsp *ActivityCheckinPortalDetailReply, err error)
+	// MyDetailActivityRegistration [免权限] 获取我的活动报名详情
+	MyDetailActivityRegistration(ctx context.Context, req *OneActivityRegistrationRequest, opts ...http.CallOption) (rsp *ActivityRegistrationPortalDetailReply, err error)
+	// MyDetailCollectionSubmission [免权限] 获取我的答卷详情
+	MyDetailCollectionSubmission(ctx context.Context, req *OneCollectionSubmissionRequest, opts ...http.CallOption) (rsp *CollectionSubmissionPortalDetailReply, err error)
+	// MyEditCollectionSubmission [免权限] 编辑本人的答卷
+	MyEditCollectionSubmission(ctx context.Context, req *AnswerInput, opts ...http.CallOption) (rsp *AnswerView, err error)
+	// MyListActivityCheckin [免权限] 获取我的活动签到列表
+	MyListActivityCheckin(ctx context.Context, req *ListActivityCheckinPortalRequest, opts ...http.CallOption) (rsp *ActivityCheckinPortalListReply, err error)
+	// MyListActivityRegistration [免权限] 获取我的活动报名列表
+	MyListActivityRegistration(ctx context.Context, req *ListActivityRegistrationPortalRequest, opts ...http.CallOption) (rsp *ActivityRegistrationPortalListReply, err error)
+	// MyListCollectionSubmission [免权限] 获取我的答卷列表
+	MyListCollectionSubmission(ctx context.Context, req *ListCollectionSubmissionPortalRequest, opts ...http.CallOption) (rsp *CollectionSubmissionPortalListReply, err error)
 }
 
 type SharedOperationsPortalHTTPClientImpl struct {
@@ -464,8 +764,8 @@ func NewSharedOperationsPortalHTTPClient(client *http.Client) SharedOperationsPo
 }
 
 // AccessibleDetailActivity [免鉴权] 读取可访问的活动
-func (c *SharedOperationsPortalHTTPClientImpl) AccessibleDetailActivity(ctx context.Context, in *OneActivityRequest, opts ...http.CallOption) (*ActivityPortalDetailReply, error) {
-	var out ActivityPortalDetailReply
+func (c *SharedOperationsPortalHTTPClientImpl) AccessibleDetailActivity(ctx context.Context, in *OneActivityRequest, opts ...http.CallOption) (*ActivityView, error) {
+	var out ActivityView
 	pattern := "/api/shared/operations/portal/activity/accessible/detail"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
@@ -480,14 +780,48 @@ func (c *SharedOperationsPortalHTTPClientImpl) AccessibleDetailActivity(ctx cont
 	return &out, nil
 }
 
-// AccessibleDetailFormConf [免鉴权] 读取可访问的收集配置
-func (c *SharedOperationsPortalHTTPClientImpl) AccessibleDetailFormConf(ctx context.Context, in *OneFormConfRequest, opts ...http.CallOption) (*FormConfPortalDetailReply, error) {
-	var out FormConfPortalDetailReply
-	pattern := "/api/shared/operations/portal/formConf/accessible/detail"
+// AccessibleDetailAnnouncement [免鉴权] 读取可访问的运营公告
+func (c *SharedOperationsPortalHTTPClientImpl) AccessibleDetailAnnouncement(ctx context.Context, in *OneAnnouncementRequest, opts ...http.CallOption) (*AnnouncementView, error) {
+	var out AnnouncementView
+	pattern := "/api/shared/operations/portal/announcement/accessible/detail"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
-		http.Operation(OperationSharedOperationsPortalAccessibleDetailFormConf),
+		http.Operation(OperationSharedOperationsPortalAccessibleDetailAnnouncement),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AccessibleDetailCollection [免鉴权] 读取可访问的收集配置
+func (c *SharedOperationsPortalHTTPClientImpl) AccessibleDetailCollection(ctx context.Context, in *OneCollectionRequest, opts ...http.CallOption) (*CollectionPortalDetailReply, error) {
+	var out CollectionPortalDetailReply
+	pattern := "/api/shared/operations/portal/collection/accessible/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedOperationsPortalAccessibleDetailCollection),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AccessibleDetailOpportunity [免鉴权] 读取可访问的合作机会
+func (c *SharedOperationsPortalHTTPClientImpl) AccessibleDetailOpportunity(ctx context.Context, in *OneOpportunityRequest, opts ...http.CallOption) (*OpportunityView, error) {
+	var out OpportunityView
+	pattern := "/api/shared/operations/portal/opportunity/accessible/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedOperationsPortalAccessibleDetailOpportunity),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -498,8 +832,8 @@ func (c *SharedOperationsPortalHTTPClientImpl) AccessibleDetailFormConf(ctx cont
 }
 
 // AccessibleListActivity [免鉴权] 读取可访问的活动
-func (c *SharedOperationsPortalHTTPClientImpl) AccessibleListActivity(ctx context.Context, in *EntryPage, opts ...http.CallOption) (*ActivityPortalListReply, error) {
-	var out ActivityPortalListReply
+func (c *SharedOperationsPortalHTTPClientImpl) AccessibleListActivity(ctx context.Context, in *EntryPage, opts ...http.CallOption) (*ActivityFeed, error) {
+	var out ActivityFeed
 	pattern := "/api/shared/operations/portal/activity/accessible/list"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
@@ -533,15 +867,87 @@ func (c *SharedOperationsPortalHTTPClientImpl) AccessibleListActivityCategory(ct
 	return &out, nil
 }
 
-// AccessibleQueryOneFormConf [免鉴权] 读取可访问的收集配置
-func (c *SharedOperationsPortalHTTPClientImpl) AccessibleQueryOneFormConf(ctx context.Context, in *FormConfNameRequest, opts ...http.CallOption) (*FormConfPortalDetailReply, error) {
-	var out FormConfPortalDetailReply
-	pattern := "/api/shared/operations/portal/formConf/accessible/queryOne"
+// AccessibleListActivitySubmission [免鉴权] 读取可访问的活动作品
+func (c *SharedOperationsPortalHTTPClientImpl) AccessibleListActivitySubmission(ctx context.Context, in *PublishedResultRequest, opts ...http.CallOption) (*PublishedResultPage, error) {
+	var out PublishedResultPage
+	pattern := "/api/shared/operations/portal/activitySubmission/accessible/list"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedOperationsPortalAccessibleQueryOneFormConf),
+		http.Operation(OperationSharedOperationsPortalAccessibleListActivitySubmission),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AccessibleListAnnouncement [免鉴权] 读取可访问的运营公告
+func (c *SharedOperationsPortalHTTPClientImpl) AccessibleListAnnouncement(ctx context.Context, in *AnnouncementPage, opts ...http.CallOption) (*AnnouncementFeed, error) {
+	var out AnnouncementFeed
+	pattern := "/api/shared/operations/portal/announcement/accessible/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsPortalAccessibleListAnnouncement),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AccessibleListCollection [免鉴权] 读取可访问的收集配置
+func (c *SharedOperationsPortalHTTPClientImpl) AccessibleListCollection(ctx context.Context, in *EntryPage, opts ...http.CallOption) (*CollectionPortalListReply, error) {
+	var out CollectionPortalListReply
+	pattern := "/api/shared/operations/portal/collection/accessible/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsPortalAccessibleListCollection),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AccessibleListOpportunity [免鉴权] 读取可访问的合作机会
+func (c *SharedOperationsPortalHTTPClientImpl) AccessibleListOpportunity(ctx context.Context, in *EntryPage, opts ...http.CallOption) (*OpportunityFeed, error) {
+	var out OpportunityFeed
+	pattern := "/api/shared/operations/portal/opportunity/accessible/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsPortalAccessibleListOpportunity),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// AccessibleQueryOneCollection [免鉴权] 读取可访问的收集配置
+func (c *SharedOperationsPortalHTTPClientImpl) AccessibleQueryOneCollection(ctx context.Context, in *CollectionNameRequest, opts ...http.CallOption) (*CollectionPortalDetailReply, error) {
+	var out CollectionPortalDetailReply
+	pattern := "/api/shared/operations/portal/collection/accessible/queryOne"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsPortalAccessibleQueryOneCollection),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -568,15 +974,33 @@ func (c *SharedOperationsPortalHTTPClientImpl) Health(ctx context.Context, in *e
 	return &out, nil
 }
 
-// MyAddActivitySignups [免权限] 创建本人的活动报名
-func (c *SharedOperationsPortalHTTPClientImpl) MyAddActivitySignups(ctx context.Context, in *AnswerInput, opts ...http.CallOption) (*AnswerView, error) {
+// MyAddActivityCheckin [免权限] 创建本人的活动签到
+func (c *SharedOperationsPortalHTTPClientImpl) MyAddActivityCheckin(ctx context.Context, in *CheckinRequest, opts ...http.CallOption) (*ActionReceipt, error) {
+	var out ActionReceipt
+	pattern := "/api/shared/operations/portal/activityCheckin/my/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsPortalMyAddActivityCheckin),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MyAddActivityRegistration [免权限] 创建本人的活动报名
+func (c *SharedOperationsPortalHTTPClientImpl) MyAddActivityRegistration(ctx context.Context, in *AnswerInput, opts ...http.CallOption) (*AnswerView, error) {
 	var out AnswerView
-	pattern := "/api/shared/operations/portal/activitySignups/my/add"
+	pattern := "/api/shared/operations/portal/activityRegistration/my/add"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedOperationsPortalMyAddActivitySignups),
+		http.Operation(OperationSharedOperationsPortalMyAddActivityRegistration),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -586,15 +1010,51 @@ func (c *SharedOperationsPortalHTTPClientImpl) MyAddActivitySignups(ctx context.
 	return &out, nil
 }
 
-// MyAddFormData [免权限] 创建本人的答卷
-func (c *SharedOperationsPortalHTTPClientImpl) MyAddFormData(ctx context.Context, in *AnswerInput, opts ...http.CallOption) (*AnswerView, error) {
+// MyAddActivitySubmission [免权限] 创建本人的活动作品
+func (c *SharedOperationsPortalHTTPClientImpl) MyAddActivitySubmission(ctx context.Context, in *WorkRequest, opts ...http.CallOption) (*ActionReceipt, error) {
+	var out ActionReceipt
+	pattern := "/api/shared/operations/portal/activitySubmission/my/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsPortalMyAddActivitySubmission),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MyAddAnnouncementReceipt [免权限] 创建本人的公告回执
+func (c *SharedOperationsPortalHTTPClientImpl) MyAddAnnouncementReceipt(ctx context.Context, in *ReceiptRequest, opts ...http.CallOption) (*ReceiptView, error) {
+	var out ReceiptView
+	pattern := "/api/shared/operations/portal/announcementReceipt/my/add"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsPortalMyAddAnnouncementReceipt),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MyAddCollectionSubmission [免权限] 创建本人的答卷
+func (c *SharedOperationsPortalHTTPClientImpl) MyAddCollectionSubmission(ctx context.Context, in *AnswerInput, opts ...http.CallOption) (*AnswerView, error) {
 	var out AnswerView
-	pattern := "/api/shared/operations/portal/formData/my/add"
+	pattern := "/api/shared/operations/portal/collectionSubmission/my/add"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedOperationsPortalMyAddFormData),
+		http.Operation(OperationSharedOperationsPortalMyAddCollectionSubmission),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -604,15 +1064,15 @@ func (c *SharedOperationsPortalHTTPClientImpl) MyAddFormData(ctx context.Context
 	return &out, nil
 }
 
-// MyCountActivitySignups [免权限] 查询我的活动报名数量
-func (c *SharedOperationsPortalHTTPClientImpl) MyCountActivitySignups(ctx context.Context, in *QueryActivitySignupsPortalRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+// MyCountActivityCheckin [免权限] 查询我的活动签到数量
+func (c *SharedOperationsPortalHTTPClientImpl) MyCountActivityCheckin(ctx context.Context, in *QueryActivityCheckinPortalRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
-	pattern := "/api/shared/operations/portal/activitySignups/my/count"
+	pattern := "/api/shared/operations/portal/activityCheckin/my/count"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedOperationsPortalMyCountActivitySignups),
+		http.Operation(OperationSharedOperationsPortalMyCountActivityCheckin),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -622,15 +1082,15 @@ func (c *SharedOperationsPortalHTTPClientImpl) MyCountActivitySignups(ctx contex
 	return &out, nil
 }
 
-// MyCountFormData [免权限] 查询我的答卷数量
-func (c *SharedOperationsPortalHTTPClientImpl) MyCountFormData(ctx context.Context, in *QueryFormDataPortalRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+// MyCountActivityRegistration [免权限] 查询我的活动报名数量
+func (c *SharedOperationsPortalHTTPClientImpl) MyCountActivityRegistration(ctx context.Context, in *QueryActivityRegistrationPortalRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
-	pattern := "/api/shared/operations/portal/formData/my/count"
+	pattern := "/api/shared/operations/portal/activityRegistration/my/count"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedOperationsPortalMyCountFormData),
+		http.Operation(OperationSharedOperationsPortalMyCountActivityRegistration),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -640,15 +1100,33 @@ func (c *SharedOperationsPortalHTTPClientImpl) MyCountFormData(ctx context.Conte
 	return &out, nil
 }
 
-// MyDelActivitySignups [免权限] 删除本人的活动报名
-func (c *SharedOperationsPortalHTTPClientImpl) MyDelActivitySignups(ctx context.Context, in *OneActivitySignupsRequest, opts ...http.CallOption) (*v1.Bool, error) {
+// MyCountCollectionSubmission [免权限] 查询我的答卷数量
+func (c *SharedOperationsPortalHTTPClientImpl) MyCountCollectionSubmission(ctx context.Context, in *QueryCollectionSubmissionPortalRequest, opts ...http.CallOption) (*v1.BigNum, error) {
+	var out v1.BigNum
+	pattern := "/api/shared/operations/portal/collectionSubmission/my/count"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsPortalMyCountCollectionSubmission),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MyDelActivityRegistration [免权限] 删除本人的活动报名
+func (c *SharedOperationsPortalHTTPClientImpl) MyDelActivityRegistration(ctx context.Context, in *OneActivityRegistrationRequest, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
-	pattern := "/api/shared/operations/portal/activitySignups/my/del"
+	pattern := "/api/shared/operations/portal/activityRegistration/my/del"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedOperationsPortalMyDelActivitySignups),
+		http.Operation(OperationSharedOperationsPortalMyDelActivityRegistration),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -658,15 +1136,15 @@ func (c *SharedOperationsPortalHTTPClientImpl) MyDelActivitySignups(ctx context.
 	return &out, nil
 }
 
-// MyDelFormData [免权限] 删除本人的答卷
-func (c *SharedOperationsPortalHTTPClientImpl) MyDelFormData(ctx context.Context, in *OneFormDataRequest, opts ...http.CallOption) (*v1.Bool, error) {
+// MyDelCollectionSubmission [免权限] 删除本人的答卷
+func (c *SharedOperationsPortalHTTPClientImpl) MyDelCollectionSubmission(ctx context.Context, in *OneCollectionSubmissionRequest, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
-	pattern := "/api/shared/operations/portal/formData/my/del"
+	pattern := "/api/shared/operations/portal/collectionSubmission/my/del"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedOperationsPortalMyDelFormData),
+		http.Operation(OperationSharedOperationsPortalMyDelCollectionSubmission),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -676,14 +1154,14 @@ func (c *SharedOperationsPortalHTTPClientImpl) MyDelFormData(ctx context.Context
 	return &out, nil
 }
 
-// MyDetailActivitySignups [免权限] 获取我的活动报名详情
-func (c *SharedOperationsPortalHTTPClientImpl) MyDetailActivitySignups(ctx context.Context, in *OneActivitySignupsRequest, opts ...http.CallOption) (*ActivitySignupsPortalDetailReply, error) {
-	var out ActivitySignupsPortalDetailReply
-	pattern := "/api/shared/operations/portal/activitySignups/my/detail"
+// MyDetailActivityCheckin [免权限] 获取我的活动签到详情
+func (c *SharedOperationsPortalHTTPClientImpl) MyDetailActivityCheckin(ctx context.Context, in *OneActivityCheckinRequest, opts ...http.CallOption) (*ActivityCheckinPortalDetailReply, error) {
+	var out ActivityCheckinPortalDetailReply
+	pattern := "/api/shared/operations/portal/activityCheckin/my/detail"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
-		http.Operation(OperationSharedOperationsPortalMyDetailActivitySignups),
+		http.Operation(OperationSharedOperationsPortalMyDetailActivityCheckin),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -693,14 +1171,14 @@ func (c *SharedOperationsPortalHTTPClientImpl) MyDetailActivitySignups(ctx conte
 	return &out, nil
 }
 
-// MyDetailFormData [免权限] 获取我的答卷详情
-func (c *SharedOperationsPortalHTTPClientImpl) MyDetailFormData(ctx context.Context, in *OneFormDataRequest, opts ...http.CallOption) (*FormDataPortalDetailReply, error) {
-	var out FormDataPortalDetailReply
-	pattern := "/api/shared/operations/portal/formData/my/detail"
+// MyDetailActivityRegistration [免权限] 获取我的活动报名详情
+func (c *SharedOperationsPortalHTTPClientImpl) MyDetailActivityRegistration(ctx context.Context, in *OneActivityRegistrationRequest, opts ...http.CallOption) (*ActivityRegistrationPortalDetailReply, error) {
+	var out ActivityRegistrationPortalDetailReply
+	pattern := "/api/shared/operations/portal/activityRegistration/my/detail"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
-		http.Operation(OperationSharedOperationsPortalMyDetailFormData),
+		http.Operation(OperationSharedOperationsPortalMyDetailActivityRegistration),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -710,15 +1188,32 @@ func (c *SharedOperationsPortalHTTPClientImpl) MyDetailFormData(ctx context.Cont
 	return &out, nil
 }
 
-// MyEditFormData [免权限] 编辑本人的答卷
-func (c *SharedOperationsPortalHTTPClientImpl) MyEditFormData(ctx context.Context, in *AnswerInput, opts ...http.CallOption) (*AnswerView, error) {
+// MyDetailCollectionSubmission [免权限] 获取我的答卷详情
+func (c *SharedOperationsPortalHTTPClientImpl) MyDetailCollectionSubmission(ctx context.Context, in *OneCollectionSubmissionRequest, opts ...http.CallOption) (*CollectionSubmissionPortalDetailReply, error) {
+	var out CollectionSubmissionPortalDetailReply
+	pattern := "/api/shared/operations/portal/collectionSubmission/my/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationSharedOperationsPortalMyDetailCollectionSubmission),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MyEditCollectionSubmission [免权限] 编辑本人的答卷
+func (c *SharedOperationsPortalHTTPClientImpl) MyEditCollectionSubmission(ctx context.Context, in *AnswerInput, opts ...http.CallOption) (*AnswerView, error) {
 	var out AnswerView
-	pattern := "/api/shared/operations/portal/formData/my/edit"
+	pattern := "/api/shared/operations/portal/collectionSubmission/my/edit"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedOperationsPortalMyEditFormData),
+		http.Operation(OperationSharedOperationsPortalMyEditCollectionSubmission),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -728,15 +1223,15 @@ func (c *SharedOperationsPortalHTTPClientImpl) MyEditFormData(ctx context.Contex
 	return &out, nil
 }
 
-// MyListActivitySignups [免权限] 获取我的活动报名列表
-func (c *SharedOperationsPortalHTTPClientImpl) MyListActivitySignups(ctx context.Context, in *ListActivitySignupsPortalRequest, opts ...http.CallOption) (*ActivitySignupsPortalListReply, error) {
-	var out ActivitySignupsPortalListReply
-	pattern := "/api/shared/operations/portal/activitySignups/my/list"
+// MyListActivityCheckin [免权限] 获取我的活动签到列表
+func (c *SharedOperationsPortalHTTPClientImpl) MyListActivityCheckin(ctx context.Context, in *ListActivityCheckinPortalRequest, opts ...http.CallOption) (*ActivityCheckinPortalListReply, error) {
+	var out ActivityCheckinPortalListReply
+	pattern := "/api/shared/operations/portal/activityCheckin/my/list"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedOperationsPortalMyListActivitySignups),
+		http.Operation(OperationSharedOperationsPortalMyListActivityCheckin),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -746,15 +1241,33 @@ func (c *SharedOperationsPortalHTTPClientImpl) MyListActivitySignups(ctx context
 	return &out, nil
 }
 
-// MyListFormData [免权限] 获取我的答卷列表
-func (c *SharedOperationsPortalHTTPClientImpl) MyListFormData(ctx context.Context, in *ListFormDataPortalRequest, opts ...http.CallOption) (*FormDataPortalListReply, error) {
-	var out FormDataPortalListReply
-	pattern := "/api/shared/operations/portal/formData/my/list"
+// MyListActivityRegistration [免权限] 获取我的活动报名列表
+func (c *SharedOperationsPortalHTTPClientImpl) MyListActivityRegistration(ctx context.Context, in *ListActivityRegistrationPortalRequest, opts ...http.CallOption) (*ActivityRegistrationPortalListReply, error) {
+	var out ActivityRegistrationPortalListReply
+	pattern := "/api/shared/operations/portal/activityRegistration/my/list"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedOperationsPortalMyListFormData),
+		http.Operation(OperationSharedOperationsPortalMyListActivityRegistration),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MyListCollectionSubmission [免权限] 获取我的答卷列表
+func (c *SharedOperationsPortalHTTPClientImpl) MyListCollectionSubmission(ctx context.Context, in *ListCollectionSubmissionPortalRequest, opts ...http.CallOption) (*CollectionSubmissionPortalListReply, error) {
+	var out CollectionSubmissionPortalListReply
+	pattern := "/api/shared/operations/portal/collectionSubmission/my/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsPortalMyListCollectionSubmission),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

@@ -13,113 +13,23 @@ option go_package = "github.com/zhixingdx/public/api/shared/operations/v1;operat
 option java_multiple_files = true;
 option java_package = "api.shared.operations";
 
-message AddActivityPortalRequest {
-  // 分类
-  repeated string categoryIDs = 2 [(buf.validate.field).repeated = {
-    items: {
-      string: {max_bytes: 15}
-    }
-  }];
-  // 开始日期
-  optional int64 startDate = 3;
-  // 结束日期
-  optional int64 endDate = 4;
-  // 填写时使用的运营 Schema 发布版本
-  optional string schemaVersionID = 5 [(buf.validate.field).string = {max_bytes: 15}];
-  // 活动地点
-  optional string place = 6 [(buf.validate.field).string = {max_len: 255}];
-  // 是否可报名
-  optional bool canSignup = 8;
-  // 跳转链接
-  optional string jumpURL = 9 [(buf.validate.field).string = {max_bytes: 2047}];
-  // 提交时需要登录
-  optional bool needLogin = 10;
-  // 扩展信息
-  google.protobuf.Struct extra = 215;
-  // 内容
-  optional string content = 216;
-  // 简介
-  optional string summary = 217;
-  // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
-  // [必填] 标题
-  string title = 219 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 511}
-  ];
-  // 副标题
-  optional string subTitle = 222 [(buf.validate.field).string = {max_len: 511}];
-  // 附件
-  repeated api.apicommon.FileAttachment attachments = 223;
-  // 租户可见范围 取值:internal,cross,public,none
-  optional string visibilityScope = 231 [(buf.validate.field).string = {
-    in: [
-      "internal",
-      "cross",
-      "public",
-      "none"
-    ]
-  }];
-  // 可见租户
-  repeated string visibleTenants = 232 [(buf.validate.field).repeated = {
-    items: {
-      string: {
-        min_bytes: 1
-        max_bytes: 63
-        pattern: "^[!-~]([ -~]*[!-~])?$"
-      }
-    }
-  }];
-}
-
-message BatchAddActivityPortalRequest {
-  repeated AddActivityPortalRequest data = 1 [(buf.validate.field).repeated = {
-    min_items: 1
-    max_items: 100
-  }];
-}
-
 message EditActivityPortalRequest {
   // ID
   string id = 1;
   // 分类
-  repeated string categoryIDs = 2 [(buf.validate.field).repeated = {
+  repeated string categoryIDs = 5 [(buf.validate.field).repeated = {
     items: {
       string: {max_bytes: 15}
     }
   }];
   // 分类 为空时忽略更新
-  bool categoryIDsIgnoreUpdateIfEmpty = 541;
-  // 开始日期
-  optional int64 startDate = 3;
-  // 结束日期
-  optional int64 endDate = 4;
-  // 填写时使用的运营 Schema 发布版本
-  optional string schemaVersionID = 5 [(buf.validate.field).string = {max_bytes: 15}];
-  // 活动地点
-  optional string place = 6 [(buf.validate.field).string = {max_len: 255}];
-  // 是否可报名
-  optional bool canSignup = 8;
-  // 跳转链接
-  optional string jumpURL = 9 [(buf.validate.field).string = {max_bytes: 2047}];
-  // 提交时需要登录
-  optional bool needLogin = 10;
-  // 扩展信息
-  google.protobuf.Struct extra = 215;
-  // 内容
-  optional string content = 216;
-  // 简介
-  optional string summary = 217;
-  // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
-  // 标题
-  optional string title = 219 [(buf.validate.field).string = {max_len: 511}];
-  // 副标题
-  optional string subTitle = 222 [(buf.validate.field).string = {max_len: 511}];
-  // 附件
-  repeated api.apicommon.FileAttachment attachments = 223;
-  // 附件 为空时忽略更新
-  bool attachmentsIgnoreUpdateIfEmpty = 4961;
+  bool categoryIDsIgnoreUpdateIfEmpty = 601;
+  // 负责人
+  optional string ownerStaffID = 6 [(buf.validate.field).string = {max_bytes: 15}];
+  // 置顶
+  optional bool isTop = 7;
+  // 排序
+  optional int32 sort = 8;
   // 租户可见范围 取值:internal,cross,public,none
   optional string visibilityScope = 231 [(buf.validate.field).string = {
     in: [
@@ -143,40 +53,27 @@ message EditActivityPortalRequest {
   bool visibleTenantsIgnoreUpdateIfEmpty = 5141;
 }
 
-message BatchEditActivityPortalRequest {
-  repeated EditActivityPortalRequest data = 1 [(buf.validate.field).repeated = {
-    min_items: 1
-    max_items: 100
-  }];
-}
-
 message QueryActivityPortalRequest {
   // ID
   optional string id = 1;
+  // 当前草稿版本 ID
+  optional string draftVersionID = 2;
+  // 当前发布版本 ID
+  optional string publishedVersionID = 3;
   // 分类
-  repeated string categoryIDs = 2;
-  // 开始日期
-  optional int64 startDate = 3;
-  // 结束日期
-  optional int64 endDate = 4;
-  // 填写时使用的运营 Schema 发布版本
-  optional string schemaVersionID = 5;
-  // 活动地点
-  optional string place = 6;
-  // 国际化地点
-  optional string placeLocal = 7;
-  // 是否可报名
-  optional bool canSignup = 8;
-  // 跳转链接
-  optional string jumpURL = 9;
-  // 提交时需要登录
-  optional bool needLogin = 10;
+  repeated string categoryIDs = 5;
+  // 负责人
+  optional string ownerStaffID = 6;
+  // 置顶
+  optional bool isTop = 7;
+  // 排序
+  optional int32 sort = 8;
+  // 取消时间
+  optional int64 cancelledAt = 9;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
-  // 标题
-  optional string title = 219;
   // 租户可见范围 取值:internal,cross,public,none
   optional string visibilityScope = 231 [(buf.validate.field).string = {
     in: [
@@ -188,19 +85,6 @@ message QueryActivityPortalRequest {
   }];
   // 可见租户
   repeated string visibleTenants = 232;
-  // 成员门户动作准入模式 取值:none,public,internal,identity
-  optional string memberScope = 251 [(buf.validate.field).string = {
-    in: [
-      "none",
-      "public",
-      "internal",
-      "identity"
-    ]
-  }];
-  // 允许的成员当前身份代码
-  repeated string identityCodes = 252;
-  // 国际化标题
-  optional string titleLocal = 304;
 
   // ID 不等于
   optional string idNot = 520;
@@ -208,24 +92,12 @@ message QueryActivityPortalRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
+  // 当前草稿版本 ID 包含
+  repeated string draftVersionIDIn = 541;
+  // 当前发布版本 ID 包含
+  repeated string publishedVersionIDIn = 561;
   // 分类 包含且
-  repeated string categoryIDsAnd = 549;
-  // 开始日期 大于
-  optional int64 startDateGt = 563;
-  // 开始日期 大于等于
-  optional int64 startDateGte = 564;
-  // 开始日期 小于
-  optional int64 startDateLt = 565;
-  // 开始日期 小于等于
-  optional int64 startDateLte = 566;
-  // 结束日期 大于
-  optional int64 endDateGt = 583;
-  // 结束日期 大于等于
-  optional int64 endDateGte = 584;
-  // 结束日期 小于
-  optional int64 endDateLt = 585;
-  // 结束日期 小于等于
-  optional int64 endDateLte = 586;
+  repeated string categoryIDsAnd = 609;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -242,26 +114,12 @@ message QueryActivityPortalRequest {
   optional int64 updateTimeLt = 4545;
   // 更新时间 小于等于
   optional int64 updateTimeLte = 4546;
-  // 标题 模糊匹配
-  optional string titleLike = 4887;
-  // 标题 模糊不匹配
-  optional string titleNotLike = 4888;
   // 租户可见范围 包含 单项取值:internal,cross,public,none
   repeated string visibilityScopeIn = 5121;
   // 租户可见范围 不包含 单项取值:internal,cross,public,none
   repeated string visibilityScopeNotIn = 5122;
   // 可见租户 包含且
   repeated string visibleTenantsAnd = 5149;
-  // 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
-  repeated string memberScopeIn = 5521;
-  // 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
-  repeated string memberScopeNotIn = 5522;
-  // 允许的成员当前身份代码 包含且
-  repeated string identityCodesAnd = 5549;
-  // 国际化标题 模糊匹配
-  string titleLocalLike = 6587;
-  // 国际化标题 模糊不匹配
-  string titleLocalNotLike = 6588;
 
   // 条数
   optional int32 limit = 101 [(buf.validate.field).int32 = {
@@ -277,30 +135,24 @@ message QueryActivityPortalRequest {
 message ListActivityPortalRequest {
   // ID
   optional string id = 1;
+  // 当前草稿版本 ID
+  optional string draftVersionID = 2;
+  // 当前发布版本 ID
+  optional string publishedVersionID = 3;
   // 分类
-  repeated string categoryIDs = 2;
-  // 开始日期
-  optional int64 startDate = 3;
-  // 结束日期
-  optional int64 endDate = 4;
-  // 填写时使用的运营 Schema 发布版本
-  optional string schemaVersionID = 5;
-  // 活动地点
-  optional string place = 6;
-  // 国际化地点
-  optional string placeLocal = 7;
-  // 是否可报名
-  optional bool canSignup = 8;
-  // 跳转链接
-  optional string jumpURL = 9;
-  // 提交时需要登录
-  optional bool needLogin = 10;
+  repeated string categoryIDs = 5;
+  // 负责人
+  optional string ownerStaffID = 6;
+  // 置顶
+  optional bool isTop = 7;
+  // 排序
+  optional int32 sort = 8;
+  // 取消时间
+  optional int64 cancelledAt = 9;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
   optional int64 updateTime = 202;
-  // 标题
-  optional string title = 219;
   // 租户可见范围 取值:internal,cross,public,none
   optional string visibilityScope = 231 [(buf.validate.field).string = {
     in: [
@@ -312,19 +164,6 @@ message ListActivityPortalRequest {
   }];
   // 可见租户
   repeated string visibleTenants = 232;
-  // 成员门户动作准入模式 取值:none,public,internal,identity
-  optional string memberScope = 251 [(buf.validate.field).string = {
-    in: [
-      "none",
-      "public",
-      "internal",
-      "identity"
-    ]
-  }];
-  // 允许的成员当前身份代码
-  repeated string identityCodes = 252;
-  // 国际化标题
-  optional string titleLocal = 304;
 
   // ID 不等于
   optional string idNot = 520;
@@ -332,24 +171,12 @@ message ListActivityPortalRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
+  // 当前草稿版本 ID 包含
+  repeated string draftVersionIDIn = 541;
+  // 当前发布版本 ID 包含
+  repeated string publishedVersionIDIn = 561;
   // 分类 包含且
-  repeated string categoryIDsAnd = 549;
-  // 开始日期 大于
-  optional int64 startDateGt = 563;
-  // 开始日期 大于等于
-  optional int64 startDateGte = 564;
-  // 开始日期 小于
-  optional int64 startDateLt = 565;
-  // 开始日期 小于等于
-  optional int64 startDateLte = 566;
-  // 结束日期 大于
-  optional int64 endDateGt = 583;
-  // 结束日期 大于等于
-  optional int64 endDateGte = 584;
-  // 结束日期 小于
-  optional int64 endDateLt = 585;
-  // 结束日期 小于等于
-  optional int64 endDateLte = 586;
+  repeated string categoryIDsAnd = 609;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -366,26 +193,12 @@ message ListActivityPortalRequest {
   optional int64 updateTimeLt = 4545;
   // 更新时间 小于等于
   optional int64 updateTimeLte = 4546;
-  // 标题 模糊匹配
-  optional string titleLike = 4887;
-  // 标题 模糊不匹配
-  optional string titleNotLike = 4888;
   // 租户可见范围 包含 单项取值:internal,cross,public,none
   repeated string visibilityScopeIn = 5121;
   // 租户可见范围 不包含 单项取值:internal,cross,public,none
   repeated string visibilityScopeNotIn = 5122;
   // 可见租户 包含且
   repeated string visibleTenantsAnd = 5149;
-  // 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
-  repeated string memberScopeIn = 5521;
-  // 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
-  repeated string memberScopeNotIn = 5522;
-  // 允许的成员当前身份代码 包含且
-  repeated string identityCodesAnd = 5549;
-  // 国际化标题 模糊匹配
-  string titleLocalLike = 6587;
-  // 国际化标题 模糊不匹配
-  string titleLocalNotLike = 6588;
 
   // 页码
   optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
@@ -401,150 +214,38 @@ message ListActivityPortalRequest {
 message ActivityPortalDetailReply {
   // ID
   string id = 1;
+  // 当前草稿版本 ID
+  optional string draftVersionID = 2;
+  // 当前发布版本 ID
+  optional string publishedVersionID = 3;
   // 分类
-  repeated string categoryIDs = 2;
-  // 开始日期
-  optional int64 startDate = 3;
-  // 结束日期
-  optional int64 endDate = 4;
-  // 填写时使用的运营 Schema 发布版本
-  optional string schemaVersionID = 5;
-  // 活动地点
-  optional string place = 6;
-  // 国际化地点
-  optional string placeLocal = 7;
-  // 是否可报名
-  optional bool canSignup = 8;
-  // 跳转链接
-  optional string jumpURL = 9;
-  // 提交时需要登录
-  optional bool needLogin = 10;
+  repeated string categoryIDs = 5;
+  // 负责人
+  string ownerStaffID = 6;
+  // 置顶
+  bool isTop = 7;
+  // 排序
+  int32 sort = 8;
+  // 取消时间
+  int64 cancelledAt = 9;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
-  // 扩展信息
-  google.protobuf.Struct extra = 215;
-  // 内容
-  optional string content = 216;
-  // 简介
-  optional string summary = 217;
-  // 封面
-  optional string cover = 218;
-  // 标题
-  string title = 219;
-  // 副标题
-  optional string subTitle = 222;
-  // 附件
-  repeated api.apicommon.FileAttachment attachments = 223;
   // 租户可见范围
   optional string visibilityScope = 231;
   // 可见租户
   repeated string visibleTenants = 232;
-  // 成员门户动作准入模式
-  optional string memberScope = 251;
-  // 允许的成员当前身份代码
-  repeated string identityCodes = 252;
-  // 国际化扩展信息
-  google.protobuf.Struct extraLocal = 300;
-  // 国际化内容
-  optional string contentLocal = 301;
-  // 国际化简介
-  optional string summaryLocal = 302;
-  // 国际化封面
-  optional string coverLocal = 303;
-  // 国际化标题
-  string titleLocal = 304;
-  // 国际化副标题
-  optional string subTitleLocal = 305;
-  // 国际化附件
-  repeated api.apicommon.FileAttachment attachmentsLocal = 307;
-  // 当前是否开放参与
-  optional bool accepting = 33;
-  // 报名人数
-  optional int64 signupCount = 34;
-  // 浏览量
-  optional int64 viewCount = 35;
 
   // 边
-
-  // 参与时使用的版本
-  SchemaVersionPortalDetailReply schemaVersion = 32;
 }
 
 message ActivityPortalMultiReply {
   repeated ActivityPortalDetailReply data = 1;
 }
 
-message ActivityPortalRowsItem {
-  // ID
-  string id = 1;
-  // 分类
-  repeated string categoryIDs = 2;
-  // 开始日期
-  optional int64 startDate = 3;
-  // 结束日期
-  optional int64 endDate = 4;
-  // 填写时使用的运营 Schema 发布版本
-  optional string schemaVersionID = 5;
-  // 活动地点
-  optional string place = 6;
-  // 国际化地点
-  optional string placeLocal = 7;
-  // 是否可报名
-  optional bool canSignup = 8;
-  // 跳转链接
-  optional string jumpURL = 9;
-  // 提交时需要登录
-  optional bool needLogin = 10;
-  // 创建时间
-  int64 createTime = 201;
-  // 更新时间
-  int64 updateTime = 202;
-  // 扩展信息
-  google.protobuf.Struct extra = 215;
-  // 简介
-  optional string summary = 217;
-  // 封面
-  optional string cover = 218;
-  // 标题
-  string title = 219;
-  // 副标题
-  optional string subTitle = 222;
-  // 租户可见范围
-  optional string visibilityScope = 231;
-  // 可见租户
-  repeated string visibleTenants = 232;
-  // 成员门户动作准入模式
-  optional string memberScope = 251;
-  // 允许的成员当前身份代码
-  repeated string identityCodes = 252;
-  // 国际化扩展信息
-  google.protobuf.Struct extraLocal = 300;
-  // 国际化简介
-  optional string summaryLocal = 302;
-  // 国际化封面
-  optional string coverLocal = 303;
-  // 国际化标题
-  string titleLocal = 304;
-  // 国际化副标题
-  optional string subTitleLocal = 305;
-  // 当前是否开放参与
-  optional bool accepting = 33;
-  // 报名人数
-  optional int64 signupCount = 34;
-  // 浏览量
-  optional int64 viewCount = 35;
-
-  // 边
-}
-
-message ActivityPortalRowsReply {
-  repeated ActivityPortalRowsItem data = 1;
-}
-
 message ActivityPortalListReply {
-  repeated ActivityPortalRowsItem data = 1;
+  repeated ActivityPortalDetailReply data = 1;
   int32 page = 2;
   int32 pageSize = 3;
   int64 count = 4;
@@ -875,17 +576,19 @@ message ActivityCategoryPortalListReply {
   int32 totalPages = 5;
 }
 
-message QueryActivitySignupsPortalRequest {
+message QueryActivityCheckinPortalRequest {
   // ID
   optional string id = 1;
-  // 活动ID
+  // 活动
   optional string activityID = 2;
-  // 提交时的运营 Schema 版本
-  optional string schemaVersionID = 5;
-  // 提交时的成员身份代码
-  optional string identityCode = 6;
+  // 报名记录
+  optional string registrationID = 3;
+  // 签到方式
+  optional string method = 4;
   // 创建时间
   optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
 
   // ID 不等于
   optional string idNot = 520;
@@ -893,10 +596,10 @@ message QueryActivitySignupsPortalRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
-  // 活动ID 包含
+  // 活动 包含
   repeated string activityIDIn = 541;
-  // 活动ID 不包含
-  repeated string activityIDNotIn = 542;
+  // 报名记录 包含
+  repeated string registrationIDIn = 561;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -905,6 +608,14 @@ message QueryActivitySignupsPortalRequest {
   optional int64 createTimeLt = 4525;
   // 创建时间 小于等于
   optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
 
   // 条数
   optional int32 limit = 101 [(buf.validate.field).int32 = {
@@ -917,7 +628,92 @@ message QueryActivitySignupsPortalRequest {
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
-message ListActivitySignupsPortalRequest {
+message ListActivityCheckinPortalRequest {
+  // ID
+  optional string id = 1;
+  // 活动
+  optional string activityID = 2;
+  // 报名记录
+  optional string registrationID = 3;
+  // 签到方式
+  optional string method = 4;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 活动 包含
+  repeated string activityIDIn = 541;
+  // 报名记录 包含
+  repeated string registrationIDIn = 561;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+
+  // 页码
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
+  // 每页条数
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message ActivityCheckinPortalDetailReply {
+  // ID
+  string id = 1;
+  // 活动
+  string activityID = 2;
+  // 报名记录
+  string registrationID = 3;
+  // 签到方式
+  string method = 4;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message ActivityCheckinPortalMultiReply {
+  repeated ActivityCheckinPortalDetailReply data = 1;
+}
+
+message ActivityCheckinPortalListReply {
+  repeated ActivityCheckinPortalDetailReply data = 1;
+  int32 page = 2;
+  int32 pageSize = 3;
+  int64 count = 4;
+  int32 totalPages = 5;
+}
+
+// 查询字段相同 使用 ActivityEvaluationQueryRequest
+
+// 查询字段相同 使用 ListActivityEvaluationRequest
+
+message QueryActivityRegistrationPortalRequest {
   // ID
   optional string id = 1;
   // 活动ID
@@ -926,8 +722,20 @@ message ListActivitySignupsPortalRequest {
   optional string schemaVersionID = 5;
   // 提交时的成员身份代码
   optional string identityCode = 6;
+  // 报名时的活动版本
+  optional string activityVersionID = 7;
+  // 报名状态
+  optional string status = 8;
+  // 审核时间
+  optional int64 reviewedAt = 10;
+  // 取消时间
+  optional int64 cancelledAt = 12;
+  // 最近一次报名时间
+  optional int64 submittedAt = 13;
   // 创建时间
   optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
 
   // ID 不等于
   optional string idNot = 520;
@@ -947,6 +755,76 @@ message ListActivitySignupsPortalRequest {
   optional int64 createTimeLt = 4525;
   // 创建时间 小于等于
   optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+
+  // 条数
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 偏移数
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message ListActivityRegistrationPortalRequest {
+  // ID
+  optional string id = 1;
+  // 活动ID
+  optional string activityID = 2;
+  // 提交时的运营 Schema 版本
+  optional string schemaVersionID = 5;
+  // 提交时的成员身份代码
+  optional string identityCode = 6;
+  // 报名时的活动版本
+  optional string activityVersionID = 7;
+  // 报名状态
+  optional string status = 8;
+  // 审核时间
+  optional int64 reviewedAt = 10;
+  // 取消时间
+  optional int64 cancelledAt = 12;
+  // 最近一次报名时间
+  optional int64 submittedAt = 13;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 活动ID 包含
+  repeated string activityIDIn = 541;
+  // 活动ID 不包含
+  repeated string activityIDNotIn = 542;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
 
   // 页码
   optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
@@ -959,7 +837,7 @@ message ListActivitySignupsPortalRequest {
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
-message ActivitySignupsPortalDetailReply {
+message ActivityRegistrationPortalDetailReply {
   // ID
   string id = 1;
   // 活动ID
@@ -967,11 +845,23 @@ message ActivitySignupsPortalDetailReply {
   // 报名内容
   google.protobuf.Struct content = 4;
   // 提交时的运营 Schema 版本
-  string schemaVersionID = 5;
+  optional string schemaVersionID = 5;
   // 提交时的成员身份代码
   optional string identityCode = 6;
+  // 报名时的活动版本
+  string activityVersionID = 7;
+  // 报名状态
+  string status = 8;
+  // 审核时间
+  optional int64 reviewedAt = 10;
+  // 取消时间
+  optional int64 cancelledAt = 12;
+  // 最近一次报名时间
+  optional int64 submittedAt = 13;
   // 创建时间
   int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
 
   // 边
 
@@ -979,31 +869,781 @@ message ActivitySignupsPortalDetailReply {
   SchemaVersionPortalDetailReply schemaVersion = 31;
 }
 
-message ActivitySignupsPortalMultiReply {
-  repeated ActivitySignupsPortalDetailReply data = 1;
+message ActivityRegistrationPortalMultiReply {
+  repeated ActivityRegistrationPortalDetailReply data = 1;
 }
 
-message ActivitySignupsPortalRowsItem {
+message ActivityRegistrationPortalRowsItem {
   // ID
   string id = 1;
   // 活动ID
   string activityID = 2;
   // 提交时的运营 Schema 版本
-  string schemaVersionID = 5;
+  optional string schemaVersionID = 5;
   // 提交时的成员身份代码
   optional string identityCode = 6;
+  // 报名时的活动版本
+  string activityVersionID = 7;
+  // 报名状态
+  string status = 8;
+  // 审核时间
+  optional int64 reviewedAt = 10;
+  // 取消时间
+  optional int64 cancelledAt = 12;
+  // 最近一次报名时间
+  optional int64 submittedAt = 13;
   // 创建时间
   int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
 
   // 边
 }
 
-message ActivitySignupsPortalRowsReply {
-  repeated ActivitySignupsPortalRowsItem data = 1;
+message ActivityRegistrationPortalRowsReply {
+  repeated ActivityRegistrationPortalRowsItem data = 1;
 }
 
-message ActivitySignupsPortalListReply {
-  repeated ActivitySignupsPortalRowsItem data = 1;
+message ActivityRegistrationPortalListReply {
+  repeated ActivityRegistrationPortalRowsItem data = 1;
+  int32 page = 2;
+  int32 pageSize = 3;
+  int64 count = 4;
+  int32 totalPages = 5;
+}
+
+message QueryActivitySubmissionPortalRequest {
+  // ID
+  optional string id = 1;
+  // 活动
+  optional string activityID = 2;
+  // 提交时活动版本
+  optional string activityVersionID = 3;
+  // 报名
+  optional string registrationID = 4;
+  // 成员身份
+  optional string identityCode = 5;
+  // 作品结构版本
+  optional string schemaVersionID = 6;
+  // 作品名
+  optional string title = 7;
+  // 修订号
+  optional int64 revision = 9;
+  // 状态
+  optional string status = 10;
+  // 正式提交时间
+  optional int64 submittedAt = 11;
+  // 结果发布时间
+  optional int64 publishedAt = 16;
+  // 撤回时间
+  optional int64 withdrawnAt = 17;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 活动 包含
+  repeated string activityIDIn = 541;
+  // 提交时活动版本 包含
+  repeated string activityVersionIDIn = 561;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+
+  // 条数
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 偏移数
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message ListActivitySubmissionPortalRequest {
+  // ID
+  optional string id = 1;
+  // 活动
+  optional string activityID = 2;
+  // 提交时活动版本
+  optional string activityVersionID = 3;
+  // 报名
+  optional string registrationID = 4;
+  // 成员身份
+  optional string identityCode = 5;
+  // 作品结构版本
+  optional string schemaVersionID = 6;
+  // 作品名
+  optional string title = 7;
+  // 修订号
+  optional int64 revision = 9;
+  // 状态
+  optional string status = 10;
+  // 正式提交时间
+  optional int64 submittedAt = 11;
+  // 结果发布时间
+  optional int64 publishedAt = 16;
+  // 撤回时间
+  optional int64 withdrawnAt = 17;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 活动 包含
+  repeated string activityIDIn = 541;
+  // 提交时活动版本 包含
+  repeated string activityVersionIDIn = 561;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+
+  // 页码
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
+  // 每页条数
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message ActivitySubmissionPortalDetailReply {
+  // ID
+  string id = 1;
+  // 活动
+  string activityID = 2;
+  // 提交时活动版本
+  string activityVersionID = 3;
+  // 报名
+  string registrationID = 4;
+  // 成员身份
+  string identityCode = 5;
+  // 作品结构版本
+  string schemaVersionID = 6;
+  // 作品名
+  string title = 7;
+  // 作品正文及材料
+  google.protobuf.Struct content = 8;
+  // 修订号
+  int64 revision = 9;
+  // 状态
+  string status = 10;
+  // 正式提交时间
+  optional int64 submittedAt = 11;
+  // 结果发布时间
+  optional int64 publishedAt = 16;
+  // 撤回时间
+  optional int64 withdrawnAt = 17;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message ActivitySubmissionPortalMultiReply {
+  repeated ActivitySubmissionPortalDetailReply data = 1;
+}
+
+message ActivitySubmissionPortalRowsItem {
+  // ID
+  string id = 1;
+  // 活动
+  string activityID = 2;
+  // 提交时活动版本
+  string activityVersionID = 3;
+  // 报名
+  string registrationID = 4;
+  // 成员身份
+  string identityCode = 5;
+  // 作品结构版本
+  string schemaVersionID = 6;
+  // 作品名
+  string title = 7;
+  // 修订号
+  int64 revision = 9;
+  // 状态
+  string status = 10;
+  // 正式提交时间
+  optional int64 submittedAt = 11;
+  // 结果发布时间
+  optional int64 publishedAt = 16;
+  // 撤回时间
+  optional int64 withdrawnAt = 17;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message ActivitySubmissionPortalRowsReply {
+  repeated ActivitySubmissionPortalRowsItem data = 1;
+}
+
+message ActivitySubmissionPortalListReply {
+  repeated ActivitySubmissionPortalRowsItem data = 1;
+  int32 page = 2;
+  int32 pageSize = 3;
+  int64 count = 4;
+  int32 totalPages = 5;
+}
+
+message QueryActivityVersionPortalRequest {
+  // ID
+  optional string id = 1;
+  //
+  optional string activityID = 2;
+  // 活动开始时间
+  optional int64 startDate = 3;
+  // 活动结束时间
+  optional int64 endDate = 4;
+  // 活动地点
+  optional string place = 5;
+  // 线上地址或完成后跳转
+  optional string jumpURL = 6;
+  // 开放报名
+  optional bool canSignup = 7;
+  // 报名需要登录
+  optional bool needLogin = 8;
+  // 报名开始
+  optional int64 registrationStart = 9;
+  // 报名截止
+  optional int64 registrationEnd = 10;
+  // 取消截止
+  optional int64 cancelDeadline = 11;
+  // 报名结构版本
+  optional string registrationSchemaVersionID = 12;
+  // 报名资格审核
+  optional bool requiresReview = 13;
+  // 通过名额上限零表示不限
+  optional int32 capacity = 14;
+  // 开启签到
+  optional bool canCheckin = 15;
+  // 签到开始
+  optional int64 checkinStart = 16;
+  // 签到截止
+  optional int64 checkinEnd = 17;
+  // 开放作品提交
+  optional bool canSubmit = 18;
+  // 投稿开始
+  optional int64 submissionStart = 19;
+  // 投稿截止
+  optional int64 submissionEnd = 20;
+  // 作品结构版本
+  optional string submissionSchemaVersionID = 21;
+  // 允许撤回后重新投稿
+  optional bool allowResubmit = 22;
+  // 评审开关
+  optional bool canEvaluate = 23;
+  // 评审开始
+  optional int64 evaluationStart = 24;
+  // 评审截止
+  optional int64 evaluationEnd = 25;
+  // 评分结构版本
+  optional string evaluationSchemaVersionID = 26;
+  // 辅助评审智能体
+  optional string agentID = 27;
+  // 最早发布结果时间
+  optional int64 resultTime = 29;
+  // 本人可见得分
+  optional bool showScore = 30;
+  // 公示已发布结果
+  optional bool publicResults = 31;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 标题
+  optional string title = 219;
+  // 资源内单调递增修订号
+  optional int64 revision = 239;
+  // 版本生命周期 取值:draft,published,deprecated
+  optional string status = 240 [(buf.validate.field).string = {
+    in: [
+      "draft",
+      "published",
+      "deprecated"
+    ]
+  }];
+  // 完整 payload 规范化 SHA-256
+  optional string contentHash = 241;
+  // 发布时间
+  optional int64 publishedTime = 242;
+  // 发布员工 ID
+  optional string publishedByStaff = 243;
+  // 国际化标题
+  optional string titleLocal = 304;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  //  包含
+  repeated string activityIDIn = 541;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+  // 标题 模糊匹配
+  optional string titleLike = 4887;
+  // 标题 模糊不匹配
+  optional string titleNotLike = 4888;
+  // 资源内单调递增修订号 包含
+  repeated int64 revisionIn = 5281;
+  // 资源内单调递增修订号 不包含
+  repeated int64 revisionNotIn = 5282;
+  // 资源内单调递增修订号 大于
+  optional int64 revisionGt = 5283;
+  // 资源内单调递增修订号 大于等于
+  optional int64 revisionGte = 5284;
+  // 资源内单调递增修订号 小于
+  optional int64 revisionLt = 5285;
+  // 资源内单调递增修订号 小于等于
+  optional int64 revisionLte = 5286;
+  // 版本生命周期 包含 单项取值:draft,published,deprecated
+  repeated string statusIn = 5301;
+  // 版本生命周期 不包含 单项取值:draft,published,deprecated
+  repeated string statusNotIn = 5302;
+  // 完整 payload 规范化 SHA-256 包含
+  repeated string contentHashIn = 5321;
+  // 发布时间 大于
+  optional int64 publishedTimeGt = 5343;
+  // 发布时间 大于等于
+  optional int64 publishedTimeGte = 5344;
+  // 发布时间 小于
+  optional int64 publishedTimeLt = 5345;
+  // 发布时间 小于等于
+  optional int64 publishedTimeLte = 5346;
+  // 国际化标题 模糊匹配
+  string titleLocalLike = 6587;
+  // 国际化标题 模糊不匹配
+  string titleLocalNotLike = 6588;
+
+  // 条数
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 偏移数
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message ListActivityVersionPortalRequest {
+  // ID
+  optional string id = 1;
+  //
+  optional string activityID = 2;
+  // 活动开始时间
+  optional int64 startDate = 3;
+  // 活动结束时间
+  optional int64 endDate = 4;
+  // 活动地点
+  optional string place = 5;
+  // 线上地址或完成后跳转
+  optional string jumpURL = 6;
+  // 开放报名
+  optional bool canSignup = 7;
+  // 报名需要登录
+  optional bool needLogin = 8;
+  // 报名开始
+  optional int64 registrationStart = 9;
+  // 报名截止
+  optional int64 registrationEnd = 10;
+  // 取消截止
+  optional int64 cancelDeadline = 11;
+  // 报名结构版本
+  optional string registrationSchemaVersionID = 12;
+  // 报名资格审核
+  optional bool requiresReview = 13;
+  // 通过名额上限零表示不限
+  optional int32 capacity = 14;
+  // 开启签到
+  optional bool canCheckin = 15;
+  // 签到开始
+  optional int64 checkinStart = 16;
+  // 签到截止
+  optional int64 checkinEnd = 17;
+  // 开放作品提交
+  optional bool canSubmit = 18;
+  // 投稿开始
+  optional int64 submissionStart = 19;
+  // 投稿截止
+  optional int64 submissionEnd = 20;
+  // 作品结构版本
+  optional string submissionSchemaVersionID = 21;
+  // 允许撤回后重新投稿
+  optional bool allowResubmit = 22;
+  // 评审开关
+  optional bool canEvaluate = 23;
+  // 评审开始
+  optional int64 evaluationStart = 24;
+  // 评审截止
+  optional int64 evaluationEnd = 25;
+  // 评分结构版本
+  optional string evaluationSchemaVersionID = 26;
+  // 辅助评审智能体
+  optional string agentID = 27;
+  // 最早发布结果时间
+  optional int64 resultTime = 29;
+  // 本人可见得分
+  optional bool showScore = 30;
+  // 公示已发布结果
+  optional bool publicResults = 31;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 标题
+  optional string title = 219;
+  // 资源内单调递增修订号
+  optional int64 revision = 239;
+  // 版本生命周期 取值:draft,published,deprecated
+  optional string status = 240 [(buf.validate.field).string = {
+    in: [
+      "draft",
+      "published",
+      "deprecated"
+    ]
+  }];
+  // 完整 payload 规范化 SHA-256
+  optional string contentHash = 241;
+  // 发布时间
+  optional int64 publishedTime = 242;
+  // 发布员工 ID
+  optional string publishedByStaff = 243;
+  // 国际化标题
+  optional string titleLocal = 304;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  //  包含
+  repeated string activityIDIn = 541;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+  // 标题 模糊匹配
+  optional string titleLike = 4887;
+  // 标题 模糊不匹配
+  optional string titleNotLike = 4888;
+  // 资源内单调递增修订号 包含
+  repeated int64 revisionIn = 5281;
+  // 资源内单调递增修订号 不包含
+  repeated int64 revisionNotIn = 5282;
+  // 资源内单调递增修订号 大于
+  optional int64 revisionGt = 5283;
+  // 资源内单调递增修订号 大于等于
+  optional int64 revisionGte = 5284;
+  // 资源内单调递增修订号 小于
+  optional int64 revisionLt = 5285;
+  // 资源内单调递增修订号 小于等于
+  optional int64 revisionLte = 5286;
+  // 版本生命周期 包含 单项取值:draft,published,deprecated
+  repeated string statusIn = 5301;
+  // 版本生命周期 不包含 单项取值:draft,published,deprecated
+  repeated string statusNotIn = 5302;
+  // 完整 payload 规范化 SHA-256 包含
+  repeated string contentHashIn = 5321;
+  // 发布时间 大于
+  optional int64 publishedTimeGt = 5343;
+  // 发布时间 大于等于
+  optional int64 publishedTimeGte = 5344;
+  // 发布时间 小于
+  optional int64 publishedTimeLt = 5345;
+  // 发布时间 小于等于
+  optional int64 publishedTimeLte = 5346;
+  // 国际化标题 模糊匹配
+  string titleLocalLike = 6587;
+  // 国际化标题 模糊不匹配
+  string titleLocalNotLike = 6588;
+
+  // 页码
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
+  // 每页条数
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message ActivityVersionPortalDetailReply {
+  // ID
+  string id = 1;
+  //
+  string activityID = 2;
+  // 活动开始时间
+  int64 startDate = 3;
+  // 活动结束时间
+  int64 endDate = 4;
+  // 活动地点
+  string place = 5;
+  // 线上地址或完成后跳转
+  string jumpURL = 6;
+  // 开放报名
+  bool canSignup = 7;
+  // 报名需要登录
+  bool needLogin = 8;
+  // 报名开始
+  int64 registrationStart = 9;
+  // 报名截止
+  int64 registrationEnd = 10;
+  // 取消截止
+  int64 cancelDeadline = 11;
+  // 报名结构版本
+  string registrationSchemaVersionID = 12;
+  // 报名资格审核
+  bool requiresReview = 13;
+  // 通过名额上限零表示不限
+  int32 capacity = 14;
+  // 开启签到
+  bool canCheckin = 15;
+  // 签到开始
+  int64 checkinStart = 16;
+  // 签到截止
+  int64 checkinEnd = 17;
+  // 开放作品提交
+  bool canSubmit = 18;
+  // 投稿开始
+  int64 submissionStart = 19;
+  // 投稿截止
+  int64 submissionEnd = 20;
+  // 作品结构版本
+  string submissionSchemaVersionID = 21;
+  // 允许撤回后重新投稿
+  bool allowResubmit = 22;
+  // 评审开关
+  bool canEvaluate = 23;
+  // 评审开始
+  int64 evaluationStart = 24;
+  // 评审截止
+  int64 evaluationEnd = 25;
+  // 评分结构版本
+  string evaluationSchemaVersionID = 26;
+  // 辅助评审智能体
+  string agentID = 27;
+  // 评审说明
+  string evaluationInstructions = 28;
+  // 最早发布结果时间
+  int64 resultTime = 29;
+  // 本人可见得分
+  bool showScore = 30;
+  // 公示已发布结果
+  bool publicResults = 31;
+  // 多语言地点
+  google.protobuf.Struct placeI18n = 32;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 内容
+  optional string content = 216;
+  // 简介
+  optional string summary = 217;
+  // 封面
+  optional string cover = 218;
+  // 标题
+  string title = 219;
+  // 附件
+  repeated api.apicommon.FileAttachment attachments = 223;
+  // 资源内单调递增修订号
+  int64 revision = 239;
+  // 版本生命周期
+  string status = 240;
+  // 完整 payload 规范化 SHA-256
+  string contentHash = 241;
+  // 发布时间
+  optional int64 publishedTime = 242;
+  // 国际化内容
+  optional string contentLocal = 301;
+  // 国际化简介
+  optional string summaryLocal = 302;
+  // 国际化封面
+  optional string coverLocal = 303;
+  // 国际化标题
+  string titleLocal = 304;
+  // 国际化附件
+  repeated api.apicommon.FileAttachment attachmentsLocal = 307;
+
+  // 边
+}
+
+message ActivityVersionPortalMultiReply {
+  repeated ActivityVersionPortalDetailReply data = 1;
+}
+
+message ActivityVersionPortalRowsItem {
+  // ID
+  string id = 1;
+  //
+  string activityID = 2;
+  // 活动开始时间
+  int64 startDate = 3;
+  // 活动结束时间
+  int64 endDate = 4;
+  // 活动地点
+  string place = 5;
+  // 线上地址或完成后跳转
+  string jumpURL = 6;
+  // 开放报名
+  bool canSignup = 7;
+  // 报名需要登录
+  bool needLogin = 8;
+  // 报名开始
+  int64 registrationStart = 9;
+  // 报名截止
+  int64 registrationEnd = 10;
+  // 取消截止
+  int64 cancelDeadline = 11;
+  // 报名结构版本
+  string registrationSchemaVersionID = 12;
+  // 报名资格审核
+  bool requiresReview = 13;
+  // 通过名额上限零表示不限
+  int32 capacity = 14;
+  // 开启签到
+  bool canCheckin = 15;
+  // 签到开始
+  int64 checkinStart = 16;
+  // 签到截止
+  int64 checkinEnd = 17;
+  // 开放作品提交
+  bool canSubmit = 18;
+  // 投稿开始
+  int64 submissionStart = 19;
+  // 投稿截止
+  int64 submissionEnd = 20;
+  // 作品结构版本
+  string submissionSchemaVersionID = 21;
+  // 允许撤回后重新投稿
+  bool allowResubmit = 22;
+  // 评审开关
+  bool canEvaluate = 23;
+  // 评审开始
+  int64 evaluationStart = 24;
+  // 评审截止
+  int64 evaluationEnd = 25;
+  // 评分结构版本
+  string evaluationSchemaVersionID = 26;
+  // 辅助评审智能体
+  string agentID = 27;
+  // 最早发布结果时间
+  int64 resultTime = 29;
+  // 本人可见得分
+  bool showScore = 30;
+  // 公示已发布结果
+  bool publicResults = 31;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 简介
+  optional string summary = 217;
+  // 封面
+  optional string cover = 218;
+  // 标题
+  string title = 219;
+  // 资源内单调递增修订号
+  int64 revision = 239;
+  // 版本生命周期
+  string status = 240;
+  // 完整 payload 规范化 SHA-256
+  string contentHash = 241;
+  // 发布时间
+  optional int64 publishedTime = 242;
+  // 国际化简介
+  optional string summaryLocal = 302;
+  // 国际化封面
+  optional string coverLocal = 303;
+  // 国际化标题
+  string titleLocal = 304;
+
+  // 边
+}
+
+message ActivityVersionPortalRowsReply {
+  repeated ActivityVersionPortalRowsItem data = 1;
+}
+
+message ActivityVersionPortalListReply {
+  repeated ActivityVersionPortalRowsItem data = 1;
   int32 page = 2;
   int32 pageSize = 3;
   int64 count = 4;
@@ -1239,11 +1879,334 @@ message AnnouncementPortalListReply {
   int32 totalPages = 5;
 }
 
+message QueryAnnouncementReceiptPortalRequest {
+  // ID
+  optional string id = 1;
+  // 公告
+  optional string announcementID = 2;
+  // 公告版本
+  optional string announcementVersionID = 3;
+  // 首次阅读
+  optional int64 firstReadAt = 4;
+  // 明确确认
+  optional int64 confirmedAt = 5;
+  // 反馈结构版本
+  optional string schemaVersionID = 6;
+  // 反馈时间
+  optional int64 submittedAt = 8;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 公告 包含
+  repeated string announcementIDIn = 541;
+  // 公告版本 包含
+  repeated string announcementVersionIDIn = 561;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+
+  // 条数
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 偏移数
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message ListAnnouncementReceiptPortalRequest {
+  // ID
+  optional string id = 1;
+  // 公告
+  optional string announcementID = 2;
+  // 公告版本
+  optional string announcementVersionID = 3;
+  // 首次阅读
+  optional int64 firstReadAt = 4;
+  // 明确确认
+  optional int64 confirmedAt = 5;
+  // 反馈结构版本
+  optional string schemaVersionID = 6;
+  // 反馈时间
+  optional int64 submittedAt = 8;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 公告 包含
+  repeated string announcementIDIn = 541;
+  // 公告版本 包含
+  repeated string announcementVersionIDIn = 561;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+
+  // 页码
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
+  // 每页条数
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message AnnouncementReceiptPortalDetailReply {
+  // ID
+  string id = 1;
+  // 公告
+  string announcementID = 2;
+  // 公告版本
+  string announcementVersionID = 3;
+  // 首次阅读
+  optional int64 firstReadAt = 4;
+  // 明确确认
+  optional int64 confirmedAt = 5;
+  // 反馈结构版本
+  string schemaVersionID = 6;
+  // 反馈正文
+  google.protobuf.Struct content = 7;
+  // 反馈时间
+  optional int64 submittedAt = 8;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message AnnouncementReceiptPortalMultiReply {
+  repeated AnnouncementReceiptPortalDetailReply data = 1;
+}
+
+message AnnouncementReceiptPortalRowsItem {
+  // ID
+  string id = 1;
+  // 公告
+  string announcementID = 2;
+  // 公告版本
+  string announcementVersionID = 3;
+  // 首次阅读
+  optional int64 firstReadAt = 4;
+  // 明确确认
+  optional int64 confirmedAt = 5;
+  // 反馈结构版本
+  string schemaVersionID = 6;
+  // 反馈时间
+  optional int64 submittedAt = 8;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message AnnouncementReceiptPortalRowsReply {
+  repeated AnnouncementReceiptPortalRowsItem data = 1;
+}
+
+message AnnouncementReceiptPortalListReply {
+  repeated AnnouncementReceiptPortalRowsItem data = 1;
+  int32 page = 2;
+  int32 pageSize = 3;
+  int64 count = 4;
+  int32 totalPages = 5;
+}
+
+message QueryAnnouncementRecipientPortalRequest {
+  // ID
+  optional string id = 1;
+  // 公告
+  optional string announcementID = 2;
+  // 公告版本
+  optional string announcementVersionID = 3;
+  // 来源部门
+  optional string departmentID = 4;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 公告 包含
+  repeated string announcementIDIn = 541;
+  // 公告版本 包含
+  repeated string announcementVersionIDIn = 561;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+
+  // 条数
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 偏移数
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message ListAnnouncementRecipientPortalRequest {
+  // ID
+  optional string id = 1;
+  // 公告
+  optional string announcementID = 2;
+  // 公告版本
+  optional string announcementVersionID = 3;
+  // 来源部门
+  optional string departmentID = 4;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 公告 包含
+  repeated string announcementIDIn = 541;
+  // 公告版本 包含
+  repeated string announcementVersionIDIn = 561;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+
+  // 页码
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
+  // 每页条数
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message AnnouncementRecipientPortalDetailReply {
+  // ID
+  string id = 1;
+  // 公告
+  string announcementID = 2;
+  // 公告版本
+  string announcementVersionID = 3;
+  // 来源部门
+  string departmentID = 4;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message AnnouncementRecipientPortalMultiReply {
+  repeated AnnouncementRecipientPortalDetailReply data = 1;
+}
+
+message AnnouncementRecipientPortalListReply {
+  repeated AnnouncementRecipientPortalDetailReply data = 1;
+  int32 page = 2;
+  int32 pageSize = 3;
+  int64 count = 4;
+  int32 totalPages = 5;
+}
+
 message QueryAnnouncementVersionPortalRequest {
   // ID
   optional string id = 1;
   //
   optional string announcementID = 2;
+  // 阅读确认或反馈
+  optional string receiptMode = 3;
+  // 反馈结构版本
+  optional string feedbackSchemaVersionID = 4;
+  // 回执截止时间
+  optional int64 feedbackDeadline = 5;
+  // 接收部门
+  repeated string departmentIDs = 6;
+  // 固定应收名单
+  optional bool trackRecipients = 7;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
@@ -1277,6 +2240,8 @@ message QueryAnnouncementVersionPortalRequest {
   repeated string idNotIn = 522;
   //  包含
   repeated string announcementIDIn = 541;
+  // 接收部门 包含且
+  repeated string departmentIDsAnd = 629;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -1344,6 +2309,16 @@ message ListAnnouncementVersionPortalRequest {
   optional string id = 1;
   //
   optional string announcementID = 2;
+  // 阅读确认或反馈
+  optional string receiptMode = 3;
+  // 反馈结构版本
+  optional string feedbackSchemaVersionID = 4;
+  // 回执截止时间
+  optional int64 feedbackDeadline = 5;
+  // 接收部门
+  repeated string departmentIDs = 6;
+  // 固定应收名单
+  optional bool trackRecipients = 7;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
@@ -1377,6 +2352,8 @@ message ListAnnouncementVersionPortalRequest {
   repeated string idNotIn = 522;
   //  包含
   repeated string announcementIDIn = 541;
+  // 接收部门 包含且
+  repeated string departmentIDsAnd = 629;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -1444,6 +2421,16 @@ message AnnouncementVersionPortalDetailReply {
   string id = 1;
   //
   string announcementID = 2;
+  // 阅读确认或反馈
+  string receiptMode = 3;
+  // 反馈结构版本
+  string feedbackSchemaVersionID = 4;
+  // 回执截止时间
+  int64 feedbackDeadline = 5;
+  // 接收部门
+  repeated string departmentIDs = 6;
+  // 固定应收名单
+  bool trackRecipients = 7;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -1481,6 +2468,16 @@ message AnnouncementVersionPortalRowsItem {
   string id = 1;
   //
   string announcementID = 2;
+  // 阅读确认或反馈
+  string receiptMode = 3;
+  // 反馈结构版本
+  string feedbackSchemaVersionID = 4;
+  // 回执截止时间
+  int64 feedbackDeadline = 5;
+  // 接收部门
+  repeated string departmentIDs = 6;
+  // 固定应收名单
+  bool trackRecipients = 7;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -1507,6 +2504,706 @@ message AnnouncementVersionPortalRowsReply {
 
 message AnnouncementVersionPortalListReply {
   repeated AnnouncementVersionPortalRowsItem data = 1;
+  int32 page = 2;
+  int32 pageSize = 3;
+  int64 count = 4;
+  int32 totalPages = 5;
+}
+
+message AddCollectionPortalRequest {
+  // [必填] 收集名称
+  string name = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_len: 255}
+  ];
+  // 开始日期
+  optional int64 startDate = 3;
+  // 结束日期
+  optional int64 endDate = 4;
+  // 填写时使用的运营 Schema 发布版本
+  optional string schemaVersionID = 5 [(buf.validate.field).string = {max_bytes: 15}];
+  // 允许提交次数 0 为不限制
+  optional int32 submitLimit = 6;
+  // 提交时需要登录
+  optional bool needLogin = 7;
+  // 是否允许修改
+  optional bool allowEdit = 8;
+  // 跳转链接
+  optional string jumpURL = 9 [(buf.validate.field).string = {max_bytes: 2047}];
+  // 是否允许本人撤回
+  optional bool allowWithdraw = 10;
+  // 本人修改截止时间
+  optional int64 editDeadline = 11;
+  // 扩展信息
+  google.protobuf.Struct extra = 215;
+  // 简介
+  optional string summary = 217;
+  // 封面
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
+  // [必填] 标题
+  string title = 219 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {max_len: 511}
+  ];
+  // 附件
+  repeated api.apicommon.FileAttachment attachments = 223;
+  // 租户可见范围 取值:internal,cross,public,none
+  optional string visibilityScope = 231 [(buf.validate.field).string = {
+    in: [
+      "internal",
+      "cross",
+      "public",
+      "none"
+    ]
+  }];
+  // 可见租户
+  repeated string visibleTenants = 232 [(buf.validate.field).repeated = {
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 63
+        pattern: "^[!-~]([ -~]*[!-~])?$"
+      }
+    }
+  }];
+}
+
+message BatchAddCollectionPortalRequest {
+  repeated AddCollectionPortalRequest data = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 100
+  }];
+}
+
+message EditCollectionPortalRequest {
+  // ID
+  string id = 1;
+  // 收集名称
+  optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
+  // 开始日期
+  optional int64 startDate = 3;
+  // 结束日期
+  optional int64 endDate = 4;
+  // 填写时使用的运营 Schema 发布版本
+  optional string schemaVersionID = 5 [(buf.validate.field).string = {max_bytes: 15}];
+  // 允许提交次数 0 为不限制
+  optional int32 submitLimit = 6;
+  // 提交时需要登录
+  optional bool needLogin = 7;
+  // 是否允许修改
+  optional bool allowEdit = 8;
+  // 跳转链接
+  optional string jumpURL = 9 [(buf.validate.field).string = {max_bytes: 2047}];
+  // 是否允许本人撤回
+  optional bool allowWithdraw = 10;
+  // 本人修改截止时间
+  optional int64 editDeadline = 11;
+  // 扩展信息
+  google.protobuf.Struct extra = 215;
+  // 简介
+  optional string summary = 217;
+  // 封面
+  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
+  // 标题
+  optional string title = 219 [(buf.validate.field).string = {max_len: 511}];
+  // 附件
+  repeated api.apicommon.FileAttachment attachments = 223;
+  // 附件 为空时忽略更新
+  bool attachmentsIgnoreUpdateIfEmpty = 4961;
+  // 租户可见范围 取值:internal,cross,public,none
+  optional string visibilityScope = 231 [(buf.validate.field).string = {
+    in: [
+      "internal",
+      "cross",
+      "public",
+      "none"
+    ]
+  }];
+  // 可见租户
+  repeated string visibleTenants = 232 [(buf.validate.field).repeated = {
+    items: {
+      string: {
+        min_bytes: 1
+        max_bytes: 63
+        pattern: "^[!-~]([ -~]*[!-~])?$"
+      }
+    }
+  }];
+  // 可见租户 为空时忽略更新
+  bool visibleTenantsIgnoreUpdateIfEmpty = 5141;
+}
+
+message BatchEditCollectionPortalRequest {
+  repeated EditCollectionPortalRequest data = 1 [(buf.validate.field).repeated = {
+    min_items: 1
+    max_items: 100
+  }];
+}
+
+message QueryCollectionPortalRequest {
+  // ID
+  optional string id = 1;
+  // 收集名称
+  optional string name = 2;
+  // 开始日期
+  optional int64 startDate = 3;
+  // 结束日期
+  optional int64 endDate = 4;
+  // 填写时使用的运营 Schema 发布版本
+  optional string schemaVersionID = 5;
+  // 允许提交次数 0 为不限制
+  optional int32 submitLimit = 6;
+  // 提交时需要登录
+  optional bool needLogin = 7;
+  // 是否允许修改
+  optional bool allowEdit = 8;
+  // 跳转链接
+  optional string jumpURL = 9;
+  // 是否允许本人撤回
+  optional bool allowWithdraw = 10;
+  // 本人修改截止时间
+  optional int64 editDeadline = 11;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 标题
+  optional string title = 219;
+  // 租户可见范围 取值:internal,cross,public,none
+  optional string visibilityScope = 231 [(buf.validate.field).string = {
+    in: [
+      "internal",
+      "cross",
+      "public",
+      "none"
+    ]
+  }];
+  // 可见租户
+  repeated string visibleTenants = 232;
+  // 成员门户动作准入模式 取值:none,public,internal,identity
+  optional string memberScope = 251 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "public",
+      "internal",
+      "identity"
+    ]
+  }];
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252;
+  // 国际化标题
+  optional string titleLocal = 304;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 开始日期 大于
+  optional int64 startDateGt = 563;
+  // 开始日期 大于等于
+  optional int64 startDateGte = 564;
+  // 开始日期 小于
+  optional int64 startDateLt = 565;
+  // 开始日期 小于等于
+  optional int64 startDateLte = 566;
+  // 结束日期 大于
+  optional int64 endDateGt = 583;
+  // 结束日期 大于等于
+  optional int64 endDateGte = 584;
+  // 结束日期 小于
+  optional int64 endDateLt = 585;
+  // 结束日期 小于等于
+  optional int64 endDateLte = 586;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+  // 标题 模糊匹配
+  optional string titleLike = 4887;
+  // 标题 模糊不匹配
+  optional string titleNotLike = 4888;
+  // 租户可见范围 包含 单项取值:internal,cross,public,none
+  repeated string visibilityScopeIn = 5121;
+  // 租户可见范围 不包含 单项取值:internal,cross,public,none
+  repeated string visibilityScopeNotIn = 5122;
+  // 可见租户 包含且
+  repeated string visibleTenantsAnd = 5149;
+  // 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
+  repeated string memberScopeIn = 5521;
+  // 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
+  repeated string memberScopeNotIn = 5522;
+  // 允许的成员当前身份代码 包含且
+  repeated string identityCodesAnd = 5549;
+  // 国际化标题 模糊匹配
+  string titleLocalLike = 6587;
+  // 国际化标题 模糊不匹配
+  string titleLocalNotLike = 6588;
+
+  // 条数
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 偏移数
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message ListCollectionPortalRequest {
+  // ID
+  optional string id = 1;
+  // 收集名称
+  optional string name = 2;
+  // 开始日期
+  optional int64 startDate = 3;
+  // 结束日期
+  optional int64 endDate = 4;
+  // 填写时使用的运营 Schema 发布版本
+  optional string schemaVersionID = 5;
+  // 允许提交次数 0 为不限制
+  optional int32 submitLimit = 6;
+  // 提交时需要登录
+  optional bool needLogin = 7;
+  // 是否允许修改
+  optional bool allowEdit = 8;
+  // 跳转链接
+  optional string jumpURL = 9;
+  // 是否允许本人撤回
+  optional bool allowWithdraw = 10;
+  // 本人修改截止时间
+  optional int64 editDeadline = 11;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+  // 标题
+  optional string title = 219;
+  // 租户可见范围 取值:internal,cross,public,none
+  optional string visibilityScope = 231 [(buf.validate.field).string = {
+    in: [
+      "internal",
+      "cross",
+      "public",
+      "none"
+    ]
+  }];
+  // 可见租户
+  repeated string visibleTenants = 232;
+  // 成员门户动作准入模式 取值:none,public,internal,identity
+  optional string memberScope = 251 [(buf.validate.field).string = {
+    in: [
+      "none",
+      "public",
+      "internal",
+      "identity"
+    ]
+  }];
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252;
+  // 国际化标题
+  optional string titleLocal = 304;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 开始日期 大于
+  optional int64 startDateGt = 563;
+  // 开始日期 大于等于
+  optional int64 startDateGte = 564;
+  // 开始日期 小于
+  optional int64 startDateLt = 565;
+  // 开始日期 小于等于
+  optional int64 startDateLte = 566;
+  // 结束日期 大于
+  optional int64 endDateGt = 583;
+  // 结束日期 大于等于
+  optional int64 endDateGte = 584;
+  // 结束日期 小于
+  optional int64 endDateLt = 585;
+  // 结束日期 小于等于
+  optional int64 endDateLte = 586;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+  // 标题 模糊匹配
+  optional string titleLike = 4887;
+  // 标题 模糊不匹配
+  optional string titleNotLike = 4888;
+  // 租户可见范围 包含 单项取值:internal,cross,public,none
+  repeated string visibilityScopeIn = 5121;
+  // 租户可见范围 不包含 单项取值:internal,cross,public,none
+  repeated string visibilityScopeNotIn = 5122;
+  // 可见租户 包含且
+  repeated string visibleTenantsAnd = 5149;
+  // 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
+  repeated string memberScopeIn = 5521;
+  // 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
+  repeated string memberScopeNotIn = 5522;
+  // 允许的成员当前身份代码 包含且
+  repeated string identityCodesAnd = 5549;
+  // 国际化标题 模糊匹配
+  string titleLocalLike = 6587;
+  // 国际化标题 模糊不匹配
+  string titleLocalNotLike = 6588;
+
+  // 页码
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
+  // 每页条数
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message CollectionPortalDetailReply {
+  // ID
+  string id = 1;
+  // 收集名称
+  string name = 2;
+  // 开始日期
+  optional int64 startDate = 3;
+  // 结束日期
+  optional int64 endDate = 4;
+  // 填写时使用的运营 Schema 发布版本
+  optional string schemaVersionID = 5;
+  // 允许提交次数 0 为不限制
+  optional int32 submitLimit = 6;
+  // 提交时需要登录
+  optional bool needLogin = 7;
+  // 是否允许修改
+  optional bool allowEdit = 8;
+  // 跳转链接
+  optional string jumpURL = 9;
+  // 是否允许本人撤回
+  optional bool allowWithdraw = 10;
+  // 本人修改截止时间
+  optional int64 editDeadline = 11;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 扩展信息
+  google.protobuf.Struct extra = 215;
+  // 简介
+  optional string summary = 217;
+  // 封面
+  optional string cover = 218;
+  // 标题
+  string title = 219;
+  // 附件
+  repeated api.apicommon.FileAttachment attachments = 223;
+  // 租户可见范围
+  optional string visibilityScope = 231;
+  // 可见租户
+  repeated string visibleTenants = 232;
+  // 成员门户动作准入模式
+  optional string memberScope = 251;
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252;
+  // 国际化扩展信息
+  google.protobuf.Struct extraLocal = 300;
+  // 国际化简介
+  optional string summaryLocal = 302;
+  // 国际化封面
+  optional string coverLocal = 303;
+  // 国际化标题
+  string titleLocal = 304;
+  // 国际化附件
+  repeated api.apicommon.FileAttachment attachmentsLocal = 307;
+  // 当前是否开放参与
+  optional bool accepting = 33;
+
+  // 边
+
+  // 参与时使用的版本
+  SchemaVersionPortalDetailReply schemaVersion = 32;
+}
+
+message CollectionPortalMultiReply {
+  repeated CollectionPortalDetailReply data = 1;
+}
+
+message CollectionPortalRowsItem {
+  // ID
+  string id = 1;
+  // 收集名称
+  string name = 2;
+  // 开始日期
+  optional int64 startDate = 3;
+  // 结束日期
+  optional int64 endDate = 4;
+  // 填写时使用的运营 Schema 发布版本
+  optional string schemaVersionID = 5;
+  // 允许提交次数 0 为不限制
+  optional int32 submitLimit = 6;
+  // 提交时需要登录
+  optional bool needLogin = 7;
+  // 是否允许修改
+  optional bool allowEdit = 8;
+  // 跳转链接
+  optional string jumpURL = 9;
+  // 是否允许本人撤回
+  optional bool allowWithdraw = 10;
+  // 本人修改截止时间
+  optional int64 editDeadline = 11;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 扩展信息
+  google.protobuf.Struct extra = 215;
+  // 简介
+  optional string summary = 217;
+  // 封面
+  optional string cover = 218;
+  // 标题
+  string title = 219;
+  // 租户可见范围
+  optional string visibilityScope = 231;
+  // 可见租户
+  repeated string visibleTenants = 232;
+  // 成员门户动作准入模式
+  optional string memberScope = 251;
+  // 允许的成员当前身份代码
+  repeated string identityCodes = 252;
+  // 国际化扩展信息
+  google.protobuf.Struct extraLocal = 300;
+  // 国际化简介
+  optional string summaryLocal = 302;
+  // 国际化封面
+  optional string coverLocal = 303;
+  // 国际化标题
+  string titleLocal = 304;
+
+  // 边
+}
+
+message CollectionPortalRowsReply {
+  repeated CollectionPortalRowsItem data = 1;
+}
+
+message CollectionPortalListReply {
+  repeated CollectionPortalRowsItem data = 1;
+  int32 page = 2;
+  int32 pageSize = 3;
+  int64 count = 4;
+  int32 totalPages = 5;
+}
+
+message QueryCollectionSubmissionPortalRequest {
+  // ID
+  optional string id = 1;
+  // 收集配置ID
+  optional string collectionID = 2;
+  // 提交时的运营 Schema 版本
+  optional string schemaVersionID = 5;
+  // 提交时的成员身份代码
+  optional string identityCode = 6;
+  // 已提交或已撤回
+  optional string status = 7;
+  // 答卷修订号
+  optional int64 revision = 8;
+  // 撤回时间
+  optional int64 withdrawnAt = 9;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 收集配置ID 包含
+  repeated string collectionIDIn = 541;
+  // 收集配置ID 不包含
+  repeated string collectionIDNotIn = 542;
+  // 已提交或已撤回 包含
+  repeated string statusIn = 641;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+
+  // 条数
+  optional int32 limit = 101 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 偏移数
+  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message ListCollectionSubmissionPortalRequest {
+  // ID
+  optional string id = 1;
+  // 收集配置ID
+  optional string collectionID = 2;
+  // 提交时的运营 Schema 版本
+  optional string schemaVersionID = 5;
+  // 提交时的成员身份代码
+  optional string identityCode = 6;
+  // 已提交或已撤回
+  optional string status = 7;
+  // 答卷修订号
+  optional int64 revision = 8;
+  // 撤回时间
+  optional int64 withdrawnAt = 9;
+  // 创建时间
+  optional int64 createTime = 201;
+  // 更新时间
+  optional int64 updateTime = 202;
+
+  // ID 不等于
+  optional string idNot = 520;
+  // ID 包含
+  repeated string idIn = 521;
+  // ID 不包含
+  repeated string idNotIn = 522;
+  // 收集配置ID 包含
+  repeated string collectionIDIn = 541;
+  // 收集配置ID 不包含
+  repeated string collectionIDNotIn = 542;
+  // 已提交或已撤回 包含
+  repeated string statusIn = 641;
+  // 创建时间 大于
+  optional int64 createTimeGt = 4523;
+  // 创建时间 大于等于
+  optional int64 createTimeGte = 4524;
+  // 创建时间 小于
+  optional int64 createTimeLt = 4525;
+  // 创建时间 小于等于
+  optional int64 createTimeLte = 4526;
+  // 更新时间 大于
+  optional int64 updateTimeGt = 4543;
+  // 更新时间 大于等于
+  optional int64 updateTimeGte = 4544;
+  // 更新时间 小于
+  optional int64 updateTimeLt = 4545;
+  // 更新时间 小于等于
+  optional int64 updateTimeLte = 4546;
+
+  // 页码
+  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
+  // 每页条数
+  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // 排序
+  repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message CollectionSubmissionPortalDetailReply {
+  // ID
+  string id = 1;
+  // 收集配置ID
+  string collectionID = 2;
+  // 答卷内容
+  google.protobuf.Struct content = 4;
+  // 提交时的运营 Schema 版本
+  string schemaVersionID = 5;
+  // 提交时的成员身份代码
+  optional string identityCode = 6;
+  // 已提交或已撤回
+  string status = 7;
+  // 答卷修订号
+  int64 revision = 8;
+  // 撤回时间
+  optional int64 withdrawnAt = 9;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+
+  // 提交时的版本
+  SchemaVersionPortalDetailReply schemaVersion = 31;
+}
+
+message CollectionSubmissionPortalMultiReply {
+  repeated CollectionSubmissionPortalDetailReply data = 1;
+}
+
+message CollectionSubmissionPortalRowsItem {
+  // ID
+  string id = 1;
+  // 收集配置ID
+  string collectionID = 2;
+  // 提交时的运营 Schema 版本
+  string schemaVersionID = 5;
+  // 提交时的成员身份代码
+  optional string identityCode = 6;
+  // 已提交或已撤回
+  string status = 7;
+  // 答卷修订号
+  int64 revision = 8;
+  // 撤回时间
+  optional int64 withdrawnAt = 9;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message CollectionSubmissionPortalRowsReply {
+  repeated CollectionSubmissionPortalRowsItem data = 1;
+}
+
+message CollectionSubmissionPortalListReply {
+  repeated CollectionSubmissionPortalRowsItem data = 1;
   int32 page = 2;
   int32 pageSize = 3;
   int64 count = 4;
@@ -1645,504 +3342,56 @@ message DataSchemaPortalListReply {
   int32 totalPages = 5;
 }
 
-message AddFormConfPortalRequest {
-  // [必填] 收集名称
-  string name = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 255}
-  ];
-  // 开始日期
-  optional int64 startDate = 3;
-  // 结束日期
-  optional int64 endDate = 4;
-  // 填写时使用的运营 Schema 发布版本
-  optional string schemaVersionID = 5 [(buf.validate.field).string = {max_bytes: 15}];
-  // 允许提交次数 0 为不限制
-  optional int32 submitLimit = 6;
-  // 提交时需要登录
-  optional bool needLogin = 7;
-  // 是否允许修改
-  optional bool allowEdit = 8;
-  // 跳转链接
-  optional string jumpURL = 9 [(buf.validate.field).string = {max_bytes: 2047}];
-  // 扩展信息
-  google.protobuf.Struct extra = 215;
-  // 简介
-  optional string summary = 217;
-  // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
-  // [必填] 标题
-  string title = 219 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 511}
-  ];
-  // 附件
-  repeated api.apicommon.FileAttachment attachments = 223;
-  // 租户可见范围 取值:internal,cross,public,none
-  optional string visibilityScope = 231 [(buf.validate.field).string = {
-    in: [
-      "internal",
-      "cross",
-      "public",
-      "none"
-    ]
-  }];
-  // 可见租户
-  repeated string visibleTenants = 232 [(buf.validate.field).repeated = {
-    items: {
-      string: {
-        min_bytes: 1
-        max_bytes: 63
-        pattern: "^[!-~]([ -~]*[!-~])?$"
-      }
-    }
-  }];
-}
-
-message BatchAddFormConfPortalRequest {
-  repeated AddFormConfPortalRequest data = 1 [(buf.validate.field).repeated = {
-    min_items: 1
-    max_items: 100
-  }];
-}
-
-message EditFormConfPortalRequest {
+message OpportunityPortalDetailReply {
   // ID
   string id = 1;
-  // 收集名称
-  optional string name = 2 [(buf.validate.field).string = {max_len: 255}];
-  // 开始日期
-  optional int64 startDate = 3;
-  // 结束日期
-  optional int64 endDate = 4;
-  // 填写时使用的运营 Schema 发布版本
-  optional string schemaVersionID = 5 [(buf.validate.field).string = {max_bytes: 15}];
-  // 允许提交次数 0 为不限制
-  optional int32 submitLimit = 6;
-  // 提交时需要登录
-  optional bool needLogin = 7;
-  // 是否允许修改
-  optional bool allowEdit = 8;
-  // 跳转链接
-  optional string jumpURL = 9 [(buf.validate.field).string = {max_bytes: 2047}];
-  // 扩展信息
-  google.protobuf.Struct extra = 215;
-  // 简介
-  optional string summary = 217;
-  // 封面
-  optional string cover = 218 [(buf.validate.field).string = {max_bytes: 2047}];
-  // 标题
-  optional string title = 219 [(buf.validate.field).string = {max_len: 511}];
-  // 附件
-  repeated api.apicommon.FileAttachment attachments = 223;
-  // 附件 为空时忽略更新
-  bool attachmentsIgnoreUpdateIfEmpty = 4961;
-  // 租户可见范围 取值:internal,cross,public,none
-  optional string visibilityScope = 231 [(buf.validate.field).string = {
-    in: [
-      "internal",
-      "cross",
-      "public",
-      "none"
-    ]
-  }];
-  // 可见租户
-  repeated string visibleTenants = 232 [(buf.validate.field).repeated = {
-    items: {
-      string: {
-        min_bytes: 1
-        max_bytes: 63
-        pattern: "^[!-~]([ -~]*[!-~])?$"
-      }
-    }
-  }];
-  // 可见租户 为空时忽略更新
-  bool visibleTenantsIgnoreUpdateIfEmpty = 5141;
-}
-
-message BatchEditFormConfPortalRequest {
-  repeated EditFormConfPortalRequest data = 1 [(buf.validate.field).repeated = {
-    min_items: 1
-    max_items: 100
-  }];
-}
-
-message QueryFormConfPortalRequest {
-  // ID
-  optional string id = 1;
-  // 收集名称
-  optional string name = 2;
-  // 开始日期
-  optional int64 startDate = 3;
-  // 结束日期
-  optional int64 endDate = 4;
-  // 填写时使用的运营 Schema 发布版本
-  optional string schemaVersionID = 5;
-  // 允许提交次数 0 为不限制
-  optional int32 submitLimit = 6;
-  // 提交时需要登录
-  optional bool needLogin = 7;
-  // 是否允许修改
-  optional bool allowEdit = 8;
-  // 跳转链接
-  optional string jumpURL = 9;
-  // 创建时间
-  optional int64 createTime = 201;
-  // 更新时间
-  optional int64 updateTime = 202;
-  // 标题
-  optional string title = 219;
-  // 租户可见范围 取值:internal,cross,public,none
-  optional string visibilityScope = 231 [(buf.validate.field).string = {
-    in: [
-      "internal",
-      "cross",
-      "public",
-      "none"
-    ]
-  }];
-  // 可见租户
-  repeated string visibleTenants = 232;
-  // 成员门户动作准入模式 取值:none,public,internal,identity
-  optional string memberScope = 251 [(buf.validate.field).string = {
-    in: [
-      "none",
-      "public",
-      "internal",
-      "identity"
-    ]
-  }];
-  // 允许的成员当前身份代码
-  repeated string identityCodes = 252;
-  // 国际化标题
-  optional string titleLocal = 304;
-
-  // ID 不等于
-  optional string idNot = 520;
-  // ID 包含
-  repeated string idIn = 521;
-  // ID 不包含
-  repeated string idNotIn = 522;
-  // 开始日期 大于
-  optional int64 startDateGt = 563;
-  // 开始日期 大于等于
-  optional int64 startDateGte = 564;
-  // 开始日期 小于
-  optional int64 startDateLt = 565;
-  // 开始日期 小于等于
-  optional int64 startDateLte = 566;
-  // 结束日期 大于
-  optional int64 endDateGt = 583;
-  // 结束日期 大于等于
-  optional int64 endDateGte = 584;
-  // 结束日期 小于
-  optional int64 endDateLt = 585;
-  // 结束日期 小于等于
-  optional int64 endDateLte = 586;
-  // 创建时间 大于
-  optional int64 createTimeGt = 4523;
-  // 创建时间 大于等于
-  optional int64 createTimeGte = 4524;
-  // 创建时间 小于
-  optional int64 createTimeLt = 4525;
-  // 创建时间 小于等于
-  optional int64 createTimeLte = 4526;
-  // 更新时间 大于
-  optional int64 updateTimeGt = 4543;
-  // 更新时间 大于等于
-  optional int64 updateTimeGte = 4544;
-  // 更新时间 小于
-  optional int64 updateTimeLt = 4545;
-  // 更新时间 小于等于
-  optional int64 updateTimeLte = 4546;
-  // 标题 模糊匹配
-  optional string titleLike = 4887;
-  // 标题 模糊不匹配
-  optional string titleNotLike = 4888;
-  // 租户可见范围 包含 单项取值:internal,cross,public,none
-  repeated string visibilityScopeIn = 5121;
-  // 租户可见范围 不包含 单项取值:internal,cross,public,none
-  repeated string visibilityScopeNotIn = 5122;
-  // 可见租户 包含且
-  repeated string visibleTenantsAnd = 5149;
-  // 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
-  repeated string memberScopeIn = 5521;
-  // 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
-  repeated string memberScopeNotIn = 5522;
-  // 允许的成员当前身份代码 包含且
-  repeated string identityCodesAnd = 5549;
-  // 国际化标题 模糊匹配
-  string titleLocalLike = 6587;
-  // 国际化标题 模糊不匹配
-  string titleLocalNotLike = 6588;
-
-  // 条数
-  optional int32 limit = 101 [(buf.validate.field).int32 = {
-    gte: 1
-    lte: 1000
-  }];
-  // 偏移数
-  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
-  // 排序
-  repeated api.apicommon.SortOrder sortOrder = 105;
-}
-
-message ListFormConfPortalRequest {
-  // ID
-  optional string id = 1;
-  // 收集名称
-  optional string name = 2;
-  // 开始日期
-  optional int64 startDate = 3;
-  // 结束日期
-  optional int64 endDate = 4;
-  // 填写时使用的运营 Schema 发布版本
-  optional string schemaVersionID = 5;
-  // 允许提交次数 0 为不限制
-  optional int32 submitLimit = 6;
-  // 提交时需要登录
-  optional bool needLogin = 7;
-  // 是否允许修改
-  optional bool allowEdit = 8;
-  // 跳转链接
-  optional string jumpURL = 9;
-  // 创建时间
-  optional int64 createTime = 201;
-  // 更新时间
-  optional int64 updateTime = 202;
-  // 标题
-  optional string title = 219;
-  // 租户可见范围 取值:internal,cross,public,none
-  optional string visibilityScope = 231 [(buf.validate.field).string = {
-    in: [
-      "internal",
-      "cross",
-      "public",
-      "none"
-    ]
-  }];
-  // 可见租户
-  repeated string visibleTenants = 232;
-  // 成员门户动作准入模式 取值:none,public,internal,identity
-  optional string memberScope = 251 [(buf.validate.field).string = {
-    in: [
-      "none",
-      "public",
-      "internal",
-      "identity"
-    ]
-  }];
-  // 允许的成员当前身份代码
-  repeated string identityCodes = 252;
-  // 国际化标题
-  optional string titleLocal = 304;
-
-  // ID 不等于
-  optional string idNot = 520;
-  // ID 包含
-  repeated string idIn = 521;
-  // ID 不包含
-  repeated string idNotIn = 522;
-  // 开始日期 大于
-  optional int64 startDateGt = 563;
-  // 开始日期 大于等于
-  optional int64 startDateGte = 564;
-  // 开始日期 小于
-  optional int64 startDateLt = 565;
-  // 开始日期 小于等于
-  optional int64 startDateLte = 566;
-  // 结束日期 大于
-  optional int64 endDateGt = 583;
-  // 结束日期 大于等于
-  optional int64 endDateGte = 584;
-  // 结束日期 小于
-  optional int64 endDateLt = 585;
-  // 结束日期 小于等于
-  optional int64 endDateLte = 586;
-  // 创建时间 大于
-  optional int64 createTimeGt = 4523;
-  // 创建时间 大于等于
-  optional int64 createTimeGte = 4524;
-  // 创建时间 小于
-  optional int64 createTimeLt = 4525;
-  // 创建时间 小于等于
-  optional int64 createTimeLte = 4526;
-  // 更新时间 大于
-  optional int64 updateTimeGt = 4543;
-  // 更新时间 大于等于
-  optional int64 updateTimeGte = 4544;
-  // 更新时间 小于
-  optional int64 updateTimeLt = 4545;
-  // 更新时间 小于等于
-  optional int64 updateTimeLte = 4546;
-  // 标题 模糊匹配
-  optional string titleLike = 4887;
-  // 标题 模糊不匹配
-  optional string titleNotLike = 4888;
-  // 租户可见范围 包含 单项取值:internal,cross,public,none
-  repeated string visibilityScopeIn = 5121;
-  // 租户可见范围 不包含 单项取值:internal,cross,public,none
-  repeated string visibilityScopeNotIn = 5122;
-  // 可见租户 包含且
-  repeated string visibleTenantsAnd = 5149;
-  // 成员门户动作准入模式 包含 单项取值:none,public,internal,identity
-  repeated string memberScopeIn = 5521;
-  // 成员门户动作准入模式 不包含 单项取值:none,public,internal,identity
-  repeated string memberScopeNotIn = 5522;
-  // 允许的成员当前身份代码 包含且
-  repeated string identityCodesAnd = 5549;
-  // 国际化标题 模糊匹配
-  string titleLocalLike = 6587;
-  // 国际化标题 模糊不匹配
-  string titleLocalNotLike = 6588;
-
-  // 页码
-  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
-  // 每页条数
-  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
-    gte: 1
-    lte: 1000
-  }];
-  // 排序
-  repeated api.apicommon.SortOrder sortOrder = 105;
-}
-
-message FormConfPortalDetailReply {
-  // ID
-  string id = 1;
-  // 收集名称
-  string name = 2;
-  // 开始日期
-  optional int64 startDate = 3;
-  // 结束日期
-  optional int64 endDate = 4;
-  // 填写时使用的运营 Schema 发布版本
-  optional string schemaVersionID = 5;
-  // 允许提交次数 0 为不限制
-  optional int32 submitLimit = 6;
-  // 提交时需要登录
-  optional bool needLogin = 7;
-  // 是否允许修改
-  optional bool allowEdit = 8;
-  // 跳转链接
-  optional string jumpURL = 9;
+  // 当前草稿版本 ID
+  optional string draftVersionID = 2;
+  // 当前发布版本 ID
+  optional string publishedVersionID = 3;
+  // 业务负责人
+  string ownerStaffID = 5;
+  // 停止招募
+  bool closed = 6;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
   int64 updateTime = 202;
-  // 扩展信息
-  google.protobuf.Struct extra = 215;
-  // 简介
-  optional string summary = 217;
-  // 封面
-  optional string cover = 218;
-  // 标题
-  string title = 219;
-  // 附件
-  repeated api.apicommon.FileAttachment attachments = 223;
   // 租户可见范围
   optional string visibilityScope = 231;
   // 可见租户
   repeated string visibleTenants = 232;
-  // 成员门户动作准入模式
-  optional string memberScope = 251;
-  // 允许的成员当前身份代码
-  repeated string identityCodes = 252;
-  // 国际化扩展信息
-  google.protobuf.Struct extraLocal = 300;
-  // 国际化简介
-  optional string summaryLocal = 302;
-  // 国际化封面
-  optional string coverLocal = 303;
-  // 国际化标题
-  string titleLocal = 304;
-  // 国际化附件
-  repeated api.apicommon.FileAttachment attachmentsLocal = 307;
-  // 当前是否开放参与
-  optional bool accepting = 33;
-
-  // 边
-
-  // 参与时使用的版本
-  SchemaVersionPortalDetailReply schemaVersion = 32;
-}
-
-message FormConfPortalMultiReply {
-  repeated FormConfPortalDetailReply data = 1;
-}
-
-message FormConfPortalRowsItem {
-  // ID
-  string id = 1;
-  // 收集名称
-  string name = 2;
-  // 开始日期
-  optional int64 startDate = 3;
-  // 结束日期
-  optional int64 endDate = 4;
-  // 填写时使用的运营 Schema 发布版本
-  optional string schemaVersionID = 5;
-  // 允许提交次数 0 为不限制
-  optional int32 submitLimit = 6;
-  // 提交时需要登录
-  optional bool needLogin = 7;
-  // 是否允许修改
-  optional bool allowEdit = 8;
-  // 跳转链接
-  optional string jumpURL = 9;
-  // 创建时间
-  int64 createTime = 201;
-  // 更新时间
-  int64 updateTime = 202;
-  // 扩展信息
-  google.protobuf.Struct extra = 215;
-  // 简介
-  optional string summary = 217;
-  // 封面
-  optional string cover = 218;
-  // 标题
-  string title = 219;
-  // 租户可见范围
-  optional string visibilityScope = 231;
-  // 可见租户
-  repeated string visibleTenants = 232;
-  // 成员门户动作准入模式
-  optional string memberScope = 251;
-  // 允许的成员当前身份代码
-  repeated string identityCodes = 252;
-  // 国际化扩展信息
-  google.protobuf.Struct extraLocal = 300;
-  // 国际化简介
-  optional string summaryLocal = 302;
-  // 国际化封面
-  optional string coverLocal = 303;
-  // 国际化标题
-  string titleLocal = 304;
 
   // 边
 }
 
-message FormConfPortalRowsReply {
-  repeated FormConfPortalRowsItem data = 1;
+message OpportunityPortalMultiReply {
+  repeated OpportunityPortalDetailReply data = 1;
 }
 
-message FormConfPortalListReply {
-  repeated FormConfPortalRowsItem data = 1;
+message OpportunityPortalListReply {
+  repeated OpportunityPortalDetailReply data = 1;
   int32 page = 2;
   int32 pageSize = 3;
   int64 count = 4;
   int32 totalPages = 5;
 }
 
-message QueryFormDataPortalRequest {
+message QueryOpportunityInterestPortalRequest {
   // ID
   optional string id = 1;
-  // 收集配置ID
-  optional string formID = 2;
-  // 提交时的运营 Schema 版本
-  optional string schemaVersionID = 5;
-  // 提交时的成员身份代码
-  optional string identityCode = 6;
+  // 合作机会
+  optional string opportunityID = 2;
+  // 合作版本
+  optional string opportunityVersionID = 3;
+  // 意向结构版本
+  optional string schemaVersionID = 4;
+  // 意向状态
+  optional string status = 6;
+  // 处理员工
+  optional string processedBy = 7;
+  // 处理时间
+  optional int64 processedAt = 8;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
@@ -2154,10 +3403,10 @@ message QueryFormDataPortalRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
-  // 收集配置ID 包含
-  repeated string formIDIn = 541;
-  // 收集配置ID 不包含
-  repeated string formIDNotIn = 542;
+  // 合作机会 包含
+  repeated string opportunityIDIn = 541;
+  // 合作版本 包含
+  repeated string opportunityVersionIDIn = 561;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -2186,15 +3435,21 @@ message QueryFormDataPortalRequest {
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
-message ListFormDataPortalRequest {
+message ListOpportunityInterestPortalRequest {
   // ID
   optional string id = 1;
-  // 收集配置ID
-  optional string formID = 2;
-  // 提交时的运营 Schema 版本
-  optional string schemaVersionID = 5;
-  // 提交时的成员身份代码
-  optional string identityCode = 6;
+  // 合作机会
+  optional string opportunityID = 2;
+  // 合作版本
+  optional string opportunityVersionID = 3;
+  // 意向结构版本
+  optional string schemaVersionID = 4;
+  // 意向状态
+  optional string status = 6;
+  // 处理员工
+  optional string processedBy = 7;
+  // 处理时间
+  optional int64 processedAt = 8;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
@@ -2206,10 +3461,10 @@ message ListFormDataPortalRequest {
   repeated string idIn = 521;
   // ID 不包含
   repeated string idNotIn = 522;
-  // 收集配置ID 包含
-  repeated string formIDIn = 541;
-  // 收集配置ID 不包含
-  repeated string formIDNotIn = 542;
+  // 合作机会 包含
+  repeated string opportunityIDIn = 541;
+  // 合作版本 包含
+  repeated string opportunityVersionIDIn = 561;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
   // 创建时间 大于等于
@@ -2238,41 +3493,23 @@ message ListFormDataPortalRequest {
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
-message FormDataPortalDetailReply {
+message OpportunityInterestPortalDetailReply {
   // ID
   string id = 1;
-  // 收集配置ID
-  string formID = 2;
-  // 答卷内容
-  google.protobuf.Struct content = 4;
-  // 提交时的运营 Schema 版本
-  string schemaVersionID = 5;
-  // 提交时的成员身份代码
-  optional string identityCode = 6;
-  // 创建时间
-  int64 createTime = 201;
-  // 更新时间
-  int64 updateTime = 202;
-
-  // 边
-
-  // 提交时的版本
-  SchemaVersionPortalDetailReply schemaVersion = 31;
-}
-
-message FormDataPortalMultiReply {
-  repeated FormDataPortalDetailReply data = 1;
-}
-
-message FormDataPortalRowsItem {
-  // ID
-  string id = 1;
-  // 收集配置ID
-  string formID = 2;
-  // 提交时的运营 Schema 版本
-  string schemaVersionID = 5;
-  // 提交时的成员身份代码
-  optional string identityCode = 6;
+  // 合作机会
+  string opportunityID = 2;
+  // 合作版本
+  string opportunityVersionID = 3;
+  // 意向结构版本
+  string schemaVersionID = 4;
+  // 意向资料
+  google.protobuf.Struct content = 5;
+  // 意向状态
+  string status = 6;
+  // 处理员工
+  string processedBy = 7;
+  // 处理时间
+  optional int64 processedAt = 8;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -2281,12 +3518,141 @@ message FormDataPortalRowsItem {
   // 边
 }
 
-message FormDataPortalRowsReply {
-  repeated FormDataPortalRowsItem data = 1;
+message OpportunityInterestPortalMultiReply {
+  repeated OpportunityInterestPortalDetailReply data = 1;
 }
 
-message FormDataPortalListReply {
-  repeated FormDataPortalRowsItem data = 1;
+message OpportunityInterestPortalRowsItem {
+  // ID
+  string id = 1;
+  // 合作机会
+  string opportunityID = 2;
+  // 合作版本
+  string opportunityVersionID = 3;
+  // 意向结构版本
+  string schemaVersionID = 4;
+  // 意向状态
+  string status = 6;
+  // 处理员工
+  string processedBy = 7;
+  // 处理时间
+  optional int64 processedAt = 8;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message OpportunityInterestPortalRowsReply {
+  repeated OpportunityInterestPortalRowsItem data = 1;
+}
+
+message OpportunityInterestPortalListReply {
+  repeated OpportunityInterestPortalRowsItem data = 1;
+  int32 page = 2;
+  int32 pageSize = 3;
+  int64 count = 4;
+  int32 totalPages = 5;
+}
+
+message OpportunityVersionPortalDetailReply {
+  // ID
+  string id = 1;
+  //
+  string opportunityID = 2;
+  // 分类编码
+  repeated string categoryCodes = 3;
+  // 招募截止
+  int64 expireTime = 4;
+  // 意向结构版本
+  string interestSchemaVersionID = 5;
+  // 地区编码
+  repeated string regionCodes = 6;
+  // 合作要求
+  string requirements = 7;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 内容
+  optional string content = 216;
+  // 封面
+  optional string cover = 218;
+  // 标题
+  string title = 219;
+  // 附件
+  repeated api.apicommon.FileAttachment attachments = 223;
+  // 资源内单调递增修订号
+  int64 revision = 239;
+  // 版本生命周期
+  string status = 240;
+  // 完整 payload 规范化 SHA-256
+  string contentHash = 241;
+  // 发布时间
+  optional int64 publishedTime = 242;
+  // 国际化内容
+  optional string contentLocal = 301;
+  // 国际化封面
+  optional string coverLocal = 303;
+  // 国际化标题
+  string titleLocal = 304;
+  // 国际化附件
+  repeated api.apicommon.FileAttachment attachmentsLocal = 307;
+
+  // 边
+}
+
+message OpportunityVersionPortalMultiReply {
+  repeated OpportunityVersionPortalDetailReply data = 1;
+}
+
+message OpportunityVersionPortalRowsItem {
+  // ID
+  string id = 1;
+  //
+  string opportunityID = 2;
+  // 分类编码
+  repeated string categoryCodes = 3;
+  // 招募截止
+  int64 expireTime = 4;
+  // 意向结构版本
+  string interestSchemaVersionID = 5;
+  // 地区编码
+  repeated string regionCodes = 6;
+  // 合作要求
+  string requirements = 7;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 封面
+  optional string cover = 218;
+  // 标题
+  string title = 219;
+  // 资源内单调递增修订号
+  int64 revision = 239;
+  // 版本生命周期
+  string status = 240;
+  // 完整 payload 规范化 SHA-256
+  string contentHash = 241;
+  // 发布时间
+  optional int64 publishedTime = 242;
+  // 国际化封面
+  optional string coverLocal = 303;
+  // 国际化标题
+  string titleLocal = 304;
+
+  // 边
+}
+
+message OpportunityVersionPortalRowsReply {
+  repeated OpportunityVersionPortalRowsItem data = 1;
+}
+
+message OpportunityVersionPortalListReply {
+  repeated OpportunityVersionPortalRowsItem data = 1;
   int32 page = 2;
   int32 pageSize = 3;
   int64 count = 4;

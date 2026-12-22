@@ -16,7 +16,7 @@ approval:
   dependencies: {base-audit: 10012, base-im: 10018, base-iam: 10006}
 operations:
   ports: {grpc: 10103, manage: 11103, portal: 12103}
-  dependencies: {base-audit: 10012, base-iam: 10006, base-stat: 10005, base-static: 10004, base-tenant: 10017, shared-member: 10114}
+  dependencies: {base-audit: 10012, base-iam: 10006, base-stat: 10005, base-static: 10004, base-tenant: 10017, shared-member: 10114, shared-approval: 10106, shared-ai: 10105}
 frontend:
   ports: {grpc: 10101, manage: 11101, portal: 12101}
   employeeListener: manage
@@ -53,3 +53,7 @@ facility:
   employeeListener: manage
   redis: true
   dependencies: {base-audit: 10012, base-iam: 10006, base-safe: 10003, base-tenant: 10017, base-device: 10020, base-static: 10004, base-rtc: 10008, shared-ai: 10105}
+assessment:
+  ports: {grpc: 10209, manage: 11209, portal: 12209}
+  employeeListener: manage
+  dependencies: {base-audit: 10012, base-tenant: 10017, base-iam: 10006, shared-member: 10114, shared-approval: 10106, base-static: 10004, shared-ai: 10105}

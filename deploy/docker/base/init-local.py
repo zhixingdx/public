@@ -248,6 +248,11 @@ def prepare_extended(folder, name):
         if name == "shared-approval":
             extra["officialTenantID"] = approval_owner
             extra["initProcesses"] = {"file": "/usr/share/oipivot/approval/processes.json"}
+        if name == "shared-assessment":
+            extra["processOwner"] = approval_owner
+            keys = ["subject", "competency"]
+            tenant = os.getenv("ASSESSMENT_METADATA_TENANT", "10000")
+            extra["metadata"] = {tenant: {"edu.assessment": {"read": keys, "write": keys, "filter": keys}}}
         if name == "shared-elearning":
             extra["ownerService"] = os.getenv("ELEARNING_OWNER_SERVICE", "edu-bff")
             extra["ticketKey"] = secrets.token_hex(32)
@@ -276,9 +281,11 @@ def prepare_extended(folder, name):
             extra["metadataSpace"] = os.getenv("STUDIO_METADATA_SPACE", "")
         if name == "rag":
             extra["runtimeCallers"] = ["shared-ai", "shared-studio"]
+        if name == "shared-member":
+            extra["allowedMemberIDCallers"] = ["shared-operations"]
         if name == "shared-ai":
             extra["tokenIssuers"] = ["shared-facility"]
-            extra["boundCallers"] = ["shared-studio"]
+            extra["boundCallers"] = ["shared-studio", "shared-operations"]
             storage_origin = os.getenv("PLATFORM_STORAGE_ORIGIN", "https://localhost:8002").rstrip("/")
             extra["publicBaseURL"] = tenant_web_origin()
             extra["officialTenantID"] = "1000"
@@ -311,7 +318,7 @@ def prepare_extended(folder, name):
                f"CREATE USER IF NOT EXISTS '{db_name}'@'%' IDENTIFIED BY '{password}';",
                f"GRANT ALL ON `{db_name}`.* TO '{db_name}'@'%';"]
         write(folder / "setup.sql", "\n".join(sql) + "\n", 0o600)
-        if name in ("wechat", "shared-member"):
+        if name in ("wechat", "shared-member", "shared-assessment"):
             write(folder / "fields.json", json.dumps({"active": "v1", "encryption": {
                 "v1": b64(secrets.token_bytes(32))}, "index": b64(secrets.token_bytes(32))}))
         if name == "shared-member":

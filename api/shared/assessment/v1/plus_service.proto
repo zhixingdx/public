@@ -1,0 +1,604 @@
+syntax = "proto3";
+package api.shared.assessment;
+
+import "google/api/annotations.proto";
+import "shared/assessment/v1/plus_message.proto";
+
+option go_package = "github.com/zhixingdx/public/api/shared/assessment/v1;assessment";
+option java_multiple_files = true;
+option java_package = "api.shared.assessment";
+service SharedAssessmentManagePlus {
+  // 创建题库
+  rpc CreateBank(CreateBankRequest) returns (BankView) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/bank/create"
+      body: "*"
+    };
+  }
+  // 查询本人获授权的题库
+  rpc ListBanks(ListBanksRequest) returns (BankPage) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/bank/list"
+      body: "*"
+    };
+  }
+  // 修改题库状态和移交管理权
+  rpc ChangeBank(ChangeBankRequest) returns (BankView) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/bank/change"
+      body: "*"
+    };
+  }
+  // 授予或收回题库动作权限
+  rpc SetBankGrant(SetBankGrantRequest) returns (AccessAck) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/bank/grant"
+      body: "*"
+    };
+  }
+  // 分页检索可组卷的题目
+  rpc SearchComposableQuestions(CatalogFilter) returns (CatalogPage) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/question/composable/list"
+      body: "*"
+    };
+  }
+  // 清理失权员工的草稿
+  rpc CleanOrphanDraft(CleanOrphanDraftRequest) returns (Ack) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/governance/draft/clean"
+      body: "*"
+    };
+  }
+  // 审计读取单个小题的判分依据
+  rpc GetQuestionSecret(SecretKey) returns (SecretView) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/question/secret/detail"
+      body: "*"
+    };
+  }
+  // 将获准题目派生到单位库
+  rpc DeriveQuestionDraft(DeriveQuestionDraftRequest) returns (QuestionDraftView) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/questionDraft/derive"
+      body: "*"
+    };
+  }
+  // 按规则生成固定卷草稿
+  rpc BuildPaperDraft(BuildPaperDraftRequest) returns (BuildReply) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/paperDraft/build"
+      body: "*"
+    };
+  }
+  // 检查试卷分值、许可与题目版本
+  rpc ValidatePaper(ValidatePaperRequest) returns (ValidationReply) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/paper/validate"
+      body: "*"
+    };
+  }
+  // 保存题目草稿
+  rpc SaveQuestionDraft(SaveQuestionDraftRequest) returns (QuestionDraftView) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/questionDraft/save"
+      body: "*"
+    };
+  }
+  // 丢弃本人题目草稿
+  rpc DiscardQuestionDraft(DiscardRequest) returns (Ack) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/questionDraft/discard"
+      body: "*"
+    };
+  }
+  // 查询题目版本历史
+  rpc ListQuestionVersions(VersionQuery) returns (VersionPage) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/question/versions"
+      body: "*"
+    };
+  }
+  // 查看指定题目版本
+  rpc GetQuestionVersion(VersionKey) returns (QuestionVersionView) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/question/version/detail"
+      body: "*"
+    };
+  }
+  // 收窄题目授权或停用
+  rpc RestrictQuestion(RestrictionRequest) returns (AccessAck) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/question/restrict"
+      body: "*"
+    };
+  }
+  // 查询可管理的题目
+  rpc ListManagedQuestions(CatalogFilter) returns (CatalogPage) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/question/manage/list"
+      body: "*"
+    };
+  }
+  // 保存评分量规草稿
+  rpc SaveRubricDraft(SaveRubricDraftRequest) returns (RubricDraftView) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/rubricDraft/save"
+      body: "*"
+    };
+  }
+  // 丢弃本人评分量规草稿
+  rpc DiscardRubricDraft(DiscardRequest) returns (Ack) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/rubricDraft/discard"
+      body: "*"
+    };
+  }
+  // 查询评分量规版本历史
+  rpc ListRubricVersions(VersionQuery) returns (VersionPage) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/rubric/versions"
+      body: "*"
+    };
+  }
+  // 查看指定评分量规版本
+  rpc GetRubricVersion(VersionKey) returns (RubricVersionView) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/rubric/version/detail"
+      body: "*"
+    };
+  }
+  // 收窄评分量规授权或停用
+  rpc RestrictRubric(RestrictionRequest) returns (AccessAck) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/rubric/restrict"
+      body: "*"
+    };
+  }
+  // 查询可管理的评分量规
+  rpc ListManagedRubrics(CatalogFilter) returns (CatalogPage) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/rubric/manage/list"
+      body: "*"
+    };
+  }
+  // 保存试卷草稿
+  rpc SavePaperDraft(SavePaperDraftRequest) returns (PaperDraftView) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/paperDraft/save"
+      body: "*"
+    };
+  }
+  // 丢弃本人试卷草稿
+  rpc DiscardPaperDraft(DiscardRequest) returns (Ack) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/paperDraft/discard"
+      body: "*"
+    };
+  }
+  // 查询试卷版本历史
+  rpc ListPaperVersions(VersionQuery) returns (VersionPage) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/paper/versions"
+      body: "*"
+    };
+  }
+  // 查看指定试卷版本
+  rpc GetPaperVersion(VersionKey) returns (PaperVersionView) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/paper/version/detail"
+      body: "*"
+    };
+  }
+  // 收窄试卷授权或停用
+  rpc RestrictPaper(RestrictionRequest) returns (AccessAck) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/paper/restrict"
+      body: "*"
+    };
+  }
+  // 查询可管理的试卷
+  rpc ListManagedPapers(CatalogFilter) returns (CatalogPage) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/paper/manage/list"
+      body: "*"
+    };
+  }
+  // 提交题目审批申请
+  rpc SubmitQuestionPublication(PublicationInput) returns (PublicationReceipt) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/question/publication/submit"
+      body: "*"
+    };
+  }
+  // 查询题目审批申请
+  rpc GetQuestionPublication(PublicationKey) returns (PublicationReceipt) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/question/publication/status"
+      body: "*"
+    };
+  }
+  // 撤回题目审批申请
+  rpc WithdrawQuestionPublication(PublicationKey) returns (PublicationReceipt) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/question/publication/withdraw"
+      body: "*"
+    };
+  }
+  // 提交评分量规审批申请
+  rpc SubmitRubricPublication(PublicationInput) returns (PublicationReceipt) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/rubric/publication/submit"
+      body: "*"
+    };
+  }
+  // 查询评分量规审批申请
+  rpc GetRubricPublication(PublicationKey) returns (PublicationReceipt) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/rubric/publication/status"
+      body: "*"
+    };
+  }
+  // 撤回评分量规审批申请
+  rpc WithdrawRubricPublication(PublicationKey) returns (PublicationReceipt) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/rubric/publication/withdraw"
+      body: "*"
+    };
+  }
+  // 提交试卷审批申请
+  rpc SubmitPaperPublication(PublicationInput) returns (PublicationReceipt) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/paper/publication/submit"
+      body: "*"
+    };
+  }
+  // 查询试卷审批申请
+  rpc GetPaperPublication(PublicationKey) returns (PublicationReceipt) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/paper/publication/status"
+      body: "*"
+    };
+  }
+  // 撤回试卷审批申请
+  rpc WithdrawPaperPublication(PublicationKey) returns (PublicationReceipt) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/paper/publication/withdraw"
+      body: "*"
+    };
+  }
+  // 提交测评安排审批申请
+  rpc SubmitAssignmentPublication(PublicationInput) returns (PublicationReceipt) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/assignment/publication/submit"
+      body: "*"
+    };
+  }
+  // 查询测评安排审批申请
+  rpc GetAssignmentPublication(PublicationKey) returns (PublicationReceipt) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/assignment/publication/status"
+      body: "*"
+    };
+  }
+  // 撤回测评安排审批申请
+  rpc WithdrawAssignmentPublication(PublicationKey) returns (PublicationReceipt) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/assignment/publication/withdraw"
+      body: "*"
+    };
+  }
+  // 保存测评安排草稿
+  rpc SaveAssignment(SaveAssignmentRequest) returns (AssignmentAdminView) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/assignment/save"
+      body: "*"
+    };
+  }
+  // 管理测评安排
+  rpc ListManagedAssignments(ManagedAssignmentFilter) returns (AssignmentAdminPage) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/assignment/manage/list"
+      body: "*"
+    };
+  }
+  // 查看场次配置
+  rpc GetManagedAssignment(AssignmentKey) returns (AssignmentAdminView) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/assignment/manage/detail"
+      body: "*"
+    };
+  }
+  // 开始名单批次
+  rpc BeginRosterBatch(BeginRosterBatchRequest) returns (BatchAck) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/assignment/roster/begin"
+      body: "*"
+    };
+  }
+  // 追加人员到未封批的名单
+  rpc AppendRosterBatch(AppendRosterBatchRequest) returns (BatchAck) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/assignment/roster/append"
+      body: "*"
+    };
+  }
+  // 校验并封存名单
+  rpc SealRosterBatch(SealRosterBatchRequest) returns (RosterSnapshot) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/assignment/roster/seal"
+      body: "*"
+    };
+  }
+  // 调整场次或收窄授权
+  rpc ChangeAssignment(ChangeAssignmentRequest) returns (AssignmentAdminView) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/assignment/change"
+      body: "*"
+    };
+  }
+  // 调整个人补额或时长
+  rpc AdjustCandidate(AdjustCandidateRequest) returns (CandidateAck) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/assignment/candidate/adjust"
+      body: "*"
+    };
+  }
+  // 查看场次名单
+  rpc GetRosterBatch(RosterQuery) returns (RosterPage) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/assignment/roster/detail"
+      body: "*"
+    };
+  }
+  // 查看参与情况
+  rpc ListParticipants(ParticipantQuery) returns (ParticipantPage) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/assignment/participant/list"
+      body: "*"
+    };
+  }
+  // 审计读取考生原始提交
+  rpc GetParticipantSubmission(SubmissionQuery) returns (SubmissionAdminView) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/assignment/submission/detail"
+      body: "*"
+    };
+  }
+  // 分页查询场次成绩
+  rpc ListManagedResults(ResultQuery) returns (ResultAdminPage) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/result/manage/list"
+      body: "*"
+    };
+  }
+  // 核验后下载本次导出
+  rpc DownloadResults(DownloadRequest) returns (ExportFile) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/result/export/download"
+      body: "*"
+    };
+  }
+  // 按批准字段导出成绩
+  rpc ExportResults(ExportRequest) returns (ExportReceipt) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/result/export"
+      body: "*"
+    };
+  }
+  // [免权限] 开始或恢复本人作答
+  rpc StartMyAttempt(StartMyAttemptRequest) returns (AttemptView) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/attempt/my/start"
+      body: "*"
+    };
+  }
+  // [免权限] 读取本人的作答题面和进度
+  rpc GetMyAttempt(AttemptKey) returns (AttemptView) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/attempt/my/detail"
+      body: "*"
+    };
+  }
+  // [免权限] 批量保存本人答案
+  rpc SaveMyAnswers(SaveMyAnswersRequest) returns (SaveAck) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/attempt/my/save"
+      body: "*"
+    };
+  }
+  // [免权限] 提交本人答卷
+  rpc SubmitMyAttempt(SubmitMyAttemptRequest) returns (SubmissionReceipt) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/attempt/my/submit"
+      body: "*"
+    };
+  }
+  // [免权限] 查询本人历次作答
+  rpc ListMyAttempts(AttemptFilter) returns (AttemptPage) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/attempt/my/list"
+      body: "*"
+    };
+  }
+  // [免权限] 查看本人交卷回执
+  rpc GetMyReceipt(AttemptKey) returns (SubmissionReceipt) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/attempt/my/receipt"
+      body: "*"
+    };
+  }
+  // [免权限] 查看本人已公布结果
+  rpc GetMyResult(AttemptKey) returns (ReleasedView) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/result/my/detail"
+      body: "*"
+    };
+  }
+  // [免权限] 申请复核本人成绩
+  rpc RequestMyReview(RequestMyReviewRequest) returns (AppealView) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/appeal/my/create"
+      body: "*"
+    };
+  }
+  // [免权限] 查看本人申诉进度
+  rpc GetMyAppeal(AppealKey) returns (AppealView) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/appeal/my/detail"
+      body: "*"
+    };
+  }
+  // [免权限] 查看本人错题本
+  rpc ListMyMistakes(MistakeFilter) returns (MistakePage) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/mistake/my/list"
+      body: "*"
+    };
+  }
+  // [免权限] 查看本人错题证据
+  rpc GetMyMistake(MistakeKey) returns (MistakeView) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/mistake/my/detail"
+      body: "*"
+    };
+  }
+  // [免权限] 设置本人错题隐藏偏好
+  rpc SetMyMistakeHidden(MistakeHiddenInput) returns (Ack) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/mistake/my/hidden"
+      body: "*"
+    };
+  }
+  // [免权限] 通过错题证据开始独立订正
+  rpc StartMyPractice(StartMyPracticeRequest) returns (AttemptView) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/mistake/my/practice"
+      body: "*"
+    };
+  }
+  // [免权限] 获取本人作答题位的短时媒体凭证
+  rpc SignMyMedia(MediaRequest) returns (MediaTicket) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/media/my/sign"
+      body: "*"
+    };
+  }
+  // 指派当前阅卷任务
+  rpc AssignReview(AssignReviewRequest) returns (TaskAck) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/review/assign"
+      body: "*"
+    };
+  }
+  // 查询阅卷任务
+  rpc ListReviewTasks(TaskFilter) returns (TaskPage) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/review/list"
+      body: "*"
+    };
+  }
+  // 查看分配给本人的匿名答卷题位
+  rpc GetReviewTask(TaskKey) returns (BlindReviewView) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/review/detail"
+      body: "*"
+    };
+  }
+  // 记录分项评分决定与采纳依据
+  rpc RecordDecision(DecisionInput) returns (DecisionAck) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/review/decide"
+      body: "*"
+    };
+  }
+  // 复核并生成完整终评
+  rpc FinalizeGrade(FinalizeRequest) returns (ResultAdminView) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/grade/finalize"
+      body: "*"
+    };
+  }
+  // 公布成绩及更正修订
+  rpc ReleaseResults(ReleaseRequest) returns (ReleaseBatchReply) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/result/release"
+      body: "*"
+    };
+  }
+  // 查询成绩申诉
+  rpc ListAppeals(AppealFilter) returns (AppealAdminPage) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/appeal/manage/list"
+      body: "*"
+    };
+  }
+  // 处理申诉或启动复核
+  rpc ResolveAppeal(ResolveAppealRequest) returns (AppealAdminView) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/appeal/resolve"
+      body: "*"
+    };
+  }
+  // 预演更正范围并冻结目标
+  rpc PreviewRegrade(PreviewRegradeRequest) returns (ImpactView) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/regrade/preview"
+      body: "*"
+    };
+  }
+  // 独立批准批量重评
+  rpc ApplyRegrade(ApplyRegradeRequest) returns (RegradeAck) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/regrade/apply"
+      body: "*"
+    };
+  }
+  // 回查重评进度
+  rpc GetRegradeProgress(BatchKey) returns (ProgressView) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/regrade/status"
+      body: "*"
+    };
+  }
+  // 仅内网，核验服务身份和租户，受信行业服务按已批准的来源激活绑定
+  rpc BindAssignment(BindRequest) returns (SourceView);
+  // 仅内网，核验服务身份和租户，受信来源按批次同步资格名单
+  rpc SyncEligibility(SyncRequest) returns (BatchAck);
+  // 仅内网，核验服务身份和租户，受信来源按授权回读当前成绩
+  rpc GetEffectiveResult(EffectiveRequest) returns (EffectiveView);
+  // 仅内网，核验服务身份和租户，受信来源补拉已编号的结果变更
+  rpc ListResultChanges(ChangesRequest) returns (ResultChangePage);
+  // 仅内网，核验服务身份和租户，测评服务核验行业侧资格，仅行业侧注册
+  rpc CheckEligibility(EligibilityRequest) returns (EligibilityReply);
+  // 仅内网，核验服务身份和租户，测评服务通知行业侧成绩变更，仅行业侧注册
+  rpc ResultChanged(ResultEvent) returns (DeliveryAck);
+  // 查询允许用于评分的单位智能体
+  rpc ListGradingAgents(AgentFilter) returns (GraderOptionPage) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/grading/agent/list"
+      body: "*"
+    };
+  }
+  // 预览本次场次或重评的评分计划
+  rpc PreviewGradingPlan(PlanPreviewRequest) returns (PlanPreview) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/grading/plan/preview"
+      body: "*"
+    };
+  }
+  // 查看待审或已生效的评分计划
+  rpc GetGradingPlan(PlanKey) returns (PlanView) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/grading/plan/detail"
+      body: "*"
+    };
+  }
+  // 查询不含模型正文的执行摘要
+  rpc ListAIGradeRuns(RunFilter) returns (RunSummaryPage) {
+    option (google.api.http) = {
+      post: "/api/shared/assessment/manage/grading/aiRun/list"
+      body: "*"
+    };
+  }
+}

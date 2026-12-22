@@ -1,0 +1,1640 @@
+syntax = "proto3";
+package api.shared.assessment;
+
+import "apicommon/v1/biz_call.proto";
+import "apicommon/v1/resource_metadata.proto";
+import "buf/validate/validate.proto";
+
+option go_package = "github.com/zhixingdx/public/api/shared/assessment/v1;assessment";
+option java_multiple_files = true;
+option java_package = "api.shared.assessment";
+
+//  员工与成员的账号归属始终由会话核验。仅治理名单可传入显式人员引用。
+message CandidateRef {
+  string candidateTenantID = 1 [(buf.validate.field).string.max_bytes = 63];
+  string candidateType = 2 [(buf.validate.field).string.max_bytes = 255];
+  string candidateID = 3 [(buf.validate.field).string.max_bytes = 15];
+}
+message Audience {
+  string visibilityScope = 1 [(buf.validate.field).string.max_bytes = 255];
+  repeated string visibleTenants = 2 [(buf.validate.field).repeated.max_items = 100];
+  string memberScope = 3 [(buf.validate.field).string.max_bytes = 255];
+  repeated string identityCodes = 4 [(buf.validate.field).repeated.max_items = 64];
+}
+message Ack {
+  string id = 1 [(buf.validate.field).string.max_bytes = 255];
+  int64 revision = 2;
+}
+message AccessAck {
+  string id = 1 [(buf.validate.field).string.max_bytes = 255];
+  int64 accessRevision = 2;
+}
+message CreateBankRequest {
+  string commandID = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  string name = 2 [(buf.validate.field).string.max_bytes = 255];
+  string kind = 3 [(buf.validate.field).string.max_bytes = 255];
+  string managingStaffID = 4 [(buf.validate.field).string.max_bytes = 15];
+}
+message ListBanksRequest {
+  int32 page = 1 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  int32 pageSize = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  string kind = 3 [(buf.validate.field).string.max_bytes = 255];
+  string capability = 4 [(buf.validate.field).string.max_bytes = 255];
+}
+message ChangeBankRequest {
+  string commandID = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  string bankID = 2 [(buf.validate.field).string.max_bytes = 15];
+  int64 expectedAccessRevision = 3;
+  string action = 4 [(buf.validate.field).string.max_bytes = 255];
+  string name = 5 [(buf.validate.field).string.max_bytes = 255];
+  string managingStaffID = 6 [(buf.validate.field).string.max_bytes = 15];
+}
+message SetBankGrantRequest {
+  string commandID = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  string bankID = 2 [(buf.validate.field).string.max_bytes = 15];
+  int64 expectedAccessRevision = 3;
+  string staffID = 4 [(buf.validate.field).string.max_bytes = 15];
+  string capability = 5 [(buf.validate.field).string.max_bytes = 255];
+  int64 validFrom = 6;
+  int64 validUntil = 7;
+  bool revoke = 8;
+}
+message BankView {
+  string id = 1 [(buf.validate.field).string.max_bytes = 255];
+  string name = 2 [(buf.validate.field).string.max_bytes = 255];
+  string kind = 3 [(buf.validate.field).string.max_bytes = 255];
+  string ownerStaffID = 4 [(buf.validate.field).string.max_bytes = 15];
+  string managingStaffID = 5 [(buf.validate.field).string.max_bytes = 15];
+  bool enabled = 6;
+  int64 accessRevision = 7;
+  repeated string capabilities = 8 [(buf.validate.field).repeated.max_items = 1000];
+}
+message BankPage {
+  repeated BankView data = 1 [(buf.validate.field).repeated.max_items = 1000];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  int64 count = 4;
+}
+
+//  QTI 3 ASI。交互引用同一题内稳定的响应标识，选项键独立于展示顺序。
+message Choice {
+  string optionKey = 1 [(buf.validate.field).string.max_bytes = 63];
+  string text = 2 [(buf.validate.field).string.max_bytes = 32768];
+}
+message Interaction {
+  string kind = 1 [(buf.validate.field).string.max_bytes = 255];
+  string responseIdentifier = 2 [(buf.validate.field).string.max_bytes = 63];
+  string blankKey = 3 [(buf.validate.field).string.max_bytes = 63];
+  int32 minChoices = 4;
+  int32 maxChoices = 5;
+  int32 maxLength = 6;
+}
+message ResponseDeclaration {
+  string identifier = 1 [(buf.validate.field).string.max_bytes = 63];
+  string baseType = 2 [(buf.validate.field).string.max_bytes = 255];
+  string cardinality = 3 [(buf.validate.field).string.max_bytes = 255];
+}
+message ResponseSpec {
+  repeated Interaction interactions = 1 [(buf.validate.field).repeated.max_items = 1000];
+  repeated ResponseDeclaration responseDeclarations = 2 [(buf.validate.field).repeated.max_items = 1000];
+  bool orderDependent = 3;
+}
+message MediaRef {
+  string assetID = 1 [(buf.validate.field).string.max_bytes = 255];
+  string revision = 2 [(buf.validate.field).string.max_bytes = 255];
+  string digest = 3 [(buf.validate.field).string.max_bytes = 255];
+  string purpose = 4 [(buf.validate.field).string.max_bytes = 255];
+  string alt = 5 [(buf.validate.field).string.max_bytes = 32768];
+  string service = 6 [(buf.validate.field).string.max_bytes = 255];
+}
+message GraderSelection {
+  string mode = 1 [(buf.validate.field).string.max_bytes = 255];
+  string agentID = 2 [(buf.validate.field).string.max_bytes = 15];
+}
+message ProcessingRights {
+  bool allowed = 1;
+  bool externalAllowed = 2;
+  repeated string allowedRegions = 3 [(buf.validate.field).repeated.max_items = 1000];
+  repeated string allowedPurposes = 4 [(buf.validate.field).repeated.max_items = 1000];
+  int64 validUntil = 5;
+  string licenseRef = 6 [(buf.validate.field).string.max_bytes = 255];
+}
+message RightsSpec {
+  string licenseRef = 1 [(buf.validate.field).string.max_bytes = 255];
+  repeated string purposes = 2 [(buf.validate.field).repeated.max_items = 1000];
+  int64 validUntil = 3;
+  int32 disclosureCap = 4;
+  string mediaRightsRef = 5 [(buf.validate.field).string.max_bytes = 255];
+  ProcessingRights aiProcessing = 6;
+  int64 confidentialUntil = 7;
+}
+message NodeInput {
+  string nodeKey = 1 [(buf.validate.field).string.max_bytes = 63];
+  string parentKey = 2 [(buf.validate.field).string.max_bytes = 63];
+  int32 position = 3;
+  string kind = 4 [(buf.validate.field).string.max_bytes = 255];
+  string prompt = 5 [(buf.validate.field).string.max_bytes = 32768];
+  repeated Choice choices = 6 [(buf.validate.field).repeated.max_items = 1000];
+  ResponseSpec responseSpec = 7;
+  repeated MediaRef mediaRefs = 8 [(buf.validate.field).repeated.max_items = 1000];
+  string rubricVersionID = 9 [(buf.validate.field).string.max_bytes = 15];
+  bool aiForbidden = 10;
+  GraderSelection graderPreference = 11;
+}
+
+//  私有评分依据只出现在单独授权的原值接口及草稿写入，禁止放入题面定义。
+message ChoiceKeys {
+  repeated string optionKeys = 1 [(buf.validate.field).repeated.max_items = 1000];
+}
+message BlankRule {
+  string blankKey = 1 [(buf.validate.field).string.max_bytes = 63];
+  int32 weight = 2;
+  repeated string acceptable = 3 [(buf.validate.field).repeated.max_items = 1000];
+  bool trim = 4;
+  bool ignoreCase = 5;
+  optional string decimalValue = 6 [(buf.validate.field).string.max_bytes = 255];
+  string tolerance = 7 [(buf.validate.field).string.max_bytes = 255];
+  string unit = 8 [(buf.validate.field).string.max_bytes = 255];
+}
+message BlankRules {
+  repeated BlankRule entries = 1 [(buf.validate.field).repeated.max_items = 500];
+}
+message ManualCriteria {
+  string guidance = 1 [(buf.validate.field).string.max_bytes = 32768];
+  string reference = 2 [(buf.validate.field).string.max_bytes = 32768];
+}
+message SecretSpec {
+  string scorerVersion = 1 [(buf.validate.field).string.max_bytes = 255];
+  string explanation = 2 [(buf.validate.field).string.max_bytes = 32768];
+  repeated string privateExamples = 3 [(buf.validate.field).repeated.max_items = 1000];
+  oneof basis {
+    option (buf.validate.oneof).required = true;
+    ChoiceKeys choiceKeys = 4;
+    BlankRules blankRules = 5;
+    ManualCriteria manualCriteria = 6;
+  }
+}
+message SecretChange {
+  string nodeKey = 1 [(buf.validate.field).string.max_bytes = 63];
+  string action = 2 [(buf.validate.field).string.max_bytes = 255];
+  SecretSpec spec = 3;
+}
+message SecretKey {
+  string questionVersionID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string nodeKey = 2 [(buf.validate.field).string.max_bytes = 63];
+  string reasonCode = 3 [(buf.validate.field).string.max_bytes = 255];
+}
+message SecretView {
+  SecretSpec spec = 1;
+  bool confirmed = 2;
+}
+message MetadataPatch {
+  repeated api.apicommon.ResourceMetadataSpace spaces = 1 [(buf.validate.field).repeated.max_items = 1000];
+}
+message QuestionBody {
+  int32 schemaVersion = 1;
+  string title = 2 [(buf.validate.field).string.max_bytes = 2044];
+  string kind = 3 [(buf.validate.field).string.max_bytes = 255];
+  string locale = 4 [(buf.validate.field).string.max_bytes = 255];
+  string difficulty = 5 [(buf.validate.field).string.max_bytes = 255];
+  int32 estimatedSeconds = 6;
+  RightsSpec rightsSpec = 7;
+  repeated NodeInput nodes = 8 [(buf.validate.field).repeated.max_items = 100];
+  MetadataPatch metadataPatch = 9;
+  string profileVersion = 10 [(buf.validate.field).string.max_bytes = 255];
+}
+message SaveQuestionDraftRequest {
+  string commandID = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  DraftBase base = 2;
+  QuestionBody body = 3;
+  repeated SecretChange secretChanges = 4 [(buf.validate.field).repeated.max_items = 1000];
+}
+message DeriveQuestionDraftRequest {
+  string commandID = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  string sourceVersionID = 2 [(buf.validate.field).string.max_bytes = 15];
+  string targetBankID = 3 [(buf.validate.field).string.max_bytes = 15];
+  string rightsRef = 4 [(buf.validate.field).string.max_bytes = 255];
+}
+message Level {
+  string label = 1 [(buf.validate.field).string.max_bytes = 255];
+  int64 units = 2;
+}
+message Criterion {
+  string criterionKey = 1 [(buf.validate.field).string.max_bytes = 63];
+  string description = 2 [(buf.validate.field).string.max_bytes = 32768];
+  int64 maxUnits = 3;
+  repeated Level levels = 4 [(buf.validate.field).repeated.max_items = 1000];
+}
+message RubricBody {
+  int32 schemaVersion = 1;
+  string title = 2 [(buf.validate.field).string.max_bytes = 2044];
+  int64 maxUnits = 3;
+  repeated Criterion criteria = 4 [(buf.validate.field).repeated.max_items = 1000];
+  string rounding = 5 [(buf.validate.field).string.max_bytes = 255];
+}
+message SaveRubricDraftRequest {
+  string commandID = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  DraftBase base = 2;
+  RubricBody body = 3;
+}
+
+//  固定卷只允许一个 TestPart，实际题目引用在组卷时冻结。
+message LeafUnits {
+  string nodeKey = 1 [(buf.validate.field).string.max_bytes = 63];
+  int64 maxUnits = 2;
+}
+message GraderOverride {
+  string nodeKey = 1 [(buf.validate.field).string.max_bytes = 63];
+  GraderSelection grader = 2;
+}
+message Slot {
+  string slotKey = 1 [(buf.validate.field).string.max_bytes = 63];
+  int32 position = 2;
+  string questionVersionID = 3 [(buf.validate.field).string.max_bytes = 15];
+  int64 maxUnits = 4;
+  repeated LeafUnits leafUnits = 5 [(buf.validate.field).repeated.max_items = 1000];
+  bool shuffleOptions = 6;
+  repeated GraderOverride graderOverrides = 7 [(buf.validate.field).repeated.max_items = 1000];
+}
+message Section {
+  string sectionKey = 1 [(buf.validate.field).string.max_bytes = 63];
+  int32 position = 2;
+  string title = 3 [(buf.validate.field).string.max_bytes = 2044];
+  bool shuffle = 4;
+  string instructions = 5 [(buf.validate.field).string.max_bytes = 32768];
+  repeated Slot items = 6 [(buf.validate.field).repeated.max_items = 1000];
+}
+message ScoringSpec {
+  string multi = 1 [(buf.validate.field).string.max_bytes = 255];
+  string missing = 2 [(buf.validate.field).string.max_bytes = 255];
+  string rounding = 3 [(buf.validate.field).string.max_bytes = 255];
+}
+message DrawConstraint {
+  string kind = 1 [(buf.validate.field).string.max_bytes = 255];
+  string difficulty = 2 [(buf.validate.field).string.max_bytes = 255];
+  int32 count = 3;
+  int64 maxUnits = 4;
+  api.apicommon.ResourceMetadataExpression metadata = 5;
+}
+message Coverage {
+  api.apicommon.ResourceMetadataExpression metadata = 1;
+  int32 minimum = 2;
+}
+message Blueprint {
+  repeated DrawConstraint rules = 1 [(buf.validate.field).repeated.max_items = 1000];
+  repeated Coverage coverage = 2 [(buf.validate.field).repeated.max_items = 1000];
+  int64 totalUnits = 3;
+}
+message AssemblySpec {
+  string partKey = 1 [(buf.validate.field).string.max_bytes = 63];
+  string navigationMode = 2 [(buf.validate.field).string.max_bytes = 255];
+  string submissionMode = 3 [(buf.validate.field).string.max_bytes = 255];
+  Blueprint blueprint = 4;
+  string algorithm = 5 [(buf.validate.field).string.max_bytes = 255];
+  string candidateDigest = 6 [(buf.validate.field).string.max_bytes = 255];
+}
+message PaperBody {
+  int32 schemaVersion = 1;
+  string title = 2 [(buf.validate.field).string.max_bytes = 2044];
+  string mode = 3 [(buf.validate.field).string.max_bytes = 255];
+  int64 totalUnits = 4;
+  string instructions = 5 [(buf.validate.field).string.max_bytes = 32768];
+  ScoringSpec scoringSpec = 6;
+  AssemblySpec assemblySpec = 7;
+  repeated Section sections = 8 [(buf.validate.field).repeated.max_items = 1000];
+  GraderSelection defaultGrader = 9;
+  MetadataPatch metadataPatch = 10;
+  string profileVersion = 11 [(buf.validate.field).string.max_bytes = 255];
+}
+message SavePaperDraftRequest {
+  string commandID = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  DraftBase base = 2;
+  PaperBody body = 3;
+}
+message BuildPaperDraftRequest {
+  string commandID = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  DraftBase base = 2;
+  Blueprint blueprint = 3;
+  repeated string bankIDs = 4 [(buf.validate.field).repeated.max_items = 64];
+  string title = 5 [(buf.validate.field).string.max_bytes = 2044];
+  ScoringSpec scoringSpec = 6;
+}
+message BuildReply {
+  PaperDraftView draft = 1;
+  repeated ValidationIssue issues = 2 [(buf.validate.field).repeated.max_items = 1000];
+}
+message ValidatePaperRequest {
+  string draftVersionID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string digest = 2 [(buf.validate.field).string.max_bytes = 255];
+  Audience audience = 3;
+  string use = 4 [(buf.validate.field).string.max_bytes = 255];
+  int32 disclosureMask = 5;
+}
+message ValidationIssue {
+  string code = 1 [(buf.validate.field).string.max_bytes = 255];
+  string slotKey = 2 [(buf.validate.field).string.max_bytes = 63];
+  string nodeKey = 3 [(buf.validate.field).string.max_bytes = 63];
+  int32 shortage = 4;
+}
+message ValidationReply {
+  bool valid = 1;
+  repeated ValidationIssue issues = 2 [(buf.validate.field).repeated.max_items = 1000];
+  int64 totalUnits = 3;
+}
+
+//  版本基准与列表仅在授权的员工接口使用。
+message DraftFilter {
+  string bankID = 1 [(buf.validate.field).string.max_bytes = 15];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+}
+message DraftKey {
+  string draftVersionID = 1 [(buf.validate.field).string.max_bytes = 15];
+}
+message DraftBase {
+  string bankID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string resourceID = 2 [(buf.validate.field).string.max_bytes = 15];
+  string expectedDraftVersionID = 3 [(buf.validate.field).string.max_bytes = 15];
+  string expectedPublishedVersionID = 4 [(buf.validate.field).string.max_bytes = 15];
+  string expectedDigest = 5 [(buf.validate.field).string.max_bytes = 255];
+  bool rebaseConfirmed = 6;
+}
+message DraftInfo {
+  string resourceID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string bankID = 2 [(buf.validate.field).string.max_bytes = 15];
+  string versionID = 3 [(buf.validate.field).string.max_bytes = 15];
+  string baseVersionID = 4 [(buf.validate.field).string.max_bytes = 15];
+  int64 revision = 5;
+  string digest = 6 [(buf.validate.field).string.max_bytes = 255];
+  bool editable = 7;
+  string publishedVersionID = 8 [(buf.validate.field).string.max_bytes = 15];
+  int64 accessRevision = 9;
+}
+message DraftSummary {
+  DraftInfo info = 1;
+  string title = 2 [(buf.validate.field).string.max_bytes = 2044];
+  int64 updatedAt = 3;
+}
+message DraftPage {
+  repeated DraftSummary data = 1 [(buf.validate.field).repeated.max_items = 1000];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  int64 count = 4;
+}
+message DiscardRequest {
+  string commandID = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  DraftBase base = 2;
+}
+message CleanOrphanDraftRequest {
+  string commandID = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  string resourceKind = 2 [(buf.validate.field).string.max_bytes = 255];
+  DraftBase base = 3;
+  string reasonCode = 4 [(buf.validate.field).string.max_bytes = 255];
+}
+message QuestionDraftView {
+  DraftInfo info = 1;
+  QuestionBody body = 2;
+  repeated string unconfirmedNodeKeys = 3 [(buf.validate.field).repeated.max_items = 1000];
+}
+message RubricDraftView {
+  DraftInfo info = 1;
+  RubricBody body = 2;
+}
+message PaperDraftView {
+  DraftInfo info = 1;
+  PaperBody body = 2;
+}
+message VersionQuery {
+  string resourceID = 1 [(buf.validate.field).string.max_bytes = 15];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+}
+message VersionKey {
+  string resourceID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string versionID = 2 [(buf.validate.field).string.max_bytes = 15];
+}
+message VersionSummary {
+  string resourceID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string versionID = 2 [(buf.validate.field).string.max_bytes = 15];
+  string bankID = 3 [(buf.validate.field).string.max_bytes = 15];
+  string title = 4 [(buf.validate.field).string.max_bytes = 2044];
+  int64 revision = 5;
+  string status = 6 [(buf.validate.field).string.max_bytes = 255];
+  int64 publishedTime = 7;
+  bool current = 8;
+  int64 accessRevision = 9;
+  string digest = 10 [(buf.validate.field).string.max_bytes = 255];
+}
+message VersionPage {
+  repeated VersionSummary data = 1 [(buf.validate.field).repeated.max_items = 1000];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  int64 count = 4;
+}
+message QuestionVersionView {
+  VersionSummary info = 1;
+  QuestionBody body = 2;
+}
+message PaperVersionView {
+  VersionSummary info = 1;
+  PaperBody body = 2;
+}
+message RubricVersionView {
+  VersionSummary info = 1;
+  RubricBody body = 2;
+}
+message ResourceGuard {
+  string resourceID = 1 [(buf.validate.field).string.max_bytes = 15];
+  int64 expectedAccessRevision = 2;
+  string expectedPublishedVersionID = 3 [(buf.validate.field).string.max_bytes = 15];
+}
+message RestrictionRequest {
+  string commandID = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  ResourceGuard guard = 2;
+  string restriction = 3 [(buf.validate.field).string.max_bytes = 255];
+  string reasonCode = 4 [(buf.validate.field).string.max_bytes = 255];
+  string versionID = 5 [(buf.validate.field).string.max_bytes = 15];
+  Audience audience = 6;
+  optional int32 disclosureCap = 7;
+}
+message CatalogFilter {
+  string bankID = 1 [(buf.validate.field).string.max_bytes = 15];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  string status = 4 [(buf.validate.field).string.max_bytes = 255];
+  api.apicommon.ResourceMetadataExpression metadata = 5;
+  repeated string bankIDs = 6 [(buf.validate.field).repeated.max_items = 64];
+  string kind = 7 [(buf.validate.field).string.max_bytes = 255];
+  string difficulty = 8 [(buf.validate.field).string.max_bytes = 255];
+  string use = 9 [(buf.validate.field).string.max_bytes = 255];
+}
+message CatalogItem {
+  VersionSummary info = 1;
+  string kind = 2 [(buf.validate.field).string.max_bytes = 255];
+  string difficulty = 3 [(buf.validate.field).string.max_bytes = 255];
+  api.apicommon.ResourceMetadata metadata = 4;
+  bool enabled = 5;
+  bool retired = 6;
+  Audience audience = 7;
+  int32 disclosureCap = 8;
+}
+message CatalogPage {
+  repeated CatalogItem data = 1 [(buf.validate.field).repeated.max_items = 1000];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  int64 count = 4;
+}
+
+//  每次提交锁定内容、名单、受众及计划，审批回读只返回最小状态。
+message SourceKey {
+  api.apicommon.BizCall bizCall = 1;
+  string slotKey = 2 [(buf.validate.field).string.max_bytes = 63];
+}
+message SourcePolicy {
+  SourceKey key = 1;
+  string resultScope = 2 [(buf.validate.field).string.max_bytes = 255];
+  repeated string allowedActions = 3 [(buf.validate.field).repeated.max_items = 1000];
+}
+message PublicationInput {
+  string commandID = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  string operation = 2 [(buf.validate.field).string.max_bytes = 255];
+  string resourceID = 3 [(buf.validate.field).string.max_bytes = 15];
+  string versionID = 4 [(buf.validate.field).string.max_bytes = 15];
+  string expectedPublishedVersionID = 5 [(buf.validate.field).string.max_bytes = 15];
+  int64 expectedAccessRevision = 6;
+  string expectedDigest = 7 [(buf.validate.field).string.max_bytes = 255];
+  int64 expectedConfigRevision = 8;
+  Audience desiredAudience = 9;
+  string desiredRosterID = 10 [(buf.validate.field).string.max_bytes = 15];
+  optional int32 desiredMask = 11;
+  string expectedPlanDigest = 12 [(buf.validate.field).string.max_bytes = 255];
+  string previousID = 13 [(buf.validate.field).string.max_bytes = 15];
+  string reasonCode = 14 [(buf.validate.field).string.max_bytes = 255];
+  SourcePolicy source = 15;
+}
+message PublicationKey {
+  string applicationID = 1 [(buf.validate.field).string.max_bytes = 15];
+  int64 attempt = 2;
+  int64 sequence = 3;
+  string commandID = 4 [(buf.validate.field).string.max_bytes = 255];
+}
+message PublicationReceipt {
+  string applicationID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string id = 2 [(buf.validate.field).string.max_bytes = 255];
+  int64 attempt = 3;
+  int64 sequence = 4;
+  string state = 5 [(buf.validate.field).string.max_bytes = 255];
+  bool applied = 6;
+  string errorCode = 7 [(buf.validate.field).string.max_bytes = 255];
+}
+message MistakePolicy {
+  bool includePartial = 1;
+  bool includeUnanswered = 2;
+  int32 masteryStreak = 3;
+  bool retryAllowed = 4;
+  repeated int32 reviewIntervalsDays = 5 [(buf.validate.field).repeated.max_items = 1000];
+}
+message AIBudget {
+  int32 maxRuns = 1;
+  int32 maxConcurrent = 2;
+  int32 maxInputTokens = 3;
+  int32 maxOutputTokens = 4;
+  int64 maxCostMicros = 5;
+  string currency = 6 [(buf.validate.field).string.max_bytes = 255];
+  string priceVersion = 7 [(buf.validate.field).string.max_bytes = 255];
+  int32 maxWaitSec = 8;
+}
+message AssignmentInput {
+  string title = 1 [(buf.validate.field).string.max_bytes = 2044];
+  string managerStaffID = 2 [(buf.validate.field).string.max_bytes = 15];
+  string paperVersionID = 3 [(buf.validate.field).string.max_bytes = 15];
+  string mode = 4 [(buf.validate.field).string.max_bytes = 255];
+  string rosterMode = 5 [(buf.validate.field).string.max_bytes = 255];
+  Audience audience = 6;
+  int64 openAt = 7;
+  int64 closeAt = 8;
+  int32 durationSec = 9;
+  int32 maxAttempts = 10;
+  int64 passUnits = 11;
+  string scoreChoice = 12 [(buf.validate.field).string.max_bytes = 255];
+  int32 disclosureMask = 13;
+  string releaseMode = 14 [(buf.validate.field).string.max_bytes = 255];
+  optional int64 reviewUntil = 15;
+  int32 appealWindowSec = 16;
+  optional int64 feedbackNotBefore = 17;
+  MistakePolicy mistakePolicy = 18;
+  string reviewMode = 19 [(buf.validate.field).string.max_bytes = 255];
+  string aiMode = 20 [(buf.validate.field).string.max_bytes = 255];
+  AIBudget aiBudget = 21;
+}
+message AssignmentGuard {
+  string assignmentID = 1 [(buf.validate.field).string.max_bytes = 15];
+  int64 expectedConfigRevision = 2;
+  int64 expectedAccessRevision = 3;
+}
+message AssignmentKey {
+  string id = 1 [(buf.validate.field).string.max_bytes = 255];
+}
+message SaveAssignmentRequest {
+  string commandID = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  string assignmentID = 2 [(buf.validate.field).string.max_bytes = 15];
+  int64 expectedConfigRevision = 3;
+  AssignmentInput input = 4;
+}
+message AssignmentAdminView {
+  string id = 1 [(buf.validate.field).string.max_bytes = 255];
+  AssignmentInput input = 2;
+  int64 configRevision = 3;
+  int64 accessRevision = 4;
+  string status = 5 [(buf.validate.field).string.max_bytes = 255];
+  bool enabled = 6;
+  string currentRosterID = 7 [(buf.validate.field).string.max_bytes = 15];
+  string policyDigest = 8 [(buf.validate.field).string.max_bytes = 255];
+  string pendingID = 9 [(buf.validate.field).string.max_bytes = 15];
+  bool aiSuspended = 10;
+  string gradingPlanDigest = 11 [(buf.validate.field).string.max_bytes = 255];
+}
+message AssignmentAdminPage {
+  repeated AssignmentAdminView data = 1 [(buf.validate.field).repeated.max_items = 1000];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  int64 count = 4;
+}
+message ManagedAssignmentFilter {
+  int32 page = 1 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  int32 pageSize = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  string status = 3 [(buf.validate.field).string.max_bytes = 255];
+  string bankID = 4 [(buf.validate.field).string.max_bytes = 15];
+}
+message ChangeAssignmentRequest {
+  string commandID = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  AssignmentGuard guard = 2;
+  string change = 3 [(buf.validate.field).string.max_bytes = 255];
+  string reasonCode = 4 [(buf.validate.field).string.max_bytes = 255];
+  string rosterID = 5 [(buf.validate.field).string.max_bytes = 15];
+  Audience audience = 6;
+  optional int32 disclosureMask = 7;
+  optional int64 closeAt = 8;
+}
+message AdjustCandidateRequest {
+  string commandID = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  AssignmentGuard guard = 2;
+  CandidateRef candidate = 3;
+  int64 expectedLockRevision = 4;
+  int32 extraSec = 5;
+  int32 bonusAttempts = 6;
+  string reasonCode = 7 [(buf.validate.field).string.max_bytes = 255];
+}
+message CandidateAck {
+  int64 lockRevision = 1;
+  int32 extraSec = 2;
+  int32 bonusAttempts = 3;
+}
+message RosterInput {
+  CandidateRef candidate = 1;
+  string externalKey = 2 [(buf.validate.field).string.max_bytes = 255];
+  optional int64 validFrom = 3;
+  optional int64 validUntil = 4;
+  int32 extraSec = 5;
+}
+message BeginRosterBatchRequest {
+  string commandID = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  string assignmentID = 2 [(buf.validate.field).string.max_bytes = 15];
+  string sourceRevision = 3 [(buf.validate.field).string.max_bytes = 255];
+  int32 expectedCount = 4;
+}
+message AppendRosterBatchRequest {
+  string commandID = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  string batchID = 2 [(buf.validate.field).string.max_bytes = 15];
+  repeated RosterInput entries = 3 [(buf.validate.field).repeated.max_items = 500];
+}
+message SealRosterBatchRequest {
+  string commandID = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  string batchID = 2 [(buf.validate.field).string.max_bytes = 15];
+  int32 expectedCount = 3;
+  string expectedDigest = 4 [(buf.validate.field).string.max_bytes = 255];
+}
+message BatchAck {
+  string batchID = 1 [(buf.validate.field).string.max_bytes = 15];
+  int32 actualCount = 2;
+  string state = 3 [(buf.validate.field).string.max_bytes = 255];
+  string digest = 4 [(buf.validate.field).string.max_bytes = 255];
+}
+message BatchKey {
+  string batchID = 1 [(buf.validate.field).string.max_bytes = 15];
+}
+message RosterSnapshot {
+  string batchID = 1 [(buf.validate.field).string.max_bytes = 15];
+  int64 batchNo = 2;
+  string sourceRevision = 3 [(buf.validate.field).string.max_bytes = 255];
+  int32 actualCount = 4;
+  string state = 5 [(buf.validate.field).string.max_bytes = 255];
+  string digest = 6 [(buf.validate.field).string.max_bytes = 255];
+}
+message RosterQuery {
+  string batchID = 1 [(buf.validate.field).string.max_bytes = 15];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+}
+message RosterPage {
+  RosterSnapshot snapshot = 1;
+  repeated RosterInput data = 2 [(buf.validate.field).repeated.max_items = 1000];
+  int32 page = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  int32 pageSize = 4 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  int64 count = 5;
+}
+message ParticipantQuery {
+  string assignmentID = 1 [(buf.validate.field).string.max_bytes = 15];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  string status = 4 [(buf.validate.field).string.max_bytes = 255];
+}
+message Participant {
+  CandidateRef candidate = 1;
+  string status = 2 [(buf.validate.field).string.max_bytes = 255];
+  int32 attempts = 3;
+  string activeAttemptID = 4 [(buf.validate.field).string.max_bytes = 15];
+  string lastSubmissionID = 5 [(buf.validate.field).string.max_bytes = 15];
+  int64 lockRevision = 6;
+}
+message ParticipantPage {
+  repeated Participant data = 1 [(buf.validate.field).repeated.max_items = 1000];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  int64 count = 4;
+}
+
+//  作答端使用独立类型，不能回填评分配置、来源标识和答案。
+message AssignmentFilter {
+  int32 page = 1 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  int32 pageSize = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  string keyword = 3 [(buf.validate.field).string.max_bytes = 255];
+  string mode = 4 [(buf.validate.field).string.max_bytes = 255];
+  int64 from = 5;
+  int64 until = 6;
+}
+message AssignmentView {
+  string id = 1 [(buf.validate.field).string.max_bytes = 255];
+  string title = 2 [(buf.validate.field).string.max_bytes = 2044];
+  string mode = 3 [(buf.validate.field).string.max_bytes = 255];
+  int64 openAt = 4;
+  int64 closeAt = 5;
+  int32 durationSec = 6;
+  int32 itemCount = 7;
+  int32 remaining = 8;
+  string status = 9 [(buf.validate.field).string.max_bytes = 255];
+  repeated string actions = 10 [(buf.validate.field).repeated.max_items = 1000];
+  string activeAttemptID = 11 [(buf.validate.field).string.max_bytes = 15];
+}
+message AssignmentPage {
+  repeated AssignmentView data = 1 [(buf.validate.field).repeated.max_items = 1000];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  int64 count = 4;
+}
+message StartMyAttemptRequest {
+  string assignmentID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string commandID = 2 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+}
+message AttemptKey {
+  string attemptID = 1 [(buf.validate.field).string.max_bytes = 15];
+}
+message BlankValue {
+  string blankKey = 1 [(buf.validate.field).string.max_bytes = 63];
+  string value = 2 [(buf.validate.field).string.max_bytes = 32768];
+}
+message BlankAnswers {
+  repeated BlankValue entries = 1 [(buf.validate.field).repeated.max_items = 500];
+}
+message AnswerChange {
+  string attemptItemID = 1 [(buf.validate.field).string.max_bytes = 15];
+  oneof value {
+    option (buf.validate.oneof).required = true;
+    ChoiceKeys choice = 2;
+    BlankAnswers blanks = 3;
+    string text = 4 [(buf.validate.field).string.max_bytes = 32768];
+    bool clear = 5;
+  }
+}
+message SaveMyAnswersRequest {
+  string commandID = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  string attemptID = 2 [(buf.validate.field).string.max_bytes = 15];
+  int64 expectedAnswerRevision = 3;
+  repeated AnswerChange changes = 4 [(buf.validate.field).repeated.max_items = 50];
+}
+message SubmitMyAttemptRequest {
+  string commandID = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  string attemptID = 2 [(buf.validate.field).string.max_bytes = 15];
+  int64 expectedAnswerRevision = 3;
+  repeated AnswerChange lastChanges = 4 [(buf.validate.field).repeated.max_items = 50];
+}
+message SaveAck {
+  int64 answerRevision = 1;
+  int64 savedAt = 2;
+}
+message CandidateMedia {
+  string assetKey = 1 [(buf.validate.field).string.max_bytes = 255];
+  string alt = 2 [(buf.validate.field).string.max_bytes = 32768];
+}
+message Material {
+  string prompt = 1 [(buf.validate.field).string.max_bytes = 32768];
+  repeated CandidateMedia media = 2 [(buf.validate.field).repeated.max_items = 1000];
+}
+message PresentedItem {
+  string attemptItemID = 1 [(buf.validate.field).string.max_bytes = 15];
+  int32 position = 2;
+  string kind = 3 [(buf.validate.field).string.max_bytes = 255];
+  string prompt = 4 [(buf.validate.field).string.max_bytes = 32768];
+  repeated Choice choices = 5 [(buf.validate.field).repeated.max_items = 1000];
+  ResponseSpec responseSpec = 6;
+  repeated CandidateMedia media = 7 [(buf.validate.field).repeated.max_items = 1000];
+  repeated Material materials = 8 [(buf.validate.field).repeated.max_items = 1000];
+  int64 maxUnits = 9;
+  AnswerChange answer = 10;
+  string sectionTitle = 11 [(buf.validate.field).string.max_bytes = 255];
+}
+message AttemptView {
+  string attemptID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string state = 2 [(buf.validate.field).string.max_bytes = 255];
+  int64 startedAt = 3;
+  int64 deadline = 4;
+  int64 serverTime = 5;
+  int64 answerRevision = 6;
+  repeated PresentedItem items = 7 [(buf.validate.field).repeated.max_items = 1000];
+  string title = 8 [(buf.validate.field).string.max_bytes = 2044];
+  string instructions = 9 [(buf.validate.field).string.max_bytes = 32768];
+}
+message AttemptFilter {
+  int32 page = 1 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  int32 pageSize = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  string purpose = 3 [(buf.validate.field).string.max_bytes = 255];
+  string assignmentID = 4 [(buf.validate.field).string.max_bytes = 15];
+}
+message AttemptSummary {
+  string attemptID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string assignmentID = 2 [(buf.validate.field).string.max_bytes = 15];
+  string title = 3 [(buf.validate.field).string.max_bytes = 2044];
+  string purpose = 4 [(buf.validate.field).string.max_bytes = 255];
+  int32 attemptNo = 5;
+  string state = 6 [(buf.validate.field).string.max_bytes = 255];
+  int64 startedAt = 7;
+  int64 deadline = 8;
+  optional int64 submittedAt = 9;
+  bool released = 10;
+}
+message AttemptPage {
+  repeated AttemptSummary data = 1 [(buf.validate.field).repeated.max_items = 1000];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  int64 count = 4;
+}
+message SubmissionReceipt {
+  string receiptID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string attemptID = 2 [(buf.validate.field).string.max_bytes = 15];
+  int64 submittedAt = 3;
+  string submittedBy = 4 [(buf.validate.field).string.max_bytes = 255];
+  int64 answerRevision = 5;
+  string state = 6 [(buf.validate.field).string.max_bytes = 255];
+  string gradingState = 7 [(buf.validate.field).string.max_bytes = 255];
+}
+message FeedbackItem {
+  string attemptItemID = 1 [(buf.validate.field).string.max_bytes = 15];
+  int32 position = 2;
+  optional int64 scoreUnits = 3;
+  optional int64 maxUnits = 4;
+  optional string outcome = 5 [(buf.validate.field).string.max_bytes = 255];
+  PresentedItem prompt = 6;
+  AnswerChange answer = 7;
+  optional string correctResponse = 8 [(buf.validate.field).string.max_bytes = 32768];
+  optional string explanation = 9 [(buf.validate.field).string.max_bytes = 32768];
+  optional string comment = 10 [(buf.validate.field).string.max_bytes = 32768];
+}
+message ReleasedView {
+  string attemptID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string resultID = 2 [(buf.validate.field).string.max_bytes = 15];
+  int64 revision = 3;
+  int64 releasedAt = 4;
+  string state = 5 [(buf.validate.field).string.max_bytes = 255];
+  optional int64 totalUnits = 6;
+  optional int64 maxUnits = 7;
+  optional string gradeLabel = 8 [(buf.validate.field).string.max_bytes = 255];
+  optional bool passed = 9;
+  repeated FeedbackItem items = 10 [(buf.validate.field).repeated.max_items = 1000];
+  optional int64 appealUntil = 11;
+}
+message MediaRequest {
+  string attemptID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string itemID = 2 [(buf.validate.field).string.max_bytes = 15];
+  string assetKey = 3 [(buf.validate.field).string.max_bytes = 255];
+  string purpose = 4 [(buf.validate.field).string.max_bytes = 255];
+}
+message MediaTicket {
+  string url = 1 [(buf.validate.field).string.max_bytes = 32768];
+  int64 expiresAt = 2;
+}
+message AppealKey {
+  string appealID = 1 [(buf.validate.field).string.max_bytes = 15];
+}
+message RequestMyReviewRequest {
+  string commandID = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  string resultID = 2 [(buf.validate.field).string.max_bytes = 15];
+  string reason = 3 [(buf.validate.field).string.max_bytes = 32768];
+}
+message AppealView {
+  string appealID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string resultID = 2 [(buf.validate.field).string.max_bytes = 15];
+  string state = 3 [(buf.validate.field).string.max_bytes = 255];
+  optional string resolution = 4 [(buf.validate.field).string.max_bytes = 32768];
+  int64 submittedAt = 5;
+}
+message MistakeFilter {
+  int32 page = 1 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  int32 pageSize = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  string state = 3 [(buf.validate.field).string.max_bytes = 255];
+  string learningScope = 4 [(buf.validate.field).string.max_bytes = 255];
+}
+message MistakeKey {
+  string entryID = 1 [(buf.validate.field).string.max_bytes = 15];
+}
+message MistakeView {
+  string entryID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string state = 2 [(buf.validate.field).string.max_bytes = 255];
+  int32 wrongCount = 3;
+  int32 correctStreak = 4;
+  int64 revision = 5;
+  optional int64 nextDueAt = 6;
+  bool hidden = 7;
+  repeated MistakeEvidence evidence = 8 [(buf.validate.field).repeated.max_items = 1000];
+}
+message MistakeEvidence {
+  string factID = 1 [(buf.validate.field).string.max_bytes = 15];
+  int64 originalAt = 2;
+  string outcome = 3 [(buf.validate.field).string.max_bytes = 255];
+  FeedbackItem item = 4;
+  bool retryAllowed = 5;
+}
+message MistakePage {
+  repeated MistakeView data = 1 [(buf.validate.field).repeated.max_items = 1000];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  int64 count = 4;
+}
+message MistakeHiddenInput {
+  string commandID = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  string entryID = 2 [(buf.validate.field).string.max_bytes = 15];
+  int64 expectedRevision = 3;
+  bool hidden = 4;
+}
+message StartMyPracticeRequest {
+  string commandID = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  string entryID = 2 [(buf.validate.field).string.max_bytes = 15];
+  string factID = 3 [(buf.validate.field).string.max_bytes = 15];
+}
+
+//  员工治理、匿名阅卷与结果更正。
+message SubmissionQuery {
+  string submissionID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string reasonCode = 2 [(buf.validate.field).string.max_bytes = 255];
+}
+message SubmissionAdminView {
+  string submissionID = 1 [(buf.validate.field).string.max_bytes = 15];
+  CandidateRef candidate = 2;
+  int64 submittedAt = 3;
+  repeated PresentedItem items = 4 [(buf.validate.field).repeated.max_items = 1000];
+}
+message ResultQuery {
+  string assignmentID = 1 [(buf.validate.field).string.max_bytes = 15];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  string filter = 4 [(buf.validate.field).string.max_bytes = 255];
+}
+message ResultAdminView {
+  string attemptID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string resultID = 2 [(buf.validate.field).string.max_bytes = 15];
+  int64 revision = 3;
+  string state = 4 [(buf.validate.field).string.max_bytes = 255];
+  optional int64 totalUnits = 5;
+  optional int64 maxUnits = 6;
+  optional string gradeLabel = 7 [(buf.validate.field).string.max_bytes = 255];
+  optional bool passed = 8;
+  bool released = 9;
+  CandidateRef candidate = 10;
+  int64 releasedRevision = 11;
+  string submissionID = 12;
+  string gradingRoundID = 13;
+}
+message ResultAdminPage {
+  repeated ResultAdminView data = 1 [(buf.validate.field).repeated.max_items = 1000];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  int64 count = 4;
+}
+message ExportRequest {
+  string commandID = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  string assignmentID = 2 [(buf.validate.field).string.max_bytes = 15];
+  repeated string fields = 3 [(buf.validate.field).repeated.max_items = 1000];
+  string reasonCode = 4 [(buf.validate.field).string.max_bytes = 255];
+}
+message ExportReceipt {
+  string exportReceiptID = 1 [(buf.validate.field).string.max_bytes = 15];
+  int64 expiresAt = 2;
+  int32 rows = 3;
+}
+message DownloadRequest {
+  string exportReceiptID = 1 [(buf.validate.field).string.max_bytes = 15];
+}
+message ExportFile {
+  string name = 1 [(buf.validate.field).string.max_bytes = 255];
+  string contentType = 2 [(buf.validate.field).string.max_bytes = 255];
+  bytes content = 3;
+}
+message AssignReviewRequest {
+  string commandID = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  string taskID = 2 [(buf.validate.field).string.max_bytes = 15];
+  int64 expectedRevision = 3;
+  string staffID = 4 [(buf.validate.field).string.max_bytes = 15];
+}
+message TaskFilter {
+  int32 page = 1 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  int32 pageSize = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  string assignmentID = 3 [(buf.validate.field).string.max_bytes = 15];
+  string state = 4 [(buf.validate.field).string.max_bytes = 255];
+}
+message TaskKey {
+  string taskID = 1 [(buf.validate.field).string.max_bytes = 15];
+}
+message TaskAck {
+  string taskID = 1 [(buf.validate.field).string.max_bytes = 15];
+  int64 revision = 2;
+  string state = 3 [(buf.validate.field).string.max_bytes = 255];
+}
+message TaskSummary {
+  string taskID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string assignmentID = 2 [(buf.validate.field).string.max_bytes = 15];
+  string lane = 3 [(buf.validate.field).string.max_bytes = 255];
+  string state = 4 [(buf.validate.field).string.max_bytes = 255];
+  int64 revision = 5;
+  optional int64 dueAt = 6;
+  string assignedStaffID = 7 [(buf.validate.field).string.max_bytes = 15];
+  string gradingRoundID = 8;
+  int64 baseResultRevision = 9;
+  string decisionID = 10;
+  // 本轮所有题位均已评阅。提交终评时仍在事务内重验轮次和分项决定。
+  bool canFinalize = 11;
+}
+message TaskPage {
+  repeated TaskSummary data = 1 [(buf.validate.field).repeated.max_items = 1000];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  int64 count = 4;
+}
+message Dimension {
+  string criterionKey = 1 [(buf.validate.field).string.max_bytes = 63];
+  int64 scoreUnits = 2;
+  string comment = 3 [(buf.validate.field).string.max_bytes = 32768];
+}
+message SuggestedDimension {
+  string criterionKey = 1 [(buf.validate.field).string.max_bytes = 63];
+  int64 suggestedUnits = 2;
+  repeated string evidenceRefs = 3 [(buf.validate.field).repeated.max_items = 1000];
+  string reason = 4 [(buf.validate.field).string.max_bytes = 32768];
+}
+message GradeSuggestion {
+  repeated SuggestedDimension criteria = 1 [(buf.validate.field).repeated.max_items = 1000];
+  bool needsReview = 2;
+}
+message BlindReviewView {
+  string taskID = 1 [(buf.validate.field).string.max_bytes = 15];
+  int64 revision = 2;
+  string lane = 3 [(buf.validate.field).string.max_bytes = 255];
+  PresentedItem item = 4;
+  RubricBody rubric = 5;
+  string guidance = 6 [(buf.validate.field).string.max_bytes = 32768];
+  string aiGradeRunID = 7 [(buf.validate.field).string.max_bytes = 15];
+  GradeSuggestion suggestion = 8;
+  repeated PriorDecision prior = 9 [(buf.validate.field).repeated.max_items = 1000];
+}
+message PriorDecision {
+  repeated Dimension criteria = 1 [(buf.validate.field).repeated.max_items = 1000];
+  string outcome = 2 [(buf.validate.field).string.max_bytes = 255];
+}
+message DecisionInput {
+  string commandID = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  string taskID = 2 [(buf.validate.field).string.max_bytes = 15];
+  int64 expectedRevision = 3;
+  repeated Dimension criteria = 4 [(buf.validate.field).repeated.max_items = 1000];
+  string outcome = 5 [(buf.validate.field).string.max_bytes = 255];
+  string reasonCode = 6 [(buf.validate.field).string.max_bytes = 255];
+  string aiGradeRunID = 7 [(buf.validate.field).string.max_bytes = 15];
+  string adoption = 8 [(buf.validate.field).string.max_bytes = 255];
+  string changeReason = 9 [(buf.validate.field).string.max_bytes = 32768];
+}
+message DecisionAck {
+  string decisionID = 1 [(buf.validate.field).string.max_bytes = 15];
+  int64 revision = 2;
+  int64 scoreUnits = 3;
+  string gradingRoundID = 4;
+}
+message FinalizeRequest {
+  string commandID = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  string gradingRoundID = 2 [(buf.validate.field).string.max_bytes = 15];
+  int64 expectedResultRevision = 3;
+  repeated string decisionIDs = 4 [(buf.validate.field).repeated.max_items = 1000];
+}
+message ReleaseTarget {
+  string attemptID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string resultID = 2 [(buf.validate.field).string.max_bytes = 15];
+  int64 expectedReleasedRevision = 3;
+}
+message ReleaseRequest {
+  string commandID = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  string assignmentID = 2 [(buf.validate.field).string.max_bytes = 15];
+  repeated ReleaseTarget targets = 3 [(buf.validate.field).repeated.max_items = 500];
+}
+message ReleaseLine {
+  string resultID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string state = 2 [(buf.validate.field).string.max_bytes = 255];
+  int64 effectiveRevision = 3;
+}
+message ReleaseBatchReply {
+  repeated ReleaseLine data = 1 [(buf.validate.field).repeated.max_items = 1000];
+}
+message AppealFilter {
+  string assignmentID = 1 [(buf.validate.field).string.max_bytes = 15];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  string state = 4 [(buf.validate.field).string.max_bytes = 255];
+}
+message AppealAdminView {
+  AppealView appeal = 1;
+  int64 revision = 2;
+  string reason = 3 [(buf.validate.field).string.max_bytes = 32768];
+  string reviewerID = 4 [(buf.validate.field).string.max_bytes = 15];
+}
+message AppealAdminPage {
+  repeated AppealAdminView data = 1 [(buf.validate.field).repeated.max_items = 1000];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  int64 count = 4;
+}
+message ResolveAppealRequest {
+  string commandID = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  string appealID = 2 [(buf.validate.field).string.max_bytes = 15];
+  int64 expectedRevision = 3;
+  string decision = 4 [(buf.validate.field).string.max_bytes = 255];
+  string reason = 5 [(buf.validate.field).string.max_bytes = 32768];
+}
+message RegradeCorrection {
+  string nodeKey = 1 [(buf.validate.field).string.max_bytes = 63];
+  SecretSpec spec = 2;
+  string reason = 3 [(buf.validate.field).string.max_bytes = 32768];
+}
+message RegradeSelection {
+  string questionVersionID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string nodeKey = 2 [(buf.validate.field).string.max_bytes = 63];
+  string correctedRubricVersionID = 3 [(buf.validate.field).string.max_bytes = 15];
+  GraderSelection selection = 4;
+}
+message PreviewRegradeRequest {
+  string commandID = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  string assignmentID = 2 [(buf.validate.field).string.max_bytes = 15];
+  string questionVersionID = 3 [(buf.validate.field).string.max_bytes = 15];
+  RegradeCorrection correction = 4;
+  string reasonCode = 5 [(buf.validate.field).string.max_bytes = 255];
+  RegradeSelection regradeTarget = 6;
+  string replacementPlanDigest = 7 [(buf.validate.field).string.max_bytes = 255];
+}
+message ImpactView {
+  string batchID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string previewDigest = 2 [(buf.validate.field).string.max_bytes = 255];
+  int32 targetCount = 3;
+}
+message ApplyRegradeRequest {
+  string commandID = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  string batchID = 2 [(buf.validate.field).string.max_bytes = 15];
+  string previewDigest = 3 [(buf.validate.field).string.max_bytes = 255];
+}
+message RegradeAck {
+  string batchID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string state = 2 [(buf.validate.field).string.max_bytes = 255];
+}
+message ProgressView {
+  string batchID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string state = 2 [(buf.validate.field).string.max_bytes = 255];
+  int32 total = 3;
+  int32 completed = 4;
+  int32 failed = 5;
+  int32 conflicts = 6;
+  string previewDigest = 7;
+  string reasonCode = 8;
+  string assignmentID = 9;
+  string questionVersionID = 10;
+  string nodeKey = 11;
+  string creatorStaffID = 12;
+  string replacementPlanDigest = 13;
+}
+
+//  限定管理员可见的模型绑定和用量摘要。
+message AgentFilter {
+  string bankID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string kind = 2 [(buf.validate.field).string.max_bytes = 255];
+  int32 page = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  int32 pageSize = 4 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+}
+message GraderOption {
+  string agentID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string name = 2 [(buf.validate.field).string.max_bytes = 255];
+  repeated string supportedKinds = 3 [(buf.validate.field).repeated.max_items = 1000];
+  bool available = 4;
+}
+message GraderOptionPage {
+  repeated GraderOption data = 1 [(buf.validate.field).repeated.max_items = 1000];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  int64 count = 4;
+}
+message PlanPreviewRequest {
+  string assignmentID = 1 [(buf.validate.field).string.max_bytes = 15];
+  int64 expectedConfigRevision = 2;
+  RegradeSelection regradeTarget = 3;
+}
+message PlanKey {
+  string assignmentID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string applicationID = 2 [(buf.validate.field).string.max_bytes = 15];
+  int64 attempt = 3;
+}
+message BindingView {
+  string slotKey = 1 [(buf.validate.field).string.max_bytes = 63];
+  string nodeKey = 2 [(buf.validate.field).string.max_bytes = 63];
+  string strategy = 3 [(buf.validate.field).string.max_bytes = 255];
+  string source = 4 [(buf.validate.field).string.max_bytes = 255];
+  int64 maxUnits = 5;
+  string rubricVersionID = 6 [(buf.validate.field).string.max_bytes = 15];
+  string agentID = 7 [(buf.validate.field).string.max_bytes = 15];
+  string agentVersionID = 8 [(buf.validate.field).string.max_bytes = 255];
+  string configVersionID = 9 [(buf.validate.field).string.max_bytes = 255];
+  string reasonCode = 10 [(buf.validate.field).string.max_bytes = 255];
+}
+message PlanView {
+  string assignmentID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string digest = 2 [(buf.validate.field).string.max_bytes = 255];
+  repeated BindingView bindings = 3 [(buf.validate.field).repeated.max_items = 1000];
+  string aiMode = 4 [(buf.validate.field).string.max_bytes = 255];
+  string reviewMode = 5 [(buf.validate.field).string.max_bytes = 255];
+}
+message PlanPreview {
+  PlanView plan = 1;
+  repeated ValidationIssue issues = 2 [(buf.validate.field).repeated.max_items = 1000];
+  int64 maxCostMicros = 3;
+  string currency = 4 [(buf.validate.field).string.max_bytes = 255];
+}
+message RunFilter {
+  string assignmentID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string state = 2 [(buf.validate.field).string.max_bytes = 255];
+  int32 page = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  int32 pageSize = 4 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+}
+message RunSummary {
+  string id = 1 [(buf.validate.field).string.max_bytes = 255];
+  string state = 2 [(buf.validate.field).string.max_bytes = 255];
+  string remoteState = 3 [(buf.validate.field).string.max_bytes = 255];
+  string agentVersionID = 4 [(buf.validate.field).string.max_bytes = 255];
+  string reasonCode = 5 [(buf.validate.field).string.max_bytes = 255];
+  int64 latencyMs = 6;
+  string billingState = 7 [(buf.validate.field).string.max_bytes = 255];
+  optional int64 costMicros = 8;
+  string currency = 9 [(buf.validate.field).string.max_bytes = 255];
+}
+message RunSummaryPage {
+  repeated RunSummary data = 1 [(buf.validate.field).repeated.max_items = 1000];
+  int32 page = 2 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 1000000
+  }];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {
+    gte: 0
+    lte: 100
+  }];
+  int64 count = 4;
+}
+
+//  行业受信来源通过绑定和受控人员别名对账，不返回考生账号。
+message BindRequest {
+  string commandID = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  SourceKey source = 2;
+  string assignmentID = 3 [(buf.validate.field).string.max_bytes = 15];
+  int64 expectedConfigRevision = 4;
+  string requestedScope = 5 [(buf.validate.field).string.max_bytes = 255];
+}
+message SourceView {
+  string bindingID = 1 [(buf.validate.field).string.max_bytes = 15];
+  int64 revision = 2;
+  bool enabled = 3;
+  string resultScope = 4 [(buf.validate.field).string.max_bytes = 255];
+}
+message SyncRequest {
+  string commandID = 1 [(buf.validate.field).string = {
+    min_bytes: 16
+    max_bytes: 64
+    pattern: "^[a-zA-Z0-9_-]+$"
+  }];
+  SourceKey source = 2;
+  string sourceRevision = 3 [(buf.validate.field).string.max_bytes = 255];
+  oneof stage {
+    option (buf.validate.oneof).required = true;
+    BeginRosterBatchRequest begin = 4;
+    AppendRosterBatchRequest append = 5;
+    SealRosterBatchRequest seal = 6;
+  }
+}
+message EffectiveRequest {
+  SourceKey source = 1;
+  string externalKey = 2 [(buf.validate.field).string.max_bytes = 255];
+}
+message EffectiveView {
+  string externalKey = 1 [(buf.validate.field).string.max_bytes = 255];
+  int64 effectiveRevision = 2;
+  string state = 3 [(buf.validate.field).string.max_bytes = 255];
+  optional bool completed = 4;
+  optional bool passed = 5;
+  optional int64 scoreUnits = 6;
+  optional int64 maxUnits = 7;
+}
+message ChangesRequest {
+  SourceKey source = 1;
+  int64 afterSeq = 2;
+  int32 limit = 3;
+}
+message ResultChangePage {
+  repeated ResultEvent data = 1 [(buf.validate.field).repeated.max_items = 1000];
+  int64 nextSeq = 2;
+}
+message EligibilityRequest {
+  SourceKey source = 1;
+  string externalKey = 2 [(buf.validate.field).string.max_bytes = 255];
+  string sourceRevision = 3 [(buf.validate.field).string.max_bytes = 255];
+  string action = 4 [(buf.validate.field).string.max_bytes = 255];
+}
+message EligibilityReply {
+  bool eligible = 1;
+  string revision = 2 [(buf.validate.field).string.max_bytes = 255];
+  int64 validUntil = 3;
+}
+message ResultEvent {
+  string eventID = 1 [(buf.validate.field).string.max_bytes = 255];
+  SourceKey source = 2;
+  int64 deliverySeq = 3;
+  string externalKey = 4 [(buf.validate.field).string.max_bytes = 255];
+  int64 effectiveRevision = 5;
+  string state = 6 [(buf.validate.field).string.max_bytes = 255];
+}
+message DeliveryAck {
+  string eventID = 1 [(buf.validate.field).string.max_bytes = 255];
+  bool accepted = 2;
+}

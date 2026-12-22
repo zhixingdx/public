@@ -20,6 +20,9 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	SharedAiManagePlus_ResolveBoundExecution_FullMethodName           = "/api.shared.ai.SharedAiManagePlus/ResolveBoundExecution"
+	SharedAiManagePlus_RunBoundExecution_FullMethodName               = "/api.shared.ai.SharedAiManagePlus/RunBoundExecution"
+	SharedAiManagePlus_GetBoundExecution_FullMethodName               = "/api.shared.ai.SharedAiManagePlus/GetBoundExecution"
 	SharedAiManagePlus_CheckBoundAgent_FullMethodName                 = "/api.shared.ai.SharedAiManagePlus/CheckBoundAgent"
 	SharedAiManagePlus_RunBoundAgent_FullMethodName                   = "/api.shared.ai.SharedAiManagePlus/RunBoundAgent"
 	SharedAiManagePlus_IssueAccessToken_FullMethodName                = "/api.shared.ai.SharedAiManagePlus/IssueAccessToken"
@@ -103,6 +106,18 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedAiManagePlusClient interface {
+	// 仅内部 gRPC。拒绝匿名、个人令牌、跨租户、未授权的调用服务和用途。
+	// callerID 取自通过认证的服务身份，保留其授权子域。请求不允许自报调用者或模拟员工、成员。
+	// 三个方法分别配置白名单。tenantID 须与唯一的租户元数据一致，满足 ValidTenantID，且不为 "0"。
+	// purpose 是服务端登记的用途代码，长度 1 至 63 字节。身份、租户、用途及 Agent 授权逐次核验。
+	// 无 HTTP 映射。禁写普通会话、禁读历史、禁用工具、检索、外部 Agent 与后台委派。
+	// 访问日志、追踪、错误详情、队列载荷均不得包含输入正文、模型输出、提示词或密钥。
+	// 解析当前发布版或核对指定版。无模型调用，不产生执行授权或访问令牌。
+	ResolveBoundExecution(ctx context.Context, in *ResolveBoundExecutionRequest, opts ...grpc.CallOption) (*ResolveBoundExecutionReply, error)
+	// 先持久化命令，再异步执行。返回受理凭据。超时先按原 commandID 查询。
+	RunBoundExecution(ctx context.Context, in *RunBoundExecutionRequest, opts ...grpc.CallOption) (*RunBoundExecutionReply, error)
+	// 仅原调用服务在原租户、用途内回查。必须重新核验授权，拒绝无权读取的结果。
+	GetBoundExecution(ctx context.Context, in *GetBoundExecutionRequest, opts ...grpc.CallOption) (*GetBoundExecutionReply, error)
 	// 仅内网，校验受限场景可用的单位智能体
 	CheckBoundAgent(ctx context.Context, in *BoundAgentKey, opts ...grpc.CallOption) (*BoundAgentState, error)
 	// 仅内网，使用本轮业务授权的文档片段完成问答
@@ -265,6 +280,36 @@ type sharedAiManagePlusClient struct {
 
 func NewSharedAiManagePlusClient(cc grpc.ClientConnInterface) SharedAiManagePlusClient {
 	return &sharedAiManagePlusClient{cc}
+}
+
+func (c *sharedAiManagePlusClient) ResolveBoundExecution(ctx context.Context, in *ResolveBoundExecutionRequest, opts ...grpc.CallOption) (*ResolveBoundExecutionReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResolveBoundExecutionReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ResolveBoundExecution_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) RunBoundExecution(ctx context.Context, in *RunBoundExecutionRequest, opts ...grpc.CallOption) (*RunBoundExecutionReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RunBoundExecutionReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_RunBoundExecution_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) GetBoundExecution(ctx context.Context, in *GetBoundExecutionRequest, opts ...grpc.CallOption) (*GetBoundExecutionReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetBoundExecutionReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_GetBoundExecution_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *sharedAiManagePlusClient) CheckBoundAgent(ctx context.Context, in *BoundAgentKey, opts ...grpc.CallOption) (*BoundAgentState, error) {
@@ -1041,6 +1086,18 @@ func (c *sharedAiManagePlusClient) CreateMySpeechSession(ctx context.Context, in
 // All implementations must embed UnimplementedSharedAiManagePlusServer
 // for forward compatibility.
 type SharedAiManagePlusServer interface {
+	// 仅内部 gRPC。拒绝匿名、个人令牌、跨租户、未授权的调用服务和用途。
+	// callerID 取自通过认证的服务身份，保留其授权子域。请求不允许自报调用者或模拟员工、成员。
+	// 三个方法分别配置白名单。tenantID 须与唯一的租户元数据一致，满足 ValidTenantID，且不为 "0"。
+	// purpose 是服务端登记的用途代码，长度 1 至 63 字节。身份、租户、用途及 Agent 授权逐次核验。
+	// 无 HTTP 映射。禁写普通会话、禁读历史、禁用工具、检索、外部 Agent 与后台委派。
+	// 访问日志、追踪、错误详情、队列载荷均不得包含输入正文、模型输出、提示词或密钥。
+	// 解析当前发布版或核对指定版。无模型调用，不产生执行授权或访问令牌。
+	ResolveBoundExecution(context.Context, *ResolveBoundExecutionRequest) (*ResolveBoundExecutionReply, error)
+	// 先持久化命令，再异步执行。返回受理凭据。超时先按原 commandID 查询。
+	RunBoundExecution(context.Context, *RunBoundExecutionRequest) (*RunBoundExecutionReply, error)
+	// 仅原调用服务在原租户、用途内回查。必须重新核验授权，拒绝无权读取的结果。
+	GetBoundExecution(context.Context, *GetBoundExecutionRequest) (*GetBoundExecutionReply, error)
 	// 仅内网，校验受限场景可用的单位智能体
 	CheckBoundAgent(context.Context, *BoundAgentKey) (*BoundAgentState, error)
 	// 仅内网，使用本轮业务授权的文档片段完成问答
@@ -1205,6 +1262,15 @@ type SharedAiManagePlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSharedAiManagePlusServer struct{}
 
+func (UnimplementedSharedAiManagePlusServer) ResolveBoundExecution(context.Context, *ResolveBoundExecutionRequest) (*ResolveBoundExecutionReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResolveBoundExecution not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) RunBoundExecution(context.Context, *RunBoundExecutionRequest) (*RunBoundExecutionReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method RunBoundExecution not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) GetBoundExecution(context.Context, *GetBoundExecutionRequest) (*GetBoundExecutionReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetBoundExecution not implemented")
+}
 func (UnimplementedSharedAiManagePlusServer) CheckBoundAgent(context.Context, *BoundAgentKey) (*BoundAgentState, error) {
 	return nil, status.Error(codes.Unimplemented, "method CheckBoundAgent not implemented")
 }
@@ -1455,6 +1521,60 @@ func RegisterSharedAiManagePlusServer(s grpc.ServiceRegistrar, srv SharedAiManag
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&SharedAiManagePlus_ServiceDesc, srv)
+}
+
+func _SharedAiManagePlus_ResolveBoundExecution_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResolveBoundExecutionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ResolveBoundExecution(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ResolveBoundExecution_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ResolveBoundExecution(ctx, req.(*ResolveBoundExecutionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_RunBoundExecution_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RunBoundExecutionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).RunBoundExecution(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_RunBoundExecution_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).RunBoundExecution(ctx, req.(*RunBoundExecutionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_GetBoundExecution_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetBoundExecutionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).GetBoundExecution(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_GetBoundExecution_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).GetBoundExecution(ctx, req.(*GetBoundExecutionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _SharedAiManagePlus_CheckBoundAgent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -2850,6 +2970,18 @@ var SharedAiManagePlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.shared.ai.SharedAiManagePlus",
 	HandlerType: (*SharedAiManagePlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "ResolveBoundExecution",
+			Handler:    _SharedAiManagePlus_ResolveBoundExecution_Handler,
+		},
+		{
+			MethodName: "RunBoundExecution",
+			Handler:    _SharedAiManagePlus_RunBoundExecution_Handler,
+		},
+		{
+			MethodName: "GetBoundExecution",
+			Handler:    _SharedAiManagePlus_GetBoundExecution_Handler,
+		},
 		{
 			MethodName: "CheckBoundAgent",
 			Handler:    _SharedAiManagePlus_CheckBoundAgent_Handler,

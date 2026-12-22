@@ -76,3 +76,7 @@ go run ./cli/oipivot infra build-minio "$image" 2025-10-15
 docker push "$image"
 crane digest "$image"
 ```
+
+### 题库与测评
+
+扩展服务 shared-assessment 使用独立数据库，首次生成 `.local/extended/shared-assessment/fields.json`，须与业务数据一并备份。同一审批流程所有者由 `APPROVAL_PROCESS_OWNER` 指定。`ASSESSMENT_METADATA_TENANT` 默认取 10000，示例为该租户登记 `edu.assessment` 空间的 subject、competency。启用前为独立审核员授予 `r:assessment-publish-approver`。测评面向员工与成员的端口分别是 11209 和 12209。默认关闭 AI 和行业来源，按[测评服务说明](../../../backend/shared/assessment/README.md)配置。与其他服务共用 MySQL 时，先按[并发与数据库连接预算](../../../backend/shared/assessment/README.md#并发与数据库连接预算)核对实例总量，特别是双副本部署和滚动更新期间。

@@ -4,13 +4,16 @@ package api.shared.operations;
 import "buf/validate/validate.proto";
 import "google/protobuf/struct.proto";
 import "apicommon/v1/file.proto";
+import "apicommon/v1/resource_metadata.proto";
+
+import "shared/operations/v1/auto_message.proto";
 
 option go_package = "github.com/zhixingdx/public/api/shared/operations/v1;operations";
 option java_multiple_files = true;
 option java_package = "api.shared.operations";
 
-// FormConfNameRequest 按租户内唯一名称读取开放的收集表单。
-message FormConfNameRequest {
+// CollectionNameRequest 按租户内唯一名称读取开放的收集表单。
+message CollectionNameRequest {
   string name = 1 [(buf.validate.field).string = {min_len: 1, max_len: 255}];
 }
 
@@ -25,10 +28,14 @@ message EntryPage {
     lte: 100
   }];
   string categoryID = 3 [(buf.validate.field).string = {max_len: 128}];
+  string keyword = 4 [(buf.validate.field).string.max_len = 100];
+  string regionCode = 5 [(buf.validate.field).string.max_bytes = 63];
 }
 
 // AnswerInput 提交或修改活动报名与收集答卷载荷。
 message AnswerInput {
+  optional int64 expectedRevision = 4 [(buf.validate.field).int64.gt = 0];
+  string expectedActivityVersionID = 5 [(buf.validate.field).string.max_bytes = 15];
   string id = 1 [(buf.validate.field).string = {
     min_bytes: 1
     max_bytes: 128
@@ -75,6 +82,11 @@ message AnnouncementView {
   int64 revision = 6;
   int64 publishedTime = 7;
   string tenantID = 8;
+  string versionID = 9;
+  string receiptMode = 10;
+  int64 feedbackDeadline = 11;
+  google.protobuf.Struct feedbackSchema = 12;
+  ReceiptView receipt = 13;
 }
 
 // AnnouncementFeed 在受众过滤后统计的可见公告。
@@ -84,3 +96,330 @@ message AnnouncementFeed {
   int32 page = 3;
   int32 pageSize = 4;
 }
+
+// ActivityView 仅展示当前发布版的参与配置，管理字段、智能体及评审指令不向参与者公开。
+message ActivityView {
+  string id = 1;
+  string activityVersionID = 2;
+  repeated string categoryIDs = 3;
+  string title = 4;
+  string summary = 5;
+  string content = 6;
+  string cover = 7;
+  string place = 8;
+  repeated api.apicommon.FileAttachment attachments = 9;
+  string jumpURL = 10;
+  int64 startDate = 11;
+  int64 endDate = 12;
+  bool canSignup = 13;
+  bool needLogin = 14;
+  int64 registrationStart = 15;
+  int64 registrationEnd = 16;
+  int64 cancelDeadline = 17;
+  string registrationSchemaVersionID = 18;
+  google.protobuf.Struct registrationSchema = 19;
+  bool requiresReview = 20;
+  int32 capacity = 21;
+  bool accepting = 22;
+  int64 signupCount = 23;
+  int64 viewCount = 24;
+  bool canCheckin = 25;
+  int64 checkinStart = 26;
+  int64 checkinEnd = 27;
+  bool canSubmit = 28;
+  int64 submissionStart = 29;
+  int64 submissionEnd = 30;
+  string submissionSchemaVersionID = 31;
+  google.protobuf.Struct submissionSchema = 32;
+  bool allowResubmit = 33;
+  bool canEvaluate = 34;
+  int64 resultTime = 35;
+  bool showScore = 36;
+  bool publicResults = 37;
+  bool isTop = 38;
+  string tenantID = 39;
+}
+message ActivityFeed {
+  repeated ActivityView data = 1;
+  int32 count = 2;
+  int32 page = 3;
+  int32 pageSize = 4;
+}
+
+// 命令使用资源 ID 和打开页面时读取的版本，人员与租户由会话提供。
+message ResourceKey {
+  string id = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+}
+message VersionKey {
+  string id = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string versionID = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+}
+message ParticipationPage {
+  int32 page = 1 [(buf.validate.field).int32 = {gte:0,lte:10000}];
+  int32 pageSize = 2 [(buf.validate.field).int32 = {gte:0,lte:100}];
+  string activityID = 3 [(buf.validate.field).string.max_bytes = 15];
+  string status = 4 [(buf.validate.field).string.max_bytes = 16];
+}
+message ActionReceipt {
+  string id = 1;
+  string status = 2;
+  int64 revision = 3;
+}
+message DecisionRequest {
+  string id = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  optional bool accept = 2 [(buf.validate.field).required = true];
+  string remark = 3 [(buf.validate.field).string.max_bytes = 2048];
+}
+message CancelActivityRequest {
+  string id = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string reason = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:1024}];
+}
+message CheckinRequest {
+  string registrationID = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string code = 2 [(buf.validate.field).string.max_bytes = 128];
+}
+message CheckinCode {
+  string code = 1;
+  string activityID = 2;
+}
+message WorkRequest {
+  string activityID = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string activityVersionID = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string id = 3 [(buf.validate.field).string.max_bytes = 15];
+  string title = 4 [(buf.validate.field).string = {min_bytes:1,max_bytes:512}];
+  google.protobuf.Struct content = 5 [(buf.validate.field).required = true];
+  bool submit = 6;
+  int64 revision = 7 [(buf.validate.field).int64.gte = 0];
+}
+message WorkView {
+  string id = 1;
+  string activityID = 2;
+  string activityVersionID = 3;
+  string title = 4;
+  string status = 5;
+  int64 revision = 6;
+  google.protobuf.Struct content = 7;
+  google.protobuf.Struct schema = 8;
+  string result = 9;
+  optional int64 scoreHundredths = 10;
+  int64 publishedAt = 11;
+  int64 submittedAt = 12;
+  string registrationID = 13;
+}
+// 公示协议只载入已公布结果，不复用本人投稿详情。
+message PublishedResultRequest {
+  string activityID = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  int32 page = 2 [(buf.validate.field).int32 = {gte:0,lte:10000}];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {gte:0,lte:100}];
+}
+message PublishedResult {
+  string id = 1;
+  string title = 2;
+  string result = 3;
+  optional int64 scoreHundredths = 4;
+}
+message PublishedResultPage {
+  repeated PublishedResult data = 1;
+  int32 count = 2;
+}
+message WorkPage {
+  repeated WorkView data = 1;
+  int32 count = 2;
+}
+message AssignRequest {
+  string submissionID = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  repeated string staffIDs = 2 [(buf.validate.field).repeated = {min_items:1,max_items:50,unique:true,items:{string:{min_bytes:1,max_bytes:15}}}];
+}
+message ScoreRequest {
+  string id = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  google.protobuf.Struct content = 2 [(buf.validate.field).required = true];
+  string comment = 3 [(buf.validate.field).string.max_bytes = 4096];
+  bool submit = 4;
+}
+message EvaluationView {
+  string id = 1;
+  string status = 2;
+  string activityID = 3;
+  string submissionID = 4;
+  string title = 5;
+  WorkView work = 6;
+  google.protobuf.Struct schema = 7;
+  google.protobuf.Struct content = 8;
+  int64 scoreHundredths = 9;
+  string comment = 10;
+  string instructions = 11;
+}
+message EvaluationPage {
+  repeated EvaluationView data = 1;
+  int32 count = 2;
+}
+message ResultRequest {
+  string submissionID = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string result = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:2048}];
+  optional int64 scoreHundredths = 3 [(buf.validate.field).int64.gte = 0];
+}
+message ReceiptRequest {
+  string id = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string versionID = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string action = 3 [(buf.validate.field).string = {in:["read","confirm","feedback"]}];
+  google.protobuf.Struct content = 4;
+}
+message ReceiptView {
+  int64 firstReadAt = 1;
+  int64 confirmedAt = 2;
+  int64 submittedAt = 3;
+  google.protobuf.Struct content = 4;
+}
+message ManagedActivitySearch {
+  ListActivityRequest filter = 1 [(buf.validate.field).required = true];
+  string titleLike = 2 [(buf.validate.field).string = {min_len:1,max_len:255}];
+}
+message ReceivedInterestPage {
+  string id = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  // 未指定版本时查询该主体所有版本的有效意向。
+  string versionID = 2 [(buf.validate.field).string.max_bytes = 15];
+  int32 page = 3 [(buf.validate.field).int32 = {gte:0,lte:10000}];
+  int32 pageSize = 4 [(buf.validate.field).int32 = {gte:0,lte:100}];
+}
+message AudienceReportRequest {
+  string id = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string versionID = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  int32 page = 3 [(buf.validate.field).int32 = {gte:0,lte:10000}];
+  int32 pageSize = 4 [(buf.validate.field).int32 = {gte:0,lte:100}];
+}
+message RecipientRef { string tenantID = 1; string type = 2; string id = 3; }
+message AudienceReport {
+  int32 expected = 1;
+  int32 read = 2;
+  int32 confirmed = 3;
+  int32 submitted = 4;
+  int32 outstanding = 5;
+  repeated RecipientRef missing = 6;
+  int32 staffExpected = 7;
+  int32 staffOutstanding = 8;
+  int32 memberExpected = 9;
+  int32 memberOutstanding = 10;
+}
+message CollectionReport {
+  int32 total = 1;
+  int32 active = 2;
+  int32 withdrawn = 3;
+  int32 respondents = 4;
+  map<string,int32> byDay = 5;
+  repeated FieldAggregate fields = 6;
+}
+message FieldAggregate {
+  string field = 1;
+  map<string,int32> distribution = 2;
+  int32 count = 3;
+  double sum = 4;
+}
+message SchemaUsage {
+  map<string,int32> counts = 1;
+}
+message OpportunityKey {
+  string id = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string commandID = 2 [(buf.validate.field).string.max_bytes = 64];
+}
+message OpportunityPublishRequest {
+  string id = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string versionID = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string expectedContentHash = 3 [(buf.validate.field).string.len = 64];
+  string requestID = 4 [(buf.validate.field).string = {min_bytes:1,max_bytes:64}];
+  string visibilityScope = 5 [(buf.validate.field).string = {in:["none","internal","cross","public"]}];
+  repeated string visibleTenants = 6 [(buf.validate.field).repeated = {max_items:50,unique:true,items:{string:{min_bytes:1,max_bytes:63}}}];
+  string memberScope = 7 [(buf.validate.field).string = {in:["none","internal","identity","public"]}];
+  repeated string identityCodes = 8 [(buf.validate.field).repeated = {max_items:50,unique:true,items:{string:{min_bytes:1,max_bytes:63}}}];
+}
+message OpportunityProgress {
+  string id = 1;
+  string state = 2;
+  string commandID = 3;
+  string instanceID = 4;
+  string versionID = 5;
+}
+message OpportunityView {
+  string id = 1;
+  string tenantID = 2;
+  string versionID = 3;
+  string title = 4;
+  string content = 5;
+  string cover = 6;
+  repeated api.apicommon.FileAttachment attachments = 7;
+  repeated string categoryCodes = 8;
+  repeated string regionCodes = 9;
+  string requirements = 10;
+  int64 expireTime = 11;
+  string interestSchemaVersionID = 12;
+  google.protobuf.Struct interestSchema = 13;
+  string status = 14;
+  string contentHash = 15;
+  string draftVersionID = 16;
+  string publishedVersionID = 17;
+  string ownerStaffID = 18;
+  map<string,int64> counts = 19;
+  map<string,string> titleI18n = 20;
+  map<string,string> contentI18n = 21;
+  map<string,string> coverI18n = 22;
+  string visibilityScope = 23;
+  repeated string visibleTenants = 24;
+  string memberScope = 25;
+  repeated string identityCodes = 26;
+  string commandID = 27;
+}
+message OpportunityFeed {
+  repeated OpportunityView data = 1;
+  int32 count = 2;
+  int32 page = 3;
+  int32 pageSize = 4;
+}
+message InterestRequest {
+  string id = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string versionID = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  google.protobuf.Struct content = 3;
+}
+message InterestView {
+  string id = 1;
+  string opportunityID = 2;
+  string versionID = 3;
+  string status = 4;
+  string applicantTenantID = 5;
+  string applicantID = 6;
+  google.protobuf.Struct content = 7;
+  int64 createdAt = 8;
+}
+message InterestPage { repeated InterestView data = 1; int32 count = 2; }
+message OpportunitySaveRequest {
+  string id = 1 [(buf.validate.field).string.max_bytes = 15];
+  string versionID = 2 [(buf.validate.field).string.max_bytes = 15];
+  string expectedContentHash = 3 [(buf.validate.field).string.max_bytes = 64];
+  string title = 4 [(buf.validate.field).string = {min_len:1,max_len:255}];
+  string content = 5 [(buf.validate.field).string.max_bytes = 131072];
+  string cover = 6 [(buf.validate.field).string.max_bytes = 2047];
+  repeated api.apicommon.FileAttachment attachments = 7 [(buf.validate.field).repeated.max_items = 50];
+  repeated string categoryCodes = 8 [(buf.validate.field).repeated = {max_items:50,unique:true,items:{string:{min_bytes:1,max_bytes:63}}}];
+  repeated string regionCodes = 9 [(buf.validate.field).repeated = {max_items:50,unique:true,items:{string:{min_bytes:1,max_bytes:63}}}];
+  string requirements = 10 [(buf.validate.field).string.max_bytes = 2048];
+  int64 expireTime = 11 [(buf.validate.field).int64.gte = 0];
+  string interestSchemaVersionID = 12 [(buf.validate.field).string.max_bytes = 15];
+  map<string,string> titleI18n = 13;
+  map<string,string> contentI18n = 14;
+  map<string,string> coverI18n = 15;
+}
+
+// 按稳定主体管理元数据，跨租户访客不读取内部扩展字段。
+message MetadataKey {
+ string id=1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+ string space=2 [(buf.validate.field).string = {min_bytes:1,max_bytes:63}];
+}
+message MetadataChange {
+ string id=1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+ api.apicommon.ResourceMetadataSpace metadata=2 [(buf.validate.field).required=true];
+ // 指定名称时只替换该属性，空条目表示删除该属性。省略时替换整个空间。
+ optional string name=3 [(buf.validate.field).string = {min_bytes:1,max_bytes:63}];
+}
+message MetadataFilter {
+ repeated string candidates=1 [(buf.validate.field).repeated = {min_items:1,max_items:5000,unique:true,items:{string:{min_bytes:1,max_bytes:15}}}];
+ api.apicommon.ResourceMetadataExpression expression=2 [(buf.validate.field).required=true];
+}
+message MatchingResources {repeated string ids=1;}

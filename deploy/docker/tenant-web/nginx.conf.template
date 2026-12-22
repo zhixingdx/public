@@ -37,7 +37,7 @@ map $uri $resource_tenant {
     ~^/api/base/iam/portal/(?:staff/userBind|staff/platformUser/autoCreate|loginByUser)$ "";
     ~^/api/shared/facility/manage/(?:pairing/(?:begin|poll)$|preRegistration/claim$|terminal/) "";
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_tenantid;
-    ~^/api/shared/(?:ai|approval|calendar|content|elearning|studio|facility|frontend|operations|resource|task)/manage/ $http_x_md_global_tenantid;
+    ~^/api/shared/(?:ai|approval|assessment|calendar|content|elearning|studio|facility|frontend|operations|resource|task)/manage/ $http_x_md_global_tenantid;
     ~^/api/shared/(?:ai|payment|content|member|operations)/portal/ $http_x_md_global_tenantid;
     ~^/api/base/(?:iam/portal/|tenant/portal/(?:tenant|site)/|(?:dataset|stat|static|audit|im|notify|ontology|rag|subscription|wechat)/portal/) $http_x_md_global_tenantid;
 }
@@ -48,7 +48,7 @@ map $arg_name $profile_realm {
 }
 map $uri $resource_realm {
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_realm;
-    ~^/api/shared/(?:ai|approval|calendar|content|elearning|studio|facility|frontend|operations|resource|task)/manage/ $http_x_md_global_realm;
+    ~^/api/shared/(?:ai|approval|assessment|calendar|content|elearning|studio|facility|frontend|operations|resource|task)/manage/ $http_x_md_global_realm;
     ~^/api/shared/(?:ai|payment|content|member|operations)/portal/ $http_x_md_global_realm;
     default default;
     /api/base/tenant/portal/realm/current $profile_realm;
@@ -202,6 +202,14 @@ server {
         limit_except POST { deny all; }
         set $service comment-owner:12190;
         proxy_pass http://$service;
+    }
+    location /api/shared/assessment/manage/ {
+        set $assessment shared-assessment:11209;
+        # 一台副本离线时尽快尝试另一个地址。禁止重放已经发给上游的写请求。
+        proxy_connect_timeout 1s;
+        proxy_next_upstream error timeout;
+        proxy_next_upstream_tries 2;
+        proxy_pass http://$assessment;
     }
     location /api/shared/elearning/manage/ {
         set $service shared-elearning:11206;

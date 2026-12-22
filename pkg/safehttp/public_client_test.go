@@ -146,3 +146,18 @@ func TestPublicClientRejectsPrivateSameOriginRedirect(t *testing.T) {
 	err = client.CheckRedirect(&http.Request{URL: target}, []*http.Request{{URL: base}})
 	require.ErrorContains(t, err, "不允许")
 }
+
+func TestPublicClientTimeouts(t *testing.T) {
+	t.Parallel()
+	for _, targets := range []map[string][]string{nil, {"model.example": {"10.20.0.0/16"}}} {
+		client, err := NewPublicClientWithHeaderTimeout(10*time.Minute, 10*time.Minute, targets)
+		require.NoError(t, err)
+		base := client.Transport.(*validatingTransport).base
+		require.Equal(t, 10*time.Minute, client.Timeout)
+		require.Equal(t, 10*time.Minute, base.ResponseHeaderTimeout)
+		require.Equal(t, publicHTTPTLSHandshakeTimeout, base.TLSHandshakeTimeout)
+		require.Nil(t, base.Proxy)
+	}
+	ordinary := NewPublicClient(10 * time.Minute)
+	require.Equal(t, 15*time.Second, ordinary.Transport.(*validatingTransport).base.ResponseHeaderTimeout)
+}

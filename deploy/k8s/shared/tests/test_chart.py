@@ -12,7 +12,7 @@ CHART = Path(__file__).resolve().parents[1]
 
 
 class SharedChartTest(unittest.TestCase):
-    def test_operations_tenant_directory(self):
+    def test_operations_service_addresses(self):
         for overrides, base in (([], "dev-base"), (["--set", "baseNamespace=directory"], "directory")):
             with self.subTest(base=base):
                 rendered = subprocess.check_output([
@@ -26,7 +26,37 @@ class SharedChartTest(unittest.TestCase):
                 services = yaml.safe_load(config["data"]["config.yaml"])["services"]
                 self.assertEqual(services.get("base-tenant"), f"base-tenant.{base}.svc.cluster.local:10017")
                 self.assertEqual(services["shared-member"], "shared-member.dev-shared.svc.cluster.local:10114")
+                self.assertEqual(services["shared-approval"], "shared-approval.dev-shared.svc.cluster.local:10106")
+                self.assertEqual(services["shared-ai"], "shared-ai.dev-shared.svc.cluster.local:10105")
 
+
+    def test_assessment_restricts_both_gateways_to_public_http(self):
+        rendered = subprocess.check_output([
+            "helm", "template", "shared", str(CHART), "-n", "dev-shared",
+            "--set", "services.assessment.enabled=true,services.assessment.image=shared-assessment:test",
+            "--set", "gateway.manageHost=manage.test,gateway.portalHost=portal.test",
+        ], text=True)
+        docs = {(d["kind"], d["metadata"]["name"]): d for d in yaml.safe_load_all(rendered) if d}
+        cfg = yaml.safe_load(docs["ConfigMap", "shared-assessment-config"]["data"]["config.yaml"])
+        self.assertEqual(cfg["services"]["shared-ai"], "shared-ai.dev-shared.svc.cluster.local:10105")
+        self.assertEqual(cfg["manageAuth"], {"type": "iam", "addr": cfg["services"]["base-iam"]})
+        self.assertEqual(cfg["extra"]["fieldKeyFile"], "/run/service-secret/fields.json")
+        ports = docs["Service", "shared-assessment"]["spec"]["ports"]
+        self.assertCountEqual([p["port"] for p in ports], [10209, 11209, 12209])
+        rules = json.loads(docs["ConfigMap", "shared-routes"]["data"]["apply.json"])["rules"]
+        by_id = {rule["id"]: rule for rule in rules}
+        api = CHART.parents[2] / "backend/api/shared/assessment/v1"
+        paths = {path for src in api.glob("*service.proto") for path in
+                 re.findall(r'(?:get|post|put|delete|patch)\s*:\s*"([^"]+)"', src.read_text())}
+        for role, port, count in (("manage", 11209, 91), ("portal", 12209, 16)):
+            route = by_id["shared-assessment-" + role]["value"]
+            prefix = "/api/shared/assessment/" + role + "/"
+            expected = {p for p in paths if p.startswith(prefix)} - {prefix + "health"}
+            self.assertEqual(len(expected), count)
+            self.assertCountEqual(route["uris"], expected)
+            self.assertEqual(route["hosts"], [role + ".test"])
+            self.assertEqual(route["upstream"]["nodes"][0]["port"], port)
+            self.assertNotIn("regex_uri", route["plugins"]["proxy-rewrite"])
 
     def test_elearning_separates_employee_and_member(self):
         rendered = subprocess.check_output([

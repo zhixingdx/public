@@ -1,0 +1,186 @@
+// 受信服务按固定版本异步执行单次结构化任务。
+// 所有 *At 为 UTC Unix 秒，所有 *Ms 为毫秒。*Digest 均为 SHA-256 小写十六进制 64 字符。
+syntax = "proto3";
+
+package api.shared.ai;
+
+option go_package = "github.com/zhixingdx/public/api/shared/ai/v1;ai";
+option java_multiple_files = true;
+option java_package = "api.shared.ai";
+
+message ResolveBoundExecutionRequest {
+  string tenantID = 1;
+  string purpose = 2;
+  string agentID = 3; // 同租户已启用的单位 Agent，1 至 15 字节。
+  string outputSchemaVersion = 4; // 必填，登记的不可变版本，1 至 127 字节，不接收内联 Schema。
+  optional string expectedVersionID = 5; // 指定时只校验该 Agent 版本仍可执行，禁止降级或追随最新。
+  optional string expectedSpecDigest = 6; // 必须同时提供 expectedVersionID，重算不符拒绝。
+}
+
+message ResolveBoundExecutionReply {
+  BoundExecutionSpec spec = 1; // 必填。由调用服务保存到其经审批的私有快照。
+  string processingRegion = 3; // 与受控路由摘要一致的处理地域。
+  bool externalProcessing = 4; // 供调用服务再次核对数据许可。
+  BoundExecutionLimits limits = 2; // 当前可用上限。受理时再次检查，超限不截断输入。
+}
+
+message BoundExecutionLimits {
+  uint32 maxInputBytes = 1; // UTF-8 原文上限。同时须满足实际上下文窗口。
+  uint32 maxOutputBytes = 2;
+  uint32 maxRunSeconds = 3; // 从受理至截止，含排队。首次受理不允许超出此值。
+  uint32 resultRetentionSeconds = 4; // 从成功完成起算。须覆盖调用方约定的恢复窗口。
+  uint32 minDedupRetentionSeconds = 5; // 从终态起算，至少覆盖正文保留与全部重试、对账窗口。
+}
+
+// 只返回允许调用服务留存的配置。提供方凭据、内部路由、指令全文不得进入响应。
+// 通过用途和 Schema 版本在受控目录中定位模板、校验器和参数。主体不可自带模型或指令。
+// 必填项均需有值。模型 ID 及配置版本完整保存，不截断到计量表的短标识。
+// specDigest v1 对 [ "bound-execution.v1", callerID, tenantID, purpose, config ] 的
+// RFC 8785 规范 JSON UTF-8 字节求摘要。config 仅含字段 1 至 18，键采用下列字段名，
+// 缺失的 optional 省略，其他标量按实际字符串、整数或布尔值编码。禁止对 PB 序列化字节求摘要。
+// 未知配置版本拒绝执行。新增影响执行的字段须升级摘要规范，旧版本保留原解释。
+message BoundExecutionSpec {
+  string assetTenantID = 1; // 本期等于请求 tenantID。
+  string agentID = 2;
+  string agentVersionID = 3;
+  string modelID = 4; // 租户模型或获准的公共模型标识，1 至 255 字节。
+  string configVersionID = 5; // 模型配置版本，1 至 255 字节。
+  string promptTemplateVersion = 6;
+  string inputSchemaVersion = 7;
+  string outputSchemaVersion = 8;
+  string instructionDigest = 9; // 获准 Agent 指令的 UTF-8 原始字节摘要。
+  string promptTemplateDigest = 10;
+  string inputSchemaDigest = 11;
+  string outputSchemaDigest = 12;
+  string parametersDigest = 13; // 全部生效推理参数的规范 JSON 摘要，含默认值。
+  uint32 maxTokens = 14; // 解析后的正整数输出上限，最高 1048576。
+  optional string temperature = 15; // 已显式设置时返回 [0,2] 范围的规范十进制文本。
+  string routingPolicyDigest = 16; // 覆盖模型路由、执行适配器版本、数据处理策略及直连限制。
+  bool requireDeploymentVersion = 17; // 为真时须提供可核对的固定部署版本。
+  optional string deploymentVersion = 18; // 已知且受控的目标部署版本，强制时缺失则拒绝解析。
+  string specDigest = 19;
+}
+
+// 唯一键 (callerID, tenantID, purpose, commandID)。先验权、验包、重算摘要，再查重。
+// 相同键必须逐字段匹配原 expectedSpec、inputDigest、deadlineAt 的存在性和值。
+// 相同请求返回已有 runID，不重复入队、占额或请求供应方。不同请求返回 ALREADY_EXISTS。
+// 新命令在同一事务登记唯一键、额度预占和待执行记录，使用租约与条件更新防止并发执行。
+// 执行前重查用途、版本、授权、预算、截止时间，按核验后的同一份配置直连一次。
+// 已向供应方发出且状态不明时进入 UNCERTAIN，仅对账，禁止自动重发或改用其他模型。
+message RunBoundExecutionRequest {
+  string tenantID = 1;
+  string purpose = 2;
+  string commandID = 3; // 调用方生成的稳定标识，固定 64 位小写十六进制。禁止用个人信息作标识。
+  BoundExecutionSpec expectedSpec = 4; // 必填，完整回传已批准的 spec。服务端独立解析并核对。
+  bytes input = 5; // 依 inputSchemaVersion 校验的单个 UTF-8 JSON 对象，禁止 BOM、重复键及额外字段。
+  string inputDigest = 6; // 原样对字段 5 的全部字节计算。重试必须逐字节复用，禁止重排或重新序列化。
+  optional int64 deadlineAt = 7; // 首次受理须晚于当前时间。缺省由服务端首次确定。与 gRPC 超时独立。
+}
+
+message RunBoundExecutionReply {
+  BoundExecutionStatus status = 1; // 首次及重复受理都仅返回状态，正文只走 Get。
+}
+
+message GetBoundExecutionRequest {
+  string tenantID = 1;
+  string purpose = 2;
+  oneof lookup { // 恰选一个。查询条件始终包含 callerID、tenantID 和 purpose。
+    string commandID = 3;
+    string runID = 4; // AI 服务生成的不透明标识，匹配 [A-Za-z0-9_-]{1,127}。
+  }
+}
+
+message GetBoundExecutionReply {
+  BoundExecutionStatus status = 1;
+  BoundExecutionReceipt receipt = 2; // 执行中可缺省。成功时必须有完整实际配置及摘要。
+  bytes output = 3; // 仅 SUCCEEDED 且 AVAILABLE 时返回合规 JSON 原文字节，须与 responseDigest 一致。
+  BoundExecutionFailure failure = 4; // FAILED 或 UNCERTAIN 必填。禁止原样透传提供方错误。
+}
+
+message BoundExecutionStatus {
+  string tenantID = 1;
+  string purpose = 2;
+  string commandID = 3;
+  string runID = 4;
+  BoundExecutionState state = 5;
+  int64 revision = 6; // 从 1 单调递增，状态、结果留存或对账变化均递增。拒绝旧回复回写。
+  int64 acceptedAt = 7;
+  int64 deadlineAt = 8; // 实际受理的执行截止时间。
+  optional int64 startedAt = 9;
+  optional int64 finishedAt = 10; // SUCCEEDED 或 FAILED 必填，UNCERTAIN 尚未终结。
+  optional uint32 pollAfterMs = 11; // 建议最小回查间隔，调用侧另加抖动、退避与等待上限。
+  BoundExecutionResultState resultState = 12;
+  optional int64 resultExpiresAt = 13; // 成功后固定。到期销毁加密正文，仅留最少凭据和去重记录。
+  optional int64 dedupUntilAt = 14; // 终态最短去重保留截止。状态不明不得清理。禁止重用历史命令。
+}
+
+// 成功凭据从实际执行上下文生成，禁止直接回显请求。缺失必要部署证据视为失败。
+// 供应方未声明具体模型构建时保留未知，不能用公共别名或配置版本替代。
+message BoundExecutionReceipt {
+  BoundExecutionSpec executedSpec = 1; // 仅实际发起执行后才可填写。成功时与已批准配置完全一致。
+  string inputDigest = 2;
+  optional string responseDigest = 3; // 成功时必填。对 output 字节计算，正文过期仍可核验。
+  optional string providerRequestID = 4; // 若提供方返回且允许留存，用于对账。
+  optional string providerKind = 5;
+  optional string actualModelName = 6;
+  optional string deploymentID = 7;
+  optional string actualDeploymentVersion = 8;
+  BoundExecutionUsage usage = 9;
+  string expectedSpecDigest = 10;
+  optional string renderedPromptDigest = 11; // 实际模型输入摘要，区别于调用方 inputDigest。
+}
+
+message BoundExecutionUsage {
+  bool usageKnown = 1; // 为真才可将输入、输出与合计 Token 视为精确值。
+  optional int64 inputTokens = 2;
+  optional int64 outputTokens = 3;
+  optional int64 totalTokens = 4;
+  optional int64 latencyMs = 5;
+  optional string usageRecordID = 6; // 可按 taskID=runID 关联计量流水，独立于命令去重。
+  BoundExecutionBillingState billingState = 7; // 任务失败不代表没有费用。
+  optional int64 costMicros = 8; // 已获权且已知金额时与币种成对返回，非负，单位为币种的百万分之一。
+  optional string currency = 9; // 三位大写币种代码，未知费用不填零。
+  optional int64 reconciledAt = 10;
+}
+
+message BoundExecutionFailure {
+  string code = 1; // 闭集 AUTH_REVOKED、SPEC_UNAVAILABLE、DEADLINE_EXCEEDED、QUOTA_EXCEEDED、
+  // PROVIDER_ERROR、PROVIDER_UNCERTAIN、OUTPUT_INVALID、EVIDENCE_MISSING、INTERNAL_ERROR。
+  optional string traceID = 2; // 仅无敏感内容的内部跟踪标识。
+}
+
+// 不允许应用端把未知枚举或 UNSPECIFIED 解释为成功。
+// QUEUED 可以直接失败。RUNNING 转为成功、失败或待对账。UNCERTAIN 仅由对账推进。
+// SUCCEEDED 与 FAILED 为终态。正文到期不改变执行终态，迟到凭据不能覆盖业务方人工决定。
+enum BoundExecutionState {
+  BOUND_EXECUTION_STATE_UNSPECIFIED = 0;
+  BOUND_EXECUTION_STATE_QUEUED = 1;
+  BOUND_EXECUTION_STATE_RUNNING = 2;
+  BOUND_EXECUTION_STATE_SUCCEEDED = 3;
+  BOUND_EXECUTION_STATE_FAILED = 4;
+  BOUND_EXECUTION_STATE_UNCERTAIN = 5;
+}
+
+enum BoundExecutionResultState {
+  BOUND_EXECUTION_RESULT_STATE_UNSPECIFIED = 0;
+  BOUND_EXECUTION_RESULT_STATE_NOT_READY = 1;
+  BOUND_EXECUTION_RESULT_STATE_AVAILABLE = 2;
+  BOUND_EXECUTION_RESULT_STATE_EXPIRED = 3;
+  BOUND_EXECUTION_RESULT_STATE_ABSENT = 4; // 失败终态无正文。
+}
+
+enum BoundExecutionBillingState {
+  BOUND_EXECUTION_BILLING_STATE_UNSPECIFIED = 0;
+  BOUND_EXECUTION_BILLING_STATE_PENDING = 1;
+  BOUND_EXECUTION_BILLING_STATE_NO_CHARGE = 2;
+  BOUND_EXECUTION_BILLING_STATE_CHARGED = 3;
+  BOUND_EXECUTION_BILLING_STATE_UNKNOWN = 4;
+}
+
+// 受理前 gRPC 错误分类按以下约定实现。
+// UNAUTHENTICATED / PERMISSION_DENIED 表示缺少身份或授权。越界查询与不存在统一 NOT_FOUND。
+// INVALID_ARGUMENT 表示非法格式、摘要不符或输入结构错误。FAILED_PRECONDITION 表示配置不可用。
+// RESOURCE_EXHAUSTED 表示超限或额度不足。ALREADY_EXISTS 表示同键异义，禁止自动换键。
+// UNAVAILABLE / DEADLINE_EXCEEDED 时不能推断命令未受理，按原键回查。
+// 仅在未超过原命令执行与去重窗口、当前授权仍有效且未确认已执行时可按原键原包重试。
+// 持久化后的业务失败通过 Get 返回，正文过期或丢失不得触发自动补跑。

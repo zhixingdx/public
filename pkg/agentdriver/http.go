@@ -10,11 +10,10 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
-	"time"
-
-	"github.com/zhixingdx/public/pkg/safehttp"
 
 	"github.com/google/uuid"
+	"github.com/zhixingdx/public/api/config"
+	"github.com/zhixingdx/public/pkg/safehttp"
 )
 
 var (
@@ -35,9 +34,19 @@ type httpDriver struct {
 	client *http.Client
 }
 
+// NewModelClient 为非流式推理预留整个请求预算来等待响应头，沿用统一的目标校验。
+func NewModelClient(privateTargets map[string][]string) (*http.Client, error) {
+	return safehttp.NewPublicClientWithHeaderTimeout(config.DefaultAITimeout, config.DefaultAITimeout, privateTargets)
+}
+
 // NewDriver 复用统一公网出站防线，并限制外部请求总生命周期。
 func NewDriver() Driver {
-	return newDriver(safehttp.NewPublicClient(10 * time.Minute))
+	client, err := NewModelClient(nil)
+	if err != nil {
+		// 无外部配置，只有内置时限不合法时才会失败。
+		panic(err)
+	}
+	return newDriver(client)
 }
 
 // newDriver 保留客户端网络策略但禁用全部重定向，避免应用凭据被原地址之外的路径消费。

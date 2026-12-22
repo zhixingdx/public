@@ -90,6 +90,11 @@ func newPublicClientWithNetwork(timeout time.Duration, resolver ipResolver, dial
 	if len(policies) > 0 {
 		policy = policies[0]
 	}
+	return newClientWithTimeouts(timeout, publicHTTPResponseHeaderTimeout, resolver, dialer, policy)
+}
+
+// newClientWithTimeouts 为长响应和普通请求复用同一套目标、拨号、TLS 及重定向校验。
+func newClientWithTimeouts(timeout, headers time.Duration, resolver ipResolver, dialer contextDialer, policy privateTargetPolicy) *http.Client {
 	transport := &http.Transport{
 		// 代理会在进程外再次解析目标，无法保证这里验证的 IP 就是最终连接 IP，因此必须禁用。
 		Proxy: nil,
@@ -102,7 +107,7 @@ func newPublicClientWithNetwork(timeout time.Duration, resolver ipResolver, dial
 		MaxConnsPerHost:       32,
 		IdleConnTimeout:       publicHTTPIdleConnTimeout,
 		TLSHandshakeTimeout:   publicHTTPTLSHandshakeTimeout,
-		ResponseHeaderTimeout: publicHTTPResponseHeaderTimeout,
+		ResponseHeaderTimeout: headers,
 		ExpectContinueTimeout: time.Second,
 		TLSClientConfig:       &tls.Config{MinVersion: tls.VersionTLS12},
 	}

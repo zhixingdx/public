@@ -7,7 +7,11 @@
 package operations
 
 import (
+	context "context"
+	v1 "github.com/zhixingdx/public/api/apicommon/v1"
 	grpc "google.golang.org/grpc"
+	codes "google.golang.org/grpc/codes"
+	status "google.golang.org/grpc/status"
 )
 
 // This is a compile-time assertion to ensure that this generated file
@@ -15,12 +19,108 @@ import (
 // Requires gRPC-Go v1.64.0 or later.
 const _ = grpc.SupportPackageIsVersion9
 
+const (
+	SharedOperationsManagePlus_WithdrawMyWork_FullMethodName                = "/api.shared.operations.SharedOperationsManagePlus/WithdrawMyWork"
+	SharedOperationsManagePlus_ScoreMyEvaluation_FullMethodName             = "/api.shared.operations.SharedOperationsManagePlus/ScoreMyEvaluation"
+	SharedOperationsManagePlus_SaveMyOpportunity_FullMethodName             = "/api.shared.operations.SharedOperationsManagePlus/SaveMyOpportunity"
+	SharedOperationsManagePlus_CloseMyOpportunity_FullMethodName            = "/api.shared.operations.SharedOperationsManagePlus/CloseMyOpportunity"
+	SharedOperationsManagePlus_WithdrawMyInterest_FullMethodName            = "/api.shared.operations.SharedOperationsManagePlus/WithdrawMyInterest"
+	SharedOperationsManagePlus_SearchManagedActivities_FullMethodName       = "/api.shared.operations.SharedOperationsManagePlus/SearchManagedActivities"
+	SharedOperationsManagePlus_ProcessInterest_FullMethodName               = "/api.shared.operations.SharedOperationsManagePlus/ProcessInterest"
+	SharedOperationsManagePlus_PublishMyOpportunity_FullMethodName          = "/api.shared.operations.SharedOperationsManagePlus/PublishMyOpportunity"
+	SharedOperationsManagePlus_WithdrawMyOpportunity_FullMethodName         = "/api.shared.operations.SharedOperationsManagePlus/WithdrawMyOpportunity"
+	SharedOperationsManagePlus_GetMyOpportunityProgress_FullMethodName      = "/api.shared.operations.SharedOperationsManagePlus/GetMyOpportunityProgress"
+	SharedOperationsManagePlus_ReportAnnouncement_FullMethodName            = "/api.shared.operations.SharedOperationsManagePlus/ReportAnnouncement"
+	SharedOperationsManagePlus_ReportCollection_FullMethodName              = "/api.shared.operations.SharedOperationsManagePlus/ReportCollection"
+	SharedOperationsManagePlus_GetSchemaUsage_FullMethodName                = "/api.shared.operations.SharedOperationsManagePlus/GetSchemaUsage"
+	SharedOperationsManagePlus_ReviewRegistration_FullMethodName            = "/api.shared.operations.SharedOperationsManagePlus/ReviewRegistration"
+	SharedOperationsManagePlus_CancelActivity_FullMethodName                = "/api.shared.operations.SharedOperationsManagePlus/CancelActivity"
+	SharedOperationsManagePlus_IssueCheckinCode_FullMethodName              = "/api.shared.operations.SharedOperationsManagePlus/IssueCheckinCode"
+	SharedOperationsManagePlus_RecordCheckin_FullMethodName                 = "/api.shared.operations.SharedOperationsManagePlus/RecordCheckin"
+	SharedOperationsManagePlus_AssignEvaluators_FullMethodName              = "/api.shared.operations.SharedOperationsManagePlus/AssignEvaluators"
+	SharedOperationsManagePlus_EvaluateWithAI_FullMethodName                = "/api.shared.operations.SharedOperationsManagePlus/EvaluateWithAI"
+	SharedOperationsManagePlus_ConfirmResult_FullMethodName                 = "/api.shared.operations.SharedOperationsManagePlus/ConfirmResult"
+	SharedOperationsManagePlus_PublishResult_FullMethodName                 = "/api.shared.operations.SharedOperationsManagePlus/PublishResult"
+	SharedOperationsManagePlus_PublishManagedOpportunity_FullMethodName     = "/api.shared.operations.SharedOperationsManagePlus/PublishManagedOpportunity"
+	SharedOperationsManagePlus_ListManagedOpportunities_FullMethodName      = "/api.shared.operations.SharedOperationsManagePlus/ListManagedOpportunities"
+	SharedOperationsManagePlus_DetailManagedOpportunity_FullMethodName      = "/api.shared.operations.SharedOperationsManagePlus/DetailManagedOpportunity"
+	SharedOperationsManagePlus_CloseManagedOpportunity_FullMethodName       = "/api.shared.operations.SharedOperationsManagePlus/CloseManagedOpportunity"
+	SharedOperationsManagePlus_GetActivityMetadata_FullMethodName           = "/api.shared.operations.SharedOperationsManagePlus/GetActivityMetadata"
+	SharedOperationsManagePlus_ReplaceActivityMetadata_FullMethodName       = "/api.shared.operations.SharedOperationsManagePlus/ReplaceActivityMetadata"
+	SharedOperationsManagePlus_QueryActivityIDsByMetadata_FullMethodName    = "/api.shared.operations.SharedOperationsManagePlus/QueryActivityIDsByMetadata"
+	SharedOperationsManagePlus_GetOpportunityMetadata_FullMethodName        = "/api.shared.operations.SharedOperationsManagePlus/GetOpportunityMetadata"
+	SharedOperationsManagePlus_ReplaceOpportunityMetadata_FullMethodName    = "/api.shared.operations.SharedOperationsManagePlus/ReplaceOpportunityMetadata"
+	SharedOperationsManagePlus_QueryOpportunityIDsByMetadata_FullMethodName = "/api.shared.operations.SharedOperationsManagePlus/QueryOpportunityIDsByMetadata"
+)
+
 // SharedOperationsManagePlusClient is the client API for SharedOperationsManagePlus service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 //
-// 员工管理扩展预留服务。
+// 运营治理、员工参与、评委任务与合作发布。
 type SharedOperationsManagePlusClient interface {
+	// [免权限] 撤回本人未评审作品
+	WithdrawMyWork(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*ActionReceipt, error)
+	// [免权限] 保存或提交本人评分
+	ScoreMyEvaluation(ctx context.Context, in *ScoreRequest, opts ...grpc.CallOption) (*ActionReceipt, error)
+	// [免权限] 创建或修改本人合作草稿
+	SaveMyOpportunity(ctx context.Context, in *OpportunitySaveRequest, opts ...grpc.CallOption) (*OpportunityView, error)
+	// [免权限] 关闭本人招募
+	CloseMyOpportunity(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*ActionReceipt, error)
+	// [免权限] 撤回本人待处理意向
+	WithdrawMyInterest(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*ActionReceipt, error)
+	// 按当前草稿或已发布版本标题分页查询活动
+	SearchManagedActivities(ctx context.Context, in *ManagedActivitySearch, opts ...grpc.CallOption) (*ActivityListReply, error)
+	// [免权限] 处理本人负责机会的合作意向
+	ProcessInterest(ctx context.Context, in *DecisionRequest, opts ...grpc.CallOption) (*ActionReceipt, error)
+	// [免权限] 发布或送审本人合作草稿
+	PublishMyOpportunity(ctx context.Context, in *OpportunityPublishRequest, opts ...grpc.CallOption) (*OpportunityProgress, error)
+	// [免权限] 撤回本人在途的合作发布申请
+	WithdrawMyOpportunity(ctx context.Context, in *OpportunityKey, opts ...grpc.CallOption) (*OpportunityProgress, error)
+	// [免权限] 查看本人合作发布审批状态
+	GetMyOpportunityProgress(ctx context.Context, in *OpportunityKey, opts ...grpc.CallOption) (*OpportunityProgress, error)
+	// 查询回执统计与未响应名单
+	ReportAnnouncement(ctx context.Context, in *AudienceReportRequest, opts ...grpc.CallOption) (*AudienceReport, error)
+	// 汇总有效答卷与字段统计
+	ReportCollection(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*CollectionReport, error)
+	// 查询结构版本的关联使用量
+	GetSchemaUsage(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*SchemaUsage, error)
+	// 审核活动报名
+	ReviewRegistration(ctx context.Context, in *DecisionRequest, opts ...grpc.CallOption) (*ActionReceipt, error)
+	// 取消活动并终止后续参与
+	CancelActivity(ctx context.Context, in *CancelActivityRequest, opts ...grpc.CallOption) (*ActionReceipt, error)
+	// 更新现场签到码
+	IssueCheckinCode(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*CheckinCode, error)
+	// 为已通过的参与者代签
+	RecordCheckin(ctx context.Context, in *CheckinRequest, opts ...grpc.CallOption) (*ActionReceipt, error)
+	// 分配作品评委
+	AssignEvaluators(ctx context.Context, in *AssignRequest, opts ...grpc.CallOption) (*ActionReceipt, error)
+	// 执行作品的智能体辅助评分
+	EvaluateWithAI(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*EvaluationView, error)
+	// 确认最终分数和评定结果
+	ConfirmResult(ctx context.Context, in *ResultRequest, opts ...grpc.CallOption) (*ActionReceipt, error)
+	// 发布已确认的作品结果
+	PublishResult(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*ActionReceipt, error)
+	// 管理员提交合作发布审批
+	PublishManagedOpportunity(ctx context.Context, in *OpportunityPublishRequest, opts ...grpc.CallOption) (*OpportunityProgress, error)
+	// 管理本单位合作机会
+	ListManagedOpportunities(ctx context.Context, in *EntryPage, opts ...grpc.CallOption) (*OpportunityFeed, error)
+	// 查看本单位合作详情
+	DetailManagedOpportunity(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*OpportunityView, error)
+	// 管理员紧急关闭招募
+	CloseManagedOpportunity(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*ActionReceipt, error)
+	// 获取活动主体元数据
+	GetActivityMetadata(ctx context.Context, in *MetadataKey, opts ...grpc.CallOption) (*v1.ResourceMetadataSpace, error)
+	// 替换活动主体元数据
+	ReplaceActivityMetadata(ctx context.Context, in *MetadataChange, opts ...grpc.CallOption) (*v1.ResourceMetadataSpace, error)
+	// 检索活动主体元数据
+	QueryActivityIDsByMetadata(ctx context.Context, in *MetadataFilter, opts ...grpc.CallOption) (*MatchingResources, error)
+	// 获取合作机会主体元数据
+	GetOpportunityMetadata(ctx context.Context, in *MetadataKey, opts ...grpc.CallOption) (*v1.ResourceMetadataSpace, error)
+	// 替换合作机会主体元数据
+	ReplaceOpportunityMetadata(ctx context.Context, in *MetadataChange, opts ...grpc.CallOption) (*v1.ResourceMetadataSpace, error)
+	// 检索合作机会主体元数据
+	QueryOpportunityIDsByMetadata(ctx context.Context, in *MetadataFilter, opts ...grpc.CallOption) (*MatchingResources, error)
 }
 
 type sharedOperationsManagePlusClient struct {
@@ -31,12 +131,384 @@ func NewSharedOperationsManagePlusClient(cc grpc.ClientConnInterface) SharedOper
 	return &sharedOperationsManagePlusClient{cc}
 }
 
+func (c *sharedOperationsManagePlusClient) WithdrawMyWork(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*ActionReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActionReceipt)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_WithdrawMyWork_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) ScoreMyEvaluation(ctx context.Context, in *ScoreRequest, opts ...grpc.CallOption) (*ActionReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActionReceipt)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_ScoreMyEvaluation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) SaveMyOpportunity(ctx context.Context, in *OpportunitySaveRequest, opts ...grpc.CallOption) (*OpportunityView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OpportunityView)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_SaveMyOpportunity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) CloseMyOpportunity(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*ActionReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActionReceipt)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_CloseMyOpportunity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) WithdrawMyInterest(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*ActionReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActionReceipt)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_WithdrawMyInterest_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) SearchManagedActivities(ctx context.Context, in *ManagedActivitySearch, opts ...grpc.CallOption) (*ActivityListReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActivityListReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_SearchManagedActivities_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) ProcessInterest(ctx context.Context, in *DecisionRequest, opts ...grpc.CallOption) (*ActionReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActionReceipt)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_ProcessInterest_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) PublishMyOpportunity(ctx context.Context, in *OpportunityPublishRequest, opts ...grpc.CallOption) (*OpportunityProgress, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OpportunityProgress)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_PublishMyOpportunity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) WithdrawMyOpportunity(ctx context.Context, in *OpportunityKey, opts ...grpc.CallOption) (*OpportunityProgress, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OpportunityProgress)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_WithdrawMyOpportunity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) GetMyOpportunityProgress(ctx context.Context, in *OpportunityKey, opts ...grpc.CallOption) (*OpportunityProgress, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OpportunityProgress)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_GetMyOpportunityProgress_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) ReportAnnouncement(ctx context.Context, in *AudienceReportRequest, opts ...grpc.CallOption) (*AudienceReport, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AudienceReport)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_ReportAnnouncement_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) ReportCollection(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*CollectionReport, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CollectionReport)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_ReportCollection_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) GetSchemaUsage(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*SchemaUsage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SchemaUsage)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_GetSchemaUsage_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) ReviewRegistration(ctx context.Context, in *DecisionRequest, opts ...grpc.CallOption) (*ActionReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActionReceipt)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_ReviewRegistration_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) CancelActivity(ctx context.Context, in *CancelActivityRequest, opts ...grpc.CallOption) (*ActionReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActionReceipt)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_CancelActivity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) IssueCheckinCode(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*CheckinCode, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CheckinCode)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_IssueCheckinCode_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) RecordCheckin(ctx context.Context, in *CheckinRequest, opts ...grpc.CallOption) (*ActionReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActionReceipt)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_RecordCheckin_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) AssignEvaluators(ctx context.Context, in *AssignRequest, opts ...grpc.CallOption) (*ActionReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActionReceipt)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_AssignEvaluators_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) EvaluateWithAI(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*EvaluationView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(EvaluationView)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_EvaluateWithAI_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) ConfirmResult(ctx context.Context, in *ResultRequest, opts ...grpc.CallOption) (*ActionReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActionReceipt)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_ConfirmResult_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) PublishResult(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*ActionReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActionReceipt)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_PublishResult_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) PublishManagedOpportunity(ctx context.Context, in *OpportunityPublishRequest, opts ...grpc.CallOption) (*OpportunityProgress, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OpportunityProgress)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_PublishManagedOpportunity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) ListManagedOpportunities(ctx context.Context, in *EntryPage, opts ...grpc.CallOption) (*OpportunityFeed, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OpportunityFeed)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_ListManagedOpportunities_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) DetailManagedOpportunity(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*OpportunityView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OpportunityView)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_DetailManagedOpportunity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) CloseManagedOpportunity(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*ActionReceipt, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ActionReceipt)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_CloseManagedOpportunity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) GetActivityMetadata(ctx context.Context, in *MetadataKey, opts ...grpc.CallOption) (*v1.ResourceMetadataSpace, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.ResourceMetadataSpace)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_GetActivityMetadata_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) ReplaceActivityMetadata(ctx context.Context, in *MetadataChange, opts ...grpc.CallOption) (*v1.ResourceMetadataSpace, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.ResourceMetadataSpace)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_ReplaceActivityMetadata_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) QueryActivityIDsByMetadata(ctx context.Context, in *MetadataFilter, opts ...grpc.CallOption) (*MatchingResources, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MatchingResources)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_QueryActivityIDsByMetadata_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) GetOpportunityMetadata(ctx context.Context, in *MetadataKey, opts ...grpc.CallOption) (*v1.ResourceMetadataSpace, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.ResourceMetadataSpace)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_GetOpportunityMetadata_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) ReplaceOpportunityMetadata(ctx context.Context, in *MetadataChange, opts ...grpc.CallOption) (*v1.ResourceMetadataSpace, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.ResourceMetadataSpace)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_ReplaceOpportunityMetadata_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) QueryOpportunityIDsByMetadata(ctx context.Context, in *MetadataFilter, opts ...grpc.CallOption) (*MatchingResources, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MatchingResources)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_QueryOpportunityIDsByMetadata_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedOperationsManagePlusServer is the server API for SharedOperationsManagePlus service.
 // All implementations must embed UnimplementedSharedOperationsManagePlusServer
 // for forward compatibility.
 //
-// 员工管理扩展预留服务。
+// 运营治理、员工参与、评委任务与合作发布。
 type SharedOperationsManagePlusServer interface {
+	// [免权限] 撤回本人未评审作品
+	WithdrawMyWork(context.Context, *ResourceKey) (*ActionReceipt, error)
+	// [免权限] 保存或提交本人评分
+	ScoreMyEvaluation(context.Context, *ScoreRequest) (*ActionReceipt, error)
+	// [免权限] 创建或修改本人合作草稿
+	SaveMyOpportunity(context.Context, *OpportunitySaveRequest) (*OpportunityView, error)
+	// [免权限] 关闭本人招募
+	CloseMyOpportunity(context.Context, *ResourceKey) (*ActionReceipt, error)
+	// [免权限] 撤回本人待处理意向
+	WithdrawMyInterest(context.Context, *ResourceKey) (*ActionReceipt, error)
+	// 按当前草稿或已发布版本标题分页查询活动
+	SearchManagedActivities(context.Context, *ManagedActivitySearch) (*ActivityListReply, error)
+	// [免权限] 处理本人负责机会的合作意向
+	ProcessInterest(context.Context, *DecisionRequest) (*ActionReceipt, error)
+	// [免权限] 发布或送审本人合作草稿
+	PublishMyOpportunity(context.Context, *OpportunityPublishRequest) (*OpportunityProgress, error)
+	// [免权限] 撤回本人在途的合作发布申请
+	WithdrawMyOpportunity(context.Context, *OpportunityKey) (*OpportunityProgress, error)
+	// [免权限] 查看本人合作发布审批状态
+	GetMyOpportunityProgress(context.Context, *OpportunityKey) (*OpportunityProgress, error)
+	// 查询回执统计与未响应名单
+	ReportAnnouncement(context.Context, *AudienceReportRequest) (*AudienceReport, error)
+	// 汇总有效答卷与字段统计
+	ReportCollection(context.Context, *ResourceKey) (*CollectionReport, error)
+	// 查询结构版本的关联使用量
+	GetSchemaUsage(context.Context, *ResourceKey) (*SchemaUsage, error)
+	// 审核活动报名
+	ReviewRegistration(context.Context, *DecisionRequest) (*ActionReceipt, error)
+	// 取消活动并终止后续参与
+	CancelActivity(context.Context, *CancelActivityRequest) (*ActionReceipt, error)
+	// 更新现场签到码
+	IssueCheckinCode(context.Context, *ResourceKey) (*CheckinCode, error)
+	// 为已通过的参与者代签
+	RecordCheckin(context.Context, *CheckinRequest) (*ActionReceipt, error)
+	// 分配作品评委
+	AssignEvaluators(context.Context, *AssignRequest) (*ActionReceipt, error)
+	// 执行作品的智能体辅助评分
+	EvaluateWithAI(context.Context, *ResourceKey) (*EvaluationView, error)
+	// 确认最终分数和评定结果
+	ConfirmResult(context.Context, *ResultRequest) (*ActionReceipt, error)
+	// 发布已确认的作品结果
+	PublishResult(context.Context, *ResourceKey) (*ActionReceipt, error)
+	// 管理员提交合作发布审批
+	PublishManagedOpportunity(context.Context, *OpportunityPublishRequest) (*OpportunityProgress, error)
+	// 管理本单位合作机会
+	ListManagedOpportunities(context.Context, *EntryPage) (*OpportunityFeed, error)
+	// 查看本单位合作详情
+	DetailManagedOpportunity(context.Context, *ResourceKey) (*OpportunityView, error)
+	// 管理员紧急关闭招募
+	CloseManagedOpportunity(context.Context, *ResourceKey) (*ActionReceipt, error)
+	// 获取活动主体元数据
+	GetActivityMetadata(context.Context, *MetadataKey) (*v1.ResourceMetadataSpace, error)
+	// 替换活动主体元数据
+	ReplaceActivityMetadata(context.Context, *MetadataChange) (*v1.ResourceMetadataSpace, error)
+	// 检索活动主体元数据
+	QueryActivityIDsByMetadata(context.Context, *MetadataFilter) (*MatchingResources, error)
+	// 获取合作机会主体元数据
+	GetOpportunityMetadata(context.Context, *MetadataKey) (*v1.ResourceMetadataSpace, error)
+	// 替换合作机会主体元数据
+	ReplaceOpportunityMetadata(context.Context, *MetadataChange) (*v1.ResourceMetadataSpace, error)
+	// 检索合作机会主体元数据
+	QueryOpportunityIDsByMetadata(context.Context, *MetadataFilter) (*MatchingResources, error)
 	mustEmbedUnimplementedSharedOperationsManagePlusServer()
 }
 
@@ -47,6 +519,99 @@ type SharedOperationsManagePlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSharedOperationsManagePlusServer struct{}
 
+func (UnimplementedSharedOperationsManagePlusServer) WithdrawMyWork(context.Context, *ResourceKey) (*ActionReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method WithdrawMyWork not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) ScoreMyEvaluation(context.Context, *ScoreRequest) (*ActionReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method ScoreMyEvaluation not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) SaveMyOpportunity(context.Context, *OpportunitySaveRequest) (*OpportunityView, error) {
+	return nil, status.Error(codes.Unimplemented, "method SaveMyOpportunity not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) CloseMyOpportunity(context.Context, *ResourceKey) (*ActionReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method CloseMyOpportunity not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) WithdrawMyInterest(context.Context, *ResourceKey) (*ActionReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method WithdrawMyInterest not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) SearchManagedActivities(context.Context, *ManagedActivitySearch) (*ActivityListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method SearchManagedActivities not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) ProcessInterest(context.Context, *DecisionRequest) (*ActionReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method ProcessInterest not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) PublishMyOpportunity(context.Context, *OpportunityPublishRequest) (*OpportunityProgress, error) {
+	return nil, status.Error(codes.Unimplemented, "method PublishMyOpportunity not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) WithdrawMyOpportunity(context.Context, *OpportunityKey) (*OpportunityProgress, error) {
+	return nil, status.Error(codes.Unimplemented, "method WithdrawMyOpportunity not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) GetMyOpportunityProgress(context.Context, *OpportunityKey) (*OpportunityProgress, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMyOpportunityProgress not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) ReportAnnouncement(context.Context, *AudienceReportRequest) (*AudienceReport, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReportAnnouncement not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) ReportCollection(context.Context, *ResourceKey) (*CollectionReport, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReportCollection not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) GetSchemaUsage(context.Context, *ResourceKey) (*SchemaUsage, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetSchemaUsage not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) ReviewRegistration(context.Context, *DecisionRequest) (*ActionReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReviewRegistration not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) CancelActivity(context.Context, *CancelActivityRequest) (*ActionReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method CancelActivity not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) IssueCheckinCode(context.Context, *ResourceKey) (*CheckinCode, error) {
+	return nil, status.Error(codes.Unimplemented, "method IssueCheckinCode not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) RecordCheckin(context.Context, *CheckinRequest) (*ActionReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method RecordCheckin not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) AssignEvaluators(context.Context, *AssignRequest) (*ActionReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method AssignEvaluators not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) EvaluateWithAI(context.Context, *ResourceKey) (*EvaluationView, error) {
+	return nil, status.Error(codes.Unimplemented, "method EvaluateWithAI not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) ConfirmResult(context.Context, *ResultRequest) (*ActionReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method ConfirmResult not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) PublishResult(context.Context, *ResourceKey) (*ActionReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method PublishResult not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) PublishManagedOpportunity(context.Context, *OpportunityPublishRequest) (*OpportunityProgress, error) {
+	return nil, status.Error(codes.Unimplemented, "method PublishManagedOpportunity not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) ListManagedOpportunities(context.Context, *EntryPage) (*OpportunityFeed, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListManagedOpportunities not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) DetailManagedOpportunity(context.Context, *ResourceKey) (*OpportunityView, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailManagedOpportunity not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) CloseManagedOpportunity(context.Context, *ResourceKey) (*ActionReceipt, error) {
+	return nil, status.Error(codes.Unimplemented, "method CloseManagedOpportunity not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) GetActivityMetadata(context.Context, *MetadataKey) (*v1.ResourceMetadataSpace, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetActivityMetadata not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) ReplaceActivityMetadata(context.Context, *MetadataChange) (*v1.ResourceMetadataSpace, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReplaceActivityMetadata not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) QueryActivityIDsByMetadata(context.Context, *MetadataFilter) (*MatchingResources, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryActivityIDsByMetadata not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) GetOpportunityMetadata(context.Context, *MetadataKey) (*v1.ResourceMetadataSpace, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetOpportunityMetadata not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) ReplaceOpportunityMetadata(context.Context, *MetadataChange) (*v1.ResourceMetadataSpace, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReplaceOpportunityMetadata not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) QueryOpportunityIDsByMetadata(context.Context, *MetadataFilter) (*MatchingResources, error) {
+	return nil, status.Error(codes.Unimplemented, "method QueryOpportunityIDsByMetadata not implemented")
+}
 func (UnimplementedSharedOperationsManagePlusServer) mustEmbedUnimplementedSharedOperationsManagePlusServer() {
 }
 func (UnimplementedSharedOperationsManagePlusServer) testEmbeddedByValue() {}
@@ -69,13 +634,696 @@ func RegisterSharedOperationsManagePlusServer(s grpc.ServiceRegistrar, srv Share
 	s.RegisterService(&SharedOperationsManagePlus_ServiceDesc, srv)
 }
 
+func _SharedOperationsManagePlus_WithdrawMyWork_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResourceKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).WithdrawMyWork(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_WithdrawMyWork_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).WithdrawMyWork(ctx, req.(*ResourceKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_ScoreMyEvaluation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ScoreRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).ScoreMyEvaluation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_ScoreMyEvaluation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).ScoreMyEvaluation(ctx, req.(*ScoreRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_SaveMyOpportunity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OpportunitySaveRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).SaveMyOpportunity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_SaveMyOpportunity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).SaveMyOpportunity(ctx, req.(*OpportunitySaveRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_CloseMyOpportunity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResourceKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).CloseMyOpportunity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_CloseMyOpportunity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).CloseMyOpportunity(ctx, req.(*ResourceKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_WithdrawMyInterest_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResourceKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).WithdrawMyInterest(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_WithdrawMyInterest_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).WithdrawMyInterest(ctx, req.(*ResourceKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_SearchManagedActivities_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ManagedActivitySearch)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).SearchManagedActivities(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_SearchManagedActivities_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).SearchManagedActivities(ctx, req.(*ManagedActivitySearch))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_ProcessInterest_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DecisionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).ProcessInterest(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_ProcessInterest_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).ProcessInterest(ctx, req.(*DecisionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_PublishMyOpportunity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OpportunityPublishRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).PublishMyOpportunity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_PublishMyOpportunity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).PublishMyOpportunity(ctx, req.(*OpportunityPublishRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_WithdrawMyOpportunity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OpportunityKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).WithdrawMyOpportunity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_WithdrawMyOpportunity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).WithdrawMyOpportunity(ctx, req.(*OpportunityKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_GetMyOpportunityProgress_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OpportunityKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).GetMyOpportunityProgress(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_GetMyOpportunityProgress_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).GetMyOpportunityProgress(ctx, req.(*OpportunityKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_ReportAnnouncement_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AudienceReportRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).ReportAnnouncement(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_ReportAnnouncement_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).ReportAnnouncement(ctx, req.(*AudienceReportRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_ReportCollection_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResourceKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).ReportCollection(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_ReportCollection_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).ReportCollection(ctx, req.(*ResourceKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_GetSchemaUsage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResourceKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).GetSchemaUsage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_GetSchemaUsage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).GetSchemaUsage(ctx, req.(*ResourceKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_ReviewRegistration_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DecisionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).ReviewRegistration(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_ReviewRegistration_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).ReviewRegistration(ctx, req.(*DecisionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_CancelActivity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CancelActivityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).CancelActivity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_CancelActivity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).CancelActivity(ctx, req.(*CancelActivityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_IssueCheckinCode_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResourceKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).IssueCheckinCode(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_IssueCheckinCode_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).IssueCheckinCode(ctx, req.(*ResourceKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_RecordCheckin_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CheckinRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).RecordCheckin(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_RecordCheckin_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).RecordCheckin(ctx, req.(*CheckinRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_AssignEvaluators_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AssignRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).AssignEvaluators(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_AssignEvaluators_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).AssignEvaluators(ctx, req.(*AssignRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_EvaluateWithAI_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResourceKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).EvaluateWithAI(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_EvaluateWithAI_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).EvaluateWithAI(ctx, req.(*ResourceKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_ConfirmResult_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResultRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).ConfirmResult(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_ConfirmResult_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).ConfirmResult(ctx, req.(*ResultRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_PublishResult_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResourceKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).PublishResult(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_PublishResult_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).PublishResult(ctx, req.(*ResourceKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_PublishManagedOpportunity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OpportunityPublishRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).PublishManagedOpportunity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_PublishManagedOpportunity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).PublishManagedOpportunity(ctx, req.(*OpportunityPublishRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_ListManagedOpportunities_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EntryPage)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).ListManagedOpportunities(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_ListManagedOpportunities_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).ListManagedOpportunities(ctx, req.(*EntryPage))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_DetailManagedOpportunity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResourceKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).DetailManagedOpportunity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_DetailManagedOpportunity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).DetailManagedOpportunity(ctx, req.(*ResourceKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_CloseManagedOpportunity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResourceKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).CloseManagedOpportunity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_CloseManagedOpportunity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).CloseManagedOpportunity(ctx, req.(*ResourceKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_GetActivityMetadata_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MetadataKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).GetActivityMetadata(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_GetActivityMetadata_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).GetActivityMetadata(ctx, req.(*MetadataKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_ReplaceActivityMetadata_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MetadataChange)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).ReplaceActivityMetadata(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_ReplaceActivityMetadata_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).ReplaceActivityMetadata(ctx, req.(*MetadataChange))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_QueryActivityIDsByMetadata_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MetadataFilter)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).QueryActivityIDsByMetadata(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_QueryActivityIDsByMetadata_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).QueryActivityIDsByMetadata(ctx, req.(*MetadataFilter))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_GetOpportunityMetadata_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MetadataKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).GetOpportunityMetadata(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_GetOpportunityMetadata_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).GetOpportunityMetadata(ctx, req.(*MetadataKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_ReplaceOpportunityMetadata_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MetadataChange)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).ReplaceOpportunityMetadata(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_ReplaceOpportunityMetadata_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).ReplaceOpportunityMetadata(ctx, req.(*MetadataChange))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedOperationsManagePlus_QueryOpportunityIDsByMetadata_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MetadataFilter)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).QueryOpportunityIDsByMetadata(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_QueryOpportunityIDsByMetadata_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).QueryOpportunityIDsByMetadata(ctx, req.(*MetadataFilter))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedOperationsManagePlus_ServiceDesc is the grpc.ServiceDesc for SharedOperationsManagePlus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var SharedOperationsManagePlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.shared.operations.SharedOperationsManagePlus",
 	HandlerType: (*SharedOperationsManagePlusServer)(nil),
-	Methods:     []grpc.MethodDesc{},
-	Streams:     []grpc.StreamDesc{},
-	Metadata:    "shared/operations/v1/plus_service.proto",
+	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "WithdrawMyWork",
+			Handler:    _SharedOperationsManagePlus_WithdrawMyWork_Handler,
+		},
+		{
+			MethodName: "ScoreMyEvaluation",
+			Handler:    _SharedOperationsManagePlus_ScoreMyEvaluation_Handler,
+		},
+		{
+			MethodName: "SaveMyOpportunity",
+			Handler:    _SharedOperationsManagePlus_SaveMyOpportunity_Handler,
+		},
+		{
+			MethodName: "CloseMyOpportunity",
+			Handler:    _SharedOperationsManagePlus_CloseMyOpportunity_Handler,
+		},
+		{
+			MethodName: "WithdrawMyInterest",
+			Handler:    _SharedOperationsManagePlus_WithdrawMyInterest_Handler,
+		},
+		{
+			MethodName: "SearchManagedActivities",
+			Handler:    _SharedOperationsManagePlus_SearchManagedActivities_Handler,
+		},
+		{
+			MethodName: "ProcessInterest",
+			Handler:    _SharedOperationsManagePlus_ProcessInterest_Handler,
+		},
+		{
+			MethodName: "PublishMyOpportunity",
+			Handler:    _SharedOperationsManagePlus_PublishMyOpportunity_Handler,
+		},
+		{
+			MethodName: "WithdrawMyOpportunity",
+			Handler:    _SharedOperationsManagePlus_WithdrawMyOpportunity_Handler,
+		},
+		{
+			MethodName: "GetMyOpportunityProgress",
+			Handler:    _SharedOperationsManagePlus_GetMyOpportunityProgress_Handler,
+		},
+		{
+			MethodName: "ReportAnnouncement",
+			Handler:    _SharedOperationsManagePlus_ReportAnnouncement_Handler,
+		},
+		{
+			MethodName: "ReportCollection",
+			Handler:    _SharedOperationsManagePlus_ReportCollection_Handler,
+		},
+		{
+			MethodName: "GetSchemaUsage",
+			Handler:    _SharedOperationsManagePlus_GetSchemaUsage_Handler,
+		},
+		{
+			MethodName: "ReviewRegistration",
+			Handler:    _SharedOperationsManagePlus_ReviewRegistration_Handler,
+		},
+		{
+			MethodName: "CancelActivity",
+			Handler:    _SharedOperationsManagePlus_CancelActivity_Handler,
+		},
+		{
+			MethodName: "IssueCheckinCode",
+			Handler:    _SharedOperationsManagePlus_IssueCheckinCode_Handler,
+		},
+		{
+			MethodName: "RecordCheckin",
+			Handler:    _SharedOperationsManagePlus_RecordCheckin_Handler,
+		},
+		{
+			MethodName: "AssignEvaluators",
+			Handler:    _SharedOperationsManagePlus_AssignEvaluators_Handler,
+		},
+		{
+			MethodName: "EvaluateWithAI",
+			Handler:    _SharedOperationsManagePlus_EvaluateWithAI_Handler,
+		},
+		{
+			MethodName: "ConfirmResult",
+			Handler:    _SharedOperationsManagePlus_ConfirmResult_Handler,
+		},
+		{
+			MethodName: "PublishResult",
+			Handler:    _SharedOperationsManagePlus_PublishResult_Handler,
+		},
+		{
+			MethodName: "PublishManagedOpportunity",
+			Handler:    _SharedOperationsManagePlus_PublishManagedOpportunity_Handler,
+		},
+		{
+			MethodName: "ListManagedOpportunities",
+			Handler:    _SharedOperationsManagePlus_ListManagedOpportunities_Handler,
+		},
+		{
+			MethodName: "DetailManagedOpportunity",
+			Handler:    _SharedOperationsManagePlus_DetailManagedOpportunity_Handler,
+		},
+		{
+			MethodName: "CloseManagedOpportunity",
+			Handler:    _SharedOperationsManagePlus_CloseManagedOpportunity_Handler,
+		},
+		{
+			MethodName: "GetActivityMetadata",
+			Handler:    _SharedOperationsManagePlus_GetActivityMetadata_Handler,
+		},
+		{
+			MethodName: "ReplaceActivityMetadata",
+			Handler:    _SharedOperationsManagePlus_ReplaceActivityMetadata_Handler,
+		},
+		{
+			MethodName: "QueryActivityIDsByMetadata",
+			Handler:    _SharedOperationsManagePlus_QueryActivityIDsByMetadata_Handler,
+		},
+		{
+			MethodName: "GetOpportunityMetadata",
+			Handler:    _SharedOperationsManagePlus_GetOpportunityMetadata_Handler,
+		},
+		{
+			MethodName: "ReplaceOpportunityMetadata",
+			Handler:    _SharedOperationsManagePlus_ReplaceOpportunityMetadata_Handler,
+		},
+		{
+			MethodName: "QueryOpportunityIDsByMetadata",
+			Handler:    _SharedOperationsManagePlus_QueryOpportunityIDsByMetadata_Handler,
+		},
+	},
+	Streams:  []grpc.StreamDesc{},
+	Metadata: "shared/operations/v1/plus_service.proto",
 }
