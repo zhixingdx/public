@@ -34,23 +34,23 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedPaymentManagePlusClient interface {
-	// 业务所有者按已确认报价建单并取得调起参数
+	// [内网 gRPC] 业务所有者按已确认报价建单并取得调起参数
 	CreatePaymentOrder(ctx context.Context, in *CreateOrderRequest, opts ...grpc.CallOption) (*CreatedOrder, error)
-	// 业务所有者代表付款人读取订单状态
+	// [内网 gRPC] 业务所有者代表付款人读取订单状态
 	GetOrderStatus(ctx context.Context, in *OwnerKey, opts ...grpc.CallOption) (*OrderView, error)
-	// 业务所有者代表付款人取消未成交订单
+	// [内网 gRPC] 业务所有者代表付款人取消未成交订单
 	CancelOrder(ctx context.Context, in *OwnerKey, opts ...grpc.CallOption) (*OrderView, error)
-	// 业务所有者代表付款人申请订单退款
+	// [内网 gRPC] 业务所有者代表付款人申请订单退款
 	RequestRefund(ctx context.Context, in *OwnerRefundRequest, opts ...grpc.CallOption) (*RefundView, error)
-	// 业务所有者开立付款人计费订阅
+	// [内网 gRPC] 业务所有者开立付款人计费订阅
 	OpenSubscription(ctx context.Context, in *OpenSubscriptionRequest, opts ...grpc.CallOption) (*SubscriptionView, error)
-	// 业务所有者读取付款人计费订阅
+	// [内网 gRPC] 业务所有者读取付款人计费订阅
 	CheckSubscription(ctx context.Context, in *OwnerKey, opts ...grpc.CallOption) (*SubscriptionView, error)
-	// 业务所有者取消付款人计费订阅
+	// [内网 gRPC] 业务所有者取消付款人计费订阅
 	CancelSubscription(ctx context.Context, in *OwnerKey, opts ...grpc.CallOption) (*SubscriptionView, error)
-	// 业务所有者设置付款人计费订阅续期意愿
+	// [内网 gRPC] 业务所有者设置付款人计费订阅续期意愿
 	ToggleAutoRenew(ctx context.Context, in *OwnerChoice, opts ...grpc.CallOption) (*SubscriptionView, error)
-	// 平台员工按用途查询目标租户脱敏订单
+	// [平台 Manage HTTP] 平台员工按显式用途查询目标租户脱敏订单（必达安全读审计）
 	InspectOrder(ctx context.Context, in *SupportQuery, opts ...grpc.CallOption) (*OrderView, error)
 }
 
@@ -156,23 +156,23 @@ func (c *sharedPaymentManagePlusClient) InspectOrder(ctx context.Context, in *Su
 // All implementations must embed UnimplementedSharedPaymentManagePlusServer
 // for forward compatibility.
 type SharedPaymentManagePlusServer interface {
-	// 业务所有者按已确认报价建单并取得调起参数
+	// [内网 gRPC] 业务所有者按已确认报价建单并取得调起参数
 	CreatePaymentOrder(context.Context, *CreateOrderRequest) (*CreatedOrder, error)
-	// 业务所有者代表付款人读取订单状态
+	// [内网 gRPC] 业务所有者代表付款人读取订单状态
 	GetOrderStatus(context.Context, *OwnerKey) (*OrderView, error)
-	// 业务所有者代表付款人取消未成交订单
+	// [内网 gRPC] 业务所有者代表付款人取消未成交订单
 	CancelOrder(context.Context, *OwnerKey) (*OrderView, error)
-	// 业务所有者代表付款人申请订单退款
+	// [内网 gRPC] 业务所有者代表付款人申请订单退款
 	RequestRefund(context.Context, *OwnerRefundRequest) (*RefundView, error)
-	// 业务所有者开立付款人计费订阅
+	// [内网 gRPC] 业务所有者开立付款人计费订阅
 	OpenSubscription(context.Context, *OpenSubscriptionRequest) (*SubscriptionView, error)
-	// 业务所有者读取付款人计费订阅
+	// [内网 gRPC] 业务所有者读取付款人计费订阅
 	CheckSubscription(context.Context, *OwnerKey) (*SubscriptionView, error)
-	// 业务所有者取消付款人计费订阅
+	// [内网 gRPC] 业务所有者取消付款人计费订阅
 	CancelSubscription(context.Context, *OwnerKey) (*SubscriptionView, error)
-	// 业务所有者设置付款人计费订阅续期意愿
+	// [内网 gRPC] 业务所有者设置付款人计费订阅续期意愿
 	ToggleAutoRenew(context.Context, *OwnerChoice) (*SubscriptionView, error)
-	// 平台员工按用途查询目标租户脱敏订单
+	// [平台 Manage HTTP] 平台员工按显式用途查询目标租户脱敏订单（必达安全读审计）
 	InspectOrder(context.Context, *SupportQuery) (*OrderView, error)
 	mustEmbedUnimplementedSharedPaymentManagePlusServer()
 }

@@ -1854,7 +1854,7 @@ func (x *ChannelSwitch) GetEnabled() bool {
 	return false
 }
 
-// StatsWindow 定义财务收支统计的起止秒级时间窗口。
+// StatsWindow 定义财务收支统计的起止秒级时间窗口（单次跨度上限 366 天）。
 type StatsWindow struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	From          int64                  `protobuf:"varint,1,opt,name=from,proto3" json:"from,omitempty"`
@@ -2115,13 +2115,13 @@ const file_shared_payment_v1_plus_message_proto_rawDesc = "" +
 	"\x04page\x18\x01 \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\x90N(\x00R\x04page\x12%\n" +
 	"\bpageSize\x18\x02 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12\x1f\n" +
-	"\x06status\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x1fR\x06status\x12!\n" +
+	"\x06status\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x1fR\x06status\x12!\n" +
 	"\aorderID\x18\x04 \x01(\tB\a\xbaH\x04r\x02(?R\aorderID\"\x8a\x01\n" +
 	"\x0eWorkflowTarget\x12\x19\n" +
 	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\x02id\x12\x1f\n" +
-	"\x06signal\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x06signal\x12\x1b\n" +
-	"\x04type\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x04type\x12\x1f\n" +
-	"\x05queue\x18\x04 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x7fR\x05queue\"\xa0\x04\n" +
+	"\x06signal\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x7fR\x06signal\x12\x1b\n" +
+	"\x04type\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x7fR\x04type\x12\x1f\n" +
+	"\x05queue\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\x05queue\"\xa0\x04\n" +
 	"\x12CreateOrderRequest\x12'\n" +
 	"\trequestID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\trequestID\x127\n" +
 	"\x05payer\x18\x02 \x01(\v2\x19.api.shared.payment.PayerB\x06\xbaH\x03\xc8\x01\x01R\x05payer\x12'\n" +
@@ -2135,8 +2135,8 @@ const file_shared_payment_v1_plus_message_proto_rawDesc = "" +
 	"\x0esubscriptionID\x18\t \x01(\tB\a\xbaH\x04r\x02(?R\x0esubscriptionID\x12>\n" +
 	"\bworkflow\x18\n" +
 	" \x01(\v2\".api.shared.payment.WorkflowTargetR\bworkflow\x12 \n" +
-	"\x06openID\x18\v \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\x06openID\x12#\n" +
-	"\bclientIP\x18\f \x01(\tB\a\xbaH\x04r\x02\x18@R\bclientIP\"\x97\x03\n" +
+	"\x06openID\x18\v \x01(\tB\b\xbaH\x05r\x03(\x80\x01R\x06openID\x12#\n" +
+	"\bclientIP\x18\f \x01(\tB\a\xbaH\x04r\x02(@R\bclientIP\"\x97\x03\n" +
 	"\tOrderView\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x18\n" +
 	"\aorderNo\x18\x02 \x01(\tR\aorderNo\x12\x1c\n" +
@@ -2189,7 +2189,7 @@ const file_shared_payment_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
 	"RefundPage\x122\n" +
 	"\x04data\x18\x01 \x03(\v2\x1e.api.shared.payment.RefundViewR\x04data\x12\x18\n" +
-	"\ahasMore\x18\x02 \x01(\bR\ahasMore\"\xf6\x02\n" +
+	"\ahasMore\x18\x02 \x01(\bR\ahasMore\"\xda\x03\n" +
 	"\x17OpenSubscriptionRequest\x12'\n" +
 	"\trequestID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\trequestID\x127\n" +
 	"\x05payer\x18\x02 \x01(\v2\x19.api.shared.payment.PayerB\x06\xbaH\x03\xc8\x01\x01R\x05payer\x12'\n" +
@@ -2198,7 +2198,8 @@ const file_shared_payment_v1_plus_message_proto_rawDesc = "" +
 	"\fbillingCycle\x18\x05 \x01(\tB!\xbaH\x1er\x1cR\amonthlyR\tquarterlyR\x06yearlyR\fbillingCycle\x12!\n" +
 	"\astartAt\x18\x06 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\astartAt\x12\x1d\n" +
 	"\x05endAt\x18\a \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x05endAt\x12\x1c\n" +
-	"\tautoRenew\x18\b \x01(\bR\tautoRenew\"\xd4\x02\n" +
+	"\tautoRenew\x18\b \x01(\bR\tautoRenew:b\xbaH_\x1a]\n" +
+	"\x1csubscription_end_after_start\x12\"endAt must be greater than startAt\x1a\x19this.endAt > this.startAt\"\xd4\x02\n" +
 	"\x10SubscriptionView\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1c\n" +
 	"\tproductID\x18\x02 \x01(\tR\tproductID\x12 \n" +
@@ -2231,16 +2232,18 @@ const file_shared_payment_v1_plus_message_proto_rawDesc = "" +
 	"\rprivateKeyPEM\x18\x05 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x01R\rprivateKeyPEM\x12=\n" +
 	"\x14platformPublicKeyPEM\x18\x06 \x01(\tB\t\xbaH\x06r\x04(\x80\x80\x01R\x14platformPublicKeyPEM\x12,\n" +
 	"\fcertSerialNo\x18\a \x01(\tB\b\xbaH\x05r\x03(\x80\x01R\fcertSerialNo\x12.\n" +
-	"\rplatformKeyID\x18\b \x01(\tB\b\xbaH\x05r\x03(\x80\x01R\rplatformKeyID\"\xd7\x03\n" +
+	"\rplatformKeyID\x18\b \x01(\tB\b\xbaH\x05r\x03(\x80\x01R\rplatformKeyID\"\xdb\x04\n" +
 	"\fChannelInput\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\x02id\x12+\n" +
-	"\vchannelType\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x1fR\vchannelType\x12+\n" +
-	"\vchannelName\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01(?R\vchannelName\x12'\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\x02id\x12\xac\x01\n" +
+	"\vchannelType\x18\x02 \x01(\tB\x89\x01\xbaH\x85\x01r\x82\x01R\x06stripeR\x06alipayR\talipay_pcR\talipay_h5R\n" +
+	"alipay_appR\n" +
+	"wechat_payR\x11wechat_pay_nativeR\x10wechat_pay_jsapiR\rwechat_pay_h5R\x0ewechat_pay_appR\vchannelType\x12+\n" +
+	"\vchannelName\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\vchannelName\x12'\n" +
 	"\n" +
 	"merchantID\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x7fR\n" +
-	"merchantID\x12=\n" +
+	"merchantID\x12?\n" +
 	"\n" +
-	"currencies\x18\x05 \x03(\tB\x1d\xbaH\x1a\x92\x01\x17\b\x01\x10 \"\x11r\x0f2\n" +
+	"currencies\x18\x05 \x03(\tB\x1f\xbaH\x1c\x92\x01\x19\b\x01\x10 \x18\x01\"\x11r\x0f2\n" +
 	"^[A-Z]{3}$\x98\x01\x03R\n" +
 	"currencies\x12*\n" +
 	"\n" +
@@ -2271,10 +2274,11 @@ const file_shared_payment_v1_plus_message_proto_rawDesc = "" +
 	"\ahasMore\x18\x02 \x01(\bR\ahasMore\"D\n" +
 	"\rChannelSwitch\x12\x19\n" +
 	"\x02id\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x02id\x12\x18\n" +
-	"\aenabled\x18\x02 \x01(\bR\aenabled\"P\n" +
-	"\vStatsWindow\x12\x1b\n" +
-	"\x04from\x18\x01 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x04from\x12$\n" +
-	"\x05until\x18\x02 \x01(\x03B\x0e\xbaH\v\"\t\x18\xfe\x82\xd1\xff\xaf\a \x00R\x05until\"\xa1\x01\n" +
+	"\aenabled\x18\x02 \x01(\bR\aenabled\"\xdf\x01\n" +
+	"\vStatsWindow\x12\"\n" +
+	"\x04from\x18\x01 \x01(\x03B\x0e\xbaH\v\"\t\x18\xfe\x82\xd1\xff\xaf\a \x00R\x04from\x12$\n" +
+	"\x05until\x18\x02 \x01(\x03B\x0e\xbaH\v\"\t\x18\xfe\x82\xd1\xff\xaf\a \x00R\x05until:\x85\x01\xbaH\x81\x01\x1a\x7f\n" +
+	"\x13stats_window_bounds\x12)until must be >= from and within 366 days\x1a=this.until >= this.from && this.until - this.from <= 31622400\"\xa1\x01\n" +
 	"\rCurrencyStats\x12\x1a\n" +
 	"\bcurrency\x18\x01 \x01(\tR\bcurrency\x12\x1e\n" +
 	"\n" +
@@ -2291,7 +2295,7 @@ const file_shared_payment_v1_plus_message_proto_rawDesc = "" +
 	"\btenantID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\btenantID\x12#\n" +
 	"\aorderNo\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\aorderNo\x12$\n" +
 	"\apurpose\x18\x03 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01(\xff\x01R\apurposeBQ\n" +
+	"\xbaH\ar\x05 \x01(\xff\x01R\apurposeBQ\n" +
 	"\x12api.shared.paymentP\x01Z9github.com/zhixingdx/public/api/shared/payment/v1;paymentb\x06proto3"
 
 var (

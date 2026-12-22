@@ -20,7 +20,7 @@ const _ = http.SupportPackageIsVersion3
 const OperationSharedPaymentManagePlusInspectOrder = "/api.shared.payment.SharedPaymentManagePlus/InspectOrder"
 
 type SharedPaymentManagePlusHTTPServer interface {
-	// InspectOrder 平台员工按用途查询目标租户脱敏订单
+	// InspectOrder [平台 Manage HTTP] 平台员工按显式用途查询目标租户脱敏订单（必达安全读审计）
 	InspectOrder(context.Context, *SupportQuery) (*OrderView, error)
 }
 
@@ -49,7 +49,7 @@ func _SharedPaymentManagePlus_InspectOrder0_HTTP_Handler(srv SharedPaymentManage
 }
 
 type SharedPaymentManagePlusHTTPClient interface {
-	// InspectOrder 平台员工按用途查询目标租户脱敏订单
+	// InspectOrder [平台 Manage HTTP] 平台员工按显式用途查询目标租户脱敏订单（必达安全读审计）
 	InspectOrder(ctx context.Context, req *SupportQuery, opts ...http.CallOption) (rsp *OrderView, err error)
 }
 
@@ -61,7 +61,7 @@ func NewSharedPaymentManagePlusHTTPClient(client *http.Client) SharedPaymentMana
 	return &SharedPaymentManagePlusHTTPClientImpl{client}
 }
 
-// InspectOrder 平台员工按用途查询目标租户脱敏订单
+// InspectOrder [平台 Manage HTTP] 平台员工按显式用途查询目标租户脱敏订单（必达安全读审计）
 func (c *SharedPaymentManagePlusHTTPClientImpl) InspectOrder(ctx context.Context, in *SupportQuery, opts ...http.CallOption) (*OrderView, error) {
 	var out OrderView
 	pattern := "/api/shared/payment/manage/order/inspect"

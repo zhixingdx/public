@@ -49,7 +49,7 @@ message Page {
     gte: 0
     lte: 100
   }];
-  string status = 3 [(buf.validate.field).string = {max_len: 31}];
+  string status = 3 [(buf.validate.field).string = {max_bytes: 31}];
   string orderID = 4 [(buf.validate.field).string = {max_bytes: 63}];
 }
 
@@ -59,11 +59,11 @@ message WorkflowTarget {
     min_bytes: 1
     max_bytes: 127
   }];
-  string signal = 2 [(buf.validate.field).string = {max_len: 127}];
-  string type = 3 [(buf.validate.field).string = {max_len: 127}];
+  string signal = 2 [(buf.validate.field).string = {max_bytes: 127}];
+  string type = 3 [(buf.validate.field).string = {max_bytes: 127}];
   string queue = 4 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 127
+    min_bytes: 1
+    max_bytes: 127
   }];
 }
 
@@ -94,8 +94,8 @@ message CreateOrderRequest {
   }];
   string subscriptionID = 9 [(buf.validate.field).string = {max_bytes: 63}];
   WorkflowTarget workflow = 10;
-  string openID = 11 [(buf.validate.field).string = {max_len: 128}];
-  string clientIP = 12 [(buf.validate.field).string = {max_len: 64}];
+  string openID = 11 [(buf.validate.field).string = {max_bytes: 128}];
+  string clientIP = 12 [(buf.validate.field).string = {max_bytes: 64}];
 }
 
 // OrderView 返回脱敏后的支付订单状态与结算信息。
@@ -178,6 +178,11 @@ message RefundPage {
 
 // OpenSubscriptionRequest 由受信业务服务幂等开立付款人计费订阅。
 message OpenSubscriptionRequest {
+  option (buf.validate.message).cel = {
+    id: "subscription_end_after_start"
+    message: "endAt must be greater than startAt"
+    expression: "this.endAt > this.startAt"
+  };
   string requestID = 1 [(buf.validate.field).string = {
     min_bytes: 1
     max_bytes: 127
@@ -252,17 +257,28 @@ message ChannelCredentials {
 message ChannelInput {
   string id = 1 [(buf.validate.field).string = {max_bytes: 63}];
   string channelType = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 31
+    in: [
+      "stripe",
+      "alipay",
+      "alipay_pc",
+      "alipay_h5",
+      "alipay_app",
+      "wechat_pay",
+      "wechat_pay_native",
+      "wechat_pay_jsapi",
+      "wechat_pay_h5",
+      "wechat_pay_app"
+    ]
   }];
   string channelName = 3 [(buf.validate.field).string = {
-    min_len: 1
+    min_bytes: 1
     max_bytes: 63
   }];
   string merchantID = 4 [(buf.validate.field).string = {max_bytes: 127}];
   repeated string currencies = 5 [(buf.validate.field).repeated = {
     min_items: 1
     max_items: 32
+    unique: true
     items: {
       string: {
         len: 3
@@ -311,9 +327,17 @@ message ChannelSwitch {
   bool enabled = 2;
 }
 
-// StatsWindow 定义财务收支统计的起止秒级时间窗口。
+// StatsWindow 定义财务收支统计的起止秒级时间窗口（单次跨度上限 366 天）。
 message StatsWindow {
-  int64 from = 1 [(buf.validate.field).int64 = {gt: 0}];
+  option (buf.validate.message).cel = {
+    id: "stats_window_bounds"
+    message: "until must be >= from and within 366 days"
+    expression: "this.until >= this.from && this.until - this.from <= 31622400"
+  };
+  int64 from = 1 [(buf.validate.field).int64 = {
+    gt: 0
+    lte: 253402300798
+  }];
   int64 until = 2 [(buf.validate.field).int64 = {
     gt: 0
     lte: 253402300798
@@ -346,7 +370,7 @@ message SupportQuery {
     max_bytes: 63
   }];
   string purpose = 3 [(buf.validate.field).string = {
-    min_len: 1
+    min_bytes: 1
     max_bytes: 255
   }];
 }
