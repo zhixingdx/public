@@ -37,7 +37,7 @@ map $uri $resource_tenant {
     ~^/api/base/iam/portal/(?:staff/userBind|staff/platformUser/autoCreate|loginByUser)$ "";
     ~^/api/shared/facility/manage/(?:pairing/(?:begin|poll)$|preRegistration/claim$|terminal/) "";
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_tenantid;
-    ~^/api/shared/(?:ai|approval|calendar|content|elearning|facility|frontend|operations|resource|task)/manage/ $http_x_md_global_tenantid;
+    ~^/api/shared/(?:ai|approval|calendar|content|elearning|studio|facility|frontend|operations|resource|task)/manage/ $http_x_md_global_tenantid;
     ~^/api/shared/(?:ai|payment|content|member|operations)/portal/ $http_x_md_global_tenantid;
     ~^/api/base/(?:iam/portal/|tenant/portal/(?:tenant|site)/|(?:dataset|stat|static|audit|im|notify|ontology|rag|subscription|wechat)/portal/) $http_x_md_global_tenantid;
 }
@@ -48,7 +48,7 @@ map $arg_name $profile_realm {
 }
 map $uri $resource_realm {
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_realm;
-    ~^/api/shared/(?:ai|approval|calendar|content|elearning|facility|frontend|operations|resource|task)/manage/ $http_x_md_global_realm;
+    ~^/api/shared/(?:ai|approval|calendar|content|elearning|studio|facility|frontend|operations|resource|task)/manage/ $http_x_md_global_realm;
     ~^/api/shared/(?:ai|payment|content|member|operations)/portal/ $http_x_md_global_realm;
     default default;
     /api/base/tenant/portal/realm/current $profile_realm;
@@ -205,6 +205,10 @@ server {
     }
     location /api/shared/elearning/manage/ {
         set $service shared-elearning:11206;
+        proxy_pass http://$service;
+    }
+    location /api/shared/studio/manage/ {
+        set $service shared-studio:11208;
         proxy_pass http://$service;
     }
     location /api/shared/content/manage/ {

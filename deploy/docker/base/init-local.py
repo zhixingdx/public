@@ -243,15 +243,17 @@ def prepare_extended(folder, name):
             extra["project"] = "oipivot-local"
         if name == "im":
             extra["notifyCallers"] = ["shared-approval"]
+        # 审批种子与各来源使用同一流程所属租户。
+        approval_owner = os.getenv("APPROVAL_PROCESS_OWNER") or os.getenv("ELEARNING_PROCESS_OWNER", "1000")
         if name == "shared-approval":
-            extra["officialTenantID"] = os.getenv("ELEARNING_PROCESS_OWNER", "1000")
+            extra["officialTenantID"] = approval_owner
             extra["initProcesses"] = {"file": "/usr/share/oipivot/approval/processes.json"}
         if name == "shared-elearning":
             extra["ownerService"] = os.getenv("ELEARNING_OWNER_SERVICE", "edu-bff")
             extra["ticketKey"] = secrets.token_hex(32)
             extra["metadataSpace"] = os.getenv("ELEARNING_METADATA_SPACE", "edu.elearning")
             extra["mediaEndpoint"] = os.getenv("ELEARNING_MEDIA_ENDPOINT", "edu-bff:10309")
-            extra["processOwner"] = os.getenv("ELEARNING_PROCESS_OWNER", "1000")
+            extra["processOwner"] = approval_owner
         if name == "analysis":
             extra["artifact"] = {"targetProfileCode": "platform-files", "targetKeyPrefix": "base-analysis"}
         if name == "device":
@@ -268,7 +270,15 @@ def prepare_extended(folder, name):
                     }
                 },
             }
+        if name == "shared-studio":
+            extra["approvalOwner"] = approval_owner
+            extra["indexBucketURL"] = "http://object-store:9000/platform-files"
+            extra["metadataSpace"] = os.getenv("STUDIO_METADATA_SPACE", "")
+        if name == "rag":
+            extra["runtimeCallers"] = ["shared-ai", "shared-studio"]
         if name == "shared-ai":
+            extra["tokenIssuers"] = ["shared-facility"]
+            extra["boundCallers"] = ["shared-studio"]
             storage_origin = os.getenv("PLATFORM_STORAGE_ORIGIN", "https://localhost:8002").rstrip("/")
             extra["publicBaseURL"] = tenant_web_origin()
             extra["officialTenantID"] = "1000"

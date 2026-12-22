@@ -10,6 +10,10 @@ option java_multiple_files = true;
 option java_package = "api.shared.ai";
 
 service SharedAiManagePlus {
+  // 仅内网，校验受限场景可用的单位智能体
+  rpc CheckBoundAgent(BoundAgentKey) returns (BoundAgentState);
+  // 仅内网，使用本轮业务授权的文档片段完成问答
+  rpc RunBoundAgent(BoundTurn) returns (BoundAnswer);
   // 内网受信服务按租户与主体签发受限 AI 运行令牌
   rpc IssueAccessToken(IssueAccessTokenRequest) returns (AccessTokenReply);
   // [免权限] 修改本人会话名称

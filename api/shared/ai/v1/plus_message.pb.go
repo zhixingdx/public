@@ -10318,6 +10318,340 @@ func (x *CreateMySpeechSessionReply) GetScopes() []string {
 	return nil
 }
 
+// 受信业务按资产租户校验已发布单位智能体，不授予普通运行凭证。
+type BoundAgentKey struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AssetTenantID string                 `protobuf:"bytes,1,opt,name=assetTenantID,proto3" json:"assetTenantID,omitempty"`
+	AgentID       string                 `protobuf:"bytes,2,opt,name=agentID,proto3" json:"agentID,omitempty"`
+	AcrossTenants bool                   `protobuf:"varint,3,opt,name=acrossTenants,proto3" json:"acrossTenants,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BoundAgentKey) Reset() {
+	*x = BoundAgentKey{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[128]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BoundAgentKey) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BoundAgentKey) ProtoMessage() {}
+
+func (x *BoundAgentKey) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[128]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BoundAgentKey.ProtoReflect.Descriptor instead.
+func (*BoundAgentKey) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{128}
+}
+
+func (x *BoundAgentKey) GetAssetTenantID() string {
+	if x != nil {
+		return x.AssetTenantID
+	}
+	return ""
+}
+
+func (x *BoundAgentKey) GetAgentID() string {
+	if x != nil {
+		return x.AgentID
+	}
+	return ""
+}
+
+func (x *BoundAgentKey) GetAcrossTenants() bool {
+	if x != nil {
+		return x.AcrossTenants
+	}
+	return false
+}
+
+type BoundAgentState struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	VersionID     string                 `protobuf:"bytes,1,opt,name=versionID,proto3" json:"versionID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BoundAgentState) Reset() {
+	*x = BoundAgentState{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[129]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BoundAgentState) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BoundAgentState) ProtoMessage() {}
+
+func (x *BoundAgentState) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[129]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BoundAgentState.ProtoReflect.Descriptor instead.
+func (*BoundAgentState) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{129}
+}
+
+func (x *BoundAgentState) GetVersionID() string {
+	if x != nil {
+		return x.VersionID
+	}
+	return ""
+}
+
+type BoundPassage struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	DocumentID    string                 `protobuf:"bytes,1,opt,name=documentID,proto3" json:"documentID,omitempty"`
+	Content       string                 `protobuf:"bytes,2,opt,name=content,proto3" json:"content,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BoundPassage) Reset() {
+	*x = BoundPassage{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[130]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BoundPassage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BoundPassage) ProtoMessage() {}
+
+func (x *BoundPassage) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[130]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BoundPassage.ProtoReflect.Descriptor instead.
+func (*BoundPassage) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{130}
+}
+
+func (x *BoundPassage) GetDocumentID() string {
+	if x != nil {
+		return x.DocumentID
+	}
+	return ""
+}
+
+func (x *BoundPassage) GetContent() string {
+	if x != nil {
+		return x.Content
+	}
+	return ""
+}
+
+// 每轮由业务服务核实当前访问范围。空文档列表表示无检索权限。
+type BoundTurn struct {
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	Agent                 *BoundAgentKey         `protobuf:"bytes,1,opt,name=agent,proto3" json:"agent,omitempty"`
+	TenantID              string                 `protobuf:"bytes,2,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	ActorType             string                 `protobuf:"bytes,3,opt,name=actorType,proto3" json:"actorType,omitempty"`
+	ActorID               string                 `protobuf:"bytes,4,opt,name=actorID,proto3" json:"actorID,omitempty"`
+	BusinessID            string                 `protobuf:"bytes,5,opt,name=businessID,proto3" json:"businessID,omitempty"`
+	ConversationID        string                 `protobuf:"bytes,6,opt,name=conversationID,proto3" json:"conversationID,omitempty"`
+	CommandID             string                 `protobuf:"bytes,7,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	Prompt                string                 `protobuf:"bytes,8,opt,name=prompt,proto3" json:"prompt,omitempty"`
+	DocumentIDs           []string               `protobuf:"bytes,9,rep,name=documentIDs,proto3" json:"documentIDs,omitempty"`
+	Passages              []*BoundPassage        `protobuf:"bytes,10,rep,name=passages,proto3" json:"passages,omitempty"`
+	AuthorizationRevision string                 `protobuf:"bytes,11,opt,name=authorizationRevision,proto3" json:"authorizationRevision,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
+}
+
+func (x *BoundTurn) Reset() {
+	*x = BoundTurn{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[131]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BoundTurn) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BoundTurn) ProtoMessage() {}
+
+func (x *BoundTurn) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[131]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BoundTurn.ProtoReflect.Descriptor instead.
+func (*BoundTurn) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{131}
+}
+
+func (x *BoundTurn) GetAgent() *BoundAgentKey {
+	if x != nil {
+		return x.Agent
+	}
+	return nil
+}
+
+func (x *BoundTurn) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *BoundTurn) GetActorType() string {
+	if x != nil {
+		return x.ActorType
+	}
+	return ""
+}
+
+func (x *BoundTurn) GetActorID() string {
+	if x != nil {
+		return x.ActorID
+	}
+	return ""
+}
+
+func (x *BoundTurn) GetBusinessID() string {
+	if x != nil {
+		return x.BusinessID
+	}
+	return ""
+}
+
+func (x *BoundTurn) GetConversationID() string {
+	if x != nil {
+		return x.ConversationID
+	}
+	return ""
+}
+
+func (x *BoundTurn) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *BoundTurn) GetPrompt() string {
+	if x != nil {
+		return x.Prompt
+	}
+	return ""
+}
+
+func (x *BoundTurn) GetDocumentIDs() []string {
+	if x != nil {
+		return x.DocumentIDs
+	}
+	return nil
+}
+
+func (x *BoundTurn) GetPassages() []*BoundPassage {
+	if x != nil {
+		return x.Passages
+	}
+	return nil
+}
+
+func (x *BoundTurn) GetAuthorizationRevision() string {
+	if x != nil {
+		return x.AuthorizationRevision
+	}
+	return ""
+}
+
+type BoundAnswer struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	ConversationID string                 `protobuf:"bytes,1,opt,name=conversationID,proto3" json:"conversationID,omitempty"`
+	Text           string                 `protobuf:"bytes,2,opt,name=text,proto3" json:"text,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *BoundAnswer) Reset() {
+	*x = BoundAnswer{}
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[132]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BoundAnswer) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BoundAnswer) ProtoMessage() {}
+
+func (x *BoundAnswer) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_ai_v1_plus_message_proto_msgTypes[132]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BoundAnswer.ProtoReflect.Descriptor instead.
+func (*BoundAnswer) Descriptor() ([]byte, []int) {
+	return file_shared_ai_v1_plus_message_proto_rawDescGZIP(), []int{132}
+}
+
+func (x *BoundAnswer) GetConversationID() string {
+	if x != nil {
+		return x.ConversationID
+	}
+	return ""
+}
+
+func (x *BoundAnswer) GetText() string {
+	if x != nil {
+		return x.Text
+	}
+	return ""
+}
+
 var File_shared_ai_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
@@ -11367,7 +11701,36 @@ const file_shared_ai_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
 	"ttlSeconds\x18\x04 \x01(\x05R\n" +
 	"ttlSeconds\x12\x16\n" +
-	"\x06scopes\x18\x05 \x03(\tR\x06scopesBB\n" +
+	"\x06scopes\x18\x05 \x03(\tR\x06scopes\"u\n" +
+	"\rBoundAgentKey\x12$\n" +
+	"\rassetTenantID\x18\x01 \x01(\tR\rassetTenantID\x12\x18\n" +
+	"\aagentID\x18\x02 \x01(\tR\aagentID\x12$\n" +
+	"\racrossTenants\x18\x03 \x01(\bR\racrossTenants\"/\n" +
+	"\x0fBoundAgentState\x12\x1c\n" +
+	"\tversionID\x18\x01 \x01(\tR\tversionID\"H\n" +
+	"\fBoundPassage\x12\x1e\n" +
+	"\n" +
+	"documentID\x18\x01 \x01(\tR\n" +
+	"documentID\x12\x18\n" +
+	"\acontent\x18\x02 \x01(\tR\acontent\"\xa2\x03\n" +
+	"\tBoundTurn\x122\n" +
+	"\x05agent\x18\x01 \x01(\v2\x1c.api.shared.ai.BoundAgentKeyR\x05agent\x12\x1a\n" +
+	"\btenantID\x18\x02 \x01(\tR\btenantID\x12\x1c\n" +
+	"\tactorType\x18\x03 \x01(\tR\tactorType\x12\x18\n" +
+	"\aactorID\x18\x04 \x01(\tR\aactorID\x12\x1e\n" +
+	"\n" +
+	"businessID\x18\x05 \x01(\tR\n" +
+	"businessID\x12&\n" +
+	"\x0econversationID\x18\x06 \x01(\tR\x0econversationID\x12\x1c\n" +
+	"\tcommandID\x18\a \x01(\tR\tcommandID\x12\x16\n" +
+	"\x06prompt\x18\b \x01(\tR\x06prompt\x12 \n" +
+	"\vdocumentIDs\x18\t \x03(\tR\vdocumentIDs\x127\n" +
+	"\bpassages\x18\n" +
+	" \x03(\v2\x1b.api.shared.ai.BoundPassageR\bpassages\x124\n" +
+	"\x15authorizationRevision\x18\v \x01(\tR\x15authorizationRevision\"I\n" +
+	"\vBoundAnswer\x12&\n" +
+	"\x0econversationID\x18\x01 \x01(\tR\x0econversationID\x12\x12\n" +
+	"\x04text\x18\x02 \x01(\tR\x04textBB\n" +
 	"\rapi.shared.aiP\x01Z/github.com/zhixingdx/public/api/shared/ai/v1;aib\x06proto3"
 
 var (
@@ -11382,7 +11745,7 @@ func file_shared_ai_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_ai_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_ai_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 133)
+var file_shared_ai_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 138)
 var file_shared_ai_v1_plus_message_proto_goTypes = []any{
 	(*ConfigCatalogRequest)(nil),                   // 0: api.shared.ai.ConfigCatalogRequest
 	(*ConfigOption)(nil),                           // 1: api.shared.ai.ConfigOption
@@ -11512,11 +11875,16 @@ var file_shared_ai_v1_plus_message_proto_goTypes = []any{
 	(*TextToSpeechReply)(nil),                      // 125: api.shared.ai.TextToSpeechReply
 	(*CreateMySpeechSessionRequest)(nil),           // 126: api.shared.ai.CreateMySpeechSessionRequest
 	(*CreateMySpeechSessionReply)(nil),             // 127: api.shared.ai.CreateMySpeechSessionReply
-	nil,                                            // 128: api.shared.ai.MyOntologyReference.ParamsEntry
-	nil,                                            // 129: api.shared.ai.TranslateTextRequest.TextsEntry
-	nil,                                            // 130: api.shared.ai.TranslateTextReply.TranslationsEntry
-	nil,                                            // 131: api.shared.ai.UpsertLibraryDocRequest.MetadataEntry
-	nil,                                            // 132: api.shared.ai.LibraryDocSummary.MetadataEntry
+	(*BoundAgentKey)(nil),                          // 128: api.shared.ai.BoundAgentKey
+	(*BoundAgentState)(nil),                        // 129: api.shared.ai.BoundAgentState
+	(*BoundPassage)(nil),                           // 130: api.shared.ai.BoundPassage
+	(*BoundTurn)(nil),                              // 131: api.shared.ai.BoundTurn
+	(*BoundAnswer)(nil),                            // 132: api.shared.ai.BoundAnswer
+	nil,                                            // 133: api.shared.ai.MyOntologyReference.ParamsEntry
+	nil,                                            // 134: api.shared.ai.TranslateTextRequest.TextsEntry
+	nil,                                            // 135: api.shared.ai.TranslateTextReply.TranslationsEntry
+	nil,                                            // 136: api.shared.ai.UpsertLibraryDocRequest.MetadataEntry
+	nil,                                            // 137: api.shared.ai.LibraryDocSummary.MetadataEntry
 }
 var file_shared_ai_v1_plus_message_proto_depIdxs = []int32{
 	1,   // 0: api.shared.ai.ConfigCatalogReply.data:type_name -> api.shared.ai.ConfigOption
@@ -11524,14 +11892,14 @@ var file_shared_ai_v1_plus_message_proto_depIdxs = []int32{
 	12,  // 2: api.shared.ai.ResourcePage.data:type_name -> api.shared.ai.ResourceSummary
 	14,  // 3: api.shared.ai.ConfigSharePage.data:type_name -> api.shared.ai.ConfigShareSummary
 	18,  // 4: api.shared.ai.MyConversationList.data:type_name -> api.shared.ai.MyConversationInfo
-	128, // 5: api.shared.ai.MyOntologyReference.params:type_name -> api.shared.ai.MyOntologyReference.ParamsEntry
+	133, // 5: api.shared.ai.MyOntologyReference.params:type_name -> api.shared.ai.MyOntologyReference.ParamsEntry
 	21,  // 6: api.shared.ai.MyMessageInfo.attachments:type_name -> api.shared.ai.MyMessageAttachment
 	22,  // 7: api.shared.ai.MyMessageInfo.knowledgeReferences:type_name -> api.shared.ai.MyKnowledgeReference
 	23,  // 8: api.shared.ai.MyMessageInfo.artifacts:type_name -> api.shared.ai.MyArtifactSummary
 	25,  // 9: api.shared.ai.MyMessageInfo.ontologyReferences:type_name -> api.shared.ai.MyOntologyReference
 	26,  // 10: api.shared.ai.MyMessageList.data:type_name -> api.shared.ai.MyMessageInfo
-	129, // 11: api.shared.ai.TranslateTextRequest.texts:type_name -> api.shared.ai.TranslateTextRequest.TextsEntry
-	130, // 12: api.shared.ai.TranslateTextReply.translations:type_name -> api.shared.ai.TranslateTextReply.TranslationsEntry
+	134, // 11: api.shared.ai.TranslateTextRequest.texts:type_name -> api.shared.ai.TranslateTextRequest.TextsEntry
+	135, // 12: api.shared.ai.TranslateTextReply.translations:type_name -> api.shared.ai.TranslateTextReply.TranslationsEntry
 	40,  // 13: api.shared.ai.UsageSummaryReply.byScene:type_name -> api.shared.ai.UsageBreakdownItem
 	40,  // 14: api.shared.ai.UsageSummaryReply.bySource:type_name -> api.shared.ai.UsageBreakdownItem
 	40,  // 15: api.shared.ai.UsageSummaryReply.byAgent:type_name -> api.shared.ai.UsageBreakdownItem
@@ -11541,8 +11909,8 @@ var file_shared_ai_v1_plus_message_proto_depIdxs = []int32{
 	50,  // 19: api.shared.ai.ListPlazaAgentsReply.data:type_name -> api.shared.ai.PlazaAgentItem
 	53,  // 20: api.shared.ai.GetAgentDebugReportReply.data:type_name -> api.shared.ai.AgentDebugTurnReport
 	23,  // 21: api.shared.ai.ListMyArtifactsReply.data:type_name -> api.shared.ai.MyArtifactSummary
-	131, // 22: api.shared.ai.UpsertLibraryDocRequest.metadata:type_name -> api.shared.ai.UpsertLibraryDocRequest.MetadataEntry
-	132, // 23: api.shared.ai.LibraryDocSummary.metadata:type_name -> api.shared.ai.LibraryDocSummary.MetadataEntry
+	136, // 22: api.shared.ai.UpsertLibraryDocRequest.metadata:type_name -> api.shared.ai.UpsertLibraryDocRequest.MetadataEntry
+	137, // 23: api.shared.ai.LibraryDocSummary.metadata:type_name -> api.shared.ai.LibraryDocSummary.MetadataEntry
 	63,  // 24: api.shared.ai.ListAccessibleLibrariesReply.data:type_name -> api.shared.ai.AccessibleLibrarySummary
 	69,  // 25: api.shared.ai.ListAgentLibrariesReply.data:type_name -> api.shared.ai.AgentLibrarySummary
 	71,  // 26: api.shared.ai.RetrieveAccessibleLibraryChunksRequest.tagFilter:type_name -> api.shared.ai.KnowledgeTagSetFilter
@@ -11562,11 +11930,13 @@ var file_shared_ai_v1_plus_message_proto_depIdxs = []int32{
 	117, // 40: api.shared.ai.ListAgentDigitalHumansReply.data:type_name -> api.shared.ai.AgentDigitalHumanSummary
 	119, // 41: api.shared.ai.AgentSpeechProfileReply.voiceTones:type_name -> api.shared.ai.AgentSpeechVoiceToneItem
 	120, // 42: api.shared.ai.AgentSpeechProfileReply.digitalHumans:type_name -> api.shared.ai.AgentSpeechDigitalHumanItem
-	43,  // [43:43] is the sub-list for method output_type
-	43,  // [43:43] is the sub-list for method input_type
-	43,  // [43:43] is the sub-list for extension type_name
-	43,  // [43:43] is the sub-list for extension extendee
-	0,   // [0:43] is the sub-list for field type_name
+	128, // 43: api.shared.ai.BoundTurn.agent:type_name -> api.shared.ai.BoundAgentKey
+	130, // 44: api.shared.ai.BoundTurn.passages:type_name -> api.shared.ai.BoundPassage
+	45,  // [45:45] is the sub-list for method output_type
+	45,  // [45:45] is the sub-list for method input_type
+	45,  // [45:45] is the sub-list for extension type_name
+	45,  // [45:45] is the sub-list for extension extendee
+	0,   // [0:45] is the sub-list for field type_name
 }
 
 func init() { file_shared_ai_v1_plus_message_proto_init() }
@@ -11587,7 +11957,7 @@ func file_shared_ai_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_ai_v1_plus_message_proto_rawDesc), len(file_shared_ai_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   133,
+			NumMessages:   138,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

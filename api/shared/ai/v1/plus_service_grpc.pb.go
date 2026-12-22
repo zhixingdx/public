@@ -20,6 +20,8 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	SharedAiManagePlus_CheckBoundAgent_FullMethodName                 = "/api.shared.ai.SharedAiManagePlus/CheckBoundAgent"
+	SharedAiManagePlus_RunBoundAgent_FullMethodName                   = "/api.shared.ai.SharedAiManagePlus/RunBoundAgent"
 	SharedAiManagePlus_IssueAccessToken_FullMethodName                = "/api.shared.ai.SharedAiManagePlus/IssueAccessToken"
 	SharedAiManagePlus_RenameMyConversation_FullMethodName            = "/api.shared.ai.SharedAiManagePlus/RenameMyConversation"
 	SharedAiManagePlus_SetMyConversationFavorite_FullMethodName       = "/api.shared.ai.SharedAiManagePlus/SetMyConversationFavorite"
@@ -101,6 +103,10 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedAiManagePlusClient interface {
+	// 仅内网，校验受限场景可用的单位智能体
+	CheckBoundAgent(ctx context.Context, in *BoundAgentKey, opts ...grpc.CallOption) (*BoundAgentState, error)
+	// 仅内网，使用本轮业务授权的文档片段完成问答
+	RunBoundAgent(ctx context.Context, in *BoundTurn, opts ...grpc.CallOption) (*BoundAnswer, error)
 	// 内网受信服务按租户与主体签发受限 AI 运行令牌
 	IssueAccessToken(ctx context.Context, in *IssueAccessTokenRequest, opts ...grpc.CallOption) (*AccessTokenReply, error)
 	// [免权限] 修改本人会话名称
@@ -259,6 +265,26 @@ type sharedAiManagePlusClient struct {
 
 func NewSharedAiManagePlusClient(cc grpc.ClientConnInterface) SharedAiManagePlusClient {
 	return &sharedAiManagePlusClient{cc}
+}
+
+func (c *sharedAiManagePlusClient) CheckBoundAgent(ctx context.Context, in *BoundAgentKey, opts ...grpc.CallOption) (*BoundAgentState, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BoundAgentState)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_CheckBoundAgent_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) RunBoundAgent(ctx context.Context, in *BoundTurn, opts ...grpc.CallOption) (*BoundAnswer, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(BoundAnswer)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_RunBoundAgent_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *sharedAiManagePlusClient) IssueAccessToken(ctx context.Context, in *IssueAccessTokenRequest, opts ...grpc.CallOption) (*AccessTokenReply, error) {
@@ -1015,6 +1041,10 @@ func (c *sharedAiManagePlusClient) CreateMySpeechSession(ctx context.Context, in
 // All implementations must embed UnimplementedSharedAiManagePlusServer
 // for forward compatibility.
 type SharedAiManagePlusServer interface {
+	// 仅内网，校验受限场景可用的单位智能体
+	CheckBoundAgent(context.Context, *BoundAgentKey) (*BoundAgentState, error)
+	// 仅内网，使用本轮业务授权的文档片段完成问答
+	RunBoundAgent(context.Context, *BoundTurn) (*BoundAnswer, error)
 	// 内网受信服务按租户与主体签发受限 AI 运行令牌
 	IssueAccessToken(context.Context, *IssueAccessTokenRequest) (*AccessTokenReply, error)
 	// [免权限] 修改本人会话名称
@@ -1175,6 +1205,12 @@ type SharedAiManagePlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSharedAiManagePlusServer struct{}
 
+func (UnimplementedSharedAiManagePlusServer) CheckBoundAgent(context.Context, *BoundAgentKey) (*BoundAgentState, error) {
+	return nil, status.Error(codes.Unimplemented, "method CheckBoundAgent not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) RunBoundAgent(context.Context, *BoundTurn) (*BoundAnswer, error) {
+	return nil, status.Error(codes.Unimplemented, "method RunBoundAgent not implemented")
+}
 func (UnimplementedSharedAiManagePlusServer) IssueAccessToken(context.Context, *IssueAccessTokenRequest) (*AccessTokenReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method IssueAccessToken not implemented")
 }
@@ -1419,6 +1455,42 @@ func RegisterSharedAiManagePlusServer(s grpc.ServiceRegistrar, srv SharedAiManag
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&SharedAiManagePlus_ServiceDesc, srv)
+}
+
+func _SharedAiManagePlus_CheckBoundAgent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BoundAgentKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).CheckBoundAgent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_CheckBoundAgent_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).CheckBoundAgent(ctx, req.(*BoundAgentKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_RunBoundAgent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BoundTurn)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).RunBoundAgent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_RunBoundAgent_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).RunBoundAgent(ctx, req.(*BoundTurn))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _SharedAiManagePlus_IssueAccessToken_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -2778,6 +2850,14 @@ var SharedAiManagePlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.shared.ai.SharedAiManagePlus",
 	HandlerType: (*SharedAiManagePlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "CheckBoundAgent",
+			Handler:    _SharedAiManagePlus_CheckBoundAgent_Handler,
+		},
+		{
+			MethodName: "RunBoundAgent",
+			Handler:    _SharedAiManagePlus_RunBoundAgent_Handler,
+		},
 		{
 			MethodName: "IssueAccessToken",
 			Handler:    _SharedAiManagePlus_IssueAccessToken_Handler,

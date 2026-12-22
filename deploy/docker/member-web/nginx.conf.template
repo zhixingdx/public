@@ -47,6 +47,11 @@ server {
         resolver 127.0.0.11 valid=30s;
         proxy_pass http://$elearning;
     }
+    location ~ ^/api/shared/studio/portal/(agentBinding/accessible/list|resource/accessible/detail|resource/accessible/list|resource/my/favorite/add|resource/my/favorite/batchHas|resource/my/favorite/del|resource/my/favorite/has|resource/my/favorite/list|resource/my/file|resource/my/interaction/batchGet|resource/my/like/add|resource/my/like/batchHas|resource/my/like/del|resource/my/like/has|resource/my/like/list|resourceColumn/accessible/list|studio/accessible/detail|studio/accessible/list|studio/my/ask|subscription/my/add|subscription/my/del)$ {
+        set $studio shared-studio:12208;
+        resolver 127.0.0.11 valid=30s;
+        proxy_pass http://$studio;
+    }
     location /api/ { return 404; }
     location /assets/ { try_files $uri =404; }
     location / { try_files $uri /index.html; }

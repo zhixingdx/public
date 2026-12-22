@@ -503,6 +503,88 @@ resource:
       - personal/trash
       - submission/list
       - submission/submit
+studio:
+  manage:
+    listener: manage
+    upstreamPrefix: manage
+    paths:
+      - admin/bind
+      - admin/unbind
+      - agentBinding/accessible/list
+      - agentBinding/bind
+      - agentBinding/list
+      - agentBinding/primary
+      - agentBinding/unbind
+      - resource/accessible/detail
+      - resource/accessible/list
+      - resource/managed
+      - resource/my/favorite/add
+      - resource/my/favorite/batchHas
+      - resource/my/favorite/del
+      - resource/my/favorite/has
+      - resource/my/favorite/list
+      - resource/my/file
+      - resource/my/interaction/batchGet
+      - resource/my/like/add
+      - resource/my/like/batchHas
+      - resource/my/like/del
+      - resource/my/like/has
+      - resource/my/like/list
+      - resource/prepare
+      - resource/remove
+      - resource/restore
+      - resource/retry
+      - resource/save
+      - resource/upload
+      - resourceColumn/accessible/list
+      - resourceColumn/list
+      - resourceColumn/move
+      - resourceColumn/remove
+      - resourceColumn/save
+      - studio/accessible/detail
+      - studio/accessible/list
+      - studio/delete
+      - studio/detail
+      - studio/draft/discard
+      - studio/draft/save
+      - studio/history
+      - studio/list
+      - studio/my/ask
+      - studio/my/change
+      - studio/my/detail
+      - studio/my/list
+      - studio/my/withdraw
+      - studio/restrict
+      - studio/submit
+      - studioDraft/my/detail
+      - studioDraft/my/list
+      - subscription/my/add
+      - subscription/my/del
+  portal:
+    listener: portal
+    upstreamPrefix: portal
+    paths:
+      - agentBinding/accessible/list
+      - resource/accessible/detail
+      - resource/accessible/list
+      - resource/my/favorite/add
+      - resource/my/favorite/batchHas
+      - resource/my/favorite/del
+      - resource/my/favorite/has
+      - resource/my/favorite/list
+      - resource/my/file
+      - resource/my/interaction/batchGet
+      - resource/my/like/add
+      - resource/my/like/batchHas
+      - resource/my/like/del
+      - resource/my/like/has
+      - resource/my/like/list
+      - resourceColumn/accessible/list
+      - studio/accessible/detail
+      - studio/accessible/list
+      - studio/my/ask
+      - subscription/my/add
+      - subscription/my/del
 elearning:
   manage:
     listener: manage

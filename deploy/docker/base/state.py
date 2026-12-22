@@ -143,7 +143,7 @@ CORE_SERVICES = ("audit", "safe", "user", "tenant", "iam")
 EXTENDED_SERVICES = (
     "analysis", "crdt", "device", "im", "notify", "ontology", "rag", "rtc", "stat", "subscription", "wechat", "workflow",
     "shared-ai", "shared-approval", "shared-calendar", "shared-comment", "shared-content", "shared-elearning", "shared-facility",
-    "shared-frontend", "shared-member", "shared-operations", "shared-payment", "shared-resource", "shared-task",
+    "shared-frontend", "shared-member", "shared-operations", "shared-payment", "shared-resource", "shared-studio", "shared-task",
 )
 PROJECT_EXTENDED_SERVICES = ("notify", "shared-payment", "shared-task")
 REDIS_OVERRIDE_EXTENDED_SERVICES = ("ontology", "subscription", "shared-ai", "shared-member")

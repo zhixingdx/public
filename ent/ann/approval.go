@@ -15,6 +15,8 @@ type ApprovalConfig struct {
 	Protected                      []string
 	// Applicant 和 BusinessID 是 Ent 字段名，默认 creatorByStaff 和 id。
 	Applicant, BusinessID string
+	// InternalFields 在版本主表上额外保留的内部审批字段，不进入任何版本输入。
+	InternalFields []string
 	// Usecase 是 ManagePlus 用例上的领域接口，需提供 Submit、Publication。
 	Usecase string
 	Methods []ApprovalMethod

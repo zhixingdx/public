@@ -1,0 +1,213 @@
+syntax = "proto3";
+
+package api.shared.studio;
+
+option go_package = "github.com/zhixingdx/public/api/shared/studio/v1;studio";
+option java_multiple_files = true;
+option java_package = "api.shared.studio";
+
+import "apicommon/v1/resource_metadata.proto";
+
+// 所有本人引用都从入口会话解析，tenantID 仅标记工作室归属。
+message StudioKey {
+  string id = 1;
+  string versionID = 2;
+  string tenantID = 3;
+}
+message StudioFilter {
+  int32 page = 1;
+  int32 pageSize = 2;
+  string keyword = 3;
+  bool onlySubscribed = 4;
+  api.apicommon.ResourceMetadataExpression metadata = 5;
+  string studioID = 6;
+}
+message Audience {
+  string staffScope = 1;
+  repeated string tenantIDs = 2;
+  string memberScope = 3;
+  repeated string identityCodes = 4;
+}
+message Profile {
+  string title = 1;
+  string summary = 2;
+  string content = 3;
+  string cover = 4;
+  string translations = 5;
+  string preferences = 6;
+  string attachments = 7;
+  string category = 8;
+  api.apicommon.ResourceMetadata metadata = 9;
+}
+message DraftInput {
+  StudioKey key = 1;
+  Profile profile = 2;
+  string digest = 3;
+}
+message StudioView {
+  StudioKey key = 1;
+  Profile profile = 2;
+  string hostID = 3;
+  int64 revision = 4;
+  string digest = 5;
+  bool enabled = 6;
+  SubscriptionView subscription = 7;
+  Audience audience = 8;
+  int64 accessRevision = 9;
+  int64 changeRevision = 10;
+  ChangeReceipt change = 11;
+  string primaryID = 12;
+  bool libraryReady = 13;
+  repeated string adminIDs = 14;
+}
+message StudioPage {
+  repeated StudioView data = 1;
+  int64 count = 2;
+}
+message ChangeInput {
+  StudioKey key = 1;
+  string commandID = 2;
+  int64 changeRevision = 3;
+  int64 accessRevision = 4;
+  string digest = 5;
+  Audience audience = 6;
+}
+message ChangeKey {
+  string studioID = 1;
+  string changeID = 2;
+}
+message ChangeReceipt {
+  ChangeKey key = 1;
+  string state = 2;
+  string instanceID = 3;
+  int64 round = 4;
+  int64 sequence = 5;
+}
+message Restriction {
+  string studioID = 1;
+  int64 accessRevision = 2;
+  Audience audience = 3;
+  bool disable = 4;
+}
+message AdminInput {
+  string studioID = 1;
+  string staffID = 2;
+}
+message SubscribeInput {
+  string studioID = 1;
+}
+message SubscriptionView {
+  string id = 1;
+  string tier = 2;
+  int64 expiresAt = 3;
+  string modes = 4;
+  bool download = 5;
+}
+message ItemFilter {
+  string studioID = 1;
+  string columnID = 2;
+  int32 page = 3;
+  int32 pageSize = 4;
+  string keyword = 5;
+}
+message BindingView {
+  string id = 1;
+  string studioID = 2;
+  string name = 3;
+  string agentID = 4;
+  bool primary = 5;
+}
+message BindingPage {
+  repeated BindingView data = 1;
+  int64 count = 2;
+}
+message ColumnView {
+  string id = 1;
+  string studioID = 2;
+  string name = 3;
+  string tier = 4;
+  int64 position = 5;
+}
+message ColumnPage {
+  repeated ColumnView data = 1;
+  int64 count = 2;
+}
+message ItemKey {
+  string studioID = 1;
+  string id = 2;
+}
+message ColumnMove {
+  ItemKey key = 1;
+  bool down = 2;
+}
+message ResourceView {
+  string id = 1;
+  string studioID = 2;
+  string columnID = 3;
+  string title = 4;
+  string description = 5;
+  string mime = 6;
+  int64 byteSize = 7;
+  bool download = 8;
+  string tier = 9;
+  int64 position = 10;
+  string processState = 11;
+  bool enabled = 12;
+  string failure = 13;
+  string tenantID = 14;
+  optional int64 likes = 15;
+  optional int64 favorites = 16;
+}
+message ResourcePage {
+  repeated ResourceView data = 1;
+  int64 count = 2;
+}
+message UploadItem {
+  string objectKey = 1;
+  string title = 2;
+  string mime = 3;
+  int64 byteSize = 4;
+  bool download = 5;
+  string tier = 6;
+  string description = 7;
+}
+message UploadBatch {
+  string studioID = 1;
+  string columnID = 2;
+  repeated UploadItem files = 3;
+}
+message FileAccess {
+  ItemKey key = 1;
+  bool preview = 2;
+}
+message FileTicket {
+  string url = 1;
+  int64 expiresAt = 2;
+  string previewText = 3;
+}
+message RunInput {
+  string studioID = 1;
+  string bindingID = 2;
+  string resourceID = 3;
+  string text = 4;
+  string conversationID = 5;
+  string commandID = 6;
+}
+message RunReply {
+  string conversationID = 1;
+  string text = 2;
+}
+message StudioResult {
+  bool ok = 1;
+}
+
+message UploadRequest {
+  string studioID = 1;
+  string columnID = 2;
+  string filename = 3;
+  string mime = 4;
+}
+message UploadTicket {
+  string uploadURL = 1;
+  string objectKey = 2;
+}

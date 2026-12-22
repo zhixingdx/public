@@ -1809,3 +1809,27 @@ message CreateMySpeechSessionReply {
   int32 ttlSeconds = 4;
   repeated string scopes = 5;
 }
+
+// 受信业务按资产租户校验已发布单位智能体，不授予普通运行凭证。
+message BoundAgentKey {
+  string assetTenantID = 1;
+  string agentID = 2;
+  bool acrossTenants = 3;
+}
+message BoundAgentState { string versionID = 1; }
+message BoundPassage { string documentID = 1; string content = 2; }
+// 每轮由业务服务核实当前访问范围。空文档列表表示无检索权限。
+message BoundTurn {
+  BoundAgentKey agent = 1;
+  string tenantID = 2;
+  string actorType = 3;
+  string actorID = 4;
+  string businessID = 5;
+  string conversationID = 6;
+  string commandID = 7;
+  string prompt = 8;
+  repeated string documentIDs = 9;
+  repeated BoundPassage passages = 10;
+  string authorizationRevision = 11;
+}
+message BoundAnswer { string conversationID = 1; string text = 2; }

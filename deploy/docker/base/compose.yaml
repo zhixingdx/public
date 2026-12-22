@@ -287,6 +287,22 @@ services:
       base-stat: {condition: service_started}
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-elearning/config.yaml:/etc/oipivot/elearning/zz.local.yaml:ro
+  shared-studio:
+    <<: *service
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-studio:${OIPIVOT_TAG:-dev}
+    depends_on:
+      base-audit: {condition: service_started}
+      base-tenant: {condition: service_started}
+      base-iam: {condition: service_started}
+      shared-member: {condition: service_started}
+      shared-approval: {condition: service_started}
+      base-static: {condition: service_started}
+      base-rag: {condition: service_started}
+      shared-ai: {condition: service_started}
+      base-stat: {condition: service_started}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-studio/config.yaml:/etc/oipivot/studio/zz.local.yaml:ro
   shared-content:
     <<: *service
     profiles: [extended]

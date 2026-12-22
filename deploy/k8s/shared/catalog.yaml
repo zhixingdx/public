@@ -35,6 +35,10 @@ elearning:
   ports: {grpc: 10206, manage: 11206, portal: 12206}
   employeeListener: manage
   dependencies: {base-audit: 10012, base-tenant: 10017, base-iam: 10006, shared-member: 10114, shared-approval: 10106, shared-comment: 10112, base-stat: 10005}
+studio:
+  ports: {grpc: 10208, manage: 11208, portal: 12208}
+  employeeListener: manage
+  dependencies: {base-audit: 10012, base-tenant: 10017, base-iam: 10006, shared-member: 10114, shared-approval: 10106, base-rag: 10013, base-static: 10004, shared-ai: 10105, base-stat: 10005}
 content:
   ports: {grpc: 10102, portal: 12102, manage: 11102}
   redis: true

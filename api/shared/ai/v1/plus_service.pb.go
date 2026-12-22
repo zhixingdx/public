@@ -26,8 +26,10 @@ var File_shared_ai_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_shared_ai_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"\x1fshared/ai/v1/plus_service.proto\x12\rapi.shared.ai\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1fshared/ai/v1/plus_message.proto2\xaaV\n" +
-	"\x12SharedAiManagePlus\x12[\n" +
+	"\x1fshared/ai/v1/plus_service.proto\x12\rapi.shared.ai\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1fshared/ai/v1/plus_message.proto2\xc2W\n" +
+	"\x12SharedAiManagePlus\x12O\n" +
+	"\x0fCheckBoundAgent\x12\x1c.api.shared.ai.BoundAgentKey\x1a\x1e.api.shared.ai.BoundAgentState\x12E\n" +
+	"\rRunBoundAgent\x12\x18.api.shared.ai.BoundTurn\x1a\x1a.api.shared.ai.BoundAnswer\x12[\n" +
 	"\x10IssueAccessToken\x12&.api.shared.ai.IssueAccessTokenRequest\x1a\x1f.api.shared.ai.AccessTokenReply\x12\x93\x01\n" +
 	"\x14RenameMyConversation\x12*.api.shared.ai.RenameMyConversationRequest\x1a\x16.google.protobuf.Empty\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/shared/ai/manage/conversation/my/rename\x12\x9f\x01\n" +
 	"\x19SetMyConversationFavorite\x12/.api.shared.ai.SetMyConversationFavoriteRequest\x1a\x16.google.protobuf.Empty\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/shared/ai/manage/conversation/my/favorite\x12\x8d\x01\n" +
@@ -110,269 +112,277 @@ const file_shared_ai_v1_plus_service_proto_rawDesc = "" +
 	"\rapi.shared.aiP\x01Z/github.com/zhixingdx/public/api/shared/ai/v1;aib\x06proto3"
 
 var file_shared_ai_v1_plus_service_proto_goTypes = []any{
-	(*IssueAccessTokenRequest)(nil),                // 0: api.shared.ai.IssueAccessTokenRequest
-	(*RenameMyConversationRequest)(nil),            // 1: api.shared.ai.RenameMyConversationRequest
-	(*SetMyConversationFavoriteRequest)(nil),       // 2: api.shared.ai.SetMyConversationFavoriteRequest
-	(*MyConversationRequest)(nil),                  // 3: api.shared.ai.MyConversationRequest
-	(*FeedbackMyMessageRequest)(nil),               // 4: api.shared.ai.FeedbackMyMessageRequest
-	(*MyConversationListRequest)(nil),              // 5: api.shared.ai.MyConversationListRequest
-	(*MyMessageListRequest)(nil),                   // 6: api.shared.ai.MyMessageListRequest
-	(*ConsolePageRequest)(nil),                     // 7: api.shared.ai.ConsolePageRequest
-	(*DiscoverApplicationsRequest)(nil),            // 8: api.shared.ai.DiscoverApplicationsRequest
-	(*TestProviderRequest)(nil),                    // 9: api.shared.ai.TestProviderRequest
-	(*ConfigCatalogRequest)(nil),                   // 10: api.shared.ai.ConfigCatalogRequest
-	(*PublishShareRequest)(nil),                    // 11: api.shared.ai.PublishShareRequest
-	(*ConfigID)(nil),                               // 12: api.shared.ai.ConfigID
-	(*ConfigControlRequest)(nil),                   // 13: api.shared.ai.ConfigControlRequest
-	(*emptypb.Empty)(nil),                          // 14: google.protobuf.Empty
-	(*CreateAccessTokenRequest)(nil),               // 15: api.shared.ai.CreateAccessTokenRequest
-	(*SetTenantSettingRequest)(nil),                // 16: api.shared.ai.SetTenantSettingRequest
-	(*TranslateTextRequest)(nil),                   // 17: api.shared.ai.TranslateTextRequest
-	(*UpdateShareQuotaRequest)(nil),                // 18: api.shared.ai.UpdateShareQuotaRequest
-	(*UsageSummaryRequest)(nil),                    // 19: api.shared.ai.UsageSummaryRequest
-	(*GetAgentDebugReportRequest)(nil),             // 20: api.shared.ai.GetAgentDebugReportRequest
-	(*PublishAgentPublicationRequest)(nil),         // 21: api.shared.ai.PublishAgentPublicationRequest
-	(*UnpublishAgentPublicationRequest)(nil),       // 22: api.shared.ai.UnpublishAgentPublicationRequest
-	(*ListAgentPublicationsRequest)(nil),           // 23: api.shared.ai.ListAgentPublicationsRequest
-	(*ListPlazaAgentsRequest)(nil),                 // 24: api.shared.ai.ListPlazaAgentsRequest
-	(*GetPlazaAgentRequest)(nil),                   // 25: api.shared.ai.GetPlazaAgentRequest
-	(*SetMyAgentFavoriteRequest)(nil),              // 26: api.shared.ai.SetMyAgentFavoriteRequest
-	(*PublishMyMessageArtifactRequest)(nil),        // 27: api.shared.ai.PublishMyMessageArtifactRequest
-	(*ListMyArtifactsRequest)(nil),                 // 28: api.shared.ai.ListMyArtifactsRequest
-	(*GetMyArtifactRequest)(nil),                   // 29: api.shared.ai.GetMyArtifactRequest
-	(*SaveMyArtifactRequest)(nil),                  // 30: api.shared.ai.SaveMyArtifactRequest
-	(*UpsertLibraryDocRequest)(nil),                // 31: api.shared.ai.UpsertLibraryDocRequest
-	(*RetryDocIndexRequest)(nil),                   // 32: api.shared.ai.RetryDocIndexRequest
-	(*ListAccessibleLibrariesRequest)(nil),         // 33: api.shared.ai.ListAccessibleLibrariesRequest
-	(*BindAgentLibraryRequest)(nil),                // 34: api.shared.ai.BindAgentLibraryRequest
-	(*UnbindAgentLibraryRequest)(nil),              // 35: api.shared.ai.UnbindAgentLibraryRequest
-	(*ListAgentLibrariesRequest)(nil),              // 36: api.shared.ai.ListAgentLibrariesRequest
-	(*RetrieveAccessibleLibraryChunksRequest)(nil), // 37: api.shared.ai.RetrieveAccessibleLibraryChunksRequest
-	(*SetSkillVisibilityRequest)(nil),              // 38: api.shared.ai.SetSkillVisibilityRequest
-	(*ListAccessibleSkillsRequest)(nil),            // 39: api.shared.ai.ListAccessibleSkillsRequest
-	(*BindAgentSkillRequest)(nil),                  // 40: api.shared.ai.BindAgentSkillRequest
-	(*UnbindAgentSkillRequest)(nil),                // 41: api.shared.ai.UnbindAgentSkillRequest
-	(*ListAgentSkillsRequest)(nil),                 // 42: api.shared.ai.ListAgentSkillsRequest
-	(*UpsertOntologyAgentBindingRequest)(nil),      // 43: api.shared.ai.UpsertOntologyAgentBindingRequest
-	(*ListOntologyAgentBindingsRequest)(nil),       // 44: api.shared.ai.ListOntologyAgentBindingsRequest
-	(*ListMyAgentCatalogRequest)(nil),              // 45: api.shared.ai.ListMyAgentCatalogRequest
-	(*ListMyAgentsRequest)(nil),                    // 46: api.shared.ai.ListMyAgentsRequest
-	(*MyAgentIDRequest)(nil),                       // 47: api.shared.ai.MyAgentIDRequest
-	(*SaveMyAgentRequest)(nil),                     // 48: api.shared.ai.SaveMyAgentRequest
-	(*TestSpeechConfigRequest)(nil),                // 49: api.shared.ai.TestSpeechConfigRequest
-	(*SetVoiceToneVisibilityRequest)(nil),          // 50: api.shared.ai.SetVoiceToneVisibilityRequest
-	(*ListAccessibleVoiceTonesRequest)(nil),        // 51: api.shared.ai.ListAccessibleVoiceTonesRequest
-	(*BindAgentVoiceToneRequest)(nil),              // 52: api.shared.ai.BindAgentVoiceToneRequest
-	(*UnbindAgentVoiceToneRequest)(nil),            // 53: api.shared.ai.UnbindAgentVoiceToneRequest
-	(*ListAgentVoiceTonesRequest)(nil),             // 54: api.shared.ai.ListAgentVoiceTonesRequest
-	(*SetDigitalHumanVisibilityRequest)(nil),       // 55: api.shared.ai.SetDigitalHumanVisibilityRequest
-	(*ListAccessibleDigitalHumansRequest)(nil),     // 56: api.shared.ai.ListAccessibleDigitalHumansRequest
-	(*BindAgentDigitalHumanRequest)(nil),           // 57: api.shared.ai.BindAgentDigitalHumanRequest
-	(*UnbindAgentDigitalHumanRequest)(nil),         // 58: api.shared.ai.UnbindAgentDigitalHumanRequest
-	(*ListAgentDigitalHumansRequest)(nil),          // 59: api.shared.ai.ListAgentDigitalHumansRequest
-	(*TextToSpeechRequest)(nil),                    // 60: api.shared.ai.TextToSpeechRequest
-	(*GetMySpeechProfileRequest)(nil),              // 61: api.shared.ai.GetMySpeechProfileRequest
-	(*MyTextToSpeechRequest)(nil),                  // 62: api.shared.ai.MyTextToSpeechRequest
-	(*CreateMySpeechSessionRequest)(nil),           // 63: api.shared.ai.CreateMySpeechSessionRequest
-	(*AccessTokenReply)(nil),                       // 64: api.shared.ai.AccessTokenReply
-	(*MyConversationList)(nil),                     // 65: api.shared.ai.MyConversationList
-	(*MyConversationInfo)(nil),                     // 66: api.shared.ai.MyConversationInfo
-	(*MyMessageList)(nil),                          // 67: api.shared.ai.MyMessageList
-	(*ResourcePage)(nil),                           // 68: api.shared.ai.ResourcePage
-	(*ConfigSharePage)(nil),                        // 69: api.shared.ai.ConfigSharePage
-	(*DiscoverApplicationsReply)(nil),              // 70: api.shared.ai.DiscoverApplicationsReply
-	(*TestProviderReply)(nil),                      // 71: api.shared.ai.TestProviderReply
-	(*ConfigCatalogReply)(nil),                     // 72: api.shared.ai.ConfigCatalogReply
-	(*TenantSettingReply)(nil),                     // 73: api.shared.ai.TenantSettingReply
-	(*TranslateTextReply)(nil),                     // 74: api.shared.ai.TranslateTextReply
-	(*UsageSummaryReply)(nil),                      // 75: api.shared.ai.UsageSummaryReply
-	(*GetAgentDebugReportReply)(nil),               // 76: api.shared.ai.GetAgentDebugReportReply
-	(*AgentPublicationSummary)(nil),                // 77: api.shared.ai.AgentPublicationSummary
-	(*ListAgentPublicationsReply)(nil),             // 78: api.shared.ai.ListAgentPublicationsReply
-	(*ListPlazaAgentsReply)(nil),                   // 79: api.shared.ai.ListPlazaAgentsReply
-	(*PlazaAgentItem)(nil),                         // 80: api.shared.ai.PlazaAgentItem
-	(*MyArtifactDetail)(nil),                       // 81: api.shared.ai.MyArtifactDetail
-	(*ListMyArtifactsReply)(nil),                   // 82: api.shared.ai.ListMyArtifactsReply
-	(*LibraryDocSummary)(nil),                      // 83: api.shared.ai.LibraryDocSummary
-	(*ListAccessibleLibrariesReply)(nil),           // 84: api.shared.ai.ListAccessibleLibrariesReply
-	(*AgentLibrarySummary)(nil),                    // 85: api.shared.ai.AgentLibrarySummary
-	(*ListAgentLibrariesReply)(nil),                // 86: api.shared.ai.ListAgentLibrariesReply
-	(*RetrieveAccessibleLibraryChunksReply)(nil),   // 87: api.shared.ai.RetrieveAccessibleLibraryChunksReply
-	(*SkillVisibilityReply)(nil),                   // 88: api.shared.ai.SkillVisibilityReply
-	(*ListAccessibleSkillsReply)(nil),              // 89: api.shared.ai.ListAccessibleSkillsReply
-	(*AgentSkillSummary)(nil),                      // 90: api.shared.ai.AgentSkillSummary
-	(*ListAgentSkillsReply)(nil),                   // 91: api.shared.ai.ListAgentSkillsReply
-	(*OntologyAgentBindingSummary)(nil),            // 92: api.shared.ai.OntologyAgentBindingSummary
-	(*ListOntologyAgentBindingsReply)(nil),         // 93: api.shared.ai.ListOntologyAgentBindingsReply
-	(*ListMyAgentCatalogReply)(nil),                // 94: api.shared.ai.ListMyAgentCatalogReply
-	(*ListMyAgentsReply)(nil),                      // 95: api.shared.ai.ListMyAgentsReply
-	(*MyAgentDetail)(nil),                          // 96: api.shared.ai.MyAgentDetail
-	(*TestSpeechConfigReply)(nil),                  // 97: api.shared.ai.TestSpeechConfigReply
-	(*VoiceToneVisibilityReply)(nil),               // 98: api.shared.ai.VoiceToneVisibilityReply
-	(*ListAccessibleVoiceTonesReply)(nil),          // 99: api.shared.ai.ListAccessibleVoiceTonesReply
-	(*AgentVoiceToneSummary)(nil),                  // 100: api.shared.ai.AgentVoiceToneSummary
-	(*ListAgentVoiceTonesReply)(nil),               // 101: api.shared.ai.ListAgentVoiceTonesReply
-	(*DigitalHumanVisibilityReply)(nil),            // 102: api.shared.ai.DigitalHumanVisibilityReply
-	(*ListAccessibleDigitalHumansReply)(nil),       // 103: api.shared.ai.ListAccessibleDigitalHumansReply
-	(*AgentDigitalHumanSummary)(nil),               // 104: api.shared.ai.AgentDigitalHumanSummary
-	(*ListAgentDigitalHumansReply)(nil),            // 105: api.shared.ai.ListAgentDigitalHumansReply
-	(*TextToSpeechReply)(nil),                      // 106: api.shared.ai.TextToSpeechReply
-	(*AgentSpeechProfileReply)(nil),                // 107: api.shared.ai.AgentSpeechProfileReply
-	(*CreateMySpeechSessionReply)(nil),             // 108: api.shared.ai.CreateMySpeechSessionReply
+	(*BoundAgentKey)(nil),                          // 0: api.shared.ai.BoundAgentKey
+	(*BoundTurn)(nil),                              // 1: api.shared.ai.BoundTurn
+	(*IssueAccessTokenRequest)(nil),                // 2: api.shared.ai.IssueAccessTokenRequest
+	(*RenameMyConversationRequest)(nil),            // 3: api.shared.ai.RenameMyConversationRequest
+	(*SetMyConversationFavoriteRequest)(nil),       // 4: api.shared.ai.SetMyConversationFavoriteRequest
+	(*MyConversationRequest)(nil),                  // 5: api.shared.ai.MyConversationRequest
+	(*FeedbackMyMessageRequest)(nil),               // 6: api.shared.ai.FeedbackMyMessageRequest
+	(*MyConversationListRequest)(nil),              // 7: api.shared.ai.MyConversationListRequest
+	(*MyMessageListRequest)(nil),                   // 8: api.shared.ai.MyMessageListRequest
+	(*ConsolePageRequest)(nil),                     // 9: api.shared.ai.ConsolePageRequest
+	(*DiscoverApplicationsRequest)(nil),            // 10: api.shared.ai.DiscoverApplicationsRequest
+	(*TestProviderRequest)(nil),                    // 11: api.shared.ai.TestProviderRequest
+	(*ConfigCatalogRequest)(nil),                   // 12: api.shared.ai.ConfigCatalogRequest
+	(*PublishShareRequest)(nil),                    // 13: api.shared.ai.PublishShareRequest
+	(*ConfigID)(nil),                               // 14: api.shared.ai.ConfigID
+	(*ConfigControlRequest)(nil),                   // 15: api.shared.ai.ConfigControlRequest
+	(*emptypb.Empty)(nil),                          // 16: google.protobuf.Empty
+	(*CreateAccessTokenRequest)(nil),               // 17: api.shared.ai.CreateAccessTokenRequest
+	(*SetTenantSettingRequest)(nil),                // 18: api.shared.ai.SetTenantSettingRequest
+	(*TranslateTextRequest)(nil),                   // 19: api.shared.ai.TranslateTextRequest
+	(*UpdateShareQuotaRequest)(nil),                // 20: api.shared.ai.UpdateShareQuotaRequest
+	(*UsageSummaryRequest)(nil),                    // 21: api.shared.ai.UsageSummaryRequest
+	(*GetAgentDebugReportRequest)(nil),             // 22: api.shared.ai.GetAgentDebugReportRequest
+	(*PublishAgentPublicationRequest)(nil),         // 23: api.shared.ai.PublishAgentPublicationRequest
+	(*UnpublishAgentPublicationRequest)(nil),       // 24: api.shared.ai.UnpublishAgentPublicationRequest
+	(*ListAgentPublicationsRequest)(nil),           // 25: api.shared.ai.ListAgentPublicationsRequest
+	(*ListPlazaAgentsRequest)(nil),                 // 26: api.shared.ai.ListPlazaAgentsRequest
+	(*GetPlazaAgentRequest)(nil),                   // 27: api.shared.ai.GetPlazaAgentRequest
+	(*SetMyAgentFavoriteRequest)(nil),              // 28: api.shared.ai.SetMyAgentFavoriteRequest
+	(*PublishMyMessageArtifactRequest)(nil),        // 29: api.shared.ai.PublishMyMessageArtifactRequest
+	(*ListMyArtifactsRequest)(nil),                 // 30: api.shared.ai.ListMyArtifactsRequest
+	(*GetMyArtifactRequest)(nil),                   // 31: api.shared.ai.GetMyArtifactRequest
+	(*SaveMyArtifactRequest)(nil),                  // 32: api.shared.ai.SaveMyArtifactRequest
+	(*UpsertLibraryDocRequest)(nil),                // 33: api.shared.ai.UpsertLibraryDocRequest
+	(*RetryDocIndexRequest)(nil),                   // 34: api.shared.ai.RetryDocIndexRequest
+	(*ListAccessibleLibrariesRequest)(nil),         // 35: api.shared.ai.ListAccessibleLibrariesRequest
+	(*BindAgentLibraryRequest)(nil),                // 36: api.shared.ai.BindAgentLibraryRequest
+	(*UnbindAgentLibraryRequest)(nil),              // 37: api.shared.ai.UnbindAgentLibraryRequest
+	(*ListAgentLibrariesRequest)(nil),              // 38: api.shared.ai.ListAgentLibrariesRequest
+	(*RetrieveAccessibleLibraryChunksRequest)(nil), // 39: api.shared.ai.RetrieveAccessibleLibraryChunksRequest
+	(*SetSkillVisibilityRequest)(nil),              // 40: api.shared.ai.SetSkillVisibilityRequest
+	(*ListAccessibleSkillsRequest)(nil),            // 41: api.shared.ai.ListAccessibleSkillsRequest
+	(*BindAgentSkillRequest)(nil),                  // 42: api.shared.ai.BindAgentSkillRequest
+	(*UnbindAgentSkillRequest)(nil),                // 43: api.shared.ai.UnbindAgentSkillRequest
+	(*ListAgentSkillsRequest)(nil),                 // 44: api.shared.ai.ListAgentSkillsRequest
+	(*UpsertOntologyAgentBindingRequest)(nil),      // 45: api.shared.ai.UpsertOntologyAgentBindingRequest
+	(*ListOntologyAgentBindingsRequest)(nil),       // 46: api.shared.ai.ListOntologyAgentBindingsRequest
+	(*ListMyAgentCatalogRequest)(nil),              // 47: api.shared.ai.ListMyAgentCatalogRequest
+	(*ListMyAgentsRequest)(nil),                    // 48: api.shared.ai.ListMyAgentsRequest
+	(*MyAgentIDRequest)(nil),                       // 49: api.shared.ai.MyAgentIDRequest
+	(*SaveMyAgentRequest)(nil),                     // 50: api.shared.ai.SaveMyAgentRequest
+	(*TestSpeechConfigRequest)(nil),                // 51: api.shared.ai.TestSpeechConfigRequest
+	(*SetVoiceToneVisibilityRequest)(nil),          // 52: api.shared.ai.SetVoiceToneVisibilityRequest
+	(*ListAccessibleVoiceTonesRequest)(nil),        // 53: api.shared.ai.ListAccessibleVoiceTonesRequest
+	(*BindAgentVoiceToneRequest)(nil),              // 54: api.shared.ai.BindAgentVoiceToneRequest
+	(*UnbindAgentVoiceToneRequest)(nil),            // 55: api.shared.ai.UnbindAgentVoiceToneRequest
+	(*ListAgentVoiceTonesRequest)(nil),             // 56: api.shared.ai.ListAgentVoiceTonesRequest
+	(*SetDigitalHumanVisibilityRequest)(nil),       // 57: api.shared.ai.SetDigitalHumanVisibilityRequest
+	(*ListAccessibleDigitalHumansRequest)(nil),     // 58: api.shared.ai.ListAccessibleDigitalHumansRequest
+	(*BindAgentDigitalHumanRequest)(nil),           // 59: api.shared.ai.BindAgentDigitalHumanRequest
+	(*UnbindAgentDigitalHumanRequest)(nil),         // 60: api.shared.ai.UnbindAgentDigitalHumanRequest
+	(*ListAgentDigitalHumansRequest)(nil),          // 61: api.shared.ai.ListAgentDigitalHumansRequest
+	(*TextToSpeechRequest)(nil),                    // 62: api.shared.ai.TextToSpeechRequest
+	(*GetMySpeechProfileRequest)(nil),              // 63: api.shared.ai.GetMySpeechProfileRequest
+	(*MyTextToSpeechRequest)(nil),                  // 64: api.shared.ai.MyTextToSpeechRequest
+	(*CreateMySpeechSessionRequest)(nil),           // 65: api.shared.ai.CreateMySpeechSessionRequest
+	(*BoundAgentState)(nil),                        // 66: api.shared.ai.BoundAgentState
+	(*BoundAnswer)(nil),                            // 67: api.shared.ai.BoundAnswer
+	(*AccessTokenReply)(nil),                       // 68: api.shared.ai.AccessTokenReply
+	(*MyConversationList)(nil),                     // 69: api.shared.ai.MyConversationList
+	(*MyConversationInfo)(nil),                     // 70: api.shared.ai.MyConversationInfo
+	(*MyMessageList)(nil),                          // 71: api.shared.ai.MyMessageList
+	(*ResourcePage)(nil),                           // 72: api.shared.ai.ResourcePage
+	(*ConfigSharePage)(nil),                        // 73: api.shared.ai.ConfigSharePage
+	(*DiscoverApplicationsReply)(nil),              // 74: api.shared.ai.DiscoverApplicationsReply
+	(*TestProviderReply)(nil),                      // 75: api.shared.ai.TestProviderReply
+	(*ConfigCatalogReply)(nil),                     // 76: api.shared.ai.ConfigCatalogReply
+	(*TenantSettingReply)(nil),                     // 77: api.shared.ai.TenantSettingReply
+	(*TranslateTextReply)(nil),                     // 78: api.shared.ai.TranslateTextReply
+	(*UsageSummaryReply)(nil),                      // 79: api.shared.ai.UsageSummaryReply
+	(*GetAgentDebugReportReply)(nil),               // 80: api.shared.ai.GetAgentDebugReportReply
+	(*AgentPublicationSummary)(nil),                // 81: api.shared.ai.AgentPublicationSummary
+	(*ListAgentPublicationsReply)(nil),             // 82: api.shared.ai.ListAgentPublicationsReply
+	(*ListPlazaAgentsReply)(nil),                   // 83: api.shared.ai.ListPlazaAgentsReply
+	(*PlazaAgentItem)(nil),                         // 84: api.shared.ai.PlazaAgentItem
+	(*MyArtifactDetail)(nil),                       // 85: api.shared.ai.MyArtifactDetail
+	(*ListMyArtifactsReply)(nil),                   // 86: api.shared.ai.ListMyArtifactsReply
+	(*LibraryDocSummary)(nil),                      // 87: api.shared.ai.LibraryDocSummary
+	(*ListAccessibleLibrariesReply)(nil),           // 88: api.shared.ai.ListAccessibleLibrariesReply
+	(*AgentLibrarySummary)(nil),                    // 89: api.shared.ai.AgentLibrarySummary
+	(*ListAgentLibrariesReply)(nil),                // 90: api.shared.ai.ListAgentLibrariesReply
+	(*RetrieveAccessibleLibraryChunksReply)(nil),   // 91: api.shared.ai.RetrieveAccessibleLibraryChunksReply
+	(*SkillVisibilityReply)(nil),                   // 92: api.shared.ai.SkillVisibilityReply
+	(*ListAccessibleSkillsReply)(nil),              // 93: api.shared.ai.ListAccessibleSkillsReply
+	(*AgentSkillSummary)(nil),                      // 94: api.shared.ai.AgentSkillSummary
+	(*ListAgentSkillsReply)(nil),                   // 95: api.shared.ai.ListAgentSkillsReply
+	(*OntologyAgentBindingSummary)(nil),            // 96: api.shared.ai.OntologyAgentBindingSummary
+	(*ListOntologyAgentBindingsReply)(nil),         // 97: api.shared.ai.ListOntologyAgentBindingsReply
+	(*ListMyAgentCatalogReply)(nil),                // 98: api.shared.ai.ListMyAgentCatalogReply
+	(*ListMyAgentsReply)(nil),                      // 99: api.shared.ai.ListMyAgentsReply
+	(*MyAgentDetail)(nil),                          // 100: api.shared.ai.MyAgentDetail
+	(*TestSpeechConfigReply)(nil),                  // 101: api.shared.ai.TestSpeechConfigReply
+	(*VoiceToneVisibilityReply)(nil),               // 102: api.shared.ai.VoiceToneVisibilityReply
+	(*ListAccessibleVoiceTonesReply)(nil),          // 103: api.shared.ai.ListAccessibleVoiceTonesReply
+	(*AgentVoiceToneSummary)(nil),                  // 104: api.shared.ai.AgentVoiceToneSummary
+	(*ListAgentVoiceTonesReply)(nil),               // 105: api.shared.ai.ListAgentVoiceTonesReply
+	(*DigitalHumanVisibilityReply)(nil),            // 106: api.shared.ai.DigitalHumanVisibilityReply
+	(*ListAccessibleDigitalHumansReply)(nil),       // 107: api.shared.ai.ListAccessibleDigitalHumansReply
+	(*AgentDigitalHumanSummary)(nil),               // 108: api.shared.ai.AgentDigitalHumanSummary
+	(*ListAgentDigitalHumansReply)(nil),            // 109: api.shared.ai.ListAgentDigitalHumansReply
+	(*TextToSpeechReply)(nil),                      // 110: api.shared.ai.TextToSpeechReply
+	(*AgentSpeechProfileReply)(nil),                // 111: api.shared.ai.AgentSpeechProfileReply
+	(*CreateMySpeechSessionReply)(nil),             // 112: api.shared.ai.CreateMySpeechSessionReply
 }
 var file_shared_ai_v1_plus_service_proto_depIdxs = []int32{
-	0,   // 0: api.shared.ai.SharedAiManagePlus.IssueAccessToken:input_type -> api.shared.ai.IssueAccessTokenRequest
-	1,   // 1: api.shared.ai.SharedAiManagePlus.RenameMyConversation:input_type -> api.shared.ai.RenameMyConversationRequest
-	2,   // 2: api.shared.ai.SharedAiManagePlus.SetMyConversationFavorite:input_type -> api.shared.ai.SetMyConversationFavoriteRequest
-	3,   // 3: api.shared.ai.SharedAiManagePlus.DeleteMyConversation:input_type -> api.shared.ai.MyConversationRequest
-	4,   // 4: api.shared.ai.SharedAiManagePlus.FeedbackMyMessage:input_type -> api.shared.ai.FeedbackMyMessageRequest
-	5,   // 5: api.shared.ai.SharedAiManagePlus.ListMyConversations:input_type -> api.shared.ai.MyConversationListRequest
-	3,   // 6: api.shared.ai.SharedAiManagePlus.GetMyConversation:input_type -> api.shared.ai.MyConversationRequest
-	6,   // 7: api.shared.ai.SharedAiManagePlus.ListMyMessages:input_type -> api.shared.ai.MyMessageListRequest
-	7,   // 8: api.shared.ai.SharedAiManagePlus.ListModels:input_type -> api.shared.ai.ConsolePageRequest
-	7,   // 9: api.shared.ai.SharedAiManagePlus.ListProviders:input_type -> api.shared.ai.ConsolePageRequest
-	7,   // 10: api.shared.ai.SharedAiManagePlus.ListAgents:input_type -> api.shared.ai.ConsolePageRequest
-	7,   // 11: api.shared.ai.SharedAiManagePlus.ListConfigShares:input_type -> api.shared.ai.ConsolePageRequest
-	8,   // 12: api.shared.ai.SharedAiManagePlus.DiscoverApplications:input_type -> api.shared.ai.DiscoverApplicationsRequest
-	9,   // 13: api.shared.ai.SharedAiManagePlus.TestProvider:input_type -> api.shared.ai.TestProviderRequest
-	10,  // 14: api.shared.ai.SharedAiManagePlus.ListAvailableConfigs:input_type -> api.shared.ai.ConfigCatalogRequest
-	11,  // 15: api.shared.ai.SharedAiManagePlus.PublishConfigShare:input_type -> api.shared.ai.PublishShareRequest
-	12,  // 16: api.shared.ai.SharedAiManagePlus.RevokeConfigShare:input_type -> api.shared.ai.ConfigID
-	13,  // 17: api.shared.ai.SharedAiManagePlus.ControlConfig:input_type -> api.shared.ai.ConfigControlRequest
-	14,  // 18: api.shared.ai.SharedAiManagePlus.RunAgent:input_type -> google.protobuf.Empty
-	15,  // 19: api.shared.ai.SharedAiManagePlus.CreateAccessToken:input_type -> api.shared.ai.CreateAccessTokenRequest
-	14,  // 20: api.shared.ai.SharedAiManagePlus.GetTenantSetting:input_type -> google.protobuf.Empty
-	16,  // 21: api.shared.ai.SharedAiManagePlus.SetTenantSetting:input_type -> api.shared.ai.SetTenantSettingRequest
-	17,  // 22: api.shared.ai.SharedAiManagePlus.TranslateText:input_type -> api.shared.ai.TranslateTextRequest
-	18,  // 23: api.shared.ai.SharedAiManagePlus.UpdateConfigShareQuota:input_type -> api.shared.ai.UpdateShareQuotaRequest
-	19,  // 24: api.shared.ai.SharedAiManagePlus.GetUsageSummary:input_type -> api.shared.ai.UsageSummaryRequest
-	14,  // 25: api.shared.ai.SharedAiManagePlus.DebugAgent:input_type -> google.protobuf.Empty
-	20,  // 26: api.shared.ai.SharedAiManagePlus.GetAgentDebugReport:input_type -> api.shared.ai.GetAgentDebugReportRequest
-	21,  // 27: api.shared.ai.SharedAiManagePlus.PublishAgentPublication:input_type -> api.shared.ai.PublishAgentPublicationRequest
-	22,  // 28: api.shared.ai.SharedAiManagePlus.UnpublishAgentPublication:input_type -> api.shared.ai.UnpublishAgentPublicationRequest
-	23,  // 29: api.shared.ai.SharedAiManagePlus.ListAgentPublications:input_type -> api.shared.ai.ListAgentPublicationsRequest
-	24,  // 30: api.shared.ai.SharedAiManagePlus.ListPlazaAgents:input_type -> api.shared.ai.ListPlazaAgentsRequest
-	25,  // 31: api.shared.ai.SharedAiManagePlus.GetPlazaAgent:input_type -> api.shared.ai.GetPlazaAgentRequest
-	26,  // 32: api.shared.ai.SharedAiManagePlus.SetMyAgentFavorite:input_type -> api.shared.ai.SetMyAgentFavoriteRequest
-	14,  // 33: api.shared.ai.SharedAiManagePlus.RunPlazaAgent:input_type -> google.protobuf.Empty
-	27,  // 34: api.shared.ai.SharedAiManagePlus.PublishMyMessageArtifact:input_type -> api.shared.ai.PublishMyMessageArtifactRequest
-	28,  // 35: api.shared.ai.SharedAiManagePlus.ListMyArtifacts:input_type -> api.shared.ai.ListMyArtifactsRequest
-	29,  // 36: api.shared.ai.SharedAiManagePlus.GetMyArtifact:input_type -> api.shared.ai.GetMyArtifactRequest
-	30,  // 37: api.shared.ai.SharedAiManagePlus.SaveMyArtifact:input_type -> api.shared.ai.SaveMyArtifactRequest
-	31,  // 38: api.shared.ai.SharedAiManagePlus.UpsertLibraryDoc:input_type -> api.shared.ai.UpsertLibraryDocRequest
-	32,  // 39: api.shared.ai.SharedAiManagePlus.RetryDocIndex:input_type -> api.shared.ai.RetryDocIndexRequest
-	33,  // 40: api.shared.ai.SharedAiManagePlus.ListAccessibleLibraries:input_type -> api.shared.ai.ListAccessibleLibrariesRequest
-	34,  // 41: api.shared.ai.SharedAiManagePlus.BindAgentLibrary:input_type -> api.shared.ai.BindAgentLibraryRequest
-	35,  // 42: api.shared.ai.SharedAiManagePlus.UnbindAgentLibrary:input_type -> api.shared.ai.UnbindAgentLibraryRequest
-	36,  // 43: api.shared.ai.SharedAiManagePlus.ListAgentLibraries:input_type -> api.shared.ai.ListAgentLibrariesRequest
-	37,  // 44: api.shared.ai.SharedAiManagePlus.RetrieveAccessibleLibraryChunks:input_type -> api.shared.ai.RetrieveAccessibleLibraryChunksRequest
-	38,  // 45: api.shared.ai.SharedAiManagePlus.SetSkillVisibility:input_type -> api.shared.ai.SetSkillVisibilityRequest
-	39,  // 46: api.shared.ai.SharedAiManagePlus.ListAccessibleSkills:input_type -> api.shared.ai.ListAccessibleSkillsRequest
-	40,  // 47: api.shared.ai.SharedAiManagePlus.BindAgentSkill:input_type -> api.shared.ai.BindAgentSkillRequest
-	41,  // 48: api.shared.ai.SharedAiManagePlus.UnbindAgentSkill:input_type -> api.shared.ai.UnbindAgentSkillRequest
-	42,  // 49: api.shared.ai.SharedAiManagePlus.ListAgentSkills:input_type -> api.shared.ai.ListAgentSkillsRequest
-	43,  // 50: api.shared.ai.SharedAiManagePlus.UpsertOntologyAgentBinding:input_type -> api.shared.ai.UpsertOntologyAgentBindingRequest
-	44,  // 51: api.shared.ai.SharedAiManagePlus.ListOntologyAgentBindings:input_type -> api.shared.ai.ListOntologyAgentBindingsRequest
-	45,  // 52: api.shared.ai.SharedAiManagePlus.ListMyAgentCatalog:input_type -> api.shared.ai.ListMyAgentCatalogRequest
-	46,  // 53: api.shared.ai.SharedAiManagePlus.ListMyAgents:input_type -> api.shared.ai.ListMyAgentsRequest
-	47,  // 54: api.shared.ai.SharedAiManagePlus.GetMyAgent:input_type -> api.shared.ai.MyAgentIDRequest
-	48,  // 55: api.shared.ai.SharedAiManagePlus.SaveMyAgent:input_type -> api.shared.ai.SaveMyAgentRequest
-	47,  // 56: api.shared.ai.SharedAiManagePlus.DeleteMyAgent:input_type -> api.shared.ai.MyAgentIDRequest
-	49,  // 57: api.shared.ai.SharedAiManagePlus.TestSpeechConfig:input_type -> api.shared.ai.TestSpeechConfigRequest
-	50,  // 58: api.shared.ai.SharedAiManagePlus.SetVoiceToneVisibility:input_type -> api.shared.ai.SetVoiceToneVisibilityRequest
-	51,  // 59: api.shared.ai.SharedAiManagePlus.ListAccessibleVoiceTones:input_type -> api.shared.ai.ListAccessibleVoiceTonesRequest
-	52,  // 60: api.shared.ai.SharedAiManagePlus.BindAgentVoiceTone:input_type -> api.shared.ai.BindAgentVoiceToneRequest
-	53,  // 61: api.shared.ai.SharedAiManagePlus.UnbindAgentVoiceTone:input_type -> api.shared.ai.UnbindAgentVoiceToneRequest
-	54,  // 62: api.shared.ai.SharedAiManagePlus.ListAgentVoiceTones:input_type -> api.shared.ai.ListAgentVoiceTonesRequest
-	55,  // 63: api.shared.ai.SharedAiManagePlus.SetDigitalHumanVisibility:input_type -> api.shared.ai.SetDigitalHumanVisibilityRequest
-	56,  // 64: api.shared.ai.SharedAiManagePlus.ListAccessibleDigitalHumans:input_type -> api.shared.ai.ListAccessibleDigitalHumansRequest
-	57,  // 65: api.shared.ai.SharedAiManagePlus.BindAgentDigitalHuman:input_type -> api.shared.ai.BindAgentDigitalHumanRequest
-	58,  // 66: api.shared.ai.SharedAiManagePlus.UnbindAgentDigitalHuman:input_type -> api.shared.ai.UnbindAgentDigitalHumanRequest
-	59,  // 67: api.shared.ai.SharedAiManagePlus.ListAgentDigitalHumans:input_type -> api.shared.ai.ListAgentDigitalHumansRequest
-	60,  // 68: api.shared.ai.SharedAiManagePlus.TextToSpeech:input_type -> api.shared.ai.TextToSpeechRequest
-	14,  // 69: api.shared.ai.SharedAiManagePlus.StreamSpeechTTS:input_type -> google.protobuf.Empty
-	14,  // 70: api.shared.ai.SharedAiManagePlus.StreamSpeechASR:input_type -> google.protobuf.Empty
-	14,  // 71: api.shared.ai.SharedAiManagePlus.StreamSpeechRealtime:input_type -> google.protobuf.Empty
-	61,  // 72: api.shared.ai.SharedAiManagePlus.GetMySpeechProfile:input_type -> api.shared.ai.GetMySpeechProfileRequest
-	62,  // 73: api.shared.ai.SharedAiManagePlus.MyTextToSpeech:input_type -> api.shared.ai.MyTextToSpeechRequest
-	63,  // 74: api.shared.ai.SharedAiManagePlus.CreateMySpeechSession:input_type -> api.shared.ai.CreateMySpeechSessionRequest
-	64,  // 75: api.shared.ai.SharedAiManagePlus.IssueAccessToken:output_type -> api.shared.ai.AccessTokenReply
-	14,  // 76: api.shared.ai.SharedAiManagePlus.RenameMyConversation:output_type -> google.protobuf.Empty
-	14,  // 77: api.shared.ai.SharedAiManagePlus.SetMyConversationFavorite:output_type -> google.protobuf.Empty
-	14,  // 78: api.shared.ai.SharedAiManagePlus.DeleteMyConversation:output_type -> google.protobuf.Empty
-	14,  // 79: api.shared.ai.SharedAiManagePlus.FeedbackMyMessage:output_type -> google.protobuf.Empty
-	65,  // 80: api.shared.ai.SharedAiManagePlus.ListMyConversations:output_type -> api.shared.ai.MyConversationList
-	66,  // 81: api.shared.ai.SharedAiManagePlus.GetMyConversation:output_type -> api.shared.ai.MyConversationInfo
-	67,  // 82: api.shared.ai.SharedAiManagePlus.ListMyMessages:output_type -> api.shared.ai.MyMessageList
-	68,  // 83: api.shared.ai.SharedAiManagePlus.ListModels:output_type -> api.shared.ai.ResourcePage
-	68,  // 84: api.shared.ai.SharedAiManagePlus.ListProviders:output_type -> api.shared.ai.ResourcePage
-	68,  // 85: api.shared.ai.SharedAiManagePlus.ListAgents:output_type -> api.shared.ai.ResourcePage
-	69,  // 86: api.shared.ai.SharedAiManagePlus.ListConfigShares:output_type -> api.shared.ai.ConfigSharePage
-	70,  // 87: api.shared.ai.SharedAiManagePlus.DiscoverApplications:output_type -> api.shared.ai.DiscoverApplicationsReply
-	71,  // 88: api.shared.ai.SharedAiManagePlus.TestProvider:output_type -> api.shared.ai.TestProviderReply
-	72,  // 89: api.shared.ai.SharedAiManagePlus.ListAvailableConfigs:output_type -> api.shared.ai.ConfigCatalogReply
-	12,  // 90: api.shared.ai.SharedAiManagePlus.PublishConfigShare:output_type -> api.shared.ai.ConfigID
-	14,  // 91: api.shared.ai.SharedAiManagePlus.RevokeConfigShare:output_type -> google.protobuf.Empty
-	14,  // 92: api.shared.ai.SharedAiManagePlus.ControlConfig:output_type -> google.protobuf.Empty
-	14,  // 93: api.shared.ai.SharedAiManagePlus.RunAgent:output_type -> google.protobuf.Empty
-	64,  // 94: api.shared.ai.SharedAiManagePlus.CreateAccessToken:output_type -> api.shared.ai.AccessTokenReply
-	73,  // 95: api.shared.ai.SharedAiManagePlus.GetTenantSetting:output_type -> api.shared.ai.TenantSettingReply
-	73,  // 96: api.shared.ai.SharedAiManagePlus.SetTenantSetting:output_type -> api.shared.ai.TenantSettingReply
-	74,  // 97: api.shared.ai.SharedAiManagePlus.TranslateText:output_type -> api.shared.ai.TranslateTextReply
-	14,  // 98: api.shared.ai.SharedAiManagePlus.UpdateConfigShareQuota:output_type -> google.protobuf.Empty
-	75,  // 99: api.shared.ai.SharedAiManagePlus.GetUsageSummary:output_type -> api.shared.ai.UsageSummaryReply
-	14,  // 100: api.shared.ai.SharedAiManagePlus.DebugAgent:output_type -> google.protobuf.Empty
-	76,  // 101: api.shared.ai.SharedAiManagePlus.GetAgentDebugReport:output_type -> api.shared.ai.GetAgentDebugReportReply
-	77,  // 102: api.shared.ai.SharedAiManagePlus.PublishAgentPublication:output_type -> api.shared.ai.AgentPublicationSummary
-	77,  // 103: api.shared.ai.SharedAiManagePlus.UnpublishAgentPublication:output_type -> api.shared.ai.AgentPublicationSummary
-	78,  // 104: api.shared.ai.SharedAiManagePlus.ListAgentPublications:output_type -> api.shared.ai.ListAgentPublicationsReply
-	79,  // 105: api.shared.ai.SharedAiManagePlus.ListPlazaAgents:output_type -> api.shared.ai.ListPlazaAgentsReply
-	80,  // 106: api.shared.ai.SharedAiManagePlus.GetPlazaAgent:output_type -> api.shared.ai.PlazaAgentItem
-	14,  // 107: api.shared.ai.SharedAiManagePlus.SetMyAgentFavorite:output_type -> google.protobuf.Empty
-	14,  // 108: api.shared.ai.SharedAiManagePlus.RunPlazaAgent:output_type -> google.protobuf.Empty
-	81,  // 109: api.shared.ai.SharedAiManagePlus.PublishMyMessageArtifact:output_type -> api.shared.ai.MyArtifactDetail
-	82,  // 110: api.shared.ai.SharedAiManagePlus.ListMyArtifacts:output_type -> api.shared.ai.ListMyArtifactsReply
-	81,  // 111: api.shared.ai.SharedAiManagePlus.GetMyArtifact:output_type -> api.shared.ai.MyArtifactDetail
-	81,  // 112: api.shared.ai.SharedAiManagePlus.SaveMyArtifact:output_type -> api.shared.ai.MyArtifactDetail
-	83,  // 113: api.shared.ai.SharedAiManagePlus.UpsertLibraryDoc:output_type -> api.shared.ai.LibraryDocSummary
-	83,  // 114: api.shared.ai.SharedAiManagePlus.RetryDocIndex:output_type -> api.shared.ai.LibraryDocSummary
-	84,  // 115: api.shared.ai.SharedAiManagePlus.ListAccessibleLibraries:output_type -> api.shared.ai.ListAccessibleLibrariesReply
-	85,  // 116: api.shared.ai.SharedAiManagePlus.BindAgentLibrary:output_type -> api.shared.ai.AgentLibrarySummary
-	14,  // 117: api.shared.ai.SharedAiManagePlus.UnbindAgentLibrary:output_type -> google.protobuf.Empty
-	86,  // 118: api.shared.ai.SharedAiManagePlus.ListAgentLibraries:output_type -> api.shared.ai.ListAgentLibrariesReply
-	87,  // 119: api.shared.ai.SharedAiManagePlus.RetrieveAccessibleLibraryChunks:output_type -> api.shared.ai.RetrieveAccessibleLibraryChunksReply
-	88,  // 120: api.shared.ai.SharedAiManagePlus.SetSkillVisibility:output_type -> api.shared.ai.SkillVisibilityReply
-	89,  // 121: api.shared.ai.SharedAiManagePlus.ListAccessibleSkills:output_type -> api.shared.ai.ListAccessibleSkillsReply
-	90,  // 122: api.shared.ai.SharedAiManagePlus.BindAgentSkill:output_type -> api.shared.ai.AgentSkillSummary
-	14,  // 123: api.shared.ai.SharedAiManagePlus.UnbindAgentSkill:output_type -> google.protobuf.Empty
-	91,  // 124: api.shared.ai.SharedAiManagePlus.ListAgentSkills:output_type -> api.shared.ai.ListAgentSkillsReply
-	92,  // 125: api.shared.ai.SharedAiManagePlus.UpsertOntologyAgentBinding:output_type -> api.shared.ai.OntologyAgentBindingSummary
-	93,  // 126: api.shared.ai.SharedAiManagePlus.ListOntologyAgentBindings:output_type -> api.shared.ai.ListOntologyAgentBindingsReply
-	94,  // 127: api.shared.ai.SharedAiManagePlus.ListMyAgentCatalog:output_type -> api.shared.ai.ListMyAgentCatalogReply
-	95,  // 128: api.shared.ai.SharedAiManagePlus.ListMyAgents:output_type -> api.shared.ai.ListMyAgentsReply
-	96,  // 129: api.shared.ai.SharedAiManagePlus.GetMyAgent:output_type -> api.shared.ai.MyAgentDetail
-	96,  // 130: api.shared.ai.SharedAiManagePlus.SaveMyAgent:output_type -> api.shared.ai.MyAgentDetail
-	14,  // 131: api.shared.ai.SharedAiManagePlus.DeleteMyAgent:output_type -> google.protobuf.Empty
-	97,  // 132: api.shared.ai.SharedAiManagePlus.TestSpeechConfig:output_type -> api.shared.ai.TestSpeechConfigReply
-	98,  // 133: api.shared.ai.SharedAiManagePlus.SetVoiceToneVisibility:output_type -> api.shared.ai.VoiceToneVisibilityReply
-	99,  // 134: api.shared.ai.SharedAiManagePlus.ListAccessibleVoiceTones:output_type -> api.shared.ai.ListAccessibleVoiceTonesReply
-	100, // 135: api.shared.ai.SharedAiManagePlus.BindAgentVoiceTone:output_type -> api.shared.ai.AgentVoiceToneSummary
-	14,  // 136: api.shared.ai.SharedAiManagePlus.UnbindAgentVoiceTone:output_type -> google.protobuf.Empty
-	101, // 137: api.shared.ai.SharedAiManagePlus.ListAgentVoiceTones:output_type -> api.shared.ai.ListAgentVoiceTonesReply
-	102, // 138: api.shared.ai.SharedAiManagePlus.SetDigitalHumanVisibility:output_type -> api.shared.ai.DigitalHumanVisibilityReply
-	103, // 139: api.shared.ai.SharedAiManagePlus.ListAccessibleDigitalHumans:output_type -> api.shared.ai.ListAccessibleDigitalHumansReply
-	104, // 140: api.shared.ai.SharedAiManagePlus.BindAgentDigitalHuman:output_type -> api.shared.ai.AgentDigitalHumanSummary
-	14,  // 141: api.shared.ai.SharedAiManagePlus.UnbindAgentDigitalHuman:output_type -> google.protobuf.Empty
-	105, // 142: api.shared.ai.SharedAiManagePlus.ListAgentDigitalHumans:output_type -> api.shared.ai.ListAgentDigitalHumansReply
-	106, // 143: api.shared.ai.SharedAiManagePlus.TextToSpeech:output_type -> api.shared.ai.TextToSpeechReply
-	14,  // 144: api.shared.ai.SharedAiManagePlus.StreamSpeechTTS:output_type -> google.protobuf.Empty
-	14,  // 145: api.shared.ai.SharedAiManagePlus.StreamSpeechASR:output_type -> google.protobuf.Empty
-	14,  // 146: api.shared.ai.SharedAiManagePlus.StreamSpeechRealtime:output_type -> google.protobuf.Empty
-	107, // 147: api.shared.ai.SharedAiManagePlus.GetMySpeechProfile:output_type -> api.shared.ai.AgentSpeechProfileReply
-	106, // 148: api.shared.ai.SharedAiManagePlus.MyTextToSpeech:output_type -> api.shared.ai.TextToSpeechReply
-	108, // 149: api.shared.ai.SharedAiManagePlus.CreateMySpeechSession:output_type -> api.shared.ai.CreateMySpeechSessionReply
-	75,  // [75:150] is the sub-list for method output_type
-	0,   // [0:75] is the sub-list for method input_type
+	0,   // 0: api.shared.ai.SharedAiManagePlus.CheckBoundAgent:input_type -> api.shared.ai.BoundAgentKey
+	1,   // 1: api.shared.ai.SharedAiManagePlus.RunBoundAgent:input_type -> api.shared.ai.BoundTurn
+	2,   // 2: api.shared.ai.SharedAiManagePlus.IssueAccessToken:input_type -> api.shared.ai.IssueAccessTokenRequest
+	3,   // 3: api.shared.ai.SharedAiManagePlus.RenameMyConversation:input_type -> api.shared.ai.RenameMyConversationRequest
+	4,   // 4: api.shared.ai.SharedAiManagePlus.SetMyConversationFavorite:input_type -> api.shared.ai.SetMyConversationFavoriteRequest
+	5,   // 5: api.shared.ai.SharedAiManagePlus.DeleteMyConversation:input_type -> api.shared.ai.MyConversationRequest
+	6,   // 6: api.shared.ai.SharedAiManagePlus.FeedbackMyMessage:input_type -> api.shared.ai.FeedbackMyMessageRequest
+	7,   // 7: api.shared.ai.SharedAiManagePlus.ListMyConversations:input_type -> api.shared.ai.MyConversationListRequest
+	5,   // 8: api.shared.ai.SharedAiManagePlus.GetMyConversation:input_type -> api.shared.ai.MyConversationRequest
+	8,   // 9: api.shared.ai.SharedAiManagePlus.ListMyMessages:input_type -> api.shared.ai.MyMessageListRequest
+	9,   // 10: api.shared.ai.SharedAiManagePlus.ListModels:input_type -> api.shared.ai.ConsolePageRequest
+	9,   // 11: api.shared.ai.SharedAiManagePlus.ListProviders:input_type -> api.shared.ai.ConsolePageRequest
+	9,   // 12: api.shared.ai.SharedAiManagePlus.ListAgents:input_type -> api.shared.ai.ConsolePageRequest
+	9,   // 13: api.shared.ai.SharedAiManagePlus.ListConfigShares:input_type -> api.shared.ai.ConsolePageRequest
+	10,  // 14: api.shared.ai.SharedAiManagePlus.DiscoverApplications:input_type -> api.shared.ai.DiscoverApplicationsRequest
+	11,  // 15: api.shared.ai.SharedAiManagePlus.TestProvider:input_type -> api.shared.ai.TestProviderRequest
+	12,  // 16: api.shared.ai.SharedAiManagePlus.ListAvailableConfigs:input_type -> api.shared.ai.ConfigCatalogRequest
+	13,  // 17: api.shared.ai.SharedAiManagePlus.PublishConfigShare:input_type -> api.shared.ai.PublishShareRequest
+	14,  // 18: api.shared.ai.SharedAiManagePlus.RevokeConfigShare:input_type -> api.shared.ai.ConfigID
+	15,  // 19: api.shared.ai.SharedAiManagePlus.ControlConfig:input_type -> api.shared.ai.ConfigControlRequest
+	16,  // 20: api.shared.ai.SharedAiManagePlus.RunAgent:input_type -> google.protobuf.Empty
+	17,  // 21: api.shared.ai.SharedAiManagePlus.CreateAccessToken:input_type -> api.shared.ai.CreateAccessTokenRequest
+	16,  // 22: api.shared.ai.SharedAiManagePlus.GetTenantSetting:input_type -> google.protobuf.Empty
+	18,  // 23: api.shared.ai.SharedAiManagePlus.SetTenantSetting:input_type -> api.shared.ai.SetTenantSettingRequest
+	19,  // 24: api.shared.ai.SharedAiManagePlus.TranslateText:input_type -> api.shared.ai.TranslateTextRequest
+	20,  // 25: api.shared.ai.SharedAiManagePlus.UpdateConfigShareQuota:input_type -> api.shared.ai.UpdateShareQuotaRequest
+	21,  // 26: api.shared.ai.SharedAiManagePlus.GetUsageSummary:input_type -> api.shared.ai.UsageSummaryRequest
+	16,  // 27: api.shared.ai.SharedAiManagePlus.DebugAgent:input_type -> google.protobuf.Empty
+	22,  // 28: api.shared.ai.SharedAiManagePlus.GetAgentDebugReport:input_type -> api.shared.ai.GetAgentDebugReportRequest
+	23,  // 29: api.shared.ai.SharedAiManagePlus.PublishAgentPublication:input_type -> api.shared.ai.PublishAgentPublicationRequest
+	24,  // 30: api.shared.ai.SharedAiManagePlus.UnpublishAgentPublication:input_type -> api.shared.ai.UnpublishAgentPublicationRequest
+	25,  // 31: api.shared.ai.SharedAiManagePlus.ListAgentPublications:input_type -> api.shared.ai.ListAgentPublicationsRequest
+	26,  // 32: api.shared.ai.SharedAiManagePlus.ListPlazaAgents:input_type -> api.shared.ai.ListPlazaAgentsRequest
+	27,  // 33: api.shared.ai.SharedAiManagePlus.GetPlazaAgent:input_type -> api.shared.ai.GetPlazaAgentRequest
+	28,  // 34: api.shared.ai.SharedAiManagePlus.SetMyAgentFavorite:input_type -> api.shared.ai.SetMyAgentFavoriteRequest
+	16,  // 35: api.shared.ai.SharedAiManagePlus.RunPlazaAgent:input_type -> google.protobuf.Empty
+	29,  // 36: api.shared.ai.SharedAiManagePlus.PublishMyMessageArtifact:input_type -> api.shared.ai.PublishMyMessageArtifactRequest
+	30,  // 37: api.shared.ai.SharedAiManagePlus.ListMyArtifacts:input_type -> api.shared.ai.ListMyArtifactsRequest
+	31,  // 38: api.shared.ai.SharedAiManagePlus.GetMyArtifact:input_type -> api.shared.ai.GetMyArtifactRequest
+	32,  // 39: api.shared.ai.SharedAiManagePlus.SaveMyArtifact:input_type -> api.shared.ai.SaveMyArtifactRequest
+	33,  // 40: api.shared.ai.SharedAiManagePlus.UpsertLibraryDoc:input_type -> api.shared.ai.UpsertLibraryDocRequest
+	34,  // 41: api.shared.ai.SharedAiManagePlus.RetryDocIndex:input_type -> api.shared.ai.RetryDocIndexRequest
+	35,  // 42: api.shared.ai.SharedAiManagePlus.ListAccessibleLibraries:input_type -> api.shared.ai.ListAccessibleLibrariesRequest
+	36,  // 43: api.shared.ai.SharedAiManagePlus.BindAgentLibrary:input_type -> api.shared.ai.BindAgentLibraryRequest
+	37,  // 44: api.shared.ai.SharedAiManagePlus.UnbindAgentLibrary:input_type -> api.shared.ai.UnbindAgentLibraryRequest
+	38,  // 45: api.shared.ai.SharedAiManagePlus.ListAgentLibraries:input_type -> api.shared.ai.ListAgentLibrariesRequest
+	39,  // 46: api.shared.ai.SharedAiManagePlus.RetrieveAccessibleLibraryChunks:input_type -> api.shared.ai.RetrieveAccessibleLibraryChunksRequest
+	40,  // 47: api.shared.ai.SharedAiManagePlus.SetSkillVisibility:input_type -> api.shared.ai.SetSkillVisibilityRequest
+	41,  // 48: api.shared.ai.SharedAiManagePlus.ListAccessibleSkills:input_type -> api.shared.ai.ListAccessibleSkillsRequest
+	42,  // 49: api.shared.ai.SharedAiManagePlus.BindAgentSkill:input_type -> api.shared.ai.BindAgentSkillRequest
+	43,  // 50: api.shared.ai.SharedAiManagePlus.UnbindAgentSkill:input_type -> api.shared.ai.UnbindAgentSkillRequest
+	44,  // 51: api.shared.ai.SharedAiManagePlus.ListAgentSkills:input_type -> api.shared.ai.ListAgentSkillsRequest
+	45,  // 52: api.shared.ai.SharedAiManagePlus.UpsertOntologyAgentBinding:input_type -> api.shared.ai.UpsertOntologyAgentBindingRequest
+	46,  // 53: api.shared.ai.SharedAiManagePlus.ListOntologyAgentBindings:input_type -> api.shared.ai.ListOntologyAgentBindingsRequest
+	47,  // 54: api.shared.ai.SharedAiManagePlus.ListMyAgentCatalog:input_type -> api.shared.ai.ListMyAgentCatalogRequest
+	48,  // 55: api.shared.ai.SharedAiManagePlus.ListMyAgents:input_type -> api.shared.ai.ListMyAgentsRequest
+	49,  // 56: api.shared.ai.SharedAiManagePlus.GetMyAgent:input_type -> api.shared.ai.MyAgentIDRequest
+	50,  // 57: api.shared.ai.SharedAiManagePlus.SaveMyAgent:input_type -> api.shared.ai.SaveMyAgentRequest
+	49,  // 58: api.shared.ai.SharedAiManagePlus.DeleteMyAgent:input_type -> api.shared.ai.MyAgentIDRequest
+	51,  // 59: api.shared.ai.SharedAiManagePlus.TestSpeechConfig:input_type -> api.shared.ai.TestSpeechConfigRequest
+	52,  // 60: api.shared.ai.SharedAiManagePlus.SetVoiceToneVisibility:input_type -> api.shared.ai.SetVoiceToneVisibilityRequest
+	53,  // 61: api.shared.ai.SharedAiManagePlus.ListAccessibleVoiceTones:input_type -> api.shared.ai.ListAccessibleVoiceTonesRequest
+	54,  // 62: api.shared.ai.SharedAiManagePlus.BindAgentVoiceTone:input_type -> api.shared.ai.BindAgentVoiceToneRequest
+	55,  // 63: api.shared.ai.SharedAiManagePlus.UnbindAgentVoiceTone:input_type -> api.shared.ai.UnbindAgentVoiceToneRequest
+	56,  // 64: api.shared.ai.SharedAiManagePlus.ListAgentVoiceTones:input_type -> api.shared.ai.ListAgentVoiceTonesRequest
+	57,  // 65: api.shared.ai.SharedAiManagePlus.SetDigitalHumanVisibility:input_type -> api.shared.ai.SetDigitalHumanVisibilityRequest
+	58,  // 66: api.shared.ai.SharedAiManagePlus.ListAccessibleDigitalHumans:input_type -> api.shared.ai.ListAccessibleDigitalHumansRequest
+	59,  // 67: api.shared.ai.SharedAiManagePlus.BindAgentDigitalHuman:input_type -> api.shared.ai.BindAgentDigitalHumanRequest
+	60,  // 68: api.shared.ai.SharedAiManagePlus.UnbindAgentDigitalHuman:input_type -> api.shared.ai.UnbindAgentDigitalHumanRequest
+	61,  // 69: api.shared.ai.SharedAiManagePlus.ListAgentDigitalHumans:input_type -> api.shared.ai.ListAgentDigitalHumansRequest
+	62,  // 70: api.shared.ai.SharedAiManagePlus.TextToSpeech:input_type -> api.shared.ai.TextToSpeechRequest
+	16,  // 71: api.shared.ai.SharedAiManagePlus.StreamSpeechTTS:input_type -> google.protobuf.Empty
+	16,  // 72: api.shared.ai.SharedAiManagePlus.StreamSpeechASR:input_type -> google.protobuf.Empty
+	16,  // 73: api.shared.ai.SharedAiManagePlus.StreamSpeechRealtime:input_type -> google.protobuf.Empty
+	63,  // 74: api.shared.ai.SharedAiManagePlus.GetMySpeechProfile:input_type -> api.shared.ai.GetMySpeechProfileRequest
+	64,  // 75: api.shared.ai.SharedAiManagePlus.MyTextToSpeech:input_type -> api.shared.ai.MyTextToSpeechRequest
+	65,  // 76: api.shared.ai.SharedAiManagePlus.CreateMySpeechSession:input_type -> api.shared.ai.CreateMySpeechSessionRequest
+	66,  // 77: api.shared.ai.SharedAiManagePlus.CheckBoundAgent:output_type -> api.shared.ai.BoundAgentState
+	67,  // 78: api.shared.ai.SharedAiManagePlus.RunBoundAgent:output_type -> api.shared.ai.BoundAnswer
+	68,  // 79: api.shared.ai.SharedAiManagePlus.IssueAccessToken:output_type -> api.shared.ai.AccessTokenReply
+	16,  // 80: api.shared.ai.SharedAiManagePlus.RenameMyConversation:output_type -> google.protobuf.Empty
+	16,  // 81: api.shared.ai.SharedAiManagePlus.SetMyConversationFavorite:output_type -> google.protobuf.Empty
+	16,  // 82: api.shared.ai.SharedAiManagePlus.DeleteMyConversation:output_type -> google.protobuf.Empty
+	16,  // 83: api.shared.ai.SharedAiManagePlus.FeedbackMyMessage:output_type -> google.protobuf.Empty
+	69,  // 84: api.shared.ai.SharedAiManagePlus.ListMyConversations:output_type -> api.shared.ai.MyConversationList
+	70,  // 85: api.shared.ai.SharedAiManagePlus.GetMyConversation:output_type -> api.shared.ai.MyConversationInfo
+	71,  // 86: api.shared.ai.SharedAiManagePlus.ListMyMessages:output_type -> api.shared.ai.MyMessageList
+	72,  // 87: api.shared.ai.SharedAiManagePlus.ListModels:output_type -> api.shared.ai.ResourcePage
+	72,  // 88: api.shared.ai.SharedAiManagePlus.ListProviders:output_type -> api.shared.ai.ResourcePage
+	72,  // 89: api.shared.ai.SharedAiManagePlus.ListAgents:output_type -> api.shared.ai.ResourcePage
+	73,  // 90: api.shared.ai.SharedAiManagePlus.ListConfigShares:output_type -> api.shared.ai.ConfigSharePage
+	74,  // 91: api.shared.ai.SharedAiManagePlus.DiscoverApplications:output_type -> api.shared.ai.DiscoverApplicationsReply
+	75,  // 92: api.shared.ai.SharedAiManagePlus.TestProvider:output_type -> api.shared.ai.TestProviderReply
+	76,  // 93: api.shared.ai.SharedAiManagePlus.ListAvailableConfigs:output_type -> api.shared.ai.ConfigCatalogReply
+	14,  // 94: api.shared.ai.SharedAiManagePlus.PublishConfigShare:output_type -> api.shared.ai.ConfigID
+	16,  // 95: api.shared.ai.SharedAiManagePlus.RevokeConfigShare:output_type -> google.protobuf.Empty
+	16,  // 96: api.shared.ai.SharedAiManagePlus.ControlConfig:output_type -> google.protobuf.Empty
+	16,  // 97: api.shared.ai.SharedAiManagePlus.RunAgent:output_type -> google.protobuf.Empty
+	68,  // 98: api.shared.ai.SharedAiManagePlus.CreateAccessToken:output_type -> api.shared.ai.AccessTokenReply
+	77,  // 99: api.shared.ai.SharedAiManagePlus.GetTenantSetting:output_type -> api.shared.ai.TenantSettingReply
+	77,  // 100: api.shared.ai.SharedAiManagePlus.SetTenantSetting:output_type -> api.shared.ai.TenantSettingReply
+	78,  // 101: api.shared.ai.SharedAiManagePlus.TranslateText:output_type -> api.shared.ai.TranslateTextReply
+	16,  // 102: api.shared.ai.SharedAiManagePlus.UpdateConfigShareQuota:output_type -> google.protobuf.Empty
+	79,  // 103: api.shared.ai.SharedAiManagePlus.GetUsageSummary:output_type -> api.shared.ai.UsageSummaryReply
+	16,  // 104: api.shared.ai.SharedAiManagePlus.DebugAgent:output_type -> google.protobuf.Empty
+	80,  // 105: api.shared.ai.SharedAiManagePlus.GetAgentDebugReport:output_type -> api.shared.ai.GetAgentDebugReportReply
+	81,  // 106: api.shared.ai.SharedAiManagePlus.PublishAgentPublication:output_type -> api.shared.ai.AgentPublicationSummary
+	81,  // 107: api.shared.ai.SharedAiManagePlus.UnpublishAgentPublication:output_type -> api.shared.ai.AgentPublicationSummary
+	82,  // 108: api.shared.ai.SharedAiManagePlus.ListAgentPublications:output_type -> api.shared.ai.ListAgentPublicationsReply
+	83,  // 109: api.shared.ai.SharedAiManagePlus.ListPlazaAgents:output_type -> api.shared.ai.ListPlazaAgentsReply
+	84,  // 110: api.shared.ai.SharedAiManagePlus.GetPlazaAgent:output_type -> api.shared.ai.PlazaAgentItem
+	16,  // 111: api.shared.ai.SharedAiManagePlus.SetMyAgentFavorite:output_type -> google.protobuf.Empty
+	16,  // 112: api.shared.ai.SharedAiManagePlus.RunPlazaAgent:output_type -> google.protobuf.Empty
+	85,  // 113: api.shared.ai.SharedAiManagePlus.PublishMyMessageArtifact:output_type -> api.shared.ai.MyArtifactDetail
+	86,  // 114: api.shared.ai.SharedAiManagePlus.ListMyArtifacts:output_type -> api.shared.ai.ListMyArtifactsReply
+	85,  // 115: api.shared.ai.SharedAiManagePlus.GetMyArtifact:output_type -> api.shared.ai.MyArtifactDetail
+	85,  // 116: api.shared.ai.SharedAiManagePlus.SaveMyArtifact:output_type -> api.shared.ai.MyArtifactDetail
+	87,  // 117: api.shared.ai.SharedAiManagePlus.UpsertLibraryDoc:output_type -> api.shared.ai.LibraryDocSummary
+	87,  // 118: api.shared.ai.SharedAiManagePlus.RetryDocIndex:output_type -> api.shared.ai.LibraryDocSummary
+	88,  // 119: api.shared.ai.SharedAiManagePlus.ListAccessibleLibraries:output_type -> api.shared.ai.ListAccessibleLibrariesReply
+	89,  // 120: api.shared.ai.SharedAiManagePlus.BindAgentLibrary:output_type -> api.shared.ai.AgentLibrarySummary
+	16,  // 121: api.shared.ai.SharedAiManagePlus.UnbindAgentLibrary:output_type -> google.protobuf.Empty
+	90,  // 122: api.shared.ai.SharedAiManagePlus.ListAgentLibraries:output_type -> api.shared.ai.ListAgentLibrariesReply
+	91,  // 123: api.shared.ai.SharedAiManagePlus.RetrieveAccessibleLibraryChunks:output_type -> api.shared.ai.RetrieveAccessibleLibraryChunksReply
+	92,  // 124: api.shared.ai.SharedAiManagePlus.SetSkillVisibility:output_type -> api.shared.ai.SkillVisibilityReply
+	93,  // 125: api.shared.ai.SharedAiManagePlus.ListAccessibleSkills:output_type -> api.shared.ai.ListAccessibleSkillsReply
+	94,  // 126: api.shared.ai.SharedAiManagePlus.BindAgentSkill:output_type -> api.shared.ai.AgentSkillSummary
+	16,  // 127: api.shared.ai.SharedAiManagePlus.UnbindAgentSkill:output_type -> google.protobuf.Empty
+	95,  // 128: api.shared.ai.SharedAiManagePlus.ListAgentSkills:output_type -> api.shared.ai.ListAgentSkillsReply
+	96,  // 129: api.shared.ai.SharedAiManagePlus.UpsertOntologyAgentBinding:output_type -> api.shared.ai.OntologyAgentBindingSummary
+	97,  // 130: api.shared.ai.SharedAiManagePlus.ListOntologyAgentBindings:output_type -> api.shared.ai.ListOntologyAgentBindingsReply
+	98,  // 131: api.shared.ai.SharedAiManagePlus.ListMyAgentCatalog:output_type -> api.shared.ai.ListMyAgentCatalogReply
+	99,  // 132: api.shared.ai.SharedAiManagePlus.ListMyAgents:output_type -> api.shared.ai.ListMyAgentsReply
+	100, // 133: api.shared.ai.SharedAiManagePlus.GetMyAgent:output_type -> api.shared.ai.MyAgentDetail
+	100, // 134: api.shared.ai.SharedAiManagePlus.SaveMyAgent:output_type -> api.shared.ai.MyAgentDetail
+	16,  // 135: api.shared.ai.SharedAiManagePlus.DeleteMyAgent:output_type -> google.protobuf.Empty
+	101, // 136: api.shared.ai.SharedAiManagePlus.TestSpeechConfig:output_type -> api.shared.ai.TestSpeechConfigReply
+	102, // 137: api.shared.ai.SharedAiManagePlus.SetVoiceToneVisibility:output_type -> api.shared.ai.VoiceToneVisibilityReply
+	103, // 138: api.shared.ai.SharedAiManagePlus.ListAccessibleVoiceTones:output_type -> api.shared.ai.ListAccessibleVoiceTonesReply
+	104, // 139: api.shared.ai.SharedAiManagePlus.BindAgentVoiceTone:output_type -> api.shared.ai.AgentVoiceToneSummary
+	16,  // 140: api.shared.ai.SharedAiManagePlus.UnbindAgentVoiceTone:output_type -> google.protobuf.Empty
+	105, // 141: api.shared.ai.SharedAiManagePlus.ListAgentVoiceTones:output_type -> api.shared.ai.ListAgentVoiceTonesReply
+	106, // 142: api.shared.ai.SharedAiManagePlus.SetDigitalHumanVisibility:output_type -> api.shared.ai.DigitalHumanVisibilityReply
+	107, // 143: api.shared.ai.SharedAiManagePlus.ListAccessibleDigitalHumans:output_type -> api.shared.ai.ListAccessibleDigitalHumansReply
+	108, // 144: api.shared.ai.SharedAiManagePlus.BindAgentDigitalHuman:output_type -> api.shared.ai.AgentDigitalHumanSummary
+	16,  // 145: api.shared.ai.SharedAiManagePlus.UnbindAgentDigitalHuman:output_type -> google.protobuf.Empty
+	109, // 146: api.shared.ai.SharedAiManagePlus.ListAgentDigitalHumans:output_type -> api.shared.ai.ListAgentDigitalHumansReply
+	110, // 147: api.shared.ai.SharedAiManagePlus.TextToSpeech:output_type -> api.shared.ai.TextToSpeechReply
+	16,  // 148: api.shared.ai.SharedAiManagePlus.StreamSpeechTTS:output_type -> google.protobuf.Empty
+	16,  // 149: api.shared.ai.SharedAiManagePlus.StreamSpeechASR:output_type -> google.protobuf.Empty
+	16,  // 150: api.shared.ai.SharedAiManagePlus.StreamSpeechRealtime:output_type -> google.protobuf.Empty
+	111, // 151: api.shared.ai.SharedAiManagePlus.GetMySpeechProfile:output_type -> api.shared.ai.AgentSpeechProfileReply
+	110, // 152: api.shared.ai.SharedAiManagePlus.MyTextToSpeech:output_type -> api.shared.ai.TextToSpeechReply
+	112, // 153: api.shared.ai.SharedAiManagePlus.CreateMySpeechSession:output_type -> api.shared.ai.CreateMySpeechSessionReply
+	77,  // [77:154] is the sub-list for method output_type
+	0,   // [0:77] is the sub-list for method input_type
 	0,   // [0:0] is the sub-list for extension type_name
 	0,   // [0:0] is the sub-list for extension extendee
 	0,   // [0:0] is the sub-list for field type_name

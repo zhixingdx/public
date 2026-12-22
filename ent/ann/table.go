@@ -726,6 +726,10 @@ type MyProjectionMethod struct {
 // AccessibleProjection 声明可访问查询的筛选消息、响应和端侧动作。
 // Manage 复用 AccessibleFn 的动作，Portal 显式选择。Detail 使用标准主键请求。
 type AccessibleProjection struct {
+	// Parent 和 ParentID 一起声明直接父实体与子表上的不可变外键。
+	// 仅生成投影入口，业务查询负责校验父级受众、关系与权益。
+	Parent   string `json:"parent,omitempty"`
+	ParentID string `json:"parentID,omitempty"`
 	// PortalOnly 仅门户使用业务投影，员工继续使用标准 Accessible 查询。
 	PortalOnly bool `json:"portalOnly,omitempty"`
 	// StandardReply 由本端标准映射生成响应，业务查询只提供可见的业务字段。

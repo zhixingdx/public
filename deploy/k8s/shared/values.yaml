@@ -39,6 +39,10 @@ services:
     enabled: false
     image: "" # 使用已拆分 Manage 和 Portal 监听器的运营镜像
     config: {}
+  studio:
+    enabled: false
+    image: registry.cn-gdgz1.ctyun.cn/zhixingdx/shared-studio:dev
+    config: {extra: {approvalOwner: "1000"}}
   elearning:
     enabled: false
     image: registry.cn-gdgz1.ctyun.cn/zhixingdx/shared-elearning:dev

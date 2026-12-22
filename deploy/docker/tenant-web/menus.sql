@@ -38,6 +38,7 @@ INSERT INTO menu_seed VALUES
   ('shared-approval-inbox', '记录管理', 'shared-approval', 'app-console', '/system/approval', 270, 1),
   ('shared-approval-templates', '模版管理', 'shared-approval', 'app-console', '/system/approval/templates', 280, 1),
   ('shared-operations-admin', '运营管理', 'shared-operations', 'app-console', '/system/operations', 300, 1),
+  ('shared-studio', '工作室管理', 'shared-studio', 'app-console', '/admin/studios', 306, 1),
   ('shared-elearning-course', '课程管理', 'shared-elearning', 'app-console', '/admin/courses', 305, 1),
   ('shared-content-article', '文章管理', 'shared-content', 'app-console', '/admin/content/article', 310, 1),
   ('shared-content-page', '页面管理', 'shared-content', 'app-console', '/admin/content/page', 320, 1),
@@ -61,7 +62,7 @@ INSERT INTO menu_seed VALUES
 -- 每个管理页面按读取、编辑和管理分别授权。个人菜单沿用本人会话校验。
 CREATE TEMPORARY TABLE action_seed (
   menu VARCHAR(64), level VARCHAR(16), name VARCHAR(160), title VARCHAR(128),
-  policy VARCHAR(96) AS (CONCAT_WS('-',menu,NULLIF(level,''),IF(menu='shared-elearning-course',SUBSTRING_INDEX(name,'/',-1),NULL))),
+  policy VARCHAR(96) AS (CONCAT_WS('-',menu,NULLIF(level,''),IF(menu IN ('shared-elearning-course','shared-studio'),SUBSTRING_INDEX(name,'/',-1),NULL))),
   service VARCHAR(64) AS (SUBSTRING_INDEX(SUBSTRING_INDEX(name,'/',2),'.',-1)),
   package VARCHAR(64) AS (SUBSTRING_INDEX(SUBSTRING(name,2),'.',3)),
   PRIMARY KEY (menu,level,name)
@@ -449,6 +450,31 @@ INSERT INTO action_seed (menu,level,name,title) VALUES
   ('shared-operations-admin', 'manage', '/api.shared.operations.SharedOperationsManage/DisableFormConf', '批量禁用收集配置'),
   ('shared-operations-admin', 'manage', '/api.shared.operations.SharedOperationsManage/DelFormConf', '批量删除收集配置'),
   ('shared-operations-admin', 'manage', '/api.shared.operations.SharedOperationsManage/RestoreFormConf', '恢复收集配置归档'),
+  ('shared-studio', 'read', '/api.shared.studio.SharedStudioManagePlus/ListManagedStudios', '查看治理工作室'),
+  ('shared-studio', 'read', '/api.shared.studio.SharedStudioManagePlus/DetailManagedStudio', '查看工作室及实时配置'),
+  ('shared-studio', 'read', '/api.shared.studio.SharedStudioManagePlus/ListProfileHistory', '查看已发布主页历史'),
+  ('shared-studio', 'write', '/api.shared.studio.SharedStudioManagePlus/SaveStudioDraft', '创建工作室或保存主页草稿'),
+  ('shared-studio', 'write', '/api.shared.studio.SharedStudioManagePlus/DiscardStudioDraft', '丢弃指定草稿'),
+  ('shared-studio', 'manage', '/api.shared.studio.SharedStudioManagePlus/SubmitStudioChange', '送审发布、启用、历史选版或扩大受众'),
+  ('shared-studio', 'manage', '/api.shared.studio.SharedStudioManagePlus/RestrictStudio', '停用或收窄受众'),
+  ('shared-studio', 'manage', '/api.shared.studio.SharedStudioManagePlus/DeleteEmptyStudio', '删除从未发布的空工作室'),
+  ('shared-studio', 'manage', '/api.shared.studio.SharedStudioManagePlus/BindAdmin', '委派管理员'),
+  ('shared-studio', 'manage', '/api.shared.studio.SharedStudioManagePlus/UnbindAdmin', '移除管理员'),
+  ('shared-studio', 'write', '/api.shared.studio.SharedStudioManagePlus/BindAgent', '添加场景并核验受管知识库'),
+  ('shared-studio', 'write', '/api.shared.studio.SharedStudioManagePlus/UnbindAgent', '解绑场景'),
+  ('shared-studio', 'write', '/api.shared.studio.SharedStudioManagePlus/SetPrimaryAgent', '指定主场景'),
+  ('shared-studio', 'read', '/api.shared.studio.SharedStudioManagePlus/ListManagedBindings', '查看治理场景'),
+  ('shared-studio', 'write', '/api.shared.studio.SharedStudioManagePlus/SaveColumn', '保存专栏'),
+  ('shared-studio', 'manage', '/api.shared.studio.SharedStudioManagePlus/RemoveColumn', '移除空专栏'),
+  ('shared-studio', 'write', '/api.shared.studio.SharedStudioManagePlus/MoveColumn', '调整专栏顺序'),
+  ('shared-studio', 'read', '/api.shared.studio.SharedStudioManagePlus/ListManagedColumns', '查看治理专栏'),
+  ('shared-studio', 'write', '/api.shared.studio.SharedStudioManagePlus/PrepareResourceUpload', '仅向本室管理员签发私有临时凭证'),
+  ('shared-studio', 'write', '/api.shared.studio.SharedStudioManagePlus/BatchUploadResources', '批量确认上传并处理资料'),
+  ('shared-studio', 'write', '/api.shared.studio.SharedStudioManagePlus/RetryResource', '重试资料索引'),
+  ('shared-studio', 'read', '/api.shared.studio.SharedStudioManagePlus/ListManagedResources', '查看资料处理状态'),
+  ('shared-studio', 'write', '/api.shared.studio.SharedStudioManagePlus/SaveResource', '更新资料及开放状态'),
+  ('shared-studio', 'manage', '/api.shared.studio.SharedStudioManagePlus/RemoveResource', '归档并移除资料'),
+  ('shared-studio', 'manage', '/api.shared.studio.SharedStudioManage/RestoreResource', '恢复资料'),
   ('shared-elearning-course', 'write', '/api.shared.elearning.SharedElearningManagePlus/SaveManagedCourseDraft', '保存治理草稿'),
   ('shared-elearning-course', 'write', '/api.shared.elearning.SharedElearningManagePlus/SubmitManagedCourse', '提交课程审批'),
   ('shared-elearning-course', 'manage', '/api.shared.elearning.SharedElearningManagePlus/RestrictCourse', '停用或收窄受众'),
@@ -721,7 +747,7 @@ INSERT INTO policies (id,name,title,level,service,root_id,parent_id,sort,`switch
 SELECT CONCAT('ta',LEFT(SHA2(a.policy,256),13)),a.policy,
        CONCAT(m.title,' · ',COALESCE(a.action_title,CASE a.level WHEN 'read' THEN '查看' WHEN 'write' THEN '编辑' ELSE '管理' END)),
        a.level,m.service,m.root_id,m.id,FIELD(a.level,'read','write','manage')*10,1,NOW(),NOW()
-FROM (SELECT DISTINCT menu,level,policy,IF(menu='shared-elearning-course',title,NULL) AS action_title FROM action_seed WHERE level<>'') a
+FROM (SELECT DISTINCT menu,level,policy,IF(menu IN ('shared-elearning-course','shared-studio'),title,NULL) AS action_title FROM action_seed WHERE level<>'') a
 JOIN policies m ON m.name=a.menu LEFT JOIN policies p ON p.name=a.policy WHERE p.id IS NULL;
 SET @added = @added + ROW_COUNT();
 

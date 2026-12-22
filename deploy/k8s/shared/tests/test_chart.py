@@ -45,6 +45,23 @@ class SharedChartTest(unittest.TestCase):
         self.assertIn("shared-member", cfg["services"])
         self.assertEqual(cfg["manageAuth"]["type"], "iam")
 
+    def test_studio_separates_employee_and_member(self):
+        rendered = subprocess.check_output([
+            "helm", "template", "shared", str(CHART), "-n", "dev-shared",
+            "--set", "services.studio.enabled=true",
+            "--set", "services.studio.config.extra.approvalOwner=test-owner",
+            "--set", "gateway.managed=false",
+        ], text=True)
+        docs = {d["metadata"]["name"]: d for d in yaml.safe_load_all(rendered) if d}
+        cfg = yaml.safe_load(docs["shared-studio-config"]["data"]["config.yaml"])
+        self.assertEqual(cfg["extra"]["approvalOwner"], "test-owner")
+        self.assertEqual(cfg["services"]["base-tenant"], "base-tenant.dev-base.svc.cluster.local:10017")
+        service = next(doc for doc in yaml.safe_load_all(rendered) if doc and doc["kind"] == "Service")
+        self.assertCountEqual([p["port"] for p in service["spec"]["ports"]], [10208, 11208, 12208])
+        self.assertNotIn("base-im", cfg["services"])
+        self.assertIn("shared-member", cfg["services"])
+        self.assertEqual(cfg["manageAuth"]["type"], "iam")
+
     def test_content_tenant_routes(self):
         rendered = subprocess.check_output([
             "helm", "template", "shared", str(CHART), "-n", "dev-shared",

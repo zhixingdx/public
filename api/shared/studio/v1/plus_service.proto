@@ -1,0 +1,125 @@
+syntax = "proto3";
+
+package api.shared.studio;
+
+option go_package = "github.com/zhixingdx/public/api/shared/studio/v1;studio";
+option java_multiple_files = true;
+option java_package = "api.shared.studio";
+
+import "google/api/annotations.proto";
+import "shared/studio/v1/plus_message.proto";
+
+service SharedStudioManagePlus {
+  // 查看治理工作室
+  rpc ListManagedStudios(StudioFilter) returns (StudioPage) {
+    option (google.api.http) = {post: "/api/shared/studio/manage/studio/list" body: "*"};
+  }
+  // 查看工作室及实时配置
+  rpc DetailManagedStudio(StudioKey) returns (StudioView) {
+    option (google.api.http) = {post: "/api/shared/studio/manage/studio/detail" body: "*"};
+  }
+  // 查看已发布主页历史
+  rpc ListProfileHistory(StudioFilter) returns (StudioPage) {
+    option (google.api.http) = {post: "/api/shared/studio/manage/studio/history" body: "*"};
+  }
+  // 创建工作室或保存主页草稿
+  rpc SaveStudioDraft(DraftInput) returns (StudioView) {
+    option (google.api.http) = {post: "/api/shared/studio/manage/studio/draft/save" body: "*"};
+  }
+  // 丢弃指定草稿
+  rpc DiscardStudioDraft(DraftInput) returns (StudioResult) {
+    option (google.api.http) = {post: "/api/shared/studio/manage/studio/draft/discard" body: "*"};
+  }
+  // 送审发布、启用、历史选版或扩大受众
+  rpc SubmitStudioChange(ChangeInput) returns (ChangeReceipt) {
+    option (google.api.http) = {post: "/api/shared/studio/manage/studio/submit" body: "*"};
+  }
+  // [免权限] 查看本人申请
+  rpc GetMyStudioChange(ChangeKey) returns (ChangeReceipt) {
+    option (google.api.http) = {post: "/api/shared/studio/manage/studio/my/change" body: "*"};
+  }
+  // [免权限] 撤回本人申请
+  rpc WithdrawMyStudioChange(ChangeKey) returns (ChangeReceipt) {
+    option (google.api.http) = {post: "/api/shared/studio/manage/studio/my/withdraw" body: "*"};
+  }
+  // 停用或收窄受众
+  rpc RestrictStudio(Restriction) returns (StudioResult) {
+    option (google.api.http) = {post: "/api/shared/studio/manage/studio/restrict" body: "*"};
+  }
+  // 删除从未发布的空工作室
+  rpc DeleteEmptyStudio(StudioKey) returns (StudioResult) {
+    option (google.api.http) = {post: "/api/shared/studio/manage/studio/delete" body: "*"};
+  }
+  // 委派管理员
+  rpc BindAdmin(AdminInput) returns (StudioResult) {
+    option (google.api.http) = {post: "/api/shared/studio/manage/admin/bind" body: "*"};
+  }
+  // 移除管理员
+  rpc UnbindAdmin(AdminInput) returns (StudioResult) {
+    option (google.api.http) = {post: "/api/shared/studio/manage/admin/unbind" body: "*"};
+  }
+  // 添加场景并核验受管知识库
+  rpc BindAgent(BindingView) returns (BindingView) {
+    option (google.api.http) = {post: "/api/shared/studio/manage/agentBinding/bind" body: "*"};
+  }
+  // 解绑场景
+  rpc UnbindAgent(ItemKey) returns (StudioResult) {
+    option (google.api.http) = {post: "/api/shared/studio/manage/agentBinding/unbind" body: "*"};
+  }
+  // 指定主场景
+  rpc SetPrimaryAgent(ItemKey) returns (StudioResult) {
+    option (google.api.http) = {post: "/api/shared/studio/manage/agentBinding/primary" body: "*"};
+  }
+  // 查看治理场景
+  rpc ListManagedBindings(ItemFilter) returns (BindingPage) {
+    option (google.api.http) = {post: "/api/shared/studio/manage/agentBinding/list" body: "*"};
+  }
+  // 保存专栏
+  rpc SaveColumn(ColumnView) returns (ColumnView) {
+    option (google.api.http) = {post: "/api/shared/studio/manage/resourceColumn/save" body: "*"};
+  }
+  // 移除空专栏
+  rpc RemoveColumn(ItemKey) returns (StudioResult) {
+    option (google.api.http) = {post: "/api/shared/studio/manage/resourceColumn/remove" body: "*"};
+  }
+  // 调整专栏顺序
+  rpc MoveColumn(ColumnMove) returns (StudioResult) {
+    option (google.api.http) = {post: "/api/shared/studio/manage/resourceColumn/move" body: "*"};
+  }
+  // 查看治理专栏
+  rpc ListManagedColumns(ItemFilter) returns (ColumnPage) {
+    option (google.api.http) = {post: "/api/shared/studio/manage/resourceColumn/list" body: "*"};
+  }
+  // 仅向本室管理员签发私有临时凭证
+  rpc PrepareResourceUpload(UploadRequest) returns (UploadTicket) {
+    option (google.api.http) = {post: "/api/shared/studio/manage/resource/prepare" body: "*"};
+  }
+  // 批量确认上传并处理资料
+  rpc BatchUploadResources(UploadBatch) returns (ResourcePage) {
+    option (google.api.http) = {post: "/api/shared/studio/manage/resource/upload" body: "*"};
+  }
+  // 重试资料索引
+  rpc RetryResource(ItemKey) returns (ResourceView) {
+    option (google.api.http) = {post: "/api/shared/studio/manage/resource/retry" body: "*"};
+  }
+  // 查看资料处理状态
+  rpc ListManagedResources(ItemFilter) returns (ResourcePage) {
+    option (google.api.http) = {post: "/api/shared/studio/manage/resource/managed" body: "*"};
+  }
+  // 更新资料及开放状态
+  rpc SaveResource(ResourceView) returns (ResourceView) {
+    option (google.api.http) = {post: "/api/shared/studio/manage/resource/save" body: "*"};
+  }
+  // 归档并移除资料
+  rpc RemoveResource(ItemKey) returns (StudioResult) {
+    option (google.api.http) = {post: "/api/shared/studio/manage/resource/remove" body: "*"};
+  }
+  // [免权限] 申请本人可访问资料的短时链接
+  rpc AccessResource(FileAccess) returns (FileTicket) {
+    option (google.api.http) = {post: "/api/shared/studio/manage/resource/my/file" body: "*"};
+  }
+  // [免权限] 在本人订阅允许的范围内问答
+  rpc AskStudio(RunInput) returns (RunReply) {
+    option (google.api.http) = {post: "/api/shared/studio/manage/studio/my/ask" body: "*"};
+  }
+}

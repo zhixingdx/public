@@ -246,6 +246,18 @@ class LocalServiceConfigTest(unittest.TestCase):
             self.assertFalse(policy["allowAnonymous"])
             self.assertCountEqual(policy["allowedPrincipalAuthorities"], ["base-iam", "shared-member"])
 
+    def test_studio_uses_the_same_approval_owner_as_the_seed(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            with patch.dict("os.environ", APPROVAL_PROCESS_OWNER="platform", ELEARNING_PROCESS_OWNER="school"):
+                INIT_LOCAL.initialize_extended(root, ("shared-approval", "shared-studio", "shared-elearning"))
+            studio = json.loads((root / "extended/shared-studio/config.yaml").read_text())
+            self.assertEqual(studio["extra"]["indexBucketURL"], "http://object-store:9000/platform-files")
+            for service, field in (("shared-approval", "officialTenantID"), ("shared-studio", "approvalOwner"),
+                                   ("shared-elearning", "processOwner")):
+                config = json.loads((root / "extended" / service / "config.yaml").read_text())
+                self.assertEqual(config["extra"][field], "platform")
+
     def test_elearning_owner_is_bound_at_first_setup(self):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
@@ -336,7 +348,7 @@ class ExtendedServicesUpgradeTest(unittest.TestCase):
 
             for added in ("device", "shared-ai", "shared-approval", "shared-calendar", "shared-comment",
                           "shared-content", "shared-elearning", "shared-facility", "shared-frontend", "shared-member", "shared-operations",
-                          "shared-payment", "shared-resource", "shared-task"):
+                          "shared-payment", "shared-resource", "shared-studio", "shared-task"):
                 self.assertTrue((root / "extended" / added / "config.yaml").is_file(), added)
 
             # 已初始化扩展目录内的关键文件若损坏或缺失，有卷启动仍须阻断。
