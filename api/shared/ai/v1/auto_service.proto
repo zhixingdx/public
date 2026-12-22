@@ -592,14 +592,6 @@ service SharedAiManage {
     };
   }
 
-  // 获取本体智能体绑定列表
-  rpc ListOntologyAgentBinding(ListOntologyAgentBindingRequest) returns (OntologyAgentBindingListReply) {
-    option (google.api.http) = {
-      post: "/api/shared/ai/manage/ontologyAgentBinding/list"
-      body: "*"
-    };
-  }
-
   // 批量启用本体智能体绑定
   rpc EnableOntologyAgentBinding(MultiOntologyAgentBindingRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {

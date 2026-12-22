@@ -2739,7 +2739,14 @@ message AddMetadataSchemaRequest {
     }
   ];
   // 状态（draft/published/deprecated）
-  optional string status = 5 [(buf.validate.field).string = {max_bytes: 24}];
+  optional string status = 5 [(buf.validate.field).string = {
+    in: [
+      "",
+      "draft",
+      "published",
+      "deprecated"
+    ]
+  }];
   // 字段定义 JSON 数组
   optional string fields = 6;
   // 开关
@@ -2757,7 +2764,14 @@ message EditMetadataSchemaRequest {
     max_len: 127
   }];
   // 状态（draft/published/deprecated）
-  optional string status = 5 [(buf.validate.field).string = {max_bytes: 24}];
+  optional string status = 5 [(buf.validate.field).string = {
+    in: [
+      "",
+      "draft",
+      "published",
+      "deprecated"
+    ]
+  }];
   // 字段定义 JSON 数组
   optional string fields = 6;
   // 开关
@@ -3385,80 +3399,6 @@ message MultiOntologyAgentBindingRequest {
     min_items: 1
     max_items: 100
   }];
-}
-
-message ListOntologyAgentBindingRequest {
-  // ID
-  optional string id = 1;
-  // 本体作用域类型（catalog 或 domain）
-  optional string scopeType = 2;
-  // 平台本体目录或领域 ID
-  optional string scopeID = 3;
-  // 本租户目标委派智能体 ID
-  optional string agentID = 4;
-  // 委派职责说明
-  optional string description = 5;
-  // 创建时间
-  optional int64 createTime = 201;
-  // 更新时间
-  optional int64 updateTime = 202;
-  // 开关
-  optional bool switch = 213;
-  // 创建人
-  optional string creatorByStaff = 220;
-  // 更新人
-  optional string updaterByStaff = 221;
-
-  // ID 不等于
-  optional string idNot = 520;
-  // ID 包含
-  repeated string idIn = 521;
-  // ID 不包含
-  repeated string idNotIn = 522;
-  // 本体作用域类型（catalog 或 domain） 包含
-  repeated string scopeTypeIn = 541;
-  // 平台本体目录或领域 ID 包含
-  repeated string scopeIDIn = 561;
-  // 本租户目标委派智能体 ID 包含
-  repeated string agentIDIn = 581;
-  // 创建时间 大于
-  optional int64 createTimeGt = 4523;
-  // 创建时间 大于等于
-  optional int64 createTimeGte = 4524;
-  // 创建时间 小于
-  optional int64 createTimeLt = 4525;
-  // 创建时间 小于等于
-  optional int64 createTimeLte = 4526;
-  // 更新时间 大于
-  optional int64 updateTimeGt = 4543;
-  // 更新时间 大于等于
-  optional int64 updateTimeGte = 4544;
-  // 更新时间 小于
-  optional int64 updateTimeLt = 4545;
-  // 更新时间 小于等于
-  optional int64 updateTimeLte = 4546;
-  // 创建人 不等于
-  optional string creatorByStaffNot = 4900;
-  // 创建人 包含
-  repeated string creatorByStaffIn = 4901;
-  // 创建人 不包含
-  repeated string creatorByStaffNotIn = 4902;
-  // 更新人 不等于
-  optional string updaterByStaffNot = 4920;
-  // 更新人 包含
-  repeated string updaterByStaffIn = 4921;
-  // 更新人 不包含
-  repeated string updaterByStaffNotIn = 4922;
-
-  // 页码
-  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
-  // 每页条数
-  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
-    gte: 1
-    lte: 1000
-  }];
-  // 排序
-  repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
 // 恢复供应商归档请求
@@ -4752,9 +4692,9 @@ message UsageRecordDetailReply {
   string id = 1;
   // 凭据提供方租户 ID
   string providerTenantID = 2;
-  // 调用场景（agent_chat 或 translate）
+  // 调用场景（agent_chat、agent_plaza、agent_debug、translate、speech_tts、speech_asr 或 speech_realtime）
   string scene = 3;
-  // 执行模式（model_direct 或 external_agent）
+  // 执行模式（model_direct、external_agent、agent 或 speech）
   string executionMode = 4;
   // 供应商类型
   string kind = 5;

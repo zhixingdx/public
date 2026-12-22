@@ -96,9 +96,15 @@ message ConfigControlRequest {
     min_bytes: 1
     max_bytes: 191
   }];
-  optional string credential = 3 [(buf.validate.field).string = {max_len: 16384}];
+  optional string credential = 3 [(buf.validate.field).string = {
+    max_len: 16384
+    max_bytes: 16384
+  }];
   optional bool enabled = 4;
-  optional string discoveryCredential = 5 [(buf.validate.field).string = {max_len: 65536}];
+  optional string discoveryCredential = 5 [(buf.validate.field).string = {
+    max_len: 65536
+    max_bytes: 65536
+  }];
 }
 
 message DiscoverApplicationsRequest {
@@ -141,10 +147,16 @@ message TestProviderRequest {
     ]
   }];
   string endpoint = 3 [(buf.validate.field).string = {max_bytes: 512}];
-  string account = 4 [(buf.validate.field).string = {max_len: 128}];
-  optional string credential = 5 [(buf.validate.field).string = {max_len: 16384}];
-  optional string discoveryCredential = 6 [(buf.validate.field).string = {max_len: 65536}];
-  string application = 7 [(buf.validate.field).string = {max_len: 255}];
+  string account = 4 [(buf.validate.field).string = {max_bytes: 128}];
+  optional string credential = 5 [(buf.validate.field).string = {
+    max_len: 16384
+    max_bytes: 16384
+  }];
+  optional string discoveryCredential = 6 [(buf.validate.field).string = {
+    max_len: 65536
+    max_bytes: 65536
+  }];
+  string application = 7 [(buf.validate.field).string = {max_bytes: 255}];
   string mode = 8 [(buf.validate.field).string = {
     in: [
       "",
@@ -344,7 +356,8 @@ message RenameMyConversationRequest {
   }];
   string name = 2 [(buf.validate.field).string = {
     min_len: 1
-    max_len: 4096
+    max_len: 1023
+    max_bytes: 4092
   }];
 }
 
@@ -584,12 +597,16 @@ message UsageSummaryRequest {
       "agent_chat",
       "agent_plaza",
       "agent_debug",
-      "translate"
+      "bound_agent",
+      "translate",
+      "speech_tts",
+      "speech_asr",
+      "speech_realtime"
     ]
   }];
   string agentID = 5 [(buf.validate.field).string = {max_bytes: 63}];
   string shareID = 6 [(buf.validate.field).string = {max_bytes: 63}];
-  string consumerTenantID = 7 [(buf.validate.field).string = {max_len: 63}];
+  string consumerTenantID = 7 [(buf.validate.field).string = {max_bytes: 63}];
 }
 
 message UsageBreakdownItem {
@@ -856,6 +873,7 @@ message SaveMyArtifactRequest {
   string content = 4 [(buf.validate.field).string = {
     min_len: 1
     max_len: 1048576
+    max_bytes: 1048576
   }];
 }
 
@@ -869,9 +887,12 @@ message UpsertLibraryDocRequest {
     min_len: 1
     max_len: 255
   }];
-  string mimeType = 4 [(buf.validate.field).string = {max_len: 127}];
+  string mimeType = 4 [(buf.validate.field).string = {max_bytes: 127}];
   string sourceURI = 5 [(buf.validate.field).string = {max_bytes: 1023}];
-  string content = 6 [(buf.validate.field).string = {max_len: 1048576}];
+  string content = 6 [(buf.validate.field).string = {
+    max_len: 1048576
+    max_bytes: 1048576
+  }];
   map<string, string> metadata = 7 [(buf.validate.field).map = {
     max_pairs: 64
     keys: {
@@ -1337,8 +1358,14 @@ message SaveMyAgentRequest {
   reserved 12;
   reserved "shareID";
   string configVersionID = 13 [(buf.validate.field).string = {max_bytes: 191}];
-  string instruction = 14 [(buf.validate.field).string = {max_len: 65536}];
-  string agentsMD = 15 [(buf.validate.field).string = {max_len: 65536}];
+  string instruction = 14 [(buf.validate.field).string = {
+    max_len: 65536
+    max_bytes: 262144
+  }];
+  string agentsMD = 15 [(buf.validate.field).string = {
+    max_len: 65536
+    max_bytes: 262144
+  }];
   bool enableA2UI = 16;
   optional bool enabled = 17;
   repeated string libraryIDs = 18 [(buf.validate.field).repeated = {
@@ -1384,8 +1411,11 @@ message TestSpeechConfigRequest {
     min_bytes: 1
     max_bytes: 63
   }];
-  string providerVoice = 2 [(buf.validate.field).string = {max_len: 191}];
-  string text = 3 [(buf.validate.field).string = {max_len: 200}];
+  string providerVoice = 2 [(buf.validate.field).string = {max_bytes: 191}];
+  string text = 3 [(buf.validate.field).string = {
+    max_len: 200
+    max_bytes: 800
+  }];
 }
 
 message TestSpeechConfigReply {
@@ -1705,7 +1735,8 @@ message TextToSpeechRequest {
   string voiceToneID = 2 [(buf.validate.field).string = {max_bytes: 63}];
   string text = 3 [(buf.validate.field).string = {
     min_len: 1
-    max_len: 16000
+    max_len: 4000
+    max_bytes: 16384
   }];
   string encoding = 4 [(buf.validate.field).string = {
     in: [
@@ -1736,11 +1767,12 @@ message TextToSpeechRequest {
 
 message MyTextToSpeechRequest {
   string publicationID = 1 [(buf.validate.field).string = {max_bytes: 63}];
-  string personalAgentID = 2 [(buf.validate.field).string = {max_len: 63}];
+  string personalAgentID = 2 [(buf.validate.field).string = {max_bytes: 63}];
   string voiceToneID = 3 [(buf.validate.field).string = {max_bytes: 63}];
   string text = 4 [(buf.validate.field).string = {
     min_len: 1
-    max_len: 16000
+    max_len: 4000
+    max_bytes: 16384
   }];
   string encoding = 5 [(buf.validate.field).string = {
     in: [

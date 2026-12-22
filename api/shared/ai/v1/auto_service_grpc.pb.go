@@ -103,7 +103,6 @@ const (
 	SharedAiManage_ListModelVersion_FullMethodName            = "/api.shared.ai.SharedAiManage/ListModelVersion"
 	SharedAiManage_DetailOntologyAgentBinding_FullMethodName  = "/api.shared.ai.SharedAiManage/DetailOntologyAgentBinding"
 	SharedAiManage_DelOntologyAgentBinding_FullMethodName     = "/api.shared.ai.SharedAiManage/DelOntologyAgentBinding"
-	SharedAiManage_ListOntologyAgentBinding_FullMethodName    = "/api.shared.ai.SharedAiManage/ListOntologyAgentBinding"
 	SharedAiManage_EnableOntologyAgentBinding_FullMethodName  = "/api.shared.ai.SharedAiManage/EnableOntologyAgentBinding"
 	SharedAiManage_DisableOntologyAgentBinding_FullMethodName = "/api.shared.ai.SharedAiManage/DisableOntologyAgentBinding"
 	SharedAiManage_RestoreProvider_FullMethodName             = "/api.shared.ai.SharedAiManage/RestoreProvider"
@@ -311,8 +310,6 @@ type SharedAiManageClient interface {
 	DetailOntologyAgentBinding(ctx context.Context, in *OneOntologyAgentBindingRequest, opts ...grpc.CallOption) (*OntologyAgentBindingDetailReply, error)
 	// 批量删除本体智能体绑定
 	DelOntologyAgentBinding(ctx context.Context, in *MultiOntologyAgentBindingRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 获取本体智能体绑定列表
-	ListOntologyAgentBinding(ctx context.Context, in *ListOntologyAgentBindingRequest, opts ...grpc.CallOption) (*OntologyAgentBindingListReply, error)
 	// 批量启用本体智能体绑定
 	EnableOntologyAgentBinding(ctx context.Context, in *MultiOntologyAgentBindingRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 批量禁用本体智能体绑定
@@ -1199,16 +1196,6 @@ func (c *sharedAiManageClient) DelOntologyAgentBinding(ctx context.Context, in *
 	return out, nil
 }
 
-func (c *sharedAiManageClient) ListOntologyAgentBinding(ctx context.Context, in *ListOntologyAgentBindingRequest, opts ...grpc.CallOption) (*OntologyAgentBindingListReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(OntologyAgentBindingListReply)
-	err := c.cc.Invoke(ctx, SharedAiManage_ListOntologyAgentBinding_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *sharedAiManageClient) EnableOntologyAgentBinding(ctx context.Context, in *MultiOntologyAgentBindingRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.BigNum)
@@ -1801,8 +1788,6 @@ type SharedAiManageServer interface {
 	DetailOntologyAgentBinding(context.Context, *OneOntologyAgentBindingRequest) (*OntologyAgentBindingDetailReply, error)
 	// 批量删除本体智能体绑定
 	DelOntologyAgentBinding(context.Context, *MultiOntologyAgentBindingRequest) (*v1.BigNum, error)
-	// 获取本体智能体绑定列表
-	ListOntologyAgentBinding(context.Context, *ListOntologyAgentBindingRequest) (*OntologyAgentBindingListReply, error)
 	// 批量启用本体智能体绑定
 	EnableOntologyAgentBinding(context.Context, *MultiOntologyAgentBindingRequest) (*v1.BigNum, error)
 	// 批量禁用本体智能体绑定
@@ -2135,9 +2120,6 @@ func (UnimplementedSharedAiManageServer) DetailOntologyAgentBinding(context.Cont
 }
 func (UnimplementedSharedAiManageServer) DelOntologyAgentBinding(context.Context, *MultiOntologyAgentBindingRequest) (*v1.BigNum, error) {
 	return nil, status.Error(codes.Unimplemented, "method DelOntologyAgentBinding not implemented")
-}
-func (UnimplementedSharedAiManageServer) ListOntologyAgentBinding(context.Context, *ListOntologyAgentBindingRequest) (*OntologyAgentBindingListReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListOntologyAgentBinding not implemented")
 }
 func (UnimplementedSharedAiManageServer) EnableOntologyAgentBinding(context.Context, *MultiOntologyAgentBindingRequest) (*v1.BigNum, error) {
 	return nil, status.Error(codes.Unimplemented, "method EnableOntologyAgentBinding not implemented")
@@ -3711,24 +3693,6 @@ func _SharedAiManage_DelOntologyAgentBinding_Handler(srv interface{}, ctx contex
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedAiManage_ListOntologyAgentBinding_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListOntologyAgentBindingRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedAiManageServer).ListOntologyAgentBinding(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedAiManage_ListOntologyAgentBinding_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedAiManageServer).ListOntologyAgentBinding(ctx, req.(*ListOntologyAgentBindingRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _SharedAiManage_EnableOntologyAgentBinding_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(MultiOntologyAgentBindingRequest)
 	if err := dec(in); err != nil {
@@ -4825,10 +4789,6 @@ var SharedAiManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DelOntologyAgentBinding",
 			Handler:    _SharedAiManage_DelOntologyAgentBinding_Handler,
-		},
-		{
-			MethodName: "ListOntologyAgentBinding",
-			Handler:    _SharedAiManage_ListOntologyAgentBinding_Handler,
 		},
 		{
 			MethodName: "EnableOntologyAgentBinding",

@@ -122,7 +122,6 @@ const OperationSharedAiManageListLibrary = "/api.shared.ai.SharedAiManage/ListLi
 const OperationSharedAiManageListLibraryCategory = "/api.shared.ai.SharedAiManage/ListLibraryCategory"
 const OperationSharedAiManageListMetadataSchema = "/api.shared.ai.SharedAiManage/ListMetadataSchema"
 const OperationSharedAiManageListModelVersion = "/api.shared.ai.SharedAiManage/ListModelVersion"
-const OperationSharedAiManageListOntologyAgentBinding = "/api.shared.ai.SharedAiManage/ListOntologyAgentBinding"
 const OperationSharedAiManageListProviderVersion = "/api.shared.ai.SharedAiManage/ListProviderVersion"
 const OperationSharedAiManageListSkill = "/api.shared.ai.SharedAiManage/ListSkill"
 const OperationSharedAiManageListSkillVersion = "/api.shared.ai.SharedAiManage/ListSkillVersion"
@@ -350,8 +349,6 @@ type SharedAiManageHTTPServer interface {
 	ListMetadataSchema(context.Context, *ListMetadataSchemaRequest) (*MetadataSchemaListReply, error)
 	// ListModelVersion 获取模型版本列表
 	ListModelVersion(context.Context, *ListModelVersionRequest) (*ModelVersionListReply, error)
-	// ListOntologyAgentBinding 获取本体智能体绑定列表
-	ListOntologyAgentBinding(context.Context, *ListOntologyAgentBindingRequest) (*OntologyAgentBindingListReply, error)
 	// ListProviderVersion 获取供应商版本列表
 	ListProviderVersion(context.Context, *ListProviderVersionRequest) (*ProviderVersionListReply, error)
 	// ListSkill 获取AI技能列表
@@ -473,7 +470,6 @@ func RegisterSharedAiManageHTTPServer(s *http.Server, srv SharedAiManageHTTPServ
 	r.Handle("POST", "/api/shared/ai/manage/modelVersion/list", _SharedAiManage_ListModelVersion0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/shared/ai/manage/ontologyAgentBinding/detail", _SharedAiManage_DetailOntologyAgentBinding0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/ontologyAgentBinding/del", _SharedAiManage_DelOntologyAgentBinding0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/ai/manage/ontologyAgentBinding/list", _SharedAiManage_ListOntologyAgentBinding0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/ontologyAgentBinding/enable", _SharedAiManage_EnableOntologyAgentBinding0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/ontologyAgentBinding/disable", _SharedAiManage_DisableOntologyAgentBinding0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/provider/restore", _SharedAiManage_RestoreProvider0_HTTP_Handler(srv))
@@ -2020,25 +2016,6 @@ func _SharedAiManage_DelOntologyAgentBinding0_HTTP_Handler(srv SharedAiManageHTT
 	}
 }
 
-func _SharedAiManage_ListOntologyAgentBinding0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListOntologyAgentBindingRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedAiManageListOntologyAgentBinding)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListOntologyAgentBinding(ctx, req.(*ListOntologyAgentBindingRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*OntologyAgentBindingListReply)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _SharedAiManage_EnableOntologyAgentBinding0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in MultiOntologyAgentBindingRequest
@@ -3063,8 +3040,6 @@ type SharedAiManageHTTPClient interface {
 	ListMetadataSchema(ctx context.Context, req *ListMetadataSchemaRequest, opts ...http.CallOption) (rsp *MetadataSchemaListReply, err error)
 	// ListModelVersion 获取模型版本列表
 	ListModelVersion(ctx context.Context, req *ListModelVersionRequest, opts ...http.CallOption) (rsp *ModelVersionListReply, err error)
-	// ListOntologyAgentBinding 获取本体智能体绑定列表
-	ListOntologyAgentBinding(ctx context.Context, req *ListOntologyAgentBindingRequest, opts ...http.CallOption) (rsp *OntologyAgentBindingListReply, err error)
 	// ListProviderVersion 获取供应商版本列表
 	ListProviderVersion(ctx context.Context, req *ListProviderVersionRequest, opts ...http.CallOption) (rsp *ProviderVersionListReply, err error)
 	// ListSkill 获取AI技能列表
@@ -4939,24 +4914,6 @@ func (c *SharedAiManageHTTPClientImpl) ListModelVersion(ctx context.Context, in 
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedAiManageListModelVersion),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// ListOntologyAgentBinding 获取本体智能体绑定列表
-func (c *SharedAiManageHTTPClientImpl) ListOntologyAgentBinding(ctx context.Context, in *ListOntologyAgentBindingRequest, opts ...http.CallOption) (*OntologyAgentBindingListReply, error) {
-	var out OntologyAgentBindingListReply
-	pattern := "/api/shared/ai/manage/ontologyAgentBinding/list"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedAiManageListOntologyAgentBinding),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
