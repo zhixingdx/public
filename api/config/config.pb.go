@@ -45,7 +45,11 @@ type Config struct {
 	// 门户/用户认证配置
 	PortalAuth *Auth `protobuf:"bytes,14,opt,name=portalAuth,proto3" json:"portalAuth,omitempty"`
 	// 内部 gRPC 出站客户端工作负载证书配置；未配置时走受信内网明文连接
-	GrpcClientTLS *ClientTLS       `protobuf:"bytes,17,opt,name=grpcClientTLS,proto3" json:"grpcClientTLS,omitempty"`
+	GrpcClientTLS *ClientTLS `protobuf:"bytes,17,opt,name=grpcClientTLS,proto3" json:"grpcClientTLS,omitempty"`
+	// 租户有效期只挂载在显式接入的 HTTP 入口，订阅服务地址取 services.base-subscription。
+	TenantValidity *TenantValidity `protobuf:"bytes,18,opt,name=tenantValidity,proto3" json:"tenantValidity,omitempty"`
+	// 部署项目标识，由 Docker 或 Helm 统一注入。同一项目的调用方和订阅服务必须一致。
+	Project       string           `protobuf:"bytes,19,opt,name=project,proto3" json:"project,omitempty"`
 	Extra         *structpb.Struct `protobuf:"bytes,20,opt,name=extra,proto3" json:"extra,omitempty"` // 扩展配置
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -193,9 +197,117 @@ func (x *Config) GetGrpcClientTLS() *ClientTLS {
 	return nil
 }
 
+func (x *Config) GetTenantValidity() *TenantValidity {
+	if x != nil {
+		return x.TenantValidity
+	}
+	return nil
+}
+
+func (x *Config) GetProject() string {
+	if x != nil {
+		return x.Project
+	}
+	return ""
+}
+
 func (x *Config) GetExtra() *structpb.Struct {
 	if x != nil {
 		return x.Extra
+	}
+	return nil
+}
+
+// 租户服务期限校验。由业务服务在各 HTTP 入口显式接入，豁免操作在代码中声明。
+type TenantValidity struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 默认启用。仅在显式接入的业务 HTTP 入口生效，平台 IAM 或精简部署可显式关闭。
+	Disabled bool `protobuf:"varint,1,opt,name=disabled,proto3" json:"disabled,omitempty"`
+	// 默认关闭。开启后抽样核实并限频记录拒绝原因，不拦截业务、不下发凭证。
+	ObserveOnly bool `protobuf:"varint,2,opt,name=observeOnly,proto3" json:"observeOnly,omitempty"`
+	// 缺省或 local 使用进程内状态。header 和 cookie 使用无状态 JWT，每次请求完整验签。
+	// header 通过 X-Tenant-Validity 收发，cookie 使用租户专属安全 Cookie，须配合 HTTPS。
+	Mode string `protobuf:"bytes,3,opt,name=mode,proto3" json:"mode,omitempty"`
+	// 普通 HTTP 期限，单位秒。0 或未配置时取 600，最大 600。
+	// 本地模式在此基础上随机浮动 ±10%（取整秒）。两种模式都不超过实际服务截止，设备独立为 5 秒。
+	TtlSeconds uint32 `protobuf:"varint,4,opt,name=ttlSeconds,proto3" json:"ttlSeconds,omitempty"`
+	// JWT 凭据。业务服务使用验签公钥（轮换时可多把），仅 base-subscription 使用签发私钥。
+	// 各自与同一份独立范围密钥组合成 PEM，通过受保护配置、env:// 或 file:// 注入。
+	Key string `protobuf:"bytes,5,opt,name=key,proto3" json:"key,omitempty"`
+	// 仅 base-subscription 使用。仅允许清单内的服务核实期限或请求签发，空清单不提供内部核验。
+	AllowedIssuers []string `protobuf:"bytes,6,rep,name=allowedIssuers,proto3" json:"allowedIssuers,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *TenantValidity) Reset() {
+	*x = TenantValidity{}
+	mi := &file_config_config_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TenantValidity) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TenantValidity) ProtoMessage() {}
+
+func (x *TenantValidity) ProtoReflect() protoreflect.Message {
+	mi := &file_config_config_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TenantValidity.ProtoReflect.Descriptor instead.
+func (*TenantValidity) Descriptor() ([]byte, []int) {
+	return file_config_config_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *TenantValidity) GetDisabled() bool {
+	if x != nil {
+		return x.Disabled
+	}
+	return false
+}
+
+func (x *TenantValidity) GetObserveOnly() bool {
+	if x != nil {
+		return x.ObserveOnly
+	}
+	return false
+}
+
+func (x *TenantValidity) GetMode() string {
+	if x != nil {
+		return x.Mode
+	}
+	return ""
+}
+
+func (x *TenantValidity) GetTtlSeconds() uint32 {
+	if x != nil {
+		return x.TtlSeconds
+	}
+	return 0
+}
+
+func (x *TenantValidity) GetKey() string {
+	if x != nil {
+		return x.Key
+	}
+	return ""
+}
+
+func (x *TenantValidity) GetAllowedIssuers() []string {
+	if x != nil {
+		return x.AllowedIssuers
 	}
 	return nil
 }
@@ -236,7 +348,7 @@ type Server struct {
 
 func (x *Server) Reset() {
 	*x = Server{}
-	mi := &file_config_config_proto_msgTypes[1]
+	mi := &file_config_config_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -248,7 +360,7 @@ func (x *Server) String() string {
 func (*Server) ProtoMessage() {}
 
 func (x *Server) ProtoReflect() protoreflect.Message {
-	mi := &file_config_config_proto_msgTypes[1]
+	mi := &file_config_config_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -261,7 +373,7 @@ func (x *Server) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Server.ProtoReflect.Descriptor instead.
 func (*Server) Descriptor() ([]byte, []int) {
-	return file_config_config_proto_rawDescGZIP(), []int{1}
+	return file_config_config_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *Server) GetId() string {
@@ -374,7 +486,7 @@ type ServerItem struct {
 
 func (x *ServerItem) Reset() {
 	*x = ServerItem{}
-	mi := &file_config_config_proto_msgTypes[2]
+	mi := &file_config_config_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -386,7 +498,7 @@ func (x *ServerItem) String() string {
 func (*ServerItem) ProtoMessage() {}
 
 func (x *ServerItem) ProtoReflect() protoreflect.Message {
-	mi := &file_config_config_proto_msgTypes[2]
+	mi := &file_config_config_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -399,7 +511,7 @@ func (x *ServerItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ServerItem.ProtoReflect.Descriptor instead.
 func (*ServerItem) Descriptor() ([]byte, []int) {
-	return file_config_config_proto_rawDescGZIP(), []int{2}
+	return file_config_config_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *ServerItem) GetNetwork() string {
@@ -511,7 +623,7 @@ type MutualTLS struct {
 
 func (x *MutualTLS) Reset() {
 	*x = MutualTLS{}
-	mi := &file_config_config_proto_msgTypes[3]
+	mi := &file_config_config_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -523,7 +635,7 @@ func (x *MutualTLS) String() string {
 func (*MutualTLS) ProtoMessage() {}
 
 func (x *MutualTLS) ProtoReflect() protoreflect.Message {
-	mi := &file_config_config_proto_msgTypes[3]
+	mi := &file_config_config_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -536,7 +648,7 @@ func (x *MutualTLS) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MutualTLS.ProtoReflect.Descriptor instead.
 func (*MutualTLS) Descriptor() ([]byte, []int) {
-	return file_config_config_proto_rawDescGZIP(), []int{3}
+	return file_config_config_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *MutualTLS) GetCertFile() string {
@@ -573,7 +685,7 @@ type ClientTLS struct {
 
 func (x *ClientTLS) Reset() {
 	*x = ClientTLS{}
-	mi := &file_config_config_proto_msgTypes[4]
+	mi := &file_config_config_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -585,7 +697,7 @@ func (x *ClientTLS) String() string {
 func (*ClientTLS) ProtoMessage() {}
 
 func (x *ClientTLS) ProtoReflect() protoreflect.Message {
-	mi := &file_config_config_proto_msgTypes[4]
+	mi := &file_config_config_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -598,7 +710,7 @@ func (x *ClientTLS) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClientTLS.ProtoReflect.Descriptor instead.
 func (*ClientTLS) Descriptor() ([]byte, []int) {
-	return file_config_config_proto_rawDescGZIP(), []int{4}
+	return file_config_config_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *ClientTLS) GetCertFile() string {
@@ -655,7 +767,7 @@ type Data struct {
 
 func (x *Data) Reset() {
 	*x = Data{}
-	mi := &file_config_config_proto_msgTypes[5]
+	mi := &file_config_config_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -667,7 +779,7 @@ func (x *Data) String() string {
 func (*Data) ProtoMessage() {}
 
 func (x *Data) ProtoReflect() protoreflect.Message {
-	mi := &file_config_config_proto_msgTypes[5]
+	mi := &file_config_config_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -680,7 +792,7 @@ func (x *Data) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Data.ProtoReflect.Descriptor instead.
 func (*Data) Descriptor() ([]byte, []int) {
-	return file_config_config_proto_rawDescGZIP(), []int{5}
+	return file_config_config_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *Data) GetDatabase() *Database {
@@ -759,7 +871,7 @@ type ObjectStoreConf struct {
 
 func (x *ObjectStoreConf) Reset() {
 	*x = ObjectStoreConf{}
-	mi := &file_config_config_proto_msgTypes[6]
+	mi := &file_config_config_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -771,7 +883,7 @@ func (x *ObjectStoreConf) String() string {
 func (*ObjectStoreConf) ProtoMessage() {}
 
 func (x *ObjectStoreConf) ProtoReflect() protoreflect.Message {
-	mi := &file_config_config_proto_msgTypes[6]
+	mi := &file_config_config_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -784,7 +896,7 @@ func (x *ObjectStoreConf) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ObjectStoreConf.ProtoReflect.Descriptor instead.
 func (*ObjectStoreConf) Descriptor() ([]byte, []int) {
-	return file_config_config_proto_rawDescGZIP(), []int{6}
+	return file_config_config_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *ObjectStoreConf) GetProvider() string {
@@ -883,7 +995,7 @@ type S3PresignConf struct {
 
 func (x *S3PresignConf) Reset() {
 	*x = S3PresignConf{}
-	mi := &file_config_config_proto_msgTypes[7]
+	mi := &file_config_config_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -895,7 +1007,7 @@ func (x *S3PresignConf) String() string {
 func (*S3PresignConf) ProtoMessage() {}
 
 func (x *S3PresignConf) ProtoReflect() protoreflect.Message {
-	mi := &file_config_config_proto_msgTypes[7]
+	mi := &file_config_config_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -908,7 +1020,7 @@ func (x *S3PresignConf) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use S3PresignConf.ProtoReflect.Descriptor instead.
 func (*S3PresignConf) Descriptor() ([]byte, []int) {
-	return file_config_config_proto_rawDescGZIP(), []int{7}
+	return file_config_config_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *S3PresignConf) GetMatchPrefixes() []string {
@@ -951,7 +1063,7 @@ type Database struct {
 
 func (x *Database) Reset() {
 	*x = Database{}
-	mi := &file_config_config_proto_msgTypes[8]
+	mi := &file_config_config_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -963,7 +1075,7 @@ func (x *Database) String() string {
 func (*Database) ProtoMessage() {}
 
 func (x *Database) ProtoReflect() protoreflect.Message {
-	mi := &file_config_config_proto_msgTypes[8]
+	mi := &file_config_config_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -976,7 +1088,7 @@ func (x *Database) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Database.ProtoReflect.Descriptor instead.
 func (*Database) Descriptor() ([]byte, []int) {
-	return file_config_config_proto_rawDescGZIP(), []int{8}
+	return file_config_config_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *Database) GetDriver() string {
@@ -1046,7 +1158,7 @@ type Redis struct {
 
 func (x *Redis) Reset() {
 	*x = Redis{}
-	mi := &file_config_config_proto_msgTypes[9]
+	mi := &file_config_config_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1058,7 +1170,7 @@ func (x *Redis) String() string {
 func (*Redis) ProtoMessage() {}
 
 func (x *Redis) ProtoReflect() protoreflect.Message {
-	mi := &file_config_config_proto_msgTypes[9]
+	mi := &file_config_config_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1071,7 +1183,7 @@ func (x *Redis) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Redis.ProtoReflect.Descriptor instead.
 func (*Redis) Descriptor() ([]byte, []int) {
-	return file_config_config_proto_rawDescGZIP(), []int{9}
+	return file_config_config_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *Redis) GetAddr() string {
@@ -1149,7 +1261,7 @@ type Cache struct {
 
 func (x *Cache) Reset() {
 	*x = Cache{}
-	mi := &file_config_config_proto_msgTypes[10]
+	mi := &file_config_config_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1161,7 +1273,7 @@ func (x *Cache) String() string {
 func (*Cache) ProtoMessage() {}
 
 func (x *Cache) ProtoReflect() protoreflect.Message {
-	mi := &file_config_config_proto_msgTypes[10]
+	mi := &file_config_config_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1174,7 +1286,7 @@ func (x *Cache) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Cache.ProtoReflect.Descriptor instead.
 func (*Cache) Descriptor() ([]byte, []int) {
-	return file_config_config_proto_rawDescGZIP(), []int{10}
+	return file_config_config_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *Cache) GetPrefix() string {
@@ -1223,7 +1335,7 @@ type Search struct {
 
 func (x *Search) Reset() {
 	*x = Search{}
-	mi := &file_config_config_proto_msgTypes[11]
+	mi := &file_config_config_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1235,7 +1347,7 @@ func (x *Search) String() string {
 func (*Search) ProtoMessage() {}
 
 func (x *Search) ProtoReflect() protoreflect.Message {
-	mi := &file_config_config_proto_msgTypes[11]
+	mi := &file_config_config_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1248,7 +1360,7 @@ func (x *Search) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Search.ProtoReflect.Descriptor instead.
 func (*Search) Descriptor() ([]byte, []int) {
-	return file_config_config_proto_rawDescGZIP(), []int{11}
+	return file_config_config_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *Search) GetAddr() string {
@@ -1318,7 +1430,7 @@ type MQ struct {
 
 func (x *MQ) Reset() {
 	*x = MQ{}
-	mi := &file_config_config_proto_msgTypes[12]
+	mi := &file_config_config_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1330,7 +1442,7 @@ func (x *MQ) String() string {
 func (*MQ) ProtoMessage() {}
 
 func (x *MQ) ProtoReflect() protoreflect.Message {
-	mi := &file_config_config_proto_msgTypes[12]
+	mi := &file_config_config_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1343,7 +1455,7 @@ func (x *MQ) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MQ.ProtoReflect.Descriptor instead.
 func (*MQ) Descriptor() ([]byte, []int) {
-	return file_config_config_proto_rawDescGZIP(), []int{12}
+	return file_config_config_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *MQ) GetPulsar() *Pulsar {
@@ -1379,7 +1491,7 @@ type Pulsar struct {
 
 func (x *Pulsar) Reset() {
 	*x = Pulsar{}
-	mi := &file_config_config_proto_msgTypes[13]
+	mi := &file_config_config_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1391,7 +1503,7 @@ func (x *Pulsar) String() string {
 func (*Pulsar) ProtoMessage() {}
 
 func (x *Pulsar) ProtoReflect() protoreflect.Message {
-	mi := &file_config_config_proto_msgTypes[13]
+	mi := &file_config_config_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1404,7 +1516,7 @@ func (x *Pulsar) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Pulsar.ProtoReflect.Descriptor instead.
 func (*Pulsar) Descriptor() ([]byte, []int) {
-	return file_config_config_proto_rawDescGZIP(), []int{13}
+	return file_config_config_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *Pulsar) GetUrl() string {
@@ -1450,7 +1562,7 @@ type Consumer struct {
 
 func (x *Consumer) Reset() {
 	*x = Consumer{}
-	mi := &file_config_config_proto_msgTypes[14]
+	mi := &file_config_config_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1462,7 +1574,7 @@ func (x *Consumer) String() string {
 func (*Consumer) ProtoMessage() {}
 
 func (x *Consumer) ProtoReflect() protoreflect.Message {
-	mi := &file_config_config_proto_msgTypes[14]
+	mi := &file_config_config_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1475,7 +1587,7 @@ func (x *Consumer) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Consumer.ProtoReflect.Descriptor instead.
 func (*Consumer) Descriptor() ([]byte, []int) {
-	return file_config_config_proto_rawDescGZIP(), []int{14}
+	return file_config_config_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *Consumer) GetChannelNum() int32 {
@@ -1537,7 +1649,7 @@ type Producer struct {
 
 func (x *Producer) Reset() {
 	*x = Producer{}
-	mi := &file_config_config_proto_msgTypes[15]
+	mi := &file_config_config_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1549,7 +1661,7 @@ func (x *Producer) String() string {
 func (*Producer) ProtoMessage() {}
 
 func (x *Producer) ProtoReflect() protoreflect.Message {
-	mi := &file_config_config_proto_msgTypes[15]
+	mi := &file_config_config_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1562,7 +1674,7 @@ func (x *Producer) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Producer.ProtoReflect.Descriptor instead.
 func (*Producer) Descriptor() ([]byte, []int) {
-	return file_config_config_proto_rawDescGZIP(), []int{15}
+	return file_config_config_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *Producer) GetTopic() string {
@@ -1612,7 +1724,7 @@ type Logger struct {
 
 func (x *Logger) Reset() {
 	*x = Logger{}
-	mi := &file_config_config_proto_msgTypes[16]
+	mi := &file_config_config_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1624,7 +1736,7 @@ func (x *Logger) String() string {
 func (*Logger) ProtoMessage() {}
 
 func (x *Logger) ProtoReflect() protoreflect.Message {
-	mi := &file_config_config_proto_msgTypes[16]
+	mi := &file_config_config_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1637,7 +1749,7 @@ func (x *Logger) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Logger.ProtoReflect.Descriptor instead.
 func (*Logger) Descriptor() ([]byte, []int) {
-	return file_config_config_proto_rawDescGZIP(), []int{16}
+	return file_config_config_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *Logger) GetProvider() string {
@@ -1760,7 +1872,7 @@ type Trace struct {
 
 func (x *Trace) Reset() {
 	*x = Trace{}
-	mi := &file_config_config_proto_msgTypes[17]
+	mi := &file_config_config_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1772,7 +1884,7 @@ func (x *Trace) String() string {
 func (*Trace) ProtoMessage() {}
 
 func (x *Trace) ProtoReflect() protoreflect.Message {
-	mi := &file_config_config_proto_msgTypes[17]
+	mi := &file_config_config_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1785,7 +1897,7 @@ func (x *Trace) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Trace.ProtoReflect.Descriptor instead.
 func (*Trace) Descriptor() ([]byte, []int) {
-	return file_config_config_proto_rawDescGZIP(), []int{17}
+	return file_config_config_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *Trace) GetEndpoint() string {
@@ -1848,7 +1960,7 @@ type TraceAuth struct {
 
 func (x *TraceAuth) Reset() {
 	*x = TraceAuth{}
-	mi := &file_config_config_proto_msgTypes[18]
+	mi := &file_config_config_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1860,7 +1972,7 @@ func (x *TraceAuth) String() string {
 func (*TraceAuth) ProtoMessage() {}
 
 func (x *TraceAuth) ProtoReflect() protoreflect.Message {
-	mi := &file_config_config_proto_msgTypes[18]
+	mi := &file_config_config_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1873,7 +1985,7 @@ func (x *TraceAuth) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TraceAuth.ProtoReflect.Descriptor instead.
 func (*TraceAuth) Descriptor() ([]byte, []int) {
-	return file_config_config_proto_rawDescGZIP(), []int{18}
+	return file_config_config_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *TraceAuth) GetToken() string {
@@ -1921,7 +2033,7 @@ type Metrics struct {
 
 func (x *Metrics) Reset() {
 	*x = Metrics{}
-	mi := &file_config_config_proto_msgTypes[19]
+	mi := &file_config_config_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1933,7 +2045,7 @@ func (x *Metrics) String() string {
 func (*Metrics) ProtoMessage() {}
 
 func (x *Metrics) ProtoReflect() protoreflect.Message {
-	mi := &file_config_config_proto_msgTypes[19]
+	mi := &file_config_config_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1946,7 +2058,7 @@ func (x *Metrics) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Metrics.ProtoReflect.Descriptor instead.
 func (*Metrics) Descriptor() ([]byte, []int) {
-	return file_config_config_proto_rawDescGZIP(), []int{19}
+	return file_config_config_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *Metrics) GetEndpoint() string {
@@ -2031,7 +2143,7 @@ type Upload struct {
 
 func (x *Upload) Reset() {
 	*x = Upload{}
-	mi := &file_config_config_proto_msgTypes[20]
+	mi := &file_config_config_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2043,7 +2155,7 @@ func (x *Upload) String() string {
 func (*Upload) ProtoMessage() {}
 
 func (x *Upload) ProtoReflect() protoreflect.Message {
-	mi := &file_config_config_proto_msgTypes[20]
+	mi := &file_config_config_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2056,7 +2168,7 @@ func (x *Upload) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Upload.ProtoReflect.Descriptor instead.
 func (*Upload) Descriptor() ([]byte, []int) {
-	return file_config_config_proto_rawDescGZIP(), []int{20}
+	return file_config_config_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *Upload) GetUrl() string {
@@ -2098,7 +2210,7 @@ type Lang struct {
 
 func (x *Lang) Reset() {
 	*x = Lang{}
-	mi := &file_config_config_proto_msgTypes[21]
+	mi := &file_config_config_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2110,7 +2222,7 @@ func (x *Lang) String() string {
 func (*Lang) ProtoMessage() {}
 
 func (x *Lang) ProtoReflect() protoreflect.Message {
-	mi := &file_config_config_proto_msgTypes[21]
+	mi := &file_config_config_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2123,7 +2235,7 @@ func (x *Lang) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Lang.ProtoReflect.Descriptor instead.
 func (*Lang) Descriptor() ([]byte, []int) {
-	return file_config_config_proto_rawDescGZIP(), []int{21}
+	return file_config_config_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *Lang) GetMessages() []*LangMessage {
@@ -2159,7 +2271,7 @@ type LangMessage struct {
 
 func (x *LangMessage) Reset() {
 	*x = LangMessage{}
-	mi := &file_config_config_proto_msgTypes[22]
+	mi := &file_config_config_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2171,7 +2283,7 @@ func (x *LangMessage) String() string {
 func (*LangMessage) ProtoMessage() {}
 
 func (x *LangMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_config_config_proto_msgTypes[22]
+	mi := &file_config_config_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2184,7 +2296,7 @@ func (x *LangMessage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LangMessage.ProtoReflect.Descriptor instead.
 func (*LangMessage) Descriptor() ([]byte, []int) {
-	return file_config_config_proto_rawDescGZIP(), []int{22}
+	return file_config_config_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *LangMessage) GetId() string {
@@ -2273,7 +2385,7 @@ type DictData struct {
 
 func (x *DictData) Reset() {
 	*x = DictData{}
-	mi := &file_config_config_proto_msgTypes[23]
+	mi := &file_config_config_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2285,7 +2397,7 @@ func (x *DictData) String() string {
 func (*DictData) ProtoMessage() {}
 
 func (x *DictData) ProtoReflect() protoreflect.Message {
-	mi := &file_config_config_proto_msgTypes[23]
+	mi := &file_config_config_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2298,7 +2410,7 @@ func (x *DictData) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DictData.ProtoReflect.Descriptor instead.
 func (*DictData) Descriptor() ([]byte, []int) {
-	return file_config_config_proto_rawDescGZIP(), []int{23}
+	return file_config_config_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *DictData) GetData() map[string]string {
@@ -2322,7 +2434,7 @@ type Workflow struct {
 
 func (x *Workflow) Reset() {
 	*x = Workflow{}
-	mi := &file_config_config_proto_msgTypes[24]
+	mi := &file_config_config_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2334,7 +2446,7 @@ func (x *Workflow) String() string {
 func (*Workflow) ProtoMessage() {}
 
 func (x *Workflow) ProtoReflect() protoreflect.Message {
-	mi := &file_config_config_proto_msgTypes[24]
+	mi := &file_config_config_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2347,7 +2459,7 @@ func (x *Workflow) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Workflow.ProtoReflect.Descriptor instead.
 func (*Workflow) Descriptor() ([]byte, []int) {
-	return file_config_config_proto_rawDescGZIP(), []int{24}
+	return file_config_config_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *Workflow) GetHostPort() string {
@@ -2422,7 +2534,7 @@ type Worker struct {
 
 func (x *Worker) Reset() {
 	*x = Worker{}
-	mi := &file_config_config_proto_msgTypes[25]
+	mi := &file_config_config_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2434,7 +2546,7 @@ func (x *Worker) String() string {
 func (*Worker) ProtoMessage() {}
 
 func (x *Worker) ProtoReflect() protoreflect.Message {
-	mi := &file_config_config_proto_msgTypes[25]
+	mi := &file_config_config_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2447,7 +2559,7 @@ func (x *Worker) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Worker.ProtoReflect.Descriptor instead.
 func (*Worker) Descriptor() ([]byte, []int) {
-	return file_config_config_proto_rawDescGZIP(), []int{25}
+	return file_config_config_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *Worker) GetMaxConcurrentActivityExecutionSize() int32 {
@@ -2633,7 +2745,7 @@ type Auth struct {
 
 func (x *Auth) Reset() {
 	*x = Auth{}
-	mi := &file_config_config_proto_msgTypes[26]
+	mi := &file_config_config_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2645,7 +2757,7 @@ func (x *Auth) String() string {
 func (*Auth) ProtoMessage() {}
 
 func (x *Auth) ProtoReflect() protoreflect.Message {
-	mi := &file_config_config_proto_msgTypes[26]
+	mi := &file_config_config_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2658,7 +2770,7 @@ func (x *Auth) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Auth.ProtoReflect.Descriptor instead.
 func (*Auth) Descriptor() ([]byte, []int) {
-	return file_config_config_proto_rawDescGZIP(), []int{26}
+	return file_config_config_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *Auth) GetType() string {
@@ -2693,7 +2805,7 @@ type Consumer_DLQ struct {
 
 func (x *Consumer_DLQ) Reset() {
 	*x = Consumer_DLQ{}
-	mi := &file_config_config_proto_msgTypes[33]
+	mi := &file_config_config_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2705,7 +2817,7 @@ func (x *Consumer_DLQ) String() string {
 func (*Consumer_DLQ) ProtoMessage() {}
 
 func (x *Consumer_DLQ) ProtoReflect() protoreflect.Message {
-	mi := &file_config_config_proto_msgTypes[33]
+	mi := &file_config_config_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2718,7 +2830,7 @@ func (x *Consumer_DLQ) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Consumer_DLQ.ProtoReflect.Descriptor instead.
 func (*Consumer_DLQ) Descriptor() ([]byte, []int) {
-	return file_config_config_proto_rawDescGZIP(), []int{14, 0}
+	return file_config_config_proto_rawDescGZIP(), []int{15, 0}
 }
 
 func (x *Consumer_DLQ) GetMaxDeliveries() uint32 {
@@ -2747,7 +2859,7 @@ var File_config_config_proto protoreflect.FileDescriptor
 const file_config_config_proto_rawDesc = "" +
 	"\n" +
 	"\x13config/config.proto\x12\n" +
-	"api.config\x1a\x1egoogle/protobuf/duration.proto\x1a\x1cgoogle/protobuf/struct.proto\"\x8d\b\n" +
+	"api.config\x1a\x1egoogle/protobuf/duration.proto\x1a\x1cgoogle/protobuf/struct.proto\"\xeb\b\n" +
 	"\x06Config\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12*\n" +
 	"\x06server\x18\x02 \x01(\v2\x12.api.config.ServerR\x06server\x12$\n" +
@@ -2769,7 +2881,9 @@ const file_config_config_proto_rawDesc = "" +
 	"\n" +
 	"portalAuth\x18\x0e \x01(\v2\x10.api.config.AuthR\n" +
 	"portalAuth\x12;\n" +
-	"\rgrpcClientTLS\x18\x11 \x01(\v2\x15.api.config.ClientTLSR\rgrpcClientTLS\x12-\n" +
+	"\rgrpcClientTLS\x18\x11 \x01(\v2\x15.api.config.ClientTLSR\rgrpcClientTLS\x12B\n" +
+	"\x0etenantValidity\x18\x12 \x01(\v2\x1a.api.config.TenantValidityR\x0etenantValidity\x12\x18\n" +
+	"\aproject\x18\x13 \x01(\tR\aproject\x12-\n" +
 	"\x05extra\x18\x14 \x01(\v2\x17.google.protobuf.StructR\x05extra\x1a;\n" +
 	"\rServicesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
@@ -2779,7 +2893,16 @@ const file_config_config_proto_rawDesc = "" +
 	"\x05value\x18\x02 \x01(\v2\x10.api.config.LangR\x05value:\x028\x01\x1aP\n" +
 	"\x10CommonLangsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12&\n" +
-	"\x05value\x18\x02 \x01(\v2\x10.api.config.LangR\x05value:\x028\x01J\x04\b\x10\x10\x11\"\x90\x03\n" +
+	"\x05value\x18\x02 \x01(\v2\x10.api.config.LangR\x05value:\x028\x01J\x04\b\x10\x10\x11\"\xbc\x01\n" +
+	"\x0eTenantValidity\x12\x1a\n" +
+	"\bdisabled\x18\x01 \x01(\bR\bdisabled\x12 \n" +
+	"\vobserveOnly\x18\x02 \x01(\bR\vobserveOnly\x12\x12\n" +
+	"\x04mode\x18\x03 \x01(\tR\x04mode\x12\x1e\n" +
+	"\n" +
+	"ttlSeconds\x18\x04 \x01(\rR\n" +
+	"ttlSeconds\x12\x10\n" +
+	"\x03key\x18\x05 \x01(\tR\x03key\x12&\n" +
+	"\x0eallowedIssuers\x18\x06 \x03(\tR\x0eallowedIssuers\"\x90\x03\n" +
 	"\x06Server\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x18\n" +
@@ -3065,109 +3188,111 @@ func file_config_config_proto_rawDescGZIP() []byte {
 	return file_config_config_proto_rawDescData
 }
 
-var file_config_config_proto_msgTypes = make([]protoimpl.MessageInfo, 41)
+var file_config_config_proto_msgTypes = make([]protoimpl.MessageInfo, 42)
 var file_config_config_proto_goTypes = []any{
 	(*Config)(nil),              // 0: api.config.Config
-	(*Server)(nil),              // 1: api.config.Server
-	(*ServerItem)(nil),          // 2: api.config.ServerItem
-	(*MutualTLS)(nil),           // 3: api.config.MutualTLS
-	(*ClientTLS)(nil),           // 4: api.config.ClientTLS
-	(*Data)(nil),                // 5: api.config.Data
-	(*ObjectStoreConf)(nil),     // 6: api.config.ObjectStoreConf
-	(*S3PresignConf)(nil),       // 7: api.config.S3PresignConf
-	(*Database)(nil),            // 8: api.config.Database
-	(*Redis)(nil),               // 9: api.config.Redis
-	(*Cache)(nil),               // 10: api.config.Cache
-	(*Search)(nil),              // 11: api.config.Search
-	(*MQ)(nil),                  // 12: api.config.MQ
-	(*Pulsar)(nil),              // 13: api.config.Pulsar
-	(*Consumer)(nil),            // 14: api.config.Consumer
-	(*Producer)(nil),            // 15: api.config.Producer
-	(*Logger)(nil),              // 16: api.config.Logger
-	(*Trace)(nil),               // 17: api.config.Trace
-	(*TraceAuth)(nil),           // 18: api.config.TraceAuth
-	(*Metrics)(nil),             // 19: api.config.Metrics
-	(*Upload)(nil),              // 20: api.config.Upload
-	(*Lang)(nil),                // 21: api.config.Lang
-	(*LangMessage)(nil),         // 22: api.config.LangMessage
-	(*DictData)(nil),            // 23: api.config.DictData
-	(*Workflow)(nil),            // 24: api.config.Workflow
-	(*Worker)(nil),              // 25: api.config.Worker
-	(*Auth)(nil),                // 26: api.config.Auth
-	nil,                         // 27: api.config.Config.ServicesEntry
-	nil,                         // 28: api.config.Config.LanguagesEntry
-	nil,                         // 29: api.config.Config.CommonLangsEntry
-	nil,                         // 30: api.config.ClientTLS.ServerNamesEntry
-	nil,                         // 31: api.config.MQ.ConsumersEntry
-	nil,                         // 32: api.config.MQ.ProducersEntry
-	(*Consumer_DLQ)(nil),        // 33: api.config.Consumer.DLQ
-	nil,                         // 34: api.config.Logger.HeadersEntry
-	nil,                         // 35: api.config.Trace.HeadersEntry
-	nil,                         // 36: api.config.Metrics.LabelsEntry
-	nil,                         // 37: api.config.Metrics.HeadersEntry
-	nil,                         // 38: api.config.Lang.DictEntry
-	nil,                         // 39: api.config.DictData.DataEntry
-	nil,                         // 40: api.config.Workflow.WorkersEntry
-	(*structpb.Struct)(nil),     // 41: google.protobuf.Struct
-	(*durationpb.Duration)(nil), // 42: google.protobuf.Duration
+	(*TenantValidity)(nil),      // 1: api.config.TenantValidity
+	(*Server)(nil),              // 2: api.config.Server
+	(*ServerItem)(nil),          // 3: api.config.ServerItem
+	(*MutualTLS)(nil),           // 4: api.config.MutualTLS
+	(*ClientTLS)(nil),           // 5: api.config.ClientTLS
+	(*Data)(nil),                // 6: api.config.Data
+	(*ObjectStoreConf)(nil),     // 7: api.config.ObjectStoreConf
+	(*S3PresignConf)(nil),       // 8: api.config.S3PresignConf
+	(*Database)(nil),            // 9: api.config.Database
+	(*Redis)(nil),               // 10: api.config.Redis
+	(*Cache)(nil),               // 11: api.config.Cache
+	(*Search)(nil),              // 12: api.config.Search
+	(*MQ)(nil),                  // 13: api.config.MQ
+	(*Pulsar)(nil),              // 14: api.config.Pulsar
+	(*Consumer)(nil),            // 15: api.config.Consumer
+	(*Producer)(nil),            // 16: api.config.Producer
+	(*Logger)(nil),              // 17: api.config.Logger
+	(*Trace)(nil),               // 18: api.config.Trace
+	(*TraceAuth)(nil),           // 19: api.config.TraceAuth
+	(*Metrics)(nil),             // 20: api.config.Metrics
+	(*Upload)(nil),              // 21: api.config.Upload
+	(*Lang)(nil),                // 22: api.config.Lang
+	(*LangMessage)(nil),         // 23: api.config.LangMessage
+	(*DictData)(nil),            // 24: api.config.DictData
+	(*Workflow)(nil),            // 25: api.config.Workflow
+	(*Worker)(nil),              // 26: api.config.Worker
+	(*Auth)(nil),                // 27: api.config.Auth
+	nil,                         // 28: api.config.Config.ServicesEntry
+	nil,                         // 29: api.config.Config.LanguagesEntry
+	nil,                         // 30: api.config.Config.CommonLangsEntry
+	nil,                         // 31: api.config.ClientTLS.ServerNamesEntry
+	nil,                         // 32: api.config.MQ.ConsumersEntry
+	nil,                         // 33: api.config.MQ.ProducersEntry
+	(*Consumer_DLQ)(nil),        // 34: api.config.Consumer.DLQ
+	nil,                         // 35: api.config.Logger.HeadersEntry
+	nil,                         // 36: api.config.Trace.HeadersEntry
+	nil,                         // 37: api.config.Metrics.LabelsEntry
+	nil,                         // 38: api.config.Metrics.HeadersEntry
+	nil,                         // 39: api.config.Lang.DictEntry
+	nil,                         // 40: api.config.DictData.DataEntry
+	nil,                         // 41: api.config.Workflow.WorkersEntry
+	(*structpb.Struct)(nil),     // 42: google.protobuf.Struct
+	(*durationpb.Duration)(nil), // 43: google.protobuf.Duration
 }
 var file_config_config_proto_depIdxs = []int32{
-	1,  // 0: api.config.Config.server:type_name -> api.config.Server
-	5,  // 1: api.config.Config.data:type_name -> api.config.Data
-	17, // 2: api.config.Config.trace:type_name -> api.config.Trace
-	19, // 3: api.config.Config.metrics:type_name -> api.config.Metrics
-	12, // 4: api.config.Config.mq:type_name -> api.config.MQ
-	20, // 5: api.config.Config.upload:type_name -> api.config.Upload
-	27, // 6: api.config.Config.services:type_name -> api.config.Config.ServicesEntry
-	16, // 7: api.config.Config.logger:type_name -> api.config.Logger
-	28, // 8: api.config.Config.languages:type_name -> api.config.Config.LanguagesEntry
-	29, // 9: api.config.Config.commonLangs:type_name -> api.config.Config.CommonLangsEntry
-	24, // 10: api.config.Config.workflow:type_name -> api.config.Workflow
-	26, // 11: api.config.Config.manageAuth:type_name -> api.config.Auth
-	26, // 12: api.config.Config.portalAuth:type_name -> api.config.Auth
-	4,  // 13: api.config.Config.grpcClientTLS:type_name -> api.config.ClientTLS
-	41, // 14: api.config.Config.extra:type_name -> google.protobuf.Struct
-	2,  // 15: api.config.Server.grpc:type_name -> api.config.ServerItem
-	2,  // 16: api.config.Server.httpManage:type_name -> api.config.ServerItem
-	2,  // 17: api.config.Server.httpPortal:type_name -> api.config.ServerItem
-	42, // 18: api.config.ServerItem.timeout:type_name -> google.protobuf.Duration
-	3,  // 19: api.config.ServerItem.mtls:type_name -> api.config.MutualTLS
-	30, // 20: api.config.ClientTLS.serverNames:type_name -> api.config.ClientTLS.ServerNamesEntry
-	8,  // 21: api.config.Data.database:type_name -> api.config.Database
-	9,  // 22: api.config.Data.redis:type_name -> api.config.Redis
-	10, // 23: api.config.Data.cache:type_name -> api.config.Cache
-	11, // 24: api.config.Data.search:type_name -> api.config.Search
-	6,  // 25: api.config.Data.objectStore:type_name -> api.config.ObjectStoreConf
-	7,  // 26: api.config.ObjectStoreConf.s3Presign:type_name -> api.config.S3PresignConf
-	42, // 27: api.config.Database.connMaxLifetime:type_name -> google.protobuf.Duration
-	42, // 28: api.config.Database.connMaxIdleTime:type_name -> google.protobuf.Duration
-	42, // 29: api.config.Redis.dial_timeout:type_name -> google.protobuf.Duration
-	42, // 30: api.config.Redis.read_timeout:type_name -> google.protobuf.Duration
-	42, // 31: api.config.Redis.write_timeout:type_name -> google.protobuf.Duration
-	13, // 32: api.config.MQ.pulsar:type_name -> api.config.Pulsar
-	31, // 33: api.config.MQ.consumers:type_name -> api.config.MQ.ConsumersEntry
-	32, // 34: api.config.MQ.producers:type_name -> api.config.MQ.ProducersEntry
-	33, // 35: api.config.Consumer.dlq:type_name -> api.config.Consumer.DLQ
-	34, // 36: api.config.Logger.headers:type_name -> api.config.Logger.HeadersEntry
-	18, // 37: api.config.Trace.auth:type_name -> api.config.TraceAuth
-	35, // 38: api.config.Trace.headers:type_name -> api.config.Trace.HeadersEntry
-	36, // 39: api.config.Metrics.labels:type_name -> api.config.Metrics.LabelsEntry
-	37, // 40: api.config.Metrics.headers:type_name -> api.config.Metrics.HeadersEntry
-	22, // 41: api.config.Lang.messages:type_name -> api.config.LangMessage
-	38, // 42: api.config.Lang.dict:type_name -> api.config.Lang.DictEntry
-	39, // 43: api.config.DictData.data:type_name -> api.config.DictData.DataEntry
-	40, // 44: api.config.Workflow.workers:type_name -> api.config.Workflow.WorkersEntry
-	21, // 45: api.config.Config.LanguagesEntry.value:type_name -> api.config.Lang
-	21, // 46: api.config.Config.CommonLangsEntry.value:type_name -> api.config.Lang
-	14, // 47: api.config.MQ.ConsumersEntry.value:type_name -> api.config.Consumer
-	15, // 48: api.config.MQ.ProducersEntry.value:type_name -> api.config.Producer
-	23, // 49: api.config.Lang.DictEntry.value:type_name -> api.config.DictData
-	25, // 50: api.config.Workflow.WorkersEntry.value:type_name -> api.config.Worker
-	51, // [51:51] is the sub-list for method output_type
-	51, // [51:51] is the sub-list for method input_type
-	51, // [51:51] is the sub-list for extension type_name
-	51, // [51:51] is the sub-list for extension extendee
-	0,  // [0:51] is the sub-list for field type_name
+	2,  // 0: api.config.Config.server:type_name -> api.config.Server
+	6,  // 1: api.config.Config.data:type_name -> api.config.Data
+	18, // 2: api.config.Config.trace:type_name -> api.config.Trace
+	20, // 3: api.config.Config.metrics:type_name -> api.config.Metrics
+	13, // 4: api.config.Config.mq:type_name -> api.config.MQ
+	21, // 5: api.config.Config.upload:type_name -> api.config.Upload
+	28, // 6: api.config.Config.services:type_name -> api.config.Config.ServicesEntry
+	17, // 7: api.config.Config.logger:type_name -> api.config.Logger
+	29, // 8: api.config.Config.languages:type_name -> api.config.Config.LanguagesEntry
+	30, // 9: api.config.Config.commonLangs:type_name -> api.config.Config.CommonLangsEntry
+	25, // 10: api.config.Config.workflow:type_name -> api.config.Workflow
+	27, // 11: api.config.Config.manageAuth:type_name -> api.config.Auth
+	27, // 12: api.config.Config.portalAuth:type_name -> api.config.Auth
+	5,  // 13: api.config.Config.grpcClientTLS:type_name -> api.config.ClientTLS
+	1,  // 14: api.config.Config.tenantValidity:type_name -> api.config.TenantValidity
+	42, // 15: api.config.Config.extra:type_name -> google.protobuf.Struct
+	3,  // 16: api.config.Server.grpc:type_name -> api.config.ServerItem
+	3,  // 17: api.config.Server.httpManage:type_name -> api.config.ServerItem
+	3,  // 18: api.config.Server.httpPortal:type_name -> api.config.ServerItem
+	43, // 19: api.config.ServerItem.timeout:type_name -> google.protobuf.Duration
+	4,  // 20: api.config.ServerItem.mtls:type_name -> api.config.MutualTLS
+	31, // 21: api.config.ClientTLS.serverNames:type_name -> api.config.ClientTLS.ServerNamesEntry
+	9,  // 22: api.config.Data.database:type_name -> api.config.Database
+	10, // 23: api.config.Data.redis:type_name -> api.config.Redis
+	11, // 24: api.config.Data.cache:type_name -> api.config.Cache
+	12, // 25: api.config.Data.search:type_name -> api.config.Search
+	7,  // 26: api.config.Data.objectStore:type_name -> api.config.ObjectStoreConf
+	8,  // 27: api.config.ObjectStoreConf.s3Presign:type_name -> api.config.S3PresignConf
+	43, // 28: api.config.Database.connMaxLifetime:type_name -> google.protobuf.Duration
+	43, // 29: api.config.Database.connMaxIdleTime:type_name -> google.protobuf.Duration
+	43, // 30: api.config.Redis.dial_timeout:type_name -> google.protobuf.Duration
+	43, // 31: api.config.Redis.read_timeout:type_name -> google.protobuf.Duration
+	43, // 32: api.config.Redis.write_timeout:type_name -> google.protobuf.Duration
+	14, // 33: api.config.MQ.pulsar:type_name -> api.config.Pulsar
+	32, // 34: api.config.MQ.consumers:type_name -> api.config.MQ.ConsumersEntry
+	33, // 35: api.config.MQ.producers:type_name -> api.config.MQ.ProducersEntry
+	34, // 36: api.config.Consumer.dlq:type_name -> api.config.Consumer.DLQ
+	35, // 37: api.config.Logger.headers:type_name -> api.config.Logger.HeadersEntry
+	19, // 38: api.config.Trace.auth:type_name -> api.config.TraceAuth
+	36, // 39: api.config.Trace.headers:type_name -> api.config.Trace.HeadersEntry
+	37, // 40: api.config.Metrics.labels:type_name -> api.config.Metrics.LabelsEntry
+	38, // 41: api.config.Metrics.headers:type_name -> api.config.Metrics.HeadersEntry
+	23, // 42: api.config.Lang.messages:type_name -> api.config.LangMessage
+	39, // 43: api.config.Lang.dict:type_name -> api.config.Lang.DictEntry
+	40, // 44: api.config.DictData.data:type_name -> api.config.DictData.DataEntry
+	41, // 45: api.config.Workflow.workers:type_name -> api.config.Workflow.WorkersEntry
+	22, // 46: api.config.Config.LanguagesEntry.value:type_name -> api.config.Lang
+	22, // 47: api.config.Config.CommonLangsEntry.value:type_name -> api.config.Lang
+	15, // 48: api.config.MQ.ConsumersEntry.value:type_name -> api.config.Consumer
+	16, // 49: api.config.MQ.ProducersEntry.value:type_name -> api.config.Producer
+	24, // 50: api.config.Lang.DictEntry.value:type_name -> api.config.DictData
+	26, // 51: api.config.Workflow.WorkersEntry.value:type_name -> api.config.Worker
+	52, // [52:52] is the sub-list for method output_type
+	52, // [52:52] is the sub-list for method input_type
+	52, // [52:52] is the sub-list for extension type_name
+	52, // [52:52] is the sub-list for extension extendee
+	0,  // [0:52] is the sub-list for field type_name
 }
 
 func init() { file_config_config_proto_init() }
@@ -3175,16 +3300,16 @@ func file_config_config_proto_init() {
 	if File_config_config_proto != nil {
 		return
 	}
-	file_config_config_proto_msgTypes[16].OneofWrappers = []any{}
 	file_config_config_proto_msgTypes[17].OneofWrappers = []any{}
-	file_config_config_proto_msgTypes[19].OneofWrappers = []any{}
+	file_config_config_proto_msgTypes[18].OneofWrappers = []any{}
+	file_config_config_proto_msgTypes[20].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_config_config_proto_rawDesc), len(file_config_config_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   41,
+			NumMessages:   42,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

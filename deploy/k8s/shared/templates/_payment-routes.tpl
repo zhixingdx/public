@@ -38,7 +38,7 @@
 {{- end -}}
 {{- $keep = concat $keep (list "authorization" "user-agent" "accept" "accept-language" "x-md-global-client-id" "x-md-global-language") -}}
 {{- if eq $role "portal" -}}
-{{- $keep = concat $keep (list "x-md-global-tenantid" "x-md-global-realm") -}}
+{{- $keep = concat $keep (list "x-md-global-tenantid" "x-md-global-realm" "x-tenant-validity") -}}
 {{- $app = `local app = headers["x-md-global-app"]
   if app ~= "personal" and app ~= "console" then app = "workspace" end
   ngx.req.set_header("X-Md-Global-App", app)` -}}

@@ -1,7 +1,7 @@
 scoped:
   GET:
-  - quota/detail
   - subscription/detail
+  - term/current
   POST:
-  - quota/list
   - subscription/list
+  - term/resourcePacks

@@ -9,6 +9,36 @@ import "base/tenant/v1/auto_message.proto";
 import "google/protobuf/struct.proto";
 import "buf/validate/validate.proto";
 
+message SubscriptionTenantReply {
+  // 单位存在且未删除。行政停用仍可办理延期。
+  bool exists = 1;
+  // 权威单位类型为 official 时仅豁免服务期限，不豁免行政停用和渠道限制。
+  bool official = 2;
+  // 仅单位及其所属渠道均启用时返回渠道标识。为空时不得签发凭证。
+  string activeRealm = 3;
+  // 实际所属渠道，含停用单位。仅供授权套餐，签发仍须核对 activeRealm。
+  string realm = 4;
+}
+
+message CheckSubscriptionRealmsRequest {
+  // 套餐适用的渠道自然键。只检查存在性，行政启停由签发环节复核。
+  repeated string realms = 1 [(buf.validate.field).repeated = {min_items: 1, max_items: 200, unique: true, items:{string:{pattern:"^[a-z][a-z0-9-]{1,30}$"}}}];
+}
+
+message ListOfficialSubscriptionTenantsRequest {
+  // 仅查询所给单位中的官方单位。省略时按主键分页，供已管理单位状态筛选使用。
+  repeated string tenantIDs = 1 [(buf.validate.field).repeated.max_items = 200];
+  // 全量查询时使用上一页返回的游标，不能与 tenantIDs 同时提供。
+  string afterID = 2 [(buf.validate.field).string.max_bytes = 63];
+}
+
+message ListOfficialSubscriptionTenantsReply {
+  // 只表示官方身份，包含停用单位，不代表可访问业务。
+  repeated string tenantIDs = 1;
+  // 没有下一页时为空。
+  string nextAfterID = 2;
+}
+
 message SearchTenantsRequest {
   string name = 1 [(buf.validate.field).string = {min_len: 1, max_len: 63}];
 }

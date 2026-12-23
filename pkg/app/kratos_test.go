@@ -51,3 +51,34 @@ func TestGRPCListenerConfig(t *testing.T) {
 		})
 	}
 }
+
+func TestTenantValidityUnknownOption(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "config.yaml")
+	require.NoError(t, os.WriteFile(path, []byte("tenantValidity:\n  mode: local\n  httpPortal:\n    exemptOperations: [bypass]\n"), 0600))
+	require.Panics(t, func() {
+		source, _ := app.LoadFileConf(path)
+		defer source.Close()
+	})
+}
+
+// 模拟先加载精简版公共配置，再叠加业务配置。显式 false 必须覆盖原有 true，不能静默关闭业务校验。
+func TestTenantValidityProjectAndOverrides(t *testing.T) {
+	dir := t.TempDir()
+	write := func(file, body string) {
+		t.Helper()
+		require.NoError(t, os.WriteFile(filepath.Join(dir, file), []byte(body), 0600))
+	}
+	write("config.yaml", "server: {name: shared-member}\nservices: {base-iam: 'iam:10006'}\n")
+	write("zzz.project.yaml", "project: school-dev\ntenantValidity: {disabled: true}\n")
+	write("zzzz.validity.yaml", "services: {base-subscription: 'sub:10011'}\ntenantValidity: {disabled: false, ttlSeconds: 120}\n")
+	write("zzzzz.validity.jwt.yaml", "tenantValidity: {mode: header, key: 'file:///run/verifier.pem'}\n")
+	source, cfg := app.LoadFileConf(dir)
+	defer source.Close()
+	require.Equal(t, "school-dev", cfg.GetProject())
+	require.Equal(t, "shared-member", cfg.GetServer().GetName())
+	require.Equal(t, map[string]string{"base-iam": "iam:10006", "base-subscription": "sub:10011"}, cfg.GetServices())
+	require.False(t, cfg.GetTenantValidity().GetDisabled())
+	require.EqualValues(t, 120, cfg.GetTenantValidity().GetTtlSeconds())
+	require.Equal(t, "header", cfg.GetTenantValidity().GetMode())
+	require.Equal(t, "file:///run/verifier.pem", cfg.GetTenantValidity().GetKey())
+}

@@ -4,6 +4,8 @@ set -euo pipefail
 cd "$(dirname "$0")"
 [[ -e .env.local ]] || cp .env.example .env.local
 compose=(docker compose --env-file .env.local -f compose.yaml)
+source ./domain.sh
+configure_tenant_validity .
 if [[ ${1:-} == --paas-trial ]]; then
   shift
   export COMPOSE_PROJECT_NAME=oipivot-paas-trial
@@ -13,20 +15,23 @@ if [[ ${1:-} == --paas-trial ]]; then
   compose+=(-p oipivot-paas-trial -f paas-trial.yaml)
   unset OIPIVOT_LOCAL_DOMAIN
 else
-  source ./domain.sh
   enable_local_domain .
 fi
 if [[ ${1:-} == all && $# == 1 ]]; then
   shift
   compose+=(--profile extended)
 fi
-services_known=$(docker compose --env-file .env.example -f compose.yaml --profile extended config --no-env-resolution --services)
+services_known=$("${compose[@]}" --profile extended config --no-env-resolution --services)
 for service in "$@"; do
   [[ $service == platform-base-iam ]] && continue
   if [[ $service =~ ^(base|shared)-[a-z][a-z0-9-]*$ ]] && grep -Fxq "$service" <<< "$services_known"; then continue; fi
   echo "用法：$0 [--paas-trial] [all | base-服务 ... | shared-服务 ... | platform-base-iam]" >&2
   exit 2
 done
+# 审计 Portal 要校验期限，订阅服务又依赖审计写入。单独启动审计时并列启动核验端，避免循环等待。
+if [[ $TENANT_VALIDITY_MODE != disabled && " $* " != *" base-subscription "* && " $* " == *" base-audit "* ]]; then
+  set -- "$@" base-subscription
+fi
 if [[ -n ${OIPIVOT_LOCAL_DIR:-} && $OIPIVOT_LOCAL_DIR != /* ]]; then export OIPIVOT_LOCAL_DIR="$PWD/$OIPIVOT_LOCAL_DIR"; fi
 local_dir=$(python3 init-local.py --print-dir)
 workbench=false

@@ -4806,15 +4806,14 @@ const file_shared_payment_v1_plus_message_proto_rawDesc = "" +
 	"\x10expectedRevision\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x10expectedRevision\x12'\n" +
 	"\bapproved\x18\x05 \x01(\bB\x06\xbaH\x03\xc8\x01\x01H\x00R\bapproved\x88\x01\x01\x12=\n" +
 	"\fdecisionCode\x18\x06 \x01(\tB\x19\xbaH\x16r\x14R\bapprovedR\brejectedR\fdecisionCodeB\v\n" +
-	"\t_approved\"\xa7\x03\n" +
+	"\t_approved\"\xa6\x03\n" +
 	"\x1bListTradeDifferencesRequest\x12+\n" +
 	"\x05scope\x18\x01 \x01(\tB\x15\xbaH\x12r\x10R\x04shopR\bmerchantR\x05scope\x12'\n" +
 	"\x05realm\x18\x02 \x01(\tB\x11\xbaH\x0er\f(\x1f2\b^[!-~]*$R\x05realm\x12)\n" +
 	"\x06shopID\x18\x03 \x01(\tB\x11\xbaH\x0er\f(\x0f2\b^[!-~]*$R\x06shopID\x123\n" +
-	"\vmerchantRef\x18\x04 \x01(\tB\x11\xbaH\x0er\f(?2\b^[!-~]*$R\vmerchantRef\x12C\n" +
-	"\bbillDate\x18\x05 \x01(\tB'\xbaH$r\" \n" +
-	"(\n" +
-	"2\x1c^[0-9]{4}-[0-9]{2}-[0-9]{2}$R\bbillDate\x12:\n" +
+	"\vmerchantRef\x18\x04 \x01(\tB\x11\xbaH\x0er\f(?2\b^[!-~]*$R\vmerchantRef\x12B\n" +
+	"\bbillDate\x18\x05 \x01(\tB&\xbaH#r!2\x1c^[0-9]{4}-[0-9]{2}-[0-9]{2}$\xa0\x01\n" +
+	"R\bbillDate\x12:\n" +
 	"\x06status\x18\x06 \x01(\tB\"\xbaH\x1fr\x1dR\x00R\x04openR\tsubmittedR\bresolvedR\x06status\x12*\n" +
 	"\x06cursor\x18\a \x01(\tB\x12\xbaH\x0fr\r(\x80\x042\b^[!-~]*$R\x06cursor\x12%\n" +
 	"\bpageSize\x18\b \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\"\x8c\x04\n" +

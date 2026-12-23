@@ -54,6 +54,7 @@ map $uri $resource_realm {
     ~^/api/shared/(?:ai|approval|assessment|calendar|catalog|content|elearning|studio|facility|frontend|operations|project|resource|task|trade)/manage/ $http_x_md_global_realm;
     ~^/api/shared/(?:ai|payment|content|member|operations)/portal/ $http_x_md_global_realm;
     default default;
+    ~^/api/base/(?:iam/portal/|tenant/portal/tenant/info$) "${TENANT_WEB_REALM}";
     /api/base/tenant/portal/realm/current $profile_realm;
     # 单位目录只使用部署站点的渠道，不接受浏览器指定查询渠道。
     ~^/api/base/tenant/portal/(?:site/(?:settings|edit)|tenant/(?:accessible/all|children|partner|my/directParents)|crossTenant/query|coop.*)$ "${TENANT_WEB_REALM}";
@@ -88,6 +89,7 @@ server {
     proxy_set_header A2A-Extensions $ai_extensions;
     proxy_set_header X-Md-Global-Shared-Ai-Access-Token $ai_access_token;
     proxy_set_header Authorization $http_authorization;
+    proxy_set_header X-Tenant-Validity $http_x_tenant_validity;
     proxy_set_header User-Agent $http_user_agent;
     proxy_set_header Idempotency-Key $calendar_request_key;
     proxy_set_header X-Md-Global-Client-Id $http_x_md_global_client_id;
@@ -180,7 +182,7 @@ server {
         set $service base-notify:12002;
         proxy_pass http://$service;
     }
-    location ~ ^/api/base/subscription/portal/(?:quota|subscription)/(?:detail|list)$ {
+    location ~ ^/api/base/subscription/portal/(?:subscription/(?:detail|list)|term/(?:current|resourcePacks))$ {
         set $service base-subscription:12011;
         proxy_pass http://$service;
     }

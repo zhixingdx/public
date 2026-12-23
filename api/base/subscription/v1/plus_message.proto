@@ -6,43 +6,304 @@ option java_package = "api.base.subscription";
 
 import "buf/validate/validate.proto";
 
-message CheckQuotaRequest {
-  string subscriptionID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
-  string featureKey = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 127}];
+// 产品额度只是约定，不会创建余额或扣减记录。
+message ProductAllowance {
+  string productCode = 1;
+  string metricCode = 2;
+  string unit = 3;
+  string window = 4;
+  string limitMode = 5;
+  optional int64 amount = 6;
+  bool allowPersonalTopUp = 7;
 }
 
-message CheckQuotaReply {
-  int64 totalLimit = 1;
-  int64 usedCount = 2;
-  int64 remaining = 3;
-  int64 validUntil = 4;
-  string status = 5;
+message ProductMetric {
+  string productCode = 1;
+  string metricCode = 2;
+  string unit = 3;
+  repeated string windows = 4;
+  bool canTopUp = 5;
 }
 
-message ConsumeQuotaRequest {
-  string subscriptionID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
-  string featureKey = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 127}];
-  int64 quantity = 3 [(buf.validate.field).int64 = {gt: 0}];
-  // 调用方应保证单次业务操作的键在租户内唯一，建议带上服务名。
-  string idempotencyKey = 4 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 127}];
+message ProductMetricsReply {
+  repeated ProductMetric data = 1;
 }
 
-message ConsumeQuotaReply {
-  int64 remainingAfter = 1;
-  bool duplicate = 2;
+// 默认时长与实授时长分别留存，修改套餐只影响此后新授予的时段。
+message PlanSnapshot {
+  string code = 1;
+  string name = 2;
+  string durationUnit = 3;
+  int32 durationCount = 4;
+  string grantedUnit = 5;
+  int32 grantedCount = 6;
+  repeated ProductAllowance productAllowances = 7;
+  // BASE 基础套餐、DURATION 时长包、RESOURCE 资源包。
+  string planType = 8;
+  // 仅对没有截止时间的资源包为真。
+  bool permanent = 9;
+  // 授予时受益单位所属渠道，不随套餐适用范围变更。
+  string realm = 10;
+  map<string, string> nameI18n = 11;
 }
 
-message OpenRequest {
-  string tenantID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
-  string planID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
-  // Unix 秒。省略开始时间时使用当前时间，省略结束时间时按套餐周期计算。
-  optional int64 validFrom = 3 [(buf.validate.field).int64 = {gte: -30610224000, lte: 253402300799}];
-  optional int64 validUntil = 4 [(buf.validate.field).int64 = {gte: -30610224000, lte: 253402300799}];
+message CurrentTermRequest {
+  // 员工入口只需判断状态时传 true，同时省略本期和下期的产品额度。默认返回完整状态。
+  bool summary = 1;
 }
 
-message SetQuotaLimitRequest {
-  string tenantID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63}];
-  string id = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
-  // -1 表示不限，其他值须大于等于已用量。
-  optional int64 totalLimit = 3 [(buf.validate.field).required = true, (buf.validate.field).int64 = {gte: -1}];
+// 时间为 Unix 秒，endExclusive 自该秒起不可再用。next 最多一段。
+message TermStatus {
+  string tenantID = 1;
+  string state = 2;
+  int64 revision = 3;
+  int64 serverTime = 4;
+  string id = 5;
+  string planID = 6;
+  string planName = 7;
+  string planCode = 8;
+  int64 start = 9;
+  int64 endExclusive = 10;
+  int64 planRevision = 11;
+  repeated ProductAllowance productAllowances = 12;
+  string publicNote = 13;
+  TermStatus next = 14;
+  // 官方单位由单位类型自动免除服务期限限制。原套餐时段和用量归属保持不变。
+  bool official = 15;
+  map<string, string> planNameI18n = 16;
+  map<string, string> publicNoteI18n = 17;
+}
+
+message ChangeTermRequest {
+  string tenantID = 1 [(buf.validate.field).string = {min_bytes: 1,max_bytes: 63}];
+  string action = 2 [(buf.validate.field).string = {min_bytes: 1,max_bytes: 16}];
+  string planID = 3 [(buf.validate.field).string.max_bytes = 63];
+  int64 start = 4;
+  string durationUnit = 5 [(buf.validate.field).string.max_bytes = 8];
+  int32 durationCount = 6;
+  int64 endExclusive = 7;
+  string reason = 8 [(buf.validate.field).string = {min_len: 1,max_len: 511}];
+  string publicNote = 9 [(buf.validate.field).string.max_len = 255];
+  string commandID = 10 [(buf.validate.field).string.max_bytes = 127];
+  optional int64 expectedRevision = 11;
+  optional int64 expectedPlanRevision = 12;
+  string expectedState = 13 [(buf.validate.field).string.max_bytes = 31];
+  // 提交时须与预览 before.id 一致。已有时段时省略或传空值返回 409，无时段时传空字符串。
+  optional string expectedTermID = 14 [(buf.validate.field).string.max_bytes = 63];
+  // 延期和更正时公开说明与翻译均为空则沿用。修改原文时应一并提交要保留的翻译。
+  map<string, string> publicNoteI18n = 15 [(buf.validate.field).map = {
+    keys: {string: {min_len: 1,max_len: 35,pattern: "^[A-Za-z0-9_-]+$"}},
+    values: {string: {max_len: 255}}
+  }];
+}
+
+message ChangeTermReply {
+  TermStatus before = 1;
+  TermStatus after = 2;
+  int64 planRevision = 3;
+  string changeID = 4;
+  PlanSnapshot appliedPlan = 5;
+  ResourcePack resource = 6;
+}
+
+// 平台仅按当前选中的目标单位查询完整时段及产品额度。
+message DetailTermRequest {
+  string tenantID = 1 [(buf.validate.field).string = {min_bytes: 1,max_bytes: 15}];
+}
+
+// 回执仅可按受益单位及其变更 ID 同时命中。
+message DetailTermChangeRequest {
+  string tenantID = 1 [(buf.validate.field).string = {min_bytes: 1,max_bytes: 15}];
+  string id = 2 [(buf.validate.field).string = {min_bytes: 1,max_bytes: 63}];
+}
+
+message DetailResourcePackRequest {
+  string tenantID = 1 [(buf.validate.field).string = {min_bytes: 1,max_bytes: 15}];
+  string id = 2 [(buf.validate.field).string = {min_bytes: 1,max_bytes: 63}];
+}
+
+message BatchGetTermsRequest {
+  repeated string tenantIDs = 1 [(buf.validate.field).repeated = {min_items: 1,max_items: 200}];
+}
+
+message ListTermsRequest {
+  string tenantID = 1 [(buf.validate.field).string.max_bytes = 63];
+  string state = 2 [(buf.validate.field).string.max_bytes = 31];
+  int32 expiringDays = 3 [(buf.validate.field).int32 = {gte: 0,lte: 36500}];
+  int32 page = 4 [(buf.validate.field).int32 = {gte: 0,lte: 100000}];
+  int32 pageSize = 5 [(buf.validate.field).int32 = {gte: 0,lte: 200}];
+}
+
+// 当前和下期均仅展示状态和期限。
+message TermSummary {
+  string tenantID = 1;
+  string state = 2;
+  int64 revision = 3;
+  int64 serverTime = 4;
+  string id = 5;
+  string planID = 6;
+  string planName = 7;
+  string planCode = 8;
+  int64 start = 9;
+  int64 endExclusive = 10;
+  int64 planRevision = 11;
+  string publicNote = 13;
+  TermSummary next = 14;
+  // 官方单位由单位类型自动免除服务期限限制。原套餐时段和用量归属保持不变。
+  bool official = 15;
+  map<string, string> planNameI18n = 16;
+  map<string, string> publicNoteI18n = 17;
+}
+
+message TermsReply {
+  repeated TermSummary data = 1;
+  int64 count = 2;
+  int32 page = 3;
+  int32 pageSize = 4;
+  int64 totalPages = 5;
+}
+
+message ListTermChangesRequest {
+  string tenantID = 1 [(buf.validate.field).string = {min_bytes: 1,max_bytes: 63}];
+  int32 page = 2 [(buf.validate.field).int32 = {gte: 0,lte: 100000}];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {gte: 0,lte: 200}];
+  string action = 4 [(buf.validate.field).string.max_bytes = 16];
+  string operatorID = 5 [(buf.validate.field).string.max_bytes = 63];
+  int64 from = 6;
+  int64 until = 7;
+}
+
+message TermChangeRecord {
+  string id = 1;
+  string tenantID = 2;
+  string action = 3;
+  string operatorID = 4;
+  string reason = 5;
+  string publicNote = 6;
+  TermStatus before = 7;
+  TermStatus after = 8;
+  int64 createTime = 9;
+  PlanSnapshot appliedPlan = 10;
+  ResourcePack resource = 11;
+  // 与预览和提交回执一致，赠送时长包时保留时长包自身的修订。
+  int64 planRevision = 12;
+  map<string, string> publicNoteI18n = 13;
+}
+
+// 列表不展开授予的套餐、资源包及前后额度。
+message TermChangeSummary {
+  string id = 1;
+  string tenantID = 2;
+  string action = 3;
+  string operatorID = 4;
+  string reason = 5;
+  string publicNote = 6;
+  TermSummary before = 7;
+  TermSummary after = 8;
+  int64 createTime = 9;
+  // 与预览和提交回执一致，赠送时长包时保留时长包自身的修订。
+  int64 planRevision = 12;
+  map<string, string> publicNoteI18n = 13;
+}
+
+message TermChangesReply {
+  repeated TermChangeSummary data = 1;
+  int64 count = 2;
+  int32 page = 3;
+  int32 pageSize = 4;
+  int64 totalPages = 5;
+}
+
+message IssueTenantValidityRequest {
+  string realm = 1 [(buf.validate.field).string = {min_bytes: 1,max_bytes: 127}];
+  // 调用服务配置的项目，必须与订阅服务一致。
+  string project = 2;
+  // 0 只核实状态。无状态 HTTP 入口传入所需 JWT 秒数，签发方限制上限及真实服务截止。
+  uint32 tokenTTLSeconds = 3 [(buf.validate.field).uint32.lte = 600];
+}
+
+message IssueTenantValidityReply {
+  // 仅在请求无状态校验且状态为 ACTIVE 或 EXEMPT 时返回。
+  string token = 1;
+  // 单位不存在、停用或渠道不符时统一返回 DENIED。
+  string state = 2;
+  // ACTIVE 的排他性截止秒。EXEMPT 返回 0，仍须定期核实。
+  int64 endExclusive = 3;
+  // 响应绑定本次核实范围，调用方必须与原请求逐项核对。
+  string project = 4;
+  string realm = 5;
+  string tenantID = 6;
+  // 查询权威状态前的 Unix 秒，重试或等待不得延长有效期。
+  int64 checkedAt = 7;
+  // 当前订阅修订，不能替代单位启停与渠道核验。
+  int64 revision = 8;
+}
+
+// 管理端按目标单位的权威渠道筛选可授予的启用套餐。
+message ListApplicablePlansRequest {
+  string tenantID = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string planType = 2 [(buf.validate.field).string = {in:["BASE","DURATION","RESOURCE"]}];
+  string name = 3 [(buf.validate.field).string.max_len = 127];
+  int32 page = 4 [(buf.validate.field).int32 = {gte:0,lte:100000}];
+  int32 pageSize = 5 [(buf.validate.field).int32 = {gte:0,lte:200}];
+}
+
+// 资源包与单位期限相互独立，不在这里展示或推算未接入的用量。
+message ResourcePack {
+  string id = 1;
+  string planID = 2;
+  string planCode = 3;
+  string planName = 4;
+  int64 planRevision = 5;
+  int64 start = 6;
+  // Unix 排他截止秒，0 表示没有截止时间。
+  int64 endExclusive = 7;
+  string state = 8;
+  repeated ProductAllowance productAllowances = 9;
+  string publicNote = 10;
+  map<string, string> planNameI18n = 11;
+  map<string, string> publicNoteI18n = 12;
+}
+
+message ListResourcePacksRequest {
+  string tenantID = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  int32 page = 2 [(buf.validate.field).int32 = {gte:0,lte:100000}];
+  int32 pageSize = 3 [(buf.validate.field).int32 = {gte:0,lte:200}];
+}
+
+message ListMyResourcePacksRequest {
+  int32 page = 1 [(buf.validate.field).int32 = {gte:0,lte:100000}];
+  int32 pageSize = 2 [(buf.validate.field).int32 = {gte:0,lte:200}];
+}
+
+message ResourcePacksReply {
+  repeated ResourcePack data = 1;
+  int32 page = 2;
+  int32 pageSize = 3;
+  int64 count = 4;
+  int32 totalPages = 5;
+}
+
+// 平台按资源包 ID 请求本次授予的完整快照。
+message ResourcePackSummary {
+  string id = 1;
+  string planID = 2;
+  string planCode = 3;
+  string planName = 4;
+  int64 planRevision = 5;
+  int64 start = 6;
+  // Unix 排他截止秒，0 表示没有截止时间。
+  int64 endExclusive = 7;
+  string state = 8;
+  string publicNote = 10;
+  map<string, string> planNameI18n = 11;
+  map<string, string> publicNoteI18n = 12;
+}
+
+message ResourcePackSummariesReply {
+  repeated ResourcePackSummary data = 1;
+  int32 page = 2;
+  int32 pageSize = 3;
+  int64 count = 4;
+  int32 totalPages = 5;
 }

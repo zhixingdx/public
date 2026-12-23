@@ -23,7 +23,7 @@ deploy/docker/base/start.sh all
 | 入口 | 启动范围 |
 | --- | --- |
 | 指定 `base-*`、`shared-*` 或 `platform-base-iam` | 所选服务与 Compose 声明的依赖 |
-| 无参数 | 平台管理门户、audit、safe、user、tenant、iam、dataset、static、artifact |
+| 无参数 | 平台管理门户、audit、safe、user、tenant、iam、dataset、static、artifact、subscription（精简模式除外） |
 | `all` | 工作台及所有接入本地编排的后端。执行 `docker compose --env-file deploy/docker/base/.env.example -f deploy/docker/base/compose.yaml --profile extended config --no-env-resolution --services` 查看完整清单 |
 
 `deploy/docker/base/.env.local` 可设置 `OIPIVOT_TAG`、`OIPIVOT_REGISTRY` 和 `PLATFORM_PORT`。使用与目标镜像版本对应的仓库配置和迁移。单个服务的 release 标签仅对该服务有效。开发机只向回环地址发布工作台端口，其他服务可从同一 Compose 网络按服务名及各自 README 中的端口访问。管理和租户 HTTP 接口需要对应的 IAM，在单服务联调时按需同时启动工作台或通过 `deploy/docker/tenant-web/start.sh [--extended | all | base-* | shared-* ...]` 一并拉起租户宿主。
@@ -126,3 +126,39 @@ crane digest "$image"
 ### 题库与测评
 
 扩展服务 shared-assessment 使用独立数据库，首次生成 `.local/extended/shared-assessment/fields.json`，须与业务数据一并备份。测评四项发布分别引用对应官方模板，角色映射和版本切换由办理租户管理。`ASSESSMENT_METADATA_TENANT` 默认取 10000，示例为该租户登记 `edu.assessment` 空间的 subject、competency。启用前为独立审核员授予 `r:assessment-publish-approver`。测评面向员工与成员的端口分别是 11209 和 12209。默认关闭 AI 和行业来源，按[测评服务说明](../../../backend/shared/assessment/README.md)配置。与其他服务共用 MySQL 时，先按[并发与数据库连接预算](../../../backend/shared/assessment/README.md#并发与数据库连接预算)核对实例总量，特别是双副本部署和滚动更新期间。
+
+## 租户有效期校验
+
+[基础编排](compose.yaml) 默认启动 `base-subscription`，业务 HTTP 入口按代码登记和白名单执行期限校验。普通单位需由平台开通或设为免订阅，账号种子不会赠送服务。平台 IAM、Base 管理端和整个 `base-tenant` 免期限校验，继续执行原有认证与权限检查。
+
+订阅服务依赖租户目录和审计写入。审计服务在员工 HTTP 查询时才核实期限，内部 gRPC 不校验期限。单独执行 `./start.sh base-audit` 时并列启动订阅服务，避免在 Compose 中建立双向启动依赖。
+
+所有微服务共用顶层 `project`。在 `.env.local` 设置 `OIPIVOT_PROJECT` 即可统一覆盖默认值 `oipivot-local`，与命名容器和卷的 Compose 项目名相互独立。订阅服务的内网 gRPC 地址在 [http.yaml](tenant-validity/http.yaml) 的 `services.base-subscription` 中调整，默认 `base-subscription:10011`。在 [subscription.yaml](tenant-validity/subscription.yaml) 的 `tenantValidity.allowedIssuers` 中配置允许核实期限和申请签发的调用服务。生产环境保留双向 TLS，详见[部署和复验指南](../../../docs/tenant-subscription-duration.md#部署)。
+
+在 `.env.local` 中统一设置 `TENANT_VALIDITY_MODE`，启动脚本和本地开发工具按此项选择编排。直接运行 Compose 时还要按下表指定文件。
+
+| 取值 | 在 `compose.yaml` 后追加 | 行为 |
+| --- | --- | --- |
+| `local`（默认） | 无 | 进程内缓存，无需签名密钥 |
+| `header` | [JWT 配置](compose.tenant-validity.jwt.yaml) | 通过 HTTP Header 传送凭证 |
+| `disabled` | [精简配置](compose.lite.yaml) | 移除订阅及相关启动依赖，统一注入[关闭配置](tenant-validity/disabled.yaml) |
+
+独立验收通过[公共配置写入脚本](isolated-config.sh)注入相同的关闭配置，订阅专项与完整联调保留实际校验。精简模式适用于明确不部署订阅的环境。正常模式下核验失败返回 503，不自动放行。
+
+默认模式不挂载租户有效期密钥。每个服务进程对同一范围合并并发查询。`tenantValidity.ttlSeconds` 默认 600 秒，本地缓存自动浮动 ±10%，即每次成功核实后独立随机取 540 至 660 秒，最晚到实际订阅截止。到点后的下一次访问重新核实。实际服务截止前若提前终止或缩短服务，已缓存的有效结果仍可能生效至原缓存截止。
+
+切换到 JWT 前，在本目录运行 [`./tenant-validity/generate-keys.sh`](tenant-validity/generate-keys.sh)。脚本在 `${OIPIVOT_LOCAL_DIR:-./.local}/tenant-validity` 新建两份 PEM 凭据，拒绝覆盖已有目录。订阅服务只读挂载 `signer.pem`，包含 Ed25519 私钥。业务服务只读挂载 `verifier.pem`，包含验签公钥。两份凭据都附有同一份独立生成的范围密钥，均需保密。双方都通过 `tenantValidity.key: file:///run/tenant-validity.pem` 读取各自的凭据。签发凭证最长 600 秒。
+
+以下命令在本目录检查配置，成员站运行时需要额外叠加 [成员站编排](../member-web/compose.yaml)。有 PyYAML 的开发环境可运行 [`python3 test_tenant_validity.py`](test_tenant_validity.py) 验证精简、本地、JWT 三套编排，以及临时目录中的凭据隔离和防覆盖行为。
+
+```sh
+docker compose --env-file .env.local -f compose.yaml --profile extended config --quiet
+TENANT_VALIDITY_MODE=disabled docker compose --env-file .env.local -f compose.yaml -f compose.lite.yaml --profile extended config --quiet
+TENANT_VALIDITY_MODE=header docker compose --env-file .env.local -f compose.yaml -f compose.tenant-validity.jwt.yaml -f ../member-web/compose.yaml --profile extended config --quiet
+```
+
+切换模式时用同一组编排文件和环境变量重建相关服务与宿主，员工宿主的[启动脚本](../tenant-web/validity.sh)只修改容器内提供给浏览器的 `extensions.tenantValidity`，保留挂载的原始配置。独立渲染成员站 Nginx 模板时用 `MEMBER_TENANT_VALIDITY` 指定相同取值。浏览器回归在仓库根执行 `node docker/acceptance/subscription/tenant-validity.mjs`，JWT 模式在命令前加 `TENANT_VALIDITY_MODE=header`。回归只读现有测试资料。若刚执行过人工终止或缩短服务，请先等该入口的原结果到期。
+
+平台「订阅方案」使用 `ListPlan` 查摘要，查看或编辑时用 `DetailPlan` 载入额度和指定渠道，按需使用 `AllRealm` 选择适用渠道。「单位订阅」通过 `ListApplicablePlans` 按目标单位筛选可授予套餐。平台角色若需要查看单户完整订阅、单条变更或单个资源包，请分别授予 `DetailTerm`、`DetailTermChange`、`DetailResourcePack`。列表操作只取摘要，授予、赠送等动作仍分开配置。
+
+员工端需将 `BaseSubscriptionPortalPlus/ListResourcePacks` 登记在 Web 和 App 各自的服务概览读取策略下。参见[平台菜单](platform-menu.yaml)、[员工 Web](../tenant-web/menus.sql)和[移动工作台](../tenant-app/menus.sql)。登记操作不会自动为员工角色授权。

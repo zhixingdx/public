@@ -8,6 +8,7 @@ services:
       MEMBER_SITE_LABEL: ${MEMBER_SITE_LABEL:-tw-local-east}
       MEMBER_DOMAIN_SUFFIX: ${MEMBER_DOMAIN_SUFFIX:-ops.test}
       MEMBER_REALM: ${MEMBER_REALM:-default}
+      MEMBER_TENANT_VALIDITY: ${TENANT_VALIDITY_MODE:-local}
       MEMBER_ALIASES: localhost
     ports:
       - "127.0.0.1:${MEMBER_PORT:-8013}:443"
@@ -23,6 +24,7 @@ services:
       MEMBER_SITE_LABEL: tw-local-west
       MEMBER_DOMAIN_SUFFIX: ${MEMBER_DOMAIN_SUFFIX:-ops.test}
       MEMBER_REALM: ${MEMBER_REALM:-default}
+      MEMBER_TENANT_VALIDITY: ${TENANT_VALIDITY_MODE:-local}
       MEMBER_ALIASES: localhost
     ports:
       - "127.0.0.1:${MEMBER_WEST_PORT:-8014}:443"

@@ -12,6 +12,50 @@ CHART = Path(__file__).resolve().parents[1]
 
 
 class SharedChartTest(unittest.TestCase):
+    def test_resource_requests(self):
+        args = ["helm", "template", "shared", str(CHART), "-n", "dev-shared",
+                "--set", "gateway.managed=false,redis.address=redis:6379",
+                "--set", "services.member.enabled=true,services.comment.enabled=true"]
+
+        def resources(*overrides):
+            rendered = subprocess.check_output([*args, *overrides], text=True)
+            return {doc["metadata"]["name"]: doc["spec"]["template"]["spec"]["containers"][0]["resources"]
+                    for doc in yaml.safe_load_all(rendered) if doc and doc["kind"] == "Deployment"}
+
+        self.assertEqual(resources()["shared-member"], {"requests": {"cpu": "25m", "memory": "64Mi"}})
+        actual = resources("--set", "resources.requests.memory=96Mi,resources.limits.cpu=1,resources.limits.memory=256Mi",
+                           "--set", "services.comment.resources.requests.cpu=50m,services.comment.resources.limits.cpu=2")
+        self.assertEqual(actual["shared-comment"], {"requests": {"cpu": "50m", "memory": "96Mi"}})
+        self.assertEqual(actual["shared-member"], {"requests": {"cpu": "25m", "memory": "96Mi"}})
+
+    def test_tenant_validity_injection(self):
+        catalog = yaml.safe_load((CHART / "catalog.yaml").read_text())
+        defaults = ["helm", "template", "shared", str(CHART), "-n", "dev-shared"]
+        args = [*defaults, "--set", "gateway.managed=false,redis.address=redis:6379,baseNamespace=custom-base,clusterDomain=test.local"]
+        for name in catalog:
+            args += ["--set", f"services.{name}.enabled=true,services.{name}.image=shared-{name}:test"]
+        for overrides, project, target, validity in [
+            ([], "oipivot-dev", "base-subscription.custom-base.svc.test.local:10011", {}),
+            (["--set", "project=demo,subscriptionAddress=external:11011,tenantValidity.mode=header,tenantValidity.ttlSeconds=180"],
+             "demo", "external:11011", {"mode": "header", "ttlSeconds": 180, "key": "file:///run/service-secret/verifier.pem"}),
+            (["--set", "tenantValidity.disabled=true"], "oipivot-dev", None, {"disabled": True}),
+        ]:
+            with self.subTest(validity=validity):
+                rendered = subprocess.check_output([*args, *overrides], text=True)
+                configs = {doc["metadata"]["name"]: yaml.safe_load(doc["data"]["config.yaml"])
+                           for doc in yaml.safe_load_all(rendered)
+                           if doc and doc["kind"] == "ConfigMap" and "config.yaml" in doc["data"]}
+                for name, spec in catalog.items():
+                    cfg = configs["shared-" + name + "-config"]
+                    self.assertEqual(cfg["project"], project)
+                    self.assertEqual(cfg["services"].get("base-subscription"), target if spec.get("tenantValidity") else None)
+                    self.assertEqual(cfg.get("tenantValidity", {}), validity if spec.get("tenantValidity") else {})
+        for options, key in [(defaults, "tenantValidity.key"), (args, "services.member.config.tenantValidity.key")]:
+            invalid = subprocess.run([*options, "--set", key + "=TEST-DO-NOT-EMIT"], text=True, capture_output=True)
+            self.assertNotEqual(invalid.returncode, 0)
+            self.assertIn("Secret", invalid.stderr)
+            self.assertNotIn("TEST-DO-NOT-EMIT", invalid.stdout + invalid.stderr)
+
     def test_operations_service_addresses(self):
         for overrides, base in (([], "dev-base"), (["--set", "baseNamespace=directory"], "directory")):
             with self.subTest(base=base):
@@ -152,6 +196,7 @@ class SharedChartTest(unittest.TestCase):
         expected = {"base-iam": 10006, "base-audit": 10012, "base-tenant": 10017}
         addresses = {name: f"{name}.dev-base.svc.cluster.local:{port}" for name, port in expected.items()}
         addresses["shared-member"] = "shared-member.dev-shared.svc.cluster.local:10114"
+        addresses["base-subscription"] = "base-subscription.dev-base.svc.cluster.local:10011"
         self.assertEqual(cfg["services"], addresses)
         self.assertEqual(cfg["manageAuth"], {"type": "iam", "addr": cfg["services"]["base-iam"]})
         self.assertTrue(cfg["data"]["noCreateSchema"])

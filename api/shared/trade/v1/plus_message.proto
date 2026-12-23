@@ -335,7 +335,7 @@ message ListChecksRequest {
 message RecheckDayRequest {
   string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
   string shopID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
-  string billDate = 3 [(buf.validate.field).string = {min_bytes: 10, max_bytes: 10, pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}];
+  string billDate = 3 [(buf.validate.field).string = {len_bytes: 10, pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}];
 }
 
 message CaseLine {

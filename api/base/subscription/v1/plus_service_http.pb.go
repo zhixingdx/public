@@ -9,7 +9,7 @@ package subscription
 import (
 	context "context"
 	http "github.com/go-kratos/kratos/v3/transport/http"
-	v1 "github.com/zhixingdx/public/api/apicommon/v1"
+	emptypb "google.golang.org/protobuf/types/known/emptypb"
 )
 
 // This is a compile-time assertion to ensure that this generated file
@@ -18,90 +18,290 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
-const OperationBaseSubscriptionManagePlusCancel = "/api.base.subscription.BaseSubscriptionManagePlus/Cancel"
-const OperationBaseSubscriptionManagePlusOpen = "/api.base.subscription.BaseSubscriptionManagePlus/Open"
-const OperationBaseSubscriptionManagePlusSetQuotaLimit = "/api.base.subscription.BaseSubscriptionManagePlus/SetQuotaLimit"
+const OperationBaseSubscriptionManagePlusApplyTerm = "/api.base.subscription.BaseSubscriptionManagePlus/ApplyTerm"
+const OperationBaseSubscriptionManagePlusBatchGetTerms = "/api.base.subscription.BaseSubscriptionManagePlus/BatchGetTerms"
+const OperationBaseSubscriptionManagePlusDetailResourcePack = "/api.base.subscription.BaseSubscriptionManagePlus/DetailResourcePack"
+const OperationBaseSubscriptionManagePlusDetailTerm = "/api.base.subscription.BaseSubscriptionManagePlus/DetailTerm"
+const OperationBaseSubscriptionManagePlusDetailTermChange = "/api.base.subscription.BaseSubscriptionManagePlus/DetailTermChange"
+const OperationBaseSubscriptionManagePlusListApplicablePlans = "/api.base.subscription.BaseSubscriptionManagePlus/ListApplicablePlans"
+const OperationBaseSubscriptionManagePlusListMetrics = "/api.base.subscription.BaseSubscriptionManagePlus/ListMetrics"
+const OperationBaseSubscriptionManagePlusListResourcePacks = "/api.base.subscription.BaseSubscriptionManagePlus/ListResourcePacks"
+const OperationBaseSubscriptionManagePlusListTermChanges = "/api.base.subscription.BaseSubscriptionManagePlus/ListTermChanges"
+const OperationBaseSubscriptionManagePlusListTerms = "/api.base.subscription.BaseSubscriptionManagePlus/ListTerms"
+const OperationBaseSubscriptionManagePlusPreviewTerm = "/api.base.subscription.BaseSubscriptionManagePlus/PreviewTerm"
 
 type BaseSubscriptionManagePlusHTTPServer interface {
-	// Cancel 取消保留订阅、配额和用量凭证。
-	Cancel(context.Context, *OneSubscriptionRequest) (*v1.Bool, error)
-	// Open 按上架套餐在一个事务内创建订阅和配额快照。
-	Open(context.Context, *OpenRequest) (*SubscriptionDetailReply, error)
-	// SetQuotaLimit 调整订阅配额上限。
-	SetQuotaLimit(context.Context, *SetQuotaLimitRequest) (*v1.Bool, error)
+	// ApplyTerm 按命令号幂等提交，需核对预览时的状态与修订。
+	ApplyTerm(context.Context, *ChangeTermRequest) (*ChangeTermReply, error)
+	// BatchGetTerms 为平台单位列表按页补充服务期限。
+	BatchGetTerms(context.Context, *BatchGetTermsRequest) (*TermsReply, error)
+	// DetailResourcePack 查看目标单位一笔资源包授予的完整额度。
+	DetailResourcePack(context.Context, *DetailResourcePackRequest) (*ResourcePack, error)
+	// DetailTerm 查看目标单位当前及下期完整套餐额度。
+	DetailTerm(context.Context, *DetailTermRequest) (*TermStatus, error)
+	// DetailTermChange 查看目标单位一笔变更的完整快照。
+	DetailTermChange(context.Context, *DetailTermChangeRequest) (*TermChangeRecord, error)
+	// ListApplicablePlans 授予选择器使用，按单位所属渠道、类型及启用状态筛选。
+	ListApplicablePlans(context.Context, *ListApplicablePlansRequest) (*PlanListReply, error)
+	// ListMetrics 平台可配置的产品计量指标。
+	ListMetrics(context.Context, *emptypb.Empty) (*ProductMetricsReply, error)
+	// ListResourcePacks 单位曾获授的资源包和当前状态。
+	ListResourcePacks(context.Context, *ListResourcePacksRequest) (*ResourcePackSummariesReply, error)
+	// ListTermChanges 当前单位的变更证据，不返回幂等键与请求摘要。
+	ListTermChanges(context.Context, *ListTermChangesRequest) (*TermChangesReply, error)
+	// ListTerms 按单位、实时状态及临期条件查询。
+	ListTerms(context.Context, *ListTermsRequest) (*TermsReply, error)
+	// PreviewTerm 模拟变更，不落库、不占用命令号。
+	PreviewTerm(context.Context, *ChangeTermRequest) (*ChangeTermReply, error)
 }
 
 func RegisterBaseSubscriptionManagePlusHTTPServer(s *http.Server, srv BaseSubscriptionManagePlusHTTPServer) {
 	r := s.Route("/")
-	r.Handle("POST", "/api/base/subscription/manage/subscription/open", _BaseSubscriptionManagePlus_Open0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/subscription/manage/subscription/cancel", _BaseSubscriptionManagePlus_Cancel0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/subscription/manage/quota/setLimit", _BaseSubscriptionManagePlus_SetQuotaLimit0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/subscription/manage/plan/applicable", _BaseSubscriptionManagePlus_ListApplicablePlans0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/subscription/manage/term/resourcePacks", _BaseSubscriptionManagePlus_ListResourcePacks1_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/subscription/manage/plan/metrics", _BaseSubscriptionManagePlus_ListMetrics0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/subscription/manage/term/preview", _BaseSubscriptionManagePlus_PreviewTerm0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/subscription/manage/term/apply", _BaseSubscriptionManagePlus_ApplyTerm0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/subscription/manage/term/detail", _BaseSubscriptionManagePlus_DetailTerm0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/subscription/manage/term/changeDetail", _BaseSubscriptionManagePlus_DetailTermChange0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/subscription/manage/term/resourcePackDetail", _BaseSubscriptionManagePlus_DetailResourcePack0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/subscription/manage/term/batchGet", _BaseSubscriptionManagePlus_BatchGetTerms0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/subscription/manage/term/list", _BaseSubscriptionManagePlus_ListTerms0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/subscription/manage/term/changes", _BaseSubscriptionManagePlus_ListTermChanges0_HTTP_Handler(srv))
 }
 
-func _BaseSubscriptionManagePlus_Open0_HTTP_Handler(srv BaseSubscriptionManagePlusHTTPServer) func(ctx http.Context) error {
+func _BaseSubscriptionManagePlus_ListApplicablePlans0_HTTP_Handler(srv BaseSubscriptionManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in OpenRequest
+		var in ListApplicablePlansRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseSubscriptionManagePlusOpen)
+		http.SetOperation(ctx, OperationBaseSubscriptionManagePlusListApplicablePlans)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.Open(ctx, req.(*OpenRequest))
+			return srv.ListApplicablePlans(ctx, req.(*ListApplicablePlansRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*SubscriptionDetailReply)
+		reply := out.(*PlanListReply)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _BaseSubscriptionManagePlus_Cancel0_HTTP_Handler(srv BaseSubscriptionManagePlusHTTPServer) func(ctx http.Context) error {
+func _BaseSubscriptionManagePlus_ListResourcePacks1_HTTP_Handler(srv BaseSubscriptionManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in OneSubscriptionRequest
+		var in ListResourcePacksRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseSubscriptionManagePlusCancel)
+		http.SetOperation(ctx, OperationBaseSubscriptionManagePlusListResourcePacks)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.Cancel(ctx, req.(*OneSubscriptionRequest))
+			return srv.ListResourcePacks(ctx, req.(*ListResourcePacksRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.Bool)
+		reply := out.(*ResourcePackSummariesReply)
 		return ctx.Result(200, reply)
 	}
 }
 
-func _BaseSubscriptionManagePlus_SetQuotaLimit0_HTTP_Handler(srv BaseSubscriptionManagePlusHTTPServer) func(ctx http.Context) error {
+func _BaseSubscriptionManagePlus_ListMetrics0_HTTP_Handler(srv BaseSubscriptionManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in SetQuotaLimitRequest
-		if err := ctx.Bind(&in); err != nil {
+		var in emptypb.Empty
+		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseSubscriptionManagePlusSetQuotaLimit)
+		http.SetOperation(ctx, OperationBaseSubscriptionManagePlusListMetrics)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetQuotaLimit(ctx, req.(*SetQuotaLimitRequest))
+			return srv.ListMetrics(ctx, req.(*emptypb.Empty))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.Bool)
+		reply := out.(*ProductMetricsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseSubscriptionManagePlus_PreviewTerm0_HTTP_Handler(srv BaseSubscriptionManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ChangeTermRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseSubscriptionManagePlusPreviewTerm)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewTerm(ctx, req.(*ChangeTermRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ChangeTermReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseSubscriptionManagePlus_ApplyTerm0_HTTP_Handler(srv BaseSubscriptionManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ChangeTermRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseSubscriptionManagePlusApplyTerm)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ApplyTerm(ctx, req.(*ChangeTermRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ChangeTermReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseSubscriptionManagePlus_DetailTerm0_HTTP_Handler(srv BaseSubscriptionManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DetailTermRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseSubscriptionManagePlusDetailTerm)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailTerm(ctx, req.(*DetailTermRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TermStatus)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseSubscriptionManagePlus_DetailTermChange0_HTTP_Handler(srv BaseSubscriptionManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DetailTermChangeRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseSubscriptionManagePlusDetailTermChange)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailTermChange(ctx, req.(*DetailTermChangeRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TermChangeRecord)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseSubscriptionManagePlus_DetailResourcePack0_HTTP_Handler(srv BaseSubscriptionManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DetailResourcePackRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseSubscriptionManagePlusDetailResourcePack)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DetailResourcePack(ctx, req.(*DetailResourcePackRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ResourcePack)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseSubscriptionManagePlus_BatchGetTerms0_HTTP_Handler(srv BaseSubscriptionManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in BatchGetTermsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseSubscriptionManagePlusBatchGetTerms)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BatchGetTerms(ctx, req.(*BatchGetTermsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TermsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseSubscriptionManagePlus_ListTerms0_HTTP_Handler(srv BaseSubscriptionManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListTermsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseSubscriptionManagePlusListTerms)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListTerms(ctx, req.(*ListTermsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TermsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseSubscriptionManagePlus_ListTermChanges0_HTTP_Handler(srv BaseSubscriptionManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListTermChangesRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseSubscriptionManagePlusListTermChanges)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListTermChanges(ctx, req.(*ListTermChangesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*TermChangesReply)
 		return ctx.Result(200, reply)
 	}
 }
 
 type BaseSubscriptionManagePlusHTTPClient interface {
-	// Cancel 取消保留订阅、配额和用量凭证。
-	Cancel(ctx context.Context, req *OneSubscriptionRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// Open 按上架套餐在一个事务内创建订阅和配额快照。
-	Open(ctx context.Context, req *OpenRequest, opts ...http.CallOption) (rsp *SubscriptionDetailReply, err error)
-	// SetQuotaLimit 调整订阅配额上限。
-	SetQuotaLimit(ctx context.Context, req *SetQuotaLimitRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	// ApplyTerm 按命令号幂等提交，需核对预览时的状态与修订。
+	ApplyTerm(ctx context.Context, req *ChangeTermRequest, opts ...http.CallOption) (rsp *ChangeTermReply, err error)
+	// BatchGetTerms 为平台单位列表按页补充服务期限。
+	BatchGetTerms(ctx context.Context, req *BatchGetTermsRequest, opts ...http.CallOption) (rsp *TermsReply, err error)
+	// DetailResourcePack 查看目标单位一笔资源包授予的完整额度。
+	DetailResourcePack(ctx context.Context, req *DetailResourcePackRequest, opts ...http.CallOption) (rsp *ResourcePack, err error)
+	// DetailTerm 查看目标单位当前及下期完整套餐额度。
+	DetailTerm(ctx context.Context, req *DetailTermRequest, opts ...http.CallOption) (rsp *TermStatus, err error)
+	// DetailTermChange 查看目标单位一笔变更的完整快照。
+	DetailTermChange(ctx context.Context, req *DetailTermChangeRequest, opts ...http.CallOption) (rsp *TermChangeRecord, err error)
+	// ListApplicablePlans 授予选择器使用，按单位所属渠道、类型及启用状态筛选。
+	ListApplicablePlans(ctx context.Context, req *ListApplicablePlansRequest, opts ...http.CallOption) (rsp *PlanListReply, err error)
+	// ListMetrics 平台可配置的产品计量指标。
+	ListMetrics(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *ProductMetricsReply, err error)
+	// ListResourcePacks 单位曾获授的资源包和当前状态。
+	ListResourcePacks(ctx context.Context, req *ListResourcePacksRequest, opts ...http.CallOption) (rsp *ResourcePackSummariesReply, err error)
+	// ListTermChanges 当前单位的变更证据，不返回幂等键与请求摘要。
+	ListTermChanges(ctx context.Context, req *ListTermChangesRequest, opts ...http.CallOption) (rsp *TermChangesReply, err error)
+	// ListTerms 按单位、实时状态及临期条件查询。
+	ListTerms(ctx context.Context, req *ListTermsRequest, opts ...http.CallOption) (rsp *TermsReply, err error)
+	// PreviewTerm 模拟变更，不落库、不占用命令号。
+	PreviewTerm(ctx context.Context, req *ChangeTermRequest, opts ...http.CallOption) (rsp *ChangeTermReply, err error)
 }
 
 type BaseSubscriptionManagePlusHTTPClientImpl struct {
@@ -112,15 +312,15 @@ func NewBaseSubscriptionManagePlusHTTPClient(client *http.Client) BaseSubscripti
 	return &BaseSubscriptionManagePlusHTTPClientImpl{client}
 }
 
-// Cancel 取消保留订阅、配额和用量凭证。
-func (c *BaseSubscriptionManagePlusHTTPClientImpl) Cancel(ctx context.Context, in *OneSubscriptionRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/subscription/manage/subscription/cancel"
+// ApplyTerm 按命令号幂等提交，需核对预览时的状态与修订。
+func (c *BaseSubscriptionManagePlusHTTPClientImpl) ApplyTerm(ctx context.Context, in *ChangeTermRequest, opts ...http.CallOption) (*ChangeTermReply, error) {
+	var out ChangeTermReply
+	pattern := "/api/base/subscription/manage/term/apply"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseSubscriptionManagePlusCancel),
+		http.Operation(OperationBaseSubscriptionManagePlusApplyTerm),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -130,15 +330,15 @@ func (c *BaseSubscriptionManagePlusHTTPClientImpl) Cancel(ctx context.Context, i
 	return &out, nil
 }
 
-// Open 按上架套餐在一个事务内创建订阅和配额快照。
-func (c *BaseSubscriptionManagePlusHTTPClientImpl) Open(ctx context.Context, in *OpenRequest, opts ...http.CallOption) (*SubscriptionDetailReply, error) {
-	var out SubscriptionDetailReply
-	pattern := "/api/base/subscription/manage/subscription/open"
+// BatchGetTerms 为平台单位列表按页补充服务期限。
+func (c *BaseSubscriptionManagePlusHTTPClientImpl) BatchGetTerms(ctx context.Context, in *BatchGetTermsRequest, opts ...http.CallOption) (*TermsReply, error) {
+	var out TermsReply
+	pattern := "/api/base/subscription/manage/term/batchGet"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseSubscriptionManagePlusOpen),
+		http.Operation(OperationBaseSubscriptionManagePlusBatchGetTerms),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -148,15 +348,158 @@ func (c *BaseSubscriptionManagePlusHTTPClientImpl) Open(ctx context.Context, in 
 	return &out, nil
 }
 
-// SetQuotaLimit 调整订阅配额上限。
-func (c *BaseSubscriptionManagePlusHTTPClientImpl) SetQuotaLimit(ctx context.Context, in *SetQuotaLimitRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/base/subscription/manage/quota/setLimit"
+// DetailResourcePack 查看目标单位一笔资源包授予的完整额度。
+func (c *BaseSubscriptionManagePlusHTTPClientImpl) DetailResourcePack(ctx context.Context, in *DetailResourcePackRequest, opts ...http.CallOption) (*ResourcePack, error) {
+	var out ResourcePack
+	pattern := "/api/base/subscription/manage/term/resourcePackDetail"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseSubscriptionManagePlusSetQuotaLimit),
+		http.Operation(OperationBaseSubscriptionManagePlusDetailResourcePack),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailTerm 查看目标单位当前及下期完整套餐额度。
+func (c *BaseSubscriptionManagePlusHTTPClientImpl) DetailTerm(ctx context.Context, in *DetailTermRequest, opts ...http.CallOption) (*TermStatus, error) {
+	var out TermStatus
+	pattern := "/api/base/subscription/manage/term/detail"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseSubscriptionManagePlusDetailTerm),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DetailTermChange 查看目标单位一笔变更的完整快照。
+func (c *BaseSubscriptionManagePlusHTTPClientImpl) DetailTermChange(ctx context.Context, in *DetailTermChangeRequest, opts ...http.CallOption) (*TermChangeRecord, error) {
+	var out TermChangeRecord
+	pattern := "/api/base/subscription/manage/term/changeDetail"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseSubscriptionManagePlusDetailTermChange),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListApplicablePlans 授予选择器使用，按单位所属渠道、类型及启用状态筛选。
+func (c *BaseSubscriptionManagePlusHTTPClientImpl) ListApplicablePlans(ctx context.Context, in *ListApplicablePlansRequest, opts ...http.CallOption) (*PlanListReply, error) {
+	var out PlanListReply
+	pattern := "/api/base/subscription/manage/plan/applicable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseSubscriptionManagePlusListApplicablePlans),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListMetrics 平台可配置的产品计量指标。
+func (c *BaseSubscriptionManagePlusHTTPClientImpl) ListMetrics(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*ProductMetricsReply, error) {
+	var out ProductMetricsReply
+	pattern := "/api/base/subscription/manage/plan/metrics"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationBaseSubscriptionManagePlusListMetrics),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListResourcePacks 单位曾获授的资源包和当前状态。
+func (c *BaseSubscriptionManagePlusHTTPClientImpl) ListResourcePacks(ctx context.Context, in *ListResourcePacksRequest, opts ...http.CallOption) (*ResourcePackSummariesReply, error) {
+	var out ResourcePackSummariesReply
+	pattern := "/api/base/subscription/manage/term/resourcePacks"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseSubscriptionManagePlusListResourcePacks),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListTermChanges 当前单位的变更证据，不返回幂等键与请求摘要。
+func (c *BaseSubscriptionManagePlusHTTPClientImpl) ListTermChanges(ctx context.Context, in *ListTermChangesRequest, opts ...http.CallOption) (*TermChangesReply, error) {
+	var out TermChangesReply
+	pattern := "/api/base/subscription/manage/term/changes"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseSubscriptionManagePlusListTermChanges),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListTerms 按单位、实时状态及临期条件查询。
+func (c *BaseSubscriptionManagePlusHTTPClientImpl) ListTerms(ctx context.Context, in *ListTermsRequest, opts ...http.CallOption) (*TermsReply, error) {
+	var out TermsReply
+	pattern := "/api/base/subscription/manage/term/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseSubscriptionManagePlusListTerms),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PreviewTerm 模拟变更，不落库、不占用命令号。
+func (c *BaseSubscriptionManagePlusHTTPClientImpl) PreviewTerm(ctx context.Context, in *ChangeTermRequest, opts ...http.CallOption) (*ChangeTermReply, error) {
+	var out ChangeTermReply
+	pattern := "/api/base/subscription/manage/term/preview"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseSubscriptionManagePlusPreviewTerm),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

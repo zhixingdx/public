@@ -64,7 +64,7 @@ class PaymentTest(unittest.TestCase):
         self.assertEqual(cfg["portalAuth"], {"type": "iam", "addr": "base-iam.b.svc.test.local:10006"})
         self.assertEqual(cfg["services"]["base-audit"], "base-audit.b.svc.test.local:10012")
         self.assertEqual(cfg["services"]["base-tenant"], "base-tenant.b.svc.test.local:10017")
-        self.assertNotIn("base-subscription", cfg["services"])
+        self.assertEqual(cfg["services"]["base-subscription"], "base-subscription.b.svc.test.local:10011")
         self.assertEqual(cfg["extra"], {"callbackBaseURL": "https://pay.test"})
         self.assertEqual(cfg["workflow"], {"hostPort": "temporal-frontend.temporal.svc:7233", "namespace": "dev-shared"})
         self.assertTrue(cfg["data"]["noCreateSchema"])

@@ -1,0 +1,122 @@
+# 无状态模式叠加在 compose.yaml 上，复用项目、地址和调用方清单。
+# 额外的配置按文件名顺序加载。私钥只挂到 base-subscription。
+x-verifier: &verifier
+  type: bind
+  source: ${OIPIVOT_LOCAL_DIR:-./.local}/tenant-validity/verifier.pem
+  target: /run/tenant-validity.pem
+  read_only: true
+  bind: {create_host_path: false}
+services:
+  base-subscription:
+    volumes:
+      - <<: *verifier
+        source: ${OIPIVOT_LOCAL_DIR:-./.local}/tenant-validity/signer.pem
+      - ./tenant-validity/subscription.jwt.yaml:/etc/oipivot/subscription/zzzzz.validity.jwt.yaml:ro
+  base-audit:
+    volumes:
+      - *verifier
+      - ./tenant-validity/http.jwt.yaml:/etc/oipivot/audit/zzzzz.validity.jwt.yaml:ro
+  base-dataset:
+    volumes:
+      - *verifier
+      - ./tenant-validity/http.jwt.yaml:/etc/oipivot/dataset/zzzzz.validity.jwt.yaml:ro
+  base-iam:
+    volumes:
+      - *verifier
+      - ./tenant-validity/http.jwt.yaml:/etc/oipivot/iam/zzzzz.validity.jwt.yaml:ro
+  base-im:
+    volumes:
+      - *verifier
+      - ./tenant-validity/http.jwt.yaml:/etc/oipivot/im/zzzzz.validity.jwt.yaml:ro
+  base-notify:
+    volumes:
+      - *verifier
+      - ./tenant-validity/http.jwt.yaml:/etc/oipivot/notify/zzzzz.validity.jwt.yaml:ro
+  base-ontology:
+    volumes:
+      - *verifier
+      - ./tenant-validity/http.jwt.yaml:/etc/oipivot/ontology/zzzzz.validity.jwt.yaml:ro
+  base-rag:
+    volumes:
+      - *verifier
+      - ./tenant-validity/http.jwt.yaml:/etc/oipivot/rag/zzzzz.validity.jwt.yaml:ro
+  base-stat:
+    volumes:
+      - *verifier
+      - ./tenant-validity/http.jwt.yaml:/etc/oipivot/stat/zzzzz.validity.jwt.yaml:ro
+  base-static:
+    volumes:
+      - *verifier
+      - ./tenant-validity/http.jwt.yaml:/etc/oipivot/static/zzzzz.validity.jwt.yaml:ro
+  base-wechat:
+    volumes:
+      - *verifier
+      - ./tenant-validity/http.jwt.yaml:/etc/oipivot/wechat/zzzzz.validity.jwt.yaml:ro
+  shared-ai:
+    volumes:
+      - *verifier
+      - ./tenant-validity/http.jwt.yaml:/etc/oipivot/ai/zzzzz.validity.jwt.yaml:ro
+  shared-approval:
+    volumes:
+      - *verifier
+      - ./tenant-validity/http.jwt.yaml:/etc/oipivot/approval/zzzzz.validity.jwt.yaml:ro
+  shared-assessment:
+    volumes:
+      - *verifier
+      - ./tenant-validity/http.jwt.yaml:/etc/oipivot/assessment/zzzzz.validity.jwt.yaml:ro
+  shared-calendar:
+    volumes:
+      - *verifier
+      - ./tenant-validity/http.jwt.yaml:/etc/oipivot/calendar/zzzzz.validity.jwt.yaml:ro
+  shared-catalog:
+    volumes:
+      - *verifier
+      - ./tenant-validity/http.jwt.yaml:/etc/oipivot/catalog/zzzzz.validity.jwt.yaml:ro
+  shared-content:
+    volumes:
+      - *verifier
+      - ./tenant-validity/http.jwt.yaml:/etc/oipivot/content/zzzzz.validity.jwt.yaml:ro
+  shared-elearning:
+    volumes:
+      - *verifier
+      - ./tenant-validity/http.jwt.yaml:/etc/oipivot/elearning/zzzzz.validity.jwt.yaml:ro
+  shared-facility:
+    volumes:
+      - *verifier
+      - ./tenant-validity/http.jwt.yaml:/etc/oipivot/facility/zzzzz.validity.jwt.yaml:ro
+  shared-frontend:
+    volumes:
+      - *verifier
+      - ./tenant-validity/http.jwt.yaml:/etc/oipivot/frontend/zzzzz.validity.jwt.yaml:ro
+  shared-member:
+    volumes:
+      - *verifier
+      - ./tenant-validity/http.jwt.yaml:/etc/oipivot/member/zzzzz.validity.jwt.yaml:ro
+  shared-operations:
+    volumes:
+      - *verifier
+      - ./tenant-validity/http.jwt.yaml:/etc/oipivot/operations/zzzzz.validity.jwt.yaml:ro
+  shared-payment:
+    volumes:
+      - *verifier
+      - ./tenant-validity/http.jwt.yaml:/etc/oipivot/payment/zzzzz.validity.jwt.yaml:ro
+  shared-project:
+    volumes:
+      - *verifier
+      - ./tenant-validity/http.jwt.yaml:/etc/oipivot/project/zzzzz.validity.jwt.yaml:ro
+  shared-resource:
+    volumes:
+      - *verifier
+      - ./tenant-validity/http.jwt.yaml:/etc/oipivot/resource/zzzzz.validity.jwt.yaml:ro
+  shared-studio:
+    volumes:
+      - *verifier
+      - ./tenant-validity/http.jwt.yaml:/etc/oipivot/studio/zzzzz.validity.jwt.yaml:ro
+  shared-task:
+    volumes:
+      - *verifier
+      - ./tenant-validity/http.jwt.yaml:/etc/oipivot/task/zzzzz.validity.jwt.yaml:ro
+  shared-trade:
+    volumes:
+      - *verifier
+      - ./tenant-validity/http.jwt.yaml:/etc/oipivot/trade/zzzzz.validity.jwt.yaml:ro

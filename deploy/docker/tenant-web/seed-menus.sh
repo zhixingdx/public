@@ -8,7 +8,9 @@ case ${1:-web} in
   *) echo "未知租户菜单类型" >&2; exit 2 ;;
 esac
 compose=(docker compose --env-file ../base/.env.local --env-file .env.local -f ../base/compose.yaml -f compose.yaml --profile extended)
-services=$("${compose[@]}" ps --status running --services | paste -sd, -)
+source ../base/domain.sh
+configure_tenant_validity ../base
+services=$("${compose[@]}" ps --orphans=false --status running --services | paste -sd, -)
 [[ $services =~ ^[a-zA-Z0-9_,.-]+$ && ,$services, == *,base-iam,* ]] || {
   echo "租户 IAM 未运行，请先启动 tenant-web" >&2
   exit 1

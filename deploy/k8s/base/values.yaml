@@ -4,8 +4,11 @@ clusterDomain: cluster.local
 waitImage: registry.cn-gdgz1.ctyun.cn/zhixingdx/paas-redis@sha256:6c62fe34d420b3f0e72f912b50f99c3e99d6ec8c8ac6bfe1015b3535d301e7b8
 resources:
   requests: {cpu: 25m, memory: 64Mi}
-  limits: {memory: 256Mi}
 environment: "" # 留空时从 <环境>-base 命名空间推导
+project: "" # 缺省为 oipivot-<环境>，同一部署的 Base 和 Shared 必须一致。
+subscriptionAddress: "" # 环境内统一覆盖 base-subscription 的 gRPC 地址。
+tenantValidity: {} # 默认启用本地校验。可配置 disabled、mode、observeOnly、ttlSeconds，密钥写入运行 Secret。
+sharedNamespace: "" # 订阅核验允许的 Shared 来源命名空间，缺省为 <环境>-shared。
 shared:
   mysql: "" # host:port，每个服务使用自己的 DSN Secret
   redisDB: null # dev/test/poc 默认分别使用 0/5/10，其他环境显式分配
@@ -53,7 +56,39 @@ services:
   safe: {enabled: false}
   stat: {enabled: false}
   static: {enabled: false}
-  subscription: {enabled: false}
+  subscription:
+    enabled: false
+    config:
+      tenantValidity:
+        # 默认只授权已接入的服务。可按实际部署收窄，列表整体覆盖。
+        allowedIssuers:
+          - base-audit
+          - base-dataset
+          - base-iam
+          - base-im
+          - base-notify
+          - base-ontology
+          - base-rag
+          - base-stat
+          - base-static
+          - base-wechat
+          - shared-ai
+          - shared-approval
+          - shared-assessment
+          - shared-calendar
+          - shared-catalog
+          - shared-content
+          - shared-elearning
+          - shared-facility
+          - shared-frontend
+          - shared-member
+          - shared-operations
+          - shared-payment
+          - shared-project
+          - shared-resource
+          - shared-studio
+          - shared-task
+          - shared-trade
   tenant: {enabled: false}
   user: {enabled: false}
   wechat: {enabled: false}

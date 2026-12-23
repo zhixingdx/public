@@ -1,18 +1,22 @@
 member:
+  tenantValidity: true
   redis: true
   ports: {grpc: 10114, manage: 11114, portal: 12114}
   dependencies: {base-audit: 10012, base-safe: 10003, base-static: 10004, base-wechat: 10001, base-user: 10007, base-iam: 10006}
 catalog:
+  tenantValidity: true
   ports: {grpc: 10116, manage: 11116, portal: 12116}
   employeeListener: manage
   dependencies: {base-audit: 10012, base-iam: 10006, base-tenant: 10017, shared-member: 10114}
 trade:
+  tenantValidity: true
   redis: true
   temporal: true
   ports: {grpc: 10117, manage: 11117, portal: 12117}
   employeeListener: manage
   dependencies: {base-audit: 10012, base-iam: 10006, base-tenant: 10017, shared-member: 10114, shared-catalog: 10116, shared-payment: 10111}
 payment:
+  tenantValidity: true
   redis: true
   temporal: true
   requireGrpcMTLS: true
@@ -23,10 +27,12 @@ payment:
   employeeListener: portal
   dependencies: {base-audit: 10012, base-iam: 10006, platform-base-iam: 10006, base-tenant: 10017}
 project:
+  tenantValidity: true
   ports: {grpc: 10115, manage: 11115, portal: 12115}
   employeeListener: manage
   dependencies: {base-audit: 10012, base-iam: 10006, base-tenant: 10017, shared-member: 10114, shared-task: 10107, base-im: 10018, shared-comment: 10112, base-static: 10004, shared-approval: 10106, shared-ai: 10105}
 task:
+  tenantValidity: true
   ports: {grpc: 10107, manage: 11107, portal: 12107}
   employeeListener: manage
   temporal: true
@@ -37,51 +43,62 @@ comment:
   search: true
   dependencies: {base-audit: 10012, base-safe: 10003}
 approval:
+  tenantValidity: true
   ports: {grpc: 10106, manage: 11106, portal: 12106}
   employeeListener: manage
   temporal: true
   dependencies: {base-audit: 10012, base-im: 10018, base-iam: 10006, base-static: 10004, base-workflow: 10010, base-tenant: 10017, shared-member: 10114}
 operations:
+  tenantValidity: true
   ports: {grpc: 10103, manage: 11103, portal: 12103}
   employeeListener: manage
   dependencies: {base-audit: 10012, base-iam: 10006, base-stat: 10005, base-static: 10004, base-tenant: 10017, shared-member: 10114, shared-approval: 10106, shared-ai: 10105}
 frontend:
+  tenantValidity: true
   ports: {grpc: 10101, manage: 11101, portal: 12101}
   employeeListener: manage
   dependencies: {base-audit: 10012, base-iam: 10006, shared-member: 10114}
 calendar:
+  tenantValidity: true
   ports: {grpc: 10109, manage: 11109, portal: 12109}
   employeeListener: manage
   temporal: true
   dependencies: {base-audit: 10012, base-iam: 10006, base-tenant: 10017, shared-member: 10114}
 resource:
+  tenantValidity: true
   ports: {grpc: 10108, manage: 11108}
   employeeListener: manage
   redis: true
   dependencies: {base-iam: 10006, shared-approval: 10106, base-audit: 10012, base-static: 10004}
 elearning:
+  tenantValidity: true
   ports: {grpc: 10206, manage: 11206, portal: 12206}
   employeeListener: manage
   dependencies: {base-audit: 10012, base-tenant: 10017, base-iam: 10006, shared-member: 10114, shared-approval: 10106, shared-comment: 10112, base-stat: 10005}
 studio:
+  tenantValidity: true
   ports: {grpc: 10208, manage: 11208, portal: 12208}
   employeeListener: manage
   dependencies: {base-audit: 10012, base-tenant: 10017, base-iam: 10006, shared-member: 10114, shared-approval: 10106, base-rag: 10013, base-static: 10004, shared-ai: 10105, base-stat: 10005}
 content:
+  tenantValidity: true
   ports: {grpc: 10102, portal: 12102, manage: 11102}
   redis: true
   dependencies: {base-audit: 10012, base-iam: 10006, base-user: 10007, base-stat: 10005, shared-comment: 10112, shared-member: 10114}
 ai:
+  tenantValidity: true
   ports: {grpc: 10105, manage: 11105, portal: 12105}
   employeeListener: manage
   redis: true
   dependencies: {base-audit: 10012, base-iam: 10006, shared-member: 10114, base-artifact: 10014, base-rag: 10013, base-static: 10004}
 facility:
+  tenantValidity: true
   ports: {grpc: 10113, manage: 11113}
   employeeListener: manage
   redis: true
   dependencies: {base-audit: 10012, base-iam: 10006, base-safe: 10003, base-tenant: 10017, base-device: 10020, base-static: 10004, base-rtc: 10008, shared-ai: 10105}
 assessment:
+  tenantValidity: true
   ports: {grpc: 10209, manage: 11209, portal: 12209}
   employeeListener: manage
   dependencies: {base-audit: 10012, base-tenant: 10017, base-iam: 10006, shared-member: 10114, shared-approval: 10106, base-static: 10004, shared-ai: 10105}

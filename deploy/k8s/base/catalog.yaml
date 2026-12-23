@@ -7,6 +7,7 @@ artifact:
   requires: [audit]
   infrastructure: [mysql, redis, temporal, objectStore]
 audit:
+  tenantValidity: true
   ports: {grpc: 10012, manage: 11012, portal: 12012}
   requires: []
   infrastructure: [mysql, collector]
@@ -15,6 +16,7 @@ crdt:
   requires: [audit]
   infrastructure: [redis]
 dataset:
+  tenantValidity: true
   ports: {grpc: 10019, manage: 11019, portal: 12019}
   requires: [audit, tenant]
   infrastructure: [mysql, redis]
@@ -23,22 +25,27 @@ device:
   requires: [audit]
   infrastructure: [mysql, redis, objectStore]
 iam:
+  tenantValidity: true
   ports: {grpc: 10006, manage: 11006, portal: 12006}
   requires: [platform-iam, safe]
   infrastructure: [mysql, redis]
 im:
+  tenantValidity: true
   ports: {grpc: 10018, manage: 11018, portal: 12018}
   requires: [audit, iam, safe]
   infrastructure: [mysql, redis]
 notify:
+  tenantValidity: true
   ports: {grpc: 10002, manage: 11002, portal: 12002}
   requires: [audit]
   infrastructure: [mysql, redis]
 ontology:
+  tenantValidity: true
   ports: {grpc: 10016, manage: 11016, portal: 12016}
   requires: [audit]
   infrastructure: [mysql]
 rag:
+  tenantValidity: true
   ports: {grpc: 10013, manage: 11013, portal: 12013}
   requires: [audit, workflow]
   infrastructure: [mysql, redis, temporal, objectStore]
@@ -51,16 +58,18 @@ safe:
   requires: [audit]
   infrastructure: [mysql, redis]
 stat:
+  tenantValidity: true
   ports: {grpc: 10005, manage: 11005, portal: 12005}
   requires: [audit, tenant]
   infrastructure: [mysql, redis, temporal, search]
 static:
+  tenantValidity: true
   ports: {grpc: 10004, manage: 11004, portal: 12004}
   requires: [audit, artifact]
   infrastructure: [mysql, redis, temporal, objectStore]
 subscription:
   ports: {grpc: 10011, manage: 11011, portal: 12011}
-  requires: [audit]
+  requires: [audit, tenant]
   infrastructure: [mysql]
 tenant:
   ports: {grpc: 10017, manage: 11017, portal: 12017}
@@ -71,6 +80,7 @@ user:
   requires: [audit]
   infrastructure: [mysql, redis]
 wechat:
+  tenantValidity: true
   ports: {grpc: 10001, manage: 11001, portal: 12001}
   requires: [audit, user, safe]
   infrastructure: [mysql, redis]

@@ -474,19 +474,23 @@ subscription:
   manage:
     GET:
       - plan/detail
-      - quota/detail
+      - plan/metrics
       - subscription/detail
-      - usageRecord/detail
     POST:
       - plan/add
+      - plan/applicable
       - plan/edit
       - plan/list
-      - quota/list
-      - quota/setLimit
-      - subscription/cancel
       - subscription/list
-      - subscription/open
-      - usageRecord/list
+      - term/apply
+      - term/batchGet
+      - term/changeDetail
+      - term/changes
+      - term/detail
+      - term/list
+      - term/preview
+      - term/resourcePackDetail
+      - term/resourcePacks
 tenant:
   manage:
     GET:

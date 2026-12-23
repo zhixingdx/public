@@ -13,7 +13,7 @@ INSERT INTO mobile_menu VALUES
   ('mobile-retrieval', '检索方案', 'base-rag', '/retrieval', 70, 1),
   ('mobile-statistics', '统计查询', 'base-stat', '/statistics', 80, 0),
   ('mobile-storage', '存储用量', 'base-static', '/storage', 90, 1),
-  ('mobile-quotas', '订阅额度', 'base-subscription', '/quotas', 100, 1),
+  ('mobile-subscription', '服务概览', 'base-subscription', '/subscription', 100, 1),
   ('mobile-organization', '单位信息', 'base-tenant', '/organization', 110, 1),
   ('mobile-mini-programs', '微信小程序', 'base-wechat', '/mini-programs', 120, 1),
   ('mobile-agents', '智能体广场', 'shared-ai', '/agents', 130, 1),
@@ -44,7 +44,8 @@ INSERT INTO mobile_action (menu,level,name,title) VALUES
   ('mobile-retrieval', 'read', '/api.base.rag.BaseRagPortalPlus/ListKnowledgeLibraryConfigCatalog', '查看检索方案'),
   ('mobile-statistics', 'read', '/api.base.stat.BaseStatPortalPlus/ExecStatQuery', '查看统计查询'),
   ('mobile-storage', 'read', '/api.base.static.BaseStaticPortalPlus/GetTenantStorageUsage', '查看存储用量'),
-  ('mobile-quotas', 'read', '/api.base.subscription.BaseSubscriptionPortal/ListQuota', '查看订阅额度'),
+  ('mobile-subscription', 'read', '/api.base.subscription.BaseSubscriptionPortalPlus/CurrentTerm', '查看本单位服务期限'),
+  ('mobile-subscription', 'read', '/api.base.subscription.BaseSubscriptionPortalPlus/ListResourcePacks', '查看本单位资源包'),
   ('mobile-organization', 'read', '/api.base.tenant.BaseTenantPortalPlus/GetTenantInfo', '查看单位信息'),
   ('mobile-mini-programs', 'read', '/api.base.wechat.BaseWechatPortal/ListMiniprogram', '查看微信小程序'),
   ('mobile-agents', 'read', '/api.shared.ai.SharedAiManagePlus/ListPlazaAgents', '查看智能体广场'),
@@ -93,6 +94,7 @@ SELECT CONCAT('ma',LEFT(SHA2(a.policy,256),13)),a.policy,a.title,a.level,m.servi
 -- 同一页面的多个本人命令共用读写策略，每个操作仍逐一关联至该策略。
 FROM (
   SELECT menu,level,policy,CASE WHEN COUNT(*)=1 THEN MAX(title)
+    WHEN menu='mobile-subscription' THEN '查看本单位服务概览'
     WHEN level='read' THEN '查看我的任务' ELSE '办理我的任务' END AS title
   FROM mobile_action GROUP BY menu,level,policy
 ) a JOIN policies m ON m.name=a.menu LEFT JOIN policies p ON p.name=a.policy

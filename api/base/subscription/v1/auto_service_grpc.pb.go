@@ -33,24 +33,12 @@ const (
 	BaseSubscriptionManage_QueryPlan_FullMethodName            = "/api.base.subscription.BaseSubscriptionManage/QueryPlan"
 	BaseSubscriptionManage_CountPlan_FullMethodName            = "/api.base.subscription.BaseSubscriptionManage/CountPlan"
 	BaseSubscriptionManage_ListPlan_FullMethodName             = "/api.base.subscription.BaseSubscriptionManage/ListPlan"
-	BaseSubscriptionManage_DetailQuota_FullMethodName          = "/api.base.subscription.BaseSubscriptionManage/DetailQuota"
-	BaseSubscriptionManage_MultiQuota_FullMethodName           = "/api.base.subscription.BaseSubscriptionManage/MultiQuota"
-	BaseSubscriptionManage_QueryOneQuota_FullMethodName        = "/api.base.subscription.BaseSubscriptionManage/QueryOneQuota"
-	BaseSubscriptionManage_QueryQuota_FullMethodName           = "/api.base.subscription.BaseSubscriptionManage/QueryQuota"
-	BaseSubscriptionManage_CountQuota_FullMethodName           = "/api.base.subscription.BaseSubscriptionManage/CountQuota"
-	BaseSubscriptionManage_ListQuota_FullMethodName            = "/api.base.subscription.BaseSubscriptionManage/ListQuota"
 	BaseSubscriptionManage_DetailSubscription_FullMethodName   = "/api.base.subscription.BaseSubscriptionManage/DetailSubscription"
 	BaseSubscriptionManage_MultiSubscription_FullMethodName    = "/api.base.subscription.BaseSubscriptionManage/MultiSubscription"
 	BaseSubscriptionManage_QueryOneSubscription_FullMethodName = "/api.base.subscription.BaseSubscriptionManage/QueryOneSubscription"
 	BaseSubscriptionManage_QuerySubscription_FullMethodName    = "/api.base.subscription.BaseSubscriptionManage/QuerySubscription"
 	BaseSubscriptionManage_CountSubscription_FullMethodName    = "/api.base.subscription.BaseSubscriptionManage/CountSubscription"
 	BaseSubscriptionManage_ListSubscription_FullMethodName     = "/api.base.subscription.BaseSubscriptionManage/ListSubscription"
-	BaseSubscriptionManage_DetailUsageRecord_FullMethodName    = "/api.base.subscription.BaseSubscriptionManage/DetailUsageRecord"
-	BaseSubscriptionManage_MultiUsageRecord_FullMethodName     = "/api.base.subscription.BaseSubscriptionManage/MultiUsageRecord"
-	BaseSubscriptionManage_QueryOneUsageRecord_FullMethodName  = "/api.base.subscription.BaseSubscriptionManage/QueryOneUsageRecord"
-	BaseSubscriptionManage_QueryUsageRecord_FullMethodName     = "/api.base.subscription.BaseSubscriptionManage/QueryUsageRecord"
-	BaseSubscriptionManage_CountUsageRecord_FullMethodName     = "/api.base.subscription.BaseSubscriptionManage/CountUsageRecord"
-	BaseSubscriptionManage_ListUsageRecord_FullMethodName      = "/api.base.subscription.BaseSubscriptionManage/ListUsageRecord"
 )
 
 // BaseSubscriptionManageClient is the client API for BaseSubscriptionManage service.
@@ -70,23 +58,11 @@ type BaseSubscriptionManageClient interface {
 	// 查询单个订阅套餐
 	QueryOnePlan(ctx context.Context, in *QueryPlanRequest, opts ...grpc.CallOption) (*PlanDetailReply, error)
 	// 查询订阅套餐
-	QueryPlan(ctx context.Context, in *QueryPlanRequest, opts ...grpc.CallOption) (*PlanMultiReply, error)
+	QueryPlan(ctx context.Context, in *QueryPlanRequest, opts ...grpc.CallOption) (*PlanRowsReply, error)
 	// 查询订阅套餐数量
 	CountPlan(ctx context.Context, in *QueryPlanRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取订阅套餐列表
 	ListPlan(ctx context.Context, in *ListPlanRequest, opts ...grpc.CallOption) (*PlanListReply, error)
-	// 获取订阅配额详情
-	DetailQuota(ctx context.Context, in *OneQuotaRequest, opts ...grpc.CallOption) (*QuotaDetailReply, error)
-	// 获取多个订阅配额详情
-	MultiQuota(ctx context.Context, in *MultiQuotaRequest, opts ...grpc.CallOption) (*QuotaMultiReply, error)
-	// 查询单个订阅配额
-	QueryOneQuota(ctx context.Context, in *QueryQuotaRequest, opts ...grpc.CallOption) (*QuotaDetailReply, error)
-	// 查询订阅配额
-	QueryQuota(ctx context.Context, in *QueryQuotaRequest, opts ...grpc.CallOption) (*QuotaMultiReply, error)
-	// 查询订阅配额数量
-	CountQuota(ctx context.Context, in *QueryQuotaRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 获取订阅配额列表
-	ListQuota(ctx context.Context, in *ListQuotaRequest, opts ...grpc.CallOption) (*QuotaListReply, error)
 	// 获取租户订阅详情
 	DetailSubscription(ctx context.Context, in *OneSubscriptionRequest, opts ...grpc.CallOption) (*SubscriptionDetailReply, error)
 	// 获取多个租户订阅详情
@@ -99,18 +75,6 @@ type BaseSubscriptionManageClient interface {
 	CountSubscription(ctx context.Context, in *QuerySubscriptionRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
 	// 获取租户订阅列表
 	ListSubscription(ctx context.Context, in *ListSubscriptionRequest, opts ...grpc.CallOption) (*SubscriptionListReply, error)
-	// 获取订阅用量流水详情
-	DetailUsageRecord(ctx context.Context, in *OneUsageRecordRequest, opts ...grpc.CallOption) (*UsageRecordDetailReply, error)
-	// 获取多个订阅用量流水详情
-	MultiUsageRecord(ctx context.Context, in *MultiUsageRecordRequest, opts ...grpc.CallOption) (*UsageRecordMultiReply, error)
-	// 查询单个订阅用量流水
-	QueryOneUsageRecord(ctx context.Context, in *QueryUsageRecordRequest, opts ...grpc.CallOption) (*UsageRecordDetailReply, error)
-	// 查询订阅用量流水
-	QueryUsageRecord(ctx context.Context, in *QueryUsageRecordRequest, opts ...grpc.CallOption) (*UsageRecordMultiReply, error)
-	// 查询订阅用量流水数量
-	CountUsageRecord(ctx context.Context, in *QueryUsageRecordRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
-	// 获取订阅用量流水列表
-	ListUsageRecord(ctx context.Context, in *ListUsageRecordRequest, opts ...grpc.CallOption) (*UsageRecordListReply, error)
 }
 
 type baseSubscriptionManageClient struct {
@@ -181,9 +145,9 @@ func (c *baseSubscriptionManageClient) QueryOnePlan(ctx context.Context, in *Que
 	return out, nil
 }
 
-func (c *baseSubscriptionManageClient) QueryPlan(ctx context.Context, in *QueryPlanRequest, opts ...grpc.CallOption) (*PlanMultiReply, error) {
+func (c *baseSubscriptionManageClient) QueryPlan(ctx context.Context, in *QueryPlanRequest, opts ...grpc.CallOption) (*PlanRowsReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(PlanMultiReply)
+	out := new(PlanRowsReply)
 	err := c.cc.Invoke(ctx, BaseSubscriptionManage_QueryPlan_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -205,66 +169,6 @@ func (c *baseSubscriptionManageClient) ListPlan(ctx context.Context, in *ListPla
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(PlanListReply)
 	err := c.cc.Invoke(ctx, BaseSubscriptionManage_ListPlan_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseSubscriptionManageClient) DetailQuota(ctx context.Context, in *OneQuotaRequest, opts ...grpc.CallOption) (*QuotaDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(QuotaDetailReply)
-	err := c.cc.Invoke(ctx, BaseSubscriptionManage_DetailQuota_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseSubscriptionManageClient) MultiQuota(ctx context.Context, in *MultiQuotaRequest, opts ...grpc.CallOption) (*QuotaMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(QuotaMultiReply)
-	err := c.cc.Invoke(ctx, BaseSubscriptionManage_MultiQuota_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseSubscriptionManageClient) QueryOneQuota(ctx context.Context, in *QueryQuotaRequest, opts ...grpc.CallOption) (*QuotaDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(QuotaDetailReply)
-	err := c.cc.Invoke(ctx, BaseSubscriptionManage_QueryOneQuota_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseSubscriptionManageClient) QueryQuota(ctx context.Context, in *QueryQuotaRequest, opts ...grpc.CallOption) (*QuotaMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(QuotaMultiReply)
-	err := c.cc.Invoke(ctx, BaseSubscriptionManage_QueryQuota_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseSubscriptionManageClient) CountQuota(ctx context.Context, in *QueryQuotaRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseSubscriptionManage_CountQuota_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseSubscriptionManageClient) ListQuota(ctx context.Context, in *ListQuotaRequest, opts ...grpc.CallOption) (*QuotaListReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(QuotaListReply)
-	err := c.cc.Invoke(ctx, BaseSubscriptionManage_ListQuota_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -331,66 +235,6 @@ func (c *baseSubscriptionManageClient) ListSubscription(ctx context.Context, in 
 	return out, nil
 }
 
-func (c *baseSubscriptionManageClient) DetailUsageRecord(ctx context.Context, in *OneUsageRecordRequest, opts ...grpc.CallOption) (*UsageRecordDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(UsageRecordDetailReply)
-	err := c.cc.Invoke(ctx, BaseSubscriptionManage_DetailUsageRecord_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseSubscriptionManageClient) MultiUsageRecord(ctx context.Context, in *MultiUsageRecordRequest, opts ...grpc.CallOption) (*UsageRecordMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(UsageRecordMultiReply)
-	err := c.cc.Invoke(ctx, BaseSubscriptionManage_MultiUsageRecord_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseSubscriptionManageClient) QueryOneUsageRecord(ctx context.Context, in *QueryUsageRecordRequest, opts ...grpc.CallOption) (*UsageRecordDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(UsageRecordDetailReply)
-	err := c.cc.Invoke(ctx, BaseSubscriptionManage_QueryOneUsageRecord_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseSubscriptionManageClient) QueryUsageRecord(ctx context.Context, in *QueryUsageRecordRequest, opts ...grpc.CallOption) (*UsageRecordMultiReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(UsageRecordMultiReply)
-	err := c.cc.Invoke(ctx, BaseSubscriptionManage_QueryUsageRecord_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseSubscriptionManageClient) CountUsageRecord(ctx context.Context, in *QueryUsageRecordRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
-	err := c.cc.Invoke(ctx, BaseSubscriptionManage_CountUsageRecord_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseSubscriptionManageClient) ListUsageRecord(ctx context.Context, in *ListUsageRecordRequest, opts ...grpc.CallOption) (*UsageRecordListReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(UsageRecordListReply)
-	err := c.cc.Invoke(ctx, BaseSubscriptionManage_ListUsageRecord_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 // BaseSubscriptionManageServer is the server API for BaseSubscriptionManage service.
 // All implementations must embed UnimplementedBaseSubscriptionManageServer
 // for forward compatibility.
@@ -408,23 +252,11 @@ type BaseSubscriptionManageServer interface {
 	// 查询单个订阅套餐
 	QueryOnePlan(context.Context, *QueryPlanRequest) (*PlanDetailReply, error)
 	// 查询订阅套餐
-	QueryPlan(context.Context, *QueryPlanRequest) (*PlanMultiReply, error)
+	QueryPlan(context.Context, *QueryPlanRequest) (*PlanRowsReply, error)
 	// 查询订阅套餐数量
 	CountPlan(context.Context, *QueryPlanRequest) (*v1.BigNum, error)
 	// 获取订阅套餐列表
 	ListPlan(context.Context, *ListPlanRequest) (*PlanListReply, error)
-	// 获取订阅配额详情
-	DetailQuota(context.Context, *OneQuotaRequest) (*QuotaDetailReply, error)
-	// 获取多个订阅配额详情
-	MultiQuota(context.Context, *MultiQuotaRequest) (*QuotaMultiReply, error)
-	// 查询单个订阅配额
-	QueryOneQuota(context.Context, *QueryQuotaRequest) (*QuotaDetailReply, error)
-	// 查询订阅配额
-	QueryQuota(context.Context, *QueryQuotaRequest) (*QuotaMultiReply, error)
-	// 查询订阅配额数量
-	CountQuota(context.Context, *QueryQuotaRequest) (*v1.BigNum, error)
-	// 获取订阅配额列表
-	ListQuota(context.Context, *ListQuotaRequest) (*QuotaListReply, error)
 	// 获取租户订阅详情
 	DetailSubscription(context.Context, *OneSubscriptionRequest) (*SubscriptionDetailReply, error)
 	// 获取多个租户订阅详情
@@ -437,18 +269,6 @@ type BaseSubscriptionManageServer interface {
 	CountSubscription(context.Context, *QuerySubscriptionRequest) (*v1.BigNum, error)
 	// 获取租户订阅列表
 	ListSubscription(context.Context, *ListSubscriptionRequest) (*SubscriptionListReply, error)
-	// 获取订阅用量流水详情
-	DetailUsageRecord(context.Context, *OneUsageRecordRequest) (*UsageRecordDetailReply, error)
-	// 获取多个订阅用量流水详情
-	MultiUsageRecord(context.Context, *MultiUsageRecordRequest) (*UsageRecordMultiReply, error)
-	// 查询单个订阅用量流水
-	QueryOneUsageRecord(context.Context, *QueryUsageRecordRequest) (*UsageRecordDetailReply, error)
-	// 查询订阅用量流水
-	QueryUsageRecord(context.Context, *QueryUsageRecordRequest) (*UsageRecordMultiReply, error)
-	// 查询订阅用量流水数量
-	CountUsageRecord(context.Context, *QueryUsageRecordRequest) (*v1.BigNum, error)
-	// 获取订阅用量流水列表
-	ListUsageRecord(context.Context, *ListUsageRecordRequest) (*UsageRecordListReply, error)
 	mustEmbedUnimplementedBaseSubscriptionManageServer()
 }
 
@@ -477,7 +297,7 @@ func (UnimplementedBaseSubscriptionManageServer) MultiPlan(context.Context, *Mul
 func (UnimplementedBaseSubscriptionManageServer) QueryOnePlan(context.Context, *QueryPlanRequest) (*PlanDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method QueryOnePlan not implemented")
 }
-func (UnimplementedBaseSubscriptionManageServer) QueryPlan(context.Context, *QueryPlanRequest) (*PlanMultiReply, error) {
+func (UnimplementedBaseSubscriptionManageServer) QueryPlan(context.Context, *QueryPlanRequest) (*PlanRowsReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method QueryPlan not implemented")
 }
 func (UnimplementedBaseSubscriptionManageServer) CountPlan(context.Context, *QueryPlanRequest) (*v1.BigNum, error) {
@@ -485,24 +305,6 @@ func (UnimplementedBaseSubscriptionManageServer) CountPlan(context.Context, *Que
 }
 func (UnimplementedBaseSubscriptionManageServer) ListPlan(context.Context, *ListPlanRequest) (*PlanListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListPlan not implemented")
-}
-func (UnimplementedBaseSubscriptionManageServer) DetailQuota(context.Context, *OneQuotaRequest) (*QuotaDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method DetailQuota not implemented")
-}
-func (UnimplementedBaseSubscriptionManageServer) MultiQuota(context.Context, *MultiQuotaRequest) (*QuotaMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MultiQuota not implemented")
-}
-func (UnimplementedBaseSubscriptionManageServer) QueryOneQuota(context.Context, *QueryQuotaRequest) (*QuotaDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryOneQuota not implemented")
-}
-func (UnimplementedBaseSubscriptionManageServer) QueryQuota(context.Context, *QueryQuotaRequest) (*QuotaMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryQuota not implemented")
-}
-func (UnimplementedBaseSubscriptionManageServer) CountQuota(context.Context, *QueryQuotaRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method CountQuota not implemented")
-}
-func (UnimplementedBaseSubscriptionManageServer) ListQuota(context.Context, *ListQuotaRequest) (*QuotaListReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListQuota not implemented")
 }
 func (UnimplementedBaseSubscriptionManageServer) DetailSubscription(context.Context, *OneSubscriptionRequest) (*SubscriptionDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method DetailSubscription not implemented")
@@ -521,24 +323,6 @@ func (UnimplementedBaseSubscriptionManageServer) CountSubscription(context.Conte
 }
 func (UnimplementedBaseSubscriptionManageServer) ListSubscription(context.Context, *ListSubscriptionRequest) (*SubscriptionListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListSubscription not implemented")
-}
-func (UnimplementedBaseSubscriptionManageServer) DetailUsageRecord(context.Context, *OneUsageRecordRequest) (*UsageRecordDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method DetailUsageRecord not implemented")
-}
-func (UnimplementedBaseSubscriptionManageServer) MultiUsageRecord(context.Context, *MultiUsageRecordRequest) (*UsageRecordMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method MultiUsageRecord not implemented")
-}
-func (UnimplementedBaseSubscriptionManageServer) QueryOneUsageRecord(context.Context, *QueryUsageRecordRequest) (*UsageRecordDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryOneUsageRecord not implemented")
-}
-func (UnimplementedBaseSubscriptionManageServer) QueryUsageRecord(context.Context, *QueryUsageRecordRequest) (*UsageRecordMultiReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method QueryUsageRecord not implemented")
-}
-func (UnimplementedBaseSubscriptionManageServer) CountUsageRecord(context.Context, *QueryUsageRecordRequest) (*v1.BigNum, error) {
-	return nil, status.Error(codes.Unimplemented, "method CountUsageRecord not implemented")
-}
-func (UnimplementedBaseSubscriptionManageServer) ListUsageRecord(context.Context, *ListUsageRecordRequest) (*UsageRecordListReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListUsageRecord not implemented")
 }
 func (UnimplementedBaseSubscriptionManageServer) mustEmbedUnimplementedBaseSubscriptionManageServer() {
 }
@@ -724,114 +508,6 @@ func _BaseSubscriptionManage_ListPlan_Handler(srv interface{}, ctx context.Conte
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseSubscriptionManage_DetailQuota_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneQuotaRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseSubscriptionManageServer).DetailQuota(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseSubscriptionManage_DetailQuota_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSubscriptionManageServer).DetailQuota(ctx, req.(*OneQuotaRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseSubscriptionManage_MultiQuota_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiQuotaRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseSubscriptionManageServer).MultiQuota(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseSubscriptionManage_MultiQuota_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSubscriptionManageServer).MultiQuota(ctx, req.(*MultiQuotaRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseSubscriptionManage_QueryOneQuota_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryQuotaRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseSubscriptionManageServer).QueryOneQuota(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseSubscriptionManage_QueryOneQuota_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSubscriptionManageServer).QueryOneQuota(ctx, req.(*QueryQuotaRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseSubscriptionManage_QueryQuota_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryQuotaRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseSubscriptionManageServer).QueryQuota(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseSubscriptionManage_QueryQuota_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSubscriptionManageServer).QueryQuota(ctx, req.(*QueryQuotaRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseSubscriptionManage_CountQuota_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryQuotaRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseSubscriptionManageServer).CountQuota(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseSubscriptionManage_CountQuota_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSubscriptionManageServer).CountQuota(ctx, req.(*QueryQuotaRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseSubscriptionManage_ListQuota_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListQuotaRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseSubscriptionManageServer).ListQuota(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseSubscriptionManage_ListQuota_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSubscriptionManageServer).ListQuota(ctx, req.(*ListQuotaRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _BaseSubscriptionManage_DetailSubscription_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(OneSubscriptionRequest)
 	if err := dec(in); err != nil {
@@ -940,114 +616,6 @@ func _BaseSubscriptionManage_ListSubscription_Handler(srv interface{}, ctx conte
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseSubscriptionManage_DetailUsageRecord_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneUsageRecordRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseSubscriptionManageServer).DetailUsageRecord(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseSubscriptionManage_DetailUsageRecord_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSubscriptionManageServer).DetailUsageRecord(ctx, req.(*OneUsageRecordRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseSubscriptionManage_MultiUsageRecord_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(MultiUsageRecordRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseSubscriptionManageServer).MultiUsageRecord(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseSubscriptionManage_MultiUsageRecord_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSubscriptionManageServer).MultiUsageRecord(ctx, req.(*MultiUsageRecordRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseSubscriptionManage_QueryOneUsageRecord_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryUsageRecordRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseSubscriptionManageServer).QueryOneUsageRecord(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseSubscriptionManage_QueryOneUsageRecord_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSubscriptionManageServer).QueryOneUsageRecord(ctx, req.(*QueryUsageRecordRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseSubscriptionManage_QueryUsageRecord_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryUsageRecordRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseSubscriptionManageServer).QueryUsageRecord(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseSubscriptionManage_QueryUsageRecord_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSubscriptionManageServer).QueryUsageRecord(ctx, req.(*QueryUsageRecordRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseSubscriptionManage_CountUsageRecord_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(QueryUsageRecordRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseSubscriptionManageServer).CountUsageRecord(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseSubscriptionManage_CountUsageRecord_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSubscriptionManageServer).CountUsageRecord(ctx, req.(*QueryUsageRecordRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseSubscriptionManage_ListUsageRecord_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListUsageRecordRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseSubscriptionManageServer).ListUsageRecord(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseSubscriptionManage_ListUsageRecord_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSubscriptionManageServer).ListUsageRecord(ctx, req.(*ListUsageRecordRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 // BaseSubscriptionManage_ServiceDesc is the grpc.ServiceDesc for BaseSubscriptionManage service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -1092,30 +660,6 @@ var BaseSubscriptionManage_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseSubscriptionManage_ListPlan_Handler,
 		},
 		{
-			MethodName: "DetailQuota",
-			Handler:    _BaseSubscriptionManage_DetailQuota_Handler,
-		},
-		{
-			MethodName: "MultiQuota",
-			Handler:    _BaseSubscriptionManage_MultiQuota_Handler,
-		},
-		{
-			MethodName: "QueryOneQuota",
-			Handler:    _BaseSubscriptionManage_QueryOneQuota_Handler,
-		},
-		{
-			MethodName: "QueryQuota",
-			Handler:    _BaseSubscriptionManage_QueryQuota_Handler,
-		},
-		{
-			MethodName: "CountQuota",
-			Handler:    _BaseSubscriptionManage_CountQuota_Handler,
-		},
-		{
-			MethodName: "ListQuota",
-			Handler:    _BaseSubscriptionManage_ListQuota_Handler,
-		},
-		{
 			MethodName: "DetailSubscription",
 			Handler:    _BaseSubscriptionManage_DetailSubscription_Handler,
 		},
@@ -1138,30 +682,6 @@ var BaseSubscriptionManage_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListSubscription",
 			Handler:    _BaseSubscriptionManage_ListSubscription_Handler,
-		},
-		{
-			MethodName: "DetailUsageRecord",
-			Handler:    _BaseSubscriptionManage_DetailUsageRecord_Handler,
-		},
-		{
-			MethodName: "MultiUsageRecord",
-			Handler:    _BaseSubscriptionManage_MultiUsageRecord_Handler,
-		},
-		{
-			MethodName: "QueryOneUsageRecord",
-			Handler:    _BaseSubscriptionManage_QueryOneUsageRecord_Handler,
-		},
-		{
-			MethodName: "QueryUsageRecord",
-			Handler:    _BaseSubscriptionManage_QueryUsageRecord_Handler,
-		},
-		{
-			MethodName: "CountUsageRecord",
-			Handler:    _BaseSubscriptionManage_CountUsageRecord_Handler,
-		},
-		{
-			MethodName: "ListUsageRecord",
-			Handler:    _BaseSubscriptionManage_ListUsageRecord_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

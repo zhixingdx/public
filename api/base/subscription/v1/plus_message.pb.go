@@ -22,28 +22,34 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type CheckQuotaRequest struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	SubscriptionID string                 `protobuf:"bytes,1,opt,name=subscriptionID,proto3" json:"subscriptionID,omitempty"`
-	FeatureKey     string                 `protobuf:"bytes,2,opt,name=featureKey,proto3" json:"featureKey,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+// 产品额度只是约定，不会创建余额或扣减记录。
+type ProductAllowance struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	ProductCode        string                 `protobuf:"bytes,1,opt,name=productCode,proto3" json:"productCode,omitempty"`
+	MetricCode         string                 `protobuf:"bytes,2,opt,name=metricCode,proto3" json:"metricCode,omitempty"`
+	Unit               string                 `protobuf:"bytes,3,opt,name=unit,proto3" json:"unit,omitempty"`
+	Window             string                 `protobuf:"bytes,4,opt,name=window,proto3" json:"window,omitempty"`
+	LimitMode          string                 `protobuf:"bytes,5,opt,name=limitMode,proto3" json:"limitMode,omitempty"`
+	Amount             *int64                 `protobuf:"varint,6,opt,name=amount,proto3,oneof" json:"amount,omitempty"`
+	AllowPersonalTopUp bool                   `protobuf:"varint,7,opt,name=allowPersonalTopUp,proto3" json:"allowPersonalTopUp,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
-func (x *CheckQuotaRequest) Reset() {
-	*x = CheckQuotaRequest{}
+func (x *ProductAllowance) Reset() {
+	*x = ProductAllowance{}
 	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *CheckQuotaRequest) String() string {
+func (x *ProductAllowance) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*CheckQuotaRequest) ProtoMessage() {}
+func (*ProductAllowance) ProtoMessage() {}
 
-func (x *CheckQuotaRequest) ProtoReflect() protoreflect.Message {
+func (x *ProductAllowance) ProtoReflect() protoreflect.Message {
 	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -55,247 +61,330 @@ func (x *CheckQuotaRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use CheckQuotaRequest.ProtoReflect.Descriptor instead.
-func (*CheckQuotaRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use ProductAllowance.ProtoReflect.Descriptor instead.
+func (*ProductAllowance) Descriptor() ([]byte, []int) {
 	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *CheckQuotaRequest) GetSubscriptionID() string {
+func (x *ProductAllowance) GetProductCode() string {
 	if x != nil {
-		return x.SubscriptionID
+		return x.ProductCode
 	}
 	return ""
 }
 
-func (x *CheckQuotaRequest) GetFeatureKey() string {
+func (x *ProductAllowance) GetMetricCode() string {
 	if x != nil {
-		return x.FeatureKey
+		return x.MetricCode
 	}
 	return ""
 }
 
-type CheckQuotaReply struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	TotalLimit    int64                  `protobuf:"varint,1,opt,name=totalLimit,proto3" json:"totalLimit,omitempty"`
-	UsedCount     int64                  `protobuf:"varint,2,opt,name=usedCount,proto3" json:"usedCount,omitempty"`
-	Remaining     int64                  `protobuf:"varint,3,opt,name=remaining,proto3" json:"remaining,omitempty"`
-	ValidUntil    int64                  `protobuf:"varint,4,opt,name=validUntil,proto3" json:"validUntil,omitempty"`
-	Status        string                 `protobuf:"bytes,5,opt,name=status,proto3" json:"status,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *CheckQuotaReply) Reset() {
-	*x = CheckQuotaReply{}
-	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[1]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CheckQuotaReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CheckQuotaReply) ProtoMessage() {}
-
-func (x *CheckQuotaReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[1]
+func (x *ProductAllowance) GetUnit() string {
 	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CheckQuotaReply.ProtoReflect.Descriptor instead.
-func (*CheckQuotaReply) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{1}
-}
-
-func (x *CheckQuotaReply) GetTotalLimit() int64 {
-	if x != nil {
-		return x.TotalLimit
-	}
-	return 0
-}
-
-func (x *CheckQuotaReply) GetUsedCount() int64 {
-	if x != nil {
-		return x.UsedCount
-	}
-	return 0
-}
-
-func (x *CheckQuotaReply) GetRemaining() int64 {
-	if x != nil {
-		return x.Remaining
-	}
-	return 0
-}
-
-func (x *CheckQuotaReply) GetValidUntil() int64 {
-	if x != nil {
-		return x.ValidUntil
-	}
-	return 0
-}
-
-func (x *CheckQuotaReply) GetStatus() string {
-	if x != nil {
-		return x.Status
+		return x.Unit
 	}
 	return ""
 }
 
-type ConsumeQuotaRequest struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	SubscriptionID string                 `protobuf:"bytes,1,opt,name=subscriptionID,proto3" json:"subscriptionID,omitempty"`
-	FeatureKey     string                 `protobuf:"bytes,2,opt,name=featureKey,proto3" json:"featureKey,omitempty"`
-	Quantity       int64                  `protobuf:"varint,3,opt,name=quantity,proto3" json:"quantity,omitempty"`
-	// 调用方应保证单次业务操作的键在租户内唯一，建议带上服务名。
-	IdempotencyKey string `protobuf:"bytes,4,opt,name=idempotencyKey,proto3" json:"idempotencyKey,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
-}
-
-func (x *ConsumeQuotaRequest) Reset() {
-	*x = ConsumeQuotaRequest{}
-	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[2]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ConsumeQuotaRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ConsumeQuotaRequest) ProtoMessage() {}
-
-func (x *ConsumeQuotaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[2]
+func (x *ProductAllowance) GetWindow() string {
 	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ConsumeQuotaRequest.ProtoReflect.Descriptor instead.
-func (*ConsumeQuotaRequest) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{2}
-}
-
-func (x *ConsumeQuotaRequest) GetSubscriptionID() string {
-	if x != nil {
-		return x.SubscriptionID
+		return x.Window
 	}
 	return ""
 }
 
-func (x *ConsumeQuotaRequest) GetFeatureKey() string {
+func (x *ProductAllowance) GetLimitMode() string {
 	if x != nil {
-		return x.FeatureKey
+		return x.LimitMode
 	}
 	return ""
 }
 
-func (x *ConsumeQuotaRequest) GetQuantity() int64 {
-	if x != nil {
-		return x.Quantity
+func (x *ProductAllowance) GetAmount() int64 {
+	if x != nil && x.Amount != nil {
+		return *x.Amount
 	}
 	return 0
 }
 
-func (x *ConsumeQuotaRequest) GetIdempotencyKey() string {
+func (x *ProductAllowance) GetAllowPersonalTopUp() bool {
 	if x != nil {
-		return x.IdempotencyKey
-	}
-	return ""
-}
-
-type ConsumeQuotaReply struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	RemainingAfter int64                  `protobuf:"varint,1,opt,name=remainingAfter,proto3" json:"remainingAfter,omitempty"`
-	Duplicate      bool                   `protobuf:"varint,2,opt,name=duplicate,proto3" json:"duplicate,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
-}
-
-func (x *ConsumeQuotaReply) Reset() {
-	*x = ConsumeQuotaReply{}
-	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[3]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ConsumeQuotaReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ConsumeQuotaReply) ProtoMessage() {}
-
-func (x *ConsumeQuotaReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[3]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ConsumeQuotaReply.ProtoReflect.Descriptor instead.
-func (*ConsumeQuotaReply) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{3}
-}
-
-func (x *ConsumeQuotaReply) GetRemainingAfter() int64 {
-	if x != nil {
-		return x.RemainingAfter
-	}
-	return 0
-}
-
-func (x *ConsumeQuotaReply) GetDuplicate() bool {
-	if x != nil {
-		return x.Duplicate
+		return x.AllowPersonalTopUp
 	}
 	return false
 }
 
-type OpenRequest struct {
-	state    protoimpl.MessageState `protogen:"open.v1"`
-	TenantID string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
-	PlanID   string                 `protobuf:"bytes,2,opt,name=planID,proto3" json:"planID,omitempty"`
-	// Unix 秒。省略开始时间时使用当前时间，省略结束时间时按套餐周期计算。
-	ValidFrom     *int64 `protobuf:"varint,3,opt,name=validFrom,proto3,oneof" json:"validFrom,omitempty"`
-	ValidUntil    *int64 `protobuf:"varint,4,opt,name=validUntil,proto3,oneof" json:"validUntil,omitempty"`
+type ProductMetric struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ProductCode   string                 `protobuf:"bytes,1,opt,name=productCode,proto3" json:"productCode,omitempty"`
+	MetricCode    string                 `protobuf:"bytes,2,opt,name=metricCode,proto3" json:"metricCode,omitempty"`
+	Unit          string                 `protobuf:"bytes,3,opt,name=unit,proto3" json:"unit,omitempty"`
+	Windows       []string               `protobuf:"bytes,4,rep,name=windows,proto3" json:"windows,omitempty"`
+	CanTopUp      bool                   `protobuf:"varint,5,opt,name=canTopUp,proto3" json:"canTopUp,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *OpenRequest) Reset() {
-	*x = OpenRequest{}
+func (x *ProductMetric) Reset() {
+	*x = ProductMetric{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProductMetric) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProductMetric) ProtoMessage() {}
+
+func (x *ProductMetric) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProductMetric.ProtoReflect.Descriptor instead.
+func (*ProductMetric) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *ProductMetric) GetProductCode() string {
+	if x != nil {
+		return x.ProductCode
+	}
+	return ""
+}
+
+func (x *ProductMetric) GetMetricCode() string {
+	if x != nil {
+		return x.MetricCode
+	}
+	return ""
+}
+
+func (x *ProductMetric) GetUnit() string {
+	if x != nil {
+		return x.Unit
+	}
+	return ""
+}
+
+func (x *ProductMetric) GetWindows() []string {
+	if x != nil {
+		return x.Windows
+	}
+	return nil
+}
+
+func (x *ProductMetric) GetCanTopUp() bool {
+	if x != nil {
+		return x.CanTopUp
+	}
+	return false
+}
+
+type ProductMetricsReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*ProductMetric       `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ProductMetricsReply) Reset() {
+	*x = ProductMetricsReply{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProductMetricsReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProductMetricsReply) ProtoMessage() {}
+
+func (x *ProductMetricsReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProductMetricsReply.ProtoReflect.Descriptor instead.
+func (*ProductMetricsReply) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *ProductMetricsReply) GetData() []*ProductMetric {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+// 默认时长与实授时长分别留存，修改套餐只影响此后新授予的时段。
+type PlanSnapshot struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	Code              string                 `protobuf:"bytes,1,opt,name=code,proto3" json:"code,omitempty"`
+	Name              string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	DurationUnit      string                 `protobuf:"bytes,3,opt,name=durationUnit,proto3" json:"durationUnit,omitempty"`
+	DurationCount     int32                  `protobuf:"varint,4,opt,name=durationCount,proto3" json:"durationCount,omitempty"`
+	GrantedUnit       string                 `protobuf:"bytes,5,opt,name=grantedUnit,proto3" json:"grantedUnit,omitempty"`
+	GrantedCount      int32                  `protobuf:"varint,6,opt,name=grantedCount,proto3" json:"grantedCount,omitempty"`
+	ProductAllowances []*ProductAllowance    `protobuf:"bytes,7,rep,name=productAllowances,proto3" json:"productAllowances,omitempty"`
+	// BASE 基础套餐、DURATION 时长包、RESOURCE 资源包。
+	PlanType string `protobuf:"bytes,8,opt,name=planType,proto3" json:"planType,omitempty"`
+	// 仅对没有截止时间的资源包为真。
+	Permanent bool `protobuf:"varint,9,opt,name=permanent,proto3" json:"permanent,omitempty"`
+	// 授予时受益单位所属渠道，不随套餐适用范围变更。
+	Realm         string            `protobuf:"bytes,10,opt,name=realm,proto3" json:"realm,omitempty"`
+	NameI18N      map[string]string `protobuf:"bytes,11,rep,name=nameI18n,proto3" json:"nameI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PlanSnapshot) Reset() {
+	*x = PlanSnapshot{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PlanSnapshot) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PlanSnapshot) ProtoMessage() {}
+
+func (x *PlanSnapshot) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PlanSnapshot.ProtoReflect.Descriptor instead.
+func (*PlanSnapshot) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *PlanSnapshot) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+func (x *PlanSnapshot) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *PlanSnapshot) GetDurationUnit() string {
+	if x != nil {
+		return x.DurationUnit
+	}
+	return ""
+}
+
+func (x *PlanSnapshot) GetDurationCount() int32 {
+	if x != nil {
+		return x.DurationCount
+	}
+	return 0
+}
+
+func (x *PlanSnapshot) GetGrantedUnit() string {
+	if x != nil {
+		return x.GrantedUnit
+	}
+	return ""
+}
+
+func (x *PlanSnapshot) GetGrantedCount() int32 {
+	if x != nil {
+		return x.GrantedCount
+	}
+	return 0
+}
+
+func (x *PlanSnapshot) GetProductAllowances() []*ProductAllowance {
+	if x != nil {
+		return x.ProductAllowances
+	}
+	return nil
+}
+
+func (x *PlanSnapshot) GetPlanType() string {
+	if x != nil {
+		return x.PlanType
+	}
+	return ""
+}
+
+func (x *PlanSnapshot) GetPermanent() bool {
+	if x != nil {
+		return x.Permanent
+	}
+	return false
+}
+
+func (x *PlanSnapshot) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *PlanSnapshot) GetNameI18N() map[string]string {
+	if x != nil {
+		return x.NameI18N
+	}
+	return nil
+}
+
+type CurrentTermRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 员工入口只需判断状态时传 true，同时省略本期和下期的产品额度。默认返回完整状态。
+	Summary       bool `protobuf:"varint,1,opt,name=summary,proto3" json:"summary,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CurrentTermRequest) Reset() {
+	*x = CurrentTermRequest{}
 	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *OpenRequest) String() string {
+func (x *CurrentTermRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*OpenRequest) ProtoMessage() {}
+func (*CurrentTermRequest) ProtoMessage() {}
 
-func (x *OpenRequest) ProtoReflect() protoreflect.Message {
+func (x *CurrentTermRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -307,63 +396,57 @@ func (x *OpenRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use OpenRequest.ProtoReflect.Descriptor instead.
-func (*OpenRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use CurrentTermRequest.ProtoReflect.Descriptor instead.
+func (*CurrentTermRequest) Descriptor() ([]byte, []int) {
 	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{4}
 }
 
-func (x *OpenRequest) GetTenantID() string {
+func (x *CurrentTermRequest) GetSummary() bool {
 	if x != nil {
-		return x.TenantID
+		return x.Summary
 	}
-	return ""
+	return false
 }
 
-func (x *OpenRequest) GetPlanID() string {
-	if x != nil {
-		return x.PlanID
-	}
-	return ""
+// 时间为 Unix 秒，endExclusive 自该秒起不可再用。next 最多一段。
+type TermStatus struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	TenantID          string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	State             string                 `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`
+	Revision          int64                  `protobuf:"varint,3,opt,name=revision,proto3" json:"revision,omitempty"`
+	ServerTime        int64                  `protobuf:"varint,4,opt,name=serverTime,proto3" json:"serverTime,omitempty"`
+	Id                string                 `protobuf:"bytes,5,opt,name=id,proto3" json:"id,omitempty"`
+	PlanID            string                 `protobuf:"bytes,6,opt,name=planID,proto3" json:"planID,omitempty"`
+	PlanName          string                 `protobuf:"bytes,7,opt,name=planName,proto3" json:"planName,omitempty"`
+	PlanCode          string                 `protobuf:"bytes,8,opt,name=planCode,proto3" json:"planCode,omitempty"`
+	Start             int64                  `protobuf:"varint,9,opt,name=start,proto3" json:"start,omitempty"`
+	EndExclusive      int64                  `protobuf:"varint,10,opt,name=endExclusive,proto3" json:"endExclusive,omitempty"`
+	PlanRevision      int64                  `protobuf:"varint,11,opt,name=planRevision,proto3" json:"planRevision,omitempty"`
+	ProductAllowances []*ProductAllowance    `protobuf:"bytes,12,rep,name=productAllowances,proto3" json:"productAllowances,omitempty"`
+	PublicNote        string                 `protobuf:"bytes,13,opt,name=publicNote,proto3" json:"publicNote,omitempty"`
+	Next              *TermStatus            `protobuf:"bytes,14,opt,name=next,proto3" json:"next,omitempty"`
+	// 官方单位由单位类型自动免除服务期限限制。原套餐时段和用量归属保持不变。
+	Official       bool              `protobuf:"varint,15,opt,name=official,proto3" json:"official,omitempty"`
+	PlanNameI18N   map[string]string `protobuf:"bytes,16,rep,name=planNameI18n,proto3" json:"planNameI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	PublicNoteI18N map[string]string `protobuf:"bytes,17,rep,name=publicNoteI18n,proto3" json:"publicNoteI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
-func (x *OpenRequest) GetValidFrom() int64 {
-	if x != nil && x.ValidFrom != nil {
-		return *x.ValidFrom
-	}
-	return 0
-}
-
-func (x *OpenRequest) GetValidUntil() int64 {
-	if x != nil && x.ValidUntil != nil {
-		return *x.ValidUntil
-	}
-	return 0
-}
-
-type SetQuotaLimitRequest struct {
-	state    protoimpl.MessageState `protogen:"open.v1"`
-	TenantID string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
-	Id       string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
-	// -1 表示不限，其他值须大于等于已用量。
-	TotalLimit    *int64 `protobuf:"varint,3,opt,name=totalLimit,proto3,oneof" json:"totalLimit,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *SetQuotaLimitRequest) Reset() {
-	*x = SetQuotaLimitRequest{}
+func (x *TermStatus) Reset() {
+	*x = TermStatus{}
 	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *SetQuotaLimitRequest) String() string {
+func (x *TermStatus) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*SetQuotaLimitRequest) ProtoMessage() {}
+func (*TermStatus) ProtoMessage() {}
 
-func (x *SetQuotaLimitRequest) ProtoReflect() protoreflect.Message {
+func (x *TermStatus) ProtoReflect() protoreflect.Message {
 	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -375,28 +458,2084 @@ func (x *SetQuotaLimitRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use SetQuotaLimitRequest.ProtoReflect.Descriptor instead.
-func (*SetQuotaLimitRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use TermStatus.ProtoReflect.Descriptor instead.
+func (*TermStatus) Descriptor() ([]byte, []int) {
 	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{5}
 }
 
-func (x *SetQuotaLimitRequest) GetTenantID() string {
+func (x *TermStatus) GetTenantID() string {
 	if x != nil {
 		return x.TenantID
 	}
 	return ""
 }
 
-func (x *SetQuotaLimitRequest) GetId() string {
+func (x *TermStatus) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *TermStatus) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *TermStatus) GetServerTime() int64 {
+	if x != nil {
+		return x.ServerTime
+	}
+	return 0
+}
+
+func (x *TermStatus) GetId() string {
 	if x != nil {
 		return x.Id
 	}
 	return ""
 }
 
-func (x *SetQuotaLimitRequest) GetTotalLimit() int64 {
-	if x != nil && x.TotalLimit != nil {
-		return *x.TotalLimit
+func (x *TermStatus) GetPlanID() string {
+	if x != nil {
+		return x.PlanID
+	}
+	return ""
+}
+
+func (x *TermStatus) GetPlanName() string {
+	if x != nil {
+		return x.PlanName
+	}
+	return ""
+}
+
+func (x *TermStatus) GetPlanCode() string {
+	if x != nil {
+		return x.PlanCode
+	}
+	return ""
+}
+
+func (x *TermStatus) GetStart() int64 {
+	if x != nil {
+		return x.Start
+	}
+	return 0
+}
+
+func (x *TermStatus) GetEndExclusive() int64 {
+	if x != nil {
+		return x.EndExclusive
+	}
+	return 0
+}
+
+func (x *TermStatus) GetPlanRevision() int64 {
+	if x != nil {
+		return x.PlanRevision
+	}
+	return 0
+}
+
+func (x *TermStatus) GetProductAllowances() []*ProductAllowance {
+	if x != nil {
+		return x.ProductAllowances
+	}
+	return nil
+}
+
+func (x *TermStatus) GetPublicNote() string {
+	if x != nil {
+		return x.PublicNote
+	}
+	return ""
+}
+
+func (x *TermStatus) GetNext() *TermStatus {
+	if x != nil {
+		return x.Next
+	}
+	return nil
+}
+
+func (x *TermStatus) GetOfficial() bool {
+	if x != nil {
+		return x.Official
+	}
+	return false
+}
+
+func (x *TermStatus) GetPlanNameI18N() map[string]string {
+	if x != nil {
+		return x.PlanNameI18N
+	}
+	return nil
+}
+
+func (x *TermStatus) GetPublicNoteI18N() map[string]string {
+	if x != nil {
+		return x.PublicNoteI18N
+	}
+	return nil
+}
+
+type ChangeTermRequest struct {
+	state                protoimpl.MessageState `protogen:"open.v1"`
+	TenantID             string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Action               string                 `protobuf:"bytes,2,opt,name=action,proto3" json:"action,omitempty"`
+	PlanID               string                 `protobuf:"bytes,3,opt,name=planID,proto3" json:"planID,omitempty"`
+	Start                int64                  `protobuf:"varint,4,opt,name=start,proto3" json:"start,omitempty"`
+	DurationUnit         string                 `protobuf:"bytes,5,opt,name=durationUnit,proto3" json:"durationUnit,omitempty"`
+	DurationCount        int32                  `protobuf:"varint,6,opt,name=durationCount,proto3" json:"durationCount,omitempty"`
+	EndExclusive         int64                  `protobuf:"varint,7,opt,name=endExclusive,proto3" json:"endExclusive,omitempty"`
+	Reason               string                 `protobuf:"bytes,8,opt,name=reason,proto3" json:"reason,omitempty"`
+	PublicNote           string                 `protobuf:"bytes,9,opt,name=publicNote,proto3" json:"publicNote,omitempty"`
+	CommandID            string                 `protobuf:"bytes,10,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	ExpectedRevision     *int64                 `protobuf:"varint,11,opt,name=expectedRevision,proto3,oneof" json:"expectedRevision,omitempty"`
+	ExpectedPlanRevision *int64                 `protobuf:"varint,12,opt,name=expectedPlanRevision,proto3,oneof" json:"expectedPlanRevision,omitempty"`
+	ExpectedState        string                 `protobuf:"bytes,13,opt,name=expectedState,proto3" json:"expectedState,omitempty"`
+	// 提交时须与预览 before.id 一致。已有时段时省略或传空值返回 409，无时段时传空字符串。
+	ExpectedTermID *string `protobuf:"bytes,14,opt,name=expectedTermID,proto3,oneof" json:"expectedTermID,omitempty"`
+	// 延期和更正时公开说明与翻译均为空则沿用。修改原文时应一并提交要保留的翻译。
+	PublicNoteI18N map[string]string `protobuf:"bytes,15,rep,name=publicNoteI18n,proto3" json:"publicNoteI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ChangeTermRequest) Reset() {
+	*x = ChangeTermRequest{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ChangeTermRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ChangeTermRequest) ProtoMessage() {}
+
+func (x *ChangeTermRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ChangeTermRequest.ProtoReflect.Descriptor instead.
+func (*ChangeTermRequest) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *ChangeTermRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *ChangeTermRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *ChangeTermRequest) GetPlanID() string {
+	if x != nil {
+		return x.PlanID
+	}
+	return ""
+}
+
+func (x *ChangeTermRequest) GetStart() int64 {
+	if x != nil {
+		return x.Start
+	}
+	return 0
+}
+
+func (x *ChangeTermRequest) GetDurationUnit() string {
+	if x != nil {
+		return x.DurationUnit
+	}
+	return ""
+}
+
+func (x *ChangeTermRequest) GetDurationCount() int32 {
+	if x != nil {
+		return x.DurationCount
+	}
+	return 0
+}
+
+func (x *ChangeTermRequest) GetEndExclusive() int64 {
+	if x != nil {
+		return x.EndExclusive
+	}
+	return 0
+}
+
+func (x *ChangeTermRequest) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *ChangeTermRequest) GetPublicNote() string {
+	if x != nil {
+		return x.PublicNote
+	}
+	return ""
+}
+
+func (x *ChangeTermRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *ChangeTermRequest) GetExpectedRevision() int64 {
+	if x != nil && x.ExpectedRevision != nil {
+		return *x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *ChangeTermRequest) GetExpectedPlanRevision() int64 {
+	if x != nil && x.ExpectedPlanRevision != nil {
+		return *x.ExpectedPlanRevision
+	}
+	return 0
+}
+
+func (x *ChangeTermRequest) GetExpectedState() string {
+	if x != nil {
+		return x.ExpectedState
+	}
+	return ""
+}
+
+func (x *ChangeTermRequest) GetExpectedTermID() string {
+	if x != nil && x.ExpectedTermID != nil {
+		return *x.ExpectedTermID
+	}
+	return ""
+}
+
+func (x *ChangeTermRequest) GetPublicNoteI18N() map[string]string {
+	if x != nil {
+		return x.PublicNoteI18N
+	}
+	return nil
+}
+
+type ChangeTermReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Before        *TermStatus            `protobuf:"bytes,1,opt,name=before,proto3" json:"before,omitempty"`
+	After         *TermStatus            `protobuf:"bytes,2,opt,name=after,proto3" json:"after,omitempty"`
+	PlanRevision  int64                  `protobuf:"varint,3,opt,name=planRevision,proto3" json:"planRevision,omitempty"`
+	ChangeID      string                 `protobuf:"bytes,4,opt,name=changeID,proto3" json:"changeID,omitempty"`
+	AppliedPlan   *PlanSnapshot          `protobuf:"bytes,5,opt,name=appliedPlan,proto3" json:"appliedPlan,omitempty"`
+	Resource      *ResourcePack          `protobuf:"bytes,6,opt,name=resource,proto3" json:"resource,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ChangeTermReply) Reset() {
+	*x = ChangeTermReply{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ChangeTermReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ChangeTermReply) ProtoMessage() {}
+
+func (x *ChangeTermReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ChangeTermReply.ProtoReflect.Descriptor instead.
+func (*ChangeTermReply) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *ChangeTermReply) GetBefore() *TermStatus {
+	if x != nil {
+		return x.Before
+	}
+	return nil
+}
+
+func (x *ChangeTermReply) GetAfter() *TermStatus {
+	if x != nil {
+		return x.After
+	}
+	return nil
+}
+
+func (x *ChangeTermReply) GetPlanRevision() int64 {
+	if x != nil {
+		return x.PlanRevision
+	}
+	return 0
+}
+
+func (x *ChangeTermReply) GetChangeID() string {
+	if x != nil {
+		return x.ChangeID
+	}
+	return ""
+}
+
+func (x *ChangeTermReply) GetAppliedPlan() *PlanSnapshot {
+	if x != nil {
+		return x.AppliedPlan
+	}
+	return nil
+}
+
+func (x *ChangeTermReply) GetResource() *ResourcePack {
+	if x != nil {
+		return x.Resource
+	}
+	return nil
+}
+
+// 平台仅按当前选中的目标单位查询完整时段及产品额度。
+type DetailTermRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantID      string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DetailTermRequest) Reset() {
+	*x = DetailTermRequest{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DetailTermRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DetailTermRequest) ProtoMessage() {}
+
+func (x *DetailTermRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DetailTermRequest.ProtoReflect.Descriptor instead.
+func (*DetailTermRequest) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *DetailTermRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+// 回执仅可按受益单位及其变更 ID 同时命中。
+type DetailTermChangeRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantID      string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Id            string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DetailTermChangeRequest) Reset() {
+	*x = DetailTermChangeRequest{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DetailTermChangeRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DetailTermChangeRequest) ProtoMessage() {}
+
+func (x *DetailTermChangeRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DetailTermChangeRequest.ProtoReflect.Descriptor instead.
+func (*DetailTermChangeRequest) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *DetailTermChangeRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *DetailTermChangeRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type DetailResourcePackRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantID      string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Id            string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DetailResourcePackRequest) Reset() {
+	*x = DetailResourcePackRequest{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DetailResourcePackRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DetailResourcePackRequest) ProtoMessage() {}
+
+func (x *DetailResourcePackRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DetailResourcePackRequest.ProtoReflect.Descriptor instead.
+func (*DetailResourcePackRequest) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *DetailResourcePackRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *DetailResourcePackRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type BatchGetTermsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantIDs     []string               `protobuf:"bytes,1,rep,name=tenantIDs,proto3" json:"tenantIDs,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BatchGetTermsRequest) Reset() {
+	*x = BatchGetTermsRequest{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BatchGetTermsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchGetTermsRequest) ProtoMessage() {}
+
+func (x *BatchGetTermsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BatchGetTermsRequest.ProtoReflect.Descriptor instead.
+func (*BatchGetTermsRequest) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *BatchGetTermsRequest) GetTenantIDs() []string {
+	if x != nil {
+		return x.TenantIDs
+	}
+	return nil
+}
+
+type ListTermsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantID      string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	State         string                 `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`
+	ExpiringDays  int32                  `protobuf:"varint,3,opt,name=expiringDays,proto3" json:"expiringDays,omitempty"`
+	Page          int32                  `protobuf:"varint,4,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,5,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListTermsRequest) Reset() {
+	*x = ListTermsRequest{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListTermsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListTermsRequest) ProtoMessage() {}
+
+func (x *ListTermsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListTermsRequest.ProtoReflect.Descriptor instead.
+func (*ListTermsRequest) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *ListTermsRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *ListTermsRequest) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *ListTermsRequest) GetExpiringDays() int32 {
+	if x != nil {
+		return x.ExpiringDays
+	}
+	return 0
+}
+
+func (x *ListTermsRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ListTermsRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+// 当前和下期均仅展示状态和期限。
+type TermSummary struct {
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	TenantID     string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	State        string                 `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`
+	Revision     int64                  `protobuf:"varint,3,opt,name=revision,proto3" json:"revision,omitempty"`
+	ServerTime   int64                  `protobuf:"varint,4,opt,name=serverTime,proto3" json:"serverTime,omitempty"`
+	Id           string                 `protobuf:"bytes,5,opt,name=id,proto3" json:"id,omitempty"`
+	PlanID       string                 `protobuf:"bytes,6,opt,name=planID,proto3" json:"planID,omitempty"`
+	PlanName     string                 `protobuf:"bytes,7,opt,name=planName,proto3" json:"planName,omitempty"`
+	PlanCode     string                 `protobuf:"bytes,8,opt,name=planCode,proto3" json:"planCode,omitempty"`
+	Start        int64                  `protobuf:"varint,9,opt,name=start,proto3" json:"start,omitempty"`
+	EndExclusive int64                  `protobuf:"varint,10,opt,name=endExclusive,proto3" json:"endExclusive,omitempty"`
+	PlanRevision int64                  `protobuf:"varint,11,opt,name=planRevision,proto3" json:"planRevision,omitempty"`
+	PublicNote   string                 `protobuf:"bytes,13,opt,name=publicNote,proto3" json:"publicNote,omitempty"`
+	Next         *TermSummary           `protobuf:"bytes,14,opt,name=next,proto3" json:"next,omitempty"`
+	// 官方单位由单位类型自动免除服务期限限制。原套餐时段和用量归属保持不变。
+	Official       bool              `protobuf:"varint,15,opt,name=official,proto3" json:"official,omitempty"`
+	PlanNameI18N   map[string]string `protobuf:"bytes,16,rep,name=planNameI18n,proto3" json:"planNameI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	PublicNoteI18N map[string]string `protobuf:"bytes,17,rep,name=publicNoteI18n,proto3" json:"publicNoteI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *TermSummary) Reset() {
+	*x = TermSummary{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TermSummary) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TermSummary) ProtoMessage() {}
+
+func (x *TermSummary) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TermSummary.ProtoReflect.Descriptor instead.
+func (*TermSummary) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *TermSummary) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *TermSummary) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *TermSummary) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *TermSummary) GetServerTime() int64 {
+	if x != nil {
+		return x.ServerTime
+	}
+	return 0
+}
+
+func (x *TermSummary) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *TermSummary) GetPlanID() string {
+	if x != nil {
+		return x.PlanID
+	}
+	return ""
+}
+
+func (x *TermSummary) GetPlanName() string {
+	if x != nil {
+		return x.PlanName
+	}
+	return ""
+}
+
+func (x *TermSummary) GetPlanCode() string {
+	if x != nil {
+		return x.PlanCode
+	}
+	return ""
+}
+
+func (x *TermSummary) GetStart() int64 {
+	if x != nil {
+		return x.Start
+	}
+	return 0
+}
+
+func (x *TermSummary) GetEndExclusive() int64 {
+	if x != nil {
+		return x.EndExclusive
+	}
+	return 0
+}
+
+func (x *TermSummary) GetPlanRevision() int64 {
+	if x != nil {
+		return x.PlanRevision
+	}
+	return 0
+}
+
+func (x *TermSummary) GetPublicNote() string {
+	if x != nil {
+		return x.PublicNote
+	}
+	return ""
+}
+
+func (x *TermSummary) GetNext() *TermSummary {
+	if x != nil {
+		return x.Next
+	}
+	return nil
+}
+
+func (x *TermSummary) GetOfficial() bool {
+	if x != nil {
+		return x.Official
+	}
+	return false
+}
+
+func (x *TermSummary) GetPlanNameI18N() map[string]string {
+	if x != nil {
+		return x.PlanNameI18N
+	}
+	return nil
+}
+
+func (x *TermSummary) GetPublicNoteI18N() map[string]string {
+	if x != nil {
+		return x.PublicNoteI18N
+	}
+	return nil
+}
+
+type TermsReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*TermSummary         `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Count         int64                  `protobuf:"varint,2,opt,name=count,proto3" json:"count,omitempty"`
+	Page          int32                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,4,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	TotalPages    int64                  `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TermsReply) Reset() {
+	*x = TermsReply{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TermsReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TermsReply) ProtoMessage() {}
+
+func (x *TermsReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TermsReply.ProtoReflect.Descriptor instead.
+func (*TermsReply) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *TermsReply) GetData() []*TermSummary {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *TermsReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *TermsReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *TermsReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *TermsReply) GetTotalPages() int64 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type ListTermChangesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantID      string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Page          int32                  `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	Action        string                 `protobuf:"bytes,4,opt,name=action,proto3" json:"action,omitempty"`
+	OperatorID    string                 `protobuf:"bytes,5,opt,name=operatorID,proto3" json:"operatorID,omitempty"`
+	From          int64                  `protobuf:"varint,6,opt,name=from,proto3" json:"from,omitempty"`
+	Until         int64                  `protobuf:"varint,7,opt,name=until,proto3" json:"until,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListTermChangesRequest) Reset() {
+	*x = ListTermChangesRequest{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListTermChangesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListTermChangesRequest) ProtoMessage() {}
+
+func (x *ListTermChangesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListTermChangesRequest.ProtoReflect.Descriptor instead.
+func (*ListTermChangesRequest) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *ListTermChangesRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *ListTermChangesRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ListTermChangesRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListTermChangesRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *ListTermChangesRequest) GetOperatorID() string {
+	if x != nil {
+		return x.OperatorID
+	}
+	return ""
+}
+
+func (x *ListTermChangesRequest) GetFrom() int64 {
+	if x != nil {
+		return x.From
+	}
+	return 0
+}
+
+func (x *ListTermChangesRequest) GetUntil() int64 {
+	if x != nil {
+		return x.Until
+	}
+	return 0
+}
+
+type TermChangeRecord struct {
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	Id          string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantID    string                 `protobuf:"bytes,2,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Action      string                 `protobuf:"bytes,3,opt,name=action,proto3" json:"action,omitempty"`
+	OperatorID  string                 `protobuf:"bytes,4,opt,name=operatorID,proto3" json:"operatorID,omitempty"`
+	Reason      string                 `protobuf:"bytes,5,opt,name=reason,proto3" json:"reason,omitempty"`
+	PublicNote  string                 `protobuf:"bytes,6,opt,name=publicNote,proto3" json:"publicNote,omitempty"`
+	Before      *TermStatus            `protobuf:"bytes,7,opt,name=before,proto3" json:"before,omitempty"`
+	After       *TermStatus            `protobuf:"bytes,8,opt,name=after,proto3" json:"after,omitempty"`
+	CreateTime  int64                  `protobuf:"varint,9,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	AppliedPlan *PlanSnapshot          `protobuf:"bytes,10,opt,name=appliedPlan,proto3" json:"appliedPlan,omitempty"`
+	Resource    *ResourcePack          `protobuf:"bytes,11,opt,name=resource,proto3" json:"resource,omitempty"`
+	// 与预览和提交回执一致，赠送时长包时保留时长包自身的修订。
+	PlanRevision   int64             `protobuf:"varint,12,opt,name=planRevision,proto3" json:"planRevision,omitempty"`
+	PublicNoteI18N map[string]string `protobuf:"bytes,13,rep,name=publicNoteI18n,proto3" json:"publicNoteI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *TermChangeRecord) Reset() {
+	*x = TermChangeRecord{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TermChangeRecord) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TermChangeRecord) ProtoMessage() {}
+
+func (x *TermChangeRecord) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TermChangeRecord.ProtoReflect.Descriptor instead.
+func (*TermChangeRecord) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *TermChangeRecord) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *TermChangeRecord) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *TermChangeRecord) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *TermChangeRecord) GetOperatorID() string {
+	if x != nil {
+		return x.OperatorID
+	}
+	return ""
+}
+
+func (x *TermChangeRecord) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *TermChangeRecord) GetPublicNote() string {
+	if x != nil {
+		return x.PublicNote
+	}
+	return ""
+}
+
+func (x *TermChangeRecord) GetBefore() *TermStatus {
+	if x != nil {
+		return x.Before
+	}
+	return nil
+}
+
+func (x *TermChangeRecord) GetAfter() *TermStatus {
+	if x != nil {
+		return x.After
+	}
+	return nil
+}
+
+func (x *TermChangeRecord) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *TermChangeRecord) GetAppliedPlan() *PlanSnapshot {
+	if x != nil {
+		return x.AppliedPlan
+	}
+	return nil
+}
+
+func (x *TermChangeRecord) GetResource() *ResourcePack {
+	if x != nil {
+		return x.Resource
+	}
+	return nil
+}
+
+func (x *TermChangeRecord) GetPlanRevision() int64 {
+	if x != nil {
+		return x.PlanRevision
+	}
+	return 0
+}
+
+func (x *TermChangeRecord) GetPublicNoteI18N() map[string]string {
+	if x != nil {
+		return x.PublicNoteI18N
+	}
+	return nil
+}
+
+// 列表不展开授予的套餐、资源包及前后额度。
+type TermChangeSummary struct {
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	Id         string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantID   string                 `protobuf:"bytes,2,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Action     string                 `protobuf:"bytes,3,opt,name=action,proto3" json:"action,omitempty"`
+	OperatorID string                 `protobuf:"bytes,4,opt,name=operatorID,proto3" json:"operatorID,omitempty"`
+	Reason     string                 `protobuf:"bytes,5,opt,name=reason,proto3" json:"reason,omitempty"`
+	PublicNote string                 `protobuf:"bytes,6,opt,name=publicNote,proto3" json:"publicNote,omitempty"`
+	Before     *TermSummary           `protobuf:"bytes,7,opt,name=before,proto3" json:"before,omitempty"`
+	After      *TermSummary           `protobuf:"bytes,8,opt,name=after,proto3" json:"after,omitempty"`
+	CreateTime int64                  `protobuf:"varint,9,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 与预览和提交回执一致，赠送时长包时保留时长包自身的修订。
+	PlanRevision   int64             `protobuf:"varint,12,opt,name=planRevision,proto3" json:"planRevision,omitempty"`
+	PublicNoteI18N map[string]string `protobuf:"bytes,13,rep,name=publicNoteI18n,proto3" json:"publicNoteI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *TermChangeSummary) Reset() {
+	*x = TermChangeSummary{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TermChangeSummary) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TermChangeSummary) ProtoMessage() {}
+
+func (x *TermChangeSummary) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TermChangeSummary.ProtoReflect.Descriptor instead.
+func (*TermChangeSummary) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *TermChangeSummary) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *TermChangeSummary) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *TermChangeSummary) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
+func (x *TermChangeSummary) GetOperatorID() string {
+	if x != nil {
+		return x.OperatorID
+	}
+	return ""
+}
+
+func (x *TermChangeSummary) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+func (x *TermChangeSummary) GetPublicNote() string {
+	if x != nil {
+		return x.PublicNote
+	}
+	return ""
+}
+
+func (x *TermChangeSummary) GetBefore() *TermSummary {
+	if x != nil {
+		return x.Before
+	}
+	return nil
+}
+
+func (x *TermChangeSummary) GetAfter() *TermSummary {
+	if x != nil {
+		return x.After
+	}
+	return nil
+}
+
+func (x *TermChangeSummary) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *TermChangeSummary) GetPlanRevision() int64 {
+	if x != nil {
+		return x.PlanRevision
+	}
+	return 0
+}
+
+func (x *TermChangeSummary) GetPublicNoteI18N() map[string]string {
+	if x != nil {
+		return x.PublicNoteI18N
+	}
+	return nil
+}
+
+type TermChangesReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*TermChangeSummary   `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Count         int64                  `protobuf:"varint,2,opt,name=count,proto3" json:"count,omitempty"`
+	Page          int32                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,4,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	TotalPages    int64                  `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TermChangesReply) Reset() {
+	*x = TermChangesReply{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TermChangesReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TermChangesReply) ProtoMessage() {}
+
+func (x *TermChangesReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TermChangesReply.ProtoReflect.Descriptor instead.
+func (*TermChangesReply) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *TermChangesReply) GetData() []*TermChangeSummary {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *TermChangesReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *TermChangesReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *TermChangesReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *TermChangesReply) GetTotalPages() int64 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type IssueTenantValidityRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Realm string                 `protobuf:"bytes,1,opt,name=realm,proto3" json:"realm,omitempty"`
+	// 调用服务配置的项目，必须与订阅服务一致。
+	Project string `protobuf:"bytes,2,opt,name=project,proto3" json:"project,omitempty"`
+	// 0 只核实状态。无状态 HTTP 入口传入所需 JWT 秒数，签发方限制上限及真实服务截止。
+	TokenTTLSeconds uint32 `protobuf:"varint,3,opt,name=tokenTTLSeconds,proto3" json:"tokenTTLSeconds,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *IssueTenantValidityRequest) Reset() {
+	*x = IssueTenantValidityRequest{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IssueTenantValidityRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IssueTenantValidityRequest) ProtoMessage() {}
+
+func (x *IssueTenantValidityRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use IssueTenantValidityRequest.ProtoReflect.Descriptor instead.
+func (*IssueTenantValidityRequest) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *IssueTenantValidityRequest) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *IssueTenantValidityRequest) GetProject() string {
+	if x != nil {
+		return x.Project
+	}
+	return ""
+}
+
+func (x *IssueTenantValidityRequest) GetTokenTTLSeconds() uint32 {
+	if x != nil {
+		return x.TokenTTLSeconds
+	}
+	return 0
+}
+
+type IssueTenantValidityReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 仅在请求无状态校验且状态为 ACTIVE 或 EXEMPT 时返回。
+	Token string `protobuf:"bytes,1,opt,name=token,proto3" json:"token,omitempty"`
+	// 单位不存在、停用或渠道不符时统一返回 DENIED。
+	State string `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`
+	// ACTIVE 的排他性截止秒。EXEMPT 返回 0，仍须定期核实。
+	EndExclusive int64 `protobuf:"varint,3,opt,name=endExclusive,proto3" json:"endExclusive,omitempty"`
+	// 响应绑定本次核实范围，调用方必须与原请求逐项核对。
+	Project  string `protobuf:"bytes,4,opt,name=project,proto3" json:"project,omitempty"`
+	Realm    string `protobuf:"bytes,5,opt,name=realm,proto3" json:"realm,omitempty"`
+	TenantID string `protobuf:"bytes,6,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	// 查询权威状态前的 Unix 秒，重试或等待不得延长有效期。
+	CheckedAt int64 `protobuf:"varint,7,opt,name=checkedAt,proto3" json:"checkedAt,omitempty"`
+	// 当前订阅修订，不能替代单位启停与渠道核验。
+	Revision      int64 `protobuf:"varint,8,opt,name=revision,proto3" json:"revision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *IssueTenantValidityReply) Reset() {
+	*x = IssueTenantValidityReply{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IssueTenantValidityReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IssueTenantValidityReply) ProtoMessage() {}
+
+func (x *IssueTenantValidityReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use IssueTenantValidityReply.ProtoReflect.Descriptor instead.
+func (*IssueTenantValidityReply) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *IssueTenantValidityReply) GetToken() string {
+	if x != nil {
+		return x.Token
+	}
+	return ""
+}
+
+func (x *IssueTenantValidityReply) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *IssueTenantValidityReply) GetEndExclusive() int64 {
+	if x != nil {
+		return x.EndExclusive
+	}
+	return 0
+}
+
+func (x *IssueTenantValidityReply) GetProject() string {
+	if x != nil {
+		return x.Project
+	}
+	return ""
+}
+
+func (x *IssueTenantValidityReply) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *IssueTenantValidityReply) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *IssueTenantValidityReply) GetCheckedAt() int64 {
+	if x != nil {
+		return x.CheckedAt
+	}
+	return 0
+}
+
+func (x *IssueTenantValidityReply) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+// 管理端按目标单位的权威渠道筛选可授予的启用套餐。
+type ListApplicablePlansRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantID      string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	PlanType      string                 `protobuf:"bytes,2,opt,name=planType,proto3" json:"planType,omitempty"`
+	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	Page          int32                  `protobuf:"varint,4,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,5,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListApplicablePlansRequest) Reset() {
+	*x = ListApplicablePlansRequest{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListApplicablePlansRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListApplicablePlansRequest) ProtoMessage() {}
+
+func (x *ListApplicablePlansRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListApplicablePlansRequest.ProtoReflect.Descriptor instead.
+func (*ListApplicablePlansRequest) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *ListApplicablePlansRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *ListApplicablePlansRequest) GetPlanType() string {
+	if x != nil {
+		return x.PlanType
+	}
+	return ""
+}
+
+func (x *ListApplicablePlansRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ListApplicablePlansRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ListApplicablePlansRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+// 资源包与单位期限相互独立，不在这里展示或推算未接入的用量。
+type ResourcePack struct {
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	Id           string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	PlanID       string                 `protobuf:"bytes,2,opt,name=planID,proto3" json:"planID,omitempty"`
+	PlanCode     string                 `protobuf:"bytes,3,opt,name=planCode,proto3" json:"planCode,omitempty"`
+	PlanName     string                 `protobuf:"bytes,4,opt,name=planName,proto3" json:"planName,omitempty"`
+	PlanRevision int64                  `protobuf:"varint,5,opt,name=planRevision,proto3" json:"planRevision,omitempty"`
+	Start        int64                  `protobuf:"varint,6,opt,name=start,proto3" json:"start,omitempty"`
+	// Unix 排他截止秒，0 表示没有截止时间。
+	EndExclusive      int64               `protobuf:"varint,7,opt,name=endExclusive,proto3" json:"endExclusive,omitempty"`
+	State             string              `protobuf:"bytes,8,opt,name=state,proto3" json:"state,omitempty"`
+	ProductAllowances []*ProductAllowance `protobuf:"bytes,9,rep,name=productAllowances,proto3" json:"productAllowances,omitempty"`
+	PublicNote        string              `protobuf:"bytes,10,opt,name=publicNote,proto3" json:"publicNote,omitempty"`
+	PlanNameI18N      map[string]string   `protobuf:"bytes,11,rep,name=planNameI18n,proto3" json:"planNameI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	PublicNoteI18N    map[string]string   `protobuf:"bytes,12,rep,name=publicNoteI18n,proto3" json:"publicNoteI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *ResourcePack) Reset() {
+	*x = ResourcePack{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResourcePack) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResourcePack) ProtoMessage() {}
+
+func (x *ResourcePack) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResourcePack.ProtoReflect.Descriptor instead.
+func (*ResourcePack) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *ResourcePack) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ResourcePack) GetPlanID() string {
+	if x != nil {
+		return x.PlanID
+	}
+	return ""
+}
+
+func (x *ResourcePack) GetPlanCode() string {
+	if x != nil {
+		return x.PlanCode
+	}
+	return ""
+}
+
+func (x *ResourcePack) GetPlanName() string {
+	if x != nil {
+		return x.PlanName
+	}
+	return ""
+}
+
+func (x *ResourcePack) GetPlanRevision() int64 {
+	if x != nil {
+		return x.PlanRevision
+	}
+	return 0
+}
+
+func (x *ResourcePack) GetStart() int64 {
+	if x != nil {
+		return x.Start
+	}
+	return 0
+}
+
+func (x *ResourcePack) GetEndExclusive() int64 {
+	if x != nil {
+		return x.EndExclusive
+	}
+	return 0
+}
+
+func (x *ResourcePack) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *ResourcePack) GetProductAllowances() []*ProductAllowance {
+	if x != nil {
+		return x.ProductAllowances
+	}
+	return nil
+}
+
+func (x *ResourcePack) GetPublicNote() string {
+	if x != nil {
+		return x.PublicNote
+	}
+	return ""
+}
+
+func (x *ResourcePack) GetPlanNameI18N() map[string]string {
+	if x != nil {
+		return x.PlanNameI18N
+	}
+	return nil
+}
+
+func (x *ResourcePack) GetPublicNoteI18N() map[string]string {
+	if x != nil {
+		return x.PublicNoteI18N
+	}
+	return nil
+}
+
+type ListResourcePacksRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	TenantID      string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	Page          int32                  `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListResourcePacksRequest) Reset() {
+	*x = ListResourcePacksRequest{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListResourcePacksRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListResourcePacksRequest) ProtoMessage() {}
+
+func (x *ListResourcePacksRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListResourcePacksRequest.ProtoReflect.Descriptor instead.
+func (*ListResourcePacksRequest) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *ListResourcePacksRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *ListResourcePacksRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ListResourcePacksRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+type ListMyResourcePacksRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Page          int32                  `protobuf:"varint,1,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,2,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListMyResourcePacksRequest) Reset() {
+	*x = ListMyResourcePacksRequest{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListMyResourcePacksRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListMyResourcePacksRequest) ProtoMessage() {}
+
+func (x *ListMyResourcePacksRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListMyResourcePacksRequest.ProtoReflect.Descriptor instead.
+func (*ListMyResourcePacksRequest) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *ListMyResourcePacksRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ListMyResourcePacksRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+type ResourcePacksReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*ResourcePack        `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Page          int32                  `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	Count         int64                  `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	TotalPages    int32                  `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResourcePacksReply) Reset() {
+	*x = ResourcePacksReply{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResourcePacksReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResourcePacksReply) ProtoMessage() {}
+
+func (x *ResourcePacksReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResourcePacksReply.ProtoReflect.Descriptor instead.
+func (*ResourcePacksReply) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *ResourcePacksReply) GetData() []*ResourcePack {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ResourcePacksReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ResourcePacksReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ResourcePacksReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *ResourcePacksReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+// 平台按资源包 ID 请求本次授予的完整快照。
+type ResourcePackSummary struct {
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	Id           string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	PlanID       string                 `protobuf:"bytes,2,opt,name=planID,proto3" json:"planID,omitempty"`
+	PlanCode     string                 `protobuf:"bytes,3,opt,name=planCode,proto3" json:"planCode,omitempty"`
+	PlanName     string                 `protobuf:"bytes,4,opt,name=planName,proto3" json:"planName,omitempty"`
+	PlanRevision int64                  `protobuf:"varint,5,opt,name=planRevision,proto3" json:"planRevision,omitempty"`
+	Start        int64                  `protobuf:"varint,6,opt,name=start,proto3" json:"start,omitempty"`
+	// Unix 排他截止秒，0 表示没有截止时间。
+	EndExclusive   int64             `protobuf:"varint,7,opt,name=endExclusive,proto3" json:"endExclusive,omitempty"`
+	State          string            `protobuf:"bytes,8,opt,name=state,proto3" json:"state,omitempty"`
+	PublicNote     string            `protobuf:"bytes,10,opt,name=publicNote,proto3" json:"publicNote,omitempty"`
+	PlanNameI18N   map[string]string `protobuf:"bytes,11,rep,name=planNameI18n,proto3" json:"planNameI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	PublicNoteI18N map[string]string `protobuf:"bytes,12,rep,name=publicNoteI18n,proto3" json:"publicNoteI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ResourcePackSummary) Reset() {
+	*x = ResourcePackSummary{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResourcePackSummary) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResourcePackSummary) ProtoMessage() {}
+
+func (x *ResourcePackSummary) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResourcePackSummary.ProtoReflect.Descriptor instead.
+func (*ResourcePackSummary) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *ResourcePackSummary) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ResourcePackSummary) GetPlanID() string {
+	if x != nil {
+		return x.PlanID
+	}
+	return ""
+}
+
+func (x *ResourcePackSummary) GetPlanCode() string {
+	if x != nil {
+		return x.PlanCode
+	}
+	return ""
+}
+
+func (x *ResourcePackSummary) GetPlanName() string {
+	if x != nil {
+		return x.PlanName
+	}
+	return ""
+}
+
+func (x *ResourcePackSummary) GetPlanRevision() int64 {
+	if x != nil {
+		return x.PlanRevision
+	}
+	return 0
+}
+
+func (x *ResourcePackSummary) GetStart() int64 {
+	if x != nil {
+		return x.Start
+	}
+	return 0
+}
+
+func (x *ResourcePackSummary) GetEndExclusive() int64 {
+	if x != nil {
+		return x.EndExclusive
+	}
+	return 0
+}
+
+func (x *ResourcePackSummary) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *ResourcePackSummary) GetPublicNote() string {
+	if x != nil {
+		return x.PublicNote
+	}
+	return ""
+}
+
+func (x *ResourcePackSummary) GetPlanNameI18N() map[string]string {
+	if x != nil {
+		return x.PlanNameI18N
+	}
+	return nil
+}
+
+func (x *ResourcePackSummary) GetPublicNoteI18N() map[string]string {
+	if x != nil {
+		return x.PublicNoteI18N
+	}
+	return nil
+}
+
+type ResourcePackSummariesReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*ResourcePackSummary `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Page          int32                  `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	Count         int64                  `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	TotalPages    int32                  `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResourcePackSummariesReply) Reset() {
+	*x = ResourcePackSummariesReply{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResourcePackSummariesReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResourcePackSummariesReply) ProtoMessage() {}
+
+func (x *ResourcePackSummariesReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResourcePackSummariesReply.ProtoReflect.Descriptor instead.
+func (*ResourcePackSummariesReply) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *ResourcePackSummariesReply) GetData() []*ResourcePackSummary {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ResourcePackSummariesReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ResourcePackSummariesReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ResourcePackSummariesReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *ResourcePackSummariesReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
 	}
 	return 0
 }
@@ -405,49 +2544,315 @@ var File_base_subscription_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_base_subscription_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
-	"'base/subscription/v1/plus_message.proto\x12\x15api.base.subscription\x1a\x1bbuf/validate/validate.proto\"q\n" +
-	"\x11CheckQuotaRequest\x121\n" +
-	"\x0esubscriptionID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x0esubscriptionID\x12)\n" +
+	"'base/subscription/v1/plus_message.proto\x12\x15api.base.subscription\x1a\x1bbuf/validate/validate.proto\"\xf6\x01\n" +
+	"\x10ProductAllowance\x12 \n" +
+	"\vproductCode\x18\x01 \x01(\tR\vproductCode\x12\x1e\n" +
 	"\n" +
-	"featureKey\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\n" +
-	"featureKey\"\xa5\x01\n" +
-	"\x0fCheckQuotaReply\x12\x1e\n" +
+	"metricCode\x18\x02 \x01(\tR\n" +
+	"metricCode\x12\x12\n" +
+	"\x04unit\x18\x03 \x01(\tR\x04unit\x12\x16\n" +
+	"\x06window\x18\x04 \x01(\tR\x06window\x12\x1c\n" +
+	"\tlimitMode\x18\x05 \x01(\tR\tlimitMode\x12\x1b\n" +
+	"\x06amount\x18\x06 \x01(\x03H\x00R\x06amount\x88\x01\x01\x12.\n" +
+	"\x12allowPersonalTopUp\x18\a \x01(\bR\x12allowPersonalTopUpB\t\n" +
+	"\a_amount\"\x9b\x01\n" +
+	"\rProductMetric\x12 \n" +
+	"\vproductCode\x18\x01 \x01(\tR\vproductCode\x12\x1e\n" +
 	"\n" +
-	"totalLimit\x18\x01 \x01(\x03R\n" +
-	"totalLimit\x12\x1c\n" +
-	"\tusedCount\x18\x02 \x01(\x03R\tusedCount\x12\x1c\n" +
-	"\tremaining\x18\x03 \x01(\x03R\tremaining\x12\x1e\n" +
+	"metricCode\x18\x02 \x01(\tR\n" +
+	"metricCode\x12\x12\n" +
+	"\x04unit\x18\x03 \x01(\tR\x04unit\x12\x18\n" +
+	"\awindows\x18\x04 \x03(\tR\awindows\x12\x1a\n" +
+	"\bcanTopUp\x18\x05 \x01(\bR\bcanTopUp\"O\n" +
+	"\x13ProductMetricsReply\x128\n" +
+	"\x04data\x18\x01 \x03(\v2$.api.base.subscription.ProductMetricR\x04data\"\xf9\x03\n" +
+	"\fPlanSnapshot\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\tR\x04code\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\"\n" +
+	"\fdurationUnit\x18\x03 \x01(\tR\fdurationUnit\x12$\n" +
+	"\rdurationCount\x18\x04 \x01(\x05R\rdurationCount\x12 \n" +
+	"\vgrantedUnit\x18\x05 \x01(\tR\vgrantedUnit\x12\"\n" +
+	"\fgrantedCount\x18\x06 \x01(\x05R\fgrantedCount\x12U\n" +
+	"\x11productAllowances\x18\a \x03(\v2'.api.base.subscription.ProductAllowanceR\x11productAllowances\x12\x1a\n" +
+	"\bplanType\x18\b \x01(\tR\bplanType\x12\x1c\n" +
+	"\tpermanent\x18\t \x01(\bR\tpermanent\x12\x14\n" +
+	"\x05realm\x18\n" +
+	" \x01(\tR\x05realm\x12M\n" +
+	"\bnameI18n\x18\v \x03(\v21.api.base.subscription.PlanSnapshot.NameI18nEntryR\bnameI18n\x1a;\n" +
+	"\rNameI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\".\n" +
+	"\x12CurrentTermRequest\x12\x18\n" +
+	"\asummary\x18\x01 \x01(\bR\asummary\"\xbe\x06\n" +
 	"\n" +
-	"validUntil\x18\x04 \x01(\x03R\n" +
-	"validUntil\x12\x16\n" +
-	"\x06status\x18\x05 \x01(\tR\x06status\"\xcb\x01\n" +
-	"\x13ConsumeQuotaRequest\x121\n" +
-	"\x0esubscriptionID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x0esubscriptionID\x12)\n" +
+	"TermStatus\x12\x1a\n" +
+	"\btenantID\x18\x01 \x01(\tR\btenantID\x12\x14\n" +
+	"\x05state\x18\x02 \x01(\tR\x05state\x12\x1a\n" +
+	"\brevision\x18\x03 \x01(\x03R\brevision\x12\x1e\n" +
 	"\n" +
-	"featureKey\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\n" +
-	"featureKey\x12#\n" +
-	"\bquantity\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\bquantity\x121\n" +
-	"\x0eidempotencyKey\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\x0eidempotencyKey\"Y\n" +
-	"\x11ConsumeQuotaReply\x12&\n" +
-	"\x0eremainingAfter\x18\x01 \x01(\x03R\x0eremainingAfter\x12\x1c\n" +
-	"\tduplicate\x18\x02 \x01(\bR\tduplicate\"\xee\x01\n" +
-	"\vOpenRequest\x12%\n" +
+	"serverTime\x18\x04 \x01(\x03R\n" +
+	"serverTime\x12\x0e\n" +
+	"\x02id\x18\x05 \x01(\tR\x02id\x12\x16\n" +
+	"\x06planID\x18\x06 \x01(\tR\x06planID\x12\x1a\n" +
+	"\bplanName\x18\a \x01(\tR\bplanName\x12\x1a\n" +
+	"\bplanCode\x18\b \x01(\tR\bplanCode\x12\x14\n" +
+	"\x05start\x18\t \x01(\x03R\x05start\x12\"\n" +
+	"\fendExclusive\x18\n" +
+	" \x01(\x03R\fendExclusive\x12\"\n" +
+	"\fplanRevision\x18\v \x01(\x03R\fplanRevision\x12U\n" +
+	"\x11productAllowances\x18\f \x03(\v2'.api.base.subscription.ProductAllowanceR\x11productAllowances\x12\x1e\n" +
+	"\n" +
+	"publicNote\x18\r \x01(\tR\n" +
+	"publicNote\x125\n" +
+	"\x04next\x18\x0e \x01(\v2!.api.base.subscription.TermStatusR\x04next\x12\x1a\n" +
+	"\bofficial\x18\x0f \x01(\bR\bofficial\x12W\n" +
+	"\fplanNameI18n\x18\x10 \x03(\v23.api.base.subscription.TermStatus.PlanNameI18nEntryR\fplanNameI18n\x12]\n" +
+	"\x0epublicNoteI18n\x18\x11 \x03(\v25.api.base.subscription.TermStatus.PublicNoteI18nEntryR\x0epublicNoteI18n\x1a?\n" +
+	"\x11PlanNameI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aA\n" +
+	"\x13PublicNoteI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xe3\x06\n" +
+	"\x11ChangeTermRequest\x12%\n" +
 	"\btenantID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\btenantID\x12!\n" +
-	"\x06planID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x06planID\x12:\n" +
-	"\tvalidFrom\x18\x03 \x01(\x03B\x17\xbaH\x14\"\x12\x18\xff\x82\xd1\xff\xaf\a(\x80\x99\xf4\xfb\x8d\xff\xff\xff\xff\x01H\x00R\tvalidFrom\x88\x01\x01\x12<\n" +
+	"\x06action\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x10R\x06action\x12\x1f\n" +
+	"\x06planID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(?R\x06planID\x12\x14\n" +
+	"\x05start\x18\x04 \x01(\x03R\x05start\x12+\n" +
+	"\fdurationUnit\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\bR\fdurationUnit\x12$\n" +
+	"\rdurationCount\x18\x06 \x01(\x05R\rdurationCount\x12\"\n" +
+	"\fendExclusive\x18\a \x01(\x03R\fendExclusive\x12\"\n" +
+	"\x06reason\x18\b \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x03R\x06reason\x12(\n" +
 	"\n" +
-	"validUntil\x18\x04 \x01(\x03B\x17\xbaH\x14\"\x12\x18\xff\x82\xd1\xff\xaf\a(\x80\x99\xf4\xfb\x8d\xff\xff\xff\xff\x01H\x01R\n" +
-	"validUntil\x88\x01\x01B\f\n" +
+	"publicNote\x18\t \x01(\tB\b\xbaH\x05r\x03\x18\xff\x01R\n" +
+	"publicNote\x12%\n" +
+	"\tcommandID\x18\n" +
+	" \x01(\tB\a\xbaH\x04r\x02(\x7fR\tcommandID\x12/\n" +
+	"\x10expectedRevision\x18\v \x01(\x03H\x00R\x10expectedRevision\x88\x01\x01\x127\n" +
+	"\x14expectedPlanRevision\x18\f \x01(\x03H\x01R\x14expectedPlanRevision\x88\x01\x01\x12-\n" +
+	"\rexpectedState\x18\r \x01(\tB\a\xbaH\x04r\x02(\x1fR\rexpectedState\x124\n" +
+	"\x0eexpectedTermID\x18\x0e \x01(\tB\a\xbaH\x04r\x02(?H\x02R\x0eexpectedTermID\x88\x01\x01\x12\x8d\x01\n" +
+	"\x0epublicNoteI18n\x18\x0f \x03(\v2<.api.base.subscription.ChangeTermRequest.PublicNoteI18nEntryB'\xbaH$\x9a\x01!\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x05r\x03\x18\xff\x01R\x0epublicNoteI18n\x1aA\n" +
+	"\x13PublicNoteI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\x13\n" +
+	"\x11_expectedRevisionB\x17\n" +
+	"\x15_expectedPlanRevisionB\x11\n" +
+	"\x0f_expectedTermID\"\xcd\x02\n" +
+	"\x0fChangeTermReply\x129\n" +
+	"\x06before\x18\x01 \x01(\v2!.api.base.subscription.TermStatusR\x06before\x127\n" +
+	"\x05after\x18\x02 \x01(\v2!.api.base.subscription.TermStatusR\x05after\x12\"\n" +
+	"\fplanRevision\x18\x03 \x01(\x03R\fplanRevision\x12\x1a\n" +
+	"\bchangeID\x18\x04 \x01(\tR\bchangeID\x12E\n" +
+	"\vappliedPlan\x18\x05 \x01(\v2#.api.base.subscription.PlanSnapshotR\vappliedPlan\x12?\n" +
+	"\bresource\x18\x06 \x01(\v2#.api.base.subscription.ResourcePackR\bresource\":\n" +
+	"\x11DetailTermRequest\x12%\n" +
+	"\btenantID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\btenantID\"[\n" +
+	"\x17DetailTermChangeRequest\x12%\n" +
+	"\btenantID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\btenantID\x12\x19\n" +
+	"\x02id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x02id\"]\n" +
+	"\x19DetailResourcePackRequest\x12%\n" +
+	"\btenantID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\btenantID\x12\x19\n" +
+	"\x02id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\x02id\"A\n" +
+	"\x14BatchGetTermsRequest\x12)\n" +
+	"\ttenantIDs\x18\x01 \x03(\tB\v\xbaH\b\x92\x01\x05\b\x01\x10\xc8\x01R\ttenantIDs\"\xd0\x01\n" +
+	"\x10ListTermsRequest\x12#\n" +
+	"\btenantID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\btenantID\x12\x1d\n" +
+	"\x05state\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x1fR\x05state\x12/\n" +
+	"\fexpiringDays\x18\x03 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x94\x9d\x02(\x00R\fexpiringDays\x12\x1f\n" +
+	"\x04page\x18\x04 \x01(\x05B\v\xbaH\b\x1a\x06\x18\xa0\x8d\x06(\x00R\x04page\x12&\n" +
+	"\bpageSize\x18\x05 \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xc8\x01(\x00R\bpageSize\"\xeb\x05\n" +
+	"\vTermSummary\x12\x1a\n" +
+	"\btenantID\x18\x01 \x01(\tR\btenantID\x12\x14\n" +
+	"\x05state\x18\x02 \x01(\tR\x05state\x12\x1a\n" +
+	"\brevision\x18\x03 \x01(\x03R\brevision\x12\x1e\n" +
 	"\n" +
-	"_validFromB\r\n" +
-	"\v_validUntil\"\xa1\x01\n" +
-	"\x14SetQuotaLimitRequest\x12%\n" +
-	"\btenantID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\btenantID\x12\x19\n" +
-	"\x02id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\x128\n" +
+	"serverTime\x18\x04 \x01(\x03R\n" +
+	"serverTime\x12\x0e\n" +
+	"\x02id\x18\x05 \x01(\tR\x02id\x12\x16\n" +
+	"\x06planID\x18\x06 \x01(\tR\x06planID\x12\x1a\n" +
+	"\bplanName\x18\a \x01(\tR\bplanName\x12\x1a\n" +
+	"\bplanCode\x18\b \x01(\tR\bplanCode\x12\x14\n" +
+	"\x05start\x18\t \x01(\x03R\x05start\x12\"\n" +
+	"\fendExclusive\x18\n" +
+	" \x01(\x03R\fendExclusive\x12\"\n" +
+	"\fplanRevision\x18\v \x01(\x03R\fplanRevision\x12\x1e\n" +
 	"\n" +
-	"totalLimit\x18\x03 \x01(\x03B\x13\xbaH\x10\xc8\x01\x01\"\v(\xff\xff\xff\xff\xff\xff\xff\xff\xff\x01H\x00R\n" +
-	"totalLimit\x88\x01\x01B\r\n" +
-	"\v_totalLimitB\\\n" +
+	"publicNote\x18\r \x01(\tR\n" +
+	"publicNote\x126\n" +
+	"\x04next\x18\x0e \x01(\v2\".api.base.subscription.TermSummaryR\x04next\x12\x1a\n" +
+	"\bofficial\x18\x0f \x01(\bR\bofficial\x12X\n" +
+	"\fplanNameI18n\x18\x10 \x03(\v24.api.base.subscription.TermSummary.PlanNameI18nEntryR\fplanNameI18n\x12^\n" +
+	"\x0epublicNoteI18n\x18\x11 \x03(\v26.api.base.subscription.TermSummary.PublicNoteI18nEntryR\x0epublicNoteI18n\x1a?\n" +
+	"\x11PlanNameI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aA\n" +
+	"\x13PublicNoteI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xaa\x01\n" +
+	"\n" +
+	"TermsReply\x126\n" +
+	"\x04data\x18\x01 \x03(\v2\".api.base.subscription.TermSummaryR\x04data\x12\x14\n" +
+	"\x05count\x18\x02 \x01(\x03R\x05count\x12\x12\n" +
+	"\x04page\x18\x03 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x04 \x01(\x05R\bpageSize\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x03R\n" +
+	"totalPages\"\xfc\x01\n" +
+	"\x16ListTermChangesRequest\x12%\n" +
+	"\btenantID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\btenantID\x12\x1f\n" +
+	"\x04page\x18\x02 \x01(\x05B\v\xbaH\b\x1a\x06\x18\xa0\x8d\x06(\x00R\x04page\x12&\n" +
+	"\bpageSize\x18\x03 \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xc8\x01(\x00R\bpageSize\x12\x1f\n" +
+	"\x06action\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x10R\x06action\x12'\n" +
+	"\n" +
+	"operatorID\x18\x05 \x01(\tB\a\xbaH\x04r\x02(?R\n" +
+	"operatorID\x12\x12\n" +
+	"\x04from\x18\x06 \x01(\x03R\x04from\x12\x14\n" +
+	"\x05until\x18\a \x01(\x03R\x05until\"\x96\x05\n" +
+	"\x10TermChangeRecord\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
+	"\btenantID\x18\x02 \x01(\tR\btenantID\x12\x16\n" +
+	"\x06action\x18\x03 \x01(\tR\x06action\x12\x1e\n" +
+	"\n" +
+	"operatorID\x18\x04 \x01(\tR\n" +
+	"operatorID\x12\x16\n" +
+	"\x06reason\x18\x05 \x01(\tR\x06reason\x12\x1e\n" +
+	"\n" +
+	"publicNote\x18\x06 \x01(\tR\n" +
+	"publicNote\x129\n" +
+	"\x06before\x18\a \x01(\v2!.api.base.subscription.TermStatusR\x06before\x127\n" +
+	"\x05after\x18\b \x01(\v2!.api.base.subscription.TermStatusR\x05after\x12\x1e\n" +
+	"\n" +
+	"createTime\x18\t \x01(\x03R\n" +
+	"createTime\x12E\n" +
+	"\vappliedPlan\x18\n" +
+	" \x01(\v2#.api.base.subscription.PlanSnapshotR\vappliedPlan\x12?\n" +
+	"\bresource\x18\v \x01(\v2#.api.base.subscription.ResourcePackR\bresource\x12\"\n" +
+	"\fplanRevision\x18\f \x01(\x03R\fplanRevision\x12c\n" +
+	"\x0epublicNoteI18n\x18\r \x03(\v2;.api.base.subscription.TermChangeRecord.PublicNoteI18nEntryR\x0epublicNoteI18n\x1aA\n" +
+	"\x13PublicNoteI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x92\x04\n" +
+	"\x11TermChangeSummary\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
+	"\btenantID\x18\x02 \x01(\tR\btenantID\x12\x16\n" +
+	"\x06action\x18\x03 \x01(\tR\x06action\x12\x1e\n" +
+	"\n" +
+	"operatorID\x18\x04 \x01(\tR\n" +
+	"operatorID\x12\x16\n" +
+	"\x06reason\x18\x05 \x01(\tR\x06reason\x12\x1e\n" +
+	"\n" +
+	"publicNote\x18\x06 \x01(\tR\n" +
+	"publicNote\x12:\n" +
+	"\x06before\x18\a \x01(\v2\".api.base.subscription.TermSummaryR\x06before\x128\n" +
+	"\x05after\x18\b \x01(\v2\".api.base.subscription.TermSummaryR\x05after\x12\x1e\n" +
+	"\n" +
+	"createTime\x18\t \x01(\x03R\n" +
+	"createTime\x12\"\n" +
+	"\fplanRevision\x18\f \x01(\x03R\fplanRevision\x12d\n" +
+	"\x0epublicNoteI18n\x18\r \x03(\v2<.api.base.subscription.TermChangeSummary.PublicNoteI18nEntryR\x0epublicNoteI18n\x1aA\n" +
+	"\x13PublicNoteI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xb6\x01\n" +
+	"\x10TermChangesReply\x12<\n" +
+	"\x04data\x18\x01 \x03(\v2(.api.base.subscription.TermChangeSummaryR\x04data\x12\x14\n" +
+	"\x05count\x18\x02 \x01(\x03R\x05count\x12\x12\n" +
+	"\x04page\x18\x03 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x04 \x01(\x05R\bpageSize\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x03R\n" +
+	"totalPages\"\x8b\x01\n" +
+	"\x1aIssueTenantValidityRequest\x12\x1f\n" +
+	"\x05realm\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\x05realm\x12\x18\n" +
+	"\aproject\x18\x02 \x01(\tR\aproject\x122\n" +
+	"\x0ftokenTTLSeconds\x18\x03 \x01(\rB\b\xbaH\x05*\x03\x18\xd8\x04R\x0ftokenTTLSeconds\"\xf0\x01\n" +
+	"\x18IssueTenantValidityReply\x12\x14\n" +
+	"\x05token\x18\x01 \x01(\tR\x05token\x12\x14\n" +
+	"\x05state\x18\x02 \x01(\tR\x05state\x12\"\n" +
+	"\fendExclusive\x18\x03 \x01(\x03R\fendExclusive\x12\x18\n" +
+	"\aproject\x18\x04 \x01(\tR\aproject\x12\x14\n" +
+	"\x05realm\x18\x05 \x01(\tR\x05realm\x12\x1a\n" +
+	"\btenantID\x18\x06 \x01(\tR\btenantID\x12\x1c\n" +
+	"\tcheckedAt\x18\a \x01(\x03R\tcheckedAt\x12\x1a\n" +
+	"\brevision\x18\b \x01(\x03R\brevision\"\xe6\x01\n" +
+	"\x1aListApplicablePlansRequest\x12%\n" +
+	"\btenantID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\btenantID\x12;\n" +
+	"\bplanType\x18\x02 \x01(\tB\x1f\xbaH\x1cr\x1aR\x04BASER\bDURATIONR\bRESOURCER\bplanType\x12\x1b\n" +
+	"\x04name\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x04name\x12\x1f\n" +
+	"\x04page\x18\x04 \x01(\x05B\v\xbaH\b\x1a\x06\x18\xa0\x8d\x06(\x00R\x04page\x12&\n" +
+	"\bpageSize\x18\x05 \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xc8\x01(\x00R\bpageSize\"\x99\x05\n" +
+	"\fResourcePack\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
+	"\x06planID\x18\x02 \x01(\tR\x06planID\x12\x1a\n" +
+	"\bplanCode\x18\x03 \x01(\tR\bplanCode\x12\x1a\n" +
+	"\bplanName\x18\x04 \x01(\tR\bplanName\x12\"\n" +
+	"\fplanRevision\x18\x05 \x01(\x03R\fplanRevision\x12\x14\n" +
+	"\x05start\x18\x06 \x01(\x03R\x05start\x12\"\n" +
+	"\fendExclusive\x18\a \x01(\x03R\fendExclusive\x12\x14\n" +
+	"\x05state\x18\b \x01(\tR\x05state\x12U\n" +
+	"\x11productAllowances\x18\t \x03(\v2'.api.base.subscription.ProductAllowanceR\x11productAllowances\x12\x1e\n" +
+	"\n" +
+	"publicNote\x18\n" +
+	" \x01(\tR\n" +
+	"publicNote\x12Y\n" +
+	"\fplanNameI18n\x18\v \x03(\v25.api.base.subscription.ResourcePack.PlanNameI18nEntryR\fplanNameI18n\x12_\n" +
+	"\x0epublicNoteI18n\x18\f \x03(\v27.api.base.subscription.ResourcePack.PublicNoteI18nEntryR\x0epublicNoteI18n\x1a?\n" +
+	"\x11PlanNameI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aA\n" +
+	"\x13PublicNoteI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x8a\x01\n" +
+	"\x18ListResourcePacksRequest\x12%\n" +
+	"\btenantID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\btenantID\x12\x1f\n" +
+	"\x04page\x18\x02 \x01(\x05B\v\xbaH\b\x1a\x06\x18\xa0\x8d\x06(\x00R\x04page\x12&\n" +
+	"\bpageSize\x18\x03 \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xc8\x01(\x00R\bpageSize\"e\n" +
+	"\x1aListMyResourcePacksRequest\x12\x1f\n" +
+	"\x04page\x18\x01 \x01(\x05B\v\xbaH\b\x1a\x06\x18\xa0\x8d\x06(\x00R\x04page\x12&\n" +
+	"\bpageSize\x18\x02 \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xc8\x01(\x00R\bpageSize\"\xb3\x01\n" +
+	"\x12ResourcePacksReply\x127\n" +
+	"\x04data\x18\x01 \x03(\v2#.api.base.subscription.ResourcePackR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"\xd7\x04\n" +
+	"\x13ResourcePackSummary\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
+	"\x06planID\x18\x02 \x01(\tR\x06planID\x12\x1a\n" +
+	"\bplanCode\x18\x03 \x01(\tR\bplanCode\x12\x1a\n" +
+	"\bplanName\x18\x04 \x01(\tR\bplanName\x12\"\n" +
+	"\fplanRevision\x18\x05 \x01(\x03R\fplanRevision\x12\x14\n" +
+	"\x05start\x18\x06 \x01(\x03R\x05start\x12\"\n" +
+	"\fendExclusive\x18\a \x01(\x03R\fendExclusive\x12\x14\n" +
+	"\x05state\x18\b \x01(\tR\x05state\x12\x1e\n" +
+	"\n" +
+	"publicNote\x18\n" +
+	" \x01(\tR\n" +
+	"publicNote\x12`\n" +
+	"\fplanNameI18n\x18\v \x03(\v2<.api.base.subscription.ResourcePackSummary.PlanNameI18nEntryR\fplanNameI18n\x12f\n" +
+	"\x0epublicNoteI18n\x18\f \x03(\v2>.api.base.subscription.ResourcePackSummary.PublicNoteI18nEntryR\x0epublicNoteI18n\x1a?\n" +
+	"\x11PlanNameI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aA\n" +
+	"\x13PublicNoteI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xc2\x01\n" +
+	"\x1aResourcePackSummariesReply\x12>\n" +
+	"\x04data\x18\x01 \x03(\v2*.api.base.subscription.ResourcePackSummaryR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPagesB\\\n" +
 	"\x15api.base.subscriptionP\x01ZAgithub.com/zhixingdx/public/api/base/subscription/v1;subscriptionb\x06proto3"
 
 var (
@@ -462,21 +2867,87 @@ func file_base_subscription_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_base_subscription_v1_plus_message_proto_rawDescData
 }
 
-var file_base_subscription_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_base_subscription_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 40)
 var file_base_subscription_v1_plus_message_proto_goTypes = []any{
-	(*CheckQuotaRequest)(nil),    // 0: api.base.subscription.CheckQuotaRequest
-	(*CheckQuotaReply)(nil),      // 1: api.base.subscription.CheckQuotaReply
-	(*ConsumeQuotaRequest)(nil),  // 2: api.base.subscription.ConsumeQuotaRequest
-	(*ConsumeQuotaReply)(nil),    // 3: api.base.subscription.ConsumeQuotaReply
-	(*OpenRequest)(nil),          // 4: api.base.subscription.OpenRequest
-	(*SetQuotaLimitRequest)(nil), // 5: api.base.subscription.SetQuotaLimitRequest
+	(*ProductAllowance)(nil),           // 0: api.base.subscription.ProductAllowance
+	(*ProductMetric)(nil),              // 1: api.base.subscription.ProductMetric
+	(*ProductMetricsReply)(nil),        // 2: api.base.subscription.ProductMetricsReply
+	(*PlanSnapshot)(nil),               // 3: api.base.subscription.PlanSnapshot
+	(*CurrentTermRequest)(nil),         // 4: api.base.subscription.CurrentTermRequest
+	(*TermStatus)(nil),                 // 5: api.base.subscription.TermStatus
+	(*ChangeTermRequest)(nil),          // 6: api.base.subscription.ChangeTermRequest
+	(*ChangeTermReply)(nil),            // 7: api.base.subscription.ChangeTermReply
+	(*DetailTermRequest)(nil),          // 8: api.base.subscription.DetailTermRequest
+	(*DetailTermChangeRequest)(nil),    // 9: api.base.subscription.DetailTermChangeRequest
+	(*DetailResourcePackRequest)(nil),  // 10: api.base.subscription.DetailResourcePackRequest
+	(*BatchGetTermsRequest)(nil),       // 11: api.base.subscription.BatchGetTermsRequest
+	(*ListTermsRequest)(nil),           // 12: api.base.subscription.ListTermsRequest
+	(*TermSummary)(nil),                // 13: api.base.subscription.TermSummary
+	(*TermsReply)(nil),                 // 14: api.base.subscription.TermsReply
+	(*ListTermChangesRequest)(nil),     // 15: api.base.subscription.ListTermChangesRequest
+	(*TermChangeRecord)(nil),           // 16: api.base.subscription.TermChangeRecord
+	(*TermChangeSummary)(nil),          // 17: api.base.subscription.TermChangeSummary
+	(*TermChangesReply)(nil),           // 18: api.base.subscription.TermChangesReply
+	(*IssueTenantValidityRequest)(nil), // 19: api.base.subscription.IssueTenantValidityRequest
+	(*IssueTenantValidityReply)(nil),   // 20: api.base.subscription.IssueTenantValidityReply
+	(*ListApplicablePlansRequest)(nil), // 21: api.base.subscription.ListApplicablePlansRequest
+	(*ResourcePack)(nil),               // 22: api.base.subscription.ResourcePack
+	(*ListResourcePacksRequest)(nil),   // 23: api.base.subscription.ListResourcePacksRequest
+	(*ListMyResourcePacksRequest)(nil), // 24: api.base.subscription.ListMyResourcePacksRequest
+	(*ResourcePacksReply)(nil),         // 25: api.base.subscription.ResourcePacksReply
+	(*ResourcePackSummary)(nil),        // 26: api.base.subscription.ResourcePackSummary
+	(*ResourcePackSummariesReply)(nil), // 27: api.base.subscription.ResourcePackSummariesReply
+	nil,                                // 28: api.base.subscription.PlanSnapshot.NameI18nEntry
+	nil,                                // 29: api.base.subscription.TermStatus.PlanNameI18nEntry
+	nil,                                // 30: api.base.subscription.TermStatus.PublicNoteI18nEntry
+	nil,                                // 31: api.base.subscription.ChangeTermRequest.PublicNoteI18nEntry
+	nil,                                // 32: api.base.subscription.TermSummary.PlanNameI18nEntry
+	nil,                                // 33: api.base.subscription.TermSummary.PublicNoteI18nEntry
+	nil,                                // 34: api.base.subscription.TermChangeRecord.PublicNoteI18nEntry
+	nil,                                // 35: api.base.subscription.TermChangeSummary.PublicNoteI18nEntry
+	nil,                                // 36: api.base.subscription.ResourcePack.PlanNameI18nEntry
+	nil,                                // 37: api.base.subscription.ResourcePack.PublicNoteI18nEntry
+	nil,                                // 38: api.base.subscription.ResourcePackSummary.PlanNameI18nEntry
+	nil,                                // 39: api.base.subscription.ResourcePackSummary.PublicNoteI18nEntry
 }
 var file_base_subscription_v1_plus_message_proto_depIdxs = []int32{
-	0, // [0:0] is the sub-list for method output_type
-	0, // [0:0] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	1,  // 0: api.base.subscription.ProductMetricsReply.data:type_name -> api.base.subscription.ProductMetric
+	0,  // 1: api.base.subscription.PlanSnapshot.productAllowances:type_name -> api.base.subscription.ProductAllowance
+	28, // 2: api.base.subscription.PlanSnapshot.nameI18n:type_name -> api.base.subscription.PlanSnapshot.NameI18nEntry
+	0,  // 3: api.base.subscription.TermStatus.productAllowances:type_name -> api.base.subscription.ProductAllowance
+	5,  // 4: api.base.subscription.TermStatus.next:type_name -> api.base.subscription.TermStatus
+	29, // 5: api.base.subscription.TermStatus.planNameI18n:type_name -> api.base.subscription.TermStatus.PlanNameI18nEntry
+	30, // 6: api.base.subscription.TermStatus.publicNoteI18n:type_name -> api.base.subscription.TermStatus.PublicNoteI18nEntry
+	31, // 7: api.base.subscription.ChangeTermRequest.publicNoteI18n:type_name -> api.base.subscription.ChangeTermRequest.PublicNoteI18nEntry
+	5,  // 8: api.base.subscription.ChangeTermReply.before:type_name -> api.base.subscription.TermStatus
+	5,  // 9: api.base.subscription.ChangeTermReply.after:type_name -> api.base.subscription.TermStatus
+	3,  // 10: api.base.subscription.ChangeTermReply.appliedPlan:type_name -> api.base.subscription.PlanSnapshot
+	22, // 11: api.base.subscription.ChangeTermReply.resource:type_name -> api.base.subscription.ResourcePack
+	13, // 12: api.base.subscription.TermSummary.next:type_name -> api.base.subscription.TermSummary
+	32, // 13: api.base.subscription.TermSummary.planNameI18n:type_name -> api.base.subscription.TermSummary.PlanNameI18nEntry
+	33, // 14: api.base.subscription.TermSummary.publicNoteI18n:type_name -> api.base.subscription.TermSummary.PublicNoteI18nEntry
+	13, // 15: api.base.subscription.TermsReply.data:type_name -> api.base.subscription.TermSummary
+	5,  // 16: api.base.subscription.TermChangeRecord.before:type_name -> api.base.subscription.TermStatus
+	5,  // 17: api.base.subscription.TermChangeRecord.after:type_name -> api.base.subscription.TermStatus
+	3,  // 18: api.base.subscription.TermChangeRecord.appliedPlan:type_name -> api.base.subscription.PlanSnapshot
+	22, // 19: api.base.subscription.TermChangeRecord.resource:type_name -> api.base.subscription.ResourcePack
+	34, // 20: api.base.subscription.TermChangeRecord.publicNoteI18n:type_name -> api.base.subscription.TermChangeRecord.PublicNoteI18nEntry
+	13, // 21: api.base.subscription.TermChangeSummary.before:type_name -> api.base.subscription.TermSummary
+	13, // 22: api.base.subscription.TermChangeSummary.after:type_name -> api.base.subscription.TermSummary
+	35, // 23: api.base.subscription.TermChangeSummary.publicNoteI18n:type_name -> api.base.subscription.TermChangeSummary.PublicNoteI18nEntry
+	17, // 24: api.base.subscription.TermChangesReply.data:type_name -> api.base.subscription.TermChangeSummary
+	0,  // 25: api.base.subscription.ResourcePack.productAllowances:type_name -> api.base.subscription.ProductAllowance
+	36, // 26: api.base.subscription.ResourcePack.planNameI18n:type_name -> api.base.subscription.ResourcePack.PlanNameI18nEntry
+	37, // 27: api.base.subscription.ResourcePack.publicNoteI18n:type_name -> api.base.subscription.ResourcePack.PublicNoteI18nEntry
+	22, // 28: api.base.subscription.ResourcePacksReply.data:type_name -> api.base.subscription.ResourcePack
+	38, // 29: api.base.subscription.ResourcePackSummary.planNameI18n:type_name -> api.base.subscription.ResourcePackSummary.PlanNameI18nEntry
+	39, // 30: api.base.subscription.ResourcePackSummary.publicNoteI18n:type_name -> api.base.subscription.ResourcePackSummary.PublicNoteI18nEntry
+	26, // 31: api.base.subscription.ResourcePackSummariesReply.data:type_name -> api.base.subscription.ResourcePackSummary
+	32, // [32:32] is the sub-list for method output_type
+	32, // [32:32] is the sub-list for method input_type
+	32, // [32:32] is the sub-list for extension type_name
+	32, // [32:32] is the sub-list for extension extendee
+	0,  // [0:32] is the sub-list for field type_name
 }
 
 func init() { file_base_subscription_v1_plus_message_proto_init() }
@@ -484,15 +2955,15 @@ func file_base_subscription_v1_plus_message_proto_init() {
 	if File_base_subscription_v1_plus_message_proto != nil {
 		return
 	}
-	file_base_subscription_v1_plus_message_proto_msgTypes[4].OneofWrappers = []any{}
-	file_base_subscription_v1_plus_message_proto_msgTypes[5].OneofWrappers = []any{}
+	file_base_subscription_v1_plus_message_proto_msgTypes[0].OneofWrappers = []any{}
+	file_base_subscription_v1_plus_message_proto_msgTypes[6].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_subscription_v1_plus_message_proto_rawDesc), len(file_base_subscription_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   40,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

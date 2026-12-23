@@ -19,21 +19,15 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
-const OperationBaseSubscriptionPortalDetailQuota = "/api.base.subscription.BaseSubscriptionPortal/DetailQuota"
 const OperationBaseSubscriptionPortalDetailSubscription = "/api.base.subscription.BaseSubscriptionPortal/DetailSubscription"
 const OperationBaseSubscriptionPortalHealth = "/api.base.subscription.BaseSubscriptionPortal/Health"
-const OperationBaseSubscriptionPortalListQuota = "/api.base.subscription.BaseSubscriptionPortal/ListQuota"
 const OperationBaseSubscriptionPortalListSubscription = "/api.base.subscription.BaseSubscriptionPortal/ListSubscription"
 
 type BaseSubscriptionPortalHTTPServer interface {
-	// DetailQuota 获取订阅配额详情
-	DetailQuota(context.Context, *OneQuotaPortalRequest) (*QuotaPortalDetailReply, error)
 	// DetailSubscription 获取租户订阅详情
 	DetailSubscription(context.Context, *OneSubscriptionPortalRequest) (*SubscriptionPortalDetailReply, error)
 	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
-	// ListQuota 获取订阅配额列表
-	ListQuota(context.Context, *ListQuotaPortalRequest) (*QuotaPortalListReply, error)
 	// ListSubscription 获取租户订阅列表
 	ListSubscription(context.Context, *ListSubscriptionPortalRequest) (*SubscriptionPortalListReply, error)
 }
@@ -41,8 +35,6 @@ type BaseSubscriptionPortalHTTPServer interface {
 func RegisterBaseSubscriptionPortalHTTPServer(s *http.Server, srv BaseSubscriptionPortalHTTPServer) {
 	r := s.Route("/")
 	r.Handle("GET", "/api/base/subscription/portal/health", _BaseSubscriptionPortal_Health0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/subscription/portal/quota/detail", _BaseSubscriptionPortal_DetailQuota0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/subscription/portal/quota/list", _BaseSubscriptionPortal_ListQuota0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/subscription/portal/subscription/detail", _BaseSubscriptionPortal_DetailSubscription0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/subscription/portal/subscription/list", _BaseSubscriptionPortal_ListSubscription0_HTTP_Handler(srv))
 }
@@ -62,44 +54,6 @@ func _BaseSubscriptionPortal_Health0_HTTP_Handler(srv BaseSubscriptionPortalHTTP
 			return err
 		}
 		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseSubscriptionPortal_DetailQuota0_HTTP_Handler(srv BaseSubscriptionPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneQuotaPortalRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseSubscriptionPortalDetailQuota)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DetailQuota(ctx, req.(*OneQuotaPortalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*QuotaPortalDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseSubscriptionPortal_ListQuota0_HTTP_Handler(srv BaseSubscriptionPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListQuotaPortalRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseSubscriptionPortalListQuota)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListQuota(ctx, req.(*ListQuotaPortalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*QuotaPortalListReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -143,14 +97,10 @@ func _BaseSubscriptionPortal_ListSubscription0_HTTP_Handler(srv BaseSubscription
 }
 
 type BaseSubscriptionPortalHTTPClient interface {
-	// DetailQuota 获取订阅配额详情
-	DetailQuota(ctx context.Context, req *OneQuotaPortalRequest, opts ...http.CallOption) (rsp *QuotaPortalDetailReply, err error)
 	// DetailSubscription 获取租户订阅详情
 	DetailSubscription(ctx context.Context, req *OneSubscriptionPortalRequest, opts ...http.CallOption) (rsp *SubscriptionPortalDetailReply, err error)
 	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// ListQuota 获取订阅配额列表
-	ListQuota(ctx context.Context, req *ListQuotaPortalRequest, opts ...http.CallOption) (rsp *QuotaPortalListReply, err error)
 	// ListSubscription 获取租户订阅列表
 	ListSubscription(ctx context.Context, req *ListSubscriptionPortalRequest, opts ...http.CallOption) (rsp *SubscriptionPortalListReply, err error)
 }
@@ -161,23 +111,6 @@ type BaseSubscriptionPortalHTTPClientImpl struct {
 
 func NewBaseSubscriptionPortalHTTPClient(client *http.Client) BaseSubscriptionPortalHTTPClient {
 	return &BaseSubscriptionPortalHTTPClientImpl{client}
-}
-
-// DetailQuota 获取订阅配额详情
-func (c *BaseSubscriptionPortalHTTPClientImpl) DetailQuota(ctx context.Context, in *OneQuotaPortalRequest, opts ...http.CallOption) (*QuotaPortalDetailReply, error) {
-	var out QuotaPortalDetailReply
-	pattern := "/api/base/subscription/portal/quota/detail"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseSubscriptionPortalDetailQuota),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
 }
 
 // DetailSubscription 获取租户订阅详情
@@ -208,24 +141,6 @@ func (c *BaseSubscriptionPortalHTTPClientImpl) Health(ctx context.Context, in *e
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// ListQuota 获取订阅配额列表
-func (c *BaseSubscriptionPortalHTTPClientImpl) ListQuota(ctx context.Context, in *ListQuotaPortalRequest, opts ...http.CallOption) (*QuotaPortalListReply, error) {
-	var out QuotaPortalListReply
-	pattern := "/api/base/subscription/portal/quota/list"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseSubscriptionPortalListQuota),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

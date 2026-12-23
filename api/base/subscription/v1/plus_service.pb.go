@@ -7,10 +7,10 @@
 package subscription
 
 import (
-	v1 "github.com/zhixingdx/public/api/apicommon/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	emptypb "google.golang.org/protobuf/types/known/emptypb"
 	reflect "reflect"
 	unsafe "unsafe"
 )
@@ -26,32 +26,71 @@ var File_base_subscription_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_base_subscription_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"'base/subscription/v1/plus_service.proto\x12\x15api.base.subscription\x1a\x19apicommon/v1/common.proto\x1a'base/subscription/v1/auto_message.proto\x1a'base/subscription/v1/plus_message.proto\x1a\x1cgoogle/api/annotations.proto2\xcf\x03\n" +
-	"\x1aBaseSubscriptionManagePlus\x12\x96\x01\n" +
-	"\x04Open\x12\".api.base.subscription.OpenRequest\x1a..api.base.subscription.SubscriptionDetailReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/base/subscription/manage/subscription/open\x12\x8a\x01\n" +
-	"\x06Cancel\x12-.api.base.subscription.OneSubscriptionRequest\x1a\x13.api.apicommon.Bool\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/base/subscription/manage/subscription/cancel\x12\x8a\x01\n" +
-	"\rSetQuotaLimit\x12+.api.base.subscription.SetQuotaLimitRequest\x1a\x13.api.apicommon.Bool\"7\x82\xd3\xe4\x93\x021:\x01*\",/api/base/subscription/manage/quota/setLimitB\\\n" +
+	"'base/subscription/v1/plus_service.proto\x12\x15api.base.subscription\x1a'base/subscription/v1/auto_message.proto\x1a'base/subscription/v1/plus_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\xeb\r\n" +
+	"\x1aBaseSubscriptionManagePlus\x12\xa8\x01\n" +
+	"\x13ListApplicablePlans\x121.api.base.subscription.ListApplicablePlansRequest\x1a$.api.base.subscription.PlanListReply\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/base/subscription/manage/plan/applicable\x12\xb4\x01\n" +
+	"\x11ListResourcePacks\x12/.api.base.subscription.ListResourcePacksRequest\x1a1.api.base.subscription.ResourcePackSummariesReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/base/subscription/manage/term/resourcePacks\x12\x85\x01\n" +
+	"\vListMetrics\x12\x16.google.protobuf.Empty\x1a*.api.base.subscription.ProductMetricsReply\"2\x82\xd3\xe4\x93\x02,\x12*/api/base/subscription/manage/plan/metrics\x12\x96\x01\n" +
+	"\vPreviewTerm\x12(.api.base.subscription.ChangeTermRequest\x1a&.api.base.subscription.ChangeTermReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/subscription/manage/term/preview\x12\x92\x01\n" +
+	"\tApplyTerm\x12(.api.base.subscription.ChangeTermRequest\x1a&.api.base.subscription.ChangeTermReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/subscription/manage/term/apply\x12\x8f\x01\n" +
+	"\n" +
+	"DetailTerm\x12(.api.base.subscription.DetailTermRequest\x1a!.api.base.subscription.TermStatus\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/subscription/manage/term/detail\x12\xa7\x01\n" +
+	"\x10DetailTermChange\x12..api.base.subscription.DetailTermChangeRequest\x1a'.api.base.subscription.TermChangeRecord\":\x82\xd3\xe4\x93\x024:\x01*\"//api/base/subscription/manage/term/changeDetail\x12\xad\x01\n" +
+	"\x12DetailResourcePack\x120.api.base.subscription.DetailResourcePackRequest\x1a#.api.base.subscription.ResourcePack\"@\x82\xd3\xe4\x93\x02::\x01*\"5/api/base/subscription/manage/term/resourcePackDetail\x12\x97\x01\n" +
+	"\rBatchGetTerms\x12+.api.base.subscription.BatchGetTermsRequest\x1a!.api.base.subscription.TermsReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/subscription/manage/term/batchGet\x12\x8b\x01\n" +
+	"\tListTerms\x12'.api.base.subscription.ListTermsRequest\x1a!.api.base.subscription.TermsReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/subscription/manage/term/list\x12\xa0\x01\n" +
+	"\x0fListTermChanges\x12-.api.base.subscription.ListTermChangesRequest\x1a'.api.base.subscription.TermChangesReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/subscription/manage/term/changesB\\\n" +
 	"\x15api.base.subscriptionP\x01ZAgithub.com/zhixingdx/public/api/base/subscription/v1;subscriptionb\x06proto3"
 
 var file_base_subscription_v1_plus_service_proto_goTypes = []any{
-	(*OpenRequest)(nil),             // 0: api.base.subscription.OpenRequest
-	(*OneSubscriptionRequest)(nil),  // 1: api.base.subscription.OneSubscriptionRequest
-	(*SetQuotaLimitRequest)(nil),    // 2: api.base.subscription.SetQuotaLimitRequest
-	(*SubscriptionDetailReply)(nil), // 3: api.base.subscription.SubscriptionDetailReply
-	(*v1.Bool)(nil),                 // 4: api.apicommon.Bool
+	(*ListApplicablePlansRequest)(nil), // 0: api.base.subscription.ListApplicablePlansRequest
+	(*ListResourcePacksRequest)(nil),   // 1: api.base.subscription.ListResourcePacksRequest
+	(*emptypb.Empty)(nil),              // 2: google.protobuf.Empty
+	(*ChangeTermRequest)(nil),          // 3: api.base.subscription.ChangeTermRequest
+	(*DetailTermRequest)(nil),          // 4: api.base.subscription.DetailTermRequest
+	(*DetailTermChangeRequest)(nil),    // 5: api.base.subscription.DetailTermChangeRequest
+	(*DetailResourcePackRequest)(nil),  // 6: api.base.subscription.DetailResourcePackRequest
+	(*BatchGetTermsRequest)(nil),       // 7: api.base.subscription.BatchGetTermsRequest
+	(*ListTermsRequest)(nil),           // 8: api.base.subscription.ListTermsRequest
+	(*ListTermChangesRequest)(nil),     // 9: api.base.subscription.ListTermChangesRequest
+	(*PlanListReply)(nil),              // 10: api.base.subscription.PlanListReply
+	(*ResourcePackSummariesReply)(nil), // 11: api.base.subscription.ResourcePackSummariesReply
+	(*ProductMetricsReply)(nil),        // 12: api.base.subscription.ProductMetricsReply
+	(*ChangeTermReply)(nil),            // 13: api.base.subscription.ChangeTermReply
+	(*TermStatus)(nil),                 // 14: api.base.subscription.TermStatus
+	(*TermChangeRecord)(nil),           // 15: api.base.subscription.TermChangeRecord
+	(*ResourcePack)(nil),               // 16: api.base.subscription.ResourcePack
+	(*TermsReply)(nil),                 // 17: api.base.subscription.TermsReply
+	(*TermChangesReply)(nil),           // 18: api.base.subscription.TermChangesReply
 }
 var file_base_subscription_v1_plus_service_proto_depIdxs = []int32{
-	0, // 0: api.base.subscription.BaseSubscriptionManagePlus.Open:input_type -> api.base.subscription.OpenRequest
-	1, // 1: api.base.subscription.BaseSubscriptionManagePlus.Cancel:input_type -> api.base.subscription.OneSubscriptionRequest
-	2, // 2: api.base.subscription.BaseSubscriptionManagePlus.SetQuotaLimit:input_type -> api.base.subscription.SetQuotaLimitRequest
-	3, // 3: api.base.subscription.BaseSubscriptionManagePlus.Open:output_type -> api.base.subscription.SubscriptionDetailReply
-	4, // 4: api.base.subscription.BaseSubscriptionManagePlus.Cancel:output_type -> api.apicommon.Bool
-	4, // 5: api.base.subscription.BaseSubscriptionManagePlus.SetQuotaLimit:output_type -> api.apicommon.Bool
-	3, // [3:6] is the sub-list for method output_type
-	0, // [0:3] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	0,  // 0: api.base.subscription.BaseSubscriptionManagePlus.ListApplicablePlans:input_type -> api.base.subscription.ListApplicablePlansRequest
+	1,  // 1: api.base.subscription.BaseSubscriptionManagePlus.ListResourcePacks:input_type -> api.base.subscription.ListResourcePacksRequest
+	2,  // 2: api.base.subscription.BaseSubscriptionManagePlus.ListMetrics:input_type -> google.protobuf.Empty
+	3,  // 3: api.base.subscription.BaseSubscriptionManagePlus.PreviewTerm:input_type -> api.base.subscription.ChangeTermRequest
+	3,  // 4: api.base.subscription.BaseSubscriptionManagePlus.ApplyTerm:input_type -> api.base.subscription.ChangeTermRequest
+	4,  // 5: api.base.subscription.BaseSubscriptionManagePlus.DetailTerm:input_type -> api.base.subscription.DetailTermRequest
+	5,  // 6: api.base.subscription.BaseSubscriptionManagePlus.DetailTermChange:input_type -> api.base.subscription.DetailTermChangeRequest
+	6,  // 7: api.base.subscription.BaseSubscriptionManagePlus.DetailResourcePack:input_type -> api.base.subscription.DetailResourcePackRequest
+	7,  // 8: api.base.subscription.BaseSubscriptionManagePlus.BatchGetTerms:input_type -> api.base.subscription.BatchGetTermsRequest
+	8,  // 9: api.base.subscription.BaseSubscriptionManagePlus.ListTerms:input_type -> api.base.subscription.ListTermsRequest
+	9,  // 10: api.base.subscription.BaseSubscriptionManagePlus.ListTermChanges:input_type -> api.base.subscription.ListTermChangesRequest
+	10, // 11: api.base.subscription.BaseSubscriptionManagePlus.ListApplicablePlans:output_type -> api.base.subscription.PlanListReply
+	11, // 12: api.base.subscription.BaseSubscriptionManagePlus.ListResourcePacks:output_type -> api.base.subscription.ResourcePackSummariesReply
+	12, // 13: api.base.subscription.BaseSubscriptionManagePlus.ListMetrics:output_type -> api.base.subscription.ProductMetricsReply
+	13, // 14: api.base.subscription.BaseSubscriptionManagePlus.PreviewTerm:output_type -> api.base.subscription.ChangeTermReply
+	13, // 15: api.base.subscription.BaseSubscriptionManagePlus.ApplyTerm:output_type -> api.base.subscription.ChangeTermReply
+	14, // 16: api.base.subscription.BaseSubscriptionManagePlus.DetailTerm:output_type -> api.base.subscription.TermStatus
+	15, // 17: api.base.subscription.BaseSubscriptionManagePlus.DetailTermChange:output_type -> api.base.subscription.TermChangeRecord
+	16, // 18: api.base.subscription.BaseSubscriptionManagePlus.DetailResourcePack:output_type -> api.base.subscription.ResourcePack
+	17, // 19: api.base.subscription.BaseSubscriptionManagePlus.BatchGetTerms:output_type -> api.base.subscription.TermsReply
+	17, // 20: api.base.subscription.BaseSubscriptionManagePlus.ListTerms:output_type -> api.base.subscription.TermsReply
+	18, // 21: api.base.subscription.BaseSubscriptionManagePlus.ListTermChanges:output_type -> api.base.subscription.TermChangesReply
+	11, // [11:22] is the sub-list for method output_type
+	0,  // [0:11] is the sub-list for method input_type
+	0,  // [0:0] is the sub-list for extension type_name
+	0,  // [0:0] is the sub-list for extension extendee
+	0,  // [0:0] is the sub-list for field type_name
 }
 
 func init() { file_base_subscription_v1_plus_service_proto_init() }

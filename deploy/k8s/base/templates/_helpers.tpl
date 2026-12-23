@@ -60,5 +60,41 @@
 {{- end -}}
 {{- if $data -}}{{- $_ := set $cfg "data" $data -}}{{- end -}}
 {{- if $s.services -}}{{- $_ := set $cfg "services" $s.services -}}{{- end -}}
-{{- mustMergeOverwrite $cfg (deepCopy $s.config) (deepCopy (.item.config | default dict)) | toYaml -}}
+{{- if .spec.tenantValidity -}}
+{{- $_ := set $cfg "tenantValidity" (deepCopy .root.Values.tenantValidity) -}}
+{{- else if eq .service "subscription" -}}
+{{- $_ := set $cfg "tenantValidity" (pick .root.Values.tenantValidity "disabled") -}}
+{{- end -}}
+{{- $merged := mustMergeOverwrite $cfg (deepCopy $s.config) (deepCopy (.item.config | default dict)) -}}
+{{- $_ := set $merged "project" (default (printf "oipivot-%s" $env) .root.Values.project) -}}
+{{- $validity := $merged.tenantValidity | default dict -}}
+{{- if eq .service "subscription" -}}
+{{- if omit $validity "allowedIssuers" "disabled" -}}{{- fail "核验端 tenantValidity 仅支持 allowedIssuers、disabled。密钥请写入运行时 Secret" -}}{{- end -}}
+{{- if and (not $validity.disabled) (has .root.Values.tenantValidity.mode (list "header" "cookie")) -}}
+{{- $_ := set $validity "key" "file:///run/base-secret/signer.pem" -}}
+{{- end -}}
+{{- else if omit $validity "disabled" "mode" "ttlSeconds" "observeOnly" -}}
+{{- fail "调用端 tenantValidity 仅支持 disabled、mode、ttlSeconds、observeOnly。密钥请写入运行时 Secret" -}}
+{{- end -}}
+{{- /* 订阅仅运行时按需访问。审计是订阅的启动依赖，不能在 init container 反向等待。租户服务不核验订阅。 */ -}}
+{{- $services := $merged.services | default dict -}}
+{{- $address := default (get $services "base-subscription") .root.Values.subscriptionAddress -}}
+{{- $_ := unset $services "base-subscription" -}}
+{{- if and .spec.tenantValidity (not $validity.disabled) -}}
+{{- if and (not $address) (not .root.Values.services.subscription.enabled) -}}
+{{- fail (printf "%s 已接入租户有效期校验，请启用 services.subscription、设置 subscriptionAddress 或显式设置 tenantValidity.disabled=true" .name) -}}
+{{- end -}}
+{{- $_ := set $services "base-subscription" (default (printf "base-subscription.%s.svc.%s:10011" $ns .root.Values.clusterDomain) $address) -}}
+{{- $_ := set $merged "services" $services -}}
+{{- if has $validity.mode (list "header" "cookie") -}}
+{{- $_ := set $validity "key" "file:///run/base-secret/verifier.pem" -}}
+{{- end -}}
+{{- end -}}
+{{- /* 平台与业务 IAM 共用镜像，省略配置会默认启用，必须显式关闭。 */ -}}
+{{- if eq .name "platform-base-iam" -}}
+{{- $_ := set $merged "tenantValidity" (dict "disabled" true) -}}
+{{- else if and (not .spec.tenantValidity) (ne .service "subscription") -}}
+{{- $_ := unset $merged "tenantValidity" -}}
+{{- end -}}
+{{- toYaml $merged -}}
 {{- end -}}

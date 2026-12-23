@@ -19,7 +19,7 @@
 {{- if and $hosts $item.enabled (dig "routes" "portal" true $item) -}}
 {{- $uris := list -}}
 {{- range $paths -}}{{- $uris = append $uris (printf "/api/base/%s/portal/%s" $service .) -}}{{- end -}}
-{{- $headers := list "host" "content-type" "content-length" "authorization" "user-agent" "x-md-global-client-id" "x-md-global-language" -}}
+{{- $headers := list "host" "content-type" "content-length" "authorization" "x-tenant-validity" "user-agent" "x-md-global-client-id" "x-md-global-language" -}}
 {{- if has $scope (list "staff" "scoped" "site") -}}{{- $headers = append $headers "x-md-global-tenantid" -}}{{- end -}}
 {{- if eq $scope "websocket" -}}
 {{- $headers = list "host" "connection" "upgrade" "origin" "sec-websocket-key" "sec-websocket-version" "sec-websocket-protocol" -}}
@@ -29,7 +29,7 @@
 {{- $realm := "'default'" -}}
 {{- if eq $scope "scoped" -}}
 {{- $realm = "headers['x-md-global-realm']" -}}
-{{- else if eq $scope "site" -}}
+{{- else if or (has $scope (list "site" "staff")) (and (eq $scope "global") (eq $service "iam")) -}}
 {{- $realm = printf "%q" ($g.tenantSiteRealm | default "default") -}}
 {{- else if eq $scope "realm" -}}
 {{- $realm = printf "(ngx.var.arg_name == 'default' and 'default' or %q)" ($g.tenantSiteRealm | default "default") -}}

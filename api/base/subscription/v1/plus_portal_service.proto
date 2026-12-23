@@ -5,10 +5,17 @@ option java_multiple_files = true;
 option java_package = "api.base.subscription";
 
 import "base/subscription/v1/plus_message.proto";
+import "google/api/annotations.proto";
 
 service BaseSubscriptionPortalPlus {
-  // 校验租户当前有效订阅与配额余量。
-  rpc CheckQuota(CheckQuotaRequest) returns (CheckQuotaReply);
-  // 按幂等业务键扣减或回滚租户配额用量。
-  rpc ConsumeQuota(ConsumeQuotaRequest) returns (ConsumeQuotaReply);
+  // 员工只查本单位的资源包，不接受客户端指定的单位编号。
+  rpc ListResourcePacks(ListMyResourcePacksRequest) returns (ResourcePacksReply) {
+    option (google.api.http) = {post: "/api/base/subscription/portal/term/resourcePacks", body: "*"};
+  }
+  // 员工查询本单位服务状态，套餐到期后仍可访问。
+  rpc CurrentTerm(CurrentTermRequest) returns (TermStatus) {
+    option (google.api.http) = {get: "/api/base/subscription/portal/term/current"};
+  }
+  // 仅内网供已核验资源单位的服务调用。
+  rpc IssueTenantValidity(IssueTenantValidityRequest) returns (IssueTenantValidityReply);
 }

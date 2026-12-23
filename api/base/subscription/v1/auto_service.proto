@@ -54,7 +54,7 @@ service BaseSubscriptionManage {
   }
 
   // 查询订阅套餐
-  rpc QueryPlan(QueryPlanRequest) returns (PlanMultiReply) {
+  rpc QueryPlan(QueryPlanRequest) returns (PlanRowsReply) {
     option (google.api.http) = {
       post: "/api/base/subscription/manage/plan/query"
       body: "*"
@@ -73,48 +73,6 @@ service BaseSubscriptionManage {
   rpc ListPlan(ListPlanRequest) returns (PlanListReply) {
     option (google.api.http) = {
       post: "/api/base/subscription/manage/plan/list"
-      body: "*"
-    };
-  }
-
-  // 获取订阅配额详情
-  rpc DetailQuota(OneQuotaRequest) returns (QuotaDetailReply) {
-    option (google.api.http) = {get: "/api/base/subscription/manage/quota/detail"};
-  }
-
-  // 获取多个订阅配额详情
-  rpc MultiQuota(MultiQuotaRequest) returns (QuotaMultiReply) {
-    option (google.api.http) = {get: "/api/base/subscription/manage/quota/multi"};
-  }
-
-  // 查询单个订阅配额
-  rpc QueryOneQuota(QueryQuotaRequest) returns (QuotaDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/subscription/manage/quota/queryOne"
-      body: "*"
-    };
-  }
-
-  // 查询订阅配额
-  rpc QueryQuota(QueryQuotaRequest) returns (QuotaMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/subscription/manage/quota/query"
-      body: "*"
-    };
-  }
-
-  // 查询订阅配额数量
-  rpc CountQuota(QueryQuotaRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/subscription/manage/quota/count"
-      body: "*"
-    };
-  }
-
-  // 获取订阅配额列表
-  rpc ListQuota(ListQuotaRequest) returns (QuotaListReply) {
-    option (google.api.http) = {
-      post: "/api/base/subscription/manage/quota/list"
       body: "*"
     };
   }
@@ -157,48 +115,6 @@ service BaseSubscriptionManage {
   rpc ListSubscription(ListSubscriptionRequest) returns (SubscriptionListReply) {
     option (google.api.http) = {
       post: "/api/base/subscription/manage/subscription/list"
-      body: "*"
-    };
-  }
-
-  // 获取订阅用量流水详情
-  rpc DetailUsageRecord(OneUsageRecordRequest) returns (UsageRecordDetailReply) {
-    option (google.api.http) = {get: "/api/base/subscription/manage/usageRecord/detail"};
-  }
-
-  // 获取多个订阅用量流水详情
-  rpc MultiUsageRecord(MultiUsageRecordRequest) returns (UsageRecordMultiReply) {
-    option (google.api.http) = {get: "/api/base/subscription/manage/usageRecord/multi"};
-  }
-
-  // 查询单个订阅用量流水
-  rpc QueryOneUsageRecord(QueryUsageRecordRequest) returns (UsageRecordDetailReply) {
-    option (google.api.http) = {
-      post: "/api/base/subscription/manage/usageRecord/queryOne"
-      body: "*"
-    };
-  }
-
-  // 查询订阅用量流水
-  rpc QueryUsageRecord(QueryUsageRecordRequest) returns (UsageRecordMultiReply) {
-    option (google.api.http) = {
-      post: "/api/base/subscription/manage/usageRecord/query"
-      body: "*"
-    };
-  }
-
-  // 查询订阅用量流水数量
-  rpc CountUsageRecord(QueryUsageRecordRequest) returns (api.apicommon.BigNum) {
-    option (google.api.http) = {
-      post: "/api/base/subscription/manage/usageRecord/count"
-      body: "*"
-    };
-  }
-
-  // 获取订阅用量流水列表
-  rpc ListUsageRecord(ListUsageRecordRequest) returns (UsageRecordListReply) {
-    option (google.api.http) = {
-      post: "/api/base/subscription/manage/usageRecord/list"
       body: "*"
     };
   }

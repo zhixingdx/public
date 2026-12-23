@@ -23,6 +23,7 @@ import (
 	"github.com/zhixingdx/public/pkg/lang"
 	log "github.com/zhixingdx/public/pkg/logger/kratoslog"
 	ymetrics "github.com/zhixingdx/public/pkg/middleware/metrics"
+	"github.com/zhixingdx/public/pkg/middleware/tenantvalidity"
 	"github.com/zhixingdx/public/pkg/middleware/trace"
 	"google.golang.org/grpc/status"
 )
@@ -106,6 +107,7 @@ type httpBuildOptions struct {
 	filters          []http.FilterFunc
 	serverOptions    []http.ServerOption
 	middlewares      []middleware.Middleware
+	validity         func(*http.Server, *config.ServerItem, *lang.CommonLang) error
 }
 
 // HTTPOption 配置平台标准 HTTP Server 装配参数。
@@ -166,6 +168,16 @@ func WithHTTPServerOptions(opts ...http.ServerOption) HTTPOption {
 func WithHTTPMiddlewares(ms ...middleware.Middleware) HTTPOption {
 	return func(o *httpBuildOptions) {
 		o.middlewares = append(o.middlewares, ms...)
+	}
+}
+
+// WithTenantValidity 仅为当前 HTTP 入口接入租户期限检查。服务传入明确的豁免操作名，
+// 有效期中间件在身份和资源租户解析后执行，不替代调用方的原有鉴权。
+func WithTenantValidity(c *config.Config, exemptOperations ...string) HTTPOption {
+	return func(o *httpBuildOptions) {
+		o.validity = func(s *http.Server, listener *config.ServerItem, common *lang.CommonLang) error {
+			return tenantvalidity.Attach(c, s, listener, common, exemptOperations...)
+		}
 	}
 }
 
@@ -268,7 +280,13 @@ func NewHTTPServer(
 	}
 	serverOpts = append(serverOpts, cfg.serverOptions...)
 
-	return buildKratosHTTPServer(conf, traceConf, logger, serverOpts, cfg.middlewares...), nil
+	srv := buildKratosHTTPServer(conf, traceConf, logger, serverOpts, cfg.middlewares...)
+	if cfg.validity != nil {
+		if err := cfg.validity(srv, conf, commonLang); err != nil {
+			return nil, err
+		}
+	}
+	return srv, nil
 }
 
 func buildKratosHTTPServer(conf *config.ServerItem, traceConf *config.Trace, logger log.Logger, extraOptions []http.ServerOption, ms ...middleware.Middleware) *http.Server {

@@ -1,0 +1,31 @@
+# 本地联调只放行实际接入的服务。生产环境须启用双向 TLS，并按部署收窄调用方清单。
+tenantValidity:
+  # 允许通过内网核实有效状态，以及在已配置私钥时申请签发的服务名。
+  allowedIssuers:
+    - base-audit
+    - base-dataset
+    - base-iam
+    - base-im
+    - base-notify
+    - base-ontology
+    - base-rag
+    - base-stat
+    - base-static
+    - base-wechat
+    - shared-ai
+    - shared-approval
+    - shared-assessment
+    - shared-calendar
+    - shared-catalog
+    - shared-content
+    - shared-elearning
+    - shared-facility
+    - shared-frontend
+    - shared-member
+    - shared-operations
+    - shared-payment
+    - shared-project
+    - shared-resource
+    - shared-studio
+    - shared-task
+    - shared-trade

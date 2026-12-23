@@ -19,18 +19,21 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	BaseSubscriptionPortalPlus_CheckQuota_FullMethodName   = "/api.base.subscription.BaseSubscriptionPortalPlus/CheckQuota"
-	BaseSubscriptionPortalPlus_ConsumeQuota_FullMethodName = "/api.base.subscription.BaseSubscriptionPortalPlus/ConsumeQuota"
+	BaseSubscriptionPortalPlus_ListResourcePacks_FullMethodName   = "/api.base.subscription.BaseSubscriptionPortalPlus/ListResourcePacks"
+	BaseSubscriptionPortalPlus_CurrentTerm_FullMethodName         = "/api.base.subscription.BaseSubscriptionPortalPlus/CurrentTerm"
+	BaseSubscriptionPortalPlus_IssueTenantValidity_FullMethodName = "/api.base.subscription.BaseSubscriptionPortalPlus/IssueTenantValidity"
 )
 
 // BaseSubscriptionPortalPlusClient is the client API for BaseSubscriptionPortalPlus service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseSubscriptionPortalPlusClient interface {
-	// 校验租户当前有效订阅与配额余量。
-	CheckQuota(ctx context.Context, in *CheckQuotaRequest, opts ...grpc.CallOption) (*CheckQuotaReply, error)
-	// 按幂等业务键扣减或回滚租户配额用量。
-	ConsumeQuota(ctx context.Context, in *ConsumeQuotaRequest, opts ...grpc.CallOption) (*ConsumeQuotaReply, error)
+	// 员工只查本单位的资源包，不接受客户端指定的单位编号。
+	ListResourcePacks(ctx context.Context, in *ListMyResourcePacksRequest, opts ...grpc.CallOption) (*ResourcePacksReply, error)
+	// 员工查询本单位服务状态，套餐到期后仍可访问。
+	CurrentTerm(ctx context.Context, in *CurrentTermRequest, opts ...grpc.CallOption) (*TermStatus, error)
+	// 仅内网供已核验资源单位的服务调用。
+	IssueTenantValidity(ctx context.Context, in *IssueTenantValidityRequest, opts ...grpc.CallOption) (*IssueTenantValidityReply, error)
 }
 
 type baseSubscriptionPortalPlusClient struct {
@@ -41,20 +44,30 @@ func NewBaseSubscriptionPortalPlusClient(cc grpc.ClientConnInterface) BaseSubscr
 	return &baseSubscriptionPortalPlusClient{cc}
 }
 
-func (c *baseSubscriptionPortalPlusClient) CheckQuota(ctx context.Context, in *CheckQuotaRequest, opts ...grpc.CallOption) (*CheckQuotaReply, error) {
+func (c *baseSubscriptionPortalPlusClient) ListResourcePacks(ctx context.Context, in *ListMyResourcePacksRequest, opts ...grpc.CallOption) (*ResourcePacksReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(CheckQuotaReply)
-	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_CheckQuota_FullMethodName, in, out, cOpts...)
+	out := new(ResourcePacksReply)
+	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_ListResourcePacks_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *baseSubscriptionPortalPlusClient) ConsumeQuota(ctx context.Context, in *ConsumeQuotaRequest, opts ...grpc.CallOption) (*ConsumeQuotaReply, error) {
+func (c *baseSubscriptionPortalPlusClient) CurrentTerm(ctx context.Context, in *CurrentTermRequest, opts ...grpc.CallOption) (*TermStatus, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ConsumeQuotaReply)
-	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_ConsumeQuota_FullMethodName, in, out, cOpts...)
+	out := new(TermStatus)
+	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_CurrentTerm_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSubscriptionPortalPlusClient) IssueTenantValidity(ctx context.Context, in *IssueTenantValidityRequest, opts ...grpc.CallOption) (*IssueTenantValidityReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IssueTenantValidityReply)
+	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_IssueTenantValidity_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -65,10 +78,12 @@ func (c *baseSubscriptionPortalPlusClient) ConsumeQuota(ctx context.Context, in 
 // All implementations must embed UnimplementedBaseSubscriptionPortalPlusServer
 // for forward compatibility.
 type BaseSubscriptionPortalPlusServer interface {
-	// 校验租户当前有效订阅与配额余量。
-	CheckQuota(context.Context, *CheckQuotaRequest) (*CheckQuotaReply, error)
-	// 按幂等业务键扣减或回滚租户配额用量。
-	ConsumeQuota(context.Context, *ConsumeQuotaRequest) (*ConsumeQuotaReply, error)
+	// 员工只查本单位的资源包，不接受客户端指定的单位编号。
+	ListResourcePacks(context.Context, *ListMyResourcePacksRequest) (*ResourcePacksReply, error)
+	// 员工查询本单位服务状态，套餐到期后仍可访问。
+	CurrentTerm(context.Context, *CurrentTermRequest) (*TermStatus, error)
+	// 仅内网供已核验资源单位的服务调用。
+	IssueTenantValidity(context.Context, *IssueTenantValidityRequest) (*IssueTenantValidityReply, error)
 	mustEmbedUnimplementedBaseSubscriptionPortalPlusServer()
 }
 
@@ -79,11 +94,14 @@ type BaseSubscriptionPortalPlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedBaseSubscriptionPortalPlusServer struct{}
 
-func (UnimplementedBaseSubscriptionPortalPlusServer) CheckQuota(context.Context, *CheckQuotaRequest) (*CheckQuotaReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method CheckQuota not implemented")
+func (UnimplementedBaseSubscriptionPortalPlusServer) ListResourcePacks(context.Context, *ListMyResourcePacksRequest) (*ResourcePacksReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListResourcePacks not implemented")
 }
-func (UnimplementedBaseSubscriptionPortalPlusServer) ConsumeQuota(context.Context, *ConsumeQuotaRequest) (*ConsumeQuotaReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method ConsumeQuota not implemented")
+func (UnimplementedBaseSubscriptionPortalPlusServer) CurrentTerm(context.Context, *CurrentTermRequest) (*TermStatus, error) {
+	return nil, status.Error(codes.Unimplemented, "method CurrentTerm not implemented")
+}
+func (UnimplementedBaseSubscriptionPortalPlusServer) IssueTenantValidity(context.Context, *IssueTenantValidityRequest) (*IssueTenantValidityReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method IssueTenantValidity not implemented")
 }
 func (UnimplementedBaseSubscriptionPortalPlusServer) mustEmbedUnimplementedBaseSubscriptionPortalPlusServer() {
 }
@@ -107,38 +125,56 @@ func RegisterBaseSubscriptionPortalPlusServer(s grpc.ServiceRegistrar, srv BaseS
 	s.RegisterService(&BaseSubscriptionPortalPlus_ServiceDesc, srv)
 }
 
-func _BaseSubscriptionPortalPlus_CheckQuota_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CheckQuotaRequest)
+func _BaseSubscriptionPortalPlus_ListResourcePacks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListMyResourcePacksRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseSubscriptionPortalPlusServer).CheckQuota(ctx, in)
+		return srv.(BaseSubscriptionPortalPlusServer).ListResourcePacks(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseSubscriptionPortalPlus_CheckQuota_FullMethodName,
+		FullMethod: BaseSubscriptionPortalPlus_ListResourcePacks_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSubscriptionPortalPlusServer).CheckQuota(ctx, req.(*CheckQuotaRequest))
+		return srv.(BaseSubscriptionPortalPlusServer).ListResourcePacks(ctx, req.(*ListMyResourcePacksRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseSubscriptionPortalPlus_ConsumeQuota_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ConsumeQuotaRequest)
+func _BaseSubscriptionPortalPlus_CurrentTerm_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CurrentTermRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseSubscriptionPortalPlusServer).ConsumeQuota(ctx, in)
+		return srv.(BaseSubscriptionPortalPlusServer).CurrentTerm(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseSubscriptionPortalPlus_ConsumeQuota_FullMethodName,
+		FullMethod: BaseSubscriptionPortalPlus_CurrentTerm_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSubscriptionPortalPlusServer).ConsumeQuota(ctx, req.(*ConsumeQuotaRequest))
+		return srv.(BaseSubscriptionPortalPlusServer).CurrentTerm(ctx, req.(*CurrentTermRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSubscriptionPortalPlus_IssueTenantValidity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IssueTenantValidityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionPortalPlusServer).IssueTenantValidity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionPortalPlus_IssueTenantValidity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionPortalPlusServer).IssueTenantValidity(ctx, req.(*IssueTenantValidityRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -151,12 +187,16 @@ var BaseSubscriptionPortalPlus_ServiceDesc = grpc.ServiceDesc{
 	HandlerType: (*BaseSubscriptionPortalPlusServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
-			MethodName: "CheckQuota",
-			Handler:    _BaseSubscriptionPortalPlus_CheckQuota_Handler,
+			MethodName: "ListResourcePacks",
+			Handler:    _BaseSubscriptionPortalPlus_ListResourcePacks_Handler,
 		},
 		{
-			MethodName: "ConsumeQuota",
-			Handler:    _BaseSubscriptionPortalPlus_ConsumeQuota_Handler,
+			MethodName: "CurrentTerm",
+			Handler:    _BaseSubscriptionPortalPlus_CurrentTerm_Handler,
+		},
+		{
+			MethodName: "IssueTenantValidity",
+			Handler:    _BaseSubscriptionPortalPlus_IssueTenantValidity_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

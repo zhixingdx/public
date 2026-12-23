@@ -1,0 +1,3 @@
+services:
+  # 订阅服务在 Compose 内网的 gRPC 地址，所有已接入的服务共用。
+  base-subscription: base-subscription:10011

@@ -1,0 +1,5 @@
+tenantValidity:
+  # 默认本地缓存不需要密钥。JWT 通过 X-Tenant-Validity 收发，切换 cookie 须同步调整网关与客户端。
+  mode: header
+  # 仅提供验签凭据。PEM 包由 Ed25519 公钥和独立的范围密钥组成。
+  key: file:///run/tenant-validity.pem

@@ -34,6 +34,7 @@ server {
     proxy_set_header Content-Type $http_content_type;
     proxy_set_header Idempotency-Key $member_calendar_key;
     proxy_set_header Authorization $http_authorization;
+    proxy_set_header X-Tenant-Validity $http_x_tenant_validity;
     proxy_set_header X-Md-Global-Client-Id $http_x_md_global_client_id;
     proxy_set_header X-Md-Global-Language $http_x_md_global_language;
     proxy_set_header Accept-Language $http_x_md_global_language;
@@ -42,7 +43,7 @@ server {
     proxy_set_header X-Md-Global-Identity $http_x_md_global_identity;
     location = /env.json {
         default_type application/json;
-        return 200 '{"siteDomain":"$host","siteDomainSuffix":"$site_suffix","tenantID":"${MEMBER_TENANT_ID}","realm":"${MEMBER_REALM}","apiBaseURL":"/api"}';
+        return 200 '{"siteDomain":"$host","siteDomainSuffix":"$site_suffix","tenantID":"${MEMBER_TENANT_ID}","realm":"${MEMBER_REALM}","apiBaseURL":"/api","tenantValidity":"${MEMBER_TENANT_VALIDITY}"}';
     }
     location /api/shared/frontend/portal/public/ { proxy_pass http://shared-frontend:12101; }
     location ~ ^/api/shared/member/portal/(id/create|password/key|login/password|my/logout)$ { proxy_pass http://shared-member:12114; }

@@ -18,6 +18,23 @@
 
 [Base Helm Chart](base/README.md) 支持按环境部署 20 个基础服务、按依赖启动及自动注册 HTTP 路由。
 
+## 租户有效期
+
+Base 和 Shared 的 Chart 自动向所有服务注入顶层 `project`。默认值是 `oipivot-<环境>`，例如 `dev-base` 和 `dev-shared` 得到相同的 `oipivot-dev`。自定义命名空间或同一环境内有多个项目时，给两套 release 指定相同的 `project`，不同项目分别命名。默认接入服务使用本地缓存，访问同环境的 `base-subscription`，不需要额外 values。
+
+需要覆盖默认值时，可以给两个 Chart 传入同一份环境文件。下例使用已部署的订阅服务，将核验间隔缩短到两分钟。
+
+```yaml
+project: school-dev
+subscriptionAddress: base-subscription.dev-base.svc.cluster.local:10011
+tenantValidity:
+  ttlSeconds: 120
+```
+
+`tenantValidity.mode` 默认为 `local`，`ttlSeconds` 留空或 0 时为 600 秒，上限 600 秒。本地缓存随机浮动 ±10%，不会超过租户真实到期时间。改用 `header` 或 `cookie` 时，配套调整前端和网关。两种 JWT 模式都通过运行 Secret 挂载组合 PEM。Chart 在 ConfigMap 中仅写文件引用，禁止在 values 中填写 `tenantValidity.key`。运行 Secret 的 `config.yaml` 可覆盖该字段，支持直接填写组合 PEM、`file://` 或 `env://` 引用。更新 Secret 后滚动重启服务。
+
+按 [Base 核验端和调用方](base/README.md#租户有效期)、[Shared 调用方](shared/README.md) 分发凭据并配置跨命名空间访问。精简部署可以显式设置 `tenantValidity.disabled: true`。生产环境还需完成[双向 TLS 和有效期验收](../../docs/tenant-validity.md#上线前检查)。
+
 ## 安装网关
 
 本机安装使用 Helm、kubectl 和 Go 工具，目标集群要有就绪的 cert-manager、可调度的 Linux/amd64 节点，以及可动态分配文件系统卷的 StorageClass。默认命名空间为 `gateway`。

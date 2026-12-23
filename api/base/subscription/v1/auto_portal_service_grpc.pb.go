@@ -25,8 +25,6 @@ const _ = grpc.SupportPackageIsVersion9
 
 const (
 	BaseSubscriptionPortal_Health_FullMethodName             = "/api.base.subscription.BaseSubscriptionPortal/Health"
-	BaseSubscriptionPortal_DetailQuota_FullMethodName        = "/api.base.subscription.BaseSubscriptionPortal/DetailQuota"
-	BaseSubscriptionPortal_ListQuota_FullMethodName          = "/api.base.subscription.BaseSubscriptionPortal/ListQuota"
 	BaseSubscriptionPortal_DetailSubscription_FullMethodName = "/api.base.subscription.BaseSubscriptionPortal/DetailSubscription"
 	BaseSubscriptionPortal_ListSubscription_FullMethodName   = "/api.base.subscription.BaseSubscriptionPortal/ListSubscription"
 )
@@ -37,10 +35,6 @@ const (
 type BaseSubscriptionPortalClient interface {
 	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 获取订阅配额详情
-	DetailQuota(ctx context.Context, in *OneQuotaPortalRequest, opts ...grpc.CallOption) (*QuotaPortalDetailReply, error)
-	// 获取订阅配额列表
-	ListQuota(ctx context.Context, in *ListQuotaPortalRequest, opts ...grpc.CallOption) (*QuotaPortalListReply, error)
 	// 获取租户订阅详情
 	DetailSubscription(ctx context.Context, in *OneSubscriptionPortalRequest, opts ...grpc.CallOption) (*SubscriptionPortalDetailReply, error)
 	// 获取租户订阅列表
@@ -59,26 +53,6 @@ func (c *baseSubscriptionPortalClient) Health(ctx context.Context, in *emptypb.E
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.Bool)
 	err := c.cc.Invoke(ctx, BaseSubscriptionPortal_Health_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseSubscriptionPortalClient) DetailQuota(ctx context.Context, in *OneQuotaPortalRequest, opts ...grpc.CallOption) (*QuotaPortalDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(QuotaPortalDetailReply)
-	err := c.cc.Invoke(ctx, BaseSubscriptionPortal_DetailQuota_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *baseSubscriptionPortalClient) ListQuota(ctx context.Context, in *ListQuotaPortalRequest, opts ...grpc.CallOption) (*QuotaPortalListReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(QuotaPortalListReply)
-	err := c.cc.Invoke(ctx, BaseSubscriptionPortal_ListQuota_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -111,10 +85,6 @@ func (c *baseSubscriptionPortalClient) ListSubscription(ctx context.Context, in 
 type BaseSubscriptionPortalServer interface {
 	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
-	// 获取订阅配额详情
-	DetailQuota(context.Context, *OneQuotaPortalRequest) (*QuotaPortalDetailReply, error)
-	// 获取订阅配额列表
-	ListQuota(context.Context, *ListQuotaPortalRequest) (*QuotaPortalListReply, error)
 	// 获取租户订阅详情
 	DetailSubscription(context.Context, *OneSubscriptionPortalRequest) (*SubscriptionPortalDetailReply, error)
 	// 获取租户订阅列表
@@ -131,12 +101,6 @@ type UnimplementedBaseSubscriptionPortalServer struct{}
 
 func (UnimplementedBaseSubscriptionPortalServer) Health(context.Context, *emptypb.Empty) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method Health not implemented")
-}
-func (UnimplementedBaseSubscriptionPortalServer) DetailQuota(context.Context, *OneQuotaPortalRequest) (*QuotaPortalDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method DetailQuota not implemented")
-}
-func (UnimplementedBaseSubscriptionPortalServer) ListQuota(context.Context, *ListQuotaPortalRequest) (*QuotaPortalListReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListQuota not implemented")
 }
 func (UnimplementedBaseSubscriptionPortalServer) DetailSubscription(context.Context, *OneSubscriptionPortalRequest) (*SubscriptionPortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method DetailSubscription not implemented")
@@ -180,42 +144,6 @@ func _BaseSubscriptionPortal_Health_Handler(srv interface{}, ctx context.Context
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseSubscriptionPortalServer).Health(ctx, req.(*emptypb.Empty))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseSubscriptionPortal_DetailQuota_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneQuotaPortalRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseSubscriptionPortalServer).DetailQuota(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseSubscriptionPortal_DetailQuota_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSubscriptionPortalServer).DetailQuota(ctx, req.(*OneQuotaPortalRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BaseSubscriptionPortal_ListQuota_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListQuotaPortalRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BaseSubscriptionPortalServer).ListQuota(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BaseSubscriptionPortal_ListQuota_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSubscriptionPortalServer).ListQuota(ctx, req.(*ListQuotaPortalRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -266,14 +194,6 @@ var BaseSubscriptionPortal_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Health",
 			Handler:    _BaseSubscriptionPortal_Health_Handler,
-		},
-		{
-			MethodName: "DetailQuota",
-			Handler:    _BaseSubscriptionPortal_DetailQuota_Handler,
-		},
-		{
-			MethodName: "ListQuota",
-			Handler:    _BaseSubscriptionPortal_ListQuota_Handler,
 		},
 		{
 			MethodName: "DetailSubscription",

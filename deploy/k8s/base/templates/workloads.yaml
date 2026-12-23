@@ -1,4 +1,6 @@
 {{- $catalog := .Files.Get "catalog.yaml" | fromYaml }}
+{{- if hasKey .Values.tenantValidity "key" }}{{ fail "tenantValidity.key 只能写入运行时 Secret" }}{{ end }}
+{{- $env := default (trimSuffix "-base" .Release.Namespace) .Values.environment }}
 {{- $instances := deepCopy .Values.services }}
 {{- $_ := set $instances "platform-iam" .Values.platformIAM }}
 {{- range $key, $item := $instances }}
@@ -8,6 +10,7 @@
 {{- $name := include "base.name" $key }}
 {{- $service := ternary "iam" $key (eq $key "platform-iam") }}
 {{- $shared := mustMergeOverwrite (deepCopy $.Values.shared) (deepCopy ($item.shared | default dict)) }}
+{{- $requests := mustMergeOverwrite (deepCopy $.Values.resources.requests) (dig "resources" "requests" (dict) $item) }}
 {{- $mounts := deepCopy ($item.secretMounts | default dict) }}
 {{- if eq $service "audit" }}{{ $_ := set $mounts "audit-client" $shared.auditClientSecret }}{{ end }}
 {{- $labels := dict "app.kubernetes.io/instance" $.Release.Name "app.kubernetes.io/name" $name }}
@@ -95,13 +98,14 @@ spec:
             - {{ . | quote }}
             {{- end }}
           securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: ["ALL"]}}
-          resources: {requests: {cpu: 5m, memory: 8Mi}, limits: {memory: 32Mi}}
+          resources: {requests: {cpu: 5m, memory: 8Mi}}
       containers:
         - name: app
           image: {{ default (printf "%s/base-%s:%s" $.Values.registry $service $.Values.tag) $item.image | quote }}
           imagePullPolicy: Always
           securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: ["ALL"]}}
-          resources: {{ default $.Values.resources $item.resources | toJson }}
+          resources:
+            requests: {{ $requests | toJson }}
           {{- if or $item.env (has $service (list "user" "tenant" "iam")) }}
           env:
             {{- if has $service (list "user" "tenant" "iam") }}
@@ -168,6 +172,23 @@ spec:
         {{- if ne $role "grpc" }}
         - {protocol: TCP, port: {{ $port }}}
         {{- end }}{{- end }}
+    {{- end }}
+    {{- if eq $service "subscription" }}
+    {{- /* 仅开放授权的 Shared 工作负载到核验端口，命名空间和 Pod 条件必须同时成立。 */}}
+    {{- $clients := list }}
+    {{- $validity := ($cfg | fromYaml).tenantValidity }}
+    {{- range $validity.allowedIssuers }}
+    {{- if hasPrefix "shared-" . }}{{ $clients = append $clients (first (splitList ":" .)) }}{{ end }}
+    {{- end }}
+    {{- if and $clients (not $validity.disabled) }}
+    - from:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: {{ default (printf "%s-shared" $env) $.Values.sharedNamespace | quote }}}
+          podSelector:
+            matchExpressions:
+              - {key: app.kubernetes.io/name, operator: In, values: {{ $clients | uniq | toJson }}}
+      ports: [{protocol: TCP, port: {{ $spec.ports.grpc }}}]
+    {{- end }}
     {{- end }}
     {{- with $item.extraIngress }}{{ toYaml . | nindent 4 }}{{ end }}
 {{- end }}

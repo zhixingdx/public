@@ -27,6 +27,8 @@ lint:
     IMPORT_USED:
       - base/notify/v1/auto_portal_service.proto
       - base/static/v1/auto_portal_service.proto
+      # 同一套表生成两端消息，产品额度类型只在 Manage 套餐中使用，Portal 会复用 import。
+      - base/subscription/v1/auto_portal_message.proto
     PACKAGE_DIRECTORY_MATCH:
       - apicommon/v1/biz_call.proto
       - apicommon/v1/common.proto

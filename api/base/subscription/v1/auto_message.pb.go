@@ -36,12 +36,28 @@ type PlanDetailReply struct {
 	Name string `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,4,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
-	// 功能键到默认配额的映射
-	FeatureQuotas map[string]int64 `protobuf:"bytes,5,rep,name=featureQuotas,proto3" json:"featureQuotas,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
-	// 订阅周期天数，用于开通时计算到期日
-	PeriodDays *int32 `protobuf:"varint,6,opt,name=periodDays,proto3,oneof" json:"periodDays,omitempty"`
-	// 是否上架
+	// 套餐类型 BASE、DURATION 或 RESOURCE
+	PlanType string `protobuf:"bytes,5,opt,name=planType,proto3" json:"planType,omitempty"`
+	// 适用全部或指定渠道 ALL、SPECIFIED
+	RealmScope string `protobuf:"bytes,6,opt,name=realmScope,proto3" json:"realmScope,omitempty"`
+	// 是否允许新授予
 	Enabled *bool `protobuf:"varint,7,opt,name=enabled,proto3,oneof" json:"enabled,omitempty"`
+	// 默认周期单位 DAY、MONTH 或 YEAR
+	DurationUnit *string `protobuf:"bytes,8,opt,name=durationUnit,proto3,oneof" json:"durationUnit,omitempty"`
+	// 默认时长数值
+	DurationCount *int32 `protobuf:"varint,9,opt,name=durationCount,proto3,oneof" json:"durationCount,omitempty"`
+	// 产品额度约定，不生成扣减账户
+	ProductAllowances []*ProductAllowance `protobuf:"bytes,10,rep,name=productAllowances,proto3" json:"productAllowances,omitempty"`
+	// 修改时校验现有修订
+	Revision *int64 `protobuf:"varint,11,opt,name=revision,proto3,oneof" json:"revision,omitempty"`
+	// 指定渠道的自然键，全部渠道时为空
+	Realms []string `protobuf:"bytes,12,rep,name=realms,proto3" json:"realms,omitempty"`
+	// 资源包无截止时间
+	Permanent bool `protobuf:"varint,13,opt,name=permanent,proto3" json:"permanent,omitempty"`
+	// 国际化套餐名称
+	NameI18N map[string]string `protobuf:"bytes,14,rep,name=nameI18n,proto3" json:"nameI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 国际化平台备注
+	RemarkI18N map[string]string `protobuf:"bytes,15,rep,name=remarkI18n,proto3" json:"remarkI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
@@ -108,18 +124,18 @@ func (x *PlanDetailReply) GetRemark() string {
 	return ""
 }
 
-func (x *PlanDetailReply) GetFeatureQuotas() map[string]int64 {
+func (x *PlanDetailReply) GetPlanType() string {
 	if x != nil {
-		return x.FeatureQuotas
+		return x.PlanType
 	}
-	return nil
+	return ""
 }
 
-func (x *PlanDetailReply) GetPeriodDays() int32 {
-	if x != nil && x.PeriodDays != nil {
-		return *x.PeriodDays
+func (x *PlanDetailReply) GetRealmScope() string {
+	if x != nil {
+		return x.RealmScope
 	}
-	return 0
+	return ""
 }
 
 func (x *PlanDetailReply) GetEnabled() bool {
@@ -127,6 +143,62 @@ func (x *PlanDetailReply) GetEnabled() bool {
 		return *x.Enabled
 	}
 	return false
+}
+
+func (x *PlanDetailReply) GetDurationUnit() string {
+	if x != nil && x.DurationUnit != nil {
+		return *x.DurationUnit
+	}
+	return ""
+}
+
+func (x *PlanDetailReply) GetDurationCount() int32 {
+	if x != nil && x.DurationCount != nil {
+		return *x.DurationCount
+	}
+	return 0
+}
+
+func (x *PlanDetailReply) GetProductAllowances() []*ProductAllowance {
+	if x != nil {
+		return x.ProductAllowances
+	}
+	return nil
+}
+
+func (x *PlanDetailReply) GetRevision() int64 {
+	if x != nil && x.Revision != nil {
+		return *x.Revision
+	}
+	return 0
+}
+
+func (x *PlanDetailReply) GetRealms() []string {
+	if x != nil {
+		return x.Realms
+	}
+	return nil
+}
+
+func (x *PlanDetailReply) GetPermanent() bool {
+	if x != nil {
+		return x.Permanent
+	}
+	return false
+}
+
+func (x *PlanDetailReply) GetNameI18N() map[string]string {
+	if x != nil {
+		return x.NameI18N
+	}
+	return nil
+}
+
+func (x *PlanDetailReply) GetRemarkI18N() map[string]string {
+	if x != nil {
+		return x.RemarkI18N
+	}
+	return nil
 }
 
 func (x *PlanDetailReply) GetCreateTime() int64 {
@@ -187,10 +259,225 @@ func (x *PlanMultiReply) GetData() []*PlanDetailReply {
 	return nil
 }
 
+type PlanRowsItem struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 套餐编码，全局唯一
+	Code string `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
+	// 套餐名称
+	Name string `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	// 备注
+	Remark *string `protobuf:"bytes,4,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
+	// 套餐类型 BASE、DURATION 或 RESOURCE
+	PlanType string `protobuf:"bytes,5,opt,name=planType,proto3" json:"planType,omitempty"`
+	// 适用全部或指定渠道 ALL、SPECIFIED
+	RealmScope string `protobuf:"bytes,6,opt,name=realmScope,proto3" json:"realmScope,omitempty"`
+	// 是否允许新授予
+	Enabled *bool `protobuf:"varint,7,opt,name=enabled,proto3,oneof" json:"enabled,omitempty"`
+	// 默认周期单位 DAY、MONTH 或 YEAR
+	DurationUnit *string `protobuf:"bytes,8,opt,name=durationUnit,proto3,oneof" json:"durationUnit,omitempty"`
+	// 默认时长数值
+	DurationCount *int32 `protobuf:"varint,9,opt,name=durationCount,proto3,oneof" json:"durationCount,omitempty"`
+	// 修改时校验现有修订
+	Revision *int64 `protobuf:"varint,11,opt,name=revision,proto3,oneof" json:"revision,omitempty"`
+	// 资源包无截止时间
+	Permanent bool `protobuf:"varint,13,opt,name=permanent,proto3" json:"permanent,omitempty"`
+	// 国际化套餐名称
+	NameI18N map[string]string `protobuf:"bytes,14,rep,name=nameI18n,proto3" json:"nameI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 国际化平台备注
+	RemarkI18N map[string]string `protobuf:"bytes,15,rep,name=remarkI18n,proto3" json:"remarkI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 创建时间
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
+	// 更新时间
+	UpdateTime    int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PlanRowsItem) Reset() {
+	*x = PlanRowsItem{}
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PlanRowsItem) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PlanRowsItem) ProtoMessage() {}
+
+func (x *PlanRowsItem) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PlanRowsItem.ProtoReflect.Descriptor instead.
+func (*PlanRowsItem) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *PlanRowsItem) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *PlanRowsItem) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+func (x *PlanRowsItem) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *PlanRowsItem) GetRemark() string {
+	if x != nil && x.Remark != nil {
+		return *x.Remark
+	}
+	return ""
+}
+
+func (x *PlanRowsItem) GetPlanType() string {
+	if x != nil {
+		return x.PlanType
+	}
+	return ""
+}
+
+func (x *PlanRowsItem) GetRealmScope() string {
+	if x != nil {
+		return x.RealmScope
+	}
+	return ""
+}
+
+func (x *PlanRowsItem) GetEnabled() bool {
+	if x != nil && x.Enabled != nil {
+		return *x.Enabled
+	}
+	return false
+}
+
+func (x *PlanRowsItem) GetDurationUnit() string {
+	if x != nil && x.DurationUnit != nil {
+		return *x.DurationUnit
+	}
+	return ""
+}
+
+func (x *PlanRowsItem) GetDurationCount() int32 {
+	if x != nil && x.DurationCount != nil {
+		return *x.DurationCount
+	}
+	return 0
+}
+
+func (x *PlanRowsItem) GetRevision() int64 {
+	if x != nil && x.Revision != nil {
+		return *x.Revision
+	}
+	return 0
+}
+
+func (x *PlanRowsItem) GetPermanent() bool {
+	if x != nil {
+		return x.Permanent
+	}
+	return false
+}
+
+func (x *PlanRowsItem) GetNameI18N() map[string]string {
+	if x != nil {
+		return x.NameI18N
+	}
+	return nil
+}
+
+func (x *PlanRowsItem) GetRemarkI18N() map[string]string {
+	if x != nil {
+		return x.RemarkI18N
+	}
+	return nil
+}
+
+func (x *PlanRowsItem) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
+	}
+	return 0
+}
+
+func (x *PlanRowsItem) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return 0
+}
+
+type PlanRowsReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*PlanRowsItem        `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PlanRowsReply) Reset() {
+	*x = PlanRowsReply{}
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PlanRowsReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PlanRowsReply) ProtoMessage() {}
+
+func (x *PlanRowsReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PlanRowsReply.ProtoReflect.Descriptor instead.
+func (*PlanRowsReply) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *PlanRowsReply) GetData() []*PlanRowsItem {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
 type PlanListReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 数据
-	Data []*PlanDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Data []*PlanRowsItem `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
 	// 当前页
 	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
 	// 每页条数
@@ -205,7 +492,7 @@ type PlanListReply struct {
 
 func (x *PlanListReply) Reset() {
 	*x = PlanListReply{}
-	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[2]
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -217,7 +504,7 @@ func (x *PlanListReply) String() string {
 func (*PlanListReply) ProtoMessage() {}
 
 func (x *PlanListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[2]
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -230,10 +517,10 @@ func (x *PlanListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PlanListReply.ProtoReflect.Descriptor instead.
 func (*PlanListReply) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{2}
+	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{4}
 }
 
-func (x *PlanListReply) GetData() []*PlanDetailReply {
+func (x *PlanListReply) GetData() []*PlanRowsItem {
 	if x != nil {
 		return x.Data
 	}
@@ -278,7 +565,7 @@ type OnePlanRequest struct {
 
 func (x *OnePlanRequest) Reset() {
 	*x = OnePlanRequest{}
-	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[3]
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -290,7 +577,7 @@ func (x *OnePlanRequest) String() string {
 func (*OnePlanRequest) ProtoMessage() {}
 
 func (x *OnePlanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[3]
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -303,7 +590,7 @@ func (x *OnePlanRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OnePlanRequest.ProtoReflect.Descriptor instead.
 func (*OnePlanRequest) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{3}
+	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *OnePlanRequest) GetId() string {
@@ -322,7 +609,7 @@ type MultiPlanRequest struct {
 
 func (x *MultiPlanRequest) Reset() {
 	*x = MultiPlanRequest{}
-	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[4]
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -334,7 +621,7 @@ func (x *MultiPlanRequest) String() string {
 func (*MultiPlanRequest) ProtoMessage() {}
 
 func (x *MultiPlanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[4]
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -347,7 +634,7 @@ func (x *MultiPlanRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MultiPlanRequest.ProtoReflect.Descriptor instead.
 func (*MultiPlanRequest) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{4}
+	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *MultiPlanRequest) GetIds() []string {
@@ -365,19 +652,35 @@ type AddPlanRequest struct {
 	Name string `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,4,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
-	// [必填] 功能键到默认配额的映射
-	FeatureQuotas map[string]int64 `protobuf:"bytes,5,rep,name=featureQuotas,proto3" json:"featureQuotas,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
-	// 订阅周期天数，用于开通时计算到期日
-	PeriodDays *int32 `protobuf:"varint,6,opt,name=periodDays,proto3,oneof" json:"periodDays,omitempty"`
-	// 是否上架
-	Enabled       *bool `protobuf:"varint,7,opt,name=enabled,proto3,oneof" json:"enabled,omitempty"`
+	// [必填] 套餐类型 BASE、DURATION 或 RESOURCE
+	PlanType string `protobuf:"bytes,5,opt,name=planType,proto3" json:"planType,omitempty"`
+	// [必填] 适用全部或指定渠道 ALL、SPECIFIED
+	RealmScope string `protobuf:"bytes,6,opt,name=realmScope,proto3" json:"realmScope,omitempty"`
+	// 是否允许新授予
+	Enabled *bool `protobuf:"varint,7,opt,name=enabled,proto3,oneof" json:"enabled,omitempty"`
+	// 默认周期单位 DAY、MONTH 或 YEAR
+	DurationUnit *string `protobuf:"bytes,8,opt,name=durationUnit,proto3,oneof" json:"durationUnit,omitempty"`
+	// 默认时长数值
+	DurationCount *int32 `protobuf:"varint,9,opt,name=durationCount,proto3,oneof" json:"durationCount,omitempty"`
+	// 产品额度约定，不生成扣减账户
+	ProductAllowances []*ProductAllowance `protobuf:"bytes,10,rep,name=productAllowances,proto3" json:"productAllowances,omitempty"`
+	// 修改时校验现有修订
+	Revision *int64 `protobuf:"varint,11,opt,name=revision,proto3,oneof" json:"revision,omitempty"`
+	// 指定渠道的自然键，全部渠道时为空
+	Realms []string `protobuf:"bytes,12,rep,name=realms,proto3" json:"realms,omitempty"`
+	// 资源包无截止时间
+	Permanent bool `protobuf:"varint,13,opt,name=permanent,proto3" json:"permanent,omitempty"`
+	// 国际化套餐名称
+	NameI18N map[string]string `protobuf:"bytes,14,rep,name=nameI18n,proto3" json:"nameI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 国际化平台备注
+	RemarkI18N    map[string]string `protobuf:"bytes,15,rep,name=remarkI18n,proto3" json:"remarkI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *AddPlanRequest) Reset() {
 	*x = AddPlanRequest{}
-	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[5]
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -389,7 +692,7 @@ func (x *AddPlanRequest) String() string {
 func (*AddPlanRequest) ProtoMessage() {}
 
 func (x *AddPlanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[5]
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -402,7 +705,7 @@ func (x *AddPlanRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddPlanRequest.ProtoReflect.Descriptor instead.
 func (*AddPlanRequest) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{5}
+	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *AddPlanRequest) GetCode() string {
@@ -426,18 +729,18 @@ func (x *AddPlanRequest) GetRemark() string {
 	return ""
 }
 
-func (x *AddPlanRequest) GetFeatureQuotas() map[string]int64 {
+func (x *AddPlanRequest) GetPlanType() string {
 	if x != nil {
-		return x.FeatureQuotas
+		return x.PlanType
 	}
-	return nil
+	return ""
 }
 
-func (x *AddPlanRequest) GetPeriodDays() int32 {
-	if x != nil && x.PeriodDays != nil {
-		return *x.PeriodDays
+func (x *AddPlanRequest) GetRealmScope() string {
+	if x != nil {
+		return x.RealmScope
 	}
-	return 0
+	return ""
 }
 
 func (x *AddPlanRequest) GetEnabled() bool {
@@ -445,6 +748,62 @@ func (x *AddPlanRequest) GetEnabled() bool {
 		return *x.Enabled
 	}
 	return false
+}
+
+func (x *AddPlanRequest) GetDurationUnit() string {
+	if x != nil && x.DurationUnit != nil {
+		return *x.DurationUnit
+	}
+	return ""
+}
+
+func (x *AddPlanRequest) GetDurationCount() int32 {
+	if x != nil && x.DurationCount != nil {
+		return *x.DurationCount
+	}
+	return 0
+}
+
+func (x *AddPlanRequest) GetProductAllowances() []*ProductAllowance {
+	if x != nil {
+		return x.ProductAllowances
+	}
+	return nil
+}
+
+func (x *AddPlanRequest) GetRevision() int64 {
+	if x != nil && x.Revision != nil {
+		return *x.Revision
+	}
+	return 0
+}
+
+func (x *AddPlanRequest) GetRealms() []string {
+	if x != nil {
+		return x.Realms
+	}
+	return nil
+}
+
+func (x *AddPlanRequest) GetPermanent() bool {
+	if x != nil {
+		return x.Permanent
+	}
+	return false
+}
+
+func (x *AddPlanRequest) GetNameI18N() map[string]string {
+	if x != nil {
+		return x.NameI18N
+	}
+	return nil
+}
+
+func (x *AddPlanRequest) GetRemarkI18N() map[string]string {
+	if x != nil {
+		return x.RemarkI18N
+	}
+	return nil
 }
 
 type BatchAddPlanRequest struct {
@@ -456,7 +815,7 @@ type BatchAddPlanRequest struct {
 
 func (x *BatchAddPlanRequest) Reset() {
 	*x = BatchAddPlanRequest{}
-	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[6]
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -468,7 +827,7 @@ func (x *BatchAddPlanRequest) String() string {
 func (*BatchAddPlanRequest) ProtoMessage() {}
 
 func (x *BatchAddPlanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[6]
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -481,7 +840,7 @@ func (x *BatchAddPlanRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchAddPlanRequest.ProtoReflect.Descriptor instead.
 func (*BatchAddPlanRequest) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{6}
+	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *BatchAddPlanRequest) GetData() []*AddPlanRequest {
@@ -501,21 +860,43 @@ type EditPlanRequest struct {
 	Name *string `protobuf:"bytes,3,opt,name=name,proto3,oneof" json:"name,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,4,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
-	// 功能键到默认配额的映射
-	FeatureQuotas map[string]int64 `protobuf:"bytes,5,rep,name=featureQuotas,proto3" json:"featureQuotas,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
-	// 功能键到默认配额的映射 为空时忽略更新
-	FeatureQuotasIgnoreUpdateIfEmpty bool `protobuf:"varint,601,opt,name=featureQuotasIgnoreUpdateIfEmpty,proto3" json:"featureQuotasIgnoreUpdateIfEmpty,omitempty"`
-	// 订阅周期天数，用于开通时计算到期日
-	PeriodDays *int32 `protobuf:"varint,6,opt,name=periodDays,proto3,oneof" json:"periodDays,omitempty"`
-	// 是否上架
-	Enabled       *bool `protobuf:"varint,7,opt,name=enabled,proto3,oneof" json:"enabled,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	// 套餐类型 BASE、DURATION 或 RESOURCE
+	PlanType *string `protobuf:"bytes,5,opt,name=planType,proto3,oneof" json:"planType,omitempty"`
+	// 适用全部或指定渠道 ALL、SPECIFIED
+	RealmScope *string `protobuf:"bytes,6,opt,name=realmScope,proto3,oneof" json:"realmScope,omitempty"`
+	// 是否允许新授予
+	Enabled *bool `protobuf:"varint,7,opt,name=enabled,proto3,oneof" json:"enabled,omitempty"`
+	// 默认周期单位 DAY、MONTH 或 YEAR
+	DurationUnit *string `protobuf:"bytes,8,opt,name=durationUnit,proto3,oneof" json:"durationUnit,omitempty"`
+	// 默认时长数值
+	DurationCount *int32 `protobuf:"varint,9,opt,name=durationCount,proto3,oneof" json:"durationCount,omitempty"`
+	// 产品额度约定，不生成扣减账户
+	ProductAllowances []*ProductAllowance `protobuf:"bytes,10,rep,name=productAllowances,proto3" json:"productAllowances,omitempty"`
+	// 产品额度约定，不生成扣减账户 为空时忽略更新
+	ProductAllowancesIgnoreUpdateIfEmpty bool `protobuf:"varint,701,opt,name=productAllowancesIgnoreUpdateIfEmpty,proto3" json:"productAllowancesIgnoreUpdateIfEmpty,omitempty"`
+	// 修改时校验现有修订
+	Revision *int64 `protobuf:"varint,11,opt,name=revision,proto3,oneof" json:"revision,omitempty"`
+	// 指定渠道的自然键，全部渠道时为空
+	Realms []string `protobuf:"bytes,12,rep,name=realms,proto3" json:"realms,omitempty"`
+	// 指定渠道的自然键，全部渠道时为空 为空时忽略更新
+	RealmsIgnoreUpdateIfEmpty bool `protobuf:"varint,741,opt,name=realmsIgnoreUpdateIfEmpty,proto3" json:"realmsIgnoreUpdateIfEmpty,omitempty"`
+	// 资源包无截止时间
+	Permanent *bool `protobuf:"varint,13,opt,name=permanent,proto3,oneof" json:"permanent,omitempty"`
+	// 国际化套餐名称
+	NameI18N map[string]string `protobuf:"bytes,14,rep,name=nameI18n,proto3" json:"nameI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 国际化套餐名称 为空时忽略更新
+	NameI18NIgnoreUpdateIfEmpty bool `protobuf:"varint,781,opt,name=nameI18nIgnoreUpdateIfEmpty,proto3" json:"nameI18nIgnoreUpdateIfEmpty,omitempty"`
+	// 国际化平台备注
+	RemarkI18N map[string]string `protobuf:"bytes,15,rep,name=remarkI18n,proto3" json:"remarkI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 国际化平台备注 为空时忽略更新
+	RemarkI18NIgnoreUpdateIfEmpty bool `protobuf:"varint,801,opt,name=remarkI18nIgnoreUpdateIfEmpty,proto3" json:"remarkI18nIgnoreUpdateIfEmpty,omitempty"`
+	unknownFields                 protoimpl.UnknownFields
+	sizeCache                     protoimpl.SizeCache
 }
 
 func (x *EditPlanRequest) Reset() {
 	*x = EditPlanRequest{}
-	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[7]
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -527,7 +908,7 @@ func (x *EditPlanRequest) String() string {
 func (*EditPlanRequest) ProtoMessage() {}
 
 func (x *EditPlanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[7]
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -540,7 +921,7 @@ func (x *EditPlanRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EditPlanRequest.ProtoReflect.Descriptor instead.
 func (*EditPlanRequest) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{7}
+	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *EditPlanRequest) GetId() string {
@@ -571,30 +952,107 @@ func (x *EditPlanRequest) GetRemark() string {
 	return ""
 }
 
-func (x *EditPlanRequest) GetFeatureQuotas() map[string]int64 {
-	if x != nil {
-		return x.FeatureQuotas
+func (x *EditPlanRequest) GetPlanType() string {
+	if x != nil && x.PlanType != nil {
+		return *x.PlanType
 	}
-	return nil
+	return ""
 }
 
-func (x *EditPlanRequest) GetFeatureQuotasIgnoreUpdateIfEmpty() bool {
-	if x != nil {
-		return x.FeatureQuotasIgnoreUpdateIfEmpty
+func (x *EditPlanRequest) GetRealmScope() string {
+	if x != nil && x.RealmScope != nil {
+		return *x.RealmScope
 	}
-	return false
-}
-
-func (x *EditPlanRequest) GetPeriodDays() int32 {
-	if x != nil && x.PeriodDays != nil {
-		return *x.PeriodDays
-	}
-	return 0
+	return ""
 }
 
 func (x *EditPlanRequest) GetEnabled() bool {
 	if x != nil && x.Enabled != nil {
 		return *x.Enabled
+	}
+	return false
+}
+
+func (x *EditPlanRequest) GetDurationUnit() string {
+	if x != nil && x.DurationUnit != nil {
+		return *x.DurationUnit
+	}
+	return ""
+}
+
+func (x *EditPlanRequest) GetDurationCount() int32 {
+	if x != nil && x.DurationCount != nil {
+		return *x.DurationCount
+	}
+	return 0
+}
+
+func (x *EditPlanRequest) GetProductAllowances() []*ProductAllowance {
+	if x != nil {
+		return x.ProductAllowances
+	}
+	return nil
+}
+
+func (x *EditPlanRequest) GetProductAllowancesIgnoreUpdateIfEmpty() bool {
+	if x != nil {
+		return x.ProductAllowancesIgnoreUpdateIfEmpty
+	}
+	return false
+}
+
+func (x *EditPlanRequest) GetRevision() int64 {
+	if x != nil && x.Revision != nil {
+		return *x.Revision
+	}
+	return 0
+}
+
+func (x *EditPlanRequest) GetRealms() []string {
+	if x != nil {
+		return x.Realms
+	}
+	return nil
+}
+
+func (x *EditPlanRequest) GetRealmsIgnoreUpdateIfEmpty() bool {
+	if x != nil {
+		return x.RealmsIgnoreUpdateIfEmpty
+	}
+	return false
+}
+
+func (x *EditPlanRequest) GetPermanent() bool {
+	if x != nil && x.Permanent != nil {
+		return *x.Permanent
+	}
+	return false
+}
+
+func (x *EditPlanRequest) GetNameI18N() map[string]string {
+	if x != nil {
+		return x.NameI18N
+	}
+	return nil
+}
+
+func (x *EditPlanRequest) GetNameI18NIgnoreUpdateIfEmpty() bool {
+	if x != nil {
+		return x.NameI18NIgnoreUpdateIfEmpty
+	}
+	return false
+}
+
+func (x *EditPlanRequest) GetRemarkI18N() map[string]string {
+	if x != nil {
+		return x.RemarkI18N
+	}
+	return nil
+}
+
+func (x *EditPlanRequest) GetRemarkI18NIgnoreUpdateIfEmpty() bool {
+	if x != nil {
+		return x.RemarkI18NIgnoreUpdateIfEmpty
 	}
 	return false
 }
@@ -608,7 +1066,7 @@ type BatchEditPlanRequest struct {
 
 func (x *BatchEditPlanRequest) Reset() {
 	*x = BatchEditPlanRequest{}
-	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[8]
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -620,7 +1078,7 @@ func (x *BatchEditPlanRequest) String() string {
 func (*BatchEditPlanRequest) ProtoMessage() {}
 
 func (x *BatchEditPlanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[8]
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -633,7 +1091,7 @@ func (x *BatchEditPlanRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchEditPlanRequest.ProtoReflect.Descriptor instead.
 func (*BatchEditPlanRequest) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{8}
+	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *BatchEditPlanRequest) GetData() []*EditPlanRequest {
@@ -653,12 +1111,22 @@ type QueryPlanRequest struct {
 	Name *string `protobuf:"bytes,3,opt,name=name,proto3,oneof" json:"name,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,4,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
-	// 功能键到默认配额的映射
-	FeatureQuotas map[string]int64 `protobuf:"bytes,5,rep,name=featureQuotas,proto3" json:"featureQuotas,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
-	// 订阅周期天数，用于开通时计算到期日
-	PeriodDays *int32 `protobuf:"varint,6,opt,name=periodDays,proto3,oneof" json:"periodDays,omitempty"`
-	// 是否上架
+	// 套餐类型 BASE、DURATION 或 RESOURCE
+	PlanType *string `protobuf:"bytes,5,opt,name=planType,proto3,oneof" json:"planType,omitempty"`
+	// 适用全部或指定渠道 ALL、SPECIFIED
+	RealmScope *string `protobuf:"bytes,6,opt,name=realmScope,proto3,oneof" json:"realmScope,omitempty"`
+	// 是否允许新授予
 	Enabled *bool `protobuf:"varint,7,opt,name=enabled,proto3,oneof" json:"enabled,omitempty"`
+	// 默认周期单位 DAY、MONTH 或 YEAR
+	DurationUnit *string `protobuf:"bytes,8,opt,name=durationUnit,proto3,oneof" json:"durationUnit,omitempty"`
+	// 默认时长数值
+	DurationCount *int32 `protobuf:"varint,9,opt,name=durationCount,proto3,oneof" json:"durationCount,omitempty"`
+	// 修改时校验现有修订
+	Revision *int64 `protobuf:"varint,11,opt,name=revision,proto3,oneof" json:"revision,omitempty"`
+	// 资源包无截止时间
+	Permanent *bool `protobuf:"varint,13,opt,name=permanent,proto3,oneof" json:"permanent,omitempty"`
+	// 国际化套餐名称
+	NameI18N map[string]string `protobuf:"bytes,14,rep,name=nameI18n,proto3" json:"nameI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
@@ -671,6 +1139,8 @@ type QueryPlanRequest struct {
 	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
 	// 套餐名称 模糊匹配
 	NameLike *string `protobuf:"bytes,567,opt,name=nameLike,proto3,oneof" json:"nameLike,omitempty"`
+	// 国际化套餐名称 模糊匹配
+	NameI18NLike map[string]string `protobuf:"bytes,787,rep,name=nameI18nLike,proto3" json:"nameI18nLike,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// 创建时间 大于
 	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
 	// 创建时间 大于等于
@@ -699,7 +1169,7 @@ type QueryPlanRequest struct {
 
 func (x *QueryPlanRequest) Reset() {
 	*x = QueryPlanRequest{}
-	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[9]
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -711,7 +1181,7 @@ func (x *QueryPlanRequest) String() string {
 func (*QueryPlanRequest) ProtoMessage() {}
 
 func (x *QueryPlanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[9]
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -724,7 +1194,7 @@ func (x *QueryPlanRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryPlanRequest.ProtoReflect.Descriptor instead.
 func (*QueryPlanRequest) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{9}
+	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *QueryPlanRequest) GetId() string {
@@ -755,18 +1225,18 @@ func (x *QueryPlanRequest) GetRemark() string {
 	return ""
 }
 
-func (x *QueryPlanRequest) GetFeatureQuotas() map[string]int64 {
-	if x != nil {
-		return x.FeatureQuotas
+func (x *QueryPlanRequest) GetPlanType() string {
+	if x != nil && x.PlanType != nil {
+		return *x.PlanType
 	}
-	return nil
+	return ""
 }
 
-func (x *QueryPlanRequest) GetPeriodDays() int32 {
-	if x != nil && x.PeriodDays != nil {
-		return *x.PeriodDays
+func (x *QueryPlanRequest) GetRealmScope() string {
+	if x != nil && x.RealmScope != nil {
+		return *x.RealmScope
 	}
-	return 0
+	return ""
 }
 
 func (x *QueryPlanRequest) GetEnabled() bool {
@@ -774,6 +1244,41 @@ func (x *QueryPlanRequest) GetEnabled() bool {
 		return *x.Enabled
 	}
 	return false
+}
+
+func (x *QueryPlanRequest) GetDurationUnit() string {
+	if x != nil && x.DurationUnit != nil {
+		return *x.DurationUnit
+	}
+	return ""
+}
+
+func (x *QueryPlanRequest) GetDurationCount() int32 {
+	if x != nil && x.DurationCount != nil {
+		return *x.DurationCount
+	}
+	return 0
+}
+
+func (x *QueryPlanRequest) GetRevision() int64 {
+	if x != nil && x.Revision != nil {
+		return *x.Revision
+	}
+	return 0
+}
+
+func (x *QueryPlanRequest) GetPermanent() bool {
+	if x != nil && x.Permanent != nil {
+		return *x.Permanent
+	}
+	return false
+}
+
+func (x *QueryPlanRequest) GetNameI18N() map[string]string {
+	if x != nil {
+		return x.NameI18N
+	}
+	return nil
 }
 
 func (x *QueryPlanRequest) GetCreateTime() int64 {
@@ -816,6 +1321,13 @@ func (x *QueryPlanRequest) GetNameLike() string {
 		return *x.NameLike
 	}
 	return ""
+}
+
+func (x *QueryPlanRequest) GetNameI18NLike() map[string]string {
+	if x != nil {
+		return x.NameI18NLike
+	}
+	return nil
 }
 
 func (x *QueryPlanRequest) GetCreateTimeGt() int64 {
@@ -905,12 +1417,22 @@ type ListPlanRequest struct {
 	Name *string `protobuf:"bytes,3,opt,name=name,proto3,oneof" json:"name,omitempty"`
 	// 备注
 	Remark *string `protobuf:"bytes,4,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
-	// 功能键到默认配额的映射
-	FeatureQuotas map[string]int64 `protobuf:"bytes,5,rep,name=featureQuotas,proto3" json:"featureQuotas,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
-	// 订阅周期天数，用于开通时计算到期日
-	PeriodDays *int32 `protobuf:"varint,6,opt,name=periodDays,proto3,oneof" json:"periodDays,omitempty"`
-	// 是否上架
+	// 套餐类型 BASE、DURATION 或 RESOURCE
+	PlanType *string `protobuf:"bytes,5,opt,name=planType,proto3,oneof" json:"planType,omitempty"`
+	// 适用全部或指定渠道 ALL、SPECIFIED
+	RealmScope *string `protobuf:"bytes,6,opt,name=realmScope,proto3,oneof" json:"realmScope,omitempty"`
+	// 是否允许新授予
 	Enabled *bool `protobuf:"varint,7,opt,name=enabled,proto3,oneof" json:"enabled,omitempty"`
+	// 默认周期单位 DAY、MONTH 或 YEAR
+	DurationUnit *string `protobuf:"bytes,8,opt,name=durationUnit,proto3,oneof" json:"durationUnit,omitempty"`
+	// 默认时长数值
+	DurationCount *int32 `protobuf:"varint,9,opt,name=durationCount,proto3,oneof" json:"durationCount,omitempty"`
+	// 修改时校验现有修订
+	Revision *int64 `protobuf:"varint,11,opt,name=revision,proto3,oneof" json:"revision,omitempty"`
+	// 资源包无截止时间
+	Permanent *bool `protobuf:"varint,13,opt,name=permanent,proto3,oneof" json:"permanent,omitempty"`
+	// 国际化套餐名称
+	NameI18N map[string]string `protobuf:"bytes,14,rep,name=nameI18n,proto3" json:"nameI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
@@ -923,6 +1445,8 @@ type ListPlanRequest struct {
 	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
 	// 套餐名称 模糊匹配
 	NameLike *string `protobuf:"bytes,567,opt,name=nameLike,proto3,oneof" json:"nameLike,omitempty"`
+	// 国际化套餐名称 模糊匹配
+	NameI18NLike map[string]string `protobuf:"bytes,787,rep,name=nameI18nLike,proto3" json:"nameI18nLike,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// 创建时间 大于
 	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
 	// 创建时间 大于等于
@@ -951,7 +1475,7 @@ type ListPlanRequest struct {
 
 func (x *ListPlanRequest) Reset() {
 	*x = ListPlanRequest{}
-	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[10]
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -963,7 +1487,7 @@ func (x *ListPlanRequest) String() string {
 func (*ListPlanRequest) ProtoMessage() {}
 
 func (x *ListPlanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[10]
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -976,7 +1500,7 @@ func (x *ListPlanRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPlanRequest.ProtoReflect.Descriptor instead.
 func (*ListPlanRequest) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{10}
+	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ListPlanRequest) GetId() string {
@@ -1007,18 +1531,18 @@ func (x *ListPlanRequest) GetRemark() string {
 	return ""
 }
 
-func (x *ListPlanRequest) GetFeatureQuotas() map[string]int64 {
-	if x != nil {
-		return x.FeatureQuotas
+func (x *ListPlanRequest) GetPlanType() string {
+	if x != nil && x.PlanType != nil {
+		return *x.PlanType
 	}
-	return nil
+	return ""
 }
 
-func (x *ListPlanRequest) GetPeriodDays() int32 {
-	if x != nil && x.PeriodDays != nil {
-		return *x.PeriodDays
+func (x *ListPlanRequest) GetRealmScope() string {
+	if x != nil && x.RealmScope != nil {
+		return *x.RealmScope
 	}
-	return 0
+	return ""
 }
 
 func (x *ListPlanRequest) GetEnabled() bool {
@@ -1026,6 +1550,41 @@ func (x *ListPlanRequest) GetEnabled() bool {
 		return *x.Enabled
 	}
 	return false
+}
+
+func (x *ListPlanRequest) GetDurationUnit() string {
+	if x != nil && x.DurationUnit != nil {
+		return *x.DurationUnit
+	}
+	return ""
+}
+
+func (x *ListPlanRequest) GetDurationCount() int32 {
+	if x != nil && x.DurationCount != nil {
+		return *x.DurationCount
+	}
+	return 0
+}
+
+func (x *ListPlanRequest) GetRevision() int64 {
+	if x != nil && x.Revision != nil {
+		return *x.Revision
+	}
+	return 0
+}
+
+func (x *ListPlanRequest) GetPermanent() bool {
+	if x != nil && x.Permanent != nil {
+		return *x.Permanent
+	}
+	return false
+}
+
+func (x *ListPlanRequest) GetNameI18N() map[string]string {
+	if x != nil {
+		return x.NameI18N
+	}
+	return nil
 }
 
 func (x *ListPlanRequest) GetCreateTime() int64 {
@@ -1068,6 +1627,13 @@ func (x *ListPlanRequest) GetNameLike() string {
 		return *x.NameLike
 	}
 	return ""
+}
+
+func (x *ListPlanRequest) GetNameI18NLike() map[string]string {
+	if x != nil {
+		return x.NameI18NLike
+	}
+	return nil
 }
 
 func (x *ListPlanRequest) GetCreateTimeGt() int64 {
@@ -1147,43 +1713,33 @@ func (x *ListPlanRequest) GetSortOrder() []*v1.SortOrder {
 	return nil
 }
 
-type QuotaDetailReply struct {
+type PlanRealmDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 租户订阅 ID
-	SubscriptionID string `protobuf:"bytes,2,opt,name=subscriptionID,proto3" json:"subscriptionID,omitempty"`
-	// 功能键
-	FeatureKey string `protobuf:"bytes,3,opt,name=featureKey,proto3" json:"featureKey,omitempty"`
-	// 配额上限，-1 表示不限
-	TotalLimit int64 `protobuf:"varint,4,opt,name=totalLimit,proto3" json:"totalLimit,omitempty"`
-	// 已消耗数量
-	UsedCount int64 `protobuf:"varint,5,opt,name=usedCount,proto3" json:"usedCount,omitempty"`
-	// 创建时间
-	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
-	// 更新时间
-	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
-	// 租户 ID
-	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	// 套餐 ID
+	PlanID string `protobuf:"bytes,2,opt,name=planID,proto3" json:"planID,omitempty"`
+	// 可授予的渠道自然键
+	Realm         string `protobuf:"bytes,3,opt,name=realm,proto3" json:"realm,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *QuotaDetailReply) Reset() {
-	*x = QuotaDetailReply{}
-	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[11]
+func (x *PlanRealmDetailReply) Reset() {
+	*x = PlanRealmDetailReply{}
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *QuotaDetailReply) String() string {
+func (x *PlanRealmDetailReply) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*QuotaDetailReply) ProtoMessage() {}
+func (*PlanRealmDetailReply) ProtoMessage() {}
 
-func (x *QuotaDetailReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[11]
+func (x *PlanRealmDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1194,89 +1750,54 @@ func (x *QuotaDetailReply) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use QuotaDetailReply.ProtoReflect.Descriptor instead.
-func (*QuotaDetailReply) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{11}
+// Deprecated: Use PlanRealmDetailReply.ProtoReflect.Descriptor instead.
+func (*PlanRealmDetailReply) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{13}
 }
 
-func (x *QuotaDetailReply) GetId() string {
+func (x *PlanRealmDetailReply) GetId() string {
 	if x != nil {
 		return x.Id
 	}
 	return ""
 }
 
-func (x *QuotaDetailReply) GetSubscriptionID() string {
+func (x *PlanRealmDetailReply) GetPlanID() string {
 	if x != nil {
-		return x.SubscriptionID
+		return x.PlanID
 	}
 	return ""
 }
 
-func (x *QuotaDetailReply) GetFeatureKey() string {
+func (x *PlanRealmDetailReply) GetRealm() string {
 	if x != nil {
-		return x.FeatureKey
+		return x.Realm
 	}
 	return ""
 }
 
-func (x *QuotaDetailReply) GetTotalLimit() int64 {
-	if x != nil {
-		return x.TotalLimit
-	}
-	return 0
-}
-
-func (x *QuotaDetailReply) GetUsedCount() int64 {
-	if x != nil {
-		return x.UsedCount
-	}
-	return 0
-}
-
-func (x *QuotaDetailReply) GetCreateTime() int64 {
-	if x != nil {
-		return x.CreateTime
-	}
-	return 0
-}
-
-func (x *QuotaDetailReply) GetUpdateTime() int64 {
-	if x != nil {
-		return x.UpdateTime
-	}
-	return 0
-}
-
-func (x *QuotaDetailReply) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
-type QuotaMultiReply struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*QuotaDetailReply    `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+type PlanRealmMultiReply struct {
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	Data          []*PlanRealmDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *QuotaMultiReply) Reset() {
-	*x = QuotaMultiReply{}
-	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[12]
+func (x *PlanRealmMultiReply) Reset() {
+	*x = PlanRealmMultiReply{}
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *QuotaMultiReply) String() string {
+func (x *PlanRealmMultiReply) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*QuotaMultiReply) ProtoMessage() {}
+func (*PlanRealmMultiReply) ProtoMessage() {}
 
-func (x *QuotaMultiReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[12]
+func (x *PlanRealmMultiReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1287,22 +1808,22 @@ func (x *QuotaMultiReply) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use QuotaMultiReply.ProtoReflect.Descriptor instead.
-func (*QuotaMultiReply) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{12}
+// Deprecated: Use PlanRealmMultiReply.ProtoReflect.Descriptor instead.
+func (*PlanRealmMultiReply) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{14}
 }
 
-func (x *QuotaMultiReply) GetData() []*QuotaDetailReply {
+func (x *PlanRealmMultiReply) GetData() []*PlanRealmDetailReply {
 	if x != nil {
 		return x.Data
 	}
 	return nil
 }
 
-type QuotaListReply struct {
+type PlanRealmListReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 数据
-	Data []*QuotaDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Data []*PlanRealmDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
 	// 当前页
 	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
 	// 每页条数
@@ -1315,21 +1836,21 @@ type QuotaListReply struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *QuotaListReply) Reset() {
-	*x = QuotaListReply{}
-	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[13]
+func (x *PlanRealmListReply) Reset() {
+	*x = PlanRealmListReply{}
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *QuotaListReply) String() string {
+func (x *PlanRealmListReply) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*QuotaListReply) ProtoMessage() {}
+func (*PlanRealmListReply) ProtoMessage() {}
 
-func (x *QuotaListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[13]
+func (x *PlanRealmListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1340,70 +1861,69 @@ func (x *QuotaListReply) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use QuotaListReply.ProtoReflect.Descriptor instead.
-func (*QuotaListReply) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{13}
+// Deprecated: Use PlanRealmListReply.ProtoReflect.Descriptor instead.
+func (*PlanRealmListReply) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{15}
 }
 
-func (x *QuotaListReply) GetData() []*QuotaDetailReply {
+func (x *PlanRealmListReply) GetData() []*PlanRealmDetailReply {
 	if x != nil {
 		return x.Data
 	}
 	return nil
 }
 
-func (x *QuotaListReply) GetPage() int32 {
+func (x *PlanRealmListReply) GetPage() int32 {
 	if x != nil {
 		return x.Page
 	}
 	return 0
 }
 
-func (x *QuotaListReply) GetPageSize() int32 {
+func (x *PlanRealmListReply) GetPageSize() int32 {
 	if x != nil {
 		return x.PageSize
 	}
 	return 0
 }
 
-func (x *QuotaListReply) GetCount() int64 {
+func (x *PlanRealmListReply) GetCount() int64 {
 	if x != nil {
 		return x.Count
 	}
 	return 0
 }
 
-func (x *QuotaListReply) GetTotalPages() int32 {
+func (x *PlanRealmListReply) GetTotalPages() int32 {
 	if x != nil {
 		return x.TotalPages
 	}
 	return 0
 }
 
-type OneQuotaRequest struct {
+type OnePlanRealmRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *OneQuotaRequest) Reset() {
-	*x = OneQuotaRequest{}
-	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[14]
+func (x *OnePlanRealmRequest) Reset() {
+	*x = OnePlanRealmRequest{}
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *OneQuotaRequest) String() string {
+func (x *OnePlanRealmRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*OneQuotaRequest) ProtoMessage() {}
+func (*OnePlanRealmRequest) ProtoMessage() {}
 
-func (x *OneQuotaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[14]
+func (x *OnePlanRealmRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1414,397 +1934,39 @@ func (x *OneQuotaRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use OneQuotaRequest.ProtoReflect.Descriptor instead.
-func (*OneQuotaRequest) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{14}
+// Deprecated: Use OnePlanRealmRequest.ProtoReflect.Descriptor instead.
+func (*OnePlanRealmRequest) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{16}
 }
 
-func (x *OneQuotaRequest) GetId() string {
+func (x *OnePlanRealmRequest) GetId() string {
 	if x != nil {
 		return x.Id
 	}
 	return ""
 }
 
-func (x *OneQuotaRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
-type MultiQuotaRequest struct {
+type MultiPlanRealmRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
-	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *MultiQuotaRequest) Reset() {
-	*x = MultiQuotaRequest{}
-	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[15]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *MultiQuotaRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*MultiQuotaRequest) ProtoMessage() {}
-
-func (x *MultiQuotaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[15]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use MultiQuotaRequest.ProtoReflect.Descriptor instead.
-func (*MultiQuotaRequest) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{15}
-}
-
-func (x *MultiQuotaRequest) GetIds() []string {
-	if x != nil {
-		return x.Ids
-	}
-	return nil
-}
-
-func (x *MultiQuotaRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
-type QueryQuotaRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
-	// 租户订阅 ID
-	SubscriptionID *string `protobuf:"bytes,2,opt,name=subscriptionID,proto3,oneof" json:"subscriptionID,omitempty"`
-	// 功能键
-	FeatureKey *string `protobuf:"bytes,3,opt,name=featureKey,proto3,oneof" json:"featureKey,omitempty"`
-	// 配额上限，-1 表示不限
-	TotalLimit *int64 `protobuf:"varint,4,opt,name=totalLimit,proto3,oneof" json:"totalLimit,omitempty"`
-	// 已消耗数量
-	UsedCount *int64 `protobuf:"varint,5,opt,name=usedCount,proto3,oneof" json:"usedCount,omitempty"`
-	// 创建时间
-	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
-	// 更新时间
-	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
-	// 租户 ID
-	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
-	// ID 不等于
-	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
-	// ID 包含
-	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
-	// ID 不包含
-	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
-	// 租户订阅 ID 包含
-	SubscriptionIDIn []string `protobuf:"bytes,541,rep,name=subscriptionIDIn,proto3" json:"subscriptionIDIn,omitempty"`
-	// 功能键 包含
-	FeatureKeyIn []string `protobuf:"bytes,561,rep,name=featureKeyIn,proto3" json:"featureKeyIn,omitempty"`
-	// 创建时间 大于
-	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
-	// 创建时间 大于等于
-	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
-	// 创建时间 小于
-	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
-	// 创建时间 小于等于
-	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
-	// 更新时间 大于
-	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
-	// 更新时间 大于等于
-	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
-	// 更新时间 小于
-	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
-	// 更新时间 小于等于
-	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
-	// 条数
-	Limit *int32 `protobuf:"varint,101,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
-	// 偏移数
-	Offset *int64 `protobuf:"varint,102,opt,name=offset,proto3,oneof" json:"offset,omitempty"`
-	// 排序
-	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *QueryQuotaRequest) Reset() {
-	*x = QueryQuotaRequest{}
-	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[16]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *QueryQuotaRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*QueryQuotaRequest) ProtoMessage() {}
-
-func (x *QueryQuotaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[16]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use QueryQuotaRequest.ProtoReflect.Descriptor instead.
-func (*QueryQuotaRequest) Descriptor() ([]byte, []int) {
-	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{16}
-}
-
-func (x *QueryQuotaRequest) GetId() string {
-	if x != nil && x.Id != nil {
-		return *x.Id
-	}
-	return ""
-}
-
-func (x *QueryQuotaRequest) GetSubscriptionID() string {
-	if x != nil && x.SubscriptionID != nil {
-		return *x.SubscriptionID
-	}
-	return ""
-}
-
-func (x *QueryQuotaRequest) GetFeatureKey() string {
-	if x != nil && x.FeatureKey != nil {
-		return *x.FeatureKey
-	}
-	return ""
-}
-
-func (x *QueryQuotaRequest) GetTotalLimit() int64 {
-	if x != nil && x.TotalLimit != nil {
-		return *x.TotalLimit
-	}
-	return 0
-}
-
-func (x *QueryQuotaRequest) GetUsedCount() int64 {
-	if x != nil && x.UsedCount != nil {
-		return *x.UsedCount
-	}
-	return 0
-}
-
-func (x *QueryQuotaRequest) GetCreateTime() int64 {
-	if x != nil && x.CreateTime != nil {
-		return *x.CreateTime
-	}
-	return 0
-}
-
-func (x *QueryQuotaRequest) GetUpdateTime() int64 {
-	if x != nil && x.UpdateTime != nil {
-		return *x.UpdateTime
-	}
-	return 0
-}
-
-func (x *QueryQuotaRequest) GetTenantID() string {
-	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
-func (x *QueryQuotaRequest) GetIdNot() string {
-	if x != nil && x.IdNot != nil {
-		return *x.IdNot
-	}
-	return ""
-}
-
-func (x *QueryQuotaRequest) GetIdIn() []string {
-	if x != nil {
-		return x.IdIn
-	}
-	return nil
-}
-
-func (x *QueryQuotaRequest) GetIdNotIn() []string {
-	if x != nil {
-		return x.IdNotIn
-	}
-	return nil
-}
-
-func (x *QueryQuotaRequest) GetSubscriptionIDIn() []string {
-	if x != nil {
-		return x.SubscriptionIDIn
-	}
-	return nil
-}
-
-func (x *QueryQuotaRequest) GetFeatureKeyIn() []string {
-	if x != nil {
-		return x.FeatureKeyIn
-	}
-	return nil
-}
-
-func (x *QueryQuotaRequest) GetCreateTimeGt() int64 {
-	if x != nil && x.CreateTimeGt != nil {
-		return *x.CreateTimeGt
-	}
-	return 0
-}
-
-func (x *QueryQuotaRequest) GetCreateTimeGte() int64 {
-	if x != nil && x.CreateTimeGte != nil {
-		return *x.CreateTimeGte
-	}
-	return 0
-}
-
-func (x *QueryQuotaRequest) GetCreateTimeLt() int64 {
-	if x != nil && x.CreateTimeLt != nil {
-		return *x.CreateTimeLt
-	}
-	return 0
-}
-
-func (x *QueryQuotaRequest) GetCreateTimeLte() int64 {
-	if x != nil && x.CreateTimeLte != nil {
-		return *x.CreateTimeLte
-	}
-	return 0
-}
-
-func (x *QueryQuotaRequest) GetUpdateTimeGt() int64 {
-	if x != nil && x.UpdateTimeGt != nil {
-		return *x.UpdateTimeGt
-	}
-	return 0
-}
-
-func (x *QueryQuotaRequest) GetUpdateTimeGte() int64 {
-	if x != nil && x.UpdateTimeGte != nil {
-		return *x.UpdateTimeGte
-	}
-	return 0
-}
-
-func (x *QueryQuotaRequest) GetUpdateTimeLt() int64 {
-	if x != nil && x.UpdateTimeLt != nil {
-		return *x.UpdateTimeLt
-	}
-	return 0
-}
-
-func (x *QueryQuotaRequest) GetUpdateTimeLte() int64 {
-	if x != nil && x.UpdateTimeLte != nil {
-		return *x.UpdateTimeLte
-	}
-	return 0
-}
-
-func (x *QueryQuotaRequest) GetLimit() int32 {
-	if x != nil && x.Limit != nil {
-		return *x.Limit
-	}
-	return 0
-}
-
-func (x *QueryQuotaRequest) GetOffset() int64 {
-	if x != nil && x.Offset != nil {
-		return *x.Offset
-	}
-	return 0
-}
-
-func (x *QueryQuotaRequest) GetSortOrder() []*v1.SortOrder {
-	if x != nil {
-		return x.SortOrder
-	}
-	return nil
-}
-
-type ListQuotaRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
-	// 租户订阅 ID
-	SubscriptionID *string `protobuf:"bytes,2,opt,name=subscriptionID,proto3,oneof" json:"subscriptionID,omitempty"`
-	// 功能键
-	FeatureKey *string `protobuf:"bytes,3,opt,name=featureKey,proto3,oneof" json:"featureKey,omitempty"`
-	// 配额上限，-1 表示不限
-	TotalLimit *int64 `protobuf:"varint,4,opt,name=totalLimit,proto3,oneof" json:"totalLimit,omitempty"`
-	// 已消耗数量
-	UsedCount *int64 `protobuf:"varint,5,opt,name=usedCount,proto3,oneof" json:"usedCount,omitempty"`
-	// 创建时间
-	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
-	// 更新时间
-	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
-	// 租户 ID
-	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
-	// ID 不等于
-	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
-	// ID 包含
-	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
-	// ID 不包含
-	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
-	// 租户订阅 ID 包含
-	SubscriptionIDIn []string `protobuf:"bytes,541,rep,name=subscriptionIDIn,proto3" json:"subscriptionIDIn,omitempty"`
-	// 功能键 包含
-	FeatureKeyIn []string `protobuf:"bytes,561,rep,name=featureKeyIn,proto3" json:"featureKeyIn,omitempty"`
-	// 创建时间 大于
-	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
-	// 创建时间 大于等于
-	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
-	// 创建时间 小于
-	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
-	// 创建时间 小于等于
-	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
-	// 更新时间 大于
-	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
-	// 更新时间 大于等于
-	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
-	// 更新时间 小于
-	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
-	// 更新时间 小于等于
-	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
-	// 页码
-	Page *int32 `protobuf:"varint,103,opt,name=page,proto3,oneof" json:"page,omitempty"`
-	// 每页条数
-	PageSize *int32 `protobuf:"varint,104,opt,name=pageSize,proto3,oneof" json:"pageSize,omitempty"`
-	// 排序
-	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ListQuotaRequest) Reset() {
-	*x = ListQuotaRequest{}
+func (x *MultiPlanRealmRequest) Reset() {
+	*x = MultiPlanRealmRequest{}
 	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *ListQuotaRequest) String() string {
+func (x *MultiPlanRealmRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ListQuotaRequest) ProtoMessage() {}
+func (*MultiPlanRealmRequest) ProtoMessage() {}
 
-func (x *ListQuotaRequest) ProtoReflect() protoreflect.Message {
+func (x *MultiPlanRealmRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -1816,175 +1978,14 @@ func (x *ListQuotaRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ListQuotaRequest.ProtoReflect.Descriptor instead.
-func (*ListQuotaRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use MultiPlanRealmRequest.ProtoReflect.Descriptor instead.
+func (*MultiPlanRealmRequest) Descriptor() ([]byte, []int) {
 	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{17}
 }
 
-func (x *ListQuotaRequest) GetId() string {
-	if x != nil && x.Id != nil {
-		return *x.Id
-	}
-	return ""
-}
-
-func (x *ListQuotaRequest) GetSubscriptionID() string {
-	if x != nil && x.SubscriptionID != nil {
-		return *x.SubscriptionID
-	}
-	return ""
-}
-
-func (x *ListQuotaRequest) GetFeatureKey() string {
-	if x != nil && x.FeatureKey != nil {
-		return *x.FeatureKey
-	}
-	return ""
-}
-
-func (x *ListQuotaRequest) GetTotalLimit() int64 {
-	if x != nil && x.TotalLimit != nil {
-		return *x.TotalLimit
-	}
-	return 0
-}
-
-func (x *ListQuotaRequest) GetUsedCount() int64 {
-	if x != nil && x.UsedCount != nil {
-		return *x.UsedCount
-	}
-	return 0
-}
-
-func (x *ListQuotaRequest) GetCreateTime() int64 {
-	if x != nil && x.CreateTime != nil {
-		return *x.CreateTime
-	}
-	return 0
-}
-
-func (x *ListQuotaRequest) GetUpdateTime() int64 {
-	if x != nil && x.UpdateTime != nil {
-		return *x.UpdateTime
-	}
-	return 0
-}
-
-func (x *ListQuotaRequest) GetTenantID() string {
+func (x *MultiPlanRealmRequest) GetIds() []string {
 	if x != nil {
-		return x.TenantID
-	}
-	return ""
-}
-
-func (x *ListQuotaRequest) GetIdNot() string {
-	if x != nil && x.IdNot != nil {
-		return *x.IdNot
-	}
-	return ""
-}
-
-func (x *ListQuotaRequest) GetIdIn() []string {
-	if x != nil {
-		return x.IdIn
-	}
-	return nil
-}
-
-func (x *ListQuotaRequest) GetIdNotIn() []string {
-	if x != nil {
-		return x.IdNotIn
-	}
-	return nil
-}
-
-func (x *ListQuotaRequest) GetSubscriptionIDIn() []string {
-	if x != nil {
-		return x.SubscriptionIDIn
-	}
-	return nil
-}
-
-func (x *ListQuotaRequest) GetFeatureKeyIn() []string {
-	if x != nil {
-		return x.FeatureKeyIn
-	}
-	return nil
-}
-
-func (x *ListQuotaRequest) GetCreateTimeGt() int64 {
-	if x != nil && x.CreateTimeGt != nil {
-		return *x.CreateTimeGt
-	}
-	return 0
-}
-
-func (x *ListQuotaRequest) GetCreateTimeGte() int64 {
-	if x != nil && x.CreateTimeGte != nil {
-		return *x.CreateTimeGte
-	}
-	return 0
-}
-
-func (x *ListQuotaRequest) GetCreateTimeLt() int64 {
-	if x != nil && x.CreateTimeLt != nil {
-		return *x.CreateTimeLt
-	}
-	return 0
-}
-
-func (x *ListQuotaRequest) GetCreateTimeLte() int64 {
-	if x != nil && x.CreateTimeLte != nil {
-		return *x.CreateTimeLte
-	}
-	return 0
-}
-
-func (x *ListQuotaRequest) GetUpdateTimeGt() int64 {
-	if x != nil && x.UpdateTimeGt != nil {
-		return *x.UpdateTimeGt
-	}
-	return 0
-}
-
-func (x *ListQuotaRequest) GetUpdateTimeGte() int64 {
-	if x != nil && x.UpdateTimeGte != nil {
-		return *x.UpdateTimeGte
-	}
-	return 0
-}
-
-func (x *ListQuotaRequest) GetUpdateTimeLt() int64 {
-	if x != nil && x.UpdateTimeLt != nil {
-		return *x.UpdateTimeLt
-	}
-	return 0
-}
-
-func (x *ListQuotaRequest) GetUpdateTimeLte() int64 {
-	if x != nil && x.UpdateTimeLte != nil {
-		return *x.UpdateTimeLte
-	}
-	return 0
-}
-
-func (x *ListQuotaRequest) GetPage() int32 {
-	if x != nil && x.Page != nil {
-		return *x.Page
-	}
-	return 0
-}
-
-func (x *ListQuotaRequest) GetPageSize() int32 {
-	if x != nil && x.PageSize != nil {
-		return *x.PageSize
-	}
-	return 0
-}
-
-func (x *ListQuotaRequest) GetSortOrder() []*v1.SortOrder {
-	if x != nil {
-		return x.SortOrder
+		return x.Ids
 	}
 	return nil
 }
@@ -1997,10 +1998,22 @@ type SubscriptionDetailReply struct {
 	PlanID string `protobuf:"bytes,2,opt,name=planID,proto3" json:"planID,omitempty"`
 	// 生效开始时间
 	ValidFrom int64 `protobuf:"varint,3,opt,name=validFrom,proto3" json:"validFrom,omitempty"`
-	// 生效结束时间
-	ValidUntil int64 `protobuf:"varint,4,opt,name=validUntil,proto3" json:"validUntil,omitempty"`
-	// 状态：active/expired/cancelled
+	// 包含最后有效秒，无截止的资源包为空
+	ValidUntil *int64 `protobuf:"varint,4,opt,name=validUntil,proto3,oneof" json:"validUntil,omitempty"`
+	// 状态：active/expired/cancelled/terminated，服务准入还须检查起止时间
 	Status string `protobuf:"bytes,5,opt,name=status,proto3" json:"status,omitempty"`
+	// 主时段 main 或独立资源包 resource
+	Kind string `protobuf:"bytes,6,opt,name=kind,proto3" json:"kind,omitempty"`
+	// 授予时套餐修订
+	PlanRevision *int64 `protobuf:"varint,7,opt,name=planRevision,proto3,oneof" json:"planRevision,omitempty"`
+	// 签约时区
+	TimeZone *string `protobuf:"bytes,9,opt,name=timeZone,proto3,oneof" json:"timeZone,omitempty"`
+	// 原日历锚点日
+	AnchorDay *int32 `protobuf:"varint,10,opt,name=anchorDay,proto3,oneof" json:"anchorDay,omitempty"`
+	// 对单位公开的说明
+	PublicNote *string `protobuf:"bytes,11,opt,name=publicNote,proto3,oneof" json:"publicNote,omitempty"`
+	// 国际化公开说明
+	PublicNoteI18N map[string]string `protobuf:"bytes,12,rep,name=publicNoteI18n,proto3" json:"publicNoteI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
@@ -2063,8 +2076,8 @@ func (x *SubscriptionDetailReply) GetValidFrom() int64 {
 }
 
 func (x *SubscriptionDetailReply) GetValidUntil() int64 {
-	if x != nil {
-		return x.ValidUntil
+	if x != nil && x.ValidUntil != nil {
+		return *x.ValidUntil
 	}
 	return 0
 }
@@ -2074,6 +2087,48 @@ func (x *SubscriptionDetailReply) GetStatus() string {
 		return x.Status
 	}
 	return ""
+}
+
+func (x *SubscriptionDetailReply) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *SubscriptionDetailReply) GetPlanRevision() int64 {
+	if x != nil && x.PlanRevision != nil {
+		return *x.PlanRevision
+	}
+	return 0
+}
+
+func (x *SubscriptionDetailReply) GetTimeZone() string {
+	if x != nil && x.TimeZone != nil {
+		return *x.TimeZone
+	}
+	return ""
+}
+
+func (x *SubscriptionDetailReply) GetAnchorDay() int32 {
+	if x != nil && x.AnchorDay != nil {
+		return *x.AnchorDay
+	}
+	return 0
+}
+
+func (x *SubscriptionDetailReply) GetPublicNote() string {
+	if x != nil && x.PublicNote != nil {
+		return *x.PublicNote
+	}
+	return ""
+}
+
+func (x *SubscriptionDetailReply) GetPublicNoteI18N() map[string]string {
+	if x != nil {
+		return x.PublicNoteI18N
+	}
+	return nil
 }
 
 func (x *SubscriptionDetailReply) GetCreateTime() int64 {
@@ -2335,10 +2390,20 @@ type QuerySubscriptionRequest struct {
 	PlanID *string `protobuf:"bytes,2,opt,name=planID,proto3,oneof" json:"planID,omitempty"`
 	// 生效开始时间
 	ValidFrom *int64 `protobuf:"varint,3,opt,name=validFrom,proto3,oneof" json:"validFrom,omitempty"`
-	// 生效结束时间
+	// 包含最后有效秒，无截止的资源包为空
 	ValidUntil *int64 `protobuf:"varint,4,opt,name=validUntil,proto3,oneof" json:"validUntil,omitempty"`
-	// 状态：active/expired/cancelled
+	// 状态：active/expired/cancelled/terminated，服务准入还须检查起止时间
 	Status *string `protobuf:"bytes,5,opt,name=status,proto3,oneof" json:"status,omitempty"`
+	// 主时段 main 或独立资源包 resource
+	Kind *string `protobuf:"bytes,6,opt,name=kind,proto3,oneof" json:"kind,omitempty"`
+	// 授予时套餐修订
+	PlanRevision *int64 `protobuf:"varint,7,opt,name=planRevision,proto3,oneof" json:"planRevision,omitempty"`
+	// 签约时区
+	TimeZone *string `protobuf:"bytes,9,opt,name=timeZone,proto3,oneof" json:"timeZone,omitempty"`
+	// 原日历锚点日
+	AnchorDay *int32 `protobuf:"varint,10,opt,name=anchorDay,proto3,oneof" json:"anchorDay,omitempty"`
+	// 对单位公开的说明
+	PublicNote *string `protobuf:"bytes,11,opt,name=publicNote,proto3,oneof" json:"publicNote,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
@@ -2361,15 +2426,15 @@ type QuerySubscriptionRequest struct {
 	ValidFromLt *int64 `protobuf:"varint,565,opt,name=validFromLt,proto3,oneof" json:"validFromLt,omitempty"`
 	// 生效开始时间 小于等于
 	ValidFromLte *int64 `protobuf:"varint,566,opt,name=validFromLte,proto3,oneof" json:"validFromLte,omitempty"`
-	// 生效结束时间 大于
+	// 包含最后有效秒，无截止的资源包为空 大于
 	ValidUntilGt *int64 `protobuf:"varint,583,opt,name=validUntilGt,proto3,oneof" json:"validUntilGt,omitempty"`
-	// 生效结束时间 大于等于
+	// 包含最后有效秒，无截止的资源包为空 大于等于
 	ValidUntilGte *int64 `protobuf:"varint,584,opt,name=validUntilGte,proto3,oneof" json:"validUntilGte,omitempty"`
-	// 生效结束时间 小于
+	// 包含最后有效秒，无截止的资源包为空 小于
 	ValidUntilLt *int64 `protobuf:"varint,585,opt,name=validUntilLt,proto3,oneof" json:"validUntilLt,omitempty"`
-	// 生效结束时间 小于等于
+	// 包含最后有效秒，无截止的资源包为空 小于等于
 	ValidUntilLte *int64 `protobuf:"varint,586,opt,name=validUntilLte,proto3,oneof" json:"validUntilLte,omitempty"`
-	// 状态：active/expired/cancelled 包含
+	// 状态：active/expired/cancelled/terminated，服务准入还须检查起止时间 包含
 	StatusIn []string `protobuf:"bytes,601,rep,name=statusIn,proto3" json:"statusIn,omitempty"`
 	// 创建时间 大于
 	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
@@ -2458,6 +2523,41 @@ func (x *QuerySubscriptionRequest) GetValidUntil() int64 {
 func (x *QuerySubscriptionRequest) GetStatus() string {
 	if x != nil && x.Status != nil {
 		return *x.Status
+	}
+	return ""
+}
+
+func (x *QuerySubscriptionRequest) GetKind() string {
+	if x != nil && x.Kind != nil {
+		return *x.Kind
+	}
+	return ""
+}
+
+func (x *QuerySubscriptionRequest) GetPlanRevision() int64 {
+	if x != nil && x.PlanRevision != nil {
+		return *x.PlanRevision
+	}
+	return 0
+}
+
+func (x *QuerySubscriptionRequest) GetTimeZone() string {
+	if x != nil && x.TimeZone != nil {
+		return *x.TimeZone
+	}
+	return ""
+}
+
+func (x *QuerySubscriptionRequest) GetAnchorDay() int32 {
+	if x != nil && x.AnchorDay != nil {
+		return *x.AnchorDay
+	}
+	return 0
+}
+
+func (x *QuerySubscriptionRequest) GetPublicNote() string {
+	if x != nil && x.PublicNote != nil {
+		return *x.PublicNote
 	}
 	return ""
 }
@@ -2659,10 +2759,20 @@ type ListSubscriptionRequest struct {
 	PlanID *string `protobuf:"bytes,2,opt,name=planID,proto3,oneof" json:"planID,omitempty"`
 	// 生效开始时间
 	ValidFrom *int64 `protobuf:"varint,3,opt,name=validFrom,proto3,oneof" json:"validFrom,omitempty"`
-	// 生效结束时间
+	// 包含最后有效秒，无截止的资源包为空
 	ValidUntil *int64 `protobuf:"varint,4,opt,name=validUntil,proto3,oneof" json:"validUntil,omitempty"`
-	// 状态：active/expired/cancelled
+	// 状态：active/expired/cancelled/terminated，服务准入还须检查起止时间
 	Status *string `protobuf:"bytes,5,opt,name=status,proto3,oneof" json:"status,omitempty"`
+	// 主时段 main 或独立资源包 resource
+	Kind *string `protobuf:"bytes,6,opt,name=kind,proto3,oneof" json:"kind,omitempty"`
+	// 授予时套餐修订
+	PlanRevision *int64 `protobuf:"varint,7,opt,name=planRevision,proto3,oneof" json:"planRevision,omitempty"`
+	// 签约时区
+	TimeZone *string `protobuf:"bytes,9,opt,name=timeZone,proto3,oneof" json:"timeZone,omitempty"`
+	// 原日历锚点日
+	AnchorDay *int32 `protobuf:"varint,10,opt,name=anchorDay,proto3,oneof" json:"anchorDay,omitempty"`
+	// 对单位公开的说明
+	PublicNote *string `protobuf:"bytes,11,opt,name=publicNote,proto3,oneof" json:"publicNote,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
@@ -2685,15 +2795,15 @@ type ListSubscriptionRequest struct {
 	ValidFromLt *int64 `protobuf:"varint,565,opt,name=validFromLt,proto3,oneof" json:"validFromLt,omitempty"`
 	// 生效开始时间 小于等于
 	ValidFromLte *int64 `protobuf:"varint,566,opt,name=validFromLte,proto3,oneof" json:"validFromLte,omitempty"`
-	// 生效结束时间 大于
+	// 包含最后有效秒，无截止的资源包为空 大于
 	ValidUntilGt *int64 `protobuf:"varint,583,opt,name=validUntilGt,proto3,oneof" json:"validUntilGt,omitempty"`
-	// 生效结束时间 大于等于
+	// 包含最后有效秒，无截止的资源包为空 大于等于
 	ValidUntilGte *int64 `protobuf:"varint,584,opt,name=validUntilGte,proto3,oneof" json:"validUntilGte,omitempty"`
-	// 生效结束时间 小于
+	// 包含最后有效秒，无截止的资源包为空 小于
 	ValidUntilLt *int64 `protobuf:"varint,585,opt,name=validUntilLt,proto3,oneof" json:"validUntilLt,omitempty"`
-	// 生效结束时间 小于等于
+	// 包含最后有效秒，无截止的资源包为空 小于等于
 	ValidUntilLte *int64 `protobuf:"varint,586,opt,name=validUntilLte,proto3,oneof" json:"validUntilLte,omitempty"`
-	// 状态：active/expired/cancelled 包含
+	// 状态：active/expired/cancelled/terminated，服务准入还须检查起止时间 包含
 	StatusIn []string `protobuf:"bytes,601,rep,name=statusIn,proto3" json:"statusIn,omitempty"`
 	// 创建时间 大于
 	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
@@ -2782,6 +2892,41 @@ func (x *ListSubscriptionRequest) GetValidUntil() int64 {
 func (x *ListSubscriptionRequest) GetStatus() string {
 	if x != nil && x.Status != nil {
 		return *x.Status
+	}
+	return ""
+}
+
+func (x *ListSubscriptionRequest) GetKind() string {
+	if x != nil && x.Kind != nil {
+		return *x.Kind
+	}
+	return ""
+}
+
+func (x *ListSubscriptionRequest) GetPlanRevision() int64 {
+	if x != nil && x.PlanRevision != nil {
+		return *x.PlanRevision
+	}
+	return 0
+}
+
+func (x *ListSubscriptionRequest) GetTimeZone() string {
+	if x != nil && x.TimeZone != nil {
+		return *x.TimeZone
+	}
+	return ""
+}
+
+func (x *ListSubscriptionRequest) GetAnchorDay() int32 {
+	if x != nil && x.AnchorDay != nil {
+		return *x.AnchorDay
+	}
+	return 0
+}
+
+func (x *ListSubscriptionRequest) GetPublicNote() string {
+	if x != nil && x.PublicNote != nil {
+		return *x.PublicNote
 	}
 	return ""
 }
@@ -2975,42 +3120,42 @@ func (x *ListSubscriptionRequest) GetSortOrder() []*v1.SortOrder {
 	return nil
 }
 
-type UsageRecordDetailReply struct {
+type SubscriptionChangeDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	// 租户订阅 ID
-	SubscriptionID string `protobuf:"bytes,2,opt,name=subscriptionID,proto3" json:"subscriptionID,omitempty"`
-	// 功能键
-	FeatureKey string `protobuf:"bytes,3,opt,name=featureKey,proto3" json:"featureKey,omitempty"`
-	// 本次消耗数量
-	Quantity int64 `protobuf:"varint,4,opt,name=quantity,proto3" json:"quantity,omitempty"`
-	// 扣减后该维度剩余可用量
-	RemainingAfter int64 `protobuf:"varint,6,opt,name=remainingAfter,proto3" json:"remainingAfter,omitempty"`
+	// 操作类型
+	Action string `protobuf:"bytes,4,opt,name=action,proto3" json:"action,omitempty"`
+	// 平台员工
+	OperatorID string `protobuf:"bytes,5,opt,name=operatorID,proto3" json:"operatorID,omitempty"`
+	// 平台内部原因
+	Reason string `protobuf:"bytes,6,opt,name=reason,proto3" json:"reason,omitempty"`
+	// 对单位公开的说明
+	PublicNote *string `protobuf:"bytes,7,opt,name=publicNote,proto3,oneof" json:"publicNote,omitempty"`
+	// 国际化公开说明
+	PublicNoteI18N map[string]string `protobuf:"bytes,9,rep,name=publicNoteI18n,proto3" json:"publicNoteI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
-	// 更新时间
-	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
 	// 租户 ID
 	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *UsageRecordDetailReply) Reset() {
-	*x = UsageRecordDetailReply{}
+func (x *SubscriptionChangeDetailReply) Reset() {
+	*x = SubscriptionChangeDetailReply{}
 	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *UsageRecordDetailReply) String() string {
+func (x *SubscriptionChangeDetailReply) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*UsageRecordDetailReply) ProtoMessage() {}
+func (*SubscriptionChangeDetailReply) ProtoMessage() {}
 
-func (x *UsageRecordDetailReply) ProtoReflect() protoreflect.Message {
+func (x *SubscriptionChangeDetailReply) ProtoReflect() protoreflect.Message {
 	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -3022,88 +3167,88 @@ func (x *UsageRecordDetailReply) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use UsageRecordDetailReply.ProtoReflect.Descriptor instead.
-func (*UsageRecordDetailReply) Descriptor() ([]byte, []int) {
+// Deprecated: Use SubscriptionChangeDetailReply.ProtoReflect.Descriptor instead.
+func (*SubscriptionChangeDetailReply) Descriptor() ([]byte, []int) {
 	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{25}
 }
 
-func (x *UsageRecordDetailReply) GetId() string {
+func (x *SubscriptionChangeDetailReply) GetId() string {
 	if x != nil {
 		return x.Id
 	}
 	return ""
 }
 
-func (x *UsageRecordDetailReply) GetSubscriptionID() string {
+func (x *SubscriptionChangeDetailReply) GetAction() string {
 	if x != nil {
-		return x.SubscriptionID
+		return x.Action
 	}
 	return ""
 }
 
-func (x *UsageRecordDetailReply) GetFeatureKey() string {
+func (x *SubscriptionChangeDetailReply) GetOperatorID() string {
 	if x != nil {
-		return x.FeatureKey
+		return x.OperatorID
 	}
 	return ""
 }
 
-func (x *UsageRecordDetailReply) GetQuantity() int64 {
+func (x *SubscriptionChangeDetailReply) GetReason() string {
 	if x != nil {
-		return x.Quantity
+		return x.Reason
 	}
-	return 0
+	return ""
 }
 
-func (x *UsageRecordDetailReply) GetRemainingAfter() int64 {
-	if x != nil {
-		return x.RemainingAfter
+func (x *SubscriptionChangeDetailReply) GetPublicNote() string {
+	if x != nil && x.PublicNote != nil {
+		return *x.PublicNote
 	}
-	return 0
+	return ""
 }
 
-func (x *UsageRecordDetailReply) GetCreateTime() int64 {
+func (x *SubscriptionChangeDetailReply) GetPublicNoteI18N() map[string]string {
+	if x != nil {
+		return x.PublicNoteI18N
+	}
+	return nil
+}
+
+func (x *SubscriptionChangeDetailReply) GetCreateTime() int64 {
 	if x != nil {
 		return x.CreateTime
 	}
 	return 0
 }
 
-func (x *UsageRecordDetailReply) GetUpdateTime() int64 {
-	if x != nil {
-		return x.UpdateTime
-	}
-	return 0
-}
-
-func (x *UsageRecordDetailReply) GetTenantID() string {
+func (x *SubscriptionChangeDetailReply) GetTenantID() string {
 	if x != nil {
 		return x.TenantID
 	}
 	return ""
 }
 
-type UsageRecordMultiReply struct {
-	state         protoimpl.MessageState    `protogen:"open.v1"`
-	Data          []*UsageRecordDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+type SubscriptionChangeMultiReply struct {
+	state         protoimpl.MessageState           `protogen:"open.v1"`
+	Data          []*SubscriptionChangeDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *UsageRecordMultiReply) Reset() {
-	*x = UsageRecordMultiReply{}
+func (x *SubscriptionChangeMultiReply) Reset() {
+	*x = SubscriptionChangeMultiReply{}
 	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *UsageRecordMultiReply) String() string {
+func (x *SubscriptionChangeMultiReply) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*UsageRecordMultiReply) ProtoMessage() {}
+func (*SubscriptionChangeMultiReply) ProtoMessage() {}
 
-func (x *UsageRecordMultiReply) ProtoReflect() protoreflect.Message {
+func (x *SubscriptionChangeMultiReply) ProtoReflect() protoreflect.Message {
 	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -3115,22 +3260,22 @@ func (x *UsageRecordMultiReply) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use UsageRecordMultiReply.ProtoReflect.Descriptor instead.
-func (*UsageRecordMultiReply) Descriptor() ([]byte, []int) {
+// Deprecated: Use SubscriptionChangeMultiReply.ProtoReflect.Descriptor instead.
+func (*SubscriptionChangeMultiReply) Descriptor() ([]byte, []int) {
 	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{26}
 }
 
-func (x *UsageRecordMultiReply) GetData() []*UsageRecordDetailReply {
+func (x *SubscriptionChangeMultiReply) GetData() []*SubscriptionChangeDetailReply {
 	if x != nil {
 		return x.Data
 	}
 	return nil
 }
 
-type UsageRecordListReply struct {
+type SubscriptionChangeListReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 数据
-	Data []*UsageRecordDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Data []*SubscriptionChangeDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
 	// 当前页
 	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
 	// 每页条数
@@ -3143,20 +3288,20 @@ type UsageRecordListReply struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *UsageRecordListReply) Reset() {
-	*x = UsageRecordListReply{}
+func (x *SubscriptionChangeListReply) Reset() {
+	*x = SubscriptionChangeListReply{}
 	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *UsageRecordListReply) String() string {
+func (x *SubscriptionChangeListReply) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*UsageRecordListReply) ProtoMessage() {}
+func (*SubscriptionChangeListReply) ProtoMessage() {}
 
-func (x *UsageRecordListReply) ProtoReflect() protoreflect.Message {
+func (x *SubscriptionChangeListReply) ProtoReflect() protoreflect.Message {
 	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -3168,47 +3313,47 @@ func (x *UsageRecordListReply) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use UsageRecordListReply.ProtoReflect.Descriptor instead.
-func (*UsageRecordListReply) Descriptor() ([]byte, []int) {
+// Deprecated: Use SubscriptionChangeListReply.ProtoReflect.Descriptor instead.
+func (*SubscriptionChangeListReply) Descriptor() ([]byte, []int) {
 	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{27}
 }
 
-func (x *UsageRecordListReply) GetData() []*UsageRecordDetailReply {
+func (x *SubscriptionChangeListReply) GetData() []*SubscriptionChangeDetailReply {
 	if x != nil {
 		return x.Data
 	}
 	return nil
 }
 
-func (x *UsageRecordListReply) GetPage() int32 {
+func (x *SubscriptionChangeListReply) GetPage() int32 {
 	if x != nil {
 		return x.Page
 	}
 	return 0
 }
 
-func (x *UsageRecordListReply) GetPageSize() int32 {
+func (x *SubscriptionChangeListReply) GetPageSize() int32 {
 	if x != nil {
 		return x.PageSize
 	}
 	return 0
 }
 
-func (x *UsageRecordListReply) GetCount() int64 {
+func (x *SubscriptionChangeListReply) GetCount() int64 {
 	if x != nil {
 		return x.Count
 	}
 	return 0
 }
 
-func (x *UsageRecordListReply) GetTotalPages() int32 {
+func (x *SubscriptionChangeListReply) GetTotalPages() int32 {
 	if x != nil {
 		return x.TotalPages
 	}
 	return 0
 }
 
-type OneUsageRecordRequest struct {
+type OneSubscriptionChangeRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -3217,20 +3362,20 @@ type OneUsageRecordRequest struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *OneUsageRecordRequest) Reset() {
-	*x = OneUsageRecordRequest{}
+func (x *OneSubscriptionChangeRequest) Reset() {
+	*x = OneSubscriptionChangeRequest{}
 	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *OneUsageRecordRequest) String() string {
+func (x *OneSubscriptionChangeRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*OneUsageRecordRequest) ProtoMessage() {}
+func (*OneSubscriptionChangeRequest) ProtoMessage() {}
 
-func (x *OneUsageRecordRequest) ProtoReflect() protoreflect.Message {
+func (x *OneSubscriptionChangeRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -3242,26 +3387,26 @@ func (x *OneUsageRecordRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use OneUsageRecordRequest.ProtoReflect.Descriptor instead.
-func (*OneUsageRecordRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use OneSubscriptionChangeRequest.ProtoReflect.Descriptor instead.
+func (*OneSubscriptionChangeRequest) Descriptor() ([]byte, []int) {
 	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{28}
 }
 
-func (x *OneUsageRecordRequest) GetId() string {
+func (x *OneSubscriptionChangeRequest) GetId() string {
 	if x != nil {
 		return x.Id
 	}
 	return ""
 }
 
-func (x *OneUsageRecordRequest) GetTenantID() string {
+func (x *OneSubscriptionChangeRequest) GetTenantID() string {
 	if x != nil {
 		return x.TenantID
 	}
 	return ""
 }
 
-type MultiUsageRecordRequest struct {
+type MultiSubscriptionChangeRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
 	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
@@ -3269,20 +3414,20 @@ type MultiUsageRecordRequest struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *MultiUsageRecordRequest) Reset() {
-	*x = MultiUsageRecordRequest{}
+func (x *MultiSubscriptionChangeRequest) Reset() {
+	*x = MultiSubscriptionChangeRequest{}
 	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *MultiUsageRecordRequest) String() string {
+func (x *MultiSubscriptionChangeRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*MultiUsageRecordRequest) ProtoMessage() {}
+func (*MultiSubscriptionChangeRequest) ProtoMessage() {}
 
-func (x *MultiUsageRecordRequest) ProtoReflect() protoreflect.Message {
+func (x *MultiSubscriptionChangeRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -3294,91 +3439,57 @@ func (x *MultiUsageRecordRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use MultiUsageRecordRequest.ProtoReflect.Descriptor instead.
-func (*MultiUsageRecordRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use MultiSubscriptionChangeRequest.ProtoReflect.Descriptor instead.
+func (*MultiSubscriptionChangeRequest) Descriptor() ([]byte, []int) {
 	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{29}
 }
 
-func (x *MultiUsageRecordRequest) GetIds() []string {
+func (x *MultiSubscriptionChangeRequest) GetIds() []string {
 	if x != nil {
 		return x.Ids
 	}
 	return nil
 }
 
-func (x *MultiUsageRecordRequest) GetTenantID() string {
+func (x *MultiSubscriptionChangeRequest) GetTenantID() string {
 	if x != nil {
 		return x.TenantID
 	}
 	return ""
 }
 
-type QueryUsageRecordRequest struct {
+type TenantSubscriptionAccountDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
-	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
-	// 租户订阅 ID
-	SubscriptionID *string `protobuf:"bytes,2,opt,name=subscriptionID,proto3,oneof" json:"subscriptionID,omitempty"`
-	// 功能键
-	FeatureKey *string `protobuf:"bytes,3,opt,name=featureKey,proto3,oneof" json:"featureKey,omitempty"`
-	// 本次消耗数量
-	Quantity *int64 `protobuf:"varint,4,opt,name=quantity,proto3,oneof" json:"quantity,omitempty"`
-	// 幂等键，业务侧保证单次操作唯一
-	IdempotencyKey *string `protobuf:"bytes,5,opt,name=idempotencyKey,proto3,oneof" json:"idempotencyKey,omitempty"`
-	// 扣减后该维度剩余可用量
-	RemainingAfter *int64 `protobuf:"varint,6,opt,name=remainingAfter,proto3,oneof" json:"remainingAfter,omitempty"`
+	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// 按期管理 MANAGED 或明确豁免 EXEMPT
+	Mode string `protobuf:"bytes,2,opt,name=mode,proto3" json:"mode,omitempty"`
+	// 每个成功变更递增一次
+	Revision int64 `protobuf:"varint,3,opt,name=revision,proto3" json:"revision,omitempty"`
 	// 创建时间
-	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
+	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
-	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
+	UpdateTime int64 `protobuf:"varint,202,opt,name=updateTime,proto3" json:"updateTime,omitempty"`
 	// 租户 ID
-	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
-	// ID 不等于
-	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
-	// ID 包含
-	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
-	// ID 不包含
-	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
-	// 创建时间 大于
-	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
-	// 创建时间 大于等于
-	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
-	// 创建时间 小于
-	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
-	// 创建时间 小于等于
-	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
-	// 更新时间 大于
-	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
-	// 更新时间 大于等于
-	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
-	// 更新时间 小于
-	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
-	// 更新时间 小于等于
-	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
-	// 条数
-	Limit *int32 `protobuf:"varint,101,opt,name=limit,proto3,oneof" json:"limit,omitempty"`
-	// 偏移数
-	Offset *int64 `protobuf:"varint,102,opt,name=offset,proto3,oneof" json:"offset,omitempty"`
-	// 排序
-	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *QueryUsageRecordRequest) Reset() {
-	*x = QueryUsageRecordRequest{}
+func (x *TenantSubscriptionAccountDetailReply) Reset() {
+	*x = TenantSubscriptionAccountDetailReply{}
 	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *QueryUsageRecordRequest) String() string {
+func (x *TenantSubscriptionAccountDetailReply) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*QueryUsageRecordRequest) ProtoMessage() {}
+func (*TenantSubscriptionAccountDetailReply) ProtoMessage() {}
 
-func (x *QueryUsageRecordRequest) ProtoReflect() protoreflect.Message {
+func (x *TenantSubscriptionAccountDetailReply) ProtoReflect() protoreflect.Message {
 	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -3390,238 +3501,74 @@ func (x *QueryUsageRecordRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use QueryUsageRecordRequest.ProtoReflect.Descriptor instead.
-func (*QueryUsageRecordRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use TenantSubscriptionAccountDetailReply.ProtoReflect.Descriptor instead.
+func (*TenantSubscriptionAccountDetailReply) Descriptor() ([]byte, []int) {
 	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{30}
 }
 
-func (x *QueryUsageRecordRequest) GetId() string {
-	if x != nil && x.Id != nil {
-		return *x.Id
+func (x *TenantSubscriptionAccountDetailReply) GetId() string {
+	if x != nil {
+		return x.Id
 	}
 	return ""
 }
 
-func (x *QueryUsageRecordRequest) GetSubscriptionID() string {
-	if x != nil && x.SubscriptionID != nil {
-		return *x.SubscriptionID
+func (x *TenantSubscriptionAccountDetailReply) GetMode() string {
+	if x != nil {
+		return x.Mode
 	}
 	return ""
 }
 
-func (x *QueryUsageRecordRequest) GetFeatureKey() string {
-	if x != nil && x.FeatureKey != nil {
-		return *x.FeatureKey
-	}
-	return ""
-}
-
-func (x *QueryUsageRecordRequest) GetQuantity() int64 {
-	if x != nil && x.Quantity != nil {
-		return *x.Quantity
+func (x *TenantSubscriptionAccountDetailReply) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
 	}
 	return 0
 }
 
-func (x *QueryUsageRecordRequest) GetIdempotencyKey() string {
-	if x != nil && x.IdempotencyKey != nil {
-		return *x.IdempotencyKey
-	}
-	return ""
-}
-
-func (x *QueryUsageRecordRequest) GetRemainingAfter() int64 {
-	if x != nil && x.RemainingAfter != nil {
-		return *x.RemainingAfter
+func (x *TenantSubscriptionAccountDetailReply) GetCreateTime() int64 {
+	if x != nil {
+		return x.CreateTime
 	}
 	return 0
 }
 
-func (x *QueryUsageRecordRequest) GetCreateTime() int64 {
-	if x != nil && x.CreateTime != nil {
-		return *x.CreateTime
+func (x *TenantSubscriptionAccountDetailReply) GetUpdateTime() int64 {
+	if x != nil {
+		return x.UpdateTime
 	}
 	return 0
 }
 
-func (x *QueryUsageRecordRequest) GetUpdateTime() int64 {
-	if x != nil && x.UpdateTime != nil {
-		return *x.UpdateTime
-	}
-	return 0
-}
-
-func (x *QueryUsageRecordRequest) GetTenantID() string {
+func (x *TenantSubscriptionAccountDetailReply) GetTenantID() string {
 	if x != nil {
 		return x.TenantID
 	}
 	return ""
 }
 
-func (x *QueryUsageRecordRequest) GetIdNot() string {
-	if x != nil && x.IdNot != nil {
-		return *x.IdNot
-	}
-	return ""
-}
-
-func (x *QueryUsageRecordRequest) GetIdIn() []string {
-	if x != nil {
-		return x.IdIn
-	}
-	return nil
-}
-
-func (x *QueryUsageRecordRequest) GetIdNotIn() []string {
-	if x != nil {
-		return x.IdNotIn
-	}
-	return nil
-}
-
-func (x *QueryUsageRecordRequest) GetCreateTimeGt() int64 {
-	if x != nil && x.CreateTimeGt != nil {
-		return *x.CreateTimeGt
-	}
-	return 0
-}
-
-func (x *QueryUsageRecordRequest) GetCreateTimeGte() int64 {
-	if x != nil && x.CreateTimeGte != nil {
-		return *x.CreateTimeGte
-	}
-	return 0
-}
-
-func (x *QueryUsageRecordRequest) GetCreateTimeLt() int64 {
-	if x != nil && x.CreateTimeLt != nil {
-		return *x.CreateTimeLt
-	}
-	return 0
-}
-
-func (x *QueryUsageRecordRequest) GetCreateTimeLte() int64 {
-	if x != nil && x.CreateTimeLte != nil {
-		return *x.CreateTimeLte
-	}
-	return 0
-}
-
-func (x *QueryUsageRecordRequest) GetUpdateTimeGt() int64 {
-	if x != nil && x.UpdateTimeGt != nil {
-		return *x.UpdateTimeGt
-	}
-	return 0
-}
-
-func (x *QueryUsageRecordRequest) GetUpdateTimeGte() int64 {
-	if x != nil && x.UpdateTimeGte != nil {
-		return *x.UpdateTimeGte
-	}
-	return 0
-}
-
-func (x *QueryUsageRecordRequest) GetUpdateTimeLt() int64 {
-	if x != nil && x.UpdateTimeLt != nil {
-		return *x.UpdateTimeLt
-	}
-	return 0
-}
-
-func (x *QueryUsageRecordRequest) GetUpdateTimeLte() int64 {
-	if x != nil && x.UpdateTimeLte != nil {
-		return *x.UpdateTimeLte
-	}
-	return 0
-}
-
-func (x *QueryUsageRecordRequest) GetLimit() int32 {
-	if x != nil && x.Limit != nil {
-		return *x.Limit
-	}
-	return 0
-}
-
-func (x *QueryUsageRecordRequest) GetOffset() int64 {
-	if x != nil && x.Offset != nil {
-		return *x.Offset
-	}
-	return 0
-}
-
-func (x *QueryUsageRecordRequest) GetSortOrder() []*v1.SortOrder {
-	if x != nil {
-		return x.SortOrder
-	}
-	return nil
-}
-
-type ListUsageRecordRequest struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// ID
-	Id *string `protobuf:"bytes,1,opt,name=id,proto3,oneof" json:"id,omitempty"`
-	// 租户订阅 ID
-	SubscriptionID *string `protobuf:"bytes,2,opt,name=subscriptionID,proto3,oneof" json:"subscriptionID,omitempty"`
-	// 功能键
-	FeatureKey *string `protobuf:"bytes,3,opt,name=featureKey,proto3,oneof" json:"featureKey,omitempty"`
-	// 本次消耗数量
-	Quantity *int64 `protobuf:"varint,4,opt,name=quantity,proto3,oneof" json:"quantity,omitempty"`
-	// 幂等键，业务侧保证单次操作唯一
-	IdempotencyKey *string `protobuf:"bytes,5,opt,name=idempotencyKey,proto3,oneof" json:"idempotencyKey,omitempty"`
-	// 扣减后该维度剩余可用量
-	RemainingAfter *int64 `protobuf:"varint,6,opt,name=remainingAfter,proto3,oneof" json:"remainingAfter,omitempty"`
-	// 创建时间
-	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
-	// 更新时间
-	UpdateTime *int64 `protobuf:"varint,202,opt,name=updateTime,proto3,oneof" json:"updateTime,omitempty"`
-	// 租户 ID
-	TenantID string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
-	// ID 不等于
-	IdNot *string `protobuf:"bytes,520,opt,name=idNot,proto3,oneof" json:"idNot,omitempty"`
-	// ID 包含
-	IdIn []string `protobuf:"bytes,521,rep,name=idIn,proto3" json:"idIn,omitempty"`
-	// ID 不包含
-	IdNotIn []string `protobuf:"bytes,522,rep,name=idNotIn,proto3" json:"idNotIn,omitempty"`
-	// 创建时间 大于
-	CreateTimeGt *int64 `protobuf:"varint,4523,opt,name=createTimeGt,proto3,oneof" json:"createTimeGt,omitempty"`
-	// 创建时间 大于等于
-	CreateTimeGte *int64 `protobuf:"varint,4524,opt,name=createTimeGte,proto3,oneof" json:"createTimeGte,omitempty"`
-	// 创建时间 小于
-	CreateTimeLt *int64 `protobuf:"varint,4525,opt,name=createTimeLt,proto3,oneof" json:"createTimeLt,omitempty"`
-	// 创建时间 小于等于
-	CreateTimeLte *int64 `protobuf:"varint,4526,opt,name=createTimeLte,proto3,oneof" json:"createTimeLte,omitempty"`
-	// 更新时间 大于
-	UpdateTimeGt *int64 `protobuf:"varint,4543,opt,name=updateTimeGt,proto3,oneof" json:"updateTimeGt,omitempty"`
-	// 更新时间 大于等于
-	UpdateTimeGte *int64 `protobuf:"varint,4544,opt,name=updateTimeGte,proto3,oneof" json:"updateTimeGte,omitempty"`
-	// 更新时间 小于
-	UpdateTimeLt *int64 `protobuf:"varint,4545,opt,name=updateTimeLt,proto3,oneof" json:"updateTimeLt,omitempty"`
-	// 更新时间 小于等于
-	UpdateTimeLte *int64 `protobuf:"varint,4546,opt,name=updateTimeLte,proto3,oneof" json:"updateTimeLte,omitempty"`
-	// 页码
-	Page *int32 `protobuf:"varint,103,opt,name=page,proto3,oneof" json:"page,omitempty"`
-	// 每页条数
-	PageSize *int32 `protobuf:"varint,104,opt,name=pageSize,proto3,oneof" json:"pageSize,omitempty"`
-	// 排序
-	SortOrder     []*v1.SortOrder `protobuf:"bytes,105,rep,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+type TenantSubscriptionAccountMultiReply struct {
+	state         protoimpl.MessageState                  `protogen:"open.v1"`
+	Data          []*TenantSubscriptionAccountDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ListUsageRecordRequest) Reset() {
-	*x = ListUsageRecordRequest{}
+func (x *TenantSubscriptionAccountMultiReply) Reset() {
+	*x = TenantSubscriptionAccountMultiReply{}
 	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *ListUsageRecordRequest) String() string {
+func (x *TenantSubscriptionAccountMultiReply) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ListUsageRecordRequest) ProtoMessage() {}
+func (*TenantSubscriptionAccountMultiReply) ProtoMessage() {}
 
-func (x *ListUsageRecordRequest) ProtoReflect() protoreflect.Message {
+func (x *TenantSubscriptionAccountMultiReply) ProtoReflect() protoreflect.Message {
 	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -3633,204 +3580,290 @@ func (x *ListUsageRecordRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ListUsageRecordRequest.ProtoReflect.Descriptor instead.
-func (*ListUsageRecordRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use TenantSubscriptionAccountMultiReply.ProtoReflect.Descriptor instead.
+func (*TenantSubscriptionAccountMultiReply) Descriptor() ([]byte, []int) {
 	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{31}
 }
 
-func (x *ListUsageRecordRequest) GetId() string {
-	if x != nil && x.Id != nil {
-		return *x.Id
+func (x *TenantSubscriptionAccountMultiReply) GetData() []*TenantSubscriptionAccountDetailReply {
+	if x != nil {
+		return x.Data
 	}
-	return ""
+	return nil
 }
 
-func (x *ListUsageRecordRequest) GetSubscriptionID() string {
-	if x != nil && x.SubscriptionID != nil {
-		return *x.SubscriptionID
-	}
-	return ""
+type TenantSubscriptionAccountListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 数据
+	Data []*TenantSubscriptionAccountDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	// 当前页
+	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	// 每页条数
+	PageSize int32 `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// 总条数
+	Count int64 `protobuf:"varint,4,opt,name=count,proto3" json:"count,omitempty"`
+	// 总页数
+	TotalPages    int32 `protobuf:"varint,5,opt,name=totalPages,proto3" json:"totalPages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ListUsageRecordRequest) GetFeatureKey() string {
-	if x != nil && x.FeatureKey != nil {
-		return *x.FeatureKey
-	}
-	return ""
+func (x *TenantSubscriptionAccountListReply) Reset() {
+	*x = TenantSubscriptionAccountListReply{}
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
 }
 
-func (x *ListUsageRecordRequest) GetQuantity() int64 {
-	if x != nil && x.Quantity != nil {
-		return *x.Quantity
+func (x *TenantSubscriptionAccountListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TenantSubscriptionAccountListReply) ProtoMessage() {}
+
+func (x *TenantSubscriptionAccountListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TenantSubscriptionAccountListReply.ProtoReflect.Descriptor instead.
+func (*TenantSubscriptionAccountListReply) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *TenantSubscriptionAccountListReply) GetData() []*TenantSubscriptionAccountDetailReply {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *TenantSubscriptionAccountListReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
 	}
 	return 0
 }
 
-func (x *ListUsageRecordRequest) GetIdempotencyKey() string {
-	if x != nil && x.IdempotencyKey != nil {
-		return *x.IdempotencyKey
+func (x *TenantSubscriptionAccountListReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *TenantSubscriptionAccountListReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *TenantSubscriptionAccountListReply) GetTotalPages() int32 {
+	if x != nil {
+		return x.TotalPages
+	}
+	return 0
+}
+
+type OneTenantSubscriptionAccountRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// ID
+	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	TenantID      string `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *OneTenantSubscriptionAccountRequest) Reset() {
+	*x = OneTenantSubscriptionAccountRequest{}
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *OneTenantSubscriptionAccountRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*OneTenantSubscriptionAccountRequest) ProtoMessage() {}
+
+func (x *OneTenantSubscriptionAccountRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use OneTenantSubscriptionAccountRequest.ProtoReflect.Descriptor instead.
+func (*OneTenantSubscriptionAccountRequest) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *OneTenantSubscriptionAccountRequest) GetId() string {
+	if x != nil {
+		return x.Id
 	}
 	return ""
 }
 
-func (x *ListUsageRecordRequest) GetRemainingAfter() int64 {
-	if x != nil && x.RemainingAfter != nil {
-		return *x.RemainingAfter
-	}
-	return 0
-}
-
-func (x *ListUsageRecordRequest) GetCreateTime() int64 {
-	if x != nil && x.CreateTime != nil {
-		return *x.CreateTime
-	}
-	return 0
-}
-
-func (x *ListUsageRecordRequest) GetUpdateTime() int64 {
-	if x != nil && x.UpdateTime != nil {
-		return *x.UpdateTime
-	}
-	return 0
-}
-
-func (x *ListUsageRecordRequest) GetTenantID() string {
+func (x *OneTenantSubscriptionAccountRequest) GetTenantID() string {
 	if x != nil {
 		return x.TenantID
 	}
 	return ""
 }
 
-func (x *ListUsageRecordRequest) GetIdNot() string {
-	if x != nil && x.IdNot != nil {
-		return *x.IdNot
+type MultiTenantSubscriptionAccountRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	TenantID      string                 `protobuf:"bytes,205,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MultiTenantSubscriptionAccountRequest) Reset() {
+	*x = MultiTenantSubscriptionAccountRequest{}
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MultiTenantSubscriptionAccountRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MultiTenantSubscriptionAccountRequest) ProtoMessage() {}
+
+func (x *MultiTenantSubscriptionAccountRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_auto_message_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MultiTenantSubscriptionAccountRequest.ProtoReflect.Descriptor instead.
+func (*MultiTenantSubscriptionAccountRequest) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_auto_message_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *MultiTenantSubscriptionAccountRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+func (x *MultiTenantSubscriptionAccountRequest) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
 	}
 	return ""
-}
-
-func (x *ListUsageRecordRequest) GetIdIn() []string {
-	if x != nil {
-		return x.IdIn
-	}
-	return nil
-}
-
-func (x *ListUsageRecordRequest) GetIdNotIn() []string {
-	if x != nil {
-		return x.IdNotIn
-	}
-	return nil
-}
-
-func (x *ListUsageRecordRequest) GetCreateTimeGt() int64 {
-	if x != nil && x.CreateTimeGt != nil {
-		return *x.CreateTimeGt
-	}
-	return 0
-}
-
-func (x *ListUsageRecordRequest) GetCreateTimeGte() int64 {
-	if x != nil && x.CreateTimeGte != nil {
-		return *x.CreateTimeGte
-	}
-	return 0
-}
-
-func (x *ListUsageRecordRequest) GetCreateTimeLt() int64 {
-	if x != nil && x.CreateTimeLt != nil {
-		return *x.CreateTimeLt
-	}
-	return 0
-}
-
-func (x *ListUsageRecordRequest) GetCreateTimeLte() int64 {
-	if x != nil && x.CreateTimeLte != nil {
-		return *x.CreateTimeLte
-	}
-	return 0
-}
-
-func (x *ListUsageRecordRequest) GetUpdateTimeGt() int64 {
-	if x != nil && x.UpdateTimeGt != nil {
-		return *x.UpdateTimeGt
-	}
-	return 0
-}
-
-func (x *ListUsageRecordRequest) GetUpdateTimeGte() int64 {
-	if x != nil && x.UpdateTimeGte != nil {
-		return *x.UpdateTimeGte
-	}
-	return 0
-}
-
-func (x *ListUsageRecordRequest) GetUpdateTimeLt() int64 {
-	if x != nil && x.UpdateTimeLt != nil {
-		return *x.UpdateTimeLt
-	}
-	return 0
-}
-
-func (x *ListUsageRecordRequest) GetUpdateTimeLte() int64 {
-	if x != nil && x.UpdateTimeLte != nil {
-		return *x.UpdateTimeLte
-	}
-	return 0
-}
-
-func (x *ListUsageRecordRequest) GetPage() int32 {
-	if x != nil && x.Page != nil {
-		return *x.Page
-	}
-	return 0
-}
-
-func (x *ListUsageRecordRequest) GetPageSize() int32 {
-	if x != nil && x.PageSize != nil {
-		return *x.PageSize
-	}
-	return 0
-}
-
-func (x *ListUsageRecordRequest) GetSortOrder() []*v1.SortOrder {
-	if x != nil {
-		return x.SortOrder
-	}
-	return nil
 }
 
 var File_base_subscription_v1_auto_message_proto protoreflect.FileDescriptor
 
 const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
-	"'base/subscription/v1/auto_message.proto\x12\x15api.base.subscription\x1a\x19apicommon/v1/common.proto\x1a\x1bbuf/validate/validate.proto\"\xb5\x03\n" +
+	"'base/subscription/v1/auto_message.proto\x12\x15api.base.subscription\x1a\x19apicommon/v1/common.proto\x1a'base/subscription/v1/plus_message.proto\x1a\x1bbuf/validate/validate.proto\"\xf2\x06\n" +
 	"\x0fPlanDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04code\x18\x02 \x01(\tR\x04code\x12\x12\n" +
 	"\x04name\x18\x03 \x01(\tR\x04name\x12\x1b\n" +
-	"\x06remark\x18\x04 \x01(\tH\x00R\x06remark\x88\x01\x01\x12_\n" +
-	"\rfeatureQuotas\x18\x05 \x03(\v29.api.base.subscription.PlanDetailReply.FeatureQuotasEntryR\rfeatureQuotas\x12#\n" +
+	"\x06remark\x18\x04 \x01(\tH\x00R\x06remark\x88\x01\x01\x12\x1a\n" +
+	"\bplanType\x18\x05 \x01(\tR\bplanType\x12\x1e\n" +
 	"\n" +
-	"periodDays\x18\x06 \x01(\x05H\x01R\n" +
-	"periodDays\x88\x01\x01\x12\x1d\n" +
-	"\aenabled\x18\a \x01(\bH\x02R\aenabled\x88\x01\x01\x12\x1f\n" +
+	"realmScope\x18\x06 \x01(\tR\n" +
+	"realmScope\x12\x1d\n" +
+	"\aenabled\x18\a \x01(\bH\x01R\aenabled\x88\x01\x01\x12'\n" +
+	"\fdurationUnit\x18\b \x01(\tH\x02R\fdurationUnit\x88\x01\x01\x12)\n" +
+	"\rdurationCount\x18\t \x01(\x05H\x03R\rdurationCount\x88\x01\x01\x12U\n" +
+	"\x11productAllowances\x18\n" +
+	" \x03(\v2'.api.base.subscription.ProductAllowanceR\x11productAllowances\x12\x1f\n" +
+	"\brevision\x18\v \x01(\x03H\x04R\brevision\x88\x01\x01\x12\x16\n" +
+	"\x06realms\x18\f \x03(\tR\x06realms\x12\x1c\n" +
+	"\tpermanent\x18\r \x01(\bR\tpermanent\x12P\n" +
+	"\bnameI18n\x18\x0e \x03(\v24.api.base.subscription.PlanDetailReply.NameI18nEntryR\bnameI18n\x12V\n" +
+	"\n" +
+	"remarkI18n\x18\x0f \x03(\v26.api.base.subscription.PlanDetailReply.RemarkI18nEntryR\n" +
+	"remarkI18n\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x1a@\n" +
-	"\x12FeatureQuotasEntry\x12\x10\n" +
+	"updateTime\x1a;\n" +
+	"\rNameI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x03R\x05value:\x028\x01B\t\n" +
-	"\a_remarkB\r\n" +
-	"\v_periodDaysB\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a=\n" +
+	"\x0fRemarkI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\t\n" +
+	"\a_remarkB\n" +
 	"\n" +
-	"\b_enabled\"L\n" +
+	"\b_enabledB\x0f\n" +
+	"\r_durationUnitB\x10\n" +
+	"\x0e_durationCountB\v\n" +
+	"\t_revision\"L\n" +
 	"\x0ePlanMultiReply\x12:\n" +
-	"\x04data\x18\x01 \x03(\v2&.api.base.subscription.PlanDetailReplyR\x04data\"\xb1\x01\n" +
-	"\rPlanListReply\x12:\n" +
-	"\x04data\x18\x01 \x03(\v2&.api.base.subscription.PlanDetailReplyR\x04data\x12\x12\n" +
+	"\x04data\x18\x01 \x03(\v2&.api.base.subscription.PlanDetailReplyR\x04data\"\xfa\x05\n" +
+	"\fPlanRowsItem\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04code\x18\x02 \x01(\tR\x04code\x12\x12\n" +
+	"\x04name\x18\x03 \x01(\tR\x04name\x12\x1b\n" +
+	"\x06remark\x18\x04 \x01(\tH\x00R\x06remark\x88\x01\x01\x12\x1a\n" +
+	"\bplanType\x18\x05 \x01(\tR\bplanType\x12\x1e\n" +
+	"\n" +
+	"realmScope\x18\x06 \x01(\tR\n" +
+	"realmScope\x12\x1d\n" +
+	"\aenabled\x18\a \x01(\bH\x01R\aenabled\x88\x01\x01\x12'\n" +
+	"\fdurationUnit\x18\b \x01(\tH\x02R\fdurationUnit\x88\x01\x01\x12)\n" +
+	"\rdurationCount\x18\t \x01(\x05H\x03R\rdurationCount\x88\x01\x01\x12\x1f\n" +
+	"\brevision\x18\v \x01(\x03H\x04R\brevision\x88\x01\x01\x12\x1c\n" +
+	"\tpermanent\x18\r \x01(\bR\tpermanent\x12M\n" +
+	"\bnameI18n\x18\x0e \x03(\v21.api.base.subscription.PlanRowsItem.NameI18nEntryR\bnameI18n\x12S\n" +
+	"\n" +
+	"remarkI18n\x18\x0f \x03(\v23.api.base.subscription.PlanRowsItem.RemarkI18nEntryR\n" +
+	"remarkI18n\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1f\n" +
+	"\n" +
+	"updateTime\x18\xca\x01 \x01(\x03R\n" +
+	"updateTime\x1a;\n" +
+	"\rNameI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a=\n" +
+	"\x0fRemarkI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\t\n" +
+	"\a_remarkB\n" +
+	"\n" +
+	"\b_enabledB\x0f\n" +
+	"\r_durationUnitB\x10\n" +
+	"\x0e_durationCountB\v\n" +
+	"\t_revision\"H\n" +
+	"\rPlanRowsReply\x127\n" +
+	"\x04data\x18\x01 \x03(\v2#.api.base.subscription.PlanRowsItemR\x04data\"\xae\x01\n" +
+	"\rPlanListReply\x127\n" +
+	"\x04data\x18\x01 \x03(\v2#.api.base.subscription.PlanRowsItemR\x04data\x12\x12\n" +
 	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
 	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
@@ -3840,93 +3873,147 @@ const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\x0eOnePlanRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\".\n" +
 	"\x10MultiPlanRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x98\x03\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xce\a\n" +
 	"\x0eAddPlanRequest\x12\x1e\n" +
 	"\x04code\x18\x02 \x01(\tB\n" +
 	"\xbaH\a\xc8\x01\x01r\x02(?R\x04code\x12\x1e\n" +
 	"\x04name\x18\x03 \x01(\tB\n" +
 	"\xbaH\a\xc8\x01\x01r\x02\x18\x7fR\x04name\x12%\n" +
-	"\x06remark\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03H\x00R\x06remark\x88\x01\x01\x12f\n" +
-	"\rfeatureQuotas\x18\x05 \x03(\v28.api.base.subscription.AddPlanRequest.FeatureQuotasEntryB\x06\xbaH\x03\xc8\x01\x01R\rfeatureQuotas\x120\n" +
+	"\x06remark\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03H\x00R\x06remark\x88\x01\x01\x12>\n" +
+	"\bplanType\x18\x05 \x01(\tB\"\xbaH\x1f\xc8\x01\x01r\x1aR\x04BASER\bDURATIONR\bRESOURCER\bplanType\x128\n" +
 	"\n" +
-	"periodDays\x18\x06 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x94\x9d\x02(\x01H\x01R\n" +
-	"periodDays\x88\x01\x01\x12\x1d\n" +
-	"\aenabled\x18\a \x01(\bH\x02R\aenabled\x88\x01\x01\x1a@\n" +
-	"\x12FeatureQuotasEntry\x12\x10\n" +
+	"realmScope\x18\x06 \x01(\tB\x18\xbaH\x15\xc8\x01\x01r\x10R\x03ALLR\tSPECIFIEDR\n" +
+	"realmScope\x12\x1d\n" +
+	"\aenabled\x18\a \x01(\bH\x01R\aenabled\x88\x01\x01\x12'\n" +
+	"\fdurationUnit\x18\b \x01(\tH\x02R\fdurationUnit\x88\x01\x01\x12)\n" +
+	"\rdurationCount\x18\t \x01(\x05H\x03R\rdurationCount\x88\x01\x01\x12U\n" +
+	"\x11productAllowances\x18\n" +
+	" \x03(\v2'.api.base.subscription.ProductAllowanceR\x11productAllowances\x12\x1f\n" +
+	"\brevision\x18\v \x01(\x03H\x04R\brevision\x88\x01\x01\x12\x16\n" +
+	"\x06realms\x18\f \x03(\tR\x06realms\x12\x1c\n" +
+	"\tpermanent\x18\r \x01(\bR\tpermanent\x12w\n" +
+	"\bnameI18n\x18\x0e \x03(\v23.api.base.subscription.AddPlanRequest.NameI18nEntryB&\xbaH#\x9a\x01 \"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x04r\x02\x18\x7fR\bnameI18n\x12~\n" +
+	"\n" +
+	"remarkI18n\x18\x0f \x03(\v25.api.base.subscription.AddPlanRequest.RemarkI18nEntryB'\xbaH$\x9a\x01!\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x05r\x03\x18\xff\x03R\n" +
+	"remarkI18n\x1a;\n" +
+	"\rNameI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x03R\x05value:\x028\x01B\t\n" +
-	"\a_remarkB\r\n" +
-	"\v_periodDaysB\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a=\n" +
+	"\x0fRemarkI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\t\n" +
+	"\a_remarkB\n" +
 	"\n" +
-	"\b_enabled\"Z\n" +
+	"\b_enabledB\x0f\n" +
+	"\r_durationUnitB\x10\n" +
+	"\x0e_durationCountB\v\n" +
+	"\t_revision\"Z\n" +
 	"\x13BatchAddPlanRequest\x12C\n" +
-	"\x04data\x18\x01 \x03(\v2%.api.base.subscription.AddPlanRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\x85\x04\n" +
+	"\x04data\x18\x01 \x03(\v2%.api.base.subscription.AddPlanRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xc8\n" +
+	"\n" +
 	"\x0fEditPlanRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12 \n" +
 	"\x04code\x18\x02 \x01(\tB\a\xbaH\x04r\x02(?H\x00R\x04code\x88\x01\x01\x12 \n" +
 	"\x04name\x18\x03 \x01(\tB\a\xbaH\x04r\x02\x18\x7fH\x01R\x04name\x88\x01\x01\x12%\n" +
-	"\x06remark\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03H\x02R\x06remark\x88\x01\x01\x12_\n" +
-	"\rfeatureQuotas\x18\x05 \x03(\v29.api.base.subscription.EditPlanRequest.FeatureQuotasEntryR\rfeatureQuotas\x12K\n" +
-	" featureQuotasIgnoreUpdateIfEmpty\x18\xd9\x04 \x01(\bR featureQuotasIgnoreUpdateIfEmpty\x120\n" +
+	"\x06remark\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x18\xff\x03H\x02R\x06remark\x88\x01\x01\x12@\n" +
+	"\bplanType\x18\x05 \x01(\tB\x1f\xbaH\x1cr\x1aR\x04BASER\bDURATIONR\bRESOURCEH\x03R\bplanType\x88\x01\x01\x12:\n" +
 	"\n" +
-	"periodDays\x18\x06 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x94\x9d\x02(\x01H\x03R\n" +
-	"periodDays\x88\x01\x01\x12\x1d\n" +
-	"\aenabled\x18\a \x01(\bH\x04R\aenabled\x88\x01\x01\x1a@\n" +
-	"\x12FeatureQuotasEntry\x12\x10\n" +
+	"realmScope\x18\x06 \x01(\tB\x15\xbaH\x12r\x10R\x03ALLR\tSPECIFIEDH\x04R\n" +
+	"realmScope\x88\x01\x01\x12\x1d\n" +
+	"\aenabled\x18\a \x01(\bH\x05R\aenabled\x88\x01\x01\x12'\n" +
+	"\fdurationUnit\x18\b \x01(\tH\x06R\fdurationUnit\x88\x01\x01\x12)\n" +
+	"\rdurationCount\x18\t \x01(\x05H\aR\rdurationCount\x88\x01\x01\x12U\n" +
+	"\x11productAllowances\x18\n" +
+	" \x03(\v2'.api.base.subscription.ProductAllowanceR\x11productAllowances\x12S\n" +
+	"$productAllowancesIgnoreUpdateIfEmpty\x18\xbd\x05 \x01(\bR$productAllowancesIgnoreUpdateIfEmpty\x12\x1f\n" +
+	"\brevision\x18\v \x01(\x03H\bR\brevision\x88\x01\x01\x12\x16\n" +
+	"\x06realms\x18\f \x03(\tR\x06realms\x12=\n" +
+	"\x19realmsIgnoreUpdateIfEmpty\x18\xe5\x05 \x01(\bR\x19realmsIgnoreUpdateIfEmpty\x12!\n" +
+	"\tpermanent\x18\r \x01(\bH\tR\tpermanent\x88\x01\x01\x12x\n" +
+	"\bnameI18n\x18\x0e \x03(\v24.api.base.subscription.EditPlanRequest.NameI18nEntryB&\xbaH#\x9a\x01 \"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x04r\x02\x18\x7fR\bnameI18n\x12A\n" +
+	"\x1bnameI18nIgnoreUpdateIfEmpty\x18\x8d\x06 \x01(\bR\x1bnameI18nIgnoreUpdateIfEmpty\x12\x7f\n" +
+	"\n" +
+	"remarkI18n\x18\x0f \x03(\v26.api.base.subscription.EditPlanRequest.RemarkI18nEntryB'\xbaH$\x9a\x01!\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$*\x05r\x03\x18\xff\x03R\n" +
+	"remarkI18n\x12E\n" +
+	"\x1dremarkI18nIgnoreUpdateIfEmpty\x18\xa1\x06 \x01(\bR\x1dremarkI18nIgnoreUpdateIfEmpty\x1a;\n" +
+	"\rNameI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x03R\x05value:\x028\x01B\a\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a=\n" +
+	"\x0fRemarkI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\a\n" +
 	"\x05_codeB\a\n" +
 	"\x05_nameB\t\n" +
-	"\a_remarkB\r\n" +
-	"\v_periodDaysB\n" +
+	"\a_remarkB\v\n" +
+	"\t_planTypeB\r\n" +
+	"\v_realmScopeB\n" +
 	"\n" +
-	"\b_enabled\"\\\n" +
+	"\b_enabledB\x0f\n" +
+	"\r_durationUnitB\x10\n" +
+	"\x0e_durationCountB\v\n" +
+	"\t_revisionB\f\n" +
+	"\n" +
+	"_permanent\"\\\n" +
 	"\x14BatchEditPlanRequest\x12D\n" +
-	"\x04data\x18\x01 \x03(\v2&.api.base.subscription.EditPlanRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\x8a\n" +
-	"\n" +
+	"\x04data\x18\x01 \x03(\v2&.api.base.subscription.EditPlanRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xe0\r\n" +
 	"\x10QueryPlanRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04code\x18\x02 \x01(\tH\x01R\x04code\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x03 \x01(\tH\x02R\x04name\x88\x01\x01\x12\x1b\n" +
-	"\x06remark\x18\x04 \x01(\tH\x03R\x06remark\x88\x01\x01\x12`\n" +
-	"\rfeatureQuotas\x18\x05 \x03(\v2:.api.base.subscription.QueryPlanRequest.FeatureQuotasEntryR\rfeatureQuotas\x12#\n" +
+	"\x06remark\x18\x04 \x01(\tH\x03R\x06remark\x88\x01\x01\x12\x1f\n" +
+	"\bplanType\x18\x05 \x01(\tH\x04R\bplanType\x88\x01\x01\x12#\n" +
 	"\n" +
-	"periodDays\x18\x06 \x01(\x05H\x04R\n" +
-	"periodDays\x88\x01\x01\x12\x1d\n" +
-	"\aenabled\x18\a \x01(\bH\x05R\aenabled\x88\x01\x01\x12$\n" +
+	"realmScope\x18\x06 \x01(\tH\x05R\n" +
+	"realmScope\x88\x01\x01\x12\x1d\n" +
+	"\aenabled\x18\a \x01(\bH\x06R\aenabled\x88\x01\x01\x12'\n" +
+	"\fdurationUnit\x18\b \x01(\tH\aR\fdurationUnit\x88\x01\x01\x12)\n" +
+	"\rdurationCount\x18\t \x01(\x05H\bR\rdurationCount\x88\x01\x01\x12\x1f\n" +
+	"\brevision\x18\v \x01(\x03H\tR\brevision\x88\x01\x01\x12!\n" +
+	"\tpermanent\x18\r \x01(\bH\n" +
+	"R\tpermanent\x88\x01\x01\x12s\n" +
+	"\bnameI18n\x18\x0e \x03(\v25.api.base.subscription.QueryPlanRequest.NameI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\bnameI18n\x12$\n" +
 	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\x06R\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\vR\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03H\aR\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\fR\n" +
 	"updateTime\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\bR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\rR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
-	"\bnameLike\x18\xb7\x04 \x01(\tH\tR\bnameLike\x88\x01\x01\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\n" +
-	"R\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\vR\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\fR\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\rR\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x0eR\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x0fR\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x10R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x11R\rupdateTimeLte\x88\x01\x01\x12%\n" +
+	"\bnameLike\x18\xb7\x04 \x01(\tH\x0eR\bnameLike\x88\x01\x01\x12\x80\x01\n" +
+	"\fnameI18nLike\x18\x93\x06 \x03(\v29.api.base.subscription.QueryPlanRequest.NameI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\fnameI18nLike\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x0fR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x10R\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x11R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x12R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x13R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x14R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x15R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x16R\rupdateTimeLte\x88\x01\x01\x12%\n" +
 	"\x05limit\x18e \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x12R\x05limit\x88\x01\x01\x12$\n" +
-	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x13R\x06offset\x88\x01\x01\x126\n" +
-	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a@\n" +
-	"\x12FeatureQuotasEntry\x12\x10\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x17R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x18R\x06offset\x88\x01\x01\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a;\n" +
+	"\rNameI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x03R\x05value:\x028\x01B\x05\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a?\n" +
+	"\x11NameI18nLikeEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_codeB\a\n" +
 	"\x05_nameB\t\n" +
-	"\a_remarkB\r\n" +
-	"\v_periodDaysB\n" +
+	"\a_remarkB\v\n" +
+	"\t_planTypeB\r\n" +
+	"\v_realmScopeB\n" +
 	"\n" +
-	"\b_enabledB\r\n" +
+	"\b_enabledB\x0f\n" +
+	"\r_durationUnitB\x10\n" +
+	"\x0e_durationCountB\v\n" +
+	"\t_revisionB\f\n" +
+	"\n" +
+	"_permanentB\r\n" +
 	"\v_createTimeB\r\n" +
 	"\v_updateTimeB\b\n" +
 	"\x06_idNotB\v\n" +
@@ -3940,51 +4027,65 @@ const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\x8b\n" +
-	"\n" +
+	"\a_offset\"\xdf\r\n" +
 	"\x0fListPlanRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04code\x18\x02 \x01(\tH\x01R\x04code\x88\x01\x01\x12\x17\n" +
 	"\x04name\x18\x03 \x01(\tH\x02R\x04name\x88\x01\x01\x12\x1b\n" +
-	"\x06remark\x18\x04 \x01(\tH\x03R\x06remark\x88\x01\x01\x12_\n" +
-	"\rfeatureQuotas\x18\x05 \x03(\v29.api.base.subscription.ListPlanRequest.FeatureQuotasEntryR\rfeatureQuotas\x12#\n" +
+	"\x06remark\x18\x04 \x01(\tH\x03R\x06remark\x88\x01\x01\x12\x1f\n" +
+	"\bplanType\x18\x05 \x01(\tH\x04R\bplanType\x88\x01\x01\x12#\n" +
 	"\n" +
-	"periodDays\x18\x06 \x01(\x05H\x04R\n" +
-	"periodDays\x88\x01\x01\x12\x1d\n" +
-	"\aenabled\x18\a \x01(\bH\x05R\aenabled\x88\x01\x01\x12$\n" +
+	"realmScope\x18\x06 \x01(\tH\x05R\n" +
+	"realmScope\x88\x01\x01\x12\x1d\n" +
+	"\aenabled\x18\a \x01(\bH\x06R\aenabled\x88\x01\x01\x12'\n" +
+	"\fdurationUnit\x18\b \x01(\tH\aR\fdurationUnit\x88\x01\x01\x12)\n" +
+	"\rdurationCount\x18\t \x01(\x05H\bR\rdurationCount\x88\x01\x01\x12\x1f\n" +
+	"\brevision\x18\v \x01(\x03H\tR\brevision\x88\x01\x01\x12!\n" +
+	"\tpermanent\x18\r \x01(\bH\n" +
+	"R\tpermanent\x88\x01\x01\x12r\n" +
+	"\bnameI18n\x18\x0e \x03(\v24.api.base.subscription.ListPlanRequest.NameI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\bnameI18n\x12$\n" +
 	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\x06R\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\vR\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03H\aR\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\fR\n" +
 	"updateTime\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\bR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\rR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
-	"\bnameLike\x18\xb7\x04 \x01(\tH\tR\bnameLike\x88\x01\x01\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\n" +
-	"R\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\vR\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\fR\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\rR\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x0eR\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x0fR\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x10R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x11R\rupdateTimeLte\x88\x01\x01\x12 \n" +
-	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x12R\x04page\x88\x01\x01\x12+\n" +
+	"\bnameLike\x18\xb7\x04 \x01(\tH\x0eR\bnameLike\x88\x01\x01\x12\x7f\n" +
+	"\fnameI18nLike\x18\x93\x06 \x03(\v28.api.base.subscription.ListPlanRequest.NameI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\fnameI18nLike\x12(\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x0fR\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x10R\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x11R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x12R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x13R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x14R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x15R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x16R\rupdateTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x17R\x04page\x88\x01\x01\x12+\n" +
 	"\bpageSize\x18h \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x13R\bpageSize\x88\x01\x01\x126\n" +
-	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a@\n" +
-	"\x12FeatureQuotasEntry\x12\x10\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x18R\bpageSize\x88\x01\x01\x126\n" +
+	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a;\n" +
+	"\rNameI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\x03R\x05value:\x028\x01B\x05\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a?\n" +
+	"\x11NameI18nLikeEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\x05\n" +
 	"\x03_idB\a\n" +
 	"\x05_codeB\a\n" +
 	"\x05_nameB\t\n" +
-	"\a_remarkB\r\n" +
-	"\v_periodDaysB\n" +
+	"\a_remarkB\v\n" +
+	"\t_planTypeB\r\n" +
+	"\v_realmScopeB\n" +
 	"\n" +
-	"\b_enabledB\r\n" +
+	"\b_enabledB\x0f\n" +
+	"\r_durationUnitB\x10\n" +
+	"\x0e_durationCountB\v\n" +
+	"\t_revisionB\f\n" +
+	"\n" +
+	"_permanentB\r\n" +
 	"\v_createTimeB\r\n" +
 	"\v_updateTimeB\b\n" +
 	"\x06_idNotB\v\n" +
@@ -3998,163 +4099,58 @@ const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\x87\x02\n" +
-	"\x10QuotaDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12&\n" +
-	"\x0esubscriptionID\x18\x02 \x01(\tR\x0esubscriptionID\x12\x1e\n" +
-	"\n" +
-	"featureKey\x18\x03 \x01(\tR\n" +
-	"featureKey\x12\x1e\n" +
-	"\n" +
-	"totalLimit\x18\x04 \x01(\x03R\n" +
-	"totalLimit\x12\x1c\n" +
-	"\tusedCount\x18\x05 \x01(\x03R\tusedCount\x12\x1f\n" +
-	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03R\n" +
-	"createTime\x12\x1f\n" +
-	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\x12\x1b\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\"N\n" +
-	"\x0fQuotaMultiReply\x12;\n" +
-	"\x04data\x18\x01 \x03(\v2'.api.base.subscription.QuotaDetailReplyR\x04data\"\xb3\x01\n" +
-	"\x0eQuotaListReply\x12;\n" +
-	"\x04data\x18\x01 \x03(\v2'.api.base.subscription.QuotaDetailReplyR\x04data\x12\x12\n" +
+	"\t_pageSize\"T\n" +
+	"\x14PlanRealmDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
+	"\x06planID\x18\x02 \x01(\tR\x06planID\x12\x14\n" +
+	"\x05realm\x18\x03 \x01(\tR\x05realm\"V\n" +
+	"\x13PlanRealmMultiReply\x12?\n" +
+	"\x04data\x18\x01 \x03(\v2+.api.base.subscription.PlanRealmDetailReplyR\x04data\"\xbb\x01\n" +
+	"\x12PlanRealmListReply\x12?\n" +
+	"\x04data\x18\x01 \x03(\v2+.api.base.subscription.PlanRealmDetailReplyR\x04data\x12\x12\n" +
 	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
 	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"P\n" +
-	"\x0fOneQuotaRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"U\n" +
-	"\x11MultiQuotaRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xb5\t\n" +
-	"\x11QueryQuotaRequest\x12\x13\n" +
-	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12+\n" +
-	"\x0esubscriptionID\x18\x02 \x01(\tH\x01R\x0esubscriptionID\x88\x01\x01\x12#\n" +
-	"\n" +
-	"featureKey\x18\x03 \x01(\tH\x02R\n" +
-	"featureKey\x88\x01\x01\x12#\n" +
-	"\n" +
-	"totalLimit\x18\x04 \x01(\x03H\x03R\n" +
-	"totalLimit\x88\x01\x01\x12!\n" +
-	"\tusedCount\x18\x05 \x01(\x03H\x04R\tusedCount\x88\x01\x01\x12$\n" +
-	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\x05R\n" +
-	"createTime\x88\x01\x01\x12$\n" +
-	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03H\x06R\n" +
-	"updateTime\x88\x01\x01\x12\x1b\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\aR\x05idNot\x88\x01\x01\x12\x13\n" +
-	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
-	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12+\n" +
-	"\x10subscriptionIDIn\x18\x9d\x04 \x03(\tR\x10subscriptionIDIn\x12#\n" +
-	"\ffeatureKeyIn\x18\xb1\x04 \x03(\tR\ffeatureKeyIn\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\bR\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\tR\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\n" +
-	"R\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\vR\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\fR\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\rR\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x0eR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x0fR\rupdateTimeLte\x88\x01\x01\x12%\n" +
-	"\x05limit\x18e \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x10R\x05limit\x88\x01\x01\x12$\n" +
-	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x11R\x06offset\x88\x01\x01\x126\n" +
-	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
-	"\x03_idB\x11\n" +
-	"\x0f_subscriptionIDB\r\n" +
-	"\v_featureKeyB\r\n" +
-	"\v_totalLimitB\f\n" +
-	"\n" +
-	"_usedCountB\r\n" +
-	"\v_createTimeB\r\n" +
-	"\v_updateTimeB\b\n" +
-	"\x06_idNotB\x0f\n" +
-	"\r_createTimeGtB\x10\n" +
-	"\x0e_createTimeGteB\x0f\n" +
-	"\r_createTimeLtB\x10\n" +
-	"\x0e_createTimeLteB\x0f\n" +
-	"\r_updateTimeGtB\x10\n" +
-	"\x0e_updateTimeGteB\x0f\n" +
-	"\r_updateTimeLtB\x10\n" +
-	"\x0e_updateTimeLteB\b\n" +
-	"\x06_limitB\t\n" +
-	"\a_offset\"\xb7\t\n" +
-	"\x10ListQuotaRequest\x12\x13\n" +
-	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12+\n" +
-	"\x0esubscriptionID\x18\x02 \x01(\tH\x01R\x0esubscriptionID\x88\x01\x01\x12#\n" +
-	"\n" +
-	"featureKey\x18\x03 \x01(\tH\x02R\n" +
-	"featureKey\x88\x01\x01\x12#\n" +
-	"\n" +
-	"totalLimit\x18\x04 \x01(\x03H\x03R\n" +
-	"totalLimit\x88\x01\x01\x12!\n" +
-	"\tusedCount\x18\x05 \x01(\x03H\x04R\tusedCount\x88\x01\x01\x12$\n" +
-	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\x05R\n" +
-	"createTime\x88\x01\x01\x12$\n" +
-	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03H\x06R\n" +
-	"updateTime\x88\x01\x01\x12\x1b\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\aR\x05idNot\x88\x01\x01\x12\x13\n" +
-	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
-	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12+\n" +
-	"\x10subscriptionIDIn\x18\x9d\x04 \x03(\tR\x10subscriptionIDIn\x12#\n" +
-	"\ffeatureKeyIn\x18\xb1\x04 \x03(\tR\ffeatureKeyIn\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\bR\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\tR\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\n" +
-	"R\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\vR\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\fR\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\rR\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x0eR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x0fR\rupdateTimeLte\x88\x01\x01\x12 \n" +
-	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x10R\x04page\x88\x01\x01\x12+\n" +
-	"\bpageSize\x18h \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x11R\bpageSize\x88\x01\x01\x126\n" +
-	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
-	"\x03_idB\x11\n" +
-	"\x0f_subscriptionIDB\r\n" +
-	"\v_featureKeyB\r\n" +
-	"\v_totalLimitB\f\n" +
-	"\n" +
-	"_usedCountB\r\n" +
-	"\v_createTimeB\r\n" +
-	"\v_updateTimeB\b\n" +
-	"\x06_idNotB\x0f\n" +
-	"\r_createTimeGtB\x10\n" +
-	"\x0e_createTimeGteB\x0f\n" +
-	"\r_createTimeLtB\x10\n" +
-	"\x0e_createTimeLteB\x0f\n" +
-	"\r_updateTimeGtB\x10\n" +
-	"\x0e_updateTimeGteB\x0f\n" +
-	"\r_updateTimeLtB\x10\n" +
-	"\x0e_updateTimeLteB\a\n" +
-	"\x05_pageB\v\n" +
-	"\t_pageSize\"\xf6\x01\n" +
+	"totalPages\".\n" +
+	"\x13OnePlanRealmRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"3\n" +
+	"\x15MultiPlanRealmRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x9a\x05\n" +
 	"\x17SubscriptionDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
 	"\x06planID\x18\x02 \x01(\tR\x06planID\x12\x1c\n" +
-	"\tvalidFrom\x18\x03 \x01(\x03R\tvalidFrom\x12\x1e\n" +
+	"\tvalidFrom\x18\x03 \x01(\x03R\tvalidFrom\x12#\n" +
 	"\n" +
-	"validUntil\x18\x04 \x01(\x03R\n" +
-	"validUntil\x12\x16\n" +
-	"\x06status\x18\x05 \x01(\tR\x06status\x12\x1f\n" +
+	"validUntil\x18\x04 \x01(\x03H\x00R\n" +
+	"validUntil\x88\x01\x01\x12\x16\n" +
+	"\x06status\x18\x05 \x01(\tR\x06status\x12\x12\n" +
+	"\x04kind\x18\x06 \x01(\tR\x04kind\x12'\n" +
+	"\fplanRevision\x18\a \x01(\x03H\x01R\fplanRevision\x88\x01\x01\x12\x1f\n" +
+	"\btimeZone\x18\t \x01(\tH\x02R\btimeZone\x88\x01\x01\x12!\n" +
+	"\tanchorDay\x18\n" +
+	" \x01(\x05H\x03R\tanchorDay\x88\x01\x01\x12#\n" +
+	"\n" +
+	"publicNote\x18\v \x01(\tH\x04R\n" +
+	"publicNote\x88\x01\x01\x12j\n" +
+	"\x0epublicNoteI18n\x18\f \x03(\v2B.api.base.subscription.SubscriptionDetailReply.PublicNoteI18nEntryR\x0epublicNoteI18n\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
 	"updateTime\x12\x1b\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\"\\\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x1aA\n" +
+	"\x13PublicNoteI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\r\n" +
+	"\v_validUntilB\x0f\n" +
+	"\r_planRevisionB\v\n" +
+	"\t_timeZoneB\f\n" +
+	"\n" +
+	"_anchorDayB\r\n" +
+	"\v_publicNote\"\\\n" +
 	"\x16SubscriptionMultiReply\x12B\n" +
 	"\x04data\x18\x01 \x03(\v2..api.base.subscription.SubscriptionDetailReplyR\x04data\"\xc1\x01\n" +
 	"\x15SubscriptionListReply\x12B\n" +
@@ -4170,7 +4166,7 @@ const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\\\n" +
 	"\x18MultiSubscriptionRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xd8\f\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xc7\x0e\n" +
 	"\x18QuerySubscriptionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1b\n" +
 	"\x06planID\x18\x02 \x01(\tH\x01R\x06planID\x88\x01\x01\x12!\n" +
@@ -4178,46 +4174,60 @@ const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
 	"validUntil\x18\x04 \x01(\x03H\x03R\n" +
 	"validUntil\x88\x01\x01\x12\x1b\n" +
-	"\x06status\x18\x05 \x01(\tH\x04R\x06status\x88\x01\x01\x12$\n" +
+	"\x06status\x18\x05 \x01(\tH\x04R\x06status\x88\x01\x01\x12\x17\n" +
+	"\x04kind\x18\x06 \x01(\tH\x05R\x04kind\x88\x01\x01\x12'\n" +
+	"\fplanRevision\x18\a \x01(\x03H\x06R\fplanRevision\x88\x01\x01\x12\x1f\n" +
+	"\btimeZone\x18\t \x01(\tH\aR\btimeZone\x88\x01\x01\x12!\n" +
+	"\tanchorDay\x18\n" +
+	" \x01(\x05H\bR\tanchorDay\x88\x01\x01\x12#\n" +
 	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\x05R\n" +
+	"publicNote\x18\v \x01(\tH\tR\n" +
+	"publicNote\x88\x01\x01\x12$\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\n" +
+	"R\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03H\x06R\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\vR\n" +
 	"updateTime\x88\x01\x01\x12\x1b\n" +
 	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\aR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\fR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12\x1b\n" +
 	"\bplanIDIn\x18\x9d\x04 \x03(\tR\bplanIDIn\x12&\n" +
-	"\vvalidFromGt\x18\xb3\x04 \x01(\x03H\bR\vvalidFromGt\x88\x01\x01\x12(\n" +
-	"\fvalidFromGte\x18\xb4\x04 \x01(\x03H\tR\fvalidFromGte\x88\x01\x01\x12&\n" +
-	"\vvalidFromLt\x18\xb5\x04 \x01(\x03H\n" +
-	"R\vvalidFromLt\x88\x01\x01\x12(\n" +
-	"\fvalidFromLte\x18\xb6\x04 \x01(\x03H\vR\fvalidFromLte\x88\x01\x01\x12(\n" +
-	"\fvalidUntilGt\x18\xc7\x04 \x01(\x03H\fR\fvalidUntilGt\x88\x01\x01\x12*\n" +
-	"\rvalidUntilGte\x18\xc8\x04 \x01(\x03H\rR\rvalidUntilGte\x88\x01\x01\x12(\n" +
-	"\fvalidUntilLt\x18\xc9\x04 \x01(\x03H\x0eR\fvalidUntilLt\x88\x01\x01\x12*\n" +
-	"\rvalidUntilLte\x18\xca\x04 \x01(\x03H\x0fR\rvalidUntilLte\x88\x01\x01\x12\x1b\n" +
+	"\vvalidFromGt\x18\xb3\x04 \x01(\x03H\rR\vvalidFromGt\x88\x01\x01\x12(\n" +
+	"\fvalidFromGte\x18\xb4\x04 \x01(\x03H\x0eR\fvalidFromGte\x88\x01\x01\x12&\n" +
+	"\vvalidFromLt\x18\xb5\x04 \x01(\x03H\x0fR\vvalidFromLt\x88\x01\x01\x12(\n" +
+	"\fvalidFromLte\x18\xb6\x04 \x01(\x03H\x10R\fvalidFromLte\x88\x01\x01\x12(\n" +
+	"\fvalidUntilGt\x18\xc7\x04 \x01(\x03H\x11R\fvalidUntilGt\x88\x01\x01\x12*\n" +
+	"\rvalidUntilGte\x18\xc8\x04 \x01(\x03H\x12R\rvalidUntilGte\x88\x01\x01\x12(\n" +
+	"\fvalidUntilLt\x18\xc9\x04 \x01(\x03H\x13R\fvalidUntilLt\x88\x01\x01\x12*\n" +
+	"\rvalidUntilLte\x18\xca\x04 \x01(\x03H\x14R\rvalidUntilLte\x88\x01\x01\x12\x1b\n" +
 	"\bstatusIn\x18\xd9\x04 \x03(\tR\bstatusIn\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\x10R\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\x11R\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\x12R\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\x13R\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x14R\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x15R\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x16R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x17R\rupdateTimeLte\x88\x01\x01\x12%\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x15R\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x16R\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x17R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x18R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x19R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x1aR\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x1bR\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x1cR\rupdateTimeLte\x88\x01\x01\x12%\n" +
 	"\x05limit\x18e \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x18R\x05limit\x88\x01\x01\x12$\n" +
-	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x19R\x06offset\x88\x01\x01\x126\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1dR\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x1eR\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\t\n" +
 	"\a_planIDB\f\n" +
 	"\n" +
 	"_validFromB\r\n" +
 	"\v_validUntilB\t\n" +
-	"\a_statusB\r\n" +
+	"\a_statusB\a\n" +
+	"\x05_kindB\x0f\n" +
+	"\r_planRevisionB\v\n" +
+	"\t_timeZoneB\f\n" +
+	"\n" +
+	"_anchorDayB\r\n" +
+	"\v_publicNoteB\r\n" +
 	"\v_createTimeB\r\n" +
 	"\v_updateTimeB\b\n" +
 	"\x06_idNotB\x0e\n" +
@@ -4238,7 +4248,7 @@ const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xda\f\n" +
+	"\a_offset\"\xc9\x0e\n" +
 	"\x17ListSubscriptionRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x1b\n" +
 	"\x06planID\x18\x02 \x01(\tH\x01R\x06planID\x88\x01\x01\x12!\n" +
@@ -4246,46 +4256,60 @@ const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
 	"validUntil\x18\x04 \x01(\x03H\x03R\n" +
 	"validUntil\x88\x01\x01\x12\x1b\n" +
-	"\x06status\x18\x05 \x01(\tH\x04R\x06status\x88\x01\x01\x12$\n" +
+	"\x06status\x18\x05 \x01(\tH\x04R\x06status\x88\x01\x01\x12\x17\n" +
+	"\x04kind\x18\x06 \x01(\tH\x05R\x04kind\x88\x01\x01\x12'\n" +
+	"\fplanRevision\x18\a \x01(\x03H\x06R\fplanRevision\x88\x01\x01\x12\x1f\n" +
+	"\btimeZone\x18\t \x01(\tH\aR\btimeZone\x88\x01\x01\x12!\n" +
+	"\tanchorDay\x18\n" +
+	" \x01(\x05H\bR\tanchorDay\x88\x01\x01\x12#\n" +
 	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\x05R\n" +
+	"publicNote\x18\v \x01(\tH\tR\n" +
+	"publicNote\x88\x01\x01\x12$\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\n" +
+	"R\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03H\x06R\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\vR\n" +
 	"updateTime\x88\x01\x01\x12\x1b\n" +
 	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\aR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\fR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12\x1b\n" +
 	"\bplanIDIn\x18\x9d\x04 \x03(\tR\bplanIDIn\x12&\n" +
-	"\vvalidFromGt\x18\xb3\x04 \x01(\x03H\bR\vvalidFromGt\x88\x01\x01\x12(\n" +
-	"\fvalidFromGte\x18\xb4\x04 \x01(\x03H\tR\fvalidFromGte\x88\x01\x01\x12&\n" +
-	"\vvalidFromLt\x18\xb5\x04 \x01(\x03H\n" +
-	"R\vvalidFromLt\x88\x01\x01\x12(\n" +
-	"\fvalidFromLte\x18\xb6\x04 \x01(\x03H\vR\fvalidFromLte\x88\x01\x01\x12(\n" +
-	"\fvalidUntilGt\x18\xc7\x04 \x01(\x03H\fR\fvalidUntilGt\x88\x01\x01\x12*\n" +
-	"\rvalidUntilGte\x18\xc8\x04 \x01(\x03H\rR\rvalidUntilGte\x88\x01\x01\x12(\n" +
-	"\fvalidUntilLt\x18\xc9\x04 \x01(\x03H\x0eR\fvalidUntilLt\x88\x01\x01\x12*\n" +
-	"\rvalidUntilLte\x18\xca\x04 \x01(\x03H\x0fR\rvalidUntilLte\x88\x01\x01\x12\x1b\n" +
+	"\vvalidFromGt\x18\xb3\x04 \x01(\x03H\rR\vvalidFromGt\x88\x01\x01\x12(\n" +
+	"\fvalidFromGte\x18\xb4\x04 \x01(\x03H\x0eR\fvalidFromGte\x88\x01\x01\x12&\n" +
+	"\vvalidFromLt\x18\xb5\x04 \x01(\x03H\x0fR\vvalidFromLt\x88\x01\x01\x12(\n" +
+	"\fvalidFromLte\x18\xb6\x04 \x01(\x03H\x10R\fvalidFromLte\x88\x01\x01\x12(\n" +
+	"\fvalidUntilGt\x18\xc7\x04 \x01(\x03H\x11R\fvalidUntilGt\x88\x01\x01\x12*\n" +
+	"\rvalidUntilGte\x18\xc8\x04 \x01(\x03H\x12R\rvalidUntilGte\x88\x01\x01\x12(\n" +
+	"\fvalidUntilLt\x18\xc9\x04 \x01(\x03H\x13R\fvalidUntilLt\x88\x01\x01\x12*\n" +
+	"\rvalidUntilLte\x18\xca\x04 \x01(\x03H\x14R\rvalidUntilLte\x88\x01\x01\x12\x1b\n" +
 	"\bstatusIn\x18\xd9\x04 \x03(\tR\bstatusIn\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\x10R\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\x11R\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\x12R\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\x13R\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x14R\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x15R\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x16R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x17R\rupdateTimeLte\x88\x01\x01\x12 \n" +
-	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x18R\x04page\x88\x01\x01\x12+\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x15R\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x16R\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x17R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x18R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x19R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x1aR\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x1bR\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x1cR\rupdateTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x1dR\x04page\x88\x01\x01\x12+\n" +
 	"\bpageSize\x18h \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x19R\bpageSize\x88\x01\x01\x126\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x1eR\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
 	"\x03_idB\t\n" +
 	"\a_planIDB\f\n" +
 	"\n" +
 	"_validFromB\r\n" +
 	"\v_validUntilB\t\n" +
-	"\a_statusB\r\n" +
+	"\a_statusB\a\n" +
+	"\x05_kindB\x0f\n" +
+	"\r_planRevisionB\v\n" +
+	"\t_timeZoneB\f\n" +
+	"\n" +
+	"_anchorDayB\r\n" +
+	"\v_publicNoteB\r\n" +
 	"\v_createTimeB\r\n" +
 	"\v_updateTimeB\b\n" +
 	"\x06_idNotB\x0e\n" +
@@ -4306,140 +4330,69 @@ const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\a\n" +
 	"\x05_pageB\v\n" +
-	"\t_pageSize\"\x93\x02\n" +
-	"\x16UsageRecordDetailReply\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12&\n" +
-	"\x0esubscriptionID\x18\x02 \x01(\tR\x0esubscriptionID\x12\x1e\n" +
+	"\t_pageSize\"\xa6\x03\n" +
+	"\x1dSubscriptionChangeDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
+	"\x06action\x18\x04 \x01(\tR\x06action\x12\x1e\n" +
 	"\n" +
-	"featureKey\x18\x03 \x01(\tR\n" +
-	"featureKey\x12\x1a\n" +
-	"\bquantity\x18\x04 \x01(\x03R\bquantity\x12&\n" +
-	"\x0eremainingAfter\x18\x06 \x01(\x03R\x0eremainingAfter\x12\x1f\n" +
+	"operatorID\x18\x05 \x01(\tR\n" +
+	"operatorID\x12\x16\n" +
+	"\x06reason\x18\x06 \x01(\tR\x06reason\x12#\n" +
+	"\n" +
+	"publicNote\x18\a \x01(\tH\x00R\n" +
+	"publicNote\x88\x01\x01\x12p\n" +
+	"\x0epublicNoteI18n\x18\t \x03(\v2H.api.base.subscription.SubscriptionChangeDetailReply.PublicNoteI18nEntryR\x0epublicNoteI18n\x12\x1f\n" +
+	"\n" +
+	"createTime\x18\xc9\x01 \x01(\x03R\n" +
+	"createTime\x12\x1b\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x1aA\n" +
+	"\x13PublicNoteI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\r\n" +
+	"\v_publicNote\"h\n" +
+	"\x1cSubscriptionChangeMultiReply\x12H\n" +
+	"\x04data\x18\x01 \x03(\v24.api.base.subscription.SubscriptionChangeDetailReplyR\x04data\"\xcd\x01\n" +
+	"\x1bSubscriptionChangeListReply\x12H\n" +
+	"\x04data\x18\x01 \x03(\v24.api.base.subscription.SubscriptionChangeDetailReplyR\x04data\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
+	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
+	"\n" +
+	"totalPages\x18\x05 \x01(\x05R\n" +
+	"totalPages\"]\n" +
+	"\x1cOneSubscriptionChangeRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"b\n" +
+	"\x1eMultiSubscriptionChangeRequest\x12\x1a\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xc5\x01\n" +
+	"$TenantSubscriptionAccountDetailReply\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04mode\x18\x02 \x01(\tR\x04mode\x12\x1a\n" +
+	"\brevision\x18\x03 \x01(\x03R\brevision\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
 	"updateTime\x12\x1b\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\"Z\n" +
-	"\x15UsageRecordMultiReply\x12A\n" +
-	"\x04data\x18\x01 \x03(\v2-.api.base.subscription.UsageRecordDetailReplyR\x04data\"\xbf\x01\n" +
-	"\x14UsageRecordListReply\x12A\n" +
-	"\x04data\x18\x01 \x03(\v2-.api.base.subscription.UsageRecordDetailReplyR\x04data\x12\x12\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\"v\n" +
+	"#TenantSubscriptionAccountMultiReply\x12O\n" +
+	"\x04data\x18\x01 \x03(\v2;.api.base.subscription.TenantSubscriptionAccountDetailReplyR\x04data\"\xdb\x01\n" +
+	"\"TenantSubscriptionAccountListReply\x12O\n" +
+	"\x04data\x18\x01 \x03(\v2;.api.base.subscription.TenantSubscriptionAccountDetailReplyR\x04data\x12\x12\n" +
 	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
 	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"V\n" +
-	"\x15OneUsageRecordRequest\x12\x17\n" +
+	"totalPages\"d\n" +
+	"#OneTenantSubscriptionAccountRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"[\n" +
-	"\x17MultiUsageRecordRequest\x12\x1a\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"i\n" +
+	"%MultiTenantSubscriptionAccountRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\x12$\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantID\"\xb2\t\n" +
-	"\x17QueryUsageRecordRequest\x12\x13\n" +
-	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12+\n" +
-	"\x0esubscriptionID\x18\x02 \x01(\tH\x01R\x0esubscriptionID\x88\x01\x01\x12#\n" +
-	"\n" +
-	"featureKey\x18\x03 \x01(\tH\x02R\n" +
-	"featureKey\x88\x01\x01\x12\x1f\n" +
-	"\bquantity\x18\x04 \x01(\x03H\x03R\bquantity\x88\x01\x01\x12+\n" +
-	"\x0eidempotencyKey\x18\x05 \x01(\tH\x04R\x0eidempotencyKey\x88\x01\x01\x12+\n" +
-	"\x0eremainingAfter\x18\x06 \x01(\x03H\x05R\x0eremainingAfter\x88\x01\x01\x12$\n" +
-	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\x06R\n" +
-	"createTime\x88\x01\x01\x12$\n" +
-	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03H\aR\n" +
-	"updateTime\x88\x01\x01\x12\x1b\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\bR\x05idNot\x88\x01\x01\x12\x13\n" +
-	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
-	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\tR\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\n" +
-	"R\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\vR\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\fR\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\rR\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x0eR\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x0fR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x10R\rupdateTimeLte\x88\x01\x01\x12%\n" +
-	"\x05limit\x18e \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x11R\x05limit\x88\x01\x01\x12$\n" +
-	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x12R\x06offset\x88\x01\x01\x126\n" +
-	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
-	"\x03_idB\x11\n" +
-	"\x0f_subscriptionIDB\r\n" +
-	"\v_featureKeyB\v\n" +
-	"\t_quantityB\x11\n" +
-	"\x0f_idempotencyKeyB\x11\n" +
-	"\x0f_remainingAfterB\r\n" +
-	"\v_createTimeB\r\n" +
-	"\v_updateTimeB\b\n" +
-	"\x06_idNotB\x0f\n" +
-	"\r_createTimeGtB\x10\n" +
-	"\x0e_createTimeGteB\x0f\n" +
-	"\r_createTimeLtB\x10\n" +
-	"\x0e_createTimeLteB\x0f\n" +
-	"\r_updateTimeGtB\x10\n" +
-	"\x0e_updateTimeGteB\x0f\n" +
-	"\r_updateTimeLtB\x10\n" +
-	"\x0e_updateTimeLteB\b\n" +
-	"\x06_limitB\t\n" +
-	"\a_offset\"\xb4\t\n" +
-	"\x16ListUsageRecordRequest\x12\x13\n" +
-	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12+\n" +
-	"\x0esubscriptionID\x18\x02 \x01(\tH\x01R\x0esubscriptionID\x88\x01\x01\x12#\n" +
-	"\n" +
-	"featureKey\x18\x03 \x01(\tH\x02R\n" +
-	"featureKey\x88\x01\x01\x12\x1f\n" +
-	"\bquantity\x18\x04 \x01(\x03H\x03R\bquantity\x88\x01\x01\x12+\n" +
-	"\x0eidempotencyKey\x18\x05 \x01(\tH\x04R\x0eidempotencyKey\x88\x01\x01\x12+\n" +
-	"\x0eremainingAfter\x18\x06 \x01(\x03H\x05R\x0eremainingAfter\x88\x01\x01\x12$\n" +
-	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\x06R\n" +
-	"createTime\x88\x01\x01\x12$\n" +
-	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03H\aR\n" +
-	"updateTime\x88\x01\x01\x12\x1b\n" +
-	"\btenantID\x18\xcd\x01 \x01(\tR\btenantID\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\bR\x05idNot\x88\x01\x01\x12\x13\n" +
-	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
-	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\tR\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\n" +
-	"R\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\vR\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\fR\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\rR\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x0eR\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x0fR\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x10R\rupdateTimeLte\x88\x01\x01\x12 \n" +
-	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x11R\x04page\x88\x01\x01\x12+\n" +
-	"\bpageSize\x18h \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x12R\bpageSize\x88\x01\x01\x126\n" +
-	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrderB\x05\n" +
-	"\x03_idB\x11\n" +
-	"\x0f_subscriptionIDB\r\n" +
-	"\v_featureKeyB\v\n" +
-	"\t_quantityB\x11\n" +
-	"\x0f_idempotencyKeyB\x11\n" +
-	"\x0f_remainingAfterB\r\n" +
-	"\v_createTimeB\r\n" +
-	"\v_updateTimeB\b\n" +
-	"\x06_idNotB\x0f\n" +
-	"\r_createTimeGtB\x10\n" +
-	"\x0e_createTimeGteB\x0f\n" +
-	"\r_createTimeLtB\x10\n" +
-	"\x0e_createTimeLteB\x0f\n" +
-	"\r_updateTimeGtB\x10\n" +
-	"\x0e_updateTimeGteB\x0f\n" +
-	"\r_updateTimeLtB\x10\n" +
-	"\x0e_updateTimeLteB\a\n" +
-	"\x05_pageB\v\n" +
-	"\t_pageSizeB\\\n" +
+	"\btenantID\x18\xcd\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\btenantIDB\\\n" +
 	"\x15api.base.subscriptionP\x01ZAgithub.com/zhixingdx/public/api/base/subscription/v1;subscriptionb\x06proto3"
 
 var (
@@ -4454,76 +4407,100 @@ func file_base_subscription_v1_auto_message_proto_rawDescGZIP() []byte {
 	return file_base_subscription_v1_auto_message_proto_rawDescData
 }
 
-var file_base_subscription_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 37)
+var file_base_subscription_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 49)
 var file_base_subscription_v1_auto_message_proto_goTypes = []any{
-	(*PlanDetailReply)(nil),          // 0: api.base.subscription.PlanDetailReply
-	(*PlanMultiReply)(nil),           // 1: api.base.subscription.PlanMultiReply
-	(*PlanListReply)(nil),            // 2: api.base.subscription.PlanListReply
-	(*OnePlanRequest)(nil),           // 3: api.base.subscription.OnePlanRequest
-	(*MultiPlanRequest)(nil),         // 4: api.base.subscription.MultiPlanRequest
-	(*AddPlanRequest)(nil),           // 5: api.base.subscription.AddPlanRequest
-	(*BatchAddPlanRequest)(nil),      // 6: api.base.subscription.BatchAddPlanRequest
-	(*EditPlanRequest)(nil),          // 7: api.base.subscription.EditPlanRequest
-	(*BatchEditPlanRequest)(nil),     // 8: api.base.subscription.BatchEditPlanRequest
-	(*QueryPlanRequest)(nil),         // 9: api.base.subscription.QueryPlanRequest
-	(*ListPlanRequest)(nil),          // 10: api.base.subscription.ListPlanRequest
-	(*QuotaDetailReply)(nil),         // 11: api.base.subscription.QuotaDetailReply
-	(*QuotaMultiReply)(nil),          // 12: api.base.subscription.QuotaMultiReply
-	(*QuotaListReply)(nil),           // 13: api.base.subscription.QuotaListReply
-	(*OneQuotaRequest)(nil),          // 14: api.base.subscription.OneQuotaRequest
-	(*MultiQuotaRequest)(nil),        // 15: api.base.subscription.MultiQuotaRequest
-	(*QueryQuotaRequest)(nil),        // 16: api.base.subscription.QueryQuotaRequest
-	(*ListQuotaRequest)(nil),         // 17: api.base.subscription.ListQuotaRequest
-	(*SubscriptionDetailReply)(nil),  // 18: api.base.subscription.SubscriptionDetailReply
-	(*SubscriptionMultiReply)(nil),   // 19: api.base.subscription.SubscriptionMultiReply
-	(*SubscriptionListReply)(nil),    // 20: api.base.subscription.SubscriptionListReply
-	(*OneSubscriptionRequest)(nil),   // 21: api.base.subscription.OneSubscriptionRequest
-	(*MultiSubscriptionRequest)(nil), // 22: api.base.subscription.MultiSubscriptionRequest
-	(*QuerySubscriptionRequest)(nil), // 23: api.base.subscription.QuerySubscriptionRequest
-	(*ListSubscriptionRequest)(nil),  // 24: api.base.subscription.ListSubscriptionRequest
-	(*UsageRecordDetailReply)(nil),   // 25: api.base.subscription.UsageRecordDetailReply
-	(*UsageRecordMultiReply)(nil),    // 26: api.base.subscription.UsageRecordMultiReply
-	(*UsageRecordListReply)(nil),     // 27: api.base.subscription.UsageRecordListReply
-	(*OneUsageRecordRequest)(nil),    // 28: api.base.subscription.OneUsageRecordRequest
-	(*MultiUsageRecordRequest)(nil),  // 29: api.base.subscription.MultiUsageRecordRequest
-	(*QueryUsageRecordRequest)(nil),  // 30: api.base.subscription.QueryUsageRecordRequest
-	(*ListUsageRecordRequest)(nil),   // 31: api.base.subscription.ListUsageRecordRequest
-	nil,                              // 32: api.base.subscription.PlanDetailReply.FeatureQuotasEntry
-	nil,                              // 33: api.base.subscription.AddPlanRequest.FeatureQuotasEntry
-	nil,                              // 34: api.base.subscription.EditPlanRequest.FeatureQuotasEntry
-	nil,                              // 35: api.base.subscription.QueryPlanRequest.FeatureQuotasEntry
-	nil,                              // 36: api.base.subscription.ListPlanRequest.FeatureQuotasEntry
-	(*v1.SortOrder)(nil),             // 37: api.apicommon.SortOrder
+	(*PlanDetailReply)(nil),                       // 0: api.base.subscription.PlanDetailReply
+	(*PlanMultiReply)(nil),                        // 1: api.base.subscription.PlanMultiReply
+	(*PlanRowsItem)(nil),                          // 2: api.base.subscription.PlanRowsItem
+	(*PlanRowsReply)(nil),                         // 3: api.base.subscription.PlanRowsReply
+	(*PlanListReply)(nil),                         // 4: api.base.subscription.PlanListReply
+	(*OnePlanRequest)(nil),                        // 5: api.base.subscription.OnePlanRequest
+	(*MultiPlanRequest)(nil),                      // 6: api.base.subscription.MultiPlanRequest
+	(*AddPlanRequest)(nil),                        // 7: api.base.subscription.AddPlanRequest
+	(*BatchAddPlanRequest)(nil),                   // 8: api.base.subscription.BatchAddPlanRequest
+	(*EditPlanRequest)(nil),                       // 9: api.base.subscription.EditPlanRequest
+	(*BatchEditPlanRequest)(nil),                  // 10: api.base.subscription.BatchEditPlanRequest
+	(*QueryPlanRequest)(nil),                      // 11: api.base.subscription.QueryPlanRequest
+	(*ListPlanRequest)(nil),                       // 12: api.base.subscription.ListPlanRequest
+	(*PlanRealmDetailReply)(nil),                  // 13: api.base.subscription.PlanRealmDetailReply
+	(*PlanRealmMultiReply)(nil),                   // 14: api.base.subscription.PlanRealmMultiReply
+	(*PlanRealmListReply)(nil),                    // 15: api.base.subscription.PlanRealmListReply
+	(*OnePlanRealmRequest)(nil),                   // 16: api.base.subscription.OnePlanRealmRequest
+	(*MultiPlanRealmRequest)(nil),                 // 17: api.base.subscription.MultiPlanRealmRequest
+	(*SubscriptionDetailReply)(nil),               // 18: api.base.subscription.SubscriptionDetailReply
+	(*SubscriptionMultiReply)(nil),                // 19: api.base.subscription.SubscriptionMultiReply
+	(*SubscriptionListReply)(nil),                 // 20: api.base.subscription.SubscriptionListReply
+	(*OneSubscriptionRequest)(nil),                // 21: api.base.subscription.OneSubscriptionRequest
+	(*MultiSubscriptionRequest)(nil),              // 22: api.base.subscription.MultiSubscriptionRequest
+	(*QuerySubscriptionRequest)(nil),              // 23: api.base.subscription.QuerySubscriptionRequest
+	(*ListSubscriptionRequest)(nil),               // 24: api.base.subscription.ListSubscriptionRequest
+	(*SubscriptionChangeDetailReply)(nil),         // 25: api.base.subscription.SubscriptionChangeDetailReply
+	(*SubscriptionChangeMultiReply)(nil),          // 26: api.base.subscription.SubscriptionChangeMultiReply
+	(*SubscriptionChangeListReply)(nil),           // 27: api.base.subscription.SubscriptionChangeListReply
+	(*OneSubscriptionChangeRequest)(nil),          // 28: api.base.subscription.OneSubscriptionChangeRequest
+	(*MultiSubscriptionChangeRequest)(nil),        // 29: api.base.subscription.MultiSubscriptionChangeRequest
+	(*TenantSubscriptionAccountDetailReply)(nil),  // 30: api.base.subscription.TenantSubscriptionAccountDetailReply
+	(*TenantSubscriptionAccountMultiReply)(nil),   // 31: api.base.subscription.TenantSubscriptionAccountMultiReply
+	(*TenantSubscriptionAccountListReply)(nil),    // 32: api.base.subscription.TenantSubscriptionAccountListReply
+	(*OneTenantSubscriptionAccountRequest)(nil),   // 33: api.base.subscription.OneTenantSubscriptionAccountRequest
+	(*MultiTenantSubscriptionAccountRequest)(nil), // 34: api.base.subscription.MultiTenantSubscriptionAccountRequest
+	nil,                      // 35: api.base.subscription.PlanDetailReply.NameI18nEntry
+	nil,                      // 36: api.base.subscription.PlanDetailReply.RemarkI18nEntry
+	nil,                      // 37: api.base.subscription.PlanRowsItem.NameI18nEntry
+	nil,                      // 38: api.base.subscription.PlanRowsItem.RemarkI18nEntry
+	nil,                      // 39: api.base.subscription.AddPlanRequest.NameI18nEntry
+	nil,                      // 40: api.base.subscription.AddPlanRequest.RemarkI18nEntry
+	nil,                      // 41: api.base.subscription.EditPlanRequest.NameI18nEntry
+	nil,                      // 42: api.base.subscription.EditPlanRequest.RemarkI18nEntry
+	nil,                      // 43: api.base.subscription.QueryPlanRequest.NameI18nEntry
+	nil,                      // 44: api.base.subscription.QueryPlanRequest.NameI18nLikeEntry
+	nil,                      // 45: api.base.subscription.ListPlanRequest.NameI18nEntry
+	nil,                      // 46: api.base.subscription.ListPlanRequest.NameI18nLikeEntry
+	nil,                      // 47: api.base.subscription.SubscriptionDetailReply.PublicNoteI18nEntry
+	nil,                      // 48: api.base.subscription.SubscriptionChangeDetailReply.PublicNoteI18nEntry
+	(*ProductAllowance)(nil), // 49: api.base.subscription.ProductAllowance
+	(*v1.SortOrder)(nil),     // 50: api.apicommon.SortOrder
 }
 var file_base_subscription_v1_auto_message_proto_depIdxs = []int32{
-	32, // 0: api.base.subscription.PlanDetailReply.featureQuotas:type_name -> api.base.subscription.PlanDetailReply.FeatureQuotasEntry
-	0,  // 1: api.base.subscription.PlanMultiReply.data:type_name -> api.base.subscription.PlanDetailReply
-	0,  // 2: api.base.subscription.PlanListReply.data:type_name -> api.base.subscription.PlanDetailReply
-	33, // 3: api.base.subscription.AddPlanRequest.featureQuotas:type_name -> api.base.subscription.AddPlanRequest.FeatureQuotasEntry
-	5,  // 4: api.base.subscription.BatchAddPlanRequest.data:type_name -> api.base.subscription.AddPlanRequest
-	34, // 5: api.base.subscription.EditPlanRequest.featureQuotas:type_name -> api.base.subscription.EditPlanRequest.FeatureQuotasEntry
-	7,  // 6: api.base.subscription.BatchEditPlanRequest.data:type_name -> api.base.subscription.EditPlanRequest
-	35, // 7: api.base.subscription.QueryPlanRequest.featureQuotas:type_name -> api.base.subscription.QueryPlanRequest.FeatureQuotasEntry
-	37, // 8: api.base.subscription.QueryPlanRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	36, // 9: api.base.subscription.ListPlanRequest.featureQuotas:type_name -> api.base.subscription.ListPlanRequest.FeatureQuotasEntry
-	37, // 10: api.base.subscription.ListPlanRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	11, // 11: api.base.subscription.QuotaMultiReply.data:type_name -> api.base.subscription.QuotaDetailReply
-	11, // 12: api.base.subscription.QuotaListReply.data:type_name -> api.base.subscription.QuotaDetailReply
-	37, // 13: api.base.subscription.QueryQuotaRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	37, // 14: api.base.subscription.ListQuotaRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	18, // 15: api.base.subscription.SubscriptionMultiReply.data:type_name -> api.base.subscription.SubscriptionDetailReply
-	18, // 16: api.base.subscription.SubscriptionListReply.data:type_name -> api.base.subscription.SubscriptionDetailReply
-	37, // 17: api.base.subscription.QuerySubscriptionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	37, // 18: api.base.subscription.ListSubscriptionRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	25, // 19: api.base.subscription.UsageRecordMultiReply.data:type_name -> api.base.subscription.UsageRecordDetailReply
-	25, // 20: api.base.subscription.UsageRecordListReply.data:type_name -> api.base.subscription.UsageRecordDetailReply
-	37, // 21: api.base.subscription.QueryUsageRecordRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	37, // 22: api.base.subscription.ListUsageRecordRequest.sortOrder:type_name -> api.apicommon.SortOrder
-	23, // [23:23] is the sub-list for method output_type
-	23, // [23:23] is the sub-list for method input_type
-	23, // [23:23] is the sub-list for extension type_name
-	23, // [23:23] is the sub-list for extension extendee
-	0,  // [0:23] is the sub-list for field type_name
+	49, // 0: api.base.subscription.PlanDetailReply.productAllowances:type_name -> api.base.subscription.ProductAllowance
+	35, // 1: api.base.subscription.PlanDetailReply.nameI18n:type_name -> api.base.subscription.PlanDetailReply.NameI18nEntry
+	36, // 2: api.base.subscription.PlanDetailReply.remarkI18n:type_name -> api.base.subscription.PlanDetailReply.RemarkI18nEntry
+	0,  // 3: api.base.subscription.PlanMultiReply.data:type_name -> api.base.subscription.PlanDetailReply
+	37, // 4: api.base.subscription.PlanRowsItem.nameI18n:type_name -> api.base.subscription.PlanRowsItem.NameI18nEntry
+	38, // 5: api.base.subscription.PlanRowsItem.remarkI18n:type_name -> api.base.subscription.PlanRowsItem.RemarkI18nEntry
+	2,  // 6: api.base.subscription.PlanRowsReply.data:type_name -> api.base.subscription.PlanRowsItem
+	2,  // 7: api.base.subscription.PlanListReply.data:type_name -> api.base.subscription.PlanRowsItem
+	49, // 8: api.base.subscription.AddPlanRequest.productAllowances:type_name -> api.base.subscription.ProductAllowance
+	39, // 9: api.base.subscription.AddPlanRequest.nameI18n:type_name -> api.base.subscription.AddPlanRequest.NameI18nEntry
+	40, // 10: api.base.subscription.AddPlanRequest.remarkI18n:type_name -> api.base.subscription.AddPlanRequest.RemarkI18nEntry
+	7,  // 11: api.base.subscription.BatchAddPlanRequest.data:type_name -> api.base.subscription.AddPlanRequest
+	49, // 12: api.base.subscription.EditPlanRequest.productAllowances:type_name -> api.base.subscription.ProductAllowance
+	41, // 13: api.base.subscription.EditPlanRequest.nameI18n:type_name -> api.base.subscription.EditPlanRequest.NameI18nEntry
+	42, // 14: api.base.subscription.EditPlanRequest.remarkI18n:type_name -> api.base.subscription.EditPlanRequest.RemarkI18nEntry
+	9,  // 15: api.base.subscription.BatchEditPlanRequest.data:type_name -> api.base.subscription.EditPlanRequest
+	43, // 16: api.base.subscription.QueryPlanRequest.nameI18n:type_name -> api.base.subscription.QueryPlanRequest.NameI18nEntry
+	44, // 17: api.base.subscription.QueryPlanRequest.nameI18nLike:type_name -> api.base.subscription.QueryPlanRequest.NameI18nLikeEntry
+	50, // 18: api.base.subscription.QueryPlanRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	45, // 19: api.base.subscription.ListPlanRequest.nameI18n:type_name -> api.base.subscription.ListPlanRequest.NameI18nEntry
+	46, // 20: api.base.subscription.ListPlanRequest.nameI18nLike:type_name -> api.base.subscription.ListPlanRequest.NameI18nLikeEntry
+	50, // 21: api.base.subscription.ListPlanRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	13, // 22: api.base.subscription.PlanRealmMultiReply.data:type_name -> api.base.subscription.PlanRealmDetailReply
+	13, // 23: api.base.subscription.PlanRealmListReply.data:type_name -> api.base.subscription.PlanRealmDetailReply
+	47, // 24: api.base.subscription.SubscriptionDetailReply.publicNoteI18n:type_name -> api.base.subscription.SubscriptionDetailReply.PublicNoteI18nEntry
+	18, // 25: api.base.subscription.SubscriptionMultiReply.data:type_name -> api.base.subscription.SubscriptionDetailReply
+	18, // 26: api.base.subscription.SubscriptionListReply.data:type_name -> api.base.subscription.SubscriptionDetailReply
+	50, // 27: api.base.subscription.QuerySubscriptionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	50, // 28: api.base.subscription.ListSubscriptionRequest.sortOrder:type_name -> api.apicommon.SortOrder
+	48, // 29: api.base.subscription.SubscriptionChangeDetailReply.publicNoteI18n:type_name -> api.base.subscription.SubscriptionChangeDetailReply.PublicNoteI18nEntry
+	25, // 30: api.base.subscription.SubscriptionChangeMultiReply.data:type_name -> api.base.subscription.SubscriptionChangeDetailReply
+	25, // 31: api.base.subscription.SubscriptionChangeListReply.data:type_name -> api.base.subscription.SubscriptionChangeDetailReply
+	30, // 32: api.base.subscription.TenantSubscriptionAccountMultiReply.data:type_name -> api.base.subscription.TenantSubscriptionAccountDetailReply
+	30, // 33: api.base.subscription.TenantSubscriptionAccountListReply.data:type_name -> api.base.subscription.TenantSubscriptionAccountDetailReply
+	34, // [34:34] is the sub-list for method output_type
+	34, // [34:34] is the sub-list for method input_type
+	34, // [34:34] is the sub-list for extension type_name
+	34, // [34:34] is the sub-list for extension extendee
+	0,  // [0:34] is the sub-list for field type_name
 }
 
 func init() { file_base_subscription_v1_auto_message_proto_init() }
@@ -4531,24 +4508,24 @@ func file_base_subscription_v1_auto_message_proto_init() {
 	if File_base_subscription_v1_auto_message_proto != nil {
 		return
 	}
+	file_base_subscription_v1_plus_message_proto_init()
 	file_base_subscription_v1_auto_message_proto_msgTypes[0].OneofWrappers = []any{}
-	file_base_subscription_v1_auto_message_proto_msgTypes[5].OneofWrappers = []any{}
+	file_base_subscription_v1_auto_message_proto_msgTypes[2].OneofWrappers = []any{}
 	file_base_subscription_v1_auto_message_proto_msgTypes[7].OneofWrappers = []any{}
 	file_base_subscription_v1_auto_message_proto_msgTypes[9].OneofWrappers = []any{}
-	file_base_subscription_v1_auto_message_proto_msgTypes[10].OneofWrappers = []any{}
-	file_base_subscription_v1_auto_message_proto_msgTypes[16].OneofWrappers = []any{}
-	file_base_subscription_v1_auto_message_proto_msgTypes[17].OneofWrappers = []any{}
+	file_base_subscription_v1_auto_message_proto_msgTypes[11].OneofWrappers = []any{}
+	file_base_subscription_v1_auto_message_proto_msgTypes[12].OneofWrappers = []any{}
+	file_base_subscription_v1_auto_message_proto_msgTypes[18].OneofWrappers = []any{}
 	file_base_subscription_v1_auto_message_proto_msgTypes[23].OneofWrappers = []any{}
 	file_base_subscription_v1_auto_message_proto_msgTypes[24].OneofWrappers = []any{}
-	file_base_subscription_v1_auto_message_proto_msgTypes[30].OneofWrappers = []any{}
-	file_base_subscription_v1_auto_message_proto_msgTypes[31].OneofWrappers = []any{}
+	file_base_subscription_v1_auto_message_proto_msgTypes[25].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_subscription_v1_auto_message_proto_rawDesc), len(file_base_subscription_v1_auto_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   37,
+			NumMessages:   49,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

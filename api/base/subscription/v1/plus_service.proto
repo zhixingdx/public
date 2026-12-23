@@ -4,22 +4,54 @@ option go_package = "github.com/zhixingdx/public/api/base/subscription/v1;subscr
 option java_multiple_files = true;
 option java_package = "api.base.subscription";
 
-import "apicommon/v1/common.proto";
 import "base/subscription/v1/auto_message.proto";
 import "base/subscription/v1/plus_message.proto";
 import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
 
 service BaseSubscriptionManagePlus {
-  // 按上架套餐在一个事务内创建订阅和配额快照。
-  rpc Open(OpenRequest) returns (SubscriptionDetailReply) {
-    option (google.api.http) = {post: "/api/base/subscription/manage/subscription/open", body: "*"};
+  // 授予选择器使用，按单位所属渠道、类型及启用状态筛选。
+  rpc ListApplicablePlans(ListApplicablePlansRequest) returns (PlanListReply) {
+    option (google.api.http) = {post: "/api/base/subscription/manage/plan/applicable", body: "*"};
   }
-  // 取消保留订阅、配额和用量凭证。
-  rpc Cancel(OneSubscriptionRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {post: "/api/base/subscription/manage/subscription/cancel", body: "*"};
+  // 单位曾获授的资源包和当前状态。
+  rpc ListResourcePacks(ListResourcePacksRequest) returns (ResourcePackSummariesReply) {
+    option (google.api.http) = {post: "/api/base/subscription/manage/term/resourcePacks", body: "*"};
   }
-  // 调整订阅配额上限。
-  rpc SetQuotaLimit(SetQuotaLimitRequest) returns (api.apicommon.Bool) {
-    option (google.api.http) = {post: "/api/base/subscription/manage/quota/setLimit", body: "*"};
+  // 平台可配置的产品计量指标。
+  rpc ListMetrics(google.protobuf.Empty) returns (ProductMetricsReply) {
+    option (google.api.http) = {get: "/api/base/subscription/manage/plan/metrics"};
+  }
+  // 模拟变更，不落库、不占用命令号。
+  rpc PreviewTerm(ChangeTermRequest) returns (ChangeTermReply) {
+    option (google.api.http) = {post: "/api/base/subscription/manage/term/preview", body: "*"};
+  }
+  // 按命令号幂等提交，需核对预览时的状态与修订。
+  rpc ApplyTerm(ChangeTermRequest) returns (ChangeTermReply) {
+    option (google.api.http) = {post: "/api/base/subscription/manage/term/apply", body: "*"};
+  }
+  // 查看目标单位当前及下期完整套餐额度。
+  rpc DetailTerm(DetailTermRequest) returns (TermStatus) {
+    option (google.api.http) = {post: "/api/base/subscription/manage/term/detail", body: "*"};
+  }
+  // 查看目标单位一笔变更的完整快照。
+  rpc DetailTermChange(DetailTermChangeRequest) returns (TermChangeRecord) {
+    option (google.api.http) = {post: "/api/base/subscription/manage/term/changeDetail", body: "*"};
+  }
+  // 查看目标单位一笔资源包授予的完整额度。
+  rpc DetailResourcePack(DetailResourcePackRequest) returns (ResourcePack) {
+    option (google.api.http) = {post: "/api/base/subscription/manage/term/resourcePackDetail", body: "*"};
+  }
+  // 为平台单位列表按页补充服务期限。
+  rpc BatchGetTerms(BatchGetTermsRequest) returns (TermsReply) {
+    option (google.api.http) = {post: "/api/base/subscription/manage/term/batchGet", body: "*"};
+  }
+  // 按单位、实时状态及临期条件查询。
+  rpc ListTerms(ListTermsRequest) returns (TermsReply) {
+    option (google.api.http) = {post: "/api/base/subscription/manage/term/list", body: "*"};
+  }
+  // 当前单位的变更证据，不返回幂等键与请求摘要。
+  rpc ListTermChanges(ListTermChangesRequest) returns (TermChangesReply) {
+    option (google.api.http) = {post: "/api/base/subscription/manage/term/changes", body: "*"};
   }
 }

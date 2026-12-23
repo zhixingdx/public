@@ -19,19 +19,6 @@ service BaseSubscriptionPortal {
     option (google.api.http) = {get: "/api/base/subscription/portal/health"};
   }
 
-  // 获取订阅配额详情
-  rpc DetailQuota(OneQuotaPortalRequest) returns (QuotaPortalDetailReply) {
-    option (google.api.http) = {get: "/api/base/subscription/portal/quota/detail"};
-  }
-
-  // 获取订阅配额列表
-  rpc ListQuota(ListQuotaPortalRequest) returns (QuotaPortalListReply) {
-    option (google.api.http) = {
-      post: "/api/base/subscription/portal/quota/list"
-      body: "*"
-    };
-  }
-
   // 获取租户订阅详情
   rpc DetailSubscription(OneSubscriptionPortalRequest) returns (SubscriptionPortalDetailReply) {
     option (google.api.http) = {get: "/api/base/subscription/portal/subscription/detail"};

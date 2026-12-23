@@ -21,20 +21,23 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	BaseTenantManagePlus_GetManagedSite_FullMethodName             = "/api.base.tenant.BaseTenantManagePlus/GetManagedSite"
-	BaseTenantManagePlus_EditManagedSite_FullMethodName            = "/api.base.tenant.BaseTenantManagePlus/EditManagedSite"
-	BaseTenantManagePlus_EnsureInitTenant_FullMethodName           = "/api.base.tenant.BaseTenantManagePlus/EnsureInitTenant"
-	BaseTenantManagePlus_ListJoinOpenings_FullMethodName           = "/api.base.tenant.BaseTenantManagePlus/ListJoinOpenings"
-	BaseTenantManagePlus_ConfirmJoinOpening_FullMethodName         = "/api.base.tenant.BaseTenantManagePlus/ConfirmJoinOpening"
-	BaseTenantManagePlus_FailJoinOpening_FullMethodName            = "/api.base.tenant.BaseTenantManagePlus/FailJoinOpening"
-	BaseTenantManagePlus_ListActiveTenants_FullMethodName          = "/api.base.tenant.BaseTenantManagePlus/ListActiveTenants"
-	BaseTenantManagePlus_ResolveTenantRealm_FullMethodName         = "/api.base.tenant.BaseTenantManagePlus/ResolveTenantRealm"
-	BaseTenantManagePlus_GetKindsMap_FullMethodName                = "/api.base.tenant.BaseTenantManagePlus/GetKindsMap"
-	BaseTenantManagePlus_ApproveJoin_FullMethodName                = "/api.base.tenant.BaseTenantManagePlus/ApproveJoin"
-	BaseTenantManagePlus_RetryJoinOpening_FullMethodName           = "/api.base.tenant.BaseTenantManagePlus/RetryJoinOpening"
-	BaseTenantManagePlus_CancelJoinOpening_FullMethodName          = "/api.base.tenant.BaseTenantManagePlus/CancelJoinOpening"
-	BaseTenantManagePlus_GetSelectableParentTenants_FullMethodName = "/api.base.tenant.BaseTenantManagePlus/GetSelectableParentTenants"
-	BaseTenantManagePlus_GetSupplierOptions_FullMethodName         = "/api.base.tenant.BaseTenantManagePlus/GetSupplierOptions"
+	BaseTenantManagePlus_GetManagedSite_FullMethodName                  = "/api.base.tenant.BaseTenantManagePlus/GetManagedSite"
+	BaseTenantManagePlus_EditManagedSite_FullMethodName                 = "/api.base.tenant.BaseTenantManagePlus/EditManagedSite"
+	BaseTenantManagePlus_EnsureInitTenant_FullMethodName                = "/api.base.tenant.BaseTenantManagePlus/EnsureInitTenant"
+	BaseTenantManagePlus_ListJoinOpenings_FullMethodName                = "/api.base.tenant.BaseTenantManagePlus/ListJoinOpenings"
+	BaseTenantManagePlus_ConfirmJoinOpening_FullMethodName              = "/api.base.tenant.BaseTenantManagePlus/ConfirmJoinOpening"
+	BaseTenantManagePlus_FailJoinOpening_FullMethodName                 = "/api.base.tenant.BaseTenantManagePlus/FailJoinOpening"
+	BaseTenantManagePlus_ListActiveTenants_FullMethodName               = "/api.base.tenant.BaseTenantManagePlus/ListActiveTenants"
+	BaseTenantManagePlus_ResolveTenantRealm_FullMethodName              = "/api.base.tenant.BaseTenantManagePlus/ResolveTenantRealm"
+	BaseTenantManagePlus_CheckSubscriptionTenant_FullMethodName         = "/api.base.tenant.BaseTenantManagePlus/CheckSubscriptionTenant"
+	BaseTenantManagePlus_CheckSubscriptionRealms_FullMethodName         = "/api.base.tenant.BaseTenantManagePlus/CheckSubscriptionRealms"
+	BaseTenantManagePlus_ListOfficialSubscriptionTenants_FullMethodName = "/api.base.tenant.BaseTenantManagePlus/ListOfficialSubscriptionTenants"
+	BaseTenantManagePlus_GetKindsMap_FullMethodName                     = "/api.base.tenant.BaseTenantManagePlus/GetKindsMap"
+	BaseTenantManagePlus_ApproveJoin_FullMethodName                     = "/api.base.tenant.BaseTenantManagePlus/ApproveJoin"
+	BaseTenantManagePlus_RetryJoinOpening_FullMethodName                = "/api.base.tenant.BaseTenantManagePlus/RetryJoinOpening"
+	BaseTenantManagePlus_CancelJoinOpening_FullMethodName               = "/api.base.tenant.BaseTenantManagePlus/CancelJoinOpening"
+	BaseTenantManagePlus_GetSelectableParentTenants_FullMethodName      = "/api.base.tenant.BaseTenantManagePlus/GetSelectableParentTenants"
+	BaseTenantManagePlus_GetSupplierOptions_FullMethodName              = "/api.base.tenant.BaseTenantManagePlus/GetSupplierOptions"
 )
 
 // BaseTenantManagePlusClient is the client API for BaseTenantManagePlus service.
@@ -57,6 +60,12 @@ type BaseTenantManagePlusClient interface {
 	ListActiveTenants(ctx context.Context, in *ActiveTenantPageRequest, opts ...grpc.CallOption) (*ActiveTenantPage, error)
 	// [仅内部 gRPC] 按租户 ID 解析权威 Realm，不依赖调用方 Realm metadata
 	ResolveTenantRealm(ctx context.Context, in *OneTenantRequest, opts ...grpc.CallOption) (*v1.Str, error)
+	// [仅内部 gRPC] 仅供 base-subscription 核对单位存在性、官方身份和可用渠道。
+	CheckSubscriptionTenant(ctx context.Context, in *OneTenantRequest, opts ...grpc.CallOption) (*SubscriptionTenantReply, error)
+	// [仅内部 gRPC] 仅供 base-subscription 创建、调整适用范围前批量确认渠道存在。
+	CheckSubscriptionRealms(ctx context.Context, in *CheckSubscriptionRealmsRequest, opts ...grpc.CallOption) (*v1.Bool, error)
+	// [仅内部 gRPC] 仅供 base-subscription 在单位批量查询和按期限筛选时确认官方身份。
+	ListOfficialSubscriptionTenants(ctx context.Context, in *ListOfficialSubscriptionTenantsRequest, opts ...grpc.CallOption) (*ListOfficialSubscriptionTenantsReply, error)
 	// [免权限] 获取租户类型
 	GetKindsMap(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.StrMap, error)
 	// 审批租户注册
@@ -159,6 +168,36 @@ func (c *baseTenantManagePlusClient) ResolveTenantRealm(ctx context.Context, in 
 	return out, nil
 }
 
+func (c *baseTenantManagePlusClient) CheckSubscriptionTenant(ctx context.Context, in *OneTenantRequest, opts ...grpc.CallOption) (*SubscriptionTenantReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SubscriptionTenantReply)
+	err := c.cc.Invoke(ctx, BaseTenantManagePlus_CheckSubscriptionTenant_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseTenantManagePlusClient) CheckSubscriptionRealms(ctx context.Context, in *CheckSubscriptionRealmsRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.Bool)
+	err := c.cc.Invoke(ctx, BaseTenantManagePlus_CheckSubscriptionRealms_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseTenantManagePlusClient) ListOfficialSubscriptionTenants(ctx context.Context, in *ListOfficialSubscriptionTenantsRequest, opts ...grpc.CallOption) (*ListOfficialSubscriptionTenantsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListOfficialSubscriptionTenantsReply)
+	err := c.cc.Invoke(ctx, BaseTenantManagePlus_ListOfficialSubscriptionTenants_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *baseTenantManagePlusClient) GetKindsMap(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.StrMap, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.StrMap)
@@ -239,6 +278,12 @@ type BaseTenantManagePlusServer interface {
 	ListActiveTenants(context.Context, *ActiveTenantPageRequest) (*ActiveTenantPage, error)
 	// [仅内部 gRPC] 按租户 ID 解析权威 Realm，不依赖调用方 Realm metadata
 	ResolveTenantRealm(context.Context, *OneTenantRequest) (*v1.Str, error)
+	// [仅内部 gRPC] 仅供 base-subscription 核对单位存在性、官方身份和可用渠道。
+	CheckSubscriptionTenant(context.Context, *OneTenantRequest) (*SubscriptionTenantReply, error)
+	// [仅内部 gRPC] 仅供 base-subscription 创建、调整适用范围前批量确认渠道存在。
+	CheckSubscriptionRealms(context.Context, *CheckSubscriptionRealmsRequest) (*v1.Bool, error)
+	// [仅内部 gRPC] 仅供 base-subscription 在单位批量查询和按期限筛选时确认官方身份。
+	ListOfficialSubscriptionTenants(context.Context, *ListOfficialSubscriptionTenantsRequest) (*ListOfficialSubscriptionTenantsReply, error)
 	// [免权限] 获取租户类型
 	GetKindsMap(context.Context, *emptypb.Empty) (*v1.StrMap, error)
 	// 审批租户注册
@@ -284,6 +329,15 @@ func (UnimplementedBaseTenantManagePlusServer) ListActiveTenants(context.Context
 }
 func (UnimplementedBaseTenantManagePlusServer) ResolveTenantRealm(context.Context, *OneTenantRequest) (*v1.Str, error) {
 	return nil, status.Error(codes.Unimplemented, "method ResolveTenantRealm not implemented")
+}
+func (UnimplementedBaseTenantManagePlusServer) CheckSubscriptionTenant(context.Context, *OneTenantRequest) (*SubscriptionTenantReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method CheckSubscriptionTenant not implemented")
+}
+func (UnimplementedBaseTenantManagePlusServer) CheckSubscriptionRealms(context.Context, *CheckSubscriptionRealmsRequest) (*v1.Bool, error) {
+	return nil, status.Error(codes.Unimplemented, "method CheckSubscriptionRealms not implemented")
+}
+func (UnimplementedBaseTenantManagePlusServer) ListOfficialSubscriptionTenants(context.Context, *ListOfficialSubscriptionTenantsRequest) (*ListOfficialSubscriptionTenantsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListOfficialSubscriptionTenants not implemented")
 }
 func (UnimplementedBaseTenantManagePlusServer) GetKindsMap(context.Context, *emptypb.Empty) (*v1.StrMap, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetKindsMap not implemented")
@@ -468,6 +522,60 @@ func _BaseTenantManagePlus_ResolveTenantRealm_Handler(srv interface{}, ctx conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseTenantManagePlus_CheckSubscriptionTenant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OneTenantRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseTenantManagePlusServer).CheckSubscriptionTenant(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseTenantManagePlus_CheckSubscriptionTenant_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseTenantManagePlusServer).CheckSubscriptionTenant(ctx, req.(*OneTenantRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseTenantManagePlus_CheckSubscriptionRealms_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CheckSubscriptionRealmsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseTenantManagePlusServer).CheckSubscriptionRealms(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseTenantManagePlus_CheckSubscriptionRealms_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseTenantManagePlusServer).CheckSubscriptionRealms(ctx, req.(*CheckSubscriptionRealmsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseTenantManagePlus_ListOfficialSubscriptionTenants_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListOfficialSubscriptionTenantsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseTenantManagePlusServer).ListOfficialSubscriptionTenants(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseTenantManagePlus_ListOfficialSubscriptionTenants_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseTenantManagePlusServer).ListOfficialSubscriptionTenants(ctx, req.(*ListOfficialSubscriptionTenantsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BaseTenantManagePlus_GetKindsMap_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(emptypb.Empty)
 	if err := dec(in); err != nil {
@@ -614,6 +722,18 @@ var BaseTenantManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ResolveTenantRealm",
 			Handler:    _BaseTenantManagePlus_ResolveTenantRealm_Handler,
+		},
+		{
+			MethodName: "CheckSubscriptionTenant",
+			Handler:    _BaseTenantManagePlus_CheckSubscriptionTenant_Handler,
+		},
+		{
+			MethodName: "CheckSubscriptionRealms",
+			Handler:    _BaseTenantManagePlus_CheckSubscriptionRealms_Handler,
+		},
+		{
+			MethodName: "ListOfficialSubscriptionTenants",
+			Handler:    _BaseTenantManagePlus_ListOfficialSubscriptionTenants_Handler,
 		},
 		{
 			MethodName: "GetKindsMap",

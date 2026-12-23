@@ -4,6 +4,8 @@
 
 全部实例的配置见[完整 values 示例](../examples/base-values.yaml)。通过 `helm get values base -n dev-base` 可回读集群当前的环境参数。
 
+服务容器默认请求 `25m` CPU 和 `64Mi` 内存。通过 `resources.requests` 统一调整，或在 `services.<服务>.resources.requests` 和 `platformIAM.resources.requests` 按字段覆盖，未指定的字段沿用全局值。`wait-dependencies` 初始化容器固定请求 `5m` CPU 和 `8Mi` 内存。服务 Deployment 只渲染 `requests`，即使 values 中提供了 `limits` 也会忽略。
+
 审批访问工作流须用统一 mTLS。见[主端口与混合环境部署示例](../examples/approval/README.md)。混合环境先限制工作流 Pod 的入站端口，再启用审批专用监听。
 
 ## 安装和升级
@@ -11,6 +13,9 @@
 环境 values 示例只启用审计服务。
 
 ```yaml
+# 此示例没有部署订阅服务，明确关闭审计 Portal 的租户有效期校验。
+tenantValidity:
+  disabled: true
 shared:
   mysql: mysql.example.internal:3306
   auditProject: example-dev
@@ -35,7 +40,7 @@ kubectl -n dev-base logs deploy/base-audit -c wait-dependencies
 | Secret（在 release 命名空间） | 内容与使用方 |
 | --- | --- |
 | `base-<服务>-runtime` | `config.yaml` 是服务最后加载的 YAML，包含该服务专用 MySQL DSN、服务密钥及其需要的 Redis、存储等凭据。可通过 `services.<服务>.existingSecret` 指定名称。 |
-| `platform-base-iam-runtime` | 平台 IAM 专用库和密钥。通过 `platformIAM.enabled` 启用。租户 IAM 使用 `base-iam-runtime`。 |
+| `platform-base-iam-runtime` | 平台 IAM 专用库和密钥。通过 `platformIAM.enabled` 启用。Chart 合并后强制设置平台实例 `tenantValidity.disabled: true`，请勿在最后加载的运行 Secret 中覆盖。租户 IAM 使用 `base-iam-runtime`。 |
 | `base-audit-client` | 供审计服务向 Collector 投递的 `ca.crt`、`tls.crt` 和 `tls.key`。项目及目的地必须匹配 Collector。跨命名空间部署时，由环境的凭据分发流程同步客户端 Secret 的续期，并滚动重启审计服务。 |
 | `base-route-admin` | 路由 Job 从 `admin` 键读取 APISIX 凭据。凭据保存在当前命名空间，业务容器没有挂载。 |
 
@@ -47,6 +52,14 @@ MySQL 管理员在安装前给每个服务创建独立数据库和同名账号�
 
 例如 `artifact` 等待 `audit`，`static` 再等待 `artifact`。平台 IAM 等待 tenant、user、safe 和 audit，租户 IAM 再等待平台 IAM 和 safe。鉴权回调等运行期调用保留为普通服务地址，避免形成相互等待。TCP 连通只证明有监听端口，数据库授权、存储凭据、Temporal 命名空间及各业务专属配置仍需分别就绪。
 
+## 租户有效期
+
+Base 和 Shared 使用[相同的环境参数](../README.md#租户有效期)。[服务目录](catalog.yaml)仅标记在代码中接入中间件的服务。默认使用本地缓存，平台 IAM、平台管理接口和整个租户服务不检查订阅。员工审计查询仍受期限控制，审计服务不会在启动时等待订阅服务。启用任何接入服务时需同时启用 `services.subscription.enabled`、提供已部署的订阅地址，或明确关闭校验。订阅核验发生在业务请求中，不进入初始化等待列表，避免审计、租户目录和订阅服务相互等待。
+
+- 使用同一 release 时，地址自动取 `base-subscription.<当前命名空间>.svc.<clusterDomain>:10011`。独立部署时使用 `subscriptionAddress`，未设置时也可使用已有的 `shared.services.base-subscription` 地址。
+- [默认授权清单](values.yaml)位于 `services.subscription.config.tenantValidity.allowedIssuers`，仅供订阅服务使用。可按实际业务覆盖整个列表。Chart 根据其中的 `shared-*` 服务名生成限定来源命名空间和工作负载的入站规则，仅开放 TCP 10011。来源命名空间默认为 `<环境>-shared`，可通过 `sharedNamespace` 指定。关闭核验端或清单中没有 Shared 调用方时不会生成这条规则。运行 Secret 不要覆盖清单，以免与网络策略不一致。
+- JWT 模式只给 `base-subscription-runtime` 提供 `signer.pem`，业务服务的运行 Secret 只提供 `verifier.pem`。订阅服务读取 `tenantValidity.key` 即可签发，签发端无需配置 `mode`。仅部分调用方启用 JWT 时，在订阅服务运行 Secret 的 `config.yaml` 中指定 `tenantValidity.key: file:///run/base-secret/signer.pem`。
+
 ## 公共配置和服务覆盖
 
 - `shared` 集中配置环境内共用的 OTLP、Collector、MySQL、Redis、Temporal、OpenSearch 和 S3 地址。`services.<服务>.shared` 可覆盖其中的值，例如租户 IAM 独用 Redis。Temporal 命名空间、Redis 前缀和搜索前缀默认包含 Helm 命名空间。请为不同环境分配不同的数据库、存储桶、Temporal 命名空间和审计项目。Redis 的独立数据库或实例应按业务的隔离需求配置。
@@ -54,7 +67,7 @@ MySQL 管理员在安装前给每个服务创建独立数据库和同名账号�
 - `services.<服务>.secretMounts` 接受“目录名 → Secret 名”的映射，挂载在 `/run/<目录名>`。`env` 支持原生 Kubernetes env 列表。user、tenant 和两个 IAM 需要在各自运行 Secret 中提供 `fields.json`，user 和 IAM 还需要 `password.pem`。
 - 部分服务在启动时检查审计事件的归属。按该环境实际的归属填写服务配置的 `extra.auditProducer.unscopedTenant`；Safe 和 Notify 的 `extra.project` 默认取环境标识。首次启动 Temporal Worker 之前，在目标 Temporal 创建 `shared.temporalNamespace` 对应的命名空间，并核对保留期。
 - S3 公共配置填写 `shared.objectStore.endpoint`、`region` 和 `bucket`。Artifact 从运行 Secret 的 `artifact-s3` 文件读取存储凭据，Static 通过运行配置的 `extra.storage.platform` 取得专用密钥，其余直连服务通过 `data.objectStore` 读取。处理器、调用授权、OpenIM 身份等业务配置以相应服务的 `backend/base/<服务>/configs` 和 README 为准。
-- 启用 NetworkPolicy 执行的集群中，默认仅同一命名空间可以访问内网 gRPC。其他受信工作负载需要访问时，通过该服务的 `extraIngress` 增加 Kubernetes NetworkPolicy 规则，限定来源和端口。共享的生产者身份和凭据要按环境分别发放。
+- 启用 NetworkPolicy 执行的集群中，除上述订阅核验规则外，默认仅同一命名空间可以访问内网 gRPC。其他受信工作负载需要访问时，通过该服务的 `extraIngress` 增加 Kubernetes NetworkPolicy 规则，限定来源和端口。共享的生产者身份和凭据要按环境分别发放。
 
 ### 租户管理台菜单
 

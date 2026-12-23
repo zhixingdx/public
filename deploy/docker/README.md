@@ -32,6 +32,29 @@ docker compose --env-file .env.local -f compose.yaml up -d --no-deps --force-rec
 
 平台宿主读取 `base/.local/platform-web/env.json`。租户宿主读取 `base/.local/tenant-web/env.json`，并从同目录的 `modules.json` 加载扩展模块。首次启动会创建这两个目录。文件使用可供浏览器读取的 JSON，省略时使用镜像默认配置。修改 `env.json` 后重启对应的 `web` 或 `tenant-web` 容器，再刷新页面。本地 HTTPS 网关按 Compose 服务名路由 API。
 
+## 租户有效期
+
+默认启动 `base-subscription` 并启用本地校验。在 `base/.env.local` 配置 `OIPIVOT_PROJECT`（默认 `oipivot-local`）和 `TENANT_VALIDITY_MODE`。项目标识与 Compose 命名数据卷的 `COMPOSE_PROJECT_NAME` 相互独立。平台管理入口始终可用。官方单位长期有效，普通单位需要在平台开通服务或设为免订阅。
+
+启动脚本自动选择模式。员工宿主在容器启动时合并 `extensions.tenantValidity`，保留其他运行配置。切换模式后用同一组环境配置重新运行后端和员工宿主的启动命令。直接调用 Docker Compose 时，按下表同时传入环境变量和相应文件。
+
+| `TENANT_VALIDITY_MODE` | 运行方式 | 在 `base/compose.yaml` 后追加 |
+| --- | --- | --- |
+| `local`（默认） | 业务服务在本机缓存期限 | 无 |
+| `header` | 无状态 JWT | [JWT 配置](base/compose.tenant-validity.jwt.yaml) |
+| `disabled` | 精简部署，移除订阅服务并关闭校验 | [精简配置](base/compose.lite.yaml) |
+
+本地模式无需密钥，默认缓存 600 秒并随机浮动 ±10%，最晚到实际服务截止。JWT 模式首次在目标机运行 [`./base/tenant-validity/generate-keys.sh`](base/tenant-validity/generate-keys.sh)。部署包不含密钥。脚本默认在 `base/.local/tenant-validity` 新建凭据并拒绝覆盖。自定义目录时，先导出与 Compose 一致的绝对路径 `OIPIVOT_LOCAL_DIR`。订阅服务只读挂载 `signer.pem`，业务服务只读挂载 `verifier.pem`，两份文件均含范围密钥，均需保密。
+
+例如在部署包的 `base` 目录检查完整编排和精简编排。
+
+```sh
+docker compose --env-file .env.local -f compose.yaml --profile extended config --quiet
+TENANT_VALIDITY_MODE=disabled docker compose --env-file .env.local -f compose.yaml -f compose.lite.yaml --profile extended config --quiet
+```
+
+内网地址在 [http.yaml](base/tenant-validity/http.yaml) 调整，允许核验的调用方在 [subscription.yaml](base/tenant-validity/subscription.yaml) 配置。租户服务不依赖订阅，审计服务仅在员工 HTTP 请求时核验。生产环境需为核验链路配置双向 TLS。
+
 ## 内网 gRPC
 
 审批对工作流的受控调用强制使用平台双向 TLS。运行本机初始化时会在私有配置目录生成两套独立的证书材料。工作流只读挂载 `workflow-server-tls`，审批只读挂载 `workflow-client-tls`。内部端口 13010 校验审批证书的 SPIFFE 身份，10010 仍供任务、RAG 等调用。已有本机环境先运行 `python3 deploy/docker/base/init-local.py`，再重建两个服务的容器。测试证书仅供本机使用。

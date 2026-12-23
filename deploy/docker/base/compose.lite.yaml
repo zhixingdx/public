@@ -1,0 +1,31 @@
+# 无订阅的精简部署。只移除订阅服务及其启动依赖，保留各业务服务的其他依赖。
+configs:
+  tenant-validity:
+    file: ./tenant-validity/disabled.yaml
+
+services:
+  base-subscription: !reset null
+  base-dataset:
+    depends_on:
+      base-subscription: !reset null
+  base-iam:
+    depends_on:
+      base-subscription: !reset null
+  base-notify:
+    depends_on:
+      base-subscription: !reset null
+  base-ontology:
+    depends_on:
+      base-subscription: !reset null
+  base-rag:
+    depends_on:
+      base-subscription: !reset null
+  base-stat:
+    depends_on:
+      base-subscription: !reset null
+  base-static:
+    depends_on:
+      base-subscription: !reset null
+  base-wechat:
+    depends_on:
+      base-subscription: !reset null

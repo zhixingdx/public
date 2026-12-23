@@ -1,0 +1,3 @@
+tenantValidity:
+  # 只挂载给签发方。PEM 包由 PKCS#8 Ed25519 私钥和独立的范围密钥组成。
+  key: file:///run/tenant-validity.pem

@@ -4058,13 +4058,12 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\x06cursor\x18\x02 \x01(\tB\x12\xbaH\x0fr\r(\x80\x042\b^[!-~]*$R\x06cursor\x12%\n" +
 	"\bpageSize\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12D\n" +
 	"\bbillDate\x18\x04 \x01(\tB(\xbaH%r#(\n" +
-	"2\x1f^([0-9]{4}-[0-9]{2}-[0-9]{2})?$R\bbillDate\"\xb8\x01\n" +
+	"2\x1f^([0-9]{4}-[0-9]{2}-[0-9]{2})?$R\bbillDate\"\xb7\x01\n" +
 	"\x11RecheckDayRequest\x121\n" +
 	"\tcommandID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(@2\b^[!-~]+$R\tcommandID\x12+\n" +
-	"\x06shopID\x18\x02 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\x06shopID\x12C\n" +
-	"\bbillDate\x18\x03 \x01(\tB'\xbaH$r\" \n" +
-	"(\n" +
-	"2\x1c^[0-9]{4}-[0-9]{2}-[0-9]{2}$R\bbillDate\"V\n" +
+	"\x06shopID\x18\x02 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\x06shopID\x12B\n" +
+	"\bbillDate\x18\x03 \x01(\tB&\xbaH#r!2\x1c^[0-9]{4}-[0-9]{2}-[0-9]{2}$\xa0\x01\n" +
+	"R\bbillDate\"V\n" +
 	"\bCaseLine\x12\x16\n" +
 	"\x06lineID\x18\x01 \x01(\tR\x06lineID\x12\x1a\n" +
 	"\bquantity\x18\x02 \x01(\x05R\bquantity\x12\x16\n" +

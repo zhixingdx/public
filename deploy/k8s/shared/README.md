@@ -4,6 +4,8 @@
 
 在目标命名空间准备 shared-<服务>-runtime Secret，config.yaml 仅包含该服务专用的 MySQL DSN、服务密钥及所需的 Redis 凭据。部署账号仅获授本库权限。成员 Secret 还需要 fields.json 和 password.pem，按成员服务的密钥格式生成并在升级时复用。路由 Job 从 shared-route-admin Secret 的 admin 键读取网关凭据。运行容器只挂载本服务的 Secret。
 
+服务容器默认请求 `25m` CPU 和 `64Mi` 内存。通过 `resources.requests` 统一调整，或在 `services.<服务>.resources.requests` 按字段覆盖，未指定的字段沿用全局值。服务 Deployment 只渲染 `requests`，即使 values 中提供了 `limits` 也会忽略。
+
 ```yaml
 # dev-values.yaml。其他环境替换 Host、Redis 地址和对应的环境 Secret。
 gateway:
@@ -21,6 +23,10 @@ helm upgrade --install shared deploy/k8s/shared -n dev-shared --create-namespace
 ```
 
 命名空间前缀用于推导环境和 Base 命名空间，支持通过 environment 和 baseNamespace 覆盖。dev、test、poc 默认分别使用 Redis DB 1、6、11，缓存前缀含命名空间和服务名。各环境独立配置域名。路由随安装、升级和回滚同步，单服务可通过 routes.manage 和 routes.portal 关闭对应路由。平台域名由平台应用管理。
+
+[租户有效期](../README.md#租户有效期)默认启用本地缓存，接入服务自动获得 `services.base-subscription`，地址随 `baseNamespace` 和 `clusterDomain` 变化。可用顶层 `subscriptionAddress` 覆盖。自定义命名空间时同步配置 [Base 的 sharedNamespace 和授权清单](../base/README.md#租户有效期)。仅部署部分服务且没有订阅服务时显式设置 `tenantValidity.disabled: true`。评论服务无此依赖。支付仅在业务 Portal 校验，统一配置不放宽 `services.payment.config` 的限制。
+
+JWT 模式将 `verifier.pem` 放入各调用服务已有的运行 Secret，Chart 自动配置 `tenantValidity.key: file:///run/service-secret/verifier.pem`。该字段可由运行 Secret 的 `config.yaml` 覆盖。签发私钥仅属于 Base 订阅服务。
 
 审批提供员工 Manage、成员 Portal 和内网来源服务 gRPC。审批与工作流使用同一 Temporal 地址和命名空间，历史保留 30 天。按[审批 mTLS 示例](../examples/approval/README.md)配置工作流连接与网络策略。
 

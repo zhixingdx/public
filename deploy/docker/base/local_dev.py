@@ -108,11 +108,16 @@ def base_compose_cmd(include_tenant_web=False):
     cmd.extend(["-f", str(BASE_DIR / "compose.yaml")])
     if include_tenant_web:
         cmd.extend(["-f", str(TENANT_WEB_DIR / "compose.yaml")])
-    env_out = run_capture([*cmd, "config", "--no-env-resolution", "--environment"], cwd=BASE_DIR, check=False).stdout
-    domain = ""
-    for line in env_out.splitlines():
-        if line.startswith("OIPIVOT_LOCAL_DOMAIN="):
-            domain = line.partition("=")[2].strip()
+    env_out = run_capture([*cmd, "config", "--no-env-resolution", "--environment"], cwd=BASE_DIR).stdout
+    env = dict(line.split("=", 1) for line in env_out.splitlines() if "=" in line)
+    mode = env.get("TENANT_VALIDITY_MODE") or "local"
+    if mode == "disabled":
+        cmd.extend(["-f", str(BASE_DIR / "compose.lite.yaml")])
+    elif mode == "header":
+        cmd.extend(["-f", str(BASE_DIR / "compose.tenant-validity.jwt.yaml")])
+    elif mode != "local":
+        raise SystemExit("TENANT_VALIDITY_MODE 仅支持 local、header 或 disabled")
+    domain = env.get("OIPIVOT_LOCAL_DOMAIN", "").strip()
     if domain:
         cmd.extend(["-f", str(BASE_DIR / "compose.domain.yaml")])
         if include_tenant_web:
@@ -136,6 +141,7 @@ def inspect_running_containers():
     """只读取 OIPivot 自身 Compose 项目中的运行容器，不触碰其他项目。"""
     has_tw = (TENANT_WEB_DIR / ".env.local").is_file() or (BASE_DIR / ".env.local").is_file()
     cmd, _ = base_compose_cmd(include_tenant_web=has_tw)
+    lite = str(BASE_DIR / "compose.lite.yaml") in cmd
     res = run_capture([*cmd, "--profile", "extended", "ps", "-q"], cwd=BASE_DIR, check=False)
     if res.returncode != 0 or not res.stdout.strip():
         return {}
@@ -147,7 +153,7 @@ def inspect_running_containers():
     for item in json.loads(ins.stdout):
         labels = item.get("Config", {}).get("Labels") or {}
         svc = labels.get("com.docker.compose.service")
-        if not svc:
+        if not svc or (lite and svc == "base-subscription"):
             continue
         mounts = {m.get("Destination"): m.get("Source") for m in (item.get("Mounts") or [])}
         out[svc] = {

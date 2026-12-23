@@ -7,6 +7,7 @@
 package subscription
 
 import (
+	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -24,26 +25,30 @@ var File_base_subscription_v1_plus_portal_service_proto protoreflect.FileDescrip
 
 const file_base_subscription_v1_plus_portal_service_proto_rawDesc = "" +
 	"\n" +
-	".base/subscription/v1/plus_portal_service.proto\x12\x15api.base.subscription\x1a'base/subscription/v1/plus_message.proto2\xe2\x01\n" +
-	"\x1aBaseSubscriptionPortalPlus\x12^\n" +
-	"\n" +
-	"CheckQuota\x12(.api.base.subscription.CheckQuotaRequest\x1a&.api.base.subscription.CheckQuotaReply\x12d\n" +
-	"\fConsumeQuota\x12*.api.base.subscription.ConsumeQuotaRequest\x1a(.api.base.subscription.ConsumeQuotaReplyB\\\n" +
+	".base/subscription/v1/plus_portal_service.proto\x12\x15api.base.subscription\x1a'base/subscription/v1/plus_message.proto\x1a\x1cgoogle/api/annotations.proto2\xda\x03\n" +
+	"\x1aBaseSubscriptionPortalPlus\x12\xae\x01\n" +
+	"\x11ListResourcePacks\x121.api.base.subscription.ListMyResourcePacksRequest\x1a).api.base.subscription.ResourcePacksReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/base/subscription/portal/term/resourcePacks\x12\x8f\x01\n" +
+	"\vCurrentTerm\x12).api.base.subscription.CurrentTermRequest\x1a!.api.base.subscription.TermStatus\"2\x82\xd3\xe4\x93\x02,\x12*/api/base/subscription/portal/term/current\x12y\n" +
+	"\x13IssueTenantValidity\x121.api.base.subscription.IssueTenantValidityRequest\x1a/.api.base.subscription.IssueTenantValidityReplyB\\\n" +
 	"\x15api.base.subscriptionP\x01ZAgithub.com/zhixingdx/public/api/base/subscription/v1;subscriptionb\x06proto3"
 
 var file_base_subscription_v1_plus_portal_service_proto_goTypes = []any{
-	(*CheckQuotaRequest)(nil),   // 0: api.base.subscription.CheckQuotaRequest
-	(*ConsumeQuotaRequest)(nil), // 1: api.base.subscription.ConsumeQuotaRequest
-	(*CheckQuotaReply)(nil),     // 2: api.base.subscription.CheckQuotaReply
-	(*ConsumeQuotaReply)(nil),   // 3: api.base.subscription.ConsumeQuotaReply
+	(*ListMyResourcePacksRequest)(nil), // 0: api.base.subscription.ListMyResourcePacksRequest
+	(*CurrentTermRequest)(nil),         // 1: api.base.subscription.CurrentTermRequest
+	(*IssueTenantValidityRequest)(nil), // 2: api.base.subscription.IssueTenantValidityRequest
+	(*ResourcePacksReply)(nil),         // 3: api.base.subscription.ResourcePacksReply
+	(*TermStatus)(nil),                 // 4: api.base.subscription.TermStatus
+	(*IssueTenantValidityReply)(nil),   // 5: api.base.subscription.IssueTenantValidityReply
 }
 var file_base_subscription_v1_plus_portal_service_proto_depIdxs = []int32{
-	0, // 0: api.base.subscription.BaseSubscriptionPortalPlus.CheckQuota:input_type -> api.base.subscription.CheckQuotaRequest
-	1, // 1: api.base.subscription.BaseSubscriptionPortalPlus.ConsumeQuota:input_type -> api.base.subscription.ConsumeQuotaRequest
-	2, // 2: api.base.subscription.BaseSubscriptionPortalPlus.CheckQuota:output_type -> api.base.subscription.CheckQuotaReply
-	3, // 3: api.base.subscription.BaseSubscriptionPortalPlus.ConsumeQuota:output_type -> api.base.subscription.ConsumeQuotaReply
-	2, // [2:4] is the sub-list for method output_type
-	0, // [0:2] is the sub-list for method input_type
+	0, // 0: api.base.subscription.BaseSubscriptionPortalPlus.ListResourcePacks:input_type -> api.base.subscription.ListMyResourcePacksRequest
+	1, // 1: api.base.subscription.BaseSubscriptionPortalPlus.CurrentTerm:input_type -> api.base.subscription.CurrentTermRequest
+	2, // 2: api.base.subscription.BaseSubscriptionPortalPlus.IssueTenantValidity:input_type -> api.base.subscription.IssueTenantValidityRequest
+	3, // 3: api.base.subscription.BaseSubscriptionPortalPlus.ListResourcePacks:output_type -> api.base.subscription.ResourcePacksReply
+	4, // 4: api.base.subscription.BaseSubscriptionPortalPlus.CurrentTerm:output_type -> api.base.subscription.TermStatus
+	5, // 5: api.base.subscription.BaseSubscriptionPortalPlus.IssueTenantValidity:output_type -> api.base.subscription.IssueTenantValidityReply
+	3, // [3:6] is the sub-list for method output_type
+	0, // [0:3] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name

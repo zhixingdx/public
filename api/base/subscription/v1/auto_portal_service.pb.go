@@ -30,40 +30,30 @@ var File_base_subscription_v1_auto_portal_service_proto protoreflect.FileDescrip
 
 const file_base_subscription_v1_auto_portal_service_proto_rawDesc = "" +
 	"\n" +
-	".base/subscription/v1/auto_portal_service.proto\x12\x15api.base.subscription\x1a\x19apicommon/v1/common.proto\x1a.base/subscription/v1/auto_portal_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\xb5\x06\n" +
+	".base/subscription/v1/auto_portal_service.proto\x12\x15api.base.subscription\x1a\x19apicommon/v1/common.proto\x1a.base/subscription/v1/auto_portal_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\xf5\x03\n" +
 	"\x16BaseSubscriptionPortal\x12c\n" +
-	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\",\x82\xd3\xe4\x93\x02&\x12$/api/base/subscription/portal/health\x12\x9e\x01\n" +
-	"\vDetailQuota\x12,.api.base.subscription.OneQuotaPortalRequest\x1a-.api.base.subscription.QuotaPortalDetailReply\"2\x82\xd3\xe4\x93\x02,\x12*/api/base/subscription/portal/quota/detail\x12\x9c\x01\n" +
-	"\tListQuota\x12-.api.base.subscription.ListQuotaPortalRequest\x1a+.api.base.subscription.QuotaPortalListReply\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/subscription/portal/quota/list\x12\xba\x01\n" +
+	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\",\x82\xd3\xe4\x93\x02&\x12$/api/base/subscription/portal/health\x12\xba\x01\n" +
 	"\x12DetailSubscription\x123.api.base.subscription.OneSubscriptionPortalRequest\x1a4.api.base.subscription.SubscriptionPortalDetailReply\"9\x82\xd3\xe4\x93\x023\x121/api/base/subscription/portal/subscription/detail\x12\xb8\x01\n" +
 	"\x10ListSubscription\x124.api.base.subscription.ListSubscriptionPortalRequest\x1a2.api.base.subscription.SubscriptionPortalListReply\":\x82\xd3\xe4\x93\x024:\x01*\"//api/base/subscription/portal/subscription/listB\\\n" +
 	"\x15api.base.subscriptionP\x01ZAgithub.com/zhixingdx/public/api/base/subscription/v1;subscriptionb\x06proto3"
 
 var file_base_subscription_v1_auto_portal_service_proto_goTypes = []any{
 	(*emptypb.Empty)(nil),                 // 0: google.protobuf.Empty
-	(*OneQuotaPortalRequest)(nil),         // 1: api.base.subscription.OneQuotaPortalRequest
-	(*ListQuotaPortalRequest)(nil),        // 2: api.base.subscription.ListQuotaPortalRequest
-	(*OneSubscriptionPortalRequest)(nil),  // 3: api.base.subscription.OneSubscriptionPortalRequest
-	(*ListSubscriptionPortalRequest)(nil), // 4: api.base.subscription.ListSubscriptionPortalRequest
-	(*v1.Bool)(nil),                       // 5: api.apicommon.Bool
-	(*QuotaPortalDetailReply)(nil),        // 6: api.base.subscription.QuotaPortalDetailReply
-	(*QuotaPortalListReply)(nil),          // 7: api.base.subscription.QuotaPortalListReply
-	(*SubscriptionPortalDetailReply)(nil), // 8: api.base.subscription.SubscriptionPortalDetailReply
-	(*SubscriptionPortalListReply)(nil),   // 9: api.base.subscription.SubscriptionPortalListReply
+	(*OneSubscriptionPortalRequest)(nil),  // 1: api.base.subscription.OneSubscriptionPortalRequest
+	(*ListSubscriptionPortalRequest)(nil), // 2: api.base.subscription.ListSubscriptionPortalRequest
+	(*v1.Bool)(nil),                       // 3: api.apicommon.Bool
+	(*SubscriptionPortalDetailReply)(nil), // 4: api.base.subscription.SubscriptionPortalDetailReply
+	(*SubscriptionPortalListReply)(nil),   // 5: api.base.subscription.SubscriptionPortalListReply
 }
 var file_base_subscription_v1_auto_portal_service_proto_depIdxs = []int32{
 	0, // 0: api.base.subscription.BaseSubscriptionPortal.Health:input_type -> google.protobuf.Empty
-	1, // 1: api.base.subscription.BaseSubscriptionPortal.DetailQuota:input_type -> api.base.subscription.OneQuotaPortalRequest
-	2, // 2: api.base.subscription.BaseSubscriptionPortal.ListQuota:input_type -> api.base.subscription.ListQuotaPortalRequest
-	3, // 3: api.base.subscription.BaseSubscriptionPortal.DetailSubscription:input_type -> api.base.subscription.OneSubscriptionPortalRequest
-	4, // 4: api.base.subscription.BaseSubscriptionPortal.ListSubscription:input_type -> api.base.subscription.ListSubscriptionPortalRequest
-	5, // 5: api.base.subscription.BaseSubscriptionPortal.Health:output_type -> api.apicommon.Bool
-	6, // 6: api.base.subscription.BaseSubscriptionPortal.DetailQuota:output_type -> api.base.subscription.QuotaPortalDetailReply
-	7, // 7: api.base.subscription.BaseSubscriptionPortal.ListQuota:output_type -> api.base.subscription.QuotaPortalListReply
-	8, // 8: api.base.subscription.BaseSubscriptionPortal.DetailSubscription:output_type -> api.base.subscription.SubscriptionPortalDetailReply
-	9, // 9: api.base.subscription.BaseSubscriptionPortal.ListSubscription:output_type -> api.base.subscription.SubscriptionPortalListReply
-	5, // [5:10] is the sub-list for method output_type
-	0, // [0:5] is the sub-list for method input_type
+	1, // 1: api.base.subscription.BaseSubscriptionPortal.DetailSubscription:input_type -> api.base.subscription.OneSubscriptionPortalRequest
+	2, // 2: api.base.subscription.BaseSubscriptionPortal.ListSubscription:input_type -> api.base.subscription.ListSubscriptionPortalRequest
+	3, // 3: api.base.subscription.BaseSubscriptionPortal.Health:output_type -> api.apicommon.Bool
+	4, // 4: api.base.subscription.BaseSubscriptionPortal.DetailSubscription:output_type -> api.base.subscription.SubscriptionPortalDetailReply
+	5, // 5: api.base.subscription.BaseSubscriptionPortal.ListSubscription:output_type -> api.base.subscription.SubscriptionPortalListReply
+	3, // [3:6] is the sub-list for method output_type
+	0, // [0:3] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name

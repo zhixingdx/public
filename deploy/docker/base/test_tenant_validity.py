@@ -1,0 +1,132 @@
+"""租户有效期编排回归。使用 Docker Compose、PyYAML、OpenSSL，不启动容器或读取业务密钥。"""
+import base64
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+
+import yaml
+
+
+BASE = Path(__file__).resolve().parent
+ISSUERS = yaml.safe_load((BASE / "tenant-validity/subscription.yaml").read_text())["tenantValidity"]["allowedIssuers"]
+
+
+def render(mode, *targets, extended=True):
+    # 使用与 start.sh 相同的模式选择，覆盖 .env、无参、按需启动和完整部署。
+    env = dict(os.environ, OIPIVOT_PROJECT="test-stack" if mode == "header" else "",
+               TENANT_VALIDITY_MODE=mode)
+    cmd = """
+    compose=(docker compose --env-file .env.example -f compose.yaml -f ../tenant-web/compose.yaml)
+    source domain.sh
+    configure_tenant_validity .
+    if [[ "$1" == True ]]; then compose+=(--profile extended); fi
+    shift
+    "${compose[@]}" config --no-env-resolution --format json "$@"
+    """
+    return json.loads(subprocess.check_output(
+        ["bash", "-euc", cmd, "fixture", str(extended), *targets], cwd=BASE, env=env))
+
+
+class TenantValidityTest(unittest.TestCase):
+    def test_compose(self):
+        self.assertIn("base-iam", ISSUERS)
+        self.assertIn("base-audit", ISSUERS)
+        self.assertNotIn("base-tenant", ISSUERS)
+        self.assertIn("shared-payment", ISSUERS)
+        self.assertNotIn("platform-base-iam", ISSUERS)
+        self.assertNotIn("shared-comment", ISSUERS)
+        for mode in ("disabled", "local", "header"):
+            spec = render(mode)
+            configs = spec["configs"]
+            common = yaml.safe_load(configs["oipivot-project"]["content"])
+            self.assertEqual(common, {"project": "test-stack" if mode == "header" else "oipivot-local"})
+            expected = ({"tenantValidity": {"disabled": True}} if mode == "disabled"
+                        else {"services": {"base-subscription": "base-subscription:10011"}})
+            self.assertEqual(yaml.safe_load(Path(configs["tenant-validity"]["file"]).read_text()), expected)
+            services = spec["services"]
+            self.assertEqual("base-subscription" in services, mode != "disabled")
+            self.assertEqual(services["tenant-web"]["environment"]["TENANT_VALIDITY_MODE"], mode)
+            self.assertTrue(set(ISSUERS).issubset(services))
+            for name, svc in services.items():
+                if not name.startswith(("base-", "shared-", "platform-base-")):
+                    continue
+                with self.subTest(mode=mode, service=name):
+                    self.assertEqual(svc["labels"]["com.oipivot.project"], common["project"])
+                    self.assertEqual(svc["labels"]["com.oipivot.tenant-validity"], mode)
+                    slug = name.removeprefix("platform-").split("-", 1)[1]
+                    root = f"/etc/oipivot/{slug}"
+                    files = {v["source"]: v["target"] for v in svc["configs"]}
+                    self.assertEqual(files["oipivot-project"], f"{root}/zzz.project.yaml")
+                    self.assertEqual("tenant-validity" in files, name in ISSUERS)
+                    if name in ISSUERS:
+                        self.assertEqual(files["tenant-validity"], f"{root}/zzzz.validity.yaml")
+                    signer = name == "base-subscription"
+                    mounts = {v["target"]: v for v in svc["volumes"]}
+                    if signer or name == "platform-base-iam":
+                        policy = mounts[f"{root}/zzzz.validity.yaml"]
+                        self.assertTrue(policy["read_only"])
+                        expected = {"allowedIssuers": ISSUERS} if signer else {"disabled": True}
+                        self.assertEqual(yaml.safe_load(Path(policy["source"]).read_text())["tenantValidity"], expected)
+                    jwt = mode == "header" and (signer or name in ISSUERS)
+                    self.assertEqual("/run/tenant-validity.pem" in mounts, jwt)
+                    self.assertEqual(f"{root}/zzzzz.validity.jwt.yaml" in mounts, jwt)
+                    if jwt:
+                        cred = mounts["/run/tenant-validity.pem"]
+                        self.assertTrue(cred["read_only"])
+                        self.assertFalse(cred["bind"]["create_host_path"])
+                        self.assertEqual(Path(cred["source"]).name, "signer.pem" if signer else "verifier.pem")
+                        path = mounts[f"{root}/zzzzz.validity.jwt.yaml"]["source"]
+                        policy = yaml.safe_load(Path(path).read_text())["tenantValidity"]
+                        self.assertEqual(policy["key"], "file:///run/tenant-validity.pem")
+                        self.assertEqual(policy.get("mode"), None if signer else "header")
+
+    def test_dependency_graph(self):
+        for targets in ((), ("tenant-web",), ("base-iam",), ("shared-task",)):
+            extended = targets == ("shared-task",)
+            active = render("", *targets, extended=extended)["services"]
+            lite = render("disabled", *targets, extended=extended)["services"]
+            self.assertIn("base-subscription", active)
+            self.assertNotIn("base-subscription", lite)
+            for name, service in lite.items():
+                deps = set(active[name].get("depends_on", {})) - {"base-subscription"}
+                self.assertEqual(deps, set(service.get("depends_on", {})), name)
+        services = render("local")["services"]
+
+        def dependencies(name):
+            direct = set(services[name].get("depends_on", {}))
+            return direct.union(*(dependencies(d) for d in direct))
+
+        for name in ISSUERS:
+            self.assertEqual("base-subscription" in dependencies(name), name != "base-audit", name)
+
+    def test_isolated_services(self):
+        config = subprocess.check_output([BASE / "isolated-config.sh"], input="server: {name: shared-task}\n", text=True)
+        self.assertEqual(yaml.safe_load(config), {"server": {"name": "shared-task"}, "tenantValidity": {"disabled": True}})
+        for path in (BASE.parents[2] / "docker/acceptance").rglob("*.sh"):
+            self.assertNotRegex(path.read_text(), r"(?m)^tenantValidity:.*disabled", str(path))
+
+    def test_generate_credentials(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "tenant-validity"
+            cmd = [BASE / "tenant-validity/generate-keys.sh", target]
+            subprocess.run(cmd, check=True)
+            self.assertEqual(target.stat().st_mode & 0o777, 0o700)
+            signer, verifier = target / "signer.pem", target / "verifier.pem"
+            self.assertEqual(set(target.iterdir()), {signer, verifier})
+            self.assertNotEqual(subprocess.run(cmd, capture_output=True).returncode, 0)
+            self.assertTrue(signer.read_bytes().startswith(b"-----BEGIN PRIVATE KEY-----"))
+            self.assertTrue(verifier.read_bytes().startswith(b"-----BEGIN PUBLIC KEY-----"))
+            self.assertFalse(b"PRIVATE KEY" in verifier.read_bytes())
+            public = subprocess.check_output(["openssl", "pkey", "-in", signer, "-pubout"])
+            self.assertTrue(verifier.read_bytes().startswith(public))
+            marker = b"-----BEGIN OIPIVOT TENANT SCOPE KEY-----\n"
+            scope = verifier.read_bytes().split(marker)[1]
+            self.assertTrue(signer.read_bytes().endswith(marker + scope))
+            self.assertEqual(len(base64.b64decode(scope.splitlines()[0], validate=True)), 32)
+
+
+if __name__ == "__main__":
+    unittest.main()

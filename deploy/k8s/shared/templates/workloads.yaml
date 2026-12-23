@@ -1,10 +1,12 @@
 {{- $env := default (trimSuffix "-shared" .Release.Namespace) .Values.environment }}
 {{- $base := default (printf "%s-base" $env) .Values.baseNamespace }}
 {{- $catalog := .Files.Get "catalog.yaml" | fromYaml }}
+{{- if hasKey .Values.tenantValidity "key" }}{{ fail "tenantValidity.key 只能写入运行时 Secret" }}{{ end }}
 {{- range $key, $item := .Values.services }}
 {{- $spec := required (printf "未知 shared 服务 %s" $key) (index $catalog $key) }}
 {{- if $item.enabled }}
 {{- $name := printf "shared-%s" $key }}
+{{- $requests := mustMergeOverwrite (deepCopy $.Values.resources.requests) (dig "resources" "requests" (dict) $item) }}
 {{- $services := dict }}
 {{- range $dep, $port := $spec.dependencies }}
 {{- $namespace := ternary $.Release.Namespace $base (hasPrefix "shared-" $dep) }}
@@ -64,7 +66,23 @@
 {{- $_ := set $cfg "logger" (dict "provider" "otel" "alsoStd" true "insecure" false "endpoint" .) }}
 {{- $_ := set $cfg "metrics" (dict "service" $name "env" $.Release.Namespace "insecure" false "endpoint" .) }}
 {{- end }}
-{{- $conf := mustMergeOverwrite $cfg (deepCopy ($item.config | default dict)) | toYaml }}
+{{- if $spec.tenantValidity }}
+{{- $_ := set $cfg "tenantValidity" (deepCopy $.Values.tenantValidity) }}
+{{- $_ := set $services "base-subscription" (default (printf "base-subscription.%s.svc.%s:10011" $base $.Values.clusterDomain) $.Values.subscriptionAddress) }}
+{{- end }}
+{{- $merged := mustMergeOverwrite $cfg (deepCopy ($item.config | default dict)) }}
+{{- $_ := set $merged "project" (default (printf "oipivot-%s" $env) $.Values.project) }}
+{{- $validity := $merged.tenantValidity | default dict }}
+{{- if omit $validity "disabled" "mode" "ttlSeconds" "observeOnly" }}
+{{- fail "tenantValidity 仅支持 disabled、mode、ttlSeconds、observeOnly。密钥请写入运行时 Secret" }}
+{{- end }}
+{{- if not $spec.tenantValidity }}{{ $_ := unset $merged "tenantValidity" }}{{ end }}
+{{- if or (not $spec.tenantValidity) $validity.disabled }}
+{{- $_ := unset $merged.services "base-subscription" }}
+{{- else if has $validity.mode (list "header" "cookie") }}
+{{- $_ := set $validity "key" "file:///run/service-secret/verifier.pem" }}
+{{- end }}
+{{- $conf := toYaml $merged }}
 {{- $labels := dict "app.kubernetes.io/instance" $.Release.Name "app.kubernetes.io/name" $name }}
 ---
 apiVersion: v1
@@ -101,7 +119,8 @@ spec:
         - name: app
           image: {{ required "请指定服务镜像" $item.image | quote }}
           securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: ["ALL"]}}
-          resources: {requests: {cpu: 25m, memory: 64Mi}, limits: {memory: 256Mi}}
+          resources:
+            requests: {{ $requests | toJson }}
           {{- if or $spec.search (eq $key "member") $spec.requireGrpcMTLS }}
           env:
             {{- if $spec.requireGrpcMTLS }}

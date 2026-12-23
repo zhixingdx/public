@@ -5,10 +5,12 @@ services:
     pull_policy: always
     restart: unless-stopped
     environment:
+      TENANT_VALIDITY_MODE: ${TENANT_VALIDITY_MODE:-local}
       TENANT_WEB_REALM: ${VITE_REALM:-default}
     depends_on: [base-user, base-iam, base-tenant, base-dataset, base-static, base-safe, base-audit, collector]
     ports: ["127.0.0.1:${TENANT_WEB_PORT:-8011}:443"]
     volumes:
+      - ../tenant-web/validity.sh:/docker-entrypoint.d/21-tenant-validity.sh:ro
       - ${OIPIVOT_LOCAL_DIR:-../base/.local}/web-tls:/tls:ro
       - ${OIPIVOT_LOCAL_DIR:-../base/.local}/tenant-web:/etc/oipivot:ro
       - ../tenant-web/nginx.conf.template:/etc/nginx/templates/default.conf.template:ro

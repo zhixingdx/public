@@ -8,10 +8,10 @@ package subscription
 
 import (
 	context "context"
-	v1 "github.com/zhixingdx/public/api/apicommon/v1"
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
+	emptypb "google.golang.org/protobuf/types/known/emptypb"
 )
 
 // This is a compile-time assertion to ensure that this generated file
@@ -20,21 +20,45 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	BaseSubscriptionManagePlus_Open_FullMethodName          = "/api.base.subscription.BaseSubscriptionManagePlus/Open"
-	BaseSubscriptionManagePlus_Cancel_FullMethodName        = "/api.base.subscription.BaseSubscriptionManagePlus/Cancel"
-	BaseSubscriptionManagePlus_SetQuotaLimit_FullMethodName = "/api.base.subscription.BaseSubscriptionManagePlus/SetQuotaLimit"
+	BaseSubscriptionManagePlus_ListApplicablePlans_FullMethodName = "/api.base.subscription.BaseSubscriptionManagePlus/ListApplicablePlans"
+	BaseSubscriptionManagePlus_ListResourcePacks_FullMethodName   = "/api.base.subscription.BaseSubscriptionManagePlus/ListResourcePacks"
+	BaseSubscriptionManagePlus_ListMetrics_FullMethodName         = "/api.base.subscription.BaseSubscriptionManagePlus/ListMetrics"
+	BaseSubscriptionManagePlus_PreviewTerm_FullMethodName         = "/api.base.subscription.BaseSubscriptionManagePlus/PreviewTerm"
+	BaseSubscriptionManagePlus_ApplyTerm_FullMethodName           = "/api.base.subscription.BaseSubscriptionManagePlus/ApplyTerm"
+	BaseSubscriptionManagePlus_DetailTerm_FullMethodName          = "/api.base.subscription.BaseSubscriptionManagePlus/DetailTerm"
+	BaseSubscriptionManagePlus_DetailTermChange_FullMethodName    = "/api.base.subscription.BaseSubscriptionManagePlus/DetailTermChange"
+	BaseSubscriptionManagePlus_DetailResourcePack_FullMethodName  = "/api.base.subscription.BaseSubscriptionManagePlus/DetailResourcePack"
+	BaseSubscriptionManagePlus_BatchGetTerms_FullMethodName       = "/api.base.subscription.BaseSubscriptionManagePlus/BatchGetTerms"
+	BaseSubscriptionManagePlus_ListTerms_FullMethodName           = "/api.base.subscription.BaseSubscriptionManagePlus/ListTerms"
+	BaseSubscriptionManagePlus_ListTermChanges_FullMethodName     = "/api.base.subscription.BaseSubscriptionManagePlus/ListTermChanges"
 )
 
 // BaseSubscriptionManagePlusClient is the client API for BaseSubscriptionManagePlus service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseSubscriptionManagePlusClient interface {
-	// 按上架套餐在一个事务内创建订阅和配额快照。
-	Open(ctx context.Context, in *OpenRequest, opts ...grpc.CallOption) (*SubscriptionDetailReply, error)
-	// 取消保留订阅、配额和用量凭证。
-	Cancel(ctx context.Context, in *OneSubscriptionRequest, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 调整订阅配额上限。
-	SetQuotaLimit(ctx context.Context, in *SetQuotaLimitRequest, opts ...grpc.CallOption) (*v1.Bool, error)
+	// 授予选择器使用，按单位所属渠道、类型及启用状态筛选。
+	ListApplicablePlans(ctx context.Context, in *ListApplicablePlansRequest, opts ...grpc.CallOption) (*PlanListReply, error)
+	// 单位曾获授的资源包和当前状态。
+	ListResourcePacks(ctx context.Context, in *ListResourcePacksRequest, opts ...grpc.CallOption) (*ResourcePackSummariesReply, error)
+	// 平台可配置的产品计量指标。
+	ListMetrics(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*ProductMetricsReply, error)
+	// 模拟变更，不落库、不占用命令号。
+	PreviewTerm(ctx context.Context, in *ChangeTermRequest, opts ...grpc.CallOption) (*ChangeTermReply, error)
+	// 按命令号幂等提交，需核对预览时的状态与修订。
+	ApplyTerm(ctx context.Context, in *ChangeTermRequest, opts ...grpc.CallOption) (*ChangeTermReply, error)
+	// 查看目标单位当前及下期完整套餐额度。
+	DetailTerm(ctx context.Context, in *DetailTermRequest, opts ...grpc.CallOption) (*TermStatus, error)
+	// 查看目标单位一笔变更的完整快照。
+	DetailTermChange(ctx context.Context, in *DetailTermChangeRequest, opts ...grpc.CallOption) (*TermChangeRecord, error)
+	// 查看目标单位一笔资源包授予的完整额度。
+	DetailResourcePack(ctx context.Context, in *DetailResourcePackRequest, opts ...grpc.CallOption) (*ResourcePack, error)
+	// 为平台单位列表按页补充服务期限。
+	BatchGetTerms(ctx context.Context, in *BatchGetTermsRequest, opts ...grpc.CallOption) (*TermsReply, error)
+	// 按单位、实时状态及临期条件查询。
+	ListTerms(ctx context.Context, in *ListTermsRequest, opts ...grpc.CallOption) (*TermsReply, error)
+	// 当前单位的变更证据，不返回幂等键与请求摘要。
+	ListTermChanges(ctx context.Context, in *ListTermChangesRequest, opts ...grpc.CallOption) (*TermChangesReply, error)
 }
 
 type baseSubscriptionManagePlusClient struct {
@@ -45,30 +69,110 @@ func NewBaseSubscriptionManagePlusClient(cc grpc.ClientConnInterface) BaseSubscr
 	return &baseSubscriptionManagePlusClient{cc}
 }
 
-func (c *baseSubscriptionManagePlusClient) Open(ctx context.Context, in *OpenRequest, opts ...grpc.CallOption) (*SubscriptionDetailReply, error) {
+func (c *baseSubscriptionManagePlusClient) ListApplicablePlans(ctx context.Context, in *ListApplicablePlansRequest, opts ...grpc.CallOption) (*PlanListReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SubscriptionDetailReply)
-	err := c.cc.Invoke(ctx, BaseSubscriptionManagePlus_Open_FullMethodName, in, out, cOpts...)
+	out := new(PlanListReply)
+	err := c.cc.Invoke(ctx, BaseSubscriptionManagePlus_ListApplicablePlans_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *baseSubscriptionManagePlusClient) Cancel(ctx context.Context, in *OneSubscriptionRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
+func (c *baseSubscriptionManagePlusClient) ListResourcePacks(ctx context.Context, in *ListResourcePacksRequest, opts ...grpc.CallOption) (*ResourcePackSummariesReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseSubscriptionManagePlus_Cancel_FullMethodName, in, out, cOpts...)
+	out := new(ResourcePackSummariesReply)
+	err := c.cc.Invoke(ctx, BaseSubscriptionManagePlus_ListResourcePacks_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *baseSubscriptionManagePlusClient) SetQuotaLimit(ctx context.Context, in *SetQuotaLimitRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
+func (c *baseSubscriptionManagePlusClient) ListMetrics(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*ProductMetricsReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, BaseSubscriptionManagePlus_SetQuotaLimit_FullMethodName, in, out, cOpts...)
+	out := new(ProductMetricsReply)
+	err := c.cc.Invoke(ctx, BaseSubscriptionManagePlus_ListMetrics_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSubscriptionManagePlusClient) PreviewTerm(ctx context.Context, in *ChangeTermRequest, opts ...grpc.CallOption) (*ChangeTermReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ChangeTermReply)
+	err := c.cc.Invoke(ctx, BaseSubscriptionManagePlus_PreviewTerm_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSubscriptionManagePlusClient) ApplyTerm(ctx context.Context, in *ChangeTermRequest, opts ...grpc.CallOption) (*ChangeTermReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ChangeTermReply)
+	err := c.cc.Invoke(ctx, BaseSubscriptionManagePlus_ApplyTerm_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSubscriptionManagePlusClient) DetailTerm(ctx context.Context, in *DetailTermRequest, opts ...grpc.CallOption) (*TermStatus, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TermStatus)
+	err := c.cc.Invoke(ctx, BaseSubscriptionManagePlus_DetailTerm_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSubscriptionManagePlusClient) DetailTermChange(ctx context.Context, in *DetailTermChangeRequest, opts ...grpc.CallOption) (*TermChangeRecord, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TermChangeRecord)
+	err := c.cc.Invoke(ctx, BaseSubscriptionManagePlus_DetailTermChange_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSubscriptionManagePlusClient) DetailResourcePack(ctx context.Context, in *DetailResourcePackRequest, opts ...grpc.CallOption) (*ResourcePack, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResourcePack)
+	err := c.cc.Invoke(ctx, BaseSubscriptionManagePlus_DetailResourcePack_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSubscriptionManagePlusClient) BatchGetTerms(ctx context.Context, in *BatchGetTermsRequest, opts ...grpc.CallOption) (*TermsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TermsReply)
+	err := c.cc.Invoke(ctx, BaseSubscriptionManagePlus_BatchGetTerms_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSubscriptionManagePlusClient) ListTerms(ctx context.Context, in *ListTermsRequest, opts ...grpc.CallOption) (*TermsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TermsReply)
+	err := c.cc.Invoke(ctx, BaseSubscriptionManagePlus_ListTerms_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSubscriptionManagePlusClient) ListTermChanges(ctx context.Context, in *ListTermChangesRequest, opts ...grpc.CallOption) (*TermChangesReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TermChangesReply)
+	err := c.cc.Invoke(ctx, BaseSubscriptionManagePlus_ListTermChanges_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -79,12 +183,28 @@ func (c *baseSubscriptionManagePlusClient) SetQuotaLimit(ctx context.Context, in
 // All implementations must embed UnimplementedBaseSubscriptionManagePlusServer
 // for forward compatibility.
 type BaseSubscriptionManagePlusServer interface {
-	// 按上架套餐在一个事务内创建订阅和配额快照。
-	Open(context.Context, *OpenRequest) (*SubscriptionDetailReply, error)
-	// 取消保留订阅、配额和用量凭证。
-	Cancel(context.Context, *OneSubscriptionRequest) (*v1.Bool, error)
-	// 调整订阅配额上限。
-	SetQuotaLimit(context.Context, *SetQuotaLimitRequest) (*v1.Bool, error)
+	// 授予选择器使用，按单位所属渠道、类型及启用状态筛选。
+	ListApplicablePlans(context.Context, *ListApplicablePlansRequest) (*PlanListReply, error)
+	// 单位曾获授的资源包和当前状态。
+	ListResourcePacks(context.Context, *ListResourcePacksRequest) (*ResourcePackSummariesReply, error)
+	// 平台可配置的产品计量指标。
+	ListMetrics(context.Context, *emptypb.Empty) (*ProductMetricsReply, error)
+	// 模拟变更，不落库、不占用命令号。
+	PreviewTerm(context.Context, *ChangeTermRequest) (*ChangeTermReply, error)
+	// 按命令号幂等提交，需核对预览时的状态与修订。
+	ApplyTerm(context.Context, *ChangeTermRequest) (*ChangeTermReply, error)
+	// 查看目标单位当前及下期完整套餐额度。
+	DetailTerm(context.Context, *DetailTermRequest) (*TermStatus, error)
+	// 查看目标单位一笔变更的完整快照。
+	DetailTermChange(context.Context, *DetailTermChangeRequest) (*TermChangeRecord, error)
+	// 查看目标单位一笔资源包授予的完整额度。
+	DetailResourcePack(context.Context, *DetailResourcePackRequest) (*ResourcePack, error)
+	// 为平台单位列表按页补充服务期限。
+	BatchGetTerms(context.Context, *BatchGetTermsRequest) (*TermsReply, error)
+	// 按单位、实时状态及临期条件查询。
+	ListTerms(context.Context, *ListTermsRequest) (*TermsReply, error)
+	// 当前单位的变更证据，不返回幂等键与请求摘要。
+	ListTermChanges(context.Context, *ListTermChangesRequest) (*TermChangesReply, error)
 	mustEmbedUnimplementedBaseSubscriptionManagePlusServer()
 }
 
@@ -95,14 +215,38 @@ type BaseSubscriptionManagePlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedBaseSubscriptionManagePlusServer struct{}
 
-func (UnimplementedBaseSubscriptionManagePlusServer) Open(context.Context, *OpenRequest) (*SubscriptionDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method Open not implemented")
+func (UnimplementedBaseSubscriptionManagePlusServer) ListApplicablePlans(context.Context, *ListApplicablePlansRequest) (*PlanListReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListApplicablePlans not implemented")
 }
-func (UnimplementedBaseSubscriptionManagePlusServer) Cancel(context.Context, *OneSubscriptionRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method Cancel not implemented")
+func (UnimplementedBaseSubscriptionManagePlusServer) ListResourcePacks(context.Context, *ListResourcePacksRequest) (*ResourcePackSummariesReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListResourcePacks not implemented")
 }
-func (UnimplementedBaseSubscriptionManagePlusServer) SetQuotaLimit(context.Context, *SetQuotaLimitRequest) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetQuotaLimit not implemented")
+func (UnimplementedBaseSubscriptionManagePlusServer) ListMetrics(context.Context, *emptypb.Empty) (*ProductMetricsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMetrics not implemented")
+}
+func (UnimplementedBaseSubscriptionManagePlusServer) PreviewTerm(context.Context, *ChangeTermRequest) (*ChangeTermReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method PreviewTerm not implemented")
+}
+func (UnimplementedBaseSubscriptionManagePlusServer) ApplyTerm(context.Context, *ChangeTermRequest) (*ChangeTermReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ApplyTerm not implemented")
+}
+func (UnimplementedBaseSubscriptionManagePlusServer) DetailTerm(context.Context, *DetailTermRequest) (*TermStatus, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailTerm not implemented")
+}
+func (UnimplementedBaseSubscriptionManagePlusServer) DetailTermChange(context.Context, *DetailTermChangeRequest) (*TermChangeRecord, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailTermChange not implemented")
+}
+func (UnimplementedBaseSubscriptionManagePlusServer) DetailResourcePack(context.Context, *DetailResourcePackRequest) (*ResourcePack, error) {
+	return nil, status.Error(codes.Unimplemented, "method DetailResourcePack not implemented")
+}
+func (UnimplementedBaseSubscriptionManagePlusServer) BatchGetTerms(context.Context, *BatchGetTermsRequest) (*TermsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method BatchGetTerms not implemented")
+}
+func (UnimplementedBaseSubscriptionManagePlusServer) ListTerms(context.Context, *ListTermsRequest) (*TermsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListTerms not implemented")
+}
+func (UnimplementedBaseSubscriptionManagePlusServer) ListTermChanges(context.Context, *ListTermChangesRequest) (*TermChangesReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListTermChanges not implemented")
 }
 func (UnimplementedBaseSubscriptionManagePlusServer) mustEmbedUnimplementedBaseSubscriptionManagePlusServer() {
 }
@@ -126,56 +270,200 @@ func RegisterBaseSubscriptionManagePlusServer(s grpc.ServiceRegistrar, srv BaseS
 	s.RegisterService(&BaseSubscriptionManagePlus_ServiceDesc, srv)
 }
 
-func _BaseSubscriptionManagePlus_Open_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OpenRequest)
+func _BaseSubscriptionManagePlus_ListApplicablePlans_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListApplicablePlansRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseSubscriptionManagePlusServer).Open(ctx, in)
+		return srv.(BaseSubscriptionManagePlusServer).ListApplicablePlans(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseSubscriptionManagePlus_Open_FullMethodName,
+		FullMethod: BaseSubscriptionManagePlus_ListApplicablePlans_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSubscriptionManagePlusServer).Open(ctx, req.(*OpenRequest))
+		return srv.(BaseSubscriptionManagePlusServer).ListApplicablePlans(ctx, req.(*ListApplicablePlansRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseSubscriptionManagePlus_Cancel_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(OneSubscriptionRequest)
+func _BaseSubscriptionManagePlus_ListResourcePacks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListResourcePacksRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseSubscriptionManagePlusServer).Cancel(ctx, in)
+		return srv.(BaseSubscriptionManagePlusServer).ListResourcePacks(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseSubscriptionManagePlus_Cancel_FullMethodName,
+		FullMethod: BaseSubscriptionManagePlus_ListResourcePacks_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSubscriptionManagePlusServer).Cancel(ctx, req.(*OneSubscriptionRequest))
+		return srv.(BaseSubscriptionManagePlusServer).ListResourcePacks(ctx, req.(*ListResourcePacksRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BaseSubscriptionManagePlus_SetQuotaLimit_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(SetQuotaLimitRequest)
+func _BaseSubscriptionManagePlus_ListMetrics_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(emptypb.Empty)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BaseSubscriptionManagePlusServer).SetQuotaLimit(ctx, in)
+		return srv.(BaseSubscriptionManagePlusServer).ListMetrics(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BaseSubscriptionManagePlus_SetQuotaLimit_FullMethodName,
+		FullMethod: BaseSubscriptionManagePlus_ListMetrics_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseSubscriptionManagePlusServer).SetQuotaLimit(ctx, req.(*SetQuotaLimitRequest))
+		return srv.(BaseSubscriptionManagePlusServer).ListMetrics(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSubscriptionManagePlus_PreviewTerm_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ChangeTermRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionManagePlusServer).PreviewTerm(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionManagePlus_PreviewTerm_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionManagePlusServer).PreviewTerm(ctx, req.(*ChangeTermRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSubscriptionManagePlus_ApplyTerm_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ChangeTermRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionManagePlusServer).ApplyTerm(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionManagePlus_ApplyTerm_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionManagePlusServer).ApplyTerm(ctx, req.(*ChangeTermRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSubscriptionManagePlus_DetailTerm_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DetailTermRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionManagePlusServer).DetailTerm(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionManagePlus_DetailTerm_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionManagePlusServer).DetailTerm(ctx, req.(*DetailTermRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSubscriptionManagePlus_DetailTermChange_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DetailTermChangeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionManagePlusServer).DetailTermChange(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionManagePlus_DetailTermChange_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionManagePlusServer).DetailTermChange(ctx, req.(*DetailTermChangeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSubscriptionManagePlus_DetailResourcePack_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DetailResourcePackRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionManagePlusServer).DetailResourcePack(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionManagePlus_DetailResourcePack_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionManagePlusServer).DetailResourcePack(ctx, req.(*DetailResourcePackRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSubscriptionManagePlus_BatchGetTerms_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BatchGetTermsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionManagePlusServer).BatchGetTerms(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionManagePlus_BatchGetTerms_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionManagePlusServer).BatchGetTerms(ctx, req.(*BatchGetTermsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSubscriptionManagePlus_ListTerms_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListTermsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionManagePlusServer).ListTerms(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionManagePlus_ListTerms_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionManagePlusServer).ListTerms(ctx, req.(*ListTermsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSubscriptionManagePlus_ListTermChanges_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListTermChangesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionManagePlusServer).ListTermChanges(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionManagePlus_ListTermChanges_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionManagePlusServer).ListTermChanges(ctx, req.(*ListTermChangesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -188,16 +476,48 @@ var BaseSubscriptionManagePlus_ServiceDesc = grpc.ServiceDesc{
 	HandlerType: (*BaseSubscriptionManagePlusServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
-			MethodName: "Open",
-			Handler:    _BaseSubscriptionManagePlus_Open_Handler,
+			MethodName: "ListApplicablePlans",
+			Handler:    _BaseSubscriptionManagePlus_ListApplicablePlans_Handler,
 		},
 		{
-			MethodName: "Cancel",
-			Handler:    _BaseSubscriptionManagePlus_Cancel_Handler,
+			MethodName: "ListResourcePacks",
+			Handler:    _BaseSubscriptionManagePlus_ListResourcePacks_Handler,
 		},
 		{
-			MethodName: "SetQuotaLimit",
-			Handler:    _BaseSubscriptionManagePlus_SetQuotaLimit_Handler,
+			MethodName: "ListMetrics",
+			Handler:    _BaseSubscriptionManagePlus_ListMetrics_Handler,
+		},
+		{
+			MethodName: "PreviewTerm",
+			Handler:    _BaseSubscriptionManagePlus_PreviewTerm_Handler,
+		},
+		{
+			MethodName: "ApplyTerm",
+			Handler:    _BaseSubscriptionManagePlus_ApplyTerm_Handler,
+		},
+		{
+			MethodName: "DetailTerm",
+			Handler:    _BaseSubscriptionManagePlus_DetailTerm_Handler,
+		},
+		{
+			MethodName: "DetailTermChange",
+			Handler:    _BaseSubscriptionManagePlus_DetailTermChange_Handler,
+		},
+		{
+			MethodName: "DetailResourcePack",
+			Handler:    _BaseSubscriptionManagePlus_DetailResourcePack_Handler,
+		},
+		{
+			MethodName: "BatchGetTerms",
+			Handler:    _BaseSubscriptionManagePlus_BatchGetTerms_Handler,
+		},
+		{
+			MethodName: "ListTerms",
+			Handler:    _BaseSubscriptionManagePlus_ListTerms_Handler,
+		},
+		{
+			MethodName: "ListTermChanges",
+			Handler:    _BaseSubscriptionManagePlus_ListTermChanges_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -5,6 +5,7 @@ syntax = "proto3";
 package api.base.subscription;
 
 import "apicommon/v1/common.proto";
+import "base/subscription/v1/plus_message.proto";
 import "buf/validate/validate.proto";
 
 option go_package = "github.com/zhixingdx/public/api/base/subscription/v1;subscription";
@@ -19,153 +20,9 @@ option java_package = "api.base.subscription";
 
 // 查询字段相同 使用 ListPlanRequest
 
-message OneQuotaPortalRequest {
-  // ID
-  string id = 1 [(buf.validate.field).string = {min_len: 1}];
-}
+// 查询字段相同 使用 PlanRealmQueryRequest
 
-message MultiQuotaPortalRequest {
-  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
-}
-
-message QueryQuotaPortalRequest {
-  // ID
-  optional string id = 1;
-  // 租户订阅 ID
-  optional string subscriptionID = 2;
-  // 功能键
-  optional string featureKey = 3;
-  // 配额上限，-1 表示不限
-  optional int64 totalLimit = 4;
-  // 已消耗数量
-  optional int64 usedCount = 5;
-  // 创建时间
-  optional int64 createTime = 201;
-  // 更新时间
-  optional int64 updateTime = 202;
-
-  // ID 不等于
-  optional string idNot = 520;
-  // ID 包含
-  repeated string idIn = 521;
-  // ID 不包含
-  repeated string idNotIn = 522;
-  // 租户订阅 ID 包含
-  repeated string subscriptionIDIn = 541;
-  // 功能键 包含
-  repeated string featureKeyIn = 561;
-  // 创建时间 大于
-  optional int64 createTimeGt = 4523;
-  // 创建时间 大于等于
-  optional int64 createTimeGte = 4524;
-  // 创建时间 小于
-  optional int64 createTimeLt = 4525;
-  // 创建时间 小于等于
-  optional int64 createTimeLte = 4526;
-  // 更新时间 大于
-  optional int64 updateTimeGt = 4543;
-  // 更新时间 大于等于
-  optional int64 updateTimeGte = 4544;
-  // 更新时间 小于
-  optional int64 updateTimeLt = 4545;
-  // 更新时间 小于等于
-  optional int64 updateTimeLte = 4546;
-
-  // 条数
-  optional int32 limit = 101 [(buf.validate.field).int32 = {
-    gte: 1
-    lte: 1000
-  }];
-  // 偏移数
-  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
-  // 排序
-  repeated api.apicommon.SortOrder sortOrder = 105;
-}
-
-message ListQuotaPortalRequest {
-  // ID
-  optional string id = 1;
-  // 租户订阅 ID
-  optional string subscriptionID = 2;
-  // 功能键
-  optional string featureKey = 3;
-  // 配额上限，-1 表示不限
-  optional int64 totalLimit = 4;
-  // 已消耗数量
-  optional int64 usedCount = 5;
-  // 创建时间
-  optional int64 createTime = 201;
-  // 更新时间
-  optional int64 updateTime = 202;
-
-  // ID 不等于
-  optional string idNot = 520;
-  // ID 包含
-  repeated string idIn = 521;
-  // ID 不包含
-  repeated string idNotIn = 522;
-  // 租户订阅 ID 包含
-  repeated string subscriptionIDIn = 541;
-  // 功能键 包含
-  repeated string featureKeyIn = 561;
-  // 创建时间 大于
-  optional int64 createTimeGt = 4523;
-  // 创建时间 大于等于
-  optional int64 createTimeGte = 4524;
-  // 创建时间 小于
-  optional int64 createTimeLt = 4525;
-  // 创建时间 小于等于
-  optional int64 createTimeLte = 4526;
-  // 更新时间 大于
-  optional int64 updateTimeGt = 4543;
-  // 更新时间 大于等于
-  optional int64 updateTimeGte = 4544;
-  // 更新时间 小于
-  optional int64 updateTimeLt = 4545;
-  // 更新时间 小于等于
-  optional int64 updateTimeLte = 4546;
-
-  // 页码
-  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
-  // 每页条数
-  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
-    gte: 1
-    lte: 1000
-  }];
-  // 排序
-  repeated api.apicommon.SortOrder sortOrder = 105;
-}
-
-message QuotaPortalDetailReply {
-  // ID
-  string id = 1;
-  // 租户订阅 ID
-  string subscriptionID = 2;
-  // 功能键
-  string featureKey = 3;
-  // 配额上限，-1 表示不限
-  int64 totalLimit = 4;
-  // 已消耗数量
-  int64 usedCount = 5;
-  // 创建时间
-  int64 createTime = 201;
-  // 更新时间
-  int64 updateTime = 202;
-
-  // 边
-}
-
-message QuotaPortalMultiReply {
-  repeated QuotaPortalDetailReply data = 1;
-}
-
-message QuotaPortalListReply {
-  repeated QuotaPortalDetailReply data = 1;
-  int32 page = 2;
-  int32 pageSize = 3;
-  int64 count = 4;
-  int32 totalPages = 5;
-}
+// 查询字段相同 使用 ListPlanRealmRequest
 
 message OneSubscriptionPortalRequest {
   // ID
@@ -183,10 +40,20 @@ message QuerySubscriptionPortalRequest {
   optional string planID = 2;
   // 生效开始时间
   optional int64 validFrom = 3;
-  // 生效结束时间
+  // 包含最后有效秒，无截止的资源包为空
   optional int64 validUntil = 4;
-  // 状态：active/expired/cancelled
+  // 状态：active/expired/cancelled/terminated，服务准入还须检查起止时间
   optional string status = 5;
+  // 主时段 main 或独立资源包 resource
+  optional string kind = 6;
+  // 授予时套餐修订
+  optional int64 planRevision = 7;
+  // 签约时区
+  optional string timeZone = 9;
+  // 原日历锚点日
+  optional int32 anchorDay = 10;
+  // 对单位公开的说明
+  optional string publicNote = 11;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
@@ -208,15 +75,15 @@ message QuerySubscriptionPortalRequest {
   optional int64 validFromLt = 565;
   // 生效开始时间 小于等于
   optional int64 validFromLte = 566;
-  // 生效结束时间 大于
+  // 包含最后有效秒，无截止的资源包为空 大于
   optional int64 validUntilGt = 583;
-  // 生效结束时间 大于等于
+  // 包含最后有效秒，无截止的资源包为空 大于等于
   optional int64 validUntilGte = 584;
-  // 生效结束时间 小于
+  // 包含最后有效秒，无截止的资源包为空 小于
   optional int64 validUntilLt = 585;
-  // 生效结束时间 小于等于
+  // 包含最后有效秒，无截止的资源包为空 小于等于
   optional int64 validUntilLte = 586;
-  // 状态：active/expired/cancelled 包含
+  // 状态：active/expired/cancelled/terminated，服务准入还须检查起止时间 包含
   repeated string statusIn = 601;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
@@ -253,10 +120,20 @@ message ListSubscriptionPortalRequest {
   optional string planID = 2;
   // 生效开始时间
   optional int64 validFrom = 3;
-  // 生效结束时间
+  // 包含最后有效秒，无截止的资源包为空
   optional int64 validUntil = 4;
-  // 状态：active/expired/cancelled
+  // 状态：active/expired/cancelled/terminated，服务准入还须检查起止时间
   optional string status = 5;
+  // 主时段 main 或独立资源包 resource
+  optional string kind = 6;
+  // 授予时套餐修订
+  optional int64 planRevision = 7;
+  // 签约时区
+  optional string timeZone = 9;
+  // 原日历锚点日
+  optional int32 anchorDay = 10;
+  // 对单位公开的说明
+  optional string publicNote = 11;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
@@ -278,15 +155,15 @@ message ListSubscriptionPortalRequest {
   optional int64 validFromLt = 565;
   // 生效开始时间 小于等于
   optional int64 validFromLte = 566;
-  // 生效结束时间 大于
+  // 包含最后有效秒，无截止的资源包为空 大于
   optional int64 validUntilGt = 583;
-  // 生效结束时间 大于等于
+  // 包含最后有效秒，无截止的资源包为空 大于等于
   optional int64 validUntilGte = 584;
-  // 生效结束时间 小于
+  // 包含最后有效秒，无截止的资源包为空 小于
   optional int64 validUntilLt = 585;
-  // 生效结束时间 小于等于
+  // 包含最后有效秒，无截止的资源包为空 小于等于
   optional int64 validUntilLte = 586;
-  // 状态：active/expired/cancelled 包含
+  // 状态：active/expired/cancelled/terminated，服务准入还须检查起止时间 包含
   repeated string statusIn = 601;
   // 创建时间 大于
   optional int64 createTimeGt = 4523;
@@ -323,10 +200,22 @@ message SubscriptionPortalDetailReply {
   string planID = 2;
   // 生效开始时间
   int64 validFrom = 3;
-  // 生效结束时间
-  int64 validUntil = 4;
-  // 状态：active/expired/cancelled
+  // 包含最后有效秒，无截止的资源包为空
+  optional int64 validUntil = 4;
+  // 状态：active/expired/cancelled/terminated，服务准入还须检查起止时间
   string status = 5;
+  // 主时段 main 或独立资源包 resource
+  string kind = 6;
+  // 授予时套餐修订
+  optional int64 planRevision = 7;
+  // 签约时区
+  optional string timeZone = 9;
+  // 原日历锚点日
+  optional int32 anchorDay = 10;
+  // 对单位公开的说明
+  optional string publicNote = 11;
+  // 国际化公开说明
+  optional string publicNoteLocal = 12;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -347,130 +236,62 @@ message SubscriptionPortalListReply {
   int32 totalPages = 5;
 }
 
-message OneUsageRecordPortalRequest {
+message OneSubscriptionChangePortalRequest {
   // ID
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
 }
 
-message MultiUsageRecordPortalRequest {
+message MultiSubscriptionChangePortalRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
-message QueryUsageRecordPortalRequest {
-  // ID
-  optional string id = 1;
-  // 租户订阅 ID
-  optional string subscriptionID = 2;
-  // 功能键
-  optional string featureKey = 3;
-  // 本次消耗数量
-  optional int64 quantity = 4;
-  // 幂等键，业务侧保证单次操作唯一
-  optional string idempotencyKey = 5;
-  // 扣减后该维度剩余可用量
-  optional int64 remainingAfter = 6;
-  // 创建时间
-  optional int64 createTime = 201;
-  // 更新时间
-  optional int64 updateTime = 202;
-
-  // ID 不等于
-  optional string idNot = 520;
-  // ID 包含
-  repeated string idIn = 521;
-  // ID 不包含
-  repeated string idNotIn = 522;
-  // 创建时间 大于
-  optional int64 createTimeGt = 4523;
-  // 创建时间 大于等于
-  optional int64 createTimeGte = 4524;
-  // 创建时间 小于
-  optional int64 createTimeLt = 4525;
-  // 创建时间 小于等于
-  optional int64 createTimeLte = 4526;
-  // 更新时间 大于
-  optional int64 updateTimeGt = 4543;
-  // 更新时间 大于等于
-  optional int64 updateTimeGte = 4544;
-  // 更新时间 小于
-  optional int64 updateTimeLt = 4545;
-  // 更新时间 小于等于
-  optional int64 updateTimeLte = 4546;
-
-  // 条数
-  optional int32 limit = 101 [(buf.validate.field).int32 = {
-    gte: 1
-    lte: 1000
-  }];
-  // 偏移数
-  optional int64 offset = 102 [(buf.validate.field).int64 = {gte: 0}];
-  // 排序
-  repeated api.apicommon.SortOrder sortOrder = 105;
-}
-
-message ListUsageRecordPortalRequest {
-  // ID
-  optional string id = 1;
-  // 租户订阅 ID
-  optional string subscriptionID = 2;
-  // 功能键
-  optional string featureKey = 3;
-  // 本次消耗数量
-  optional int64 quantity = 4;
-  // 幂等键，业务侧保证单次操作唯一
-  optional string idempotencyKey = 5;
-  // 扣减后该维度剩余可用量
-  optional int64 remainingAfter = 6;
-  // 创建时间
-  optional int64 createTime = 201;
-  // 更新时间
-  optional int64 updateTime = 202;
-
-  // ID 不等于
-  optional string idNot = 520;
-  // ID 包含
-  repeated string idIn = 521;
-  // ID 不包含
-  repeated string idNotIn = 522;
-  // 创建时间 大于
-  optional int64 createTimeGt = 4523;
-  // 创建时间 大于等于
-  optional int64 createTimeGte = 4524;
-  // 创建时间 小于
-  optional int64 createTimeLt = 4525;
-  // 创建时间 小于等于
-  optional int64 createTimeLte = 4526;
-  // 更新时间 大于
-  optional int64 updateTimeGt = 4543;
-  // 更新时间 大于等于
-  optional int64 updateTimeGte = 4544;
-  // 更新时间 小于
-  optional int64 updateTimeLt = 4545;
-  // 更新时间 小于等于
-  optional int64 updateTimeLte = 4546;
-
-  // 页码
-  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
-  // 每页条数
-  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
-    gte: 1
-    lte: 1000
-  }];
-  // 排序
-  repeated api.apicommon.SortOrder sortOrder = 105;
-}
-
-message UsageRecordPortalDetailReply {
+message SubscriptionChangePortalDetailReply {
   // ID
   string id = 1;
-  // 租户订阅 ID
-  string subscriptionID = 2;
-  // 功能键
-  string featureKey = 3;
-  // 本次消耗数量
-  int64 quantity = 4;
-  // 扣减后该维度剩余可用量
-  int64 remainingAfter = 6;
+  // 操作类型
+  string action = 4;
+  // 平台员工
+  string operatorID = 5;
+  // 平台内部原因
+  string reason = 6;
+  // 对单位公开的说明
+  optional string publicNote = 7;
+  // 国际化公开说明
+  map<string, string> publicNoteI18n = 9;
+  // 创建时间
+  int64 createTime = 201;
+
+  // 边
+}
+
+message SubscriptionChangePortalMultiReply {
+  repeated SubscriptionChangePortalDetailReply data = 1;
+}
+
+message SubscriptionChangePortalListReply {
+  repeated SubscriptionChangePortalDetailReply data = 1;
+  int32 page = 2;
+  int32 pageSize = 3;
+  int64 count = 4;
+  int32 totalPages = 5;
+}
+
+message OneTenantSubscriptionAccountPortalRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiTenantSubscriptionAccountPortalRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message TenantSubscriptionAccountPortalDetailReply {
+  // ID
+  string id = 1;
+  // 按期管理 MANAGED 或明确豁免 EXEMPT
+  string mode = 2;
+  // 每个成功变更递增一次
+  int64 revision = 3;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -479,12 +300,12 @@ message UsageRecordPortalDetailReply {
   // 边
 }
 
-message UsageRecordPortalMultiReply {
-  repeated UsageRecordPortalDetailReply data = 1;
+message TenantSubscriptionAccountPortalMultiReply {
+  repeated TenantSubscriptionAccountPortalDetailReply data = 1;
 }
 
-message UsageRecordPortalListReply {
-  repeated UsageRecordPortalDetailReply data = 1;
+message TenantSubscriptionAccountPortalListReply {
+  repeated TenantSubscriptionAccountPortalDetailReply data = 1;
   int32 page = 2;
   int32 pageSize = 3;
   int64 count = 4;

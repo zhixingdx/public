@@ -21,87 +21,51 @@ const _ = http.SupportPackageIsVersion3
 
 const OperationBaseSubscriptionManageAddPlan = "/api.base.subscription.BaseSubscriptionManage/AddPlan"
 const OperationBaseSubscriptionManageCountPlan = "/api.base.subscription.BaseSubscriptionManage/CountPlan"
-const OperationBaseSubscriptionManageCountQuota = "/api.base.subscription.BaseSubscriptionManage/CountQuota"
 const OperationBaseSubscriptionManageCountSubscription = "/api.base.subscription.BaseSubscriptionManage/CountSubscription"
-const OperationBaseSubscriptionManageCountUsageRecord = "/api.base.subscription.BaseSubscriptionManage/CountUsageRecord"
 const OperationBaseSubscriptionManageDetailPlan = "/api.base.subscription.BaseSubscriptionManage/DetailPlan"
-const OperationBaseSubscriptionManageDetailQuota = "/api.base.subscription.BaseSubscriptionManage/DetailQuota"
 const OperationBaseSubscriptionManageDetailSubscription = "/api.base.subscription.BaseSubscriptionManage/DetailSubscription"
-const OperationBaseSubscriptionManageDetailUsageRecord = "/api.base.subscription.BaseSubscriptionManage/DetailUsageRecord"
 const OperationBaseSubscriptionManageEditPlan = "/api.base.subscription.BaseSubscriptionManage/EditPlan"
 const OperationBaseSubscriptionManageHealth = "/api.base.subscription.BaseSubscriptionManage/Health"
 const OperationBaseSubscriptionManageListPlan = "/api.base.subscription.BaseSubscriptionManage/ListPlan"
-const OperationBaseSubscriptionManageListQuota = "/api.base.subscription.BaseSubscriptionManage/ListQuota"
 const OperationBaseSubscriptionManageListSubscription = "/api.base.subscription.BaseSubscriptionManage/ListSubscription"
-const OperationBaseSubscriptionManageListUsageRecord = "/api.base.subscription.BaseSubscriptionManage/ListUsageRecord"
 const OperationBaseSubscriptionManageMultiPlan = "/api.base.subscription.BaseSubscriptionManage/MultiPlan"
-const OperationBaseSubscriptionManageMultiQuota = "/api.base.subscription.BaseSubscriptionManage/MultiQuota"
 const OperationBaseSubscriptionManageMultiSubscription = "/api.base.subscription.BaseSubscriptionManage/MultiSubscription"
-const OperationBaseSubscriptionManageMultiUsageRecord = "/api.base.subscription.BaseSubscriptionManage/MultiUsageRecord"
 const OperationBaseSubscriptionManageQueryOnePlan = "/api.base.subscription.BaseSubscriptionManage/QueryOnePlan"
-const OperationBaseSubscriptionManageQueryOneQuota = "/api.base.subscription.BaseSubscriptionManage/QueryOneQuota"
 const OperationBaseSubscriptionManageQueryOneSubscription = "/api.base.subscription.BaseSubscriptionManage/QueryOneSubscription"
-const OperationBaseSubscriptionManageQueryOneUsageRecord = "/api.base.subscription.BaseSubscriptionManage/QueryOneUsageRecord"
 const OperationBaseSubscriptionManageQueryPlan = "/api.base.subscription.BaseSubscriptionManage/QueryPlan"
-const OperationBaseSubscriptionManageQueryQuota = "/api.base.subscription.BaseSubscriptionManage/QueryQuota"
 const OperationBaseSubscriptionManageQuerySubscription = "/api.base.subscription.BaseSubscriptionManage/QuerySubscription"
-const OperationBaseSubscriptionManageQueryUsageRecord = "/api.base.subscription.BaseSubscriptionManage/QueryUsageRecord"
 
 type BaseSubscriptionManageHTTPServer interface {
 	// AddPlan 添加订阅套餐
 	AddPlan(context.Context, *AddPlanRequest) (*PlanDetailReply, error)
 	// CountPlan 查询订阅套餐数量
 	CountPlan(context.Context, *QueryPlanRequest) (*v1.BigNum, error)
-	// CountQuota 查询订阅配额数量
-	CountQuota(context.Context, *QueryQuotaRequest) (*v1.BigNum, error)
 	// CountSubscription 查询租户订阅数量
 	CountSubscription(context.Context, *QuerySubscriptionRequest) (*v1.BigNum, error)
-	// CountUsageRecord 查询订阅用量流水数量
-	CountUsageRecord(context.Context, *QueryUsageRecordRequest) (*v1.BigNum, error)
 	// DetailPlan 获取订阅套餐详情
 	DetailPlan(context.Context, *OnePlanRequest) (*PlanDetailReply, error)
-	// DetailQuota 获取订阅配额详情
-	DetailQuota(context.Context, *OneQuotaRequest) (*QuotaDetailReply, error)
 	// DetailSubscription 获取租户订阅详情
 	DetailSubscription(context.Context, *OneSubscriptionRequest) (*SubscriptionDetailReply, error)
-	// DetailUsageRecord 获取订阅用量流水详情
-	DetailUsageRecord(context.Context, *OneUsageRecordRequest) (*UsageRecordDetailReply, error)
 	// EditPlan 编辑订阅套餐
 	EditPlan(context.Context, *EditPlanRequest) (*PlanDetailReply, error)
 	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 	// ListPlan 获取订阅套餐列表
 	ListPlan(context.Context, *ListPlanRequest) (*PlanListReply, error)
-	// ListQuota 获取订阅配额列表
-	ListQuota(context.Context, *ListQuotaRequest) (*QuotaListReply, error)
 	// ListSubscription 获取租户订阅列表
 	ListSubscription(context.Context, *ListSubscriptionRequest) (*SubscriptionListReply, error)
-	// ListUsageRecord 获取订阅用量流水列表
-	ListUsageRecord(context.Context, *ListUsageRecordRequest) (*UsageRecordListReply, error)
 	// MultiPlan 获取多个订阅套餐详情
 	MultiPlan(context.Context, *MultiPlanRequest) (*PlanMultiReply, error)
-	// MultiQuota 获取多个订阅配额详情
-	MultiQuota(context.Context, *MultiQuotaRequest) (*QuotaMultiReply, error)
 	// MultiSubscription 获取多个租户订阅详情
 	MultiSubscription(context.Context, *MultiSubscriptionRequest) (*SubscriptionMultiReply, error)
-	// MultiUsageRecord 获取多个订阅用量流水详情
-	MultiUsageRecord(context.Context, *MultiUsageRecordRequest) (*UsageRecordMultiReply, error)
 	// QueryOnePlan 查询单个订阅套餐
 	QueryOnePlan(context.Context, *QueryPlanRequest) (*PlanDetailReply, error)
-	// QueryOneQuota 查询单个订阅配额
-	QueryOneQuota(context.Context, *QueryQuotaRequest) (*QuotaDetailReply, error)
 	// QueryOneSubscription 查询单个租户订阅
 	QueryOneSubscription(context.Context, *QuerySubscriptionRequest) (*SubscriptionDetailReply, error)
-	// QueryOneUsageRecord 查询单个订阅用量流水
-	QueryOneUsageRecord(context.Context, *QueryUsageRecordRequest) (*UsageRecordDetailReply, error)
 	// QueryPlan 查询订阅套餐
-	QueryPlan(context.Context, *QueryPlanRequest) (*PlanMultiReply, error)
-	// QueryQuota 查询订阅配额
-	QueryQuota(context.Context, *QueryQuotaRequest) (*QuotaMultiReply, error)
+	QueryPlan(context.Context, *QueryPlanRequest) (*PlanRowsReply, error)
 	// QuerySubscription 查询租户订阅
 	QuerySubscription(context.Context, *QuerySubscriptionRequest) (*SubscriptionMultiReply, error)
-	// QueryUsageRecord 查询订阅用量流水
-	QueryUsageRecord(context.Context, *QueryUsageRecordRequest) (*UsageRecordMultiReply, error)
 }
 
 func RegisterBaseSubscriptionManageHTTPServer(s *http.Server, srv BaseSubscriptionManageHTTPServer) {
@@ -115,24 +79,12 @@ func RegisterBaseSubscriptionManageHTTPServer(s *http.Server, srv BaseSubscripti
 	r.Handle("POST", "/api/base/subscription/manage/plan/query", _BaseSubscriptionManage_QueryPlan0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/subscription/manage/plan/count", _BaseSubscriptionManage_CountPlan0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/subscription/manage/plan/list", _BaseSubscriptionManage_ListPlan0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/subscription/manage/quota/detail", _BaseSubscriptionManage_DetailQuota1_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/subscription/manage/quota/multi", _BaseSubscriptionManage_MultiQuota0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/subscription/manage/quota/queryOne", _BaseSubscriptionManage_QueryOneQuota0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/subscription/manage/quota/query", _BaseSubscriptionManage_QueryQuota0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/subscription/manage/quota/count", _BaseSubscriptionManage_CountQuota0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/subscription/manage/quota/list", _BaseSubscriptionManage_ListQuota1_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/subscription/manage/subscription/detail", _BaseSubscriptionManage_DetailSubscription1_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/subscription/manage/subscription/multi", _BaseSubscriptionManage_MultiSubscription0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/subscription/manage/subscription/queryOne", _BaseSubscriptionManage_QueryOneSubscription0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/subscription/manage/subscription/query", _BaseSubscriptionManage_QuerySubscription0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/subscription/manage/subscription/count", _BaseSubscriptionManage_CountSubscription0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/subscription/manage/subscription/list", _BaseSubscriptionManage_ListSubscription1_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/subscription/manage/usageRecord/detail", _BaseSubscriptionManage_DetailUsageRecord0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/subscription/manage/usageRecord/multi", _BaseSubscriptionManage_MultiUsageRecord0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/subscription/manage/usageRecord/queryOne", _BaseSubscriptionManage_QueryOneUsageRecord0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/subscription/manage/usageRecord/query", _BaseSubscriptionManage_QueryUsageRecord0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/subscription/manage/usageRecord/count", _BaseSubscriptionManage_CountUsageRecord0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/subscription/manage/usageRecord/list", _BaseSubscriptionManage_ListUsageRecord0_HTTP_Handler(srv))
 }
 
 func _BaseSubscriptionManage_Health1_HTTP_Handler(srv BaseSubscriptionManageHTTPServer) func(ctx http.Context) error {
@@ -263,7 +215,7 @@ func _BaseSubscriptionManage_QueryPlan0_HTTP_Handler(srv BaseSubscriptionManageH
 		if err != nil {
 			return err
 		}
-		reply := out.(*PlanMultiReply)
+		reply := out.(*PlanRowsReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -302,120 +254,6 @@ func _BaseSubscriptionManage_ListPlan0_HTTP_Handler(srv BaseSubscriptionManageHT
 			return err
 		}
 		reply := out.(*PlanListReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseSubscriptionManage_DetailQuota1_HTTP_Handler(srv BaseSubscriptionManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneQuotaRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseSubscriptionManageDetailQuota)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DetailQuota(ctx, req.(*OneQuotaRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*QuotaDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseSubscriptionManage_MultiQuota0_HTTP_Handler(srv BaseSubscriptionManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiQuotaRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseSubscriptionManageMultiQuota)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MultiQuota(ctx, req.(*MultiQuotaRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*QuotaMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseSubscriptionManage_QueryOneQuota0_HTTP_Handler(srv BaseSubscriptionManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryQuotaRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseSubscriptionManageQueryOneQuota)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryOneQuota(ctx, req.(*QueryQuotaRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*QuotaDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseSubscriptionManage_QueryQuota0_HTTP_Handler(srv BaseSubscriptionManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryQuotaRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseSubscriptionManageQueryQuota)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryQuota(ctx, req.(*QueryQuotaRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*QuotaMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseSubscriptionManage_CountQuota0_HTTP_Handler(srv BaseSubscriptionManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryQuotaRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseSubscriptionManageCountQuota)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.CountQuota(ctx, req.(*QueryQuotaRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseSubscriptionManage_ListQuota1_HTTP_Handler(srv BaseSubscriptionManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListQuotaRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseSubscriptionManageListQuota)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListQuota(ctx, req.(*ListQuotaRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*QuotaListReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -534,175 +372,37 @@ func _BaseSubscriptionManage_ListSubscription1_HTTP_Handler(srv BaseSubscription
 	}
 }
 
-func _BaseSubscriptionManage_DetailUsageRecord0_HTTP_Handler(srv BaseSubscriptionManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneUsageRecordRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseSubscriptionManageDetailUsageRecord)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DetailUsageRecord(ctx, req.(*OneUsageRecordRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*UsageRecordDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseSubscriptionManage_MultiUsageRecord0_HTTP_Handler(srv BaseSubscriptionManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiUsageRecordRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseSubscriptionManageMultiUsageRecord)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.MultiUsageRecord(ctx, req.(*MultiUsageRecordRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*UsageRecordMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseSubscriptionManage_QueryOneUsageRecord0_HTTP_Handler(srv BaseSubscriptionManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryUsageRecordRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseSubscriptionManageQueryOneUsageRecord)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryOneUsageRecord(ctx, req.(*QueryUsageRecordRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*UsageRecordDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseSubscriptionManage_QueryUsageRecord0_HTTP_Handler(srv BaseSubscriptionManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryUsageRecordRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseSubscriptionManageQueryUsageRecord)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.QueryUsageRecord(ctx, req.(*QueryUsageRecordRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*UsageRecordMultiReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseSubscriptionManage_CountUsageRecord0_HTTP_Handler(srv BaseSubscriptionManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in QueryUsageRecordRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseSubscriptionManageCountUsageRecord)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.CountUsageRecord(ctx, req.(*QueryUsageRecordRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BaseSubscriptionManage_ListUsageRecord0_HTTP_Handler(srv BaseSubscriptionManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListUsageRecordRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBaseSubscriptionManageListUsageRecord)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListUsageRecord(ctx, req.(*ListUsageRecordRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*UsageRecordListReply)
-		return ctx.Result(200, reply)
-	}
-}
-
 type BaseSubscriptionManageHTTPClient interface {
 	// AddPlan 添加订阅套餐
 	AddPlan(ctx context.Context, req *AddPlanRequest, opts ...http.CallOption) (rsp *PlanDetailReply, err error)
 	// CountPlan 查询订阅套餐数量
 	CountPlan(ctx context.Context, req *QueryPlanRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// CountQuota 查询订阅配额数量
-	CountQuota(ctx context.Context, req *QueryQuotaRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// CountSubscription 查询租户订阅数量
 	CountSubscription(ctx context.Context, req *QuerySubscriptionRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// CountUsageRecord 查询订阅用量流水数量
-	CountUsageRecord(ctx context.Context, req *QueryUsageRecordRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// DetailPlan 获取订阅套餐详情
 	DetailPlan(ctx context.Context, req *OnePlanRequest, opts ...http.CallOption) (rsp *PlanDetailReply, err error)
-	// DetailQuota 获取订阅配额详情
-	DetailQuota(ctx context.Context, req *OneQuotaRequest, opts ...http.CallOption) (rsp *QuotaDetailReply, err error)
 	// DetailSubscription 获取租户订阅详情
 	DetailSubscription(ctx context.Context, req *OneSubscriptionRequest, opts ...http.CallOption) (rsp *SubscriptionDetailReply, err error)
-	// DetailUsageRecord 获取订阅用量流水详情
-	DetailUsageRecord(ctx context.Context, req *OneUsageRecordRequest, opts ...http.CallOption) (rsp *UsageRecordDetailReply, err error)
 	// EditPlan 编辑订阅套餐
 	EditPlan(ctx context.Context, req *EditPlanRequest, opts ...http.CallOption) (rsp *PlanDetailReply, err error)
 	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// ListPlan 获取订阅套餐列表
 	ListPlan(ctx context.Context, req *ListPlanRequest, opts ...http.CallOption) (rsp *PlanListReply, err error)
-	// ListQuota 获取订阅配额列表
-	ListQuota(ctx context.Context, req *ListQuotaRequest, opts ...http.CallOption) (rsp *QuotaListReply, err error)
 	// ListSubscription 获取租户订阅列表
 	ListSubscription(ctx context.Context, req *ListSubscriptionRequest, opts ...http.CallOption) (rsp *SubscriptionListReply, err error)
-	// ListUsageRecord 获取订阅用量流水列表
-	ListUsageRecord(ctx context.Context, req *ListUsageRecordRequest, opts ...http.CallOption) (rsp *UsageRecordListReply, err error)
 	// MultiPlan 获取多个订阅套餐详情
 	MultiPlan(ctx context.Context, req *MultiPlanRequest, opts ...http.CallOption) (rsp *PlanMultiReply, err error)
-	// MultiQuota 获取多个订阅配额详情
-	MultiQuota(ctx context.Context, req *MultiQuotaRequest, opts ...http.CallOption) (rsp *QuotaMultiReply, err error)
 	// MultiSubscription 获取多个租户订阅详情
 	MultiSubscription(ctx context.Context, req *MultiSubscriptionRequest, opts ...http.CallOption) (rsp *SubscriptionMultiReply, err error)
-	// MultiUsageRecord 获取多个订阅用量流水详情
-	MultiUsageRecord(ctx context.Context, req *MultiUsageRecordRequest, opts ...http.CallOption) (rsp *UsageRecordMultiReply, err error)
 	// QueryOnePlan 查询单个订阅套餐
 	QueryOnePlan(ctx context.Context, req *QueryPlanRequest, opts ...http.CallOption) (rsp *PlanDetailReply, err error)
-	// QueryOneQuota 查询单个订阅配额
-	QueryOneQuota(ctx context.Context, req *QueryQuotaRequest, opts ...http.CallOption) (rsp *QuotaDetailReply, err error)
 	// QueryOneSubscription 查询单个租户订阅
 	QueryOneSubscription(ctx context.Context, req *QuerySubscriptionRequest, opts ...http.CallOption) (rsp *SubscriptionDetailReply, err error)
-	// QueryOneUsageRecord 查询单个订阅用量流水
-	QueryOneUsageRecord(ctx context.Context, req *QueryUsageRecordRequest, opts ...http.CallOption) (rsp *UsageRecordDetailReply, err error)
 	// QueryPlan 查询订阅套餐
-	QueryPlan(ctx context.Context, req *QueryPlanRequest, opts ...http.CallOption) (rsp *PlanMultiReply, err error)
-	// QueryQuota 查询订阅配额
-	QueryQuota(ctx context.Context, req *QueryQuotaRequest, opts ...http.CallOption) (rsp *QuotaMultiReply, err error)
+	QueryPlan(ctx context.Context, req *QueryPlanRequest, opts ...http.CallOption) (rsp *PlanRowsReply, err error)
 	// QuerySubscription 查询租户订阅
 	QuerySubscription(ctx context.Context, req *QuerySubscriptionRequest, opts ...http.CallOption) (rsp *SubscriptionMultiReply, err error)
-	// QueryUsageRecord 查询订阅用量流水
-	QueryUsageRecord(ctx context.Context, req *QueryUsageRecordRequest, opts ...http.CallOption) (rsp *UsageRecordMultiReply, err error)
 }
 
 type BaseSubscriptionManageHTTPClientImpl struct {
@@ -749,24 +449,6 @@ func (c *BaseSubscriptionManageHTTPClientImpl) CountPlan(ctx context.Context, in
 	return &out, nil
 }
 
-// CountQuota 查询订阅配额数量
-func (c *BaseSubscriptionManageHTTPClientImpl) CountQuota(ctx context.Context, in *QueryQuotaRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/subscription/manage/quota/count"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseSubscriptionManageCountQuota),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // CountSubscription 查询租户订阅数量
 func (c *BaseSubscriptionManageHTTPClientImpl) CountSubscription(ctx context.Context, in *QuerySubscriptionRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
@@ -776,24 +458,6 @@ func (c *BaseSubscriptionManageHTTPClientImpl) CountSubscription(ctx context.Con
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseSubscriptionManageCountSubscription),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// CountUsageRecord 查询订阅用量流水数量
-func (c *BaseSubscriptionManageHTTPClientImpl) CountUsageRecord(ctx context.Context, in *QueryUsageRecordRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/base/subscription/manage/usageRecord/count"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseSubscriptionManageCountUsageRecord),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -820,23 +484,6 @@ func (c *BaseSubscriptionManageHTTPClientImpl) DetailPlan(ctx context.Context, i
 	return &out, nil
 }
 
-// DetailQuota 获取订阅配额详情
-func (c *BaseSubscriptionManageHTTPClientImpl) DetailQuota(ctx context.Context, in *OneQuotaRequest, opts ...http.CallOption) (*QuotaDetailReply, error) {
-	var out QuotaDetailReply
-	pattern := "/api/base/subscription/manage/quota/detail"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseSubscriptionManageDetailQuota),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // DetailSubscription 获取租户订阅详情
 func (c *BaseSubscriptionManageHTTPClientImpl) DetailSubscription(ctx context.Context, in *OneSubscriptionRequest, opts ...http.CallOption) (*SubscriptionDetailReply, error) {
 	var out SubscriptionDetailReply
@@ -845,23 +492,6 @@ func (c *BaseSubscriptionManageHTTPClientImpl) DetailSubscription(ctx context.Co
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationBaseSubscriptionManageDetailSubscription),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DetailUsageRecord 获取订阅用量流水详情
-func (c *BaseSubscriptionManageHTTPClientImpl) DetailUsageRecord(ctx context.Context, in *OneUsageRecordRequest, opts ...http.CallOption) (*UsageRecordDetailReply, error) {
-	var out UsageRecordDetailReply
-	pattern := "/api/base/subscription/manage/usageRecord/detail"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseSubscriptionManageDetailUsageRecord),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -924,24 +554,6 @@ func (c *BaseSubscriptionManageHTTPClientImpl) ListPlan(ctx context.Context, in 
 	return &out, nil
 }
 
-// ListQuota 获取订阅配额列表
-func (c *BaseSubscriptionManageHTTPClientImpl) ListQuota(ctx context.Context, in *ListQuotaRequest, opts ...http.CallOption) (*QuotaListReply, error) {
-	var out QuotaListReply
-	pattern := "/api/base/subscription/manage/quota/list"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseSubscriptionManageListQuota),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // ListSubscription 获取租户订阅列表
 func (c *BaseSubscriptionManageHTTPClientImpl) ListSubscription(ctx context.Context, in *ListSubscriptionRequest, opts ...http.CallOption) (*SubscriptionListReply, error) {
 	var out SubscriptionListReply
@@ -951,24 +563,6 @@ func (c *BaseSubscriptionManageHTTPClientImpl) ListSubscription(ctx context.Cont
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseSubscriptionManageListSubscription),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// ListUsageRecord 获取订阅用量流水列表
-func (c *BaseSubscriptionManageHTTPClientImpl) ListUsageRecord(ctx context.Context, in *ListUsageRecordRequest, opts ...http.CallOption) (*UsageRecordListReply, error) {
-	var out UsageRecordListReply
-	pattern := "/api/base/subscription/manage/usageRecord/list"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseSubscriptionManageListUsageRecord),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -995,23 +589,6 @@ func (c *BaseSubscriptionManageHTTPClientImpl) MultiPlan(ctx context.Context, in
 	return &out, nil
 }
 
-// MultiQuota 获取多个订阅配额详情
-func (c *BaseSubscriptionManageHTTPClientImpl) MultiQuota(ctx context.Context, in *MultiQuotaRequest, opts ...http.CallOption) (*QuotaMultiReply, error) {
-	var out QuotaMultiReply
-	pattern := "/api/base/subscription/manage/quota/multi"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseSubscriptionManageMultiQuota),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // MultiSubscription 获取多个租户订阅详情
 func (c *BaseSubscriptionManageHTTPClientImpl) MultiSubscription(ctx context.Context, in *MultiSubscriptionRequest, opts ...http.CallOption) (*SubscriptionMultiReply, error) {
 	var out SubscriptionMultiReply
@@ -1020,23 +597,6 @@ func (c *BaseSubscriptionManageHTTPClientImpl) MultiSubscription(ctx context.Con
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationBaseSubscriptionManageMultiSubscription),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// MultiUsageRecord 获取多个订阅用量流水详情
-func (c *BaseSubscriptionManageHTTPClientImpl) MultiUsageRecord(ctx context.Context, in *MultiUsageRecordRequest, opts ...http.CallOption) (*UsageRecordMultiReply, error) {
-	var out UsageRecordMultiReply
-	pattern := "/api/base/subscription/manage/usageRecord/multi"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationBaseSubscriptionManageMultiUsageRecord),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -1064,24 +624,6 @@ func (c *BaseSubscriptionManageHTTPClientImpl) QueryOnePlan(ctx context.Context,
 	return &out, nil
 }
 
-// QueryOneQuota 查询单个订阅配额
-func (c *BaseSubscriptionManageHTTPClientImpl) QueryOneQuota(ctx context.Context, in *QueryQuotaRequest, opts ...http.CallOption) (*QuotaDetailReply, error) {
-	var out QuotaDetailReply
-	pattern := "/api/base/subscription/manage/quota/queryOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseSubscriptionManageQueryOneQuota),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // QueryOneSubscription 查询单个租户订阅
 func (c *BaseSubscriptionManageHTTPClientImpl) QueryOneSubscription(ctx context.Context, in *QuerySubscriptionRequest, opts ...http.CallOption) (*SubscriptionDetailReply, error) {
 	var out SubscriptionDetailReply
@@ -1100,51 +642,15 @@ func (c *BaseSubscriptionManageHTTPClientImpl) QueryOneSubscription(ctx context.
 	return &out, nil
 }
 
-// QueryOneUsageRecord 查询单个订阅用量流水
-func (c *BaseSubscriptionManageHTTPClientImpl) QueryOneUsageRecord(ctx context.Context, in *QueryUsageRecordRequest, opts ...http.CallOption) (*UsageRecordDetailReply, error) {
-	var out UsageRecordDetailReply
-	pattern := "/api/base/subscription/manage/usageRecord/queryOne"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseSubscriptionManageQueryOneUsageRecord),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // QueryPlan 查询订阅套餐
-func (c *BaseSubscriptionManageHTTPClientImpl) QueryPlan(ctx context.Context, in *QueryPlanRequest, opts ...http.CallOption) (*PlanMultiReply, error) {
-	var out PlanMultiReply
+func (c *BaseSubscriptionManageHTTPClientImpl) QueryPlan(ctx context.Context, in *QueryPlanRequest, opts ...http.CallOption) (*PlanRowsReply, error) {
+	var out PlanRowsReply
 	pattern := "/api/base/subscription/manage/plan/query"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseSubscriptionManageQueryPlan),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// QueryQuota 查询订阅配额
-func (c *BaseSubscriptionManageHTTPClientImpl) QueryQuota(ctx context.Context, in *QueryQuotaRequest, opts ...http.CallOption) (*QuotaMultiReply, error) {
-	var out QuotaMultiReply
-	pattern := "/api/base/subscription/manage/quota/query"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseSubscriptionManageQueryQuota),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1163,24 +669,6 @@ func (c *BaseSubscriptionManageHTTPClientImpl) QuerySubscription(ctx context.Con
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseSubscriptionManageQuerySubscription),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// QueryUsageRecord 查询订阅用量流水
-func (c *BaseSubscriptionManageHTTPClientImpl) QueryUsageRecord(ctx context.Context, in *QueryUsageRecordRequest, opts ...http.CallOption) (*UsageRecordMultiReply, error) {
-	var out UsageRecordMultiReply
-	pattern := "/api/base/subscription/manage/usageRecord/query"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseSubscriptionManageQueryUsageRecord),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

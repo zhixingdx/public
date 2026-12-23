@@ -12,8 +12,6 @@ extra:
         - {"id": "p-3c8d1ccecaa7", "name": "p-3c8d1ccecaa7", "title": "套餐与配额", "level": "menu", "service": "base-subscription", "path": "/governance/organization/subscriptions", "parent_id": "p-0d452ac9c877", "root_id": "platform-app", "switch": true, "sort": 30}
         - {"id": "p-749f83918c45", "name": "platform-subscription-plan", "title": "订阅方案", "level": "menu", "service": "base-subscription", "path": "/settings/services/subscription/plans", "parent_id": "p-3c8d1ccecaa7", "root_id": "platform-app", "switch": true, "sort": 10}
         - {"id": "p-a40ec5d5f2f2", "name": "platform-subscription-subscription", "title": "单位订阅", "level": "menu", "service": "base-subscription", "path": "/settings/services/subscription/subscriptions", "parent_id": "p-3c8d1ccecaa7", "root_id": "platform-app", "switch": true, "sort": 20}
-        - {"id": "p-982a368131eb", "name": "platform-subscription-quota", "title": "功能配额", "level": "menu", "service": "base-subscription", "path": "/settings/services/subscription/quotas", "parent_id": "p-3c8d1ccecaa7", "root_id": "platform-app", "switch": true, "sort": 30}
-        - {"id": "p-0daebe3793c2", "name": "platform-subscription-usageRecord", "title": "用量记录", "level": "menu", "service": "base-subscription", "path": "/settings/services/subscription/usage", "parent_id": "p-3c8d1ccecaa7", "root_id": "platform-app", "switch": true, "sort": 40}
         - {"id": "p-9aed1e6e0cc7", "name": "p-9aed1e6e0cc7", "title": "身份与权限", "level": "menu", "service": "base-tenant", "path": "/governance/identity-access", "parent_id": "plat-govern", "root_id": "platform-app", "switch": true, "sort": 20}
         - {"id": "p-8f89d65d961c", "name": "p-8f89d65d961c", "title": "用户与认证", "level": "menu", "service": "base-tenant", "path": "/governance/identity-access/accounts-authentication", "parent_id": "p-9aed1e6e0cc7", "root_id": "platform-app", "switch": true, "sort": 10}
         - {"id": "biz-users", "name": "biz-users", "level": "menu", "title": "平台用户", "path": "/governance/accounts/users", "parent_id": "p-8f89d65d961c", "root_id": "platform-app", "service": "base-user", "switch": true, "sort": 10}
@@ -585,15 +583,24 @@ extra:
         - {"name": "/api.base.subscription.BaseSubscriptionManage/AddPlan", "package": "api.base.subscription", "service": "BaseSubscriptionManage", "title": "AddPlan"}
         - {"name": "/api.base.subscription.BaseSubscriptionManage/EditPlan", "package": "api.base.subscription", "service": "BaseSubscriptionManage", "title": "EditPlan"}
         - {"name": "/api.base.subscription.BaseSubscriptionManage/ListPlan", "package": "api.base.subscription", "service": "BaseSubscriptionManage", "title": "ListPlan"}
-        - {"name": "/api.base.subscription.BaseSubscriptionManage/DetailQuota", "package": "api.base.subscription", "service": "BaseSubscriptionManage", "title": "DetailQuota"}
-        - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/SetQuotaLimit", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "SetQuotaLimit"}
-        - {"name": "/api.base.subscription.BaseSubscriptionManage/ListQuota", "package": "api.base.subscription", "service": "BaseSubscriptionManage", "title": "ListQuota"}
         - {"name": "/api.base.subscription.BaseSubscriptionManage/DetailSubscription", "package": "api.base.subscription", "service": "BaseSubscriptionManage", "title": "DetailSubscription"}
-        - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/Open", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "Open"}
-        - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/Cancel", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "Cancel"}
+        - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/ListMetrics", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "ListMetrics"}
+        - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/ListApplicablePlans", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "ListApplicablePlans"}
+        - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/ListResourcePacks", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "ListResourcePacks"}
+        - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/DetailResourcePack", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "DetailResourcePack"}
+        - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/PreviewTerm", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "PreviewTerm"}
+        - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/ApplyTerm", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "ApplyTerm"}
+        - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/BatchGetTerms", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "BatchGetTerms"}
+        - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/DetailTerm", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "DetailTerm"}
+        - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/ListTerms", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "ListTerms"}
+        - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/ListTermChanges", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "ListTermChanges"}
+        - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/DetailTermChange", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "DetailTermChange"}
+        - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/GiftTerm", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "GiftTerm"}
+        - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/CorrectTerm", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "CorrectTerm"}
+        - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/ScheduleTerm", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "ScheduleTerm"}
+        - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/SetTermMode", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "SetTermMode"}
+        - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/GrantTerm", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "GrantTerm"}
         - {"name": "/api.base.subscription.BaseSubscriptionManage/ListSubscription", "package": "api.base.subscription", "service": "BaseSubscriptionManage", "title": "ListSubscription"}
-        - {"name": "/api.base.subscription.BaseSubscriptionManage/DetailUsageRecord", "package": "api.base.subscription", "service": "BaseSubscriptionManage", "title": "DetailUsageRecord"}
-        - {"name": "/api.base.subscription.BaseSubscriptionManage/ListUsageRecord", "package": "api.base.subscription", "service": "BaseSubscriptionManage", "title": "ListUsageRecord"}
         - {"name": "/api.base.tenant.BaseTenantManage/DetailJoin", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "DetailJoin"}
         - {"name": "/api.base.tenant.BaseTenantManage/ListJoin", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "ListJoin"}
         - {"name": "/api.base.user.BaseUserManage/ListThirdAccountSyncItem", "package": "api.base.user", "service": "BaseUserManage", "title": "ListThirdAccountSyncItem"}

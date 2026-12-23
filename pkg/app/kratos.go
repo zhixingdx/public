@@ -138,6 +138,19 @@ func LoadFileConf(flagconf string) (config.Config, *conf.Config) {
 			}
 		}
 	}
+	// 严格解析订阅配置。监听器接入和操作例外只能在服务代码中声明。
+	if raw := c.Value("tenantValidity").Load(); raw != nil {
+		validity := new(conf.TenantValidity)
+		data, err := json.Marshal(raw)
+		if err == nil {
+			err = protojson.Unmarshal(data, validity)
+		}
+		if err != nil {
+			_ = c.Close()
+			panic(fmt.Errorf("tenantValidity: %w", err))
+		}
+		bc.TenantValidity = validity
+	}
 	if rawClientTLS := c.Value("grpcClientTLS").Load(); rawClientTLS != nil {
 		clientTLS := new(conf.ClientTLS)
 		data, err := json.Marshal(rawClientTLS)

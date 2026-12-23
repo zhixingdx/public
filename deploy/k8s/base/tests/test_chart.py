@@ -48,6 +48,8 @@ class BaseChartTest(unittest.TestCase):
                     name = deploy["metadata"]["name"]
                     key = "platform-iam" if name == "platform-base-iam" else name[5:]
                     pod = deploy["spec"]["template"]["spec"]
+                    self.assertEqual(pod["containers"][0]["resources"], {"requests": {"cpu": "25m", "memory": "64Mi"}})
+                    self.assertEqual(pod["initContainers"][0]["resources"], {"requests": {"cpu": "5m", "memory": "8Mi"}})
                     endpoints = pod["initContainers"][0]["args"][2:]
                     for dep in CATALOG[key]["requires"]:
                         target = "platform-base-iam" if dep == "platform-iam" else "base-" + dep
@@ -65,6 +67,19 @@ class BaseChartTest(unittest.TestCase):
                     self.assertIn(params["port"], [p["port"] for p in services[params["service"]] if p["name"] == "manage"])
                     self.assertEqual(params["hosts"], values["gateway"]["manageHosts"])
                 self.assertTrue(all(not r["enabled"] for r in json.loads(rules["remove.json"])["rules"]))
+
+    def test_resource_request_overrides(self):
+        values = yaml.safe_load((CHART.parent / "examples/base-values.yaml").read_text())
+        values["resources"] = {"requests": {"memory": "96Mi"}, "limits": {"cpu": "1", "memory": "256Mi"}}
+        values["services"]["audit"]["resources"] = {"requests": {"cpu": "50m"}, "limits": {"memory": "512Mi"}}
+        values["platformIAM"]["resources"] = {"requests": {"memory": "128Mi"}, "limits": {"cpu": "2"}}
+        result = render("dev-base", values)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        resources = {doc["metadata"]["name"]: doc["spec"]["template"]["spec"]["containers"][0]["resources"]
+                     for doc in yaml.safe_load_all(result.stdout) if doc and doc["kind"] == "Deployment"}
+        self.assertEqual(resources["base-audit"], {"requests": {"cpu": "50m", "memory": "96Mi"}})
+        self.assertEqual(resources["platform-base-iam"], {"requests": {"cpu": "25m", "memory": "128Mi"}})
+        self.assertEqual(resources["base-iam"], {"requests": {"cpu": "25m", "memory": "96Mi"}})
 
     def test_platform_site_routes_match_consumers(self):
         values = yaml.safe_load((CHART.parent / "examples/base-values.yaml").read_text())
@@ -97,6 +112,15 @@ class BaseChartTest(unittest.TestCase):
                 self.assertEqual("regex_uri" in rewrite, service == "platform-base-iam")
         self.assertNotIn(("GET", "/api/platform/base/iam/portal/id/create"), matches)
         self.assertNotIn(("GET", "/api/platform/base/iam/portal/health"), matches)
+        subscription = "/api/base/subscription/manage/"
+        self.assertIn(("GET", subscription + "plan/detail"), matches)
+        for action in ("plan/list", "plan/applicable", "term/list", "term/batchGet", "term/detail",
+                       "term/changes", "term/changeDetail", "term/resourcePacks", "term/resourcePackDetail"):
+            self.assertIn(("POST", subscription + action), matches)
+            self.assertNotIn(("GET", subscription + action), matches)
+        for method, path in matches:
+            if path.startswith(subscription):
+                self.assertNotRegex(path, r"/(quota|usageRecord)/|/(open|cancel)$")
         values["gateway"]["manageHosts"] = values["gateway"]["platformSiteHosts"]
         self.assertNotEqual(render("dev-base", values).returncode, 0)
 
@@ -144,16 +168,170 @@ class BaseChartTest(unittest.TestCase):
                 expected.add(("GET", prefix + "ws"))
                 self.assertTrue(next(r["value"] for r in rules if r["id"] == "tenant-crdt-websocket-get")["enable_websocket"])
             self.assertEqual(matched, expected)
+            if service == "subscription":
+                self.assertEqual(matched, {
+                    ("GET", prefix + "term/current"), ("POST", prefix + "term/resourcePacks"),
+                    ("GET", prefix + "subscription/detail"), ("POST", prefix + "subscription/list"),
+                })
+                site = (ROOT / "deploy/docker/tenant-web/site.local.conf").read_text()
+                # 统一站与独立站的订阅入口一致，内部签发、平台写入和旧用量接口均不对员工开放。
+                for gateway in (nginx, site):
+                    patterns = re.findall(r"location ~ (\S*base/subscription/\S+) \{", gateway)
+                    for _, path in matched:
+                        self.assertTrue(any(re.fullmatch(pattern, path) for pattern in patterns), path)
+                    for path in ("portal/quota/list", "portal/usageRecord/list", "portal/term/issue",
+                                 "portal/term/apply", "manage/term/apply", "manage/term/resourcePacks",
+                                 "manage/term/detail", "manage/term/changeDetail", "manage/term/resourcePackDetail"):
+                        self.assertFalse(any(re.fullmatch(pattern, "/api/base/subscription/" + path)
+                                             for pattern in patterns), path)
         values["gateway"]["platformSiteHosts"] = [host]
         self.assertNotEqual(render("dev-base", values).returncode, 0)
+
+    def test_subscription_menu_actions(self):
+        docker = ROOT / "deploy/docker"
+        rbac = yaml.safe_load((docker / "base/platform-menu.yaml").read_text())["extra"]["syncRBAC"]
+        actions = {op["name"] for op in rbac["operations"]["data"]}
+        self.assertIn("/api.base.tenant.BaseTenantManage/AllRealm", actions)
+        self.assertIn("/api.base.subscription.BaseSubscriptionManage/DetailPlan", actions)
+        for method in ("ListApplicablePlans", "ListResourcePacks", "DetailResourcePack", "BatchGetTerms",
+                       "ListTerms", "DetailTerm", "ListTermChanges", "DetailTermChange", "GiftTerm", "GrantTerm"):
+            self.assertIn("/api.base.subscription.BaseSubscriptionManagePlus/" + method, actions)
+        self.assertFalse(any(re.search(r"Quota|UsageRecord|/(Open|Cancel)$", action)
+                             for action in actions if action.startswith("/api.base.subscription.")))
+        menus = {menu["name"] for menu in rbac["policies"]["data"] if menu["service"] == "base-subscription"}
+        self.assertTrue(menus.isdisjoint({"platform-subscription-quota", "platform-subscription-usageRecord"}))
+        for host, menu in (("tenant-web", "base-subscription-overview"), ("tenant-app", "mobile-subscription")):
+            sql = (docker / host / "menus.sql").read_text()
+            portals = {"Plus/CurrentTerm", "Plus/ListResourcePacks"}
+            if host == "tenant-web":
+                portals.update({"/DetailSubscription", "/ListSubscription"})
+            found = re.findall(r"\('([^']+)', '([^']+)', '/api\.base\.subscription\.BaseSubscriptionPortal([^']+)'", sql)
+            self.assertEqual(set(found), {(menu, "read", suffix) for suffix in portals})
 
     def test_missing_dependency_is_named(self):
         result = render("dev-base", {"services": {"rag": {"enabled": True}}})
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("shared.services.base-audit", result.stderr)
 
+    def test_subscription_requires_tenant_without_signing(self):
+        # 常规套餐管理也要查询单位。不能把地址留在可选的凭证签发覆盖配置里。
+        configs = ROOT / "backend/base/subscription/configs"
+        for filename in ("config.yaml", "examples/zz-deployment.yaml.example"):
+            cfg = yaml.safe_load((configs / filename).read_text())
+            self.assertEqual(cfg["services"]["base-tenant"], f"base-tenant:{CATALOG['tenant']['ports']['grpc']}")
+        compose = yaml.safe_load((ROOT / "deploy/docker/base/compose.yaml").read_text())
+        self.assertIn("base-tenant", compose["services"]["base-subscription"]["depends_on"])
+        values = {"services": {"subscription": {"enabled": True}}, "shared": {
+            "mysql": "mysql:3306", "services": {"base-audit": "audit.external:10012"},
+        }}
+        missing = render("dev-base", values)
+        self.assertNotEqual(missing.returncode, 0)
+        self.assertIn("shared.services.base-tenant", missing.stderr)
+        external = "tenant.external:10017"
+        values["shared"]["services"]["base-tenant"] = external
+        result = render("dev-base", values)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        docs = {doc["metadata"]["name"]: doc for doc in yaml.safe_load_all(result.stdout)
+                if doc and doc["kind"] in ("ConfigMap", "Deployment")}
+        cfg = yaml.safe_load(docs["base-subscription-config"]["data"]["config.yaml"])
+        self.assertEqual(cfg["services"]["base-tenant"], external)
+        pod = docs["base-subscription"]["spec"]["template"]["spec"]
+        self.assertIn(external, pod["initContainers"][0]["args"][2:])
+
+    def test_subscription_clients_and_cross_namespace_policy(self):
+        # 接入点、调用清单、网络授权和实际渲染必须一致，不能把订阅反向加入启动等待图。
+        values = yaml.safe_load((CHART.parent / "examples/base-values.yaml").read_text())
+        values["clusterDomain"] = "cluster.test"
+        values["sharedNamespace"] = "dev-applications"
+        result = render("dev-base", values)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        docs = {(d["kind"], d["metadata"]["name"]): d for d in yaml.safe_load_all(result.stdout) if d}
+        clients = set()
+        for group in ("base", "shared"):
+            registered = set()
+            for src in (ROOT / "backend" / group).glob("*/internal/server/*.go"):
+                if not src.name.endswith("_test.go") and ".WithTenantValidity(" in src.read_text():
+                    registered.add(src.parents[2].name)
+            catalog = yaml.safe_load((CHART.parent / group / "catalog.yaml").read_text())
+            self.assertEqual(registered, {name for name, spec in catalog.items() if spec.get("tenantValidity")})
+            clients.update(group + "-" + name for name in registered)
+
+        for (kind, name), doc in docs.items():
+            if kind != "Deployment":
+                continue
+            cfg = yaml.safe_load(docs["ConfigMap", name + "-config"]["data"]["config.yaml"])
+            self.assertEqual(cfg["project"], "oipivot-dev")
+            if name in clients:
+                address = cfg["services"]["base-subscription"]
+                self.assertEqual(address, "base-subscription.dev-base.svc.cluster.test:10011")
+                self.assertNotIn(address, doc["spec"]["template"]["spec"]["initContainers"][0]["args"])
+            else:
+                self.assertNotIn("base-subscription", cfg.get("services", {}))
+            if name == "base-subscription":
+                self.assertCountEqual(cfg["tenantValidity"]["allowedIssuers"], clients)
+                self.assertEqual(set(cfg["tenantValidity"]), {"allowedIssuers"})
+        rule = docs["NetworkPolicy", "base-subscription"]["spec"]["ingress"][-1]
+        self.assertEqual(rule["ports"], [{"protocol": "TCP", "port": 10011}])
+        source, = rule["from"]
+        self.assertEqual(source["namespaceSelector"]["matchLabels"]["kubernetes.io/metadata.name"], "dev-applications")
+        expression, = source["podSelector"]["matchExpressions"]
+        self.assertEqual(expression["key"], "app.kubernetes.io/name")
+        self.assertEqual(expression["operator"], "In")
+        self.assertCountEqual(expression["values"], [n for n in clients if n.startswith("shared-")])
+
+    def test_subscription_narrowed_allowlist(self):
+        values = yaml.safe_load((CHART.parent / "examples/base-values.yaml").read_text())
+        for clients, disabled in [(["base-audit", "shared-member"], False), (["base-audit"], False),
+                                  (["base-audit", "shared-member"], True)]:
+            values["tenantValidity"] = {"disabled": disabled}
+            values["services"]["subscription"]["config"]["tenantValidity"] = {"allowedIssuers": clients}
+            result = render("dev-base", values)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            docs = {(d["kind"], d["metadata"]["name"]): d for d in yaml.safe_load_all(result.stdout) if d}
+            cfg = yaml.safe_load(docs["ConfigMap", "base-subscription-config"]["data"]["config.yaml"])
+            self.assertEqual(cfg["tenantValidity"]["allowedIssuers"], clients)
+            self.assertEqual(cfg["tenantValidity"]["disabled"], disabled)
+            incoming = docs["NetworkPolicy", "base-subscription"]["spec"]["ingress"]
+            grants = [r for r in incoming if {"protocol": "TCP", "port": 10011} in r.get("ports", [])]
+            if disabled or "shared-member" not in clients:
+                self.assertFalse(grants)
+                continue
+            source, = grants[0]["from"]
+            self.assertEqual(source["namespaceSelector"]["matchLabels"]["kubernetes.io/metadata.name"], "dev-shared")
+            self.assertEqual(source["podSelector"]["matchExpressions"][0]["values"], ["shared-member"])
+
+    def test_subscription_external_or_explicitly_disabled(self):
+        values = {"shared": {"mysql": "mysql:3306", "auditProject": "dev"}, "services": {"audit": {"enabled": True}}}
+        self.assertIn("subscriptionAddress", render("dev-base", values).stderr)
+        for source, expected in (({"tenantValidity": {"disabled": True}}, None),
+                                 ({"subscriptionAddress": "remote:20111"}, "remote:20111")):
+            result = render("dev-base", {**values, **source})
+            self.assertEqual(result.returncode, 0, result.stderr)
+            cfg = next(yaml.safe_load(doc["data"]["config.yaml"]) for doc in yaml.safe_load_all(result.stdout)
+                       if doc and doc["metadata"]["name"] == "base-audit-config")
+            self.assertEqual(cfg.get("services", {}).get("base-subscription"), expected)
+            self.assertEqual(cfg.get("tenantValidity", {}).get("disabled", False), expected is None)
+
+    def test_no_tenant_credentials_in_configmaps(self):
+        # 即使没有启用任何服务，也不能让密钥进入 Helm release 的 values。
+        self.assertIn("Secret", render("dev-base", {"tenantValidity": {"key": "TEST"}}).stderr)
+        values = yaml.safe_load((CHART.parent / "examples/base-values.yaml").read_text())
+        for target, key in [(values.setdefault("tenantValidity", {}), "key"),
+                            (values["services"]["audit"].setdefault("config", {}).setdefault("tenantValidity", {}), "key"),
+                            (values["services"]["subscription"]["config"].setdefault("tenantValidity", {}), "key")]:
+            target[key] = "TEST-DO-NOT-EMIT"
+            result = render("dev-base", values)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("Secret", result.stderr)
+            self.assertNotIn("TEST-DO-NOT-EMIT", result.stdout + result.stderr)
+            del target[key]
+
     def test_iam_roles(self):
         values = yaml.safe_load((CHART.parent / "examples/base-values.yaml").read_text())
+        validity = {"mode": "header", "ttlSeconds": 120}
+        values["project"] = "example-test"
+        values["tenantValidity"] = validity
+        values["platformIAM"]["config"] = {**values["platformIAM"]["config"], "tenantValidity": {"disabled": False}}
         external = "platform-iam.identity.svc:10006"
         for local_platform in (True, False):
             with self.subTest(local_platform=local_platform):
@@ -166,6 +344,16 @@ class BaseChartTest(unittest.TestCase):
                            for doc in yaml.safe_load_all(result.stdout)
                            if doc and doc["kind"] == "ConfigMap" and "config.yaml" in doc["data"]}
                 tenant = configs["base-iam-config"]
+                self.assertEqual(tenant["project"], "example-test")
+                self.assertEqual(tenant["tenantValidity"], {**validity, "key": "file:///run/base-secret/verifier.pem"})
+                issuer = configs["base-subscription-config"]["tenantValidity"]
+                self.assertEqual(issuer["key"], "file:///run/base-secret/signer.pem")
+                self.assertIn("base-iam", issuer["allowedIssuers"])
+                self.assertNotIn("allowedIssuers", tenant["tenantValidity"])
+                self.assertEqual(tenant["services"]["base-subscription"], "base-subscription.dev-base.svc.cluster.local:10011")
+                self.assertNotIn("tenantValidity", configs["base-user-config"])
+                self.assertNotIn("tenantValidity", configs["base-tenant-config"])
+                self.assertNotIn("base-subscription", configs["base-tenant-config"].get("services", {}))
                 self.assertEqual(tenant.get("manageAuth"), {
                     "type": "iam", "addr": "platform-base-iam:10006" if local_platform else external,
                     "tenantID": "1000",
@@ -173,6 +361,8 @@ class BaseChartTest(unittest.TestCase):
                 self.assertFalse(tenant["extra"].get("disable_join_openings", False))
                 if local_platform:
                     platform = configs["platform-base-iam-config"]
+                    self.assertEqual(platform["tenantValidity"], {"disabled": True})
+                    self.assertNotIn("base-subscription", platform.get("services", {}))
                     self.assertIs(platform["extra"].get("disable_join_openings"), True)
                     self.assertNotIn("manageAuth", platform)
 
