@@ -19,36 +19,55 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SharedTradeManagePlus_CreateQuote_FullMethodName          = "/api.shared.trade.SharedTradeManagePlus/CreateQuote"
-	SharedTradeManagePlus_GetQuote_FullMethodName             = "/api.shared.trade.SharedTradeManagePlus/GetQuote"
-	SharedTradeManagePlus_ConfirmQuote_FullMethodName         = "/api.shared.trade.SharedTradeManagePlus/ConfirmQuote"
-	SharedTradeManagePlus_ListMyOrders_FullMethodName         = "/api.shared.trade.SharedTradeManagePlus/ListMyOrders"
-	SharedTradeManagePlus_GetMyOrder_FullMethodName           = "/api.shared.trade.SharedTradeManagePlus/GetMyOrder"
-	SharedTradeManagePlus_ListPurchaseOrders_FullMethodName   = "/api.shared.trade.SharedTradeManagePlus/ListPurchaseOrders"
-	SharedTradeManagePlus_GetPurchaseOrder_FullMethodName     = "/api.shared.trade.SharedTradeManagePlus/GetPurchaseOrder"
-	SharedTradeManagePlus_StartPayment_FullMethodName         = "/api.shared.trade.SharedTradeManagePlus/StartPayment"
-	SharedTradeManagePlus_GetPayment_FullMethodName           = "/api.shared.trade.SharedTradeManagePlus/GetPayment"
-	SharedTradeManagePlus_ResumePayment_FullMethodName        = "/api.shared.trade.SharedTradeManagePlus/ResumePayment"
-	SharedTradeManagePlus_CancelOrder_FullMethodName          = "/api.shared.trade.SharedTradeManagePlus/CancelOrder"
-	SharedTradeManagePlus_AcceptDelivery_FullMethodName       = "/api.shared.trade.SharedTradeManagePlus/AcceptDelivery"
-	SharedTradeManagePlus_GetShopGate_FullMethodName          = "/api.shared.trade.SharedTradeManagePlus/GetShopGate"
-	SharedTradeManagePlus_SetShopGate_FullMethodName          = "/api.shared.trade.SharedTradeManagePlus/SetShopGate"
-	SharedTradeManagePlus_ListSalesOrders_FullMethodName      = "/api.shared.trade.SharedTradeManagePlus/ListSalesOrders"
-	SharedTradeManagePlus_GetSalesOrder_FullMethodName        = "/api.shared.trade.SharedTradeManagePlus/GetSalesOrder"
-	SharedTradeManagePlus_StartDelivery_FullMethodName        = "/api.shared.trade.SharedTradeManagePlus/StartDelivery"
-	SharedTradeManagePlus_SubmitDelivery_FullMethodName       = "/api.shared.trade.SharedTradeManagePlus/SubmitDelivery"
-	SharedTradeManagePlus_RequestAfterSale_FullMethodName     = "/api.shared.trade.SharedTradeManagePlus/RequestAfterSale"
-	SharedTradeManagePlus_WithdrawAfterSale_FullMethodName    = "/api.shared.trade.SharedTradeManagePlus/WithdrawAfterSale"
-	SharedTradeManagePlus_GetPurchaseAfterSale_FullMethodName = "/api.shared.trade.SharedTradeManagePlus/GetPurchaseAfterSale"
-	SharedTradeManagePlus_ListAfterSales_FullMethodName       = "/api.shared.trade.SharedTradeManagePlus/ListAfterSales"
-	SharedTradeManagePlus_GetSalesAfterSale_FullMethodName    = "/api.shared.trade.SharedTradeManagePlus/GetSalesAfterSale"
-	SharedTradeManagePlus_RecordAfterSale_FullMethodName      = "/api.shared.trade.SharedTradeManagePlus/RecordAfterSale"
-	SharedTradeManagePlus_ReviewAfterSale_FullMethodName      = "/api.shared.trade.SharedTradeManagePlus/ReviewAfterSale"
-	SharedTradeManagePlus_ListIssues_FullMethodName           = "/api.shared.trade.SharedTradeManagePlus/ListIssues"
-	SharedTradeManagePlus_GetIssue_FullMethodName             = "/api.shared.trade.SharedTradeManagePlus/GetIssue"
-	SharedTradeManagePlus_ReviewIssue_FullMethodName          = "/api.shared.trade.SharedTradeManagePlus/ReviewIssue"
-	SharedTradeManagePlus_ListChecks_FullMethodName           = "/api.shared.trade.SharedTradeManagePlus/ListChecks"
-	SharedTradeManagePlus_RecheckDay_FullMethodName           = "/api.shared.trade.SharedTradeManagePlus/RecheckDay"
+	SharedTradeManagePlus_CreateQuote_FullMethodName                    = "/api.shared.trade.SharedTradeManagePlus/CreateQuote"
+	SharedTradeManagePlus_GetQuote_FullMethodName                       = "/api.shared.trade.SharedTradeManagePlus/GetQuote"
+	SharedTradeManagePlus_ConfirmQuote_FullMethodName                   = "/api.shared.trade.SharedTradeManagePlus/ConfirmQuote"
+	SharedTradeManagePlus_ListMyOrders_FullMethodName                   = "/api.shared.trade.SharedTradeManagePlus/ListMyOrders"
+	SharedTradeManagePlus_GetMyOrder_FullMethodName                     = "/api.shared.trade.SharedTradeManagePlus/GetMyOrder"
+	SharedTradeManagePlus_ListPurchaseOrders_FullMethodName             = "/api.shared.trade.SharedTradeManagePlus/ListPurchaseOrders"
+	SharedTradeManagePlus_GetPurchaseOrder_FullMethodName               = "/api.shared.trade.SharedTradeManagePlus/GetPurchaseOrder"
+	SharedTradeManagePlus_StartPayment_FullMethodName                   = "/api.shared.trade.SharedTradeManagePlus/StartPayment"
+	SharedTradeManagePlus_GetPayment_FullMethodName                     = "/api.shared.trade.SharedTradeManagePlus/GetPayment"
+	SharedTradeManagePlus_ResumePayment_FullMethodName                  = "/api.shared.trade.SharedTradeManagePlus/ResumePayment"
+	SharedTradeManagePlus_CancelOrder_FullMethodName                    = "/api.shared.trade.SharedTradeManagePlus/CancelOrder"
+	SharedTradeManagePlus_AcceptDelivery_FullMethodName                 = "/api.shared.trade.SharedTradeManagePlus/AcceptDelivery"
+	SharedTradeManagePlus_GetShopGate_FullMethodName                    = "/api.shared.trade.SharedTradeManagePlus/GetShopGate"
+	SharedTradeManagePlus_SetShopGate_FullMethodName                    = "/api.shared.trade.SharedTradeManagePlus/SetShopGate"
+	SharedTradeManagePlus_ListSalesOrders_FullMethodName                = "/api.shared.trade.SharedTradeManagePlus/ListSalesOrders"
+	SharedTradeManagePlus_GetSalesOrder_FullMethodName                  = "/api.shared.trade.SharedTradeManagePlus/GetSalesOrder"
+	SharedTradeManagePlus_StartDelivery_FullMethodName                  = "/api.shared.trade.SharedTradeManagePlus/StartDelivery"
+	SharedTradeManagePlus_SubmitDelivery_FullMethodName                 = "/api.shared.trade.SharedTradeManagePlus/SubmitDelivery"
+	SharedTradeManagePlus_RequestAfterSale_FullMethodName               = "/api.shared.trade.SharedTradeManagePlus/RequestAfterSale"
+	SharedTradeManagePlus_WithdrawAfterSale_FullMethodName              = "/api.shared.trade.SharedTradeManagePlus/WithdrawAfterSale"
+	SharedTradeManagePlus_GetPurchaseAfterSale_FullMethodName           = "/api.shared.trade.SharedTradeManagePlus/GetPurchaseAfterSale"
+	SharedTradeManagePlus_ListAfterSales_FullMethodName                 = "/api.shared.trade.SharedTradeManagePlus/ListAfterSales"
+	SharedTradeManagePlus_GetSalesAfterSale_FullMethodName              = "/api.shared.trade.SharedTradeManagePlus/GetSalesAfterSale"
+	SharedTradeManagePlus_RecordAfterSale_FullMethodName                = "/api.shared.trade.SharedTradeManagePlus/RecordAfterSale"
+	SharedTradeManagePlus_ReviewAfterSale_FullMethodName                = "/api.shared.trade.SharedTradeManagePlus/ReviewAfterSale"
+	SharedTradeManagePlus_ListIssues_FullMethodName                     = "/api.shared.trade.SharedTradeManagePlus/ListIssues"
+	SharedTradeManagePlus_GetIssue_FullMethodName                       = "/api.shared.trade.SharedTradeManagePlus/GetIssue"
+	SharedTradeManagePlus_ReviewIssue_FullMethodName                    = "/api.shared.trade.SharedTradeManagePlus/ReviewIssue"
+	SharedTradeManagePlus_ListChecks_FullMethodName                     = "/api.shared.trade.SharedTradeManagePlus/ListChecks"
+	SharedTradeManagePlus_RecheckDay_FullMethodName                     = "/api.shared.trade.SharedTradeManagePlus/RecheckDay"
+	SharedTradeManagePlus_ListSubscriptionOffers_FullMethodName         = "/api.shared.trade.SharedTradeManagePlus/ListSubscriptionOffers"
+	SharedTradeManagePlus_QuoteSubscription_FullMethodName              = "/api.shared.trade.SharedTradeManagePlus/QuoteSubscription"
+	SharedTradeManagePlus_GetSubscriptionQuote_FullMethodName           = "/api.shared.trade.SharedTradeManagePlus/GetSubscriptionQuote"
+	SharedTradeManagePlus_ConfirmSubscription_FullMethodName            = "/api.shared.trade.SharedTradeManagePlus/ConfirmSubscription"
+	SharedTradeManagePlus_ListSubscriptionOrders_FullMethodName         = "/api.shared.trade.SharedTradeManagePlus/ListSubscriptionOrders"
+	SharedTradeManagePlus_GetSubscriptionOrder_FullMethodName           = "/api.shared.trade.SharedTradeManagePlus/GetSubscriptionOrder"
+	SharedTradeManagePlus_StartSubscriptionPayment_FullMethodName       = "/api.shared.trade.SharedTradeManagePlus/StartSubscriptionPayment"
+	SharedTradeManagePlus_ResumeSubscriptionPayment_FullMethodName      = "/api.shared.trade.SharedTradeManagePlus/ResumeSubscriptionPayment"
+	SharedTradeManagePlus_GetSubscriptionPayment_FullMethodName         = "/api.shared.trade.SharedTradeManagePlus/GetSubscriptionPayment"
+	SharedTradeManagePlus_CancelSubscriptionOrder_FullMethodName        = "/api.shared.trade.SharedTradeManagePlus/CancelSubscriptionOrder"
+	SharedTradeManagePlus_PreviewSubscriptionRefund_FullMethodName      = "/api.shared.trade.SharedTradeManagePlus/PreviewSubscriptionRefund"
+	SharedTradeManagePlus_RequestSubscriptionRefund_FullMethodName      = "/api.shared.trade.SharedTradeManagePlus/RequestSubscriptionRefund"
+	SharedTradeManagePlus_ConfirmSubscriptionAdjustment_FullMethodName  = "/api.shared.trade.SharedTradeManagePlus/ConfirmSubscriptionAdjustment"
+	SharedTradeManagePlus_GetSubscriptionAfterSale_FullMethodName       = "/api.shared.trade.SharedTradeManagePlus/GetSubscriptionAfterSale"
+	SharedTradeManagePlus_WithdrawSubscriptionAfterSale_FullMethodName  = "/api.shared.trade.SharedTradeManagePlus/WithdrawSubscriptionAfterSale"
+	SharedTradeManagePlus_PreviewSalesSubscriptionRefund_FullMethodName = "/api.shared.trade.SharedTradeManagePlus/PreviewSalesSubscriptionRefund"
+	SharedTradeManagePlus_RecordSubscriptionRefund_FullMethodName       = "/api.shared.trade.SharedTradeManagePlus/RecordSubscriptionRefund"
+	SharedTradeManagePlus_ReviewSubscriptionRefund_FullMethodName       = "/api.shared.trade.SharedTradeManagePlus/ReviewSubscriptionRefund"
+	SharedTradeManagePlus_ApproveSubscriptionException_FullMethodName   = "/api.shared.trade.SharedTradeManagePlus/ApproveSubscriptionException"
 )
 
 // SharedTradeManagePlusClient is the client API for SharedTradeManagePlus service.
@@ -115,6 +134,44 @@ type SharedTradeManagePlusClient interface {
 	ListChecks(ctx context.Context, in *ListChecksRequest, opts ...grpc.CallOption) (*CheckPage, error)
 	// 发起店铺单日重核
 	RecheckDay(ctx context.Context, in *RecheckDayRequest, opts ...grpc.CallOption) (*CheckView, error)
+	// 查询可购单位订阅
+	ListSubscriptionOffers(ctx context.Context, in *ListSubscriptionOffersRequest, opts ...grpc.CallOption) (*SubscriptionOfferPage, error)
+	// 试算本单位订阅
+	QuoteSubscription(ctx context.Context, in *QuoteSubscriptionRequest, opts ...grpc.CallOption) (*QuoteView, error)
+	// 查看本人订阅报价
+	GetSubscriptionQuote(ctx context.Context, in *GetQuoteRequest, opts ...grpc.CallOption) (*QuoteView, error)
+	// 确认本单位订阅
+	ConfirmSubscription(ctx context.Context, in *ConfirmSubscriptionRequest, opts ...grpc.CallOption) (*OrderView, error)
+	// 查询本单位订阅订单
+	ListSubscriptionOrders(ctx context.Context, in *ListOrdersRequest, opts ...grpc.CallOption) (*OrderPage, error)
+	// 查看本单位订阅订单
+	GetSubscriptionOrder(ctx context.Context, in *OrderKey, opts ...grpc.CallOption) (*OrderView, error)
+	// 发起本单位订阅付款
+	StartSubscriptionPayment(ctx context.Context, in *StartPaymentRequest, opts ...grpc.CallOption) (*PaymentAction, error)
+	// 继续本人订阅付款
+	ResumeSubscriptionPayment(ctx context.Context, in *ResumePaymentRequest, opts ...grpc.CallOption) (*PaymentAction, error)
+	// 查看本单位订阅付款
+	GetSubscriptionPayment(ctx context.Context, in *GetPaymentRequest, opts ...grpc.CallOption) (*PaymentView, error)
+	// 取消本人订阅订单
+	CancelSubscriptionOrder(ctx context.Context, in *CancelOrderRequest, opts ...grpc.CallOption) (*OrderView, error)
+	// 试算本单位订阅售后
+	PreviewSubscriptionRefund(ctx context.Context, in *SubscriptionRefundTerms, opts ...grpc.CallOption) (*SubscriptionRefundPreview, error)
+	// 申请本单位订阅售后
+	RequestSubscriptionRefund(ctx context.Context, in *SubscriptionRefundRequest, opts ...grpc.CallOption) (*CaseView, error)
+	// 确认订阅退款金额及权益处置
+	ConfirmSubscriptionAdjustment(ctx context.Context, in *ConfirmSubscriptionAdjustmentRequest, opts ...grpc.CallOption) (*CaseView, error)
+	// 查看本单位订阅售后
+	GetSubscriptionAfterSale(ctx context.Context, in *AfterSaleKey, opts ...grpc.CallOption) (*CaseView, error)
+	// 撤回订阅售后申请
+	WithdrawSubscriptionAfterSale(ctx context.Context, in *WithdrawAfterSaleRequest, opts ...grpc.CallOption) (*CaseView, error)
+	// 试算销售订阅售后
+	PreviewSalesSubscriptionRefund(ctx context.Context, in *SubscriptionRefundTerms, opts ...grpc.CallOption) (*SubscriptionRefundPreview, error)
+	// 凭买方授权代录订阅售后
+	RecordSubscriptionRefund(ctx context.Context, in *SubscriptionRefundRequest, opts ...grpc.CallOption) (*CaseView, error)
+	// 业务复核订阅售后
+	ReviewSubscriptionRefund(ctx context.Context, in *ReviewAfterSaleRequest, opts ...grpc.CallOption) (*CaseView, error)
+	// 特批订阅退款及补偿
+	ApproveSubscriptionException(ctx context.Context, in *ReviewAfterSaleRequest, opts ...grpc.CallOption) (*CaseView, error)
 }
 
 type sharedTradeManagePlusClient struct {
@@ -425,6 +482,196 @@ func (c *sharedTradeManagePlusClient) RecheckDay(ctx context.Context, in *Rechec
 	return out, nil
 }
 
+func (c *sharedTradeManagePlusClient) ListSubscriptionOffers(ctx context.Context, in *ListSubscriptionOffersRequest, opts ...grpc.CallOption) (*SubscriptionOfferPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SubscriptionOfferPage)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_ListSubscriptionOffers_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) QuoteSubscription(ctx context.Context, in *QuoteSubscriptionRequest, opts ...grpc.CallOption) (*QuoteView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(QuoteView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_QuoteSubscription_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) GetSubscriptionQuote(ctx context.Context, in *GetQuoteRequest, opts ...grpc.CallOption) (*QuoteView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(QuoteView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_GetSubscriptionQuote_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) ConfirmSubscription(ctx context.Context, in *ConfirmSubscriptionRequest, opts ...grpc.CallOption) (*OrderView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OrderView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_ConfirmSubscription_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) ListSubscriptionOrders(ctx context.Context, in *ListOrdersRequest, opts ...grpc.CallOption) (*OrderPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OrderPage)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_ListSubscriptionOrders_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) GetSubscriptionOrder(ctx context.Context, in *OrderKey, opts ...grpc.CallOption) (*OrderView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OrderView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_GetSubscriptionOrder_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) StartSubscriptionPayment(ctx context.Context, in *StartPaymentRequest, opts ...grpc.CallOption) (*PaymentAction, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PaymentAction)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_StartSubscriptionPayment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) ResumeSubscriptionPayment(ctx context.Context, in *ResumePaymentRequest, opts ...grpc.CallOption) (*PaymentAction, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PaymentAction)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_ResumeSubscriptionPayment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) GetSubscriptionPayment(ctx context.Context, in *GetPaymentRequest, opts ...grpc.CallOption) (*PaymentView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PaymentView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_GetSubscriptionPayment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) CancelSubscriptionOrder(ctx context.Context, in *CancelOrderRequest, opts ...grpc.CallOption) (*OrderView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(OrderView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_CancelSubscriptionOrder_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) PreviewSubscriptionRefund(ctx context.Context, in *SubscriptionRefundTerms, opts ...grpc.CallOption) (*SubscriptionRefundPreview, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SubscriptionRefundPreview)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_PreviewSubscriptionRefund_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) RequestSubscriptionRefund(ctx context.Context, in *SubscriptionRefundRequest, opts ...grpc.CallOption) (*CaseView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CaseView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_RequestSubscriptionRefund_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) ConfirmSubscriptionAdjustment(ctx context.Context, in *ConfirmSubscriptionAdjustmentRequest, opts ...grpc.CallOption) (*CaseView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CaseView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_ConfirmSubscriptionAdjustment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) GetSubscriptionAfterSale(ctx context.Context, in *AfterSaleKey, opts ...grpc.CallOption) (*CaseView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CaseView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_GetSubscriptionAfterSale_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) WithdrawSubscriptionAfterSale(ctx context.Context, in *WithdrawAfterSaleRequest, opts ...grpc.CallOption) (*CaseView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CaseView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_WithdrawSubscriptionAfterSale_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) PreviewSalesSubscriptionRefund(ctx context.Context, in *SubscriptionRefundTerms, opts ...grpc.CallOption) (*SubscriptionRefundPreview, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SubscriptionRefundPreview)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_PreviewSalesSubscriptionRefund_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) RecordSubscriptionRefund(ctx context.Context, in *SubscriptionRefundRequest, opts ...grpc.CallOption) (*CaseView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CaseView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_RecordSubscriptionRefund_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) ReviewSubscriptionRefund(ctx context.Context, in *ReviewAfterSaleRequest, opts ...grpc.CallOption) (*CaseView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CaseView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_ReviewSubscriptionRefund_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) ApproveSubscriptionException(ctx context.Context, in *ReviewAfterSaleRequest, opts ...grpc.CallOption) (*CaseView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CaseView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_ApproveSubscriptionException_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedTradeManagePlusServer is the server API for SharedTradeManagePlus service.
 // All implementations must embed UnimplementedSharedTradeManagePlusServer
 // for forward compatibility.
@@ -489,6 +736,44 @@ type SharedTradeManagePlusServer interface {
 	ListChecks(context.Context, *ListChecksRequest) (*CheckPage, error)
 	// 发起店铺单日重核
 	RecheckDay(context.Context, *RecheckDayRequest) (*CheckView, error)
+	// 查询可购单位订阅
+	ListSubscriptionOffers(context.Context, *ListSubscriptionOffersRequest) (*SubscriptionOfferPage, error)
+	// 试算本单位订阅
+	QuoteSubscription(context.Context, *QuoteSubscriptionRequest) (*QuoteView, error)
+	// 查看本人订阅报价
+	GetSubscriptionQuote(context.Context, *GetQuoteRequest) (*QuoteView, error)
+	// 确认本单位订阅
+	ConfirmSubscription(context.Context, *ConfirmSubscriptionRequest) (*OrderView, error)
+	// 查询本单位订阅订单
+	ListSubscriptionOrders(context.Context, *ListOrdersRequest) (*OrderPage, error)
+	// 查看本单位订阅订单
+	GetSubscriptionOrder(context.Context, *OrderKey) (*OrderView, error)
+	// 发起本单位订阅付款
+	StartSubscriptionPayment(context.Context, *StartPaymentRequest) (*PaymentAction, error)
+	// 继续本人订阅付款
+	ResumeSubscriptionPayment(context.Context, *ResumePaymentRequest) (*PaymentAction, error)
+	// 查看本单位订阅付款
+	GetSubscriptionPayment(context.Context, *GetPaymentRequest) (*PaymentView, error)
+	// 取消本人订阅订单
+	CancelSubscriptionOrder(context.Context, *CancelOrderRequest) (*OrderView, error)
+	// 试算本单位订阅售后
+	PreviewSubscriptionRefund(context.Context, *SubscriptionRefundTerms) (*SubscriptionRefundPreview, error)
+	// 申请本单位订阅售后
+	RequestSubscriptionRefund(context.Context, *SubscriptionRefundRequest) (*CaseView, error)
+	// 确认订阅退款金额及权益处置
+	ConfirmSubscriptionAdjustment(context.Context, *ConfirmSubscriptionAdjustmentRequest) (*CaseView, error)
+	// 查看本单位订阅售后
+	GetSubscriptionAfterSale(context.Context, *AfterSaleKey) (*CaseView, error)
+	// 撤回订阅售后申请
+	WithdrawSubscriptionAfterSale(context.Context, *WithdrawAfterSaleRequest) (*CaseView, error)
+	// 试算销售订阅售后
+	PreviewSalesSubscriptionRefund(context.Context, *SubscriptionRefundTerms) (*SubscriptionRefundPreview, error)
+	// 凭买方授权代录订阅售后
+	RecordSubscriptionRefund(context.Context, *SubscriptionRefundRequest) (*CaseView, error)
+	// 业务复核订阅售后
+	ReviewSubscriptionRefund(context.Context, *ReviewAfterSaleRequest) (*CaseView, error)
+	// 特批订阅退款及补偿
+	ApproveSubscriptionException(context.Context, *ReviewAfterSaleRequest) (*CaseView, error)
 	mustEmbedUnimplementedSharedTradeManagePlusServer()
 }
 
@@ -588,6 +873,63 @@ func (UnimplementedSharedTradeManagePlusServer) ListChecks(context.Context, *Lis
 }
 func (UnimplementedSharedTradeManagePlusServer) RecheckDay(context.Context, *RecheckDayRequest) (*CheckView, error) {
 	return nil, status.Error(codes.Unimplemented, "method RecheckDay not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) ListSubscriptionOffers(context.Context, *ListSubscriptionOffersRequest) (*SubscriptionOfferPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListSubscriptionOffers not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) QuoteSubscription(context.Context, *QuoteSubscriptionRequest) (*QuoteView, error) {
+	return nil, status.Error(codes.Unimplemented, "method QuoteSubscription not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) GetSubscriptionQuote(context.Context, *GetQuoteRequest) (*QuoteView, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetSubscriptionQuote not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) ConfirmSubscription(context.Context, *ConfirmSubscriptionRequest) (*OrderView, error) {
+	return nil, status.Error(codes.Unimplemented, "method ConfirmSubscription not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) ListSubscriptionOrders(context.Context, *ListOrdersRequest) (*OrderPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListSubscriptionOrders not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) GetSubscriptionOrder(context.Context, *OrderKey) (*OrderView, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetSubscriptionOrder not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) StartSubscriptionPayment(context.Context, *StartPaymentRequest) (*PaymentAction, error) {
+	return nil, status.Error(codes.Unimplemented, "method StartSubscriptionPayment not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) ResumeSubscriptionPayment(context.Context, *ResumePaymentRequest) (*PaymentAction, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResumeSubscriptionPayment not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) GetSubscriptionPayment(context.Context, *GetPaymentRequest) (*PaymentView, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetSubscriptionPayment not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) CancelSubscriptionOrder(context.Context, *CancelOrderRequest) (*OrderView, error) {
+	return nil, status.Error(codes.Unimplemented, "method CancelSubscriptionOrder not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) PreviewSubscriptionRefund(context.Context, *SubscriptionRefundTerms) (*SubscriptionRefundPreview, error) {
+	return nil, status.Error(codes.Unimplemented, "method PreviewSubscriptionRefund not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) RequestSubscriptionRefund(context.Context, *SubscriptionRefundRequest) (*CaseView, error) {
+	return nil, status.Error(codes.Unimplemented, "method RequestSubscriptionRefund not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) ConfirmSubscriptionAdjustment(context.Context, *ConfirmSubscriptionAdjustmentRequest) (*CaseView, error) {
+	return nil, status.Error(codes.Unimplemented, "method ConfirmSubscriptionAdjustment not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) GetSubscriptionAfterSale(context.Context, *AfterSaleKey) (*CaseView, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetSubscriptionAfterSale not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) WithdrawSubscriptionAfterSale(context.Context, *WithdrawAfterSaleRequest) (*CaseView, error) {
+	return nil, status.Error(codes.Unimplemented, "method WithdrawSubscriptionAfterSale not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) PreviewSalesSubscriptionRefund(context.Context, *SubscriptionRefundTerms) (*SubscriptionRefundPreview, error) {
+	return nil, status.Error(codes.Unimplemented, "method PreviewSalesSubscriptionRefund not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) RecordSubscriptionRefund(context.Context, *SubscriptionRefundRequest) (*CaseView, error) {
+	return nil, status.Error(codes.Unimplemented, "method RecordSubscriptionRefund not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) ReviewSubscriptionRefund(context.Context, *ReviewAfterSaleRequest) (*CaseView, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReviewSubscriptionRefund not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) ApproveSubscriptionException(context.Context, *ReviewAfterSaleRequest) (*CaseView, error) {
+	return nil, status.Error(codes.Unimplemented, "method ApproveSubscriptionException not implemented")
 }
 func (UnimplementedSharedTradeManagePlusServer) mustEmbedUnimplementedSharedTradeManagePlusServer() {}
 func (UnimplementedSharedTradeManagePlusServer) testEmbeddedByValue()                               {}
@@ -1150,6 +1492,348 @@ func _SharedTradeManagePlus_RecheckDay_Handler(srv interface{}, ctx context.Cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedTradeManagePlus_ListSubscriptionOffers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListSubscriptionOffersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).ListSubscriptionOffers(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_ListSubscriptionOffers_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).ListSubscriptionOffers(ctx, req.(*ListSubscriptionOffersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_QuoteSubscription_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(QuoteSubscriptionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).QuoteSubscription(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_QuoteSubscription_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).QuoteSubscription(ctx, req.(*QuoteSubscriptionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_GetSubscriptionQuote_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetQuoteRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).GetSubscriptionQuote(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_GetSubscriptionQuote_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).GetSubscriptionQuote(ctx, req.(*GetQuoteRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_ConfirmSubscription_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ConfirmSubscriptionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).ConfirmSubscription(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_ConfirmSubscription_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).ConfirmSubscription(ctx, req.(*ConfirmSubscriptionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_ListSubscriptionOrders_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListOrdersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).ListSubscriptionOrders(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_ListSubscriptionOrders_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).ListSubscriptionOrders(ctx, req.(*ListOrdersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_GetSubscriptionOrder_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(OrderKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).GetSubscriptionOrder(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_GetSubscriptionOrder_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).GetSubscriptionOrder(ctx, req.(*OrderKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_StartSubscriptionPayment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StartPaymentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).StartSubscriptionPayment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_StartSubscriptionPayment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).StartSubscriptionPayment(ctx, req.(*StartPaymentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_ResumeSubscriptionPayment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResumePaymentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).ResumeSubscriptionPayment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_ResumeSubscriptionPayment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).ResumeSubscriptionPayment(ctx, req.(*ResumePaymentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_GetSubscriptionPayment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetPaymentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).GetSubscriptionPayment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_GetSubscriptionPayment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).GetSubscriptionPayment(ctx, req.(*GetPaymentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_CancelSubscriptionOrder_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CancelOrderRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).CancelSubscriptionOrder(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_CancelSubscriptionOrder_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).CancelSubscriptionOrder(ctx, req.(*CancelOrderRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_PreviewSubscriptionRefund_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SubscriptionRefundTerms)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).PreviewSubscriptionRefund(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_PreviewSubscriptionRefund_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).PreviewSubscriptionRefund(ctx, req.(*SubscriptionRefundTerms))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_RequestSubscriptionRefund_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SubscriptionRefundRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).RequestSubscriptionRefund(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_RequestSubscriptionRefund_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).RequestSubscriptionRefund(ctx, req.(*SubscriptionRefundRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_ConfirmSubscriptionAdjustment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ConfirmSubscriptionAdjustmentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).ConfirmSubscriptionAdjustment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_ConfirmSubscriptionAdjustment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).ConfirmSubscriptionAdjustment(ctx, req.(*ConfirmSubscriptionAdjustmentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_GetSubscriptionAfterSale_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AfterSaleKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).GetSubscriptionAfterSale(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_GetSubscriptionAfterSale_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).GetSubscriptionAfterSale(ctx, req.(*AfterSaleKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_WithdrawSubscriptionAfterSale_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(WithdrawAfterSaleRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).WithdrawSubscriptionAfterSale(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_WithdrawSubscriptionAfterSale_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).WithdrawSubscriptionAfterSale(ctx, req.(*WithdrawAfterSaleRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_PreviewSalesSubscriptionRefund_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SubscriptionRefundTerms)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).PreviewSalesSubscriptionRefund(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_PreviewSalesSubscriptionRefund_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).PreviewSalesSubscriptionRefund(ctx, req.(*SubscriptionRefundTerms))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_RecordSubscriptionRefund_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SubscriptionRefundRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).RecordSubscriptionRefund(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_RecordSubscriptionRefund_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).RecordSubscriptionRefund(ctx, req.(*SubscriptionRefundRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_ReviewSubscriptionRefund_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReviewAfterSaleRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).ReviewSubscriptionRefund(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_ReviewSubscriptionRefund_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).ReviewSubscriptionRefund(ctx, req.(*ReviewAfterSaleRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_ApproveSubscriptionException_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReviewAfterSaleRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).ApproveSubscriptionException(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_ApproveSubscriptionException_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).ApproveSubscriptionException(ctx, req.(*ReviewAfterSaleRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedTradeManagePlus_ServiceDesc is the grpc.ServiceDesc for SharedTradeManagePlus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -1276,6 +1960,82 @@ var SharedTradeManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "RecheckDay",
 			Handler:    _SharedTradeManagePlus_RecheckDay_Handler,
+		},
+		{
+			MethodName: "ListSubscriptionOffers",
+			Handler:    _SharedTradeManagePlus_ListSubscriptionOffers_Handler,
+		},
+		{
+			MethodName: "QuoteSubscription",
+			Handler:    _SharedTradeManagePlus_QuoteSubscription_Handler,
+		},
+		{
+			MethodName: "GetSubscriptionQuote",
+			Handler:    _SharedTradeManagePlus_GetSubscriptionQuote_Handler,
+		},
+		{
+			MethodName: "ConfirmSubscription",
+			Handler:    _SharedTradeManagePlus_ConfirmSubscription_Handler,
+		},
+		{
+			MethodName: "ListSubscriptionOrders",
+			Handler:    _SharedTradeManagePlus_ListSubscriptionOrders_Handler,
+		},
+		{
+			MethodName: "GetSubscriptionOrder",
+			Handler:    _SharedTradeManagePlus_GetSubscriptionOrder_Handler,
+		},
+		{
+			MethodName: "StartSubscriptionPayment",
+			Handler:    _SharedTradeManagePlus_StartSubscriptionPayment_Handler,
+		},
+		{
+			MethodName: "ResumeSubscriptionPayment",
+			Handler:    _SharedTradeManagePlus_ResumeSubscriptionPayment_Handler,
+		},
+		{
+			MethodName: "GetSubscriptionPayment",
+			Handler:    _SharedTradeManagePlus_GetSubscriptionPayment_Handler,
+		},
+		{
+			MethodName: "CancelSubscriptionOrder",
+			Handler:    _SharedTradeManagePlus_CancelSubscriptionOrder_Handler,
+		},
+		{
+			MethodName: "PreviewSubscriptionRefund",
+			Handler:    _SharedTradeManagePlus_PreviewSubscriptionRefund_Handler,
+		},
+		{
+			MethodName: "RequestSubscriptionRefund",
+			Handler:    _SharedTradeManagePlus_RequestSubscriptionRefund_Handler,
+		},
+		{
+			MethodName: "ConfirmSubscriptionAdjustment",
+			Handler:    _SharedTradeManagePlus_ConfirmSubscriptionAdjustment_Handler,
+		},
+		{
+			MethodName: "GetSubscriptionAfterSale",
+			Handler:    _SharedTradeManagePlus_GetSubscriptionAfterSale_Handler,
+		},
+		{
+			MethodName: "WithdrawSubscriptionAfterSale",
+			Handler:    _SharedTradeManagePlus_WithdrawSubscriptionAfterSale_Handler,
+		},
+		{
+			MethodName: "PreviewSalesSubscriptionRefund",
+			Handler:    _SharedTradeManagePlus_PreviewSalesSubscriptionRefund_Handler,
+		},
+		{
+			MethodName: "RecordSubscriptionRefund",
+			Handler:    _SharedTradeManagePlus_RecordSubscriptionRefund_Handler,
+		},
+		{
+			MethodName: "ReviewSubscriptionRefund",
+			Handler:    _SharedTradeManagePlus_ReviewSubscriptionRefund_Handler,
+		},
+		{
+			MethodName: "ApproveSubscriptionException",
+			Handler:    _SharedTradeManagePlus_ApproveSubscriptionException_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

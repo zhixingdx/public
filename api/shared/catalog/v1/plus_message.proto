@@ -73,6 +73,7 @@ message ProductView {
   string publishedVersionID = 5;
   string draftTitle = 6;
   string publishedTitle = 7;
+  string fulfillmentKind = 8;
 }
 
 message VersionView {
@@ -88,6 +89,7 @@ message VersionView {
   string fulfillmentKind = 10;
   string serviceTerms = 11;
   repeated SKUView skus = 12;
+  SubscriptionPlan subscription = 13;
 }
 
 message ListingView {
@@ -112,6 +114,8 @@ message ListingView {
   bool sellable = 19;
   string memberScope = 20;
   repeated string identityCodes = 21;
+  string fulfillmentKind = 22;
+  SubscriptionPlan subscription = 23;
 }
 
 message PriceView {
@@ -185,6 +189,7 @@ message ResolvedOffer {
   string fulfillmentKind = 15;
   string offerRevision = 16;
   int64 saleUntil = 17;
+  SubscriptionPlan subscription = 18;
 }
 
 message ResolveOffersReply {
@@ -213,6 +218,8 @@ message CategoryPage {
 message ProductPage {
   repeated ProductView data = 1;
   string nextCursor = 2;
+  // 当前员工可请求选品。店铺官方资格及具体可售修订仍由选品服务核实。
+  bool canSelectSubscriptionPlans = 3;
 }
 
 message VersionPage {
@@ -415,4 +422,65 @@ message DetailMemberListingRequest {
   string shopID = 1 [(buf.validate.field).string = {max_bytes: 15}];
   string listingID = 2 [(buf.validate.field).string = {max_bytes: 15}];
   string skuID = 3 [(buf.validate.field).string = {max_bytes: 15}];
+}
+
+// 订阅服务授权的公开套餐快照。目录只接受候选编号和修订，其余字段由服务端确定。
+message SubscriptionPlan {
+  string planID = 1;
+  int64 planRevision = 2;
+  string code = 3;
+  string name = 4;
+  map<string,string> nameI18n = 5;
+  string durationUnit = 6;
+  int32 durationCount = 7;
+  string benefitDigest = 8;
+}
+
+message ListShopSubscriptionPlansRequest {
+  string shopID = 1 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string name = 2 [(buf.validate.field).string = {max_len: 127, max_bytes: 508}];
+  int32 page = 3 [(buf.validate.field).int32 = {gte: 0, lte: 10000}];
+  int32 pageSize = 4 [(buf.validate.field).int32 = {gte: 0, lte: 50}];
+}
+
+message SubscriptionPlanPage {
+  repeated SubscriptionPlan data = 1;
+  int64 count = 2;
+  int32 page = 3;
+  int32 pageSize = 4;
+}
+
+message SaveSubscriptionDraftRequest {
+  SaveProductDraftRequest draft = 1 [(buf.validate.field).required = true];
+  string planID = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  int64 expectedPlanRevision = 3 [(buf.validate.field).int64 = {gte: 1}];
+}
+
+message ListVisibleSubscriptionOffersRequest {
+  string realm = 1 [(buf.validate.field).string = {pattern: "^[a-z][a-z0-9-]{1,30}$"}];
+  string buyerStaffID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string cursor = 3 [(buf.validate.field).string = {max_bytes: 512}];
+  int32 pageSize = 4 [(buf.validate.field).int32 = {gte: 0, lte: 50}];
+}
+
+message SubscriptionOffer {
+  string sellerTenantID = 1;
+  string shopID = 2;
+  string shopName = 3;
+  ResolvedOffer item = 4;
+}
+
+message SubscriptionOfferPage {
+  string realm = 1;
+  string buyerTenantID = 2;
+  string buyerStaffID = 3;
+  int64 checkedAt = 4;
+  repeated SubscriptionOffer data = 5;
+  string nextCursor = 6;
+}
+
+message ResolveSubscriptionOfferRequest {
+  string realm = 1 [(buf.validate.field).string = {pattern: "^[a-z][a-z0-9-]{1,30}$"}];
+  string buyerStaffID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  OfferItem item = 3 [(buf.validate.field).required = true];
 }

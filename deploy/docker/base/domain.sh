@@ -1,8 +1,22 @@
 # 启动脚本共用 Compose 解析出的模式，保证命令行环境和 .env.local 的优先级一致。
 configure_tenant_validity() {
-  local base_dir=$1 mode
-  mode=$("${compose[@]}" config --no-env-resolution --environment | sed -n 's/^TENANT_VALIDITY_MODE=//p')
+  local base_dir=$1 mode settings purchase
+  settings=$("${compose[@]}" config --no-env-resolution --environment)
+  mode=$(sed -n 's/^TENANT_VALIDITY_MODE=//p' <<< "$settings")
+  purchase=$(sed -n 's/^OIPIVOT_SUBSCRIPTION_PURCHASE=//p' <<< "$settings")
   export TENANT_VALIDITY_MODE=${mode:-local}
+  export OIPIVOT_SUBSCRIPTION_PURCHASE=${purchase:-false}
+  case "$OIPIVOT_SUBSCRIPTION_PURCHASE" in
+    true)
+      if [[ $TENANT_VALIDITY_MODE == disabled ]]; then
+        echo '精简部署不包含订阅服务，不能启用套餐购买' >&2
+        return 2
+      fi
+      compose+=(-f "$base_dir/compose.trade.yaml")
+      ;;
+    false) ;;
+    *) echo 'OIPIVOT_SUBSCRIPTION_PURCHASE 仅支持 true 或 false' >&2; return 2 ;;
+  esac
   case "$TENANT_VALIDITY_MODE" in
     local) ;;
     disabled) compose+=(-f "$base_dir/compose.lite.yaml") ;;

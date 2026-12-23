@@ -1033,6 +1033,7 @@ type ItemSnapshot struct {
 	UnitAmount       int64                  `protobuf:"varint,13,opt,name=unitAmount,proto3" json:"unitAmount,omitempty"`
 	LineAmount       int64                  `protobuf:"varint,14,opt,name=lineAmount,proto3" json:"lineAmount,omitempty"`
 	Currency         string                 `protobuf:"bytes,15,opt,name=currency,proto3" json:"currency,omitempty"`
+	Subscription     *SubscriptionPlan      `protobuf:"bytes,16,opt,name=subscription,proto3" json:"subscription,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -1172,6 +1173,13 @@ func (x *ItemSnapshot) GetCurrency() string {
 	return ""
 }
 
+func (x *ItemSnapshot) GetSubscription() *SubscriptionPlan {
+	if x != nil {
+		return x.Subscription
+	}
+	return nil
+}
+
 type QuoteLineView struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	LineNo        int32                  `protobuf:"varint,1,opt,name=lineNo,proto3" json:"lineNo,omitempty"`
@@ -1261,6 +1269,7 @@ type QuoteView struct {
 	ExpiresAt      int64                  `protobuf:"varint,9,opt,name=expiresAt,proto3" json:"expiresAt,omitempty"`
 	State          string                 `protobuf:"bytes,10,opt,name=state,proto3" json:"state,omitempty"`
 	Lines          []*QuoteLineView       `protobuf:"bytes,11,rep,name=lines,proto3" json:"lines,omitempty"`
+	Subscription   *SubscriptionPreview   `protobuf:"bytes,12,opt,name=subscription,proto3" json:"subscription,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -1372,6 +1381,13 @@ func (x *QuoteView) GetLines() []*QuoteLineView {
 	return nil
 }
 
+func (x *QuoteView) GetSubscription() *SubscriptionPreview {
+	if x != nil {
+		return x.Subscription
+	}
+	return nil
+}
+
 type OrderSummary struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
 	OrderID          string                 `protobuf:"bytes,1,opt,name=orderID,proto3" json:"orderID,omitempty"`
@@ -1391,6 +1407,8 @@ type OrderSummary struct {
 	Currency         string                 `protobuf:"bytes,15,opt,name=currency,proto3" json:"currency,omitempty"`
 	DeliveryProgress string                 `protobuf:"bytes,16,opt,name=deliveryProgress,proto3" json:"deliveryProgress,omitempty"`
 	RiskHeld         bool                   `protobuf:"varint,17,opt,name=riskHeld,proto3" json:"riskHeld,omitempty"`
+	Purpose          string                 `protobuf:"bytes,18,opt,name=purpose,proto3" json:"purpose,omitempty"`
+	ReservationState string                 `protobuf:"bytes,19,opt,name=reservationState,proto3" json:"reservationState,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -1544,6 +1562,20 @@ func (x *OrderSummary) GetRiskHeld() bool {
 	return false
 }
 
+func (x *OrderSummary) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
+	}
+	return ""
+}
+
+func (x *OrderSummary) GetReservationState() string {
+	if x != nil {
+		return x.ReservationState
+	}
+	return ""
+}
+
 type OrderPage struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Data          []*OrderSummary        `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
@@ -1597,18 +1629,22 @@ func (x *OrderPage) GetNextCursor() string {
 }
 
 type OrderLineView struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	LineID         string                 `protobuf:"bytes,1,opt,name=lineID,proto3" json:"lineID,omitempty"`
-	LineNo         int32                  `protobuf:"varint,2,opt,name=lineNo,proto3" json:"lineNo,omitempty"`
-	Snapshot       *ItemSnapshot          `protobuf:"bytes,3,opt,name=snapshot,proto3" json:"snapshot,omitempty"`
-	PaidShare      int64                  `protobuf:"varint,4,opt,name=paidShare,proto3" json:"paidShare,omitempty"`
-	HeldQty        int32                  `protobuf:"varint,5,opt,name=heldQty,proto3" json:"heldQty,omitempty"`
-	RefundedQty    int32                  `protobuf:"varint,6,opt,name=refundedQty,proto3" json:"refundedQty,omitempty"`
-	RefundedAmount int64                  `protobuf:"varint,7,opt,name=refundedAmount,proto3" json:"refundedAmount,omitempty"`
-	Delivery       *DeliveryView          `protobuf:"bytes,8,opt,name=delivery,proto3" json:"delivery,omitempty"`
-	HeldAmount     int64                  `protobuf:"varint,9,opt,name=heldAmount,proto3" json:"heldAmount,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	LineID             string                 `protobuf:"bytes,1,opt,name=lineID,proto3" json:"lineID,omitempty"`
+	LineNo             int32                  `protobuf:"varint,2,opt,name=lineNo,proto3" json:"lineNo,omitempty"`
+	Snapshot           *ItemSnapshot          `protobuf:"bytes,3,opt,name=snapshot,proto3" json:"snapshot,omitempty"`
+	PaidShare          int64                  `protobuf:"varint,4,opt,name=paidShare,proto3" json:"paidShare,omitempty"`
+	HeldQty            int32                  `protobuf:"varint,5,opt,name=heldQty,proto3" json:"heldQty,omitempty"`
+	RefundedQty        int32                  `protobuf:"varint,6,opt,name=refundedQty,proto3" json:"refundedQty,omitempty"`
+	RefundedAmount     int64                  `protobuf:"varint,7,opt,name=refundedAmount,proto3" json:"refundedAmount,omitempty"`
+	Delivery           *DeliveryView          `protobuf:"bytes,8,opt,name=delivery,proto3" json:"delivery,omitempty"`
+	HeldAmount         int64                  `protobuf:"varint,9,opt,name=heldAmount,proto3" json:"heldAmount,omitempty"`
+	TermStart          int64                  `protobuf:"varint,10,opt,name=termStart,proto3" json:"termStart,omitempty"`
+	TermEnd            int64                  `protobuf:"varint,11,opt,name=termEnd,proto3" json:"termEnd,omitempty"`
+	RevokedAt          int64                  `protobuf:"varint,12,opt,name=revokedAt,proto3" json:"revokedAt,omitempty"`
+	SubscriptionCaseID string                 `protobuf:"bytes,13,opt,name=subscriptionCaseID,proto3" json:"subscriptionCaseID,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *OrderLineView) Reset() {
@@ -1704,6 +1740,34 @@ func (x *OrderLineView) GetHeldAmount() int64 {
 	return 0
 }
 
+func (x *OrderLineView) GetTermStart() int64 {
+	if x != nil {
+		return x.TermStart
+	}
+	return 0
+}
+
+func (x *OrderLineView) GetTermEnd() int64 {
+	if x != nil {
+		return x.TermEnd
+	}
+	return 0
+}
+
+func (x *OrderLineView) GetRevokedAt() int64 {
+	if x != nil {
+		return x.RevokedAt
+	}
+	return 0
+}
+
+func (x *OrderLineView) GetSubscriptionCaseID() string {
+	if x != nil {
+		return x.SubscriptionCaseID
+	}
+	return ""
+}
+
 type Activity struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Kind          string                 `protobuf:"bytes,1,opt,name=kind,proto3" json:"kind,omitempty"`
@@ -1766,6 +1830,8 @@ type OrderView struct {
 	Lines           []*OrderLineView       `protobuf:"bytes,6,rep,name=lines,proto3" json:"lines,omitempty"`
 	AfterSaleIDs    []string               `protobuf:"bytes,7,rep,name=afterSaleIDs,proto3" json:"afterSaleIDs,omitempty"`
 	Activities      []*Activity            `protobuf:"bytes,8,rep,name=activities,proto3" json:"activities,omitempty"`
+	PolicyVersion   string                 `protobuf:"bytes,9,opt,name=policyVersion,proto3" json:"policyVersion,omitempty"`
+	CanCancel       bool                   `protobuf:"varint,10,opt,name=canCancel,proto3" json:"canCancel,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -1854,6 +1920,20 @@ func (x *OrderView) GetActivities() []*Activity {
 		return x.Activities
 	}
 	return nil
+}
+
+func (x *OrderView) GetPolicyVersion() string {
+	if x != nil {
+		return x.PolicyVersion
+	}
+	return ""
+}
+
+func (x *OrderView) GetCanCancel() bool {
+	if x != nil {
+		return x.CanCancel
+	}
+	return false
 }
 
 type PaymentView struct {
@@ -2392,13 +2472,14 @@ func (x *AfterSaleKey) GetAfterSaleID() string {
 }
 
 type ListAfterSalesRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	ShopID        string                 `protobuf:"bytes,1,opt,name=shopID,proto3" json:"shopID,omitempty"`
-	Cursor        string                 `protobuf:"bytes,2,opt,name=cursor,proto3" json:"cursor,omitempty"`
-	PageSize      int32                  `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
-	State         string                 `protobuf:"bytes,4,opt,name=state,proto3" json:"state,omitempty"`
-	From          int64                  `protobuf:"varint,5,opt,name=from,proto3" json:"from,omitempty"`
-	Until         int64                  `protobuf:"varint,6,opt,name=until,proto3" json:"until,omitempty"`
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	ShopID   string                 `protobuf:"bytes,1,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	Cursor   string                 `protobuf:"bytes,2,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	PageSize int32                  `protobuf:"varint,3,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	// time_review 仅筛选可能受冻结影响的已解冻退订，返回原售后状态。
+	State         string `protobuf:"bytes,4,opt,name=state,proto3" json:"state,omitempty"`
+	From          int64  `protobuf:"varint,5,opt,name=from,proto3" json:"from,omitempty"`
+	Until         int64  `protobuf:"varint,6,opt,name=until,proto3" json:"until,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -3052,27 +3133,36 @@ func (x *CaseLine) GetAmount() int64 {
 }
 
 type CaseView struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	AfterSaleID   string                 `protobuf:"bytes,1,opt,name=afterSaleID,proto3" json:"afterSaleID,omitempty"`
-	OrderID       string                 `protobuf:"bytes,2,opt,name=orderID,proto3" json:"orderID,omitempty"`
-	Revision      int64                  `protobuf:"varint,3,opt,name=revision,proto3" json:"revision,omitempty"`
-	State         string                 `protobuf:"bytes,4,opt,name=state,proto3" json:"state,omitempty"`
-	Lines         []*CaseLine            `protobuf:"bytes,5,rep,name=lines,proto3" json:"lines,omitempty"`
-	Amount        int64                  `protobuf:"varint,6,opt,name=amount,proto3" json:"amount,omitempty"`
-	Currency      string                 `protobuf:"bytes,7,opt,name=currency,proto3" json:"currency,omitempty"`
-	ReasonCode    string                 `protobuf:"bytes,8,opt,name=reasonCode,proto3" json:"reasonCode,omitempty"`
-	DecisionNote  string                 `protobuf:"bytes,9,opt,name=decisionNote,proto3" json:"decisionNote,omitempty"`
-	RefundPhase   string                 `protobuf:"bytes,10,opt,name=refundPhase,proto3" json:"refundPhase,omitempty"`
-	RefundedAt    int64                  `protobuf:"varint,11,opt,name=refundedAt,proto3" json:"refundedAt,omitempty"`
-	Intake        string                 `protobuf:"bytes,12,opt,name=intake,proto3" json:"intake,omitempty"`
-	Note          string                 `protobuf:"bytes,13,opt,name=note,proto3" json:"note,omitempty"`
-	CreatedAt     int64                  `protobuf:"varint,14,opt,name=createdAt,proto3" json:"createdAt,omitempty"`
-	ReviewedAt    int64                  `protobuf:"varint,15,opt,name=reviewedAt,proto3" json:"reviewedAt,omitempty"`
-	EndedAt       int64                  `protobuf:"varint,16,opt,name=endedAt,proto3" json:"endedAt,omitempty"`
-	CustomerRef   string                 `protobuf:"bytes,17,opt,name=customerRef,proto3" json:"customerRef,omitempty"`
-	CanWithdraw   bool                   `protobuf:"varint,18,opt,name=canWithdraw,proto3" json:"canWithdraw,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	AfterSaleID       string                 `protobuf:"bytes,1,opt,name=afterSaleID,proto3" json:"afterSaleID,omitempty"`
+	OrderID           string                 `protobuf:"bytes,2,opt,name=orderID,proto3" json:"orderID,omitempty"`
+	Revision          int64                  `protobuf:"varint,3,opt,name=revision,proto3" json:"revision,omitempty"`
+	State             string                 `protobuf:"bytes,4,opt,name=state,proto3" json:"state,omitempty"`
+	Lines             []*CaseLine            `protobuf:"bytes,5,rep,name=lines,proto3" json:"lines,omitempty"`
+	Amount            int64                  `protobuf:"varint,6,opt,name=amount,proto3" json:"amount,omitempty"`
+	Currency          string                 `protobuf:"bytes,7,opt,name=currency,proto3" json:"currency,omitempty"`
+	ReasonCode        string                 `protobuf:"bytes,8,opt,name=reasonCode,proto3" json:"reasonCode,omitempty"`
+	DecisionNote      string                 `protobuf:"bytes,9,opt,name=decisionNote,proto3" json:"decisionNote,omitempty"`
+	RefundPhase       string                 `protobuf:"bytes,10,opt,name=refundPhase,proto3" json:"refundPhase,omitempty"`
+	RefundedAt        int64                  `protobuf:"varint,11,opt,name=refundedAt,proto3" json:"refundedAt,omitempty"`
+	Intake            string                 `protobuf:"bytes,12,opt,name=intake,proto3" json:"intake,omitempty"`
+	Note              string                 `protobuf:"bytes,13,opt,name=note,proto3" json:"note,omitempty"`
+	CreatedAt         int64                  `protobuf:"varint,14,opt,name=createdAt,proto3" json:"createdAt,omitempty"`
+	ReviewedAt        int64                  `protobuf:"varint,15,opt,name=reviewedAt,proto3" json:"reviewedAt,omitempty"`
+	EndedAt           int64                  `protobuf:"varint,16,opt,name=endedAt,proto3" json:"endedAt,omitempty"`
+	CustomerRef       string                 `protobuf:"bytes,17,opt,name=customerRef,proto3" json:"customerRef,omitempty"`
+	CanWithdraw       bool                   `protobuf:"varint,18,opt,name=canWithdraw,proto3" json:"canWithdraw,omitempty"`
+	Disposition       string                 `protobuf:"bytes,19,opt,name=disposition,proto3" json:"disposition,omitempty"`
+	StandardAmount    int64                  `protobuf:"varint,20,opt,name=standardAmount,proto3" json:"standardAmount,omitempty"`
+	StopAt            int64                  `protobuf:"varint,21,opt,name=stopAt,proto3" json:"stopAt,omitempty"`
+	ValidUntil        int64                  `protobuf:"varint,22,opt,name=validUntil,proto3" json:"validUntil,omitempty"`
+	EvidenceRef       string                 `protobuf:"bytes,23,opt,name=evidenceRef,proto3" json:"evidenceRef,omitempty"`
+	ExceptionApproved bool                   `protobuf:"varint,24,opt,name=exceptionApproved,proto3" json:"exceptionApproved,omitempty"`
+	ConfirmedAt       int64                  `protobuf:"varint,25,opt,name=confirmedAt,proto3" json:"confirmedAt,omitempty"`
+	// 冻结跨过约定停服点且已核实解冻，需人工核实是否损失时长。仅作提示，不代表已断服或已补时。
+	NeedsTimeReview bool `protobuf:"varint,26,opt,name=needsTimeReview,proto3" json:"needsTimeReview,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *CaseView) Reset() {
@@ -3227,6 +3317,62 @@ func (x *CaseView) GetCustomerRef() string {
 func (x *CaseView) GetCanWithdraw() bool {
 	if x != nil {
 		return x.CanWithdraw
+	}
+	return false
+}
+
+func (x *CaseView) GetDisposition() string {
+	if x != nil {
+		return x.Disposition
+	}
+	return ""
+}
+
+func (x *CaseView) GetStandardAmount() int64 {
+	if x != nil {
+		return x.StandardAmount
+	}
+	return 0
+}
+
+func (x *CaseView) GetStopAt() int64 {
+	if x != nil {
+		return x.StopAt
+	}
+	return 0
+}
+
+func (x *CaseView) GetValidUntil() int64 {
+	if x != nil {
+		return x.ValidUntil
+	}
+	return 0
+}
+
+func (x *CaseView) GetEvidenceRef() string {
+	if x != nil {
+		return x.EvidenceRef
+	}
+	return ""
+}
+
+func (x *CaseView) GetExceptionApproved() bool {
+	if x != nil {
+		return x.ExceptionApproved
+	}
+	return false
+}
+
+func (x *CaseView) GetConfirmedAt() int64 {
+	if x != nil {
+		return x.ConfirmedAt
+	}
+	return 0
+}
+
+func (x *CaseView) GetNeedsTimeReview() bool {
+	if x != nil {
+		return x.NeedsTimeReview
 	}
 	return false
 }
@@ -3799,6 +3945,860 @@ func (x *CheckPage) GetNextCursor() string {
 	return ""
 }
 
+// 订阅权益摘要由目录按套餐修订提供，不能用作写入凭据。
+type SubscriptionPlan struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PlanID        string                 `protobuf:"bytes,1,opt,name=planID,proto3" json:"planID,omitempty"`
+	PlanRevision  int64                  `protobuf:"varint,2,opt,name=planRevision,proto3" json:"planRevision,omitempty"`
+	Code          string                 `protobuf:"bytes,3,opt,name=code,proto3" json:"code,omitempty"`
+	Name          string                 `protobuf:"bytes,4,opt,name=name,proto3" json:"name,omitempty"`
+	NameI18N      map[string]string      `protobuf:"bytes,5,rep,name=nameI18n,proto3" json:"nameI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	DurationUnit  string                 `protobuf:"bytes,6,opt,name=durationUnit,proto3" json:"durationUnit,omitempty"`
+	DurationCount int32                  `protobuf:"varint,7,opt,name=durationCount,proto3" json:"durationCount,omitempty"`
+	BenefitDigest string                 `protobuf:"bytes,8,opt,name=benefitDigest,proto3" json:"benefitDigest,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SubscriptionPlan) Reset() {
+	*x = SubscriptionPlan{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[47]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SubscriptionPlan) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SubscriptionPlan) ProtoMessage() {}
+
+func (x *SubscriptionPlan) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[47]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SubscriptionPlan.ProtoReflect.Descriptor instead.
+func (*SubscriptionPlan) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{47}
+}
+
+func (x *SubscriptionPlan) GetPlanID() string {
+	if x != nil {
+		return x.PlanID
+	}
+	return ""
+}
+
+func (x *SubscriptionPlan) GetPlanRevision() int64 {
+	if x != nil {
+		return x.PlanRevision
+	}
+	return 0
+}
+
+func (x *SubscriptionPlan) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+func (x *SubscriptionPlan) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *SubscriptionPlan) GetNameI18N() map[string]string {
+	if x != nil {
+		return x.NameI18N
+	}
+	return nil
+}
+
+func (x *SubscriptionPlan) GetDurationUnit() string {
+	if x != nil {
+		return x.DurationUnit
+	}
+	return ""
+}
+
+func (x *SubscriptionPlan) GetDurationCount() int32 {
+	if x != nil {
+		return x.DurationCount
+	}
+	return 0
+}
+
+func (x *SubscriptionPlan) GetBenefitDigest() string {
+	if x != nil {
+		return x.BenefitDigest
+	}
+	return ""
+}
+
+type ListSubscriptionOffersRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Cursor        string                 `protobuf:"bytes,1,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	PageSize      int32                  `protobuf:"varint,2,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListSubscriptionOffersRequest) Reset() {
+	*x = ListSubscriptionOffersRequest{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[48]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListSubscriptionOffersRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListSubscriptionOffersRequest) ProtoMessage() {}
+
+func (x *ListSubscriptionOffersRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[48]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListSubscriptionOffersRequest.ProtoReflect.Descriptor instead.
+func (*ListSubscriptionOffersRequest) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{48}
+}
+
+func (x *ListSubscriptionOffersRequest) GetCursor() string {
+	if x != nil {
+		return x.Cursor
+	}
+	return ""
+}
+
+func (x *ListSubscriptionOffersRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+type SubscriptionOffer struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	SellerTenantID string                 `protobuf:"bytes,1,opt,name=sellerTenantID,proto3" json:"sellerTenantID,omitempty"`
+	ShopID         string                 `protobuf:"bytes,2,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	ShopName       string                 `protobuf:"bytes,3,opt,name=shopName,proto3" json:"shopName,omitempty"`
+	Item           *ItemSnapshot          `protobuf:"bytes,4,opt,name=item,proto3" json:"item,omitempty"`
+	SaleUntil      int64                  `protobuf:"varint,5,opt,name=saleUntil,proto3" json:"saleUntil,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *SubscriptionOffer) Reset() {
+	*x = SubscriptionOffer{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[49]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SubscriptionOffer) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SubscriptionOffer) ProtoMessage() {}
+
+func (x *SubscriptionOffer) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[49]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SubscriptionOffer.ProtoReflect.Descriptor instead.
+func (*SubscriptionOffer) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{49}
+}
+
+func (x *SubscriptionOffer) GetSellerTenantID() string {
+	if x != nil {
+		return x.SellerTenantID
+	}
+	return ""
+}
+
+func (x *SubscriptionOffer) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *SubscriptionOffer) GetShopName() string {
+	if x != nil {
+		return x.ShopName
+	}
+	return ""
+}
+
+func (x *SubscriptionOffer) GetItem() *ItemSnapshot {
+	if x != nil {
+		return x.Item
+	}
+	return nil
+}
+
+func (x *SubscriptionOffer) GetSaleUntil() int64 {
+	if x != nil {
+		return x.SaleUntil
+	}
+	return 0
+}
+
+type SubscriptionOfferPage struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*SubscriptionOffer   `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	NextCursor    string                 `protobuf:"bytes,2,opt,name=nextCursor,proto3" json:"nextCursor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SubscriptionOfferPage) Reset() {
+	*x = SubscriptionOfferPage{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[50]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SubscriptionOfferPage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SubscriptionOfferPage) ProtoMessage() {}
+
+func (x *SubscriptionOfferPage) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[50]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SubscriptionOfferPage.ProtoReflect.Descriptor instead.
+func (*SubscriptionOfferPage) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{50}
+}
+
+func (x *SubscriptionOfferPage) GetData() []*SubscriptionOffer {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *SubscriptionOfferPage) GetNextCursor() string {
+	if x != nil {
+		return x.NextCursor
+	}
+	return ""
+}
+
+type QuoteSubscriptionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CommandID     string                 `protobuf:"bytes,1,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	ListingID     string                 `protobuf:"bytes,2,opt,name=listingID,proto3" json:"listingID,omitempty"`
+	SkuID         string                 `protobuf:"bytes,3,opt,name=skuID,proto3" json:"skuID,omitempty"`
+	Intent        string                 `protobuf:"bytes,4,opt,name=intent,proto3" json:"intent,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *QuoteSubscriptionRequest) Reset() {
+	*x = QuoteSubscriptionRequest{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[51]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *QuoteSubscriptionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*QuoteSubscriptionRequest) ProtoMessage() {}
+
+func (x *QuoteSubscriptionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[51]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use QuoteSubscriptionRequest.ProtoReflect.Descriptor instead.
+func (*QuoteSubscriptionRequest) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{51}
+}
+
+func (x *QuoteSubscriptionRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *QuoteSubscriptionRequest) GetListingID() string {
+	if x != nil {
+		return x.ListingID
+	}
+	return ""
+}
+
+func (x *QuoteSubscriptionRequest) GetSkuID() string {
+	if x != nil {
+		return x.SkuID
+	}
+	return ""
+}
+
+func (x *QuoteSubscriptionRequest) GetIntent() string {
+	if x != nil {
+		return x.Intent
+	}
+	return ""
+}
+
+type SubscriptionPreview struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Intent        string                 `protobuf:"bytes,1,opt,name=intent,proto3" json:"intent,omitempty"`
+	Start         int64                  `protobuf:"varint,2,opt,name=start,proto3" json:"start,omitempty"`
+	EndExclusive  int64                  `protobuf:"varint,3,opt,name=endExclusive,proto3" json:"endExclusive,omitempty"`
+	PolicyVersion string                 `protobuf:"bytes,4,opt,name=policyVersion,proto3" json:"policyVersion,omitempty"`
+	BuyerTenantID string                 `protobuf:"bytes,5,opt,name=buyerTenantID,proto3" json:"buyerTenantID,omitempty"`
+	RefundUntil   int64                  `protobuf:"varint,6,opt,name=refundUntil,proto3" json:"refundUntil,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SubscriptionPreview) Reset() {
+	*x = SubscriptionPreview{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[52]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SubscriptionPreview) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SubscriptionPreview) ProtoMessage() {}
+
+func (x *SubscriptionPreview) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[52]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SubscriptionPreview.ProtoReflect.Descriptor instead.
+func (*SubscriptionPreview) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{52}
+}
+
+func (x *SubscriptionPreview) GetIntent() string {
+	if x != nil {
+		return x.Intent
+	}
+	return ""
+}
+
+func (x *SubscriptionPreview) GetStart() int64 {
+	if x != nil {
+		return x.Start
+	}
+	return 0
+}
+
+func (x *SubscriptionPreview) GetEndExclusive() int64 {
+	if x != nil {
+		return x.EndExclusive
+	}
+	return 0
+}
+
+func (x *SubscriptionPreview) GetPolicyVersion() string {
+	if x != nil {
+		return x.PolicyVersion
+	}
+	return ""
+}
+
+func (x *SubscriptionPreview) GetBuyerTenantID() string {
+	if x != nil {
+		return x.BuyerTenantID
+	}
+	return ""
+}
+
+func (x *SubscriptionPreview) GetRefundUntil() int64 {
+	if x != nil {
+		return x.RefundUntil
+	}
+	return 0
+}
+
+type ConfirmSubscriptionRequest struct {
+	state                 protoimpl.MessageState `protogen:"open.v1"`
+	CommandID             string                 `protobuf:"bytes,1,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	QuoteID               string                 `protobuf:"bytes,2,opt,name=quoteID,proto3" json:"quoteID,omitempty"`
+	ExpectedRevision      int64                  `protobuf:"varint,3,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	AcceptedPolicyVersion string                 `protobuf:"bytes,4,opt,name=acceptedPolicyVersion,proto3" json:"acceptedPolicyVersion,omitempty"`
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
+}
+
+func (x *ConfirmSubscriptionRequest) Reset() {
+	*x = ConfirmSubscriptionRequest{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[53]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ConfirmSubscriptionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ConfirmSubscriptionRequest) ProtoMessage() {}
+
+func (x *ConfirmSubscriptionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[53]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ConfirmSubscriptionRequest.ProtoReflect.Descriptor instead.
+func (*ConfirmSubscriptionRequest) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{53}
+}
+
+func (x *ConfirmSubscriptionRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *ConfirmSubscriptionRequest) GetQuoteID() string {
+	if x != nil {
+		return x.QuoteID
+	}
+	return ""
+}
+
+func (x *ConfirmSubscriptionRequest) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *ConfirmSubscriptionRequest) GetAcceptedPolicyVersion() string {
+	if x != nil {
+		return x.AcceptedPolicyVersion
+	}
+	return ""
+}
+
+// 客户端选择处置和停止秒，实际标准额与余额只由交易服务计算。
+type SubscriptionRefundTerms struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	OrderID          string                 `protobuf:"bytes,1,opt,name=orderID,proto3" json:"orderID,omitempty"`
+	ExpectedRevision int64                  `protobuf:"varint,2,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	Disposition      string                 `protobuf:"bytes,3,opt,name=disposition,proto3" json:"disposition,omitempty"`
+	StopAt           int64                  `protobuf:"varint,4,opt,name=stopAt,proto3" json:"stopAt,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *SubscriptionRefundTerms) Reset() {
+	*x = SubscriptionRefundTerms{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[54]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SubscriptionRefundTerms) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SubscriptionRefundTerms) ProtoMessage() {}
+
+func (x *SubscriptionRefundTerms) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[54]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SubscriptionRefundTerms.ProtoReflect.Descriptor instead.
+func (*SubscriptionRefundTerms) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{54}
+}
+
+func (x *SubscriptionRefundTerms) GetOrderID() string {
+	if x != nil {
+		return x.OrderID
+	}
+	return ""
+}
+
+func (x *SubscriptionRefundTerms) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *SubscriptionRefundTerms) GetDisposition() string {
+	if x != nil {
+		return x.Disposition
+	}
+	return ""
+}
+
+func (x *SubscriptionRefundTerms) GetStopAt() int64 {
+	if x != nil {
+		return x.StopAt
+	}
+	return 0
+}
+
+type SubscriptionRefundPreview struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	StandardAmount int64                  `protobuf:"varint,1,opt,name=standardAmount,proto3" json:"standardAmount,omitempty"`
+	Refundable     int64                  `protobuf:"varint,2,opt,name=refundable,proto3" json:"refundable,omitempty"`
+	StopAt         int64                  `protobuf:"varint,3,opt,name=stopAt,proto3" json:"stopAt,omitempty"`
+	ValidUntil     int64                  `protobuf:"varint,4,opt,name=validUntil,proto3" json:"validUntil,omitempty"`
+	RefundUntil    int64                  `protobuf:"varint,5,opt,name=refundUntil,proto3" json:"refundUntil,omitempty"`
+	TermStart      int64                  `protobuf:"varint,6,opt,name=termStart,proto3" json:"termStart,omitempty"`
+	TermEnd        int64                  `protobuf:"varint,7,opt,name=termEnd,proto3" json:"termEnd,omitempty"`
+	PolicyVersion  string                 `protobuf:"bytes,8,opt,name=policyVersion,proto3" json:"policyVersion,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *SubscriptionRefundPreview) Reset() {
+	*x = SubscriptionRefundPreview{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[55]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SubscriptionRefundPreview) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SubscriptionRefundPreview) ProtoMessage() {}
+
+func (x *SubscriptionRefundPreview) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[55]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SubscriptionRefundPreview.ProtoReflect.Descriptor instead.
+func (*SubscriptionRefundPreview) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{55}
+}
+
+func (x *SubscriptionRefundPreview) GetStandardAmount() int64 {
+	if x != nil {
+		return x.StandardAmount
+	}
+	return 0
+}
+
+func (x *SubscriptionRefundPreview) GetRefundable() int64 {
+	if x != nil {
+		return x.Refundable
+	}
+	return 0
+}
+
+func (x *SubscriptionRefundPreview) GetStopAt() int64 {
+	if x != nil {
+		return x.StopAt
+	}
+	return 0
+}
+
+func (x *SubscriptionRefundPreview) GetValidUntil() int64 {
+	if x != nil {
+		return x.ValidUntil
+	}
+	return 0
+}
+
+func (x *SubscriptionRefundPreview) GetRefundUntil() int64 {
+	if x != nil {
+		return x.RefundUntil
+	}
+	return 0
+}
+
+func (x *SubscriptionRefundPreview) GetTermStart() int64 {
+	if x != nil {
+		return x.TermStart
+	}
+	return 0
+}
+
+func (x *SubscriptionRefundPreview) GetTermEnd() int64 {
+	if x != nil {
+		return x.TermEnd
+	}
+	return 0
+}
+
+func (x *SubscriptionRefundPreview) GetPolicyVersion() string {
+	if x != nil {
+		return x.PolicyVersion
+	}
+	return ""
+}
+
+type SubscriptionRefundRequest struct {
+	state                  protoimpl.MessageState   `protogen:"open.v1"`
+	CommandID              string                   `protobuf:"bytes,1,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	Terms                  *SubscriptionRefundTerms `protobuf:"bytes,2,opt,name=terms,proto3" json:"terms,omitempty"`
+	ReasonCode             string                   `protobuf:"bytes,3,opt,name=reasonCode,proto3" json:"reasonCode,omitempty"`
+	Note                   string                   `protobuf:"bytes,4,opt,name=note,proto3" json:"note,omitempty"`
+	Amount                 int64                    `protobuf:"varint,5,opt,name=amount,proto3" json:"amount,omitempty"`
+	ExpectedStandardAmount int64                    `protobuf:"varint,6,opt,name=expectedStandardAmount,proto3" json:"expectedStandardAmount,omitempty"`
+	EvidenceRef            string                   `protobuf:"bytes,7,opt,name=evidenceRef,proto3" json:"evidenceRef,omitempty"`
+	CustomerRef            string                   `protobuf:"bytes,8,opt,name=customerRef,proto3" json:"customerRef,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *SubscriptionRefundRequest) Reset() {
+	*x = SubscriptionRefundRequest{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[56]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SubscriptionRefundRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SubscriptionRefundRequest) ProtoMessage() {}
+
+func (x *SubscriptionRefundRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[56]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SubscriptionRefundRequest.ProtoReflect.Descriptor instead.
+func (*SubscriptionRefundRequest) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{56}
+}
+
+func (x *SubscriptionRefundRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *SubscriptionRefundRequest) GetTerms() *SubscriptionRefundTerms {
+	if x != nil {
+		return x.Terms
+	}
+	return nil
+}
+
+func (x *SubscriptionRefundRequest) GetReasonCode() string {
+	if x != nil {
+		return x.ReasonCode
+	}
+	return ""
+}
+
+func (x *SubscriptionRefundRequest) GetNote() string {
+	if x != nil {
+		return x.Note
+	}
+	return ""
+}
+
+func (x *SubscriptionRefundRequest) GetAmount() int64 {
+	if x != nil {
+		return x.Amount
+	}
+	return 0
+}
+
+func (x *SubscriptionRefundRequest) GetExpectedStandardAmount() int64 {
+	if x != nil {
+		return x.ExpectedStandardAmount
+	}
+	return 0
+}
+
+func (x *SubscriptionRefundRequest) GetEvidenceRef() string {
+	if x != nil {
+		return x.EvidenceRef
+	}
+	return ""
+}
+
+func (x *SubscriptionRefundRequest) GetCustomerRef() string {
+	if x != nil {
+		return x.CustomerRef
+	}
+	return ""
+}
+
+type ConfirmSubscriptionAdjustmentRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	CommandID        string                 `protobuf:"bytes,1,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	AfterSaleID      string                 `protobuf:"bytes,2,opt,name=afterSaleID,proto3" json:"afterSaleID,omitempty"`
+	ExpectedRevision int64                  `protobuf:"varint,3,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	Amount           int64                  `protobuf:"varint,4,opt,name=amount,proto3" json:"amount,omitempty"`
+	StopAt           int64                  `protobuf:"varint,5,opt,name=stopAt,proto3" json:"stopAt,omitempty"`
+	Disposition      string                 `protobuf:"bytes,6,opt,name=disposition,proto3" json:"disposition,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ConfirmSubscriptionAdjustmentRequest) Reset() {
+	*x = ConfirmSubscriptionAdjustmentRequest{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[57]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ConfirmSubscriptionAdjustmentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ConfirmSubscriptionAdjustmentRequest) ProtoMessage() {}
+
+func (x *ConfirmSubscriptionAdjustmentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[57]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ConfirmSubscriptionAdjustmentRequest.ProtoReflect.Descriptor instead.
+func (*ConfirmSubscriptionAdjustmentRequest) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{57}
+}
+
+func (x *ConfirmSubscriptionAdjustmentRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *ConfirmSubscriptionAdjustmentRequest) GetAfterSaleID() string {
+	if x != nil {
+		return x.AfterSaleID
+	}
+	return ""
+}
+
+func (x *ConfirmSubscriptionAdjustmentRequest) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *ConfirmSubscriptionAdjustmentRequest) GetAmount() int64 {
+	if x != nil {
+		return x.Amount
+	}
+	return 0
+}
+
+func (x *ConfirmSubscriptionAdjustmentRequest) GetStopAt() int64 {
+	if x != nil {
+		return x.StopAt
+	}
+	return 0
+}
+
+func (x *ConfirmSubscriptionAdjustmentRequest) GetDisposition() string {
+	if x != nil {
+		return x.Disposition
+	}
+	return ""
+}
+
 var File_shared_trade_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
@@ -3879,7 +4879,7 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\x06reason\x18\x05 \x01(\tB3\xbaH0r.\x10\x01\x18\xff\x01(\xfc\a2$^\\S(?:[^\\r\\n\\t\\x00-\\x1f\\x7f<>]*\\S)?$R\x06reason\"0\n" +
 	"\x04Spec\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value\"\xf0\x03\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value\"\xb8\x04\n" +
 	"\fItemSnapshot\x12\x1c\n" +
 	"\tlistingID\x18\x01 \x01(\tR\tlistingID\x12\x1c\n" +
 	"\tproductID\x18\x02 \x01(\tR\tproductID\x12*\n" +
@@ -3900,13 +4900,14 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
 	"lineAmount\x18\x0e \x01(\x03R\n" +
 	"lineAmount\x12\x1a\n" +
-	"\bcurrency\x18\x0f \x01(\tR\bcurrency\"\xc5\x01\n" +
+	"\bcurrency\x18\x0f \x01(\tR\bcurrency\x12F\n" +
+	"\fsubscription\x18\x10 \x01(\v2\".api.shared.trade.SubscriptionPlanR\fsubscription\"\xc5\x01\n" +
 	"\rQuoteLineView\x12\x16\n" +
 	"\x06lineNo\x18\x01 \x01(\x05R\x06lineNo\x12:\n" +
 	"\bsnapshot\x18\x02 \x01(\v2\x1e.api.shared.trade.ItemSnapshotR\bsnapshot\x12 \n" +
 	"\vminQuantity\x18\x03 \x01(\x05R\vminQuantity\x12 \n" +
 	"\vmaxQuantity\x18\x04 \x01(\x05R\vmaxQuantity\x12\x1c\n" +
-	"\tsaleUntil\x18\x05 \x01(\x03R\tsaleUntil\"\xe4\x02\n" +
+	"\tsaleUntil\x18\x05 \x01(\x03R\tsaleUntil\"\xaf\x03\n" +
 	"\tQuoteView\x12\x18\n" +
 	"\aquoteID\x18\x01 \x01(\tR\aquoteID\x12\x1a\n" +
 	"\brevision\x18\x02 \x01(\x03R\brevision\x12&\n" +
@@ -3919,7 +4920,8 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\texpiresAt\x18\t \x01(\x03R\texpiresAt\x12\x14\n" +
 	"\x05state\x18\n" +
 	" \x01(\tR\x05state\x125\n" +
-	"\x05lines\x18\v \x03(\v2\x1f.api.shared.trade.QuoteLineViewR\x05lines\"\xb2\x04\n" +
+	"\x05lines\x18\v \x03(\v2\x1f.api.shared.trade.QuoteLineViewR\x05lines\x12I\n" +
+	"\fsubscription\x18\f \x01(\v2%.api.shared.trade.SubscriptionPreviewR\fsubscription\"\xf8\x04\n" +
 	"\fOrderSummary\x12\x18\n" +
 	"\aorderID\x18\x01 \x01(\tR\aorderID\x12\x1a\n" +
 	"\brevision\x18\x02 \x01(\x03R\brevision\x12&\n" +
@@ -3940,12 +4942,14 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\x0erefundedAmount\x18\x0e \x01(\x03R\x0erefundedAmount\x12\x1a\n" +
 	"\bcurrency\x18\x0f \x01(\tR\bcurrency\x12*\n" +
 	"\x10deliveryProgress\x18\x10 \x01(\tR\x10deliveryProgress\x12\x1a\n" +
-	"\briskHeld\x18\x11 \x01(\bR\briskHeld\"_\n" +
+	"\briskHeld\x18\x11 \x01(\bR\briskHeld\x12\x18\n" +
+	"\apurpose\x18\x12 \x01(\tR\apurpose\x12*\n" +
+	"\x10reservationState\x18\x13 \x01(\tR\x10reservationState\"_\n" +
 	"\tOrderPage\x122\n" +
 	"\x04data\x18\x01 \x03(\v2\x1e.api.shared.trade.OrderSummaryR\x04data\x12\x1e\n" +
 	"\n" +
 	"nextCursor\x18\x02 \x01(\tR\n" +
-	"nextCursor\"\xd9\x02\n" +
+	"nextCursor\"\xdf\x03\n" +
 	"\rOrderLineView\x12\x16\n" +
 	"\x06lineID\x18\x01 \x01(\tR\x06lineID\x12\x16\n" +
 	"\x06lineNo\x18\x02 \x01(\x05R\x06lineNo\x12:\n" +
@@ -3957,10 +4961,15 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\bdelivery\x18\b \x01(\v2\x1e.api.shared.trade.DeliveryViewR\bdelivery\x12\x1e\n" +
 	"\n" +
 	"heldAmount\x18\t \x01(\x03R\n" +
-	"heldAmount\".\n" +
+	"heldAmount\x12\x1c\n" +
+	"\ttermStart\x18\n" +
+	" \x01(\x03R\ttermStart\x12\x18\n" +
+	"\atermEnd\x18\v \x01(\x03R\atermEnd\x12\x1c\n" +
+	"\trevokedAt\x18\f \x01(\x03R\trevokedAt\x12.\n" +
+	"\x12subscriptionCaseID\x18\r \x01(\tR\x12subscriptionCaseID\".\n" +
 	"\bActivity\x12\x12\n" +
 	"\x04kind\x18\x01 \x01(\tR\x04kind\x12\x0e\n" +
-	"\x02at\x18\x02 \x01(\x03R\x02at\"\xfd\x02\n" +
+	"\x02at\x18\x02 \x01(\x03R\x02at\"\xc1\x03\n" +
 	"\tOrderView\x128\n" +
 	"\asummary\x18\x01 \x01(\v2\x1e.api.shared.trade.OrderSummaryR\asummary\x12\x18\n" +
 	"\aquoteID\x18\x02 \x01(\tR\aquoteID\x12\x16\n" +
@@ -3971,7 +4980,10 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\fafterSaleIDs\x18\a \x03(\tR\fafterSaleIDs\x12:\n" +
 	"\n" +
 	"activities\x18\b \x03(\v2\x1a.api.shared.trade.ActivityR\n" +
-	"activities\"\x85\x02\n" +
+	"activities\x12$\n" +
+	"\rpolicyVersion\x18\t \x01(\tR\rpolicyVersion\x12\x1c\n" +
+	"\tcanCancel\x18\n" +
+	" \x01(\bR\tcanCancel\"\x85\x02\n" +
 	"\vPaymentView\x12\x18\n" +
 	"\aorderID\x18\x01 \x01(\tR\aorderID\x12\x1c\n" +
 	"\tattemptID\x18\x02 \x01(\tR\tattemptID\x12\x14\n" +
@@ -4020,12 +5032,14 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\vafterSaleID\x18\x02 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\vafterSaleID\x123\n" +
 	"\x10expectedRevision\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x10expectedRevision\"E\n" +
 	"\fAfterSaleKey\x125\n" +
-	"\vafterSaleID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\vafterSaleID\"\xa7\x03\n" +
+	"\vafterSaleID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\vafterSaleID\"\xf6\x03\n" +
 	"\x15ListAfterSalesRequest\x12+\n" +
 	"\x06shopID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\x06shopID\x12*\n" +
 	"\x06cursor\x18\x02 \x01(\tB\x12\xbaH\x0fr\r(\x80\x042\b^[!-~]*$R\x06cursor\x12%\n" +
-	"\bpageSize\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12d\n" +
-	"\x05state\x18\x04 \x01(\tBN\xbaHKrIR\x00R\trequestedR\twithdrawnR\bapprovedR\brejectedR\trefundingR\brefundedR\x06failedR\x05state\x12\"\n" +
+	"\bpageSize\x18\x03 \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize\x12\xb2\x01\n" +
+	"\x05state\x18\x04 \x01(\tB\x9b\x01\xbaH\x97\x01r\x94\x01R\x00R\trequestedR\twithdrawnR\bapprovedR\brejectedR\trefundingR\brefundedR\x06failedR\x10exception_reviewR\n" +
+	"confirmingR\bfreezingR\brevokingR\n" +
+	"unfreezingR\vtime_reviewR\x05state\x12\"\n" +
 	"\x04from\x18\x05 \x01(\x03B\x0e\xbaH\v\"\t\x18\xff\x82\xd1\xff\xaf\a(\x00R\x04from\x12$\n" +
 	"\x05until\x18\x06 \x01(\x03B\x0e\xbaH\v\"\t\x18\xff\x82\xd1\xff\xaf\a(\x00R\x05until:^\xbaH[\x1aY\n" +
 	"\x17after_sales_time_window\x12\x13invalid time window\x1a)this.until == 0 || this.until > this.from\"\xc3\x03\n" +
@@ -4077,7 +5091,7 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\bCaseLine\x12\x16\n" +
 	"\x06lineID\x18\x01 \x01(\tR\x06lineID\x12\x1a\n" +
 	"\bquantity\x18\x02 \x01(\x05R\bquantity\x12\x16\n" +
-	"\x06amount\x18\x03 \x01(\x03R\x06amount\"\xac\x04\n" +
+	"\x06amount\x18\x03 \x01(\x03R\x06amount\"\xca\x06\n" +
 	"\bCaseView\x12 \n" +
 	"\vafterSaleID\x18\x01 \x01(\tR\vafterSaleID\x12\x18\n" +
 	"\aorderID\x18\x02 \x01(\tR\aorderID\x12\x1a\n" +
@@ -4103,7 +5117,17 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"reviewedAt\x12\x18\n" +
 	"\aendedAt\x18\x10 \x01(\x03R\aendedAt\x12 \n" +
 	"\vcustomerRef\x18\x11 \x01(\tR\vcustomerRef\x12 \n" +
-	"\vcanWithdraw\x18\x12 \x01(\bR\vcanWithdraw\"Z\n" +
+	"\vcanWithdraw\x18\x12 \x01(\bR\vcanWithdraw\x12 \n" +
+	"\vdisposition\x18\x13 \x01(\tR\vdisposition\x12&\n" +
+	"\x0estandardAmount\x18\x14 \x01(\x03R\x0estandardAmount\x12\x16\n" +
+	"\x06stopAt\x18\x15 \x01(\x03R\x06stopAt\x12\x1e\n" +
+	"\n" +
+	"validUntil\x18\x16 \x01(\x03R\n" +
+	"validUntil\x12 \n" +
+	"\vevidenceRef\x18\x17 \x01(\tR\vevidenceRef\x12,\n" +
+	"\x11exceptionApproved\x18\x18 \x01(\bR\x11exceptionApproved\x12 \n" +
+	"\vconfirmedAt\x18\x19 \x01(\x03R\vconfirmedAt\x12(\n" +
+	"\x0fneedsTimeReview\x18\x1a \x01(\bR\x0fneedsTimeReview\"Z\n" +
 	"\bCasePage\x12.\n" +
 	"\x04data\x18\x01 \x03(\v2\x1a.api.shared.trade.CaseViewR\x04data\x12\x1e\n" +
 	"\n" +
@@ -4169,7 +5193,92 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\x04data\x18\x01 \x03(\v2\x1b.api.shared.trade.CheckViewR\x04data\x12\x1e\n" +
 	"\n" +
 	"nextCursor\x18\x02 \x01(\tR\n" +
-	"nextCursorBK\n" +
+	"nextCursor\"\xf1\x02\n" +
+	"\x10SubscriptionPlan\x12\x16\n" +
+	"\x06planID\x18\x01 \x01(\tR\x06planID\x12\"\n" +
+	"\fplanRevision\x18\x02 \x01(\x03R\fplanRevision\x12\x12\n" +
+	"\x04code\x18\x03 \x01(\tR\x04code\x12\x12\n" +
+	"\x04name\x18\x04 \x01(\tR\x04name\x12L\n" +
+	"\bnameI18n\x18\x05 \x03(\v20.api.shared.trade.SubscriptionPlan.NameI18nEntryR\bnameI18n\x12\"\n" +
+	"\fdurationUnit\x18\x06 \x01(\tR\fdurationUnit\x12$\n" +
+	"\rdurationCount\x18\a \x01(\x05R\rdurationCount\x12$\n" +
+	"\rbenefitDigest\x18\b \x01(\tR\rbenefitDigest\x1a;\n" +
+	"\rNameI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"h\n" +
+	"\x1dListSubscriptionOffersRequest\x12 \n" +
+	"\x06cursor\x18\x01 \x01(\tB\b\xbaH\x05r\x03(\x80\x04R\x06cursor\x12%\n" +
+	"\bpageSize\x18\x02 \x01(\x05B\t\xbaH\x06\x1a\x04\x182(\x00R\bpageSize\"\xc1\x01\n" +
+	"\x11SubscriptionOffer\x12&\n" +
+	"\x0esellerTenantID\x18\x01 \x01(\tR\x0esellerTenantID\x12\x16\n" +
+	"\x06shopID\x18\x02 \x01(\tR\x06shopID\x12\x1a\n" +
+	"\bshopName\x18\x03 \x01(\tR\bshopName\x122\n" +
+	"\x04item\x18\x04 \x01(\v2\x1e.api.shared.trade.ItemSnapshotR\x04item\x12\x1c\n" +
+	"\tsaleUntil\x18\x05 \x01(\x03R\tsaleUntil\"p\n" +
+	"\x15SubscriptionOfferPage\x127\n" +
+	"\x04data\x18\x01 \x03(\v2#.api.shared.trade.SubscriptionOfferR\x04data\x12\x1e\n" +
+	"\n" +
+	"nextCursor\x18\x02 \x01(\tR\n" +
+	"nextCursor\"\xd9\x01\n" +
+	"\x18QuoteSubscriptionRequest\x121\n" +
+	"\tcommandID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(@2\b^[!-~]+$R\tcommandID\x121\n" +
+	"\tlistingID\x18\x02 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\tlistingID\x12)\n" +
+	"\x05skuID\x18\x03 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\x05skuID\x12,\n" +
+	"\x06intent\x18\x04 \x01(\tB\x14\xbaH\x11r\x0fR\x00R\x04openR\x05renewR\x06intent\"\xd5\x01\n" +
+	"\x13SubscriptionPreview\x12\x16\n" +
+	"\x06intent\x18\x01 \x01(\tR\x06intent\x12\x14\n" +
+	"\x05start\x18\x02 \x01(\x03R\x05start\x12\"\n" +
+	"\fendExclusive\x18\x03 \x01(\x03R\fendExclusive\x12$\n" +
+	"\rpolicyVersion\x18\x04 \x01(\tR\rpolicyVersion\x12$\n" +
+	"\rbuyerTenantID\x18\x05 \x01(\tR\rbuyerTenantID\x12 \n" +
+	"\vrefundUntil\x18\x06 \x01(\x03R\vrefundUntil\"\xf4\x01\n" +
+	"\x1aConfirmSubscriptionRequest\x121\n" +
+	"\tcommandID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(@2\b^[!-~]+$R\tcommandID\x12-\n" +
+	"\aquoteID\x18\x02 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\aquoteID\x123\n" +
+	"\x10expectedRevision\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x10expectedRevision\x12?\n" +
+	"\x15acceptedPolicyVersion\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(\x1fR\x15acceptedPolicyVersion\"\xe2\x01\n" +
+	"\x17SubscriptionRefundTerms\x12-\n" +
+	"\aorderID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\aorderID\x123\n" +
+	"\x10expectedRevision\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x10expectedRevision\x12;\n" +
+	"\vdisposition\x18\x03 \x01(\tB\x19\xbaH\x16r\x14R\x06revokeR\n" +
+	"compensateR\vdisposition\x12&\n" +
+	"\x06stopAt\x18\x04 \x01(\x03B\x0e\xbaH\v\"\t\x18\xff\x82\xd1\xff\xaf\a(\x00R\x06stopAt\"\x9b\x02\n" +
+	"\x19SubscriptionRefundPreview\x12&\n" +
+	"\x0estandardAmount\x18\x01 \x01(\x03R\x0estandardAmount\x12\x1e\n" +
+	"\n" +
+	"refundable\x18\x02 \x01(\x03R\n" +
+	"refundable\x12\x16\n" +
+	"\x06stopAt\x18\x03 \x01(\x03R\x06stopAt\x12\x1e\n" +
+	"\n" +
+	"validUntil\x18\x04 \x01(\x03R\n" +
+	"validUntil\x12 \n" +
+	"\vrefundUntil\x18\x05 \x01(\x03R\vrefundUntil\x12\x1c\n" +
+	"\ttermStart\x18\x06 \x01(\x03R\ttermStart\x12\x18\n" +
+	"\atermEnd\x18\a \x01(\x03R\atermEnd\x12$\n" +
+	"\rpolicyVersion\x18\b \x01(\tR\rpolicyVersion\"\xf6\x03\n" +
+	"\x19SubscriptionRefundRequest\x121\n" +
+	"\tcommandID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(@2\b^[!-~]+$R\tcommandID\x12G\n" +
+	"\x05terms\x18\x02 \x01(\v2).api.shared.trade.SubscriptionRefundTermsB\x06\xbaH\x03\xc8\x01\x01R\x05terms\x12J\n" +
+	"\n" +
+	"reasonCode\x18\x03 \x01(\tB*\xbaH'r%R\vnot_startedR\aqualityR\ragreed_cancelR\n" +
+	"reasonCode\x12!\n" +
+	"\x04note\x18\x04 \x01(\tB\r\xbaH\n" +
+	"r\b\x10\x01\x18\xf4\x03(\xd0\x0fR\x04note\x12%\n" +
+	"\x06amount\x18\x05 \x01(\x03B\r\xbaH\n" +
+	"\"\b\x18\xff\x93\xeb\xdc\x03 \x00R\x06amount\x12E\n" +
+	"\x16expectedStandardAmount\x18\x06 \x01(\x03B\r\xbaH\n" +
+	"\"\b\x18\xff\x93\xeb\xdc\x03(\x00R\x16expectedStandardAmount\x12?\n" +
+	"\vevidenceRef\x18\a \x01(\tB\x1d\xbaH\x1ar\x182\x16^[a-zA-Z0-9_-]{0,127}$R\vevidenceRef\x12?\n" +
+	"\vcustomerRef\x18\b \x01(\tB\x1d\xbaH\x1ar\x182\x16^[a-zA-Z0-9_-]{0,127}$R\vcustomerRef\"\xd1\x02\n" +
+	"$ConfirmSubscriptionAdjustmentRequest\x121\n" +
+	"\tcommandID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(@2\b^[!-~]+$R\tcommandID\x125\n" +
+	"\vafterSaleID\x18\x02 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\vafterSaleID\x123\n" +
+	"\x10expectedRevision\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x10expectedRevision\x12%\n" +
+	"\x06amount\x18\x04 \x01(\x03B\r\xbaH\n" +
+	"\"\b\x18\xff\x93\xeb\xdc\x03 \x00R\x06amount\x12&\n" +
+	"\x06stopAt\x18\x05 \x01(\x03B\x0e\xbaH\v\"\t\x18\xff\x82\xd1\xff\xaf\a(\x00R\x06stopAt\x12;\n" +
+	"\vdisposition\x18\x06 \x01(\tB\x19\xbaH\x16r\x14R\x06revokeR\n" +
+	"compensateR\vdispositionBK\n" +
 	"\x10api.shared.tradeP\x01Z5github.com/zhixingdx/public/api/shared/trade/v1;tradeb\x06proto3"
 
 var (
@@ -4184,80 +5293,98 @@ func file_shared_trade_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_trade_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_trade_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 47)
+var file_shared_trade_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 59)
 var file_shared_trade_v1_plus_message_proto_goTypes = []any{
-	(*QuoteItem)(nil),                // 0: api.shared.trade.QuoteItem
-	(*CreateQuoteRequest)(nil),       // 1: api.shared.trade.CreateQuoteRequest
-	(*CreateMemberQuoteRequest)(nil), // 2: api.shared.trade.CreateMemberQuoteRequest
-	(*GetQuoteRequest)(nil),          // 3: api.shared.trade.GetQuoteRequest
-	(*ConfirmQuoteRequest)(nil),      // 4: api.shared.trade.ConfirmQuoteRequest
-	(*OrderKey)(nil),                 // 5: api.shared.trade.OrderKey
-	(*ListOrdersRequest)(nil),        // 6: api.shared.trade.ListOrdersRequest
-	(*StartPaymentRequest)(nil),      // 7: api.shared.trade.StartPaymentRequest
-	(*GetPaymentRequest)(nil),        // 8: api.shared.trade.GetPaymentRequest
-	(*ResumePaymentRequest)(nil),     // 9: api.shared.trade.ResumePaymentRequest
-	(*CancelOrderRequest)(nil),       // 10: api.shared.trade.CancelOrderRequest
-	(*DeliveryRequest)(nil),          // 11: api.shared.trade.DeliveryRequest
-	(*SubmitDeliveryRequest)(nil),    // 12: api.shared.trade.SubmitDeliveryRequest
-	(*GetShopGateRequest)(nil),       // 13: api.shared.trade.GetShopGateRequest
-	(*SetShopGateRequest)(nil),       // 14: api.shared.trade.SetShopGateRequest
-	(*Spec)(nil),                     // 15: api.shared.trade.Spec
-	(*ItemSnapshot)(nil),             // 16: api.shared.trade.ItemSnapshot
-	(*QuoteLineView)(nil),            // 17: api.shared.trade.QuoteLineView
-	(*QuoteView)(nil),                // 18: api.shared.trade.QuoteView
-	(*OrderSummary)(nil),             // 19: api.shared.trade.OrderSummary
-	(*OrderPage)(nil),                // 20: api.shared.trade.OrderPage
-	(*OrderLineView)(nil),            // 21: api.shared.trade.OrderLineView
-	(*Activity)(nil),                 // 22: api.shared.trade.Activity
-	(*OrderView)(nil),                // 23: api.shared.trade.OrderView
-	(*PaymentView)(nil),              // 24: api.shared.trade.PaymentView
-	(*PaymentAction)(nil),            // 25: api.shared.trade.PaymentAction
-	(*DeliveryView)(nil),             // 26: api.shared.trade.DeliveryView
-	(*ShopGateView)(nil),             // 27: api.shared.trade.ShopGateView
-	(*RequestAfterSaleRequest)(nil),  // 28: api.shared.trade.RequestAfterSaleRequest
-	(*WithdrawAfterSaleRequest)(nil), // 29: api.shared.trade.WithdrawAfterSaleRequest
-	(*AfterSaleKey)(nil),             // 30: api.shared.trade.AfterSaleKey
-	(*ListAfterSalesRequest)(nil),    // 31: api.shared.trade.ListAfterSalesRequest
-	(*RecordAfterSaleRequest)(nil),   // 32: api.shared.trade.RecordAfterSaleRequest
-	(*ReviewAfterSaleRequest)(nil),   // 33: api.shared.trade.ReviewAfterSaleRequest
-	(*ListIssuesRequest)(nil),        // 34: api.shared.trade.ListIssuesRequest
-	(*IssueKey)(nil),                 // 35: api.shared.trade.IssueKey
-	(*ReviewIssueRequest)(nil),       // 36: api.shared.trade.ReviewIssueRequest
-	(*ListChecksRequest)(nil),        // 37: api.shared.trade.ListChecksRequest
-	(*RecheckDayRequest)(nil),        // 38: api.shared.trade.RecheckDayRequest
-	(*CaseLine)(nil),                 // 39: api.shared.trade.CaseLine
-	(*CaseView)(nil),                 // 40: api.shared.trade.CaseView
-	(*CasePage)(nil),                 // 41: api.shared.trade.CasePage
-	(*IssueEvidence)(nil),            // 42: api.shared.trade.IssueEvidence
-	(*IssueView)(nil),                // 43: api.shared.trade.IssueView
-	(*IssuePage)(nil),                // 44: api.shared.trade.IssuePage
-	(*CheckView)(nil),                // 45: api.shared.trade.CheckView
-	(*CheckPage)(nil),                // 46: api.shared.trade.CheckPage
+	(*QuoteItem)(nil),                            // 0: api.shared.trade.QuoteItem
+	(*CreateQuoteRequest)(nil),                   // 1: api.shared.trade.CreateQuoteRequest
+	(*CreateMemberQuoteRequest)(nil),             // 2: api.shared.trade.CreateMemberQuoteRequest
+	(*GetQuoteRequest)(nil),                      // 3: api.shared.trade.GetQuoteRequest
+	(*ConfirmQuoteRequest)(nil),                  // 4: api.shared.trade.ConfirmQuoteRequest
+	(*OrderKey)(nil),                             // 5: api.shared.trade.OrderKey
+	(*ListOrdersRequest)(nil),                    // 6: api.shared.trade.ListOrdersRequest
+	(*StartPaymentRequest)(nil),                  // 7: api.shared.trade.StartPaymentRequest
+	(*GetPaymentRequest)(nil),                    // 8: api.shared.trade.GetPaymentRequest
+	(*ResumePaymentRequest)(nil),                 // 9: api.shared.trade.ResumePaymentRequest
+	(*CancelOrderRequest)(nil),                   // 10: api.shared.trade.CancelOrderRequest
+	(*DeliveryRequest)(nil),                      // 11: api.shared.trade.DeliveryRequest
+	(*SubmitDeliveryRequest)(nil),                // 12: api.shared.trade.SubmitDeliveryRequest
+	(*GetShopGateRequest)(nil),                   // 13: api.shared.trade.GetShopGateRequest
+	(*SetShopGateRequest)(nil),                   // 14: api.shared.trade.SetShopGateRequest
+	(*Spec)(nil),                                 // 15: api.shared.trade.Spec
+	(*ItemSnapshot)(nil),                         // 16: api.shared.trade.ItemSnapshot
+	(*QuoteLineView)(nil),                        // 17: api.shared.trade.QuoteLineView
+	(*QuoteView)(nil),                            // 18: api.shared.trade.QuoteView
+	(*OrderSummary)(nil),                         // 19: api.shared.trade.OrderSummary
+	(*OrderPage)(nil),                            // 20: api.shared.trade.OrderPage
+	(*OrderLineView)(nil),                        // 21: api.shared.trade.OrderLineView
+	(*Activity)(nil),                             // 22: api.shared.trade.Activity
+	(*OrderView)(nil),                            // 23: api.shared.trade.OrderView
+	(*PaymentView)(nil),                          // 24: api.shared.trade.PaymentView
+	(*PaymentAction)(nil),                        // 25: api.shared.trade.PaymentAction
+	(*DeliveryView)(nil),                         // 26: api.shared.trade.DeliveryView
+	(*ShopGateView)(nil),                         // 27: api.shared.trade.ShopGateView
+	(*RequestAfterSaleRequest)(nil),              // 28: api.shared.trade.RequestAfterSaleRequest
+	(*WithdrawAfterSaleRequest)(nil),             // 29: api.shared.trade.WithdrawAfterSaleRequest
+	(*AfterSaleKey)(nil),                         // 30: api.shared.trade.AfterSaleKey
+	(*ListAfterSalesRequest)(nil),                // 31: api.shared.trade.ListAfterSalesRequest
+	(*RecordAfterSaleRequest)(nil),               // 32: api.shared.trade.RecordAfterSaleRequest
+	(*ReviewAfterSaleRequest)(nil),               // 33: api.shared.trade.ReviewAfterSaleRequest
+	(*ListIssuesRequest)(nil),                    // 34: api.shared.trade.ListIssuesRequest
+	(*IssueKey)(nil),                             // 35: api.shared.trade.IssueKey
+	(*ReviewIssueRequest)(nil),                   // 36: api.shared.trade.ReviewIssueRequest
+	(*ListChecksRequest)(nil),                    // 37: api.shared.trade.ListChecksRequest
+	(*RecheckDayRequest)(nil),                    // 38: api.shared.trade.RecheckDayRequest
+	(*CaseLine)(nil),                             // 39: api.shared.trade.CaseLine
+	(*CaseView)(nil),                             // 40: api.shared.trade.CaseView
+	(*CasePage)(nil),                             // 41: api.shared.trade.CasePage
+	(*IssueEvidence)(nil),                        // 42: api.shared.trade.IssueEvidence
+	(*IssueView)(nil),                            // 43: api.shared.trade.IssueView
+	(*IssuePage)(nil),                            // 44: api.shared.trade.IssuePage
+	(*CheckView)(nil),                            // 45: api.shared.trade.CheckView
+	(*CheckPage)(nil),                            // 46: api.shared.trade.CheckPage
+	(*SubscriptionPlan)(nil),                     // 47: api.shared.trade.SubscriptionPlan
+	(*ListSubscriptionOffersRequest)(nil),        // 48: api.shared.trade.ListSubscriptionOffersRequest
+	(*SubscriptionOffer)(nil),                    // 49: api.shared.trade.SubscriptionOffer
+	(*SubscriptionOfferPage)(nil),                // 50: api.shared.trade.SubscriptionOfferPage
+	(*QuoteSubscriptionRequest)(nil),             // 51: api.shared.trade.QuoteSubscriptionRequest
+	(*SubscriptionPreview)(nil),                  // 52: api.shared.trade.SubscriptionPreview
+	(*ConfirmSubscriptionRequest)(nil),           // 53: api.shared.trade.ConfirmSubscriptionRequest
+	(*SubscriptionRefundTerms)(nil),              // 54: api.shared.trade.SubscriptionRefundTerms
+	(*SubscriptionRefundPreview)(nil),            // 55: api.shared.trade.SubscriptionRefundPreview
+	(*SubscriptionRefundRequest)(nil),            // 56: api.shared.trade.SubscriptionRefundRequest
+	(*ConfirmSubscriptionAdjustmentRequest)(nil), // 57: api.shared.trade.ConfirmSubscriptionAdjustmentRequest
+	nil, // 58: api.shared.trade.SubscriptionPlan.NameI18nEntry
 }
 var file_shared_trade_v1_plus_message_proto_depIdxs = []int32{
 	0,  // 0: api.shared.trade.CreateQuoteRequest.items:type_name -> api.shared.trade.QuoteItem
 	0,  // 1: api.shared.trade.CreateMemberQuoteRequest.items:type_name -> api.shared.trade.QuoteItem
 	15, // 2: api.shared.trade.ItemSnapshot.specs:type_name -> api.shared.trade.Spec
-	16, // 3: api.shared.trade.QuoteLineView.snapshot:type_name -> api.shared.trade.ItemSnapshot
-	17, // 4: api.shared.trade.QuoteView.lines:type_name -> api.shared.trade.QuoteLineView
-	19, // 5: api.shared.trade.OrderPage.data:type_name -> api.shared.trade.OrderSummary
-	16, // 6: api.shared.trade.OrderLineView.snapshot:type_name -> api.shared.trade.ItemSnapshot
-	26, // 7: api.shared.trade.OrderLineView.delivery:type_name -> api.shared.trade.DeliveryView
-	19, // 8: api.shared.trade.OrderView.summary:type_name -> api.shared.trade.OrderSummary
-	24, // 9: api.shared.trade.OrderView.activePayment:type_name -> api.shared.trade.PaymentView
-	21, // 10: api.shared.trade.OrderView.lines:type_name -> api.shared.trade.OrderLineView
-	22, // 11: api.shared.trade.OrderView.activities:type_name -> api.shared.trade.Activity
-	24, // 12: api.shared.trade.PaymentAction.payment:type_name -> api.shared.trade.PaymentView
-	39, // 13: api.shared.trade.CaseView.lines:type_name -> api.shared.trade.CaseLine
-	40, // 14: api.shared.trade.CasePage.data:type_name -> api.shared.trade.CaseView
-	42, // 15: api.shared.trade.IssueView.evidence:type_name -> api.shared.trade.IssueEvidence
-	43, // 16: api.shared.trade.IssuePage.data:type_name -> api.shared.trade.IssueView
-	45, // 17: api.shared.trade.CheckPage.data:type_name -> api.shared.trade.CheckView
-	18, // [18:18] is the sub-list for method output_type
-	18, // [18:18] is the sub-list for method input_type
-	18, // [18:18] is the sub-list for extension type_name
-	18, // [18:18] is the sub-list for extension extendee
-	0,  // [0:18] is the sub-list for field type_name
+	47, // 3: api.shared.trade.ItemSnapshot.subscription:type_name -> api.shared.trade.SubscriptionPlan
+	16, // 4: api.shared.trade.QuoteLineView.snapshot:type_name -> api.shared.trade.ItemSnapshot
+	17, // 5: api.shared.trade.QuoteView.lines:type_name -> api.shared.trade.QuoteLineView
+	52, // 6: api.shared.trade.QuoteView.subscription:type_name -> api.shared.trade.SubscriptionPreview
+	19, // 7: api.shared.trade.OrderPage.data:type_name -> api.shared.trade.OrderSummary
+	16, // 8: api.shared.trade.OrderLineView.snapshot:type_name -> api.shared.trade.ItemSnapshot
+	26, // 9: api.shared.trade.OrderLineView.delivery:type_name -> api.shared.trade.DeliveryView
+	19, // 10: api.shared.trade.OrderView.summary:type_name -> api.shared.trade.OrderSummary
+	24, // 11: api.shared.trade.OrderView.activePayment:type_name -> api.shared.trade.PaymentView
+	21, // 12: api.shared.trade.OrderView.lines:type_name -> api.shared.trade.OrderLineView
+	22, // 13: api.shared.trade.OrderView.activities:type_name -> api.shared.trade.Activity
+	24, // 14: api.shared.trade.PaymentAction.payment:type_name -> api.shared.trade.PaymentView
+	39, // 15: api.shared.trade.CaseView.lines:type_name -> api.shared.trade.CaseLine
+	40, // 16: api.shared.trade.CasePage.data:type_name -> api.shared.trade.CaseView
+	42, // 17: api.shared.trade.IssueView.evidence:type_name -> api.shared.trade.IssueEvidence
+	43, // 18: api.shared.trade.IssuePage.data:type_name -> api.shared.trade.IssueView
+	45, // 19: api.shared.trade.CheckPage.data:type_name -> api.shared.trade.CheckView
+	58, // 20: api.shared.trade.SubscriptionPlan.nameI18n:type_name -> api.shared.trade.SubscriptionPlan.NameI18nEntry
+	16, // 21: api.shared.trade.SubscriptionOffer.item:type_name -> api.shared.trade.ItemSnapshot
+	49, // 22: api.shared.trade.SubscriptionOfferPage.data:type_name -> api.shared.trade.SubscriptionOffer
+	54, // 23: api.shared.trade.SubscriptionRefundRequest.terms:type_name -> api.shared.trade.SubscriptionRefundTerms
+	24, // [24:24] is the sub-list for method output_type
+	24, // [24:24] is the sub-list for method input_type
+	24, // [24:24] is the sub-list for extension type_name
+	24, // [24:24] is the sub-list for extension extendee
+	0,  // [0:24] is the sub-list for field type_name
 }
 
 func init() { file_shared_trade_v1_plus_message_proto_init() }
@@ -4271,7 +5398,7 @@ func file_shared_trade_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_trade_v1_plus_message_proto_rawDesc), len(file_shared_trade_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   47,
+			NumMessages:   59,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

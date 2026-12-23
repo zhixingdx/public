@@ -1,7 +1,49 @@
-# 只在需要联调交易时叠加。启用后所有访问这两个 gRPC 端口的客户端均需提供受信任的证书。
+# 联调交易时叠加，目录与支付 gRPC 要求双向 TLS。订阅商业链路另需显式开启。
+configs:
+  subscription-server:
+    content: |
+      extra:
+        commerce:
+          enabled: ${OIPIVOT_SUBSCRIPTION_PURCHASE:-false}
+          addr: "0.0.0.0:13011"
+          mtls:
+            certFile: /subscription/cert.pem
+            keyFile: /subscription/key.pem
+            clientCAFile: /subscription/ca.pem
+  subscription-client:
+    content: |
+      services:
+        base-subscription-commerce: base-subscription:13011
+      extra:
+        subscriptionPurchase: ${OIPIVOT_SUBSCRIPTION_PURCHASE:-false}
+        subscriptionTLS:
+          certFile: /subscription/cert.pem
+          keyFile: /subscription/key.pem
+          caFile: /subscription/ca.pem
+          serverNames: {base-subscription: base-subscription}
 services:
-  shared-catalog:
+  base-subscription:
+    configs:
+      - {source: subscription-server, target: /etc/oipivot/subscription/zzz.commerce.yaml}
     volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/subscription-server-tls:/subscription:ro
+  shared-trade:
+    configs:
+      - {source: subscription-client, target: /etc/oipivot/trade/zzz.commerce.yaml}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/subscription-trade-tls:/subscription:ro
+  shared-fulfillment:
+    configs:
+      - {source: subscription-client, target: /etc/oipivot/fulfillment/zzz.commerce.yaml}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/subscription-fulfillment-tls:/subscription:ro
+  shared-catalog:
+    environment:
+      OIPIVOT_REQUIRE_GRPC_MTLS: "true"
+    configs:
+      - {source: subscription-client, target: /etc/oipivot/catalog/zzz.commerce.yaml}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/subscription-catalog-tls:/subscription:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/catalog-server-tls:/trade-server:ro
       - ./trade-server.yaml:/etc/oipivot/catalog/zz.trade.yaml:ro
   shared-payment:

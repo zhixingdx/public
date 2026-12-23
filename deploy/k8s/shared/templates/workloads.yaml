@@ -1,11 +1,14 @@
 {{- $env := default (trimSuffix "-shared" .Release.Namespace) .Values.environment }}
 {{- $base := default (printf "%s-base" $env) .Values.baseNamespace }}
 {{- $catalog := .Files.Get "catalog.yaml" | fromYaml }}
+{{- if not (kindIs "bool" .Values.subscriptionPurchase.enabled) }}{{ fail "subscriptionPurchase.enabled 必须是布尔值" }}{{ end }}
 {{- if hasKey .Values.tenantValidity "key" }}{{ fail "tenantValidity.key 只能写入运行时 Secret" }}{{ end }}
 {{- range $key, $item := .Values.services }}
 {{- $spec := required (printf "未知 shared 服务 %s" $key) (index $catalog $key) }}
 {{- if $item.enabled }}
 {{- $name := printf "shared-%s" $key }}
+{{- $purchase := and $.Values.subscriptionPurchase.enabled (has $key (list "catalog" "trade" "fulfillment")) }}
+{{- $requireMTLS := or $spec.requireGrpcMTLS (and $purchase (eq $key "catalog")) }}
 {{- $requests := mustMergeOverwrite (deepCopy $.Values.resources.requests) (dig "resources" "requests" (dict) $item) }}
 {{- $services := dict }}
 {{- range $dep, $port := $spec.dependencies }}
@@ -13,7 +16,7 @@
 {{- $_ := set $services $dep (printf "%s.%s.svc.%s:%v" $dep $namespace $.Values.clusterDomain $port) }}
 {{- end }}
 {{- $cfg := dict "server" (dict "env" $.Release.Namespace) "services" $services }}
-{{- if $spec.requireGrpcMTLS }}
+{{- if $requireMTLS }}
 {{- $mtls := dict "certFile" "/run/service-secret/service.crt" "keyFile" "/run/service-secret/service.key" "clientCAFile" "/run/service-secret/ca.crt" }}
 {{- $_ := set $cfg.server "grpc" (dict "mtls" $mtls) }}
 {{- end }}
@@ -72,6 +75,13 @@
 {{- end }}
 {{- $merged := mustMergeOverwrite $cfg (deepCopy ($item.config | default dict)) }}
 {{- $_ := set $merged "project" (default (printf "oipivot-%s" $env) $.Values.project) }}
+{{- if $purchase }}
+{{- $_ := set $merged.services "base-subscription-commerce" (default (printf "base-subscription.%s.svc.%s:13011" $base $.Values.clusterDomain) $.Values.subscriptionPurchase.address) }}
+{{- $extra := $merged.extra | default dict }}
+{{- $_ := set $extra "subscriptionPurchase" true }}
+{{- $_ := set $extra "subscriptionTLS" (dict "certFile" "/run/service-secret/commerce.crt" "keyFile" "/run/service-secret/commerce.key" "caFile" "/run/service-secret/commerce-ca.crt" "serverNames" (dict "base-subscription" "base-subscription")) }}
+{{- $_ := set $merged "extra" $extra }}
+{{- end }}
 {{- $validity := $merged.tenantValidity | default dict }}
 {{- if omit $validity "disabled" "mode" "ttlSeconds" "observeOnly" }}
 {{- fail "tenantValidity 仅支持 disabled、mode、ttlSeconds、observeOnly。密钥请写入运行时 Secret" }}
@@ -121,9 +131,9 @@ spec:
           securityContext: {allowPrivilegeEscalation: false, capabilities: {drop: ["ALL"]}}
           resources:
             requests: {{ $requests | toJson }}
-          {{- if or $spec.search (eq $key "member") $spec.requireGrpcMTLS }}
+          {{- if or $spec.search (eq $key "member") $requireMTLS }}
           env:
-            {{- if $spec.requireGrpcMTLS }}
+            {{- if $requireMTLS }}
             - {name: OIPIVOT_REQUIRE_GRPC_MTLS, value: "true"}
             {{- end }}
             {{- if $spec.search }}

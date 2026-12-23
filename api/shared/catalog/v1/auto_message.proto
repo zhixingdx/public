@@ -6,6 +6,7 @@ package api.shared.catalog;
 
 import "apicommon/v1/common.proto";
 import "buf/validate/validate.proto";
+import "shared/catalog/v1/plus_message.proto";
 
 option go_package = "github.com/zhixingdx/public/api/shared/catalog/v1;catalog";
 option java_multiple_files = true;
@@ -282,6 +283,8 @@ message ProductDetailReply {
   optional string draftVersionID = 4;
   // 当前发布版
   optional string publishedVersionID = 5;
+  // 创建后固定的商品交付类型
+  string kind = 7;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -314,6 +317,8 @@ message ProductRowsItem {
   optional string draftVersionID = 4;
   // 当前发布版
   optional string publishedVersionID = 5;
+  // 创建后固定的商品交付类型
+  string kind = 7;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -366,6 +371,8 @@ message ProductDraftInput {
   string serviceTerms = 5 [(buf.validate.field).required = true];
   // [必填] 规格引用和摘要集合
   string skuSet = 7 [(buf.validate.field).required = true];
+  // 订阅服务核准的套餐修订与公开权益摘要
+  SubscriptionPlan subscription = 8;
   // [必填] 商品标题
   string title = 4 [(buf.validate.field).required = true];
 }
@@ -407,6 +414,8 @@ message ProductVersionDetailReply {
   string fulfillmentKind = 6;
   // 规格引用和摘要集合
   string skuSet = 7;
+  // 订阅服务核准的套餐修订与公开权益摘要
+  SubscriptionPlan subscription = 8;
   // 创建时间
   int64 createTime = 201;
   // 更新时间

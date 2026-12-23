@@ -39,7 +39,7 @@ JWT 模式将 `verifier.pem` 放入各调用服务已有的运行 Secret，Chart
 | 服务 | 路由与授权 |
 | --- | --- |
 | catalog | 员工 Manage 11116，成员 Portal 12116。10116 仅开放内网探针和经双向证书核验的交易服务核价 |
-| trade | 员工 Manage 11117（30 条业务路径），成员 Portal 12117（13 条本人路径），内网探测 10117。Chart 默认开启 `data.noCreateSchema: true`，成员路由仅在显式配置 `services.trade.memberSite` 后开放，`shared-trade-runtime` 提供数据库、审计、经营清单与访问目录、支付与履约的双向 TLS 证书 |
+| trade | 员工 Manage 11117（49 条业务路径），成员 Portal 12117（13 条本人路径），内网探测 10117。Chart 默认开启 `data.noCreateSchema: true`，成员路由仅在显式配置 `services.trade.memberSite` 后开放，`shared-trade-runtime` 提供数据库、审计、经营清单与访问目录、支付与履约的双向 TLS 证书 |
 | fulfillment | 只监听内网 gRPC 10118，限经双向证书核验的交易服务。无需网关、IAM 或成员站。普通人工交付无需订阅服务，官方店订阅交付需要订阅商业入口 |
 | payment | 平台排障用 Manage 11111，租户员工用 Portal 12111。签名回调使用独立域名访问 12111。成员站无支付路由，10111 仅限内网 |
 | task | 员工 Manage 11107，成员 Portal 12107 仅开放本人任务。来源投递及查询限已授权的 shared-operations、shared-project 使用内网 gRPC 10107。Chart 默认开启 `data.noCreateSchema: true`，上线前先用受控初始化账号建表并核对索引。见下方联动部署 |
@@ -85,6 +85,15 @@ extra:
 ## 官方店订阅购买
 
 先准备[订阅商业入口](../base/README.md#官方店订阅商业入口)。在 `shared-catalog-runtime`、`shared-trade-runtime`、`shared-fulfillment-runtime` 分别放入客户端证书 `commerce.crt`、私钥 `commerce.key`、专用服务端 CA 公钥 `commerce-ca.crt`。每份客户端证书仅给所属工作负载使用，配置 clientAuth 和唯一 URI SAN `spiffe://oipivot.local/service/<服务名>`，例如 `spiffe://oipivot.local/service/shared-trade`。项目和环境之间不得共用签发根或客户端私钥。保留原有目录、支付、履约等交易专用双向 TLS 配置和商户经营清单。
+
+```yaml
+subscriptionPurchase:
+  enabled: true
+  # 默认使用本环境 Base 命名空间。其他拓扑覆盖此项，保留证书名 base-subscription。
+  # address: base-subscription.dev-base.svc.cluster.local:13011
+```
+
+开关只给已启用的目录、交易和履约注入 `services.base-subscription-commerce` 与 `extra.subscriptionTLS`，不修改期限核验的 `subscriptionAddress`。目录同时要求交易入口开启 mTLS，默认读取本服务 Secret 中的 `service.crt`、`service.key`、`ca.crt`，保留原有专用证书路径时须在运行配置覆盖。支付仍无订阅商业权限。若配置出站网络策略，应允许三个客户端连接对应 Base 命名空间的订阅端口 13011。按实际证书查证选品、预览和交付权限，确认各调用方不能越权执行其他操作。
 
 ## 支付部署
 

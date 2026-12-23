@@ -19,26 +19,30 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SharedCatalogManagePlus_CreateShop_FullMethodName              = "/api.shared.catalog.SharedCatalogManagePlus/CreateShop"
-	SharedCatalogManagePlus_ListManagedShops_FullMethodName        = "/api.shared.catalog.SharedCatalogManagePlus/ListManagedShops"
-	SharedCatalogManagePlus_SetShopEnabled_FullMethodName          = "/api.shared.catalog.SharedCatalogManagePlus/SetShopEnabled"
-	SharedCatalogManagePlus_SaveCategory_FullMethodName            = "/api.shared.catalog.SharedCatalogManagePlus/SaveCategory"
-	SharedCatalogManagePlus_SetCategoryEnabled_FullMethodName      = "/api.shared.catalog.SharedCatalogManagePlus/SetCategoryEnabled"
-	SharedCatalogManagePlus_ListManagedCategories_FullMethodName   = "/api.shared.catalog.SharedCatalogManagePlus/ListManagedCategories"
-	SharedCatalogManagePlus_SaveProductDraft_FullMethodName        = "/api.shared.catalog.SharedCatalogManagePlus/SaveProductDraft"
-	SharedCatalogManagePlus_PublishProduct_FullMethodName          = "/api.shared.catalog.SharedCatalogManagePlus/PublishProduct"
-	SharedCatalogManagePlus_ListManagedProducts_FullMethodName     = "/api.shared.catalog.SharedCatalogManagePlus/ListManagedProducts"
-	SharedCatalogManagePlus_ListProductVersions_FullMethodName     = "/api.shared.catalog.SharedCatalogManagePlus/ListProductVersions"
-	SharedCatalogManagePlus_GetProductVersion_FullMethodName       = "/api.shared.catalog.SharedCatalogManagePlus/GetProductVersion"
-	SharedCatalogManagePlus_SaveListing_FullMethodName             = "/api.shared.catalog.SharedCatalogManagePlus/SaveListing"
-	SharedCatalogManagePlus_ReplacePrices_FullMethodName           = "/api.shared.catalog.SharedCatalogManagePlus/ReplacePrices"
-	SharedCatalogManagePlus_SetListingEnabled_FullMethodName       = "/api.shared.catalog.SharedCatalogManagePlus/SetListingEnabled"
-	SharedCatalogManagePlus_ListManagedListings_FullMethodName     = "/api.shared.catalog.SharedCatalogManagePlus/ListManagedListings"
-	SharedCatalogManagePlus_GetManagedListing_FullMethodName       = "/api.shared.catalog.SharedCatalogManagePlus/GetManagedListing"
-	SharedCatalogManagePlus_ListPrices_FullMethodName              = "/api.shared.catalog.SharedCatalogManagePlus/ListPrices"
-	SharedCatalogManagePlus_ListAccessibleListings_FullMethodName  = "/api.shared.catalog.SharedCatalogManagePlus/ListAccessibleListings"
-	SharedCatalogManagePlus_DetailAccessibleListing_FullMethodName = "/api.shared.catalog.SharedCatalogManagePlus/DetailAccessibleListing"
-	SharedCatalogManagePlus_ResolveOffers_FullMethodName           = "/api.shared.catalog.SharedCatalogManagePlus/ResolveOffers"
+	SharedCatalogManagePlus_CreateShop_FullMethodName                    = "/api.shared.catalog.SharedCatalogManagePlus/CreateShop"
+	SharedCatalogManagePlus_ListManagedShops_FullMethodName              = "/api.shared.catalog.SharedCatalogManagePlus/ListManagedShops"
+	SharedCatalogManagePlus_SetShopEnabled_FullMethodName                = "/api.shared.catalog.SharedCatalogManagePlus/SetShopEnabled"
+	SharedCatalogManagePlus_SaveCategory_FullMethodName                  = "/api.shared.catalog.SharedCatalogManagePlus/SaveCategory"
+	SharedCatalogManagePlus_SetCategoryEnabled_FullMethodName            = "/api.shared.catalog.SharedCatalogManagePlus/SetCategoryEnabled"
+	SharedCatalogManagePlus_ListManagedCategories_FullMethodName         = "/api.shared.catalog.SharedCatalogManagePlus/ListManagedCategories"
+	SharedCatalogManagePlus_ListShopSubscriptionPlans_FullMethodName     = "/api.shared.catalog.SharedCatalogManagePlus/ListShopSubscriptionPlans"
+	SharedCatalogManagePlus_SaveSubscriptionDraft_FullMethodName         = "/api.shared.catalog.SharedCatalogManagePlus/SaveSubscriptionDraft"
+	SharedCatalogManagePlus_SaveProductDraft_FullMethodName              = "/api.shared.catalog.SharedCatalogManagePlus/SaveProductDraft"
+	SharedCatalogManagePlus_PublishProduct_FullMethodName                = "/api.shared.catalog.SharedCatalogManagePlus/PublishProduct"
+	SharedCatalogManagePlus_ListManagedProducts_FullMethodName           = "/api.shared.catalog.SharedCatalogManagePlus/ListManagedProducts"
+	SharedCatalogManagePlus_ListProductVersions_FullMethodName           = "/api.shared.catalog.SharedCatalogManagePlus/ListProductVersions"
+	SharedCatalogManagePlus_GetProductVersion_FullMethodName             = "/api.shared.catalog.SharedCatalogManagePlus/GetProductVersion"
+	SharedCatalogManagePlus_SaveListing_FullMethodName                   = "/api.shared.catalog.SharedCatalogManagePlus/SaveListing"
+	SharedCatalogManagePlus_ReplacePrices_FullMethodName                 = "/api.shared.catalog.SharedCatalogManagePlus/ReplacePrices"
+	SharedCatalogManagePlus_SetListingEnabled_FullMethodName             = "/api.shared.catalog.SharedCatalogManagePlus/SetListingEnabled"
+	SharedCatalogManagePlus_ListManagedListings_FullMethodName           = "/api.shared.catalog.SharedCatalogManagePlus/ListManagedListings"
+	SharedCatalogManagePlus_GetManagedListing_FullMethodName             = "/api.shared.catalog.SharedCatalogManagePlus/GetManagedListing"
+	SharedCatalogManagePlus_ListPrices_FullMethodName                    = "/api.shared.catalog.SharedCatalogManagePlus/ListPrices"
+	SharedCatalogManagePlus_ListAccessibleListings_FullMethodName        = "/api.shared.catalog.SharedCatalogManagePlus/ListAccessibleListings"
+	SharedCatalogManagePlus_DetailAccessibleListing_FullMethodName       = "/api.shared.catalog.SharedCatalogManagePlus/DetailAccessibleListing"
+	SharedCatalogManagePlus_ListVisibleSubscriptionOffers_FullMethodName = "/api.shared.catalog.SharedCatalogManagePlus/ListVisibleSubscriptionOffers"
+	SharedCatalogManagePlus_ResolveSubscriptionOffer_FullMethodName      = "/api.shared.catalog.SharedCatalogManagePlus/ResolveSubscriptionOffer"
+	SharedCatalogManagePlus_ResolveOffers_FullMethodName                 = "/api.shared.catalog.SharedCatalogManagePlus/ResolveOffers"
 )
 
 // SharedCatalogManagePlusClient is the client API for SharedCatalogManagePlus service.
@@ -57,6 +61,10 @@ type SharedCatalogManagePlusClient interface {
 	SetCategoryEnabled(ctx context.Context, in *SetCategoryEnabledRequest, opts ...grpc.CallOption) (*CommandResult, error)
 	// 查看经营类目
 	ListManagedCategories(ctx context.Context, in *ListManagedCategoriesRequest, opts ...grpc.CallOption) (*CategoryPage, error)
+	// 选择获准店铺的可售单位套餐
+	ListShopSubscriptionPlans(ctx context.Context, in *ListShopSubscriptionPlansRequest, opts ...grpc.CallOption) (*SubscriptionPlanPage, error)
+	// 保存绑定唯一套餐修订的商品草稿
+	SaveSubscriptionDraft(ctx context.Context, in *SaveSubscriptionDraftRequest, opts ...grpc.CallOption) (*CommandResult, error)
 	// 保存商品和规格草稿
 	SaveProductDraft(ctx context.Context, in *SaveProductDraftRequest, opts ...grpc.CallOption) (*CommandResult, error)
 	// 发布指定商品版本
@@ -83,6 +91,10 @@ type SharedCatalogManagePlusClient interface {
 	ListAccessibleListings(ctx context.Context, in *ListAccessibleListingsRequest, opts ...grpc.CallOption) (*OfferPage, error)
 	// 查看可采购商品详情
 	DetailAccessibleListing(ctx context.Context, in *DetailAccessibleListingRequest, opts ...grpc.CallOption) (*OfferDetail, error)
+	// 仅限内网 shared-trade 按受信员工身份列举同渠道官方店的可购套餐
+	ListVisibleSubscriptionOffers(ctx context.Context, in *ListVisibleSubscriptionOffersRequest, opts ...grpc.CallOption) (*SubscriptionOfferPage, error)
+	// 仅限内网 shared-trade 按受信员工身份和唯一上架项核对单位套餐
+	ResolveSubscriptionOffer(ctx context.Context, in *ResolveSubscriptionOfferRequest, opts ...grpc.CallOption) (*ResolveOffersReply, error)
 	// 仅限内网 shared-trade 按受信买方身份批量核价
 	ResolveOffers(ctx context.Context, in *ResolveOffersRequest, opts ...grpc.CallOption) (*ResolveOffersReply, error)
 }
@@ -149,6 +161,26 @@ func (c *sharedCatalogManagePlusClient) ListManagedCategories(ctx context.Contex
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(CategoryPage)
 	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_ListManagedCategories_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCatalogManagePlusClient) ListShopSubscriptionPlans(ctx context.Context, in *ListShopSubscriptionPlansRequest, opts ...grpc.CallOption) (*SubscriptionPlanPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SubscriptionPlanPage)
+	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_ListShopSubscriptionPlans_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCatalogManagePlusClient) SaveSubscriptionDraft(ctx context.Context, in *SaveSubscriptionDraftRequest, opts ...grpc.CallOption) (*CommandResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CommandResult)
+	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_SaveSubscriptionDraft_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -285,6 +317,26 @@ func (c *sharedCatalogManagePlusClient) DetailAccessibleListing(ctx context.Cont
 	return out, nil
 }
 
+func (c *sharedCatalogManagePlusClient) ListVisibleSubscriptionOffers(ctx context.Context, in *ListVisibleSubscriptionOffersRequest, opts ...grpc.CallOption) (*SubscriptionOfferPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SubscriptionOfferPage)
+	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_ListVisibleSubscriptionOffers_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCatalogManagePlusClient) ResolveSubscriptionOffer(ctx context.Context, in *ResolveSubscriptionOfferRequest, opts ...grpc.CallOption) (*ResolveOffersReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ResolveOffersReply)
+	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_ResolveSubscriptionOffer_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *sharedCatalogManagePlusClient) ResolveOffers(ctx context.Context, in *ResolveOffersRequest, opts ...grpc.CallOption) (*ResolveOffersReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ResolveOffersReply)
@@ -311,6 +363,10 @@ type SharedCatalogManagePlusServer interface {
 	SetCategoryEnabled(context.Context, *SetCategoryEnabledRequest) (*CommandResult, error)
 	// 查看经营类目
 	ListManagedCategories(context.Context, *ListManagedCategoriesRequest) (*CategoryPage, error)
+	// 选择获准店铺的可售单位套餐
+	ListShopSubscriptionPlans(context.Context, *ListShopSubscriptionPlansRequest) (*SubscriptionPlanPage, error)
+	// 保存绑定唯一套餐修订的商品草稿
+	SaveSubscriptionDraft(context.Context, *SaveSubscriptionDraftRequest) (*CommandResult, error)
 	// 保存商品和规格草稿
 	SaveProductDraft(context.Context, *SaveProductDraftRequest) (*CommandResult, error)
 	// 发布指定商品版本
@@ -337,6 +393,10 @@ type SharedCatalogManagePlusServer interface {
 	ListAccessibleListings(context.Context, *ListAccessibleListingsRequest) (*OfferPage, error)
 	// 查看可采购商品详情
 	DetailAccessibleListing(context.Context, *DetailAccessibleListingRequest) (*OfferDetail, error)
+	// 仅限内网 shared-trade 按受信员工身份列举同渠道官方店的可购套餐
+	ListVisibleSubscriptionOffers(context.Context, *ListVisibleSubscriptionOffersRequest) (*SubscriptionOfferPage, error)
+	// 仅限内网 shared-trade 按受信员工身份和唯一上架项核对单位套餐
+	ResolveSubscriptionOffer(context.Context, *ResolveSubscriptionOfferRequest) (*ResolveOffersReply, error)
 	// 仅限内网 shared-trade 按受信买方身份批量核价
 	ResolveOffers(context.Context, *ResolveOffersRequest) (*ResolveOffersReply, error)
 	mustEmbedUnimplementedSharedCatalogManagePlusServer()
@@ -366,6 +426,12 @@ func (UnimplementedSharedCatalogManagePlusServer) SetCategoryEnabled(context.Con
 }
 func (UnimplementedSharedCatalogManagePlusServer) ListManagedCategories(context.Context, *ListManagedCategoriesRequest) (*CategoryPage, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListManagedCategories not implemented")
+}
+func (UnimplementedSharedCatalogManagePlusServer) ListShopSubscriptionPlans(context.Context, *ListShopSubscriptionPlansRequest) (*SubscriptionPlanPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListShopSubscriptionPlans not implemented")
+}
+func (UnimplementedSharedCatalogManagePlusServer) SaveSubscriptionDraft(context.Context, *SaveSubscriptionDraftRequest) (*CommandResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method SaveSubscriptionDraft not implemented")
 }
 func (UnimplementedSharedCatalogManagePlusServer) SaveProductDraft(context.Context, *SaveProductDraftRequest) (*CommandResult, error) {
 	return nil, status.Error(codes.Unimplemented, "method SaveProductDraft not implemented")
@@ -405,6 +471,12 @@ func (UnimplementedSharedCatalogManagePlusServer) ListAccessibleListings(context
 }
 func (UnimplementedSharedCatalogManagePlusServer) DetailAccessibleListing(context.Context, *DetailAccessibleListingRequest) (*OfferDetail, error) {
 	return nil, status.Error(codes.Unimplemented, "method DetailAccessibleListing not implemented")
+}
+func (UnimplementedSharedCatalogManagePlusServer) ListVisibleSubscriptionOffers(context.Context, *ListVisibleSubscriptionOffersRequest) (*SubscriptionOfferPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListVisibleSubscriptionOffers not implemented")
+}
+func (UnimplementedSharedCatalogManagePlusServer) ResolveSubscriptionOffer(context.Context, *ResolveSubscriptionOfferRequest) (*ResolveOffersReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResolveSubscriptionOffer not implemented")
 }
 func (UnimplementedSharedCatalogManagePlusServer) ResolveOffers(context.Context, *ResolveOffersRequest) (*ResolveOffersReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ResolveOffers not implemented")
@@ -535,6 +607,42 @@ func _SharedCatalogManagePlus_ListManagedCategories_Handler(srv interface{}, ctx
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedCatalogManagePlusServer).ListManagedCategories(ctx, req.(*ListManagedCategoriesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCatalogManagePlus_ListShopSubscriptionPlans_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListShopSubscriptionPlansRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogManagePlusServer).ListShopSubscriptionPlans(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogManagePlus_ListShopSubscriptionPlans_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogManagePlusServer).ListShopSubscriptionPlans(ctx, req.(*ListShopSubscriptionPlansRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCatalogManagePlus_SaveSubscriptionDraft_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SaveSubscriptionDraftRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogManagePlusServer).SaveSubscriptionDraft(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogManagePlus_SaveSubscriptionDraft_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogManagePlusServer).SaveSubscriptionDraft(ctx, req.(*SaveSubscriptionDraftRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -773,6 +881,42 @@ func _SharedCatalogManagePlus_DetailAccessibleListing_Handler(srv interface{}, c
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedCatalogManagePlus_ListVisibleSubscriptionOffers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListVisibleSubscriptionOffersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogManagePlusServer).ListVisibleSubscriptionOffers(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogManagePlus_ListVisibleSubscriptionOffers_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogManagePlusServer).ListVisibleSubscriptionOffers(ctx, req.(*ListVisibleSubscriptionOffersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCatalogManagePlus_ResolveSubscriptionOffer_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ResolveSubscriptionOfferRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogManagePlusServer).ResolveSubscriptionOffer(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogManagePlus_ResolveSubscriptionOffer_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogManagePlusServer).ResolveSubscriptionOffer(ctx, req.(*ResolveSubscriptionOfferRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _SharedCatalogManagePlus_ResolveOffers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ResolveOffersRequest)
 	if err := dec(in); err != nil {
@@ -821,6 +965,14 @@ var SharedCatalogManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListManagedCategories",
 			Handler:    _SharedCatalogManagePlus_ListManagedCategories_Handler,
+		},
+		{
+			MethodName: "ListShopSubscriptionPlans",
+			Handler:    _SharedCatalogManagePlus_ListShopSubscriptionPlans_Handler,
+		},
+		{
+			MethodName: "SaveSubscriptionDraft",
+			Handler:    _SharedCatalogManagePlus_SaveSubscriptionDraft_Handler,
 		},
 		{
 			MethodName: "SaveProductDraft",
@@ -873,6 +1025,14 @@ var SharedCatalogManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DetailAccessibleListing",
 			Handler:    _SharedCatalogManagePlus_DetailAccessibleListing_Handler,
+		},
+		{
+			MethodName: "ListVisibleSubscriptionOffers",
+			Handler:    _SharedCatalogManagePlus_ListVisibleSubscriptionOffers_Handler,
+		},
+		{
+			MethodName: "ResolveSubscriptionOffer",
+			Handler:    _SharedCatalogManagePlus_ResolveSubscriptionOffer_Handler,
 		},
 		{
 			MethodName: "ResolveOffers",

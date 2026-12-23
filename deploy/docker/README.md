@@ -75,6 +75,8 @@ docker compose --env-file base/.env.local -f base/compose.yaml up -d --no-deps -
 
 在新项目中，按上面的首次启动步骤初始化配置与依赖。运行 `./base/start.sh shared-trade` 准备业务库，配置经营范围、店铺和商户路由。然后在部署包根目录叠加 `base/compose.trade.yaml`，它将 `base/trade-server.yaml` 分别挂载到目录与支付，启用双向 TLS。以下命令适用于默认本地模式，使用域名、精简模式或 JWT 时要保留相应的环境变量和叠加文件。
 
+官方店订阅购买默认为关闭。需启用时，在 `base/.env.local` 写入 `OIPIVOT_SUBSCRIPTION_PURCHASE=true`，使用 `local` 或 `header` 模式。用 `python3 base/init-local.py --print-dir` 初始化本机独立证书，在本地目录的 `extended/subscription/config.yaml` 合并 `{"extra":{"commerce":{"shops":[{"realm":"default","sellerTenantID":"10000","shopID":"shop001"}]}}}`，用实际官方单位和店铺 ID 替换示例。执行 `./base/start.sh shared-trade` 时会自动叠加交易配置。目录、交易和履约各自使用独立客户端证书访问 `base-subscription:13011`。现有经营清单、商户路由和员工权限仍须单独配置。停止新销售时先移除登记，保留监听器处理在途订单和售后。手动部署普通交易的精简模式需将 `compose.lite.yaml` 放在交易叠加文件之后。
+
 ```sh
 docker compose --env-file base/.env.local -f base/compose.yaml -f base/compose.trade.yaml \
   --profile extended up -d --no-deps --force-recreate shared-catalog shared-payment shared-fulfillment shared-trade

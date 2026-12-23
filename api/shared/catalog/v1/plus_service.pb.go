@@ -25,7 +25,7 @@ var File_shared_catalog_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_shared_catalog_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"$shared/catalog/v1/plus_service.proto\x12\x12api.shared.catalog\x1a\x1cgoogle/api/annotations.proto\x1a$shared/catalog/v1/plus_message.proto2\x8b\x18\n" +
+	"$shared/catalog/v1/plus_service.proto\x12\x12api.shared.catalog\x1a\x1cgoogle/api/annotations.proto\x1a$shared/catalog/v1/plus_message.proto2\xf5\x1c\n" +
 	"\x17SharedCatalogManagePlus\x12\x89\x01\n" +
 	"\n" +
 	"CreateShop\x12%.api.shared.catalog.CreateShopRequest\x1a!.api.shared.catalog.CommandResult\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/shared/catalog/manage/shop/create\x12\x8e\x01\n" +
@@ -33,7 +33,9 @@ const file_shared_catalog_v1_plus_service_proto_rawDesc = "" +
 	"\x0eSetShopEnabled\x12).api.shared.catalog.SetShopEnabledRequest\x1a!.api.shared.catalog.CommandResult\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/shared/catalog/manage/shop/enable\x12\x8f\x01\n" +
 	"\fSaveCategory\x12'.api.shared.catalog.SaveCategoryRequest\x1a!.api.shared.catalog.CommandResult\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/catalog/manage/category/save\x12\x9d\x01\n" +
 	"\x12SetCategoryEnabled\x12-.api.shared.catalog.SetCategoryEnabledRequest\x1a!.api.shared.catalog.CommandResult\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/catalog/manage/category/enable\x12\xa0\x01\n" +
-	"\x15ListManagedCategories\x120.api.shared.catalog.ListManagedCategoriesRequest\x1a .api.shared.catalog.CategoryPage\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/catalog/manage/category/list\x12\x9c\x01\n" +
+	"\x15ListManagedCategories\x120.api.shared.catalog.ListManagedCategoriesRequest\x1a .api.shared.catalog.CategoryPage\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/catalog/manage/category/list\x12\xb9\x01\n" +
+	"\x19ListShopSubscriptionPlans\x124.api.shared.catalog.ListShopSubscriptionPlansRequest\x1a(.api.shared.catalog.SubscriptionPlanPage\"<\x82\xd3\xe4\x93\x026:\x01*\"1/api/shared/catalog/manage/subscription/plan/list\x12\xab\x01\n" +
+	"\x15SaveSubscriptionDraft\x120.api.shared.catalog.SaveSubscriptionDraftRequest\x1a!.api.shared.catalog.CommandResult\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/catalog/manage/subscription/draft/save\x12\x9c\x01\n" +
 	"\x10SaveProductDraft\x12+.api.shared.catalog.SaveProductDraftRequest\x1a!.api.shared.catalog.CommandResult\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/catalog/manage/product/draft/save\x12\x95\x01\n" +
 	"\x0ePublishProduct\x12).api.shared.catalog.PublishProductRequest\x1a!.api.shared.catalog.CommandResult\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/catalog/manage/product/publish\x12\x9a\x01\n" +
 	"\x13ListManagedProducts\x12..api.shared.catalog.ListManagedProductsRequest\x1a\x1f.api.shared.catalog.ProductPage\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/catalog/manage/product/list\x12\xa2\x01\n" +
@@ -47,43 +49,51 @@ const file_shared_catalog_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
 	"ListPrices\x12%.api.shared.catalog.ListPricesRequest\x1a\x1d.api.shared.catalog.PricePage\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/shared/catalog/manage/listing/price/list\x12\xa9\x01\n" +
 	"\x16ListAccessibleListings\x121.api.shared.catalog.ListAccessibleListingsRequest\x1a\x1d.api.shared.catalog.OfferPage\"=\x82\xd3\xe4\x93\x027:\x01*\"2/api/shared/catalog/manage/listing/accessible/list\x12\xaf\x01\n" +
-	"\x17DetailAccessibleListing\x122.api.shared.catalog.DetailAccessibleListingRequest\x1a\x1f.api.shared.catalog.OfferDetail\"?\x82\xd3\xe4\x93\x029:\x01*\"4/api/shared/catalog/manage/listing/accessible/detail\x12a\n" +
+	"\x17DetailAccessibleListing\x122.api.shared.catalog.DetailAccessibleListingRequest\x1a\x1f.api.shared.catalog.OfferDetail\"?\x82\xd3\xe4\x93\x029:\x01*\"4/api/shared/catalog/manage/listing/accessible/detail\x12\x84\x01\n" +
+	"\x1dListVisibleSubscriptionOffers\x128.api.shared.catalog.ListVisibleSubscriptionOffersRequest\x1a).api.shared.catalog.SubscriptionOfferPage\x12w\n" +
+	"\x18ResolveSubscriptionOffer\x123.api.shared.catalog.ResolveSubscriptionOfferRequest\x1a&.api.shared.catalog.ResolveOffersReply\x12a\n" +
 	"\rResolveOffers\x12(.api.shared.catalog.ResolveOffersRequest\x1a&.api.shared.catalog.ResolveOffersReplyBQ\n" +
 	"\x12api.shared.catalogP\x01Z9github.com/zhixingdx/public/api/shared/catalog/v1;catalogb\x06proto3"
 
 var file_shared_catalog_v1_plus_service_proto_goTypes = []any{
-	(*CreateShopRequest)(nil),              // 0: api.shared.catalog.CreateShopRequest
-	(*ListManagedShopsRequest)(nil),        // 1: api.shared.catalog.ListManagedShopsRequest
-	(*SetShopEnabledRequest)(nil),          // 2: api.shared.catalog.SetShopEnabledRequest
-	(*SaveCategoryRequest)(nil),            // 3: api.shared.catalog.SaveCategoryRequest
-	(*SetCategoryEnabledRequest)(nil),      // 4: api.shared.catalog.SetCategoryEnabledRequest
-	(*ListManagedCategoriesRequest)(nil),   // 5: api.shared.catalog.ListManagedCategoriesRequest
-	(*SaveProductDraftRequest)(nil),        // 6: api.shared.catalog.SaveProductDraftRequest
-	(*PublishProductRequest)(nil),          // 7: api.shared.catalog.PublishProductRequest
-	(*ListManagedProductsRequest)(nil),     // 8: api.shared.catalog.ListManagedProductsRequest
-	(*ListProductVersionsRequest)(nil),     // 9: api.shared.catalog.ListProductVersionsRequest
-	(*GetProductVersionRequest)(nil),       // 10: api.shared.catalog.GetProductVersionRequest
-	(*SaveListingRequest)(nil),             // 11: api.shared.catalog.SaveListingRequest
-	(*ReplacePricesRequest)(nil),           // 12: api.shared.catalog.ReplacePricesRequest
-	(*SetListingEnabledRequest)(nil),       // 13: api.shared.catalog.SetListingEnabledRequest
-	(*ListManagedListingsRequest)(nil),     // 14: api.shared.catalog.ListManagedListingsRequest
-	(*GetManagedListingRequest)(nil),       // 15: api.shared.catalog.GetManagedListingRequest
-	(*ListPricesRequest)(nil),              // 16: api.shared.catalog.ListPricesRequest
-	(*ListAccessibleListingsRequest)(nil),  // 17: api.shared.catalog.ListAccessibleListingsRequest
-	(*DetailAccessibleListingRequest)(nil), // 18: api.shared.catalog.DetailAccessibleListingRequest
-	(*ResolveOffersRequest)(nil),           // 19: api.shared.catalog.ResolveOffersRequest
-	(*CommandResult)(nil),                  // 20: api.shared.catalog.CommandResult
-	(*ShopPage)(nil),                       // 21: api.shared.catalog.ShopPage
-	(*CategoryPage)(nil),                   // 22: api.shared.catalog.CategoryPage
-	(*ProductPage)(nil),                    // 23: api.shared.catalog.ProductPage
-	(*VersionPage)(nil),                    // 24: api.shared.catalog.VersionPage
-	(*VersionView)(nil),                    // 25: api.shared.catalog.VersionView
-	(*ListingPage)(nil),                    // 26: api.shared.catalog.ListingPage
-	(*ListingView)(nil),                    // 27: api.shared.catalog.ListingView
-	(*PricePage)(nil),                      // 28: api.shared.catalog.PricePage
-	(*OfferPage)(nil),                      // 29: api.shared.catalog.OfferPage
-	(*OfferDetail)(nil),                    // 30: api.shared.catalog.OfferDetail
-	(*ResolveOffersReply)(nil),             // 31: api.shared.catalog.ResolveOffersReply
+	(*CreateShopRequest)(nil),                    // 0: api.shared.catalog.CreateShopRequest
+	(*ListManagedShopsRequest)(nil),              // 1: api.shared.catalog.ListManagedShopsRequest
+	(*SetShopEnabledRequest)(nil),                // 2: api.shared.catalog.SetShopEnabledRequest
+	(*SaveCategoryRequest)(nil),                  // 3: api.shared.catalog.SaveCategoryRequest
+	(*SetCategoryEnabledRequest)(nil),            // 4: api.shared.catalog.SetCategoryEnabledRequest
+	(*ListManagedCategoriesRequest)(nil),         // 5: api.shared.catalog.ListManagedCategoriesRequest
+	(*ListShopSubscriptionPlansRequest)(nil),     // 6: api.shared.catalog.ListShopSubscriptionPlansRequest
+	(*SaveSubscriptionDraftRequest)(nil),         // 7: api.shared.catalog.SaveSubscriptionDraftRequest
+	(*SaveProductDraftRequest)(nil),              // 8: api.shared.catalog.SaveProductDraftRequest
+	(*PublishProductRequest)(nil),                // 9: api.shared.catalog.PublishProductRequest
+	(*ListManagedProductsRequest)(nil),           // 10: api.shared.catalog.ListManagedProductsRequest
+	(*ListProductVersionsRequest)(nil),           // 11: api.shared.catalog.ListProductVersionsRequest
+	(*GetProductVersionRequest)(nil),             // 12: api.shared.catalog.GetProductVersionRequest
+	(*SaveListingRequest)(nil),                   // 13: api.shared.catalog.SaveListingRequest
+	(*ReplacePricesRequest)(nil),                 // 14: api.shared.catalog.ReplacePricesRequest
+	(*SetListingEnabledRequest)(nil),             // 15: api.shared.catalog.SetListingEnabledRequest
+	(*ListManagedListingsRequest)(nil),           // 16: api.shared.catalog.ListManagedListingsRequest
+	(*GetManagedListingRequest)(nil),             // 17: api.shared.catalog.GetManagedListingRequest
+	(*ListPricesRequest)(nil),                    // 18: api.shared.catalog.ListPricesRequest
+	(*ListAccessibleListingsRequest)(nil),        // 19: api.shared.catalog.ListAccessibleListingsRequest
+	(*DetailAccessibleListingRequest)(nil),       // 20: api.shared.catalog.DetailAccessibleListingRequest
+	(*ListVisibleSubscriptionOffersRequest)(nil), // 21: api.shared.catalog.ListVisibleSubscriptionOffersRequest
+	(*ResolveSubscriptionOfferRequest)(nil),      // 22: api.shared.catalog.ResolveSubscriptionOfferRequest
+	(*ResolveOffersRequest)(nil),                 // 23: api.shared.catalog.ResolveOffersRequest
+	(*CommandResult)(nil),                        // 24: api.shared.catalog.CommandResult
+	(*ShopPage)(nil),                             // 25: api.shared.catalog.ShopPage
+	(*CategoryPage)(nil),                         // 26: api.shared.catalog.CategoryPage
+	(*SubscriptionPlanPage)(nil),                 // 27: api.shared.catalog.SubscriptionPlanPage
+	(*ProductPage)(nil),                          // 28: api.shared.catalog.ProductPage
+	(*VersionPage)(nil),                          // 29: api.shared.catalog.VersionPage
+	(*VersionView)(nil),                          // 30: api.shared.catalog.VersionView
+	(*ListingPage)(nil),                          // 31: api.shared.catalog.ListingPage
+	(*ListingView)(nil),                          // 32: api.shared.catalog.ListingView
+	(*PricePage)(nil),                            // 33: api.shared.catalog.PricePage
+	(*OfferPage)(nil),                            // 34: api.shared.catalog.OfferPage
+	(*OfferDetail)(nil),                          // 35: api.shared.catalog.OfferDetail
+	(*SubscriptionOfferPage)(nil),                // 36: api.shared.catalog.SubscriptionOfferPage
+	(*ResolveOffersReply)(nil),                   // 37: api.shared.catalog.ResolveOffersReply
 }
 var file_shared_catalog_v1_plus_service_proto_depIdxs = []int32{
 	0,  // 0: api.shared.catalog.SharedCatalogManagePlus.CreateShop:input_type -> api.shared.catalog.CreateShopRequest
@@ -92,42 +102,50 @@ var file_shared_catalog_v1_plus_service_proto_depIdxs = []int32{
 	3,  // 3: api.shared.catalog.SharedCatalogManagePlus.SaveCategory:input_type -> api.shared.catalog.SaveCategoryRequest
 	4,  // 4: api.shared.catalog.SharedCatalogManagePlus.SetCategoryEnabled:input_type -> api.shared.catalog.SetCategoryEnabledRequest
 	5,  // 5: api.shared.catalog.SharedCatalogManagePlus.ListManagedCategories:input_type -> api.shared.catalog.ListManagedCategoriesRequest
-	6,  // 6: api.shared.catalog.SharedCatalogManagePlus.SaveProductDraft:input_type -> api.shared.catalog.SaveProductDraftRequest
-	7,  // 7: api.shared.catalog.SharedCatalogManagePlus.PublishProduct:input_type -> api.shared.catalog.PublishProductRequest
-	8,  // 8: api.shared.catalog.SharedCatalogManagePlus.ListManagedProducts:input_type -> api.shared.catalog.ListManagedProductsRequest
-	9,  // 9: api.shared.catalog.SharedCatalogManagePlus.ListProductVersions:input_type -> api.shared.catalog.ListProductVersionsRequest
-	10, // 10: api.shared.catalog.SharedCatalogManagePlus.GetProductVersion:input_type -> api.shared.catalog.GetProductVersionRequest
-	11, // 11: api.shared.catalog.SharedCatalogManagePlus.SaveListing:input_type -> api.shared.catalog.SaveListingRequest
-	12, // 12: api.shared.catalog.SharedCatalogManagePlus.ReplacePrices:input_type -> api.shared.catalog.ReplacePricesRequest
-	13, // 13: api.shared.catalog.SharedCatalogManagePlus.SetListingEnabled:input_type -> api.shared.catalog.SetListingEnabledRequest
-	14, // 14: api.shared.catalog.SharedCatalogManagePlus.ListManagedListings:input_type -> api.shared.catalog.ListManagedListingsRequest
-	15, // 15: api.shared.catalog.SharedCatalogManagePlus.GetManagedListing:input_type -> api.shared.catalog.GetManagedListingRequest
-	16, // 16: api.shared.catalog.SharedCatalogManagePlus.ListPrices:input_type -> api.shared.catalog.ListPricesRequest
-	17, // 17: api.shared.catalog.SharedCatalogManagePlus.ListAccessibleListings:input_type -> api.shared.catalog.ListAccessibleListingsRequest
-	18, // 18: api.shared.catalog.SharedCatalogManagePlus.DetailAccessibleListing:input_type -> api.shared.catalog.DetailAccessibleListingRequest
-	19, // 19: api.shared.catalog.SharedCatalogManagePlus.ResolveOffers:input_type -> api.shared.catalog.ResolveOffersRequest
-	20, // 20: api.shared.catalog.SharedCatalogManagePlus.CreateShop:output_type -> api.shared.catalog.CommandResult
-	21, // 21: api.shared.catalog.SharedCatalogManagePlus.ListManagedShops:output_type -> api.shared.catalog.ShopPage
-	20, // 22: api.shared.catalog.SharedCatalogManagePlus.SetShopEnabled:output_type -> api.shared.catalog.CommandResult
-	20, // 23: api.shared.catalog.SharedCatalogManagePlus.SaveCategory:output_type -> api.shared.catalog.CommandResult
-	20, // 24: api.shared.catalog.SharedCatalogManagePlus.SetCategoryEnabled:output_type -> api.shared.catalog.CommandResult
-	22, // 25: api.shared.catalog.SharedCatalogManagePlus.ListManagedCategories:output_type -> api.shared.catalog.CategoryPage
-	20, // 26: api.shared.catalog.SharedCatalogManagePlus.SaveProductDraft:output_type -> api.shared.catalog.CommandResult
-	20, // 27: api.shared.catalog.SharedCatalogManagePlus.PublishProduct:output_type -> api.shared.catalog.CommandResult
-	23, // 28: api.shared.catalog.SharedCatalogManagePlus.ListManagedProducts:output_type -> api.shared.catalog.ProductPage
-	24, // 29: api.shared.catalog.SharedCatalogManagePlus.ListProductVersions:output_type -> api.shared.catalog.VersionPage
-	25, // 30: api.shared.catalog.SharedCatalogManagePlus.GetProductVersion:output_type -> api.shared.catalog.VersionView
-	20, // 31: api.shared.catalog.SharedCatalogManagePlus.SaveListing:output_type -> api.shared.catalog.CommandResult
-	20, // 32: api.shared.catalog.SharedCatalogManagePlus.ReplacePrices:output_type -> api.shared.catalog.CommandResult
-	20, // 33: api.shared.catalog.SharedCatalogManagePlus.SetListingEnabled:output_type -> api.shared.catalog.CommandResult
-	26, // 34: api.shared.catalog.SharedCatalogManagePlus.ListManagedListings:output_type -> api.shared.catalog.ListingPage
-	27, // 35: api.shared.catalog.SharedCatalogManagePlus.GetManagedListing:output_type -> api.shared.catalog.ListingView
-	28, // 36: api.shared.catalog.SharedCatalogManagePlus.ListPrices:output_type -> api.shared.catalog.PricePage
-	29, // 37: api.shared.catalog.SharedCatalogManagePlus.ListAccessibleListings:output_type -> api.shared.catalog.OfferPage
-	30, // 38: api.shared.catalog.SharedCatalogManagePlus.DetailAccessibleListing:output_type -> api.shared.catalog.OfferDetail
-	31, // 39: api.shared.catalog.SharedCatalogManagePlus.ResolveOffers:output_type -> api.shared.catalog.ResolveOffersReply
-	20, // [20:40] is the sub-list for method output_type
-	0,  // [0:20] is the sub-list for method input_type
+	6,  // 6: api.shared.catalog.SharedCatalogManagePlus.ListShopSubscriptionPlans:input_type -> api.shared.catalog.ListShopSubscriptionPlansRequest
+	7,  // 7: api.shared.catalog.SharedCatalogManagePlus.SaveSubscriptionDraft:input_type -> api.shared.catalog.SaveSubscriptionDraftRequest
+	8,  // 8: api.shared.catalog.SharedCatalogManagePlus.SaveProductDraft:input_type -> api.shared.catalog.SaveProductDraftRequest
+	9,  // 9: api.shared.catalog.SharedCatalogManagePlus.PublishProduct:input_type -> api.shared.catalog.PublishProductRequest
+	10, // 10: api.shared.catalog.SharedCatalogManagePlus.ListManagedProducts:input_type -> api.shared.catalog.ListManagedProductsRequest
+	11, // 11: api.shared.catalog.SharedCatalogManagePlus.ListProductVersions:input_type -> api.shared.catalog.ListProductVersionsRequest
+	12, // 12: api.shared.catalog.SharedCatalogManagePlus.GetProductVersion:input_type -> api.shared.catalog.GetProductVersionRequest
+	13, // 13: api.shared.catalog.SharedCatalogManagePlus.SaveListing:input_type -> api.shared.catalog.SaveListingRequest
+	14, // 14: api.shared.catalog.SharedCatalogManagePlus.ReplacePrices:input_type -> api.shared.catalog.ReplacePricesRequest
+	15, // 15: api.shared.catalog.SharedCatalogManagePlus.SetListingEnabled:input_type -> api.shared.catalog.SetListingEnabledRequest
+	16, // 16: api.shared.catalog.SharedCatalogManagePlus.ListManagedListings:input_type -> api.shared.catalog.ListManagedListingsRequest
+	17, // 17: api.shared.catalog.SharedCatalogManagePlus.GetManagedListing:input_type -> api.shared.catalog.GetManagedListingRequest
+	18, // 18: api.shared.catalog.SharedCatalogManagePlus.ListPrices:input_type -> api.shared.catalog.ListPricesRequest
+	19, // 19: api.shared.catalog.SharedCatalogManagePlus.ListAccessibleListings:input_type -> api.shared.catalog.ListAccessibleListingsRequest
+	20, // 20: api.shared.catalog.SharedCatalogManagePlus.DetailAccessibleListing:input_type -> api.shared.catalog.DetailAccessibleListingRequest
+	21, // 21: api.shared.catalog.SharedCatalogManagePlus.ListVisibleSubscriptionOffers:input_type -> api.shared.catalog.ListVisibleSubscriptionOffersRequest
+	22, // 22: api.shared.catalog.SharedCatalogManagePlus.ResolveSubscriptionOffer:input_type -> api.shared.catalog.ResolveSubscriptionOfferRequest
+	23, // 23: api.shared.catalog.SharedCatalogManagePlus.ResolveOffers:input_type -> api.shared.catalog.ResolveOffersRequest
+	24, // 24: api.shared.catalog.SharedCatalogManagePlus.CreateShop:output_type -> api.shared.catalog.CommandResult
+	25, // 25: api.shared.catalog.SharedCatalogManagePlus.ListManagedShops:output_type -> api.shared.catalog.ShopPage
+	24, // 26: api.shared.catalog.SharedCatalogManagePlus.SetShopEnabled:output_type -> api.shared.catalog.CommandResult
+	24, // 27: api.shared.catalog.SharedCatalogManagePlus.SaveCategory:output_type -> api.shared.catalog.CommandResult
+	24, // 28: api.shared.catalog.SharedCatalogManagePlus.SetCategoryEnabled:output_type -> api.shared.catalog.CommandResult
+	26, // 29: api.shared.catalog.SharedCatalogManagePlus.ListManagedCategories:output_type -> api.shared.catalog.CategoryPage
+	27, // 30: api.shared.catalog.SharedCatalogManagePlus.ListShopSubscriptionPlans:output_type -> api.shared.catalog.SubscriptionPlanPage
+	24, // 31: api.shared.catalog.SharedCatalogManagePlus.SaveSubscriptionDraft:output_type -> api.shared.catalog.CommandResult
+	24, // 32: api.shared.catalog.SharedCatalogManagePlus.SaveProductDraft:output_type -> api.shared.catalog.CommandResult
+	24, // 33: api.shared.catalog.SharedCatalogManagePlus.PublishProduct:output_type -> api.shared.catalog.CommandResult
+	28, // 34: api.shared.catalog.SharedCatalogManagePlus.ListManagedProducts:output_type -> api.shared.catalog.ProductPage
+	29, // 35: api.shared.catalog.SharedCatalogManagePlus.ListProductVersions:output_type -> api.shared.catalog.VersionPage
+	30, // 36: api.shared.catalog.SharedCatalogManagePlus.GetProductVersion:output_type -> api.shared.catalog.VersionView
+	24, // 37: api.shared.catalog.SharedCatalogManagePlus.SaveListing:output_type -> api.shared.catalog.CommandResult
+	24, // 38: api.shared.catalog.SharedCatalogManagePlus.ReplacePrices:output_type -> api.shared.catalog.CommandResult
+	24, // 39: api.shared.catalog.SharedCatalogManagePlus.SetListingEnabled:output_type -> api.shared.catalog.CommandResult
+	31, // 40: api.shared.catalog.SharedCatalogManagePlus.ListManagedListings:output_type -> api.shared.catalog.ListingPage
+	32, // 41: api.shared.catalog.SharedCatalogManagePlus.GetManagedListing:output_type -> api.shared.catalog.ListingView
+	33, // 42: api.shared.catalog.SharedCatalogManagePlus.ListPrices:output_type -> api.shared.catalog.PricePage
+	34, // 43: api.shared.catalog.SharedCatalogManagePlus.ListAccessibleListings:output_type -> api.shared.catalog.OfferPage
+	35, // 44: api.shared.catalog.SharedCatalogManagePlus.DetailAccessibleListing:output_type -> api.shared.catalog.OfferDetail
+	36, // 45: api.shared.catalog.SharedCatalogManagePlus.ListVisibleSubscriptionOffers:output_type -> api.shared.catalog.SubscriptionOfferPage
+	37, // 46: api.shared.catalog.SharedCatalogManagePlus.ResolveSubscriptionOffer:output_type -> api.shared.catalog.ResolveOffersReply
+	37, // 47: api.shared.catalog.SharedCatalogManagePlus.ResolveOffers:output_type -> api.shared.catalog.ResolveOffersReply
+	24, // [24:48] is the sub-list for method output_type
+	0,  // [0:24] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

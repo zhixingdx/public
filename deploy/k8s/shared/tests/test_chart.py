@@ -12,6 +12,30 @@ CHART = Path(__file__).resolve().parents[1]
 
 
 class SharedChartTest(unittest.TestCase):
+    def test_independent_subscription_client_credentials(self):
+        args = ["helm", "template", "shared", str(CHART), "-n", "dev-shared",
+                "--set", "gateway.managed=false,redis.address=redis:6379"]
+        for service in ("catalog", "trade", "fulfillment", "payment"):
+            args += ["--set", f"services.{service}.enabled=true,services.{service}.image=test"]
+        default = subprocess.check_output(args, text=True)
+        self.assertNotIn("base-subscription-commerce", default)
+        self.assertNotIn("commerce.crt", default)
+        active = subprocess.check_output([*args, "--set", "subscriptionPurchase.enabled=true"], text=True)
+        docs = {o["metadata"]["name"]: o for o in yaml.safe_load_all(active) if o and o["kind"] == "ConfigMap"}
+        for name in ("catalog", "trade", "fulfillment", "payment"):
+            cfg = yaml.safe_load(docs[f"shared-{name}-config"]["data"]["config.yaml"])
+            if name == "payment":
+                self.assertNotIn("base-subscription-commerce", cfg["services"])
+                self.assertNotIn("subscriptionTLS", cfg.get("extra", {}))
+                continue
+            self.assertTrue(cfg["extra"]["subscriptionPurchase"])
+            self.assertEqual(cfg["extra"]["subscriptionTLS"]["certFile"], "/run/service-secret/commerce.crt")
+            self.assertEqual(cfg["services"]["base-subscription-commerce"], "base-subscription.dev-base.svc.cluster.local:13011")
+            if name in ("catalog", "fulfillment"):
+                self.assertEqual(cfg["server"]["grpc"]["mtls"]["certFile"], "/run/service-secret/service.crt")
+            if name != "fulfillment":
+                self.assertEqual(cfg["services"]["base-subscription"], "base-subscription.dev-base.svc.cluster.local:10011")
+
     def test_resource_requests(self):
         args = ["helm", "template", "shared", str(CHART), "-n", "dev-shared",
                 "--set", "gateway.managed=false,redis.address=redis:6379",
@@ -182,7 +206,7 @@ class SharedChartTest(unittest.TestCase):
         active = {r["id"]: r["value"] for r in rules if r["enabled"]}
         self.assertEqual(set(active), {"shared-trade-manage", "shared-trade-portal"})
         root = CHART.parents[2]
-        for role, suffix, host, port, count in (("manage", "", "manage.test", 11117, 30),
+        for role, suffix, host, port, count in (("manage", "", "manage.test", 11117, 49),
                                                  ("portal", "_portal", "member.test", 12117, 13)):
             route = active["shared-trade-" + role]
             self.assertEqual(route["methods"], ["POST"])
@@ -265,7 +289,7 @@ class SharedChartTest(unittest.TestCase):
         root = CHART.parents[2]
         proto = (root / "backend/api/shared/catalog/v1/plus_service.proto").read_text()
         paths = re.findall(r'post\s*:\s*"([^"]+)"', proto)
-        self.assertEqual(len(paths), 19)
+        self.assertEqual(len(paths), 21)
         self.assertCountEqual(route["uris"], paths)
         policies = (root / "deploy/docker/tenant-web/menus.sql").read_text()
         assigned = re.findall(r"'/api\.shared\.catalog\.SharedCatalogManagePlus/(\w+)'", policies)

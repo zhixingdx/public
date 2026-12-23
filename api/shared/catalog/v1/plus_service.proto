@@ -34,6 +34,14 @@ service SharedCatalogManagePlus {
   rpc ListManagedCategories(ListManagedCategoriesRequest) returns (CategoryPage) {
     option (google.api.http) = {post: "/api/shared/catalog/manage/category/list" body: "*"};
   }
+  // 选择获准店铺的可售单位套餐
+  rpc ListShopSubscriptionPlans(ListShopSubscriptionPlansRequest) returns (SubscriptionPlanPage) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/subscription/plan/list" body: "*"};
+  }
+  // 保存绑定唯一套餐修订的商品草稿
+  rpc SaveSubscriptionDraft(SaveSubscriptionDraftRequest) returns (CommandResult) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/subscription/draft/save" body: "*"};
+  }
   // 保存商品和规格草稿
   rpc SaveProductDraft(SaveProductDraftRequest) returns (CommandResult) {
     option (google.api.http) = {post: "/api/shared/catalog/manage/product/draft/save" body: "*"};
@@ -86,6 +94,10 @@ service SharedCatalogManagePlus {
   rpc DetailAccessibleListing(DetailAccessibleListingRequest) returns (OfferDetail) {
     option (google.api.http) = {post: "/api/shared/catalog/manage/listing/accessible/detail" body: "*"};
   }
+  // 仅限内网 shared-trade 按受信员工身份列举同渠道官方店的可购套餐
+  rpc ListVisibleSubscriptionOffers(ListVisibleSubscriptionOffersRequest) returns (SubscriptionOfferPage);
+  // 仅限内网 shared-trade 按受信员工身份和唯一上架项核对单位套餐
+  rpc ResolveSubscriptionOffer(ResolveSubscriptionOfferRequest) returns (ResolveOffersReply);
   // 仅限内网 shared-trade 按受信买方身份批量核价
   rpc ResolveOffers(ResolveOffersRequest) returns (ResolveOffersReply);
 }

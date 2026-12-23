@@ -131,6 +131,7 @@ message ItemSnapshot {
   int64 unitAmount = 13;
   int64 lineAmount = 14;
   string currency = 15;
+  SubscriptionPlan subscription = 16;
 }
 
 message QuoteLineView {
@@ -153,6 +154,7 @@ message QuoteView {
   int64 expiresAt = 9;
   string state = 10;
   repeated QuoteLineView lines = 11;
+  SubscriptionPreview subscription = 12;
 }
 
 message OrderSummary {
@@ -173,6 +175,8 @@ message OrderSummary {
   string currency = 15;
   string deliveryProgress = 16;
   bool riskHeld = 17;
+  string purpose = 18;
+  string reservationState = 19;
 }
 
 message OrderPage {
@@ -190,6 +194,10 @@ message OrderLineView {
   int64 refundedAmount = 7;
   DeliveryView delivery = 8;
   int64 heldAmount = 9;
+  int64 termStart = 10;
+  int64 termEnd = 11;
+  int64 revokedAt = 12;
+  string subscriptionCaseID = 13;
 }
 
 message Activity {
@@ -206,6 +214,8 @@ message OrderView {
   repeated OrderLineView lines = 6;
   repeated string afterSaleIDs = 7;
   repeated Activity activities = 8;
+  string policyVersion = 9;
+  bool canCancel = 10;
 }
 
 message PaymentView {
@@ -276,7 +286,8 @@ message ListAfterSalesRequest {
   string shopID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
   string cursor = 2 [(buf.validate.field).string = {max_bytes: 512, pattern: "^[!-~]*$"}];
   int32 pageSize = 3 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
-  string state = 4 [(buf.validate.field).string = {in: ["", "requested", "withdrawn", "approved", "rejected", "refunding", "refunded", "failed"]}];
+  // time_review 仅筛选可能受冻结影响的已解冻退订，返回原售后状态。
+  string state = 4 [(buf.validate.field).string = {in: ["", "requested", "withdrawn", "approved", "rejected", "refunding", "refunded", "failed", "exception_review", "confirming", "freezing", "revoking", "unfreezing", "time_review"]}];
   int64 from = 5 [(buf.validate.field).int64 = {gte: 0, lte: 253402300799}];
   int64 until = 6 [(buf.validate.field).int64 = {gte: 0, lte: 253402300799}];
 }
@@ -365,6 +376,15 @@ message CaseView {
   int64 endedAt = 16;
   string customerRef = 17;
   bool canWithdraw = 18;
+  string disposition = 19;
+  int64 standardAmount = 20;
+  int64 stopAt = 21;
+  int64 validUntil = 22;
+  string evidenceRef = 23;
+  bool exceptionApproved = 24;
+  int64 confirmedAt = 25;
+  // 冻结跨过约定停服点且已核实解冻，需人工核实是否损失时长。仅作提示，不代表已断服或已补时。
+  bool needsTimeReview = 26;
 }
 
 message CasePage {
@@ -427,4 +447,96 @@ message CheckView {
 message CheckPage {
   repeated CheckView data = 1;
   string nextCursor = 2;
+}
+
+// 订阅权益摘要由目录按套餐修订提供，不能用作写入凭据。
+message SubscriptionPlan {
+  string planID = 1;
+  int64 planRevision = 2;
+  string code = 3;
+  string name = 4;
+  map<string, string> nameI18n = 5;
+  string durationUnit = 6;
+  int32 durationCount = 7;
+  string benefitDigest = 8;
+}
+
+message ListSubscriptionOffersRequest {
+  string cursor = 1 [(buf.validate.field).string.max_bytes = 512];
+  int32 pageSize = 2 [(buf.validate.field).int32 = {gte: 0, lte: 50}];
+}
+
+message SubscriptionOffer {
+  string sellerTenantID = 1;
+  string shopID = 2;
+  string shopName = 3;
+  ItemSnapshot item = 4;
+  int64 saleUntil = 5;
+}
+
+message SubscriptionOfferPage {
+  repeated SubscriptionOffer data = 1;
+  string nextCursor = 2;
+}
+
+message QuoteSubscriptionRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string listingID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  string skuID = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  string intent = 4 [(buf.validate.field).string = {in: ["", "open", "renew"]}];
+}
+
+message SubscriptionPreview {
+  string intent = 1;
+  int64 start = 2;
+  int64 endExclusive = 3;
+  string policyVersion = 4;
+  string buyerTenantID = 5;
+  int64 refundUntil = 6;
+}
+
+message ConfirmSubscriptionRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string quoteID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  int64 expectedRevision = 3 [(buf.validate.field).int64.gt = 0];
+  string acceptedPolicyVersion = 4 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 31}];
+}
+
+// 客户端选择处置和停止秒，实际标准额与余额只由交易服务计算。
+message SubscriptionRefundTerms {
+  string orderID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  int64 expectedRevision = 2 [(buf.validate.field).int64.gt = 0];
+  string disposition = 3 [(buf.validate.field).string = {in: ["revoke", "compensate"]}];
+  int64 stopAt = 4 [(buf.validate.field).int64 = {gte: 0, lte: 253402300799}];
+}
+
+message SubscriptionRefundPreview {
+  int64 standardAmount = 1;
+  int64 refundable = 2;
+  int64 stopAt = 3;
+  int64 validUntil = 4;
+  int64 refundUntil = 5;
+  int64 termStart = 6;
+  int64 termEnd = 7;
+  string policyVersion = 8;
+}
+
+message SubscriptionRefundRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  SubscriptionRefundTerms terms = 2 [(buf.validate.field).required = true];
+  string reasonCode = 3 [(buf.validate.field).string = {in: ["not_started", "quality", "agreed_cancel"]}];
+  string note = 4 [(buf.validate.field).string = {min_len: 1, max_len: 500, max_bytes: 2000}];
+  int64 amount = 5 [(buf.validate.field).int64 = {gt: 0, lte: 999999999}];
+  int64 expectedStandardAmount = 6 [(buf.validate.field).int64 = {gte: 0, lte: 999999999}];
+  string evidenceRef = 7 [(buf.validate.field).string.pattern = "^[a-zA-Z0-9_-]{0,127}$"];
+  string customerRef = 8 [(buf.validate.field).string.pattern = "^[a-zA-Z0-9_-]{0,127}$"];
+}
+
+message ConfirmSubscriptionAdjustmentRequest {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string afterSaleID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  int64 expectedRevision = 3 [(buf.validate.field).int64.gt = 0];
+  int64 amount = 4 [(buf.validate.field).int64 = {gt: 0, lte: 999999999}];
+  int64 stopAt = 5 [(buf.validate.field).int64 = {gte: 0, lte: 253402300799}];
+  string disposition = 6 [(buf.validate.field).string = {in: ["revoke", "compensate"]}];
 }

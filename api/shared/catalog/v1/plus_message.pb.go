@@ -564,6 +564,7 @@ type ProductView struct {
 	PublishedVersionID string                 `protobuf:"bytes,5,opt,name=publishedVersionID,proto3" json:"publishedVersionID,omitempty"`
 	DraftTitle         string                 `protobuf:"bytes,6,opt,name=draftTitle,proto3" json:"draftTitle,omitempty"`
 	PublishedTitle     string                 `protobuf:"bytes,7,opt,name=publishedTitle,proto3" json:"publishedTitle,omitempty"`
+	FulfillmentKind    string                 `protobuf:"bytes,8,opt,name=fulfillmentKind,proto3" json:"fulfillmentKind,omitempty"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
@@ -647,6 +648,13 @@ func (x *ProductView) GetPublishedTitle() string {
 	return ""
 }
 
+func (x *ProductView) GetFulfillmentKind() string {
+	if x != nil {
+		return x.FulfillmentKind
+	}
+	return ""
+}
+
 type VersionView struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
 	ShopID           string                 `protobuf:"bytes,1,opt,name=shopID,proto3" json:"shopID,omitempty"`
@@ -661,6 +669,7 @@ type VersionView struct {
 	FulfillmentKind  string                 `protobuf:"bytes,10,opt,name=fulfillmentKind,proto3" json:"fulfillmentKind,omitempty"`
 	ServiceTerms     string                 `protobuf:"bytes,11,opt,name=serviceTerms,proto3" json:"serviceTerms,omitempty"`
 	Skus             []*SKUView             `protobuf:"bytes,12,rep,name=skus,proto3" json:"skus,omitempty"`
+	Subscription     *SubscriptionPlan      `protobuf:"bytes,13,opt,name=subscription,proto3" json:"subscription,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -779,6 +788,13 @@ func (x *VersionView) GetSkus() []*SKUView {
 	return nil
 }
 
+func (x *VersionView) GetSubscription() *SubscriptionPlan {
+	if x != nil {
+		return x.Subscription
+	}
+	return nil
+}
+
 type ListingView struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
 	ShopID           string                 `protobuf:"bytes,1,opt,name=shopID,proto3" json:"shopID,omitempty"`
@@ -802,6 +818,8 @@ type ListingView struct {
 	Sellable         bool                   `protobuf:"varint,19,opt,name=sellable,proto3" json:"sellable,omitempty"`
 	MemberScope      string                 `protobuf:"bytes,20,opt,name=memberScope,proto3" json:"memberScope,omitempty"`
 	IdentityCodes    []string               `protobuf:"bytes,21,rep,name=identityCodes,proto3" json:"identityCodes,omitempty"`
+	FulfillmentKind  string                 `protobuf:"bytes,22,opt,name=fulfillmentKind,proto3" json:"fulfillmentKind,omitempty"`
+	Subscription     *SubscriptionPlan      `protobuf:"bytes,23,opt,name=subscription,proto3" json:"subscription,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -979,6 +997,20 @@ func (x *ListingView) GetMemberScope() string {
 func (x *ListingView) GetIdentityCodes() []string {
 	if x != nil {
 		return x.IdentityCodes
+	}
+	return nil
+}
+
+func (x *ListingView) GetFulfillmentKind() string {
+	if x != nil {
+		return x.FulfillmentKind
+	}
+	return ""
+}
+
+func (x *ListingView) GetSubscription() *SubscriptionPlan {
+	if x != nil {
+		return x.Subscription
 	}
 	return nil
 }
@@ -1486,6 +1518,7 @@ type ResolvedOffer struct {
 	FulfillmentKind  string                 `protobuf:"bytes,15,opt,name=fulfillmentKind,proto3" json:"fulfillmentKind,omitempty"`
 	OfferRevision    string                 `protobuf:"bytes,16,opt,name=offerRevision,proto3" json:"offerRevision,omitempty"`
 	SaleUntil        int64                  `protobuf:"varint,17,opt,name=saleUntil,proto3" json:"saleUntil,omitempty"`
+	Subscription     *SubscriptionPlan      `protobuf:"bytes,18,opt,name=subscription,proto3" json:"subscription,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -1637,6 +1670,13 @@ func (x *ResolvedOffer) GetSaleUntil() int64 {
 		return x.SaleUntil
 	}
 	return 0
+}
+
+func (x *ResolvedOffer) GetSubscription() *SubscriptionPlan {
+	if x != nil {
+		return x.Subscription
+	}
+	return nil
 }
 
 type ResolveOffersReply struct {
@@ -1860,11 +1900,13 @@ func (x *CategoryPage) GetNextCursor() string {
 }
 
 type ProductPage struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*ProductView         `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
-	NextCursor    string                 `protobuf:"bytes,2,opt,name=nextCursor,proto3" json:"nextCursor,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	Data       []*ProductView         `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	NextCursor string                 `protobuf:"bytes,2,opt,name=nextCursor,proto3" json:"nextCursor,omitempty"`
+	// 当前员工可请求选品。店铺官方资格及具体可售修订仍由选品服务核实。
+	CanSelectSubscriptionPlans bool `protobuf:"varint,3,opt,name=canSelectSubscriptionPlans,proto3" json:"canSelectSubscriptionPlans,omitempty"`
+	unknownFields              protoimpl.UnknownFields
+	sizeCache                  protoimpl.SizeCache
 }
 
 func (x *ProductPage) Reset() {
@@ -1909,6 +1951,13 @@ func (x *ProductPage) GetNextCursor() string {
 		return x.NextCursor
 	}
 	return ""
+}
+
+func (x *ProductPage) GetCanSelectSubscriptionPlans() bool {
+	if x != nil {
+		return x.CanSelectSubscriptionPlans
+	}
+	return false
 }
 
 type VersionPage struct {
@@ -3827,6 +3876,583 @@ func (x *DetailMemberListingRequest) GetSkuID() string {
 	return ""
 }
 
+// 订阅服务授权的公开套餐快照。目录只接受候选编号和修订，其余字段由服务端确定。
+type SubscriptionPlan struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PlanID        string                 `protobuf:"bytes,1,opt,name=planID,proto3" json:"planID,omitempty"`
+	PlanRevision  int64                  `protobuf:"varint,2,opt,name=planRevision,proto3" json:"planRevision,omitempty"`
+	Code          string                 `protobuf:"bytes,3,opt,name=code,proto3" json:"code,omitempty"`
+	Name          string                 `protobuf:"bytes,4,opt,name=name,proto3" json:"name,omitempty"`
+	NameI18N      map[string]string      `protobuf:"bytes,5,rep,name=nameI18n,proto3" json:"nameI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	DurationUnit  string                 `protobuf:"bytes,6,opt,name=durationUnit,proto3" json:"durationUnit,omitempty"`
+	DurationCount int32                  `protobuf:"varint,7,opt,name=durationCount,proto3" json:"durationCount,omitempty"`
+	BenefitDigest string                 `protobuf:"bytes,8,opt,name=benefitDigest,proto3" json:"benefitDigest,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SubscriptionPlan) Reset() {
+	*x = SubscriptionPlan{}
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[45]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SubscriptionPlan) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SubscriptionPlan) ProtoMessage() {}
+
+func (x *SubscriptionPlan) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[45]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SubscriptionPlan.ProtoReflect.Descriptor instead.
+func (*SubscriptionPlan) Descriptor() ([]byte, []int) {
+	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{45}
+}
+
+func (x *SubscriptionPlan) GetPlanID() string {
+	if x != nil {
+		return x.PlanID
+	}
+	return ""
+}
+
+func (x *SubscriptionPlan) GetPlanRevision() int64 {
+	if x != nil {
+		return x.PlanRevision
+	}
+	return 0
+}
+
+func (x *SubscriptionPlan) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+func (x *SubscriptionPlan) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *SubscriptionPlan) GetNameI18N() map[string]string {
+	if x != nil {
+		return x.NameI18N
+	}
+	return nil
+}
+
+func (x *SubscriptionPlan) GetDurationUnit() string {
+	if x != nil {
+		return x.DurationUnit
+	}
+	return ""
+}
+
+func (x *SubscriptionPlan) GetDurationCount() int32 {
+	if x != nil {
+		return x.DurationCount
+	}
+	return 0
+}
+
+func (x *SubscriptionPlan) GetBenefitDigest() string {
+	if x != nil {
+		return x.BenefitDigest
+	}
+	return ""
+}
+
+type ListShopSubscriptionPlansRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ShopID        string                 `protobuf:"bytes,1,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Page          int32                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,4,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListShopSubscriptionPlansRequest) Reset() {
+	*x = ListShopSubscriptionPlansRequest{}
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[46]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListShopSubscriptionPlansRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListShopSubscriptionPlansRequest) ProtoMessage() {}
+
+func (x *ListShopSubscriptionPlansRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[46]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListShopSubscriptionPlansRequest.ProtoReflect.Descriptor instead.
+func (*ListShopSubscriptionPlansRequest) Descriptor() ([]byte, []int) {
+	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{46}
+}
+
+func (x *ListShopSubscriptionPlansRequest) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *ListShopSubscriptionPlansRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ListShopSubscriptionPlansRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ListShopSubscriptionPlansRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+type SubscriptionPlanPage struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*SubscriptionPlan    `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Count         int64                  `protobuf:"varint,2,opt,name=count,proto3" json:"count,omitempty"`
+	Page          int32                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,4,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SubscriptionPlanPage) Reset() {
+	*x = SubscriptionPlanPage{}
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[47]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SubscriptionPlanPage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SubscriptionPlanPage) ProtoMessage() {}
+
+func (x *SubscriptionPlanPage) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[47]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SubscriptionPlanPage.ProtoReflect.Descriptor instead.
+func (*SubscriptionPlanPage) Descriptor() ([]byte, []int) {
+	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{47}
+}
+
+func (x *SubscriptionPlanPage) GetData() []*SubscriptionPlan {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *SubscriptionPlanPage) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *SubscriptionPlanPage) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *SubscriptionPlanPage) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+type SaveSubscriptionDraftRequest struct {
+	state                protoimpl.MessageState   `protogen:"open.v1"`
+	Draft                *SaveProductDraftRequest `protobuf:"bytes,1,opt,name=draft,proto3" json:"draft,omitempty"`
+	PlanID               string                   `protobuf:"bytes,2,opt,name=planID,proto3" json:"planID,omitempty"`
+	ExpectedPlanRevision int64                    `protobuf:"varint,3,opt,name=expectedPlanRevision,proto3" json:"expectedPlanRevision,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
+}
+
+func (x *SaveSubscriptionDraftRequest) Reset() {
+	*x = SaveSubscriptionDraftRequest{}
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[48]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SaveSubscriptionDraftRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SaveSubscriptionDraftRequest) ProtoMessage() {}
+
+func (x *SaveSubscriptionDraftRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[48]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SaveSubscriptionDraftRequest.ProtoReflect.Descriptor instead.
+func (*SaveSubscriptionDraftRequest) Descriptor() ([]byte, []int) {
+	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{48}
+}
+
+func (x *SaveSubscriptionDraftRequest) GetDraft() *SaveProductDraftRequest {
+	if x != nil {
+		return x.Draft
+	}
+	return nil
+}
+
+func (x *SaveSubscriptionDraftRequest) GetPlanID() string {
+	if x != nil {
+		return x.PlanID
+	}
+	return ""
+}
+
+func (x *SaveSubscriptionDraftRequest) GetExpectedPlanRevision() int64 {
+	if x != nil {
+		return x.ExpectedPlanRevision
+	}
+	return 0
+}
+
+type ListVisibleSubscriptionOffersRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Realm         string                 `protobuf:"bytes,1,opt,name=realm,proto3" json:"realm,omitempty"`
+	BuyerStaffID  string                 `protobuf:"bytes,2,opt,name=buyerStaffID,proto3" json:"buyerStaffID,omitempty"`
+	Cursor        string                 `protobuf:"bytes,3,opt,name=cursor,proto3" json:"cursor,omitempty"`
+	PageSize      int32                  `protobuf:"varint,4,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListVisibleSubscriptionOffersRequest) Reset() {
+	*x = ListVisibleSubscriptionOffersRequest{}
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[49]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListVisibleSubscriptionOffersRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListVisibleSubscriptionOffersRequest) ProtoMessage() {}
+
+func (x *ListVisibleSubscriptionOffersRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[49]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListVisibleSubscriptionOffersRequest.ProtoReflect.Descriptor instead.
+func (*ListVisibleSubscriptionOffersRequest) Descriptor() ([]byte, []int) {
+	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{49}
+}
+
+func (x *ListVisibleSubscriptionOffersRequest) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *ListVisibleSubscriptionOffersRequest) GetBuyerStaffID() string {
+	if x != nil {
+		return x.BuyerStaffID
+	}
+	return ""
+}
+
+func (x *ListVisibleSubscriptionOffersRequest) GetCursor() string {
+	if x != nil {
+		return x.Cursor
+	}
+	return ""
+}
+
+func (x *ListVisibleSubscriptionOffersRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+type SubscriptionOffer struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	SellerTenantID string                 `protobuf:"bytes,1,opt,name=sellerTenantID,proto3" json:"sellerTenantID,omitempty"`
+	ShopID         string                 `protobuf:"bytes,2,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	ShopName       string                 `protobuf:"bytes,3,opt,name=shopName,proto3" json:"shopName,omitempty"`
+	Item           *ResolvedOffer         `protobuf:"bytes,4,opt,name=item,proto3" json:"item,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *SubscriptionOffer) Reset() {
+	*x = SubscriptionOffer{}
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[50]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SubscriptionOffer) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SubscriptionOffer) ProtoMessage() {}
+
+func (x *SubscriptionOffer) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[50]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SubscriptionOffer.ProtoReflect.Descriptor instead.
+func (*SubscriptionOffer) Descriptor() ([]byte, []int) {
+	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{50}
+}
+
+func (x *SubscriptionOffer) GetSellerTenantID() string {
+	if x != nil {
+		return x.SellerTenantID
+	}
+	return ""
+}
+
+func (x *SubscriptionOffer) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *SubscriptionOffer) GetShopName() string {
+	if x != nil {
+		return x.ShopName
+	}
+	return ""
+}
+
+func (x *SubscriptionOffer) GetItem() *ResolvedOffer {
+	if x != nil {
+		return x.Item
+	}
+	return nil
+}
+
+type SubscriptionOfferPage struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Realm         string                 `protobuf:"bytes,1,opt,name=realm,proto3" json:"realm,omitempty"`
+	BuyerTenantID string                 `protobuf:"bytes,2,opt,name=buyerTenantID,proto3" json:"buyerTenantID,omitempty"`
+	BuyerStaffID  string                 `protobuf:"bytes,3,opt,name=buyerStaffID,proto3" json:"buyerStaffID,omitempty"`
+	CheckedAt     int64                  `protobuf:"varint,4,opt,name=checkedAt,proto3" json:"checkedAt,omitempty"`
+	Data          []*SubscriptionOffer   `protobuf:"bytes,5,rep,name=data,proto3" json:"data,omitempty"`
+	NextCursor    string                 `protobuf:"bytes,6,opt,name=nextCursor,proto3" json:"nextCursor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SubscriptionOfferPage) Reset() {
+	*x = SubscriptionOfferPage{}
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[51]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SubscriptionOfferPage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SubscriptionOfferPage) ProtoMessage() {}
+
+func (x *SubscriptionOfferPage) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[51]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SubscriptionOfferPage.ProtoReflect.Descriptor instead.
+func (*SubscriptionOfferPage) Descriptor() ([]byte, []int) {
+	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{51}
+}
+
+func (x *SubscriptionOfferPage) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *SubscriptionOfferPage) GetBuyerTenantID() string {
+	if x != nil {
+		return x.BuyerTenantID
+	}
+	return ""
+}
+
+func (x *SubscriptionOfferPage) GetBuyerStaffID() string {
+	if x != nil {
+		return x.BuyerStaffID
+	}
+	return ""
+}
+
+func (x *SubscriptionOfferPage) GetCheckedAt() int64 {
+	if x != nil {
+		return x.CheckedAt
+	}
+	return 0
+}
+
+func (x *SubscriptionOfferPage) GetData() []*SubscriptionOffer {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *SubscriptionOfferPage) GetNextCursor() string {
+	if x != nil {
+		return x.NextCursor
+	}
+	return ""
+}
+
+type ResolveSubscriptionOfferRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Realm         string                 `protobuf:"bytes,1,opt,name=realm,proto3" json:"realm,omitempty"`
+	BuyerStaffID  string                 `protobuf:"bytes,2,opt,name=buyerStaffID,proto3" json:"buyerStaffID,omitempty"`
+	Item          *OfferItem             `protobuf:"bytes,3,opt,name=item,proto3" json:"item,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResolveSubscriptionOfferRequest) Reset() {
+	*x = ResolveSubscriptionOfferRequest{}
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[52]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResolveSubscriptionOfferRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResolveSubscriptionOfferRequest) ProtoMessage() {}
+
+func (x *ResolveSubscriptionOfferRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_catalog_v1_plus_message_proto_msgTypes[52]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResolveSubscriptionOfferRequest.ProtoReflect.Descriptor instead.
+func (*ResolveSubscriptionOfferRequest) Descriptor() ([]byte, []int) {
+	return file_shared_catalog_v1_plus_message_proto_rawDescGZIP(), []int{52}
+}
+
+func (x *ResolveSubscriptionOfferRequest) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *ResolveSubscriptionOfferRequest) GetBuyerStaffID() string {
+	if x != nil {
+		return x.BuyerStaffID
+	}
+	return ""
+}
+
+func (x *ResolveSubscriptionOfferRequest) GetItem() *OfferItem {
+	if x != nil {
+		return x.Item
+	}
+	return nil
+}
+
 var File_shared_catalog_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_catalog_v1_plus_message_proto_rawDesc = "" +
@@ -3885,7 +4511,7 @@ const file_shared_catalog_v1_plus_message_proto_rawDesc = "" +
 	"\x04name\x18\x04 \x01(\tR\x04name\x12\x12\n" +
 	"\x04sort\x18\x05 \x01(\x05R\x04sort\x12\x16\n" +
 	"\x06switch\x18\x06 \x01(\bR\x06switch\x12\x1a\n" +
-	"\brevision\x18\a \x01(\x03R\brevision\"\xf7\x01\n" +
+	"\brevision\x18\a \x01(\x03R\brevision\"\xa1\x02\n" +
 	"\vProductView\x12\x16\n" +
 	"\x06shopID\x18\x01 \x01(\tR\x06shopID\x12\x1c\n" +
 	"\tproductID\x18\x02 \x01(\tR\tproductID\x12\x12\n" +
@@ -3895,7 +4521,8 @@ const file_shared_catalog_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
 	"draftTitle\x18\x06 \x01(\tR\n" +
 	"draftTitle\x12&\n" +
-	"\x0epublishedTitle\x18\a \x01(\tR\x0epublishedTitle\"\xa0\x03\n" +
+	"\x0epublishedTitle\x18\a \x01(\tR\x0epublishedTitle\x12(\n" +
+	"\x0ffulfillmentKind\x18\b \x01(\tR\x0ffulfillmentKind\"\xea\x03\n" +
 	"\vVersionView\x12\x16\n" +
 	"\x06shopID\x18\x01 \x01(\tR\x06shopID\x12\x1c\n" +
 	"\tproductID\x18\x02 \x01(\tR\tproductID\x12*\n" +
@@ -3911,7 +4538,8 @@ const file_shared_catalog_v1_plus_message_proto_rawDesc = "" +
 	"\x0ffulfillmentKind\x18\n" +
 	" \x01(\tR\x0ffulfillmentKind\x12\"\n" +
 	"\fserviceTerms\x18\v \x01(\tR\fserviceTerms\x12/\n" +
-	"\x04skus\x18\f \x03(\v2\x1b.api.shared.catalog.SKUViewR\x04skus\"\xb9\x05\n" +
+	"\x04skus\x18\f \x03(\v2\x1b.api.shared.catalog.SKUViewR\x04skus\x12H\n" +
+	"\fsubscription\x18\r \x01(\v2$.api.shared.catalog.SubscriptionPlanR\fsubscription\"\xad\x06\n" +
 	"\vListingView\x12\x16\n" +
 	"\x06shopID\x18\x01 \x01(\tR\x06shopID\x12\x1c\n" +
 	"\tlistingID\x18\x02 \x01(\tR\tlistingID\x12\x1c\n" +
@@ -3934,7 +4562,9 @@ const file_shared_catalog_v1_plus_message_proto_rawDesc = "" +
 	"\x06prices\x18\x12 \x03(\v2\x1d.api.shared.catalog.PriceViewR\x06prices\x12\x1a\n" +
 	"\bsellable\x18\x13 \x01(\bR\bsellable\x12 \n" +
 	"\vmemberScope\x18\x14 \x01(\tR\vmemberScope\x12$\n" +
-	"\ridentityCodes\x18\x15 \x03(\tR\ridentityCodes\"\xe3\x01\n" +
+	"\ridentityCodes\x18\x15 \x03(\tR\ridentityCodes\x12(\n" +
+	"\x0ffulfillmentKind\x18\x16 \x01(\tR\x0ffulfillmentKind\x12H\n" +
+	"\fsubscription\x18\x17 \x01(\v2$.api.shared.catalog.SubscriptionPlanR\fsubscription\"\xe3\x01\n" +
 	"\tPriceView\x12\x1c\n" +
 	"\tlistingID\x18\x01 \x01(\tR\tlistingID\x12\x18\n" +
 	"\apriceID\x18\x02 \x01(\tR\apriceID\x12$\n" +
@@ -3989,7 +4619,7 @@ const file_shared_catalog_v1_plus_message_proto_rawDesc = "" +
 	"\x06shopID\x18\x02 \x01(\tR\x06shopID\x12\x1a\n" +
 	"\bshopName\x18\x03 \x01(\tR\bshopName\x12\x1c\n" +
 	"\tcheckedAt\x18\x04 \x01(\x03R\tcheckedAt\x12-\n" +
-	"\x04item\x18\x05 \x01(\v2\x19.api.shared.catalog.OfferR\x04item\"\xb5\x04\n" +
+	"\x04item\x18\x05 \x01(\v2\x19.api.shared.catalog.OfferR\x04item\"\xff\x04\n" +
 	"\rResolvedOffer\x12\x1c\n" +
 	"\tlistingID\x18\x01 \x01(\tR\tlistingID\x12\x1c\n" +
 	"\tproductID\x18\x02 \x01(\tR\tproductID\x12*\n" +
@@ -4010,7 +4640,8 @@ const file_shared_catalog_v1_plus_message_proto_rawDesc = "" +
 	"\bcurrency\x18\x0e \x01(\tR\bcurrency\x12(\n" +
 	"\x0ffulfillmentKind\x18\x0f \x01(\tR\x0ffulfillmentKind\x12$\n" +
 	"\rofferRevision\x18\x10 \x01(\tR\rofferRevision\x12\x1c\n" +
-	"\tsaleUntil\x18\x11 \x01(\x03R\tsaleUntil\"\xf1\x02\n" +
+	"\tsaleUntil\x18\x11 \x01(\x03R\tsaleUntil\x12H\n" +
+	"\fsubscription\x18\x12 \x01(\v2$.api.shared.catalog.SubscriptionPlanR\fsubscription\"\xf1\x02\n" +
 	"\x12ResolveOffersReply\x12\x14\n" +
 	"\x05realm\x18\x01 \x01(\tR\x05realm\x12$\n" +
 	"\rbuyerTenantID\x18\x02 \x01(\tR\rbuyerTenantID\x12\"\n" +
@@ -4032,12 +4663,13 @@ const file_shared_catalog_v1_plus_message_proto_rawDesc = "" +
 	"\x04data\x18\x01 \x03(\v2 .api.shared.catalog.CategoryViewR\x04data\x12\x1e\n" +
 	"\n" +
 	"nextCursor\x18\x02 \x01(\tR\n" +
-	"nextCursor\"b\n" +
+	"nextCursor\"\xa2\x01\n" +
 	"\vProductPage\x123\n" +
 	"\x04data\x18\x01 \x03(\v2\x1f.api.shared.catalog.ProductViewR\x04data\x12\x1e\n" +
 	"\n" +
 	"nextCursor\x18\x02 \x01(\tR\n" +
-	"nextCursor\"b\n" +
+	"nextCursor\x12>\n" +
+	"\x1acanSelectSubscriptionPlans\x18\x03 \x01(\bR\x1acanSelectSubscriptionPlans\"b\n" +
 	"\vVersionPage\x123\n" +
 	"\x04data\x18\x01 \x03(\v2\x1f.api.shared.catalog.VersionViewR\x04data\x12\x1e\n" +
 	"\n" +
@@ -4220,7 +4852,58 @@ const file_shared_catalog_v1_plus_message_proto_rawDesc = "" +
 	"\x1aDetailMemberListingRequest\x12\x1f\n" +
 	"\x06shopID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x06shopID\x12%\n" +
 	"\tlistingID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tlistingID\x12\x1d\n" +
-	"\x05skuID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x05skuIDBQ\n" +
+	"\x05skuID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x05skuID\"\xf3\x02\n" +
+	"\x10SubscriptionPlan\x12\x16\n" +
+	"\x06planID\x18\x01 \x01(\tR\x06planID\x12\"\n" +
+	"\fplanRevision\x18\x02 \x01(\x03R\fplanRevision\x12\x12\n" +
+	"\x04code\x18\x03 \x01(\tR\x04code\x12\x12\n" +
+	"\x04name\x18\x04 \x01(\tR\x04name\x12N\n" +
+	"\bnameI18n\x18\x05 \x03(\v22.api.shared.catalog.SubscriptionPlan.NameI18nEntryR\bnameI18n\x12\"\n" +
+	"\fdurationUnit\x18\x06 \x01(\tR\fdurationUnit\x12$\n" +
+	"\rdurationCount\x18\a \x01(\x05R\rdurationCount\x12$\n" +
+	"\rbenefitDigest\x18\b \x01(\tR\rbenefitDigest\x1a;\n" +
+	"\rNameI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xbf\x01\n" +
+	" ListShopSubscriptionPlansRequest\x124\n" +
+	"\x06shopID\x18\x01 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\x06shopID\x12\x1e\n" +
+	"\x04name\x18\x02 \x01(\tB\n" +
+	"\xbaH\ar\x05\x18\x7f(\xfc\x03R\x04name\x12\x1e\n" +
+	"\x04page\x18\x03 \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\x90N(\x00R\x04page\x12%\n" +
+	"\bpageSize\x18\x04 \x01(\x05B\t\xbaH\x06\x1a\x04\x182(\x00R\bpageSize\"\x96\x01\n" +
+	"\x14SubscriptionPlanPage\x128\n" +
+	"\x04data\x18\x01 \x03(\v2$.api.shared.catalog.SubscriptionPlanR\x04data\x12\x14\n" +
+	"\x05count\x18\x02 \x01(\x03R\x05count\x12\x12\n" +
+	"\x04page\x18\x03 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x04 \x01(\x05R\bpageSize\"\xdc\x01\n" +
+	"\x1cSaveSubscriptionDraftRequest\x12I\n" +
+	"\x05draft\x18\x01 \x01(\v2+.api.shared.catalog.SaveProductDraftRequestB\x06\xbaH\x03\xc8\x01\x01R\x05draft\x124\n" +
+	"\x06planID\x18\x02 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\x06planID\x12;\n" +
+	"\x14expectedPlanRevision\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02(\x01R\x14expectedPlanRevision\"\xd3\x01\n" +
+	"$ListVisibleSubscriptionOffersRequest\x123\n" +
+	"\x05realm\x18\x01 \x01(\tB\x1d\xbaH\x1ar\x182\x16^[a-z][a-z0-9-]{1,30}$R\x05realm\x12-\n" +
+	"\fbuyerStaffID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\fbuyerStaffID\x12 \n" +
+	"\x06cursor\x18\x03 \x01(\tB\b\xbaH\x05r\x03(\x80\x04R\x06cursor\x12%\n" +
+	"\bpageSize\x18\x04 \x01(\x05B\t\xbaH\x06\x1a\x04\x182(\x00R\bpageSize\"\xa6\x01\n" +
+	"\x11SubscriptionOffer\x12&\n" +
+	"\x0esellerTenantID\x18\x01 \x01(\tR\x0esellerTenantID\x12\x16\n" +
+	"\x06shopID\x18\x02 \x01(\tR\x06shopID\x12\x1a\n" +
+	"\bshopName\x18\x03 \x01(\tR\bshopName\x125\n" +
+	"\x04item\x18\x04 \x01(\v2!.api.shared.catalog.ResolvedOfferR\x04item\"\xf0\x01\n" +
+	"\x15SubscriptionOfferPage\x12\x14\n" +
+	"\x05realm\x18\x01 \x01(\tR\x05realm\x12$\n" +
+	"\rbuyerTenantID\x18\x02 \x01(\tR\rbuyerTenantID\x12\"\n" +
+	"\fbuyerStaffID\x18\x03 \x01(\tR\fbuyerStaffID\x12\x1c\n" +
+	"\tcheckedAt\x18\x04 \x01(\x03R\tcheckedAt\x129\n" +
+	"\x04data\x18\x05 \x03(\v2%.api.shared.catalog.SubscriptionOfferR\x04data\x12\x1e\n" +
+	"\n" +
+	"nextCursor\x18\x06 \x01(\tR\n" +
+	"nextCursor\"\xc0\x01\n" +
+	"\x1fResolveSubscriptionOfferRequest\x123\n" +
+	"\x05realm\x18\x01 \x01(\tB\x1d\xbaH\x1ar\x182\x16^[a-z][a-z0-9-]{1,30}$R\x05realm\x12-\n" +
+	"\fbuyerStaffID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\fbuyerStaffID\x129\n" +
+	"\x04item\x18\x03 \x01(\v2\x1d.api.shared.catalog.OfferItemB\x06\xbaH\x03\xc8\x01\x01R\x04itemBQ\n" +
 	"\x12api.shared.catalogP\x01Z9github.com/zhixingdx/public/api/shared/catalog/v1;catalogb\x06proto3"
 
 var (
@@ -4235,79 +4918,97 @@ func file_shared_catalog_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_catalog_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_catalog_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 45)
+var file_shared_catalog_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 54)
 var file_shared_catalog_v1_plus_message_proto_goTypes = []any{
-	(*Spec)(nil),                           // 0: api.shared.catalog.Spec
-	(*SKUInput)(nil),                       // 1: api.shared.catalog.SKUInput
-	(*SKUView)(nil),                        // 2: api.shared.catalog.SKUView
-	(*PriceInput)(nil),                     // 3: api.shared.catalog.PriceInput
-	(*CommandResult)(nil),                  // 4: api.shared.catalog.CommandResult
-	(*ShopView)(nil),                       // 5: api.shared.catalog.ShopView
-	(*CategoryView)(nil),                   // 6: api.shared.catalog.CategoryView
-	(*ProductView)(nil),                    // 7: api.shared.catalog.ProductView
-	(*VersionView)(nil),                    // 8: api.shared.catalog.VersionView
-	(*ListingView)(nil),                    // 9: api.shared.catalog.ListingView
-	(*PriceView)(nil),                      // 10: api.shared.catalog.PriceView
-	(*OfferItem)(nil),                      // 11: api.shared.catalog.OfferItem
-	(*Offer)(nil),                          // 12: api.shared.catalog.Offer
-	(*OfferPage)(nil),                      // 13: api.shared.catalog.OfferPage
-	(*OfferDetail)(nil),                    // 14: api.shared.catalog.OfferDetail
-	(*ResolvedOffer)(nil),                  // 15: api.shared.catalog.ResolvedOffer
-	(*ResolveOffersReply)(nil),             // 16: api.shared.catalog.ResolveOffersReply
-	(*ShopPage)(nil),                       // 17: api.shared.catalog.ShopPage
-	(*CategoryPage)(nil),                   // 18: api.shared.catalog.CategoryPage
-	(*ProductPage)(nil),                    // 19: api.shared.catalog.ProductPage
-	(*VersionPage)(nil),                    // 20: api.shared.catalog.VersionPage
-	(*ListingPage)(nil),                    // 21: api.shared.catalog.ListingPage
-	(*PricePage)(nil),                      // 22: api.shared.catalog.PricePage
-	(*CreateShopRequest)(nil),              // 23: api.shared.catalog.CreateShopRequest
-	(*ListManagedShopsRequest)(nil),        // 24: api.shared.catalog.ListManagedShopsRequest
-	(*SetShopEnabledRequest)(nil),          // 25: api.shared.catalog.SetShopEnabledRequest
-	(*SaveCategoryRequest)(nil),            // 26: api.shared.catalog.SaveCategoryRequest
-	(*SetCategoryEnabledRequest)(nil),      // 27: api.shared.catalog.SetCategoryEnabledRequest
-	(*ListManagedCategoriesRequest)(nil),   // 28: api.shared.catalog.ListManagedCategoriesRequest
-	(*SaveProductDraftRequest)(nil),        // 29: api.shared.catalog.SaveProductDraftRequest
-	(*PublishProductRequest)(nil),          // 30: api.shared.catalog.PublishProductRequest
-	(*ListManagedProductsRequest)(nil),     // 31: api.shared.catalog.ListManagedProductsRequest
-	(*ListProductVersionsRequest)(nil),     // 32: api.shared.catalog.ListProductVersionsRequest
-	(*GetProductVersionRequest)(nil),       // 33: api.shared.catalog.GetProductVersionRequest
-	(*SaveListingRequest)(nil),             // 34: api.shared.catalog.SaveListingRequest
-	(*ReplacePricesRequest)(nil),           // 35: api.shared.catalog.ReplacePricesRequest
-	(*SetListingEnabledRequest)(nil),       // 36: api.shared.catalog.SetListingEnabledRequest
-	(*ListManagedListingsRequest)(nil),     // 37: api.shared.catalog.ListManagedListingsRequest
-	(*GetManagedListingRequest)(nil),       // 38: api.shared.catalog.GetManagedListingRequest
-	(*ListPricesRequest)(nil),              // 39: api.shared.catalog.ListPricesRequest
-	(*ListAccessibleListingsRequest)(nil),  // 40: api.shared.catalog.ListAccessibleListingsRequest
-	(*DetailAccessibleListingRequest)(nil), // 41: api.shared.catalog.DetailAccessibleListingRequest
-	(*ResolveOffersRequest)(nil),           // 42: api.shared.catalog.ResolveOffersRequest
-	(*ListMemberListingsRequest)(nil),      // 43: api.shared.catalog.ListMemberListingsRequest
-	(*DetailMemberListingRequest)(nil),     // 44: api.shared.catalog.DetailMemberListingRequest
+	(*Spec)(nil),                                 // 0: api.shared.catalog.Spec
+	(*SKUInput)(nil),                             // 1: api.shared.catalog.SKUInput
+	(*SKUView)(nil),                              // 2: api.shared.catalog.SKUView
+	(*PriceInput)(nil),                           // 3: api.shared.catalog.PriceInput
+	(*CommandResult)(nil),                        // 4: api.shared.catalog.CommandResult
+	(*ShopView)(nil),                             // 5: api.shared.catalog.ShopView
+	(*CategoryView)(nil),                         // 6: api.shared.catalog.CategoryView
+	(*ProductView)(nil),                          // 7: api.shared.catalog.ProductView
+	(*VersionView)(nil),                          // 8: api.shared.catalog.VersionView
+	(*ListingView)(nil),                          // 9: api.shared.catalog.ListingView
+	(*PriceView)(nil),                            // 10: api.shared.catalog.PriceView
+	(*OfferItem)(nil),                            // 11: api.shared.catalog.OfferItem
+	(*Offer)(nil),                                // 12: api.shared.catalog.Offer
+	(*OfferPage)(nil),                            // 13: api.shared.catalog.OfferPage
+	(*OfferDetail)(nil),                          // 14: api.shared.catalog.OfferDetail
+	(*ResolvedOffer)(nil),                        // 15: api.shared.catalog.ResolvedOffer
+	(*ResolveOffersReply)(nil),                   // 16: api.shared.catalog.ResolveOffersReply
+	(*ShopPage)(nil),                             // 17: api.shared.catalog.ShopPage
+	(*CategoryPage)(nil),                         // 18: api.shared.catalog.CategoryPage
+	(*ProductPage)(nil),                          // 19: api.shared.catalog.ProductPage
+	(*VersionPage)(nil),                          // 20: api.shared.catalog.VersionPage
+	(*ListingPage)(nil),                          // 21: api.shared.catalog.ListingPage
+	(*PricePage)(nil),                            // 22: api.shared.catalog.PricePage
+	(*CreateShopRequest)(nil),                    // 23: api.shared.catalog.CreateShopRequest
+	(*ListManagedShopsRequest)(nil),              // 24: api.shared.catalog.ListManagedShopsRequest
+	(*SetShopEnabledRequest)(nil),                // 25: api.shared.catalog.SetShopEnabledRequest
+	(*SaveCategoryRequest)(nil),                  // 26: api.shared.catalog.SaveCategoryRequest
+	(*SetCategoryEnabledRequest)(nil),            // 27: api.shared.catalog.SetCategoryEnabledRequest
+	(*ListManagedCategoriesRequest)(nil),         // 28: api.shared.catalog.ListManagedCategoriesRequest
+	(*SaveProductDraftRequest)(nil),              // 29: api.shared.catalog.SaveProductDraftRequest
+	(*PublishProductRequest)(nil),                // 30: api.shared.catalog.PublishProductRequest
+	(*ListManagedProductsRequest)(nil),           // 31: api.shared.catalog.ListManagedProductsRequest
+	(*ListProductVersionsRequest)(nil),           // 32: api.shared.catalog.ListProductVersionsRequest
+	(*GetProductVersionRequest)(nil),             // 33: api.shared.catalog.GetProductVersionRequest
+	(*SaveListingRequest)(nil),                   // 34: api.shared.catalog.SaveListingRequest
+	(*ReplacePricesRequest)(nil),                 // 35: api.shared.catalog.ReplacePricesRequest
+	(*SetListingEnabledRequest)(nil),             // 36: api.shared.catalog.SetListingEnabledRequest
+	(*ListManagedListingsRequest)(nil),           // 37: api.shared.catalog.ListManagedListingsRequest
+	(*GetManagedListingRequest)(nil),             // 38: api.shared.catalog.GetManagedListingRequest
+	(*ListPricesRequest)(nil),                    // 39: api.shared.catalog.ListPricesRequest
+	(*ListAccessibleListingsRequest)(nil),        // 40: api.shared.catalog.ListAccessibleListingsRequest
+	(*DetailAccessibleListingRequest)(nil),       // 41: api.shared.catalog.DetailAccessibleListingRequest
+	(*ResolveOffersRequest)(nil),                 // 42: api.shared.catalog.ResolveOffersRequest
+	(*ListMemberListingsRequest)(nil),            // 43: api.shared.catalog.ListMemberListingsRequest
+	(*DetailMemberListingRequest)(nil),           // 44: api.shared.catalog.DetailMemberListingRequest
+	(*SubscriptionPlan)(nil),                     // 45: api.shared.catalog.SubscriptionPlan
+	(*ListShopSubscriptionPlansRequest)(nil),     // 46: api.shared.catalog.ListShopSubscriptionPlansRequest
+	(*SubscriptionPlanPage)(nil),                 // 47: api.shared.catalog.SubscriptionPlanPage
+	(*SaveSubscriptionDraftRequest)(nil),         // 48: api.shared.catalog.SaveSubscriptionDraftRequest
+	(*ListVisibleSubscriptionOffersRequest)(nil), // 49: api.shared.catalog.ListVisibleSubscriptionOffersRequest
+	(*SubscriptionOffer)(nil),                    // 50: api.shared.catalog.SubscriptionOffer
+	(*SubscriptionOfferPage)(nil),                // 51: api.shared.catalog.SubscriptionOfferPage
+	(*ResolveSubscriptionOfferRequest)(nil),      // 52: api.shared.catalog.ResolveSubscriptionOfferRequest
+	nil,                                          // 53: api.shared.catalog.SubscriptionPlan.NameI18nEntry
 }
 var file_shared_catalog_v1_plus_message_proto_depIdxs = []int32{
 	0,  // 0: api.shared.catalog.SKUInput.specs:type_name -> api.shared.catalog.Spec
 	0,  // 1: api.shared.catalog.SKUView.specs:type_name -> api.shared.catalog.Spec
 	2,  // 2: api.shared.catalog.VersionView.skus:type_name -> api.shared.catalog.SKUView
-	2,  // 3: api.shared.catalog.ListingView.sku:type_name -> api.shared.catalog.SKUView
-	10, // 4: api.shared.catalog.ListingView.prices:type_name -> api.shared.catalog.PriceView
-	0,  // 5: api.shared.catalog.Offer.specs:type_name -> api.shared.catalog.Spec
-	12, // 6: api.shared.catalog.OfferPage.data:type_name -> api.shared.catalog.Offer
-	12, // 7: api.shared.catalog.OfferDetail.item:type_name -> api.shared.catalog.Offer
-	0,  // 8: api.shared.catalog.ResolvedOffer.specs:type_name -> api.shared.catalog.Spec
-	15, // 9: api.shared.catalog.ResolveOffersReply.items:type_name -> api.shared.catalog.ResolvedOffer
-	5,  // 10: api.shared.catalog.ShopPage.data:type_name -> api.shared.catalog.ShopView
-	6,  // 11: api.shared.catalog.CategoryPage.data:type_name -> api.shared.catalog.CategoryView
-	7,  // 12: api.shared.catalog.ProductPage.data:type_name -> api.shared.catalog.ProductView
-	8,  // 13: api.shared.catalog.VersionPage.data:type_name -> api.shared.catalog.VersionView
-	9,  // 14: api.shared.catalog.ListingPage.data:type_name -> api.shared.catalog.ListingView
-	10, // 15: api.shared.catalog.PricePage.data:type_name -> api.shared.catalog.PriceView
-	1,  // 16: api.shared.catalog.SaveProductDraftRequest.skus:type_name -> api.shared.catalog.SKUInput
-	3,  // 17: api.shared.catalog.ReplacePricesRequest.prices:type_name -> api.shared.catalog.PriceInput
-	11, // 18: api.shared.catalog.ResolveOffersRequest.items:type_name -> api.shared.catalog.OfferItem
-	19, // [19:19] is the sub-list for method output_type
-	19, // [19:19] is the sub-list for method input_type
-	19, // [19:19] is the sub-list for extension type_name
-	19, // [19:19] is the sub-list for extension extendee
-	0,  // [0:19] is the sub-list for field type_name
+	45, // 3: api.shared.catalog.VersionView.subscription:type_name -> api.shared.catalog.SubscriptionPlan
+	2,  // 4: api.shared.catalog.ListingView.sku:type_name -> api.shared.catalog.SKUView
+	10, // 5: api.shared.catalog.ListingView.prices:type_name -> api.shared.catalog.PriceView
+	45, // 6: api.shared.catalog.ListingView.subscription:type_name -> api.shared.catalog.SubscriptionPlan
+	0,  // 7: api.shared.catalog.Offer.specs:type_name -> api.shared.catalog.Spec
+	12, // 8: api.shared.catalog.OfferPage.data:type_name -> api.shared.catalog.Offer
+	12, // 9: api.shared.catalog.OfferDetail.item:type_name -> api.shared.catalog.Offer
+	0,  // 10: api.shared.catalog.ResolvedOffer.specs:type_name -> api.shared.catalog.Spec
+	45, // 11: api.shared.catalog.ResolvedOffer.subscription:type_name -> api.shared.catalog.SubscriptionPlan
+	15, // 12: api.shared.catalog.ResolveOffersReply.items:type_name -> api.shared.catalog.ResolvedOffer
+	5,  // 13: api.shared.catalog.ShopPage.data:type_name -> api.shared.catalog.ShopView
+	6,  // 14: api.shared.catalog.CategoryPage.data:type_name -> api.shared.catalog.CategoryView
+	7,  // 15: api.shared.catalog.ProductPage.data:type_name -> api.shared.catalog.ProductView
+	8,  // 16: api.shared.catalog.VersionPage.data:type_name -> api.shared.catalog.VersionView
+	9,  // 17: api.shared.catalog.ListingPage.data:type_name -> api.shared.catalog.ListingView
+	10, // 18: api.shared.catalog.PricePage.data:type_name -> api.shared.catalog.PriceView
+	1,  // 19: api.shared.catalog.SaveProductDraftRequest.skus:type_name -> api.shared.catalog.SKUInput
+	3,  // 20: api.shared.catalog.ReplacePricesRequest.prices:type_name -> api.shared.catalog.PriceInput
+	11, // 21: api.shared.catalog.ResolveOffersRequest.items:type_name -> api.shared.catalog.OfferItem
+	53, // 22: api.shared.catalog.SubscriptionPlan.nameI18n:type_name -> api.shared.catalog.SubscriptionPlan.NameI18nEntry
+	45, // 23: api.shared.catalog.SubscriptionPlanPage.data:type_name -> api.shared.catalog.SubscriptionPlan
+	29, // 24: api.shared.catalog.SaveSubscriptionDraftRequest.draft:type_name -> api.shared.catalog.SaveProductDraftRequest
+	15, // 25: api.shared.catalog.SubscriptionOffer.item:type_name -> api.shared.catalog.ResolvedOffer
+	50, // 26: api.shared.catalog.SubscriptionOfferPage.data:type_name -> api.shared.catalog.SubscriptionOffer
+	11, // 27: api.shared.catalog.ResolveSubscriptionOfferRequest.item:type_name -> api.shared.catalog.OfferItem
+	28, // [28:28] is the sub-list for method output_type
+	28, // [28:28] is the sub-list for method input_type
+	28, // [28:28] is the sub-list for extension type_name
+	28, // [28:28] is the sub-list for extension extendee
+	0,  // [0:28] is the sub-list for field type_name
 }
 
 func init() { file_shared_catalog_v1_plus_message_proto_init() }
@@ -4323,7 +5024,7 @@ func file_shared_catalog_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_catalog_v1_plus_message_proto_rawDesc), len(file_shared_catalog_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   45,
+			NumMessages:   54,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

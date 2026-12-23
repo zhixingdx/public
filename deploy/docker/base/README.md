@@ -68,6 +68,16 @@ sellerScopes:
 
 交易与履约各使用独立数据库。初始化时为目录、支付和交易签发一组证书，另为交易访问履约签发独立证书。默认无经营授权，目录可单独使用。联调交易时在 Compose 的 `-f compose.yaml` 后追加 `-f compose.trade.yaml`，并保留原宿主需要的其他配置。这个覆盖层让目录与支付的 gRPC 仅接受本地受信任证书，已有明文支付调用方需先准备客户端证书。
 
+**可选的官方店订阅购买。** 先取得实际店铺 ID，在 `.env.local` 设置 `OIPIVOT_SUBSCRIPTION_PURCHASE=true`，保留 `TENANT_VALIDITY_MODE=local` 或 `header`。精简部署没有订阅服务，启动脚本拒绝同时开启。执行 `python3 init-local.py --print-dir` 后，在返回目录的 `extended/subscription/config.yaml` 合并以下字段，保留数据库和审计配置。示例 ID 换成实际官方单位和店铺。
+
+```json
+{"extra":{"commerce":{"shops":[{"realm":"default","sellerTenantID":"10000","shopID":"shop001"}]}}}
+```
+
+执行 `./start.sh shared-trade`。开关为真时启动脚本自动叠加 `compose.trade.yaml`，项目内网使用 `base-subscription:13011`，不向宿主机发布该端口。直接调用 Compose 时仍须显式追加该叠加文件和 `--env-file .env.local`。默认关闭时不注册订阅购买服务。手动联调普通交易与精简部署时应将 `compose.lite.yaml` 放在 `compose.trade.yaml` 后，确保精简模式移除订阅服务。
+
+初始化生成 `subscription-server-tls` 和 `subscription-{catalog,trade,fulfillment}-tls`，每个容器只读自己的叶证书和同组 CA 公钥。生成过程不持久化 CA 私钥，材料缺失时拒绝部分重签。不同环境必须独立签发，禁止将本机材料复制到集群。订阅仅登记店铺准入，仍需分别配置目录和交易的经营清单、支付商户路由与员工权限。停卖时先关闭套餐销售或移除店铺登记，核对待付、待交付和退款中的原单后再关闭整条商业链路。
+
 启动 `shared-trade` 会带上 `shared-fulfillment`。履约只在 Compose 网络监听 10118，依赖 MySQL 和审计。[Compose](compose.yaml) 通过 `fulfillment-client` 向交易注入 `extra.fulfillmentTLS`，通过 `fulfillment-server` 向履约注入 `server.grpc.mtls`。两端私钥各自只读挂载。已有环境重新执行初始化会补齐履约库和证书材料，保留已有店铺配置和目录、支付证书。履约无需配置期限校验，交易 HTTP 仍沿用宿主的统一配置。
 
 解压部署包后先在独立项目运行 `python3 init-local.py --print-dir`，确认目录、支付、履约各自的服务端证书，以及交易的两套客户端证书均已生成。包内提供 `compose.trade.yaml` 和 `trade-server.yaml`，不含本机凭据。首次启用独立履约时停止旧交易服务及 Worker，使用空的交易库和履约库，禁止新旧写入方并存。配置初始化只补齐部署材料，不负责旧库迁移。

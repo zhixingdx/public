@@ -1,6 +1,9 @@
 environment: "" # 留空时由 <环境>-shared 命名空间推导
 project: "" # 缺省为 oipivot-<环境>，同一部署的 Base 和 Shared 必须一致。
 subscriptionAddress: "" # 环境内统一覆盖 base-subscription 的 gRPC 地址。
+subscriptionPurchase:
+  enabled: false # 仅目录、交易、履约访问独立商业入口。每个服务的运行 Secret 各自挂载专用证书。
+  address: "" # 留空时使用 base-subscription.<base 命名空间>.svc.<集群域名>:13011。
 tenantValidity: {} # 默认启用本地校验。可配置 disabled、mode、observeOnly、ttlSeconds，密钥写入运行 Secret。
 baseNamespace: ""
 clusterDomain: cluster.local

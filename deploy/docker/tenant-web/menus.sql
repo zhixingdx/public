@@ -48,6 +48,7 @@ INSERT INTO menu_seed VALUES
   ('shared-catalog', '商品目录', 'shared-catalog', 'app-console', '/admin/catalog', 303, 1),
   ('personal-catalog', '服务选购', 'shared-catalog', 'app-personal', '/workspace/catalog', 18, 1),
   ('personal-trade', '我的订单', 'shared-trade', 'app-personal', '/workspace/trade', 19, 1),
+  ('personal-subscription', '订阅采购', 'shared-trade', 'app-personal', '/workspace/subscription', 20, 1),
   ('personal-purchases', '单位采购', 'shared-trade', 'app-personal', '/workspace/purchases', 19, 1),
   ('shared-trade', '销售订单', 'shared-trade', 'app-console', '/admin/trade', 304, 1),
   ('trade-finance', '交易财务', 'shared-payment', 'app-console', '/admin/trade-finance', 305, 1),
@@ -77,7 +78,7 @@ INSERT INTO menu_seed VALUES
 -- 每个管理页面按读取、编辑和管理分别授权。个人菜单沿用本人会话校验。
 CREATE TEMPORARY TABLE action_seed (
   menu VARCHAR(64), level VARCHAR(16), name VARCHAR(160), title VARCHAR(128),
-  policy VARCHAR(96) AS (CONCAT_WS('-',menu,NULLIF(level,''),IF(level<>'' AND ((menu='calendar-schedule' AND level='manage') OR menu IN ('project-settings','personal-projects','shared-catalog','personal-catalog','personal-trade','personal-purchases','shared-trade','trade-finance','task-assigned','task-templates','shared-elearning-course','shared-studio','shared-assessment','shared-assessment-review','shared-approval-inbox','shared-approval-templates')),SUBSTRING_INDEX(name,'/',-1),NULL))),
+  policy VARCHAR(96) AS (CONCAT_WS('-',menu,NULLIF(level,''),IF(level<>'' AND ((menu='calendar-schedule' AND level='manage') OR menu IN ('project-settings','personal-projects','shared-catalog','personal-catalog','personal-subscription','personal-trade','personal-purchases','shared-trade','trade-finance','task-assigned','task-templates','shared-elearning-course','shared-studio','shared-assessment','shared-assessment-review','shared-approval-inbox','shared-approval-templates')),SUBSTRING_INDEX(name,'/',-1),NULL))),
   service VARCHAR(64) AS (SUBSTRING_INDEX(SUBSTRING_INDEX(name,'/',2),'.',-1)),
   package VARCHAR(64) AS (SUBSTRING_INDEX(SUBSTRING(name,2),'.',3)),
   PRIMARY KEY (menu,level,name)
@@ -699,6 +700,8 @@ INSERT INTO action_seed (menu,level,name,title) VALUES
   ('shared-operations-admin', 'manage', '/api.shared.operations.SharedOperationsManage/DelCollection', '批量删除收集配置'),
   ('shared-operations-admin', 'manage', '/api.shared.operations.SharedOperationsManage/RestoreCollection', '恢复收集配置归档'),
   ('shared-operations-admin', 'manage', '/api.shared.operations.SharedOperationsManagePlus/RetryTodoDelivery', '重新调度运营待办失败投递'),
+  ('shared-catalog', 'read', '/api.shared.catalog.SharedCatalogManagePlus/ListShopSubscriptionPlans', '选择本店可售套餐'),
+  ('shared-catalog', 'write', '/api.shared.catalog.SharedCatalogManagePlus/SaveSubscriptionDraft', '保存套餐商品草稿'),
   ('shared-catalog', 'manage', '/api.shared.catalog.SharedCatalogManagePlus/CreateShop', '登记店铺'),
   ('shared-catalog', 'read', '/api.shared.catalog.SharedCatalogManagePlus/ListManagedShops', '查看获权店铺'),
   ('shared-catalog', 'manage', '/api.shared.catalog.SharedCatalogManagePlus/SetShopEnabled', '启停店铺'),
@@ -718,6 +721,25 @@ INSERT INTO action_seed (menu,level,name,title) VALUES
   ('shared-catalog', 'read', '/api.shared.catalog.SharedCatalogManagePlus/ListPrices', '查看历史价表'),
   ('personal-catalog', 'read', '/api.shared.catalog.SharedCatalogManagePlus/ListAccessibleListings', '浏览可购服务'),
   ('personal-catalog', 'read', '/api.shared.catalog.SharedCatalogManagePlus/DetailAccessibleListing', '查看可购服务详情'),
+  ('personal-subscription', 'read', '/api.shared.trade.SharedTradeManagePlus/ListSubscriptionOffers', '查询可购单位订阅'),
+  ('personal-subscription', 'write', '/api.shared.trade.SharedTradeManagePlus/QuoteSubscription', '试算本单位订阅'),
+  ('personal-subscription', 'read', '/api.shared.trade.SharedTradeManagePlus/GetSubscriptionQuote', '查看本人订阅报价'),
+  ('personal-subscription', 'write', '/api.shared.trade.SharedTradeManagePlus/ConfirmSubscription', '确认本单位订阅'),
+  ('personal-subscription', 'read', '/api.shared.trade.SharedTradeManagePlus/ListSubscriptionOrders', '查询本单位订阅订单'),
+  ('personal-subscription', 'read', '/api.shared.trade.SharedTradeManagePlus/GetSubscriptionOrder', '查看本单位订阅订单'),
+  ('personal-subscription', 'manage', '/api.shared.trade.SharedTradeManagePlus/StartSubscriptionPayment', '发起本单位订阅付款'),
+  ('personal-subscription', 'manage', '/api.shared.trade.SharedTradeManagePlus/ResumeSubscriptionPayment', '继续本人订阅付款'),
+  ('personal-subscription', 'read', '/api.shared.trade.SharedTradeManagePlus/GetSubscriptionPayment', '查看本单位订阅付款'),
+  ('personal-subscription', 'manage', '/api.shared.trade.SharedTradeManagePlus/CancelSubscriptionOrder', '取消本人订阅订单'),
+  ('personal-subscription', 'read', '/api.shared.trade.SharedTradeManagePlus/PreviewSubscriptionRefund', '试算本单位订阅售后'),
+  ('personal-subscription', 'write', '/api.shared.trade.SharedTradeManagePlus/RequestSubscriptionRefund', '申请本单位订阅售后'),
+  ('personal-subscription', 'manage', '/api.shared.trade.SharedTradeManagePlus/ConfirmSubscriptionAdjustment', '确认订阅退款金额及权益处置'),
+  ('personal-subscription', 'read', '/api.shared.trade.SharedTradeManagePlus/GetSubscriptionAfterSale', '查看本单位订阅售后'),
+  ('personal-subscription', 'manage', '/api.shared.trade.SharedTradeManagePlus/WithdrawSubscriptionAfterSale', '撤回订阅售后申请'),
+  ('shared-trade', 'read', '/api.shared.trade.SharedTradeManagePlus/PreviewSalesSubscriptionRefund', '试算销售订阅售后'),
+  ('shared-trade', 'write', '/api.shared.trade.SharedTradeManagePlus/RecordSubscriptionRefund', '凭买方授权代录订阅售后'),
+  ('shared-trade', 'manage', '/api.shared.trade.SharedTradeManagePlus/ReviewSubscriptionRefund', '业务复核订阅售后'),
+  ('shared-trade', 'manage', '/api.shared.trade.SharedTradeManagePlus/ApproveSubscriptionException', '特批订阅退款及补偿'),
   ('personal-trade', 'write', '/api.shared.trade.SharedTradeManagePlus/CreateQuote', '生成采购报价'),
   ('personal-trade', 'read', '/api.shared.trade.SharedTradeManagePlus/GetQuote', '核对本人报价'),
   ('personal-trade', 'write', '/api.shared.trade.SharedTradeManagePlus/ConfirmQuote', '确认采购订单'),
@@ -1114,7 +1136,7 @@ INSERT INTO policies (id,name,title,level,service,root_id,parent_id,sort,`switch
 SELECT CONCAT('ta',LEFT(SHA2(a.policy,256),13)),a.policy,
        CONCAT(m.title,' · ',COALESCE(a.action_title,CASE a.level WHEN 'read' THEN '查看' WHEN 'write' THEN '编辑' ELSE '管理' END)),
        a.level,m.service,m.root_id,m.id,FIELD(a.level,'read','write','manage')*10,1,NOW(),NOW()
-FROM (SELECT DISTINCT menu,level,policy,IF((menu='calendar-schedule' AND level='manage') OR menu IN ('project-settings','personal-projects','shared-catalog','personal-catalog','personal-trade','personal-purchases','shared-trade','trade-finance','task-assigned','task-templates','shared-elearning-course','shared-studio','shared-assessment','shared-assessment-review','shared-approval-inbox','shared-approval-templates'),title,NULL) AS action_title FROM action_seed WHERE level<>'') a
+FROM (SELECT DISTINCT menu,level,policy,IF((menu='calendar-schedule' AND level='manage') OR menu IN ('project-settings','personal-projects','shared-catalog','personal-catalog','personal-subscription','personal-trade','personal-purchases','shared-trade','trade-finance','task-assigned','task-templates','shared-elearning-course','shared-studio','shared-assessment','shared-assessment-review','shared-approval-inbox','shared-approval-templates'),title,NULL) AS action_title FROM action_seed WHERE level<>'') a
 JOIN policies m ON m.name=a.menu LEFT JOIN policies p ON p.name=a.policy WHERE p.id IS NULL;
 SET @added = @added + ROW_COUNT();
 

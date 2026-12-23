@@ -34,6 +34,25 @@ trade:
       - seller/issue/review
       - seller/order/detail
       - seller/order/list
+      - subscription/confirm
+      - subscription/offers/list
+      - subscription/order/cancel
+      - subscription/order/detail
+      - subscription/order/list
+      - subscription/payment/detail
+      - subscription/payment/resume
+      - subscription/payment/start
+      - subscription/quote
+      - subscription/quote/detail
+      - subscription/refund/confirm
+      - subscription/refund/detail
+      - subscription/refund/preview
+      - subscription/refund/request
+      - subscription/refund/withdraw
+      - subscription/seller/exception
+      - subscription/seller/preview
+      - subscription/seller/record
+      - subscription/seller/review
   portal:
     listener: portal
     upstreamPrefix: portal
@@ -75,6 +94,8 @@ catalog:
       - shop/create
       - shop/enable
       - shop/list
+      - subscription/draft/save
+      - subscription/plan/list
   portal:
     listener: portal
     upstreamPrefix: portal

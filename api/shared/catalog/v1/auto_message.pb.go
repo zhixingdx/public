@@ -1587,6 +1587,8 @@ type ProductDetailReply struct {
 	DraftVersionID *string `protobuf:"bytes,4,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
 	// 当前发布版
 	PublishedVersionID *string `protobuf:"bytes,5,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
+	// 创建后固定的商品交付类型
+	Kind string `protobuf:"bytes,7,opt,name=kind,proto3" json:"kind,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
@@ -1664,6 +1666,13 @@ func (x *ProductDetailReply) GetDraftVersionID() string {
 func (x *ProductDetailReply) GetPublishedVersionID() string {
 	if x != nil && x.PublishedVersionID != nil {
 		return *x.PublishedVersionID
+	}
+	return ""
+}
+
+func (x *ProductDetailReply) GetKind() string {
+	if x != nil {
+		return x.Kind
 	}
 	return ""
 }
@@ -1766,6 +1775,8 @@ type ProductRowsItem struct {
 	DraftVersionID *string `protobuf:"bytes,4,opt,name=draftVersionID,proto3,oneof" json:"draftVersionID,omitempty"`
 	// 当前发布版
 	PublishedVersionID *string `protobuf:"bytes,5,opt,name=publishedVersionID,proto3,oneof" json:"publishedVersionID,omitempty"`
+	// 创建后固定的商品交付类型
+	Kind string `protobuf:"bytes,7,opt,name=kind,proto3" json:"kind,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
@@ -1843,6 +1854,13 @@ func (x *ProductRowsItem) GetDraftVersionID() string {
 func (x *ProductRowsItem) GetPublishedVersionID() string {
 	if x != nil && x.PublishedVersionID != nil {
 		return *x.PublishedVersionID
+	}
+	return ""
+}
+
+func (x *ProductRowsItem) GetKind() string {
+	if x != nil {
+		return x.Kind
 	}
 	return ""
 }
@@ -2113,6 +2131,8 @@ type ProductDraftInput struct {
 	ServiceTerms string `protobuf:"bytes,5,opt,name=serviceTerms,proto3" json:"serviceTerms,omitempty"`
 	// [必填] 规格引用和摘要集合
 	SkuSet string `protobuf:"bytes,7,opt,name=skuSet,proto3" json:"skuSet,omitempty"`
+	// 订阅服务核准的套餐修订与公开权益摘要
+	Subscription *SubscriptionPlan `protobuf:"bytes,8,opt,name=subscription,proto3" json:"subscription,omitempty"`
 	// [必填] 商品标题
 	Title         string `protobuf:"bytes,4,opt,name=title,proto3" json:"title,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -2175,6 +2195,13 @@ func (x *ProductDraftInput) GetSkuSet() string {
 		return x.SkuSet
 	}
 	return ""
+}
+
+func (x *ProductDraftInput) GetSubscription() *SubscriptionPlan {
+	if x != nil {
+		return x.Subscription
+	}
+	return nil
 }
 
 func (x *ProductDraftInput) GetTitle() string {
@@ -2424,6 +2451,8 @@ type ProductVersionDetailReply struct {
 	FulfillmentKind string `protobuf:"bytes,6,opt,name=fulfillmentKind,proto3" json:"fulfillmentKind,omitempty"`
 	// 规格引用和摘要集合
 	SkuSet string `protobuf:"bytes,7,opt,name=skuSet,proto3" json:"skuSet,omitempty"`
+	// 订阅服务核准的套餐修订与公开权益摘要
+	Subscription *SubscriptionPlan `protobuf:"bytes,8,opt,name=subscription,proto3" json:"subscription,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
@@ -2523,6 +2552,13 @@ func (x *ProductVersionDetailReply) GetSkuSet() string {
 		return x.SkuSet
 	}
 	return ""
+}
+
+func (x *ProductVersionDetailReply) GetSubscription() *SubscriptionPlan {
+	if x != nil {
+		return x.Subscription
+	}
+	return nil
 }
 
 func (x *ProductVersionDetailReply) GetCreateTime() int64 {
@@ -3593,7 +3629,7 @@ var File_shared_catalog_v1_auto_message_proto protoreflect.FileDescriptor
 
 const file_shared_catalog_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
-	"$shared/catalog/v1/auto_message.proto\x12\x12api.shared.catalog\x1a\x19apicommon/v1/common.proto\x1a\x1bbuf/validate/validate.proto\"\x82\x02\n" +
+	"$shared/catalog/v1/auto_message.proto\x12\x12api.shared.catalog\x1a\x19apicommon/v1/common.proto\x1a\x1bbuf/validate/validate.proto\x1a$shared/catalog/v1/plus_message.proto\"\x82\x02\n" +
 	"\x13CategoryDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
 	"\n" +
@@ -3757,13 +3793,14 @@ const file_shared_catalog_v1_auto_message_proto_rawDesc = "" +
 	"\x0fOnePriceRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"/\n" +
 	"\x11MultiPriceRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xfe\x04\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x92\x05\n" +
 	"\x12ProductDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
 	"\x06shopID\x18\x02 \x01(\tR\x06shopID\x12\x12\n" +
 	"\x04code\x18\x03 \x01(\tR\x04code\x12+\n" +
 	"\x0edraftVersionID\x18\x04 \x01(\tH\x00R\x0edraftVersionID\x88\x01\x01\x123\n" +
-	"\x12publishedVersionID\x18\x05 \x01(\tH\x01R\x12publishedVersionID\x88\x01\x01\x12\x1f\n" +
+	"\x12publishedVersionID\x18\x05 \x01(\tH\x01R\x12publishedVersionID\x88\x01\x01\x12\x12\n" +
+	"\x04kind\x18\a \x01(\tR\x04kind\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
@@ -3781,13 +3818,14 @@ const file_shared_catalog_v1_auto_message_proto_rawDesc = "" +
 	"\r_draftVersionB\x13\n" +
 	"\x11_publishedVersion\"O\n" +
 	"\x11ProductMultiReply\x12:\n" +
-	"\x04data\x18\x01 \x03(\v2&.api.shared.catalog.ProductDetailReplyR\x04data\"\xf5\x04\n" +
+	"\x04data\x18\x01 \x03(\v2&.api.shared.catalog.ProductDetailReplyR\x04data\"\x89\x05\n" +
 	"\x0fProductRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
 	"\x06shopID\x18\x02 \x01(\tR\x06shopID\x12\x12\n" +
 	"\x04code\x18\x03 \x01(\tR\x04code\x12+\n" +
 	"\x0edraftVersionID\x18\x04 \x01(\tH\x00R\x0edraftVersionID\x88\x01\x01\x123\n" +
-	"\x12publishedVersionID\x18\x05 \x01(\tH\x01R\x12publishedVersionID\x88\x01\x01\x12\x1f\n" +
+	"\x12publishedVersionID\x18\x05 \x01(\tH\x01R\x12publishedVersionID\x88\x01\x01\x12\x12\n" +
+	"\x04kind\x18\a \x01(\tR\x04kind\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
@@ -3817,14 +3855,15 @@ const file_shared_catalog_v1_auto_message_proto_rawDesc = "" +
 	"\x11OneProductRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"1\n" +
 	"\x13MultiProductRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\xcf\x01\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"\x99\x02\n" +
 	"\x11ProductDraftInput\x12&\n" +
 	"\n" +
 	"categoryID\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\n" +
 	"categoryID\x12(\n" +
 	"\x0ffulfillmentKind\x18\x06 \x01(\tR\x0ffulfillmentKind\x12*\n" +
 	"\fserviceTerms\x18\x05 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\fserviceTerms\x12\x1e\n" +
-	"\x06skuSet\x18\a \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x06skuSet\x12\x1c\n" +
+	"\x06skuSet\x18\a \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x06skuSet\x12H\n" +
+	"\fsubscription\x18\b \x01(\v2$.api.shared.catalog.SubscriptionPlanR\fsubscription\x12\x1c\n" +
 	"\x05title\x18\x04 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x05title\"\xba\x01\n" +
 	"\x16AddProductDraftRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x126\n" +
@@ -3840,7 +3879,7 @@ const file_shared_catalog_v1_auto_message_proto_rawDesc = "" +
 	"\x13expectedContentHash\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\x13expectedContentHash\"m\n" +
 	"\x16DelProductDraftRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\x12:\n" +
-	"\x13expectedContentHash\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\x13expectedContentHash\"\x87\x05\n" +
+	"\x13expectedContentHash\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x98\x01@R\x13expectedContentHash\"\xd1\x05\n" +
 	"\x19ProductVersionDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1c\n" +
 	"\tproductID\x18\x02 \x01(\tR\tproductID\x12\x1e\n" +
@@ -3850,7 +3889,8 @@ const file_shared_catalog_v1_auto_message_proto_rawDesc = "" +
 	"\x05title\x18\x04 \x01(\tR\x05title\x12\"\n" +
 	"\fserviceTerms\x18\x05 \x01(\tR\fserviceTerms\x12(\n" +
 	"\x0ffulfillmentKind\x18\x06 \x01(\tR\x0ffulfillmentKind\x12\x16\n" +
-	"\x06skuSet\x18\a \x01(\tR\x06skuSet\x12\x1f\n" +
+	"\x06skuSet\x18\a \x01(\tR\x06skuSet\x12H\n" +
+	"\fsubscription\x18\b \x01(\v2$.api.shared.catalog.SubscriptionPlanR\fsubscription\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
@@ -4024,6 +4064,7 @@ var file_shared_catalog_v1_auto_message_proto_goTypes = []any{
 	(*OneShopRequest)(nil),             // 48: api.shared.catalog.OneShopRequest
 	(*MultiShopRequest)(nil),           // 49: api.shared.catalog.MultiShopRequest
 	(*v1.SortOrder)(nil),               // 50: api.apicommon.SortOrder
+	(*SubscriptionPlan)(nil),           // 51: api.shared.catalog.SubscriptionPlan
 }
 var file_shared_catalog_v1_auto_message_proto_depIdxs = []int32{
 	0,  // 0: api.shared.catalog.CategoryMultiReply.data:type_name -> api.shared.catalog.CategoryDetailReply
@@ -4042,20 +4083,22 @@ var file_shared_catalog_v1_auto_message_proto_depIdxs = []int32{
 	35, // 13: api.shared.catalog.ProductRowsItem.publishedVersion:type_name -> api.shared.catalog.ProductVersionRowsItem
 	23, // 14: api.shared.catalog.ProductRowsReply.data:type_name -> api.shared.catalog.ProductRowsItem
 	23, // 15: api.shared.catalog.ProductListReply.data:type_name -> api.shared.catalog.ProductRowsItem
-	28, // 16: api.shared.catalog.AddProductDraftRequest.draft:type_name -> api.shared.catalog.ProductDraftInput
-	28, // 17: api.shared.catalog.EditProductDraftRequest.draft:type_name -> api.shared.catalog.ProductDraftInput
-	33, // 18: api.shared.catalog.ProductVersionMultiReply.data:type_name -> api.shared.catalog.ProductVersionDetailReply
-	35, // 19: api.shared.catalog.ProductVersionRowsReply.data:type_name -> api.shared.catalog.ProductVersionRowsItem
-	35, // 20: api.shared.catalog.ProductVersionListReply.data:type_name -> api.shared.catalog.ProductVersionRowsItem
-	40, // 21: api.shared.catalog.SKUMultiReply.data:type_name -> api.shared.catalog.SKUDetailReply
-	40, // 22: api.shared.catalog.SKUListReply.data:type_name -> api.shared.catalog.SKUDetailReply
-	45, // 23: api.shared.catalog.ShopMultiReply.data:type_name -> api.shared.catalog.ShopDetailReply
-	45, // 24: api.shared.catalog.ShopListReply.data:type_name -> api.shared.catalog.ShopDetailReply
-	25, // [25:25] is the sub-list for method output_type
-	25, // [25:25] is the sub-list for method input_type
-	25, // [25:25] is the sub-list for extension type_name
-	25, // [25:25] is the sub-list for extension extendee
-	0,  // [0:25] is the sub-list for field type_name
+	51, // 16: api.shared.catalog.ProductDraftInput.subscription:type_name -> api.shared.catalog.SubscriptionPlan
+	28, // 17: api.shared.catalog.AddProductDraftRequest.draft:type_name -> api.shared.catalog.ProductDraftInput
+	28, // 18: api.shared.catalog.EditProductDraftRequest.draft:type_name -> api.shared.catalog.ProductDraftInput
+	51, // 19: api.shared.catalog.ProductVersionDetailReply.subscription:type_name -> api.shared.catalog.SubscriptionPlan
+	33, // 20: api.shared.catalog.ProductVersionMultiReply.data:type_name -> api.shared.catalog.ProductVersionDetailReply
+	35, // 21: api.shared.catalog.ProductVersionRowsReply.data:type_name -> api.shared.catalog.ProductVersionRowsItem
+	35, // 22: api.shared.catalog.ProductVersionListReply.data:type_name -> api.shared.catalog.ProductVersionRowsItem
+	40, // 23: api.shared.catalog.SKUMultiReply.data:type_name -> api.shared.catalog.SKUDetailReply
+	40, // 24: api.shared.catalog.SKUListReply.data:type_name -> api.shared.catalog.SKUDetailReply
+	45, // 25: api.shared.catalog.ShopMultiReply.data:type_name -> api.shared.catalog.ShopDetailReply
+	45, // 26: api.shared.catalog.ShopListReply.data:type_name -> api.shared.catalog.ShopDetailReply
+	27, // [27:27] is the sub-list for method output_type
+	27, // [27:27] is the sub-list for method input_type
+	27, // [27:27] is the sub-list for extension type_name
+	27, // [27:27] is the sub-list for extension extendee
+	0,  // [0:27] is the sub-list for field type_name
 }
 
 func init() { file_shared_catalog_v1_auto_message_proto_init() }
@@ -4063,6 +4106,7 @@ func file_shared_catalog_v1_auto_message_proto_init() {
 	if File_shared_catalog_v1_auto_message_proto != nil {
 		return
 	}
+	file_shared_catalog_v1_plus_message_proto_init()
 	file_shared_catalog_v1_auto_message_proto_msgTypes[0].OneofWrappers = []any{}
 	file_shared_catalog_v1_auto_message_proto_msgTypes[10].OneofWrappers = []any{}
 	file_shared_catalog_v1_auto_message_proto_msgTypes[15].OneofWrappers = []any{}

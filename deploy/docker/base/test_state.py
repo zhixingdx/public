@@ -3,6 +3,7 @@ import importlib.util
 import json
 import secrets
 import stat
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -85,6 +86,31 @@ class WorkflowTLSMaterialTest(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "材料不完整"):
                 INIT_LOCAL.prepare_workflow_tls(root)
             self.assertEqual(key, (client / "key.pem").read_bytes())
+
+    def test_subscription_certificate_scope_and_reuse(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            INIT_LOCAL.initialize_extended(root, ("shared-trade",))
+            server = root / "subscription-server-tls"
+            ca = (server / "ca.pem").read_bytes()
+            for other in ("trade-client-tls", "fulfillment-client-tls"):
+                self.assertNotEqual(ca, (root / other / "ca.pem").read_bytes())
+            keys = {}
+            for peer in ("server", "catalog", "trade", "fulfillment"):
+                folder = root / f"subscription-{peer}-tls"
+                self.assertEqual({p.name for p in folder.iterdir()}, {"cert.pem", "ca.pem", "key.pem"})
+                self.assertEqual(ca, (folder / "ca.pem").read_bytes())
+                keys[peer] = (folder / "key.pem").read_bytes()
+                san = subprocess.check_output(["openssl", "x509", "-in", folder / "cert.pem", "-noout",
+                                               "-ext", "subjectAltName"], text=True)
+                expected = "DNS:base-subscription" if peer == "server" else f"URI:spiffe://oipivot.local/service/shared-{peer}"
+                self.assertEqual(san.splitlines()[-1].strip(), expected)
+            self.assertEqual(len(set(keys.values())), 4)
+            INIT_LOCAL.prepare_subscription_tls(root)
+            self.assertEqual(keys["server"], (server / "key.pem").read_bytes())
+            (server / "key.pem").unlink()
+            with self.assertRaisesRegex(RuntimeError, "材料不完整"):
+                INIT_LOCAL.prepare_subscription_tls(root)
 
     def test_fulfillment_uses_a_separate_ca_and_preserves_trade(self):
         with tempfile.TemporaryDirectory() as name:

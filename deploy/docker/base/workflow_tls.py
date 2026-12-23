@@ -36,6 +36,17 @@ def prepare_fulfillment_tls(root):
     }, "Fulfillment")
 
 
+def prepare_subscription_tls(root):
+    """仅三个商业调用方可接入独立监听器。普通期限核验、支付、交易和履约均不共用信任根。"""
+    identities = {
+        "subscription-server-tls": ("base-subscription", "DNS:base-subscription", "serverAuth"),
+    }
+    for name in ("catalog", "trade", "fulfillment"):
+        service = f"shared-{name}"
+        identities[f"subscription-{name}-tls"] = (service, f"URI:spiffe://oipivot.local/service/{service}", "clientAuth")
+    prepare_identities(root, identities, "Subscription")
+
+
 def prepare_identities(root, identities, purpose):
     if any((root / name).exists() for name in identities):
         for name in identities:

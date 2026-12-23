@@ -14,10 +14,10 @@ BASE = Path(__file__).resolve().parent
 ISSUERS = yaml.safe_load((BASE / "tenant-validity/subscription.yaml").read_text())["tenantValidity"]["allowedIssuers"]
 
 
-def render(mode, *targets, extended=True):
+def render(mode, *targets, extended=True, purchase="false"):
     # 使用与 start.sh 相同的模式选择，覆盖 .env、无参、按需启动和完整部署。
     env = dict(os.environ, OIPIVOT_PROJECT="test-stack" if mode == "header" else "",
-               TENANT_VALIDITY_MODE=mode)
+               TENANT_VALIDITY_MODE=mode, OIPIVOT_SUBSCRIPTION_PURCHASE=purchase)
     cmd = """
     compose=(docker compose --env-file .env.example -f compose.yaml -f ../tenant-web/compose.yaml)
     source domain.sh
@@ -31,6 +31,33 @@ def render(mode, *targets, extended=True):
 
 
 class TenantValidityTest(unittest.TestCase):
+    def test_subscription_purchase_isolated_mtls(self):
+        self.assertNotIn("subscription-server", render("local", "shared-trade")["configs"])
+        for mode in ("local", "header"):
+            spec = render(mode, "shared-trade", purchase="true")
+            services = spec["services"]
+            self.assertNotIn("ports", services["base-subscription"])
+            for svc in ("shared-catalog", "shared-payment", "shared-fulfillment"):
+                self.assertEqual(services[svc]["environment"]["OIPIVOT_REQUIRE_GRPC_MTLS"], "true")
+            mounts = {name: mount for name, svc in services.items() for mount in svc.get("volumes", [])
+                      if mount["target"] == "/subscription"}
+            self.assertEqual(set(mounts), {"base-subscription", "shared-catalog", "shared-trade", "shared-fulfillment"})
+            for name, mount in mounts.items():
+                peer = "server" if name == "base-subscription" else name.removeprefix("shared-")
+                self.assertEqual(Path(mount["source"]).name, f"subscription-{peer}-tls")
+                self.assertTrue(mount["read_only"])
+            server = yaml.safe_load(spec["configs"]["subscription-server"]["content"])["extra"]["commerce"]
+            self.assertIs(server["enabled"], True)
+            self.assertEqual(server["addr"], "0.0.0.0:13011")
+            self.assertEqual(server["mtls"]["clientCAFile"], "/subscription/ca.pem")
+            client = yaml.safe_load(spec["configs"]["subscription-client"]["content"])
+            self.assertIs(client["extra"]["subscriptionPurchase"], True)
+            self.assertEqual(client["services"], {"base-subscription-commerce": "base-subscription:13011"})
+        with self.assertRaises(subprocess.CalledProcessError):
+            render("disabled", "shared-trade", purchase="true")
+        with self.assertRaises(subprocess.CalledProcessError):
+            render("local", "shared-trade", purchase="yes")
+
     def test_compose(self):
         self.assertIn("base-iam", ISSUERS)
         self.assertIn("base-audit", ISSUERS)

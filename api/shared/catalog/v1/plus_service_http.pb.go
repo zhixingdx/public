@@ -28,11 +28,13 @@ const OperationSharedCatalogManagePlusListManagedProducts = "/api.shared.catalog
 const OperationSharedCatalogManagePlusListManagedShops = "/api.shared.catalog.SharedCatalogManagePlus/ListManagedShops"
 const OperationSharedCatalogManagePlusListPrices = "/api.shared.catalog.SharedCatalogManagePlus/ListPrices"
 const OperationSharedCatalogManagePlusListProductVersions = "/api.shared.catalog.SharedCatalogManagePlus/ListProductVersions"
+const OperationSharedCatalogManagePlusListShopSubscriptionPlans = "/api.shared.catalog.SharedCatalogManagePlus/ListShopSubscriptionPlans"
 const OperationSharedCatalogManagePlusPublishProduct = "/api.shared.catalog.SharedCatalogManagePlus/PublishProduct"
 const OperationSharedCatalogManagePlusReplacePrices = "/api.shared.catalog.SharedCatalogManagePlus/ReplacePrices"
 const OperationSharedCatalogManagePlusSaveCategory = "/api.shared.catalog.SharedCatalogManagePlus/SaveCategory"
 const OperationSharedCatalogManagePlusSaveListing = "/api.shared.catalog.SharedCatalogManagePlus/SaveListing"
 const OperationSharedCatalogManagePlusSaveProductDraft = "/api.shared.catalog.SharedCatalogManagePlus/SaveProductDraft"
+const OperationSharedCatalogManagePlusSaveSubscriptionDraft = "/api.shared.catalog.SharedCatalogManagePlus/SaveSubscriptionDraft"
 const OperationSharedCatalogManagePlusSetCategoryEnabled = "/api.shared.catalog.SharedCatalogManagePlus/SetCategoryEnabled"
 const OperationSharedCatalogManagePlusSetListingEnabled = "/api.shared.catalog.SharedCatalogManagePlus/SetListingEnabled"
 const OperationSharedCatalogManagePlusSetShopEnabled = "/api.shared.catalog.SharedCatalogManagePlus/SetShopEnabled"
@@ -60,6 +62,8 @@ type SharedCatalogManagePlusHTTPServer interface {
 	ListPrices(context.Context, *ListPricesRequest) (*PricePage, error)
 	// ListProductVersions 查看商品版本历史
 	ListProductVersions(context.Context, *ListProductVersionsRequest) (*VersionPage, error)
+	// ListShopSubscriptionPlans 选择获准店铺的可售单位套餐
+	ListShopSubscriptionPlans(context.Context, *ListShopSubscriptionPlansRequest) (*SubscriptionPlanPage, error)
 	// PublishProduct 发布指定商品版本
 	PublishProduct(context.Context, *PublishProductRequest) (*CommandResult, error)
 	// ReplacePrices 替换上架项价格时段
@@ -70,6 +74,8 @@ type SharedCatalogManagePlusHTTPServer interface {
 	SaveListing(context.Context, *SaveListingRequest) (*CommandResult, error)
 	// SaveProductDraft 保存商品和规格草稿
 	SaveProductDraft(context.Context, *SaveProductDraftRequest) (*CommandResult, error)
+	// SaveSubscriptionDraft 保存绑定唯一套餐修订的商品草稿
+	SaveSubscriptionDraft(context.Context, *SaveSubscriptionDraftRequest) (*CommandResult, error)
 	// SetCategoryEnabled 启用或停用类目
 	SetCategoryEnabled(context.Context, *SetCategoryEnabledRequest) (*CommandResult, error)
 	// SetListingEnabled 上架或下架商品规格
@@ -86,6 +92,8 @@ func RegisterSharedCatalogManagePlusHTTPServer(s *http.Server, srv SharedCatalog
 	r.Handle("POST", "/api/shared/catalog/manage/category/save", _SharedCatalogManagePlus_SaveCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/catalog/manage/category/enable", _SharedCatalogManagePlus_SetCategoryEnabled0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/catalog/manage/category/list", _SharedCatalogManagePlus_ListManagedCategories0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/catalog/manage/subscription/plan/list", _SharedCatalogManagePlus_ListShopSubscriptionPlans0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/catalog/manage/subscription/draft/save", _SharedCatalogManagePlus_SaveSubscriptionDraft0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/catalog/manage/product/draft/save", _SharedCatalogManagePlus_SaveProductDraft0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/catalog/manage/product/publish", _SharedCatalogManagePlus_PublishProduct0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/catalog/manage/product/list", _SharedCatalogManagePlus_ListManagedProducts0_HTTP_Handler(srv))
@@ -211,6 +219,44 @@ func _SharedCatalogManagePlus_ListManagedCategories0_HTTP_Handler(srv SharedCata
 			return err
 		}
 		reply := out.(*CategoryPage)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCatalogManagePlus_ListShopSubscriptionPlans0_HTTP_Handler(srv SharedCatalogManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListShopSubscriptionPlansRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCatalogManagePlusListShopSubscriptionPlans)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListShopSubscriptionPlans(ctx, req.(*ListShopSubscriptionPlansRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SubscriptionPlanPage)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCatalogManagePlus_SaveSubscriptionDraft0_HTTP_Handler(srv SharedCatalogManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in SaveSubscriptionDraftRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCatalogManagePlusSaveSubscriptionDraft)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SaveSubscriptionDraft(ctx, req.(*SaveSubscriptionDraftRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CommandResult)
 		return ctx.Result(200, reply)
 	}
 }
@@ -485,6 +531,8 @@ type SharedCatalogManagePlusHTTPClient interface {
 	ListPrices(ctx context.Context, req *ListPricesRequest, opts ...http.CallOption) (rsp *PricePage, err error)
 	// ListProductVersions 查看商品版本历史
 	ListProductVersions(ctx context.Context, req *ListProductVersionsRequest, opts ...http.CallOption) (rsp *VersionPage, err error)
+	// ListShopSubscriptionPlans 选择获准店铺的可售单位套餐
+	ListShopSubscriptionPlans(ctx context.Context, req *ListShopSubscriptionPlansRequest, opts ...http.CallOption) (rsp *SubscriptionPlanPage, err error)
 	// PublishProduct 发布指定商品版本
 	PublishProduct(ctx context.Context, req *PublishProductRequest, opts ...http.CallOption) (rsp *CommandResult, err error)
 	// ReplacePrices 替换上架项价格时段
@@ -495,6 +543,8 @@ type SharedCatalogManagePlusHTTPClient interface {
 	SaveListing(ctx context.Context, req *SaveListingRequest, opts ...http.CallOption) (rsp *CommandResult, err error)
 	// SaveProductDraft 保存商品和规格草稿
 	SaveProductDraft(ctx context.Context, req *SaveProductDraftRequest, opts ...http.CallOption) (rsp *CommandResult, err error)
+	// SaveSubscriptionDraft 保存绑定唯一套餐修订的商品草稿
+	SaveSubscriptionDraft(ctx context.Context, req *SaveSubscriptionDraftRequest, opts ...http.CallOption) (rsp *CommandResult, err error)
 	// SetCategoryEnabled 启用或停用类目
 	SetCategoryEnabled(ctx context.Context, req *SetCategoryEnabledRequest, opts ...http.CallOption) (rsp *CommandResult, err error)
 	// SetListingEnabled 上架或下架商品规格
@@ -709,6 +759,24 @@ func (c *SharedCatalogManagePlusHTTPClientImpl) ListProductVersions(ctx context.
 	return &out, nil
 }
 
+// ListShopSubscriptionPlans 选择获准店铺的可售单位套餐
+func (c *SharedCatalogManagePlusHTTPClientImpl) ListShopSubscriptionPlans(ctx context.Context, in *ListShopSubscriptionPlansRequest, opts ...http.CallOption) (*SubscriptionPlanPage, error) {
+	var out SubscriptionPlanPage
+	pattern := "/api/shared/catalog/manage/subscription/plan/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedCatalogManagePlusListShopSubscriptionPlans),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // PublishProduct 发布指定商品版本
 func (c *SharedCatalogManagePlusHTTPClientImpl) PublishProduct(ctx context.Context, in *PublishProductRequest, opts ...http.CallOption) (*CommandResult, error) {
 	var out CommandResult
@@ -790,6 +858,24 @@ func (c *SharedCatalogManagePlusHTTPClientImpl) SaveProductDraft(ctx context.Con
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedCatalogManagePlusSaveProductDraft),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SaveSubscriptionDraft 保存绑定唯一套餐修订的商品草稿
+func (c *SharedCatalogManagePlusHTTPClientImpl) SaveSubscriptionDraft(ctx context.Context, in *SaveSubscriptionDraftRequest, opts ...http.CallOption) (*CommandResult, error) {
+	var out CommandResult
+	pattern := "/api/shared/catalog/manage/subscription/draft/save"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedCatalogManagePlusSaveSubscriptionDraft),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

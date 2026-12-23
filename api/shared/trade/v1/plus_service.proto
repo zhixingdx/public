@@ -130,4 +130,80 @@ service SharedTradeManagePlus {
   rpc RecheckDay(RecheckDayRequest) returns (CheckView) {
     option (google.api.http) = {post: "/api/shared/trade/manage/seller/check/retry" body: "*"};
   }
+  // 查询可购单位订阅
+  rpc ListSubscriptionOffers(ListSubscriptionOffersRequest) returns (SubscriptionOfferPage) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/subscription/offers/list" body: "*"};
+  }
+  // 试算本单位订阅
+  rpc QuoteSubscription(QuoteSubscriptionRequest) returns (QuoteView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/subscription/quote" body: "*"};
+  }
+  // 查看本人订阅报价
+  rpc GetSubscriptionQuote(GetQuoteRequest) returns (QuoteView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/subscription/quote/detail" body: "*"};
+  }
+  // 确认本单位订阅
+  rpc ConfirmSubscription(ConfirmSubscriptionRequest) returns (OrderView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/subscription/confirm" body: "*"};
+  }
+  // 查询本单位订阅订单
+  rpc ListSubscriptionOrders(ListOrdersRequest) returns (OrderPage) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/subscription/order/list" body: "*"};
+  }
+  // 查看本单位订阅订单
+  rpc GetSubscriptionOrder(OrderKey) returns (OrderView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/subscription/order/detail" body: "*"};
+  }
+  // 发起本单位订阅付款
+  rpc StartSubscriptionPayment(StartPaymentRequest) returns (PaymentAction) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/subscription/payment/start" body: "*"};
+  }
+  // 继续本人订阅付款
+  rpc ResumeSubscriptionPayment(ResumePaymentRequest) returns (PaymentAction) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/subscription/payment/resume" body: "*"};
+  }
+  // 查看本单位订阅付款
+  rpc GetSubscriptionPayment(GetPaymentRequest) returns (PaymentView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/subscription/payment/detail" body: "*"};
+  }
+  // 取消本人订阅订单
+  rpc CancelSubscriptionOrder(CancelOrderRequest) returns (OrderView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/subscription/order/cancel" body: "*"};
+  }
+  // 试算本单位订阅售后
+  rpc PreviewSubscriptionRefund(SubscriptionRefundTerms) returns (SubscriptionRefundPreview) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/subscription/refund/preview" body: "*"};
+  }
+  // 申请本单位订阅售后
+  rpc RequestSubscriptionRefund(SubscriptionRefundRequest) returns (CaseView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/subscription/refund/request" body: "*"};
+  }
+  // 确认订阅退款金额及权益处置
+  rpc ConfirmSubscriptionAdjustment(ConfirmSubscriptionAdjustmentRequest) returns (CaseView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/subscription/refund/confirm" body: "*"};
+  }
+  // 查看本单位订阅售后
+  rpc GetSubscriptionAfterSale(AfterSaleKey) returns (CaseView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/subscription/refund/detail" body: "*"};
+  }
+  // 撤回订阅售后申请
+  rpc WithdrawSubscriptionAfterSale(WithdrawAfterSaleRequest) returns (CaseView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/subscription/refund/withdraw" body: "*"};
+  }
+  // 试算销售订阅售后
+  rpc PreviewSalesSubscriptionRefund(SubscriptionRefundTerms) returns (SubscriptionRefundPreview) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/subscription/seller/preview" body: "*"};
+  }
+  // 凭买方授权代录订阅售后
+  rpc RecordSubscriptionRefund(SubscriptionRefundRequest) returns (CaseView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/subscription/seller/record" body: "*"};
+  }
+  // 业务复核订阅售后
+  rpc ReviewSubscriptionRefund(ReviewAfterSaleRequest) returns (CaseView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/subscription/seller/review" body: "*"};
+  }
+  // 特批订阅退款及补偿
+  rpc ApproveSubscriptionException(ReviewAfterSaleRequest) returns (CaseView) {
+    option (google.api.http) = {post: "/api/shared/trade/manage/subscription/seller/exception" body: "*"};
+  }
 }
