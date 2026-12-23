@@ -25,33 +25,81 @@ var File_base_subscription_v1_plus_portal_service_proto protoreflect.FileDescrip
 
 const file_base_subscription_v1_plus_portal_service_proto_rawDesc = "" +
 	"\n" +
-	".base/subscription/v1/plus_portal_service.proto\x12\x15api.base.subscription\x1a'base/subscription/v1/plus_message.proto\x1a\x1cgoogle/api/annotations.proto2\xda\x03\n" +
+	".base/subscription/v1/plus_portal_service.proto\x12\x15api.base.subscription\x1a'base/subscription/v1/plus_message.proto\x1a\x1cgoogle/api/annotations.proto2\xaa\x0e\n" +
 	"\x1aBaseSubscriptionPortalPlus\x12\xae\x01\n" +
 	"\x11ListResourcePacks\x121.api.base.subscription.ListMyResourcePacksRequest\x1a).api.base.subscription.ResourcePacksReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/base/subscription/portal/term/resourcePacks\x12\x8f\x01\n" +
 	"\vCurrentTerm\x12).api.base.subscription.CurrentTermRequest\x1a!.api.base.subscription.TermStatus\"2\x82\xd3\xe4\x93\x02,\x12*/api/base/subscription/portal/term/current\x12y\n" +
-	"\x13IssueTenantValidity\x121.api.base.subscription.IssueTenantValidityRequest\x1a/.api.base.subscription.IssueTenantValidityReplyB\\\n" +
+	"\x13IssueTenantValidity\x121.api.base.subscription.IssueTenantValidityRequest\x1a/.api.base.subscription.IssueTenantValidityReply\x12o\n" +
+	"\x11ListSellablePlans\x12/.api.base.subscription.ListSellablePlansRequest\x1a).api.base.subscription.SellablePlansReply\x12u\n" +
+	"\x14ResolveSellablePlans\x122.api.base.subscription.ResolveSellablePlansRequest\x1a).api.base.subscription.SellablePlansReply\x12q\n" +
+	"\x12PreviewFulfillment\x120.api.base.subscription.PreviewFulfillmentRequest\x1a).api.base.subscription.FulfillmentPreview\x12n\n" +
+	"\x12ReserveFulfillment\x120.api.base.subscription.ReserveFulfillmentRequest\x1a&.api.base.subscription.PurchaseReceipt\x12k\n" +
+	"\x1aCheckReservationForPayment\x12%.api.base.subscription.ReservationRef\x1a&.api.base.subscription.PurchaseReceipt\x12_\n" +
+	"\x0eGetReservation\x12%.api.base.subscription.ReservationRef\x1a&.api.base.subscription.PurchaseReceipt\x12c\n" +
+	"\x12ReleaseReservation\x12%.api.base.subscription.ReservationRef\x1a&.api.base.subscription.PurchaseReceipt\x12X\n" +
+	"\aFulfill\x12%.api.base.subscription.ReservationRef\x1a&.api.base.subscription.PurchaseReceipt\x12_\n" +
+	"\x0eGetFulfillment\x12%.api.base.subscription.ReservationRef\x1a&.api.base.subscription.PurchaseReceipt\x12e\n" +
+	"\x11PrepareRevocation\x12(.api.base.subscription.RevocationRequest\x1a&.api.base.subscription.PurchaseReceipt\x12d\n" +
+	"\x10CommitRevocation\x12(.api.base.subscription.RevocationRequest\x1a&.api.base.subscription.PurchaseReceipt\x12e\n" +
+	"\x11ReleaseRevocation\x12(.api.base.subscription.RevocationRequest\x1a&.api.base.subscription.PurchaseReceipt\x12a\n" +
+	"\rGetRevocation\x12(.api.base.subscription.RevocationRequest\x1a&.api.base.subscription.PurchaseReceiptB\\\n" +
 	"\x15api.base.subscriptionP\x01ZAgithub.com/zhixingdx/public/api/base/subscription/v1;subscriptionb\x06proto3"
 
 var file_base_subscription_v1_plus_portal_service_proto_goTypes = []any{
-	(*ListMyResourcePacksRequest)(nil), // 0: api.base.subscription.ListMyResourcePacksRequest
-	(*CurrentTermRequest)(nil),         // 1: api.base.subscription.CurrentTermRequest
-	(*IssueTenantValidityRequest)(nil), // 2: api.base.subscription.IssueTenantValidityRequest
-	(*ResourcePacksReply)(nil),         // 3: api.base.subscription.ResourcePacksReply
-	(*TermStatus)(nil),                 // 4: api.base.subscription.TermStatus
-	(*IssueTenantValidityReply)(nil),   // 5: api.base.subscription.IssueTenantValidityReply
+	(*ListMyResourcePacksRequest)(nil),  // 0: api.base.subscription.ListMyResourcePacksRequest
+	(*CurrentTermRequest)(nil),          // 1: api.base.subscription.CurrentTermRequest
+	(*IssueTenantValidityRequest)(nil),  // 2: api.base.subscription.IssueTenantValidityRequest
+	(*ListSellablePlansRequest)(nil),    // 3: api.base.subscription.ListSellablePlansRequest
+	(*ResolveSellablePlansRequest)(nil), // 4: api.base.subscription.ResolveSellablePlansRequest
+	(*PreviewFulfillmentRequest)(nil),   // 5: api.base.subscription.PreviewFulfillmentRequest
+	(*ReserveFulfillmentRequest)(nil),   // 6: api.base.subscription.ReserveFulfillmentRequest
+	(*ReservationRef)(nil),              // 7: api.base.subscription.ReservationRef
+	(*RevocationRequest)(nil),           // 8: api.base.subscription.RevocationRequest
+	(*ResourcePacksReply)(nil),          // 9: api.base.subscription.ResourcePacksReply
+	(*TermStatus)(nil),                  // 10: api.base.subscription.TermStatus
+	(*IssueTenantValidityReply)(nil),    // 11: api.base.subscription.IssueTenantValidityReply
+	(*SellablePlansReply)(nil),          // 12: api.base.subscription.SellablePlansReply
+	(*FulfillmentPreview)(nil),          // 13: api.base.subscription.FulfillmentPreview
+	(*PurchaseReceipt)(nil),             // 14: api.base.subscription.PurchaseReceipt
 }
 var file_base_subscription_v1_plus_portal_service_proto_depIdxs = []int32{
-	0, // 0: api.base.subscription.BaseSubscriptionPortalPlus.ListResourcePacks:input_type -> api.base.subscription.ListMyResourcePacksRequest
-	1, // 1: api.base.subscription.BaseSubscriptionPortalPlus.CurrentTerm:input_type -> api.base.subscription.CurrentTermRequest
-	2, // 2: api.base.subscription.BaseSubscriptionPortalPlus.IssueTenantValidity:input_type -> api.base.subscription.IssueTenantValidityRequest
-	3, // 3: api.base.subscription.BaseSubscriptionPortalPlus.ListResourcePacks:output_type -> api.base.subscription.ResourcePacksReply
-	4, // 4: api.base.subscription.BaseSubscriptionPortalPlus.CurrentTerm:output_type -> api.base.subscription.TermStatus
-	5, // 5: api.base.subscription.BaseSubscriptionPortalPlus.IssueTenantValidity:output_type -> api.base.subscription.IssueTenantValidityReply
-	3, // [3:6] is the sub-list for method output_type
-	0, // [0:3] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	0,  // 0: api.base.subscription.BaseSubscriptionPortalPlus.ListResourcePacks:input_type -> api.base.subscription.ListMyResourcePacksRequest
+	1,  // 1: api.base.subscription.BaseSubscriptionPortalPlus.CurrentTerm:input_type -> api.base.subscription.CurrentTermRequest
+	2,  // 2: api.base.subscription.BaseSubscriptionPortalPlus.IssueTenantValidity:input_type -> api.base.subscription.IssueTenantValidityRequest
+	3,  // 3: api.base.subscription.BaseSubscriptionPortalPlus.ListSellablePlans:input_type -> api.base.subscription.ListSellablePlansRequest
+	4,  // 4: api.base.subscription.BaseSubscriptionPortalPlus.ResolveSellablePlans:input_type -> api.base.subscription.ResolveSellablePlansRequest
+	5,  // 5: api.base.subscription.BaseSubscriptionPortalPlus.PreviewFulfillment:input_type -> api.base.subscription.PreviewFulfillmentRequest
+	6,  // 6: api.base.subscription.BaseSubscriptionPortalPlus.ReserveFulfillment:input_type -> api.base.subscription.ReserveFulfillmentRequest
+	7,  // 7: api.base.subscription.BaseSubscriptionPortalPlus.CheckReservationForPayment:input_type -> api.base.subscription.ReservationRef
+	7,  // 8: api.base.subscription.BaseSubscriptionPortalPlus.GetReservation:input_type -> api.base.subscription.ReservationRef
+	7,  // 9: api.base.subscription.BaseSubscriptionPortalPlus.ReleaseReservation:input_type -> api.base.subscription.ReservationRef
+	7,  // 10: api.base.subscription.BaseSubscriptionPortalPlus.Fulfill:input_type -> api.base.subscription.ReservationRef
+	7,  // 11: api.base.subscription.BaseSubscriptionPortalPlus.GetFulfillment:input_type -> api.base.subscription.ReservationRef
+	8,  // 12: api.base.subscription.BaseSubscriptionPortalPlus.PrepareRevocation:input_type -> api.base.subscription.RevocationRequest
+	8,  // 13: api.base.subscription.BaseSubscriptionPortalPlus.CommitRevocation:input_type -> api.base.subscription.RevocationRequest
+	8,  // 14: api.base.subscription.BaseSubscriptionPortalPlus.ReleaseRevocation:input_type -> api.base.subscription.RevocationRequest
+	8,  // 15: api.base.subscription.BaseSubscriptionPortalPlus.GetRevocation:input_type -> api.base.subscription.RevocationRequest
+	9,  // 16: api.base.subscription.BaseSubscriptionPortalPlus.ListResourcePacks:output_type -> api.base.subscription.ResourcePacksReply
+	10, // 17: api.base.subscription.BaseSubscriptionPortalPlus.CurrentTerm:output_type -> api.base.subscription.TermStatus
+	11, // 18: api.base.subscription.BaseSubscriptionPortalPlus.IssueTenantValidity:output_type -> api.base.subscription.IssueTenantValidityReply
+	12, // 19: api.base.subscription.BaseSubscriptionPortalPlus.ListSellablePlans:output_type -> api.base.subscription.SellablePlansReply
+	12, // 20: api.base.subscription.BaseSubscriptionPortalPlus.ResolveSellablePlans:output_type -> api.base.subscription.SellablePlansReply
+	13, // 21: api.base.subscription.BaseSubscriptionPortalPlus.PreviewFulfillment:output_type -> api.base.subscription.FulfillmentPreview
+	14, // 22: api.base.subscription.BaseSubscriptionPortalPlus.ReserveFulfillment:output_type -> api.base.subscription.PurchaseReceipt
+	14, // 23: api.base.subscription.BaseSubscriptionPortalPlus.CheckReservationForPayment:output_type -> api.base.subscription.PurchaseReceipt
+	14, // 24: api.base.subscription.BaseSubscriptionPortalPlus.GetReservation:output_type -> api.base.subscription.PurchaseReceipt
+	14, // 25: api.base.subscription.BaseSubscriptionPortalPlus.ReleaseReservation:output_type -> api.base.subscription.PurchaseReceipt
+	14, // 26: api.base.subscription.BaseSubscriptionPortalPlus.Fulfill:output_type -> api.base.subscription.PurchaseReceipt
+	14, // 27: api.base.subscription.BaseSubscriptionPortalPlus.GetFulfillment:output_type -> api.base.subscription.PurchaseReceipt
+	14, // 28: api.base.subscription.BaseSubscriptionPortalPlus.PrepareRevocation:output_type -> api.base.subscription.PurchaseReceipt
+	14, // 29: api.base.subscription.BaseSubscriptionPortalPlus.CommitRevocation:output_type -> api.base.subscription.PurchaseReceipt
+	14, // 30: api.base.subscription.BaseSubscriptionPortalPlus.ReleaseRevocation:output_type -> api.base.subscription.PurchaseReceipt
+	14, // 31: api.base.subscription.BaseSubscriptionPortalPlus.GetRevocation:output_type -> api.base.subscription.PurchaseReceipt
+	16, // [16:32] is the sub-list for method output_type
+	0,  // [0:16] is the sub-list for method input_type
+	0,  // [0:0] is the sub-list for extension type_name
+	0,  // [0:0] is the sub-list for extension extendee
+	0,  // [0:0] is the sub-list for field type_name
 }
 
 func init() { file_base_subscription_v1_plus_portal_service_proto_init() }

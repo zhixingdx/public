@@ -72,6 +72,9 @@ message TermStatus {
   bool official = 15;
   map<string, string> planNameI18n = 16;
   map<string, string> publicNoteI18n = 17;
+  // 平台维护使用。付费段不可直接改约，未决时仅允许独立资源赠送，不暴露原订单来源。
+  bool purchased = 18;
+  bool purchasePending = 19;
 }
 
 message ChangeTermRequest {
@@ -153,6 +156,9 @@ message TermSummary {
   bool official = 15;
   map<string, string> planNameI18n = 16;
   map<string, string> publicNoteI18n = 17;
+  // 平台维护使用。付费段不可直接改约，未决时仅允许独立资源赠送，不暴露原订单来源。
+  bool purchased = 18;
+  bool purchasePending = 19;
 }
 
 message TermsReply {
@@ -306,4 +312,131 @@ message ResourcePackSummariesReply {
   int32 pageSize = 3;
   int64 count = 4;
   int32 totalPages = 5;
+}
+
+// 只允许平台员工通过独立权限切换销售资格，关闭同样需要预期修订。
+message SetPlanSellableRequest {
+  string planID = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  int64 expectedRevision = 2 [(buf.validate.field).int64.gt = 0];
+  optional bool sellable = 3 [(buf.validate.field).required = true];
+  string reason = 4 [(buf.validate.field).string = {min_len:1,max_len:511}];
+}
+
+message SellablePlanRef {
+  string planID = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  int64 planRevision = 2 [(buf.validate.field).int64.gt = 0];
+}
+
+// 店铺只能取得当前修订的公开说明和规范化权益摘要，不含平台备注或额度明细。
+message SellablePlan {
+  string planID = 1;
+  int64 planRevision = 2;
+  string code = 3;
+  string name = 4;
+  map<string,string> nameI18n = 5;
+  string durationUnit = 6;
+  int32 durationCount = 7;
+  string benefitDigest = 8;
+  bool sellable = 9;
+}
+
+message ListSellablePlansRequest {
+  string sellerTenantID = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string shopID = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string realm = 3 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{1,30}$"];
+  string name = 4 [(buf.validate.field).string.max_len = 127];
+  int32 page = 5 [(buf.validate.field).int32 = {gte:0,lte:10000}];
+  int32 pageSize = 6 [(buf.validate.field).int32 = {gte:0,lte:50}];
+}
+
+message ResolveSellablePlansRequest {
+  string sellerTenantID = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string shopID = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string realm = 3 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{1,30}$"];
+  repeated SellablePlanRef plans = 4 [(buf.validate.field).repeated = {min_items:1,max_items:50}];
+}
+
+message SellablePlansReply {
+  repeated SellablePlan data = 1;
+  int64 count = 2;
+  int32 page = 3;
+  int32 pageSize = 4;
+}
+
+// 预览无来源键，确认起固定为交易按项目、原卖方及订单行计算的 SHA256 小写十六进制。
+message PurchaseScope {
+  string sourceKey = 1 [(buf.validate.field).string.pattern = "^([0-9a-f]{64})?$"];
+  string sellerTenantID = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string shopID = 3 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string realm = 4 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{1,30}$"];
+  string buyerTenantID = 5 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+}
+
+message PreviewFulfillmentRequest {
+  PurchaseScope scope = 1 [(buf.validate.field).required = true];
+  string planID = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  int64 planRevision = 3 [(buf.validate.field).int64.gt = 0];
+  string benefitDigest = 4 [(buf.validate.field).string.pattern = "^[0-9a-f]{64}$"];
+  // open 首购或自然到期重开，renew 同版同周期续一期。预览可省略。
+  string intent = 5 [(buf.validate.field).string = {in:["","open","renew"]}];
+}
+
+// 跨期不会自动增加账户修订，空时段和无下期也必须参与核对。
+message TermCondition {
+  int64 revision = 1;
+  string state = 2;
+  string termID = 3;
+  int64 endExclusive = 4;
+  string nextTermID = 5;
+  int64 nextStart = 6;
+  int64 nextEndExclusive = 7;
+}
+
+message FulfillmentPreview {
+  TermCondition expected = 1;
+  string intent = 2;
+  int64 start = 3;
+  int64 endExclusive = 4;
+}
+
+message ReserveFulfillmentRequest {
+  PreviewFulfillmentRequest purchase = 1 [(buf.validate.field).required = true];
+  TermCondition expected = 2 [(buf.validate.field).required = true];
+  int64 payUntil = 3 [(buf.validate.field).int64.gt = 0];
+  string operatorID = 4 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+}
+
+// 只有交易查证与释放未付款预留可在响应丢失时省略 reservationID。
+message ReservationRef {
+  PurchaseScope scope = 1 [(buf.validate.field).required = true];
+  string reservationID = 2 [(buf.validate.field).string.max_bytes = 15];
+  string benefitDigest = 3 [(buf.validate.field).string.pattern = "^[0-9a-f]{64}$"];
+}
+
+// 退订只引用原时段。未交付时 termID 和 stopAt 留空，已准备后提交或解冻必须核对 freezeID。
+message RevocationRequest {
+  ReservationRef ref = 1 [(buf.validate.field).required = true];
+  string afterSaleID = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string termID = 3 [(buf.validate.field).string.max_bytes = 15];
+  int64 expectedRevision = 4 [(buf.validate.field).int64.gte = 0];
+  int64 stopAt = 5 [(buf.validate.field).int64.gte = 0];
+  string freezeID = 6 [(buf.validate.field).string.max_bytes = 15];
+}
+
+// 查询原来源同时返回初次交付回执与当前处置，查询退订则返回对应售后号的处置。
+message PurchaseReceipt {
+  ReservationRef ref = 1;
+  // reserved / released / fulfilled / frozen / revoked
+  string state = 2;
+  int64 revision = 3;
+  int64 payUntil = 4;
+  string receiptID = 5;
+  string termID = 6;
+  int64 start = 7;
+  int64 endExclusive = 8;
+  string afterSaleID = 9;
+  string freezeID = 10;
+  // prepared / committed / released
+  string revocationState = 11;
+  int64 stopAt = 12;
 }

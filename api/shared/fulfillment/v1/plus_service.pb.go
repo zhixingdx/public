@@ -24,25 +24,45 @@ var File_shared_fulfillment_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_shared_fulfillment_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"(shared/fulfillment/v1/plus_service.proto\x12\x16api.shared.fulfillment\x1a(shared/fulfillment/v1/plus_message.proto2\xd2\x01\n" +
+	"(shared/fulfillment/v1/plus_service.proto\x12\x16api.shared.fulfillment\x1a(shared/fulfillment/v1/plus_message.proto2\x94\a\n" +
 	"\x1bSharedFulfillmentManagePlus\x12W\n" +
 	"\aExecute\x12&.api.shared.fulfillment.ExecuteRequest\x1a$.api.shared.fulfillment.ExecuteReply\x12Z\n" +
-	"\bGetTasks\x12'.api.shared.fulfillment.GetTasksRequest\x1a%.api.shared.fulfillment.GetTasksReplyB]\n" +
+	"\bGetTasks\x12'.api.shared.fulfillment.GetTasksRequest\x1a%.api.shared.fulfillment.GetTasksReply\x12n\n" +
+	"\x14DispatchSubscription\x12+.api.shared.fulfillment.SubscriptionRequest\x1a).api.shared.fulfillment.SubscriptionReply\x12q\n" +
+	"\x17GetSubscriptionDelivery\x12+.api.shared.fulfillment.SubscriptionRequest\x1a).api.shared.fulfillment.SubscriptionReply\x12w\n" +
+	"\x1dPrepareSubscriptionRevocation\x12+.api.shared.fulfillment.SubscriptionRequest\x1a).api.shared.fulfillment.SubscriptionReply\x12v\n" +
+	"\x1cCommitSubscriptionRevocation\x12+.api.shared.fulfillment.SubscriptionRequest\x1a).api.shared.fulfillment.SubscriptionReply\x12w\n" +
+	"\x1dReleaseSubscriptionRevocation\x12+.api.shared.fulfillment.SubscriptionRequest\x1a).api.shared.fulfillment.SubscriptionReply\x12s\n" +
+	"\x19GetSubscriptionRevocation\x12+.api.shared.fulfillment.SubscriptionRequest\x1a).api.shared.fulfillment.SubscriptionReplyB]\n" +
 	"\x16api.shared.fulfillmentP\x01ZAgithub.com/zhixingdx/public/api/shared/fulfillment/v1;fulfillmentb\x06proto3"
 
 var file_shared_fulfillment_v1_plus_service_proto_goTypes = []any{
-	(*ExecuteRequest)(nil),  // 0: api.shared.fulfillment.ExecuteRequest
-	(*GetTasksRequest)(nil), // 1: api.shared.fulfillment.GetTasksRequest
-	(*ExecuteReply)(nil),    // 2: api.shared.fulfillment.ExecuteReply
-	(*GetTasksReply)(nil),   // 3: api.shared.fulfillment.GetTasksReply
+	(*ExecuteRequest)(nil),      // 0: api.shared.fulfillment.ExecuteRequest
+	(*GetTasksRequest)(nil),     // 1: api.shared.fulfillment.GetTasksRequest
+	(*SubscriptionRequest)(nil), // 2: api.shared.fulfillment.SubscriptionRequest
+	(*ExecuteReply)(nil),        // 3: api.shared.fulfillment.ExecuteReply
+	(*GetTasksReply)(nil),       // 4: api.shared.fulfillment.GetTasksReply
+	(*SubscriptionReply)(nil),   // 5: api.shared.fulfillment.SubscriptionReply
 }
 var file_shared_fulfillment_v1_plus_service_proto_depIdxs = []int32{
 	0, // 0: api.shared.fulfillment.SharedFulfillmentManagePlus.Execute:input_type -> api.shared.fulfillment.ExecuteRequest
 	1, // 1: api.shared.fulfillment.SharedFulfillmentManagePlus.GetTasks:input_type -> api.shared.fulfillment.GetTasksRequest
-	2, // 2: api.shared.fulfillment.SharedFulfillmentManagePlus.Execute:output_type -> api.shared.fulfillment.ExecuteReply
-	3, // 3: api.shared.fulfillment.SharedFulfillmentManagePlus.GetTasks:output_type -> api.shared.fulfillment.GetTasksReply
-	2, // [2:4] is the sub-list for method output_type
-	0, // [0:2] is the sub-list for method input_type
+	2, // 2: api.shared.fulfillment.SharedFulfillmentManagePlus.DispatchSubscription:input_type -> api.shared.fulfillment.SubscriptionRequest
+	2, // 3: api.shared.fulfillment.SharedFulfillmentManagePlus.GetSubscriptionDelivery:input_type -> api.shared.fulfillment.SubscriptionRequest
+	2, // 4: api.shared.fulfillment.SharedFulfillmentManagePlus.PrepareSubscriptionRevocation:input_type -> api.shared.fulfillment.SubscriptionRequest
+	2, // 5: api.shared.fulfillment.SharedFulfillmentManagePlus.CommitSubscriptionRevocation:input_type -> api.shared.fulfillment.SubscriptionRequest
+	2, // 6: api.shared.fulfillment.SharedFulfillmentManagePlus.ReleaseSubscriptionRevocation:input_type -> api.shared.fulfillment.SubscriptionRequest
+	2, // 7: api.shared.fulfillment.SharedFulfillmentManagePlus.GetSubscriptionRevocation:input_type -> api.shared.fulfillment.SubscriptionRequest
+	3, // 8: api.shared.fulfillment.SharedFulfillmentManagePlus.Execute:output_type -> api.shared.fulfillment.ExecuteReply
+	4, // 9: api.shared.fulfillment.SharedFulfillmentManagePlus.GetTasks:output_type -> api.shared.fulfillment.GetTasksReply
+	5, // 10: api.shared.fulfillment.SharedFulfillmentManagePlus.DispatchSubscription:output_type -> api.shared.fulfillment.SubscriptionReply
+	5, // 11: api.shared.fulfillment.SharedFulfillmentManagePlus.GetSubscriptionDelivery:output_type -> api.shared.fulfillment.SubscriptionReply
+	5, // 12: api.shared.fulfillment.SharedFulfillmentManagePlus.PrepareSubscriptionRevocation:output_type -> api.shared.fulfillment.SubscriptionReply
+	5, // 13: api.shared.fulfillment.SharedFulfillmentManagePlus.CommitSubscriptionRevocation:output_type -> api.shared.fulfillment.SubscriptionReply
+	5, // 14: api.shared.fulfillment.SharedFulfillmentManagePlus.ReleaseSubscriptionRevocation:output_type -> api.shared.fulfillment.SubscriptionReply
+	5, // 15: api.shared.fulfillment.SharedFulfillmentManagePlus.GetSubscriptionRevocation:output_type -> api.shared.fulfillment.SubscriptionReply
+	8, // [8:16] is the sub-list for method output_type
+	0, // [0:8] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name

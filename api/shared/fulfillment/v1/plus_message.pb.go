@@ -647,6 +647,413 @@ func (x *GetTasksReply) GetData() []*TaskView {
 	return nil
 }
 
+// 交易从采纳实收的原单生成。派单、查证、退订始终核对整个绑定。
+type SubscriptionBinding struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	LineID              string                 `protobuf:"bytes,1,opt,name=lineID,proto3" json:"lineID,omitempty"`
+	ShopID              string                 `protobuf:"bytes,2,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	SourceKey           string                 `protobuf:"bytes,3,opt,name=sourceKey,proto3" json:"sourceKey,omitempty"`
+	ReservationID       string                 `protobuf:"bytes,4,opt,name=reservationID,proto3" json:"reservationID,omitempty"`
+	BenefitDigest       string                 `protobuf:"bytes,5,opt,name=benefitDigest,proto3" json:"benefitDigest,omitempty"`
+	AcceptedAttemptID   string                 `protobuf:"bytes,6,opt,name=acceptedAttemptID,proto3" json:"acceptedAttemptID,omitempty"`
+	ReservationRevision int64                  `protobuf:"varint,7,opt,name=reservationRevision,proto3" json:"reservationRevision,omitempty"`
+	Batch               int32                  `protobuf:"varint,8,opt,name=batch,proto3" json:"batch,omitempty"`
+	Quantity            int32                  `protobuf:"varint,9,opt,name=quantity,proto3" json:"quantity,omitempty"`
+	Kind                string                 `protobuf:"bytes,10,opt,name=kind,proto3" json:"kind,omitempty"`
+	// 原付款尝试经渠道查实的支付成功时间，Unix 秒。
+	PaidAt        int64 `protobuf:"varint,11,opt,name=paidAt,proto3" json:"paidAt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SubscriptionBinding) Reset() {
+	*x = SubscriptionBinding{}
+	mi := &file_shared_fulfillment_v1_plus_message_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SubscriptionBinding) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SubscriptionBinding) ProtoMessage() {}
+
+func (x *SubscriptionBinding) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_fulfillment_v1_plus_message_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SubscriptionBinding.ProtoReflect.Descriptor instead.
+func (*SubscriptionBinding) Descriptor() ([]byte, []int) {
+	return file_shared_fulfillment_v1_plus_message_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *SubscriptionBinding) GetLineID() string {
+	if x != nil {
+		return x.LineID
+	}
+	return ""
+}
+
+func (x *SubscriptionBinding) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *SubscriptionBinding) GetSourceKey() string {
+	if x != nil {
+		return x.SourceKey
+	}
+	return ""
+}
+
+func (x *SubscriptionBinding) GetReservationID() string {
+	if x != nil {
+		return x.ReservationID
+	}
+	return ""
+}
+
+func (x *SubscriptionBinding) GetBenefitDigest() string {
+	if x != nil {
+		return x.BenefitDigest
+	}
+	return ""
+}
+
+func (x *SubscriptionBinding) GetAcceptedAttemptID() string {
+	if x != nil {
+		return x.AcceptedAttemptID
+	}
+	return ""
+}
+
+func (x *SubscriptionBinding) GetReservationRevision() int64 {
+	if x != nil {
+		return x.ReservationRevision
+	}
+	return 0
+}
+
+func (x *SubscriptionBinding) GetBatch() int32 {
+	if x != nil {
+		return x.Batch
+	}
+	return 0
+}
+
+func (x *SubscriptionBinding) GetQuantity() int32 {
+	if x != nil {
+		return x.Quantity
+	}
+	return 0
+}
+
+func (x *SubscriptionBinding) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *SubscriptionBinding) GetPaidAt() int64 {
+	if x != nil {
+		return x.PaidAt
+	}
+	return 0
+}
+
+// 方法名固定动作。命令号标识一次写入，查询不传命令号。
+type SubscriptionRequest struct {
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	Scope       *OrderScope            `protobuf:"bytes,1,opt,name=scope,proto3" json:"scope,omitempty"`
+	Binding     *SubscriptionBinding   `protobuf:"bytes,2,opt,name=binding,proto3" json:"binding,omitempty"`
+	CommandID   string                 `protobuf:"bytes,3,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	AfterSaleID string                 `protobuf:"bytes,4,opt,name=afterSaleID,proto3" json:"afterSaleID,omitempty"`
+	// 已交付退订须匹配原时段和约定停止秒。未交付时均留空。
+	SubscriptionID string `protobuf:"bytes,5,opt,name=subscriptionID,proto3" json:"subscriptionID,omitempty"`
+	StopAt         int64  `protobuf:"varint,6,opt,name=stopAt,proto3" json:"stopAt,omitempty"`
+	// 提交退订须匹配已核实的冻结回执。
+	FreezeReceiptID string `protobuf:"bytes,7,opt,name=freezeReceiptID,proto3" json:"freezeReceiptID,omitempty"`
+	// 退订准备时可指定履约与权益预期修订。派单未到可为零。
+	ExpectedRevision        int64 `protobuf:"varint,8,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	ExpectedAccountRevision int64 `protobuf:"varint,9,opt,name=expectedAccountRevision,proto3" json:"expectedAccountRevision,omitempty"`
+	unknownFields           protoimpl.UnknownFields
+	sizeCache               protoimpl.SizeCache
+}
+
+func (x *SubscriptionRequest) Reset() {
+	*x = SubscriptionRequest{}
+	mi := &file_shared_fulfillment_v1_plus_message_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SubscriptionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SubscriptionRequest) ProtoMessage() {}
+
+func (x *SubscriptionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_fulfillment_v1_plus_message_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SubscriptionRequest.ProtoReflect.Descriptor instead.
+func (*SubscriptionRequest) Descriptor() ([]byte, []int) {
+	return file_shared_fulfillment_v1_plus_message_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *SubscriptionRequest) GetScope() *OrderScope {
+	if x != nil {
+		return x.Scope
+	}
+	return nil
+}
+
+func (x *SubscriptionRequest) GetBinding() *SubscriptionBinding {
+	if x != nil {
+		return x.Binding
+	}
+	return nil
+}
+
+func (x *SubscriptionRequest) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *SubscriptionRequest) GetAfterSaleID() string {
+	if x != nil {
+		return x.AfterSaleID
+	}
+	return ""
+}
+
+func (x *SubscriptionRequest) GetSubscriptionID() string {
+	if x != nil {
+		return x.SubscriptionID
+	}
+	return ""
+}
+
+func (x *SubscriptionRequest) GetStopAt() int64 {
+	if x != nil {
+		return x.StopAt
+	}
+	return 0
+}
+
+func (x *SubscriptionRequest) GetFreezeReceiptID() string {
+	if x != nil {
+		return x.FreezeReceiptID
+	}
+	return ""
+}
+
+func (x *SubscriptionRequest) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *SubscriptionRequest) GetExpectedAccountRevision() int64 {
+	if x != nil {
+		return x.ExpectedAccountRevision
+	}
+	return 0
+}
+
+// 命令响应仅是本地受理时的快照。查询原来源才能查证最新权益与退订决议。
+type SubscriptionReply struct {
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	Scope       *OrderScope            `protobuf:"bytes,1,opt,name=scope,proto3" json:"scope,omitempty"`
+	Binding     *SubscriptionBinding   `protobuf:"bytes,2,opt,name=binding,proto3" json:"binding,omitempty"`
+	CommandID   string                 `protobuf:"bytes,3,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	AfterSaleID string                 `protobuf:"bytes,4,opt,name=afterSaleID,proto3" json:"afterSaleID,omitempty"`
+	DeliveryID  string                 `protobuf:"bytes,5,opt,name=deliveryID,proto3" json:"deliveryID,omitempty"`
+	Revision    int64                  `protobuf:"varint,6,opt,name=revision,proto3" json:"revision,omitempty"`
+	// waiting 等待原派单、queued 待交付、delivered 已兑现、frozen 已冻结、revoked 已撤销。
+	State string `protobuf:"bytes,7,opt,name=state,proto3" json:"state,omitempty"`
+	// 从未受理真实派单的售后占位不会因解冻自动获得履约授权。
+	Authorized     bool   `protobuf:"varint,8,opt,name=authorized,proto3" json:"authorized,omitempty"`
+	ReceiptID      string `protobuf:"bytes,9,opt,name=receiptID,proto3" json:"receiptID,omitempty"`
+	SubscriptionID string `protobuf:"bytes,10,opt,name=subscriptionID,proto3" json:"subscriptionID,omitempty"`
+	StartAt        int64  `protobuf:"varint,11,opt,name=startAt,proto3" json:"startAt,omitempty"`
+	// 原时段排他结束秒。
+	EndAt int64 `protobuf:"varint,12,opt,name=endAt,proto3" json:"endAt,omitempty"`
+	// preparing、prepared、conflict、committing、committed、releasing 或 released。
+	RevocationState string `protobuf:"bytes,13,opt,name=revocationState,proto3" json:"revocationState,omitempty"`
+	FreezeReceiptID string `protobuf:"bytes,14,opt,name=freezeReceiptID,proto3" json:"freezeReceiptID,omitempty"`
+	StopAt          int64  `protobuf:"varint,15,opt,name=stopAt,proto3" json:"stopAt,omitempty"`
+	AccountRevision int64  `protobuf:"varint,16,opt,name=accountRevision,proto3" json:"accountRevision,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *SubscriptionReply) Reset() {
+	*x = SubscriptionReply{}
+	mi := &file_shared_fulfillment_v1_plus_message_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SubscriptionReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SubscriptionReply) ProtoMessage() {}
+
+func (x *SubscriptionReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_fulfillment_v1_plus_message_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SubscriptionReply.ProtoReflect.Descriptor instead.
+func (*SubscriptionReply) Descriptor() ([]byte, []int) {
+	return file_shared_fulfillment_v1_plus_message_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *SubscriptionReply) GetScope() *OrderScope {
+	if x != nil {
+		return x.Scope
+	}
+	return nil
+}
+
+func (x *SubscriptionReply) GetBinding() *SubscriptionBinding {
+	if x != nil {
+		return x.Binding
+	}
+	return nil
+}
+
+func (x *SubscriptionReply) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
+}
+
+func (x *SubscriptionReply) GetAfterSaleID() string {
+	if x != nil {
+		return x.AfterSaleID
+	}
+	return ""
+}
+
+func (x *SubscriptionReply) GetDeliveryID() string {
+	if x != nil {
+		return x.DeliveryID
+	}
+	return ""
+}
+
+func (x *SubscriptionReply) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *SubscriptionReply) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *SubscriptionReply) GetAuthorized() bool {
+	if x != nil {
+		return x.Authorized
+	}
+	return false
+}
+
+func (x *SubscriptionReply) GetReceiptID() string {
+	if x != nil {
+		return x.ReceiptID
+	}
+	return ""
+}
+
+func (x *SubscriptionReply) GetSubscriptionID() string {
+	if x != nil {
+		return x.SubscriptionID
+	}
+	return ""
+}
+
+func (x *SubscriptionReply) GetStartAt() int64 {
+	if x != nil {
+		return x.StartAt
+	}
+	return 0
+}
+
+func (x *SubscriptionReply) GetEndAt() int64 {
+	if x != nil {
+		return x.EndAt
+	}
+	return 0
+}
+
+func (x *SubscriptionReply) GetRevocationState() string {
+	if x != nil {
+		return x.RevocationState
+	}
+	return ""
+}
+
+func (x *SubscriptionReply) GetFreezeReceiptID() string {
+	if x != nil {
+		return x.FreezeReceiptID
+	}
+	return ""
+}
+
+func (x *SubscriptionReply) GetStopAt() int64 {
+	if x != nil {
+		return x.StopAt
+	}
+	return 0
+}
+
+func (x *SubscriptionReply) GetAccountRevision() int64 {
+	if x != nil {
+		return x.AccountRevision
+	}
+	return 0
+}
+
 var File_shared_fulfillment_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_fulfillment_v1_plus_message_proto_rawDesc = "" +
@@ -716,7 +1123,53 @@ const file_shared_fulfillment_v1_plus_message_proto_rawDesc = "" +
 	"\alineIDs\x18\x02 \x03(\tB'\xbaH$\x92\x01!\b\x01\x102\x18\x01\"\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\alineIDs\"\x7f\n" +
 	"\rGetTasksReply\x128\n" +
 	"\x05scope\x18\x01 \x01(\v2\".api.shared.fulfillment.OrderScopeR\x05scope\x124\n" +
-	"\x04data\x18\x02 \x03(\v2 .api.shared.fulfillment.TaskViewR\x04dataB]\n" +
+	"\x04data\x18\x02 \x03(\v2 .api.shared.fulfillment.TaskViewR\x04data\"\xd3\x04\n" +
+	"\x13SubscriptionBinding\x124\n" +
+	"\x06lineID\x18\x01 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\x06lineID\x124\n" +
+	"\x06shopID\x18\x02 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\x06shopID\x123\n" +
+	"\tsourceKey\x18\x03 \x01(\tB\x15\xbaH\x12r\x102\x0e^[0-9a-f]{64}$R\tsourceKey\x12B\n" +
+	"\rreservationID\x18\x04 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\rreservationID\x12;\n" +
+	"\rbenefitDigest\x18\x05 \x01(\tB\x15\xbaH\x12r\x102\x0e^[0-9a-f]{64}$R\rbenefitDigest\x12J\n" +
+	"\x11acceptedAttemptID\x18\x06 \x01(\tB\x1c\xbaH\x19r\x172\x15^[A-Za-z0-9_-]{1,15}$R\x11acceptedAttemptID\x129\n" +
+	"\x13reservationRevision\x18\a \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x13reservationRevision\x12\x1d\n" +
+	"\x05batch\x18\b \x01(\x05B\a\xbaH\x04\x1a\x02\b\x01R\x05batch\x12#\n" +
+	"\bquantity\x18\t \x01(\x05B\a\xbaH\x04\x1a\x02\b\x01R\bquantity\x12.\n" +
+	"\x04kind\x18\n" +
+	" \x01(\tB\x1a\xbaH\x17r\x15\n" +
+	"\x13tenant_subscriptionR\x04kind\x12\x1f\n" +
+	"\x06paidAt\x18\v \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x06paidAt\"\xf5\x03\n" +
+	"\x13SubscriptionRequest\x12@\n" +
+	"\x05scope\x18\x01 \x01(\v2\".api.shared.fulfillment.OrderScopeB\x06\xbaH\x03\xc8\x01\x01R\x05scope\x12M\n" +
+	"\abinding\x18\x02 \x01(\v2+.api.shared.fulfillment.SubscriptionBindingB\x06\xbaH\x03\xc8\x01\x01R\abinding\x12%\n" +
+	"\tcommandID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tcommandID\x12)\n" +
+	"\vafterSaleID\x18\x04 \x01(\tB\a\xbaH\x04r\x02(\x0fR\vafterSaleID\x12/\n" +
+	"\x0esubscriptionID\x18\x05 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x0esubscriptionID\x12\x1f\n" +
+	"\x06stopAt\x18\x06 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x06stopAt\x121\n" +
+	"\x0ffreezeReceiptID\x18\a \x01(\tB\a\xbaH\x04r\x02(\x0fR\x0ffreezeReceiptID\x123\n" +
+	"\x10expectedRevision\x18\b \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x10expectedRevision\x12A\n" +
+	"\x17expectedAccountRevision\x18\t \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x17expectedAccountRevision\"\xd2\x04\n" +
+	"\x11SubscriptionReply\x128\n" +
+	"\x05scope\x18\x01 \x01(\v2\".api.shared.fulfillment.OrderScopeR\x05scope\x12E\n" +
+	"\abinding\x18\x02 \x01(\v2+.api.shared.fulfillment.SubscriptionBindingR\abinding\x12\x1c\n" +
+	"\tcommandID\x18\x03 \x01(\tR\tcommandID\x12 \n" +
+	"\vafterSaleID\x18\x04 \x01(\tR\vafterSaleID\x12\x1e\n" +
+	"\n" +
+	"deliveryID\x18\x05 \x01(\tR\n" +
+	"deliveryID\x12\x1a\n" +
+	"\brevision\x18\x06 \x01(\x03R\brevision\x12\x14\n" +
+	"\x05state\x18\a \x01(\tR\x05state\x12\x1e\n" +
+	"\n" +
+	"authorized\x18\b \x01(\bR\n" +
+	"authorized\x12\x1c\n" +
+	"\treceiptID\x18\t \x01(\tR\treceiptID\x12&\n" +
+	"\x0esubscriptionID\x18\n" +
+	" \x01(\tR\x0esubscriptionID\x12\x18\n" +
+	"\astartAt\x18\v \x01(\x03R\astartAt\x12\x14\n" +
+	"\x05endAt\x18\f \x01(\x03R\x05endAt\x12(\n" +
+	"\x0frevocationState\x18\r \x01(\tR\x0frevocationState\x12(\n" +
+	"\x0ffreezeReceiptID\x18\x0e \x01(\tR\x0ffreezeReceiptID\x12\x16\n" +
+	"\x06stopAt\x18\x0f \x01(\x03R\x06stopAt\x12(\n" +
+	"\x0faccountRevision\x18\x10 \x01(\x03R\x0faccountRevisionB]\n" +
 	"\x16api.shared.fulfillmentP\x01ZAgithub.com/zhixingdx/public/api/shared/fulfillment/v1;fulfillmentb\x06proto3"
 
 var (
@@ -731,29 +1184,36 @@ func file_shared_fulfillment_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_fulfillment_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_fulfillment_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
+var file_shared_fulfillment_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
 var file_shared_fulfillment_v1_plus_message_proto_goTypes = []any{
-	(*OrderScope)(nil),      // 0: api.shared.fulfillment.OrderScope
-	(*TaskLine)(nil),        // 1: api.shared.fulfillment.TaskLine
-	(*ExecuteRequest)(nil),  // 2: api.shared.fulfillment.ExecuteRequest
-	(*TaskView)(nil),        // 3: api.shared.fulfillment.TaskView
-	(*ExecuteReply)(nil),    // 4: api.shared.fulfillment.ExecuteReply
-	(*GetTasksRequest)(nil), // 5: api.shared.fulfillment.GetTasksRequest
-	(*GetTasksReply)(nil),   // 6: api.shared.fulfillment.GetTasksReply
+	(*OrderScope)(nil),          // 0: api.shared.fulfillment.OrderScope
+	(*TaskLine)(nil),            // 1: api.shared.fulfillment.TaskLine
+	(*ExecuteRequest)(nil),      // 2: api.shared.fulfillment.ExecuteRequest
+	(*TaskView)(nil),            // 3: api.shared.fulfillment.TaskView
+	(*ExecuteReply)(nil),        // 4: api.shared.fulfillment.ExecuteReply
+	(*GetTasksRequest)(nil),     // 5: api.shared.fulfillment.GetTasksRequest
+	(*GetTasksReply)(nil),       // 6: api.shared.fulfillment.GetTasksReply
+	(*SubscriptionBinding)(nil), // 7: api.shared.fulfillment.SubscriptionBinding
+	(*SubscriptionRequest)(nil), // 8: api.shared.fulfillment.SubscriptionRequest
+	(*SubscriptionReply)(nil),   // 9: api.shared.fulfillment.SubscriptionReply
 }
 var file_shared_fulfillment_v1_plus_message_proto_depIdxs = []int32{
-	0, // 0: api.shared.fulfillment.ExecuteRequest.scope:type_name -> api.shared.fulfillment.OrderScope
-	1, // 1: api.shared.fulfillment.ExecuteRequest.lines:type_name -> api.shared.fulfillment.TaskLine
-	0, // 2: api.shared.fulfillment.ExecuteReply.scope:type_name -> api.shared.fulfillment.OrderScope
-	3, // 3: api.shared.fulfillment.ExecuteReply.data:type_name -> api.shared.fulfillment.TaskView
-	0, // 4: api.shared.fulfillment.GetTasksRequest.scope:type_name -> api.shared.fulfillment.OrderScope
-	0, // 5: api.shared.fulfillment.GetTasksReply.scope:type_name -> api.shared.fulfillment.OrderScope
-	3, // 6: api.shared.fulfillment.GetTasksReply.data:type_name -> api.shared.fulfillment.TaskView
-	7, // [7:7] is the sub-list for method output_type
-	7, // [7:7] is the sub-list for method input_type
-	7, // [7:7] is the sub-list for extension type_name
-	7, // [7:7] is the sub-list for extension extendee
-	0, // [0:7] is the sub-list for field type_name
+	0,  // 0: api.shared.fulfillment.ExecuteRequest.scope:type_name -> api.shared.fulfillment.OrderScope
+	1,  // 1: api.shared.fulfillment.ExecuteRequest.lines:type_name -> api.shared.fulfillment.TaskLine
+	0,  // 2: api.shared.fulfillment.ExecuteReply.scope:type_name -> api.shared.fulfillment.OrderScope
+	3,  // 3: api.shared.fulfillment.ExecuteReply.data:type_name -> api.shared.fulfillment.TaskView
+	0,  // 4: api.shared.fulfillment.GetTasksRequest.scope:type_name -> api.shared.fulfillment.OrderScope
+	0,  // 5: api.shared.fulfillment.GetTasksReply.scope:type_name -> api.shared.fulfillment.OrderScope
+	3,  // 6: api.shared.fulfillment.GetTasksReply.data:type_name -> api.shared.fulfillment.TaskView
+	0,  // 7: api.shared.fulfillment.SubscriptionRequest.scope:type_name -> api.shared.fulfillment.OrderScope
+	7,  // 8: api.shared.fulfillment.SubscriptionRequest.binding:type_name -> api.shared.fulfillment.SubscriptionBinding
+	0,  // 9: api.shared.fulfillment.SubscriptionReply.scope:type_name -> api.shared.fulfillment.OrderScope
+	7,  // 10: api.shared.fulfillment.SubscriptionReply.binding:type_name -> api.shared.fulfillment.SubscriptionBinding
+	11, // [11:11] is the sub-list for method output_type
+	11, // [11:11] is the sub-list for method input_type
+	11, // [11:11] is the sub-list for extension type_name
+	11, // [11:11] is the sub-list for extension extendee
+	0,  // [0:11] is the sub-list for field type_name
 }
 
 func init() { file_shared_fulfillment_v1_plus_message_proto_init() }
@@ -767,7 +1227,7 @@ func file_shared_fulfillment_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_fulfillment_v1_plus_message_proto_rawDesc), len(file_shared_fulfillment_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   7,
+			NumMessages:   10,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

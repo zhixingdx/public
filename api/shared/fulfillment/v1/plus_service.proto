@@ -13,4 +13,16 @@ service SharedFulfillmentManagePlus {
   rpc Execute(ExecuteRequest) returns (ExecuteReply);
   // 按同一订单范围批量查证，仅允许 mTLS 核验的 shared-trade
   rpc GetTasks(GetTasksRequest) returns (GetTasksReply);
+  // 受理已支付订阅原行，仅允许 mTLS 核验的 shared-trade
+  rpc DispatchSubscription(SubscriptionRequest) returns (SubscriptionReply);
+  // 查证实际交付和权益回执，仅允许 mTLS 核验的 shared-trade
+  rpc GetSubscriptionDelivery(SubscriptionRequest) returns (SubscriptionReply);
+  // 按原行和售后号准备退订，仅允许 mTLS 核验的 shared-trade
+  rpc PrepareSubscriptionRevocation(SubscriptionRequest) returns (SubscriptionReply);
+  // 按已核实的退款决议提交退订，仅允许 mTLS 核验的 shared-trade
+  rpc CommitSubscriptionRevocation(SubscriptionRequest) returns (SubscriptionReply);
+  // 按未出款决议撤销冻结，仅允许 mTLS 核验的 shared-trade
+  rpc ReleaseSubscriptionRevocation(SubscriptionRequest) returns (SubscriptionReply);
+  // 查询指定售后的冻结或最终决议，仅允许 mTLS 核验的 shared-trade
+  rpc GetSubscriptionRevocation(SubscriptionRequest) returns (SubscriptionReply);
 }

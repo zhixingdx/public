@@ -69,6 +69,14 @@
 {{- $_ := set $merged "project" (default (printf "oipivot-%s" $env) .root.Values.project) -}}
 {{- $validity := $merged.tenantValidity | default dict -}}
 {{- if eq .service "subscription" -}}
+{{- $purchase := .root.Values.subscriptionPurchase -}}
+{{- $extra := $merged.extra | default dict -}}
+{{- if hasKey $extra "commerce" -}}{{- fail "请用 subscriptionPurchase 配置订阅商业入口" -}}{{- end -}}
+{{- if $purchase.enabled -}}
+{{- $mtls := dict "certFile" "/run/base-secret/commerce.crt" "keyFile" "/run/base-secret/commerce.key" "clientCAFile" "/run/base-secret/commerce-ca.crt" -}}
+{{- $_ := set $extra "commerce" (dict "enabled" true "addr" "0.0.0.0:13011" "shops" $purchase.shops "mtls" $mtls) -}}
+{{- $_ := set $merged "extra" $extra -}}
+{{- end -}}
 {{- if omit $validity "allowedIssuers" "disabled" -}}{{- fail "核验端 tenantValidity 仅支持 allowedIssuers、disabled。密钥请写入运行时 Secret" -}}{{- end -}}
 {{- if and (not $validity.disabled) (has .root.Values.tenantValidity.mode (list "header" "cookie")) -}}
 {{- $_ := set $validity "key" "file:///run/base-secret/signer.pem" -}}

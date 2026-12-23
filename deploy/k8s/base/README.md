@@ -60,6 +60,21 @@ Base 和 Shared 使用[相同的环境参数](../README.md#租户有效期)。[�
 - [默认授权清单](values.yaml)位于 `services.subscription.config.tenantValidity.allowedIssuers`，仅供订阅服务使用。可按实际业务覆盖整个列表。Chart 根据其中的 `shared-*` 服务名生成限定来源命名空间和工作负载的入站规则，仅开放 TCP 10011。来源命名空间默认为 `<环境>-shared`，可通过 `sharedNamespace` 指定。关闭核验端或清单中没有 Shared 调用方时不会生成这条规则。运行 Secret 不要覆盖清单，以免与网络策略不一致。
 - JWT 模式只给 `base-subscription-runtime` 提供 `signer.pem`，业务服务的运行 Secret 只提供 `verifier.pem`。订阅服务读取 `tenantValidity.key` 即可签发，签发端无需配置 `mode`。仅部分调用方启用 JWT 时，在订阅服务运行 Secret 的 `config.yaml` 中指定 `tenantValidity.key: file:///run/base-secret/signer.pem`。
 
+## 官方店订阅商业入口
+
+默认关闭。使用独立项目和环境的 CA，服务端证书设置 DNS 名 `base-subscription` 和 serverAuth。把服务端证书、私钥和专用客户端 CA 公钥分别写入 `base-subscription-runtime` 的 `commerce.crt`、`commerce.key`、`commerce-ca.crt`。保留原有期限核验和访问租户服务的双向 TLS 配置。示例中店铺须已创建，ID 替换为实际值。
+
+```yaml
+services:
+  subscription: {enabled: true}
+subscriptionPurchase:
+  enabled: true
+  shops:
+    - {realm: default, sellerTenantID: "10000", shopID: "shop001"}
+```
+
+此开关为订阅 Service 和容器增加 TCP 13011。默认 NetworkPolicy 只允许 `sharedNamespace` 下的 `shared-catalog`、`shared-trade`、`shared-fulfillment` 工作负载访问，网关、同命名空间 Pod 和期限核验清单不自动取得商业权限。启用前核对集群 CNI 支持 NetworkPolicy，其他叠加策略或 `extraIngress` 也须收窄。按[Shared 部署说明](../shared/README.md#官方店订阅购买)配置客户端并重启。更换证书须重启所属工作负载。停卖时保留开关并清空 `shops`，处理完在途订单和退订后再停用端口。
+
 ## 公共配置和服务覆盖
 
 - `shared` 集中配置环境内共用的 OTLP、Collector、MySQL、Redis、Temporal、OpenSearch 和 S3 地址。`services.<服务>.shared` 可覆盖其中的值，例如租户 IAM 独用 Redis。Temporal 命名空间、Redis 前缀和搜索前缀默认包含 Helm 命名空间。请为不同环境分配不同的数据库、存储桶、Temporal 命名空间和审计项目。Redis 的独立数据库或实例应按业务的隔离需求配置。

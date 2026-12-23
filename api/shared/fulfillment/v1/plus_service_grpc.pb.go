@@ -19,8 +19,14 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SharedFulfillmentManagePlus_Execute_FullMethodName  = "/api.shared.fulfillment.SharedFulfillmentManagePlus/Execute"
-	SharedFulfillmentManagePlus_GetTasks_FullMethodName = "/api.shared.fulfillment.SharedFulfillmentManagePlus/GetTasks"
+	SharedFulfillmentManagePlus_Execute_FullMethodName                       = "/api.shared.fulfillment.SharedFulfillmentManagePlus/Execute"
+	SharedFulfillmentManagePlus_GetTasks_FullMethodName                      = "/api.shared.fulfillment.SharedFulfillmentManagePlus/GetTasks"
+	SharedFulfillmentManagePlus_DispatchSubscription_FullMethodName          = "/api.shared.fulfillment.SharedFulfillmentManagePlus/DispatchSubscription"
+	SharedFulfillmentManagePlus_GetSubscriptionDelivery_FullMethodName       = "/api.shared.fulfillment.SharedFulfillmentManagePlus/GetSubscriptionDelivery"
+	SharedFulfillmentManagePlus_PrepareSubscriptionRevocation_FullMethodName = "/api.shared.fulfillment.SharedFulfillmentManagePlus/PrepareSubscriptionRevocation"
+	SharedFulfillmentManagePlus_CommitSubscriptionRevocation_FullMethodName  = "/api.shared.fulfillment.SharedFulfillmentManagePlus/CommitSubscriptionRevocation"
+	SharedFulfillmentManagePlus_ReleaseSubscriptionRevocation_FullMethodName = "/api.shared.fulfillment.SharedFulfillmentManagePlus/ReleaseSubscriptionRevocation"
+	SharedFulfillmentManagePlus_GetSubscriptionRevocation_FullMethodName     = "/api.shared.fulfillment.SharedFulfillmentManagePlus/GetSubscriptionRevocation"
 )
 
 // SharedFulfillmentManagePlusClient is the client API for SharedFulfillmentManagePlus service.
@@ -31,6 +37,18 @@ type SharedFulfillmentManagePlusClient interface {
 	Execute(ctx context.Context, in *ExecuteRequest, opts ...grpc.CallOption) (*ExecuteReply, error)
 	// 按同一订单范围批量查证，仅允许 mTLS 核验的 shared-trade
 	GetTasks(ctx context.Context, in *GetTasksRequest, opts ...grpc.CallOption) (*GetTasksReply, error)
+	// 受理已支付订阅原行，仅允许 mTLS 核验的 shared-trade
+	DispatchSubscription(ctx context.Context, in *SubscriptionRequest, opts ...grpc.CallOption) (*SubscriptionReply, error)
+	// 查证实际交付和权益回执，仅允许 mTLS 核验的 shared-trade
+	GetSubscriptionDelivery(ctx context.Context, in *SubscriptionRequest, opts ...grpc.CallOption) (*SubscriptionReply, error)
+	// 按原行和售后号准备退订，仅允许 mTLS 核验的 shared-trade
+	PrepareSubscriptionRevocation(ctx context.Context, in *SubscriptionRequest, opts ...grpc.CallOption) (*SubscriptionReply, error)
+	// 按已核实的退款决议提交退订，仅允许 mTLS 核验的 shared-trade
+	CommitSubscriptionRevocation(ctx context.Context, in *SubscriptionRequest, opts ...grpc.CallOption) (*SubscriptionReply, error)
+	// 按未出款决议撤销冻结，仅允许 mTLS 核验的 shared-trade
+	ReleaseSubscriptionRevocation(ctx context.Context, in *SubscriptionRequest, opts ...grpc.CallOption) (*SubscriptionReply, error)
+	// 查询指定售后的冻结或最终决议，仅允许 mTLS 核验的 shared-trade
+	GetSubscriptionRevocation(ctx context.Context, in *SubscriptionRequest, opts ...grpc.CallOption) (*SubscriptionReply, error)
 }
 
 type sharedFulfillmentManagePlusClient struct {
@@ -61,6 +79,66 @@ func (c *sharedFulfillmentManagePlusClient) GetTasks(ctx context.Context, in *Ge
 	return out, nil
 }
 
+func (c *sharedFulfillmentManagePlusClient) DispatchSubscription(ctx context.Context, in *SubscriptionRequest, opts ...grpc.CallOption) (*SubscriptionReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SubscriptionReply)
+	err := c.cc.Invoke(ctx, SharedFulfillmentManagePlus_DispatchSubscription_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFulfillmentManagePlusClient) GetSubscriptionDelivery(ctx context.Context, in *SubscriptionRequest, opts ...grpc.CallOption) (*SubscriptionReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SubscriptionReply)
+	err := c.cc.Invoke(ctx, SharedFulfillmentManagePlus_GetSubscriptionDelivery_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFulfillmentManagePlusClient) PrepareSubscriptionRevocation(ctx context.Context, in *SubscriptionRequest, opts ...grpc.CallOption) (*SubscriptionReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SubscriptionReply)
+	err := c.cc.Invoke(ctx, SharedFulfillmentManagePlus_PrepareSubscriptionRevocation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFulfillmentManagePlusClient) CommitSubscriptionRevocation(ctx context.Context, in *SubscriptionRequest, opts ...grpc.CallOption) (*SubscriptionReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SubscriptionReply)
+	err := c.cc.Invoke(ctx, SharedFulfillmentManagePlus_CommitSubscriptionRevocation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFulfillmentManagePlusClient) ReleaseSubscriptionRevocation(ctx context.Context, in *SubscriptionRequest, opts ...grpc.CallOption) (*SubscriptionReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SubscriptionReply)
+	err := c.cc.Invoke(ctx, SharedFulfillmentManagePlus_ReleaseSubscriptionRevocation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedFulfillmentManagePlusClient) GetSubscriptionRevocation(ctx context.Context, in *SubscriptionRequest, opts ...grpc.CallOption) (*SubscriptionReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SubscriptionReply)
+	err := c.cc.Invoke(ctx, SharedFulfillmentManagePlus_GetSubscriptionRevocation_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // SharedFulfillmentManagePlusServer is the server API for SharedFulfillmentManagePlus service.
 // All implementations must embed UnimplementedSharedFulfillmentManagePlusServer
 // for forward compatibility.
@@ -69,6 +147,18 @@ type SharedFulfillmentManagePlusServer interface {
 	Execute(context.Context, *ExecuteRequest) (*ExecuteReply, error)
 	// 按同一订单范围批量查证，仅允许 mTLS 核验的 shared-trade
 	GetTasks(context.Context, *GetTasksRequest) (*GetTasksReply, error)
+	// 受理已支付订阅原行，仅允许 mTLS 核验的 shared-trade
+	DispatchSubscription(context.Context, *SubscriptionRequest) (*SubscriptionReply, error)
+	// 查证实际交付和权益回执，仅允许 mTLS 核验的 shared-trade
+	GetSubscriptionDelivery(context.Context, *SubscriptionRequest) (*SubscriptionReply, error)
+	// 按原行和售后号准备退订，仅允许 mTLS 核验的 shared-trade
+	PrepareSubscriptionRevocation(context.Context, *SubscriptionRequest) (*SubscriptionReply, error)
+	// 按已核实的退款决议提交退订，仅允许 mTLS 核验的 shared-trade
+	CommitSubscriptionRevocation(context.Context, *SubscriptionRequest) (*SubscriptionReply, error)
+	// 按未出款决议撤销冻结，仅允许 mTLS 核验的 shared-trade
+	ReleaseSubscriptionRevocation(context.Context, *SubscriptionRequest) (*SubscriptionReply, error)
+	// 查询指定售后的冻结或最终决议，仅允许 mTLS 核验的 shared-trade
+	GetSubscriptionRevocation(context.Context, *SubscriptionRequest) (*SubscriptionReply, error)
 	mustEmbedUnimplementedSharedFulfillmentManagePlusServer()
 }
 
@@ -84,6 +174,24 @@ func (UnimplementedSharedFulfillmentManagePlusServer) Execute(context.Context, *
 }
 func (UnimplementedSharedFulfillmentManagePlusServer) GetTasks(context.Context, *GetTasksRequest) (*GetTasksReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetTasks not implemented")
+}
+func (UnimplementedSharedFulfillmentManagePlusServer) DispatchSubscription(context.Context, *SubscriptionRequest) (*SubscriptionReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DispatchSubscription not implemented")
+}
+func (UnimplementedSharedFulfillmentManagePlusServer) GetSubscriptionDelivery(context.Context, *SubscriptionRequest) (*SubscriptionReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetSubscriptionDelivery not implemented")
+}
+func (UnimplementedSharedFulfillmentManagePlusServer) PrepareSubscriptionRevocation(context.Context, *SubscriptionRequest) (*SubscriptionReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method PrepareSubscriptionRevocation not implemented")
+}
+func (UnimplementedSharedFulfillmentManagePlusServer) CommitSubscriptionRevocation(context.Context, *SubscriptionRequest) (*SubscriptionReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method CommitSubscriptionRevocation not implemented")
+}
+func (UnimplementedSharedFulfillmentManagePlusServer) ReleaseSubscriptionRevocation(context.Context, *SubscriptionRequest) (*SubscriptionReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReleaseSubscriptionRevocation not implemented")
+}
+func (UnimplementedSharedFulfillmentManagePlusServer) GetSubscriptionRevocation(context.Context, *SubscriptionRequest) (*SubscriptionReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetSubscriptionRevocation not implemented")
 }
 func (UnimplementedSharedFulfillmentManagePlusServer) mustEmbedUnimplementedSharedFulfillmentManagePlusServer() {
 }
@@ -143,6 +251,114 @@ func _SharedFulfillmentManagePlus_GetTasks_Handler(srv interface{}, ctx context.
 	return interceptor(ctx, in, info, handler)
 }
 
+func _SharedFulfillmentManagePlus_DispatchSubscription_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SubscriptionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFulfillmentManagePlusServer).DispatchSubscription(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFulfillmentManagePlus_DispatchSubscription_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFulfillmentManagePlusServer).DispatchSubscription(ctx, req.(*SubscriptionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFulfillmentManagePlus_GetSubscriptionDelivery_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SubscriptionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFulfillmentManagePlusServer).GetSubscriptionDelivery(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFulfillmentManagePlus_GetSubscriptionDelivery_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFulfillmentManagePlusServer).GetSubscriptionDelivery(ctx, req.(*SubscriptionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFulfillmentManagePlus_PrepareSubscriptionRevocation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SubscriptionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFulfillmentManagePlusServer).PrepareSubscriptionRevocation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFulfillmentManagePlus_PrepareSubscriptionRevocation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFulfillmentManagePlusServer).PrepareSubscriptionRevocation(ctx, req.(*SubscriptionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFulfillmentManagePlus_CommitSubscriptionRevocation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SubscriptionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFulfillmentManagePlusServer).CommitSubscriptionRevocation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFulfillmentManagePlus_CommitSubscriptionRevocation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFulfillmentManagePlusServer).CommitSubscriptionRevocation(ctx, req.(*SubscriptionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFulfillmentManagePlus_ReleaseSubscriptionRevocation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SubscriptionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFulfillmentManagePlusServer).ReleaseSubscriptionRevocation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFulfillmentManagePlus_ReleaseSubscriptionRevocation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFulfillmentManagePlusServer).ReleaseSubscriptionRevocation(ctx, req.(*SubscriptionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedFulfillmentManagePlus_GetSubscriptionRevocation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SubscriptionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedFulfillmentManagePlusServer).GetSubscriptionRevocation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedFulfillmentManagePlus_GetSubscriptionRevocation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedFulfillmentManagePlusServer).GetSubscriptionRevocation(ctx, req.(*SubscriptionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // SharedFulfillmentManagePlus_ServiceDesc is the grpc.ServiceDesc for SharedFulfillmentManagePlus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -157,6 +373,30 @@ var SharedFulfillmentManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetTasks",
 			Handler:    _SharedFulfillmentManagePlus_GetTasks_Handler,
+		},
+		{
+			MethodName: "DispatchSubscription",
+			Handler:    _SharedFulfillmentManagePlus_DispatchSubscription_Handler,
+		},
+		{
+			MethodName: "GetSubscriptionDelivery",
+			Handler:    _SharedFulfillmentManagePlus_GetSubscriptionDelivery_Handler,
+		},
+		{
+			MethodName: "PrepareSubscriptionRevocation",
+			Handler:    _SharedFulfillmentManagePlus_PrepareSubscriptionRevocation_Handler,
+		},
+		{
+			MethodName: "CommitSubscriptionRevocation",
+			Handler:    _SharedFulfillmentManagePlus_CommitSubscriptionRevocation_Handler,
+		},
+		{
+			MethodName: "ReleaseSubscriptionRevocation",
+			Handler:    _SharedFulfillmentManagePlus_ReleaseSubscriptionRevocation_Handler,
+		},
+		{
+			MethodName: "GetSubscriptionRevocation",
+			Handler:    _SharedFulfillmentManagePlus_GetSubscriptionRevocation_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

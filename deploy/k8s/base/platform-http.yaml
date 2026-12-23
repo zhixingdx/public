@@ -481,6 +481,7 @@ subscription:
       - plan/applicable
       - plan/edit
       - plan/list
+      - plan/setSellable
       - subscription/list
       - term/apply
       - term/batchGet

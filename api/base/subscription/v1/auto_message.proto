@@ -43,6 +43,8 @@ message PlanDetailReply {
   map<string, string> nameI18n = 14;
   // 国际化平台备注
   map<string, string> remarkI18n = 15;
+  // 允许登记的官方店销售此修订，仅独立销售动作可开启
+  bool sellable = 16;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -82,6 +84,8 @@ message PlanRowsItem {
   map<string, string> nameI18n = 14;
   // 国际化平台备注
   map<string, string> remarkI18n = 15;
+  // 允许登记的官方店销售此修订，仅独立销售动作可开启
+  bool sellable = 16;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -307,6 +311,8 @@ message QueryPlanRequest {
       }
     }
   }];
+  // 允许登记的官方店销售此修订，仅独立销售动作可开启
+  optional bool sellable = 16;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
@@ -391,6 +397,8 @@ message ListPlanRequest {
       }
     }
   }];
+  // 允许登记的官方店销售此修订，仅独立销售动作可开启
+  optional bool sellable = 16;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
@@ -709,7 +717,7 @@ message SubscriptionChangeDetailReply {
   string id = 1;
   // 操作类型
   string action = 4;
-  // 平台员工
+  // 平台员工或购买原经办人
   string operatorID = 5;
   // 平台内部原因
   string reason = 6;

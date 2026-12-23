@@ -29,6 +29,7 @@ const OperationBaseSubscriptionManagePlusListResourcePacks = "/api.base.subscrip
 const OperationBaseSubscriptionManagePlusListTermChanges = "/api.base.subscription.BaseSubscriptionManagePlus/ListTermChanges"
 const OperationBaseSubscriptionManagePlusListTerms = "/api.base.subscription.BaseSubscriptionManagePlus/ListTerms"
 const OperationBaseSubscriptionManagePlusPreviewTerm = "/api.base.subscription.BaseSubscriptionManagePlus/PreviewTerm"
+const OperationBaseSubscriptionManagePlusSetPlanSellable = "/api.base.subscription.BaseSubscriptionManagePlus/SetPlanSellable"
 
 type BaseSubscriptionManagePlusHTTPServer interface {
 	// ApplyTerm 按命令号幂等提交，需核对预览时的状态与修订。
@@ -53,6 +54,8 @@ type BaseSubscriptionManagePlusHTTPServer interface {
 	ListTerms(context.Context, *ListTermsRequest) (*TermsReply, error)
 	// PreviewTerm 模拟变更，不落库、不占用命令号。
 	PreviewTerm(context.Context, *ChangeTermRequest) (*ChangeTermReply, error)
+	// SetPlanSellable 设置套餐可售状态。
+	SetPlanSellable(context.Context, *SetPlanSellableRequest) (*SellablePlan, error)
 }
 
 func RegisterBaseSubscriptionManagePlusHTTPServer(s *http.Server, srv BaseSubscriptionManagePlusHTTPServer) {
@@ -68,6 +71,7 @@ func RegisterBaseSubscriptionManagePlusHTTPServer(s *http.Server, srv BaseSubscr
 	r.Handle("POST", "/api/base/subscription/manage/term/batchGet", _BaseSubscriptionManagePlus_BatchGetTerms0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/subscription/manage/term/list", _BaseSubscriptionManagePlus_ListTerms0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/subscription/manage/term/changes", _BaseSubscriptionManagePlus_ListTermChanges0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/subscription/manage/plan/setSellable", _BaseSubscriptionManagePlus_SetPlanSellable0_HTTP_Handler(srv))
 }
 
 func _BaseSubscriptionManagePlus_ListApplicablePlans0_HTTP_Handler(srv BaseSubscriptionManagePlusHTTPServer) func(ctx http.Context) error {
@@ -279,6 +283,25 @@ func _BaseSubscriptionManagePlus_ListTermChanges0_HTTP_Handler(srv BaseSubscript
 	}
 }
 
+func _BaseSubscriptionManagePlus_SetPlanSellable0_HTTP_Handler(srv BaseSubscriptionManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in SetPlanSellableRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseSubscriptionManagePlusSetPlanSellable)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SetPlanSellable(ctx, req.(*SetPlanSellableRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SellablePlan)
+		return ctx.Result(200, reply)
+	}
+}
+
 type BaseSubscriptionManagePlusHTTPClient interface {
 	// ApplyTerm 按命令号幂等提交，需核对预览时的状态与修订。
 	ApplyTerm(ctx context.Context, req *ChangeTermRequest, opts ...http.CallOption) (rsp *ChangeTermReply, err error)
@@ -302,6 +325,8 @@ type BaseSubscriptionManagePlusHTTPClient interface {
 	ListTerms(ctx context.Context, req *ListTermsRequest, opts ...http.CallOption) (rsp *TermsReply, err error)
 	// PreviewTerm 模拟变更，不落库、不占用命令号。
 	PreviewTerm(ctx context.Context, req *ChangeTermRequest, opts ...http.CallOption) (rsp *ChangeTermReply, err error)
+	// SetPlanSellable 设置套餐可售状态。
+	SetPlanSellable(ctx context.Context, req *SetPlanSellableRequest, opts ...http.CallOption) (rsp *SellablePlan, err error)
 }
 
 type BaseSubscriptionManagePlusHTTPClientImpl struct {
@@ -500,6 +525,24 @@ func (c *BaseSubscriptionManagePlusHTTPClientImpl) PreviewTerm(ctx context.Conte
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseSubscriptionManagePlusPreviewTerm),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SetPlanSellable 设置套餐可售状态。
+func (c *BaseSubscriptionManagePlusHTTPClientImpl) SetPlanSellable(ctx context.Context, in *SetPlanSellableRequest, opts ...http.CallOption) (*SellablePlan, error) {
+	var out SellablePlan
+	pattern := "/api/base/subscription/manage/plan/setSellable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseSubscriptionManagePlusSetPlanSellable),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

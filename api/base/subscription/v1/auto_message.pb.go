@@ -58,6 +58,8 @@ type PlanDetailReply struct {
 	NameI18N map[string]string `protobuf:"bytes,14,rep,name=nameI18n,proto3" json:"nameI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// 国际化平台备注
 	RemarkI18N map[string]string `protobuf:"bytes,15,rep,name=remarkI18n,proto3" json:"remarkI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 允许登记的官方店销售此修订，仅独立销售动作可开启
+	Sellable bool `protobuf:"varint,16,opt,name=sellable,proto3" json:"sellable,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
@@ -201,6 +203,13 @@ func (x *PlanDetailReply) GetRemarkI18N() map[string]string {
 	return nil
 }
 
+func (x *PlanDetailReply) GetSellable() bool {
+	if x != nil {
+		return x.Sellable
+	}
+	return false
+}
+
 func (x *PlanDetailReply) GetCreateTime() int64 {
 	if x != nil {
 		return x.CreateTime
@@ -287,6 +296,8 @@ type PlanRowsItem struct {
 	NameI18N map[string]string `protobuf:"bytes,14,rep,name=nameI18n,proto3" json:"nameI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// 国际化平台备注
 	RemarkI18N map[string]string `protobuf:"bytes,15,rep,name=remarkI18n,proto3" json:"remarkI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 允许登记的官方店销售此修订，仅独立销售动作可开启
+	Sellable bool `protobuf:"varint,16,opt,name=sellable,proto3" json:"sellable,omitempty"`
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,201,opt,name=createTime,proto3" json:"createTime,omitempty"`
 	// 更新时间
@@ -414,6 +425,13 @@ func (x *PlanRowsItem) GetRemarkI18N() map[string]string {
 		return x.RemarkI18N
 	}
 	return nil
+}
+
+func (x *PlanRowsItem) GetSellable() bool {
+	if x != nil {
+		return x.Sellable
+	}
+	return false
 }
 
 func (x *PlanRowsItem) GetCreateTime() int64 {
@@ -1127,6 +1145,8 @@ type QueryPlanRequest struct {
 	Permanent *bool `protobuf:"varint,13,opt,name=permanent,proto3,oneof" json:"permanent,omitempty"`
 	// 国际化套餐名称
 	NameI18N map[string]string `protobuf:"bytes,14,rep,name=nameI18n,proto3" json:"nameI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 允许登记的官方店销售此修订，仅独立销售动作可开启
+	Sellable *bool `protobuf:"varint,16,opt,name=sellable,proto3,oneof" json:"sellable,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
@@ -1281,6 +1301,13 @@ func (x *QueryPlanRequest) GetNameI18N() map[string]string {
 	return nil
 }
 
+func (x *QueryPlanRequest) GetSellable() bool {
+	if x != nil && x.Sellable != nil {
+		return *x.Sellable
+	}
+	return false
+}
+
 func (x *QueryPlanRequest) GetCreateTime() int64 {
 	if x != nil && x.CreateTime != nil {
 		return *x.CreateTime
@@ -1433,6 +1460,8 @@ type ListPlanRequest struct {
 	Permanent *bool `protobuf:"varint,13,opt,name=permanent,proto3,oneof" json:"permanent,omitempty"`
 	// 国际化套餐名称
 	NameI18N map[string]string `protobuf:"bytes,14,rep,name=nameI18n,proto3" json:"nameI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 允许登记的官方店销售此修订，仅独立销售动作可开启
+	Sellable *bool `protobuf:"varint,16,opt,name=sellable,proto3,oneof" json:"sellable,omitempty"`
 	// 创建时间
 	CreateTime *int64 `protobuf:"varint,201,opt,name=createTime,proto3,oneof" json:"createTime,omitempty"`
 	// 更新时间
@@ -1585,6 +1614,13 @@ func (x *ListPlanRequest) GetNameI18N() map[string]string {
 		return x.NameI18N
 	}
 	return nil
+}
+
+func (x *ListPlanRequest) GetSellable() bool {
+	if x != nil && x.Sellable != nil {
+		return *x.Sellable
+	}
+	return false
 }
 
 func (x *ListPlanRequest) GetCreateTime() int64 {
@@ -3126,7 +3162,7 @@ type SubscriptionChangeDetailReply struct {
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	// 操作类型
 	Action string `protobuf:"bytes,4,opt,name=action,proto3" json:"action,omitempty"`
-	// 平台员工
+	// 平台员工或购买原经办人
 	OperatorID string `protobuf:"bytes,5,opt,name=operatorID,proto3" json:"operatorID,omitempty"`
 	// 平台内部原因
 	Reason string `protobuf:"bytes,6,opt,name=reason,proto3" json:"reason,omitempty"`
@@ -3782,7 +3818,7 @@ var File_base_subscription_v1_auto_message_proto protoreflect.FileDescriptor
 
 const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
-	"'base/subscription/v1/auto_message.proto\x12\x15api.base.subscription\x1a\x19apicommon/v1/common.proto\x1a'base/subscription/v1/plus_message.proto\x1a\x1bbuf/validate/validate.proto\"\xf2\x06\n" +
+	"'base/subscription/v1/auto_message.proto\x12\x15api.base.subscription\x1a\x19apicommon/v1/common.proto\x1a'base/subscription/v1/plus_message.proto\x1a\x1bbuf/validate/validate.proto\"\x8e\a\n" +
 	"\x0fPlanDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04code\x18\x02 \x01(\tR\x04code\x12\x12\n" +
@@ -3803,7 +3839,8 @@ const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\bnameI18n\x18\x0e \x03(\v24.api.base.subscription.PlanDetailReply.NameI18nEntryR\bnameI18n\x12V\n" +
 	"\n" +
 	"remarkI18n\x18\x0f \x03(\v26.api.base.subscription.PlanDetailReply.RemarkI18nEntryR\n" +
-	"remarkI18n\x12\x1f\n" +
+	"remarkI18n\x12\x1a\n" +
+	"\bsellable\x18\x10 \x01(\bR\bsellable\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
@@ -3823,7 +3860,7 @@ const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\x0e_durationCountB\v\n" +
 	"\t_revision\"L\n" +
 	"\x0ePlanMultiReply\x12:\n" +
-	"\x04data\x18\x01 \x03(\v2&.api.base.subscription.PlanDetailReplyR\x04data\"\xfa\x05\n" +
+	"\x04data\x18\x01 \x03(\v2&.api.base.subscription.PlanDetailReplyR\x04data\"\x96\x06\n" +
 	"\fPlanRowsItem\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04code\x18\x02 \x01(\tR\x04code\x12\x12\n" +
@@ -3841,7 +3878,8 @@ const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\bnameI18n\x18\x0e \x03(\v21.api.base.subscription.PlanRowsItem.NameI18nEntryR\bnameI18n\x12S\n" +
 	"\n" +
 	"remarkI18n\x18\x0f \x03(\v23.api.base.subscription.PlanRowsItem.RemarkI18nEntryR\n" +
-	"remarkI18n\x12\x1f\n" +
+	"remarkI18n\x12\x1a\n" +
+	"\bsellable\x18\x10 \x01(\bR\bsellable\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
@@ -3955,7 +3993,7 @@ const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\n" +
 	"_permanent\"\\\n" +
 	"\x14BatchEditPlanRequest\x12D\n" +
-	"\x04data\x18\x01 \x03(\v2&.api.base.subscription.EditPlanRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\xe0\r\n" +
+	"\x04data\x18\x01 \x03(\v2&.api.base.subscription.EditPlanRequestB\b\xbaH\x05\x92\x01\x02\b\x01R\x04data\"\x8e\x0e\n" +
 	"\x10QueryPlanRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04code\x18\x02 \x01(\tH\x01R\x04code\x88\x01\x01\x12\x17\n" +
@@ -3971,29 +4009,30 @@ const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\brevision\x18\v \x01(\x03H\tR\brevision\x88\x01\x01\x12!\n" +
 	"\tpermanent\x18\r \x01(\bH\n" +
 	"R\tpermanent\x88\x01\x01\x12s\n" +
-	"\bnameI18n\x18\x0e \x03(\v25.api.base.subscription.QueryPlanRequest.NameI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\bnameI18n\x12$\n" +
+	"\bnameI18n\x18\x0e \x03(\v25.api.base.subscription.QueryPlanRequest.NameI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\bnameI18n\x12\x1f\n" +
+	"\bsellable\x18\x10 \x01(\bH\vR\bsellable\x88\x01\x01\x12$\n" +
 	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\vR\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\fR\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03H\fR\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\rR\n" +
 	"updateTime\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\rR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\x0eR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
-	"\bnameLike\x18\xb7\x04 \x01(\tH\x0eR\bnameLike\x88\x01\x01\x12\x80\x01\n" +
+	"\bnameLike\x18\xb7\x04 \x01(\tH\x0fR\bnameLike\x88\x01\x01\x12\x80\x01\n" +
 	"\fnameI18nLike\x18\x93\x06 \x03(\v29.api.base.subscription.QueryPlanRequest.NameI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\fnameI18nLike\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\x0fR\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\x10R\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\x11R\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\x12R\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x13R\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x14R\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x15R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x16R\rupdateTimeLte\x88\x01\x01\x12%\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x10R\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x11R\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x12R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x13R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x14R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x15R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x16R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x17R\rupdateTimeLte\x88\x01\x01\x12%\n" +
 	"\x05limit\x18e \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x17R\x05limit\x88\x01\x01\x12$\n" +
-	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x18R\x06offset\x88\x01\x01\x126\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x18R\x05limit\x88\x01\x01\x12$\n" +
+	"\x06offset\x18f \x01(\x03B\a\xbaH\x04\"\x02(\x00H\x19R\x06offset\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a;\n" +
 	"\rNameI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
@@ -4013,7 +4052,8 @@ const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\x0e_durationCountB\v\n" +
 	"\t_revisionB\f\n" +
 	"\n" +
-	"_permanentB\r\n" +
+	"_permanentB\v\n" +
+	"\t_sellableB\r\n" +
 	"\v_createTimeB\r\n" +
 	"\v_updateTimeB\b\n" +
 	"\x06_idNotB\v\n" +
@@ -4027,7 +4067,7 @@ const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\r_updateTimeLtB\x10\n" +
 	"\x0e_updateTimeLteB\b\n" +
 	"\x06_limitB\t\n" +
-	"\a_offset\"\xdf\r\n" +
+	"\a_offset\"\x8d\x0e\n" +
 	"\x0fListPlanRequest\x12\x13\n" +
 	"\x02id\x18\x01 \x01(\tH\x00R\x02id\x88\x01\x01\x12\x17\n" +
 	"\x04code\x18\x02 \x01(\tH\x01R\x04code\x88\x01\x01\x12\x17\n" +
@@ -4043,29 +4083,30 @@ const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\brevision\x18\v \x01(\x03H\tR\brevision\x88\x01\x01\x12!\n" +
 	"\tpermanent\x18\r \x01(\bH\n" +
 	"R\tpermanent\x88\x01\x01\x12r\n" +
-	"\bnameI18n\x18\x0e \x03(\v24.api.base.subscription.ListPlanRequest.NameI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\bnameI18n\x12$\n" +
+	"\bnameI18n\x18\x0e \x03(\v24.api.base.subscription.ListPlanRequest.NameI18nEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\bnameI18n\x12\x1f\n" +
+	"\bsellable\x18\x10 \x01(\bH\vR\bsellable\x88\x01\x01\x12$\n" +
 	"\n" +
-	"createTime\x18\xc9\x01 \x01(\x03H\vR\n" +
+	"createTime\x18\xc9\x01 \x01(\x03H\fR\n" +
 	"createTime\x88\x01\x01\x12$\n" +
 	"\n" +
-	"updateTime\x18\xca\x01 \x01(\x03H\fR\n" +
+	"updateTime\x18\xca\x01 \x01(\x03H\rR\n" +
 	"updateTime\x88\x01\x01\x12\x1a\n" +
-	"\x05idNot\x18\x88\x04 \x01(\tH\rR\x05idNot\x88\x01\x01\x12\x13\n" +
+	"\x05idNot\x18\x88\x04 \x01(\tH\x0eR\x05idNot\x88\x01\x01\x12\x13\n" +
 	"\x04idIn\x18\x89\x04 \x03(\tR\x04idIn\x12\x19\n" +
 	"\aidNotIn\x18\x8a\x04 \x03(\tR\aidNotIn\x12 \n" +
-	"\bnameLike\x18\xb7\x04 \x01(\tH\x0eR\bnameLike\x88\x01\x01\x12\x7f\n" +
+	"\bnameLike\x18\xb7\x04 \x01(\tH\x0fR\bnameLike\x88\x01\x01\x12\x7f\n" +
 	"\fnameI18nLike\x18\x93\x06 \x03(\v28.api.base.subscription.ListPlanRequest.NameI18nLikeEntryB \xbaH\x1d\x9a\x01\x1a\"\x18r\x16\x10\x01\x18#2\x10^[A-Za-z0-9_-]+$R\fnameI18nLike\x12(\n" +
-	"\fcreateTimeGt\x18\xab# \x01(\x03H\x0fR\fcreateTimeGt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeGte\x18\xac# \x01(\x03H\x10R\rcreateTimeGte\x88\x01\x01\x12(\n" +
-	"\fcreateTimeLt\x18\xad# \x01(\x03H\x11R\fcreateTimeLt\x88\x01\x01\x12*\n" +
-	"\rcreateTimeLte\x18\xae# \x01(\x03H\x12R\rcreateTimeLte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x13R\fupdateTimeGt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x14R\rupdateTimeGte\x88\x01\x01\x12(\n" +
-	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x15R\fupdateTimeLt\x88\x01\x01\x12*\n" +
-	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x16R\rupdateTimeLte\x88\x01\x01\x12 \n" +
-	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x17R\x04page\x88\x01\x01\x12+\n" +
+	"\fcreateTimeGt\x18\xab# \x01(\x03H\x10R\fcreateTimeGt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeGte\x18\xac# \x01(\x03H\x11R\rcreateTimeGte\x88\x01\x01\x12(\n" +
+	"\fcreateTimeLt\x18\xad# \x01(\x03H\x12R\fcreateTimeLt\x88\x01\x01\x12*\n" +
+	"\rcreateTimeLte\x18\xae# \x01(\x03H\x13R\rcreateTimeLte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeGt\x18\xbf# \x01(\x03H\x14R\fupdateTimeGt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeGte\x18\xc0# \x01(\x03H\x15R\rupdateTimeGte\x88\x01\x01\x12(\n" +
+	"\fupdateTimeLt\x18\xc1# \x01(\x03H\x16R\fupdateTimeLt\x88\x01\x01\x12*\n" +
+	"\rupdateTimeLte\x18\xc2# \x01(\x03H\x17R\rupdateTimeLte\x88\x01\x01\x12 \n" +
+	"\x04page\x18g \x01(\x05B\a\xbaH\x04\x1a\x02(\x01H\x18R\x04page\x88\x01\x01\x12+\n" +
 	"\bpageSize\x18h \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x18R\bpageSize\x88\x01\x01\x126\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x01H\x19R\bpageSize\x88\x01\x01\x126\n" +
 	"\tsortOrder\x18i \x03(\v2\x18.api.apicommon.SortOrderR\tsortOrder\x1a;\n" +
 	"\rNameI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
@@ -4085,7 +4126,8 @@ const file_base_subscription_v1_auto_message_proto_rawDesc = "" +
 	"\x0e_durationCountB\v\n" +
 	"\t_revisionB\f\n" +
 	"\n" +
-	"_permanentB\r\n" +
+	"_permanentB\v\n" +
+	"\t_sellableB\r\n" +
 	"\v_createTimeB\r\n" +
 	"\v_updateTimeB\b\n" +
 	"\x06_idNotB\v\n" +

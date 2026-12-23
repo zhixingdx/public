@@ -22,6 +22,35 @@ def render(namespace, values):
 
 
 class BaseChartTest(unittest.TestCase):
+    def test_purchase_port_scope(self):
+        values = {
+            "services": {"subscription": {"enabled": True}},
+            "shared": {"mysql": "mysql:3306", "services": {"base-audit": "base-audit:10012", "base-tenant": "base-tenant:10017"}},
+            "gateway": {"managed": False}, "sharedNamespace": "dev-commerce",
+        }
+        result = render("dev-base", values)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotIn("13011", result.stdout)
+        shop = {"realm": "default", "sellerTenantID": "10000", "shopID": "shop001"}
+        values["subscriptionPurchase"] = {"enabled": True, "shops": [shop]}
+        result = render("dev-base", values)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        docs = {doc["kind"]: doc for doc in yaml.safe_load_all(result.stdout) if doc}
+        cfg = yaml.safe_load(docs["ConfigMap"]["data"]["config.yaml"])
+        self.assertEqual(cfg["extra"]["commerce"]["shops"], [shop])
+        self.assertEqual(cfg["extra"]["commerce"]["mtls"]["clientCAFile"], "/run/base-secret/commerce-ca.crt")
+        self.assertIn({"name": "commerce", "port": 13011, "targetPort": "commerce"}, docs["Service"]["spec"]["ports"])
+        container = docs["Deployment"]["spec"]["template"]["spec"]["containers"][0]
+        self.assertIn({"name": "commerce", "containerPort": 13011}, container["ports"])
+        ingress = docs["NetworkPolicy"]["spec"]["ingress"]
+        rule, = [row for row in ingress if not row.get("ports") or any(p["port"] == 13011 for p in row["ports"])]
+        origin, = rule["from"]
+        self.assertEqual(origin["namespaceSelector"]["matchLabels"], {"kubernetes.io/metadata.name": "dev-commerce"})
+        self.assertEqual(set(origin["podSelector"]["matchExpressions"][0]["values"]),
+                         {"shared-catalog", "shared-fulfillment", "shared-trade"})
+        values["services"]["subscription"]["enabled"] = False
+        self.assertNotEqual(render("dev-base", values).returncode, 0)
+
     def test_graph_and_routes(self):
         names = {path.parents[1].name for path in (ROOT / "backend/base").glob("*/configs/config.yaml")}
         self.assertEqual(names, set(CATALOG) - {"platform-iam"})
@@ -114,7 +143,7 @@ class BaseChartTest(unittest.TestCase):
         self.assertNotIn(("GET", "/api/platform/base/iam/portal/health"), matches)
         subscription = "/api/base/subscription/manage/"
         self.assertIn(("GET", subscription + "plan/detail"), matches)
-        for action in ("plan/list", "plan/applicable", "term/list", "term/batchGet", "term/detail",
+        for action in ("plan/list", "plan/setSellable", "plan/applicable", "term/list", "term/batchGet", "term/detail",
                        "term/changes", "term/changeDetail", "term/resourcePacks", "term/resourcePackDetail"):
             self.assertIn(("POST", subscription + action), matches)
             self.assertNotIn(("GET", subscription + action), matches)
@@ -194,7 +223,7 @@ class BaseChartTest(unittest.TestCase):
         self.assertIn("/api.base.tenant.BaseTenantManage/AllRealm", actions)
         self.assertIn("/api.base.subscription.BaseSubscriptionManage/DetailPlan", actions)
         for method in ("ListApplicablePlans", "ListResourcePacks", "DetailResourcePack", "BatchGetTerms",
-                       "ListTerms", "DetailTerm", "ListTermChanges", "DetailTermChange", "GiftTerm", "GrantTerm"):
+                       "ListTerms", "DetailTerm", "ListTermChanges", "DetailTermChange", "GiftTerm", "GrantTerm", "SetPlanSellable"):
             self.assertIn("/api.base.subscription.BaseSubscriptionManagePlus/" + method, actions)
         self.assertFalse(any(re.search(r"Quota|UsageRecord|/(Open|Cancel)$", action)
                              for action in actions if action.startswith("/api.base.subscription.")))

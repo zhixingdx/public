@@ -33,6 +33,28 @@
   },
   "properties": {
     "environment": {"type":"string","pattern":"^([a-z][a-z0-9-]*)?$"},
+    "subscriptionPurchase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "shops"],
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "shops": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["realm", "sellerTenantID", "shopID"],
+            "properties": {
+              "realm": {"type": "string", "pattern": "^[a-z][a-z0-9-]{1,30}$"},
+              "sellerTenantID": {"type": "string", "minLength": 1, "maxLength": 15},
+              "shopID": {"type": "string", "minLength": 1, "maxLength": 15}
+            }
+          }
+        }
+      }
+    },
     "shared": {"type":"object","properties":{"redisDB":{"type":["integer","null"],"minimum":0}}},
     "services": {"type": "object", "additionalProperties": {"$ref": "#/definitions/instance"}},
     "platformIAM": {"$ref": "#/definitions/instance"},

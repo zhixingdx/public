@@ -18,4 +18,30 @@ service BaseSubscriptionPortalPlus {
   }
   // 仅内网供已核验资源单位的服务调用。
   rpc IssueTenantValidity(IssueTenantValidityRequest) returns (IssueTenantValidityReply);
+  // 仅限目录工作负载列出本店可售套餐。
+  rpc ListSellablePlans(ListSellablePlansRequest) returns (SellablePlansReply);
+  // 仅限目录工作负载复核本店指定的一批修订。
+  rpc ResolveSellablePlans(ResolveSellablePlansRequest) returns (SellablePlansReply);
+  // 仅限交易工作负载预览受益单位时段。
+  rpc PreviewFulfillment(PreviewFulfillmentRequest) returns (FulfillmentPreview);
+  // 仅限交易工作负载按原订单行预留，不开通。
+  rpc ReserveFulfillment(ReserveFulfillmentRequest) returns (PurchaseReceipt);
+  // 仅限交易工作负载在出码前重新核准原预留。
+  rpc CheckReservationForPayment(ReservationRef) returns (PurchaseReceipt);
+  // 仅限交易工作负载按原范围查预留，不能代替支付准入。
+  rpc GetReservation(ReservationRef) returns (PurchaseReceipt);
+  // 仅限交易工作负载释放已确认无实收的原单。
+  rpc ReleaseReservation(ReservationRef) returns (PurchaseReceipt);
+  // 仅限履约工作负载兑现原预留。
+  rpc Fulfill(ReservationRef) returns (PurchaseReceipt);
+  // 仅限履约工作负载查询交付及当前权益处置。
+  rpc GetFulfillment(ReservationRef) returns (PurchaseReceipt);
+  // 仅限履约工作负载按原售后号冻结。
+  rpc PrepareRevocation(RevocationRequest) returns (PurchaseReceipt);
+  // 仅限履约工作负载核对冻结回执后撤销。
+  rpc CommitRevocation(RevocationRequest) returns (PurchaseReceipt);
+  // 仅限履约工作负载取消退订或核对冻结回执后解冻。
+  rpc ReleaseRevocation(RevocationRequest) returns (PurchaseReceipt);
+  // 仅限履约工作负载查询指定售后号的处置。
+  rpc GetRevocation(RevocationRequest) returns (PurchaseReceipt);
 }

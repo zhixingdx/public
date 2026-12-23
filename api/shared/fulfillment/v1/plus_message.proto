@@ -79,3 +79,59 @@ message GetTasksReply {
   OrderScope scope = 1;
   repeated TaskView data = 2;
 }
+
+// 交易从采纳实收的原单生成。派单、查证、退订始终核对整个绑定。
+message SubscriptionBinding {
+  string lineID = 1 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string shopID = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string sourceKey = 3 [(buf.validate.field).string = {pattern: "^[0-9a-f]{64}$"}];
+  string reservationID = 4 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string benefitDigest = 5 [(buf.validate.field).string = {pattern: "^[0-9a-f]{64}$"}];
+  string acceptedAttemptID = 6 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  int64 reservationRevision = 7 [(buf.validate.field).int64.gt = 0];
+  int32 batch = 8 [(buf.validate.field).int32.const = 1];
+  int32 quantity = 9 [(buf.validate.field).int32.const = 1];
+  string kind = 10 [(buf.validate.field).string.const = "tenant_subscription"];
+  // 原付款尝试经渠道查实的支付成功时间，Unix 秒。
+  int64 paidAt = 11 [(buf.validate.field).int64.gt = 0];
+}
+
+// 方法名固定动作。命令号标识一次写入，查询不传命令号。
+message SubscriptionRequest {
+  OrderScope scope = 1 [(buf.validate.field).required = true];
+  SubscriptionBinding binding = 2 [(buf.validate.field).required = true];
+  string commandID = 3 [(buf.validate.field).string.max_bytes = 15];
+  string afterSaleID = 4 [(buf.validate.field).string.max_bytes = 15];
+  // 已交付退订须匹配原时段和约定停止秒。未交付时均留空。
+  string subscriptionID = 5 [(buf.validate.field).string.max_bytes = 15];
+  int64 stopAt = 6 [(buf.validate.field).int64.gte = 0];
+  // 提交退订须匹配已核实的冻结回执。
+  string freezeReceiptID = 7 [(buf.validate.field).string.max_bytes = 15];
+  // 退订准备时可指定履约与权益预期修订。派单未到可为零。
+  int64 expectedRevision = 8 [(buf.validate.field).int64.gte = 0];
+  int64 expectedAccountRevision = 9 [(buf.validate.field).int64.gte = 0];
+}
+
+// 命令响应仅是本地受理时的快照。查询原来源才能查证最新权益与退订决议。
+message SubscriptionReply {
+  OrderScope scope = 1;
+  SubscriptionBinding binding = 2;
+  string commandID = 3;
+  string afterSaleID = 4;
+  string deliveryID = 5;
+  int64 revision = 6;
+  // waiting 等待原派单、queued 待交付、delivered 已兑现、frozen 已冻结、revoked 已撤销。
+  string state = 7;
+  // 从未受理真实派单的售后占位不会因解冻自动获得履约授权。
+  bool authorized = 8;
+  string receiptID = 9;
+  string subscriptionID = 10;
+  int64 startAt = 11;
+  // 原时段排他结束秒。
+  int64 endAt = 12;
+  // preparing、prepared、conflict、committing、committed、releasing 或 released。
+  string revocationState = 13;
+  string freezeReceiptID = 14;
+  int64 stopAt = 15;
+  int64 accountRevision = 16;
+}

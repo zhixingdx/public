@@ -429,8 +429,11 @@ type TermStatus struct {
 	Official       bool              `protobuf:"varint,15,opt,name=official,proto3" json:"official,omitempty"`
 	PlanNameI18N   map[string]string `protobuf:"bytes,16,rep,name=planNameI18n,proto3" json:"planNameI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	PublicNoteI18N map[string]string `protobuf:"bytes,17,rep,name=publicNoteI18n,proto3" json:"publicNoteI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// 平台维护使用。付费段不可直接改约，未决时仅允许独立资源赠送，不暴露原订单来源。
+	Purchased       bool `protobuf:"varint,18,opt,name=purchased,proto3" json:"purchased,omitempty"`
+	PurchasePending bool `protobuf:"varint,19,opt,name=purchasePending,proto3" json:"purchasePending,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *TermStatus) Reset() {
@@ -580,6 +583,20 @@ func (x *TermStatus) GetPublicNoteI18N() map[string]string {
 		return x.PublicNoteI18N
 	}
 	return nil
+}
+
+func (x *TermStatus) GetPurchased() bool {
+	if x != nil {
+		return x.Purchased
+	}
+	return false
+}
+
+func (x *TermStatus) GetPurchasePending() bool {
+	if x != nil {
+		return x.PurchasePending
+	}
+	return false
 }
 
 type ChangeTermRequest struct {
@@ -1114,8 +1131,11 @@ type TermSummary struct {
 	Official       bool              `protobuf:"varint,15,opt,name=official,proto3" json:"official,omitempty"`
 	PlanNameI18N   map[string]string `protobuf:"bytes,16,rep,name=planNameI18n,proto3" json:"planNameI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	PublicNoteI18N map[string]string `protobuf:"bytes,17,rep,name=publicNoteI18n,proto3" json:"publicNoteI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// 平台维护使用。付费段不可直接改约，未决时仅允许独立资源赠送，不暴露原订单来源。
+	Purchased       bool `protobuf:"varint,18,opt,name=purchased,proto3" json:"purchased,omitempty"`
+	PurchasePending bool `protobuf:"varint,19,opt,name=purchasePending,proto3" json:"purchasePending,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *TermSummary) Reset() {
@@ -1258,6 +1278,20 @@ func (x *TermSummary) GetPublicNoteI18N() map[string]string {
 		return x.PublicNoteI18N
 	}
 	return nil
+}
+
+func (x *TermSummary) GetPurchased() bool {
+	if x != nil {
+		return x.Purchased
+	}
+	return false
+}
+
+func (x *TermSummary) GetPurchasePending() bool {
+	if x != nil {
+		return x.PurchasePending
+	}
+	return false
 }
 
 type TermsReply struct {
@@ -2540,6 +2574,1120 @@ func (x *ResourcePackSummariesReply) GetTotalPages() int32 {
 	return 0
 }
 
+// 只允许平台员工通过独立权限切换销售资格，关闭同样需要预期修订。
+type SetPlanSellableRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	PlanID           string                 `protobuf:"bytes,1,opt,name=planID,proto3" json:"planID,omitempty"`
+	ExpectedRevision int64                  `protobuf:"varint,2,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	Sellable         *bool                  `protobuf:"varint,3,opt,name=sellable,proto3,oneof" json:"sellable,omitempty"`
+	Reason           string                 `protobuf:"bytes,4,opt,name=reason,proto3" json:"reason,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *SetPlanSellableRequest) Reset() {
+	*x = SetPlanSellableRequest{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetPlanSellableRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetPlanSellableRequest) ProtoMessage() {}
+
+func (x *SetPlanSellableRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetPlanSellableRequest.ProtoReflect.Descriptor instead.
+func (*SetPlanSellableRequest) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *SetPlanSellableRequest) GetPlanID() string {
+	if x != nil {
+		return x.PlanID
+	}
+	return ""
+}
+
+func (x *SetPlanSellableRequest) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *SetPlanSellableRequest) GetSellable() bool {
+	if x != nil && x.Sellable != nil {
+		return *x.Sellable
+	}
+	return false
+}
+
+func (x *SetPlanSellableRequest) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+type SellablePlanRef struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PlanID        string                 `protobuf:"bytes,1,opt,name=planID,proto3" json:"planID,omitempty"`
+	PlanRevision  int64                  `protobuf:"varint,2,opt,name=planRevision,proto3" json:"planRevision,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SellablePlanRef) Reset() {
+	*x = SellablePlanRef{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SellablePlanRef) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SellablePlanRef) ProtoMessage() {}
+
+func (x *SellablePlanRef) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SellablePlanRef.ProtoReflect.Descriptor instead.
+func (*SellablePlanRef) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *SellablePlanRef) GetPlanID() string {
+	if x != nil {
+		return x.PlanID
+	}
+	return ""
+}
+
+func (x *SellablePlanRef) GetPlanRevision() int64 {
+	if x != nil {
+		return x.PlanRevision
+	}
+	return 0
+}
+
+// 店铺只能取得当前修订的公开说明和规范化权益摘要，不含平台备注或额度明细。
+type SellablePlan struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PlanID        string                 `protobuf:"bytes,1,opt,name=planID,proto3" json:"planID,omitempty"`
+	PlanRevision  int64                  `protobuf:"varint,2,opt,name=planRevision,proto3" json:"planRevision,omitempty"`
+	Code          string                 `protobuf:"bytes,3,opt,name=code,proto3" json:"code,omitempty"`
+	Name          string                 `protobuf:"bytes,4,opt,name=name,proto3" json:"name,omitempty"`
+	NameI18N      map[string]string      `protobuf:"bytes,5,rep,name=nameI18n,proto3" json:"nameI18n,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	DurationUnit  string                 `protobuf:"bytes,6,opt,name=durationUnit,proto3" json:"durationUnit,omitempty"`
+	DurationCount int32                  `protobuf:"varint,7,opt,name=durationCount,proto3" json:"durationCount,omitempty"`
+	BenefitDigest string                 `protobuf:"bytes,8,opt,name=benefitDigest,proto3" json:"benefitDigest,omitempty"`
+	Sellable      bool                   `protobuf:"varint,9,opt,name=sellable,proto3" json:"sellable,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SellablePlan) Reset() {
+	*x = SellablePlan{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SellablePlan) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SellablePlan) ProtoMessage() {}
+
+func (x *SellablePlan) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SellablePlan.ProtoReflect.Descriptor instead.
+func (*SellablePlan) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *SellablePlan) GetPlanID() string {
+	if x != nil {
+		return x.PlanID
+	}
+	return ""
+}
+
+func (x *SellablePlan) GetPlanRevision() int64 {
+	if x != nil {
+		return x.PlanRevision
+	}
+	return 0
+}
+
+func (x *SellablePlan) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+func (x *SellablePlan) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *SellablePlan) GetNameI18N() map[string]string {
+	if x != nil {
+		return x.NameI18N
+	}
+	return nil
+}
+
+func (x *SellablePlan) GetDurationUnit() string {
+	if x != nil {
+		return x.DurationUnit
+	}
+	return ""
+}
+
+func (x *SellablePlan) GetDurationCount() int32 {
+	if x != nil {
+		return x.DurationCount
+	}
+	return 0
+}
+
+func (x *SellablePlan) GetBenefitDigest() string {
+	if x != nil {
+		return x.BenefitDigest
+	}
+	return ""
+}
+
+func (x *SellablePlan) GetSellable() bool {
+	if x != nil {
+		return x.Sellable
+	}
+	return false
+}
+
+type ListSellablePlansRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	SellerTenantID string                 `protobuf:"bytes,1,opt,name=sellerTenantID,proto3" json:"sellerTenantID,omitempty"`
+	ShopID         string                 `protobuf:"bytes,2,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	Realm          string                 `protobuf:"bytes,3,opt,name=realm,proto3" json:"realm,omitempty"`
+	Name           string                 `protobuf:"bytes,4,opt,name=name,proto3" json:"name,omitempty"`
+	Page           int32                  `protobuf:"varint,5,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize       int32                  `protobuf:"varint,6,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ListSellablePlansRequest) Reset() {
+	*x = ListSellablePlansRequest{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListSellablePlansRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListSellablePlansRequest) ProtoMessage() {}
+
+func (x *ListSellablePlansRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListSellablePlansRequest.ProtoReflect.Descriptor instead.
+func (*ListSellablePlansRequest) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *ListSellablePlansRequest) GetSellerTenantID() string {
+	if x != nil {
+		return x.SellerTenantID
+	}
+	return ""
+}
+
+func (x *ListSellablePlansRequest) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *ListSellablePlansRequest) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *ListSellablePlansRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ListSellablePlansRequest) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ListSellablePlansRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+type ResolveSellablePlansRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	SellerTenantID string                 `protobuf:"bytes,1,opt,name=sellerTenantID,proto3" json:"sellerTenantID,omitempty"`
+	ShopID         string                 `protobuf:"bytes,2,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	Realm          string                 `protobuf:"bytes,3,opt,name=realm,proto3" json:"realm,omitempty"`
+	Plans          []*SellablePlanRef     `protobuf:"bytes,4,rep,name=plans,proto3" json:"plans,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ResolveSellablePlansRequest) Reset() {
+	*x = ResolveSellablePlansRequest{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResolveSellablePlansRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResolveSellablePlansRequest) ProtoMessage() {}
+
+func (x *ResolveSellablePlansRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResolveSellablePlansRequest.ProtoReflect.Descriptor instead.
+func (*ResolveSellablePlansRequest) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *ResolveSellablePlansRequest) GetSellerTenantID() string {
+	if x != nil {
+		return x.SellerTenantID
+	}
+	return ""
+}
+
+func (x *ResolveSellablePlansRequest) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *ResolveSellablePlansRequest) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *ResolveSellablePlansRequest) GetPlans() []*SellablePlanRef {
+	if x != nil {
+		return x.Plans
+	}
+	return nil
+}
+
+type SellablePlansReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*SellablePlan        `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Count         int64                  `protobuf:"varint,2,opt,name=count,proto3" json:"count,omitempty"`
+	Page          int32                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,4,opt,name=pageSize,proto3" json:"pageSize,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SellablePlansReply) Reset() {
+	*x = SellablePlansReply{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SellablePlansReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SellablePlansReply) ProtoMessage() {}
+
+func (x *SellablePlansReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SellablePlansReply.ProtoReflect.Descriptor instead.
+func (*SellablePlansReply) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *SellablePlansReply) GetData() []*SellablePlan {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *SellablePlansReply) GetCount() int64 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *SellablePlansReply) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *SellablePlansReply) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+// 预览无来源键，确认起固定为交易按项目、原卖方及订单行计算的 SHA256 小写十六进制。
+type PurchaseScope struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	SourceKey      string                 `protobuf:"bytes,1,opt,name=sourceKey,proto3" json:"sourceKey,omitempty"`
+	SellerTenantID string                 `protobuf:"bytes,2,opt,name=sellerTenantID,proto3" json:"sellerTenantID,omitempty"`
+	ShopID         string                 `protobuf:"bytes,3,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	Realm          string                 `protobuf:"bytes,4,opt,name=realm,proto3" json:"realm,omitempty"`
+	BuyerTenantID  string                 `protobuf:"bytes,5,opt,name=buyerTenantID,proto3" json:"buyerTenantID,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *PurchaseScope) Reset() {
+	*x = PurchaseScope{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PurchaseScope) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PurchaseScope) ProtoMessage() {}
+
+func (x *PurchaseScope) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PurchaseScope.ProtoReflect.Descriptor instead.
+func (*PurchaseScope) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *PurchaseScope) GetSourceKey() string {
+	if x != nil {
+		return x.SourceKey
+	}
+	return ""
+}
+
+func (x *PurchaseScope) GetSellerTenantID() string {
+	if x != nil {
+		return x.SellerTenantID
+	}
+	return ""
+}
+
+func (x *PurchaseScope) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *PurchaseScope) GetRealm() string {
+	if x != nil {
+		return x.Realm
+	}
+	return ""
+}
+
+func (x *PurchaseScope) GetBuyerTenantID() string {
+	if x != nil {
+		return x.BuyerTenantID
+	}
+	return ""
+}
+
+type PreviewFulfillmentRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Scope         *PurchaseScope         `protobuf:"bytes,1,opt,name=scope,proto3" json:"scope,omitempty"`
+	PlanID        string                 `protobuf:"bytes,2,opt,name=planID,proto3" json:"planID,omitempty"`
+	PlanRevision  int64                  `protobuf:"varint,3,opt,name=planRevision,proto3" json:"planRevision,omitempty"`
+	BenefitDigest string                 `protobuf:"bytes,4,opt,name=benefitDigest,proto3" json:"benefitDigest,omitempty"`
+	// open 首购或自然到期重开，renew 同版同周期续一期。预览可省略。
+	Intent        string `protobuf:"bytes,5,opt,name=intent,proto3" json:"intent,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PreviewFulfillmentRequest) Reset() {
+	*x = PreviewFulfillmentRequest{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PreviewFulfillmentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PreviewFulfillmentRequest) ProtoMessage() {}
+
+func (x *PreviewFulfillmentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PreviewFulfillmentRequest.ProtoReflect.Descriptor instead.
+func (*PreviewFulfillmentRequest) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *PreviewFulfillmentRequest) GetScope() *PurchaseScope {
+	if x != nil {
+		return x.Scope
+	}
+	return nil
+}
+
+func (x *PreviewFulfillmentRequest) GetPlanID() string {
+	if x != nil {
+		return x.PlanID
+	}
+	return ""
+}
+
+func (x *PreviewFulfillmentRequest) GetPlanRevision() int64 {
+	if x != nil {
+		return x.PlanRevision
+	}
+	return 0
+}
+
+func (x *PreviewFulfillmentRequest) GetBenefitDigest() string {
+	if x != nil {
+		return x.BenefitDigest
+	}
+	return ""
+}
+
+func (x *PreviewFulfillmentRequest) GetIntent() string {
+	if x != nil {
+		return x.Intent
+	}
+	return ""
+}
+
+// 跨期不会自动增加账户修订，空时段和无下期也必须参与核对。
+type TermCondition struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Revision         int64                  `protobuf:"varint,1,opt,name=revision,proto3" json:"revision,omitempty"`
+	State            string                 `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`
+	TermID           string                 `protobuf:"bytes,3,opt,name=termID,proto3" json:"termID,omitempty"`
+	EndExclusive     int64                  `protobuf:"varint,4,opt,name=endExclusive,proto3" json:"endExclusive,omitempty"`
+	NextTermID       string                 `protobuf:"bytes,5,opt,name=nextTermID,proto3" json:"nextTermID,omitempty"`
+	NextStart        int64                  `protobuf:"varint,6,opt,name=nextStart,proto3" json:"nextStart,omitempty"`
+	NextEndExclusive int64                  `protobuf:"varint,7,opt,name=nextEndExclusive,proto3" json:"nextEndExclusive,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *TermCondition) Reset() {
+	*x = TermCondition{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TermCondition) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TermCondition) ProtoMessage() {}
+
+func (x *TermCondition) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TermCondition.ProtoReflect.Descriptor instead.
+func (*TermCondition) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *TermCondition) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *TermCondition) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *TermCondition) GetTermID() string {
+	if x != nil {
+		return x.TermID
+	}
+	return ""
+}
+
+func (x *TermCondition) GetEndExclusive() int64 {
+	if x != nil {
+		return x.EndExclusive
+	}
+	return 0
+}
+
+func (x *TermCondition) GetNextTermID() string {
+	if x != nil {
+		return x.NextTermID
+	}
+	return ""
+}
+
+func (x *TermCondition) GetNextStart() int64 {
+	if x != nil {
+		return x.NextStart
+	}
+	return 0
+}
+
+func (x *TermCondition) GetNextEndExclusive() int64 {
+	if x != nil {
+		return x.NextEndExclusive
+	}
+	return 0
+}
+
+type FulfillmentPreview struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Expected      *TermCondition         `protobuf:"bytes,1,opt,name=expected,proto3" json:"expected,omitempty"`
+	Intent        string                 `protobuf:"bytes,2,opt,name=intent,proto3" json:"intent,omitempty"`
+	Start         int64                  `protobuf:"varint,3,opt,name=start,proto3" json:"start,omitempty"`
+	EndExclusive  int64                  `protobuf:"varint,4,opt,name=endExclusive,proto3" json:"endExclusive,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FulfillmentPreview) Reset() {
+	*x = FulfillmentPreview{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[37]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FulfillmentPreview) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FulfillmentPreview) ProtoMessage() {}
+
+func (x *FulfillmentPreview) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[37]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FulfillmentPreview.ProtoReflect.Descriptor instead.
+func (*FulfillmentPreview) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{37}
+}
+
+func (x *FulfillmentPreview) GetExpected() *TermCondition {
+	if x != nil {
+		return x.Expected
+	}
+	return nil
+}
+
+func (x *FulfillmentPreview) GetIntent() string {
+	if x != nil {
+		return x.Intent
+	}
+	return ""
+}
+
+func (x *FulfillmentPreview) GetStart() int64 {
+	if x != nil {
+		return x.Start
+	}
+	return 0
+}
+
+func (x *FulfillmentPreview) GetEndExclusive() int64 {
+	if x != nil {
+		return x.EndExclusive
+	}
+	return 0
+}
+
+type ReserveFulfillmentRequest struct {
+	state         protoimpl.MessageState     `protogen:"open.v1"`
+	Purchase      *PreviewFulfillmentRequest `protobuf:"bytes,1,opt,name=purchase,proto3" json:"purchase,omitempty"`
+	Expected      *TermCondition             `protobuf:"bytes,2,opt,name=expected,proto3" json:"expected,omitempty"`
+	PayUntil      int64                      `protobuf:"varint,3,opt,name=payUntil,proto3" json:"payUntil,omitempty"`
+	OperatorID    string                     `protobuf:"bytes,4,opt,name=operatorID,proto3" json:"operatorID,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReserveFulfillmentRequest) Reset() {
+	*x = ReserveFulfillmentRequest{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[38]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReserveFulfillmentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReserveFulfillmentRequest) ProtoMessage() {}
+
+func (x *ReserveFulfillmentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[38]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReserveFulfillmentRequest.ProtoReflect.Descriptor instead.
+func (*ReserveFulfillmentRequest) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{38}
+}
+
+func (x *ReserveFulfillmentRequest) GetPurchase() *PreviewFulfillmentRequest {
+	if x != nil {
+		return x.Purchase
+	}
+	return nil
+}
+
+func (x *ReserveFulfillmentRequest) GetExpected() *TermCondition {
+	if x != nil {
+		return x.Expected
+	}
+	return nil
+}
+
+func (x *ReserveFulfillmentRequest) GetPayUntil() int64 {
+	if x != nil {
+		return x.PayUntil
+	}
+	return 0
+}
+
+func (x *ReserveFulfillmentRequest) GetOperatorID() string {
+	if x != nil {
+		return x.OperatorID
+	}
+	return ""
+}
+
+// 只有交易查证与释放未付款预留可在响应丢失时省略 reservationID。
+type ReservationRef struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Scope         *PurchaseScope         `protobuf:"bytes,1,opt,name=scope,proto3" json:"scope,omitempty"`
+	ReservationID string                 `protobuf:"bytes,2,opt,name=reservationID,proto3" json:"reservationID,omitempty"`
+	BenefitDigest string                 `protobuf:"bytes,3,opt,name=benefitDigest,proto3" json:"benefitDigest,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReservationRef) Reset() {
+	*x = ReservationRef{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[39]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReservationRef) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReservationRef) ProtoMessage() {}
+
+func (x *ReservationRef) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[39]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReservationRef.ProtoReflect.Descriptor instead.
+func (*ReservationRef) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{39}
+}
+
+func (x *ReservationRef) GetScope() *PurchaseScope {
+	if x != nil {
+		return x.Scope
+	}
+	return nil
+}
+
+func (x *ReservationRef) GetReservationID() string {
+	if x != nil {
+		return x.ReservationID
+	}
+	return ""
+}
+
+func (x *ReservationRef) GetBenefitDigest() string {
+	if x != nil {
+		return x.BenefitDigest
+	}
+	return ""
+}
+
+// 退订只引用原时段。未交付时 termID 和 stopAt 留空，已准备后提交或解冻必须核对 freezeID。
+type RevocationRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Ref              *ReservationRef        `protobuf:"bytes,1,opt,name=ref,proto3" json:"ref,omitempty"`
+	AfterSaleID      string                 `protobuf:"bytes,2,opt,name=afterSaleID,proto3" json:"afterSaleID,omitempty"`
+	TermID           string                 `protobuf:"bytes,3,opt,name=termID,proto3" json:"termID,omitempty"`
+	ExpectedRevision int64                  `protobuf:"varint,4,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	StopAt           int64                  `protobuf:"varint,5,opt,name=stopAt,proto3" json:"stopAt,omitempty"`
+	FreezeID         string                 `protobuf:"bytes,6,opt,name=freezeID,proto3" json:"freezeID,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *RevocationRequest) Reset() {
+	*x = RevocationRequest{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[40]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RevocationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RevocationRequest) ProtoMessage() {}
+
+func (x *RevocationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[40]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RevocationRequest.ProtoReflect.Descriptor instead.
+func (*RevocationRequest) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *RevocationRequest) GetRef() *ReservationRef {
+	if x != nil {
+		return x.Ref
+	}
+	return nil
+}
+
+func (x *RevocationRequest) GetAfterSaleID() string {
+	if x != nil {
+		return x.AfterSaleID
+	}
+	return ""
+}
+
+func (x *RevocationRequest) GetTermID() string {
+	if x != nil {
+		return x.TermID
+	}
+	return ""
+}
+
+func (x *RevocationRequest) GetExpectedRevision() int64 {
+	if x != nil {
+		return x.ExpectedRevision
+	}
+	return 0
+}
+
+func (x *RevocationRequest) GetStopAt() int64 {
+	if x != nil {
+		return x.StopAt
+	}
+	return 0
+}
+
+func (x *RevocationRequest) GetFreezeID() string {
+	if x != nil {
+		return x.FreezeID
+	}
+	return ""
+}
+
+// 查询原来源同时返回初次交付回执与当前处置，查询退订则返回对应售后号的处置。
+type PurchaseReceipt struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Ref   *ReservationRef        `protobuf:"bytes,1,opt,name=ref,proto3" json:"ref,omitempty"`
+	// reserved / released / fulfilled / frozen / revoked
+	State        string `protobuf:"bytes,2,opt,name=state,proto3" json:"state,omitempty"`
+	Revision     int64  `protobuf:"varint,3,opt,name=revision,proto3" json:"revision,omitempty"`
+	PayUntil     int64  `protobuf:"varint,4,opt,name=payUntil,proto3" json:"payUntil,omitempty"`
+	ReceiptID    string `protobuf:"bytes,5,opt,name=receiptID,proto3" json:"receiptID,omitempty"`
+	TermID       string `protobuf:"bytes,6,opt,name=termID,proto3" json:"termID,omitempty"`
+	Start        int64  `protobuf:"varint,7,opt,name=start,proto3" json:"start,omitempty"`
+	EndExclusive int64  `protobuf:"varint,8,opt,name=endExclusive,proto3" json:"endExclusive,omitempty"`
+	AfterSaleID  string `protobuf:"bytes,9,opt,name=afterSaleID,proto3" json:"afterSaleID,omitempty"`
+	FreezeID     string `protobuf:"bytes,10,opt,name=freezeID,proto3" json:"freezeID,omitempty"`
+	// prepared / committed / released
+	RevocationState string `protobuf:"bytes,11,opt,name=revocationState,proto3" json:"revocationState,omitempty"`
+	StopAt          int64  `protobuf:"varint,12,opt,name=stopAt,proto3" json:"stopAt,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *PurchaseReceipt) Reset() {
+	*x = PurchaseReceipt{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[41]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PurchaseReceipt) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PurchaseReceipt) ProtoMessage() {}
+
+func (x *PurchaseReceipt) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[41]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PurchaseReceipt.ProtoReflect.Descriptor instead.
+func (*PurchaseReceipt) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{41}
+}
+
+func (x *PurchaseReceipt) GetRef() *ReservationRef {
+	if x != nil {
+		return x.Ref
+	}
+	return nil
+}
+
+func (x *PurchaseReceipt) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *PurchaseReceipt) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *PurchaseReceipt) GetPayUntil() int64 {
+	if x != nil {
+		return x.PayUntil
+	}
+	return 0
+}
+
+func (x *PurchaseReceipt) GetReceiptID() string {
+	if x != nil {
+		return x.ReceiptID
+	}
+	return ""
+}
+
+func (x *PurchaseReceipt) GetTermID() string {
+	if x != nil {
+		return x.TermID
+	}
+	return ""
+}
+
+func (x *PurchaseReceipt) GetStart() int64 {
+	if x != nil {
+		return x.Start
+	}
+	return 0
+}
+
+func (x *PurchaseReceipt) GetEndExclusive() int64 {
+	if x != nil {
+		return x.EndExclusive
+	}
+	return 0
+}
+
+func (x *PurchaseReceipt) GetAfterSaleID() string {
+	if x != nil {
+		return x.AfterSaleID
+	}
+	return ""
+}
+
+func (x *PurchaseReceipt) GetFreezeID() string {
+	if x != nil {
+		return x.FreezeID
+	}
+	return ""
+}
+
+func (x *PurchaseReceipt) GetRevocationState() string {
+	if x != nil {
+		return x.RevocationState
+	}
+	return ""
+}
+
+func (x *PurchaseReceipt) GetStopAt() int64 {
+	if x != nil {
+		return x.StopAt
+	}
+	return 0
+}
+
 var File_base_subscription_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_base_subscription_v1_plus_message_proto_rawDesc = "" +
@@ -2583,7 +3731,7 @@ const file_base_subscription_v1_plus_message_proto_rawDesc = "" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\".\n" +
 	"\x12CurrentTermRequest\x12\x18\n" +
-	"\asummary\x18\x01 \x01(\bR\asummary\"\xbe\x06\n" +
+	"\asummary\x18\x01 \x01(\bR\asummary\"\x86\a\n" +
 	"\n" +
 	"TermStatus\x12\x1a\n" +
 	"\btenantID\x18\x01 \x01(\tR\btenantID\x12\x14\n" +
@@ -2607,7 +3755,9 @@ const file_base_subscription_v1_plus_message_proto_rawDesc = "" +
 	"\x04next\x18\x0e \x01(\v2!.api.base.subscription.TermStatusR\x04next\x12\x1a\n" +
 	"\bofficial\x18\x0f \x01(\bR\bofficial\x12W\n" +
 	"\fplanNameI18n\x18\x10 \x03(\v23.api.base.subscription.TermStatus.PlanNameI18nEntryR\fplanNameI18n\x12]\n" +
-	"\x0epublicNoteI18n\x18\x11 \x03(\v25.api.base.subscription.TermStatus.PublicNoteI18nEntryR\x0epublicNoteI18n\x1a?\n" +
+	"\x0epublicNoteI18n\x18\x11 \x03(\v25.api.base.subscription.TermStatus.PublicNoteI18nEntryR\x0epublicNoteI18n\x12\x1c\n" +
+	"\tpurchased\x18\x12 \x01(\bR\tpurchased\x12(\n" +
+	"\x0fpurchasePending\x18\x13 \x01(\bR\x0fpurchasePending\x1a?\n" +
 	"\x11PlanNameI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aA\n" +
@@ -2663,7 +3813,7 @@ const file_base_subscription_v1_plus_message_proto_rawDesc = "" +
 	"\fexpiringDays\x18\x03 \x01(\x05B\v\xbaH\b\x1a\x06\x18\x94\x9d\x02(\x00R\fexpiringDays\x12\x1f\n" +
 	"\x04page\x18\x04 \x01(\x05B\v\xbaH\b\x1a\x06\x18\xa0\x8d\x06(\x00R\x04page\x12&\n" +
 	"\bpageSize\x18\x05 \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xc8\x01(\x00R\bpageSize\"\xeb\x05\n" +
+	"\xbaH\a\x1a\x05\x18\xc8\x01(\x00R\bpageSize\"\xb3\x06\n" +
 	"\vTermSummary\x12\x1a\n" +
 	"\btenantID\x18\x01 \x01(\tR\btenantID\x12\x14\n" +
 	"\x05state\x18\x02 \x01(\tR\x05state\x12\x1a\n" +
@@ -2685,7 +3835,9 @@ const file_base_subscription_v1_plus_message_proto_rawDesc = "" +
 	"\x04next\x18\x0e \x01(\v2\".api.base.subscription.TermSummaryR\x04next\x12\x1a\n" +
 	"\bofficial\x18\x0f \x01(\bR\bofficial\x12X\n" +
 	"\fplanNameI18n\x18\x10 \x03(\v24.api.base.subscription.TermSummary.PlanNameI18nEntryR\fplanNameI18n\x12^\n" +
-	"\x0epublicNoteI18n\x18\x11 \x03(\v26.api.base.subscription.TermSummary.PublicNoteI18nEntryR\x0epublicNoteI18n\x1a?\n" +
+	"\x0epublicNoteI18n\x18\x11 \x03(\v26.api.base.subscription.TermSummary.PublicNoteI18nEntryR\x0epublicNoteI18n\x12\x1c\n" +
+	"\tpurchased\x18\x12 \x01(\bR\tpurchased\x12(\n" +
+	"\x0fpurchasePending\x18\x13 \x01(\bR\x0fpurchasePending\x1a?\n" +
 	"\x11PlanNameI18nEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aA\n" +
@@ -2852,7 +4004,108 @@ const file_base_subscription_v1_plus_message_proto_rawDesc = "" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPagesB\\\n" +
+	"totalPages\"\xca\x01\n" +
+	"\x16SetPlanSellableRequest\x12!\n" +
+	"\x06planID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x06planID\x123\n" +
+	"\x10expectedRevision\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x10expectedRevision\x12'\n" +
+	"\bsellable\x18\x03 \x01(\bB\x06\xbaH\x03\xc8\x01\x01H\x00R\bsellable\x88\x01\x01\x12\"\n" +
+	"\x06reason\x18\x04 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x03R\x06reasonB\v\n" +
+	"\t_sellable\"a\n" +
+	"\x0fSellablePlanRef\x12!\n" +
+	"\x06planID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x06planID\x12+\n" +
+	"\fplanRevision\x18\x02 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\fplanRevision\"\x8a\x03\n" +
+	"\fSellablePlan\x12\x16\n" +
+	"\x06planID\x18\x01 \x01(\tR\x06planID\x12\"\n" +
+	"\fplanRevision\x18\x02 \x01(\x03R\fplanRevision\x12\x12\n" +
+	"\x04code\x18\x03 \x01(\tR\x04code\x12\x12\n" +
+	"\x04name\x18\x04 \x01(\tR\x04name\x12M\n" +
+	"\bnameI18n\x18\x05 \x03(\v21.api.base.subscription.SellablePlan.NameI18nEntryR\bnameI18n\x12\"\n" +
+	"\fdurationUnit\x18\x06 \x01(\tR\fdurationUnit\x12$\n" +
+	"\rdurationCount\x18\a \x01(\x05R\rdurationCount\x12$\n" +
+	"\rbenefitDigest\x18\b \x01(\tR\rbenefitDigest\x12\x1a\n" +
+	"\bsellable\x18\t \x01(\bR\bsellable\x1a;\n" +
+	"\rNameI18nEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x89\x02\n" +
+	"\x18ListSellablePlansRequest\x121\n" +
+	"\x0esellerTenantID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x0esellerTenantID\x12!\n" +
+	"\x06shopID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x06shopID\x123\n" +
+	"\x05realm\x18\x03 \x01(\tB\x1d\xbaH\x1ar\x182\x16^[a-z][a-z0-9-]{1,30}$R\x05realm\x12\x1b\n" +
+	"\x04name\x18\x04 \x01(\tB\a\xbaH\x04r\x02\x18\x7fR\x04name\x12\x1e\n" +
+	"\x04page\x18\x05 \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\x90N(\x00R\x04page\x12%\n" +
+	"\bpageSize\x18\x06 \x01(\x05B\t\xbaH\x06\x1a\x04\x182(\x00R\bpageSize\"\xf2\x01\n" +
+	"\x1bResolveSellablePlansRequest\x121\n" +
+	"\x0esellerTenantID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x0esellerTenantID\x12!\n" +
+	"\x06shopID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x06shopID\x123\n" +
+	"\x05realm\x18\x03 \x01(\tB\x1d\xbaH\x1ar\x182\x16^[a-z][a-z0-9-]{1,30}$R\x05realm\x12H\n" +
+	"\x05plans\x18\x04 \x03(\v2&.api.base.subscription.SellablePlanRefB\n" +
+	"\xbaH\a\x92\x01\x04\b\x01\x102R\x05plans\"\x93\x01\n" +
+	"\x12SellablePlansReply\x127\n" +
+	"\x04data\x18\x01 \x03(\v2#.api.base.subscription.SellablePlanR\x04data\x12\x14\n" +
+	"\x05count\x18\x02 \x01(\x03R\x05count\x12\x12\n" +
+	"\x04page\x18\x03 \x01(\x05R\x04page\x12\x1a\n" +
+	"\bpageSize\x18\x04 \x01(\x05R\bpageSize\"\x83\x02\n" +
+	"\rPurchaseScope\x126\n" +
+	"\tsourceKey\x18\x01 \x01(\tB\x18\xbaH\x15r\x132\x11^([0-9a-f]{64})?$R\tsourceKey\x121\n" +
+	"\x0esellerTenantID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x0esellerTenantID\x12!\n" +
+	"\x06shopID\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x06shopID\x123\n" +
+	"\x05realm\x18\x04 \x01(\tB\x1d\xbaH\x1ar\x182\x16^[a-z][a-z0-9-]{1,30}$R\x05realm\x12/\n" +
+	"\rbuyerTenantID\x18\x05 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\rbuyerTenantID\"\x9a\x02\n" +
+	"\x19PreviewFulfillmentRequest\x12B\n" +
+	"\x05scope\x18\x01 \x01(\v2$.api.base.subscription.PurchaseScopeB\x06\xbaH\x03\xc8\x01\x01R\x05scope\x12!\n" +
+	"\x06planID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x06planID\x12+\n" +
+	"\fplanRevision\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\fplanRevision\x12;\n" +
+	"\rbenefitDigest\x18\x04 \x01(\tB\x15\xbaH\x12r\x102\x0e^[0-9a-f]{64}$R\rbenefitDigest\x12,\n" +
+	"\x06intent\x18\x05 \x01(\tB\x14\xbaH\x11r\x0fR\x00R\x04openR\x05renewR\x06intent\"\xe7\x01\n" +
+	"\rTermCondition\x12\x1a\n" +
+	"\brevision\x18\x01 \x01(\x03R\brevision\x12\x14\n" +
+	"\x05state\x18\x02 \x01(\tR\x05state\x12\x16\n" +
+	"\x06termID\x18\x03 \x01(\tR\x06termID\x12\"\n" +
+	"\fendExclusive\x18\x04 \x01(\x03R\fendExclusive\x12\x1e\n" +
+	"\n" +
+	"nextTermID\x18\x05 \x01(\tR\n" +
+	"nextTermID\x12\x1c\n" +
+	"\tnextStart\x18\x06 \x01(\x03R\tnextStart\x12*\n" +
+	"\x10nextEndExclusive\x18\a \x01(\x03R\x10nextEndExclusive\"\xa8\x01\n" +
+	"\x12FulfillmentPreview\x12@\n" +
+	"\bexpected\x18\x01 \x01(\v2$.api.base.subscription.TermConditionR\bexpected\x12\x16\n" +
+	"\x06intent\x18\x02 \x01(\tR\x06intent\x12\x14\n" +
+	"\x05start\x18\x03 \x01(\x03R\x05start\x12\"\n" +
+	"\fendExclusive\x18\x04 \x01(\x03R\fendExclusive\"\x8b\x02\n" +
+	"\x19ReserveFulfillmentRequest\x12T\n" +
+	"\bpurchase\x18\x01 \x01(\v20.api.base.subscription.PreviewFulfillmentRequestB\x06\xbaH\x03\xc8\x01\x01R\bpurchase\x12H\n" +
+	"\bexpected\x18\x02 \x01(\v2$.api.base.subscription.TermConditionB\x06\xbaH\x03\xc8\x01\x01R\bexpected\x12#\n" +
+	"\bpayUntil\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\bpayUntil\x12)\n" +
+	"\n" +
+	"operatorID\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\n" +
+	"operatorID\"\xc0\x01\n" +
+	"\x0eReservationRef\x12B\n" +
+	"\x05scope\x18\x01 \x01(\v2$.api.base.subscription.PurchaseScopeB\x06\xbaH\x03\xc8\x01\x01R\x05scope\x12-\n" +
+	"\rreservationID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\rreservationID\x12;\n" +
+	"\rbenefitDigest\x18\x03 \x01(\tB\x15\xbaH\x12r\x102\x0e^[0-9a-f]{64}$R\rbenefitDigest\"\x9d\x02\n" +
+	"\x11RevocationRequest\x12?\n" +
+	"\x03ref\x18\x01 \x01(\v2%.api.base.subscription.ReservationRefB\x06\xbaH\x03\xc8\x01\x01R\x03ref\x12+\n" +
+	"\vafterSaleID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\vafterSaleID\x12\x1f\n" +
+	"\x06termID\x18\x03 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x06termID\x123\n" +
+	"\x10expectedRevision\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x10expectedRevision\x12\x1f\n" +
+	"\x06stopAt\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x06stopAt\x12#\n" +
+	"\bfreezeID\x18\x06 \x01(\tB\a\xbaH\x04r\x02(\x0fR\bfreezeID\"\x88\x03\n" +
+	"\x0fPurchaseReceipt\x127\n" +
+	"\x03ref\x18\x01 \x01(\v2%.api.base.subscription.ReservationRefR\x03ref\x12\x14\n" +
+	"\x05state\x18\x02 \x01(\tR\x05state\x12\x1a\n" +
+	"\brevision\x18\x03 \x01(\x03R\brevision\x12\x1a\n" +
+	"\bpayUntil\x18\x04 \x01(\x03R\bpayUntil\x12\x1c\n" +
+	"\treceiptID\x18\x05 \x01(\tR\treceiptID\x12\x16\n" +
+	"\x06termID\x18\x06 \x01(\tR\x06termID\x12\x14\n" +
+	"\x05start\x18\a \x01(\x03R\x05start\x12\"\n" +
+	"\fendExclusive\x18\b \x01(\x03R\fendExclusive\x12 \n" +
+	"\vafterSaleID\x18\t \x01(\tR\vafterSaleID\x12\x1a\n" +
+	"\bfreezeID\x18\n" +
+	" \x01(\tR\bfreezeID\x12(\n" +
+	"\x0frevocationState\x18\v \x01(\tR\x0frevocationState\x12\x16\n" +
+	"\x06stopAt\x18\f \x01(\x03R\x06stopAtB\\\n" +
 	"\x15api.base.subscriptionP\x01ZAgithub.com/zhixingdx/public/api/base/subscription/v1;subscriptionb\x06proto3"
 
 var (
@@ -2867,87 +4120,112 @@ func file_base_subscription_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_base_subscription_v1_plus_message_proto_rawDescData
 }
 
-var file_base_subscription_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 40)
+var file_base_subscription_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 55)
 var file_base_subscription_v1_plus_message_proto_goTypes = []any{
-	(*ProductAllowance)(nil),           // 0: api.base.subscription.ProductAllowance
-	(*ProductMetric)(nil),              // 1: api.base.subscription.ProductMetric
-	(*ProductMetricsReply)(nil),        // 2: api.base.subscription.ProductMetricsReply
-	(*PlanSnapshot)(nil),               // 3: api.base.subscription.PlanSnapshot
-	(*CurrentTermRequest)(nil),         // 4: api.base.subscription.CurrentTermRequest
-	(*TermStatus)(nil),                 // 5: api.base.subscription.TermStatus
-	(*ChangeTermRequest)(nil),          // 6: api.base.subscription.ChangeTermRequest
-	(*ChangeTermReply)(nil),            // 7: api.base.subscription.ChangeTermReply
-	(*DetailTermRequest)(nil),          // 8: api.base.subscription.DetailTermRequest
-	(*DetailTermChangeRequest)(nil),    // 9: api.base.subscription.DetailTermChangeRequest
-	(*DetailResourcePackRequest)(nil),  // 10: api.base.subscription.DetailResourcePackRequest
-	(*BatchGetTermsRequest)(nil),       // 11: api.base.subscription.BatchGetTermsRequest
-	(*ListTermsRequest)(nil),           // 12: api.base.subscription.ListTermsRequest
-	(*TermSummary)(nil),                // 13: api.base.subscription.TermSummary
-	(*TermsReply)(nil),                 // 14: api.base.subscription.TermsReply
-	(*ListTermChangesRequest)(nil),     // 15: api.base.subscription.ListTermChangesRequest
-	(*TermChangeRecord)(nil),           // 16: api.base.subscription.TermChangeRecord
-	(*TermChangeSummary)(nil),          // 17: api.base.subscription.TermChangeSummary
-	(*TermChangesReply)(nil),           // 18: api.base.subscription.TermChangesReply
-	(*IssueTenantValidityRequest)(nil), // 19: api.base.subscription.IssueTenantValidityRequest
-	(*IssueTenantValidityReply)(nil),   // 20: api.base.subscription.IssueTenantValidityReply
-	(*ListApplicablePlansRequest)(nil), // 21: api.base.subscription.ListApplicablePlansRequest
-	(*ResourcePack)(nil),               // 22: api.base.subscription.ResourcePack
-	(*ListResourcePacksRequest)(nil),   // 23: api.base.subscription.ListResourcePacksRequest
-	(*ListMyResourcePacksRequest)(nil), // 24: api.base.subscription.ListMyResourcePacksRequest
-	(*ResourcePacksReply)(nil),         // 25: api.base.subscription.ResourcePacksReply
-	(*ResourcePackSummary)(nil),        // 26: api.base.subscription.ResourcePackSummary
-	(*ResourcePackSummariesReply)(nil), // 27: api.base.subscription.ResourcePackSummariesReply
-	nil,                                // 28: api.base.subscription.PlanSnapshot.NameI18nEntry
-	nil,                                // 29: api.base.subscription.TermStatus.PlanNameI18nEntry
-	nil,                                // 30: api.base.subscription.TermStatus.PublicNoteI18nEntry
-	nil,                                // 31: api.base.subscription.ChangeTermRequest.PublicNoteI18nEntry
-	nil,                                // 32: api.base.subscription.TermSummary.PlanNameI18nEntry
-	nil,                                // 33: api.base.subscription.TermSummary.PublicNoteI18nEntry
-	nil,                                // 34: api.base.subscription.TermChangeRecord.PublicNoteI18nEntry
-	nil,                                // 35: api.base.subscription.TermChangeSummary.PublicNoteI18nEntry
-	nil,                                // 36: api.base.subscription.ResourcePack.PlanNameI18nEntry
-	nil,                                // 37: api.base.subscription.ResourcePack.PublicNoteI18nEntry
-	nil,                                // 38: api.base.subscription.ResourcePackSummary.PlanNameI18nEntry
-	nil,                                // 39: api.base.subscription.ResourcePackSummary.PublicNoteI18nEntry
+	(*ProductAllowance)(nil),            // 0: api.base.subscription.ProductAllowance
+	(*ProductMetric)(nil),               // 1: api.base.subscription.ProductMetric
+	(*ProductMetricsReply)(nil),         // 2: api.base.subscription.ProductMetricsReply
+	(*PlanSnapshot)(nil),                // 3: api.base.subscription.PlanSnapshot
+	(*CurrentTermRequest)(nil),          // 4: api.base.subscription.CurrentTermRequest
+	(*TermStatus)(nil),                  // 5: api.base.subscription.TermStatus
+	(*ChangeTermRequest)(nil),           // 6: api.base.subscription.ChangeTermRequest
+	(*ChangeTermReply)(nil),             // 7: api.base.subscription.ChangeTermReply
+	(*DetailTermRequest)(nil),           // 8: api.base.subscription.DetailTermRequest
+	(*DetailTermChangeRequest)(nil),     // 9: api.base.subscription.DetailTermChangeRequest
+	(*DetailResourcePackRequest)(nil),   // 10: api.base.subscription.DetailResourcePackRequest
+	(*BatchGetTermsRequest)(nil),        // 11: api.base.subscription.BatchGetTermsRequest
+	(*ListTermsRequest)(nil),            // 12: api.base.subscription.ListTermsRequest
+	(*TermSummary)(nil),                 // 13: api.base.subscription.TermSummary
+	(*TermsReply)(nil),                  // 14: api.base.subscription.TermsReply
+	(*ListTermChangesRequest)(nil),      // 15: api.base.subscription.ListTermChangesRequest
+	(*TermChangeRecord)(nil),            // 16: api.base.subscription.TermChangeRecord
+	(*TermChangeSummary)(nil),           // 17: api.base.subscription.TermChangeSummary
+	(*TermChangesReply)(nil),            // 18: api.base.subscription.TermChangesReply
+	(*IssueTenantValidityRequest)(nil),  // 19: api.base.subscription.IssueTenantValidityRequest
+	(*IssueTenantValidityReply)(nil),    // 20: api.base.subscription.IssueTenantValidityReply
+	(*ListApplicablePlansRequest)(nil),  // 21: api.base.subscription.ListApplicablePlansRequest
+	(*ResourcePack)(nil),                // 22: api.base.subscription.ResourcePack
+	(*ListResourcePacksRequest)(nil),    // 23: api.base.subscription.ListResourcePacksRequest
+	(*ListMyResourcePacksRequest)(nil),  // 24: api.base.subscription.ListMyResourcePacksRequest
+	(*ResourcePacksReply)(nil),          // 25: api.base.subscription.ResourcePacksReply
+	(*ResourcePackSummary)(nil),         // 26: api.base.subscription.ResourcePackSummary
+	(*ResourcePackSummariesReply)(nil),  // 27: api.base.subscription.ResourcePackSummariesReply
+	(*SetPlanSellableRequest)(nil),      // 28: api.base.subscription.SetPlanSellableRequest
+	(*SellablePlanRef)(nil),             // 29: api.base.subscription.SellablePlanRef
+	(*SellablePlan)(nil),                // 30: api.base.subscription.SellablePlan
+	(*ListSellablePlansRequest)(nil),    // 31: api.base.subscription.ListSellablePlansRequest
+	(*ResolveSellablePlansRequest)(nil), // 32: api.base.subscription.ResolveSellablePlansRequest
+	(*SellablePlansReply)(nil),          // 33: api.base.subscription.SellablePlansReply
+	(*PurchaseScope)(nil),               // 34: api.base.subscription.PurchaseScope
+	(*PreviewFulfillmentRequest)(nil),   // 35: api.base.subscription.PreviewFulfillmentRequest
+	(*TermCondition)(nil),               // 36: api.base.subscription.TermCondition
+	(*FulfillmentPreview)(nil),          // 37: api.base.subscription.FulfillmentPreview
+	(*ReserveFulfillmentRequest)(nil),   // 38: api.base.subscription.ReserveFulfillmentRequest
+	(*ReservationRef)(nil),              // 39: api.base.subscription.ReservationRef
+	(*RevocationRequest)(nil),           // 40: api.base.subscription.RevocationRequest
+	(*PurchaseReceipt)(nil),             // 41: api.base.subscription.PurchaseReceipt
+	nil,                                 // 42: api.base.subscription.PlanSnapshot.NameI18nEntry
+	nil,                                 // 43: api.base.subscription.TermStatus.PlanNameI18nEntry
+	nil,                                 // 44: api.base.subscription.TermStatus.PublicNoteI18nEntry
+	nil,                                 // 45: api.base.subscription.ChangeTermRequest.PublicNoteI18nEntry
+	nil,                                 // 46: api.base.subscription.TermSummary.PlanNameI18nEntry
+	nil,                                 // 47: api.base.subscription.TermSummary.PublicNoteI18nEntry
+	nil,                                 // 48: api.base.subscription.TermChangeRecord.PublicNoteI18nEntry
+	nil,                                 // 49: api.base.subscription.TermChangeSummary.PublicNoteI18nEntry
+	nil,                                 // 50: api.base.subscription.ResourcePack.PlanNameI18nEntry
+	nil,                                 // 51: api.base.subscription.ResourcePack.PublicNoteI18nEntry
+	nil,                                 // 52: api.base.subscription.ResourcePackSummary.PlanNameI18nEntry
+	nil,                                 // 53: api.base.subscription.ResourcePackSummary.PublicNoteI18nEntry
+	nil,                                 // 54: api.base.subscription.SellablePlan.NameI18nEntry
 }
 var file_base_subscription_v1_plus_message_proto_depIdxs = []int32{
 	1,  // 0: api.base.subscription.ProductMetricsReply.data:type_name -> api.base.subscription.ProductMetric
 	0,  // 1: api.base.subscription.PlanSnapshot.productAllowances:type_name -> api.base.subscription.ProductAllowance
-	28, // 2: api.base.subscription.PlanSnapshot.nameI18n:type_name -> api.base.subscription.PlanSnapshot.NameI18nEntry
+	42, // 2: api.base.subscription.PlanSnapshot.nameI18n:type_name -> api.base.subscription.PlanSnapshot.NameI18nEntry
 	0,  // 3: api.base.subscription.TermStatus.productAllowances:type_name -> api.base.subscription.ProductAllowance
 	5,  // 4: api.base.subscription.TermStatus.next:type_name -> api.base.subscription.TermStatus
-	29, // 5: api.base.subscription.TermStatus.planNameI18n:type_name -> api.base.subscription.TermStatus.PlanNameI18nEntry
-	30, // 6: api.base.subscription.TermStatus.publicNoteI18n:type_name -> api.base.subscription.TermStatus.PublicNoteI18nEntry
-	31, // 7: api.base.subscription.ChangeTermRequest.publicNoteI18n:type_name -> api.base.subscription.ChangeTermRequest.PublicNoteI18nEntry
+	43, // 5: api.base.subscription.TermStatus.planNameI18n:type_name -> api.base.subscription.TermStatus.PlanNameI18nEntry
+	44, // 6: api.base.subscription.TermStatus.publicNoteI18n:type_name -> api.base.subscription.TermStatus.PublicNoteI18nEntry
+	45, // 7: api.base.subscription.ChangeTermRequest.publicNoteI18n:type_name -> api.base.subscription.ChangeTermRequest.PublicNoteI18nEntry
 	5,  // 8: api.base.subscription.ChangeTermReply.before:type_name -> api.base.subscription.TermStatus
 	5,  // 9: api.base.subscription.ChangeTermReply.after:type_name -> api.base.subscription.TermStatus
 	3,  // 10: api.base.subscription.ChangeTermReply.appliedPlan:type_name -> api.base.subscription.PlanSnapshot
 	22, // 11: api.base.subscription.ChangeTermReply.resource:type_name -> api.base.subscription.ResourcePack
 	13, // 12: api.base.subscription.TermSummary.next:type_name -> api.base.subscription.TermSummary
-	32, // 13: api.base.subscription.TermSummary.planNameI18n:type_name -> api.base.subscription.TermSummary.PlanNameI18nEntry
-	33, // 14: api.base.subscription.TermSummary.publicNoteI18n:type_name -> api.base.subscription.TermSummary.PublicNoteI18nEntry
+	46, // 13: api.base.subscription.TermSummary.planNameI18n:type_name -> api.base.subscription.TermSummary.PlanNameI18nEntry
+	47, // 14: api.base.subscription.TermSummary.publicNoteI18n:type_name -> api.base.subscription.TermSummary.PublicNoteI18nEntry
 	13, // 15: api.base.subscription.TermsReply.data:type_name -> api.base.subscription.TermSummary
 	5,  // 16: api.base.subscription.TermChangeRecord.before:type_name -> api.base.subscription.TermStatus
 	5,  // 17: api.base.subscription.TermChangeRecord.after:type_name -> api.base.subscription.TermStatus
 	3,  // 18: api.base.subscription.TermChangeRecord.appliedPlan:type_name -> api.base.subscription.PlanSnapshot
 	22, // 19: api.base.subscription.TermChangeRecord.resource:type_name -> api.base.subscription.ResourcePack
-	34, // 20: api.base.subscription.TermChangeRecord.publicNoteI18n:type_name -> api.base.subscription.TermChangeRecord.PublicNoteI18nEntry
+	48, // 20: api.base.subscription.TermChangeRecord.publicNoteI18n:type_name -> api.base.subscription.TermChangeRecord.PublicNoteI18nEntry
 	13, // 21: api.base.subscription.TermChangeSummary.before:type_name -> api.base.subscription.TermSummary
 	13, // 22: api.base.subscription.TermChangeSummary.after:type_name -> api.base.subscription.TermSummary
-	35, // 23: api.base.subscription.TermChangeSummary.publicNoteI18n:type_name -> api.base.subscription.TermChangeSummary.PublicNoteI18nEntry
+	49, // 23: api.base.subscription.TermChangeSummary.publicNoteI18n:type_name -> api.base.subscription.TermChangeSummary.PublicNoteI18nEntry
 	17, // 24: api.base.subscription.TermChangesReply.data:type_name -> api.base.subscription.TermChangeSummary
 	0,  // 25: api.base.subscription.ResourcePack.productAllowances:type_name -> api.base.subscription.ProductAllowance
-	36, // 26: api.base.subscription.ResourcePack.planNameI18n:type_name -> api.base.subscription.ResourcePack.PlanNameI18nEntry
-	37, // 27: api.base.subscription.ResourcePack.publicNoteI18n:type_name -> api.base.subscription.ResourcePack.PublicNoteI18nEntry
+	50, // 26: api.base.subscription.ResourcePack.planNameI18n:type_name -> api.base.subscription.ResourcePack.PlanNameI18nEntry
+	51, // 27: api.base.subscription.ResourcePack.publicNoteI18n:type_name -> api.base.subscription.ResourcePack.PublicNoteI18nEntry
 	22, // 28: api.base.subscription.ResourcePacksReply.data:type_name -> api.base.subscription.ResourcePack
-	38, // 29: api.base.subscription.ResourcePackSummary.planNameI18n:type_name -> api.base.subscription.ResourcePackSummary.PlanNameI18nEntry
-	39, // 30: api.base.subscription.ResourcePackSummary.publicNoteI18n:type_name -> api.base.subscription.ResourcePackSummary.PublicNoteI18nEntry
+	52, // 29: api.base.subscription.ResourcePackSummary.planNameI18n:type_name -> api.base.subscription.ResourcePackSummary.PlanNameI18nEntry
+	53, // 30: api.base.subscription.ResourcePackSummary.publicNoteI18n:type_name -> api.base.subscription.ResourcePackSummary.PublicNoteI18nEntry
 	26, // 31: api.base.subscription.ResourcePackSummariesReply.data:type_name -> api.base.subscription.ResourcePackSummary
-	32, // [32:32] is the sub-list for method output_type
-	32, // [32:32] is the sub-list for method input_type
-	32, // [32:32] is the sub-list for extension type_name
-	32, // [32:32] is the sub-list for extension extendee
-	0,  // [0:32] is the sub-list for field type_name
+	54, // 32: api.base.subscription.SellablePlan.nameI18n:type_name -> api.base.subscription.SellablePlan.NameI18nEntry
+	29, // 33: api.base.subscription.ResolveSellablePlansRequest.plans:type_name -> api.base.subscription.SellablePlanRef
+	30, // 34: api.base.subscription.SellablePlansReply.data:type_name -> api.base.subscription.SellablePlan
+	34, // 35: api.base.subscription.PreviewFulfillmentRequest.scope:type_name -> api.base.subscription.PurchaseScope
+	36, // 36: api.base.subscription.FulfillmentPreview.expected:type_name -> api.base.subscription.TermCondition
+	35, // 37: api.base.subscription.ReserveFulfillmentRequest.purchase:type_name -> api.base.subscription.PreviewFulfillmentRequest
+	36, // 38: api.base.subscription.ReserveFulfillmentRequest.expected:type_name -> api.base.subscription.TermCondition
+	34, // 39: api.base.subscription.ReservationRef.scope:type_name -> api.base.subscription.PurchaseScope
+	39, // 40: api.base.subscription.RevocationRequest.ref:type_name -> api.base.subscription.ReservationRef
+	39, // 41: api.base.subscription.PurchaseReceipt.ref:type_name -> api.base.subscription.ReservationRef
+	42, // [42:42] is the sub-list for method output_type
+	42, // [42:42] is the sub-list for method input_type
+	42, // [42:42] is the sub-list for extension type_name
+	42, // [42:42] is the sub-list for extension extendee
+	0,  // [0:42] is the sub-list for field type_name
 }
 
 func init() { file_base_subscription_v1_plus_message_proto_init() }
@@ -2957,13 +4235,14 @@ func file_base_subscription_v1_plus_message_proto_init() {
 	}
 	file_base_subscription_v1_plus_message_proto_msgTypes[0].OneofWrappers = []any{}
 	file_base_subscription_v1_plus_message_proto_msgTypes[6].OneofWrappers = []any{}
+	file_base_subscription_v1_plus_message_proto_msgTypes[28].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_subscription_v1_plus_message_proto_rawDesc), len(file_base_subscription_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   40,
+			NumMessages:   55,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

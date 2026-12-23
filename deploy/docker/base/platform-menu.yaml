@@ -589,6 +589,7 @@ extra:
         - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/ListResourcePacks", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "ListResourcePacks"}
         - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/DetailResourcePack", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "DetailResourcePack"}
         - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/PreviewTerm", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "PreviewTerm"}
+        - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/SetPlanSellable", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "SetPlanSellable"}
         - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/ApplyTerm", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "ApplyTerm"}
         - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/BatchGetTerms", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "BatchGetTerms"}
         - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/DetailTerm", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "DetailTerm"}

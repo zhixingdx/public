@@ -54,4 +54,8 @@ service BaseSubscriptionManagePlus {
   rpc ListTermChanges(ListTermChangesRequest) returns (TermChangesReply) {
     option (google.api.http) = {post: "/api/base/subscription/manage/term/changes", body: "*"};
   }
+  // 设置套餐可售状态。
+  rpc SetPlanSellable(SetPlanSellableRequest) returns (SellablePlan) {
+    option (google.api.http) = {post: "/api/base/subscription/manage/plan/setSellable", body: "*"};
+  }
 }

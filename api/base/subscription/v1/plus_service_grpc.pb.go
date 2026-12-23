@@ -31,6 +31,7 @@ const (
 	BaseSubscriptionManagePlus_BatchGetTerms_FullMethodName       = "/api.base.subscription.BaseSubscriptionManagePlus/BatchGetTerms"
 	BaseSubscriptionManagePlus_ListTerms_FullMethodName           = "/api.base.subscription.BaseSubscriptionManagePlus/ListTerms"
 	BaseSubscriptionManagePlus_ListTermChanges_FullMethodName     = "/api.base.subscription.BaseSubscriptionManagePlus/ListTermChanges"
+	BaseSubscriptionManagePlus_SetPlanSellable_FullMethodName     = "/api.base.subscription.BaseSubscriptionManagePlus/SetPlanSellable"
 )
 
 // BaseSubscriptionManagePlusClient is the client API for BaseSubscriptionManagePlus service.
@@ -59,6 +60,8 @@ type BaseSubscriptionManagePlusClient interface {
 	ListTerms(ctx context.Context, in *ListTermsRequest, opts ...grpc.CallOption) (*TermsReply, error)
 	// 当前单位的变更证据，不返回幂等键与请求摘要。
 	ListTermChanges(ctx context.Context, in *ListTermChangesRequest, opts ...grpc.CallOption) (*TermChangesReply, error)
+	// 设置套餐可售状态。
+	SetPlanSellable(ctx context.Context, in *SetPlanSellableRequest, opts ...grpc.CallOption) (*SellablePlan, error)
 }
 
 type baseSubscriptionManagePlusClient struct {
@@ -179,6 +182,16 @@ func (c *baseSubscriptionManagePlusClient) ListTermChanges(ctx context.Context, 
 	return out, nil
 }
 
+func (c *baseSubscriptionManagePlusClient) SetPlanSellable(ctx context.Context, in *SetPlanSellableRequest, opts ...grpc.CallOption) (*SellablePlan, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SellablePlan)
+	err := c.cc.Invoke(ctx, BaseSubscriptionManagePlus_SetPlanSellable_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // BaseSubscriptionManagePlusServer is the server API for BaseSubscriptionManagePlus service.
 // All implementations must embed UnimplementedBaseSubscriptionManagePlusServer
 // for forward compatibility.
@@ -205,6 +218,8 @@ type BaseSubscriptionManagePlusServer interface {
 	ListTerms(context.Context, *ListTermsRequest) (*TermsReply, error)
 	// 当前单位的变更证据，不返回幂等键与请求摘要。
 	ListTermChanges(context.Context, *ListTermChangesRequest) (*TermChangesReply, error)
+	// 设置套餐可售状态。
+	SetPlanSellable(context.Context, *SetPlanSellableRequest) (*SellablePlan, error)
 	mustEmbedUnimplementedBaseSubscriptionManagePlusServer()
 }
 
@@ -247,6 +262,9 @@ func (UnimplementedBaseSubscriptionManagePlusServer) ListTerms(context.Context, 
 }
 func (UnimplementedBaseSubscriptionManagePlusServer) ListTermChanges(context.Context, *ListTermChangesRequest) (*TermChangesReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListTermChanges not implemented")
+}
+func (UnimplementedBaseSubscriptionManagePlusServer) SetPlanSellable(context.Context, *SetPlanSellableRequest) (*SellablePlan, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetPlanSellable not implemented")
 }
 func (UnimplementedBaseSubscriptionManagePlusServer) mustEmbedUnimplementedBaseSubscriptionManagePlusServer() {
 }
@@ -468,6 +486,24 @@ func _BaseSubscriptionManagePlus_ListTermChanges_Handler(srv interface{}, ctx co
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseSubscriptionManagePlus_SetPlanSellable_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetPlanSellableRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionManagePlusServer).SetPlanSellable(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionManagePlus_SetPlanSellable_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionManagePlusServer).SetPlanSellable(ctx, req.(*SetPlanSellableRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // BaseSubscriptionManagePlus_ServiceDesc is the grpc.ServiceDesc for BaseSubscriptionManagePlus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -518,6 +554,10 @@ var BaseSubscriptionManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListTermChanges",
 			Handler:    _BaseSubscriptionManagePlus_ListTermChanges_Handler,
+		},
+		{
+			MethodName: "SetPlanSellable",
+			Handler:    _BaseSubscriptionManagePlus_SetPlanSellable_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -2,6 +2,7 @@
 {{- if hasKey .Values.tenantValidity "key" }}{{ fail "tenantValidity.key 只能写入运行时 Secret" }}{{ end }}
 {{- $env := default (trimSuffix "-base" .Release.Namespace) .Values.environment }}
 {{- $instances := deepCopy .Values.services }}
+{{- if and .Values.subscriptionPurchase.enabled (not $instances.subscription.enabled) }}{{ fail "订阅商业入口需要启用 services.subscription" }}{{ end }}
 {{- $_ := set $instances "platform-iam" .Values.platformIAM }}
 {{- range $key, $item := $instances }}
 {{- if not (hasKey $catalog $key) }}{{ fail (printf "未知 base 服务 %s" $key) }}{{ end }}
@@ -9,6 +10,7 @@
 {{- $spec := index $catalog $key }}
 {{- $name := include "base.name" $key }}
 {{- $service := ternary "iam" $key (eq $key "platform-iam") }}
+{{- $purchase := and (eq $service "subscription") $.Values.subscriptionPurchase.enabled }}
 {{- $shared := mustMergeOverwrite (deepCopy $.Values.shared) (deepCopy ($item.shared | default dict)) }}
 {{- $requests := mustMergeOverwrite (deepCopy $.Values.resources.requests) (dig "resources" "requests" (dict) $item) }}
 {{- $mounts := deepCopy ($item.secretMounts | default dict) }}
@@ -55,6 +57,9 @@ spec:
   ports:
     {{- range $role, $port := $spec.ports }}
     - {name: {{ $role }}, port: {{ $port }}, targetPort: {{ $role }}}
+    {{- end }}
+    {{- if $purchase }}
+    - {name: commerce, port: 13011, targetPort: commerce}
     {{- end }}
 ---
 apiVersion: apps/v1
@@ -120,6 +125,9 @@ spec:
             {{- range $role, $port := $spec.ports }}
             - {name: {{ $role }}, containerPort: {{ $port }}}
             {{- end }}
+            {{- if $purchase }}
+            - {name: commerce, containerPort: 13011}
+            {{- end }}
           startupProbe:
             tcpSocket: {port: {{ ternary "grpc" "manage" (hasKey $spec.ports "grpc") }}}
             periodSeconds: 3
@@ -157,7 +165,7 @@ spec:
   ingress:
     - from:
         - podSelector: {}
-    {{- if eq $service "im" }}
+    {{- if or (eq $service "im") $purchase }}
       ports:
         {{- range $role, $port := $spec.ports }}
         - {protocol: TCP, port: {{ $port }}}
@@ -188,6 +196,15 @@ spec:
             matchExpressions:
               - {key: app.kubernetes.io/name, operator: In, values: {{ $clients | uniq | toJson }}}
       ports: [{protocol: TCP, port: {{ $spec.ports.grpc }}}]
+    {{- end }}
+    {{- if $purchase }}
+    - from:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: {{ default (printf "%s-shared" $env) $.Values.sharedNamespace | quote }}}
+          podSelector:
+            matchExpressions:
+              - {key: app.kubernetes.io/name, operator: In, values: [shared-catalog, shared-trade, shared-fulfillment]}
+      ports: [{protocol: TCP, port: 13011}]
     {{- end }}
     {{- end }}
     {{- with $item.extraIngress }}{{ toYaml . | nindent 4 }}{{ end }}

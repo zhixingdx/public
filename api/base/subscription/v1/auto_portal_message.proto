@@ -250,7 +250,7 @@ message SubscriptionChangePortalDetailReply {
   string id = 1;
   // 操作类型
   string action = 4;
-  // 平台员工
+  // 平台员工或购买原经办人
   string operatorID = 5;
   // 平台内部原因
   string reason = 6;
