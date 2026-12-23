@@ -10,98 +10,103 @@ import "buf/validate/validate.proto";
 
 // 写请求按本次操作生成稳定命令号，主体与资金均取服务侧核验结果。
 message QuoteItem {
-  string listingID = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
-  string skuID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  string listingID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  string skuID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
   int32 quantity = 3 [(buf.validate.field).int32 = {gte: 1, lte: 999}];
 }
 
 message CreateQuoteRequest {
   string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
-  string sellerTenantID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
-  string shopID = 3 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  string sellerTenantID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  string shopID = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
   repeated QuoteItem items = 4 [(buf.validate.field).repeated = {min_items: 1, max_items: 50}];
 }
 
 message CreateMemberQuoteRequest {
   string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
-  string shopID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  string shopID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
   repeated QuoteItem items = 3 [(buf.validate.field).repeated = {min_items: 1, max_items: 50}];
 }
 
 message GetQuoteRequest {
-  string quoteID = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  string quoteID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
 }
 
 message ConfirmQuoteRequest {
   string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
-  string quoteID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  string quoteID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
   int64 expectedRevision = 3 [(buf.validate.field).int64.gt = 0];
 }
 
 message OrderKey {
-  string orderID = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  string orderID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
 }
 
 message ListOrdersRequest {
-  string cursor = 1 [(buf.validate.field).string.max_bytes = 2048];
+  option (buf.validate.message).cel = {
+    id: "orders_time_window"
+    message: "invalid time window"
+    expression: "this.until == 0 || this.until > this.from"
+  };
+  string cursor = 1 [(buf.validate.field).string = {max_bytes: 512, pattern: "^[!-~]*$"}];
   int32 pageSize = 2 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
-  string state = 3 [(buf.validate.field).string.max_bytes = 31];
-  int64 from = 4 [(buf.validate.field).int64.gte = 0];
-  int64 until = 5 [(buf.validate.field).int64.gte = 0];
-  string shopID = 6 [(buf.validate.field).string.max_bytes = 15];
+  string state = 3 [(buf.validate.field).string = {in: ["", "awaiting_payment", "closing", "paid", "closed", "completed"]}];
+  int64 from = 4 [(buf.validate.field).int64 = {gte: 0, lte: 253402300799}];
+  int64 until = 5 [(buf.validate.field).int64 = {gte: 0, lte: 253402300799}];
+  string shopID = 6 [(buf.validate.field).string = {max_bytes: 15, pattern: "^[!-~]*$"}];
 }
 
 message StartPaymentRequest {
   string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
-  string orderID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  string orderID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
   int64 expectedRevision = 3 [(buf.validate.field).int64.gt = 0];
 }
 
 message GetPaymentRequest {
-  string orderID = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
-  string attemptID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  string orderID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  string attemptID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
 }
 
 message ResumePaymentRequest {
   string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
-  string orderID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
-  string attemptID = 3 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  string orderID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  string attemptID = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
   int64 expectedRevision = 4 [(buf.validate.field).int64.gt = 0];
 }
 
 message CancelOrderRequest {
   string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
-  string orderID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  string orderID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
   int64 expectedRevision = 3 [(buf.validate.field).int64.gt = 0];
 }
 
 message DeliveryRequest {
   string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
-  string orderID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
-  string deliveryID = 3 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  string orderID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  string deliveryID = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
   int64 expectedRevision = 4 [(buf.validate.field).int64.gt = 0];
 }
 
 message SubmitDeliveryRequest {
   string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
-  string orderID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
-  string deliveryID = 3 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  string orderID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  string deliveryID = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
   int64 expectedRevision = 4 [(buf.validate.field).int64.gt = 0];
-  int64 deliveredAt = 5 [(buf.validate.field).int64.gt = 0];
-  string proofRef = 6 [(buf.validate.field).string = {min_bytes: 1, max_len: 127}];
-  string summary = 7 [(buf.validate.field).string = {min_bytes: 1, max_len: 500}];
+  int64 deliveredAt = 5 [(buf.validate.field).int64 = {gt: 0, lte: 253402300799}];
+  string proofRef = 6 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 127, pattern: "^[a-zA-Z0-9_-]{1,127}$"}];
+  string summary = 7 [(buf.validate.field).string = {min_len: 1, max_len: 500, max_bytes: 2000, pattern: "^\\S(?:[^\\r\\n\\t\\x00-\\x1f\\x7f<>]*\\S)?$"}];
 }
 
 message GetShopGateRequest {
-  string shopID = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  string shopID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
 }
 
 message SetShopGateRequest {
   string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
-  string shopID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  string shopID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
   int64 expectedRevision = 3 [(buf.validate.field).int64.gte = 0];
-  string state = 4 [(buf.validate.field).string = {min_bytes: 1, max_len: 31}];
-  string reason = 5 [(buf.validate.field).string = {min_bytes: 1, max_len: 255}];
+  string state = 4 [(buf.validate.field).string = {in: ["blocked", "open"]}];
+  string reason = 5 [(buf.validate.field).string = {min_len: 1, max_len: 255, max_bytes: 1020, pattern: "^\\S(?:[^\\r\\n\\t\\x00-\\x1f\\x7f<>]*\\S)?$"}];
 }
 
 // 成交快照只保存公开商品事实。金额按人民币分计，时间为 UTC Unix 秒。
@@ -242,85 +247,95 @@ message ShopGateView {
 
 // 售后申请沿用原订单身份和行余额，复核与实际出款分离。
 message RequestAfterSaleRequest {
-  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 64, pattern: "^[!-~]+$"}];
-  string orderID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string orderID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
   int64 expectedRevision = 3 [(buf.validate.field).int64.gte = 1];
-  repeated string lineIDs = 4 [(buf.validate.field).repeated = {min_items: 1, max_items: 50, unique: true, items: {string: {min_bytes: 1, max_len: 15}}}];
-  string reasonCode = 5 [(buf.validate.field).string = {min_bytes: 1, max_len: 31}];
-  string note = 6 [(buf.validate.field).string = {max_len: 500}];
+  repeated string lineIDs = 4 [(buf.validate.field).repeated = {min_items: 1, max_items: 50, unique: true, items: {string: {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}}}];
+  string reasonCode = 5 [(buf.validate.field).string = {in: ["not_started", "quality", "agreed_cancel"]}];
+  string note = 6 [(buf.validate.field).string = {max_len: 500, max_bytes: 2000, pattern: "^(\\S(?:[^\\r\\n\\t\\x00-\\x1f\\x7f<>]*\\S)?)?$"}];
 }
 
 message WithdrawAfterSaleRequest {
-  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 64, pattern: "^[!-~]+$"}];
-  string afterSaleID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string afterSaleID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
   int64 expectedRevision = 3 [(buf.validate.field).int64.gte = 1];
 }
 
 message AfterSaleKey {
-  string afterSaleID = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  string afterSaleID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
 }
 
 message ListAfterSalesRequest {
-  string shopID = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
-  string cursor = 2 [(buf.validate.field).string = {max_bytes: 2048}];
+  option (buf.validate.message).cel = {
+    id: "after_sales_time_window"
+    message: "invalid time window"
+    expression: "this.until == 0 || this.until > this.from"
+  };
+  string shopID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  string cursor = 2 [(buf.validate.field).string = {max_bytes: 512, pattern: "^[!-~]*$"}];
   int32 pageSize = 3 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
-  string state = 4 [(buf.validate.field).string = {max_len: 31}];
-  int64 from = 5 [(buf.validate.field).int64.gte = 0];
-  int64 until = 6 [(buf.validate.field).int64.gte = 0];
+  string state = 4 [(buf.validate.field).string = {in: ["", "requested", "withdrawn", "approved", "rejected", "refunding", "refunded", "failed"]}];
+  int64 from = 5 [(buf.validate.field).int64 = {gte: 0, lte: 253402300799}];
+  int64 until = 6 [(buf.validate.field).int64 = {gte: 0, lte: 253402300799}];
 }
 
 message RecordAfterSaleRequest {
-  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 64, pattern: "^[!-~]+$"}];
-  string orderID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string orderID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
   int64 expectedRevision = 3 [(buf.validate.field).int64.gte = 1];
-  repeated string lineIDs = 4 [(buf.validate.field).repeated = {min_items: 1, max_items: 50, unique: true, items: {string: {min_bytes: 1, max_len: 15}}}];
-  string reasonCode = 5 [(buf.validate.field).string = {min_bytes: 1, max_len: 31}];
-  string note = 6 [(buf.validate.field).string = {min_bytes: 1, max_len: 500}];
-  string customerRef = 7 [(buf.validate.field).string = {min_bytes: 1, max_len: 127}];
+  repeated string lineIDs = 4 [(buf.validate.field).repeated = {min_items: 1, max_items: 50, unique: true, items: {string: {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}}}];
+  string reasonCode = 5 [(buf.validate.field).string = {in: ["not_started", "quality", "agreed_cancel"]}];
+  string note = 6 [(buf.validate.field).string = {min_len: 1, max_len: 500, max_bytes: 2000, pattern: "^\\S(?:[^\\r\\n\\t\\x00-\\x1f\\x7f<>]*\\S)?$"}];
+  string customerRef = 7 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 127, pattern: "^[a-zA-Z0-9_-]{1,127}$"}];
 }
 
 message ReviewAfterSaleRequest {
-  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 64, pattern: "^[!-~]+$"}];
-  string afterSaleID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string afterSaleID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
   int64 expectedRevision = 3 [(buf.validate.field).int64.gte = 1];
-  string decision = 4 [(buf.validate.field).string = {min_bytes: 1, max_len: 31}];
-  string decisionNote = 5 [(buf.validate.field).string = {min_bytes: 1, max_len: 500}];
+  string decision = 4 [(buf.validate.field).string = {in: ["approve", "reject"]}];
+  string decisionNote = 5 [(buf.validate.field).string = {min_len: 1, max_len: 500, max_bytes: 2000, pattern: "^\\S(?:[^\\r\\n\\t\\x00-\\x1f\\x7f<>]*\\S)?$"}];
   bool serviceStopped = 6;
 }
 
 message ListIssuesRequest {
-  string shopID = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
-  string cursor = 2 [(buf.validate.field).string = {max_bytes: 2048}];
+  option (buf.validate.message).cel = {
+    id: "issues_time_window"
+    message: "invalid time window"
+    expression: "this.until == 0 || this.until > this.from"
+  };
+  string shopID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  string cursor = 2 [(buf.validate.field).string = {max_bytes: 512, pattern: "^[!-~]*$"}];
   int32 pageSize = 3 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
-  string state = 4 [(buf.validate.field).string = {max_len: 31}];
-  int64 from = 5 [(buf.validate.field).int64.gte = 0];
-  int64 until = 6 [(buf.validate.field).int64.gte = 0];
+  string state = 4 [(buf.validate.field).string = {in: ["", "open", "checking", "returning", "resolved"]}];
+  int64 from = 5 [(buf.validate.field).int64 = {gte: 0, lte: 253402300799}];
+  int64 until = 6 [(buf.validate.field).int64 = {gte: 0, lte: 253402300799}];
 }
 
 message IssueKey {
-  string issueID = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  string issueID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
 }
 
 message ReviewIssueRequest {
-  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 64, pattern: "^[!-~]+$"}];
-  string issueID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string issueID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
   int64 expectedRevision = 3 [(buf.validate.field).int64.gte = 1];
-  string action = 4 [(buf.validate.field).string = {min_bytes: 1, max_len: 31}];
-  string reason = 5 [(buf.validate.field).string = {min_bytes: 1, max_len: 255}];
-  string evidenceRef = 6 [(buf.validate.field).string = {min_bytes: 1, max_len: 127}];
+  string action = 4 [(buf.validate.field).string = {in: ["recheck", "return_extra", "confirm_match"]}];
+  string reason = 5 [(buf.validate.field).string = {min_len: 1, max_len: 255, max_bytes: 1020, pattern: "^\\S(?:[^\\r\\n\\t\\x00-\\x1f\\x7f<>]*\\S)?$"}];
+  string evidenceRef = 6 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 127, pattern: "^[a-zA-Z0-9_-]{1,127}$"}];
 }
 
 message ListChecksRequest {
-  string shopID = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
-  string cursor = 2 [(buf.validate.field).string = {max_bytes: 2048}];
+  string shopID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  string cursor = 2 [(buf.validate.field).string = {max_bytes: 512, pattern: "^[!-~]*$"}];
   int32 pageSize = 3 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
-  string billDate = 4 [(buf.validate.field).string = {max_len: 10}];
+  string billDate = 4 [(buf.validate.field).string = {max_bytes: 10, pattern: "^([0-9]{4}-[0-9]{2}-[0-9]{2})?$"}];
 }
 
 message RecheckDayRequest {
-  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_len: 64, pattern: "^[!-~]+$"}];
-  string shopID = 2 [(buf.validate.field).string = {min_bytes: 1, max_len: 15}];
-  string billDate = 3 [(buf.validate.field).string = {min_bytes: 1, max_len: 10}];
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string shopID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  string billDate = 3 [(buf.validate.field).string = {min_bytes: 10, max_bytes: 10, pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}];
 }
 
 message CaseLine {

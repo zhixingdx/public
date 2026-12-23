@@ -33,6 +33,7 @@ helm upgrade --install shared deploy/k8s/shared -n dev-shared --create-namespace
 | 服务 | 路由与授权 |
 | --- | --- |
 | catalog | 员工 Manage 11116，成员 Portal 12116。10116 仅开放内网探针和经双向证书核验的交易服务核价 |
+| trade | 员工 Manage 11117（30 条业务路径），成员 Portal 12117（13 条本人路径），内网探测 10117。Chart 默认开启 `data.noCreateSchema: true`，成员路由仅在显式配置 `services.trade.memberSite` 后开放，`shared-trade-runtime` 提供数据库、审计、经营清单与访问目录/支付的双向 TLS 证书 |
 | payment | 平台排障用 Manage 11111，租户员工用 Portal 12111。签名回调使用独立域名访问 12111。成员站无支付路由，10111 仅限内网 |
 | task | 员工 Manage 11107，成员 Portal 12107 仅开放本人任务。来源投递及查询限已授权的 shared-operations、shared-project 使用内网 gRPC 10107。Chart 默认开启 `data.noCreateSchema: true`，上线前先用受控初始化账号建表并核对索引。见下方联动部署 |
 | operations | 员工 Manage 11103（225 条业务路径），成员 Portal 12103（34 条业务路径），内网探测 10103。Chart 默认开启 `data.noCreateSchema: true`，上线前先用受控初始化账号建表并核对索引；按下方联动部署核对审批、AI、统计、对象存储与可选任务投递 |

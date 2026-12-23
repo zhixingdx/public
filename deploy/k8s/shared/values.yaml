@@ -30,8 +30,8 @@ services:
     config: {data: {noCreateSchema: true}}
   trade:
     enabled: false
-    image: ""
-    memberSite: {tenantID: "", realm: ""}
+    image: "" # 启用前指定交易镜像，并在 shared-trade-runtime 中配置经营清单与访问目录、支付的双向 TLS 证书。
+    memberSite: {tenantID: "", realm: ""} # 绑定 portalHost 对应的唯一成员站。留空不开放成员路由。
     config: {data: {noCreateSchema: true}}
   payment:
     enabled: false
