@@ -387,9 +387,13 @@ services:
     profiles: [extended]
     image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-payment:${OIPIVOT_TAG:-dev}
     depends_on:
+      mysql: {condition: service_healthy}
+      redis: {condition: service_started}
       base-audit: {condition: service_started}
       base-iam: {condition: service_started}
+      base-tenant: {condition: service_started}
       platform-base-iam: {condition: service_started}
+      temporal: {condition: service_started}
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-payment/config.yaml:/etc/oipivot/payment/zz.local.yaml:ro
   shared-member:

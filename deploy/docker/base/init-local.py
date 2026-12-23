@@ -246,7 +246,7 @@ def prepare_extended(folder, name):
     else:
         password = secrets.token_hex(24)
         db_name = name.replace("-", "_")
-        dsn_params = "parseTime=true&loc=UTC" if name in ("shared-calendar", "shared-catalog", "shared-trade") else "parseTime=true"
+        dsn_params = "parseTime=true&loc=UTC" if name in ("shared-calendar", "shared-catalog", "shared-payment", "shared-trade") else "parseTime=true"
         extra = {"auditProducer": {"unscopedTenant": "1000"}}
         if name in PROJECT_EXTENDED_SERVICES:
             extra["project"] = "oipivot-local"
@@ -325,8 +325,9 @@ def prepare_extended(folder, name):
         if name in REDIS_OVERRIDE_EXTENDED_SERVICES:
             data["redis"] = {"isSingle": True, "addr": "redis:6379"}
         config = {"extra": extra, "data": data}
-        if name == "shared-trade":
+        if name in ("shared-payment", "shared-trade"):
             config["workflow"] = {"hostPort": "temporal:7233", "namespace": "default"}
+        if name == "shared-trade":
             extra["commerceTLS"] = {"certFile": "/trade/cert.pem", "keyFile": "/trade/key.pem",
                                     "caFile": "/trade/ca.pem",
                                     "serverNames": {"shared-payment": "shared-payment", "shared-catalog": "shared-catalog"}}
@@ -341,7 +342,7 @@ def prepare_extended(folder, name):
             config["server"] = {"env": "test"}
             data["database"].update(maxOpenConns=20, maxIdleConns=5)
             extra["engagement"] = local_watch_policy()
-        collation = " CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin" if name in ("shared-catalog", "shared-trade") else ""
+        collation = " CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin" if name in ("shared-catalog", "shared-payment", "shared-trade") else ""
         sql = [f"CREATE DATABASE IF NOT EXISTS `{db_name}`{collation};",
                f"CREATE USER IF NOT EXISTS '{db_name}'@'%' IDENTIFIED BY '{password}';",
                f"GRANT ALL ON `{db_name}`.* TO '{db_name}'@'%';"]

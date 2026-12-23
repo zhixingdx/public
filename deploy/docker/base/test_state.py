@@ -358,13 +358,14 @@ class ExtendedServicesUpgradeTest(unittest.TestCase):
                 self.assertNotIn(db_name, seen_dbs)
                 seen_dbs.add(db_name)
                 self.assertIn(f"/{db_name}?parseTime=true", dsn)
-                if name in ("shared-calendar", "shared-catalog", "shared-trade"):
+                if name in ("shared-calendar", "shared-catalog", "shared-payment", "shared-trade"):
                     self.assertIn("loc=UTC", dsn)
 
                 sql = (folder / "setup.sql").read_text()
-                if name in ("shared-catalog", "shared-trade"):
+                if name in ("shared-catalog", "shared-payment", "shared-trade"):
                     self.assertIn(f"CREATE DATABASE IF NOT EXISTS `{db_name}` CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;", sql)
-                    self.assertEqual(cfg["extra"]["sellerScopes"], [])
+                    if name != "shared-payment":
+                        self.assertEqual(cfg["extra"]["sellerScopes"], [])
                 else:
                     self.assertIn(f"CREATE DATABASE IF NOT EXISTS `{db_name}`;", sql)
                 if name in PROJECT_EXTENDED_SERVICES:
