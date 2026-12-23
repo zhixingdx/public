@@ -370,16 +370,6 @@ message ProductDraftInput {
   string title = 4 [(buf.validate.field).required = true];
 }
 
-message AddProductRequest {
-  // [必填] 所属店铺
-  string shopID = 2 [(buf.validate.field).required = true];
-  // [必填] 业务编码
-  string code = 3 [(buf.validate.field).required = true];
-
-  // 首个草稿完整 payload
-  ProductDraftInput draft = 20 [(buf.validate.field).required = true];
-}
-
 message AddProductDraftRequest {
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
   optional string sourceVersionID = 2 [(buf.validate.field).string = {min_len: 1}];

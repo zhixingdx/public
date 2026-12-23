@@ -10,12 +10,12 @@ import "buf/validate/validate.proto";
 
 // 所有归属与操作人由受信入口确定。金额单位为分，时间边界为 UTC 秒。
 message Spec {
-  string name = 1 [(buf.validate.field).string.max_len = 32];
-  string value = 2 [(buf.validate.field).string.max_len = 64];
+  string name = 1 [(buf.validate.field).string = {max_len: 32, max_bytes: 128, pattern: "^[^\\r\\n\\x00-\\x1f\\x7f]*$"}];
+  string value = 2 [(buf.validate.field).string = {max_len: 64, max_bytes: 256, pattern: "^[^\\r\\n\\x00-\\x1f\\x7f]*$"}];
 }
 
 message SKUInput {
-  string skuCode = 1 [(buf.validate.field).string = {max_bytes: 63}];
+  string skuCode = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63, pattern: "^[a-zA-Z0-9_-]{1,63}$"}];
   repeated Spec specs = 2 [(buf.validate.field).repeated = {max_items: 3}];
 }
 
@@ -26,10 +26,10 @@ message SKUView {
 }
 
 message PriceInput {
-  int64 validFrom = 1 [(buf.validate.field).int64 = {gte: 0}];
+  int64 validFrom = 1 [(buf.validate.field).int64 = {gt: 0}];
   int64 validUntil = 2 [(buf.validate.field).int64 = {gte: 0}];
-  int64 unitAmount = 3 [(buf.validate.field).int64 = {gte: 0}];
-  string currency = 4 [(buf.validate.field).string = {max_bytes: 3}];
+  int64 unitAmount = 3 [(buf.validate.field).int64 = {gte: 1, lte: 999999999}];
+  string currency = 4 [(buf.validate.field).string = {len: 3, pattern: "^[A-Z]{3}$"}];
 }
 
 message CommandResult {
@@ -231,130 +231,130 @@ message PricePage {
 }
 
 message CreateShopRequest {
-  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];
-  string code = 2 [(buf.validate.field).string = {max_bytes: 63}];
-  string name = 3 [(buf.validate.field).string.max_len = 127];
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string code = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63, pattern: "^[a-zA-Z0-9_-]{1,63}$"}];
+  string name = 3 [(buf.validate.field).string = {min_len: 1, max_len: 127, max_bytes: 508, pattern: "^[^\\r\\n\\x00-\\x1f\\x7f]+$"}];
 }
 
 message ListManagedShopsRequest {
   string cursor = 1 [(buf.validate.field).string = {max_bytes: 512}];
   int32 pageSize = 2 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
-  string code = 3 [(buf.validate.field).string = {max_bytes: 63}];
+  string code = 3 [(buf.validate.field).string = {max_bytes: 63, pattern: "^([a-zA-Z0-9_-]{1,63})?$"}];
 }
 
 message SetShopEnabledRequest {
-  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];
-  string shopID = 2 [(buf.validate.field).string = {max_bytes: 15}];
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string shopID = 2 [(buf.validate.field).string = {max_bytes: 15, pattern: "^([A-Za-z0-9_-]{1,15})?$"}];
   bool switch = 3;
   int64 expectedRevision = 4 [(buf.validate.field).int64 = {gte: 0}];
-  string reasonCode = 5 [(buf.validate.field).string = {max_bytes: 31}];
-  string caseID = 6 [(buf.validate.field).string = {max_bytes: 63}];
+  string reasonCode = 5 [(buf.validate.field).string = {max_bytes: 31, in: ["", "normal", "emergency"]}];
+  string caseID = 6 [(buf.validate.field).string = {max_bytes: 63, pattern: "^([a-zA-Z0-9_-]{1,63})?$"}];
 }
 
 message SaveCategoryRequest {
-  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];
-  string shopID = 2 [(buf.validate.field).string = {max_bytes: 15}];
-  string categoryID = 3 [(buf.validate.field).string = {max_bytes: 15}];
-  string code = 4 [(buf.validate.field).string = {max_bytes: 63}];
-  string name = 5 [(buf.validate.field).string.max_len = 127];
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string shopID = 2 [(buf.validate.field).string = {max_bytes: 15, pattern: "^([A-Za-z0-9_-]{1,15})?$"}];
+  string categoryID = 3 [(buf.validate.field).string = {max_bytes: 15, pattern: "^([A-Za-z0-9_-]{1,15})?$"}];
+  string code = 4 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63, pattern: "^[a-zA-Z0-9_-]{1,63}$"}];
+  string name = 5 [(buf.validate.field).string = {min_len: 1, max_len: 64, max_bytes: 256, pattern: "^[^\\r\\n\\x00-\\x1f\\x7f]+$"}];
   int32 sort = 6;
   int64 expectedRevision = 7 [(buf.validate.field).int64 = {gte: 0}];
 }
 
 message SetCategoryEnabledRequest {
-  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];
-  string shopID = 2 [(buf.validate.field).string = {max_bytes: 15}];
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string shopID = 2 [(buf.validate.field).string = {max_bytes: 15, pattern: "^([A-Za-z0-9_-]{1,15})?$"}];
   bool switch = 3;
   int64 expectedRevision = 4 [(buf.validate.field).int64 = {gte: 0}];
-  string reasonCode = 5 [(buf.validate.field).string = {max_bytes: 31}];
-  string caseID = 6 [(buf.validate.field).string = {max_bytes: 63}];
-  string categoryID = 7 [(buf.validate.field).string = {max_bytes: 15}];
+  string reasonCode = 5 [(buf.validate.field).string = {max_bytes: 31, in: ["", "normal", "emergency"]}];
+  string caseID = 6 [(buf.validate.field).string = {max_bytes: 63, pattern: "^([a-zA-Z0-9_-]{1,63})?$"}];
+  string categoryID = 7 [(buf.validate.field).string = {max_bytes: 15, pattern: "^([A-Za-z0-9_-]{1,15})?$"}];
 }
 
 message ListManagedCategoriesRequest {
-  string shopID = 1 [(buf.validate.field).string = {max_bytes: 15}];
+  string shopID = 1 [(buf.validate.field).string = {max_bytes: 15, pattern: "^([A-Za-z0-9_-]{1,15})?$"}];
   string cursor = 2 [(buf.validate.field).string = {max_bytes: 512}];
   int32 pageSize = 3 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
   optional bool switch = 4;
 }
 
 message SaveProductDraftRequest {
-  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];
-  string shopID = 2 [(buf.validate.field).string = {max_bytes: 15}];
-  string productID = 3 [(buf.validate.field).string = {max_bytes: 15}];
-  string code = 4 [(buf.validate.field).string = {max_bytes: 63}];
-  string expectedPublishedVersionID = 5 [(buf.validate.field).string = {max_bytes: 15}];
-  string expectedDraftVersionID = 6 [(buf.validate.field).string = {max_bytes: 15}];
-  string expectedContentHash = 7 [(buf.validate.field).string = {max_bytes: 64}];
-  string categoryID = 8 [(buf.validate.field).string = {max_bytes: 15}];
-  string title = 9 [(buf.validate.field).string.max_len = 120];
-  string serviceTerms = 10 [(buf.validate.field).string.max_len = 1024];
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string shopID = 2 [(buf.validate.field).string = {max_bytes: 15, pattern: "^([A-Za-z0-9_-]{1,15})?$"}];
+  string productID = 3 [(buf.validate.field).string = {max_bytes: 15, pattern: "^([A-Za-z0-9_-]{1,15})?$"}];
+  string code = 4 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 63, pattern: "^[a-zA-Z0-9_-]{1,63}$"}];
+  string expectedPublishedVersionID = 5 [(buf.validate.field).string = {max_bytes: 15, pattern: "^([A-Za-z0-9_-]{1,15})?$"}];
+  string expectedDraftVersionID = 6 [(buf.validate.field).string = {max_bytes: 15, pattern: "^([A-Za-z0-9_-]{1,15})?$"}];
+  string expectedContentHash = 7 [(buf.validate.field).string = {max_bytes: 64, pattern: "^([a-f0-9]{64})?$"}];
+  string categoryID = 8 [(buf.validate.field).string = {max_bytes: 15, pattern: "^([A-Za-z0-9_-]{1,15})?$"}];
+  string title = 9 [(buf.validate.field).string = {min_len: 1, max_len: 120, max_bytes: 480, pattern: "^[^\\r\\n\\x00-\\x1f\\x7f]+$"}];
+  string serviceTerms = 10 [(buf.validate.field).string = {min_len: 1, max_len: 1024, max_bytes: 4096, pattern: "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f\\x7f]+$"}];
   repeated SKUInput skus = 11 [(buf.validate.field).repeated = {min_items: 1, max_items: 100}];
 }
 
 message PublishProductRequest {
-  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];
-  string shopID = 2 [(buf.validate.field).string = {max_bytes: 15}];
-  string productID = 3 [(buf.validate.field).string = {max_bytes: 15}];
-  string draftVersionID = 4 [(buf.validate.field).string = {max_bytes: 15}];
-  string expectedContentHash = 5 [(buf.validate.field).string = {max_bytes: 64}];
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string shopID = 2 [(buf.validate.field).string = {max_bytes: 15, pattern: "^([A-Za-z0-9_-]{1,15})?$"}];
+  string productID = 3 [(buf.validate.field).string = {max_bytes: 15, pattern: "^([A-Za-z0-9_-]{1,15})?$"}];
+  string draftVersionID = 4 [(buf.validate.field).string = {max_bytes: 15, pattern: "^([A-Za-z0-9_-]{1,15})?$"}];
+  string expectedContentHash = 5 [(buf.validate.field).string = {max_bytes: 64, pattern: "^([a-f0-9]{64})?$"}];
 }
 
 message ListManagedProductsRequest {
-  string shopID = 1 [(buf.validate.field).string = {max_bytes: 15}];
+  string shopID = 1 [(buf.validate.field).string = {max_bytes: 15, pattern: "^([A-Za-z0-9_-]{1,15})?$"}];
   string cursor = 2 [(buf.validate.field).string = {max_bytes: 512}];
   int32 pageSize = 3 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
-  string code = 4 [(buf.validate.field).string = {max_bytes: 63}];
+  string code = 4 [(buf.validate.field).string = {max_bytes: 63, pattern: "^([a-zA-Z0-9_-]{1,63})?$"}];
 }
 
 message ListProductVersionsRequest {
-  string shopID = 1 [(buf.validate.field).string = {max_bytes: 15}];
+  string shopID = 1 [(buf.validate.field).string = {max_bytes: 15, pattern: "^([A-Za-z0-9_-]{1,15})?$"}];
   string cursor = 2 [(buf.validate.field).string = {max_bytes: 512}];
   int32 pageSize = 3 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
-  string productID = 4 [(buf.validate.field).string = {max_bytes: 15}];
+  string productID = 4 [(buf.validate.field).string = {max_bytes: 15, pattern: "^([A-Za-z0-9_-]{1,15})?$"}];
 }
 
 message GetProductVersionRequest {
-  string shopID = 1 [(buf.validate.field).string = {max_bytes: 15}];
-  string productID = 2 [(buf.validate.field).string = {max_bytes: 15}];
-  string productVersionID = 3 [(buf.validate.field).string = {max_bytes: 15}];
+  string shopID = 1 [(buf.validate.field).string = {max_bytes: 15, pattern: "^([A-Za-z0-9_-]{1,15})?$"}];
+  string productID = 2 [(buf.validate.field).string = {max_bytes: 15, pattern: "^([A-Za-z0-9_-]{1,15})?$"}];
+  string productVersionID = 3 [(buf.validate.field).string = {max_bytes: 15, pattern: "^([A-Za-z0-9_-]{1,15})?$"}];
 }
 
 message SaveListingRequest {
-  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];
-  string shopID = 2 [(buf.validate.field).string = {max_bytes: 15}];
-  string listingID = 3 [(buf.validate.field).string = {max_bytes: 15}];
-  string productID = 4 [(buf.validate.field).string = {max_bytes: 15}];
-  string productVersionID = 5 [(buf.validate.field).string = {max_bytes: 15}];
-  string skuID = 6 [(buf.validate.field).string = {max_bytes: 15}];
-  string visibilityScope = 7 [(buf.validate.field).string = {max_bytes: 31}];
-  repeated string visibleTenants = 8 [(buf.validate.field).repeated = {max_items: 100, unique: true, items: {string: {min_bytes: 1, max_bytes: 15}}}];
-  int64 startAt = 9 [(buf.validate.field).int64 = {gte: 0}];
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string shopID = 2 [(buf.validate.field).string = {max_bytes: 15, pattern: "^([A-Za-z0-9_-]{1,15})?$"}];
+  string listingID = 3 [(buf.validate.field).string = {max_bytes: 15, pattern: "^([A-Za-z0-9_-]{1,15})?$"}];
+  string productID = 4 [(buf.validate.field).string = {max_bytes: 15, pattern: "^([A-Za-z0-9_-]{1,15})?$"}];
+  string productVersionID = 5 [(buf.validate.field).string = {max_bytes: 15, pattern: "^([A-Za-z0-9_-]{1,15})?$"}];
+  string skuID = 6 [(buf.validate.field).string = {max_bytes: 15, pattern: "^([A-Za-z0-9_-]{1,15})?$"}];
+  string visibilityScope = 7 [(buf.validate.field).string = {max_bytes: 31, in: ["", "none", "cross", "public"]}];
+  repeated string visibleTenants = 8 [(buf.validate.field).repeated = {max_items: 100, unique: true, items: {string: {min_bytes: 1, max_bytes: 15, pattern: "^[A-Za-z0-9_-]{1,15}$"}}}];
+  int64 startAt = 9 [(buf.validate.field).int64 = {gt: 0}];
   int64 endAt = 10 [(buf.validate.field).int64 = {gte: 0}];
   int32 minQuantity = 11 [(buf.validate.field).int32 = {gte: 0, lte: 999}];
   int32 maxQuantity = 12 [(buf.validate.field).int32 = {gte: 0, lte: 999}];
   int64 expectedRevision = 13 [(buf.validate.field).int64 = {gte: 0}];
-  string memberScope = 14 [(buf.validate.field).string = {max_bytes: 31}];
-  repeated string identityCodes = 15 [(buf.validate.field).repeated = {max_items: 64, unique: true, items: {string: {min_bytes: 1, max_bytes: 63}}}];
+  string memberScope = 14 [(buf.validate.field).string = {max_bytes: 31, in: ["", "none", "internal", "identity"]}];
+  repeated string identityCodes = 15 [(buf.validate.field).repeated = {max_items: 64, unique: true, items: {string: {min_bytes: 1, max_bytes: 63, pattern: "^[a-z0-9][a-z0-9_-]{0,62}$"}}}];
 }
 
 message ReplacePricesRequest {
-  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];
-  string shopID = 2 [(buf.validate.field).string = {max_bytes: 15}];
-  string listingID = 3 [(buf.validate.field).string = {max_bytes: 15}];
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string shopID = 2 [(buf.validate.field).string = {max_bytes: 15, pattern: "^([A-Za-z0-9_-]{1,15})?$"}];
+  string listingID = 3 [(buf.validate.field).string = {max_bytes: 15, pattern: "^([A-Za-z0-9_-]{1,15})?$"}];
   int64 expectedRevision = 4 [(buf.validate.field).int64 = {gte: 0}];
   int64 expectedPriceRevision = 5 [(buf.validate.field).int64 = {gte: 0}];
   repeated PriceInput prices = 6 [(buf.validate.field).repeated = {min_items: 1, max_items: 32}];
 }
 
 message SetListingEnabledRequest {
-  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];
-  string shopID = 2 [(buf.validate.field).string = {max_bytes: 15}];
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
+  string shopID = 2 [(buf.validate.field).string = {max_bytes: 15, pattern: "^([A-Za-z0-9_-]{1,15})?$"}];
   bool switch = 3;
   int64 expectedRevision = 4 [(buf.validate.field).int64 = {gte: 0}];
-  string reasonCode = 5 [(buf.validate.field).string = {max_bytes: 31}];
-  string caseID = 6 [(buf.validate.field).string = {max_bytes: 63}];
-  string listingID = 7 [(buf.validate.field).string = {max_bytes: 15}];
+  string reasonCode = 5 [(buf.validate.field).string = {max_bytes: 31, in: ["", "normal", "emergency"]}];
+  string caseID = 6 [(buf.validate.field).string = {max_bytes: 63, pattern: "^([a-zA-Z0-9_-]{1,63})?$"}];
+  string listingID = 7 [(buf.validate.field).string = {max_bytes: 15, pattern: "^([A-Za-z0-9_-]{1,15})?$"}];
 }
 
 message ListManagedListingsRequest {
