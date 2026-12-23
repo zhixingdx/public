@@ -2110,6 +2110,8 @@ type TradePaymentKey struct {
 	InitiatorType string                 `protobuf:"bytes,7,opt,name=initiatorType,proto3" json:"initiatorType,omitempty"`
 	InitiatorID   string                 `protobuf:"bytes,8,opt,name=initiatorID,proto3" json:"initiatorID,omitempty"`
 	AttemptID     string                 `protobuf:"bytes,9,opt,name=attemptID,proto3" json:"attemptID,omitempty"`
+	// 空值表示普通商品。由交易按成交用途提供，全部查付、查退和对账须核对。
+	Purpose       string `protobuf:"bytes,10,opt,name=purpose,proto3" json:"purpose,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2203,6 +2205,13 @@ func (x *TradePaymentKey) GetInitiatorID() string {
 func (x *TradePaymentKey) GetAttemptID() string {
 	if x != nil {
 		return x.AttemptID
+	}
+	return ""
+}
+
+func (x *TradePaymentKey) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
 	}
 	return ""
 }
@@ -2500,8 +2509,14 @@ type RequestTradeRefundRequest struct {
 	WinningAttemptID        string                 `protobuf:"bytes,9,opt,name=winningAttemptID,proto3" json:"winningAttemptID,omitempty"`
 	ClosedAt                int64                  `protobuf:"varint,10,opt,name=closedAt,proto3" json:"closedAt,omitempty"`
 	NoAcceptAfter           int64                  `protobuf:"varint,11,opt,name=noAcceptAfter,proto3" json:"noAcceptAfter,omitempty"`
-	unknownFields           protoimpl.UnknownFields
-	sizeCache               protoimpl.SizeCache
+	// 仅订阅售后使用，卖方代录、特批、业务审核与财务不得兼任。
+	SellerApplicantID   string `protobuf:"bytes,12,opt,name=sellerApplicantID,proto3" json:"sellerApplicantID,omitempty"`
+	ExceptionReviewerID string `protobuf:"bytes,13,opt,name=exceptionReviewerID,proto3" json:"exceptionReviewerID,omitempty"`
+	ApprovalDigest      string `protobuf:"bytes,14,opt,name=approvalDigest,proto3" json:"approvalDigest,omitempty"`
+	Disposition         string `protobuf:"bytes,15,opt,name=disposition,proto3" json:"disposition,omitempty"`
+	StandardAmount      int64  `protobuf:"varint,16,opt,name=standardAmount,proto3" json:"standardAmount,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
 }
 
 func (x *RequestTradeRefundRequest) Reset() {
@@ -2607,6 +2622,41 @@ func (x *RequestTradeRefundRequest) GetClosedAt() int64 {
 func (x *RequestTradeRefundRequest) GetNoAcceptAfter() int64 {
 	if x != nil {
 		return x.NoAcceptAfter
+	}
+	return 0
+}
+
+func (x *RequestTradeRefundRequest) GetSellerApplicantID() string {
+	if x != nil {
+		return x.SellerApplicantID
+	}
+	return ""
+}
+
+func (x *RequestTradeRefundRequest) GetExceptionReviewerID() string {
+	if x != nil {
+		return x.ExceptionReviewerID
+	}
+	return ""
+}
+
+func (x *RequestTradeRefundRequest) GetApprovalDigest() string {
+	if x != nil {
+		return x.ApprovalDigest
+	}
+	return ""
+}
+
+func (x *RequestTradeRefundRequest) GetDisposition() string {
+	if x != nil {
+		return x.Disposition
+	}
+	return ""
+}
+
+func (x *RequestTradeRefundRequest) GetStandardAmount() int64 {
+	if x != nil {
+		return x.StandardAmount
 	}
 	return 0
 }
@@ -3508,31 +3558,35 @@ func (x *ListTradeRefundsRequest) GetPageSize() int32 {
 }
 
 type TradeRefundDetail struct {
-	state            protoimpl.MessageState `protogen:"open.v1"`
-	PaymentID        string                 `protobuf:"bytes,1,opt,name=paymentID,proto3" json:"paymentID,omitempty"`
-	OrderNo          string                 `protobuf:"bytes,2,opt,name=orderNo,proto3" json:"orderNo,omitempty"`
-	OrderID          string                 `protobuf:"bytes,3,opt,name=orderID,proto3" json:"orderID,omitempty"`
-	AttemptID        string                 `protobuf:"bytes,4,opt,name=attemptID,proto3" json:"attemptID,omitempty"`
-	RefundID         string                 `protobuf:"bytes,5,opt,name=refundID,proto3" json:"refundID,omitempty"`
-	RefundNo         string                 `protobuf:"bytes,6,opt,name=refundNo,proto3" json:"refundNo,omitempty"`
-	RefundAttemptID  string                 `protobuf:"bytes,7,opt,name=refundAttemptID,proto3" json:"refundAttemptID,omitempty"`
-	AfterSaleID      string                 `protobuf:"bytes,8,opt,name=afterSaleID,proto3" json:"afterSaleID,omitempty"`
-	IssueID          string                 `protobuf:"bytes,9,opt,name=issueID,proto3" json:"issueID,omitempty"`
-	WinningAttemptID string                 `protobuf:"bytes,10,opt,name=winningAttemptID,proto3" json:"winningAttemptID,omitempty"`
-	Amount           int64                  `protobuf:"varint,11,opt,name=amount,proto3" json:"amount,omitempty"`
-	Currency         string                 `protobuf:"bytes,12,opt,name=currency,proto3" json:"currency,omitempty"`
-	Status           string                 `protobuf:"bytes,13,opt,name=status,proto3" json:"status,omitempty"`
-	RefundedAt       int64                  `protobuf:"varint,14,opt,name=refundedAt,proto3" json:"refundedAt,omitempty"`
-	Revision         int64                  `protobuf:"varint,15,opt,name=revision,proto3" json:"revision,omitempty"`
-	Reconcile        string                 `protobuf:"bytes,16,opt,name=reconcile,proto3" json:"reconcile,omitempty"`
-	ReasonCode       string                 `protobuf:"bytes,17,opt,name=reasonCode,proto3" json:"reasonCode,omitempty"`
-	ClosedAt         int64                  `protobuf:"varint,18,opt,name=closedAt,proto3" json:"closedAt,omitempty"`
-	NoAcceptAfter    int64                  `protobuf:"varint,19,opt,name=noAcceptAfter,proto3" json:"noAcceptAfter,omitempty"`
-	CreatedAt        int64                  `protobuf:"varint,20,opt,name=createdAt,proto3" json:"createdAt,omitempty"`
-	PaidAt           int64                  `protobuf:"varint,21,opt,name=paidAt,proto3" json:"paidAt,omitempty"`
-	DecisionCode     string                 `protobuf:"bytes,22,opt,name=decisionCode,proto3" json:"decisionCode,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	PaymentID         string                 `protobuf:"bytes,1,opt,name=paymentID,proto3" json:"paymentID,omitempty"`
+	OrderNo           string                 `protobuf:"bytes,2,opt,name=orderNo,proto3" json:"orderNo,omitempty"`
+	OrderID           string                 `protobuf:"bytes,3,opt,name=orderID,proto3" json:"orderID,omitempty"`
+	AttemptID         string                 `protobuf:"bytes,4,opt,name=attemptID,proto3" json:"attemptID,omitempty"`
+	RefundID          string                 `protobuf:"bytes,5,opt,name=refundID,proto3" json:"refundID,omitempty"`
+	RefundNo          string                 `protobuf:"bytes,6,opt,name=refundNo,proto3" json:"refundNo,omitempty"`
+	RefundAttemptID   string                 `protobuf:"bytes,7,opt,name=refundAttemptID,proto3" json:"refundAttemptID,omitempty"`
+	AfterSaleID       string                 `protobuf:"bytes,8,opt,name=afterSaleID,proto3" json:"afterSaleID,omitempty"`
+	IssueID           string                 `protobuf:"bytes,9,opt,name=issueID,proto3" json:"issueID,omitempty"`
+	WinningAttemptID  string                 `protobuf:"bytes,10,opt,name=winningAttemptID,proto3" json:"winningAttemptID,omitempty"`
+	Amount            int64                  `protobuf:"varint,11,opt,name=amount,proto3" json:"amount,omitempty"`
+	Currency          string                 `protobuf:"bytes,12,opt,name=currency,proto3" json:"currency,omitempty"`
+	Status            string                 `protobuf:"bytes,13,opt,name=status,proto3" json:"status,omitempty"`
+	RefundedAt        int64                  `protobuf:"varint,14,opt,name=refundedAt,proto3" json:"refundedAt,omitempty"`
+	Revision          int64                  `protobuf:"varint,15,opt,name=revision,proto3" json:"revision,omitempty"`
+	Reconcile         string                 `protobuf:"bytes,16,opt,name=reconcile,proto3" json:"reconcile,omitempty"`
+	ReasonCode        string                 `protobuf:"bytes,17,opt,name=reasonCode,proto3" json:"reasonCode,omitempty"`
+	ClosedAt          int64                  `protobuf:"varint,18,opt,name=closedAt,proto3" json:"closedAt,omitempty"`
+	NoAcceptAfter     int64                  `protobuf:"varint,19,opt,name=noAcceptAfter,proto3" json:"noAcceptAfter,omitempty"`
+	CreatedAt         int64                  `protobuf:"varint,20,opt,name=createdAt,proto3" json:"createdAt,omitempty"`
+	PaidAt            int64                  `protobuf:"varint,21,opt,name=paidAt,proto3" json:"paidAt,omitempty"`
+	DecisionCode      string                 `protobuf:"bytes,22,opt,name=decisionCode,proto3" json:"decisionCode,omitempty"`
+	Purpose           string                 `protobuf:"bytes,23,opt,name=purpose,proto3" json:"purpose,omitempty"`
+	Disposition       string                 `protobuf:"bytes,24,opt,name=disposition,proto3" json:"disposition,omitempty"`
+	StandardAmount    int64                  `protobuf:"varint,25,opt,name=standardAmount,proto3" json:"standardAmount,omitempty"`
+	ExceptionApproved bool                   `protobuf:"varint,26,opt,name=exceptionApproved,proto3" json:"exceptionApproved,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *TradeRefundDetail) Reset() {
@@ -3717,6 +3771,34 @@ func (x *TradeRefundDetail) GetDecisionCode() string {
 		return x.DecisionCode
 	}
 	return ""
+}
+
+func (x *TradeRefundDetail) GetPurpose() string {
+	if x != nil {
+		return x.Purpose
+	}
+	return ""
+}
+
+func (x *TradeRefundDetail) GetDisposition() string {
+	if x != nil {
+		return x.Disposition
+	}
+	return ""
+}
+
+func (x *TradeRefundDetail) GetStandardAmount() int64 {
+	if x != nil {
+		return x.StandardAmount
+	}
+	return 0
+}
+
+func (x *TradeRefundDetail) GetExceptionApproved() bool {
+	if x != nil {
+		return x.ExceptionApproved
+	}
+	return false
 }
 
 type TradeRefundsPage struct {
@@ -4615,7 +4697,7 @@ const file_shared_payment_v1_plus_message_proto_rawDesc = "" +
 	"\fSupportQuery\x12/\n" +
 	"\btenantID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\btenantID\x12-\n" +
 	"\aorderNo\x18\x02 \x01(\tB\x13\xbaH\x10r\x0e \x01(?2\b^[!-~]+$R\aorderNo\x12=\n" +
-	"\apurpose\x18\x03 \x01(\tB#\xbaH r\x1e \x01(\xff\x012\x17^[^\\r\\n\\x00-\\x1f\\x7f]+$R\apurpose\"\xdc\x03\n" +
+	"\apurpose\x18\x03 \x01(\tB#\xbaH r\x1e \x01(\xff\x012\x17^[^\\r\\n\\x00-\\x1f\\x7f]+$R\apurpose\"\x94\x04\n" +
 	"\x0fTradePaymentKey\x12)\n" +
 	"\x05realm\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x02(\x1f2\b^[!-~]+$R\x05realm\x12+\n" +
 	"\x06shopID\x18\x02 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\x06shopID\x12-\n" +
@@ -4625,7 +4707,9 @@ const file_shared_payment_v1_plus_message_proto_rawDesc = "" +
 	"\abuyerID\x18\x06 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\abuyerID\x12:\n" +
 	"\rinitiatorType\x18\a \x01(\tB\x14\xbaH\x11r\x0fR\x05staffR\x06memberR\rinitiatorType\x125\n" +
 	"\vinitiatorID\x18\b \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\vinitiatorID\x121\n" +
-	"\tattemptID\x18\t \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\tattemptID\"\xd0\x01\n" +
+	"\tattemptID\x18\t \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\tattemptID\x126\n" +
+	"\apurpose\x18\n" +
+	" \x01(\tB\x1c\xbaH\x19r\x17R\x00R\x13tenant_subscriptionR\apurpose\"\xd0\x01\n" +
 	"\x19CreateTradePaymentRequest\x12=\n" +
 	"\x03key\x18\x01 \x01(\v2#.api.shared.payment.TradePaymentKeyB\x06\xbaH\x03\xc8\x01\x01R\x03key\x12%\n" +
 	"\x06amount\x18\x02 \x01(\x03B\r\xbaH\n" +
@@ -4655,7 +4739,7 @@ const file_shared_payment_v1_plus_message_proto_rawDesc = "" +
 	"\x12differenceReviewed\x18\x0f \x01(\bR\x12differenceReviewed\"s\n" +
 	"\x17CreateTradePaymentReply\x12>\n" +
 	"\apayment\x18\x01 \x01(\v2$.api.shared.payment.TradePaymentViewR\apayment\x12\x18\n" +
-	"\acodeURL\x18\x02 \x01(\tR\acodeURL\"\x9b\x05\n" +
+	"\acodeURL\x18\x02 \x01(\tR\acodeURL\"\xb4\a\n" +
 	"\x19RequestTradeRefundRequest\x12=\n" +
 	"\x03key\x18\x01 \x01(\v2#.api.shared.payment.TradePaymentKeyB\x06\xbaH\x03\xc8\x01\x01R\x03key\x12=\n" +
 	"\x0frefundAttemptID\x18\x02 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\x0frefundAttemptID\x125\n" +
@@ -4673,7 +4757,14 @@ const file_shared_payment_v1_plus_message_proto_rawDesc = "" +
 	"\x10winningAttemptID\x18\t \x01(\tB\x11\xbaH\x0er\f(\x0f2\b^[!-~]*$R\x10winningAttemptID\x12#\n" +
 	"\bclosedAt\x18\n" +
 	" \x01(\x03B\a\xbaH\x04\"\x02(\x00R\bclosedAt\x12-\n" +
-	"\rnoAcceptAfter\x18\v \x01(\x03B\a\xbaH\x04\"\x02(\x00R\rnoAcceptAfter\"\x95\x01\n" +
+	"\rnoAcceptAfter\x18\v \x01(\x03B\a\xbaH\x04\"\x02(\x00R\rnoAcceptAfter\x125\n" +
+	"\x11sellerApplicantID\x18\f \x01(\tB\a\xbaH\x04r\x02(\x0fR\x11sellerApplicantID\x129\n" +
+	"\x13exceptionReviewerID\x18\r \x01(\tB\a\xbaH\x04r\x02(\x0fR\x13exceptionReviewerID\x12/\n" +
+	"\x0eapprovalDigest\x18\x0e \x01(\tB\a\xbaH\x04r\x02(@R\x0eapprovalDigest\x12=\n" +
+	"\vdisposition\x18\x0f \x01(\tB\x1b\xbaH\x18r\x16R\x00R\x06revokeR\n" +
+	"compensateR\vdisposition\x125\n" +
+	"\x0estandardAmount\x18\x10 \x01(\x03B\r\xbaH\n" +
+	"\"\b\x18\xff\x93\xeb\xdc\x03(\x00R\x0estandardAmount\"\x95\x01\n" +
 	"\x15GetTradeRefundRequest\x12=\n" +
 	"\x03key\x18\x01 \x01(\v2#.api.shared.payment.TradePaymentKeyB\x06\xbaH\x03\xc8\x01\x01R\x03key\x12=\n" +
 	"\x0frefundAttemptID\x18\x02 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\x0frefundAttemptID\"\xaa\x03\n" +
@@ -4765,7 +4856,7 @@ const file_shared_payment_v1_plus_message_proto_rawDesc = "" +
 	"\tpaymentID\x18\a \x01(\tB\x11\xbaH\x0er\f(\x0f2\b^[!-~]*$R\tpaymentID\x12*\n" +
 	"\x06cursor\x18\b \x01(\tB\x12\xbaH\x0fr\r(\x80\x042\b^[!-~]*$R\x06cursor\x12%\n" +
 	"\bpageSize\x18\t \x01(\x05B\t\xbaH\x06\x1a\x04\x18d(\x00R\bpageSize:\xc3\x01\xbaH\xbf\x01\x1a\xbc\x01\n" +
-	"\x1btrade_refunds_window_bounds\x12&window must be empty or within 31 days\x1au(this.from == 0 && this.until == 0) || (this.from > 0 && this.until > this.from && this.until - this.from <= 2678400)\"\xaf\x05\n" +
+	"\x1btrade_refunds_window_bounds\x12&window must be empty or within 31 days\x1au(this.from == 0 && this.until == 0) || (this.from > 0 && this.until > this.from && this.until - this.from <= 2678400)\"\xc1\x06\n" +
 	"\x11TradeRefundDetail\x12\x1c\n" +
 	"\tpaymentID\x18\x01 \x01(\tR\tpaymentID\x12\x18\n" +
 	"\aorderNo\x18\x02 \x01(\tR\aorderNo\x12\x18\n" +
@@ -4793,7 +4884,11 @@ const file_shared_payment_v1_plus_message_proto_rawDesc = "" +
 	"\rnoAcceptAfter\x18\x13 \x01(\x03R\rnoAcceptAfter\x12\x1c\n" +
 	"\tcreatedAt\x18\x14 \x01(\x03R\tcreatedAt\x12\x16\n" +
 	"\x06paidAt\x18\x15 \x01(\x03R\x06paidAt\x12\"\n" +
-	"\fdecisionCode\x18\x16 \x01(\tR\fdecisionCode\"m\n" +
+	"\fdecisionCode\x18\x16 \x01(\tR\fdecisionCode\x12\x18\n" +
+	"\apurpose\x18\x17 \x01(\tR\apurpose\x12 \n" +
+	"\vdisposition\x18\x18 \x01(\tR\vdisposition\x12&\n" +
+	"\x0estandardAmount\x18\x19 \x01(\x03R\x0estandardAmount\x12,\n" +
+	"\x11exceptionApproved\x18\x1a \x01(\bR\x11exceptionApproved\"m\n" +
 	"\x10TradeRefundsPage\x129\n" +
 	"\x04data\x18\x01 \x03(\v2%.api.shared.payment.TradeRefundDetailR\x04data\x12\x1e\n" +
 	"\n" +

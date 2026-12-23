@@ -424,6 +424,8 @@ message TradePaymentKey {
   string initiatorType = 7 [(buf.validate.field).string = {in: ["staff", "member"]}];
   string initiatorID = 8 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
   string attemptID = 9 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  // 空值表示普通商品。由交易按成交用途提供，全部查付、查退和对账须核对。
+  string purpose = 10 [(buf.validate.field).string = {in: ["", "tenant_subscription"]}];
 }
 
 // CreateTradePaymentRequest 限人民币分，截止时间为销售单承诺的 Unix 秒。
@@ -480,6 +482,12 @@ message RequestTradeRefundRequest {
   string winningAttemptID = 9 [(buf.validate.field).string = {max_bytes: 15, pattern: "^[!-~]*$"}];
   int64 closedAt = 10 [(buf.validate.field).int64.gte = 0];
   int64 noAcceptAfter = 11 [(buf.validate.field).int64.gte = 0];
+  // 仅订阅售后使用，卖方代录、特批、业务审核与财务不得兼任。
+  string sellerApplicantID = 12 [(buf.validate.field).string.max_bytes = 15];
+  string exceptionReviewerID = 13 [(buf.validate.field).string.max_bytes = 15];
+  string approvalDigest = 14 [(buf.validate.field).string.max_bytes = 64];
+  string disposition = 15 [(buf.validate.field).string = {in: ["", "revoke", "compensate"]}];
+  int64 standardAmount = 16 [(buf.validate.field).int64 = {gte: 0, lte: 999999999}];
 }
 
 message GetTradeRefundRequest {
@@ -632,6 +640,10 @@ message TradeRefundDetail {
   int64 createdAt = 20;
   int64 paidAt = 21;
   string decisionCode = 22;
+  string purpose = 23;
+  string disposition = 24;
+  int64 standardAmount = 25;
+  bool exceptionApproved = 26;
 }
 
 message TradeRefundsPage {
