@@ -69,6 +69,19 @@ docker compose --env-file base/.env.local -f base/compose.yaml up -d --no-deps -
 
 审计采集器以 UID 10001 写入和轮换日志。初始化使用本部署固定版本的 Redis 镜像设置审计挂载目录权限，宿主部署账号可读取日志用于冷备份。首次启动、升级旧版可公开写入的目录或跨主机恢复时，需要该镜像已缓存或可拉取。
 
+### 交易与履约
+
+首次使用独立履约时，先停旧交易入口及 Worker，使用空的交易库与履约库。不要让两版同时写入。履约只向交易开放内网 10118，主 Compose 已为双方挂载各自的证书。目录和支付有其他 gRPC 调用者，启用交易前要先为这些调用者准备客户端证书。未准备好时保持店铺停卖。
+
+在新项目中，按上面的首次启动步骤初始化配置与依赖。运行 `./base/start.sh shared-trade` 准备业务库，配置经营范围、店铺和商户路由。然后在部署包根目录叠加 `base/compose.trade.yaml`，它将 `base/trade-server.yaml` 分别挂载到目录与支付，启用双向 TLS。以下命令适用于默认本地模式，使用域名、精简模式或 JWT 时要保留相应的环境变量和叠加文件。
+
+```sh
+docker compose --env-file base/.env.local -f base/compose.yaml -f base/compose.trade.yaml \
+  --profile extended up -d --no-deps --force-recreate shared-catalog shared-payment shared-fulfillment shared-trade
+```
+
+后续重建目录和支付也要带上同一叠加层。核对交易能够核价、查付和按单查证履约后再开售。部署包只带配置文件，证书由初始化脚本在本机单独生成。正式部署另行签发和轮换，禁止把本机测试凭据带入生产。
+
 ## 备份与恢复
 
 在部署包目录执行下列命令。备份包含私钥与业务数据，目录应放在仅管理员可读的加密存储。先停止本项目全部容器，保留数据卷。备份工具会拒绝复制仍在使用的卷。

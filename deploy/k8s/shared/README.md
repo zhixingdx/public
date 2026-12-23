@@ -24,7 +24,7 @@ helm upgrade --install shared deploy/k8s/shared -n dev-shared --create-namespace
 
 命名空间前缀用于推导环境和 Base 命名空间，支持通过 environment 和 baseNamespace 覆盖。dev、test、poc 默认分别使用 Redis DB 1、6、11，缓存前缀含命名空间和服务名。各环境独立配置域名。路由随安装、升级和回滚同步，单服务可通过 routes.manage 和 routes.portal 关闭对应路由。平台域名由平台应用管理。
 
-[租户有效期](../README.md#租户有效期)默认启用本地缓存，接入服务自动获得 `services.base-subscription`，地址随 `baseNamespace` 和 `clusterDomain` 变化。可用顶层 `subscriptionAddress` 覆盖。自定义命名空间时同步配置 [Base 的 sharedNamespace 和授权清单](../base/README.md#租户有效期)。仅部署部分服务且没有订阅服务时显式设置 `tenantValidity.disabled: true`。评论服务无此依赖。支付仅在业务 Portal 校验，统一配置不放宽 `services.payment.config` 的限制。
+[租户有效期](../README.md#租户有效期)默认启用本地缓存，接入服务自动获得 `services.base-subscription`，地址随 `baseNamespace` 和 `clusterDomain` 变化。可用顶层 `subscriptionAddress` 覆盖。自定义命名空间时同步配置 [Base 的 sharedNamespace 和授权清单](../base/README.md#租户有效期)。仅部署部分服务且没有订阅服务时显式设置 `tenantValidity.disabled: true`。评论、履约无此依赖。支付仅在业务 Portal 校验，统一配置不放宽 `services.payment.config` 的限制。
 
 JWT 模式将 `verifier.pem` 放入各调用服务已有的运行 Secret，Chart 自动配置 `tenantValidity.key: file:///run/service-secret/verifier.pem`。该字段可由运行 Secret 的 `config.yaml` 覆盖。签发私钥仅属于 Base 订阅服务。
 
@@ -39,7 +39,8 @@ JWT 模式将 `verifier.pem` 放入各调用服务已有的运行 Secret，Chart
 | 服务 | 路由与授权 |
 | --- | --- |
 | catalog | 员工 Manage 11116，成员 Portal 12116。10116 仅开放内网探针和经双向证书核验的交易服务核价 |
-| trade | 员工 Manage 11117（30 条业务路径），成员 Portal 12117（13 条本人路径），内网探测 10117。Chart 默认开启 `data.noCreateSchema: true`，成员路由仅在显式配置 `services.trade.memberSite` 后开放，`shared-trade-runtime` 提供数据库、审计、经营清单与访问目录/支付的双向 TLS 证书 |
+| trade | 员工 Manage 11117（30 条业务路径），成员 Portal 12117（13 条本人路径），内网探测 10117。Chart 默认开启 `data.noCreateSchema: true`，成员路由仅在显式配置 `services.trade.memberSite` 后开放，`shared-trade-runtime` 提供数据库、审计、经营清单与访问目录、支付与履约的双向 TLS 证书 |
+| fulfillment | 只监听内网 gRPC 10118，限经双向证书核验的交易服务。无需网关、IAM、成员站或订阅服务 |
 | payment | 平台排障用 Manage 11111，租户员工用 Portal 12111。签名回调使用独立域名访问 12111。成员站无支付路由，10111 仅限内网 |
 | task | 员工 Manage 11107，成员 Portal 12107 仅开放本人任务。来源投递及查询限已授权的 shared-operations、shared-project 使用内网 gRPC 10107。Chart 默认开启 `data.noCreateSchema: true`，上线前先用受控初始化账号建表并核对索引。见下方联动部署 |
 | operations | 员工 Manage 11103（225 条业务路径），成员 Portal 12103（34 条业务路径），内网探测 10103。Chart 默认开启 `data.noCreateSchema: true`，上线前先用受控初始化账号建表并核对索引；按下方联动部署核对审批、AI、统计、对象存储与可选任务投递 |
@@ -63,6 +64,23 @@ AI 需使用支持双监听器的镜像和同环境的 shared-member。公共模
 托管网关只在指定 `services.catalog.memberSite: {tenantID: "10000", realm: default}` 后开放目录成员路径。将示例改为 `gateway.portalHost` 对应的唯一站点，网关覆盖客户端提交的租户和渠道。多个成员站需分域部署外部网关并逐站固定租户和渠道，关闭托管的目录成员路由。IAM 仅授予员工 HTTP 对应的操作。
 
 启用内部核价时将目录服务证书、私钥、客户端 CA 放入本服务 Secret，在 `server.grpc.mtls` 下分别指定 `certFile`、`keyFile` 和 `clientCAFile` 到 `/run/service-secret/` 下的相应文件。未配置时只注册探针。核价只授权工作负载 `shared-trade`，禁止通过公网网关转发。
+
+## 履约与交易联动
+
+1. 为每个项目准备独立的履约库，使用 `utf8mb4_0900_bin` 和 UTC 时间。先用受控初始化账号建表，运行账号仅能访问履约库，保留 `data.noCreateSchema: true`。在 `shared-fulfillment-runtime` Secret 的 `config.yaml` 配置数据库、服务密钥和审计。向同一 Secret 放入服务证书 `service.crt`、私钥 `service.key` 和用于验证交易客户端的 `ca.crt`。服务证书 DNS 名需与交易端配置的 SNI 一致。
+2. 按[履约入站示例](../examples/fulfillment-ingress.yaml)限制同命名空间的交易 Pod 访问 10118。将[审计入站示例](../examples/fulfillment-base-values.yaml)追加到 Base 的 `services.audit.extraIngress`，同步改为实际 Shared 命名空间。启用 `services.fulfillment.enabled` 并指定 `services.fulfillment.image`。Chart 使用 gRPC 端口的 TCP 探针。探针就绪后，仍须用交易服务的证书实际验证派单和查证。
+3. 更新 `shared-trade-runtime`。在 `config.yaml` 内合并下列片段，保留已有的 `extra.commerceTLS` 和经营清单。证书、私钥和 CA 放在交易自己的 Secret 中，客户端证书的 SPIFFE 服务身份必须是 `shared-trade`。Chart 自动注入同环境的 `services.shared-fulfillment` 地址。交易员工与成员 HTTP 入口继续按项目核验租户有效期。
+
+```yaml
+extra:
+  fulfillmentTLS:
+    certFile: /run/service-secret/fulfillment-client.crt
+    keyFile: /run/service-secret/fulfillment-client.key
+    caFile: /run/service-secret/fulfillment-ca.crt
+    serverNames: {shared-fulfillment: shared-fulfillment}
+```
+
+首次启用独立履约前，停止旧交易入口和后台 Worker，使用独立新库。先部署履约并验证工作负载身份，再成组切换交易服务、Worker 和前端。禁止新旧交易写入方混跑，不迁移历史数据。换证后重启对应工作负载。停用前先停止新接单并核对在途派单、交付与售后命令，保留两端业务库及回执。
 
 ## 支付部署
 

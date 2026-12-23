@@ -86,6 +86,25 @@ class WorkflowTLSMaterialTest(unittest.TestCase):
                 INIT_LOCAL.prepare_workflow_tls(root)
             self.assertEqual(key, (client / "key.pem").read_bytes())
 
+    def test_fulfillment_uses_a_separate_ca_and_preserves_trade(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            INIT_LOCAL.prepare_trade_tls(root)
+            trade = root / "trade-client-tls"
+            existing = (trade / "key.pem").read_bytes()
+            INIT_LOCAL.initialize_extended(root, ("shared-fulfillment",))
+            client, server = (root / ("fulfillment-" + side + "-tls") for side in ("client", "server"))
+            self.assertEqual((client / "ca.pem").read_bytes(), (server / "ca.pem").read_bytes())
+            self.assertNotEqual((client / "ca.pem").read_bytes(), (trade / "ca.pem").read_bytes())
+            key = (client / "key.pem").read_bytes()
+            self.assertNotEqual(key, (server / "key.pem").read_bytes())
+            INIT_LOCAL.initialize_extended(root, ("shared-fulfillment", "shared-trade"))
+            self.assertEqual(existing, (trade / "key.pem").read_bytes())
+            self.assertEqual(key, (client / "key.pem").read_bytes())
+            (server / "ca.pem").unlink()
+            with self.assertRaisesRegex(RuntimeError, "材料不完整"):
+                INIT_LOCAL.initialize_extended(root, ("shared-fulfillment", "shared-trade"))
+
 
 class LocalWatchTest(unittest.TestCase):
     def test_resume_only_own_first_activation(self):
@@ -358,13 +377,13 @@ class ExtendedServicesUpgradeTest(unittest.TestCase):
                 self.assertNotIn(db_name, seen_dbs)
                 seen_dbs.add(db_name)
                 self.assertIn(f"/{db_name}?parseTime=true", dsn)
-                if name in ("shared-calendar", "shared-catalog", "shared-payment", "shared-trade"):
+                if name in ("shared-calendar", "shared-catalog", "shared-fulfillment", "shared-payment", "shared-trade"):
                     self.assertIn("loc=UTC", dsn)
 
                 sql = (folder / "setup.sql").read_text()
-                if name in ("shared-catalog", "shared-payment", "shared-trade"):
+                if name in ("shared-catalog", "shared-fulfillment", "shared-payment", "shared-trade"):
                     self.assertIn(f"CREATE DATABASE IF NOT EXISTS `{db_name}` CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;", sql)
-                    if name != "shared-payment":
+                    if name in ("shared-catalog", "shared-trade"):
                         self.assertEqual(cfg["extra"]["sellerScopes"], [])
                 else:
                     self.assertIn(f"CREATE DATABASE IF NOT EXISTS `{db_name}`;", sql)
@@ -428,7 +447,7 @@ class ExtendedServicesUpgradeTest(unittest.TestCase):
             self.assertEqual(custom_ontology.read_text(), custom_yaml)
 
             for added in ("device", "shared-ai", "shared-approval", "shared-assessment", "shared-calendar", "shared-catalog", "shared-comment",
-                          "shared-content", "shared-elearning", "shared-facility", "shared-frontend", "shared-member", "shared-operations",
+                          "shared-content", "shared-elearning", "shared-facility", "shared-frontend", "shared-fulfillment", "shared-member", "shared-operations",
                           "shared-payment", "shared-project", "shared-resource", "shared-studio", "shared-task", "shared-trade"):
                 self.assertTrue((root / "extended" / added / "config.yaml").is_file(), added)
 

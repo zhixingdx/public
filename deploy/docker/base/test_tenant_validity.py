@@ -38,6 +38,7 @@ class TenantValidityTest(unittest.TestCase):
         self.assertIn("shared-payment", ISSUERS)
         self.assertNotIn("platform-base-iam", ISSUERS)
         self.assertNotIn("shared-comment", ISSUERS)
+        self.assertNotIn("shared-fulfillment", ISSUERS)
         for mode in ("disabled", "local", "header"):
             spec = render(mode)
             configs = spec["configs"]
@@ -82,6 +83,26 @@ class TenantValidityTest(unittest.TestCase):
                         policy = yaml.safe_load(Path(path).read_text())["tenantValidity"]
                         self.assertEqual(policy["key"], "file:///run/tenant-validity.pem")
                         self.assertEqual(policy.get("mode"), None if signer else "header")
+
+    def test_fulfillment_private_grpc(self):
+        spec = render("local", "shared-trade")
+        services = spec["services"]
+        trade = services["shared-trade"]
+        self.assertIn("shared-fulfillment", trade["depends_on"])
+        fulfillment = services["shared-fulfillment"]
+        self.assertNotIn("ports", fulfillment)
+        self.assertEqual(set(fulfillment["depends_on"]), {"mysql", "base-audit"})
+        self.assertEqual(fulfillment["environment"]["OIPIVOT_REQUIRE_GRPC_MTLS"], "true")
+        for service, role, folder in ((trade, "client", "trade"), (fulfillment, "server", "fulfillment")):
+            mount, = [v for v in service["volumes"] if v["target"] == "/fulfillment"]
+            self.assertTrue(mount["read_only"])
+            self.assertEqual(Path(mount["source"]).name, f"fulfillment-{role}-tls")
+            paths = {c["source"]: c["target"] for c in service["configs"]}
+            self.assertEqual(paths[f"fulfillment-{role}"], f"/etc/oipivot/{folder}/zzz.fulfillment.yaml")
+        server = yaml.safe_load(spec["configs"]["fulfillment-server"]["content"])
+        self.assertEqual(server["server"]["grpc"]["mtls"]["clientCAFile"], "/fulfillment/ca.pem")
+        client = yaml.safe_load(spec["configs"]["fulfillment-client"]["content"])
+        self.assertEqual(client["extra"]["fulfillmentTLS"]["serverNames"], {"shared-fulfillment": "shared-fulfillment"})
 
     def test_dependency_graph(self):
         for targets in ((), ("tenant-web",), ("base-iam",), ("shared-task",)):

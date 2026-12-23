@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package api.shared.fulfillment;
+
+option go_package = "github.com/zhixingdx/public/api/shared/fulfillment/v1;fulfillment";
+option java_multiple_files = true;
+option java_package = "api.shared.fulfillment";
+
+import "shared/fulfillment/v1/plus_message.proto";
+
+service SharedFulfillmentManagePlus {
+  // 执行已获准的订单行命令并返回原键回执，仅允许 mTLS 核验的 shared-trade
+  rpc Execute(ExecuteRequest) returns (ExecuteReply);
+  // 按同一订单范围批量查证，仅允许 mTLS 核验的 shared-trade
+  rpc GetTasks(GetTasksRequest) returns (GetTasksReply);
+}

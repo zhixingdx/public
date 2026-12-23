@@ -1142,7 +1142,7 @@ func (x *MultiCommandReceiptRequest) GetIds() []string {
 	return nil
 }
 
-type DeliveryDetailReply struct {
+type FulfillmentCommandDetailReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -1154,20 +1154,20 @@ type DeliveryDetailReply struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *DeliveryDetailReply) Reset() {
-	*x = DeliveryDetailReply{}
+func (x *FulfillmentCommandDetailReply) Reset() {
+	*x = FulfillmentCommandDetailReply{}
 	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *DeliveryDetailReply) String() string {
+func (x *FulfillmentCommandDetailReply) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*DeliveryDetailReply) ProtoMessage() {}
+func (*FulfillmentCommandDetailReply) ProtoMessage() {}
 
-func (x *DeliveryDetailReply) ProtoReflect() protoreflect.Message {
+func (x *FulfillmentCommandDetailReply) ProtoReflect() protoreflect.Message {
 	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -1179,53 +1179,53 @@ func (x *DeliveryDetailReply) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use DeliveryDetailReply.ProtoReflect.Descriptor instead.
-func (*DeliveryDetailReply) Descriptor() ([]byte, []int) {
+// Deprecated: Use FulfillmentCommandDetailReply.ProtoReflect.Descriptor instead.
+func (*FulfillmentCommandDetailReply) Descriptor() ([]byte, []int) {
 	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{20}
 }
 
-func (x *DeliveryDetailReply) GetId() string {
+func (x *FulfillmentCommandDetailReply) GetId() string {
 	if x != nil {
 		return x.Id
 	}
 	return ""
 }
 
-func (x *DeliveryDetailReply) GetCreateTime() int64 {
+func (x *FulfillmentCommandDetailReply) GetCreateTime() int64 {
 	if x != nil {
 		return x.CreateTime
 	}
 	return 0
 }
 
-func (x *DeliveryDetailReply) GetUpdateTime() int64 {
+func (x *FulfillmentCommandDetailReply) GetUpdateTime() int64 {
 	if x != nil {
 		return x.UpdateTime
 	}
 	return 0
 }
 
-type DeliveryMultiReply struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          []*DeliveryDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+type FulfillmentCommandMultiReply struct {
+	state         protoimpl.MessageState           `protogen:"open.v1"`
+	Data          []*FulfillmentCommandDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *DeliveryMultiReply) Reset() {
-	*x = DeliveryMultiReply{}
+func (x *FulfillmentCommandMultiReply) Reset() {
+	*x = FulfillmentCommandMultiReply{}
 	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *DeliveryMultiReply) String() string {
+func (x *FulfillmentCommandMultiReply) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*DeliveryMultiReply) ProtoMessage() {}
+func (*FulfillmentCommandMultiReply) ProtoMessage() {}
 
-func (x *DeliveryMultiReply) ProtoReflect() protoreflect.Message {
+func (x *FulfillmentCommandMultiReply) ProtoReflect() protoreflect.Message {
 	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -1237,22 +1237,22 @@ func (x *DeliveryMultiReply) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use DeliveryMultiReply.ProtoReflect.Descriptor instead.
-func (*DeliveryMultiReply) Descriptor() ([]byte, []int) {
+// Deprecated: Use FulfillmentCommandMultiReply.ProtoReflect.Descriptor instead.
+func (*FulfillmentCommandMultiReply) Descriptor() ([]byte, []int) {
 	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{21}
 }
 
-func (x *DeliveryMultiReply) GetData() []*DeliveryDetailReply {
+func (x *FulfillmentCommandMultiReply) GetData() []*FulfillmentCommandDetailReply {
 	if x != nil {
 		return x.Data
 	}
 	return nil
 }
 
-type DeliveryListReply struct {
+type FulfillmentCommandListReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 数据
-	Data []*DeliveryDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Data []*FulfillmentCommandDetailReply `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
 	// 当前页
 	Page int32 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
 	// 每页条数
@@ -1265,20 +1265,20 @@ type DeliveryListReply struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *DeliveryListReply) Reset() {
-	*x = DeliveryListReply{}
+func (x *FulfillmentCommandListReply) Reset() {
+	*x = FulfillmentCommandListReply{}
 	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *DeliveryListReply) String() string {
+func (x *FulfillmentCommandListReply) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*DeliveryListReply) ProtoMessage() {}
+func (*FulfillmentCommandListReply) ProtoMessage() {}
 
-func (x *DeliveryListReply) ProtoReflect() protoreflect.Message {
+func (x *FulfillmentCommandListReply) ProtoReflect() protoreflect.Message {
 	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -1290,47 +1290,47 @@ func (x *DeliveryListReply) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use DeliveryListReply.ProtoReflect.Descriptor instead.
-func (*DeliveryListReply) Descriptor() ([]byte, []int) {
+// Deprecated: Use FulfillmentCommandListReply.ProtoReflect.Descriptor instead.
+func (*FulfillmentCommandListReply) Descriptor() ([]byte, []int) {
 	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{22}
 }
 
-func (x *DeliveryListReply) GetData() []*DeliveryDetailReply {
+func (x *FulfillmentCommandListReply) GetData() []*FulfillmentCommandDetailReply {
 	if x != nil {
 		return x.Data
 	}
 	return nil
 }
 
-func (x *DeliveryListReply) GetPage() int32 {
+func (x *FulfillmentCommandListReply) GetPage() int32 {
 	if x != nil {
 		return x.Page
 	}
 	return 0
 }
 
-func (x *DeliveryListReply) GetPageSize() int32 {
+func (x *FulfillmentCommandListReply) GetPageSize() int32 {
 	if x != nil {
 		return x.PageSize
 	}
 	return 0
 }
 
-func (x *DeliveryListReply) GetCount() int64 {
+func (x *FulfillmentCommandListReply) GetCount() int64 {
 	if x != nil {
 		return x.Count
 	}
 	return 0
 }
 
-func (x *DeliveryListReply) GetTotalPages() int32 {
+func (x *FulfillmentCommandListReply) GetTotalPages() int32 {
 	if x != nil {
 		return x.TotalPages
 	}
 	return 0
 }
 
-type OneDeliveryRequest struct {
+type OneFulfillmentCommandRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// ID
 	Id            string `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -1338,20 +1338,20 @@ type OneDeliveryRequest struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *OneDeliveryRequest) Reset() {
-	*x = OneDeliveryRequest{}
+func (x *OneFulfillmentCommandRequest) Reset() {
+	*x = OneFulfillmentCommandRequest{}
 	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *OneDeliveryRequest) String() string {
+func (x *OneFulfillmentCommandRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*OneDeliveryRequest) ProtoMessage() {}
+func (*OneFulfillmentCommandRequest) ProtoMessage() {}
 
-func (x *OneDeliveryRequest) ProtoReflect() protoreflect.Message {
+func (x *OneFulfillmentCommandRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -1363,39 +1363,39 @@ func (x *OneDeliveryRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use OneDeliveryRequest.ProtoReflect.Descriptor instead.
-func (*OneDeliveryRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use OneFulfillmentCommandRequest.ProtoReflect.Descriptor instead.
+func (*OneFulfillmentCommandRequest) Descriptor() ([]byte, []int) {
 	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{23}
 }
 
-func (x *OneDeliveryRequest) GetId() string {
+func (x *OneFulfillmentCommandRequest) GetId() string {
 	if x != nil {
 		return x.Id
 	}
 	return ""
 }
 
-type MultiDeliveryRequest struct {
+type MultiFulfillmentCommandRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *MultiDeliveryRequest) Reset() {
-	*x = MultiDeliveryRequest{}
+func (x *MultiFulfillmentCommandRequest) Reset() {
+	*x = MultiFulfillmentCommandRequest{}
 	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *MultiDeliveryRequest) String() string {
+func (x *MultiFulfillmentCommandRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*MultiDeliveryRequest) ProtoMessage() {}
+func (*MultiFulfillmentCommandRequest) ProtoMessage() {}
 
-func (x *MultiDeliveryRequest) ProtoReflect() protoreflect.Message {
+func (x *MultiFulfillmentCommandRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_shared_trade_v1_auto_message_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -1407,12 +1407,12 @@ func (x *MultiDeliveryRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use MultiDeliveryRequest.ProtoReflect.Descriptor instead.
-func (*MultiDeliveryRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use MultiFulfillmentCommandRequest.ProtoReflect.Descriptor instead.
+func (*MultiFulfillmentCommandRequest) Descriptor() ([]byte, []int) {
 	return file_shared_trade_v1_auto_message_proto_rawDescGZIP(), []int{24}
 }
 
-func (x *MultiDeliveryRequest) GetIds() []string {
+func (x *MultiFulfillmentCommandRequest) GetIds() []string {
 	if x != nil {
 		return x.Ids
 	}
@@ -4073,28 +4073,28 @@ const file_shared_trade_v1_auto_message_proto_rawDesc = "" +
 	"\x18OneCommandReceiptRequest\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"8\n" +
 	"\x1aMultiCommandReceiptRequest\x12\x1a\n" +
-	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"g\n" +
-	"\x13DeliveryDetailReply\x12\x0e\n" +
+	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"q\n" +
+	"\x1dFulfillmentCommandDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
 	"\n" +
 	"createTime\x18\xc9\x01 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
 	"\n" +
 	"updateTime\x18\xca\x01 \x01(\x03R\n" +
-	"updateTime\"O\n" +
-	"\x12DeliveryMultiReply\x129\n" +
-	"\x04data\x18\x01 \x03(\v2%.api.shared.trade.DeliveryDetailReplyR\x04data\"\xb4\x01\n" +
-	"\x11DeliveryListReply\x129\n" +
-	"\x04data\x18\x01 \x03(\v2%.api.shared.trade.DeliveryDetailReplyR\x04data\x12\x12\n" +
+	"updateTime\"c\n" +
+	"\x1cFulfillmentCommandMultiReply\x12C\n" +
+	"\x04data\x18\x01 \x03(\v2/.api.shared.trade.FulfillmentCommandDetailReplyR\x04data\"\xc8\x01\n" +
+	"\x1bFulfillmentCommandListReply\x12C\n" +
+	"\x04data\x18\x01 \x03(\v2/.api.shared.trade.FulfillmentCommandDetailReplyR\x04data\x12\x12\n" +
 	"\x04page\x18\x02 \x01(\x05R\x04page\x12\x1a\n" +
 	"\bpageSize\x18\x03 \x01(\x05R\bpageSize\x12\x14\n" +
 	"\x05count\x18\x04 \x01(\x03R\x05count\x12\x1e\n" +
 	"\n" +
 	"totalPages\x18\x05 \x01(\x05R\n" +
-	"totalPages\"-\n" +
-	"\x12OneDeliveryRequest\x12\x17\n" +
-	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"2\n" +
-	"\x14MultiDeliveryRequest\x12\x1a\n" +
+	"totalPages\"7\n" +
+	"\x1cOneFulfillmentCommandRequest\x12\x17\n" +
+	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\x02id\"<\n" +
+	"\x1eMultiFulfillmentCommandRequest\x12\x1a\n" +
 	"\x03ids\x18\x01 \x03(\tB\b\xbaH\x05\x92\x01\x02\b\x01R\x03ids\"d\n" +
 	"\x10IssueDetailReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
@@ -4316,76 +4316,76 @@ func file_shared_trade_v1_auto_message_proto_rawDescGZIP() []byte {
 
 var file_shared_trade_v1_auto_message_proto_msgTypes = make([]protoimpl.MessageInfo, 70)
 var file_shared_trade_v1_auto_message_proto_goTypes = []any{
-	(*AfterSaleDetailReply)(nil),       // 0: api.shared.trade.AfterSaleDetailReply
-	(*AfterSaleMultiReply)(nil),        // 1: api.shared.trade.AfterSaleMultiReply
-	(*AfterSaleListReply)(nil),         // 2: api.shared.trade.AfterSaleListReply
-	(*OneAfterSaleRequest)(nil),        // 3: api.shared.trade.OneAfterSaleRequest
-	(*MultiAfterSaleRequest)(nil),      // 4: api.shared.trade.MultiAfterSaleRequest
-	(*AfterSaleLineDetailReply)(nil),   // 5: api.shared.trade.AfterSaleLineDetailReply
-	(*AfterSaleLineMultiReply)(nil),    // 6: api.shared.trade.AfterSaleLineMultiReply
-	(*AfterSaleLineListReply)(nil),     // 7: api.shared.trade.AfterSaleLineListReply
-	(*OneAfterSaleLineRequest)(nil),    // 8: api.shared.trade.OneAfterSaleLineRequest
-	(*MultiAfterSaleLineRequest)(nil),  // 9: api.shared.trade.MultiAfterSaleLineRequest
-	(*CheckRunDetailReply)(nil),        // 10: api.shared.trade.CheckRunDetailReply
-	(*CheckRunMultiReply)(nil),         // 11: api.shared.trade.CheckRunMultiReply
-	(*CheckRunListReply)(nil),          // 12: api.shared.trade.CheckRunListReply
-	(*OneCheckRunRequest)(nil),         // 13: api.shared.trade.OneCheckRunRequest
-	(*MultiCheckRunRequest)(nil),       // 14: api.shared.trade.MultiCheckRunRequest
-	(*CommandReceiptDetailReply)(nil),  // 15: api.shared.trade.CommandReceiptDetailReply
-	(*CommandReceiptMultiReply)(nil),   // 16: api.shared.trade.CommandReceiptMultiReply
-	(*CommandReceiptListReply)(nil),    // 17: api.shared.trade.CommandReceiptListReply
-	(*OneCommandReceiptRequest)(nil),   // 18: api.shared.trade.OneCommandReceiptRequest
-	(*MultiCommandReceiptRequest)(nil), // 19: api.shared.trade.MultiCommandReceiptRequest
-	(*DeliveryDetailReply)(nil),        // 20: api.shared.trade.DeliveryDetailReply
-	(*DeliveryMultiReply)(nil),         // 21: api.shared.trade.DeliveryMultiReply
-	(*DeliveryListReply)(nil),          // 22: api.shared.trade.DeliveryListReply
-	(*OneDeliveryRequest)(nil),         // 23: api.shared.trade.OneDeliveryRequest
-	(*MultiDeliveryRequest)(nil),       // 24: api.shared.trade.MultiDeliveryRequest
-	(*IssueDetailReply)(nil),           // 25: api.shared.trade.IssueDetailReply
-	(*IssueMultiReply)(nil),            // 26: api.shared.trade.IssueMultiReply
-	(*IssueListReply)(nil),             // 27: api.shared.trade.IssueListReply
-	(*OneIssueRequest)(nil),            // 28: api.shared.trade.OneIssueRequest
-	(*MultiIssueRequest)(nil),          // 29: api.shared.trade.MultiIssueRequest
-	(*OrderLineDetailReply)(nil),       // 30: api.shared.trade.OrderLineDetailReply
-	(*OrderLineMultiReply)(nil),        // 31: api.shared.trade.OrderLineMultiReply
-	(*OrderLineListReply)(nil),         // 32: api.shared.trade.OrderLineListReply
-	(*OneOrderLineRequest)(nil),        // 33: api.shared.trade.OneOrderLineRequest
-	(*MultiOrderLineRequest)(nil),      // 34: api.shared.trade.MultiOrderLineRequest
-	(*PaymentAttemptDetailReply)(nil),  // 35: api.shared.trade.PaymentAttemptDetailReply
-	(*PaymentAttemptMultiReply)(nil),   // 36: api.shared.trade.PaymentAttemptMultiReply
-	(*PaymentAttemptListReply)(nil),    // 37: api.shared.trade.PaymentAttemptListReply
-	(*OnePaymentAttemptRequest)(nil),   // 38: api.shared.trade.OnePaymentAttemptRequest
-	(*MultiPaymentAttemptRequest)(nil), // 39: api.shared.trade.MultiPaymentAttemptRequest
-	(*QuoteDetailReply)(nil),           // 40: api.shared.trade.QuoteDetailReply
-	(*QuoteMultiReply)(nil),            // 41: api.shared.trade.QuoteMultiReply
-	(*QuoteListReply)(nil),             // 42: api.shared.trade.QuoteListReply
-	(*OneQuoteRequest)(nil),            // 43: api.shared.trade.OneQuoteRequest
-	(*MultiQuoteRequest)(nil),          // 44: api.shared.trade.MultiQuoteRequest
-	(*QuoteLineDetailReply)(nil),       // 45: api.shared.trade.QuoteLineDetailReply
-	(*QuoteLineMultiReply)(nil),        // 46: api.shared.trade.QuoteLineMultiReply
-	(*QuoteLineListReply)(nil),         // 47: api.shared.trade.QuoteLineListReply
-	(*OneQuoteLineRequest)(nil),        // 48: api.shared.trade.OneQuoteLineRequest
-	(*MultiQuoteLineRequest)(nil),      // 49: api.shared.trade.MultiQuoteLineRequest
-	(*RefundAttemptDetailReply)(nil),   // 50: api.shared.trade.RefundAttemptDetailReply
-	(*RefundAttemptMultiReply)(nil),    // 51: api.shared.trade.RefundAttemptMultiReply
-	(*RefundAttemptListReply)(nil),     // 52: api.shared.trade.RefundAttemptListReply
-	(*OneRefundAttemptRequest)(nil),    // 53: api.shared.trade.OneRefundAttemptRequest
-	(*MultiRefundAttemptRequest)(nil),  // 54: api.shared.trade.MultiRefundAttemptRequest
-	(*SellerOrderDetailReply)(nil),     // 55: api.shared.trade.SellerOrderDetailReply
-	(*SellerOrderMultiReply)(nil),      // 56: api.shared.trade.SellerOrderMultiReply
-	(*SellerOrderListReply)(nil),       // 57: api.shared.trade.SellerOrderListReply
-	(*OneSellerOrderRequest)(nil),      // 58: api.shared.trade.OneSellerOrderRequest
-	(*MultiSellerOrderRequest)(nil),    // 59: api.shared.trade.MultiSellerOrderRequest
-	(*ShopGateDetailReply)(nil),        // 60: api.shared.trade.ShopGateDetailReply
-	(*ShopGateMultiReply)(nil),         // 61: api.shared.trade.ShopGateMultiReply
-	(*ShopGateListReply)(nil),          // 62: api.shared.trade.ShopGateListReply
-	(*OneShopGateRequest)(nil),         // 63: api.shared.trade.OneShopGateRequest
-	(*MultiShopGateRequest)(nil),       // 64: api.shared.trade.MultiShopGateRequest
-	(*WorkItemDetailReply)(nil),        // 65: api.shared.trade.WorkItemDetailReply
-	(*WorkItemMultiReply)(nil),         // 66: api.shared.trade.WorkItemMultiReply
-	(*WorkItemListReply)(nil),          // 67: api.shared.trade.WorkItemListReply
-	(*OneWorkItemRequest)(nil),         // 68: api.shared.trade.OneWorkItemRequest
-	(*MultiWorkItemRequest)(nil),       // 69: api.shared.trade.MultiWorkItemRequest
+	(*AfterSaleDetailReply)(nil),           // 0: api.shared.trade.AfterSaleDetailReply
+	(*AfterSaleMultiReply)(nil),            // 1: api.shared.trade.AfterSaleMultiReply
+	(*AfterSaleListReply)(nil),             // 2: api.shared.trade.AfterSaleListReply
+	(*OneAfterSaleRequest)(nil),            // 3: api.shared.trade.OneAfterSaleRequest
+	(*MultiAfterSaleRequest)(nil),          // 4: api.shared.trade.MultiAfterSaleRequest
+	(*AfterSaleLineDetailReply)(nil),       // 5: api.shared.trade.AfterSaleLineDetailReply
+	(*AfterSaleLineMultiReply)(nil),        // 6: api.shared.trade.AfterSaleLineMultiReply
+	(*AfterSaleLineListReply)(nil),         // 7: api.shared.trade.AfterSaleLineListReply
+	(*OneAfterSaleLineRequest)(nil),        // 8: api.shared.trade.OneAfterSaleLineRequest
+	(*MultiAfterSaleLineRequest)(nil),      // 9: api.shared.trade.MultiAfterSaleLineRequest
+	(*CheckRunDetailReply)(nil),            // 10: api.shared.trade.CheckRunDetailReply
+	(*CheckRunMultiReply)(nil),             // 11: api.shared.trade.CheckRunMultiReply
+	(*CheckRunListReply)(nil),              // 12: api.shared.trade.CheckRunListReply
+	(*OneCheckRunRequest)(nil),             // 13: api.shared.trade.OneCheckRunRequest
+	(*MultiCheckRunRequest)(nil),           // 14: api.shared.trade.MultiCheckRunRequest
+	(*CommandReceiptDetailReply)(nil),      // 15: api.shared.trade.CommandReceiptDetailReply
+	(*CommandReceiptMultiReply)(nil),       // 16: api.shared.trade.CommandReceiptMultiReply
+	(*CommandReceiptListReply)(nil),        // 17: api.shared.trade.CommandReceiptListReply
+	(*OneCommandReceiptRequest)(nil),       // 18: api.shared.trade.OneCommandReceiptRequest
+	(*MultiCommandReceiptRequest)(nil),     // 19: api.shared.trade.MultiCommandReceiptRequest
+	(*FulfillmentCommandDetailReply)(nil),  // 20: api.shared.trade.FulfillmentCommandDetailReply
+	(*FulfillmentCommandMultiReply)(nil),   // 21: api.shared.trade.FulfillmentCommandMultiReply
+	(*FulfillmentCommandListReply)(nil),    // 22: api.shared.trade.FulfillmentCommandListReply
+	(*OneFulfillmentCommandRequest)(nil),   // 23: api.shared.trade.OneFulfillmentCommandRequest
+	(*MultiFulfillmentCommandRequest)(nil), // 24: api.shared.trade.MultiFulfillmentCommandRequest
+	(*IssueDetailReply)(nil),               // 25: api.shared.trade.IssueDetailReply
+	(*IssueMultiReply)(nil),                // 26: api.shared.trade.IssueMultiReply
+	(*IssueListReply)(nil),                 // 27: api.shared.trade.IssueListReply
+	(*OneIssueRequest)(nil),                // 28: api.shared.trade.OneIssueRequest
+	(*MultiIssueRequest)(nil),              // 29: api.shared.trade.MultiIssueRequest
+	(*OrderLineDetailReply)(nil),           // 30: api.shared.trade.OrderLineDetailReply
+	(*OrderLineMultiReply)(nil),            // 31: api.shared.trade.OrderLineMultiReply
+	(*OrderLineListReply)(nil),             // 32: api.shared.trade.OrderLineListReply
+	(*OneOrderLineRequest)(nil),            // 33: api.shared.trade.OneOrderLineRequest
+	(*MultiOrderLineRequest)(nil),          // 34: api.shared.trade.MultiOrderLineRequest
+	(*PaymentAttemptDetailReply)(nil),      // 35: api.shared.trade.PaymentAttemptDetailReply
+	(*PaymentAttemptMultiReply)(nil),       // 36: api.shared.trade.PaymentAttemptMultiReply
+	(*PaymentAttemptListReply)(nil),        // 37: api.shared.trade.PaymentAttemptListReply
+	(*OnePaymentAttemptRequest)(nil),       // 38: api.shared.trade.OnePaymentAttemptRequest
+	(*MultiPaymentAttemptRequest)(nil),     // 39: api.shared.trade.MultiPaymentAttemptRequest
+	(*QuoteDetailReply)(nil),               // 40: api.shared.trade.QuoteDetailReply
+	(*QuoteMultiReply)(nil),                // 41: api.shared.trade.QuoteMultiReply
+	(*QuoteListReply)(nil),                 // 42: api.shared.trade.QuoteListReply
+	(*OneQuoteRequest)(nil),                // 43: api.shared.trade.OneQuoteRequest
+	(*MultiQuoteRequest)(nil),              // 44: api.shared.trade.MultiQuoteRequest
+	(*QuoteLineDetailReply)(nil),           // 45: api.shared.trade.QuoteLineDetailReply
+	(*QuoteLineMultiReply)(nil),            // 46: api.shared.trade.QuoteLineMultiReply
+	(*QuoteLineListReply)(nil),             // 47: api.shared.trade.QuoteLineListReply
+	(*OneQuoteLineRequest)(nil),            // 48: api.shared.trade.OneQuoteLineRequest
+	(*MultiQuoteLineRequest)(nil),          // 49: api.shared.trade.MultiQuoteLineRequest
+	(*RefundAttemptDetailReply)(nil),       // 50: api.shared.trade.RefundAttemptDetailReply
+	(*RefundAttemptMultiReply)(nil),        // 51: api.shared.trade.RefundAttemptMultiReply
+	(*RefundAttemptListReply)(nil),         // 52: api.shared.trade.RefundAttemptListReply
+	(*OneRefundAttemptRequest)(nil),        // 53: api.shared.trade.OneRefundAttemptRequest
+	(*MultiRefundAttemptRequest)(nil),      // 54: api.shared.trade.MultiRefundAttemptRequest
+	(*SellerOrderDetailReply)(nil),         // 55: api.shared.trade.SellerOrderDetailReply
+	(*SellerOrderMultiReply)(nil),          // 56: api.shared.trade.SellerOrderMultiReply
+	(*SellerOrderListReply)(nil),           // 57: api.shared.trade.SellerOrderListReply
+	(*OneSellerOrderRequest)(nil),          // 58: api.shared.trade.OneSellerOrderRequest
+	(*MultiSellerOrderRequest)(nil),        // 59: api.shared.trade.MultiSellerOrderRequest
+	(*ShopGateDetailReply)(nil),            // 60: api.shared.trade.ShopGateDetailReply
+	(*ShopGateMultiReply)(nil),             // 61: api.shared.trade.ShopGateMultiReply
+	(*ShopGateListReply)(nil),              // 62: api.shared.trade.ShopGateListReply
+	(*OneShopGateRequest)(nil),             // 63: api.shared.trade.OneShopGateRequest
+	(*MultiShopGateRequest)(nil),           // 64: api.shared.trade.MultiShopGateRequest
+	(*WorkItemDetailReply)(nil),            // 65: api.shared.trade.WorkItemDetailReply
+	(*WorkItemMultiReply)(nil),             // 66: api.shared.trade.WorkItemMultiReply
+	(*WorkItemListReply)(nil),              // 67: api.shared.trade.WorkItemListReply
+	(*OneWorkItemRequest)(nil),             // 68: api.shared.trade.OneWorkItemRequest
+	(*MultiWorkItemRequest)(nil),           // 69: api.shared.trade.MultiWorkItemRequest
 }
 var file_shared_trade_v1_auto_message_proto_depIdxs = []int32{
 	0,  // 0: api.shared.trade.AfterSaleMultiReply.data:type_name -> api.shared.trade.AfterSaleDetailReply
@@ -4396,8 +4396,8 @@ var file_shared_trade_v1_auto_message_proto_depIdxs = []int32{
 	10, // 5: api.shared.trade.CheckRunListReply.data:type_name -> api.shared.trade.CheckRunDetailReply
 	15, // 6: api.shared.trade.CommandReceiptMultiReply.data:type_name -> api.shared.trade.CommandReceiptDetailReply
 	15, // 7: api.shared.trade.CommandReceiptListReply.data:type_name -> api.shared.trade.CommandReceiptDetailReply
-	20, // 8: api.shared.trade.DeliveryMultiReply.data:type_name -> api.shared.trade.DeliveryDetailReply
-	20, // 9: api.shared.trade.DeliveryListReply.data:type_name -> api.shared.trade.DeliveryDetailReply
+	20, // 8: api.shared.trade.FulfillmentCommandMultiReply.data:type_name -> api.shared.trade.FulfillmentCommandDetailReply
+	20, // 9: api.shared.trade.FulfillmentCommandListReply.data:type_name -> api.shared.trade.FulfillmentCommandDetailReply
 	25, // 10: api.shared.trade.IssueMultiReply.data:type_name -> api.shared.trade.IssueDetailReply
 	25, // 11: api.shared.trade.IssueListReply.data:type_name -> api.shared.trade.IssueDetailReply
 	30, // 12: api.shared.trade.OrderLineMultiReply.data:type_name -> api.shared.trade.OrderLineDetailReply

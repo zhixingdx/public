@@ -2018,17 +2018,19 @@ func (x *PaymentAction) GetCodeURL() string {
 }
 
 type DeliveryView struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	DeliveryID    string                 `protobuf:"bytes,1,opt,name=deliveryID,proto3" json:"deliveryID,omitempty"`
-	LineID        string                 `protobuf:"bytes,2,opt,name=lineID,proto3" json:"lineID,omitempty"`
-	Quantity      int32                  `protobuf:"varint,3,opt,name=quantity,proto3" json:"quantity,omitempty"`
-	Revision      int64                  `protobuf:"varint,4,opt,name=revision,proto3" json:"revision,omitempty"`
-	State         string                 `protobuf:"bytes,5,opt,name=state,proto3" json:"state,omitempty"`
-	DeliveredAt   int64                  `protobuf:"varint,6,opt,name=deliveredAt,proto3" json:"deliveredAt,omitempty"`
-	ProofRef      string                 `protobuf:"bytes,7,opt,name=proofRef,proto3" json:"proofRef,omitempty"`
-	Summary       string                 `protobuf:"bytes,8,opt,name=summary,proto3" json:"summary,omitempty"`
-	AcceptedAt    int64                  `protobuf:"varint,9,opt,name=acceptedAt,proto3" json:"acceptedAt,omitempty"`
-	StartedAt     int64                  `protobuf:"varint,10,opt,name=startedAt,proto3" json:"startedAt,omitempty"`
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	DeliveryID  string                 `protobuf:"bytes,1,opt,name=deliveryID,proto3" json:"deliveryID,omitempty"`
+	LineID      string                 `protobuf:"bytes,2,opt,name=lineID,proto3" json:"lineID,omitempty"`
+	Quantity    int32                  `protobuf:"varint,3,opt,name=quantity,proto3" json:"quantity,omitempty"`
+	Revision    int64                  `protobuf:"varint,4,opt,name=revision,proto3" json:"revision,omitempty"`
+	State       string                 `protobuf:"bytes,5,opt,name=state,proto3" json:"state,omitempty"`
+	DeliveredAt int64                  `protobuf:"varint,6,opt,name=deliveredAt,proto3" json:"deliveredAt,omitempty"`
+	ProofRef    string                 `protobuf:"bytes,7,opt,name=proofRef,proto3" json:"proofRef,omitempty"`
+	Summary     string                 `protobuf:"bytes,8,opt,name=summary,proto3" json:"summary,omitempty"`
+	AcceptedAt  int64                  `protobuf:"varint,9,opt,name=acceptedAt,proto3" json:"acceptedAt,omitempty"`
+	StartedAt   int64                  `protobuf:"varint,10,opt,name=startedAt,proto3" json:"startedAt,omitempty"`
+	// confirmed 已查实，pending 正在交接，unavailable 暂时无法核实凭证。
+	SyncState     string `protobuf:"bytes,11,opt,name=syncState,proto3" json:"syncState,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2131,6 +2133,13 @@ func (x *DeliveryView) GetStartedAt() int64 {
 		return x.StartedAt
 	}
 	return 0
+}
+
+func (x *DeliveryView) GetSyncState() string {
+	if x != nil {
+		return x.SyncState
+	}
+	return ""
 }
 
 type ShopGateView struct {
@@ -3975,7 +3984,7 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\tcanResume\x18\t \x01(\bR\tcanResume\"b\n" +
 	"\rPaymentAction\x127\n" +
 	"\apayment\x18\x01 \x01(\v2\x1d.api.shared.trade.PaymentViewR\apayment\x12\x18\n" +
-	"\acodeURL\x18\x02 \x01(\tR\acodeURL\"\xaa\x02\n" +
+	"\acodeURL\x18\x02 \x01(\tR\acodeURL\"\xc8\x02\n" +
 	"\fDeliveryView\x12\x1e\n" +
 	"\n" +
 	"deliveryID\x18\x01 \x01(\tR\n" +
@@ -3991,7 +4000,8 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"acceptedAt\x18\t \x01(\x03R\n" +
 	"acceptedAt\x12\x1c\n" +
 	"\tstartedAt\x18\n" +
-	" \x01(\x03R\tstartedAt\"X\n" +
+	" \x01(\x03R\tstartedAt\x12\x1c\n" +
+	"\tsyncState\x18\v \x01(\tR\tsyncState\"X\n" +
 	"\fShopGateView\x12\x16\n" +
 	"\x06shopID\x18\x01 \x01(\tR\x06shopID\x12\x14\n" +
 	"\x05state\x18\x02 \x01(\tR\x05state\x12\x1a\n" +

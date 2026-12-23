@@ -1,0 +1,15 @@
+# 履约只向同命名空间的交易服务开放内网 gRPC。
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: shared-fulfillment
+  namespace: dev-shared
+spec:
+  podSelector:
+    matchLabels: {app.kubernetes.io/name: shared-fulfillment}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {app.kubernetes.io/name: shared-trade}
+      ports: [{protocol: TCP, port: 10118}]

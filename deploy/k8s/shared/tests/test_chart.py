@@ -111,6 +111,42 @@ class SharedChartTest(unittest.TestCase):
                 self.assertTrue(all(re.fullmatch(pattern, path) for path in expected))
 
 
+    def test_fulfillment_private_grpc(self):
+        rendered = subprocess.check_output([
+            "helm", "template", "shared", str(CHART), "-n", "dev-shared",
+            "--set", "services.fulfillment.enabled=true,services.fulfillment.image=shared-fulfillment:test",
+            "--set", "gateway.manageHost=manage.test,gateway.portalHost=member.test",
+        ], text=True)
+        docs = {(d["kind"], d["metadata"]["name"]): d for d in yaml.safe_load_all(rendered) if d}
+        cfg = yaml.safe_load(docs["ConfigMap", "shared-fulfillment-config"]["data"]["config.yaml"])
+        self.assertEqual(cfg["services"], {"base-audit": "base-audit.dev-base.svc.cluster.local:10012"})
+        self.assertTrue(cfg["data"]["noCreateSchema"])
+        self.assertNotIn("tenantValidity", cfg)
+        self.assertEqual(cfg["server"]["grpc"]["mtls"], {
+            "certFile": "/run/service-secret/service.crt", "keyFile": "/run/service-secret/service.key",
+            "clientCAFile": "/run/service-secret/ca.crt",
+        })
+        pod = docs["Deployment", "shared-fulfillment"]["spec"]["template"]["spec"]
+        self.assertIn({"name": "credentials", "secret": {"secretName": "shared-fulfillment-runtime"}}, pod["volumes"])
+        app, = pod["containers"]
+        self.assertIn({"name": "OIPIVOT_REQUIRE_GRPC_MTLS", "value": "true"}, app["env"])
+        self.assertEqual(app["ports"], [{"name": "grpc", "containerPort": 10118}])
+        self.assertEqual(app["readinessProbe"]["tcpSocket"]["port"], "grpc")
+        self.assertEqual(docs["Service", "shared-fulfillment"]["spec"]["ports"],
+                         [{"name": "grpc", "port": 10118, "targetPort": "grpc"}])
+        self.assertNotIn("shared-fulfillment", docs["ConfigMap", "shared-routes"]["data"]["apply.json"])
+        base = yaml.safe_load((CHART.parent / "examples/fulfillment-base-values.yaml").read_text())
+        audit, = base["services"]["audit"]["extraIngress"]
+        caller, = audit["from"]
+        self.assertEqual(caller["namespaceSelector"]["matchLabels"]["kubernetes.io/metadata.name"], "dev-shared")
+        self.assertEqual(caller["podSelector"]["matchLabels"]["app.kubernetes.io/name"], "shared-fulfillment")
+        self.assertEqual(audit["ports"], [{"protocol": "TCP", "port": 10012}])
+        policy = yaml.safe_load((CHART.parent / "examples/fulfillment-ingress.yaml").read_text())
+        self.assertEqual(policy["spec"]["podSelector"]["matchLabels"]["app.kubernetes.io/name"], "shared-fulfillment")
+        rule, = policy["spec"]["ingress"]
+        self.assertEqual(rule["from"], [{"podSelector": {"matchLabels": {"app.kubernetes.io/name": "shared-trade"}}}])
+        self.assertEqual(rule["ports"], [{"protocol": "TCP", "port": 10118}])
+
     def test_trade_public_operations_match_auth_and_routing(self):
         args = ["helm", "template", "shared", str(CHART), "-n", "dev-shared",
                 "--set", "services.trade.enabled=true,services.trade.image=shared-trade:test,redis.address=redis:6379",
@@ -132,7 +168,7 @@ class SharedChartTest(unittest.TestCase):
         self.assertEqual(cfg["workflow"]["namespace"], "dev-shared")
         self.assertTrue(cfg["data"]["redis"]["addr"])
         self.assertTrue(cfg["data"]["cache"]["prefix"].startswith("dev-shared:shared-trade:"))
-        for name, port in (("catalog", 10116), ("payment", 10111), ("member", 10114)):
+        for name, port in (("catalog", 10116), ("payment", 10111), ("member", 10114), ("fulfillment", 10118)):
             self.assertEqual(cfg["services"]["shared-" + name], f"shared-{name}.dev-shared.svc.cluster.local:{port}")
         base = yaml.safe_load((CHART.parent / "examples/trade-base-values.yaml").read_text())
         for service, config in base["services"].items():

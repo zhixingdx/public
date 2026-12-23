@@ -160,7 +160,7 @@ message MultiCommandReceiptRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
-message DeliveryDetailReply {
+message FulfillmentCommandDetailReply {
   // ID
   string id = 1;
   // 创建时间
@@ -171,13 +171,13 @@ message DeliveryDetailReply {
   // 边
 }
 
-message DeliveryMultiReply {
-  repeated DeliveryDetailReply data = 1;
+message FulfillmentCommandMultiReply {
+  repeated FulfillmentCommandDetailReply data = 1;
 }
 
-message DeliveryListReply {
+message FulfillmentCommandListReply {
   // 数据
-  repeated DeliveryDetailReply data = 1;
+  repeated FulfillmentCommandDetailReply data = 1;
   // 当前页
   int32 page = 2;
   // 每页条数
@@ -188,12 +188,12 @@ message DeliveryListReply {
   int32 totalPages = 5;
 }
 
-message OneDeliveryRequest {
+message OneFulfillmentCommandRequest {
   // ID
   string id = 1 [(buf.validate.field).string = {min_len: 1}];
 }
 
-message MultiDeliveryRequest {
+message MultiFulfillmentCommandRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 

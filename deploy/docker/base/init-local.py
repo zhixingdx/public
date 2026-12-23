@@ -5,7 +5,7 @@ import json
 import os
 import re
 from pathlib import Path
-from workflow_tls import prepare_workflow_tls, prepare_trade_tls
+from workflow_tls import prepare_workflow_tls, prepare_trade_tls, prepare_fulfillment_tls
 import secrets
 import shutil
 import subprocess
@@ -246,7 +246,8 @@ def prepare_extended(folder, name):
     else:
         password = secrets.token_hex(24)
         db_name = name.replace("-", "_")
-        dsn_params = "parseTime=true&loc=UTC" if name in ("shared-calendar", "shared-catalog", "shared-payment", "shared-trade") else "parseTime=true"
+        commerce = name in ("shared-catalog", "shared-fulfillment", "shared-payment", "shared-trade")
+        dsn_params = "parseTime=true&loc=UTC" if commerce or name == "shared-calendar" else "parseTime=true"
         extra = {"auditProducer": {"unscopedTenant": "1000"}}
         if name in PROJECT_EXTENDED_SERVICES:
             extra["project"] = "oipivot-local"
@@ -342,7 +343,7 @@ def prepare_extended(folder, name):
             config["server"] = {"env": "test"}
             data["database"].update(maxOpenConns=20, maxIdleConns=5)
             extra["engagement"] = local_watch_policy()
-        collation = " CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin" if name in ("shared-catalog", "shared-payment", "shared-trade") else ""
+        collation = " CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin" if commerce else ""
         sql = [f"CREATE DATABASE IF NOT EXISTS `{db_name}`{collation};",
                f"CREATE USER IF NOT EXISTS '{db_name}'@'%' IDENTIFIED BY '{password}';",
                f"GRANT ALL ON `{db_name}`.* TO '{db_name}'@'%';"]
@@ -361,6 +362,8 @@ def initialize_extended(target, extended_services=EXTENDED_SERVICES):
     extended = target / "extended"
     if "shared-trade" in extended_services:
         prepare_trade_tls(target)
+    if "shared-fulfillment" in extended_services or "shared-trade" in extended_services:
+        prepare_fulfillment_tls(target)
     if extended.exists():
         for name in extended_services:
             if name not in PROJECT_EXTENDED_SERVICES and name != "crdt":

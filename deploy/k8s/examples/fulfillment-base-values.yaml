@@ -1,0 +1,10 @@
+# 将此条追加到当前 Base 环境的审计服务 extraIngress，保留其他调用方。
+services:
+  audit:
+    extraIngress:
+      - from:
+          - namespaceSelector:
+              matchLabels: {kubernetes.io/metadata.name: dev-shared}
+            podSelector:
+              matchLabels: {app.kubernetes.io/name: shared-fulfillment}
+        ports: [{protocol: TCP, port: 10012}]

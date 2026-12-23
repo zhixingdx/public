@@ -66,9 +66,13 @@ sellerScopes:
 
 ## 订单与交易
 
-初始化 `shared-trade` 时生成独立数据库和三套本地证书。默认无经营授权，目录可单独使用。联调交易时在 Compose 的 `-f compose.yaml` 后追加 `-f compose.trade.yaml`，并保留原宿主需要的其他配置。这个覆盖层让目录与支付的 gRPC 仅接受本地受信任证书，已有明文支付调用方需先准备客户端证书。
+交易与履约各使用独立数据库。初始化时为目录、支付和交易签发一组证书，另为交易访问履约签发独立证书。默认无经营授权，目录可单独使用。联调交易时在 Compose 的 `-f compose.yaml` 后追加 `-f compose.trade.yaml`，并保留原宿主需要的其他配置。这个覆盖层让目录与支付的 gRPC 仅接受本地受信任证书，已有明文支付调用方需先准备客户端证书。
 
-先按上节登记店铺。将实际店铺 ID 写入[交易配置](../../../backend/shared/trade/README.md#部署)的 `extra.sellerScopes` 和[支付配置](../../../backend/shared/payment/README.md#交易托管支付)的 `extra.tradeRoutes`，保留生成的证书与连接设置。目录管上架，交易的经营开关另行初始化为停卖，核对商户后才开售。验证模拟收款用 `make verify SERVICE=shared-trade` 的独立网络。默认 Compose 不会代为开通商户，也不注入真实支付密钥。
+启动 `shared-trade` 会带上 `shared-fulfillment`。履约只在 Compose 网络监听 10118，依赖 MySQL 和审计。[Compose](compose.yaml) 通过 `fulfillment-client` 向交易注入 `extra.fulfillmentTLS`，通过 `fulfillment-server` 向履约注入 `server.grpc.mtls`。两端私钥各自只读挂载。已有环境重新执行初始化会补齐履约库和证书材料，保留已有店铺配置和目录、支付证书。履约无需配置期限校验，交易 HTTP 仍沿用宿主的统一配置。
+
+解压部署包后先在独立项目运行 `python3 init-local.py --print-dir`，确认目录、支付、履约各自的服务端证书，以及交易的两套客户端证书均已生成。包内提供 `compose.trade.yaml` 和 `trade-server.yaml`，不含本机凭据。首次启用独立履约时停止旧交易服务及 Worker，使用空的交易库和履约库，禁止新旧写入方并存。配置初始化只补齐部署材料，不负责旧库迁移。
+
+先按上节登记店铺。将实际店铺 ID 写入[交易配置](../../../backend/shared/trade/README.md#部署)的 `extra.sellerScopes` 和[支付配置](../../../backend/shared/payment/README.md#交易托管支付)的 `extra.tradeRoutes`，保留生成的证书与连接设置。目录管上架，交易的经营开关另行初始化为停卖，核对商户后才开售。用 `make verify SERVICE=shared-fulfillment` 验证内网履约，用 `make verify SERVICE=shared-trade` 在隔离网络联验模拟收款和真实派单。默认 Compose 不会代为开通商户，也不注入真实支付密钥。
 
 员工在经营单位进入 `/t/tw-local-east/admin/trade?shopID=店铺编号` 处理订单，采购员工从工作台的「我的订单」「单位采购」查看订单。本站成员使用 `/zh/member/trade`。切换经营单位或成员身份后重新核验，严禁用不同员工的付款码替换原单。
 

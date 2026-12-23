@@ -1,0 +1,81 @@
+syntax = "proto3";
+
+package api.shared.fulfillment;
+
+option go_package = "github.com/zhixingdx/public/api/shared/fulfillment/v1;fulfillment";
+option java_multiple_files = true;
+option java_package = "api.shared.fulfillment";
+
+import "buf/validate/validate.proto";
+
+// 来源由交易按成交单生成。工作负载身份另从 mTLS 取得。
+message OrderScope {
+  string realm = 1 [(buf.validate.field).string = {pattern: "^[a-z][a-z0-9-]{1,30}$"}];
+  string tenantID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string orderID = 3 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  string buyerTenantID = 4 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string buyerType = 5 [(buf.validate.field).string = {in: ["staff", "member"]}];
+  string buyerID = 6 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+}
+
+// 派单时任务号为空，后续动作必须提供原任务号和修订。
+message TaskLine {
+  string lineID = 1 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  int32 batch = 2 [(buf.validate.field).int32.const = 1];
+  string kind = 3 [(buf.validate.field).string.const = "manual_service"];
+  int32 quantity = 4 [(buf.validate.field).int32 = {gte: 1, lte: 999}];
+  string deliveryID = 5 [(buf.validate.field).string.max_bytes = 15];
+  int64 expectedRevision = 6 [(buf.validate.field).int64.gte = 0];
+}
+
+message ExecuteRequest {
+  OrderScope scope = 1 [(buf.validate.field).required = true];
+  string commandID = 2 [(buf.validate.field).string = {pattern: "^[A-Za-z0-9_-]{1,15}$"}];
+  // ensure 可一次派发整单，start、submit、accept、stop 每次一行。
+  string action = 3 [(buf.validate.field).string = {in: ["ensure", "start", "submit", "accept", "stop"]}];
+  repeated TaskLine lines = 4 [(buf.validate.field).repeated = {min_items: 1, max_items: 50}];
+  string actorTenantID = 5 [(buf.validate.field).string.max_bytes = 15];
+  string actorType = 6 [(buf.validate.field).string = {in: ["", "staff", "member"]}];
+  string actorID = 7 [(buf.validate.field).string.max_bytes = 15];
+  int64 deliveredAt = 8 [(buf.validate.field).int64.gte = 0];
+  string proofRef = 9 [(buf.validate.field).string.max_bytes = 127];
+  string summary = 10 [(buf.validate.field).string.max_len = 500];
+  string afterSaleID = 11 [(buf.validate.field).string.max_bytes = 15];
+}
+
+// 执行回执只含事实摘要。订单详情在授权后按单批量获取凭证。
+message TaskView {
+  string lineID = 1;
+  string deliveryID = 2;
+  int32 batch = 3;
+  string kind = 4;
+  int32 quantity = 5;
+  string state = 6;
+  int64 revision = 7;
+  int64 startedAt = 8;
+  int64 deliveredAt = 9;
+  int64 acceptedAt = 10;
+  int64 stoppedAt = 11;
+  string proofRef = 12;
+  string summary = 13;
+  int64 submittedAt = 14;
+}
+
+message ExecuteReply {
+  OrderScope scope = 1;
+  string commandID = 2;
+  string action = 3;
+  repeated TaskView data = 4;
+  // 仅 invalid_evidence 表示已持久确认本命令未生效。
+  string rejection = 5;
+}
+
+message GetTasksRequest {
+  OrderScope scope = 1 [(buf.validate.field).required = true];
+  repeated string lineIDs = 2 [(buf.validate.field).repeated = {min_items: 1, max_items: 50, unique: true, items: {string: {pattern: "^[A-Za-z0-9_-]{1,15}$"}}}];
+}
+
+message GetTasksReply {
+  OrderScope scope = 1;
+  repeated TaskView data = 2;
+}

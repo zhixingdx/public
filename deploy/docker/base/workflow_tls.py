@@ -1,4 +1,4 @@
-"""为本机 Compose 和隔离验收签发工作流服务端与审批客户端的专用测试证书。"""
+"""为本机 Compose 和隔离验收签发工作流和电商服务专用的测试证书。"""
 from pathlib import Path
 import secrets
 import shutil
@@ -26,6 +26,14 @@ def prepare_trade_tls(root):
         "payment-server-tls": ("shared-payment", "DNS:shared-payment", "serverAuth"),
         "trade-client-tls": ("shared-trade", "URI:spiffe://oipivot.local/service/shared-trade", "clientAuth"),
     }, "Trade")
+
+
+def prepare_fulfillment_tls(root):
+    """履约单独签发，原目录与支付的证书和信任范围不变。"""
+    prepare_identities(root, {
+        "fulfillment-server-tls": ("shared-fulfillment", "DNS:shared-fulfillment", "serverAuth"),
+        "fulfillment-client-tls": ("shared-trade", "URI:spiffe://oipivot.local/service/shared-trade", "clientAuth"),
+    }, "Fulfillment")
 
 
 def prepare_identities(root, identities, purpose):

@@ -7,6 +7,23 @@ configs:
       project: "${OIPIVOT_PROJECT:-oipivot-local}"
   tenant-validity:
     file: ./tenant-validity/http.yaml
+  # 只声明路径，两端分别挂载自己的证书目录。既有交易配置无需改写。
+  fulfillment-client:
+    content: |
+      extra:
+        fulfillmentTLS:
+          certFile: /fulfillment/cert.pem
+          keyFile: /fulfillment/key.pem
+          caFile: /fulfillment/ca.pem
+          serverNames: {shared-fulfillment: shared-fulfillment}
+  fulfillment-server:
+    content: |
+      server:
+        grpc:
+          mtls:
+            certFile: /fulfillment/cert.pem
+            keyFile: /fulfillment/key.pem
+            clientCAFile: /fulfillment/ca.pem
 
 x-service: &service
   pull_policy: always
@@ -531,10 +548,26 @@ services:
       shared-member: {condition: service_started}
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-catalog/config.yaml:/etc/oipivot/catalog/zz.local.yaml:ro
+  shared-fulfillment:
+    <<: *service
+    configs:
+      - {source: oipivot-project, target: /etc/oipivot/fulfillment/zzz.project.yaml}
+      - {source: fulfillment-server, target: /etc/oipivot/fulfillment/zzz.fulfillment.yaml}
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-fulfillment:${OIPIVOT_TAG:-dev}
+    depends_on:
+      mysql: {condition: service_healthy}
+      base-audit: {condition: service_started}
+    environment:
+      OIPIVOT_REQUIRE_GRPC_MTLS: "true"
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-fulfillment/config.yaml:/etc/oipivot/fulfillment/zz.local.yaml:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/fulfillment-server-tls:/fulfillment:ro
   shared-trade:
     <<: *service
     configs:
       - {source: oipivot-project, target: /etc/oipivot/trade/zzz.project.yaml}
+      - {source: fulfillment-client, target: /etc/oipivot/trade/zzz.fulfillment.yaml}
       - {source: tenant-validity, target: /etc/oipivot/trade/zzzz.validity.yaml}
     profiles: [extended]
     image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/shared-trade:${OIPIVOT_TAG:-dev}
@@ -545,11 +578,13 @@ services:
       shared-member: {condition: service_started}
       redis: {condition: service_started}
       shared-catalog: {condition: service_started}
+      shared-fulfillment: {condition: service_started}
       shared-payment: {condition: service_started}
       temporal: {condition: service_started}
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-trade/config.yaml:/etc/oipivot/trade/zz.local.yaml:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/trade-client-tls:/trade:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/fulfillment-client-tls:/fulfillment:ro
   shared-project:
     <<: *service
     configs:

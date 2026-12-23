@@ -237,6 +237,8 @@ message DeliveryView {
   string summary = 8;
   int64 acceptedAt = 9;
   int64 startedAt = 10;
+  // confirmed 已查实，pending 正在交接，unavailable 暂时无法核实凭证。
+  string syncState = 11;
 }
 
 message ShopGateView {

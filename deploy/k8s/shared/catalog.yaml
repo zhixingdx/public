@@ -14,7 +14,11 @@ trade:
   temporal: true
   ports: {grpc: 10117, manage: 11117, portal: 12117}
   employeeListener: manage
-  dependencies: {base-audit: 10012, base-iam: 10006, base-tenant: 10017, shared-member: 10114, shared-catalog: 10116, shared-payment: 10111}
+  dependencies: {base-audit: 10012, base-iam: 10006, base-tenant: 10017, shared-member: 10114, shared-catalog: 10116, shared-payment: 10111, shared-fulfillment: 10118}
+fulfillment:
+  requireGrpcMTLS: true
+  ports: {grpc: 10118}
+  dependencies: {base-audit: 10012}
 payment:
   tenantValidity: true
   redis: true
