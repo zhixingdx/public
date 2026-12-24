@@ -19,6 +19,18 @@ def prepare_workflow_tls(root, *, test_namespaces=False):
     prepare_identities(root, identities, "Workflow")
 
 
+def prepare_model_tls(root):
+    """推理与点数分别建立信任域，增配时无需轮换知识库等已有证书。"""
+    prepare_identities(root, {
+        "model-server-tls": ("base-model", "DNS:base-model", "serverAuth"),
+        "model-client-tls": ("shared-ai", "URI:spiffe://oipivot.local/service/shared-ai", "clientAuth"),
+    }, "Model")
+    prepare_identities(root, {
+        "credits-server-tls": ("base-subscription", "DNS:base-subscription", "serverAuth"),
+        "credits-client-tls": ("base-model", "URI:spiffe://oipivot.local/service/base-model", "clientAuth"),
+    }, "Credits")
+
+
 def prepare_knowledge_tls(root):
     """单独签发知识库运行证书，只向各服务挂载自己的叶证书和公开信任根。"""
     directory = root / "knowledge-tls"
@@ -33,7 +45,10 @@ def prepare_knowledge_tls(root):
 
 def prepare_trade_tls(root):
     """与审批分开签发本地电商开发证书，不向容器暴露签发私钥。"""
-    prepare_identities(root, {
+    directory = root / "commerce-tls"
+    directory.mkdir(mode=0o700, exist_ok=True)
+    prepare_identities(directory, {
+        "payment-client-tls": ("shared-payment", "URI:spiffe://oipivot.local/service/shared-payment", "clientAuth"),
         "catalog-server-tls": ("shared-catalog", "DNS:shared-catalog", "serverAuth"),
         "payment-server-tls": ("shared-payment", "DNS:shared-payment", "serverAuth"),
         "trade-client-tls": ("shared-trade", "URI:spiffe://oipivot.local/service/shared-trade", "clientAuth"),

@@ -85,13 +85,22 @@ service SharedAiManagePlus {
     };
   }
 
-  // 分页查询本租户模型摘要
-  rpc ListModels(ConsolePageRequest) returns (ResourcePage) {
+  // 官方单位分页查询本渠道智能体业务授权
+  rpc ListAgentGrants(ListAgentGrantsRequest) returns (ListAgentGrantsReply) {
     option (google.api.http) = {
-      post: "/api/shared/ai/manage/listModels"
+      post: "/api/shared/ai/manage/listAgentGrants"
       body: "*"
     };
   }
+  // 官方单位签发、变更或撤销特定消费单位的进展起草授权
+  rpc UpsertAgentGrant(AgentGrantItem) returns (AgentGrantItem) {
+    option (google.api.http) = {
+      post: "/api/shared/ai/manage/upsertAgentGrant"
+      body: "*"
+    };
+  }
+  // 仅受信 shared-project 内网按消费单位和渠道查询可用进展起草授权
+  rpc ListBoundAgents(ListBoundAgentsRequest) returns (ListBoundAgentsReply);
   // 分页查询本租户供应商摘要
   rpc ListProviders(ConsolePageRequest) returns (ResourcePage) {
     option (google.api.http) = {
@@ -166,20 +175,6 @@ service SharedAiManagePlus {
   rpc CreateAccessToken(CreateAccessTokenRequest) returns (AccessTokenReply) {
     option (google.api.http) = {
       post: "/api/shared/ai/manage/accessToken/create"
-      body: "*"
-    };
-  }
-  // 查询本租户 AI 默认模型设置
-  rpc GetTenantSetting(google.protobuf.Empty) returns (TenantSettingReply) {
-    option (google.api.http) = {
-      post: "/api/shared/ai/manage/setting/get"
-      body: "*"
-    };
-  }
-  // 设置本租户 AI 默认模型
-  rpc SetTenantSetting(SetTenantSettingRequest) returns (TenantSettingReply) {
-    option (google.api.http) = {
-      post: "/api/shared/ai/manage/setting/set"
       body: "*"
     };
   }

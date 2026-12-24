@@ -1,6 +1,7 @@
 import base64
 import importlib.util
 import json
+import re
 import secrets
 import stat
 import subprocess
@@ -93,7 +94,7 @@ class WorkflowTLSMaterialTest(unittest.TestCase):
             INIT_LOCAL.initialize_extended(root, ("shared-trade",))
             server = root / "subscription-server-tls"
             ca = (server / "ca.pem").read_bytes()
-            for other in ("trade-client-tls", "fulfillment-client-tls"):
+            for other in ("commerce-tls/trade-client-tls", "commerce-tls/payment-client-tls", "fulfillment-client-tls"):
                 self.assertNotEqual(ca, (root / other / "ca.pem").read_bytes())
             keys = {}
             for peer in ("server", "catalog", "trade", "fulfillment"):
@@ -116,7 +117,7 @@ class WorkflowTLSMaterialTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
             INIT_LOCAL.prepare_trade_tls(root)
-            trade = root / "trade-client-tls"
+            trade = root / "commerce-tls/trade-client-tls"
             existing = (trade / "key.pem").read_bytes()
             INIT_LOCAL.initialize_extended(root, ("shared-fulfillment",))
             client, server = (root / ("fulfillment-" + side + "-tls") for side in ("client", "server"))
@@ -233,12 +234,15 @@ class ArtifactSeedsTest(unittest.TestCase):
             updated = json.loads(path.read_text())
             self.assertEqual(updated["data"], config["data"])
             self.assertEqual(stat.S_IMODE(path.stat().st_mode), 0o444)
-            policy, = updated["extra"]["initCallerPolicies"]["data"]
+            policy, device = updated["extra"]["initCallerPolicies"]["data"]
+            self.assertEqual(device["callerService"], "base-device")
+            self.assertEqual(device["allowedOperationCodes"], ["video_compose"])
+            self.assertEqual(device["allowedTargetPrefixes"], ["video-compose"])
             self.assertEqual(policy["callerService"], "base-static:platform-files")
             self.assertEqual(policy["allowedTargetPrefixes"], ["artifact-transfer/tenants"])
             self.assertEqual(policy["allowedOperationCodes"], ["remote_transfer"])
             self.assertEqual([p["code"] for p in updated["extra"]["initProcessors"]["data"]],
-                             ["transfer", "remote_transfer"])
+                             ["transfer", "remote_transfer", "video_compose"])
             inode = path.stat().st_ino
             upgrade_artifact_seeds(path)
             self.assertEqual(inode, path.stat().st_ino)
@@ -259,6 +263,8 @@ class LocalServiceConfigTest(unittest.TestCase):
             for name in INIT_LOCAL.STORAGE_CLIENTS:
                 cfg = json.loads((folder / (name + ".storage.yaml")).read_text())
                 self.assertEqual(cfg["services"], {"base-static": "base-static:10004"})
+                if name == "base-device":
+                    self.assertEqual(cfg["extra"]["artifactOrigin"], "http://object-store:9000")
                 store = cfg["data"]["objectStore"]
                 self.assertEqual(store["mode"], "static")
                 self.assertEqual(store["service"], name)
@@ -270,6 +276,32 @@ class LocalServiceConfigTest(unittest.TestCase):
             existing.write_text("custom: keep-local")
             INIT_LOCAL.prepare_storage_clients(folder)
             self.assertEqual(existing.read_text(), "custom: keep-local")
+
+    def test_device_storage_only_augments_original_defaults(self):
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            INIT_LOCAL.prepare_storage_clients(folder)
+            path = folder / "base-device.storage.yaml"
+            old = json.loads(path.read_text())
+            del old["extra"]
+            path.unlink()
+            path.write_text(json.dumps(old))
+            INIT_LOCAL.prepare_storage_clients(folder)
+            self.assertEqual(json.loads(path.read_text())["extra"]["artifactOrigin"], "http://object-store:9000")
+            inode = path.stat().st_ino
+            INIT_LOCAL.prepare_storage_clients(folder)
+            self.assertEqual(path.stat().st_ino, inode)
+            path.unlink()
+            path.write_text("{extra: {artifactOrigin: https://own.example}}")
+            INIT_LOCAL.prepare_storage_clients(folder)
+            self.assertIn("https://own.example", path.read_text())
+            path.unlink()
+            source = folder / "custom.yaml"
+            source.write_text(json.dumps(old))
+            path.symlink_to(source)
+            INIT_LOCAL.prepare_storage_clients(folder)
+            self.assertTrue(path.is_symlink())
+            self.assertEqual(json.loads(source.read_text()), old)
 
     def test_upgrades_only_old_defaults_and_is_idempotent(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -434,8 +466,8 @@ class ExtendedServicesUpgradeTest(unittest.TestCase):
                 sql = (folder / "setup.sql").read_text()
                 if name in ("shared-catalog", "shared-fulfillment", "shared-payment", "shared-trade"):
                     self.assertIn(f"CREATE DATABASE IF NOT EXISTS `{db_name}` CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;", sql)
-                    if name in ("shared-catalog", "shared-trade"):
-                        self.assertEqual(cfg["extra"]["sellerScopes"], [])
+                    for removed in ("sellerScopes", "tradeRoutes", "tradeFinanceScopes", "tradeLedgerScopes"):
+                        self.assertNotIn(removed, cfg["extra"])
                 else:
                     self.assertIn(f"CREATE DATABASE IF NOT EXISTS `{db_name}`;", sql)
                 if name in PROJECT_EXTENDED_SERVICES:
@@ -465,11 +497,23 @@ class ExtendedServicesUpgradeTest(unittest.TestCase):
             tls = trade_cfg["extra"]["commerceTLS"]
             self.assertEqual(tls["serverNames"], {"shared-catalog": "shared-catalog", "shared-payment": "shared-payment"})
             self.assertEqual(trade_cfg["workflow"]["hostPort"], "temporal:7233")
-            client = root / "trade-client-tls"
-            for peer in ("catalog-server-tls", "payment-server-tls"):
-                self.assertEqual((client / "ca.pem").read_bytes(), (root / peer / "ca.pem").read_bytes())
-                self.assertNotEqual((client / "key.pem").read_bytes(), (root / peer / "key.pem").read_bytes())
-                self.assertFalse((root / peer / "ca.key").exists())
+            commerce = root / "commerce-tls"
+            client = commerce / "trade-client-tls"
+            keys = {(client / "key.pem").read_bytes()}
+            overlay = Path(__file__).with_name("compose.trade.yaml").read_text()
+            self.assertIn("/commerce-tls/trade-client-tls:/trade:ro", compose)
+            self.assertIn("shared-catalog: shared-catalog:10116", overlay)
+            self.assertIn("serverNames: {shared-catalog: shared-catalog}", overlay)
+            for peer in ("catalog-server-tls", "payment-server-tls", "payment-client-tls"):
+                self.assertIn(f"/commerce-tls/{peer}:", overlay)
+                self.assertEqual((client / "ca.pem").read_bytes(), (commerce / peer / "ca.pem").read_bytes())
+                keys.add((commerce / peer / "key.pem").read_bytes())
+                self.assertFalse((commerce / peer / "ca.key").exists())
+            self.assertEqual(len(keys), 4)
+            payment_client = commerce / "payment-client-tls"
+            san = subprocess.check_output(["openssl", "x509", "-in", payment_client / "cert.pem", "-noout",
+                                           "-ext", "subjectAltName"], text=True)
+            self.assertEqual(san.splitlines()[-1].strip(), "URI:spiffe://oipivot.local/service/shared-payment")
             device_cfg = json.loads((root / "extended/device/config.yaml").read_text())
             self.assertEqual(device_cfg["extra"]["callers"], ["shared-facility"])
             ai_cfg = json.loads((root / "extended/shared-ai/config.yaml").read_text())
@@ -530,6 +574,45 @@ class ExtendedServicesUpgradeTest(unittest.TestCase):
 
 
 class LocalDomainTest(unittest.TestCase):
+    def test_alipay_authorization_is_a_separate_get(self):
+        web = Path(__file__).parent.parent / "tenant-web"
+        prefix = "/api/shared/payment/callback/"
+        authorize = prefix + "alipay/authorize[?][^#[:space:]]{1,4096}$"
+        for name in ("nginx.conf.template", "site.local.conf"):
+            with self.subTest(name=name):
+                source = (web / name).read_text()
+                server, block = source.split(f"location {prefix} {{")
+                block = block.split("\n    }", 1)[0]
+                if name == "nginx.conf.template":
+                    rules = server.split('map "$request_method:$request_uri" $payment_callback_allowed {')[1].split("\n}", 1)[0]
+                    self.assertIn("default 0;", rules)
+                    self.assertIn(f'"~^GET:{authorize}" 1;', server)
+                    patterns = [re.compile(rule.replace("[:space:]", r"\s")) for rule in re.findall(r'"~(.+)" 1;', rules)]
+                    self.assertEqual(len(patterns), 2)
+                    for method, uri, allowed in [
+                        ("GET", "alipay/authorize?state=abc&app_auth_code=def", True),
+                        ("GET", "alipay/authorize", False), ("GET", "alipay/authorize/?state=abc", False),
+                        ("HEAD", "alipay/authorize?state=abc", False), ("POST", "alipay/authorize?state=abc", False),
+                        ("GET", "alipay/revoke", False), ("POST", "alipay/revoke", True),
+                        ("POST", "wechat/partner-applyment", True), ("POST", "channel/1", True),
+                        ("GET", "channel/1", False), ("POST", "unlisted", False),
+                    ]:
+                        self.assertEqual(any(p.fullmatch(method + ":" + prefix + uri) for p in patterns), allowed, uri)
+                    self.assertIn("if ($payment_callback_allowed = 0) { return 404; }", block)
+                else:
+                    self.assertIn("if ($request_method != GET) { return 404; }", block)
+                    self.assertIn(f'if ($request_uri !~ "^{authorize}") {{ return 404; }}', block)
+                    self.assertIn("proxy_pass_request_body off;", block)
+                self.assertIn("set $service shared-payment:12111;", block)
+                self.assertIn("proxy_pass http://$service;", block)
+                self.assertIn("proxy_pass_request_headers off;", server)
+                self.assertIn("proxy_set_header ", block)
+                self.assertNotRegex(block.lower(), r"authorization|x-md-global-|cookie|referer|proxy_pass_request_headers on")
+                self.assertIn("access_log off;", server)
+                self.assertIn("error_log /dev/stderr crit;", block)
+                self.assertIn("add_header Referrer-Policy no-referrer always;", server)
+                self.assertIn("add_header Cache-Control no-store always;", server)
+
     def test_domain_file_proxy_matches_storage_limits(self):
         # 上传直连存储，域名入口和内层网关应使用同一上限，普通页面保留自己的限制。
         here = Path(__file__).parent

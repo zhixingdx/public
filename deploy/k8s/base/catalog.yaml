@@ -57,6 +57,11 @@ knowledge:
   ports: {grpc: 10013, manage: 11013, portal: 12013}
   requires: [audit, workflow, iam, platform-iam, tenant, static]
   infrastructure: [mysql, redis, temporal]
+model:
+  tenantValidity: true
+  ports: {grpc: 10021, manage: 11021, portal: 12021}
+  requires: [audit, iam, platform-iam, tenant, subscription]
+  infrastructure: [mysql, redis]
 rtc:
   ports: {grpc: 10008, manage: 11008}
   requires: [audit]

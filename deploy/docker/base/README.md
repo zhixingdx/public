@@ -14,7 +14,7 @@
 
 ```sh
 deploy/docker/base/start.sh base-notify
-deploy/docker/base/start.sh shared-ai shared-facility
+deploy/docker/base/start.sh base-model shared-ai shared-facility
 deploy/docker/base/start.sh base-knowledge base-analysis
 deploy/docker/base/start.sh
 deploy/docker/base/start.sh all
@@ -30,7 +30,13 @@ deploy/docker/base/start.sh all
 
 本机首次启动 `shared-elearning` 时需要同版 `base-stat` 镜像。新环境用独立的 `engagement-redis`，只在测试策略下自动注册并激活 `shared-elearning / lesson-watch`，仅计员工和成员的有效观看。启动中断可重跑同一命令。人工排空的路由须按统计控制面状态处理，启动脚本不会将其重新激活。测试策略不可用于生产。在 shared-approval 中核对 `shared-elearning:coursePublish` 流程，并给独立审核员分配 `r:course-publish-approver` 或适用的全局审批角色。
 
-`APPROVAL_PROCESS_OWNER` 指定官方审批模板的建立单位，默认使用业务官方单位 `10000`。工作室、课程和项目从办理租户的本地已发布引用解析审批。工作室行业元数据空间由 `STUDIO_METADATA_SPACE` 指定，默认留空。工作室按来源登记私有资料，知识服务通过受控取件接口核对原件。联调前核对 `shared-studio:profilePublish` 流程，为独立审核员分配 `r:studio-publish-approver`。在 shared-ai 的 `extra.boundCallers` 和 base-knowledge 的 `extra.runtimeCallers` 中检查 shared-studio 授权，工作室受限问答还需对受信模型版本显式设置 `extra.publicModels.<模型标识>.allowStudio: true`。
+`APPROVAL_PROCESS_OWNER` 指定官方审批模板的建立单位，默认使用业务官方单位 `10000`。工作室、课程和项目从办理租户的本地已发布引用解析审批。工作室行业元数据空间由 `STUDIO_METADATA_SPACE` 指定，默认留空。工作室按来源登记私有资料，知识服务通过受控取件接口核对原件。联调前核对 `shared-studio:profilePublish` 流程，为独立审核员分配 `r:studio-publish-approver`。
+
+### 生成模型和工作室问答
+
+本机同时启动 `base-model` 和 `shared-ai`。按[模型服务配置顺序](../../../backend/base/model/README.md#配置与开放顺序)登记受信端点与凭据范围，发布并启用连接、模型、部署与点价，核对消费单位的可用范围和点数。Compose 为 `shared-ai` 到 `base-model:10021`、模型服务到 `base-subscription:15011` 分别挂载双向 TLS 材料。单位管理员可在模型配置页按用途预览并发布路由。发布 Agent 版本时选择允许来源，可按用途路由或指定部署版本。
+
+工作室问答只允许显式批准的平台部署。先在 `.local/extended/shared-ai/config.yaml` 的 `extra.boundCallers` 和 `.local/extended/knowledge/config.yaml` 的 `extra.runtimeCallers` 中核对 `shared-studio` 授权。在 `shared-ai` 的 `extra.studioDeploymentVersions` 列出获批的**部署版本 ID**。将 Agent 的 `deploymentVersionID` 指向其中一个版本，`allowedSources` 仅选择 `PLATFORM`，发布并启用后再绑定到工作室。用已获权资料验证 [shared-studio / askStudio](../../../backend/shared/ai/internal/biz/bound.go)。更换部署版本时同步核对名单和 Agent 版本。
 
 扩展部署在 `.local/knowledge-tls` 为知识、工作流、AI 和工作室分别生成证书，容器仅挂载自己的目录。AI 和工作室经双向 TLS 访问 `base-knowledge:10013`。知识服务按需调用 `shared-studio:10208` 取件，通过 `base-workflow:14010` 解析和启动 `platform/knowledge-index`。工作流原有普通及审批监听保持独立。
 
@@ -71,23 +77,13 @@ extra:
 
 ## 商品目录
 
-本地初始化为 `shared-catalog` 创建独立库配置。默认 `extra.sellerScopes` 为空，不开放经营。启动前在 `.local/extended/shared-catalog/config.yaml` 的现有 `extra` 下合并以下示例，保留审计配置。示例使用 `make local-seed` 的东区管理员，其他环境请换成已获授权的租户和员工。
-
-```yaml
-sellerScopes:
-  - realm: default
-    sellerTenantID: tw-local-east
-    shopCode: main
-    operatorStaffIDs: [tw-admin-east]
-```
-
-镜像已就绪时，在仓库根运行 `deploy/docker/tenant-web/start.sh shared-catalog`。该命令启动 IAM、租户、成员和审计依赖，按运行服务载入租户菜单。经营员工还需获得相应 IAM 操作授权。先在 `/t/tw-local-east/admin/catalog` 登记停用店，再将返回的 `shopID` 填入同一配置项并重建目录容器。确认绑定后启用店铺，发布商品并按两端受众上架。
+镜像就绪后，在仓库根运行 `deploy/docker/tenant-web/start.sh shared-catalog`。该命令启动 IAM、租户、成员和审计依赖，按运行服务载入租户菜单。使用获权员工进入 `/t/tw-local-east/admin/catalog` 登记店铺。新店默认停用，创建人仅取得该店目录经营权。具备 IAM 授权管理权限的在职管理员可在「店铺授权」为本单位在职员工逐店分配或收回目录经营、交易经营、收款绑定、业务复核和具体财务操作。员工还需取得对应的 IAM 操作权限。授权保存后即可使用，无需重建容器。
 
 员工通过租户网关的 `/t/tw-local-west/workspace/catalog?sellerTenantID=tw-local-east&shopID=店铺编号` 选购。成员登录[本站](../../../frontend/project/member-web/README.md)后使用 `/zh/member/catalog?shopID=店铺编号`。更新网关模板后重建相应的 Web 容器。两端仅代理各自的 HTTP 路径，本地 10116 缺少双向证书时只注册探针。带证书的内部核价见[隔离验收](../../../docker/acceptance/catalog/README.md)。
 
 ## 订单与交易
 
-交易与履约各使用独立数据库。初始化时为目录、支付和交易签发一组证书，另为交易访问履约签发独立证书。默认无经营授权，目录可单独使用。联调交易时在 Compose 的 `-f compose.yaml` 后追加 `-f compose.trade.yaml`，并保留原宿主需要的其他配置。这个覆盖层让目录与支付的 gRPC 仅接受本地受信任证书，已有明文支付调用方需先准备客户端证书。
+交易与履约各使用独立数据库。初始化时在 `commerce-tls/` 下为目录和支付签发服务端证书，为交易和支付签发各自的客户端证书，另为交易访问履约签发独立证书。支付仅在启用交易覆盖层后通过 `shared-catalog:10116` 按店核验财务权限。默认无经营授权，目录可单独使用。联调交易时在 Compose 的 `-f compose.yaml` 后追加 `-f compose.trade.yaml`，并保留原宿主需要的其他配置。这个覆盖层让目录与支付的 gRPC 仅接受本地受信任证书，已有明文支付调用方需先准备客户端证书。
 
 **可选的官方店订阅购买。** 先取得实际店铺 ID，在 `.env.local` 设置 `OIPIVOT_SUBSCRIPTION_PURCHASE=true`，保留 `TENANT_VALIDITY_MODE=local` 或 `header`。精简部署没有订阅服务，启动脚本拒绝同时开启。执行 `python3 init-local.py --print-dir` 后，在返回目录的 `extended/subscription/config.yaml` 合并以下字段，保留数据库和审计配置。示例 ID 换成实际官方单位和店铺。
 
@@ -97,13 +93,13 @@ sellerScopes:
 
 执行 `./start.sh shared-trade`。开关为真时启动脚本自动叠加 `compose.trade.yaml`，项目内网使用 `base-subscription:13011`，不向宿主机发布该端口。直接调用 Compose 时仍须显式追加该叠加文件和 `--env-file .env.local`。默认关闭时不注册订阅购买服务。手动联调普通交易与精简部署时应将 `compose.lite.yaml` 放在 `compose.trade.yaml` 后，确保精简模式移除订阅服务。
 
-初始化生成 `subscription-server-tls` 和 `subscription-{catalog,trade,fulfillment}-tls`，每个容器只读自己的叶证书和同组 CA 公钥。生成过程不持久化 CA 私钥，材料缺失时拒绝部分重签。不同环境必须独立签发，禁止将本机材料复制到集群。订阅仅登记店铺准入，仍需分别配置目录和交易的经营清单、支付商户路由与员工权限。停卖时先关闭套餐销售或移除店铺登记，核对待付、待交付和退款中的原单后再关闭整条商业链路。
+初始化生成 `subscription-server-tls` 和 `subscription-{catalog,trade,fulfillment}-tls`，每个容器只读自己的叶证书和同组 CA 公钥。生成过程不持久化 CA 私钥，材料缺失时拒绝部分重签。不同环境必须独立签发，禁止将本机材料复制到集群。订阅仅登记店铺准入，仍需在线授权员工并为店铺绑定已核准的收款商户。停卖时先关闭套餐销售或移除店铺登记，核对待付、待交付和退款中的原单后再关闭整条商业链路。
 
 启动 `shared-trade` 会带上 `shared-fulfillment`。履约只在 Compose 网络监听 10118，依赖 MySQL 和审计。[Compose](compose.yaml) 通过 `fulfillment-client` 向交易注入 `extra.fulfillmentTLS`，通过 `fulfillment-server` 向履约注入 `server.grpc.mtls`。两端私钥各自只读挂载。已有环境重新执行初始化会补齐履约库和证书材料，保留已有店铺配置和目录、支付证书。履约无需配置期限校验，交易 HTTP 仍沿用宿主的统一配置。
 
 解压部署包后先在独立项目运行 `python3 init-local.py --print-dir`，确认目录、支付、履约各自的服务端证书，以及交易的两套客户端证书均已生成。包内提供 `compose.trade.yaml` 和 `trade-server.yaml`，不含本机凭据。首次启用独立履约时停止旧交易服务及 Worker，使用空的交易库和履约库，禁止新旧写入方并存。配置初始化只补齐部署材料，不负责旧库迁移。
 
-先按上节登记店铺。将实际店铺 ID 写入[交易配置](../../../backend/shared/trade/README.md#部署)的 `extra.sellerScopes` 和[支付配置](../../../backend/shared/payment/README.md#交易托管支付)的 `extra.tradeRoutes`，保留生成的证书与连接设置。目录管上架，交易的经营开关另行初始化为停卖，核对商户后才开售。用 `make verify SERVICE=shared-fulfillment` 验证内网履约，用 `make verify SERVICE=shared-trade` 在隔离网络联验模拟收款和真实派单。默认 Compose 不会代为开通商户，也不注入真实支付密钥。
+先登记店铺、授权并启用。平台按[支付配置](../../../backend/shared/payment/README.md)核准直联或服务商渠道，店铺员工按支付方式选择商户并启用收款。商户总账另行授权，店铺财务权限不能代替总账授权。目录管上架，交易的经营开关另行初始化为停卖，核对商户后才开售。用 `make verify SERVICE=shared-fulfillment` 验证内网履约，用 `make verify SERVICE=shared-trade` 在隔离网络联验模拟收款和真实派单。默认 Compose 不会代为开通商户，也不注入真实支付密钥。
 
 员工在经营单位进入 `/t/tw-local-east/admin/trade?shopID=店铺编号` 处理订单，采购员工从工作台的「我的订单」「单位采购」查看订单。本站成员使用 `/zh/member/trade`。切换经营单位或成员身份后重新核验，严禁用不同员工的付款码替换原单。
 
@@ -114,10 +110,10 @@ sellerScopes:
 ```sh
 # 已有脚本生成的本地环境可显式补齐项目所需调用方和审批配置
 OIPIVOT_ENABLE_PROJECT=1 python3 deploy/docker/base/init-local.py
-deploy/docker/tenant-web/start.sh shared-project shared-task base-im shared-approval shared-comment shared-ai
+deploy/docker/tenant-web/start.sh shared-project shared-task base-im shared-approval shared-comment base-model shared-ai
 ```
 
-启用补齐时移除项目服务过期的 `extra.processOwner`，保留其余配置和密钥。自定义 YAML 需手工合并。升级统一审批时使用独立新库，旧版审批与新版来源服务分开运行。若已启动的容器挂载旧文件，须重建该容器以读取新配置。检查 `shared-member.extra.allowedMemberValidationCallers`、`base-im.extra.notifyCallers`、`shared-ai.extra.boundCallers` 含 `shared-project`。授权只用于成员有效性核验、同单位员工通知和受控智能体调用。AI 需另配单位开关、智能体及使用权限。未启用的可选依赖从项目配置的 `services` 中移除，保留 IAM、租户、成员和审计。成员清单按任务服务 `memberTenants` 开放。
+启用补齐时移除项目服务过期的 `extra.processOwner`，保留其余配置和密钥。自定义 YAML 需手工合并。升级统一审批时使用独立新库，旧版审批与新版来源服务分开运行。若已启动的容器挂载旧文件，须重建该容器以读取新配置。检查 `shared-member.extra.allowedMemberValidationCallers`、`base-im.extra.notifyCallers`、`shared-ai.extra.boundCallers` 含 `shared-project`。授权只用于成员有效性核验、同单位员工通知和受控智能体调用。启用项目助手需核对单位开关、模型供给及使用权限。起草进展还须显式选择资料允许来源。使用官方 Agent 时，选择该消费单位获授权的发布版本并核对授权修订号。未启用的可选依赖从项目配置的 `services` 中移除，保留 IAM、租户、成员和审计。成员清单按任务服务 `memberTenants` 开放。
 
 成员站按[域名网关部署说明](../../../frontend/project/member-web/README.md)挂载。启动后用 [seed-menus.sh](../tenant-web/seed-menus.sh) 核对菜单与操作登记。管理员按职责分配项目管理、工作台及具体操作权限。成员自建由单位另行开启。成果发布使用 `shared-project:releasePublish`，由办理租户引用和发布相应流程版本与表单，启用本地绑定，给独立审核员工分配 `r:project-release-approver`，核对[审批角色和流程](../../../backend/shared/approval/README.md)。
 

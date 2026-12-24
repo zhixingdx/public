@@ -1,5 +1,17 @@
 # 单个成员域名的 TLS 入口。域名、租户、渠道均由部署指定，客户端不能覆盖。
 # 本地人工复验别名仅在显式注册 localhost 时生效。上游仍按已注册的正式成员域名核验租户。
+map $uri $member_ai_accept {
+    default "";
+    ~^/api/shared/ai/portal/agentPublication/ $http_accept;
+}
+map $uri $member_ai_a2a_version {
+    default "";
+    ~^/api/shared/ai/portal/agentPublication/ $http_a2a_version;
+}
+map $uri $member_ai_a2a_extensions {
+    default "";
+    ~^/api/shared/ai/portal/agentPublication/ $http_a2a_extensions;
+}
 map $uri $member_calendar_key {
     default "";
     ~^/api/shared/calendar/portal/my/ $http_idempotency_key;
@@ -30,6 +42,9 @@ server {
     proxy_pass_request_headers off;
     proxy_hide_header Set-Cookie;
     proxy_set_header Host $member_host;
+    proxy_set_header Accept $member_ai_accept;
+    proxy_set_header A2A-Version $member_ai_a2a_version;
+    proxy_set_header A2A-Extensions $member_ai_a2a_extensions;
     proxy_set_header User-Agent $http_user_agent;
     proxy_set_header Content-Type $http_content_type;
     proxy_set_header Idempotency-Key $member_calendar_key;
@@ -47,6 +62,26 @@ server {
     }
     location /api/shared/frontend/portal/public/ { proxy_pass http://shared-frontend:12101; }
     location ~ ^/api/shared/member/portal/(id/create|password/key|login/password|my/logout|my/avatar/uploadCredential|my/identity/edit)$ { proxy_pass http://shared-member:12114; }
+    location ~ ^/api/shared/ai/portal/(?:plaza/my/(?:list|detail)|conversation/my/list|message/my/list)$ {
+        limit_except POST { deny all; }
+        set $ai shared-ai:12105;
+        resolver 127.0.0.11 valid=10s;
+        proxy_pass http://$ai;
+    }
+    location ~ ^/api/shared/ai/portal/agentPublication/[A-Za-z0-9_-]+/agent-card\.json$ {
+        limit_except GET { deny all; }
+        set $ai shared-ai:12105;
+        resolver 127.0.0.11 valid=10s;
+        proxy_pass http://$ai;
+    }
+    location ~ ^/api/shared/ai/portal/agentPublication/[A-Za-z0-9_-]+/a2a$ {
+        limit_except POST { deny all; }
+        set $ai shared-ai:12105;
+        resolver 127.0.0.11 valid=10s;
+        proxy_buffering off;
+        proxy_read_timeout 10m;
+        proxy_pass http://$ai;
+    }
     location ~ ^/api/shared/catalog/portal/listing/accessible/(?:detail|list)$ {
         limit_except POST { deny all; }
         set $catalog shared-catalog:12116;

@@ -452,3 +452,104 @@ message StorageCapacityReply {
   string mode = 2;
   int64 limitBytes = 3;
 }
+
+// 项目、费率版本及摘要随首次预占冻结。tenantID 唯一来自双向认证调用的 metadata。
+message ReserveCreditsRequest {
+  string project = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:127}];
+  string realm = 2 [(buf.validate.field).string.pattern = "^[a-z][a-z0-9-]{1,30}$"];
+  string callID = 3 [(buf.validate.field).string = {min_bytes:1,max_bytes:127}];
+  string requestDigest = 4 [(buf.validate.field).string.pattern = "^[0-9a-f]{64}$"];
+  string rateID = 5 [(buf.validate.field).string = {min_bytes:1,max_bytes:127}];
+  string rateDigest = 6 [(buf.validate.field).string.pattern = "^[0-9a-f]{64}$"];
+  int64 rateFrom = 7 [(buf.validate.field).int64.gte = 0];
+  // 排他截止秒，0 为无截止。
+  int64 rateUntil = 8 [(buf.validate.field).int64.gte = 0];
+  int64 maxMicros = 9 [(buf.validate.field).int64.gt = 0];
+  // 仅代表核查时限，到期不自动扣减或释放。
+  int64 reviewAt = 10 [(buf.validate.field).int64.gt = 0];
+}
+
+message GetCreditReservationRequest {
+  string project = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:127}];
+  string callID = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:127}];
+  string reservationID = 3 [(buf.validate.field).string.max_bytes = 15];
+}
+
+message CommitCreditsRequest {
+  string project = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:127}];
+  string callID = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:127}];
+  string reservationID = 3 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string rateID = 4 [(buf.validate.field).string = {min_bytes:1,max_bytes:127}];
+  string rateDigest = 5 [(buf.validate.field).string.pattern = "^[0-9a-f]{64}$"];
+  string eventID = 6 [(buf.validate.field).string = {min_bytes:1,max_bytes:127}];
+  string evidenceRef = 7 [(buf.validate.field).string = {min_bytes:1,max_bytes:255}];
+  int64 usedMicros = 8 [(buf.validate.field).int64.gte = 0];
+}
+
+message ReleaseCreditsRequest {
+  string project = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:127}];
+  string callID = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:127}];
+  string reservationID = 3 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string eventID = 4 [(buf.validate.field).string = {min_bytes:1,max_bytes:127}];
+  string reason = 5 [(buf.validate.field).string = {min_len:1,max_len:511}];
+  string evidenceRef = 6 [(buf.validate.field).string = {min_bytes:1,max_bytes:255}];
+}
+
+// 已终结的回执不因后续账务冲正而改变。时间均为 Unix 秒，金额均为整数微点。
+message CreditReservation {
+  string project = 1;
+  string realm = 2;
+  string callID = 3;
+  string requestDigest = 4;
+  string rateID = 5;
+  string rateDigest = 6;
+  int64 rateFrom = 7;
+  int64 rateUntil = 8;
+  int64 maxMicros = 9;
+  int64 reviewAt = 10;
+  string tenantID = 11;
+  string reservationID = 12;
+  // HELD、COMMITTED、RELEASED。
+  string state = 13;
+  int64 createdAt = 14;
+  int64 closedAt = 15;
+  string eventID = 16;
+  string evidenceRef = 17;
+  string reason = 18;
+  int64 usedMicros = 19;
+}
+
+message CreditBalance {
+  string tenantID = 1;
+  // 不限额时仅展示实际在途、已用，limitMicros、availableMicros 均为 0。
+  bool unlimited = 2;
+  int64 limitMicros = 3;
+  int64 heldMicros = 4;
+  int64 usedMicros = 5;
+  int64 availableMicros = 6;
+}
+
+message ReconcileCreditsRequest {
+  string tenantID = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string callID = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:127}];
+}
+
+message ReverseCreditsRequest {
+  string tenantID = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string callID = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:127}];
+  string reservationID = 3 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string eventID = 4 [(buf.validate.field).string = {min_bytes:1,max_bytes:127}];
+  string differenceID = 5 [(buf.validate.field).string.pattern = "^[A-Za-z0-9_.:-]{1,127}$"];
+  int64 refundMicros = 6 [(buf.validate.field).int64.gt = 0];
+  string reason = 7 [(buf.validate.field).string = {min_len:1,max_len:511}];
+  string evidenceRef = 8 [(buf.validate.field).string = {min_bytes:1,max_bytes:255}];
+}
+
+message CreditReconciliation {
+  CreditReservation reservation = 1;
+  int64 refundedMicros = 2;
+  // 原单各池的分录与回执一致，且涉及的余额均与对应全量流水一致。
+  bool consistent = 3;
+  // 最近 200 个已生效的差异号。
+  repeated string differenceIDs = 4;
+}

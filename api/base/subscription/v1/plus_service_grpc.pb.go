@@ -32,6 +32,9 @@ const (
 	BaseSubscriptionManagePlus_ListTerms_FullMethodName           = "/api.base.subscription.BaseSubscriptionManagePlus/ListTerms"
 	BaseSubscriptionManagePlus_ListTermChanges_FullMethodName     = "/api.base.subscription.BaseSubscriptionManagePlus/ListTermChanges"
 	BaseSubscriptionManagePlus_SetPlanSellable_FullMethodName     = "/api.base.subscription.BaseSubscriptionManagePlus/SetPlanSellable"
+	BaseSubscriptionManagePlus_GetCreditBalance_FullMethodName    = "/api.base.subscription.BaseSubscriptionManagePlus/GetCreditBalance"
+	BaseSubscriptionManagePlus_ReconcileCredits_FullMethodName    = "/api.base.subscription.BaseSubscriptionManagePlus/ReconcileCredits"
+	BaseSubscriptionManagePlus_ReverseCredits_FullMethodName      = "/api.base.subscription.BaseSubscriptionManagePlus/ReverseCredits"
 )
 
 // BaseSubscriptionManagePlusClient is the client API for BaseSubscriptionManagePlus service.
@@ -62,6 +65,12 @@ type BaseSubscriptionManagePlusClient interface {
 	ListTermChanges(ctx context.Context, in *ListTermChangesRequest, opts ...grpc.CallOption) (*TermChangesReply, error)
 	// 设置套餐可售状态。
 	SetPlanSellable(ctx context.Context, in *SetPlanSellableRequest, opts ...grpc.CallOption) (*SellablePlan, error)
+	// 查看目标单位当前有效的模型点数。
+	GetCreditBalance(ctx context.Context, in *DetailTermRequest, opts ...grpc.CallOption) (*CreditBalance, error)
+	// 按单位和模型调用号复核预占、结算及冲正分录。
+	ReconcileCredits(ctx context.Context, in *ReconcileCreditsRequest, opts ...grpc.CallOption) (*CreditReconciliation, error)
+	// 按已核准差异号将多扣的点数冲回原授予窗口。
+	ReverseCredits(ctx context.Context, in *ReverseCreditsRequest, opts ...grpc.CallOption) (*CreditReconciliation, error)
 }
 
 type baseSubscriptionManagePlusClient struct {
@@ -192,6 +201,36 @@ func (c *baseSubscriptionManagePlusClient) SetPlanSellable(ctx context.Context, 
 	return out, nil
 }
 
+func (c *baseSubscriptionManagePlusClient) GetCreditBalance(ctx context.Context, in *DetailTermRequest, opts ...grpc.CallOption) (*CreditBalance, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreditBalance)
+	err := c.cc.Invoke(ctx, BaseSubscriptionManagePlus_GetCreditBalance_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSubscriptionManagePlusClient) ReconcileCredits(ctx context.Context, in *ReconcileCreditsRequest, opts ...grpc.CallOption) (*CreditReconciliation, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreditReconciliation)
+	err := c.cc.Invoke(ctx, BaseSubscriptionManagePlus_ReconcileCredits_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseSubscriptionManagePlusClient) ReverseCredits(ctx context.Context, in *ReverseCreditsRequest, opts ...grpc.CallOption) (*CreditReconciliation, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreditReconciliation)
+	err := c.cc.Invoke(ctx, BaseSubscriptionManagePlus_ReverseCredits_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // BaseSubscriptionManagePlusServer is the server API for BaseSubscriptionManagePlus service.
 // All implementations must embed UnimplementedBaseSubscriptionManagePlusServer
 // for forward compatibility.
@@ -220,6 +259,12 @@ type BaseSubscriptionManagePlusServer interface {
 	ListTermChanges(context.Context, *ListTermChangesRequest) (*TermChangesReply, error)
 	// 设置套餐可售状态。
 	SetPlanSellable(context.Context, *SetPlanSellableRequest) (*SellablePlan, error)
+	// 查看目标单位当前有效的模型点数。
+	GetCreditBalance(context.Context, *DetailTermRequest) (*CreditBalance, error)
+	// 按单位和模型调用号复核预占、结算及冲正分录。
+	ReconcileCredits(context.Context, *ReconcileCreditsRequest) (*CreditReconciliation, error)
+	// 按已核准差异号将多扣的点数冲回原授予窗口。
+	ReverseCredits(context.Context, *ReverseCreditsRequest) (*CreditReconciliation, error)
 	mustEmbedUnimplementedBaseSubscriptionManagePlusServer()
 }
 
@@ -265,6 +310,15 @@ func (UnimplementedBaseSubscriptionManagePlusServer) ListTermChanges(context.Con
 }
 func (UnimplementedBaseSubscriptionManagePlusServer) SetPlanSellable(context.Context, *SetPlanSellableRequest) (*SellablePlan, error) {
 	return nil, status.Error(codes.Unimplemented, "method SetPlanSellable not implemented")
+}
+func (UnimplementedBaseSubscriptionManagePlusServer) GetCreditBalance(context.Context, *DetailTermRequest) (*CreditBalance, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetCreditBalance not implemented")
+}
+func (UnimplementedBaseSubscriptionManagePlusServer) ReconcileCredits(context.Context, *ReconcileCreditsRequest) (*CreditReconciliation, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReconcileCredits not implemented")
+}
+func (UnimplementedBaseSubscriptionManagePlusServer) ReverseCredits(context.Context, *ReverseCreditsRequest) (*CreditReconciliation, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReverseCredits not implemented")
 }
 func (UnimplementedBaseSubscriptionManagePlusServer) mustEmbedUnimplementedBaseSubscriptionManagePlusServer() {
 }
@@ -504,6 +558,60 @@ func _BaseSubscriptionManagePlus_SetPlanSellable_Handler(srv interface{}, ctx co
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseSubscriptionManagePlus_GetCreditBalance_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DetailTermRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionManagePlusServer).GetCreditBalance(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionManagePlus_GetCreditBalance_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionManagePlusServer).GetCreditBalance(ctx, req.(*DetailTermRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSubscriptionManagePlus_ReconcileCredits_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReconcileCreditsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionManagePlusServer).ReconcileCredits(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionManagePlus_ReconcileCredits_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionManagePlusServer).ReconcileCredits(ctx, req.(*ReconcileCreditsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseSubscriptionManagePlus_ReverseCredits_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReverseCreditsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionManagePlusServer).ReverseCredits(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionManagePlus_ReverseCredits_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionManagePlusServer).ReverseCredits(ctx, req.(*ReverseCreditsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // BaseSubscriptionManagePlus_ServiceDesc is the grpc.ServiceDesc for BaseSubscriptionManagePlus service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -558,6 +666,18 @@ var BaseSubscriptionManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SetPlanSellable",
 			Handler:    _BaseSubscriptionManagePlus_SetPlanSellable_Handler,
+		},
+		{
+			MethodName: "GetCreditBalance",
+			Handler:    _BaseSubscriptionManagePlus_GetCreditBalance_Handler,
+		},
+		{
+			MethodName: "ReconcileCredits",
+			Handler:    _BaseSubscriptionManagePlus_ReconcileCredits_Handler,
+		},
+		{
+			MethodName: "ReverseCredits",
+			Handler:    _BaseSubscriptionManagePlus_ReverseCredits_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -23,12 +23,15 @@ const OperationBaseSubscriptionManagePlusBatchGetTerms = "/api.base.subscription
 const OperationBaseSubscriptionManagePlusDetailResourcePack = "/api.base.subscription.BaseSubscriptionManagePlus/DetailResourcePack"
 const OperationBaseSubscriptionManagePlusDetailTerm = "/api.base.subscription.BaseSubscriptionManagePlus/DetailTerm"
 const OperationBaseSubscriptionManagePlusDetailTermChange = "/api.base.subscription.BaseSubscriptionManagePlus/DetailTermChange"
+const OperationBaseSubscriptionManagePlusGetCreditBalance = "/api.base.subscription.BaseSubscriptionManagePlus/GetCreditBalance"
 const OperationBaseSubscriptionManagePlusListApplicablePlans = "/api.base.subscription.BaseSubscriptionManagePlus/ListApplicablePlans"
 const OperationBaseSubscriptionManagePlusListMetrics = "/api.base.subscription.BaseSubscriptionManagePlus/ListMetrics"
 const OperationBaseSubscriptionManagePlusListResourcePacks = "/api.base.subscription.BaseSubscriptionManagePlus/ListResourcePacks"
 const OperationBaseSubscriptionManagePlusListTermChanges = "/api.base.subscription.BaseSubscriptionManagePlus/ListTermChanges"
 const OperationBaseSubscriptionManagePlusListTerms = "/api.base.subscription.BaseSubscriptionManagePlus/ListTerms"
 const OperationBaseSubscriptionManagePlusPreviewTerm = "/api.base.subscription.BaseSubscriptionManagePlus/PreviewTerm"
+const OperationBaseSubscriptionManagePlusReconcileCredits = "/api.base.subscription.BaseSubscriptionManagePlus/ReconcileCredits"
+const OperationBaseSubscriptionManagePlusReverseCredits = "/api.base.subscription.BaseSubscriptionManagePlus/ReverseCredits"
 const OperationBaseSubscriptionManagePlusSetPlanSellable = "/api.base.subscription.BaseSubscriptionManagePlus/SetPlanSellable"
 
 type BaseSubscriptionManagePlusHTTPServer interface {
@@ -42,6 +45,8 @@ type BaseSubscriptionManagePlusHTTPServer interface {
 	DetailTerm(context.Context, *DetailTermRequest) (*TermStatus, error)
 	// DetailTermChange 查看目标单位一笔变更的完整快照。
 	DetailTermChange(context.Context, *DetailTermChangeRequest) (*TermChangeRecord, error)
+	// GetCreditBalance 查看目标单位当前有效的模型点数。
+	GetCreditBalance(context.Context, *DetailTermRequest) (*CreditBalance, error)
 	// ListApplicablePlans 授予选择器使用，按单位所属渠道、类型及启用状态筛选。
 	ListApplicablePlans(context.Context, *ListApplicablePlansRequest) (*PlanListReply, error)
 	// ListMetrics 平台可配置的产品计量指标。
@@ -54,6 +59,10 @@ type BaseSubscriptionManagePlusHTTPServer interface {
 	ListTerms(context.Context, *ListTermsRequest) (*TermsReply, error)
 	// PreviewTerm 模拟变更，不落库、不占用命令号。
 	PreviewTerm(context.Context, *ChangeTermRequest) (*ChangeTermReply, error)
+	// ReconcileCredits 按单位和模型调用号复核预占、结算及冲正分录。
+	ReconcileCredits(context.Context, *ReconcileCreditsRequest) (*CreditReconciliation, error)
+	// ReverseCredits 按已核准差异号将多扣的点数冲回原授予窗口。
+	ReverseCredits(context.Context, *ReverseCreditsRequest) (*CreditReconciliation, error)
 	// SetPlanSellable 设置套餐可售状态。
 	SetPlanSellable(context.Context, *SetPlanSellableRequest) (*SellablePlan, error)
 }
@@ -72,6 +81,9 @@ func RegisterBaseSubscriptionManagePlusHTTPServer(s *http.Server, srv BaseSubscr
 	r.Handle("POST", "/api/base/subscription/manage/term/list", _BaseSubscriptionManagePlus_ListTerms0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/subscription/manage/term/changes", _BaseSubscriptionManagePlus_ListTermChanges0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/subscription/manage/plan/setSellable", _BaseSubscriptionManagePlus_SetPlanSellable0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/subscription/manage/credits/balance", _BaseSubscriptionManagePlus_GetCreditBalance0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/subscription/manage/credits/reconcile", _BaseSubscriptionManagePlus_ReconcileCredits0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/subscription/manage/credits/reverse", _BaseSubscriptionManagePlus_ReverseCredits0_HTTP_Handler(srv))
 }
 
 func _BaseSubscriptionManagePlus_ListApplicablePlans0_HTTP_Handler(srv BaseSubscriptionManagePlusHTTPServer) func(ctx http.Context) error {
@@ -302,6 +314,63 @@ func _BaseSubscriptionManagePlus_SetPlanSellable0_HTTP_Handler(srv BaseSubscript
 	}
 }
 
+func _BaseSubscriptionManagePlus_GetCreditBalance0_HTTP_Handler(srv BaseSubscriptionManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DetailTermRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseSubscriptionManagePlusGetCreditBalance)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetCreditBalance(ctx, req.(*DetailTermRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CreditBalance)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseSubscriptionManagePlus_ReconcileCredits0_HTTP_Handler(srv BaseSubscriptionManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ReconcileCreditsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseSubscriptionManagePlusReconcileCredits)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ReconcileCredits(ctx, req.(*ReconcileCreditsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CreditReconciliation)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseSubscriptionManagePlus_ReverseCredits0_HTTP_Handler(srv BaseSubscriptionManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ReverseCreditsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseSubscriptionManagePlusReverseCredits)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ReverseCredits(ctx, req.(*ReverseCreditsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CreditReconciliation)
+		return ctx.Result(200, reply)
+	}
+}
+
 type BaseSubscriptionManagePlusHTTPClient interface {
 	// ApplyTerm 按命令号幂等提交，需核对预览时的状态与修订。
 	ApplyTerm(ctx context.Context, req *ChangeTermRequest, opts ...http.CallOption) (rsp *ChangeTermReply, err error)
@@ -313,6 +382,8 @@ type BaseSubscriptionManagePlusHTTPClient interface {
 	DetailTerm(ctx context.Context, req *DetailTermRequest, opts ...http.CallOption) (rsp *TermStatus, err error)
 	// DetailTermChange 查看目标单位一笔变更的完整快照。
 	DetailTermChange(ctx context.Context, req *DetailTermChangeRequest, opts ...http.CallOption) (rsp *TermChangeRecord, err error)
+	// GetCreditBalance 查看目标单位当前有效的模型点数。
+	GetCreditBalance(ctx context.Context, req *DetailTermRequest, opts ...http.CallOption) (rsp *CreditBalance, err error)
 	// ListApplicablePlans 授予选择器使用，按单位所属渠道、类型及启用状态筛选。
 	ListApplicablePlans(ctx context.Context, req *ListApplicablePlansRequest, opts ...http.CallOption) (rsp *PlanListReply, err error)
 	// ListMetrics 平台可配置的产品计量指标。
@@ -325,6 +396,10 @@ type BaseSubscriptionManagePlusHTTPClient interface {
 	ListTerms(ctx context.Context, req *ListTermsRequest, opts ...http.CallOption) (rsp *TermsReply, err error)
 	// PreviewTerm 模拟变更，不落库、不占用命令号。
 	PreviewTerm(ctx context.Context, req *ChangeTermRequest, opts ...http.CallOption) (rsp *ChangeTermReply, err error)
+	// ReconcileCredits 按单位和模型调用号复核预占、结算及冲正分录。
+	ReconcileCredits(ctx context.Context, req *ReconcileCreditsRequest, opts ...http.CallOption) (rsp *CreditReconciliation, err error)
+	// ReverseCredits 按已核准差异号将多扣的点数冲回原授予窗口。
+	ReverseCredits(ctx context.Context, req *ReverseCreditsRequest, opts ...http.CallOption) (rsp *CreditReconciliation, err error)
 	// SetPlanSellable 设置套餐可售状态。
 	SetPlanSellable(ctx context.Context, req *SetPlanSellableRequest, opts ...http.CallOption) (rsp *SellablePlan, err error)
 }
@@ -418,6 +493,24 @@ func (c *BaseSubscriptionManagePlusHTTPClientImpl) DetailTermChange(ctx context.
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseSubscriptionManagePlusDetailTermChange),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetCreditBalance 查看目标单位当前有效的模型点数。
+func (c *BaseSubscriptionManagePlusHTTPClientImpl) GetCreditBalance(ctx context.Context, in *DetailTermRequest, opts ...http.CallOption) (*CreditBalance, error) {
+	var out CreditBalance
+	pattern := "/api/base/subscription/manage/credits/balance"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseSubscriptionManagePlusGetCreditBalance),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -525,6 +618,42 @@ func (c *BaseSubscriptionManagePlusHTTPClientImpl) PreviewTerm(ctx context.Conte
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseSubscriptionManagePlusPreviewTerm),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ReconcileCredits 按单位和模型调用号复核预占、结算及冲正分录。
+func (c *BaseSubscriptionManagePlusHTTPClientImpl) ReconcileCredits(ctx context.Context, in *ReconcileCreditsRequest, opts ...http.CallOption) (*CreditReconciliation, error) {
+	var out CreditReconciliation
+	pattern := "/api/base/subscription/manage/credits/reconcile"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseSubscriptionManagePlusReconcileCredits),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ReverseCredits 按已核准差异号将多扣的点数冲回原授予窗口。
+func (c *BaseSubscriptionManagePlusHTTPClientImpl) ReverseCredits(ctx context.Context, in *ReverseCreditsRequest, opts ...http.CallOption) (*CreditReconciliation, error) {
+	var out CreditReconciliation
+	pattern := "/api/base/subscription/manage/credits/reverse"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseSubscriptionManagePlusReverseCredits),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

@@ -1,0 +1,20 @@
+scoped:
+  POST:
+  - connection/check
+  - connection/remove
+  - connection/restore
+  - connection/rotateCredential
+  - deployment/test
+  - options/list
+  - resource/activate
+  - resource/disable
+  - resource/enable
+  - resource/get
+  - resource/list
+  - resource/publish
+  - resource/saveDraft
+  - route/activate
+  - route/preview
+  - route/publish
+  - usage/detail
+  - usage/list

@@ -9,6 +9,9 @@
 {{- $memberSite := dig "enabled" false (.Values.memberSite | default dict) }}
 {{- if not (kindIs "bool" $memberSite) }}{{ fail "memberSite.enabled 必须是布尔值" }}{{ end }}
 {{- $instances := deepCopy .Values.services }}
+{{- $model := $instances.model | default dict }}
+{{- if and $model.enabled (not $instances.subscription.enabled) }}{{ fail "模型点数入口需要启用 services.subscription" }}{{ end }}
+{{- if and $model.enabled $model.extraIngress }}{{ fail "模型内部接口只允许 shared-ai 访问，禁止设置 model.extraIngress" }}{{ end }}
 {{- $knowledge := $instances.knowledge | default dict }}
 {{- $knowledgeClients := dig "sharedClients" (list) $knowledge }}
 {{- if and .Values.subscriptionPurchase.enabled (not $instances.subscription.enabled) }}{{ fail "订阅商业入口需要启用 services.subscription" }}{{ end }}
@@ -21,6 +24,7 @@
 {{- $name := include "base.name" $key }}
 {{- $knowledgeListener := and (eq $key "workflow") $knowledge.enabled }}
 {{- $service := ternary "iam" $key (eq $key "platform-iam") }}
+{{- $credits := and (eq $service "subscription") $model.enabled }}
 {{- $purchase := and (eq $service "subscription") $.Values.subscriptionPurchase.enabled }}
 {{- $shared := mustMergeOverwrite (deepCopy $.Values.shared) (deepCopy ($item.shared | default dict)) }}
 {{- $requests := mustMergeOverwrite (deepCopy $.Values.resources.requests) (dig "resources" "requests" (dict) $item) }}
@@ -47,6 +51,7 @@
 {{- if eq $dep "platform-iam" }}{{ $platformIAMAddr = $addr }}{{ end }}
 {{- $targets = append $targets $addr }}
 {{- end }}
+{{- if eq $service "model" }}{{ $targets = append $targets "base-subscription:15011" }}{{ end }}
 {{- $cfg := include "base.config" (dict "root" $ "shared" $shared "item" $item "service" $service "name" $name "spec" $spec "platformIAMAddr" $platformIAMAddr) }}
 {{- range $infra := $spec.infrastructure }}
 {{- $addr := get $shared $infra }}
@@ -79,6 +84,9 @@ spec:
     {{- end }}
     {{- if $knowledgeListener }}
     - {name: knowledge, port: 14010, targetPort: knowledge}
+    {{- end }}
+    {{- if $credits }}
+    - {name: credits, port: 15011, targetPort: credits}
     {{- end }}
     {{- if $purchase }}
     - {name: commerce, port: 13011, targetPort: commerce}
@@ -150,6 +158,9 @@ spec:
             {{- if $knowledgeListener }}
             - {name: knowledge, containerPort: 14010}
             {{- end }}
+            {{- if $credits }}
+            - {name: credits, containerPort: 15011}
+            {{- end }}
             {{- if $purchase }}
             - {name: commerce, containerPort: 13011}
             {{- end }}
@@ -188,13 +199,30 @@ spec:
     matchLabels: {{ $labels | toJson }}
   policyTypes: [Ingress]
   ingress:
+    {{- if ne $service "model" }}
     - from:
         - podSelector: {}
-    {{- if or (eq $service "im") $purchase $knowledgeListener }}
+    {{- if or (eq $service "im") $purchase $knowledgeListener $credits }}
       ports:
         {{- range $role, $port := $spec.ports }}
         - {protocol: TCP, port: {{ $port }}}
         {{- end }}
+    {{- end }}
+    {{- end }}
+    {{- if $credits }}
+    {{- range $rule := $item.extraIngress }}
+    {{- if not $rule.ports }}{{ fail "点数入口启用时，subscription.extraIngress 必须显式限定端口" }}{{ end }}
+    {{- range $p := $rule.ports }}
+    {{- $coversCredits := and (le (int $p.port) 15011) (ge (int (default $p.port $p.endPort)) 15011) }}
+    {{- if and (eq (default "TCP" $p.protocol) "TCP") (or (not $p.port) (eq (toString $p.port) "credits") $coversCredits) }}
+    {{- fail "subscription.extraIngress 不得额外放行点数端口 15011" }}
+    {{- end }}
+    {{- end }}
+    {{- end }}
+    - from:
+        - podSelector:
+            matchLabels: {app.kubernetes.io/instance: {{ $.Release.Name | quote }}, app.kubernetes.io/name: base-model}
+      ports: [{protocol: TCP, port: 15011}]
     {{- end }}
     {{- if $knowledgeListener }}
     - from:
@@ -214,6 +242,7 @@ spec:
     {{- end }}
     {{- /* 按实例清单授权，普通 IAM 和平台 IAM 共用镜像，调用方不同。 */}}
     {{- $callers := $spec.storageClients | default list }}
+    {{- if eq $service "model" }}{{ $callers = append $callers "shared-ai" }}{{ end }}
     {{- if $knowledge.enabled }}
     {{- range $client := $spec.knowledgeClients }}
     {{- if has $client $knowledgeClients }}{{ $callers = append $callers $client }}{{ end }}

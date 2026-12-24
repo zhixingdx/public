@@ -30,25 +30,20 @@ var File_shared_payment_v1_auto_portal_service_proto protoreflect.FileDescriptor
 
 const file_shared_payment_v1_auto_portal_service_proto_rawDesc = "" +
 	"\n" +
-	"+shared/payment/v1/auto_portal_service.proto\x12\x12api.shared.payment\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a+shared/payment/v1/auto_portal_message.proto2\xa0\x02\n" +
+	"+shared/payment/v1/auto_portal_service.proto\x12\x12api.shared.payment\x1a\x19apicommon/v1/common.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2w\n" +
 	"\x13SharedPaymentPortal\x12`\n" +
-	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\")\x82\xd3\xe4\x93\x02#\x12!/api/shared/payment/portal/health\x12\xa6\x01\n" +
-	"\x0eRestoreChannel\x12/.api.shared.payment.RestoreChannelPortalRequest\x1a,.api.shared.payment.ChannelPortalDetailReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/shared/payment/portal/channel/restoreBQ\n" +
+	"\x06Health\x12\x16.google.protobuf.Empty\x1a\x13.api.apicommon.Bool\")\x82\xd3\xe4\x93\x02#\x12!/api/shared/payment/portal/healthBQ\n" +
 	"\x12api.shared.paymentP\x01Z9github.com/zhixingdx/public/api/shared/payment/v1;paymentb\x06proto3"
 
 var file_shared_payment_v1_auto_portal_service_proto_goTypes = []any{
-	(*emptypb.Empty)(nil),               // 0: google.protobuf.Empty
-	(*RestoreChannelPortalRequest)(nil), // 1: api.shared.payment.RestoreChannelPortalRequest
-	(*v1.Bool)(nil),                     // 2: api.apicommon.Bool
-	(*ChannelPortalDetailReply)(nil),    // 3: api.shared.payment.ChannelPortalDetailReply
+	(*emptypb.Empty)(nil), // 0: google.protobuf.Empty
+	(*v1.Bool)(nil),       // 1: api.apicommon.Bool
 }
 var file_shared_payment_v1_auto_portal_service_proto_depIdxs = []int32{
 	0, // 0: api.shared.payment.SharedPaymentPortal.Health:input_type -> google.protobuf.Empty
-	1, // 1: api.shared.payment.SharedPaymentPortal.RestoreChannel:input_type -> api.shared.payment.RestoreChannelPortalRequest
-	2, // 2: api.shared.payment.SharedPaymentPortal.Health:output_type -> api.apicommon.Bool
-	3, // 3: api.shared.payment.SharedPaymentPortal.RestoreChannel:output_type -> api.shared.payment.ChannelPortalDetailReply
-	2, // [2:4] is the sub-list for method output_type
-	0, // [0:2] is the sub-list for method input_type
+	1, // 1: api.shared.payment.SharedPaymentPortal.Health:output_type -> api.apicommon.Bool
+	1, // [1:2] is the sub-list for method output_type
+	0, // [0:1] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -59,7 +54,6 @@ func file_shared_payment_v1_auto_portal_service_proto_init() {
 	if File_shared_payment_v1_auto_portal_service_proto != nil {
 		return
 	}
-	file_shared_payment_v1_auto_portal_message_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

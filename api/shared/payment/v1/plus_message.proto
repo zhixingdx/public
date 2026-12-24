@@ -272,96 +272,6 @@ message OwnerChoice {
   SubscriptionChoice choice = 2 [(buf.validate.field).required = true];
 }
 
-// ChannelCredentials 提交仅写不回显的商户渠道密钥与证书材料。
-message ChannelCredentials {
-  string apiKey = 1 [(buf.validate.field).string = {max_bytes: 512}];
-  string secretKey = 2 [(buf.validate.field).string = {max_bytes: 512}];
-  string webhookSecret = 3 [(buf.validate.field).string = {max_bytes: 512}];
-  string appID = 4 [(buf.validate.field).string = {max_bytes: 128}];
-  string privateKeyPEM = 5 [(buf.validate.field).string = {max_bytes: 16384}];
-  string platformPublicKeyPEM = 6 [(buf.validate.field).string = {max_bytes: 16384}];
-  string certSerialNo = 7 [(buf.validate.field).string = {max_bytes: 128}];
-  string platformKeyID = 8 [(buf.validate.field).string = {max_bytes: 128}];
-}
-
-// ChannelInput 新增或轮换本租户支付渠道配置。
-message ChannelInput {
-  string id = 1 [(buf.validate.field).string = {
-    max_bytes: 15
-    pattern: "^[!-~]*$"
-  }];
-  string channelType = 2 [(buf.validate.field).string = {
-    in: [
-      "stripe",
-      "alipay",
-      "alipay_pc",
-      "alipay_h5",
-      "alipay_app",
-      "wechat_pay",
-      "wechat_pay_native",
-      "wechat_pay_jsapi",
-      "wechat_pay_h5",
-      "wechat_pay_app"
-    ]
-  }];
-  string channelName = 3 [(buf.validate.field).string = {
-    min_bytes: 1
-    max_bytes: 63
-  }];
-  string merchantID = 4 [(buf.validate.field).string = {max_bytes: 127}];
-  repeated string currencies = 5 [(buf.validate.field).repeated = {
-    min_items: 1
-    max_items: 32
-    unique: true
-    items: {
-      string: {
-        len: 3
-        pattern: "^[A-Z]{3}$"
-      }
-    }
-  }];
-  int64 feeRateBps = 6 [(buf.validate.field).int64 = {
-    gte: 0
-    lte: 10000
-  }];
-  int64 priority = 7 [(buf.validate.field).int64 = {
-    gte: 0
-    lte: 1000000
-  }];
-  bool testMode = 8;
-  ChannelCredentials credentials = 9;
-  int64 expectedVersion = 10 [(buf.validate.field).int64 = {gte: 0}];
-}
-
-// ChannelView 返回不含商户号与凭据密文的支付渠道公开视图。
-message ChannelView {
-  string id = 1;
-  string channelType = 2;
-  string channelName = 3;
-  repeated string currencies = 4;
-  int64 feeRateBps = 5;
-  int64 priority = 6;
-  bool testMode = 7;
-  bool enabled = 8;
-  int64 configVersion = 9;
-}
-
-// ChannelPage 返回支付渠道分页结果。
-message ChannelPage {
-  repeated ChannelView data = 1;
-  bool hasMore = 2;
-}
-
-// ChannelSwitch 启停本租户支付渠道。
-message ChannelSwitch {
-  string id = 1 [(buf.validate.field).string = {
-    min_bytes: 1
-    max_bytes: 15
-    pattern: "^[!-~]+$"
-  }];
-  bool enabled = 2;
-}
-
 // StatsWindow 定义财务收支统计的起止秒级时间窗口（单次跨度上限 366 天）。
 message StatsWindow {
   option (buf.validate.message).cel = {
@@ -434,8 +344,8 @@ message CreateTradePaymentRequest {
   int64 amount = 2 [(buf.validate.field).int64 = {gt: 0, lte: 999999999}];
   string currency = 3 [(buf.validate.field).string.const = "CNY"];
   int64 expiresAt = 4 [(buf.validate.field).int64.gt = 0];
-  // 旧客户端省略时沿用微信 Native。
-  string paymentMethod = 5 [(buf.validate.field).string = {in: ["", "wechat_pay_native", "alipay_pc"]}];
+  // 必须显式指定店铺已开通的支付方式。
+  string paymentMethod = 5 [(buf.validate.field).string = {in: ["wechat_pay_native", "alipay_pc"]}];
 }
 
 // TradePaymentView 返回尝试关联的资金事实，不携带调起令牌、渠道密钥或用户支付凭证。
@@ -725,3 +635,104 @@ message TradeStatementSummary {
   int64 checkedAt = 7;
   int64 revision = 8;
 }
+
+// 核准以支付机构核验的签约商户为准，归属和业务域不可在线转移。
+message PartnerTarget { string tenantID = 1; string realm = 2; }
+message PartnerApproval {
+  PartnerTarget target = 1;
+  string subMchID = 2;
+  int64 maxAmount = 3;
+  bool enabled = 4;
+  int64 revision = 5;
+  string applicationID = 6;
+  string channelID = 7;
+  string paymentMethod = 8;
+}
+message PartnerMerchant {
+  string channelID = 1;
+  string merchantSuffix = 2;
+  int64 maxAmount = 3;
+  bool enabled = 4;
+  int64 revision = 5;
+  string exitState = 6;
+  string paymentMethod = 7;
+  bool direct = 8;
+  string merchantRef = 9;
+}
+message PartnerMerchants {
+  repeated PartnerMerchant merchants = 1;
+  repeated PartnerProgress applications = 2;
+  // 当前可发起进件或授权的服务商支付方式。店铺实际可用方式由交易接口单独判定。
+  repeated string onboardingMethods = 3;
+}
+message CollectionShop { string realm = 1; string shopID = 2; string staffID = 3; string paymentMethod = 4; }
+message ShopPaymentMethodsRequest { string realm = 1; string shopID = 2; string currency = 3; int64 amount = 4; }
+message ShopPaymentMethodsReply { repeated string paymentMethods = 1; }
+message MerchantGrantKey { string channelID = 1; string staffID = 2; }
+message MerchantGrantInput { MerchantGrantKey key = 1; repeated string operations = 2; int64 revision = 3; }
+message CollectionBinding {
+  CollectionShop shop = 1;
+  string channelID = 2;
+  bool enabled = 3;
+  int64 revision = 4;
+  int64 grantRevision = 5;
+}
+message ShopCollectionView {
+  repeated PartnerMerchant merchants = 1;
+  string channelID = 2;
+  bool enabled = 3;
+  int64 revision = 4;
+  bool direct = 5;
+}
+
+// 图片仅经受控服务转传微信，返回同租户、同员工短期可用的资料引用。
+message PartnerImage { bytes content = 1; }
+message PartnerImageRef { string token = 1; }
+message EnterprisePerson {
+  string name = 1;
+  string number = 2;
+  string address = 3;
+  string begin = 4;
+  string end = 5;
+  string front = 6;
+  string back = 7;
+}
+message EnterpriseApplication {
+  string commandID = 1;
+  string applicationID = 2;
+  int64 revision = 3;
+  string merchantName = 4;
+  string licenseNumber = 5;
+  string license = 6;
+  EnterprisePerson legal = 7;
+  bool legalIsOwner = 8;
+  repeated EnterprisePerson owners = 9;
+  string mobile = 10;
+  string email = 11;
+  string shortName = 12;
+  string servicePhone = 13;
+  string domain = 14;
+  string webAuthorization = 15;
+  string settlementID = 16;
+  string qualificationType = 17;
+  repeated string qualifications = 18;
+  string bank = 19;
+  string bankBranchID = 20;
+  string accountNumber = 21;
+  EnterprisePerson agent = 22;
+}
+message PartnerProgress {
+  string applicationID = 1;
+  string state = 2;
+  string signURL = 3;
+  repeated string rejectedFields = 4;
+  int64 revision = 5;
+  string merchantSuffix = 6;
+  string channelID = 7;
+  string applymentID = 8;
+  string paymentMethod = 9;
+}
+message PartnerApplicationKey { string applicationID = 1; }
+message PartnerExit { string channelID = 1; int64 revision = 2; }
+message PartnerExitConfirmation { PartnerTarget target = 1; PartnerExit request = 2; bool verified = 3; }
+message PartnerListRequest {}

@@ -9,7 +9,6 @@ package payment
 import (
 	context "context"
 	http "github.com/go-kratos/kratos/v3/transport/http"
-	v1 "github.com/zhixingdx/public/api/apicommon/v1"
 )
 
 // This is a compile-time assertion to ensure that this generated file
@@ -19,12 +18,12 @@ var _ = new(context.Context)
 const _ = http.SupportPackageIsVersion3
 
 const OperationSharedPaymentPortalPlusCancelMySubscription = "/api.shared.payment.SharedPaymentPortalPlus/CancelMySubscription"
-const OperationSharedPaymentPortalPlusDeleteChannel = "/api.shared.payment.SharedPaymentPortalPlus/DeleteChannel"
 const OperationSharedPaymentPortalPlusFinanceOrders = "/api.shared.payment.SharedPaymentPortalPlus/FinanceOrders"
 const OperationSharedPaymentPortalPlusFinanceRefunds = "/api.shared.payment.SharedPaymentPortalPlus/FinanceRefunds"
 const OperationSharedPaymentPortalPlusFinanceSubscriptions = "/api.shared.payment.SharedPaymentPortalPlus/FinanceSubscriptions"
-const OperationSharedPaymentPortalPlusListChannels = "/api.shared.payment.SharedPaymentPortalPlus/ListChannels"
+const OperationSharedPaymentPortalPlusGetMerchantGrant = "/api.shared.payment.SharedPaymentPortalPlus/GetMerchantGrant"
 const OperationSharedPaymentPortalPlusListMyOrders = "/api.shared.payment.SharedPaymentPortalPlus/ListMyOrders"
+const OperationSharedPaymentPortalPlusListMyPartners = "/api.shared.payment.SharedPaymentPortalPlus/ListMyPartners"
 const OperationSharedPaymentPortalPlusListMyRefunds = "/api.shared.payment.SharedPaymentPortalPlus/ListMyRefunds"
 const OperationSharedPaymentPortalPlusListMySubscriptions = "/api.shared.payment.SharedPaymentPortalPlus/ListMySubscriptions"
 const OperationSharedPaymentPortalPlusListTradeDifferences = "/api.shared.payment.SharedPaymentPortalPlus/ListTradeDifferences"
@@ -33,29 +32,34 @@ const OperationSharedPaymentPortalPlusListTradeRefunds = "/api.shared.payment.Sh
 const OperationSharedPaymentPortalPlusOrderStats = "/api.shared.payment.SharedPaymentPortalPlus/OrderStats"
 const OperationSharedPaymentPortalPlusReadMyOrder = "/api.shared.payment.SharedPaymentPortalPlus/ReadMyOrder"
 const OperationSharedPaymentPortalPlusReconcileRefund = "/api.shared.payment.SharedPaymentPortalPlus/ReconcileRefund"
+const OperationSharedPaymentPortalPlusRefreshAlipayAuthorization = "/api.shared.payment.SharedPaymentPortalPlus/RefreshAlipayAuthorization"
+const OperationSharedPaymentPortalPlusRefreshPartnerApplication = "/api.shared.payment.SharedPaymentPortalPlus/RefreshPartnerApplication"
 const OperationSharedPaymentPortalPlusRequestMyRefund = "/api.shared.payment.SharedPaymentPortalPlus/RequestMyRefund"
+const OperationSharedPaymentPortalPlusRequestPartnerExit = "/api.shared.payment.SharedPaymentPortalPlus/RequestPartnerExit"
 const OperationSharedPaymentPortalPlusReviewRefund = "/api.shared.payment.SharedPaymentPortalPlus/ReviewRefund"
 const OperationSharedPaymentPortalPlusReviewTradeDifference = "/api.shared.payment.SharedPaymentPortalPlus/ReviewTradeDifference"
 const OperationSharedPaymentPortalPlusReviewTradeRefund = "/api.shared.payment.SharedPaymentPortalPlus/ReviewTradeRefund"
-const OperationSharedPaymentPortalPlusSaveChannel = "/api.shared.payment.SharedPaymentPortalPlus/SaveChannel"
-const OperationSharedPaymentPortalPlusSetChannelEnabled = "/api.shared.payment.SharedPaymentPortalPlus/SetChannelEnabled"
+const OperationSharedPaymentPortalPlusSetMerchantGrant = "/api.shared.payment.SharedPaymentPortalPlus/SetMerchantGrant"
 const OperationSharedPaymentPortalPlusSetMyAutoRenew = "/api.shared.payment.SharedPaymentPortalPlus/SetMyAutoRenew"
+const OperationSharedPaymentPortalPlusStartAlipayAuthorization = "/api.shared.payment.SharedPaymentPortalPlus/StartAlipayAuthorization"
+const OperationSharedPaymentPortalPlusSubmitPartnerApplication = "/api.shared.payment.SharedPaymentPortalPlus/SubmitPartnerApplication"
+const OperationSharedPaymentPortalPlusUploadPartnerImage = "/api.shared.payment.SharedPaymentPortalPlus/UploadPartnerImage"
 
 type SharedPaymentPortalPlusHTTPServer interface {
 	// CancelMySubscription 取消本人计费订阅
 	CancelMySubscription(context.Context, *Key) (*SubscriptionView, error)
-	// DeleteChannel 归档删除无订单引用的停用渠道
-	DeleteChannel(context.Context, *Key) (*v1.Bool, error)
 	// FinanceOrders 财务查询本租户收款订单
 	FinanceOrders(context.Context, *Page) (*OrderPage, error)
 	// FinanceRefunds 财务查询本租户退款记录
 	FinanceRefunds(context.Context, *Page) (*RefundPage, error)
 	// FinanceSubscriptions 财务查询本租户计费订阅
 	FinanceSubscriptions(context.Context, *Page) (*SubscriptionPage, error)
-	// ListChannels 查看本租户支付渠道列表
-	ListChannels(context.Context, *Page) (*ChannelPage, error)
+	// GetMerchantGrant 查看本单位商户总账授权
+	GetMerchantGrant(context.Context, *MerchantGrantKey) (*MerchantGrantInput, error)
 	// ListMyOrders 查询本人订单列表
 	ListMyOrders(context.Context, *Page) (*OrderPage, error)
+	// ListMyPartners 查看本单位商户签约及解约进度
+	ListMyPartners(context.Context, *PartnerListRequest) (*PartnerMerchants, error)
 	// ListMyRefunds 查询本人退款列表
 	ListMyRefunds(context.Context, *Page) (*RefundPage, error)
 	// ListMySubscriptions 查询本人计费订阅列表
@@ -72,24 +76,43 @@ type SharedPaymentPortalPlusHTTPServer interface {
 	ReadMyOrder(context.Context, *Key) (*OrderView, error)
 	// ReconcileRefund 财务向渠道核对处理中退款
 	ReconcileRefund(context.Context, *Key) (*RefundView, error)
+	// RefreshAlipayAuthorization 核验本单位支付宝授权状态
+	RefreshAlipayAuthorization(context.Context, *PartnerApplicationKey) (*PartnerProgress, error)
+	// RefreshPartnerApplication 获取微信审核结果和超管签约链接
+	RefreshPartnerApplication(context.Context, *PartnerApplicationKey) (*PartnerProgress, error)
 	// RequestMyRefund 为本人已付订单申请退款
 	RequestMyRefund(context.Context, *RefundApplication) (*RefundView, error)
+	// RequestPartnerExit 申请解约并停止全部绑定店铺的新收款
+	RequestPartnerExit(context.Context, *PartnerExit) (*PartnerMerchant, error)
 	// ReviewRefund 财务审批本租户退款申请
 	ReviewRefund(context.Context, *RefundReview) (*RefundView, error)
 	// ReviewTradeDifference 登记差异证据或由另一人复核
 	ReviewTradeDifference(context.Context, *ReviewTradeDifferenceRequest) (*TradeDifferenceView, error)
 	// ReviewTradeRefund 由独立财务员工审核托管退款
 	ReviewTradeRefund(context.Context, *ReviewTradeRefundRequest) (*TradeRefundDetail, error)
-	// SaveChannel 新增或轮换本租户支付渠道配置
-	SaveChannel(context.Context, *ChannelInput) (*ChannelView, error)
-	// SetChannelEnabled 启停本租户支付渠道
-	SetChannelEnabled(context.Context, *ChannelSwitch) (*ChannelView, error)
+	// SetMerchantGrant 授予或撤销本单位商户总账动作
+	SetMerchantGrant(context.Context, *MerchantGrantInput) (*MerchantGrantInput, error)
 	// SetMyAutoRenew 更新本人计费订阅续期意愿
 	SetMyAutoRenew(context.Context, *SubscriptionChoice) (*SubscriptionView, error)
+	// StartAlipayAuthorization 为本单位签发支付宝商家授权邀请
+	StartAlipayAuthorization(context.Context, *PartnerListRequest) (*PartnerProgress, error)
+	// SubmitPartnerApplication 提交或补充企业进件申请
+	SubmitPartnerApplication(context.Context, *EnterpriseApplication) (*PartnerProgress, error)
+	// UploadPartnerImage 转传企业进件材料
+	UploadPartnerImage(context.Context, *PartnerImage) (*PartnerImageRef, error)
 }
 
 func RegisterSharedPaymentPortalPlusHTTPServer(s *http.Server, srv SharedPaymentPortalPlusHTTPServer) {
 	r := s.Route("/")
+	r.Handle("POST", "/api/shared/payment/portal/partner/alipay/start", _SharedPaymentPortalPlus_StartAlipayAuthorization0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/payment/portal/partner/alipay/refresh", _SharedPaymentPortalPlus_RefreshAlipayAuthorization0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/payment/portal/merchant/grant/detail", _SharedPaymentPortalPlus_GetMerchantGrant0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/payment/portal/merchant/grant/set", _SharedPaymentPortalPlus_SetMerchantGrant0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/payment/portal/partner/list", _SharedPaymentPortalPlus_ListMyPartners0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/payment/portal/partner/upload", _SharedPaymentPortalPlus_UploadPartnerImage0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/payment/portal/partner/submit", _SharedPaymentPortalPlus_SubmitPartnerApplication0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/payment/portal/partner/refresh", _SharedPaymentPortalPlus_RefreshPartnerApplication0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/payment/portal/partner/exit", _SharedPaymentPortalPlus_RequestPartnerExit0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/orders/mine", _SharedPaymentPortalPlus_ListMyOrders0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/orders/detail", _SharedPaymentPortalPlus_ReadMyOrder0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/refunds/request", _SharedPaymentPortalPlus_RequestMyRefund0_HTTP_Handler(srv))
@@ -103,15 +126,182 @@ func RegisterSharedPaymentPortalPlusHTTPServer(s *http.Server, srv SharedPayment
 	r.Handle("POST", "/api/shared/payment/portal/finance/refunds/review", _SharedPaymentPortalPlus_ReviewRefund0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/finance/refunds/reconcile", _SharedPaymentPortalPlus_ReconcileRefund0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/finance/stats", _SharedPaymentPortalPlus_OrderStats0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/channels/list", _SharedPaymentPortalPlus_ListChannels0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/channels/save", _SharedPaymentPortalPlus_SaveChannel0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/channels/switch", _SharedPaymentPortalPlus_SetChannelEnabled0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/channels/delete", _SharedPaymentPortalPlus_DeleteChannel0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/trade/payments/list", _SharedPaymentPortalPlus_ListTradePayments0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/trade/refunds/list", _SharedPaymentPortalPlus_ListTradeRefunds0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/trade/refunds/review", _SharedPaymentPortalPlus_ReviewTradeRefund0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/trade/differences/list", _SharedPaymentPortalPlus_ListTradeDifferences0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/payment/portal/trade/differences/review", _SharedPaymentPortalPlus_ReviewTradeDifference0_HTTP_Handler(srv))
+}
+
+func _SharedPaymentPortalPlus_StartAlipayAuthorization0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PartnerListRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedPaymentPortalPlusStartAlipayAuthorization)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.StartAlipayAuthorization(ctx, req.(*PartnerListRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PartnerProgress)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedPaymentPortalPlus_RefreshAlipayAuthorization0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PartnerApplicationKey
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedPaymentPortalPlusRefreshAlipayAuthorization)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RefreshAlipayAuthorization(ctx, req.(*PartnerApplicationKey))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PartnerProgress)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedPaymentPortalPlus_GetMerchantGrant0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MerchantGrantKey
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedPaymentPortalPlusGetMerchantGrant)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetMerchantGrant(ctx, req.(*MerchantGrantKey))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*MerchantGrantInput)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedPaymentPortalPlus_SetMerchantGrant0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MerchantGrantInput
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedPaymentPortalPlusSetMerchantGrant)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SetMerchantGrant(ctx, req.(*MerchantGrantInput))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*MerchantGrantInput)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedPaymentPortalPlus_ListMyPartners0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PartnerListRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedPaymentPortalPlusListMyPartners)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListMyPartners(ctx, req.(*PartnerListRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PartnerMerchants)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedPaymentPortalPlus_UploadPartnerImage0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PartnerImage
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedPaymentPortalPlusUploadPartnerImage)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.UploadPartnerImage(ctx, req.(*PartnerImage))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PartnerImageRef)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedPaymentPortalPlus_SubmitPartnerApplication0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EnterpriseApplication
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedPaymentPortalPlusSubmitPartnerApplication)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SubmitPartnerApplication(ctx, req.(*EnterpriseApplication))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PartnerProgress)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedPaymentPortalPlus_RefreshPartnerApplication0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PartnerApplicationKey
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedPaymentPortalPlusRefreshPartnerApplication)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RefreshPartnerApplication(ctx, req.(*PartnerApplicationKey))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PartnerProgress)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedPaymentPortalPlus_RequestPartnerExit0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PartnerExit
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedPaymentPortalPlusRequestPartnerExit)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.RequestPartnerExit(ctx, req.(*PartnerExit))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PartnerMerchant)
+		return ctx.Result(200, reply)
+	}
 }
 
 func _SharedPaymentPortalPlus_ListMyOrders0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
@@ -361,82 +551,6 @@ func _SharedPaymentPortalPlus_OrderStats0_HTTP_Handler(srv SharedPaymentPortalPl
 	}
 }
 
-func _SharedPaymentPortalPlus_ListChannels0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in Page
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusListChannels)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListChannels(ctx, req.(*Page))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ChannelPage)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedPaymentPortalPlus_SaveChannel0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ChannelInput
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusSaveChannel)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SaveChannel(ctx, req.(*ChannelInput))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ChannelView)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedPaymentPortalPlus_SetChannelEnabled0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ChannelSwitch
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusSetChannelEnabled)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetChannelEnabled(ctx, req.(*ChannelSwitch))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ChannelView)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedPaymentPortalPlus_DeleteChannel0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in Key
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalPlusDeleteChannel)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DeleteChannel(ctx, req.(*Key))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.Bool)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _SharedPaymentPortalPlus_ListTradePayments0_HTTP_Handler(srv SharedPaymentPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ListTradePaymentsRequest
@@ -535,18 +649,18 @@ func _SharedPaymentPortalPlus_ReviewTradeDifference0_HTTP_Handler(srv SharedPaym
 type SharedPaymentPortalPlusHTTPClient interface {
 	// CancelMySubscription 取消本人计费订阅
 	CancelMySubscription(ctx context.Context, req *Key, opts ...http.CallOption) (rsp *SubscriptionView, err error)
-	// DeleteChannel 归档删除无订单引用的停用渠道
-	DeleteChannel(ctx context.Context, req *Key, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// FinanceOrders 财务查询本租户收款订单
 	FinanceOrders(ctx context.Context, req *Page, opts ...http.CallOption) (rsp *OrderPage, err error)
 	// FinanceRefunds 财务查询本租户退款记录
 	FinanceRefunds(ctx context.Context, req *Page, opts ...http.CallOption) (rsp *RefundPage, err error)
 	// FinanceSubscriptions 财务查询本租户计费订阅
 	FinanceSubscriptions(ctx context.Context, req *Page, opts ...http.CallOption) (rsp *SubscriptionPage, err error)
-	// ListChannels 查看本租户支付渠道列表
-	ListChannels(ctx context.Context, req *Page, opts ...http.CallOption) (rsp *ChannelPage, err error)
+	// GetMerchantGrant 查看本单位商户总账授权
+	GetMerchantGrant(ctx context.Context, req *MerchantGrantKey, opts ...http.CallOption) (rsp *MerchantGrantInput, err error)
 	// ListMyOrders 查询本人订单列表
 	ListMyOrders(ctx context.Context, req *Page, opts ...http.CallOption) (rsp *OrderPage, err error)
+	// ListMyPartners 查看本单位商户签约及解约进度
+	ListMyPartners(ctx context.Context, req *PartnerListRequest, opts ...http.CallOption) (rsp *PartnerMerchants, err error)
 	// ListMyRefunds 查询本人退款列表
 	ListMyRefunds(ctx context.Context, req *Page, opts ...http.CallOption) (rsp *RefundPage, err error)
 	// ListMySubscriptions 查询本人计费订阅列表
@@ -563,20 +677,30 @@ type SharedPaymentPortalPlusHTTPClient interface {
 	ReadMyOrder(ctx context.Context, req *Key, opts ...http.CallOption) (rsp *OrderView, err error)
 	// ReconcileRefund 财务向渠道核对处理中退款
 	ReconcileRefund(ctx context.Context, req *Key, opts ...http.CallOption) (rsp *RefundView, err error)
+	// RefreshAlipayAuthorization 核验本单位支付宝授权状态
+	RefreshAlipayAuthorization(ctx context.Context, req *PartnerApplicationKey, opts ...http.CallOption) (rsp *PartnerProgress, err error)
+	// RefreshPartnerApplication 获取微信审核结果和超管签约链接
+	RefreshPartnerApplication(ctx context.Context, req *PartnerApplicationKey, opts ...http.CallOption) (rsp *PartnerProgress, err error)
 	// RequestMyRefund 为本人已付订单申请退款
 	RequestMyRefund(ctx context.Context, req *RefundApplication, opts ...http.CallOption) (rsp *RefundView, err error)
+	// RequestPartnerExit 申请解约并停止全部绑定店铺的新收款
+	RequestPartnerExit(ctx context.Context, req *PartnerExit, opts ...http.CallOption) (rsp *PartnerMerchant, err error)
 	// ReviewRefund 财务审批本租户退款申请
 	ReviewRefund(ctx context.Context, req *RefundReview, opts ...http.CallOption) (rsp *RefundView, err error)
 	// ReviewTradeDifference 登记差异证据或由另一人复核
 	ReviewTradeDifference(ctx context.Context, req *ReviewTradeDifferenceRequest, opts ...http.CallOption) (rsp *TradeDifferenceView, err error)
 	// ReviewTradeRefund 由独立财务员工审核托管退款
 	ReviewTradeRefund(ctx context.Context, req *ReviewTradeRefundRequest, opts ...http.CallOption) (rsp *TradeRefundDetail, err error)
-	// SaveChannel 新增或轮换本租户支付渠道配置
-	SaveChannel(ctx context.Context, req *ChannelInput, opts ...http.CallOption) (rsp *ChannelView, err error)
-	// SetChannelEnabled 启停本租户支付渠道
-	SetChannelEnabled(ctx context.Context, req *ChannelSwitch, opts ...http.CallOption) (rsp *ChannelView, err error)
+	// SetMerchantGrant 授予或撤销本单位商户总账动作
+	SetMerchantGrant(ctx context.Context, req *MerchantGrantInput, opts ...http.CallOption) (rsp *MerchantGrantInput, err error)
 	// SetMyAutoRenew 更新本人计费订阅续期意愿
 	SetMyAutoRenew(ctx context.Context, req *SubscriptionChoice, opts ...http.CallOption) (rsp *SubscriptionView, err error)
+	// StartAlipayAuthorization 为本单位签发支付宝商家授权邀请
+	StartAlipayAuthorization(ctx context.Context, req *PartnerListRequest, opts ...http.CallOption) (rsp *PartnerProgress, err error)
+	// SubmitPartnerApplication 提交或补充企业进件申请
+	SubmitPartnerApplication(ctx context.Context, req *EnterpriseApplication, opts ...http.CallOption) (rsp *PartnerProgress, err error)
+	// UploadPartnerImage 转传企业进件材料
+	UploadPartnerImage(ctx context.Context, req *PartnerImage, opts ...http.CallOption) (rsp *PartnerImageRef, err error)
 }
 
 type SharedPaymentPortalPlusHTTPClientImpl struct {
@@ -596,24 +720,6 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) CancelMySubscription(ctx context
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedPaymentPortalPlusCancelMySubscription),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DeleteChannel 归档删除无订单引用的停用渠道
-func (c *SharedPaymentPortalPlusHTTPClientImpl) DeleteChannel(ctx context.Context, in *Key, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
-	pattern := "/api/shared/payment/portal/channels/delete"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusDeleteChannel),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -677,15 +783,15 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) FinanceSubscriptions(ctx context
 	return &out, nil
 }
 
-// ListChannels 查看本租户支付渠道列表
-func (c *SharedPaymentPortalPlusHTTPClientImpl) ListChannels(ctx context.Context, in *Page, opts ...http.CallOption) (*ChannelPage, error) {
-	var out ChannelPage
-	pattern := "/api/shared/payment/portal/channels/list"
+// GetMerchantGrant 查看本单位商户总账授权
+func (c *SharedPaymentPortalPlusHTTPClientImpl) GetMerchantGrant(ctx context.Context, in *MerchantGrantKey, opts ...http.CallOption) (*MerchantGrantInput, error) {
+	var out MerchantGrantInput
+	pattern := "/api/shared/payment/portal/merchant/grant/detail"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusListChannels),
+		http.Operation(OperationSharedPaymentPortalPlusGetMerchantGrant),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -704,6 +810,24 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) ListMyOrders(ctx context.Context
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedPaymentPortalPlusListMyOrders),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListMyPartners 查看本单位商户签约及解约进度
+func (c *SharedPaymentPortalPlusHTTPClientImpl) ListMyPartners(ctx context.Context, in *PartnerListRequest, opts ...http.CallOption) (*PartnerMerchants, error) {
+	var out PartnerMerchants
+	pattern := "/api/shared/payment/portal/partner/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedPaymentPortalPlusListMyPartners),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -857,6 +981,42 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) ReconcileRefund(ctx context.Cont
 	return &out, nil
 }
 
+// RefreshAlipayAuthorization 核验本单位支付宝授权状态
+func (c *SharedPaymentPortalPlusHTTPClientImpl) RefreshAlipayAuthorization(ctx context.Context, in *PartnerApplicationKey, opts ...http.CallOption) (*PartnerProgress, error) {
+	var out PartnerProgress
+	pattern := "/api/shared/payment/portal/partner/alipay/refresh"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedPaymentPortalPlusRefreshAlipayAuthorization),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RefreshPartnerApplication 获取微信审核结果和超管签约链接
+func (c *SharedPaymentPortalPlusHTTPClientImpl) RefreshPartnerApplication(ctx context.Context, in *PartnerApplicationKey, opts ...http.CallOption) (*PartnerProgress, error) {
+	var out PartnerProgress
+	pattern := "/api/shared/payment/portal/partner/refresh"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedPaymentPortalPlusRefreshPartnerApplication),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // RequestMyRefund 为本人已付订单申请退款
 func (c *SharedPaymentPortalPlusHTTPClientImpl) RequestMyRefund(ctx context.Context, in *RefundApplication, opts ...http.CallOption) (*RefundView, error) {
 	var out RefundView
@@ -866,6 +1026,24 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) RequestMyRefund(ctx context.Cont
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedPaymentPortalPlusRequestMyRefund),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// RequestPartnerExit 申请解约并停止全部绑定店铺的新收款
+func (c *SharedPaymentPortalPlusHTTPClientImpl) RequestPartnerExit(ctx context.Context, in *PartnerExit, opts ...http.CallOption) (*PartnerMerchant, error) {
+	var out PartnerMerchant
+	pattern := "/api/shared/payment/portal/partner/exit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedPaymentPortalPlusRequestPartnerExit),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -929,33 +1107,15 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) ReviewTradeRefund(ctx context.Co
 	return &out, nil
 }
 
-// SaveChannel 新增或轮换本租户支付渠道配置
-func (c *SharedPaymentPortalPlusHTTPClientImpl) SaveChannel(ctx context.Context, in *ChannelInput, opts ...http.CallOption) (*ChannelView, error) {
-	var out ChannelView
-	pattern := "/api/shared/payment/portal/channels/save"
+// SetMerchantGrant 授予或撤销本单位商户总账动作
+func (c *SharedPaymentPortalPlusHTTPClientImpl) SetMerchantGrant(ctx context.Context, in *MerchantGrantInput, opts ...http.CallOption) (*MerchantGrantInput, error) {
+	var out MerchantGrantInput
+	pattern := "/api/shared/payment/portal/merchant/grant/set"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusSaveChannel),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// SetChannelEnabled 启停本租户支付渠道
-func (c *SharedPaymentPortalPlusHTTPClientImpl) SetChannelEnabled(ctx context.Context, in *ChannelSwitch, opts ...http.CallOption) (*ChannelView, error) {
-	var out ChannelView
-	pattern := "/api/shared/payment/portal/channels/switch"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalPlusSetChannelEnabled),
+		http.Operation(OperationSharedPaymentPortalPlusSetMerchantGrant),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -974,6 +1134,60 @@ func (c *SharedPaymentPortalPlusHTTPClientImpl) SetMyAutoRenew(ctx context.Conte
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedPaymentPortalPlusSetMyAutoRenew),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// StartAlipayAuthorization 为本单位签发支付宝商家授权邀请
+func (c *SharedPaymentPortalPlusHTTPClientImpl) StartAlipayAuthorization(ctx context.Context, in *PartnerListRequest, opts ...http.CallOption) (*PartnerProgress, error) {
+	var out PartnerProgress
+	pattern := "/api/shared/payment/portal/partner/alipay/start"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedPaymentPortalPlusStartAlipayAuthorization),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SubmitPartnerApplication 提交或补充企业进件申请
+func (c *SharedPaymentPortalPlusHTTPClientImpl) SubmitPartnerApplication(ctx context.Context, in *EnterpriseApplication, opts ...http.CallOption) (*PartnerProgress, error) {
+	var out PartnerProgress
+	pattern := "/api/shared/payment/portal/partner/submit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedPaymentPortalPlusSubmitPartnerApplication),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// UploadPartnerImage 转传企业进件材料
+func (c *SharedPaymentPortalPlusHTTPClientImpl) UploadPartnerImage(ctx context.Context, in *PartnerImage, opts ...http.CallOption) (*PartnerImageRef, error) {
+	var out PartnerImageRef
+	pattern := "/api/shared/payment/portal/partner/upload"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedPaymentPortalPlusUploadPartnerImage),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

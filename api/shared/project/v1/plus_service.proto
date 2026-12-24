@@ -66,6 +66,13 @@ service SharedProjectManagePlus {
       body: "*"
     };
   }
+  // 查询本单位与当前渠道获准的官方进展起草智能体
+  rpc ListProgressAgents(ProjectQuery) returns (ListProgressAgentsReply) {
+    option (google.api.http) = {
+      post: "/api/shared/project/manage/project/listProgressAgents"
+      body: "*"
+    };
+  }
   // 读取本单位项目设置
   rpc ReadTenantSetting(ProjectQuery) returns (SettingView) {
     option (google.api.http) = {

@@ -1,4 +1,4 @@
-"""普通租户 IAM 的订阅采购菜单与员工 Web 使用同一套入口。"""
+"""普通租户 IAM 的订阅采购、模型与智能体菜单与员工 Web 使用同一套入口。"""
 import re
 import shlex
 import subprocess
@@ -10,10 +10,38 @@ import yaml
 CHART = Path(__file__).resolve().parents[1]
 ROOT = CHART.parents[2]
 WEB_MENUS = ROOT / "deploy/docker/tenant-web/menus.sql"
-PURCHASE = ("personal-subscription", "shared-catalog", "shared-trade", "trade-finance")
+MODEL = ("shared-ai-models", "shared-ai-agents", "project-settings")
+PURCHASE = ("personal-subscription", "shared-catalog", "shared-trade", "trade-finance", "payment-partner")
 
 
 class StaffMenusTest(unittest.TestCase):
+    def test_model_operations_match_public_contract(self):
+        docker = ROOT / "deploy/docker"
+        rbac = yaml.safe_load((docker / "base/platform-menu.yaml").read_text())["extra"]["syncRBAC"]
+        menus = {m["id"]: (m["parent_id"], m["path"]) for m in rbac["policies"]["data"]
+                 if m["service"] == "base-model"}
+        self.assertEqual(menus, {
+            "model-root": ("platform-app", "/model-service"), "model-control": ("model-root", "/models/control"),
+            "model-config": ("model-control", "/models"), "model-usage": ("model-control", "/models/usage"),
+        })
+        api = ROOT / "backend/api/base/model/v1"
+        tenant = WEB_MENUS.read_text()
+        self.assertNotRegex(tenant, r"/api\.shared\.ai\.SharedAiManage(?:Plus)?/(?:\w*Model\w*|GetTenantSetting|SetTenantSetting|GetUsageSummary)'")
+        for listener, file in (("Manage", "plus_service.proto"), ("Portal", "plus_portal_service.proto")):
+            prefix = f"/api.base.model.BaseModel{listener}Plus/"
+            bound = set(re.findall(r'rpc\s+(\w+)\([^;{}]*\)\s+returns\s+\([^;{}]+\)\s*\{\s*option\s+\(google.api.http\)',
+                                   (api / file).read_text()))
+            self.assertTrue({"RemoveConnection", "RestoreConnection", "RotateCredential", "TestDeployment"} <= bound)
+            if listener == "Manage":
+                exposed = [op["name"].removeprefix(prefix) for op in rbac["operations"]["data"]
+                           if op["name"].startswith(prefix)]
+            else:
+                exposed = re.findall(r"\('shared-ai-models', '\w+', '" + re.escape(prefix) + r"(\w+)'", tenant)
+                for operation in ("RemoveConnection", "RestoreConnection", "RotateCredential", "TestDeployment"):
+                    self.assertIn(f"('shared-ai-models', 'manage', '{prefix}{operation}'", tenant)
+            self.assertCountEqual(exposed, bound)
+
+
     def test_overview_permissions(self):
         example = yaml.safe_load((CHART / "examples/tenant-console-menus.yaml").read_text())
         rows = example["services"]["iam"]["config"]["extra"]["syncRBAC"]["policies"]["data"]
@@ -31,22 +59,26 @@ class StaffMenusTest(unittest.TestCase):
         self.assertEqual(command[-1], str(WEB_MENUS.relative_to(ROOT)))
         result = subprocess.run(command, cwd=ROOT, text=True, capture_output=True, check=True)
 
-        # Docker 仅为 action_seed.policy 中列出的采购菜单按 RPC 拆分，概览、存储按级别分组。
+        # 按 Docker 中的策略生成表达式核对拆分粒度。智能体管理只导出本次新增的业务授权。
         sql = WEB_MENUS.read_text()
         expression = re.search(r"policy VARCHAR\(\d+\) AS .*?menu IN \(([^)]+)\)", sql)[1]
         per_method = set(re.findall(r"'([^']+)'", expression))
         expected = []
         for menu, level, path, title in re.findall(
                 r"\('([^']+)', '(read|write|manage|calibrate|storage)', '(/api\.[^']+)', '([^']+)'\)", sql):
-            if menu not in (*PURCHASE, "base-subscription-overview", "base-static-usage"):
+            if menu not in (*PURCHASE, *MODEL, "base-subscription-overview", "base-static-usage"):
                 continue
             policy = f"{menu}-{level}"
-            if menu in per_method:
+            if menu == "shared-ai-agents":
+                if path.rsplit("/", 1)[1] not in ("ListAgentGrants", "UpsertAgentGrant"):
+                    continue
+                self.assertIn(path, next(line for line in sql.splitlines() if "policy VARCHAR" in line))
+            if menu in per_method or menu == "shared-ai-agents":
                 policy += "-" + path.rsplit("/", 1)[1]
             expected.append(f"{menu}\t{level}\t{policy}\t{path}\t{title}")
         self.assertCountEqual(result.stdout.splitlines(), expected)
 
-    def test_purchase_menus_match_web(self):
+    def test_menus_match_web(self):
         example = yaml.safe_load((CHART / "examples/tenant-console-menus.yaml").read_text())
         rbac = example["services"]["iam"]["config"]["extra"]["syncRBAC"]
         self.assertEqual(set(rbac), {"policies"})
@@ -54,7 +86,7 @@ class StaffMenusTest(unittest.TestCase):
         menus = {row["name"]: row for row in rows}
         self.assertEqual(len(rows), len(menus))
         sql = WEB_MENUS.read_text()
-        for name in PURCHASE:
+        for name in (*PURCHASE, *MODEL, "personal-agents"):
             with self.subTest(menu=name):
                 pattern = rf"^  \('{name}', '([^']+)', '([^']+)', '(app-[a-z]+)', '([^']+)', (\d+), ([01])\)"
                 title, service, app, path, sort, enabled = re.search(pattern, sql, re.MULTILINE).groups()

@@ -29,6 +29,13 @@ services:
   artifact:
     config:
       extra:
+        # 桶中 video-compose/ 仅作私有中转，设置两天过期。已有种子时追加到原清单。
+        initProcessors:
+          data:
+            - {code: video_compose, version: "1.0.0", title: 视频片段合成, category: video, implementation: builtin/ffmpeg-compose-v1, maxAttempts: 1, maxTimeoutSeconds: 1800}
+        initCallerPolicies:
+          data:
+            - {callerService: base-device, allowedProfileCodes: [files], allowedTargetPrefixes: [video-compose], allowedOperationCodes: [video_compose], maxSourceBytes: 2147483648, maxConcurrentTasks: 2, requestsPerMinute: 60}
         auditProducer:
           unscopedTenant: '1000'
     enabled: true
@@ -52,7 +59,11 @@ services:
     enabled: true
   device:
     config:
+      services:
+        base-artifact: base-artifact:10014
       extra:
+        # 私网签名地址应精确匹配实际源站，公网 HTTPS 可省略。
+        artifactOrigin: https://dev-example-com.s3.example.internal
         auditProducer:
           unscopedTenant: '1000'
     enabled: true
@@ -91,6 +102,12 @@ services:
     enabled: true
   knowledge:
     sharedClients: [shared-ai, shared-studio]
+    config:
+      extra:
+        auditProducer:
+          unscopedTenant: '1000'
+    enabled: true
+  model:
     config:
       extra:
         auditProducer:

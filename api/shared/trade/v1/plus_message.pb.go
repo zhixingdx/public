@@ -448,7 +448,7 @@ type StartPaymentRequest struct {
 	CommandID        string                 `protobuf:"bytes,1,opt,name=commandID,proto3" json:"commandID,omitempty"`
 	OrderID          string                 `protobuf:"bytes,2,opt,name=orderID,proto3" json:"orderID,omitempty"`
 	ExpectedRevision int64                  `protobuf:"varint,3,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
-	// 旧客户端省略时沿用微信 Native。
+	// 首次发起必须选择当前订单可用的支付方式。
 	PaymentMethod string `protobuf:"bytes,4,opt,name=paymentMethod,proto3" json:"paymentMethod,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -4833,6 +4833,144 @@ func (x *ConfirmSubscriptionAdjustmentRequest) GetDisposition() string {
 	return ""
 }
 
+// 每种支付方式独立选择一个已核准的收款主体。
+type GetShopCollectionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ShopID        string                 `protobuf:"bytes,1,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	PaymentMethod string                 `protobuf:"bytes,2,opt,name=paymentMethod,proto3" json:"paymentMethod,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetShopCollectionRequest) Reset() {
+	*x = GetShopCollectionRequest{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[58]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetShopCollectionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetShopCollectionRequest) ProtoMessage() {}
+
+func (x *GetShopCollectionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[58]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetShopCollectionRequest.ProtoReflect.Descriptor instead.
+func (*GetShopCollectionRequest) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{58}
+}
+
+func (x *GetShopCollectionRequest) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *GetShopCollectionRequest) GetPaymentMethod() string {
+	if x != nil {
+		return x.PaymentMethod
+	}
+	return ""
+}
+
+// 两个版本分别锁定本店当前绑定和平台核准的商户。
+type SetShopCollectionRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ShopID        string                 `protobuf:"bytes,1,opt,name=shopID,proto3" json:"shopID,omitempty"`
+	ChannelID     string                 `protobuf:"bytes,2,opt,name=channelID,proto3" json:"channelID,omitempty"`
+	Enabled       bool                   `protobuf:"varint,3,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	Revision      int64                  `protobuf:"varint,4,opt,name=revision,proto3" json:"revision,omitempty"`
+	GrantRevision int64                  `protobuf:"varint,5,opt,name=grantRevision,proto3" json:"grantRevision,omitempty"`
+	PaymentMethod string                 `protobuf:"bytes,6,opt,name=paymentMethod,proto3" json:"paymentMethod,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetShopCollectionRequest) Reset() {
+	*x = SetShopCollectionRequest{}
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[59]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetShopCollectionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetShopCollectionRequest) ProtoMessage() {}
+
+func (x *SetShopCollectionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_trade_v1_plus_message_proto_msgTypes[59]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetShopCollectionRequest.ProtoReflect.Descriptor instead.
+func (*SetShopCollectionRequest) Descriptor() ([]byte, []int) {
+	return file_shared_trade_v1_plus_message_proto_rawDescGZIP(), []int{59}
+}
+
+func (x *SetShopCollectionRequest) GetShopID() string {
+	if x != nil {
+		return x.ShopID
+	}
+	return ""
+}
+
+func (x *SetShopCollectionRequest) GetChannelID() string {
+	if x != nil {
+		return x.ChannelID
+	}
+	return ""
+}
+
+func (x *SetShopCollectionRequest) GetEnabled() bool {
+	if x != nil {
+		return x.Enabled
+	}
+	return false
+}
+
+func (x *SetShopCollectionRequest) GetRevision() int64 {
+	if x != nil {
+		return x.Revision
+	}
+	return 0
+}
+
+func (x *SetShopCollectionRequest) GetGrantRevision() int64 {
+	if x != nil {
+		return x.GrantRevision
+	}
+	return 0
+}
+
+func (x *SetShopCollectionRequest) GetPaymentMethod() string {
+	if x != nil {
+		return x.PaymentMethod
+	}
+	return ""
+}
+
 var File_shared_trade_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
@@ -4869,12 +5007,12 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\x04from\x18\x04 \x01(\x03B\x0e\xbaH\v\"\t\x18\xff\x82\xd1\xff\xaf\a(\x00R\x04from\x12$\n" +
 	"\x05until\x18\x05 \x01(\x03B\x0e\xbaH\v\"\t\x18\xff\x82\xd1\xff\xaf\a(\x00R\x05until\x12)\n" +
 	"\x06shopID\x18\x06 \x01(\tB\x11\xbaH\x0er\f(\x0f2\b^[!-~]*$R\x06shopID:Y\xbaHV\x1aT\n" +
-	"\x12orders_time_window\x12\x13invalid time window\x1a)this.until == 0 || this.until > this.from\"\xf9\x01\n" +
+	"\x12orders_time_window\x12\x13invalid time window\x1a)this.until == 0 || this.until > this.from\"\xf7\x01\n" +
 	"\x13StartPaymentRequest\x121\n" +
 	"\tcommandID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(@2\b^[!-~]+$R\tcommandID\x12-\n" +
 	"\aorderID\x18\x02 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\aorderID\x123\n" +
-	"\x10expectedRevision\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x10expectedRevision\x12K\n" +
-	"\rpaymentMethod\x18\x04 \x01(\tB%\xbaH\"r R\x00R\x11wechat_pay_nativeR\talipay_pcR\rpaymentMethod\"u\n" +
+	"\x10expectedRevision\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x10expectedRevision\x12I\n" +
+	"\rpaymentMethod\x18\x04 \x01(\tB#\xbaH r\x1eR\x11wechat_pay_nativeR\talipay_pcR\rpaymentMethod\"u\n" +
 	"\x11GetPaymentRequest\x12-\n" +
 	"\aorderID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\aorderID\x121\n" +
 	"\tattemptID\x18\x02 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\tattemptID\"\xe0\x01\n" +
@@ -5317,7 +5455,17 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\"\b\x18\xff\x93\xeb\xdc\x03 \x00R\x06amount\x12&\n" +
 	"\x06stopAt\x18\x05 \x01(\x03B\x0e\xbaH\v\"\t\x18\xff\x82\xd1\xff\xaf\a(\x00R\x06stopAt\x12;\n" +
 	"\vdisposition\x18\x06 \x01(\tB\x19\xbaH\x16r\x14R\x06revokeR\n" +
-	"compensateR\vdispositionBK\n" +
+	"compensateR\vdisposition\"\x92\x01\n" +
+	"\x18GetShopCollectionRequest\x12+\n" +
+	"\x06shopID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\x06shopID\x12I\n" +
+	"\rpaymentMethod\x18\x02 \x01(\tB#\xbaH r\x1eR\x11wechat_pay_nativeR\talipay_pcR\rpaymentMethod\"\xb3\x02\n" +
+	"\x18SetShopCollectionRequest\x12+\n" +
+	"\x06shopID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\x06shopID\x121\n" +
+	"\tchannelID\x18\x02 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\tchannelID\x12\x18\n" +
+	"\aenabled\x18\x03 \x01(\bR\aenabled\x12#\n" +
+	"\brevision\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02(\x00R\brevision\x12-\n" +
+	"\rgrantRevision\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\rgrantRevision\x12I\n" +
+	"\rpaymentMethod\x18\x06 \x01(\tB#\xbaH r\x1eR\x11wechat_pay_nativeR\talipay_pcR\rpaymentMethodBK\n" +
 	"\x10api.shared.tradeP\x01Z5github.com/zhixingdx/public/api/shared/trade/v1;tradeb\x06proto3"
 
 var (
@@ -5332,7 +5480,7 @@ func file_shared_trade_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_trade_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_trade_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 59)
+var file_shared_trade_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 61)
 var file_shared_trade_v1_plus_message_proto_goTypes = []any{
 	(*QuoteItem)(nil),                            // 0: api.shared.trade.QuoteItem
 	(*CreateQuoteRequest)(nil),                   // 1: api.shared.trade.CreateQuoteRequest
@@ -5392,7 +5540,9 @@ var file_shared_trade_v1_plus_message_proto_goTypes = []any{
 	(*SubscriptionRefundPreview)(nil),            // 55: api.shared.trade.SubscriptionRefundPreview
 	(*SubscriptionRefundRequest)(nil),            // 56: api.shared.trade.SubscriptionRefundRequest
 	(*ConfirmSubscriptionAdjustmentRequest)(nil), // 57: api.shared.trade.ConfirmSubscriptionAdjustmentRequest
-	nil, // 58: api.shared.trade.SubscriptionPlan.NameI18nEntry
+	(*GetShopCollectionRequest)(nil),             // 58: api.shared.trade.GetShopCollectionRequest
+	(*SetShopCollectionRequest)(nil),             // 59: api.shared.trade.SetShopCollectionRequest
+	nil,                                          // 60: api.shared.trade.SubscriptionPlan.NameI18nEntry
 }
 var file_shared_trade_v1_plus_message_proto_depIdxs = []int32{
 	0,  // 0: api.shared.trade.CreateQuoteRequest.items:type_name -> api.shared.trade.QuoteItem
@@ -5415,7 +5565,7 @@ var file_shared_trade_v1_plus_message_proto_depIdxs = []int32{
 	42, // 17: api.shared.trade.IssueView.evidence:type_name -> api.shared.trade.IssueEvidence
 	43, // 18: api.shared.trade.IssuePage.data:type_name -> api.shared.trade.IssueView
 	45, // 19: api.shared.trade.CheckPage.data:type_name -> api.shared.trade.CheckView
-	58, // 20: api.shared.trade.SubscriptionPlan.nameI18n:type_name -> api.shared.trade.SubscriptionPlan.NameI18nEntry
+	60, // 20: api.shared.trade.SubscriptionPlan.nameI18n:type_name -> api.shared.trade.SubscriptionPlan.NameI18nEntry
 	16, // 21: api.shared.trade.SubscriptionOffer.item:type_name -> api.shared.trade.ItemSnapshot
 	49, // 22: api.shared.trade.SubscriptionOfferPage.data:type_name -> api.shared.trade.SubscriptionOffer
 	54, // 23: api.shared.trade.SubscriptionRefundRequest.terms:type_name -> api.shared.trade.SubscriptionRefundTerms
@@ -5437,7 +5587,7 @@ func file_shared_trade_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_trade_v1_plus_message_proto_rawDesc), len(file_shared_trade_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   59,
+			NumMessages:   61,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

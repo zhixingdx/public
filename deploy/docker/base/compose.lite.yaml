@@ -20,6 +20,9 @@ services:
   base-knowledge:
     depends_on:
       base-subscription: !reset null
+  base-model:
+    depends_on:
+      base-subscription: !reset null
   base-stat:
     depends_on:
       base-subscription: !reset null

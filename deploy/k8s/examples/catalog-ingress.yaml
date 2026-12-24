@@ -1,4 +1,4 @@
-# 目录只接收员工与成员网关的业务 HTTP 与同环境交易服务的 mTLS gRPC。
+# 目录只接收员工与成员网关的业务 HTTP 与同环境交易与支付服务的 mTLS gRPC。
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -16,4 +16,6 @@ spec:
     - from:
         - podSelector:
             matchLabels: {app.kubernetes.io/name: shared-trade}
+        - podSelector:
+            matchLabels: {app.kubernetes.io/name: shared-payment}
       ports: [{protocol: TCP, port: 10116}]

@@ -5,7 +5,7 @@ import json
 import os
 import re
 from pathlib import Path
-from workflow_tls import prepare_knowledge_tls, prepare_workflow_tls, prepare_trade_tls, prepare_fulfillment_tls, prepare_subscription_tls
+from workflow_tls import prepare_model_tls, prepare_knowledge_tls, prepare_workflow_tls, prepare_trade_tls, prepare_fulfillment_tls, prepare_subscription_tls
 import secrets
 import shutil
 import subprocess
@@ -13,9 +13,10 @@ import tempfile
 import sys
 
 from state import (local_watch_policy, CORE_SERVICES, EXTENDED_SERVICES, PROJECT_EXTENDED_SERVICES, REDIS_OVERRIDE_EXTENDED_SERVICES,
-                   REMOTE_TRANSFER_PROCESSOR, STATIC_TRANSFER_POLICY, TRANSFER_PROCESSOR, check_material,
+                   REMOTE_TRANSFER_PROCESSOR, STATIC_TRANSFER_POLICY, TRANSFER_PROCESSOR, VIDEO_PROCESSOR,
+                   DEVICE_VIDEO_POLICY, check_material,
                    configure_login, existing_volumes, layout, prepare_audit_events, strip_legacy_project,
-                   replace_config, upgrade_artifact_seeds, upgrade_local_service_config)
+                   read_local_config, replace_config, upgrade_artifact_seeds, upgrade_local_service_config)
 
 here = Path(__file__).resolve().parent
 # 业务 IAM 的官方单位与平台审计租户分别初始化。
@@ -200,8 +201,8 @@ def prepare_management(root):
             extra["initStorageProfiles"] = {"data": [{"code": "platform-files", "name": "本地文件",
                 "region": "us-east-1", "bucket": "platform-files", "endpoint": "http://object-store:9000",
                 "usePathStyle": True, "credentialRef": "file:///run/platform-storage.json", "switch": True}]}
-            extra["initProcessors"] = {"data": [TRANSFER_PROCESSOR, REMOTE_TRANSFER_PROCESSOR]}
-            extra["initCallerPolicies"] = {"data": [STATIC_TRANSFER_POLICY]}
+            extra["initProcessors"] = {"data": [TRANSFER_PROCESSOR, REMOTE_TRANSFER_PROCESSOR, VIDEO_PROCESSOR]}
+            extra["initCallerPolicies"] = {"data": [STATIC_TRANSFER_POLICY, DEVICE_VIDEO_POLICY]}
         config = {"extra": extra, "workflow": {"hostPort": "temporal:7233", "namespace": "default"},
                   "services": {"base-artifact": "base-artifact:10014", "base-audit": "base-audit:10012"},
                   "data": {"noCreateSchema": False, "secret": secrets.token_hex(16), "database": {
@@ -260,9 +261,6 @@ def prepare_extended(folder, name):
         if name == "shared-project":
             extra["filePublicOrigin"] = os.getenv("PLATFORM_STORAGE_ORIGIN", "https://localhost:8002").rstrip("/")
             extra["fileInternalOrigin"] = "http://object-store:9000"
-        if name in ("shared-catalog", "shared-trade"):
-            # 员工操作与店铺范围分别授权，初始化不授予任何租户经营权。
-            extra["sellerScopes"] = []
         if name == "shared-assessment":
             keys = ["subject", "competency"]
             tenant = os.getenv("ASSESSMENT_METADATA_TENANT", "10000")
@@ -364,7 +362,7 @@ def prepare_extended(folder, name):
 
 def initialize_extended(target, extended_services=EXTENDED_SERVICES):
     extended = target / "extended"
-    if "shared-trade" in extended_services:
+    if {"shared-trade", "shared-catalog", "shared-payment"}.intersection(extended_services):
         prepare_trade_tls(target)
         prepare_subscription_tls(target)
     if "shared-fulfillment" in extended_services or "shared-trade" in extended_services:
@@ -439,15 +437,21 @@ def prepare_storage_clients(root):
     host = origin + "/platform-files"
     for name in STORAGE_CLIENTS:
         path = root / (name + ".storage.yaml")
-        if path.exists():
-            continue
         config = {"services": {"base-static": "base-static:10004"}, "data": {"objectStore": {
             "mode": "static", "service": name, "host": host, "s3Presign": {
                 "confirmTemporary": True, "matchPrefixes": [f"static://managed/{name}", host + "/", "http://object-store:9000/platform-files/"]},
         }}}
+        existing = path.exists() or path.is_symlink()
+        if existing and (name != "base-device" or read_local_config(path) != config):
+            continue
+        if name == "base-device":
+            config["extra"] = {"artifactOrigin": "http://object-store:9000"}
         if name == "base-static":
             config["extra"] = {"storage": {"platform": {"bucket": {"publicDir": "public"}}}}
-        write(path, json.dumps(config, indent=2))
+        if existing:
+            replace_config(path, config)
+        else:
+            write(path, json.dumps(config, indent=2))
 
 
 def main():
@@ -514,6 +518,7 @@ def main():
         enable_project_dependencies(target)
     prepare_workflow_tls(target)
     prepare_knowledge_tls(target)
+    prepare_model_tls(target)
     if domain := os.getenv("OIPIVOT_LOCAL_DOMAIN"):
         from domain import configure
         configure(target, domain)

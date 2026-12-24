@@ -37,7 +37,7 @@ S3 使用桶的虚拟主机域名、HTTPS 和匿名可读的公开对象。工�
 [员工站点](../../../docs/tenant-web-site.md)的独立登录入口使用 `<租户标签>-t.<后缀>`。每个站点一个 Web release，放在 `<环境>-web`，上游是同环境的 `<环境>-base` 和 `<环境>-shared`。统一站和平台站无需配置 `staffSite`。
 
 1. 在 Base 设置 `services.tenant.config.extra.siteDomainSuffix`，与站点域名的后缀一致。准备 DNS、HTTPS、原始租户 ID 和实际所属渠道。标签按 [SiteIDLabel](../../../backend/pkg/tenant/site.go) 生成，例如 `Ab_1` 使用 `id-41625f31-t.dev.example.com`。每个 release 只接受一个明确域名。不要把同一域名同时配给 Base 或 Shared 的统一入口、其他 Web release 或兜底路由。
-2. 先完成[交易入站](../shared/README.md#交易入站策略)、[官方店订阅购买](../shared/README.md#官方店订阅购买)和[员工菜单与操作授权](../base/examples/README.md)。建店、经营范围、开店开关和平台套餐可售状态由原管理入口配置。员工独立站只开放[订阅流程所需的具体路径](staff-http.yaml)。
+2. 先完成[交易入站](../shared/README.md#交易入站策略)、[官方店订阅购买](../shared/README.md#官方店订阅购买)和[员工菜单与操作授权](../base/examples/README.md)。建店、经营范围、开店开关和平台套餐可售状态由原管理入口配置。员工独立站的[固定路径](staff-http.yaml)包含订阅、模型管理、智能体广场和项目进展智能体选择。独立站的智能体动态路径只允许已上架 ID 的 GET 名片和 POST 对话。
 3. 从[示例](../examples/staff-web-values.yaml)复制一份环境配置，替换域名、租户、渠道和镜像摘要。构建镜像时须选 `--target tenant-web`。发布流水线已经选用该目标。员工独立站要求 Nginx 模式，使用 `/usr/share/nginx/html-tenant`。旧单入口镜像无此目录，现有 S3 流水线仅发布统一站。
 4. 先执行服务端预演，核对角色和原有规则，再执行升级。以下为 Helm 3 命令，传入完整的站点配置。
 
@@ -48,7 +48,7 @@ helm upgrade --install web-acme deploy/k8s/web -n dev-web -f acme.yaml --reset-v
 
 | 站点配置 | 额外开放范围 |
 | --- | --- |
-| `staffSite.enabled: true` | 员工登录和退出、本人菜单、服务期限和资源包、订阅选购、续期、本人订单及售后 |
+| `staffSite.enabled: true` | 员工登录和退出、本人菜单、服务期限和资源包、订阅选购、续期、本人订单及售后、模型管理、智能体广场和项目进展智能体选择 |
 | `staffSite.seller` | 订阅商品草稿、发布、定价和上下架，销售订单、售后及退款复核 |
 | `staffSite.finance` | 交易收退款查询与财务审核 |
 | `staffSite.passwordChange` | 员工修改密码 |
@@ -83,8 +83,8 @@ helm upgrade --install web-acme-member deploy/k8s/web -n dev-web -f acme-member.
 
 ### 成员路由边界
 
-- [成员服务清单](member-http.yaml)列出可接入的服务和 GET 操作。11 个服务的路径来自 [Shared Portal 清单](../shared/http-routes.yaml)，成员登录和文章操作按 [Docker 成员入口](../../docker/member-web/nginx.conf.template)单独列明。端口取自 [Shared 服务目录](../shared/catalog.yaml)。规则按服务和方法分组，仅允许明确的 GET、POST，保留原 Host，关闭网关自动重试。成员站不接入 Base 控制面、员工 Manage 和支付财务 Portal。
-- 网关清理外部传入的身份与转发头，按站点写入租户和渠道。保留 Authorization、成员当前身份、语言、客户端标识和有效期头，日历本人操作额外保留幂等键。上游重新核验成员账号和当前身份。网关不转发 Cookie，响应移除 Set-Cookie。
+- [成员服务清单](member-http.yaml)列出可接入的服务和 GET 操作。11 个服务的路径来自 [Shared Portal 清单](../shared/http-routes.yaml)，成员登录、智能体广场和文章操作按 [Docker 成员入口](../../docker/member-web/nginx.conf.template)单独列明。端口取自 [Shared 服务目录](../shared/catalog.yaml)。规则按服务和方法分组，仅允许明确的 GET、POST，保留原 Host，关闭网关自动重试。成员站不接入 Base 控制面、员工 Manage 和支付财务 Portal。
+- 网关清理外部传入的身份与转发头，按站点写入租户和渠道。保留 Authorization、成员当前身份、语言、客户端标识和有效期头，日历本人操作额外保留幂等键。智能体名片和对话额外保留 Accept、A2A-Version 与 A2A-Extensions。上游重新核验成员账号和当前身份。网关不转发 Cookie，响应移除 Set-Cookie。
 - 新增路径时同时核对对应后端绑定、Docker 和 Web 测试。源码使用相对符号链接 `shared-http.yaml`、`shared-services.yaml`，请保留相邻 Shared 目录。用 `helm package deploy/k8s/web` 生成独立部署包，Helm 会将两个文件的实际内容写进包。Shared 路径或端口调整后重新打包并升级相应 Web release。
 
 ### 成员站复验与回退

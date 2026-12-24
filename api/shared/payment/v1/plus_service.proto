@@ -10,6 +10,26 @@ option java_multiple_files = true;
 option java_package = "api.shared.payment";
 
 service SharedPaymentManagePlus {
+  // 平台核实支付机构解除关系后办结
+  rpc ConfirmPartnerExit(PartnerExitConfirmation) returns (PartnerMerchant) {
+    option (google.api.http) = {post: "/api/shared/payment/manage/partner/exit" body: "*"};
+  }
+
+  // 平台员工按租户查看已核准的特约商户
+  rpc ListPartnerMerchants(PartnerTarget) returns (PartnerMerchants) {
+    option (google.api.http) = {post: "/api/shared/payment/manage/partner/list" body: "*"};
+  }
+  // 平台员工核准或停用特约商户
+  rpc ApprovePartnerMerchant(PartnerApproval) returns (PartnerMerchant) {
+    option (google.api.http) = {post: "/api/shared/payment/manage/partner/approve" body: "*"};
+  }
+  // 仅由交易服务核验店铺经营权后调用
+  rpc GetShopCollection(CollectionShop) returns (ShopCollectionView);
+  // [内网 gRPC] 仅交易服务按卖方店铺、订单币种和金额获取可用方式
+  rpc ListShopPaymentMethods(ShopPaymentMethodsRequest) returns (ShopPaymentMethodsReply);
+  // 绑定店铺或变更指定支付方式收款开关
+  rpc SetShopCollection(CollectionBinding) returns (ShopCollectionView);
+
   // [内网 gRPC] 按原交易尝试建单或恢复当前有效的付款码
   rpc CreateTradePayment(CreateTradePaymentRequest) returns (CreateTradePaymentReply);
   // [内网 gRPC] 按原交易尝试查询主库资金事实

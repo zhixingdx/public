@@ -87,7 +87,6 @@ message ConfigID {
 message ConfigControlRequest {
   string executionMode = 1 [(buf.validate.field).string = {
     in: [
-      "model_direct",
       "external_agent",
       "agent"
     ]
@@ -507,30 +506,6 @@ message AccessTokenReply {
   repeated string scopes = 9;
 }
 
-message SetTenantSettingRequest {
-  string defaultModelSource = 1 [(buf.validate.field).string = {
-    in: [
-      "",
-      "owned",
-      "public"
-    ]
-  }];
-  string defaultModelID = 2 [(buf.validate.field).string = {max_bytes: 191}];
-  reserved 3;
-  reserved "defaultShareID";
-}
-
-message TenantSettingReply {
-  string defaultModelSource = 1;
-  string defaultModelID = 2;
-  reserved 3;
-  reserved "defaultShareID";
-  string versionID = 4;
-  string title = 5;
-  string kind = 6;
-  bool effective = 7;
-}
-
 message TranslateTextRequest {
   string sourceLanguage = 1 [(buf.validate.field).string = {max_len: 32}];
   string targetLanguage = 2 [(buf.validate.field).string = {
@@ -553,7 +528,10 @@ message TranslateTextRequest {
       }
     }
   }];
-  string modelID = 4 [(buf.validate.field).string = {max_bytes: 191}];
+  reserved 4;
+  reserved "modelID";
+  string deploymentVersionID = 6 [(buf.validate.field).string.max_bytes = 15];
+  string commandID = 7 [(buf.validate.field).string = {min_bytes:16,max_bytes:63}];
   reserved 5;
   reserved "shareID";
 }
@@ -800,10 +778,10 @@ message AgentDebugTurnReport {
   string state = 11;
   int64 firstTokenLatencyMs = 12;
   int64 latencyMs = 13;
-  int64 inputTokens = 14;
-  int64 outputTokens = 15;
-  int64 totalTokens = 16;
-  bool usageKnown = 17;
+  optional int64 inputTokens = 14;
+  optional int64 outputTokens = 15;
+  optional int64 totalTokens = 16;
+  optional bool usageKnown = 17;
   string errorCode = 18;
   string createdAt = 19;
 }
@@ -1254,10 +1232,15 @@ message MyAgentDetail {
   string placeholder = 8;
   repeated string suggestedQuestions = 9;
   string executionMode = 10;
-  string modelID = 11;
+  reserved 11;
+  reserved "modelID";
+  string deploymentVersionID = 24 [(buf.validate.field).string.max_bytes = 15];
+  repeated string allowedSources = 25 [(buf.validate.field).repeated = {max_items:2,unique:true,items:{string:{in:["TENANT","PLATFORM"]}}}];
+  repeated string requiredFeatures = 26 [(buf.validate.field).repeated = {max_items:16,unique:true,items:{string:{min_bytes:1,max_bytes:63}}}];
   reserved 12;
   reserved "shareID";
-  string configVersionID = 13;
+  reserved 13;
+  reserved "configVersionID";
   string instruction = 14;
   string agentsMD = 15;
   bool enableA2UI = 16;
@@ -1295,10 +1278,15 @@ message SaveMyAgentRequest {
       "agent"
     ]
   }];
-  string modelID = 11 [(buf.validate.field).string = {max_bytes: 191}];
+  reserved 11;
+  reserved "modelID";
+  string deploymentVersionID = 24 [(buf.validate.field).string.max_bytes = 15];
+  repeated string allowedSources = 25 [(buf.validate.field).repeated = {max_items:2,unique:true,items:{string:{in:["TENANT","PLATFORM"]}}}];
+  repeated string requiredFeatures = 26 [(buf.validate.field).repeated = {max_items:16,unique:true,items:{string:{min_bytes:1,max_bytes:63}}}];
   reserved 12;
   reserved "shareID";
-  string configVersionID = 13 [(buf.validate.field).string = {max_bytes: 191}];
+  reserved 13;
+  reserved "configVersionID";
   string instruction = 14 [(buf.validate.field).string = {
     max_len: 65536
     max_bytes: 262144
@@ -1788,8 +1776,20 @@ message BoundAgentKey {
   string assetTenantID = 1;
   string agentID = 2;
   bool acrossTenants = 3;
+  string consumerTenantID = 4;
+  string action = 5;
+  string grantID = 6;
+  int64 grantRevision = 7;
+  string agentVersionID = 8;
+  repeated string allowedSources = 9;
 }
-message BoundAgentState { string versionID = 1; }
+message BoundAgentState {
+  string versionID = 1;
+  string assetTenantID = 2;
+  string agentID = 3;
+  int64 grantRevision = 4;
+  repeated string allowedSources = 5;
+}
 message BoundPassage { string documentID = 1; string content = 2; }
 // 每轮由业务服务核实当前访问范围。空文档列表表示无检索权限。
 message BoundTurn {
@@ -1804,5 +1804,50 @@ message BoundTurn {
   repeated string documentIDs = 9;
   repeated BoundPassage passages = 10;
   string authorizationRevision = 11;
+  string identityCode = 12;
 }
-message BoundAnswer { string conversationID = 1; string text = 2; }
+message BoundAnswer {
+  string conversationID = 1;
+  string text = 2;
+  BoundAgentState agent = 3;
+  string callID = 4;
+  string source = 5;
+  string metering = 6;
+}
+
+message AgentGrantItem {
+  string id = 1 [(buf.validate.field).string.max_bytes = 15];
+  string agentID = 2 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string agentVersionID = 3 [(buf.validate.field).string = {min_bytes:1,max_bytes:15}];
+  string consumerTenantID = 4 [(buf.validate.field).string = {min_bytes:1,max_bytes:63}];
+  string realm = 5 [(buf.validate.field).string.max_bytes = 63];
+  repeated string allowedSources = 6 [(buf.validate.field).repeated = {max_items:2,unique:true,items:{string:{in:["TENANT","PLATFORM"]}}}];
+  bool enabled = 7;
+  int64 expiresAt = 8 [(buf.validate.field).int64.gte = 0];
+  int64 revision = 9 [(buf.validate.field).int64.gte = 0];
+}
+message ListAgentGrantsRequest {
+  string agentID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string after = 2 [(buf.validate.field).string.max_bytes = 15];
+  int32 limit = 3 [(buf.validate.field).int32 = {gte:0,lte:100}];
+}
+message ListAgentGrantsReply {
+  repeated AgentGrantItem data = 1;
+  string next = 2;
+}
+message ListBoundAgentsRequest {
+  string tenantID = 1 [(buf.validate.field).string = {min_bytes:1,max_bytes:63}];
+  string action = 2 [(buf.validate.field).string.const = "draftProgress"];
+  string after = 3 [(buf.validate.field).string.max_bytes = 15];
+}
+message BoundAgentOption {
+  string grantID = 1;
+  int64 grantRevision = 2;
+  string agentVersionID = 3;
+  string title = 4;
+  repeated string allowedSources = 5;
+}
+message ListBoundAgentsReply {
+  repeated BoundAgentOption data = 1;
+  string next = 2;
+}

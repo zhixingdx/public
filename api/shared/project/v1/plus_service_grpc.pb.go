@@ -27,6 +27,7 @@ const (
 	SharedProjectManagePlus_ResolveProjectDuty_FullMethodName         = "/api.shared.project.SharedProjectManagePlus/ResolveProjectDuty"
 	SharedProjectManagePlus_CheckClosure_FullMethodName               = "/api.shared.project.SharedProjectManagePlus/CheckClosure"
 	SharedProjectManagePlus_Capabilities_FullMethodName               = "/api.shared.project.SharedProjectManagePlus/Capabilities"
+	SharedProjectManagePlus_ListProgressAgents_FullMethodName         = "/api.shared.project.SharedProjectManagePlus/ListProgressAgents"
 	SharedProjectManagePlus_ReadTenantSetting_FullMethodName          = "/api.shared.project.SharedProjectManagePlus/ReadTenantSetting"
 	SharedProjectManagePlus_UpdateTenantSetting_FullMethodName        = "/api.shared.project.SharedProjectManagePlus/UpdateTenantSetting"
 	SharedProjectManagePlus_AppointReplacement_FullMethodName         = "/api.shared.project.SharedProjectManagePlus/AppointReplacement"
@@ -118,6 +119,8 @@ type SharedProjectManagePlusClient interface {
 	CheckClosure(ctx context.Context, in *ProjectQuery, opts ...grpc.CallOption) (*ProjectView, error)
 	// [免权限] 获取当前可用能力
 	Capabilities(ctx context.Context, in *ProjectQuery, opts ...grpc.CallOption) (*SettingView, error)
+	// 查询本单位与当前渠道获准的官方进展起草智能体
+	ListProgressAgents(ctx context.Context, in *ProjectQuery, opts ...grpc.CallOption) (*ListProgressAgentsReply, error)
 	// 读取本单位项目设置
 	ReadTenantSetting(ctx context.Context, in *ProjectQuery, opts ...grpc.CallOption) (*SettingView, error)
 	// 更新本单位项目设置
@@ -340,6 +343,16 @@ func (c *sharedProjectManagePlusClient) Capabilities(ctx context.Context, in *Pr
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SettingView)
 	err := c.cc.Invoke(ctx, SharedProjectManagePlus_Capabilities_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedProjectManagePlusClient) ListProgressAgents(ctx context.Context, in *ProjectQuery, opts ...grpc.CallOption) (*ListProgressAgentsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListProgressAgentsReply)
+	err := c.cc.Invoke(ctx, SharedProjectManagePlus_ListProgressAgents_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1056,6 +1069,8 @@ type SharedProjectManagePlusServer interface {
 	CheckClosure(context.Context, *ProjectQuery) (*ProjectView, error)
 	// [免权限] 获取当前可用能力
 	Capabilities(context.Context, *ProjectQuery) (*SettingView, error)
+	// 查询本单位与当前渠道获准的官方进展起草智能体
+	ListProgressAgents(context.Context, *ProjectQuery) (*ListProgressAgentsReply, error)
 	// 读取本单位项目设置
 	ReadTenantSetting(context.Context, *ProjectQuery) (*SettingView, error)
 	// 更新本单位项目设置
@@ -1227,6 +1242,9 @@ func (UnimplementedSharedProjectManagePlusServer) CheckClosure(context.Context, 
 }
 func (UnimplementedSharedProjectManagePlusServer) Capabilities(context.Context, *ProjectQuery) (*SettingView, error) {
 	return nil, status.Error(codes.Unimplemented, "method Capabilities not implemented")
+}
+func (UnimplementedSharedProjectManagePlusServer) ListProgressAgents(context.Context, *ProjectQuery) (*ListProgressAgentsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListProgressAgents not implemented")
 }
 func (UnimplementedSharedProjectManagePlusServer) ReadTenantSetting(context.Context, *ProjectQuery) (*SettingView, error) {
 	return nil, status.Error(codes.Unimplemented, "method ReadTenantSetting not implemented")
@@ -1597,6 +1615,24 @@ func _SharedProjectManagePlus_Capabilities_Handler(srv interface{}, ctx context.
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedProjectManagePlusServer).Capabilities(ctx, req.(*ProjectQuery))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedProjectManagePlus_ListProgressAgents_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ProjectQuery)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedProjectManagePlusServer).ListProgressAgents(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedProjectManagePlus_ListProgressAgents_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedProjectManagePlusServer).ListProgressAgents(ctx, req.(*ProjectQuery))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2881,6 +2917,10 @@ var SharedProjectManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Capabilities",
 			Handler:    _SharedProjectManagePlus_Capabilities_Handler,
+		},
+		{
+			MethodName: "ListProgressAgents",
+			Handler:    _SharedProjectManagePlus_ListProgressAgents_Handler,
 		},
 		{
 			MethodName: "ReadTenantSetting",

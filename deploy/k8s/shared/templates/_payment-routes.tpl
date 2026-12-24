@@ -65,6 +65,21 @@ end` (join "," $entries) $app -}}
 {{- $_ := set $rule "enabled" true -}}
 {{- end -}}
 {{- $rules = append $rules $rule -}}
+{{- if eq $role "callback" -}}
+{{/* 授权回跳仅开放独立 GET。保留查询串供支付服务验证，网关访问日志只记录 $uri。 */}}
+{{- $redirect := deepCopy $rule -}}
+{{- $_ := set $redirect "id" "shared-payment-alipay-authorize" -}}
+{{- if $rule.enabled -}}
+{{- $path := printf "/api/shared/payment/callback/%s" (required "缺少支付宝授权路径" $.roles.callback.authorize) -}}
+{{- $_ := set $redirect.value "uris" (list $path) -}}
+{{- $_ := set $redirect.value "methods" (list "GET") -}}
+{{/* 网关全局安全模板会重写 Referrer-Policy。授权回跳禁止缓存，也不能将含授权码的 URL 作为来源传给同源页面。 */}}
+{{- $privacy := dict "Referrer-Policy" "no-referrer" "Cache-Control" "no-store" -}}
+{{- $_ := set $redirect.value.plugins "response-rewrite" (dict "headers" (dict "set" $privacy)) -}}
+{{- $_ := set $redirect.value "vars" (list (list "scheme" "==" "https") (list "request_uri" "~~" (printf "^%s[?][^#\\s]{1,4096}$" $path))) -}}
+{{- end -}}
+{{- $rules = append $rules $redirect -}}
+{{- end -}}
 {{- end -}}
 {{- toJson $rules -}}
 {{- end -}}

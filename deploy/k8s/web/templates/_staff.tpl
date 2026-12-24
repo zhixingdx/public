@@ -5,6 +5,9 @@ return function()
   if err then return ngx.exit(400) end
   local app = headers["x-md-global-app"]
   local keep = {["host"]=true,["content-type"]=true,["content-length"]=true,["authorization"]=true,["x-tenant-validity"]=true,["user-agent"]=true,["x-md-global-client-id"]=true,["x-md-global-language"]=true,["accept-language"]=true}
+  if ngx.var.uri:find("/agentPublication/", 1, true) then
+    keep["accept"], keep["a2a-version"], keep["a2a-extensions"] = true, true, true
+  end
   for name in pairs(headers) do
     if not keep[string.lower(name)] then ngx.req.clear_header(name) end
   end
@@ -35,6 +38,10 @@ end
   {{- $id := printf "staff-%s" (trunc 26 (sha256sum (printf "%s/%s" $.root.Release.Name $group))) -}}
   {{- range $old, $_ := $.previous -}}
     {{- if and (ne $old $.root.Release.Name) (hasSuffix (printf "-%s" $group) $old) }}{{ $id = $old }}{{ end -}}
+  {{- end -}}
+  {{- if eq $group "shared-ai-post" -}}
+    {{- $routes := include "web.publicationRoutes" (dict "root" $.root "listener" $listener "port" $spec.port "plugins" $plugins) | fromJsonArray -}}
+    {{- $rules = concat $rules $routes -}}
   {{- end -}}
   {{- $args := dict "root" $.root "id" $id "tier" $tier "service" $service "listener" $listener "method" $method "paths" $paths "port" $spec.port "plugins" $plugins -}}
   {{- $rules = append $rules (include "web.siteRule" $args | fromJson) -}}

@@ -136,7 +136,7 @@ message BoundExecutionUsage {
   optional int64 outputTokens = 3;
   optional int64 totalTokens = 4;
   optional int64 latencyMs = 5;
-  optional string usageRecordID = 6; // 可按 taskID=runID 关联计量流水，独立于命令去重。
+  optional string usageRecordID = 6; // 平台模型服务的权威用量引用，独立于命令去重。
   BoundExecutionBillingState billingState = 7; // 任务失败不代表没有费用。
   optional int64 costMicros = 8; // 已获权且已知金额时与币种成对返回，非负，单位为币种的百万分之一。
   optional string currency = 9; // 三位大写币种代码，未知费用不填零。

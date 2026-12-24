@@ -24,8 +24,7 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SharedPaymentPortal_Health_FullMethodName         = "/api.shared.payment.SharedPaymentPortal/Health"
-	SharedPaymentPortal_RestoreChannel_FullMethodName = "/api.shared.payment.SharedPaymentPortal/RestoreChannel"
+	SharedPaymentPortal_Health_FullMethodName = "/api.shared.payment.SharedPaymentPortal/Health"
 )
 
 // SharedPaymentPortalClient is the client API for SharedPaymentPortal service.
@@ -34,8 +33,6 @@ const (
 type SharedPaymentPortalClient interface {
 	// [免鉴权] 健康检查 Health
 	Health(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
-	// 恢复支付渠道归档
-	RestoreChannel(ctx context.Context, in *RestoreChannelPortalRequest, opts ...grpc.CallOption) (*ChannelPortalDetailReply, error)
 }
 
 type sharedPaymentPortalClient struct {
@@ -56,24 +53,12 @@ func (c *sharedPaymentPortalClient) Health(ctx context.Context, in *emptypb.Empt
 	return out, nil
 }
 
-func (c *sharedPaymentPortalClient) RestoreChannel(ctx context.Context, in *RestoreChannelPortalRequest, opts ...grpc.CallOption) (*ChannelPortalDetailReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ChannelPortalDetailReply)
-	err := c.cc.Invoke(ctx, SharedPaymentPortal_RestoreChannel_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 // SharedPaymentPortalServer is the server API for SharedPaymentPortal service.
 // All implementations must embed UnimplementedSharedPaymentPortalServer
 // for forward compatibility.
 type SharedPaymentPortalServer interface {
 	// [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
-	// 恢复支付渠道归档
-	RestoreChannel(context.Context, *RestoreChannelPortalRequest) (*ChannelPortalDetailReply, error)
 	mustEmbedUnimplementedSharedPaymentPortalServer()
 }
 
@@ -86,9 +71,6 @@ type UnimplementedSharedPaymentPortalServer struct{}
 
 func (UnimplementedSharedPaymentPortalServer) Health(context.Context, *emptypb.Empty) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method Health not implemented")
-}
-func (UnimplementedSharedPaymentPortalServer) RestoreChannel(context.Context, *RestoreChannelPortalRequest) (*ChannelPortalDetailReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method RestoreChannel not implemented")
 }
 func (UnimplementedSharedPaymentPortalServer) mustEmbedUnimplementedSharedPaymentPortalServer() {}
 func (UnimplementedSharedPaymentPortalServer) testEmbeddedByValue()                             {}
@@ -129,24 +111,6 @@ func _SharedPaymentPortal_Health_Handler(srv interface{}, ctx context.Context, d
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedPaymentPortal_RestoreChannel_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RestoreChannelPortalRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedPaymentPortalServer).RestoreChannel(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedPaymentPortal_RestoreChannel_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedPaymentPortalServer).RestoreChannel(ctx, req.(*RestoreChannelPortalRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 // SharedPaymentPortal_ServiceDesc is the grpc.ServiceDesc for SharedPaymentPortal service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -157,10 +121,6 @@ var SharedPaymentPortal_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Health",
 			Handler:    _SharedPaymentPortal_Health_Handler,
-		},
-		{
-			MethodName: "RestoreChannel",
-			Handler:    _SharedPaymentPortal_RestoreChannel_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

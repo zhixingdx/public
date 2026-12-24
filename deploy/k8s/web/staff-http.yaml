@@ -15,7 +15,34 @@ base-subscription-get:
   paths: [term/current]
 base-subscription-post:
   port: 12011
-  paths: [term/resourcePacks]
+  paths: [term/resourcePacks, credits/balance]
+base-model-post:
+  port: 12021
+  paths:
+    - connection/check
+    - connection/remove
+    - connection/restore
+    - connection/rotateCredential
+    - deployment/test
+    - options/list
+    - resource/activate
+    - resource/disable
+    - resource/enable
+    - resource/get
+    - resource/list
+    - resource/publish
+    - resource/saveDraft
+    - route/activate
+    - route/preview
+    - route/publish
+    - usage/detail
+    - usage/list
+shared-ai-post:
+  port: 11105
+  paths: [plaza/my/list, plaza/my/detail, conversation/my/list, message/my/list, listAgentGrants, upsertAgentGrant, translation/translate]
+shared-project-post:
+  port: 11115
+  paths: [project/listProgressAgents]
 shared-trade-post:
   port: 11117
   paths:

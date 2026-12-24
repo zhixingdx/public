@@ -8,7 +8,6 @@ package payment
 
 import (
 	context "context"
-	v1 "github.com/zhixingdx/public/api/apicommon/v1"
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
@@ -20,34 +19,57 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SharedPaymentPortalPlus_ListMyOrders_FullMethodName          = "/api.shared.payment.SharedPaymentPortalPlus/ListMyOrders"
-	SharedPaymentPortalPlus_ReadMyOrder_FullMethodName           = "/api.shared.payment.SharedPaymentPortalPlus/ReadMyOrder"
-	SharedPaymentPortalPlus_RequestMyRefund_FullMethodName       = "/api.shared.payment.SharedPaymentPortalPlus/RequestMyRefund"
-	SharedPaymentPortalPlus_ListMyRefunds_FullMethodName         = "/api.shared.payment.SharedPaymentPortalPlus/ListMyRefunds"
-	SharedPaymentPortalPlus_ListMySubscriptions_FullMethodName   = "/api.shared.payment.SharedPaymentPortalPlus/ListMySubscriptions"
-	SharedPaymentPortalPlus_CancelMySubscription_FullMethodName  = "/api.shared.payment.SharedPaymentPortalPlus/CancelMySubscription"
-	SharedPaymentPortalPlus_SetMyAutoRenew_FullMethodName        = "/api.shared.payment.SharedPaymentPortalPlus/SetMyAutoRenew"
-	SharedPaymentPortalPlus_FinanceOrders_FullMethodName         = "/api.shared.payment.SharedPaymentPortalPlus/FinanceOrders"
-	SharedPaymentPortalPlus_FinanceRefunds_FullMethodName        = "/api.shared.payment.SharedPaymentPortalPlus/FinanceRefunds"
-	SharedPaymentPortalPlus_FinanceSubscriptions_FullMethodName  = "/api.shared.payment.SharedPaymentPortalPlus/FinanceSubscriptions"
-	SharedPaymentPortalPlus_ReviewRefund_FullMethodName          = "/api.shared.payment.SharedPaymentPortalPlus/ReviewRefund"
-	SharedPaymentPortalPlus_ReconcileRefund_FullMethodName       = "/api.shared.payment.SharedPaymentPortalPlus/ReconcileRefund"
-	SharedPaymentPortalPlus_OrderStats_FullMethodName            = "/api.shared.payment.SharedPaymentPortalPlus/OrderStats"
-	SharedPaymentPortalPlus_ListChannels_FullMethodName          = "/api.shared.payment.SharedPaymentPortalPlus/ListChannels"
-	SharedPaymentPortalPlus_SaveChannel_FullMethodName           = "/api.shared.payment.SharedPaymentPortalPlus/SaveChannel"
-	SharedPaymentPortalPlus_SetChannelEnabled_FullMethodName     = "/api.shared.payment.SharedPaymentPortalPlus/SetChannelEnabled"
-	SharedPaymentPortalPlus_DeleteChannel_FullMethodName         = "/api.shared.payment.SharedPaymentPortalPlus/DeleteChannel"
-	SharedPaymentPortalPlus_ListTradePayments_FullMethodName     = "/api.shared.payment.SharedPaymentPortalPlus/ListTradePayments"
-	SharedPaymentPortalPlus_ListTradeRefunds_FullMethodName      = "/api.shared.payment.SharedPaymentPortalPlus/ListTradeRefunds"
-	SharedPaymentPortalPlus_ReviewTradeRefund_FullMethodName     = "/api.shared.payment.SharedPaymentPortalPlus/ReviewTradeRefund"
-	SharedPaymentPortalPlus_ListTradeDifferences_FullMethodName  = "/api.shared.payment.SharedPaymentPortalPlus/ListTradeDifferences"
-	SharedPaymentPortalPlus_ReviewTradeDifference_FullMethodName = "/api.shared.payment.SharedPaymentPortalPlus/ReviewTradeDifference"
+	SharedPaymentPortalPlus_StartAlipayAuthorization_FullMethodName   = "/api.shared.payment.SharedPaymentPortalPlus/StartAlipayAuthorization"
+	SharedPaymentPortalPlus_RefreshAlipayAuthorization_FullMethodName = "/api.shared.payment.SharedPaymentPortalPlus/RefreshAlipayAuthorization"
+	SharedPaymentPortalPlus_GetMerchantGrant_FullMethodName           = "/api.shared.payment.SharedPaymentPortalPlus/GetMerchantGrant"
+	SharedPaymentPortalPlus_SetMerchantGrant_FullMethodName           = "/api.shared.payment.SharedPaymentPortalPlus/SetMerchantGrant"
+	SharedPaymentPortalPlus_ListMyPartners_FullMethodName             = "/api.shared.payment.SharedPaymentPortalPlus/ListMyPartners"
+	SharedPaymentPortalPlus_UploadPartnerImage_FullMethodName         = "/api.shared.payment.SharedPaymentPortalPlus/UploadPartnerImage"
+	SharedPaymentPortalPlus_SubmitPartnerApplication_FullMethodName   = "/api.shared.payment.SharedPaymentPortalPlus/SubmitPartnerApplication"
+	SharedPaymentPortalPlus_RefreshPartnerApplication_FullMethodName  = "/api.shared.payment.SharedPaymentPortalPlus/RefreshPartnerApplication"
+	SharedPaymentPortalPlus_RequestPartnerExit_FullMethodName         = "/api.shared.payment.SharedPaymentPortalPlus/RequestPartnerExit"
+	SharedPaymentPortalPlus_ListMyOrders_FullMethodName               = "/api.shared.payment.SharedPaymentPortalPlus/ListMyOrders"
+	SharedPaymentPortalPlus_ReadMyOrder_FullMethodName                = "/api.shared.payment.SharedPaymentPortalPlus/ReadMyOrder"
+	SharedPaymentPortalPlus_RequestMyRefund_FullMethodName            = "/api.shared.payment.SharedPaymentPortalPlus/RequestMyRefund"
+	SharedPaymentPortalPlus_ListMyRefunds_FullMethodName              = "/api.shared.payment.SharedPaymentPortalPlus/ListMyRefunds"
+	SharedPaymentPortalPlus_ListMySubscriptions_FullMethodName        = "/api.shared.payment.SharedPaymentPortalPlus/ListMySubscriptions"
+	SharedPaymentPortalPlus_CancelMySubscription_FullMethodName       = "/api.shared.payment.SharedPaymentPortalPlus/CancelMySubscription"
+	SharedPaymentPortalPlus_SetMyAutoRenew_FullMethodName             = "/api.shared.payment.SharedPaymentPortalPlus/SetMyAutoRenew"
+	SharedPaymentPortalPlus_FinanceOrders_FullMethodName              = "/api.shared.payment.SharedPaymentPortalPlus/FinanceOrders"
+	SharedPaymentPortalPlus_FinanceRefunds_FullMethodName             = "/api.shared.payment.SharedPaymentPortalPlus/FinanceRefunds"
+	SharedPaymentPortalPlus_FinanceSubscriptions_FullMethodName       = "/api.shared.payment.SharedPaymentPortalPlus/FinanceSubscriptions"
+	SharedPaymentPortalPlus_ReviewRefund_FullMethodName               = "/api.shared.payment.SharedPaymentPortalPlus/ReviewRefund"
+	SharedPaymentPortalPlus_ReconcileRefund_FullMethodName            = "/api.shared.payment.SharedPaymentPortalPlus/ReconcileRefund"
+	SharedPaymentPortalPlus_OrderStats_FullMethodName                 = "/api.shared.payment.SharedPaymentPortalPlus/OrderStats"
+	SharedPaymentPortalPlus_ListTradePayments_FullMethodName          = "/api.shared.payment.SharedPaymentPortalPlus/ListTradePayments"
+	SharedPaymentPortalPlus_ListTradeRefunds_FullMethodName           = "/api.shared.payment.SharedPaymentPortalPlus/ListTradeRefunds"
+	SharedPaymentPortalPlus_ReviewTradeRefund_FullMethodName          = "/api.shared.payment.SharedPaymentPortalPlus/ReviewTradeRefund"
+	SharedPaymentPortalPlus_ListTradeDifferences_FullMethodName       = "/api.shared.payment.SharedPaymentPortalPlus/ListTradeDifferences"
+	SharedPaymentPortalPlus_ReviewTradeDifference_FullMethodName      = "/api.shared.payment.SharedPaymentPortalPlus/ReviewTradeDifference"
 )
 
 // SharedPaymentPortalPlusClient is the client API for SharedPaymentPortalPlus service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedPaymentPortalPlusClient interface {
+	// 为本单位签发支付宝商家授权邀请
+	StartAlipayAuthorization(ctx context.Context, in *PartnerListRequest, opts ...grpc.CallOption) (*PartnerProgress, error)
+	// 核验本单位支付宝授权状态
+	RefreshAlipayAuthorization(ctx context.Context, in *PartnerApplicationKey, opts ...grpc.CallOption) (*PartnerProgress, error)
+	// 查看本单位商户总账授权
+	GetMerchantGrant(ctx context.Context, in *MerchantGrantKey, opts ...grpc.CallOption) (*MerchantGrantInput, error)
+	// 授予或撤销本单位商户总账动作
+	SetMerchantGrant(ctx context.Context, in *MerchantGrantInput, opts ...grpc.CallOption) (*MerchantGrantInput, error)
+	// 查看本单位商户签约及解约进度
+	ListMyPartners(ctx context.Context, in *PartnerListRequest, opts ...grpc.CallOption) (*PartnerMerchants, error)
+	// 转传企业进件材料
+	UploadPartnerImage(ctx context.Context, in *PartnerImage, opts ...grpc.CallOption) (*PartnerImageRef, error)
+	// 提交或补充企业进件申请
+	SubmitPartnerApplication(ctx context.Context, in *EnterpriseApplication, opts ...grpc.CallOption) (*PartnerProgress, error)
+	// 获取微信审核结果和超管签约链接
+	RefreshPartnerApplication(ctx context.Context, in *PartnerApplicationKey, opts ...grpc.CallOption) (*PartnerProgress, error)
+	// 申请解约并停止全部绑定店铺的新收款
+	RequestPartnerExit(ctx context.Context, in *PartnerExit, opts ...grpc.CallOption) (*PartnerMerchant, error)
 	// 查询本人订单列表
 	ListMyOrders(ctx context.Context, in *Page, opts ...grpc.CallOption) (*OrderPage, error)
 	// 读取本人订单详情
@@ -74,14 +96,6 @@ type SharedPaymentPortalPlusClient interface {
 	ReconcileRefund(ctx context.Context, in *Key, opts ...grpc.CallOption) (*RefundView, error)
 	// 财务按币种统计收支与有效订阅
 	OrderStats(ctx context.Context, in *StatsWindow, opts ...grpc.CallOption) (*StatsReply, error)
-	// 查看本租户支付渠道列表
-	ListChannels(ctx context.Context, in *Page, opts ...grpc.CallOption) (*ChannelPage, error)
-	// 新增或轮换本租户支付渠道配置
-	SaveChannel(ctx context.Context, in *ChannelInput, opts ...grpc.CallOption) (*ChannelView, error)
-	// 启停本租户支付渠道
-	SetChannelEnabled(ctx context.Context, in *ChannelSwitch, opts ...grpc.CallOption) (*ChannelView, error)
-	// 归档删除无订单引用的停用渠道
-	DeleteChannel(ctx context.Context, in *Key, opts ...grpc.CallOption) (*v1.Bool, error)
 	// 按员工获权店铺查询托管支付
 	ListTradePayments(ctx context.Context, in *ListTradePaymentsRequest, opts ...grpc.CallOption) (*TradePaymentsPage, error)
 	// 查询本店退款及待审核明细
@@ -100,6 +114,96 @@ type sharedPaymentPortalPlusClient struct {
 
 func NewSharedPaymentPortalPlusClient(cc grpc.ClientConnInterface) SharedPaymentPortalPlusClient {
 	return &sharedPaymentPortalPlusClient{cc}
+}
+
+func (c *sharedPaymentPortalPlusClient) StartAlipayAuthorization(ctx context.Context, in *PartnerListRequest, opts ...grpc.CallOption) (*PartnerProgress, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PartnerProgress)
+	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_StartAlipayAuthorization_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPaymentPortalPlusClient) RefreshAlipayAuthorization(ctx context.Context, in *PartnerApplicationKey, opts ...grpc.CallOption) (*PartnerProgress, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PartnerProgress)
+	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_RefreshAlipayAuthorization_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPaymentPortalPlusClient) GetMerchantGrant(ctx context.Context, in *MerchantGrantKey, opts ...grpc.CallOption) (*MerchantGrantInput, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MerchantGrantInput)
+	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_GetMerchantGrant_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPaymentPortalPlusClient) SetMerchantGrant(ctx context.Context, in *MerchantGrantInput, opts ...grpc.CallOption) (*MerchantGrantInput, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MerchantGrantInput)
+	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_SetMerchantGrant_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPaymentPortalPlusClient) ListMyPartners(ctx context.Context, in *PartnerListRequest, opts ...grpc.CallOption) (*PartnerMerchants, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PartnerMerchants)
+	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_ListMyPartners_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPaymentPortalPlusClient) UploadPartnerImage(ctx context.Context, in *PartnerImage, opts ...grpc.CallOption) (*PartnerImageRef, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PartnerImageRef)
+	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_UploadPartnerImage_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPaymentPortalPlusClient) SubmitPartnerApplication(ctx context.Context, in *EnterpriseApplication, opts ...grpc.CallOption) (*PartnerProgress, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PartnerProgress)
+	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_SubmitPartnerApplication_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPaymentPortalPlusClient) RefreshPartnerApplication(ctx context.Context, in *PartnerApplicationKey, opts ...grpc.CallOption) (*PartnerProgress, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PartnerProgress)
+	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_RefreshPartnerApplication_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedPaymentPortalPlusClient) RequestPartnerExit(ctx context.Context, in *PartnerExit, opts ...grpc.CallOption) (*PartnerMerchant, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PartnerMerchant)
+	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_RequestPartnerExit_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *sharedPaymentPortalPlusClient) ListMyOrders(ctx context.Context, in *Page, opts ...grpc.CallOption) (*OrderPage, error) {
@@ -232,46 +336,6 @@ func (c *sharedPaymentPortalPlusClient) OrderStats(ctx context.Context, in *Stat
 	return out, nil
 }
 
-func (c *sharedPaymentPortalPlusClient) ListChannels(ctx context.Context, in *Page, opts ...grpc.CallOption) (*ChannelPage, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ChannelPage)
-	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_ListChannels_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedPaymentPortalPlusClient) SaveChannel(ctx context.Context, in *ChannelInput, opts ...grpc.CallOption) (*ChannelView, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ChannelView)
-	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_SaveChannel_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedPaymentPortalPlusClient) SetChannelEnabled(ctx context.Context, in *ChannelSwitch, opts ...grpc.CallOption) (*ChannelView, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ChannelView)
-	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_SetChannelEnabled_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedPaymentPortalPlusClient) DeleteChannel(ctx context.Context, in *Key, opts ...grpc.CallOption) (*v1.Bool, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
-	err := c.cc.Invoke(ctx, SharedPaymentPortalPlus_DeleteChannel_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *sharedPaymentPortalPlusClient) ListTradePayments(ctx context.Context, in *ListTradePaymentsRequest, opts ...grpc.CallOption) (*TradePaymentsPage, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(TradePaymentsPage)
@@ -326,6 +390,24 @@ func (c *sharedPaymentPortalPlusClient) ReviewTradeDifference(ctx context.Contex
 // All implementations must embed UnimplementedSharedPaymentPortalPlusServer
 // for forward compatibility.
 type SharedPaymentPortalPlusServer interface {
+	// 为本单位签发支付宝商家授权邀请
+	StartAlipayAuthorization(context.Context, *PartnerListRequest) (*PartnerProgress, error)
+	// 核验本单位支付宝授权状态
+	RefreshAlipayAuthorization(context.Context, *PartnerApplicationKey) (*PartnerProgress, error)
+	// 查看本单位商户总账授权
+	GetMerchantGrant(context.Context, *MerchantGrantKey) (*MerchantGrantInput, error)
+	// 授予或撤销本单位商户总账动作
+	SetMerchantGrant(context.Context, *MerchantGrantInput) (*MerchantGrantInput, error)
+	// 查看本单位商户签约及解约进度
+	ListMyPartners(context.Context, *PartnerListRequest) (*PartnerMerchants, error)
+	// 转传企业进件材料
+	UploadPartnerImage(context.Context, *PartnerImage) (*PartnerImageRef, error)
+	// 提交或补充企业进件申请
+	SubmitPartnerApplication(context.Context, *EnterpriseApplication) (*PartnerProgress, error)
+	// 获取微信审核结果和超管签约链接
+	RefreshPartnerApplication(context.Context, *PartnerApplicationKey) (*PartnerProgress, error)
+	// 申请解约并停止全部绑定店铺的新收款
+	RequestPartnerExit(context.Context, *PartnerExit) (*PartnerMerchant, error)
 	// 查询本人订单列表
 	ListMyOrders(context.Context, *Page) (*OrderPage, error)
 	// 读取本人订单详情
@@ -352,14 +434,6 @@ type SharedPaymentPortalPlusServer interface {
 	ReconcileRefund(context.Context, *Key) (*RefundView, error)
 	// 财务按币种统计收支与有效订阅
 	OrderStats(context.Context, *StatsWindow) (*StatsReply, error)
-	// 查看本租户支付渠道列表
-	ListChannels(context.Context, *Page) (*ChannelPage, error)
-	// 新增或轮换本租户支付渠道配置
-	SaveChannel(context.Context, *ChannelInput) (*ChannelView, error)
-	// 启停本租户支付渠道
-	SetChannelEnabled(context.Context, *ChannelSwitch) (*ChannelView, error)
-	// 归档删除无订单引用的停用渠道
-	DeleteChannel(context.Context, *Key) (*v1.Bool, error)
 	// 按员工获权店铺查询托管支付
 	ListTradePayments(context.Context, *ListTradePaymentsRequest) (*TradePaymentsPage, error)
 	// 查询本店退款及待审核明细
@@ -380,6 +454,33 @@ type SharedPaymentPortalPlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSharedPaymentPortalPlusServer struct{}
 
+func (UnimplementedSharedPaymentPortalPlusServer) StartAlipayAuthorization(context.Context, *PartnerListRequest) (*PartnerProgress, error) {
+	return nil, status.Error(codes.Unimplemented, "method StartAlipayAuthorization not implemented")
+}
+func (UnimplementedSharedPaymentPortalPlusServer) RefreshAlipayAuthorization(context.Context, *PartnerApplicationKey) (*PartnerProgress, error) {
+	return nil, status.Error(codes.Unimplemented, "method RefreshAlipayAuthorization not implemented")
+}
+func (UnimplementedSharedPaymentPortalPlusServer) GetMerchantGrant(context.Context, *MerchantGrantKey) (*MerchantGrantInput, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMerchantGrant not implemented")
+}
+func (UnimplementedSharedPaymentPortalPlusServer) SetMerchantGrant(context.Context, *MerchantGrantInput) (*MerchantGrantInput, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetMerchantGrant not implemented")
+}
+func (UnimplementedSharedPaymentPortalPlusServer) ListMyPartners(context.Context, *PartnerListRequest) (*PartnerMerchants, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMyPartners not implemented")
+}
+func (UnimplementedSharedPaymentPortalPlusServer) UploadPartnerImage(context.Context, *PartnerImage) (*PartnerImageRef, error) {
+	return nil, status.Error(codes.Unimplemented, "method UploadPartnerImage not implemented")
+}
+func (UnimplementedSharedPaymentPortalPlusServer) SubmitPartnerApplication(context.Context, *EnterpriseApplication) (*PartnerProgress, error) {
+	return nil, status.Error(codes.Unimplemented, "method SubmitPartnerApplication not implemented")
+}
+func (UnimplementedSharedPaymentPortalPlusServer) RefreshPartnerApplication(context.Context, *PartnerApplicationKey) (*PartnerProgress, error) {
+	return nil, status.Error(codes.Unimplemented, "method RefreshPartnerApplication not implemented")
+}
+func (UnimplementedSharedPaymentPortalPlusServer) RequestPartnerExit(context.Context, *PartnerExit) (*PartnerMerchant, error) {
+	return nil, status.Error(codes.Unimplemented, "method RequestPartnerExit not implemented")
+}
 func (UnimplementedSharedPaymentPortalPlusServer) ListMyOrders(context.Context, *Page) (*OrderPage, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListMyOrders not implemented")
 }
@@ -419,18 +520,6 @@ func (UnimplementedSharedPaymentPortalPlusServer) ReconcileRefund(context.Contex
 func (UnimplementedSharedPaymentPortalPlusServer) OrderStats(context.Context, *StatsWindow) (*StatsReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method OrderStats not implemented")
 }
-func (UnimplementedSharedPaymentPortalPlusServer) ListChannels(context.Context, *Page) (*ChannelPage, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListChannels not implemented")
-}
-func (UnimplementedSharedPaymentPortalPlusServer) SaveChannel(context.Context, *ChannelInput) (*ChannelView, error) {
-	return nil, status.Error(codes.Unimplemented, "method SaveChannel not implemented")
-}
-func (UnimplementedSharedPaymentPortalPlusServer) SetChannelEnabled(context.Context, *ChannelSwitch) (*ChannelView, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetChannelEnabled not implemented")
-}
-func (UnimplementedSharedPaymentPortalPlusServer) DeleteChannel(context.Context, *Key) (*v1.Bool, error) {
-	return nil, status.Error(codes.Unimplemented, "method DeleteChannel not implemented")
-}
 func (UnimplementedSharedPaymentPortalPlusServer) ListTradePayments(context.Context, *ListTradePaymentsRequest) (*TradePaymentsPage, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListTradePayments not implemented")
 }
@@ -466,6 +555,168 @@ func RegisterSharedPaymentPortalPlusServer(s grpc.ServiceRegistrar, srv SharedPa
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&SharedPaymentPortalPlus_ServiceDesc, srv)
+}
+
+func _SharedPaymentPortalPlus_StartAlipayAuthorization_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PartnerListRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentPortalPlusServer).StartAlipayAuthorization(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentPortalPlus_StartAlipayAuthorization_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentPortalPlusServer).StartAlipayAuthorization(ctx, req.(*PartnerListRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPaymentPortalPlus_RefreshAlipayAuthorization_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PartnerApplicationKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentPortalPlusServer).RefreshAlipayAuthorization(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentPortalPlus_RefreshAlipayAuthorization_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentPortalPlusServer).RefreshAlipayAuthorization(ctx, req.(*PartnerApplicationKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPaymentPortalPlus_GetMerchantGrant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MerchantGrantKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentPortalPlusServer).GetMerchantGrant(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentPortalPlus_GetMerchantGrant_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentPortalPlusServer).GetMerchantGrant(ctx, req.(*MerchantGrantKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPaymentPortalPlus_SetMerchantGrant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MerchantGrantInput)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentPortalPlusServer).SetMerchantGrant(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentPortalPlus_SetMerchantGrant_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentPortalPlusServer).SetMerchantGrant(ctx, req.(*MerchantGrantInput))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPaymentPortalPlus_ListMyPartners_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PartnerListRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentPortalPlusServer).ListMyPartners(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentPortalPlus_ListMyPartners_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentPortalPlusServer).ListMyPartners(ctx, req.(*PartnerListRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPaymentPortalPlus_UploadPartnerImage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PartnerImage)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentPortalPlusServer).UploadPartnerImage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentPortalPlus_UploadPartnerImage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentPortalPlusServer).UploadPartnerImage(ctx, req.(*PartnerImage))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPaymentPortalPlus_SubmitPartnerApplication_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EnterpriseApplication)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentPortalPlusServer).SubmitPartnerApplication(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentPortalPlus_SubmitPartnerApplication_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentPortalPlusServer).SubmitPartnerApplication(ctx, req.(*EnterpriseApplication))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPaymentPortalPlus_RefreshPartnerApplication_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PartnerApplicationKey)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentPortalPlusServer).RefreshPartnerApplication(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentPortalPlus_RefreshPartnerApplication_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentPortalPlusServer).RefreshPartnerApplication(ctx, req.(*PartnerApplicationKey))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedPaymentPortalPlus_RequestPartnerExit_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PartnerExit)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedPaymentPortalPlusServer).RequestPartnerExit(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedPaymentPortalPlus_RequestPartnerExit_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedPaymentPortalPlusServer).RequestPartnerExit(ctx, req.(*PartnerExit))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _SharedPaymentPortalPlus_ListMyOrders_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -702,78 +953,6 @@ func _SharedPaymentPortalPlus_OrderStats_Handler(srv interface{}, ctx context.Co
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedPaymentPortalPlus_ListChannels_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(Page)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedPaymentPortalPlusServer).ListChannels(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedPaymentPortalPlus_ListChannels_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedPaymentPortalPlusServer).ListChannels(ctx, req.(*Page))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedPaymentPortalPlus_SaveChannel_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ChannelInput)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedPaymentPortalPlusServer).SaveChannel(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedPaymentPortalPlus_SaveChannel_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedPaymentPortalPlusServer).SaveChannel(ctx, req.(*ChannelInput))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedPaymentPortalPlus_SetChannelEnabled_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ChannelSwitch)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedPaymentPortalPlusServer).SetChannelEnabled(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedPaymentPortalPlus_SetChannelEnabled_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedPaymentPortalPlusServer).SetChannelEnabled(ctx, req.(*ChannelSwitch))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedPaymentPortalPlus_DeleteChannel_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(Key)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedPaymentPortalPlusServer).DeleteChannel(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedPaymentPortalPlus_DeleteChannel_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedPaymentPortalPlusServer).DeleteChannel(ctx, req.(*Key))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _SharedPaymentPortalPlus_ListTradePayments_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ListTradePaymentsRequest)
 	if err := dec(in); err != nil {
@@ -872,6 +1051,42 @@ var SharedPaymentPortalPlus_ServiceDesc = grpc.ServiceDesc{
 	HandlerType: (*SharedPaymentPortalPlusServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
+			MethodName: "StartAlipayAuthorization",
+			Handler:    _SharedPaymentPortalPlus_StartAlipayAuthorization_Handler,
+		},
+		{
+			MethodName: "RefreshAlipayAuthorization",
+			Handler:    _SharedPaymentPortalPlus_RefreshAlipayAuthorization_Handler,
+		},
+		{
+			MethodName: "GetMerchantGrant",
+			Handler:    _SharedPaymentPortalPlus_GetMerchantGrant_Handler,
+		},
+		{
+			MethodName: "SetMerchantGrant",
+			Handler:    _SharedPaymentPortalPlus_SetMerchantGrant_Handler,
+		},
+		{
+			MethodName: "ListMyPartners",
+			Handler:    _SharedPaymentPortalPlus_ListMyPartners_Handler,
+		},
+		{
+			MethodName: "UploadPartnerImage",
+			Handler:    _SharedPaymentPortalPlus_UploadPartnerImage_Handler,
+		},
+		{
+			MethodName: "SubmitPartnerApplication",
+			Handler:    _SharedPaymentPortalPlus_SubmitPartnerApplication_Handler,
+		},
+		{
+			MethodName: "RefreshPartnerApplication",
+			Handler:    _SharedPaymentPortalPlus_RefreshPartnerApplication_Handler,
+		},
+		{
+			MethodName: "RequestPartnerExit",
+			Handler:    _SharedPaymentPortalPlus_RequestPartnerExit_Handler,
+		},
+		{
 			MethodName: "ListMyOrders",
 			Handler:    _SharedPaymentPortalPlus_ListMyOrders_Handler,
 		},
@@ -922,22 +1137,6 @@ var SharedPaymentPortalPlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "OrderStats",
 			Handler:    _SharedPaymentPortalPlus_OrderStats_Handler,
-		},
-		{
-			MethodName: "ListChannels",
-			Handler:    _SharedPaymentPortalPlus_ListChannels_Handler,
-		},
-		{
-			MethodName: "SaveChannel",
-			Handler:    _SharedPaymentPortalPlus_SaveChannel_Handler,
-		},
-		{
-			MethodName: "SetChannelEnabled",
-			Handler:    _SharedPaymentPortalPlus_SetChannelEnabled_Handler,
-		},
-		{
-			MethodName: "DeleteChannel",
-			Handler:    _SharedPaymentPortalPlus_DeleteChannel_Handler,
 		},
 		{
 			MethodName: "ListTradePayments",

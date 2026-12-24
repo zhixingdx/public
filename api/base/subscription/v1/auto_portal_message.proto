@@ -12,6 +12,68 @@ option go_package = "github.com/zhixingdx/public/api/base/subscription/v1;subscr
 option java_multiple_files = true;
 option java_package = "api.base.subscription";
 
+message OneBalancePortalRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiBalancePortalRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message BalancePortalDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message BalancePortalMultiReply {
+  repeated BalancePortalDetailReply data = 1;
+}
+
+message BalancePortalListReply {
+  repeated BalancePortalDetailReply data = 1;
+  int32 page = 2;
+  int32 pageSize = 3;
+  int64 count = 4;
+  int32 totalPages = 5;
+}
+
+message OneEntryPortalRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiEntryPortalRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message EntryPortalDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+
+  // 边
+}
+
+message EntryPortalMultiReply {
+  repeated EntryPortalDetailReply data = 1;
+}
+
+message EntryPortalListReply {
+  repeated EntryPortalDetailReply data = 1;
+  int32 page = 2;
+  int32 pageSize = 3;
+  int64 count = 4;
+  int32 totalPages = 5;
+}
+
 // 添加字段相同 使用 AddPlanRequest
 
 // 编辑字段相同 使用 PlanEditRequest
@@ -23,6 +85,38 @@ option java_package = "api.base.subscription";
 // 查询字段相同 使用 PlanRealmQueryRequest
 
 // 查询字段相同 使用 ListPlanRealmRequest
+
+message OneReservationPortalRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiReservationPortalRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message ReservationPortalDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+
+  // 边
+}
+
+message ReservationPortalMultiReply {
+  repeated ReservationPortalDetailReply data = 1;
+}
+
+message ReservationPortalListReply {
+  repeated ReservationPortalDetailReply data = 1;
+  int32 page = 2;
+  int32 pageSize = 3;
+  int64 count = 4;
+  int32 totalPages = 5;
+}
 
 message OneSubscriptionPortalRequest {
   // ID

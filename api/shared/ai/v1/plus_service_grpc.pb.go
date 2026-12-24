@@ -35,7 +35,9 @@ const (
 	SharedAiManagePlus_ListMyConversations_FullMethodName             = "/api.shared.ai.SharedAiManagePlus/ListMyConversations"
 	SharedAiManagePlus_GetMyConversation_FullMethodName               = "/api.shared.ai.SharedAiManagePlus/GetMyConversation"
 	SharedAiManagePlus_ListMyMessages_FullMethodName                  = "/api.shared.ai.SharedAiManagePlus/ListMyMessages"
-	SharedAiManagePlus_ListModels_FullMethodName                      = "/api.shared.ai.SharedAiManagePlus/ListModels"
+	SharedAiManagePlus_ListAgentGrants_FullMethodName                 = "/api.shared.ai.SharedAiManagePlus/ListAgentGrants"
+	SharedAiManagePlus_UpsertAgentGrant_FullMethodName                = "/api.shared.ai.SharedAiManagePlus/UpsertAgentGrant"
+	SharedAiManagePlus_ListBoundAgents_FullMethodName                 = "/api.shared.ai.SharedAiManagePlus/ListBoundAgents"
 	SharedAiManagePlus_ListProviders_FullMethodName                   = "/api.shared.ai.SharedAiManagePlus/ListProviders"
 	SharedAiManagePlus_ListAgents_FullMethodName                      = "/api.shared.ai.SharedAiManagePlus/ListAgents"
 	SharedAiManagePlus_ListConfigShares_FullMethodName                = "/api.shared.ai.SharedAiManagePlus/ListConfigShares"
@@ -47,8 +49,6 @@ const (
 	SharedAiManagePlus_ControlConfig_FullMethodName                   = "/api.shared.ai.SharedAiManagePlus/ControlConfig"
 	SharedAiManagePlus_RunAgent_FullMethodName                        = "/api.shared.ai.SharedAiManagePlus/RunAgent"
 	SharedAiManagePlus_CreateAccessToken_FullMethodName               = "/api.shared.ai.SharedAiManagePlus/CreateAccessToken"
-	SharedAiManagePlus_GetTenantSetting_FullMethodName                = "/api.shared.ai.SharedAiManagePlus/GetTenantSetting"
-	SharedAiManagePlus_SetTenantSetting_FullMethodName                = "/api.shared.ai.SharedAiManagePlus/SetTenantSetting"
 	SharedAiManagePlus_TranslateText_FullMethodName                   = "/api.shared.ai.SharedAiManagePlus/TranslateText"
 	SharedAiManagePlus_UpdateConfigShareQuota_FullMethodName          = "/api.shared.ai.SharedAiManagePlus/UpdateConfigShareQuota"
 	SharedAiManagePlus_GetUsageSummary_FullMethodName                 = "/api.shared.ai.SharedAiManagePlus/GetUsageSummary"
@@ -140,8 +140,12 @@ type SharedAiManagePlusClient interface {
 	GetMyConversation(ctx context.Context, in *MyConversationRequest, opts ...grpc.CallOption) (*MyConversationInfo, error)
 	// [免权限] 分页查询本人会话消息
 	ListMyMessages(ctx context.Context, in *MyMessageListRequest, opts ...grpc.CallOption) (*MyMessageList, error)
-	// 分页查询本租户模型摘要
-	ListModels(ctx context.Context, in *ConsolePageRequest, opts ...grpc.CallOption) (*ResourcePage, error)
+	// 官方单位分页查询本渠道智能体业务授权
+	ListAgentGrants(ctx context.Context, in *ListAgentGrantsRequest, opts ...grpc.CallOption) (*ListAgentGrantsReply, error)
+	// 官方单位签发、变更或撤销特定消费单位的进展起草授权
+	UpsertAgentGrant(ctx context.Context, in *AgentGrantItem, opts ...grpc.CallOption) (*AgentGrantItem, error)
+	// 仅受信 shared-project 内网按消费单位和渠道查询可用进展起草授权
+	ListBoundAgents(ctx context.Context, in *ListBoundAgentsRequest, opts ...grpc.CallOption) (*ListBoundAgentsReply, error)
 	// 分页查询本租户供应商摘要
 	ListProviders(ctx context.Context, in *ConsolePageRequest, opts ...grpc.CallOption) (*ResourcePage, error)
 	// 分页查询本租户智能体摘要
@@ -164,10 +168,6 @@ type SharedAiManagePlusClient interface {
 	RunAgent(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	// 签发本租户受限 AI 运行令牌
 	CreateAccessToken(ctx context.Context, in *CreateAccessTokenRequest, opts ...grpc.CallOption) (*AccessTokenReply, error)
-	// 查询本租户 AI 默认模型设置
-	GetTenantSetting(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*TenantSettingReply, error)
-	// 设置本租户 AI 默认模型
-	SetTenantSetting(ctx context.Context, in *SetTenantSettingRequest, opts ...grpc.CallOption) (*TenantSettingReply, error)
 	// 批量翻译多语言表单字段文本
 	TranslateText(ctx context.Context, in *TranslateTextRequest, opts ...grpc.CallOption) (*TranslateTextReply, error)
 	// 更新官方共享项单租户并发与配额限制
@@ -420,10 +420,30 @@ func (c *sharedAiManagePlusClient) ListMyMessages(ctx context.Context, in *MyMes
 	return out, nil
 }
 
-func (c *sharedAiManagePlusClient) ListModels(ctx context.Context, in *ConsolePageRequest, opts ...grpc.CallOption) (*ResourcePage, error) {
+func (c *sharedAiManagePlusClient) ListAgentGrants(ctx context.Context, in *ListAgentGrantsRequest, opts ...grpc.CallOption) (*ListAgentGrantsReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ResourcePage)
-	err := c.cc.Invoke(ctx, SharedAiManagePlus_ListModels_FullMethodName, in, out, cOpts...)
+	out := new(ListAgentGrantsReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ListAgentGrants_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) UpsertAgentGrant(ctx context.Context, in *AgentGrantItem, opts ...grpc.CallOption) (*AgentGrantItem, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AgentGrantItem)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_UpsertAgentGrant_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedAiManagePlusClient) ListBoundAgents(ctx context.Context, in *ListBoundAgentsRequest, opts ...grpc.CallOption) (*ListBoundAgentsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListBoundAgentsReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_ListBoundAgents_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -534,26 +554,6 @@ func (c *sharedAiManagePlusClient) CreateAccessToken(ctx context.Context, in *Cr
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AccessTokenReply)
 	err := c.cc.Invoke(ctx, SharedAiManagePlus_CreateAccessToken_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedAiManagePlusClient) GetTenantSetting(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*TenantSettingReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TenantSettingReply)
-	err := c.cc.Invoke(ctx, SharedAiManagePlus_GetTenantSetting_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedAiManagePlusClient) SetTenantSetting(ctx context.Context, in *SetTenantSettingRequest, opts ...grpc.CallOption) (*TenantSettingReply, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(TenantSettingReply)
-	err := c.cc.Invoke(ctx, SharedAiManagePlus_SetTenantSetting_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1108,8 +1108,12 @@ type SharedAiManagePlusServer interface {
 	GetMyConversation(context.Context, *MyConversationRequest) (*MyConversationInfo, error)
 	// [免权限] 分页查询本人会话消息
 	ListMyMessages(context.Context, *MyMessageListRequest) (*MyMessageList, error)
-	// 分页查询本租户模型摘要
-	ListModels(context.Context, *ConsolePageRequest) (*ResourcePage, error)
+	// 官方单位分页查询本渠道智能体业务授权
+	ListAgentGrants(context.Context, *ListAgentGrantsRequest) (*ListAgentGrantsReply, error)
+	// 官方单位签发、变更或撤销特定消费单位的进展起草授权
+	UpsertAgentGrant(context.Context, *AgentGrantItem) (*AgentGrantItem, error)
+	// 仅受信 shared-project 内网按消费单位和渠道查询可用进展起草授权
+	ListBoundAgents(context.Context, *ListBoundAgentsRequest) (*ListBoundAgentsReply, error)
 	// 分页查询本租户供应商摘要
 	ListProviders(context.Context, *ConsolePageRequest) (*ResourcePage, error)
 	// 分页查询本租户智能体摘要
@@ -1132,10 +1136,6 @@ type SharedAiManagePlusServer interface {
 	RunAgent(context.Context, *emptypb.Empty) (*emptypb.Empty, error)
 	// 签发本租户受限 AI 运行令牌
 	CreateAccessToken(context.Context, *CreateAccessTokenRequest) (*AccessTokenReply, error)
-	// 查询本租户 AI 默认模型设置
-	GetTenantSetting(context.Context, *emptypb.Empty) (*TenantSettingReply, error)
-	// 设置本租户 AI 默认模型
-	SetTenantSetting(context.Context, *SetTenantSettingRequest) (*TenantSettingReply, error)
 	// 批量翻译多语言表单字段文本
 	TranslateText(context.Context, *TranslateTextRequest) (*TranslateTextReply, error)
 	// 更新官方共享项单租户并发与配额限制
@@ -1290,8 +1290,14 @@ func (UnimplementedSharedAiManagePlusServer) GetMyConversation(context.Context, 
 func (UnimplementedSharedAiManagePlusServer) ListMyMessages(context.Context, *MyMessageListRequest) (*MyMessageList, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListMyMessages not implemented")
 }
-func (UnimplementedSharedAiManagePlusServer) ListModels(context.Context, *ConsolePageRequest) (*ResourcePage, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListModels not implemented")
+func (UnimplementedSharedAiManagePlusServer) ListAgentGrants(context.Context, *ListAgentGrantsRequest) (*ListAgentGrantsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListAgentGrants not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) UpsertAgentGrant(context.Context, *AgentGrantItem) (*AgentGrantItem, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpsertAgentGrant not implemented")
+}
+func (UnimplementedSharedAiManagePlusServer) ListBoundAgents(context.Context, *ListBoundAgentsRequest) (*ListBoundAgentsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListBoundAgents not implemented")
 }
 func (UnimplementedSharedAiManagePlusServer) ListProviders(context.Context, *ConsolePageRequest) (*ResourcePage, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListProviders not implemented")
@@ -1325,12 +1331,6 @@ func (UnimplementedSharedAiManagePlusServer) RunAgent(context.Context, *emptypb.
 }
 func (UnimplementedSharedAiManagePlusServer) CreateAccessToken(context.Context, *CreateAccessTokenRequest) (*AccessTokenReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateAccessToken not implemented")
-}
-func (UnimplementedSharedAiManagePlusServer) GetTenantSetting(context.Context, *emptypb.Empty) (*TenantSettingReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetTenantSetting not implemented")
-}
-func (UnimplementedSharedAiManagePlusServer) SetTenantSetting(context.Context, *SetTenantSettingRequest) (*TenantSettingReply, error) {
-	return nil, status.Error(codes.Unimplemented, "method SetTenantSetting not implemented")
 }
 func (UnimplementedSharedAiManagePlusServer) TranslateText(context.Context, *TranslateTextRequest) (*TranslateTextReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method TranslateText not implemented")
@@ -1758,20 +1758,56 @@ func _SharedAiManagePlus_ListMyMessages_Handler(srv interface{}, ctx context.Con
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedAiManagePlus_ListModels_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ConsolePageRequest)
+func _SharedAiManagePlus_ListAgentGrants_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListAgentGrantsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(SharedAiManagePlusServer).ListModels(ctx, in)
+		return srv.(SharedAiManagePlusServer).ListAgentGrants(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: SharedAiManagePlus_ListModels_FullMethodName,
+		FullMethod: SharedAiManagePlus_ListAgentGrants_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedAiManagePlusServer).ListModels(ctx, req.(*ConsolePageRequest))
+		return srv.(SharedAiManagePlusServer).ListAgentGrants(ctx, req.(*ListAgentGrantsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_UpsertAgentGrant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AgentGrantItem)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).UpsertAgentGrant(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_UpsertAgentGrant_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).UpsertAgentGrant(ctx, req.(*AgentGrantItem))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedAiManagePlus_ListBoundAgents_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListBoundAgentsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).ListBoundAgents(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_ListBoundAgents_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).ListBoundAgents(ctx, req.(*ListBoundAgentsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1970,42 +2006,6 @@ func _SharedAiManagePlus_CreateAccessToken_Handler(srv interface{}, ctx context.
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedAiManagePlusServer).CreateAccessToken(ctx, req.(*CreateAccessTokenRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedAiManagePlus_GetTenantSetting_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(emptypb.Empty)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedAiManagePlusServer).GetTenantSetting(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedAiManagePlus_GetTenantSetting_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedAiManagePlusServer).GetTenantSetting(ctx, req.(*emptypb.Empty))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedAiManagePlus_SetTenantSetting_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(SetTenantSettingRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedAiManagePlusServer).SetTenantSetting(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedAiManagePlus_SetTenantSetting_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedAiManagePlusServer).SetTenantSetting(ctx, req.(*SetTenantSettingRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2992,8 +2992,16 @@ var SharedAiManagePlus_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _SharedAiManagePlus_ListMyMessages_Handler,
 		},
 		{
-			MethodName: "ListModels",
-			Handler:    _SharedAiManagePlus_ListModels_Handler,
+			MethodName: "ListAgentGrants",
+			Handler:    _SharedAiManagePlus_ListAgentGrants_Handler,
+		},
+		{
+			MethodName: "UpsertAgentGrant",
+			Handler:    _SharedAiManagePlus_UpsertAgentGrant_Handler,
+		},
+		{
+			MethodName: "ListBoundAgents",
+			Handler:    _SharedAiManagePlus_ListBoundAgents_Handler,
 		},
 		{
 			MethodName: "ListProviders",
@@ -3038,14 +3046,6 @@ var SharedAiManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CreateAccessToken",
 			Handler:    _SharedAiManagePlus_CreateAccessToken_Handler,
-		},
-		{
-			MethodName: "GetTenantSetting",
-			Handler:    _SharedAiManagePlus_GetTenantSetting_Handler,
-		},
-		{
-			MethodName: "SetTenantSetting",
-			Handler:    _SharedAiManagePlus_SetTenantSetting_Handler,
 		},
 		{
 			MethodName: "TranslateText",

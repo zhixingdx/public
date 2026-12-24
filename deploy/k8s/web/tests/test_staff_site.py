@@ -75,10 +75,10 @@ class StaffSiteTest(unittest.TestCase):
 
     def test_exact_methods_services_and_headers(self):
         rules, remove = plans(SELLER)
-        self.assertEqual(len(rules), 9)
+        self.assertEqual(len(rules), 14)
         self.assertEqual([r["id"] for r in rules], [r["id"] for r in remove])
         self.assertFalse(any(r["enabled"] for r in remove))
-        self.assertEqual(len(paths(rules)), 55)
+        self.assertEqual(len(paths(rules)), 83)
         for rule in rules:
             value = rule["value"]
             self.assertIn(["scheme", "==", "https"], value["vars"])
@@ -111,6 +111,12 @@ class StaffSiteTest(unittest.TestCase):
             declared = set(re.findall(r'\b' + method.lower() + r'\s*:\s*"([^"]+)"', proto))
             for uri in value["uris"]:
                 self.assertTrue(uri.startswith(f"/api/{tier}/{service}/{listener}/"))
+                if uri == "/api/shared/ai/manage/agentPublication/*":
+                    action = "agent-card[.]json" if method == "GET" else "a2a"
+                    self.assertIn(["uri", "~~", "^/api/shared/ai/manage/agentPublication/[A-Za-z0-9_-]+/" + action + "$"], value["vars"])
+                    self.assertIn("a2a-version", lua)
+                    self.assertEqual(value["upstream"]["timeout"]["read"], 610)
+                    continue
                 self.assertIn(uri, declared)
 
     def test_roles_and_removal(self):
@@ -120,14 +126,21 @@ class StaffSiteTest(unittest.TestCase):
         full, cleanup = plans(SELLER)
         self.assertEqual(cleanup, remove)
         self.assertEqual([r["id"] for r in buyer], [r["id"] for r in full])
-        self.assertEqual(sum(r["enabled"] for r in buyer), 7)
+        self.assertEqual(sum(r["enabled"] for r in buyer), 12)
         shared = yaml.safe_load((K8S / "shared/http-routes.yaml").read_text())
         trade = "/api/shared/trade/manage/"
         subscription = {trade + p for p in shared["trade"]["manage"]["paths"] if p.startswith("subscription/")}
-        self.assertEqual({p for p in paths(buyer) if "/shared/" in p},
+        personal = {"/api/shared/ai/manage/" + path for path in (
+            "plaza/my/list", "plaza/my/detail", "conversation/my/list", "message/my/list",
+            "agentPublication/*", "listAgentGrants", "upsertAgentGrant", "translation/translate",
+        )}
+        personal.add("/api/shared/project/manage/project/listProgressAgents")
+        self.assertIn("/api/base/subscription/portal/credits/balance", paths(buyer))
+        self.assertEqual({p for p in paths(buyer) if "/shared/" in p} - personal,
                          {p for p in subscription if "/seller/" not in p})
         self.assertIn("/api/base/subscription/portal/term/resourcePacks", paths(buyer))
         self.assertIn("/api/base/subscription/portal/term/current", paths(buyer))
+        self.assertTrue(personal <= paths(buyer))
         self.assertTrue(subscription <= paths(seller))
         self.assertNotIn(trade + "seller/gate/set", paths(seller))
         self.assertFalse(any("/payment/portal/" in p for p in paths(seller)))
@@ -169,7 +182,7 @@ class StaffSiteTest(unittest.TestCase):
             host = "id-" + tenant.encode().hex() + "-t.example.com"
             rules, _ = plans(dict(STAFF, tenantID=tenant), "a" * 32, hosts=[host])
             ids = {r["id"] for r in rules}
-            self.assertEqual(len(ids), 9)
+            self.assertEqual(len(ids), 14)
             self.assertTrue(all(len(i) <= 32 for i in ids))
         for patch in ({"enabled": False}, {"tenantID": "0"}, {"tenantID": 123}, {"realm": "bad\nrealm"},
                       {"seller": "false"}, {"finance": 1}, {"routePrefix": "-aa"}, {"routePrefix": "a" * 10}):
@@ -196,15 +209,18 @@ class StaffSiteTest(unittest.TestCase):
         old = objects()["web-acme-routes"]
         groups = sorted(yaml.safe_load((CHART / "staff-http.yaml").read_text()))
         active, cleanup = plans()
-        self.assertEqual(len(groups), len(active) - 1)
-        ids = {r["id"]: "prior-" + groups[i] for i, r in enumerate(active[1:]) if r["enabled"]}
+        fixed = [r for r in active[1:] if not r["id"].startswith("a2a-")]
+        self.assertEqual(len(groups), len(fixed))
+        ids = {r["id"]: "prior-" + groups[i] for i, r in enumerate(fixed) if r["enabled"]}
+        prior = set(ids.values())
+        ids.update({r["id"]: r["id"] for r in active if r["id"].startswith("a2a-")})
         for key, rows in (("apply.json", active), ("remove.json", cleanup)):
             subset = [rows[0], *(dict(r, id=ids[r["id"]]) for r in rows[1:] if r["id"] in ids)]
             old["data"][key] = json.dumps({"rules": subset})
         with upgrade_chart() as chart:
             applied, removed = plans(STAFF, chart=chart, oldRoutes=old)
             self.assertEqual({r["id"] for r in applied[1:] if r["enabled"]}, set(ids.values()))
-            self.assertEqual({r["id"] for r in removed if r["id"].startswith("prior-")}, set(ids.values()))
+            self.assertEqual({r["id"] for r in removed if r["id"].startswith("prior-")}, prior)
             self.assertIn("旧修订无法回收", render(SELLER, chart=chart, oldRoutes=old).stderr)
             adopted = objects(STAFF, chart=chart, oldRoutes=old)["web-acme-routes"]
             self.assertEqual(render(SELLER, chart=chart, oldRoutes=adopted).returncode, 0)

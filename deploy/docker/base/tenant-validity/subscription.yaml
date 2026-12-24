@@ -9,6 +9,7 @@ tenantValidity:
     - base-notify
     - base-ontology
     - base-knowledge
+    - base-model
     - base-stat
     - base-static
     - base-wechat

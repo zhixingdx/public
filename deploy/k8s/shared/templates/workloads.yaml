@@ -1,6 +1,7 @@
 {{- $env := default (trimSuffix "-shared" .Release.Namespace) .Values.environment }}
 {{- $base := default (printf "%s-base" $env) .Values.baseNamespace }}
 {{- $catalog := .Files.Get "catalog.yaml" | fromYaml }}
+{{- if not (kindIs "bool" .Values.model.enabled) }}{{ fail "model.enabled 必须是布尔值" }}{{ end }}
 {{- if not (kindIs "bool" .Values.subscriptionPurchase.enabled) }}{{ fail "subscriptionPurchase.enabled 必须是布尔值" }}{{ end }}
 {{- $managed := dig "enabled" false (.Values.commerce | default dict) }}
 {{- if not (kindIs "bool" $managed) }}{{ fail "commerce.enabled 必须是布尔值" }}{{ end }}
@@ -16,6 +17,7 @@
 {{- $requests := mustMergeOverwrite (deepCopy $.Values.resources.requests) (dig "resources" "requests" (dict) $item) }}
 {{- $services := dict }}
 {{- range $dep, $port := $spec.dependencies }}
+{{- if and (eq $key "payment") (eq $dep "shared-catalog") (not $commerce) }}{{ continue }}{{ end }}
 {{- $namespace := ternary $.Release.Namespace $base (hasPrefix "shared-" $dep) }}
 {{- $_ := set $services $dep (printf "%s.%s.svc.%s:%v" $dep $namespace $.Values.clusterDomain $port) }}
 {{- end }}
@@ -41,6 +43,11 @@
 {{- if and $.Values.gateway.managed $item.callbackHost (dig "routes" "callback" true $item) }}
 {{- $_ := set $cfg "extra" (dict "callbackBaseURL" (printf "https://%s" $item.callbackHost)) }}
 {{- end }}
+{{- end }}
+{{- if and $commerce (eq $key "payment") }}
+{{- $extra := $cfg.extra | default dict }}
+{{- $_ := set $extra "commerceTLS" (dict "certFile" "/run/service-secret/catalog-client.crt" "keyFile" "/run/service-secret/catalog-client.key" "caFile" "/run/service-secret/catalog-ca.crt" "serverNames" (dict "shared-catalog" "shared-catalog")) }}
+{{- $_ := set $cfg "extra" $extra }}
 {{- end }}
 {{- if eq $key "ai" }}
 {{- $root := printf "http://%s.%s.svc.%s" $name $.Release.Namespace $.Values.clusterDomain }}
@@ -95,6 +102,12 @@
 {{- if eq $key "studio" }}
 {{- $_ := set $merged.server "grpc" (dict "mtls" (dict "certFile" $tls.certFile "keyFile" $tls.keyFile "clientCAFile" $tls.caFile)) }}
 {{- end }}
+{{- end }}
+{{- if and (eq $key "ai") $.Values.model.enabled }}
+{{- $_ := set $merged.services "base-model" (printf "base-model.%s.svc.%s:10021" $base $.Values.clusterDomain) }}
+{{- $extra := $merged.extra | default dict }}
+{{- $_ := set $extra "modelTLS" (dict "certFile" "/run/service-secret/model.crt" "keyFile" "/run/service-secret/model.key" "caFile" "/run/service-secret/model-ca.crt" "serverName" "base-model") }}
+{{- $_ := set $merged "extra" $extra }}
 {{- end }}
 {{- $_ := set $merged "project" (default (printf "oipivot-%s" $env) $.Values.project) }}
 {{- if eq $key "frontend" }}
@@ -245,6 +258,10 @@ spec:
     - from:
         - podSelector:
             matchLabels: {app.kubernetes.io/instance: {{ $.Release.Name | quote }}, app.kubernetes.io/name: shared-trade}
+        {{- if eq $key "catalog" }}
+        - podSelector:
+            matchLabels: {app.kubernetes.io/instance: {{ $.Release.Name | quote }}, app.kubernetes.io/name: shared-payment}
+        {{- end }}
       ports: [{protocol: TCP, port: {{ $spec.ports.grpc }}}]
     {{- end }}
 {{- end }}

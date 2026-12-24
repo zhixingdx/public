@@ -13,6 +13,25 @@ configs:
         knowledgeGRPC:
           addr: "0.0.0.0:14010"
           mtls: {certFile: /knowledge-tls/cert.pem, keyFile: /knowledge-tls/key.pem, clientCAFile: /knowledge-tls/ca.pem}
+  model-rpc:
+    content: |
+      server:
+        grpc:
+          mtls: {certFile: /model-tls/cert.pem, keyFile: /model-tls/key.pem, clientCAFile: /model-tls/ca.pem}
+      services: {base-subscription-credits: "base-subscription:15011"}
+      extra:
+        creditsTLS: {certFile: /credits-tls/cert.pem, keyFile: /credits-tls/key.pem, caFile: /credits-tls/ca.pem, serverName: base-subscription}
+  model-ai:
+    content: |
+      services: {base-model: "base-model:10021"}
+      extra:
+        modelTLS: {certFile: /model-tls/cert.pem, keyFile: /model-tls/key.pem, caFile: /model-tls/ca.pem, serverName: base-model}
+  model-credits:
+    content: |
+      extra:
+        credits:
+          addr: "0.0.0.0:15011"
+          mtls: {certFile: /credits-tls/cert.pem, keyFile: /credits-tls/key.pem, clientCAFile: /credits-tls/ca.pem}
   knowledge-ai:
     content: |
       services: {base-knowledge: "base-knowledge:10013"}
@@ -265,6 +284,25 @@ services:
       base-audit: {condition: service_started}
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/ontology/config.yaml:/etc/oipivot/ontology/zz.local.yaml:ro
+  base-model:
+    <<: *service
+    configs:
+      - {source: oipivot-project, target: /etc/oipivot/model/zzz.project.yaml}
+      - {source: model-rpc, target: /etc/oipivot/model/zzz.model.yaml}
+      - {source: tenant-validity, target: /etc/oipivot/model/zzzz.validity.yaml}
+    profiles: [extended]
+    image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/base-model:${OIPIVOT_TAG:-dev}
+    depends_on:
+      mysql: {condition: service_healthy}
+      redis: {condition: service_started}
+      base-subscription: {condition: service_started}
+      base-audit: {condition: service_started}
+      base-iam: {condition: service_started}
+      base-tenant: {condition: service_started}
+    volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/model-server-tls:/model-tls:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/credits-client-tls:/credits-tls:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/model/config.yaml:/etc/oipivot/model/zz.local.yaml:ro
   base-knowledge:
     <<: *service
     configs:
@@ -309,12 +347,15 @@ services:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/stat/config.yaml:/etc/oipivot/stat/zz.local.yaml:ro
   base-subscription:
     <<: *service
-    configs: [{source: oipivot-project, target: /etc/oipivot/subscription/zzz.project.yaml}]
+    configs:
+      - {source: oipivot-project, target: /etc/oipivot/subscription/zzz.project.yaml}
+      - {source: model-credits, target: /etc/oipivot/subscription/zzz.credits.yaml}
     image: ${OIPIVOT_REGISTRY:-registry.cn-gdgz1.ctyun.cn/zhixingdx}/base-subscription:${OIPIVOT_TAG:-dev}
     depends_on:
       base-audit: {condition: service_started}
       base-tenant: {condition: service_started}
     volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/credits-server-tls:/credits-tls:ro
       - ./tenant-validity/subscription.yaml:/etc/oipivot/subscription/zzzz.validity.yaml:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/subscription/config.yaml:/etc/oipivot/subscription/zz.local.yaml:ro
   base-wechat:
@@ -352,6 +393,7 @@ services:
     <<: *service
     configs:
       - {source: oipivot-project, target: /etc/oipivot/ai/zzz.project.yaml}
+      - {source: model-ai, target: /etc/oipivot/ai/zzz.model.yaml}
       - {source: knowledge-ai, target: /etc/oipivot/ai/zzz.knowledge.yaml}
       - {source: tenant-validity, target: /etc/oipivot/ai/zzzz.validity.yaml}
     profiles: [extended]
@@ -362,6 +404,7 @@ services:
       base-audit: {condition: service_started}
       base-iam: {condition: service_started}
     volumes:
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/model-client-tls:/model-tls:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/knowledge-tls/shared-ai:/knowledge-tls:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/management/shared-ai.storage.yaml:/etc/oipivot/ai/zz.storage.yaml:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-ai/config.yaml:/etc/oipivot/ai/zz.local.yaml:ro
@@ -621,7 +664,7 @@ services:
       temporal: {condition: service_started}
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/extended/shared-trade/config.yaml:/etc/oipivot/trade/zz.local.yaml:ro
-      - ${OIPIVOT_LOCAL_DIR:-./.local}/trade-client-tls:/trade:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/commerce-tls/trade-client-tls:/trade:ro
       - ${OIPIVOT_LOCAL_DIR:-./.local}/fulfillment-client-tls:/fulfillment:ro
   shared-project:
     <<: *service

@@ -413,6 +413,32 @@ safe:
       - sensitiveWord/publishDraft
       - sensitiveWord/reload
       - sensitiveWordVersion/list
+model:
+  manage:
+    POST:
+      - connection/check
+      - connection/remove
+      - connection/restore
+      - connection/rotateCredential
+      - deployment/test
+      - options/list
+      - rate/activate
+      - rate/disable
+      - rate/enable
+      - rate/publish
+      - rate/saveDraft
+      - resource/activate
+      - resource/disable
+      - resource/enable
+      - resource/get
+      - resource/list
+      - resource/publish
+      - resource/saveDraft
+      - route/activate
+      - route/preview
+      - route/publish
+      - usage/detail
+      - usage/list
 stat:
   manage:
     GET:
@@ -448,6 +474,9 @@ subscription:
       - plan/metrics
       - subscription/detail
     POST:
+      - credits/balance
+      - credits/reconcile
+      - credits/reverse
       - plan/add
       - plan/applicable
       - plan/edit

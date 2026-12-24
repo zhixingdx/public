@@ -21,6 +21,10 @@ const _ = grpc.SupportPackageIsVersion9
 const (
 	SharedCatalogManagePlus_CreateShop_FullMethodName                    = "/api.shared.catalog.SharedCatalogManagePlus/CreateShop"
 	SharedCatalogManagePlus_ListManagedShops_FullMethodName              = "/api.shared.catalog.SharedCatalogManagePlus/ListManagedShops"
+	SharedCatalogManagePlus_ListShopGrants_FullMethodName                = "/api.shared.catalog.SharedCatalogManagePlus/ListShopGrants"
+	SharedCatalogManagePlus_SetShopGrant_FullMethodName                  = "/api.shared.catalog.SharedCatalogManagePlus/SetShopGrant"
+	SharedCatalogManagePlus_ListTradeShopGrants_FullMethodName           = "/api.shared.catalog.SharedCatalogManagePlus/ListTradeShopGrants"
+	SharedCatalogManagePlus_CheckShopFinance_FullMethodName              = "/api.shared.catalog.SharedCatalogManagePlus/CheckShopFinance"
 	SharedCatalogManagePlus_SetShopEnabled_FullMethodName                = "/api.shared.catalog.SharedCatalogManagePlus/SetShopEnabled"
 	SharedCatalogManagePlus_SaveCategory_FullMethodName                  = "/api.shared.catalog.SharedCatalogManagePlus/SaveCategory"
 	SharedCatalogManagePlus_SetCategoryEnabled_FullMethodName            = "/api.shared.catalog.SharedCatalogManagePlus/SetCategoryEnabled"
@@ -53,6 +57,14 @@ type SharedCatalogManagePlusClient interface {
 	CreateShop(ctx context.Context, in *CreateShopRequest, opts ...grpc.CallOption) (*CommandResult, error)
 	// 查看获准店铺
 	ListManagedShops(ctx context.Context, in *ListManagedShopsRequest, opts ...grpc.CallOption) (*ShopPage, error)
+	// 查询本单位店铺和逐店员工授权
+	ListShopGrants(ctx context.Context, in *ListShopGrantsRequest, opts ...grpc.CallOption) (*ShopGrantPage, error)
+	// 为本单位员工分配或撤销店铺权限
+	SetShopGrant(ctx context.Context, in *SetShopGrantRequest, opts ...grpc.CallOption) (*CommandResult, error)
+	// 仅限内网 shared-trade 查询可信员工的经营、收款和复核范围
+	ListTradeShopGrants(ctx context.Context, in *TradeShopGrantsRequest, opts ...grpc.CallOption) (*TradeShopGrantsReply, error)
+	// 仅限内网 shared-payment 核验可信员工在单店的一项财务权限
+	CheckShopFinance(ctx context.Context, in *ShopFinanceRequest, opts ...grpc.CallOption) (*ShopFinanceReply, error)
 	// 启用或停用店铺
 	SetShopEnabled(ctx context.Context, in *SetShopEnabledRequest, opts ...grpc.CallOption) (*CommandResult, error)
 	// 保存商品类目
@@ -121,6 +133,46 @@ func (c *sharedCatalogManagePlusClient) ListManagedShops(ctx context.Context, in
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ShopPage)
 	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_ListManagedShops_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCatalogManagePlusClient) ListShopGrants(ctx context.Context, in *ListShopGrantsRequest, opts ...grpc.CallOption) (*ShopGrantPage, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ShopGrantPage)
+	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_ListShopGrants_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCatalogManagePlusClient) SetShopGrant(ctx context.Context, in *SetShopGrantRequest, opts ...grpc.CallOption) (*CommandResult, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CommandResult)
+	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_SetShopGrant_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCatalogManagePlusClient) ListTradeShopGrants(ctx context.Context, in *TradeShopGrantsRequest, opts ...grpc.CallOption) (*TradeShopGrantsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(TradeShopGrantsReply)
+	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_ListTradeShopGrants_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedCatalogManagePlusClient) CheckShopFinance(ctx context.Context, in *ShopFinanceRequest, opts ...grpc.CallOption) (*ShopFinanceReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ShopFinanceReply)
+	err := c.cc.Invoke(ctx, SharedCatalogManagePlus_CheckShopFinance_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -355,6 +407,14 @@ type SharedCatalogManagePlusServer interface {
 	CreateShop(context.Context, *CreateShopRequest) (*CommandResult, error)
 	// 查看获准店铺
 	ListManagedShops(context.Context, *ListManagedShopsRequest) (*ShopPage, error)
+	// 查询本单位店铺和逐店员工授权
+	ListShopGrants(context.Context, *ListShopGrantsRequest) (*ShopGrantPage, error)
+	// 为本单位员工分配或撤销店铺权限
+	SetShopGrant(context.Context, *SetShopGrantRequest) (*CommandResult, error)
+	// 仅限内网 shared-trade 查询可信员工的经营、收款和复核范围
+	ListTradeShopGrants(context.Context, *TradeShopGrantsRequest) (*TradeShopGrantsReply, error)
+	// 仅限内网 shared-payment 核验可信员工在单店的一项财务权限
+	CheckShopFinance(context.Context, *ShopFinanceRequest) (*ShopFinanceReply, error)
 	// 启用或停用店铺
 	SetShopEnabled(context.Context, *SetShopEnabledRequest) (*CommandResult, error)
 	// 保存商品类目
@@ -414,6 +474,18 @@ func (UnimplementedSharedCatalogManagePlusServer) CreateShop(context.Context, *C
 }
 func (UnimplementedSharedCatalogManagePlusServer) ListManagedShops(context.Context, *ListManagedShopsRequest) (*ShopPage, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListManagedShops not implemented")
+}
+func (UnimplementedSharedCatalogManagePlusServer) ListShopGrants(context.Context, *ListShopGrantsRequest) (*ShopGrantPage, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListShopGrants not implemented")
+}
+func (UnimplementedSharedCatalogManagePlusServer) SetShopGrant(context.Context, *SetShopGrantRequest) (*CommandResult, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetShopGrant not implemented")
+}
+func (UnimplementedSharedCatalogManagePlusServer) ListTradeShopGrants(context.Context, *TradeShopGrantsRequest) (*TradeShopGrantsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListTradeShopGrants not implemented")
+}
+func (UnimplementedSharedCatalogManagePlusServer) CheckShopFinance(context.Context, *ShopFinanceRequest) (*ShopFinanceReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method CheckShopFinance not implemented")
 }
 func (UnimplementedSharedCatalogManagePlusServer) SetShopEnabled(context.Context, *SetShopEnabledRequest) (*CommandResult, error) {
 	return nil, status.Error(codes.Unimplemented, "method SetShopEnabled not implemented")
@@ -535,6 +607,78 @@ func _SharedCatalogManagePlus_ListManagedShops_Handler(srv interface{}, ctx cont
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedCatalogManagePlusServer).ListManagedShops(ctx, req.(*ListManagedShopsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCatalogManagePlus_ListShopGrants_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListShopGrantsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogManagePlusServer).ListShopGrants(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogManagePlus_ListShopGrants_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogManagePlusServer).ListShopGrants(ctx, req.(*ListShopGrantsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCatalogManagePlus_SetShopGrant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetShopGrantRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogManagePlusServer).SetShopGrant(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogManagePlus_SetShopGrant_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogManagePlusServer).SetShopGrant(ctx, req.(*SetShopGrantRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCatalogManagePlus_ListTradeShopGrants_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TradeShopGrantsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogManagePlusServer).ListTradeShopGrants(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogManagePlus_ListTradeShopGrants_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogManagePlusServer).ListTradeShopGrants(ctx, req.(*TradeShopGrantsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedCatalogManagePlus_CheckShopFinance_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ShopFinanceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedCatalogManagePlusServer).CheckShopFinance(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedCatalogManagePlus_CheckShopFinance_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedCatalogManagePlusServer).CheckShopFinance(ctx, req.(*ShopFinanceRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -949,6 +1093,22 @@ var SharedCatalogManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListManagedShops",
 			Handler:    _SharedCatalogManagePlus_ListManagedShops_Handler,
+		},
+		{
+			MethodName: "ListShopGrants",
+			Handler:    _SharedCatalogManagePlus_ListShopGrants_Handler,
+		},
+		{
+			MethodName: "SetShopGrant",
+			Handler:    _SharedCatalogManagePlus_SetShopGrant_Handler,
+		},
+		{
+			MethodName: "ListTradeShopGrants",
+			Handler:    _SharedCatalogManagePlus_ListTradeShopGrants_Handler,
+		},
+		{
+			MethodName: "CheckShopFinance",
+			Handler:    _SharedCatalogManagePlus_CheckShopFinance_Handler,
 		},
 		{
 			MethodName: "SetShopEnabled",

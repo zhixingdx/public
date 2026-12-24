@@ -10,6 +10,47 @@ option go_package = "github.com/zhixingdx/public/api/shared/payment/v1;payment";
 option java_multiple_files = true;
 option java_package = "api.shared.payment";
 
+message AlipayAuthorizationDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // 边
+}
+
+message AlipayAuthorizationMultiReply {
+  repeated AlipayAuthorizationDetailReply data = 1;
+}
+
+message AlipayAuthorizationListReply {
+  // 数据
+  repeated AlipayAuthorizationDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneAlipayAuthorizationRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiAlipayAuthorizationRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
 message ChannelDetailReply {
   // ID
   string id = 1;
@@ -176,6 +217,47 @@ message MultiFundsDayRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
+message MerchantGrantDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // 边
+}
+
+message MerchantGrantMultiReply {
+  repeated MerchantGrantDetailReply data = 1;
+}
+
+message MerchantGrantListReply {
+  // 数据
+  repeated MerchantGrantDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneMerchantGrantRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiMerchantGrantRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
 message OrderDetailReply {
   // ID
   string id = 1;
@@ -243,6 +325,47 @@ message MultiOrderRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
+message PartnerApplicationDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // 边
+}
+
+message PartnerApplicationMultiReply {
+  repeated PartnerApplicationDetailReply data = 1;
+}
+
+message PartnerApplicationListReply {
+  // 数据
+  repeated PartnerApplicationDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OnePartnerApplicationRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiPartnerApplicationRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
 message RefundDetailReply {
   // ID
   string id = 1;
@@ -293,6 +416,49 @@ message OneRefundRequest {
 }
 
 message MultiRefundRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message ShopCollectionDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 开关
+  bool switch = 213;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // 边
+}
+
+message ShopCollectionMultiReply {
+  repeated ShopCollectionDetailReply data = 1;
+}
+
+message ShopCollectionListReply {
+  // 数据
+  repeated ShopCollectionDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneShopCollectionRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiShopCollectionRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 

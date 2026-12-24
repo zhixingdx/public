@@ -3,5 +3,6 @@ scoped:
   - subscription/detail
   - term/current
   POST:
+  - credits/balance
   - subscription/list
   - term/resourcePacks

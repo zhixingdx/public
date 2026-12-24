@@ -18,6 +18,18 @@ service SharedCatalogManagePlus {
   rpc ListManagedShops(ListManagedShopsRequest) returns (ShopPage) {
     option (google.api.http) = {post: "/api/shared/catalog/manage/shop/list" body: "*"};
   }
+  // 查询本单位店铺和逐店员工授权
+  rpc ListShopGrants(ListShopGrantsRequest) returns (ShopGrantPage) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/shop/grant/list" body: "*"};
+  }
+  // 为本单位员工分配或撤销店铺权限
+  rpc SetShopGrant(SetShopGrantRequest) returns (CommandResult) {
+    option (google.api.http) = {post: "/api/shared/catalog/manage/shop/grant/set" body: "*"};
+  }
+  // 仅限内网 shared-trade 查询可信员工的经营、收款和复核范围
+  rpc ListTradeShopGrants(TradeShopGrantsRequest) returns (TradeShopGrantsReply);
+  // 仅限内网 shared-payment 核验可信员工在单店的一项财务权限
+  rpc CheckShopFinance(ShopFinanceRequest) returns (ShopFinanceReply);
   // 启用或停用店铺
   rpc SetShopEnabled(SetShopEnabledRequest) returns (CommandResult) {
     option (google.api.http) = {post: "/api/shared/catalog/manage/shop/enable" body: "*"};

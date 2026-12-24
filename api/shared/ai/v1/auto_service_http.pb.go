@@ -21,7 +21,6 @@ const _ = http.SupportPackageIsVersion3
 
 const OperationSharedAiManageActivateAgentVersion = "/api.shared.ai.SharedAiManage/ActivateAgentVersion"
 const OperationSharedAiManageActivateAiWorkflowVersion = "/api.shared.ai.SharedAiManage/ActivateAiWorkflowVersion"
-const OperationSharedAiManageActivateModelVersion = "/api.shared.ai.SharedAiManage/ActivateModelVersion"
 const OperationSharedAiManageActivateProviderVersion = "/api.shared.ai.SharedAiManage/ActivateProviderVersion"
 const OperationSharedAiManageActivateSkillVersion = "/api.shared.ai.SharedAiManage/ActivateSkillVersion"
 const OperationSharedAiManageAddAgent = "/api.shared.ai.SharedAiManage/AddAgent"
@@ -29,8 +28,6 @@ const OperationSharedAiManageAddAgentDraft = "/api.shared.ai.SharedAiManage/AddA
 const OperationSharedAiManageAddAiWorkflow = "/api.shared.ai.SharedAiManage/AddAiWorkflow"
 const OperationSharedAiManageAddAiWorkflowDraft = "/api.shared.ai.SharedAiManage/AddAiWorkflowDraft"
 const OperationSharedAiManageAddDigitalHuman = "/api.shared.ai.SharedAiManage/AddDigitalHuman"
-const OperationSharedAiManageAddModel = "/api.shared.ai.SharedAiManage/AddModel"
-const OperationSharedAiManageAddModelDraft = "/api.shared.ai.SharedAiManage/AddModelDraft"
 const OperationSharedAiManageAddProvider = "/api.shared.ai.SharedAiManage/AddProvider"
 const OperationSharedAiManageAddProviderDraft = "/api.shared.ai.SharedAiManage/AddProviderDraft"
 const OperationSharedAiManageAddSkill = "/api.shared.ai.SharedAiManage/AddSkill"
@@ -42,8 +39,6 @@ const OperationSharedAiManageDelAgentDraft = "/api.shared.ai.SharedAiManage/DelA
 const OperationSharedAiManageDelAiWorkflow = "/api.shared.ai.SharedAiManage/DelAiWorkflow"
 const OperationSharedAiManageDelAiWorkflowDraft = "/api.shared.ai.SharedAiManage/DelAiWorkflowDraft"
 const OperationSharedAiManageDelDigitalHuman = "/api.shared.ai.SharedAiManage/DelDigitalHuman"
-const OperationSharedAiManageDelModel = "/api.shared.ai.SharedAiManage/DelModel"
-const OperationSharedAiManageDelModelDraft = "/api.shared.ai.SharedAiManage/DelModelDraft"
 const OperationSharedAiManageDelOntologyAgentBinding = "/api.shared.ai.SharedAiManage/DelOntologyAgentBinding"
 const OperationSharedAiManageDelProvider = "/api.shared.ai.SharedAiManage/DelProvider"
 const OperationSharedAiManageDelProviderDraft = "/api.shared.ai.SharedAiManage/DelProviderDraft"
@@ -53,7 +48,6 @@ const OperationSharedAiManageDelSpeechConfig = "/api.shared.ai.SharedAiManage/De
 const OperationSharedAiManageDelVoiceTone = "/api.shared.ai.SharedAiManage/DelVoiceTone"
 const OperationSharedAiManageDeprecateAgentVersion = "/api.shared.ai.SharedAiManage/DeprecateAgentVersion"
 const OperationSharedAiManageDeprecateAiWorkflowVersion = "/api.shared.ai.SharedAiManage/DeprecateAiWorkflowVersion"
-const OperationSharedAiManageDeprecateModelVersion = "/api.shared.ai.SharedAiManage/DeprecateModelVersion"
 const OperationSharedAiManageDeprecateProviderVersion = "/api.shared.ai.SharedAiManage/DeprecateProviderVersion"
 const OperationSharedAiManageDeprecateSkillVersion = "/api.shared.ai.SharedAiManage/DeprecateSkillVersion"
 const OperationSharedAiManageDetailAgent = "/api.shared.ai.SharedAiManage/DetailAgent"
@@ -61,8 +55,6 @@ const OperationSharedAiManageDetailAgentVersion = "/api.shared.ai.SharedAiManage
 const OperationSharedAiManageDetailAiWorkflow = "/api.shared.ai.SharedAiManage/DetailAiWorkflow"
 const OperationSharedAiManageDetailAiWorkflowVersion = "/api.shared.ai.SharedAiManage/DetailAiWorkflowVersion"
 const OperationSharedAiManageDetailDigitalHuman = "/api.shared.ai.SharedAiManage/DetailDigitalHuman"
-const OperationSharedAiManageDetailModel = "/api.shared.ai.SharedAiManage/DetailModel"
-const OperationSharedAiManageDetailModelVersion = "/api.shared.ai.SharedAiManage/DetailModelVersion"
 const OperationSharedAiManageDetailOntologyAgentBinding = "/api.shared.ai.SharedAiManage/DetailOntologyAgentBinding"
 const OperationSharedAiManageDetailProvider = "/api.shared.ai.SharedAiManage/DetailProvider"
 const OperationSharedAiManageDetailProviderVersion = "/api.shared.ai.SharedAiManage/DetailProviderVersion"
@@ -78,7 +70,6 @@ const OperationSharedAiManageDisableVoiceTone = "/api.shared.ai.SharedAiManage/D
 const OperationSharedAiManageEditAgentDraft = "/api.shared.ai.SharedAiManage/EditAgentDraft"
 const OperationSharedAiManageEditAiWorkflowDraft = "/api.shared.ai.SharedAiManage/EditAiWorkflowDraft"
 const OperationSharedAiManageEditDigitalHuman = "/api.shared.ai.SharedAiManage/EditDigitalHuman"
-const OperationSharedAiManageEditModelDraft = "/api.shared.ai.SharedAiManage/EditModelDraft"
 const OperationSharedAiManageEditProviderDraft = "/api.shared.ai.SharedAiManage/EditProviderDraft"
 const OperationSharedAiManageEditSkillDraft = "/api.shared.ai.SharedAiManage/EditSkillDraft"
 const OperationSharedAiManageEditSpeechConfig = "/api.shared.ai.SharedAiManage/EditSpeechConfig"
@@ -93,7 +84,6 @@ const OperationSharedAiManageListAgentVersion = "/api.shared.ai.SharedAiManage/L
 const OperationSharedAiManageListAiWorkflow = "/api.shared.ai.SharedAiManage/ListAiWorkflow"
 const OperationSharedAiManageListAiWorkflowVersion = "/api.shared.ai.SharedAiManage/ListAiWorkflowVersion"
 const OperationSharedAiManageListDigitalHuman = "/api.shared.ai.SharedAiManage/ListDigitalHuman"
-const OperationSharedAiManageListModelVersion = "/api.shared.ai.SharedAiManage/ListModelVersion"
 const OperationSharedAiManageListProviderVersion = "/api.shared.ai.SharedAiManage/ListProviderVersion"
 const OperationSharedAiManageListSkill = "/api.shared.ai.SharedAiManage/ListSkill"
 const OperationSharedAiManageListSkillVersion = "/api.shared.ai.SharedAiManage/ListSkillVersion"
@@ -101,13 +91,11 @@ const OperationSharedAiManageListSpeechConfig = "/api.shared.ai.SharedAiManage/L
 const OperationSharedAiManageListVoiceTone = "/api.shared.ai.SharedAiManage/ListVoiceTone"
 const OperationSharedAiManagePublishAgentDraft = "/api.shared.ai.SharedAiManage/PublishAgentDraft"
 const OperationSharedAiManagePublishAiWorkflowDraft = "/api.shared.ai.SharedAiManage/PublishAiWorkflowDraft"
-const OperationSharedAiManagePublishModelDraft = "/api.shared.ai.SharedAiManage/PublishModelDraft"
 const OperationSharedAiManagePublishProviderDraft = "/api.shared.ai.SharedAiManage/PublishProviderDraft"
 const OperationSharedAiManagePublishSkillDraft = "/api.shared.ai.SharedAiManage/PublishSkillDraft"
 const OperationSharedAiManageRestoreAgent = "/api.shared.ai.SharedAiManage/RestoreAgent"
 const OperationSharedAiManageRestoreAiWorkflow = "/api.shared.ai.SharedAiManage/RestoreAiWorkflow"
 const OperationSharedAiManageRestoreDigitalHuman = "/api.shared.ai.SharedAiManage/RestoreDigitalHuman"
-const OperationSharedAiManageRestoreModel = "/api.shared.ai.SharedAiManage/RestoreModel"
 const OperationSharedAiManageRestoreProvider = "/api.shared.ai.SharedAiManage/RestoreProvider"
 const OperationSharedAiManageRestoreSkill = "/api.shared.ai.SharedAiManage/RestoreSkill"
 const OperationSharedAiManageRestoreSpeechConfig = "/api.shared.ai.SharedAiManage/RestoreSpeechConfig"
@@ -118,8 +106,6 @@ type SharedAiManageHTTPServer interface {
 	ActivateAgentVersion(context.Context, *ActivateAgentVersionRequest) (*AgentDetailReply, error)
 	// ActivateAiWorkflowVersion 激活历史发布版本，保留原修订号和当前草稿
 	ActivateAiWorkflowVersion(context.Context, *ActivateAiWorkflowVersionRequest) (*AiWorkflowDetailReply, error)
-	// ActivateModelVersion 激活历史发布版本，保留原修订号和当前草稿
-	ActivateModelVersion(context.Context, *ActivateModelVersionRequest) (*ModelDetailReply, error)
 	// ActivateProviderVersion 激活历史发布版本，保留原修订号和当前草稿
 	ActivateProviderVersion(context.Context, *ActivateProviderVersionRequest) (*ProviderDetailReply, error)
 	// ActivateSkillVersion 激活历史发布版本，保留原修订号和当前草稿
@@ -134,10 +120,6 @@ type SharedAiManageHTTPServer interface {
 	AddAiWorkflowDraft(context.Context, *AddAiWorkflowDraftRequest) (*AiWorkflowDetailReply, error)
 	// AddDigitalHuman 添加数字人形象
 	AddDigitalHuman(context.Context, *AddDigitalHumanRequest) (*DigitalHumanDetailReply, error)
-	// AddModel 创建资源及首个草稿
-	AddModel(context.Context, *AddModelRequest) (*ModelDetailReply, error)
-	// AddModelDraft 创建或克隆新草稿
-	AddModelDraft(context.Context, *AddModelDraftRequest) (*ModelDetailReply, error)
 	// AddProvider 创建资源及首个草稿
 	AddProvider(context.Context, *AddProviderRequest) (*ProviderDetailReply, error)
 	// AddProviderDraft 创建或克隆新草稿
@@ -160,10 +142,6 @@ type SharedAiManageHTTPServer interface {
 	DelAiWorkflowDraft(context.Context, *DelAiWorkflowDraftRequest) (*AiWorkflowDetailReply, error)
 	// DelDigitalHuman 批量删除数字人形象
 	DelDigitalHuman(context.Context, *MultiDigitalHumanRequest) (*v1.BigNum, error)
-	// DelModel 批量删除模型
-	DelModel(context.Context, *MultiModelRequest) (*v1.BigNum, error)
-	// DelModelDraft 删除当前草稿
-	DelModelDraft(context.Context, *DelModelDraftRequest) (*ModelDetailReply, error)
 	// DelOntologyAgentBinding 批量删除本体智能体绑定
 	DelOntologyAgentBinding(context.Context, *MultiOntologyAgentBindingRequest) (*v1.BigNum, error)
 	// DelProvider 批量删除供应商
@@ -182,8 +160,6 @@ type SharedAiManageHTTPServer interface {
 	DeprecateAgentVersion(context.Context, *OneAgentVersionRequest) (*AgentDetailReply, error)
 	// DeprecateAiWorkflowVersion 废弃历史发布版本
 	DeprecateAiWorkflowVersion(context.Context, *OneAiWorkflowVersionRequest) (*AiWorkflowDetailReply, error)
-	// DeprecateModelVersion 废弃历史发布版本
-	DeprecateModelVersion(context.Context, *OneModelVersionRequest) (*ModelDetailReply, error)
 	// DeprecateProviderVersion 废弃历史发布版本
 	DeprecateProviderVersion(context.Context, *OneProviderVersionRequest) (*ProviderDetailReply, error)
 	// DeprecateSkillVersion 废弃历史发布版本
@@ -198,10 +174,6 @@ type SharedAiManageHTTPServer interface {
 	DetailAiWorkflowVersion(context.Context, *OneAiWorkflowVersionRequest) (*AiWorkflowVersionDetailReply, error)
 	// DetailDigitalHuman 获取数字人形象详情
 	DetailDigitalHuman(context.Context, *OneDigitalHumanRequest) (*DigitalHumanDetailReply, error)
-	// DetailModel 获取模型详情
-	DetailModel(context.Context, *OneModelRequest) (*ModelDetailReply, error)
-	// DetailModelVersion 获取模型版本详情
-	DetailModelVersion(context.Context, *OneModelVersionRequest) (*ModelVersionDetailReply, error)
 	// DetailOntologyAgentBinding 获取本体智能体绑定详情
 	DetailOntologyAgentBinding(context.Context, *OneOntologyAgentBindingRequest) (*OntologyAgentBindingDetailReply, error)
 	// DetailProvider 获取供应商详情
@@ -232,8 +204,6 @@ type SharedAiManageHTTPServer interface {
 	EditAiWorkflowDraft(context.Context, *EditAiWorkflowDraftRequest) (*AiWorkflowDetailReply, error)
 	// EditDigitalHuman 编辑数字人形象
 	EditDigitalHuman(context.Context, *EditDigitalHumanRequest) (*DigitalHumanDetailReply, error)
-	// EditModelDraft 完整编辑当前草稿
-	EditModelDraft(context.Context, *EditModelDraftRequest) (*ModelDetailReply, error)
 	// EditProviderDraft 完整编辑当前草稿
 	EditProviderDraft(context.Context, *EditProviderDraftRequest) (*ProviderDetailReply, error)
 	// EditSkillDraft 完整编辑当前草稿
@@ -262,8 +232,6 @@ type SharedAiManageHTTPServer interface {
 	ListAiWorkflowVersion(context.Context, *ListAiWorkflowVersionRequest) (*AiWorkflowVersionListReply, error)
 	// ListDigitalHuman 获取数字人形象列表
 	ListDigitalHuman(context.Context, *ListDigitalHumanRequest) (*DigitalHumanListReply, error)
-	// ListModelVersion 获取模型版本列表
-	ListModelVersion(context.Context, *ListModelVersionRequest) (*ModelVersionListReply, error)
 	// ListProviderVersion 获取供应商版本列表
 	ListProviderVersion(context.Context, *ListProviderVersionRequest) (*ProviderVersionListReply, error)
 	// ListSkill 获取AI技能列表
@@ -278,8 +246,6 @@ type SharedAiManageHTTPServer interface {
 	PublishAgentDraft(context.Context, *PublishAgentDraftRequest) (*AgentDetailReply, error)
 	// PublishAiWorkflowDraft 发布当前草稿
 	PublishAiWorkflowDraft(context.Context, *PublishAiWorkflowDraftRequest) (*AiWorkflowDetailReply, error)
-	// PublishModelDraft 发布当前草稿
-	PublishModelDraft(context.Context, *PublishModelDraftRequest) (*ModelDetailReply, error)
 	// PublishProviderDraft 发布当前草稿
 	PublishProviderDraft(context.Context, *PublishProviderDraftRequest) (*ProviderDetailReply, error)
 	// PublishSkillDraft 发布当前草稿
@@ -290,8 +256,6 @@ type SharedAiManageHTTPServer interface {
 	RestoreAiWorkflow(context.Context, *RestoreAiWorkflowRequest) (*AiWorkflowDetailReply, error)
 	// RestoreDigitalHuman 恢复数字人形象归档
 	RestoreDigitalHuman(context.Context, *RestoreDigitalHumanRequest) (*DigitalHumanDetailReply, error)
-	// RestoreModel 恢复模型归档
-	RestoreModel(context.Context, *RestoreModelRequest) (*ModelDetailReply, error)
 	// RestoreProvider 恢复供应商归档
 	RestoreProvider(context.Context, *RestoreProviderRequest) (*ProviderDetailReply, error)
 	// RestoreSkill 恢复AI技能归档
@@ -340,18 +304,6 @@ func RegisterSharedAiManageHTTPServer(s *http.Server, srv SharedAiManageHTTPServ
 	r.Handle("POST", "/api/shared/ai/manage/digitalHuman/list", _SharedAiManage_ListDigitalHuman0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/digitalHuman/enable", _SharedAiManage_EnableDigitalHuman0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/digitalHuman/disable", _SharedAiManage_DisableDigitalHuman0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/ai/manage/model/restore", _SharedAiManage_RestoreModel0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/shared/ai/manage/model/detail", _SharedAiManage_DetailModel0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/ai/manage/model/del", _SharedAiManage_DelModel0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/ai/manage/model/add", _SharedAiManage_AddModel0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/ai/manage/model/addDraft", _SharedAiManage_AddModelDraft0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/ai/manage/model/editDraft", _SharedAiManage_EditModelDraft0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/ai/manage/model/publishDraft", _SharedAiManage_PublishModelDraft0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/ai/manage/model/delDraft", _SharedAiManage_DelModelDraft0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/ai/manage/model/deprecateVersion", _SharedAiManage_DeprecateModelVersion0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/ai/manage/model/activateVersion", _SharedAiManage_ActivateModelVersion0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/shared/ai/manage/modelVersion/detail", _SharedAiManage_DetailModelVersion0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/ai/manage/modelVersion/list", _SharedAiManage_ListModelVersion0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/shared/ai/manage/ontologyAgentBinding/detail", _SharedAiManage_DetailOntologyAgentBinding0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/ontologyAgentBinding/del", _SharedAiManage_DelOntologyAgentBinding0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/ontologyAgentBinding/enable", _SharedAiManage_EnableOntologyAgentBinding0_HTTP_Handler(srv))
@@ -1079,234 +1031,6 @@ func _SharedAiManage_DisableDigitalHuman0_HTTP_Handler(srv SharedAiManageHTTPSer
 			return err
 		}
 		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedAiManage_RestoreModel0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in RestoreModelRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedAiManageRestoreModel)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.RestoreModel(ctx, req.(*RestoreModelRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ModelDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedAiManage_DetailModel0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneModelRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedAiManageDetailModel)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DetailModel(ctx, req.(*OneModelRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ModelDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedAiManage_DelModel0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in MultiModelRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedAiManageDelModel)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelModel(ctx, req.(*MultiModelRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v1.BigNum)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedAiManage_AddModel0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in AddModelRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedAiManageAddModel)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AddModel(ctx, req.(*AddModelRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ModelDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedAiManage_AddModelDraft0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in AddModelDraftRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedAiManageAddModelDraft)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AddModelDraft(ctx, req.(*AddModelDraftRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ModelDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedAiManage_EditModelDraft0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in EditModelDraftRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedAiManageEditModelDraft)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.EditModelDraft(ctx, req.(*EditModelDraftRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ModelDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedAiManage_PublishModelDraft0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in PublishModelDraftRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedAiManagePublishModelDraft)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.PublishModelDraft(ctx, req.(*PublishModelDraftRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ModelDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedAiManage_DelModelDraft0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in DelModelDraftRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedAiManageDelModelDraft)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DelModelDraft(ctx, req.(*DelModelDraftRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ModelDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedAiManage_DeprecateModelVersion0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneModelVersionRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedAiManageDeprecateModelVersion)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DeprecateModelVersion(ctx, req.(*OneModelVersionRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ModelDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedAiManage_ActivateModelVersion0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ActivateModelVersionRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedAiManageActivateModelVersion)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ActivateModelVersion(ctx, req.(*ActivateModelVersionRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ModelDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedAiManage_DetailModelVersion0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in OneModelVersionRequest
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedAiManageDetailModelVersion)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DetailModelVersion(ctx, req.(*OneModelVersionRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ModelVersionDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedAiManage_ListModelVersion0_HTTP_Handler(srv SharedAiManageHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in ListModelVersionRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedAiManageListModelVersion)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListModelVersion(ctx, req.(*ListModelVersionRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ModelVersionListReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -2171,8 +1895,6 @@ type SharedAiManageHTTPClient interface {
 	ActivateAgentVersion(ctx context.Context, req *ActivateAgentVersionRequest, opts ...http.CallOption) (rsp *AgentDetailReply, err error)
 	// ActivateAiWorkflowVersion 激活历史发布版本，保留原修订号和当前草稿
 	ActivateAiWorkflowVersion(ctx context.Context, req *ActivateAiWorkflowVersionRequest, opts ...http.CallOption) (rsp *AiWorkflowDetailReply, err error)
-	// ActivateModelVersion 激活历史发布版本，保留原修订号和当前草稿
-	ActivateModelVersion(ctx context.Context, req *ActivateModelVersionRequest, opts ...http.CallOption) (rsp *ModelDetailReply, err error)
 	// ActivateProviderVersion 激活历史发布版本，保留原修订号和当前草稿
 	ActivateProviderVersion(ctx context.Context, req *ActivateProviderVersionRequest, opts ...http.CallOption) (rsp *ProviderDetailReply, err error)
 	// ActivateSkillVersion 激活历史发布版本，保留原修订号和当前草稿
@@ -2187,10 +1909,6 @@ type SharedAiManageHTTPClient interface {
 	AddAiWorkflowDraft(ctx context.Context, req *AddAiWorkflowDraftRequest, opts ...http.CallOption) (rsp *AiWorkflowDetailReply, err error)
 	// AddDigitalHuman 添加数字人形象
 	AddDigitalHuman(ctx context.Context, req *AddDigitalHumanRequest, opts ...http.CallOption) (rsp *DigitalHumanDetailReply, err error)
-	// AddModel 创建资源及首个草稿
-	AddModel(ctx context.Context, req *AddModelRequest, opts ...http.CallOption) (rsp *ModelDetailReply, err error)
-	// AddModelDraft 创建或克隆新草稿
-	AddModelDraft(ctx context.Context, req *AddModelDraftRequest, opts ...http.CallOption) (rsp *ModelDetailReply, err error)
 	// AddProvider 创建资源及首个草稿
 	AddProvider(ctx context.Context, req *AddProviderRequest, opts ...http.CallOption) (rsp *ProviderDetailReply, err error)
 	// AddProviderDraft 创建或克隆新草稿
@@ -2213,10 +1931,6 @@ type SharedAiManageHTTPClient interface {
 	DelAiWorkflowDraft(ctx context.Context, req *DelAiWorkflowDraftRequest, opts ...http.CallOption) (rsp *AiWorkflowDetailReply, err error)
 	// DelDigitalHuman 批量删除数字人形象
 	DelDigitalHuman(ctx context.Context, req *MultiDigitalHumanRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelModel 批量删除模型
-	DelModel(ctx context.Context, req *MultiModelRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
-	// DelModelDraft 删除当前草稿
-	DelModelDraft(ctx context.Context, req *DelModelDraftRequest, opts ...http.CallOption) (rsp *ModelDetailReply, err error)
 	// DelOntologyAgentBinding 批量删除本体智能体绑定
 	DelOntologyAgentBinding(ctx context.Context, req *MultiOntologyAgentBindingRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
 	// DelProvider 批量删除供应商
@@ -2235,8 +1949,6 @@ type SharedAiManageHTTPClient interface {
 	DeprecateAgentVersion(ctx context.Context, req *OneAgentVersionRequest, opts ...http.CallOption) (rsp *AgentDetailReply, err error)
 	// DeprecateAiWorkflowVersion 废弃历史发布版本
 	DeprecateAiWorkflowVersion(ctx context.Context, req *OneAiWorkflowVersionRequest, opts ...http.CallOption) (rsp *AiWorkflowDetailReply, err error)
-	// DeprecateModelVersion 废弃历史发布版本
-	DeprecateModelVersion(ctx context.Context, req *OneModelVersionRequest, opts ...http.CallOption) (rsp *ModelDetailReply, err error)
 	// DeprecateProviderVersion 废弃历史发布版本
 	DeprecateProviderVersion(ctx context.Context, req *OneProviderVersionRequest, opts ...http.CallOption) (rsp *ProviderDetailReply, err error)
 	// DeprecateSkillVersion 废弃历史发布版本
@@ -2251,10 +1963,6 @@ type SharedAiManageHTTPClient interface {
 	DetailAiWorkflowVersion(ctx context.Context, req *OneAiWorkflowVersionRequest, opts ...http.CallOption) (rsp *AiWorkflowVersionDetailReply, err error)
 	// DetailDigitalHuman 获取数字人形象详情
 	DetailDigitalHuman(ctx context.Context, req *OneDigitalHumanRequest, opts ...http.CallOption) (rsp *DigitalHumanDetailReply, err error)
-	// DetailModel 获取模型详情
-	DetailModel(ctx context.Context, req *OneModelRequest, opts ...http.CallOption) (rsp *ModelDetailReply, err error)
-	// DetailModelVersion 获取模型版本详情
-	DetailModelVersion(ctx context.Context, req *OneModelVersionRequest, opts ...http.CallOption) (rsp *ModelVersionDetailReply, err error)
 	// DetailOntologyAgentBinding 获取本体智能体绑定详情
 	DetailOntologyAgentBinding(ctx context.Context, req *OneOntologyAgentBindingRequest, opts ...http.CallOption) (rsp *OntologyAgentBindingDetailReply, err error)
 	// DetailProvider 获取供应商详情
@@ -2285,8 +1993,6 @@ type SharedAiManageHTTPClient interface {
 	EditAiWorkflowDraft(ctx context.Context, req *EditAiWorkflowDraftRequest, opts ...http.CallOption) (rsp *AiWorkflowDetailReply, err error)
 	// EditDigitalHuman 编辑数字人形象
 	EditDigitalHuman(ctx context.Context, req *EditDigitalHumanRequest, opts ...http.CallOption) (rsp *DigitalHumanDetailReply, err error)
-	// EditModelDraft 完整编辑当前草稿
-	EditModelDraft(ctx context.Context, req *EditModelDraftRequest, opts ...http.CallOption) (rsp *ModelDetailReply, err error)
 	// EditProviderDraft 完整编辑当前草稿
 	EditProviderDraft(ctx context.Context, req *EditProviderDraftRequest, opts ...http.CallOption) (rsp *ProviderDetailReply, err error)
 	// EditSkillDraft 完整编辑当前草稿
@@ -2315,8 +2021,6 @@ type SharedAiManageHTTPClient interface {
 	ListAiWorkflowVersion(ctx context.Context, req *ListAiWorkflowVersionRequest, opts ...http.CallOption) (rsp *AiWorkflowVersionListReply, err error)
 	// ListDigitalHuman 获取数字人形象列表
 	ListDigitalHuman(ctx context.Context, req *ListDigitalHumanRequest, opts ...http.CallOption) (rsp *DigitalHumanListReply, err error)
-	// ListModelVersion 获取模型版本列表
-	ListModelVersion(ctx context.Context, req *ListModelVersionRequest, opts ...http.CallOption) (rsp *ModelVersionListReply, err error)
 	// ListProviderVersion 获取供应商版本列表
 	ListProviderVersion(ctx context.Context, req *ListProviderVersionRequest, opts ...http.CallOption) (rsp *ProviderVersionListReply, err error)
 	// ListSkill 获取AI技能列表
@@ -2331,8 +2035,6 @@ type SharedAiManageHTTPClient interface {
 	PublishAgentDraft(ctx context.Context, req *PublishAgentDraftRequest, opts ...http.CallOption) (rsp *AgentDetailReply, err error)
 	// PublishAiWorkflowDraft 发布当前草稿
 	PublishAiWorkflowDraft(ctx context.Context, req *PublishAiWorkflowDraftRequest, opts ...http.CallOption) (rsp *AiWorkflowDetailReply, err error)
-	// PublishModelDraft 发布当前草稿
-	PublishModelDraft(ctx context.Context, req *PublishModelDraftRequest, opts ...http.CallOption) (rsp *ModelDetailReply, err error)
 	// PublishProviderDraft 发布当前草稿
 	PublishProviderDraft(ctx context.Context, req *PublishProviderDraftRequest, opts ...http.CallOption) (rsp *ProviderDetailReply, err error)
 	// PublishSkillDraft 发布当前草稿
@@ -2343,8 +2045,6 @@ type SharedAiManageHTTPClient interface {
 	RestoreAiWorkflow(ctx context.Context, req *RestoreAiWorkflowRequest, opts ...http.CallOption) (rsp *AiWorkflowDetailReply, err error)
 	// RestoreDigitalHuman 恢复数字人形象归档
 	RestoreDigitalHuman(ctx context.Context, req *RestoreDigitalHumanRequest, opts ...http.CallOption) (rsp *DigitalHumanDetailReply, err error)
-	// RestoreModel 恢复模型归档
-	RestoreModel(ctx context.Context, req *RestoreModelRequest, opts ...http.CallOption) (rsp *ModelDetailReply, err error)
 	// RestoreProvider 恢复供应商归档
 	RestoreProvider(ctx context.Context, req *RestoreProviderRequest, opts ...http.CallOption) (rsp *ProviderDetailReply, err error)
 	// RestoreSkill 恢复AI技能归档
@@ -2390,24 +2090,6 @@ func (c *SharedAiManageHTTPClientImpl) ActivateAiWorkflowVersion(ctx context.Con
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedAiManageActivateAiWorkflowVersion),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// ActivateModelVersion 激活历史发布版本，保留原修订号和当前草稿
-func (c *SharedAiManageHTTPClientImpl) ActivateModelVersion(ctx context.Context, in *ActivateModelVersionRequest, opts ...http.CallOption) (*ModelDetailReply, error) {
-	var out ModelDetailReply
-	pattern := "/api/shared/ai/manage/model/activateVersion"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedAiManageActivateModelVersion),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -2534,42 +2216,6 @@ func (c *SharedAiManageHTTPClientImpl) AddDigitalHuman(ctx context.Context, in *
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedAiManageAddDigitalHuman),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// AddModel 创建资源及首个草稿
-func (c *SharedAiManageHTTPClientImpl) AddModel(ctx context.Context, in *AddModelRequest, opts ...http.CallOption) (*ModelDetailReply, error) {
-	var out ModelDetailReply
-	pattern := "/api/shared/ai/manage/model/add"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedAiManageAddModel),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// AddModelDraft 创建或克隆新草稿
-func (c *SharedAiManageHTTPClientImpl) AddModelDraft(ctx context.Context, in *AddModelDraftRequest, opts ...http.CallOption) (*ModelDetailReply, error) {
-	var out ModelDetailReply
-	pattern := "/api/shared/ai/manage/model/addDraft"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedAiManageAddModelDraft),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -2777,42 +2423,6 @@ func (c *SharedAiManageHTTPClientImpl) DelDigitalHuman(ctx context.Context, in *
 	return &out, nil
 }
 
-// DelModel 批量删除模型
-func (c *SharedAiManageHTTPClientImpl) DelModel(ctx context.Context, in *MultiModelRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
-	pattern := "/api/shared/ai/manage/model/del"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedAiManageDelModel),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DelModelDraft 删除当前草稿
-func (c *SharedAiManageHTTPClientImpl) DelModelDraft(ctx context.Context, in *DelModelDraftRequest, opts ...http.CallOption) (*ModelDetailReply, error) {
-	var out ModelDetailReply
-	pattern := "/api/shared/ai/manage/model/delDraft"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedAiManageDelModelDraft),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // DelOntologyAgentBinding 批量删除本体智能体绑定
 func (c *SharedAiManageHTTPClientImpl) DelOntologyAgentBinding(ctx context.Context, in *MultiOntologyAgentBindingRequest, opts ...http.CallOption) (*v1.BigNum, error) {
 	var out v1.BigNum
@@ -2975,24 +2585,6 @@ func (c *SharedAiManageHTTPClientImpl) DeprecateAiWorkflowVersion(ctx context.Co
 	return &out, nil
 }
 
-// DeprecateModelVersion 废弃历史发布版本
-func (c *SharedAiManageHTTPClientImpl) DeprecateModelVersion(ctx context.Context, in *OneModelVersionRequest, opts ...http.CallOption) (*ModelDetailReply, error) {
-	var out ModelDetailReply
-	pattern := "/api/shared/ai/manage/model/deprecateVersion"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedAiManageDeprecateModelVersion),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // DeprecateProviderVersion 废弃历史发布版本
 func (c *SharedAiManageHTTPClientImpl) DeprecateProviderVersion(ctx context.Context, in *OneProviderVersionRequest, opts ...http.CallOption) (*ProviderDetailReply, error) {
 	var out ProviderDetailReply
@@ -3105,40 +2697,6 @@ func (c *SharedAiManageHTTPClientImpl) DetailDigitalHuman(ctx context.Context, i
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationSharedAiManageDetailDigitalHuman),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DetailModel 获取模型详情
-func (c *SharedAiManageHTTPClientImpl) DetailModel(ctx context.Context, in *OneModelRequest, opts ...http.CallOption) (*ModelDetailReply, error) {
-	var out ModelDetailReply
-	pattern := "/api/shared/ai/manage/model/detail"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationSharedAiManageDetailModel),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// DetailModelVersion 获取模型版本详情
-func (c *SharedAiManageHTTPClientImpl) DetailModelVersion(ctx context.Context, in *OneModelVersionRequest, opts ...http.CallOption) (*ModelVersionDetailReply, error) {
-	var out ModelVersionDetailReply
-	pattern := "/api/shared/ai/manage/modelVersion/detail"
-	path := http.BuildPath(pattern, in, http.WithQueryParams())
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.Operation(OperationSharedAiManageDetailModelVersion),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -3411,24 +2969,6 @@ func (c *SharedAiManageHTTPClientImpl) EditDigitalHuman(ctx context.Context, in 
 	return &out, nil
 }
 
-// EditModelDraft 完整编辑当前草稿
-func (c *SharedAiManageHTTPClientImpl) EditModelDraft(ctx context.Context, in *EditModelDraftRequest, opts ...http.CallOption) (*ModelDetailReply, error) {
-	var out ModelDetailReply
-	pattern := "/api/shared/ai/manage/model/editDraft"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedAiManageEditModelDraft),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // EditProviderDraft 完整编辑当前草稿
 func (c *SharedAiManageHTTPClientImpl) EditProviderDraft(ctx context.Context, in *EditProviderDraftRequest, opts ...http.CallOption) (*ProviderDetailReply, error) {
 	var out ProviderDetailReply
@@ -3680,24 +3220,6 @@ func (c *SharedAiManageHTTPClientImpl) ListDigitalHuman(ctx context.Context, in 
 	return &out, nil
 }
 
-// ListModelVersion 获取模型版本列表
-func (c *SharedAiManageHTTPClientImpl) ListModelVersion(ctx context.Context, in *ListModelVersionRequest, opts ...http.CallOption) (*ModelVersionListReply, error) {
-	var out ModelVersionListReply
-	pattern := "/api/shared/ai/manage/modelVersion/list"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedAiManageListModelVersion),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // ListProviderVersion 获取供应商版本列表
 func (c *SharedAiManageHTTPClientImpl) ListProviderVersion(ctx context.Context, in *ListProviderVersionRequest, opts ...http.CallOption) (*ProviderVersionListReply, error) {
 	var out ProviderVersionListReply
@@ -3824,24 +3346,6 @@ func (c *SharedAiManageHTTPClientImpl) PublishAiWorkflowDraft(ctx context.Contex
 	return &out, nil
 }
 
-// PublishModelDraft 发布当前草稿
-func (c *SharedAiManageHTTPClientImpl) PublishModelDraft(ctx context.Context, in *PublishModelDraftRequest, opts ...http.CallOption) (*ModelDetailReply, error) {
-	var out ModelDetailReply
-	pattern := "/api/shared/ai/manage/model/publishDraft"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedAiManagePublishModelDraft),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // PublishProviderDraft 发布当前草稿
 func (c *SharedAiManageHTTPClientImpl) PublishProviderDraft(ctx context.Context, in *PublishProviderDraftRequest, opts ...http.CallOption) (*ProviderDetailReply, error) {
 	var out ProviderDetailReply
@@ -3923,24 +3427,6 @@ func (c *SharedAiManageHTTPClientImpl) RestoreDigitalHuman(ctx context.Context, 
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedAiManageRestoreDigitalHuman),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// RestoreModel 恢复模型归档
-func (c *SharedAiManageHTTPClientImpl) RestoreModel(ctx context.Context, in *RestoreModelRequest, opts ...http.CallOption) (*ModelDetailReply, error) {
-	var out ModelDetailReply
-	pattern := "/api/shared/ai/manage/model/restore"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedAiManageRestoreModel),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

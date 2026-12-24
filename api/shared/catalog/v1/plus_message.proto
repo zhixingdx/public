@@ -484,3 +484,59 @@ message ResolveSubscriptionOfferRequest {
   string buyerStaffID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
   OfferItem item = 3 [(buf.validate.field).required = true];
 }
+
+// 不指定店铺时只列本租户可维护授权的店铺，指定后按店分页读员工授权。
+message ListShopGrantsRequest {
+  string shopID = 1;
+  int32 pageSize = 2;
+  string cursor = 3;
+  string staffID = 4;
+}
+
+message ShopGrantView {
+  string shopID = 1;
+  string staffID = 2;
+  repeated string operations = 3;
+  int64 revision = 4;
+}
+
+message ShopGrantPage {
+  repeated ShopGrantView data = 1;
+  string nextCursor = 2;
+  repeated ShopView shops = 3;
+}
+
+// 覆盖该员工在单店的权限。撤权须显式指定 revoke 且操作集为空。
+message SetShopGrantRequest {
+  string commandID = 1;
+  string shopID = 2;
+  string staffID = 3;
+  repeated string operations = 4 [(buf.validate.field).repeated = {max_items: 12}];
+  int64 expectedRevision = 5;
+  bool revoke = 6;
+}
+
+message TradeShopGrantsRequest {
+  string realm = 1;
+  string staffID = 2;
+}
+
+message TradeShopGrant {
+  string shopID = 1;
+  repeated string operations = 2;
+}
+
+message TradeShopGrantsReply {
+  repeated TradeShopGrant data = 1;
+}
+
+message ShopFinanceRequest {
+  string realm = 1;
+  string staffID = 2;
+  string shopID = 3;
+  string operation = 4;
+}
+
+message ShopFinanceReply {
+  bool allowed = 1;
+}

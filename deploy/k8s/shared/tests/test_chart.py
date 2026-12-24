@@ -301,7 +301,7 @@ class SharedChartTest(unittest.TestCase):
         active = {r["id"]: r["value"] for r in rules if r["enabled"]}
         self.assertEqual(set(active), {"shared-trade-manage", "shared-trade-portal"})
         root = CHART.parents[2]
-        for role, suffix, host, port, count in (("manage", "", "manage.test", 11117, 49),
+        for role, suffix, host, port, count in (("manage", "", "manage.test", 11117, 51),
                                                  ("portal", "_portal", "member.test", 12117, 13)):
             route = active["shared-trade-" + role]
             self.assertEqual(route["methods"], ["POST"])
@@ -368,7 +368,8 @@ class SharedChartTest(unittest.TestCase):
         http, grpc = policy["spec"]["ingress"]
         self.assertCountEqual([p["port"] for p in http["ports"]], [11116, 12116])
         self.assertEqual(grpc["ports"], [{"protocol": "TCP", "port": 10116}])
-        self.assertEqual(grpc["from"], [{"podSelector": {"matchLabels": {"app.kubernetes.io/name": "shared-trade"}}}])
+        self.assertCountEqual(grpc["from"], [{"podSelector": {"matchLabels": {"app.kubernetes.io/name": peer}}}
+                                             for peer in ("shared-trade", "shared-payment")])
         ports = docs["Service", "shared-catalog"]["spec"]["ports"]
         self.assertCountEqual([p["port"] for p in ports], [10116, 11116, 12116])
         rules = json.loads(docs["ConfigMap", "shared-routes"]["data"]["apply.json"])["rules"]
@@ -384,7 +385,7 @@ class SharedChartTest(unittest.TestCase):
         root = CHART.parents[2]
         proto = (root / "backend/api/shared/catalog/v1/plus_service.proto").read_text()
         paths = re.findall(r'post\s*:\s*"([^"]+)"', proto)
-        self.assertEqual(len(paths), 21)
+        self.assertEqual(len(paths), 23)
         self.assertCountEqual(route["uris"], paths)
         policies = (root / "deploy/docker/tenant-web/menus.sql").read_text()
         assigned = re.findall(r"'/api\.shared\.catalog\.SharedCatalogManagePlus/(\w+)'", policies)

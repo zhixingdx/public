@@ -62,6 +62,7 @@ services:
   knowledge:
     enabled: false
     sharedClients: [] # 可选 shared-ai、shared-studio。逐个开放到其直接依赖的 gRPC 入站。
+  model: {enabled: false} # 同步在订阅服务启用模型专属的 15011 端口。
   rtc: {enabled: false}
   safe: {enabled: false}
   stat: {enabled: false}
@@ -79,6 +80,7 @@ services:
           - base-notify
           - base-ontology
           - base-knowledge
+          - base-model
           - base-stat
           - base-static
           - base-wechat

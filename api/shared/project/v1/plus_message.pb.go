@@ -93,6 +93,7 @@ func (x *Account) GetIdentityCodes() []string {
 
 type ProjectQuery struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	CommandID     string                 `protobuf:"bytes,15,opt,name=commandID,proto3" json:"commandID,omitempty"`
 	ProjectID     string                 `protobuf:"bytes,1,opt,name=projectID,proto3" json:"projectID,omitempty"`
 	ObjectID      string                 `protobuf:"bytes,2,opt,name=objectID,proto3" json:"objectID,omitempty"`
 	DutyID        string                 `protobuf:"bytes,3,opt,name=dutyID,proto3" json:"dutyID,omitempty"`
@@ -139,6 +140,13 @@ func (x *ProjectQuery) ProtoReflect() protoreflect.Message {
 // Deprecated: Use ProjectQuery.ProtoReflect.Descriptor instead.
 func (*ProjectQuery) Descriptor() ([]byte, []int) {
 	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *ProjectQuery) GetCommandID() string {
+	if x != nil {
+		return x.CommandID
+	}
+	return ""
 }
 
 func (x *ProjectQuery) GetProjectID() string {
@@ -241,54 +249,58 @@ func (x *ProjectQuery) GetContentType() string {
 
 // 管理动作按各自 RPC 受理。只读取该命令允许的输入，不接受客户端提供的操作者。
 type ProjectCommand struct {
-	state             protoimpl.MessageState `protogen:"open.v1"`
-	CommandID         string                 `protobuf:"bytes,1,opt,name=commandID,proto3" json:"commandID,omitempty"`
-	ProjectID         string                 `protobuf:"bytes,2,opt,name=projectID,proto3" json:"projectID,omitempty"`
-	ObjectID          string                 `protobuf:"bytes,3,opt,name=objectID,proto3" json:"objectID,omitempty"`
-	ExpectedRevision  int64                  `protobuf:"varint,4,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
-	Round             int64                  `protobuf:"varint,5,opt,name=round,proto3" json:"round,omitempty"`
-	Title             string                 `protobuf:"bytes,6,opt,name=title,proto3" json:"title,omitempty"`
-	Text              string                 `protobuf:"bytes,7,opt,name=text,proto3" json:"text,omitempty"`
-	Reason            string                 `protobuf:"bytes,8,opt,name=reason,proto3" json:"reason,omitempty"`
-	Scope             string                 `protobuf:"bytes,9,opt,name=scope,proto3" json:"scope,omitempty"`
-	Mode              string                 `protobuf:"bytes,10,opt,name=mode,proto3" json:"mode,omitempty"`
-	Goal              string                 `protobuf:"bytes,11,opt,name=goal,proto3" json:"goal,omitempty"`
-	Criteria          string                 `protobuf:"bytes,12,opt,name=criteria,proto3" json:"criteria,omitempty"`
-	Timezone          string                 `protobuf:"bytes,13,opt,name=timezone,proto3" json:"timezone,omitempty"`
-	StartsAt          int64                  `protobuf:"varint,14,opt,name=startsAt,proto3" json:"startsAt,omitempty"`
-	DueAt             int64                  `protobuf:"varint,15,opt,name=dueAt,proto3" json:"dueAt,omitempty"`
-	Role              string                 `protobuf:"bytes,16,opt,name=role,proto3" json:"role,omitempty"`
-	Account           *Account               `protobuf:"bytes,17,opt,name=account,proto3" json:"account,omitempty"`
-	ParticipantID     string                 `protobuf:"bytes,18,opt,name=participantID,proto3" json:"participantID,omitempty"`
-	ReviewerID        string                 `protobuf:"bytes,19,opt,name=reviewerID,proto3" json:"reviewerID,omitempty"`
-	PhaseID           string                 `protobuf:"bytes,20,opt,name=phaseID,proto3" json:"phaseID,omitempty"`
-	RelatedID         string                 `protobuf:"bytes,21,opt,name=relatedID,proto3" json:"relatedID,omitempty"`
-	Kind              string                 `protobuf:"bytes,22,opt,name=kind,proto3" json:"kind,omitempty"`
-	Decision          string                 `protobuf:"bytes,23,opt,name=decision,proto3" json:"decision,omitempty"`
-	Priority          string                 `protobuf:"bytes,24,opt,name=priority,proto3" json:"priority,omitempty"`
-	Enabled           bool                   `protobuf:"varint,25,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	AllowMemberCreate bool                   `protobuf:"varint,26,opt,name=allowMemberCreate,proto3" json:"allowMemberCreate,omitempty"`
-	AiEnabled         bool                   `protobuf:"varint,27,opt,name=aiEnabled,proto3" json:"aiEnabled,omitempty"`
-	AgentID           string                 `protobuf:"bytes,28,opt,name=agentID,proto3" json:"agentID,omitempty"`
-	Token             string                 `protobuf:"bytes,29,opt,name=token,proto3" json:"token,omitempty"`
-	TenantID          string                 `protobuf:"bytes,30,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
-	SelectedIDs       []string               `protobuf:"bytes,31,rep,name=selectedIDs,proto3" json:"selectedIDs,omitempty"`
-	FileName          string                 `protobuf:"bytes,32,opt,name=fileName,proto3" json:"fileName,omitempty"`
-	FileKey           string                 `protobuf:"bytes,33,opt,name=fileKey,proto3" json:"fileKey,omitempty"`
-	SizeBytes         int64                  `protobuf:"varint,34,opt,name=sizeBytes,proto3" json:"sizeBytes,omitempty"`
-	ContentType       string                 `protobuf:"bytes,35,opt,name=contentType,proto3" json:"contentType,omitempty"`
-	StaffScope        string                 `protobuf:"bytes,36,opt,name=staffScope,proto3" json:"staffScope,omitempty"`
-	MemberScope       string                 `protobuf:"bytes,37,opt,name=memberScope,proto3" json:"memberScope,omitempty"`
-	TemplateID        string                 `protobuf:"bytes,38,opt,name=templateID,proto3" json:"templateID,omitempty"`
-	ParentID          string                 `protobuf:"bytes,39,opt,name=parentID,proto3" json:"parentID,omitempty"`
-	OccurredAt        int64                  `protobuf:"varint,40,opt,name=occurredAt,proto3" json:"occurredAt,omitempty"`
-	RequiresHandover  bool                   `protobuf:"varint,41,opt,name=requiresHandover,proto3" json:"requiresHandover,omitempty"`
-	Health            string                 `protobuf:"bytes,42,opt,name=health,proto3" json:"health,omitempty"`
-	AiRunID           string                 `protobuf:"bytes,43,opt,name=aiRunID,proto3" json:"aiRunID,omitempty"`
-	Identity          string                 `protobuf:"bytes,44,opt,name=identity,proto3" json:"identity,omitempty"`
-	PartnerID         string                 `protobuf:"bytes,45,opt,name=partnerID,proto3" json:"partnerID,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	state                  protoimpl.MessageState `protogen:"open.v1"`
+	ProgressGrantID        string                 `protobuf:"bytes,46,opt,name=progressGrantID,proto3" json:"progressGrantID,omitempty"`
+	ProgressGrantRevision  int64                  `protobuf:"varint,47,opt,name=progressGrantRevision,proto3" json:"progressGrantRevision,omitempty"`
+	ProgressAgentVersionID string                 `protobuf:"bytes,48,opt,name=progressAgentVersionID,proto3" json:"progressAgentVersionID,omitempty"`
+	ProgressAllowedSources []string               `protobuf:"bytes,49,rep,name=progressAllowedSources,proto3" json:"progressAllowedSources,omitempty"`
+	CommandID              string                 `protobuf:"bytes,1,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	ProjectID              string                 `protobuf:"bytes,2,opt,name=projectID,proto3" json:"projectID,omitempty"`
+	ObjectID               string                 `protobuf:"bytes,3,opt,name=objectID,proto3" json:"objectID,omitempty"`
+	ExpectedRevision       int64                  `protobuf:"varint,4,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
+	Round                  int64                  `protobuf:"varint,5,opt,name=round,proto3" json:"round,omitempty"`
+	Title                  string                 `protobuf:"bytes,6,opt,name=title,proto3" json:"title,omitempty"`
+	Text                   string                 `protobuf:"bytes,7,opt,name=text,proto3" json:"text,omitempty"`
+	Reason                 string                 `protobuf:"bytes,8,opt,name=reason,proto3" json:"reason,omitempty"`
+	Scope                  string                 `protobuf:"bytes,9,opt,name=scope,proto3" json:"scope,omitempty"`
+	Mode                   string                 `protobuf:"bytes,10,opt,name=mode,proto3" json:"mode,omitempty"`
+	Goal                   string                 `protobuf:"bytes,11,opt,name=goal,proto3" json:"goal,omitempty"`
+	Criteria               string                 `protobuf:"bytes,12,opt,name=criteria,proto3" json:"criteria,omitempty"`
+	Timezone               string                 `protobuf:"bytes,13,opt,name=timezone,proto3" json:"timezone,omitempty"`
+	StartsAt               int64                  `protobuf:"varint,14,opt,name=startsAt,proto3" json:"startsAt,omitempty"`
+	DueAt                  int64                  `protobuf:"varint,15,opt,name=dueAt,proto3" json:"dueAt,omitempty"`
+	Role                   string                 `protobuf:"bytes,16,opt,name=role,proto3" json:"role,omitempty"`
+	Account                *Account               `protobuf:"bytes,17,opt,name=account,proto3" json:"account,omitempty"`
+	ParticipantID          string                 `protobuf:"bytes,18,opt,name=participantID,proto3" json:"participantID,omitempty"`
+	ReviewerID             string                 `protobuf:"bytes,19,opt,name=reviewerID,proto3" json:"reviewerID,omitempty"`
+	PhaseID                string                 `protobuf:"bytes,20,opt,name=phaseID,proto3" json:"phaseID,omitempty"`
+	RelatedID              string                 `protobuf:"bytes,21,opt,name=relatedID,proto3" json:"relatedID,omitempty"`
+	Kind                   string                 `protobuf:"bytes,22,opt,name=kind,proto3" json:"kind,omitempty"`
+	Decision               string                 `protobuf:"bytes,23,opt,name=decision,proto3" json:"decision,omitempty"`
+	Priority               string                 `protobuf:"bytes,24,opt,name=priority,proto3" json:"priority,omitempty"`
+	Enabled                bool                   `protobuf:"varint,25,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	AllowMemberCreate      bool                   `protobuf:"varint,26,opt,name=allowMemberCreate,proto3" json:"allowMemberCreate,omitempty"`
+	AiEnabled              bool                   `protobuf:"varint,27,opt,name=aiEnabled,proto3" json:"aiEnabled,omitempty"`
+	AgentID                string                 `protobuf:"bytes,28,opt,name=agentID,proto3" json:"agentID,omitempty"`
+	Token                  string                 `protobuf:"bytes,29,opt,name=token,proto3" json:"token,omitempty"`
+	TenantID               string                 `protobuf:"bytes,30,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	SelectedIDs            []string               `protobuf:"bytes,31,rep,name=selectedIDs,proto3" json:"selectedIDs,omitempty"`
+	FileName               string                 `protobuf:"bytes,32,opt,name=fileName,proto3" json:"fileName,omitempty"`
+	FileKey                string                 `protobuf:"bytes,33,opt,name=fileKey,proto3" json:"fileKey,omitempty"`
+	SizeBytes              int64                  `protobuf:"varint,34,opt,name=sizeBytes,proto3" json:"sizeBytes,omitempty"`
+	ContentType            string                 `protobuf:"bytes,35,opt,name=contentType,proto3" json:"contentType,omitempty"`
+	StaffScope             string                 `protobuf:"bytes,36,opt,name=staffScope,proto3" json:"staffScope,omitempty"`
+	MemberScope            string                 `protobuf:"bytes,37,opt,name=memberScope,proto3" json:"memberScope,omitempty"`
+	TemplateID             string                 `protobuf:"bytes,38,opt,name=templateID,proto3" json:"templateID,omitempty"`
+	ParentID               string                 `protobuf:"bytes,39,opt,name=parentID,proto3" json:"parentID,omitempty"`
+	OccurredAt             int64                  `protobuf:"varint,40,opt,name=occurredAt,proto3" json:"occurredAt,omitempty"`
+	RequiresHandover       bool                   `protobuf:"varint,41,opt,name=requiresHandover,proto3" json:"requiresHandover,omitempty"`
+	Health                 string                 `protobuf:"bytes,42,opt,name=health,proto3" json:"health,omitempty"`
+	AiRunID                string                 `protobuf:"bytes,43,opt,name=aiRunID,proto3" json:"aiRunID,omitempty"`
+	Identity               string                 `protobuf:"bytes,44,opt,name=identity,proto3" json:"identity,omitempty"`
+	PartnerID              string                 `protobuf:"bytes,45,opt,name=partnerID,proto3" json:"partnerID,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
 }
 
 func (x *ProjectCommand) Reset() {
@@ -319,6 +331,34 @@ func (x *ProjectCommand) ProtoReflect() protoreflect.Message {
 // Deprecated: Use ProjectCommand.ProtoReflect.Descriptor instead.
 func (*ProjectCommand) Descriptor() ([]byte, []int) {
 	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *ProjectCommand) GetProgressGrantID() string {
+	if x != nil {
+		return x.ProgressGrantID
+	}
+	return ""
+}
+
+func (x *ProjectCommand) GetProgressGrantRevision() int64 {
+	if x != nil {
+		return x.ProgressGrantRevision
+	}
+	return 0
+}
+
+func (x *ProjectCommand) GetProgressAgentVersionID() string {
+	if x != nil {
+		return x.ProgressAgentVersionID
+	}
+	return ""
+}
+
+func (x *ProjectCommand) GetProgressAllowedSources() []string {
+	if x != nil {
+		return x.ProgressAllowedSources
+	}
+	return nil
 }
 
 func (x *ProjectCommand) GetCommandID() string {
@@ -721,22 +761,26 @@ func (x *ActionResult) GetReplayed() bool {
 }
 
 type SettingView struct {
-	state             protoimpl.MessageState `protogen:"open.v1"`
-	AllowMemberCreate bool                   `protobuf:"varint,1,opt,name=allowMemberCreate,proto3" json:"allowMemberCreate,omitempty"`
-	AiEnabled         bool                   `protobuf:"varint,2,opt,name=aiEnabled,proto3" json:"aiEnabled,omitempty"`
-	AgentID           string                 `protobuf:"bytes,3,opt,name=agentID,proto3" json:"agentID,omitempty"`
-	Revision          int64                  `protobuf:"varint,4,opt,name=revision,proto3" json:"revision,omitempty"`
-	Self              *Account               `protobuf:"bytes,5,opt,name=self,proto3" json:"self,omitempty"`
-	Identity          string                 `protobuf:"bytes,6,opt,name=identity,proto3" json:"identity,omitempty"`
-	Scopes            []string               `protobuf:"bytes,7,rep,name=scopes,proto3" json:"scopes,omitempty"`
-	TaskEnabled       bool                   `protobuf:"varint,8,opt,name=taskEnabled,proto3" json:"taskEnabled,omitempty"`
-	ImEnabled         bool                   `protobuf:"varint,9,opt,name=imEnabled,proto3" json:"imEnabled,omitempty"`
-	FileEnabled       bool                   `protobuf:"varint,10,opt,name=fileEnabled,proto3" json:"fileEnabled,omitempty"`
-	CommentEnabled    bool                   `protobuf:"varint,11,opt,name=commentEnabled,proto3" json:"commentEnabled,omitempty"`
-	ApprovalEnabled   bool                   `protobuf:"varint,12,opt,name=approvalEnabled,proto3" json:"approvalEnabled,omitempty"`
-	AllowedActions    []string               `protobuf:"bytes,13,rep,name=allowedActions,proto3" json:"allowedActions,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	state                  protoimpl.MessageState `protogen:"open.v1"`
+	ProgressGrantID        string                 `protobuf:"bytes,14,opt,name=progressGrantID,proto3" json:"progressGrantID,omitempty"`
+	ProgressGrantRevision  int64                  `protobuf:"varint,15,opt,name=progressGrantRevision,proto3" json:"progressGrantRevision,omitempty"`
+	ProgressAgentVersionID string                 `protobuf:"bytes,16,opt,name=progressAgentVersionID,proto3" json:"progressAgentVersionID,omitempty"`
+	ProgressAllowedSources []string               `protobuf:"bytes,17,rep,name=progressAllowedSources,proto3" json:"progressAllowedSources,omitempty"`
+	AllowMemberCreate      bool                   `protobuf:"varint,1,opt,name=allowMemberCreate,proto3" json:"allowMemberCreate,omitempty"`
+	AiEnabled              bool                   `protobuf:"varint,2,opt,name=aiEnabled,proto3" json:"aiEnabled,omitempty"`
+	AgentID                string                 `protobuf:"bytes,3,opt,name=agentID,proto3" json:"agentID,omitempty"`
+	Revision               int64                  `protobuf:"varint,4,opt,name=revision,proto3" json:"revision,omitempty"`
+	Self                   *Account               `protobuf:"bytes,5,opt,name=self,proto3" json:"self,omitempty"`
+	Identity               string                 `protobuf:"bytes,6,opt,name=identity,proto3" json:"identity,omitempty"`
+	Scopes                 []string               `protobuf:"bytes,7,rep,name=scopes,proto3" json:"scopes,omitempty"`
+	TaskEnabled            bool                   `protobuf:"varint,8,opt,name=taskEnabled,proto3" json:"taskEnabled,omitempty"`
+	ImEnabled              bool                   `protobuf:"varint,9,opt,name=imEnabled,proto3" json:"imEnabled,omitempty"`
+	FileEnabled            bool                   `protobuf:"varint,10,opt,name=fileEnabled,proto3" json:"fileEnabled,omitempty"`
+	CommentEnabled         bool                   `protobuf:"varint,11,opt,name=commentEnabled,proto3" json:"commentEnabled,omitempty"`
+	ApprovalEnabled        bool                   `protobuf:"varint,12,opt,name=approvalEnabled,proto3" json:"approvalEnabled,omitempty"`
+	AllowedActions         []string               `protobuf:"bytes,13,rep,name=allowedActions,proto3" json:"allowedActions,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
 }
 
 func (x *SettingView) Reset() {
@@ -767,6 +811,34 @@ func (x *SettingView) ProtoReflect() protoreflect.Message {
 // Deprecated: Use SettingView.ProtoReflect.Descriptor instead.
 func (*SettingView) Descriptor() ([]byte, []int) {
 	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *SettingView) GetProgressGrantID() string {
+	if x != nil {
+		return x.ProgressGrantID
+	}
+	return ""
+}
+
+func (x *SettingView) GetProgressGrantRevision() int64 {
+	if x != nil {
+		return x.ProgressGrantRevision
+	}
+	return 0
+}
+
+func (x *SettingView) GetProgressAgentVersionID() string {
+	if x != nil {
+		return x.ProgressAgentVersionID
+	}
+	return ""
+}
+
+func (x *SettingView) GetProgressAllowedSources() []string {
+	if x != nil {
+		return x.ProgressAllowedSources
+	}
+	return nil
 }
 
 func (x *SettingView) GetAllowMemberCreate() bool {
@@ -1901,8 +1973,140 @@ func (x *CommentList) GetTotal() int64 {
 	return 0
 }
 
+type ProgressAgent struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	GrantID        string                 `protobuf:"bytes,1,opt,name=grantID,proto3" json:"grantID,omitempty"`
+	GrantRevision  int64                  `protobuf:"varint,2,opt,name=grantRevision,proto3" json:"grantRevision,omitempty"`
+	AgentVersionID string                 `protobuf:"bytes,3,opt,name=agentVersionID,proto3" json:"agentVersionID,omitempty"`
+	Title          string                 `protobuf:"bytes,4,opt,name=title,proto3" json:"title,omitempty"`
+	AllowedSources []string               `protobuf:"bytes,5,rep,name=allowedSources,proto3" json:"allowedSources,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ProgressAgent) Reset() {
+	*x = ProgressAgent{}
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProgressAgent) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProgressAgent) ProtoMessage() {}
+
+func (x *ProgressAgent) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProgressAgent.ProtoReflect.Descriptor instead.
+func (*ProgressAgent) Descriptor() ([]byte, []int) {
+	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *ProgressAgent) GetGrantID() string {
+	if x != nil {
+		return x.GrantID
+	}
+	return ""
+}
+
+func (x *ProgressAgent) GetGrantRevision() int64 {
+	if x != nil {
+		return x.GrantRevision
+	}
+	return 0
+}
+
+func (x *ProgressAgent) GetAgentVersionID() string {
+	if x != nil {
+		return x.AgentVersionID
+	}
+	return ""
+}
+
+func (x *ProgressAgent) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *ProgressAgent) GetAllowedSources() []string {
+	if x != nil {
+		return x.AllowedSources
+	}
+	return nil
+}
+
+type ListProgressAgentsReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*ProgressAgent       `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	Next          string                 `protobuf:"bytes,2,opt,name=next,proto3" json:"next,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListProgressAgentsReply) Reset() {
+	*x = ListProgressAgentsReply{}
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListProgressAgentsReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListProgressAgentsReply) ProtoMessage() {}
+
+func (x *ListProgressAgentsReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListProgressAgentsReply.ProtoReflect.Descriptor instead.
+func (*ListProgressAgentsReply) Descriptor() ([]byte, []int) {
+	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *ListProgressAgentsReply) GetData() []*ProgressAgent {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *ListProgressAgentsReply) GetNext() string {
+	if x != nil {
+		return x.Next
+	}
+	return ""
+}
+
 type Suggestion struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	Source        string                 `protobuf:"bytes,6,opt,name=source,proto3" json:"source,omitempty"`
+	Metering      string                 `protobuf:"bytes,7,opt,name=metering,proto3" json:"metering,omitempty"`
+	Replayed      bool                   `protobuf:"varint,8,opt,name=replayed,proto3" json:"replayed,omitempty"`
+	Status        string                 `protobuf:"bytes,9,opt,name=status,proto3" json:"status,omitempty"`
 	Text          string                 `protobuf:"bytes,1,opt,name=text,proto3" json:"text,omitempty"`
 	Data          []*ProjectItem         `protobuf:"bytes,2,rep,name=data,proto3" json:"data,omitempty"`
 	SelectedIDs   []string               `protobuf:"bytes,3,rep,name=selectedIDs,proto3" json:"selectedIDs,omitempty"`
@@ -1914,7 +2118,7 @@ type Suggestion struct {
 
 func (x *Suggestion) Reset() {
 	*x = Suggestion{}
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[11]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1926,7 +2130,7 @@ func (x *Suggestion) String() string {
 func (*Suggestion) ProtoMessage() {}
 
 func (x *Suggestion) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_project_v1_plus_message_proto_msgTypes[11]
+	mi := &file_shared_project_v1_plus_message_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1939,7 +2143,35 @@ func (x *Suggestion) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Suggestion.ProtoReflect.Descriptor instead.
 func (*Suggestion) Descriptor() ([]byte, []int) {
-	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{11}
+	return file_shared_project_v1_plus_message_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *Suggestion) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
+func (x *Suggestion) GetMetering() string {
+	if x != nil {
+		return x.Metering
+	}
+	return ""
+}
+
+func (x *Suggestion) GetReplayed() bool {
+	if x != nil {
+		return x.Replayed
+	}
+	return false
+}
+
+func (x *Suggestion) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
 }
 
 func (x *Suggestion) GetText() string {
@@ -1986,8 +2218,9 @@ const file_shared_project_v1_plus_message_proto_rawDesc = "" +
 	"\btenantID\x18\x01 \x01(\tB\a\xbaH\x04r\x02(?R\btenantID\x12(\n" +
 	"\x04type\x18\x02 \x01(\tB\x14\xbaH\x11r\x0fR\x05staffR\x06memberR\x04type\x121\n" +
 	"\x02id\x18\x03 \x01(\tB!\xbaH\x1er\x1c(\x0f2\x18^([A-Za-z0-9_-]{1,15})?$R\x02id\x128\n" +
-	"\ridentityCodes\x18\x04 \x03(\tB\x12\xbaH\x0f\x92\x01\f\x10@\x18\x01\"\x06r\x04 \x01(?R\ridentityCodes\"\xfa\x04\n" +
-	"\fProjectQuery\x12?\n" +
+	"\ridentityCodes\x18\x04 \x03(\tB\x12\xbaH\x0f\x92\x01\f\x10@\x18\x01\"\x06r\x04 \x01(?R\ridentityCodes\"\xa1\x05\n" +
+	"\fProjectQuery\x12%\n" +
+	"\tcommandID\x18\x0f \x01(\tB\a\xbaH\x04r\x02(?R\tcommandID\x12?\n" +
 	"\tprojectID\x18\x01 \x01(\tB!\xbaH\x1er\x1c(\x0f2\x18^([A-Za-z0-9_-]{1,15})?$R\tprojectID\x12=\n" +
 	"\bobjectID\x18\x02 \x01(\tB!\xbaH\x1er\x1c(\x0f2\x18^([A-Za-z0-9_-]{1,15})?$R\bobjectID\x129\n" +
 	"\x06dutyID\x18\x03 \x01(\tB!\xbaH\x1er\x1c(\x0f2\x18^([A-Za-z0-9_-]{1,15})?$R\x06dutyID\x12'\n" +
@@ -2004,8 +2237,12 @@ const file_shared_project_v1_plus_message_proto_rawDesc = "" +
 	"\vselectedIDs\x18\v \x03(\tB)\xbaH&\x92\x01#\x10d\x18\x01\"\x1dr\x1b \x01(\x0f2\x15^[A-Za-z0-9_-]{1,15}$R\vselectedIDs\x12$\n" +
 	"\bfileName\x18\f \x01(\tB\b\xbaH\x05r\x03(\xff\x01R\bfileName\x12*\n" +
 	"\tsizeBytes\x18\r \x01(\x03B\f\xbaH\t\"\a\x18\x80\x80\x802(\x00R\tsizeBytes\x12)\n" +
-	"\vcontentType\x18\x0e \x01(\tB\a\xbaH\x04r\x02(\x7fR\vcontentType\"\xed\x0f\n" +
-	"\x0eProjectCommand\x12=\n" +
+	"\vcontentType\x18\x0e \x01(\tB\a\xbaH\x04r\x02(\x7fR\vcontentType\"\xfa\x11\n" +
+	"\x0eProjectCommand\x121\n" +
+	"\x0fprogressGrantID\x18. \x01(\tB\a\xbaH\x04r\x02(\x0fR\x0fprogressGrantID\x12=\n" +
+	"\x15progressGrantRevision\x18/ \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x15progressGrantRevision\x12?\n" +
+	"\x16progressAgentVersionID\x180 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x16progressAgentVersionID\x12X\n" +
+	"\x16progressAllowedSources\x181 \x03(\tB \xbaH\x1d\x92\x01\x1a\x10\x02\x18\x01\"\x14r\x12R\x06TENANTR\bPLATFORMR\x16progressAllowedSources\x12=\n" +
 	"\tcommandID\x18\x01 \x01(\tB\x1f\xbaH\x1cr\x1a \x10(?2\x14^[!-.0-9;-~]{16,63}$R\tcommandID\x12?\n" +
 	"\tprojectID\x18\x02 \x01(\tB!\xbaH\x1er\x1c(\x0f2\x18^([A-Za-z0-9_-]{1,15})?$R\tprojectID\x12=\n" +
 	"\bobjectID\x18\x03 \x01(\tB!\xbaH\x1er\x1c(\x0f2\x18^([A-Za-z0-9_-]{1,15})?$R\bobjectID\x123\n" +
@@ -2066,8 +2303,12 @@ const file_shared_project_v1_plus_message_proto_rawDesc = "" +
 	"\brevision\x18\x03 \x01(\x03R\brevision\x12\x16\n" +
 	"\x06status\x18\x04 \x01(\tR\x06status\x12\x14\n" +
 	"\x05token\x18\x05 \x01(\tR\x05token\x12\x1a\n" +
-	"\breplayed\x18\x06 \x01(\bR\breplayed\"\xd0\x03\n" +
-	"\vSettingView\x12,\n" +
+	"\breplayed\x18\x06 \x01(\bR\breplayed\"\xdd\x05\n" +
+	"\vSettingView\x121\n" +
+	"\x0fprogressGrantID\x18\x0e \x01(\tB\a\xbaH\x04r\x02(\x0fR\x0fprogressGrantID\x12=\n" +
+	"\x15progressGrantRevision\x18\x0f \x01(\x03B\a\xbaH\x04\"\x02(\x00R\x15progressGrantRevision\x12?\n" +
+	"\x16progressAgentVersionID\x18\x10 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x16progressAgentVersionID\x12X\n" +
+	"\x16progressAllowedSources\x18\x11 \x03(\tB \xbaH\x1d\x92\x01\x1a\x10\x02\x18\x01\"\x14r\x12R\x06TENANTR\bPLATFORMR\x16progressAllowedSources\x12,\n" +
 	"\x11allowMemberCreate\x18\x01 \x01(\bR\x11allowMemberCreate\x12\x1c\n" +
 	"\taiEnabled\x18\x02 \x01(\bR\taiEnabled\x12\x18\n" +
 	"\aagentID\x18\x03 \x01(\tR\aagentID\x12\x1a\n" +
@@ -2208,9 +2449,22 @@ const file_shared_project_v1_plus_message_proto_rawDesc = "" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"X\n" +
 	"\vCommentList\x123\n" +
 	"\x04data\x18\x01 \x03(\v2\x1f.api.shared.project.ProjectItemR\x04data\x12\x14\n" +
-	"\x05total\x18\x02 \x01(\x03R\x05total\"\xa9\x01\n" +
+	"\x05total\x18\x02 \x01(\x03R\x05total\"\xb5\x01\n" +
+	"\rProgressAgent\x12\x18\n" +
+	"\agrantID\x18\x01 \x01(\tR\agrantID\x12$\n" +
+	"\rgrantRevision\x18\x02 \x01(\x03R\rgrantRevision\x12&\n" +
+	"\x0eagentVersionID\x18\x03 \x01(\tR\x0eagentVersionID\x12\x14\n" +
+	"\x05title\x18\x04 \x01(\tR\x05title\x12&\n" +
+	"\x0eallowedSources\x18\x05 \x03(\tR\x0eallowedSources\"d\n" +
+	"\x17ListProgressAgentsReply\x125\n" +
+	"\x04data\x18\x01 \x03(\v2!.api.shared.project.ProgressAgentR\x04data\x12\x12\n" +
+	"\x04next\x18\x02 \x01(\tR\x04next\"\x91\x02\n" +
 	"\n" +
-	"Suggestion\x12\x12\n" +
+	"Suggestion\x12\x16\n" +
+	"\x06source\x18\x06 \x01(\tR\x06source\x12\x1a\n" +
+	"\bmetering\x18\a \x01(\tR\bmetering\x12\x1a\n" +
+	"\breplayed\x18\b \x01(\bR\breplayed\x12\x16\n" +
+	"\x06status\x18\t \x01(\tR\x06status\x12\x12\n" +
 	"\x04text\x18\x01 \x01(\tR\x04text\x123\n" +
 	"\x04data\x18\x02 \x03(\v2\x1f.api.shared.project.ProjectItemR\x04data\x12 \n" +
 	"\vselectedIDs\x18\x03 \x03(\tR\vselectedIDs\x12\x1a\n" +
@@ -2230,21 +2484,23 @@ func file_shared_project_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_project_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_project_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
+var file_shared_project_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
 var file_shared_project_v1_plus_message_proto_goTypes = []any{
-	(*Account)(nil),         // 0: api.shared.project.Account
-	(*ProjectQuery)(nil),    // 1: api.shared.project.ProjectQuery
-	(*ProjectCommand)(nil),  // 2: api.shared.project.ProjectCommand
-	(*ActionResult)(nil),    // 3: api.shared.project.ActionResult
-	(*SettingView)(nil),     // 4: api.shared.project.SettingView
-	(*ParticipantView)(nil), // 5: api.shared.project.ParticipantView
-	(*ProjectItem)(nil),     // 6: api.shared.project.ProjectItem
-	(*ProjectView)(nil),     // 7: api.shared.project.ProjectView
-	(*ProjectList)(nil),     // 8: api.shared.project.ProjectList
-	(*FileTicket)(nil),      // 9: api.shared.project.FileTicket
-	(*CommentList)(nil),     // 10: api.shared.project.CommentList
-	(*Suggestion)(nil),      // 11: api.shared.project.Suggestion
-	nil,                     // 12: api.shared.project.FileTicket.HeadersEntry
+	(*Account)(nil),                 // 0: api.shared.project.Account
+	(*ProjectQuery)(nil),            // 1: api.shared.project.ProjectQuery
+	(*ProjectCommand)(nil),          // 2: api.shared.project.ProjectCommand
+	(*ActionResult)(nil),            // 3: api.shared.project.ActionResult
+	(*SettingView)(nil),             // 4: api.shared.project.SettingView
+	(*ParticipantView)(nil),         // 5: api.shared.project.ParticipantView
+	(*ProjectItem)(nil),             // 6: api.shared.project.ProjectItem
+	(*ProjectView)(nil),             // 7: api.shared.project.ProjectView
+	(*ProjectList)(nil),             // 8: api.shared.project.ProjectList
+	(*FileTicket)(nil),              // 9: api.shared.project.FileTicket
+	(*CommentList)(nil),             // 10: api.shared.project.CommentList
+	(*ProgressAgent)(nil),           // 11: api.shared.project.ProgressAgent
+	(*ListProgressAgentsReply)(nil), // 12: api.shared.project.ListProgressAgentsReply
+	(*Suggestion)(nil),              // 13: api.shared.project.Suggestion
+	nil,                             // 14: api.shared.project.FileTicket.HeadersEntry
 }
 var file_shared_project_v1_plus_message_proto_depIdxs = []int32{
 	0,  // 0: api.shared.project.ProjectCommand.account:type_name -> api.shared.project.Account
@@ -2270,14 +2526,15 @@ var file_shared_project_v1_plus_message_proto_depIdxs = []int32{
 	6,  // 20: api.shared.project.ProjectView.deliveries:type_name -> api.shared.project.ProjectItem
 	7,  // 21: api.shared.project.ProjectList.data:type_name -> api.shared.project.ProjectView
 	6,  // 22: api.shared.project.ProjectList.items:type_name -> api.shared.project.ProjectItem
-	12, // 23: api.shared.project.FileTicket.headers:type_name -> api.shared.project.FileTicket.HeadersEntry
+	14, // 23: api.shared.project.FileTicket.headers:type_name -> api.shared.project.FileTicket.HeadersEntry
 	6,  // 24: api.shared.project.CommentList.data:type_name -> api.shared.project.ProjectItem
-	6,  // 25: api.shared.project.Suggestion.data:type_name -> api.shared.project.ProjectItem
-	26, // [26:26] is the sub-list for method output_type
-	26, // [26:26] is the sub-list for method input_type
-	26, // [26:26] is the sub-list for extension type_name
-	26, // [26:26] is the sub-list for extension extendee
-	0,  // [0:26] is the sub-list for field type_name
+	11, // 25: api.shared.project.ListProgressAgentsReply.data:type_name -> api.shared.project.ProgressAgent
+	6,  // 26: api.shared.project.Suggestion.data:type_name -> api.shared.project.ProjectItem
+	27, // [27:27] is the sub-list for method output_type
+	27, // [27:27] is the sub-list for method input_type
+	27, // [27:27] is the sub-list for extension type_name
+	27, // [27:27] is the sub-list for extension extendee
+	0,  // [0:27] is the sub-list for field type_name
 }
 
 func init() { file_shared_project_v1_plus_message_proto_init() }
@@ -2291,7 +2548,7 @@ func file_shared_project_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_project_v1_plus_message_proto_rawDesc), len(file_shared_project_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   13,
+			NumMessages:   15,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

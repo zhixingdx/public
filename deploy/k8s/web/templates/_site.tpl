@@ -86,3 +86,20 @@
 {{- end -}}
 {{- mustToJson $rule -}}
 {{- end -}}
+
+{{/* 上架 ID 是唯一的动态段。分别约束智能体名片和会话的方法、完整 URI，复用站点身份头过滤。 */}}
+{{- define "web.publicationRoutes" -}}
+{{- $rules := list -}}
+{{- $prefix := printf "/api/shared/ai/%s/agentPublication/" .listener -}}
+{{- range $method := list "GET" "POST" -}}
+  {{- $id := printf "a2a-%s" (trunc 28 (sha256sum (printf "%s/%s/%s" $.root.Release.Name $.listener $method))) -}}
+  {{- $args := dict "root" $.root "id" $id "tier" "shared" "service" "ai" "listener" $.listener "method" $method "paths" (list "agentPublication") "port" $.port "plugins" $.plugins "timeout" (dict "connect" 5 "send" 60 "read" 610) -}}
+  {{- $rule := include "web.siteRule" $args | fromJson -}}
+  {{- $action := ternary "agent-card[.]json" "a2a" (eq $method "GET") -}}
+  {{- $pattern := printf "^%s[A-Za-z0-9_-]+/%s$" $prefix $action -}}
+  {{- $_ := set $rule.value "uris" (list (printf "%s*" $prefix)) -}}
+  {{- $_ := set $rule.value "vars" (append $rule.value.vars (list "uri" "~~" $pattern)) -}}
+  {{- $rules = append $rules $rule -}}
+{{- end -}}
+{{- mustToJson $rules -}}
+{{- end -}}

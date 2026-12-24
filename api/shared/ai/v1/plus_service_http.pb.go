@@ -37,13 +37,13 @@ const OperationSharedAiManagePlusGetMyArtifact = "/api.shared.ai.SharedAiManageP
 const OperationSharedAiManagePlusGetMyConversation = "/api.shared.ai.SharedAiManagePlus/GetMyConversation"
 const OperationSharedAiManagePlusGetMySpeechProfile = "/api.shared.ai.SharedAiManagePlus/GetMySpeechProfile"
 const OperationSharedAiManagePlusGetPlazaAgent = "/api.shared.ai.SharedAiManagePlus/GetPlazaAgent"
-const OperationSharedAiManagePlusGetTenantSetting = "/api.shared.ai.SharedAiManagePlus/GetTenantSetting"
 const OperationSharedAiManagePlusGetUsageSummary = "/api.shared.ai.SharedAiManagePlus/GetUsageSummary"
 const OperationSharedAiManagePlusListAccessibleDigitalHumans = "/api.shared.ai.SharedAiManagePlus/ListAccessibleDigitalHumans"
 const OperationSharedAiManagePlusListAccessibleLibraries = "/api.shared.ai.SharedAiManagePlus/ListAccessibleLibraries"
 const OperationSharedAiManagePlusListAccessibleSkills = "/api.shared.ai.SharedAiManagePlus/ListAccessibleSkills"
 const OperationSharedAiManagePlusListAccessibleVoiceTones = "/api.shared.ai.SharedAiManagePlus/ListAccessibleVoiceTones"
 const OperationSharedAiManagePlusListAgentDigitalHumans = "/api.shared.ai.SharedAiManagePlus/ListAgentDigitalHumans"
+const OperationSharedAiManagePlusListAgentGrants = "/api.shared.ai.SharedAiManagePlus/ListAgentGrants"
 const OperationSharedAiManagePlusListAgentLibraries = "/api.shared.ai.SharedAiManagePlus/ListAgentLibraries"
 const OperationSharedAiManagePlusListAgentPublications = "/api.shared.ai.SharedAiManagePlus/ListAgentPublications"
 const OperationSharedAiManagePlusListAgentSkills = "/api.shared.ai.SharedAiManagePlus/ListAgentSkills"
@@ -51,7 +51,6 @@ const OperationSharedAiManagePlusListAgentVoiceTones = "/api.shared.ai.SharedAiM
 const OperationSharedAiManagePlusListAgents = "/api.shared.ai.SharedAiManagePlus/ListAgents"
 const OperationSharedAiManagePlusListAvailableConfigs = "/api.shared.ai.SharedAiManagePlus/ListAvailableConfigs"
 const OperationSharedAiManagePlusListConfigShares = "/api.shared.ai.SharedAiManagePlus/ListConfigShares"
-const OperationSharedAiManagePlusListModels = "/api.shared.ai.SharedAiManagePlus/ListModels"
 const OperationSharedAiManagePlusListMyAgentCatalog = "/api.shared.ai.SharedAiManagePlus/ListMyAgentCatalog"
 const OperationSharedAiManagePlusListMyAgents = "/api.shared.ai.SharedAiManagePlus/ListMyAgents"
 const OperationSharedAiManagePlusListMyArtifacts = "/api.shared.ai.SharedAiManagePlus/ListMyArtifacts"
@@ -75,7 +74,6 @@ const OperationSharedAiManagePlusSetDigitalHumanVisibility = "/api.shared.ai.Sha
 const OperationSharedAiManagePlusSetMyAgentFavorite = "/api.shared.ai.SharedAiManagePlus/SetMyAgentFavorite"
 const OperationSharedAiManagePlusSetMyConversationFavorite = "/api.shared.ai.SharedAiManagePlus/SetMyConversationFavorite"
 const OperationSharedAiManagePlusSetSkillVisibility = "/api.shared.ai.SharedAiManagePlus/SetSkillVisibility"
-const OperationSharedAiManagePlusSetTenantSetting = "/api.shared.ai.SharedAiManagePlus/SetTenantSetting"
 const OperationSharedAiManagePlusSetVoiceToneVisibility = "/api.shared.ai.SharedAiManagePlus/SetVoiceToneVisibility"
 const OperationSharedAiManagePlusStreamSpeechASR = "/api.shared.ai.SharedAiManagePlus/StreamSpeechASR"
 const OperationSharedAiManagePlusStreamSpeechRealtime = "/api.shared.ai.SharedAiManagePlus/StreamSpeechRealtime"
@@ -91,6 +89,7 @@ const OperationSharedAiManagePlusUnbindAgentVoiceTone = "/api.shared.ai.SharedAi
 const OperationSharedAiManagePlusUnpublishAgentPublication = "/api.shared.ai.SharedAiManagePlus/UnpublishAgentPublication"
 const OperationSharedAiManagePlusUpdateConfigShareQuota = "/api.shared.ai.SharedAiManagePlus/UpdateConfigShareQuota"
 const OperationSharedAiManagePlusUploadCredential = "/api.shared.ai.SharedAiManagePlus/UploadCredential"
+const OperationSharedAiManagePlusUpsertAgentGrant = "/api.shared.ai.SharedAiManagePlus/UpsertAgentGrant"
 const OperationSharedAiManagePlusUpsertOntologyAgentBinding = "/api.shared.ai.SharedAiManagePlus/UpsertOntologyAgentBinding"
 
 type SharedAiManagePlusHTTPServer interface {
@@ -130,8 +129,6 @@ type SharedAiManagePlusHTTPServer interface {
 	GetMySpeechProfile(context.Context, *GetMySpeechProfileRequest) (*AgentSpeechProfileReply, error)
 	// GetPlazaAgent [免权限] 获取员工可见智能体广场详情
 	GetPlazaAgent(context.Context, *GetPlazaAgentRequest) (*PlazaAgentItem, error)
-	// GetTenantSetting 查询本租户 AI 默认模型设置
-	GetTenantSetting(context.Context, *emptypb.Empty) (*TenantSettingReply, error)
 	// GetUsageSummary 查询租户或官方共享项 AI 用量汇总
 	GetUsageSummary(context.Context, *UsageSummaryRequest) (*UsageSummaryReply, error)
 	// ListAccessibleDigitalHumans 分页查询当前租户可访问的自有及官方共享数字人形象
@@ -144,6 +141,8 @@ type SharedAiManagePlusHTTPServer interface {
 	ListAccessibleVoiceTones(context.Context, *ListAccessibleVoiceTonesRequest) (*ListAccessibleVoiceTonesReply, error)
 	// ListAgentDigitalHumans 查询智能体已挂载的数字人形象列表
 	ListAgentDigitalHumans(context.Context, *ListAgentDigitalHumansRequest) (*ListAgentDigitalHumansReply, error)
+	// ListAgentGrants 官方单位分页查询本渠道智能体业务授权
+	ListAgentGrants(context.Context, *ListAgentGrantsRequest) (*ListAgentGrantsReply, error)
 	// ListAgentLibraries 查询智能体已挂载的知识库列表
 	ListAgentLibraries(context.Context, *ListAgentLibrariesRequest) (*ListAgentLibrariesReply, error)
 	// ListAgentPublications 分页查询本租户智能体市场上架记录
@@ -158,8 +157,6 @@ type SharedAiManagePlusHTTPServer interface {
 	ListAvailableConfigs(context.Context, *ConfigCatalogRequest) (*ConfigCatalogReply, error)
 	// ListConfigShares 分页查询官方租户共享配置
 	ListConfigShares(context.Context, *ConsolePageRequest) (*ConfigSharePage, error)
-	// ListModels 分页查询本租户模型摘要
-	ListModels(context.Context, *ConsolePageRequest) (*ResourcePage, error)
 	// ListMyAgentCatalog [免权限] 查询员工自建智能体可选的模型、知识库与技能目录
 	ListMyAgentCatalog(context.Context, *ListMyAgentCatalogRequest) (*ListMyAgentCatalogReply, error)
 	// ListMyAgents [免权限] 分页查询本人自建智能体列表
@@ -206,8 +203,6 @@ type SharedAiManagePlusHTTPServer interface {
 	SetMyConversationFavorite(context.Context, *SetMyConversationFavoriteRequest) (*emptypb.Empty, error)
 	// SetSkillVisibility 设置技能跨租户可见范围（仅官方租户可设 PUBLIC 或 CROSS）
 	SetSkillVisibility(context.Context, *SetSkillVisibilityRequest) (*SkillVisibilityReply, error)
-	// SetTenantSetting 设置本租户 AI 默认模型
-	SetTenantSetting(context.Context, *SetTenantSettingRequest) (*TenantSettingReply, error)
 	// SetVoiceToneVisibility 设置音色跨租户可见范围（仅官方租户可设 PUBLIC 或 CROSS）
 	SetVoiceToneVisibility(context.Context, *SetVoiceToneVisibilityRequest) (*VoiceToneVisibilityReply, error)
 	// StreamSpeechASR 调用租户智能体流式语音识别（WebSocket 权限锚点）
@@ -238,6 +233,8 @@ type SharedAiManagePlusHTTPServer interface {
 	UpdateConfigShareQuota(context.Context, *UpdateShareQuotaRequest) (*emptypb.Empty, error)
 	// UploadCredential 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
 	UploadCredential(context.Context, *v1.ScopedUploadCredentialRequest) (*v1.GetUploadCredentialReply, error)
+	// UpsertAgentGrant 官方单位签发、变更或撤销特定消费单位的进展起草授权
+	UpsertAgentGrant(context.Context, *AgentGrantItem) (*AgentGrantItem, error)
 	// UpsertOntologyAgentBinding 新增或更新本租户本体作用域到委派智能体的绑定
 	UpsertOntologyAgentBinding(context.Context, *UpsertOntologyAgentBindingRequest) (*OntologyAgentBindingSummary, error)
 }
@@ -252,7 +249,8 @@ func RegisterSharedAiManagePlusHTTPServer(s *http.Server, srv SharedAiManagePlus
 	r.Handle("POST", "/api/shared/ai/manage/conversation/my/list", _SharedAiManagePlus_ListMyConversations1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/conversation/my/detail", _SharedAiManagePlus_GetMyConversation1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/message/my/list", _SharedAiManagePlus_ListMyMessages1_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/ai/manage/listModels", _SharedAiManagePlus_ListModels0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/listAgentGrants", _SharedAiManagePlus_ListAgentGrants0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/ai/manage/upsertAgentGrant", _SharedAiManagePlus_UpsertAgentGrant0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/listProviders", _SharedAiManagePlus_ListProviders0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/listAgents", _SharedAiManagePlus_ListAgents0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/listConfigShares", _SharedAiManagePlus_ListConfigShares0_HTTP_Handler(srv))
@@ -264,8 +262,6 @@ func RegisterSharedAiManagePlusHTTPServer(s *http.Server, srv SharedAiManagePlus
 	r.Handle("POST", "/api/shared/ai/manage/controlConfig", _SharedAiManagePlus_ControlConfig0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/runAgent", _SharedAiManagePlus_RunAgent0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/accessToken/create", _SharedAiManagePlus_CreateAccessToken0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/ai/manage/setting/get", _SharedAiManagePlus_GetTenantSetting0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/ai/manage/setting/set", _SharedAiManagePlus_SetTenantSetting0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/translation/translate", _SharedAiManagePlus_TranslateText0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/share/quota", _SharedAiManagePlus_UpdateConfigShareQuota0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/usage/summary", _SharedAiManagePlus_GetUsageSummary0_HTTP_Handler(srv))
@@ -471,21 +467,40 @@ func _SharedAiManagePlus_ListMyMessages1_HTTP_Handler(srv SharedAiManagePlusHTTP
 	}
 }
 
-func _SharedAiManagePlus_ListModels0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
+func _SharedAiManagePlus_ListAgentGrants0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in ConsolePageRequest
+		var in ListAgentGrantsRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationSharedAiManagePlusListModels)
+		http.SetOperation(ctx, OperationSharedAiManagePlusListAgentGrants)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListModels(ctx, req.(*ConsolePageRequest))
+			return srv.ListAgentGrants(ctx, req.(*ListAgentGrantsRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*ResourcePage)
+		reply := out.(*ListAgentGrantsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedAiManagePlus_UpsertAgentGrant0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in AgentGrantItem
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManagePlusUpsertAgentGrant)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.UpsertAgentGrant(ctx, req.(*AgentGrantItem))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*AgentGrantItem)
 		return ctx.Result(200, reply)
 	}
 }
@@ -695,44 +710,6 @@ func _SharedAiManagePlus_CreateAccessToken0_HTTP_Handler(srv SharedAiManagePlusH
 			return err
 		}
 		reply := out.(*AccessTokenReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedAiManagePlus_GetTenantSetting0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in emptypb.Empty
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedAiManagePlusGetTenantSetting)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetTenantSetting(ctx, req.(*emptypb.Empty))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*TenantSettingReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedAiManagePlus_SetTenantSetting0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in SetTenantSettingRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedAiManagePlusSetTenantSetting)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetTenantSetting(ctx, req.(*SetTenantSettingRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*TenantSettingReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1743,8 +1720,6 @@ type SharedAiManagePlusHTTPClient interface {
 	GetMySpeechProfile(ctx context.Context, req *GetMySpeechProfileRequest, opts ...http.CallOption) (rsp *AgentSpeechProfileReply, err error)
 	// GetPlazaAgent [免权限] 获取员工可见智能体广场详情
 	GetPlazaAgent(ctx context.Context, req *GetPlazaAgentRequest, opts ...http.CallOption) (rsp *PlazaAgentItem, err error)
-	// GetTenantSetting 查询本租户 AI 默认模型设置
-	GetTenantSetting(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *TenantSettingReply, err error)
 	// GetUsageSummary 查询租户或官方共享项 AI 用量汇总
 	GetUsageSummary(ctx context.Context, req *UsageSummaryRequest, opts ...http.CallOption) (rsp *UsageSummaryReply, err error)
 	// ListAccessibleDigitalHumans 分页查询当前租户可访问的自有及官方共享数字人形象
@@ -1757,6 +1732,8 @@ type SharedAiManagePlusHTTPClient interface {
 	ListAccessibleVoiceTones(ctx context.Context, req *ListAccessibleVoiceTonesRequest, opts ...http.CallOption) (rsp *ListAccessibleVoiceTonesReply, err error)
 	// ListAgentDigitalHumans 查询智能体已挂载的数字人形象列表
 	ListAgentDigitalHumans(ctx context.Context, req *ListAgentDigitalHumansRequest, opts ...http.CallOption) (rsp *ListAgentDigitalHumansReply, err error)
+	// ListAgentGrants 官方单位分页查询本渠道智能体业务授权
+	ListAgentGrants(ctx context.Context, req *ListAgentGrantsRequest, opts ...http.CallOption) (rsp *ListAgentGrantsReply, err error)
 	// ListAgentLibraries 查询智能体已挂载的知识库列表
 	ListAgentLibraries(ctx context.Context, req *ListAgentLibrariesRequest, opts ...http.CallOption) (rsp *ListAgentLibrariesReply, err error)
 	// ListAgentPublications 分页查询本租户智能体市场上架记录
@@ -1771,8 +1748,6 @@ type SharedAiManagePlusHTTPClient interface {
 	ListAvailableConfigs(ctx context.Context, req *ConfigCatalogRequest, opts ...http.CallOption) (rsp *ConfigCatalogReply, err error)
 	// ListConfigShares 分页查询官方租户共享配置
 	ListConfigShares(ctx context.Context, req *ConsolePageRequest, opts ...http.CallOption) (rsp *ConfigSharePage, err error)
-	// ListModels 分页查询本租户模型摘要
-	ListModels(ctx context.Context, req *ConsolePageRequest, opts ...http.CallOption) (rsp *ResourcePage, err error)
 	// ListMyAgentCatalog [免权限] 查询员工自建智能体可选的模型、知识库与技能目录
 	ListMyAgentCatalog(ctx context.Context, req *ListMyAgentCatalogRequest, opts ...http.CallOption) (rsp *ListMyAgentCatalogReply, err error)
 	// ListMyAgents [免权限] 分页查询本人自建智能体列表
@@ -1819,8 +1794,6 @@ type SharedAiManagePlusHTTPClient interface {
 	SetMyConversationFavorite(ctx context.Context, req *SetMyConversationFavoriteRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	// SetSkillVisibility 设置技能跨租户可见范围（仅官方租户可设 PUBLIC 或 CROSS）
 	SetSkillVisibility(ctx context.Context, req *SetSkillVisibilityRequest, opts ...http.CallOption) (rsp *SkillVisibilityReply, err error)
-	// SetTenantSetting 设置本租户 AI 默认模型
-	SetTenantSetting(ctx context.Context, req *SetTenantSettingRequest, opts ...http.CallOption) (rsp *TenantSettingReply, err error)
 	// SetVoiceToneVisibility 设置音色跨租户可见范围（仅官方租户可设 PUBLIC 或 CROSS）
 	SetVoiceToneVisibility(ctx context.Context, req *SetVoiceToneVisibilityRequest, opts ...http.CallOption) (rsp *VoiceToneVisibilityReply, err error)
 	// StreamSpeechASR 调用租户智能体流式语音识别（WebSocket 权限锚点）
@@ -1851,6 +1824,8 @@ type SharedAiManagePlusHTTPClient interface {
 	UpdateConfigShareQuota(ctx context.Context, req *UpdateShareQuotaRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	// UploadCredential 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
 	UploadCredential(ctx context.Context, req *v1.ScopedUploadCredentialRequest, opts ...http.CallOption) (rsp *v1.GetUploadCredentialReply, err error)
+	// UpsertAgentGrant 官方单位签发、变更或撤销特定消费单位的进展起草授权
+	UpsertAgentGrant(ctx context.Context, req *AgentGrantItem, opts ...http.CallOption) (rsp *AgentGrantItem, err error)
 	// UpsertOntologyAgentBinding 新增或更新本租户本体作用域到委派智能体的绑定
 	UpsertOntologyAgentBinding(ctx context.Context, req *UpsertOntologyAgentBindingRequest, opts ...http.CallOption) (rsp *OntologyAgentBindingSummary, err error)
 }
@@ -2187,24 +2162,6 @@ func (c *SharedAiManagePlusHTTPClientImpl) GetPlazaAgent(ctx context.Context, in
 	return &out, nil
 }
 
-// GetTenantSetting 查询本租户 AI 默认模型设置
-func (c *SharedAiManagePlusHTTPClientImpl) GetTenantSetting(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*TenantSettingReply, error) {
-	var out TenantSettingReply
-	pattern := "/api/shared/ai/manage/setting/get"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedAiManagePlusGetTenantSetting),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // GetUsageSummary 查询租户或官方共享项 AI 用量汇总
 func (c *SharedAiManagePlusHTTPClientImpl) GetUsageSummary(ctx context.Context, in *UsageSummaryRequest, opts ...http.CallOption) (*UsageSummaryReply, error) {
 	var out UsageSummaryReply
@@ -2304,6 +2261,24 @@ func (c *SharedAiManagePlusHTTPClientImpl) ListAgentDigitalHumans(ctx context.Co
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedAiManagePlusListAgentDigitalHumans),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListAgentGrants 官方单位分页查询本渠道智能体业务授权
+func (c *SharedAiManagePlusHTTPClientImpl) ListAgentGrants(ctx context.Context, in *ListAgentGrantsRequest, opts ...http.CallOption) (*ListAgentGrantsReply, error) {
+	var out ListAgentGrantsReply
+	pattern := "/api/shared/ai/manage/listAgentGrants"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManagePlusListAgentGrants),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -2430,24 +2405,6 @@ func (c *SharedAiManagePlusHTTPClientImpl) ListConfigShares(ctx context.Context,
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedAiManagePlusListConfigShares),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// ListModels 分页查询本租户模型摘要
-func (c *SharedAiManagePlusHTTPClientImpl) ListModels(ctx context.Context, in *ConsolePageRequest, opts ...http.CallOption) (*ResourcePage, error) {
-	var out ResourcePage
-	pattern := "/api/shared/ai/manage/listModels"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedAiManagePlusListModels),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -2871,24 +2828,6 @@ func (c *SharedAiManagePlusHTTPClientImpl) SetSkillVisibility(ctx context.Contex
 	return &out, nil
 }
 
-// SetTenantSetting 设置本租户 AI 默认模型
-func (c *SharedAiManagePlusHTTPClientImpl) SetTenantSetting(ctx context.Context, in *SetTenantSettingRequest, opts ...http.CallOption) (*TenantSettingReply, error) {
-	var out TenantSettingReply
-	pattern := "/api/shared/ai/manage/setting/set"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedAiManagePlusSetTenantSetting),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // SetVoiceToneVisibility 设置音色跨租户可见范围（仅官方租户可设 PUBLIC 或 CROSS）
 func (c *SharedAiManagePlusHTTPClientImpl) SetVoiceToneVisibility(ctx context.Context, in *SetVoiceToneVisibilityRequest, opts ...http.CallOption) (*VoiceToneVisibilityReply, error) {
 	var out VoiceToneVisibilityReply
@@ -3150,6 +3089,24 @@ func (c *SharedAiManagePlusHTTPClientImpl) UploadCredential(ctx context.Context,
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedAiManagePlusUploadCredential),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// UpsertAgentGrant 官方单位签发、变更或撤销特定消费单位的进展起草授权
+func (c *SharedAiManagePlusHTTPClientImpl) UpsertAgentGrant(ctx context.Context, in *AgentGrantItem, opts ...http.CallOption) (*AgentGrantItem, error) {
+	var out AgentGrantItem
+	pattern := "/api/shared/ai/manage/upsertAgentGrant"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedAiManagePlusUpsertAgentGrant),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

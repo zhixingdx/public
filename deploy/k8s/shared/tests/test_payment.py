@@ -34,12 +34,12 @@ class PaymentTest(unittest.TestCase):
     def test_disabled_and_route_removal(self):
         disabled = render(*HOSTS)
         self.assertNotIn(("Deployment", "shared-payment"), disabled)
-        self.assertEqual(len(rules(disabled)), 3)
+        self.assertEqual(len(rules(disabled)), 4)
         self.assertFalse(any(rule["enabled"] for rule in rules(disabled).values()))
         self.assertEqual(rules(disabled), rules(render(*PAYMENT, *HOSTS), "remove"))
         for opts, allowed in [
             ([], {"shared-payment-portal"}),
-            ([*HOSTS, "--set", "services.payment.routes.portal=false"], {"shared-payment-manage", "shared-payment-callback"}),
+            ([*HOSTS, "--set", "services.payment.routes.portal=false"], {"shared-payment-manage", "shared-payment-callback", "shared-payment-alipay-authorize"}),
             ([*HOSTS, "--set", "services.payment.routes.manage=false,services.payment.routes.callback=false"], {"shared-payment-portal"}),
         ]:
             with self.subTest(opts=opts):
@@ -97,13 +97,30 @@ class PaymentTest(unittest.TestCase):
         for method in ("ListTradePayments", "ListTradeRefunds", "ReviewTradeRefund", "ListTradeDifferences", "ReviewTradeDifference"):
             self.assertEqual(policies.count("/api.shared.payment.SharedPaymentPortalPlus/" + method + "'"), 1)
 
+    def test_partner_and_merchant_grants_are_staff_only(self):
+        root = CHART.parents[2]
+        proto = (root / "backend/api/shared/payment/v1/plus_portal_service.proto").read_text()
+        methods = re.findall(r'rpc (\w+)\([^\n]+\{\s*option [^\n]+post:\s*"(/api/shared/payment/portal/(?:partner|merchant)/[^"]+)"', proto)
+        self.assertEqual(len(methods), 9)
+        policies = (root / "deploy/docker/tenant-web/menus.sql").read_text()
+        for method, path in methods:
+            self.assertEqual(policies.count("/api.shared.payment.SharedPaymentPortalPlus/" + method + "'"), 1)
+            for name in ("nginx.conf.template", "site.local.conf"):
+                source = (root / "deploy/docker/tenant-web" / name).read_text()
+                patterns = [line.split()[2] for line in source.splitlines()
+                            if "location ~ ^/api/shared/payment/portal/" in line]
+                self.assertTrue("location = " + path + " {" in source or
+                                any(re.fullmatch(pattern, path) for pattern in patterns), path)
+                self.assertFalse(any(re.fullmatch(pattern, "/api/shared/payment/portal/merchant/grant/list")
+                                     for pattern in patterns))
+
     def test_payment_http_only(self):
         docs = render(*PAYMENT, *HOSTS)
         routes = {name: r["value"] for name, r in rules(docs).items()}
         api = CHART.parents[2] / "backend/api/shared/payment/v1"
         paths = [p for file in api.glob("*service.proto") for p in re.findall(r'post\s*:\s*"([^"]+)"', file.read_text())]
         self.assertCountEqual(paths, routes["shared-payment-portal"]["uris"] + routes["shared-payment-manage"]["uris"])
-        self.assertEqual(routes["shared-payment-manage"]["uris"], ["/api/shared/payment/manage/order/inspect"])
+        self.assertEqual(routes["shared-payment-manage"]["uris"], ["/api/shared/payment/manage/" + path for path in ("order/inspect", "partner/approve", "partner/exit", "partner/list")])
         for role, host, port in (("manage", "platform.test", 11111), ("portal", "tenant.test", 12111), ("callback", "pay.test", 12111)):
             route = routes["shared-payment-" + role]
             self.assertEqual(route["hosts"], [host])
@@ -129,9 +146,41 @@ class PaymentTest(unittest.TestCase):
         self.assertEqual(callback["uris"], [prefix + "*"])
         field, op, pattern = callback["vars"][1]
         self.assertEqual((field, op), ("request_uri", "~~"))
-        for path in ("ch-WX_1/1", "seller/241"):
+        applyment = "wechat/partner-applyment"
+        redirect = routes["shared-payment-alipay-authorize"]
+        self.assertEqual(redirect["hosts"], ["pay.test"])
+        self.assertEqual(redirect["methods"], ["GET"])
+        self.assertEqual(redirect["upstream"], callback["upstream"])
+        # 授权回跳有一次性查询参数。仅 GET 路由覆盖全局安全模板，不影响其他支付入口。
+        self.assertEqual(set(callback["plugins"]), {"serverless-pre-function"})
+        self.assertEqual(redirect["plugins"], {
+            **callback["plugins"],
+            "response-rewrite": {"headers": {"set": {
+                "Referrer-Policy": "no-referrer",
+                "Cache-Control": "no-store",
+            }}},
+        })
+        self.assertEqual(redirect["vars"][0], ["scheme", "==", "https"])
+        target = prefix + "alipay/authorize"
+        self.assertEqual(redirect["uris"], [target])
+        field, op, check = redirect["vars"][1]
+        self.assertEqual((field, op), ("request_uri", "~~"))
+        self.assertRegex(target + "?state=test&app_auth_code=sample", check)
+        for path in (target, target + "?", target + "?x=" + "a" * 4095, prefix + "alipay/revoke?x=1",
+                     target + "/?x=1", prefix + "alipay%2Fauthorize?x=1"):
+            self.assertNotRegex(path, check)
+        gateway = yaml.safe_load((CHART.parent / "gateway/values.yaml").read_text())
+        log = gateway["apisix"]["apisix"]["nginx"]["logs"]["accessLogFormat"]
+        self.assertIn("$uri ", log)
+        self.assertNotRegex(log, r"\$(?:request(?:_uri)?\b|args|arg_|http_referer|upstream_uri|query_string)")
+        for path in ("ch-WX_1/1", "seller/241", "wechat/1", applyment, "alipay/revoke"):
             self.assertRegex(prefix + path, pattern)
-        for path in ("ch", "ch/0", "ch/01", "ch/-2", "ch/1/x", "../portal", "a" * 16 + "/2", "ch%2F2/1", "ch/1?x=2"):
+        for path in (
+            "alipay/authorize", "alipay/authorize?state=example", "alipay/revoke?x=1", "alipay/revoke/",
+            "ch", "ch/0", "ch/01", "ch/-2", "ch/1/x", "../portal", "a" * 16 + "/2", "ch%2F2/1", "ch/1?x=2",
+            "wechat/partner", "Wechat/partner-applyment", "wechat%2Fpartner-applyment", "wechat//partner-applyment",
+            "other/partner-applyment", "extra/" + applyment, applyment + "/", applyment + "/1", applyment + "?x=2",
+        ):
             self.assertNotRegex(prefix + path, pattern)
 
     def test_invalid_hosts_and_inline_credentials_fail_closed(self):

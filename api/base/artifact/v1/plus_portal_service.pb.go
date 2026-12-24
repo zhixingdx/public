@@ -24,10 +24,11 @@ var File_base_artifact_v1_plus_portal_service_proto protoreflect.FileDescriptor
 
 const file_base_artifact_v1_plus_portal_service_proto_rawDesc = "" +
 	"\n" +
-	"*base/artifact/v1/plus_portal_service.proto\x12\x11api.base.artifact\x1a#base/artifact/v1/auto_message.proto\x1a#base/artifact/v1/plus_message.proto\x1a'base/artifact/v1/plus_message_dag.proto2\xf0\x05\n" +
+	"*base/artifact/v1/plus_portal_service.proto\x12\x11api.base.artifact\x1a#base/artifact/v1/auto_message.proto\x1a#base/artifact/v1/plus_message.proto\x1a'base/artifact/v1/plus_message_dag.proto2\xe8\x06\n" +
 	"\x16BaseArtifactPortalPlus\x12f\n" +
 	"\n" +
-	"CreateTask\x12,.api.base.artifact.CreateArtifactTaskRequest\x1a*.api.base.artifact.ArtifactTaskDetailReply\x12`\n" +
+	"CreateTask\x12,.api.base.artifact.CreateArtifactTaskRequest\x1a*.api.base.artifact.ArtifactTaskDetailReply\x12v\n" +
+	"\x16CreateVideoComposition\x120.api.base.artifact.CreateVideoCompositionRequest\x1a*.api.base.artifact.ArtifactTaskDetailReply\x12`\n" +
 	"\aGetTask\x12(.api.base.artifact.ArtifactTaskIDRequest\x1a+.api.base.artifact.ArtifactTaskRuntimeReply\x12e\n" +
 	"\rBatchGetTasks\x12).api.base.artifact.ArtifactTaskIDsRequest\x1a).api.base.artifact.ArtifactTaskMultiReply\x12c\n" +
 	"\n" +
@@ -39,34 +40,37 @@ const file_base_artifact_v1_plus_portal_service_proto_rawDesc = "" +
 
 var file_base_artifact_v1_plus_portal_service_proto_goTypes = []any{
 	(*CreateArtifactTaskRequest)(nil),      // 0: api.base.artifact.CreateArtifactTaskRequest
-	(*ArtifactTaskIDRequest)(nil),          // 1: api.base.artifact.ArtifactTaskIDRequest
-	(*ArtifactTaskIDsRequest)(nil),         // 2: api.base.artifact.ArtifactTaskIDsRequest
-	(*RetryArtifactTaskRequest)(nil),       // 3: api.base.artifact.RetryArtifactTaskRequest
-	(*GetArtifactAccessURLRequest)(nil),    // 4: api.base.artifact.GetArtifactAccessURLRequest
-	(*CreateArtifactUploadURLRequest)(nil), // 5: api.base.artifact.CreateArtifactUploadURLRequest
-	(*ArtifactTaskDetailReply)(nil),        // 6: api.base.artifact.ArtifactTaskDetailReply
-	(*ArtifactTaskRuntimeReply)(nil),       // 7: api.base.artifact.ArtifactTaskRuntimeReply
-	(*ArtifactTaskMultiReply)(nil),         // 8: api.base.artifact.ArtifactTaskMultiReply
-	(*ArtifactAccessURLReply)(nil),         // 9: api.base.artifact.ArtifactAccessURLReply
-	(*ArtifactUploadURLReply)(nil),         // 10: api.base.artifact.ArtifactUploadURLReply
+	(*CreateVideoCompositionRequest)(nil),  // 1: api.base.artifact.CreateVideoCompositionRequest
+	(*ArtifactTaskIDRequest)(nil),          // 2: api.base.artifact.ArtifactTaskIDRequest
+	(*ArtifactTaskIDsRequest)(nil),         // 3: api.base.artifact.ArtifactTaskIDsRequest
+	(*RetryArtifactTaskRequest)(nil),       // 4: api.base.artifact.RetryArtifactTaskRequest
+	(*GetArtifactAccessURLRequest)(nil),    // 5: api.base.artifact.GetArtifactAccessURLRequest
+	(*CreateArtifactUploadURLRequest)(nil), // 6: api.base.artifact.CreateArtifactUploadURLRequest
+	(*ArtifactTaskDetailReply)(nil),        // 7: api.base.artifact.ArtifactTaskDetailReply
+	(*ArtifactTaskRuntimeReply)(nil),       // 8: api.base.artifact.ArtifactTaskRuntimeReply
+	(*ArtifactTaskMultiReply)(nil),         // 9: api.base.artifact.ArtifactTaskMultiReply
+	(*ArtifactAccessURLReply)(nil),         // 10: api.base.artifact.ArtifactAccessURLReply
+	(*ArtifactUploadURLReply)(nil),         // 11: api.base.artifact.ArtifactUploadURLReply
 }
 var file_base_artifact_v1_plus_portal_service_proto_depIdxs = []int32{
 	0,  // 0: api.base.artifact.BaseArtifactPortalPlus.CreateTask:input_type -> api.base.artifact.CreateArtifactTaskRequest
-	1,  // 1: api.base.artifact.BaseArtifactPortalPlus.GetTask:input_type -> api.base.artifact.ArtifactTaskIDRequest
-	2,  // 2: api.base.artifact.BaseArtifactPortalPlus.BatchGetTasks:input_type -> api.base.artifact.ArtifactTaskIDsRequest
-	1,  // 3: api.base.artifact.BaseArtifactPortalPlus.CancelTask:input_type -> api.base.artifact.ArtifactTaskIDRequest
-	3,  // 4: api.base.artifact.BaseArtifactPortalPlus.RetryTask:input_type -> api.base.artifact.RetryArtifactTaskRequest
-	4,  // 5: api.base.artifact.BaseArtifactPortalPlus.GetAccessURL:input_type -> api.base.artifact.GetArtifactAccessURLRequest
-	5,  // 6: api.base.artifact.BaseArtifactPortalPlus.CreateUploadURL:input_type -> api.base.artifact.CreateArtifactUploadURLRequest
-	6,  // 7: api.base.artifact.BaseArtifactPortalPlus.CreateTask:output_type -> api.base.artifact.ArtifactTaskDetailReply
-	7,  // 8: api.base.artifact.BaseArtifactPortalPlus.GetTask:output_type -> api.base.artifact.ArtifactTaskRuntimeReply
-	8,  // 9: api.base.artifact.BaseArtifactPortalPlus.BatchGetTasks:output_type -> api.base.artifact.ArtifactTaskMultiReply
-	7,  // 10: api.base.artifact.BaseArtifactPortalPlus.CancelTask:output_type -> api.base.artifact.ArtifactTaskRuntimeReply
-	6,  // 11: api.base.artifact.BaseArtifactPortalPlus.RetryTask:output_type -> api.base.artifact.ArtifactTaskDetailReply
-	9,  // 12: api.base.artifact.BaseArtifactPortalPlus.GetAccessURL:output_type -> api.base.artifact.ArtifactAccessURLReply
-	10, // 13: api.base.artifact.BaseArtifactPortalPlus.CreateUploadURL:output_type -> api.base.artifact.ArtifactUploadURLReply
-	7,  // [7:14] is the sub-list for method output_type
-	0,  // [0:7] is the sub-list for method input_type
+	1,  // 1: api.base.artifact.BaseArtifactPortalPlus.CreateVideoComposition:input_type -> api.base.artifact.CreateVideoCompositionRequest
+	2,  // 2: api.base.artifact.BaseArtifactPortalPlus.GetTask:input_type -> api.base.artifact.ArtifactTaskIDRequest
+	3,  // 3: api.base.artifact.BaseArtifactPortalPlus.BatchGetTasks:input_type -> api.base.artifact.ArtifactTaskIDsRequest
+	2,  // 4: api.base.artifact.BaseArtifactPortalPlus.CancelTask:input_type -> api.base.artifact.ArtifactTaskIDRequest
+	4,  // 5: api.base.artifact.BaseArtifactPortalPlus.RetryTask:input_type -> api.base.artifact.RetryArtifactTaskRequest
+	5,  // 6: api.base.artifact.BaseArtifactPortalPlus.GetAccessURL:input_type -> api.base.artifact.GetArtifactAccessURLRequest
+	6,  // 7: api.base.artifact.BaseArtifactPortalPlus.CreateUploadURL:input_type -> api.base.artifact.CreateArtifactUploadURLRequest
+	7,  // 8: api.base.artifact.BaseArtifactPortalPlus.CreateTask:output_type -> api.base.artifact.ArtifactTaskDetailReply
+	7,  // 9: api.base.artifact.BaseArtifactPortalPlus.CreateVideoComposition:output_type -> api.base.artifact.ArtifactTaskDetailReply
+	8,  // 10: api.base.artifact.BaseArtifactPortalPlus.GetTask:output_type -> api.base.artifact.ArtifactTaskRuntimeReply
+	9,  // 11: api.base.artifact.BaseArtifactPortalPlus.BatchGetTasks:output_type -> api.base.artifact.ArtifactTaskMultiReply
+	8,  // 12: api.base.artifact.BaseArtifactPortalPlus.CancelTask:output_type -> api.base.artifact.ArtifactTaskRuntimeReply
+	7,  // 13: api.base.artifact.BaseArtifactPortalPlus.RetryTask:output_type -> api.base.artifact.ArtifactTaskDetailReply
+	10, // 14: api.base.artifact.BaseArtifactPortalPlus.GetAccessURL:output_type -> api.base.artifact.ArtifactAccessURLReply
+	11, // 15: api.base.artifact.BaseArtifactPortalPlus.CreateUploadURL:output_type -> api.base.artifact.ArtifactUploadURLReply
+	8,  // [8:16] is the sub-list for method output_type
+	0,  // [0:8] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

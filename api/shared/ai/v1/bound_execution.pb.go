@@ -1207,7 +1207,7 @@ type BoundExecutionUsage struct {
 	OutputTokens  *int64                     `protobuf:"varint,3,opt,name=outputTokens,proto3,oneof" json:"outputTokens,omitempty"`
 	TotalTokens   *int64                     `protobuf:"varint,4,opt,name=totalTokens,proto3,oneof" json:"totalTokens,omitempty"`
 	LatencyMs     *int64                     `protobuf:"varint,5,opt,name=latencyMs,proto3,oneof" json:"latencyMs,omitempty"`
-	UsageRecordID *string                    `protobuf:"bytes,6,opt,name=usageRecordID,proto3,oneof" json:"usageRecordID,omitempty"`                                        // 可按 taskID=runID 关联计量流水，独立于命令去重。
+	UsageRecordID *string                    `protobuf:"bytes,6,opt,name=usageRecordID,proto3,oneof" json:"usageRecordID,omitempty"`                                        // 平台模型服务的权威用量引用，独立于命令去重。
 	BillingState  BoundExecutionBillingState `protobuf:"varint,7,opt,name=billingState,proto3,enum=api.shared.ai.BoundExecutionBillingState" json:"billingState,omitempty"` // 任务失败不代表没有费用。
 	CostMicros    *int64                     `protobuf:"varint,8,opt,name=costMicros,proto3,oneof" json:"costMicros,omitempty"`                                             // 已获权且已知金额时与币种成对返回，非负，单位为币种的百万分之一。
 	Currency      *string                    `protobuf:"bytes,9,opt,name=currency,proto3,oneof" json:"currency,omitempty"`                                                  // 三位大写币种代码，未知费用不填零。

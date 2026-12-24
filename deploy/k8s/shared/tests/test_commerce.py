@@ -63,6 +63,8 @@ class CommerceChartTest(unittest.TestCase):
                         })
                         self.assertIn({"name": "OIPIVOT_REQUIRE_GRPC_MTLS", "value": "true"},
                                       pod["spec"]["containers"][0]["env"])
+                    if name == "catalog":
+                        rules[-1]["from"].append({"podSelector": {"matchLabels": {APP: "shared-payment", INSTANCE: "shop"}}})
                     self.assertEqual(policy["ingress"], rules)
                     cfg = config(docs, name)
                     self.assertEqual("base-subscription-commerce" in cfg["services"], purchase and name != "payment")
@@ -70,6 +72,14 @@ class CommerceChartTest(unittest.TestCase):
                     if purchase and name != "payment":
                         self.assertEqual(cfg["services"]["base-subscription-commerce"],
                                          "base-subscription.core.svc.cluster.example:13011")
+                payment = config(docs, "payment")
+                self.assertEqual(payment["services"]["shared-catalog"], "shared-catalog.sandbox-shared.svc.cluster.example:10116")
+                self.assertEqual(payment["extra"]["commerceTLS"], {
+                    "certFile": "/run/service-secret/catalog-client.crt",
+                    "keyFile": "/run/service-secret/catalog-client.key",
+                    "caFile": "/run/service-secret/catalog-ca.crt",
+                    "serverNames": {"shared-catalog": "shared-catalog"},
+                })
                 trade = config(docs, "trade")
                 self.assertEqual(trade["services"]["shared-fulfillment"],
                                  "shared-fulfillment.sandbox-shared.svc.cluster.example:10118")
@@ -91,6 +101,8 @@ class CommerceChartTest(unittest.TestCase):
         docs = objects(["catalog", "trade", "payment"], commerce=None)
         self.assertFalse(any(kind == "NetworkPolicy" for kind, _ in docs))
         self.assertNotIn("grpc", config(docs, "catalog")["server"])
+        self.assertNotIn("shared-catalog", config(docs, "payment")["services"])
+        self.assertNotIn("commerceTLS", config(docs, "payment").get("extra", {}))
         self.assertNotIn("fulfillmentTLS", config(docs, "trade").get("extra", {}))
 
     def test_manual_grpc_grants_only_add_one_peer_and_port(self):
@@ -144,11 +156,11 @@ class CommerceChartTest(unittest.TestCase):
     def test_existing_global_client_keeps_precedence_over_generated_defaults(self):
         current = {"certFile": "/cert/client", "keyFile": "/cert/private", "caFile": "/cert/root"}
         svc = {name: {"enabled": True, "image": "example:test"} for name in SERVICES}
-        svc["trade"]["config"] = {"grpcClientTLS": current, "extra": {"sellerScopes": []}}
+        svc["trade"]["config"] = {"grpcClientTLS": current}
         docs = objects(services=svc, subscriptionPurchase={"enabled": True})
         trade = config(docs, "trade")
         self.assertEqual(trade["grpcClientTLS"], current)
         self.assertNotIn("commerceTLS", trade["extra"])
         self.assertNotIn("fulfillmentTLS", trade["extra"])
-        self.assertEqual(trade["extra"]["sellerScopes"], [])
+        self.assertNotIn("sellerScopes", trade["extra"])
         self.assertEqual(trade["extra"]["subscriptionTLS"]["serverNames"], {"base-subscription": "base-subscription"})

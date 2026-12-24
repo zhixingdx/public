@@ -12,7 +12,7 @@ BASE = yaml.safe_load((K8S / "base/catalog.yaml").read_text())
 SHARED = yaml.safe_load((K8S / "shared/catalog.yaml").read_text())
 CORE = {"frontend", "member"}
 PORTAL = CORE | {
-    "approval", "assessment", "calendar", "catalog", "content", "elearning",
+    "ai", "approval", "assessment", "calendar", "catalog", "content", "elearning",
     "operations", "project", "studio", "task", "trade",
 }
 
@@ -113,7 +113,7 @@ class MemberSiteTest(unittest.TestCase):
                 clients.update(source.removeprefix("shared-") for source in values["services"]["knowledge"]["sharedClients"])
                 storage_clients = {"shared-" + name for name, spec in SHARED.items()
                                    if "base-static" in spec.get("dependencies", {})}
-                expected = {("base-static", 10004): storage_clients}
+                expected = {("base-static", 10004): storage_clients, ("base-model", 10021): {"shared-ai"}}
                 for service in clients:
                     for dep, port in SHARED[service]["dependencies"].items():
                         # 通行证是独立可选能力，本站密码登录不需要它。
@@ -122,6 +122,20 @@ class MemberSiteTest(unittest.TestCase):
                         expected.setdefault((dep, port), set()).add("shared-" + service)
                 self.assertEqual(observed, expected)
                 self.assertNotIn(("base-user", 10007), observed)
+
+    def test_optional_model_transport(self):
+        values = {"gateway": {"managed": False}, "redis": {"address": "redis:6379"},
+                  "services": {"ai": {"enabled": True, "image": "example:test"}}}
+        cfg = config(documents("shared", values), "shared-ai")
+        self.assertNotIn("base-model", cfg["services"])
+        self.assertNotIn("modelTLS", cfg["extra"])
+        values["model"] = {"enabled": True}
+        cfg = config(documents("shared", values), "shared-ai")
+        self.assertEqual(cfg["services"]["base-model"], "base-model.test-base.svc.cluster.local:10021")
+        self.assertEqual(cfg["extra"]["modelTLS"], {
+            "serverName": "base-model", "certFile": "/run/service-secret/model.crt",
+            "keyFile": "/run/service-secret/model.key", "caFile": "/run/service-secret/model-ca.crt",
+        })
 
     def test_portal_dependencies_and_secret_mounts(self):
         proxy = (K8S.parent / "docker/member-web/nginx.conf.template").read_text()

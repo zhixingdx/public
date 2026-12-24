@@ -7,6 +7,9 @@ return function()
   {{- if eq .service "calendar" }}
   keep["idempotency-key"] = true
   {{- end }}
+  if ngx.var.uri:find("/agentPublication/", 1, true) then
+    keep["accept"], keep["a2a-version"], keep["a2a-extensions"] = true, true, true
+  end
   for name in pairs(headers) do
     if not keep[string.lower(name)] then ngx.req.clear_header(name) end
   end
@@ -40,6 +43,10 @@ end
   {{- $filter := include "web.memberFilter" (dict "site" $.Values.memberSite "service" $service) -}}
   {{- $headers := dict "remove" (list "Set-Cookie") "set" (dict "Cache-Control" "private, no-store" "X-Content-Type-Options" "nosniff" "Referrer-Policy" "same-origin") -}}
   {{- $plugins := dict "serverless-pre-function" (dict "phase" "rewrite" "functions" (list $filter)) "response-rewrite" (dict "headers" $headers) -}}
+  {{- if eq $service "ai" -}}
+    {{- $routes := include "web.publicationRoutes" (dict "root" $ "listener" "portal" "port" $port "plugins" $plugins) | fromJsonArray -}}
+    {{- $rules = concat $rules $routes -}}
+  {{- end -}}
   {{- $timeout := dict -}}
   {{- if eq $service "project" }}{{ $timeout = dict "connect" 5 "send" 60 "read" 610 }}{{ end -}}
   {{- range $method := list "GET" "POST" -}}

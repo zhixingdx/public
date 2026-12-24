@@ -1,0 +1,350 @@
+syntax = "proto3";
+
+package api.base.model;
+
+option go_package = "github.com/zhixingdx/public/api/base/model/v1;model";
+option java_multiple_files = true;
+option java_package = "api.base.model";
+
+import "buf/validate/validate.proto";
+
+// 受托上下文仅允许经双向认证的业务服务传入。消费单位须与受信元数据一致。
+message InvocationContext {
+  string tenantID = 1;
+  string realm = 2;
+  string actorType = 3;
+  string actorID = 4;
+  string identityCode = 5;
+  string service = 6;
+  string action = 7;
+  string bizID = 8;
+  string authorizationRevision = 9;
+}
+
+message Selection {
+  string capability = 1;
+  repeated string allowedSources = 2;
+  string deploymentVersionID = 3;
+  repeated string requiredFeatures = 4;
+  repeated string allowedRegions = 5;
+  string sensitivity = 6;
+  bool requireFixedVersion = 7;
+}
+
+message ResolveRequest {
+  InvocationContext context = 1 [(buf.validate.field).required = true];
+  Selection selection = 2 [(buf.validate.field).required = true];
+}
+
+message CheckRequest {
+  InvocationContext context = 1 [(buf.validate.field).required = true];
+  Selection selection = 2 [(buf.validate.field).required = true];
+  string expectedPlanDigest = 3 [(buf.validate.field).string.max_bytes = 64];
+}
+
+message Plan {
+  string planDigest = 1;
+  string source = 2;
+  string deploymentVersionID = 3;
+  string modelVersionID = 4;
+  repeated string regions = 5;
+  string versionPolicy = 6;
+  int32 maxOutputTokens = 7;
+  string rateRef = 8;
+  string modelID = 9;
+  repeated string capabilities = 10;
+  int32 maxInputBytes = 11;
+  string title = 12;
+}
+
+message AvailableReply { repeated Plan data = 1; }
+
+message ToolCall {
+  string id = 1;
+  string name = 2;
+  string arguments = 3;
+  int32 index = 4;
+}
+
+message Tool {
+  string name = 1;
+  string description = 2;
+  string parameters = 3;
+}
+
+message MessagePart {
+  string text = 1;
+  string imageData = 2;
+}
+
+message Message {
+  string role = 1;
+  repeated MessagePart parts = 2;
+  repeated ToolCall toolCalls = 3;
+  string toolCallID = 4;
+}
+
+message GenerateRequest {
+  InvocationContext context = 1 [(buf.validate.field).required = true];
+  Selection selection = 2 [(buf.validate.field).required = true];
+  string operationID = 3 [(buf.validate.field).string.max_bytes = 127];
+  string step = 4 [(buf.validate.field).string.max_bytes = 63];
+  string expectedPlanDigest = 5 [(buf.validate.field).string.max_bytes = 64];
+  repeated Message messages = 6 [(buf.validate.field).repeated = {min_items: 1, max_items: 256}];
+  repeated Tool tools = 7 [(buf.validate.field).repeated.max_items = 32];
+  string outputSchema = 8 [(buf.validate.field).string.max_bytes = 64];
+  int32 maxOutputTokens = 9 [(buf.validate.field).int32 = {gte: 1, lte: 65536}];
+  int64 deadlineAt = 10;
+  optional double temperature = 11;
+}
+
+message CallKey {
+  InvocationContext context = 1 [(buf.validate.field).required = true];
+  string callID = 2 [(buf.validate.field).string.max_bytes = 15];
+  string operationID = 3 [(buf.validate.field).string.max_bytes = 127];
+  string step = 4 [(buf.validate.field).string.max_bytes = 63];
+}
+
+message Receipt {
+  string callID = 1;
+  string state = 2;
+  string finishReason = 3;
+  string source = 4;
+  string metering = 5;
+  string settlement = 6;
+  string deploymentVersionID = 7;
+  string resolvedRevision = 8;
+  string traceID = 9;
+  string usageRef = 10;
+  optional int64 inputTokens = 11;
+  optional int64 outputTokens = 12;
+  string errorCode = 13;
+}
+
+message GenerateReply {
+  string text = 1;
+  repeated ToolCall toolCalls = 2;
+  Receipt receipt = 3;
+}
+
+message GenerateEvent {
+  int64 seq = 1;
+  string type = 2;
+  string text = 3;
+  ToolCall toolCall = 4;
+  Receipt receipt = 5;
+}
+
+
+// 控制面仅接受强类型字段，scope、tenantID、状态和版本摘要均由服务器产生。
+message Limits {
+  int32 maxInputBytes = 1;
+  int32 maxOutputTokens = 2;
+  int32 timeoutSeconds = 3;
+  int32 concurrency = 4;
+}
+
+message RouteRule {
+  string service = 1;
+  string action = 2;
+  string capability = 3;
+  string mode = 4;
+  string deploymentVersionID = 5;
+  Limits limits = 6;
+}
+
+message RatePeriod {
+  string deploymentVersionID = 1;
+  int64 validFrom = 2;
+  int64 validUntil = 3;
+  int64 unit = 4;
+  int64 inputMicros = 5;
+  int64 cachedMicros = 6;
+  int64 outputMicros = 7;
+  string currency = 8;
+}
+
+message ResourceSpec {
+  string title = 1;
+  string code = 2;
+  string provider = 3;
+  string endpoint = 4;
+  string region = 5;
+  string accountScope = 6;
+  string apiFamily = 7;
+  string apiVersion = 8;
+  repeated string operations = 9;
+  repeated string resources = 10;
+  repeated string egress = 11;
+  Limits limits = 12;
+  string publisher = 13;
+  string family = 14;
+  string upstreamRevision = 15;
+  repeated string capabilities = 16;
+  string connectionID = 17;
+  string modelID = 18;
+  string connectionVersionID = 19;
+  string modelVersionID = 20;
+  string targetKind = 21;
+  string target = 22;
+  repeated string regions = 23;
+  string versionPolicy = 24;
+  repeated RouteRule rules = 25;
+  string deploymentID = 26;
+  string capability = 27;
+  string kind = 28;
+  repeated RatePeriod schedule = 29;
+  string rounding = 30;
+  string artifactDigest = 31;
+  string remoteID = 32;
+}
+
+message ResourceKey {
+  string type = 1 [(buf.validate.field).string.max_bytes = 16];
+  string id = 2 [(buf.validate.field).string.max_bytes = 15];
+  string versionID = 3 [(buf.validate.field).string.max_bytes = 15];
+}
+
+message ResourceView {
+  string type = 1;
+  string id = 2;
+  string versionID = 3;
+  string publishedVersionID = 4;
+  string draftVersionID = 5;
+  string status = 6;
+  string contentHash = 7;
+  int64 revision = 8;
+  bool enabled = 9;
+  bool configured = 10;
+  int64 generation = 11;
+  ResourceSpec spec = 12;
+  string source = 13;
+}
+
+message ListResourcesRequest {
+  string type = 1 [(buf.validate.field).string.max_bytes = 16];
+  string id = 2 [(buf.validate.field).string.max_bytes = 15];
+  int32 page = 3 [(buf.validate.field).int32 = {gte: 0, lte: 100000}];
+  int32 pageSize = 4 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+}
+
+message ResourcePage {
+  repeated ResourceView data = 1;
+  int64 count = 2;
+}
+
+message SaveDraftRequest {
+  string type = 1 [(buf.validate.field).string.max_bytes = 16];
+  string id = 2 [(buf.validate.field).string.max_bytes = 15];
+  string versionID = 3 [(buf.validate.field).string.max_bytes = 15];
+  string expectedHash = 4 [(buf.validate.field).string.max_bytes = 64];
+  ResourceSpec spec = 5 [(buf.validate.field).required = true];
+}
+
+message ResourceCommand {
+  string type = 1 [(buf.validate.field).string.max_bytes = 16];
+  string id = 2 [(buf.validate.field).string.max_bytes = 15];
+  string versionID = 3 [(buf.validate.field).string.max_bytes = 15];
+  string expectedHash = 4 [(buf.validate.field).string.max_bytes = 64];
+  string expectedPublishedVersionID = 5 [(buf.validate.field).string.max_bytes = 15];
+  string previewDigest = 6 [(buf.validate.field).string.max_bytes = 64];
+  bool confirmPlatform = 7;
+}
+
+message RestoreConnectionRequest {
+  string recordID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64}];
+  string purpose = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 512}];
+}
+
+message RotateCredentialRequest {
+  string id = 1 [(buf.validate.field).string.max_bytes = 15];
+  int64 expectedGeneration = 2 [(buf.validate.field).int64.gte = 0];
+  string credential = 3 [(buf.validate.field).string.max_bytes = 8192];
+  string credentialRef = 4 [(buf.validate.field).string.max_bytes = 127];
+}
+
+message RoutePreview {
+  string previewDigest = 1;
+  bool confirmPlatform = 2;
+  repeated string changes = 3;
+}
+
+message OptionRequest {
+  string service = 1 [(buf.validate.field).string.max_bytes = 63];
+  string action = 2 [(buf.validate.field).string.max_bytes = 63];
+  string capability = 3 [(buf.validate.field).string.max_bytes = 63];
+}
+
+message EndpointOption {
+  string code = 1;
+  string provider = 2;
+  string region = 3;
+  string apiFamily = 4;
+  repeated string targetKinds = 5;
+  repeated string targets = 6;
+  repeated string credentialRefs = 7;
+}
+
+message OptionReply {
+  repeated Plan data = 1;
+  repeated EndpointOption endpoints = 2;
+  repeated string actions = 3;
+  repeated ResourceView models = 4;
+  repeated Purpose purposes = 5;
+}
+
+message ProbeReply {
+  string state = 1;
+  string reason = 2;
+  Receipt receipt = 3;
+  repeated string capabilities = 4;
+}
+
+message TestRequest {
+  string deploymentVersionID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string operationID = 2 [(buf.validate.field).string.max_bytes = 127];
+  string expectedPlanDigest = 3 [(buf.validate.field).string.max_bytes = 64];
+  bool confirmPlatform = 4;
+}
+
+message UsageRequest {
+  string tenantID = 1 [(buf.validate.field).string.max_bytes = 63];
+  int64 from = 2;
+  int64 until = 3;
+  int32 page = 4 [(buf.validate.field).int32 = {gte: 0, lte: 100000}];
+  int32 pageSize = 5 [(buf.validate.field).int32 = {gte: 0, lte: 100}];
+  string callID = 6 [(buf.validate.field).string.max_bytes = 15];
+}
+
+message UsageItem {
+  string item = 1;
+  string unit = 2;
+  int64 quantity = 3;
+  optional int64 pointsMicros = 4;
+  optional int64 costMicros = 5;
+  string currency = 6;
+}
+
+message CallDetail {
+  Receipt receipt = 1;
+  string service = 2;
+  string action = 3;
+  int64 createdAt = 4;
+  repeated UsageItem items = 5;
+  string priceVersionID = 6;
+  string reservationID = 7;
+}
+
+message UsagePage {
+  repeated CallDetail data = 1;
+  int64 count = 2;
+}
+
+
+message Purpose {
+  string service = 1;
+  string action = 2;
+  string capability = 3;
+  Plan plan = 4;
+  string reason = 5;
+}

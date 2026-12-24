@@ -26,7 +26,7 @@ var File_base_subscription_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_base_subscription_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"'base/subscription/v1/plus_service.proto\x12\x15api.base.subscription\x1a'base/subscription/v1/auto_message.proto\x1a'base/subscription/v1/plus_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\x8e\x0f\n" +
+	"'base/subscription/v1/plus_service.proto\x12\x15api.base.subscription\x1a'base/subscription/v1/auto_message.proto\x1a'base/subscription/v1/plus_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto2\x83\x13\n" +
 	"\x1aBaseSubscriptionManagePlus\x12\xa8\x01\n" +
 	"\x13ListApplicablePlans\x121.api.base.subscription.ListApplicablePlansRequest\x1a$.api.base.subscription.PlanListReply\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/base/subscription/manage/plan/applicable\x12\xb4\x01\n" +
 	"\x11ListResourcePacks\x12/.api.base.subscription.ListResourcePacksRequest\x1a1.api.base.subscription.ResourcePackSummariesReply\";\x82\xd3\xe4\x93\x025:\x01*\"0/api/base/subscription/manage/term/resourcePacks\x12\x85\x01\n" +
@@ -40,7 +40,10 @@ const file_base_subscription_v1_plus_service_proto_rawDesc = "" +
 	"\rBatchGetTerms\x12+.api.base.subscription.BatchGetTermsRequest\x1a!.api.base.subscription.TermsReply\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/base/subscription/manage/term/batchGet\x12\x8b\x01\n" +
 	"\tListTerms\x12'.api.base.subscription.ListTermsRequest\x1a!.api.base.subscription.TermsReply\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/base/subscription/manage/term/list\x12\xa0\x01\n" +
 	"\x0fListTermChanges\x12-.api.base.subscription.ListTermChangesRequest\x1a'.api.base.subscription.TermChangesReply\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/base/subscription/manage/term/changes\x12\xa0\x01\n" +
-	"\x0fSetPlanSellable\x12-.api.base.subscription.SetPlanSellableRequest\x1a#.api.base.subscription.SellablePlan\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/base/subscription/manage/plan/setSellableB\\\n" +
+	"\x0fSetPlanSellable\x12-.api.base.subscription.SetPlanSellableRequest\x1a#.api.base.subscription.SellablePlan\"9\x82\xd3\xe4\x93\x023:\x01*\"./api/base/subscription/manage/plan/setSellable\x12\x9c\x01\n" +
+	"\x10GetCreditBalance\x12(.api.base.subscription.DetailTermRequest\x1a$.api.base.subscription.CreditBalance\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/base/subscription/manage/credits/balance\x12\xab\x01\n" +
+	"\x10ReconcileCredits\x12..api.base.subscription.ReconcileCreditsRequest\x1a+.api.base.subscription.CreditReconciliation\":\x82\xd3\xe4\x93\x024:\x01*\"//api/base/subscription/manage/credits/reconcile\x12\xa5\x01\n" +
+	"\x0eReverseCredits\x12,.api.base.subscription.ReverseCreditsRequest\x1a+.api.base.subscription.CreditReconciliation\"8\x82\xd3\xe4\x93\x022:\x01*\"-/api/base/subscription/manage/credits/reverseB\\\n" +
 	"\x15api.base.subscriptionP\x01ZAgithub.com/zhixingdx/public/api/base/subscription/v1;subscriptionb\x06proto3"
 
 var file_base_subscription_v1_plus_service_proto_goTypes = []any{
@@ -55,16 +58,20 @@ var file_base_subscription_v1_plus_service_proto_goTypes = []any{
 	(*ListTermsRequest)(nil),           // 8: api.base.subscription.ListTermsRequest
 	(*ListTermChangesRequest)(nil),     // 9: api.base.subscription.ListTermChangesRequest
 	(*SetPlanSellableRequest)(nil),     // 10: api.base.subscription.SetPlanSellableRequest
-	(*PlanListReply)(nil),              // 11: api.base.subscription.PlanListReply
-	(*ResourcePackSummariesReply)(nil), // 12: api.base.subscription.ResourcePackSummariesReply
-	(*ProductMetricsReply)(nil),        // 13: api.base.subscription.ProductMetricsReply
-	(*ChangeTermReply)(nil),            // 14: api.base.subscription.ChangeTermReply
-	(*TermStatus)(nil),                 // 15: api.base.subscription.TermStatus
-	(*TermChangeRecord)(nil),           // 16: api.base.subscription.TermChangeRecord
-	(*ResourcePack)(nil),               // 17: api.base.subscription.ResourcePack
-	(*TermsReply)(nil),                 // 18: api.base.subscription.TermsReply
-	(*TermChangesReply)(nil),           // 19: api.base.subscription.TermChangesReply
-	(*SellablePlan)(nil),               // 20: api.base.subscription.SellablePlan
+	(*ReconcileCreditsRequest)(nil),    // 11: api.base.subscription.ReconcileCreditsRequest
+	(*ReverseCreditsRequest)(nil),      // 12: api.base.subscription.ReverseCreditsRequest
+	(*PlanListReply)(nil),              // 13: api.base.subscription.PlanListReply
+	(*ResourcePackSummariesReply)(nil), // 14: api.base.subscription.ResourcePackSummariesReply
+	(*ProductMetricsReply)(nil),        // 15: api.base.subscription.ProductMetricsReply
+	(*ChangeTermReply)(nil),            // 16: api.base.subscription.ChangeTermReply
+	(*TermStatus)(nil),                 // 17: api.base.subscription.TermStatus
+	(*TermChangeRecord)(nil),           // 18: api.base.subscription.TermChangeRecord
+	(*ResourcePack)(nil),               // 19: api.base.subscription.ResourcePack
+	(*TermsReply)(nil),                 // 20: api.base.subscription.TermsReply
+	(*TermChangesReply)(nil),           // 21: api.base.subscription.TermChangesReply
+	(*SellablePlan)(nil),               // 22: api.base.subscription.SellablePlan
+	(*CreditBalance)(nil),              // 23: api.base.subscription.CreditBalance
+	(*CreditReconciliation)(nil),       // 24: api.base.subscription.CreditReconciliation
 }
 var file_base_subscription_v1_plus_service_proto_depIdxs = []int32{
 	0,  // 0: api.base.subscription.BaseSubscriptionManagePlus.ListApplicablePlans:input_type -> api.base.subscription.ListApplicablePlansRequest
@@ -79,20 +86,26 @@ var file_base_subscription_v1_plus_service_proto_depIdxs = []int32{
 	8,  // 9: api.base.subscription.BaseSubscriptionManagePlus.ListTerms:input_type -> api.base.subscription.ListTermsRequest
 	9,  // 10: api.base.subscription.BaseSubscriptionManagePlus.ListTermChanges:input_type -> api.base.subscription.ListTermChangesRequest
 	10, // 11: api.base.subscription.BaseSubscriptionManagePlus.SetPlanSellable:input_type -> api.base.subscription.SetPlanSellableRequest
-	11, // 12: api.base.subscription.BaseSubscriptionManagePlus.ListApplicablePlans:output_type -> api.base.subscription.PlanListReply
-	12, // 13: api.base.subscription.BaseSubscriptionManagePlus.ListResourcePacks:output_type -> api.base.subscription.ResourcePackSummariesReply
-	13, // 14: api.base.subscription.BaseSubscriptionManagePlus.ListMetrics:output_type -> api.base.subscription.ProductMetricsReply
-	14, // 15: api.base.subscription.BaseSubscriptionManagePlus.PreviewTerm:output_type -> api.base.subscription.ChangeTermReply
-	14, // 16: api.base.subscription.BaseSubscriptionManagePlus.ApplyTerm:output_type -> api.base.subscription.ChangeTermReply
-	15, // 17: api.base.subscription.BaseSubscriptionManagePlus.DetailTerm:output_type -> api.base.subscription.TermStatus
-	16, // 18: api.base.subscription.BaseSubscriptionManagePlus.DetailTermChange:output_type -> api.base.subscription.TermChangeRecord
-	17, // 19: api.base.subscription.BaseSubscriptionManagePlus.DetailResourcePack:output_type -> api.base.subscription.ResourcePack
-	18, // 20: api.base.subscription.BaseSubscriptionManagePlus.BatchGetTerms:output_type -> api.base.subscription.TermsReply
-	18, // 21: api.base.subscription.BaseSubscriptionManagePlus.ListTerms:output_type -> api.base.subscription.TermsReply
-	19, // 22: api.base.subscription.BaseSubscriptionManagePlus.ListTermChanges:output_type -> api.base.subscription.TermChangesReply
-	20, // 23: api.base.subscription.BaseSubscriptionManagePlus.SetPlanSellable:output_type -> api.base.subscription.SellablePlan
-	12, // [12:24] is the sub-list for method output_type
-	0,  // [0:12] is the sub-list for method input_type
+	4,  // 12: api.base.subscription.BaseSubscriptionManagePlus.GetCreditBalance:input_type -> api.base.subscription.DetailTermRequest
+	11, // 13: api.base.subscription.BaseSubscriptionManagePlus.ReconcileCredits:input_type -> api.base.subscription.ReconcileCreditsRequest
+	12, // 14: api.base.subscription.BaseSubscriptionManagePlus.ReverseCredits:input_type -> api.base.subscription.ReverseCreditsRequest
+	13, // 15: api.base.subscription.BaseSubscriptionManagePlus.ListApplicablePlans:output_type -> api.base.subscription.PlanListReply
+	14, // 16: api.base.subscription.BaseSubscriptionManagePlus.ListResourcePacks:output_type -> api.base.subscription.ResourcePackSummariesReply
+	15, // 17: api.base.subscription.BaseSubscriptionManagePlus.ListMetrics:output_type -> api.base.subscription.ProductMetricsReply
+	16, // 18: api.base.subscription.BaseSubscriptionManagePlus.PreviewTerm:output_type -> api.base.subscription.ChangeTermReply
+	16, // 19: api.base.subscription.BaseSubscriptionManagePlus.ApplyTerm:output_type -> api.base.subscription.ChangeTermReply
+	17, // 20: api.base.subscription.BaseSubscriptionManagePlus.DetailTerm:output_type -> api.base.subscription.TermStatus
+	18, // 21: api.base.subscription.BaseSubscriptionManagePlus.DetailTermChange:output_type -> api.base.subscription.TermChangeRecord
+	19, // 22: api.base.subscription.BaseSubscriptionManagePlus.DetailResourcePack:output_type -> api.base.subscription.ResourcePack
+	20, // 23: api.base.subscription.BaseSubscriptionManagePlus.BatchGetTerms:output_type -> api.base.subscription.TermsReply
+	20, // 24: api.base.subscription.BaseSubscriptionManagePlus.ListTerms:output_type -> api.base.subscription.TermsReply
+	21, // 25: api.base.subscription.BaseSubscriptionManagePlus.ListTermChanges:output_type -> api.base.subscription.TermChangesReply
+	22, // 26: api.base.subscription.BaseSubscriptionManagePlus.SetPlanSellable:output_type -> api.base.subscription.SellablePlan
+	23, // 27: api.base.subscription.BaseSubscriptionManagePlus.GetCreditBalance:output_type -> api.base.subscription.CreditBalance
+	24, // 28: api.base.subscription.BaseSubscriptionManagePlus.ReconcileCredits:output_type -> api.base.subscription.CreditReconciliation
+	24, // 29: api.base.subscription.BaseSubscriptionManagePlus.ReverseCredits:output_type -> api.base.subscription.CreditReconciliation
+	15, // [15:30] is the sub-list for method output_type
+	0,  // [0:15] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

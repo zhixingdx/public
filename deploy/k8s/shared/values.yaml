@@ -1,6 +1,8 @@
 environment: "" # 留空时由 <环境>-shared 命名空间推导
 project: "" # 缺省为 oipivot-<环境>，同一部署的 Base 和 Shared 必须一致。
 subscriptionAddress: "" # 环境内统一覆盖 base-subscription 的 gRPC 地址。
+model:
+  enabled: false # 配合 Base 的 services.model 使用，按需为 shared-ai 配置双向认证。
 commerce:
   enabled: false # 托管交易、目录、支付和履约的入站策略与双向证书路径。启用订阅购买或同部署的交易及履约时自动生效。
 subscriptionPurchase:
@@ -38,12 +40,12 @@ services:
     config: {}
   catalog:
     enabled: false
-    image: "" # 启用前指定目录镜像并在本服务 Secret 中配置经营清单和 gRPC 双向证书。
+    image: "" # 启用前指定目录镜像并在本服务 Secret 中配置 gRPC 双向证书。
     memberSite: {tenantID: "", realm: ""} # 绑定 portalHost 对应的唯一成员站。留空不开放成员路由。
     config: {data: {noCreateSchema: true}}
   trade:
     enabled: false
-    image: "" # 启用前指定交易镜像，并在 shared-trade-runtime 中配置经营清单与访问目录、支付和履约的双向 TLS 证书。
+    image: "" # 启用前指定交易镜像，并在 shared-trade-runtime 中配置访问目录、支付和履约的双向 TLS 证书。
     memberSite: {tenantID: "", realm: ""} # 绑定 portalHost 对应的唯一成员站。留空不开放成员路由。
     config: {data: {noCreateSchema: true}}
   fulfillment:
@@ -52,7 +54,7 @@ services:
     config: {data: {noCreateSchema: true}}
   payment:
     enabled: false
-    image: "" # 启用前指定支付镜像。连接凭据、双向证书、店铺路由和授权仅放在 shared-payment-runtime。
+    image: "" # 启用前指定支付镜像。连接凭据、双向证书和平台核准的直联渠道仅放在 shared-payment-runtime。
     platformHost: "" # 专用平台排障域名。租户员工仍从 gateway.manageHost 访问原 Portal 路径。
     callbackHost: "" # 独立 HTTPS 签名回调域名，留空不开放。
     config: {data: {noCreateSchema: true}}

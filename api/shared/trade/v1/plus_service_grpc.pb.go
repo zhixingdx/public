@@ -8,6 +8,7 @@ package trade
 
 import (
 	context "context"
+	v1 "github.com/zhixingdx/public/api/shared/payment/v1"
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
@@ -31,6 +32,8 @@ const (
 	SharedTradeManagePlus_ResumePayment_FullMethodName                  = "/api.shared.trade.SharedTradeManagePlus/ResumePayment"
 	SharedTradeManagePlus_CancelOrder_FullMethodName                    = "/api.shared.trade.SharedTradeManagePlus/CancelOrder"
 	SharedTradeManagePlus_AcceptDelivery_FullMethodName                 = "/api.shared.trade.SharedTradeManagePlus/AcceptDelivery"
+	SharedTradeManagePlus_GetShopCollection_FullMethodName              = "/api.shared.trade.SharedTradeManagePlus/GetShopCollection"
+	SharedTradeManagePlus_SetShopCollection_FullMethodName              = "/api.shared.trade.SharedTradeManagePlus/SetShopCollection"
 	SharedTradeManagePlus_GetShopGate_FullMethodName                    = "/api.shared.trade.SharedTradeManagePlus/GetShopGate"
 	SharedTradeManagePlus_SetShopGate_FullMethodName                    = "/api.shared.trade.SharedTradeManagePlus/SetShopGate"
 	SharedTradeManagePlus_ListSalesOrders_FullMethodName                = "/api.shared.trade.SharedTradeManagePlus/ListSalesOrders"
@@ -98,6 +101,10 @@ type SharedTradeManagePlusClient interface {
 	CancelOrder(ctx context.Context, in *CancelOrderRequest, opts ...grpc.CallOption) (*OrderView, error)
 	// 主动查收已举证的服务
 	AcceptDelivery(ctx context.Context, in *DeliveryRequest, opts ...grpc.CallOption) (*DeliveryView, error)
+	// 按支付方式查看本店收款绑定与可用商户
+	GetShopCollection(ctx context.Context, in *GetShopCollectionRequest, opts ...grpc.CallOption) (*v1.ShopCollectionView, error)
+	// 按支付方式绑定本店商户或启停收款
+	SetShopCollection(ctx context.Context, in *SetShopCollectionRequest, opts ...grpc.CallOption) (*v1.ShopCollectionView, error)
 	// 查看店铺交易开关
 	GetShopGate(ctx context.Context, in *GetShopGateRequest, opts ...grpc.CallOption) (*ShopGateView, error)
 	// 变更整店交易开关
@@ -296,6 +303,26 @@ func (c *sharedTradeManagePlusClient) AcceptDelivery(ctx context.Context, in *De
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(DeliveryView)
 	err := c.cc.Invoke(ctx, SharedTradeManagePlus_AcceptDelivery_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) GetShopCollection(ctx context.Context, in *GetShopCollectionRequest, opts ...grpc.CallOption) (*v1.ShopCollectionView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.ShopCollectionView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_GetShopCollection_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedTradeManagePlusClient) SetShopCollection(ctx context.Context, in *SetShopCollectionRequest, opts ...grpc.CallOption) (*v1.ShopCollectionView, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.ShopCollectionView)
+	err := c.cc.Invoke(ctx, SharedTradeManagePlus_SetShopCollection_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -700,6 +727,10 @@ type SharedTradeManagePlusServer interface {
 	CancelOrder(context.Context, *CancelOrderRequest) (*OrderView, error)
 	// 主动查收已举证的服务
 	AcceptDelivery(context.Context, *DeliveryRequest) (*DeliveryView, error)
+	// 按支付方式查看本店收款绑定与可用商户
+	GetShopCollection(context.Context, *GetShopCollectionRequest) (*v1.ShopCollectionView, error)
+	// 按支付方式绑定本店商户或启停收款
+	SetShopCollection(context.Context, *SetShopCollectionRequest) (*v1.ShopCollectionView, error)
 	// 查看店铺交易开关
 	GetShopGate(context.Context, *GetShopGateRequest) (*ShopGateView, error)
 	// 变更整店交易开关
@@ -819,6 +850,12 @@ func (UnimplementedSharedTradeManagePlusServer) CancelOrder(context.Context, *Ca
 }
 func (UnimplementedSharedTradeManagePlusServer) AcceptDelivery(context.Context, *DeliveryRequest) (*DeliveryView, error) {
 	return nil, status.Error(codes.Unimplemented, "method AcceptDelivery not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) GetShopCollection(context.Context, *GetShopCollectionRequest) (*v1.ShopCollectionView, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetShopCollection not implemented")
+}
+func (UnimplementedSharedTradeManagePlusServer) SetShopCollection(context.Context, *SetShopCollectionRequest) (*v1.ShopCollectionView, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetShopCollection not implemented")
 }
 func (UnimplementedSharedTradeManagePlusServer) GetShopGate(context.Context, *GetShopGateRequest) (*ShopGateView, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetShopGate not implemented")
@@ -1164,6 +1201,42 @@ func _SharedTradeManagePlus_AcceptDelivery_Handler(srv interface{}, ctx context.
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(SharedTradeManagePlusServer).AcceptDelivery(ctx, req.(*DeliveryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_GetShopCollection_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetShopCollectionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).GetShopCollection(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_GetShopCollection_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).GetShopCollection(ctx, req.(*GetShopCollectionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _SharedTradeManagePlus_SetShopCollection_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetShopCollectionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedTradeManagePlusServer).SetShopCollection(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedTradeManagePlus_SetShopCollection_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedTradeManagePlusServer).SetShopCollection(ctx, req.(*SetShopCollectionRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1888,6 +1961,14 @@ var SharedTradeManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "AcceptDelivery",
 			Handler:    _SharedTradeManagePlus_AcceptDelivery_Handler,
+		},
+		{
+			MethodName: "GetShopCollection",
+			Handler:    _SharedTradeManagePlus_GetShopCollection_Handler,
+		},
+		{
+			MethodName: "SetShopCollection",
+			Handler:    _SharedTradeManagePlus_SetShopCollection_Handler,
 		},
 		{
 			MethodName: "GetShopGate",

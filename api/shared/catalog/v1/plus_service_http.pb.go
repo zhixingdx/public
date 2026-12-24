@@ -28,6 +28,7 @@ const OperationSharedCatalogManagePlusListManagedProducts = "/api.shared.catalog
 const OperationSharedCatalogManagePlusListManagedShops = "/api.shared.catalog.SharedCatalogManagePlus/ListManagedShops"
 const OperationSharedCatalogManagePlusListPrices = "/api.shared.catalog.SharedCatalogManagePlus/ListPrices"
 const OperationSharedCatalogManagePlusListProductVersions = "/api.shared.catalog.SharedCatalogManagePlus/ListProductVersions"
+const OperationSharedCatalogManagePlusListShopGrants = "/api.shared.catalog.SharedCatalogManagePlus/ListShopGrants"
 const OperationSharedCatalogManagePlusListShopSubscriptionPlans = "/api.shared.catalog.SharedCatalogManagePlus/ListShopSubscriptionPlans"
 const OperationSharedCatalogManagePlusPublishProduct = "/api.shared.catalog.SharedCatalogManagePlus/PublishProduct"
 const OperationSharedCatalogManagePlusReplacePrices = "/api.shared.catalog.SharedCatalogManagePlus/ReplacePrices"
@@ -38,6 +39,7 @@ const OperationSharedCatalogManagePlusSaveSubscriptionDraft = "/api.shared.catal
 const OperationSharedCatalogManagePlusSetCategoryEnabled = "/api.shared.catalog.SharedCatalogManagePlus/SetCategoryEnabled"
 const OperationSharedCatalogManagePlusSetListingEnabled = "/api.shared.catalog.SharedCatalogManagePlus/SetListingEnabled"
 const OperationSharedCatalogManagePlusSetShopEnabled = "/api.shared.catalog.SharedCatalogManagePlus/SetShopEnabled"
+const OperationSharedCatalogManagePlusSetShopGrant = "/api.shared.catalog.SharedCatalogManagePlus/SetShopGrant"
 
 type SharedCatalogManagePlusHTTPServer interface {
 	// CreateShop 登记停用店铺
@@ -62,6 +64,8 @@ type SharedCatalogManagePlusHTTPServer interface {
 	ListPrices(context.Context, *ListPricesRequest) (*PricePage, error)
 	// ListProductVersions 查看商品版本历史
 	ListProductVersions(context.Context, *ListProductVersionsRequest) (*VersionPage, error)
+	// ListShopGrants 查询本单位店铺和逐店员工授权
+	ListShopGrants(context.Context, *ListShopGrantsRequest) (*ShopGrantPage, error)
 	// ListShopSubscriptionPlans 选择获准店铺的可售单位套餐
 	ListShopSubscriptionPlans(context.Context, *ListShopSubscriptionPlansRequest) (*SubscriptionPlanPage, error)
 	// PublishProduct 发布指定商品版本
@@ -82,12 +86,16 @@ type SharedCatalogManagePlusHTTPServer interface {
 	SetListingEnabled(context.Context, *SetListingEnabledRequest) (*CommandResult, error)
 	// SetShopEnabled 启用或停用店铺
 	SetShopEnabled(context.Context, *SetShopEnabledRequest) (*CommandResult, error)
+	// SetShopGrant 为本单位员工分配或撤销店铺权限
+	SetShopGrant(context.Context, *SetShopGrantRequest) (*CommandResult, error)
 }
 
 func RegisterSharedCatalogManagePlusHTTPServer(s *http.Server, srv SharedCatalogManagePlusHTTPServer) {
 	r := s.Route("/")
 	r.Handle("POST", "/api/shared/catalog/manage/shop/create", _SharedCatalogManagePlus_CreateShop0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/catalog/manage/shop/list", _SharedCatalogManagePlus_ListManagedShops0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/catalog/manage/shop/grant/list", _SharedCatalogManagePlus_ListShopGrants0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/shared/catalog/manage/shop/grant/set", _SharedCatalogManagePlus_SetShopGrant0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/catalog/manage/shop/enable", _SharedCatalogManagePlus_SetShopEnabled0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/catalog/manage/category/save", _SharedCatalogManagePlus_SaveCategory0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/catalog/manage/category/enable", _SharedCatalogManagePlus_SetCategoryEnabled0_HTTP_Handler(srv))
@@ -143,6 +151,44 @@ func _SharedCatalogManagePlus_ListManagedShops0_HTTP_Handler(srv SharedCatalogMa
 			return err
 		}
 		reply := out.(*ShopPage)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCatalogManagePlus_ListShopGrants0_HTTP_Handler(srv SharedCatalogManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListShopGrantsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCatalogManagePlusListShopGrants)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListShopGrants(ctx, req.(*ListShopGrantsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ShopGrantPage)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _SharedCatalogManagePlus_SetShopGrant0_HTTP_Handler(srv SharedCatalogManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in SetShopGrantRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedCatalogManagePlusSetShopGrant)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SetShopGrant(ctx, req.(*SetShopGrantRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CommandResult)
 		return ctx.Result(200, reply)
 	}
 }
@@ -531,6 +577,8 @@ type SharedCatalogManagePlusHTTPClient interface {
 	ListPrices(ctx context.Context, req *ListPricesRequest, opts ...http.CallOption) (rsp *PricePage, err error)
 	// ListProductVersions 查看商品版本历史
 	ListProductVersions(ctx context.Context, req *ListProductVersionsRequest, opts ...http.CallOption) (rsp *VersionPage, err error)
+	// ListShopGrants 查询本单位店铺和逐店员工授权
+	ListShopGrants(ctx context.Context, req *ListShopGrantsRequest, opts ...http.CallOption) (rsp *ShopGrantPage, err error)
 	// ListShopSubscriptionPlans 选择获准店铺的可售单位套餐
 	ListShopSubscriptionPlans(ctx context.Context, req *ListShopSubscriptionPlansRequest, opts ...http.CallOption) (rsp *SubscriptionPlanPage, err error)
 	// PublishProduct 发布指定商品版本
@@ -551,6 +599,8 @@ type SharedCatalogManagePlusHTTPClient interface {
 	SetListingEnabled(ctx context.Context, req *SetListingEnabledRequest, opts ...http.CallOption) (rsp *CommandResult, err error)
 	// SetShopEnabled 启用或停用店铺
 	SetShopEnabled(ctx context.Context, req *SetShopEnabledRequest, opts ...http.CallOption) (rsp *CommandResult, err error)
+	// SetShopGrant 为本单位员工分配或撤销店铺权限
+	SetShopGrant(ctx context.Context, req *SetShopGrantRequest, opts ...http.CallOption) (rsp *CommandResult, err error)
 }
 
 type SharedCatalogManagePlusHTTPClientImpl struct {
@@ -759,6 +809,24 @@ func (c *SharedCatalogManagePlusHTTPClientImpl) ListProductVersions(ctx context.
 	return &out, nil
 }
 
+// ListShopGrants 查询本单位店铺和逐店员工授权
+func (c *SharedCatalogManagePlusHTTPClientImpl) ListShopGrants(ctx context.Context, in *ListShopGrantsRequest, opts ...http.CallOption) (*ShopGrantPage, error) {
+	var out ShopGrantPage
+	pattern := "/api/shared/catalog/manage/shop/grant/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedCatalogManagePlusListShopGrants),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ListShopSubscriptionPlans 选择获准店铺的可售单位套餐
 func (c *SharedCatalogManagePlusHTTPClientImpl) ListShopSubscriptionPlans(ctx context.Context, in *ListShopSubscriptionPlansRequest, opts ...http.CallOption) (*SubscriptionPlanPage, error) {
 	var out SubscriptionPlanPage
@@ -930,6 +998,24 @@ func (c *SharedCatalogManagePlusHTTPClientImpl) SetShopEnabled(ctx context.Conte
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedCatalogManagePlusSetShopEnabled),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SetShopGrant 为本单位员工分配或撤销店铺权限
+func (c *SharedCatalogManagePlusHTTPClientImpl) SetShopGrant(ctx context.Context, in *SetShopGrantRequest, opts ...http.CallOption) (*CommandResult, error) {
+	var out CommandResult
+	pattern := "/api/shared/catalog/manage/shop/grant/set"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedCatalogManagePlusSetShopGrant),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

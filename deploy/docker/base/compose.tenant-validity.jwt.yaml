@@ -40,6 +40,10 @@ services:
     volumes:
       - *verifier
       - ./tenant-validity/http.jwt.yaml:/etc/oipivot/knowledge/zzzzz.validity.jwt.yaml:ro
+  base-model:
+    volumes:
+      - *verifier
+      - ./tenant-validity/http.jwt.yaml:/etc/oipivot/model/zzzzz.validity.jwt.yaml:ro
   base-stat:
     volumes:
       - *verifier

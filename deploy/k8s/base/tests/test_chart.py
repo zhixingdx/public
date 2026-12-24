@@ -184,7 +184,13 @@ class BaseChartTest(unittest.TestCase):
                 matches[key] = route
         nginx = (ROOT / "deploy/docker/base/nginx.conf").read_text()
         expected = set(re.findall(r'"(GET|POST|DELETE|PUT):(/api/[^"]+/manage/[^"]+)" ', nginx))
-        self.assertEqual(expected, {key for key in matches if "/manage/" in key[1]})
+        # 平台站点的特约商户路由由 shared chart 在 platformHost 上登记，不能在 base 重复注册。
+        shared = yaml.safe_load((CHART.parent / "shared/http-routes.yaml").read_text())
+        partner = {("POST", "/api/shared/payment/manage/" + path)
+                   for path in shared["payment"]["manage"]["paths"] if path.startswith("partner/")}
+        self.assertEqual(len(partner), 3)
+        self.assertFalse(partner.intersection(matches))
+        self.assertEqual(expected, {key for key in matches if "/manage/" in key[1]} | partner)
         for method, action in [("GET", "settings"), ("POST", "edit")]:
             site = matches[method, "/api/base/tenant/manage/site/" + action]
             self.assertEqual(site["upstream"]["nodes"][0]["host"], "base-tenant.dev-base.svc.cluster.local")
@@ -265,6 +271,7 @@ class BaseChartTest(unittest.TestCase):
                 self.assertEqual(limited, {prefix + "doc/saveDraft", prefix + "package/import"})
             if service == "subscription":
                 self.assertEqual(matched, {
+                    ("POST", prefix + "credits/balance"),
                     ("GET", prefix + "term/current"), ("POST", prefix + "term/resourcePacks"),
                     ("GET", prefix + "subscription/detail"), ("POST", prefix + "subscription/list"),
                 })
@@ -287,6 +294,8 @@ class BaseChartTest(unittest.TestCase):
         rbac = yaml.safe_load((docker / "base/platform-menu.yaml").read_text())["extra"]["syncRBAC"]
         actions = {op["name"] for op in rbac["operations"]["data"]}
         self.assertIn("/api.base.tenant.BaseTenantManage/AllRealm", actions)
+        for method in ("GetCreditBalance", "ReconcileCredits", "ReverseCredits"):
+            self.assertIn("/api.base.subscription.BaseSubscriptionManagePlus/" + method, actions)
         self.assertIn("/api.base.subscription.BaseSubscriptionManage/DetailPlan", actions)
         for method in ("ListApplicablePlans", "ListResourcePacks", "DetailResourcePack", "BatchGetTerms",
                        "ListTerms", "DetailTerm", "ListTermChanges", "DetailTermChange", "GiftTerm", "GrantTerm", "SetPlanSellable"):
@@ -301,7 +310,52 @@ class BaseChartTest(unittest.TestCase):
             if host == "tenant-web":
                 portals.update({"/DetailSubscription", "/ListSubscription"})
             found = re.findall(r"\('([^']+)', '([^']+)', '/api\.base\.subscription\.BaseSubscriptionPortal([^']+)'", sql)
-            self.assertEqual(set(found), {(menu, "read", suffix) for suffix in portals})
+            expected = {(menu, "read", suffix) for suffix in portals}
+            if host == "tenant-web":
+                expected.add(("shared-ai-models", "read", "Plus/MyCreditBalance"))
+            self.assertEqual(set(found), expected)
+
+    def test_model_exclusive_listeners(self):
+        values = yaml.safe_load((CHART.parent / "examples/base-values.yaml").read_text())
+
+        def manifests():
+            result = render("dev-base", values)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            return {(o["kind"], o["metadata"]["name"]): o for o in yaml.safe_load_all(result.stdout) if o}
+
+        docs = manifests()
+        cfg = yaml.safe_load(docs["ConfigMap", "base-model-config"]["data"]["config.yaml"])
+        self.assertEqual(cfg["services"]["base-subscription-credits"], "base-subscription:15011")
+        self.assertEqual(cfg["server"]["grpc"]["mtls"]["clientCAFile"], "/run/base-secret/model-ca.crt")
+        tls = cfg["extra"]["creditsTLS"]
+        self.assertEqual(tls["serverName"], "base-subscription")
+        self.assertEqual(tls["keyFile"], "/run/base-secret/credits.key")
+        self.assertEqual(cfg["manageAuth"]["addr"], "platform-base-iam:10006")
+        self.assertEqual(cfg["portalAuth"]["addr"], "base-iam:10006")
+        cfg = yaml.safe_load(docs["ConfigMap", "base-subscription-config"]["data"]["config.yaml"])
+        self.assertEqual(cfg["extra"]["credits"]["addr"], "0.0.0.0:15011")
+        self.assertEqual(cfg["extra"]["credits"]["mtls"]["clientCAFile"], tls["caFile"])
+        ports = docs["Service", "base-subscription"]["spec"]["ports"]
+        self.assertIn({"name": "credits", "port": 15011, "targetPort": "credits"}, ports)
+        for service, port, client in [("base-model", 10021, "shared-ai"), ("base-subscription", 15011, "base-model")]:
+            rules = docs["NetworkPolicy", service]["spec"]["ingress"]
+            allowed, = [r for r in rules if not r.get("ports") or any(p["port"] == port for p in r["ports"])]
+            source, = allowed["from"]
+            if service == "base-model":
+                self.assertEqual(source["namespaceSelector"]["matchLabels"]["kubernetes.io/metadata.name"], "dev-shared")
+                self.assertEqual(source["podSelector"]["matchExpressions"][0]["values"], [client])
+            else:
+                self.assertEqual(source, {"podSelector": {"matchLabels": {
+                    "app.kubernetes.io/name": client, "app.kubernetes.io/instance": "base"}}})
+        for ports in ([], [{"port": "credits"}], [{"port": 14999, "endPort": 15011}]):
+            values["services"]["subscription"]["extraIngress"] = [{"ports": ports}]
+            self.assertIn("subscription.extraIngress", render("dev-base", values).stderr)
+        values["services"]["subscription"].pop("extraIngress")
+        values["services"]["model"]["enabled"] = False
+        docs = manifests()
+        self.assertNotIn(("Service", "base-model"), docs)
+        self.assertNotIn("15011", str(docs["Service", "base-subscription"]))
+        self.assertNotIn("credits:", docs["ConfigMap", "base-subscription-config"]["data"]["config.yaml"])
 
     def test_knowledge_listener_and_gateway_contract(self):
         values = yaml.safe_load((CHART.parent / "examples/base-values.yaml").read_text())
@@ -439,7 +493,7 @@ class BaseChartTest(unittest.TestCase):
                 # 所有配置了 Static 直连的服务均需要独立访问，知识库调用方只追加自身的其他依赖。
                 storage_clients = {"shared-" + name for name, spec in shared.items()
                                    if "base-static" in spec.get("dependencies", {})}
-                expected, actual = {("base-static", 10004): storage_clients}, {}
+                expected, actual = {("base-static", 10004): storage_clients, ("base-model", 10021): {"shared-ai"}}, {}
                 for source in selected:
                     for target, port in shared[source.removeprefix("shared-")]["dependencies"].items():
                         if not target.startswith("shared-"):
@@ -508,6 +562,14 @@ class BaseChartTest(unittest.TestCase):
         docs = {(o["kind"], o["metadata"]["name"]): o for o in yaml.safe_load_all(result.stdout) if o}
         def config(name):
             return yaml.safe_load(docs["ConfigMap", name + "-config"]["data"]["config.yaml"])
+        device = config("base-device")
+        self.assertEqual(device["services"]["base-artifact"], "base-artifact:10014")
+        self.assertEqual(device["extra"]["artifactOrigin"], "https://dev-example-com.s3.example.internal")
+        artifact = config("base-artifact")["extra"]
+        self.assertIn("video_compose", [p["code"] for p in artifact["initProcessors"]["data"]])
+        policy = next(p for p in artifact["initCallerPolicies"]["data"] if p["callerService"] == "base-device")
+        self.assertEqual(policy["allowedOperationCodes"], ["video_compose"])
+        self.assertEqual(policy["allowedTargetPrefixes"], ["video-compose"])
         static = config("base-static")
         self.assertIn("base-subscription.dev-base.svc.", static["services"]["base-subscription"])
         self.assertEqual(static["extra"]["storage"]["platform"]["bucket"]["publicDir"], "public")
@@ -590,7 +652,8 @@ class BaseChartTest(unittest.TestCase):
             self.assertEqual(cfg["tenantValidity"]["allowedIssuers"], clients)
             self.assertEqual(cfg["tenantValidity"]["disabled"], disabled)
             incoming = docs["NetworkPolicy", "base-subscription"]["spec"]["ingress"]
-            grants = [r for r in incoming if {"protocol": "TCP", "port": 10011} in r.get("ports", [])]
+            grants = [r for r in incoming if {"protocol": "TCP", "port": 10011} in r.get("ports", [])
+                      and "namespaceSelector" in r["from"][0]]
             if disabled or "shared-member" not in clients:
                 self.assertFalse(grants)
                 continue

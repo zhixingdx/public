@@ -2,6 +2,9 @@
 # 以 Docker 的成员站和 HTTP 绑定为准，禁止用所有 Portal 作为兜底（支付 Portal 属于员工）。
 frontend:
   get: [public/app/byDomain, public/dictionary/options, public/object/content, public/view/content, public/view/entityContent]
+ai:
+  paths: [plaza/my/list, plaza/my/detail, conversation/my/list, message/my/list]
+
 approval: {}
 assessment:
   get: [assignment/accessible/detail]

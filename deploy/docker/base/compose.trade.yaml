@@ -1,5 +1,15 @@
 # 联调交易时叠加，目录与支付 gRPC 要求双向 TLS。订阅商业链路另需显式开启。
 configs:
+  payment-catalog:
+    content: |
+      services:
+        shared-catalog: shared-catalog:10116
+      extra:
+        commerceTLS:
+          certFile: /catalog-client/cert.pem
+          keyFile: /catalog-client/key.pem
+          caFile: /catalog-client/ca.pem
+          serverNames: {shared-catalog: shared-catalog}
   subscription-server:
     content: |
       extra:
@@ -44,11 +54,16 @@ services:
       - {source: subscription-client, target: /etc/oipivot/catalog/zzz.commerce.yaml}
     volumes:
       - ${OIPIVOT_LOCAL_DIR:-./.local}/subscription-catalog-tls:/subscription:ro
-      - ${OIPIVOT_LOCAL_DIR:-./.local}/catalog-server-tls:/trade-server:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/commerce-tls/catalog-server-tls:/trade-server:ro
       - ./trade-server.yaml:/etc/oipivot/catalog/zz.trade.yaml:ro
   shared-payment:
+    depends_on:
+      shared-catalog: {condition: service_started}
+    configs:
+      - {source: payment-catalog, target: /etc/oipivot/payment/zzz.catalog.yaml}
     environment:
       OIPIVOT_REQUIRE_GRPC_MTLS: "true"
     volumes:
-      - ${OIPIVOT_LOCAL_DIR:-./.local}/payment-server-tls:/trade-server:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/commerce-tls/payment-client-tls:/catalog-client:ro
+      - ${OIPIVOT_LOCAL_DIR:-./.local}/commerce-tls/payment-server-tls:/trade-server:ro
       - ./trade-server.yaml:/etc/oipivot/payment/zz.trade.yaml:ro

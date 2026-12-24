@@ -9,6 +9,7 @@ package subscription
 import (
 	context "context"
 	http "github.com/go-kratos/kratos/v3/transport/http"
+	emptypb "google.golang.org/protobuf/types/known/emptypb"
 )
 
 // This is a compile-time assertion to ensure that this generated file
@@ -19,18 +20,22 @@ const _ = http.SupportPackageIsVersion3
 
 const OperationBaseSubscriptionPortalPlusCurrentTerm = "/api.base.subscription.BaseSubscriptionPortalPlus/CurrentTerm"
 const OperationBaseSubscriptionPortalPlusListResourcePacks = "/api.base.subscription.BaseSubscriptionPortalPlus/ListResourcePacks"
+const OperationBaseSubscriptionPortalPlusMyCreditBalance = "/api.base.subscription.BaseSubscriptionPortalPlus/MyCreditBalance"
 
 type BaseSubscriptionPortalPlusHTTPServer interface {
 	// CurrentTerm 员工查询本单位服务状态，套餐到期后仍可访问。
 	CurrentTerm(context.Context, *CurrentTermRequest) (*TermStatus, error)
 	// ListResourcePacks 员工只查本单位的资源包，不接受客户端指定的单位编号。
 	ListResourcePacks(context.Context, *ListMyResourcePacksRequest) (*ResourcePacksReply, error)
+	// MyCreditBalance 员工按受信会话查询本单位当前有效的模型点数。
+	MyCreditBalance(context.Context, *emptypb.Empty) (*CreditBalance, error)
 }
 
 func RegisterBaseSubscriptionPortalPlusHTTPServer(s *http.Server, srv BaseSubscriptionPortalPlusHTTPServer) {
 	r := s.Route("/")
 	r.Handle("POST", "/api/base/subscription/portal/term/resourcePacks", _BaseSubscriptionPortalPlus_ListResourcePacks0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/subscription/portal/term/current", _BaseSubscriptionPortalPlus_CurrentTerm0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/subscription/portal/credits/balance", _BaseSubscriptionPortalPlus_MyCreditBalance0_HTTP_Handler(srv))
 }
 
 func _BaseSubscriptionPortalPlus_ListResourcePacks0_HTTP_Handler(srv BaseSubscriptionPortalPlusHTTPServer) func(ctx http.Context) error {
@@ -71,11 +76,32 @@ func _BaseSubscriptionPortalPlus_CurrentTerm0_HTTP_Handler(srv BaseSubscriptionP
 	}
 }
 
+func _BaseSubscriptionPortalPlus_MyCreditBalance0_HTTP_Handler(srv BaseSubscriptionPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in emptypb.Empty
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseSubscriptionPortalPlusMyCreditBalance)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MyCreditBalance(ctx, req.(*emptypb.Empty))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CreditBalance)
+		return ctx.Result(200, reply)
+	}
+}
+
 type BaseSubscriptionPortalPlusHTTPClient interface {
 	// CurrentTerm 员工查询本单位服务状态，套餐到期后仍可访问。
 	CurrentTerm(ctx context.Context, req *CurrentTermRequest, opts ...http.CallOption) (rsp *TermStatus, err error)
 	// ListResourcePacks 员工只查本单位的资源包，不接受客户端指定的单位编号。
 	ListResourcePacks(ctx context.Context, req *ListMyResourcePacksRequest, opts ...http.CallOption) (rsp *ResourcePacksReply, err error)
+	// MyCreditBalance 员工按受信会话查询本单位当前有效的模型点数。
+	MyCreditBalance(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *CreditBalance, err error)
 }
 
 type BaseSubscriptionPortalPlusHTTPClientImpl struct {
@@ -112,6 +138,24 @@ func (c *BaseSubscriptionPortalPlusHTTPClientImpl) ListResourcePacks(ctx context
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseSubscriptionPortalPlusListResourcePacks),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MyCreditBalance 员工按受信会话查询本单位当前有效的模型点数。
+func (c *BaseSubscriptionPortalPlusHTTPClientImpl) MyCreditBalance(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*CreditBalance, error) {
+	var out CreditBalance
+	pattern := "/api/base/subscription/portal/credits/balance"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseSubscriptionPortalPlusMyCreditBalance),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

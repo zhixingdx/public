@@ -77,6 +77,19 @@
 {{- $_ := set $cfg "tenantValidity" (pick .root.Values.tenantValidity "disabled") -}}
 {{- end -}}
 {{- $merged := mustMergeOverwrite $cfg (deepCopy $s.config) (deepCopy (.item.config | default dict)) -}}
+{{- if eq .service "model" -}}
+{{- $peers := deepCopy ($merged.services | default dict) -}}
+{{- $_ := set $peers "base-subscription-credits" "base-subscription:15011" -}}
+{{- $_ := set $merged "services" $peers -}}
+{{- $_ := set $merged "manageAuth" (dict "type" "iam" "addr" .platformIAMAddr "tenantID" "1000") -}}
+{{- $_ := set $merged "portalAuth" (dict "type" "iam" "addr" (default "base-iam:10006" (get $peers "base-iam"))) -}}
+{{- $grpc := $merged.server.grpc | default dict -}}
+{{- $_ := set $grpc "mtls" (dict "certFile" "/run/base-secret/model.crt" "keyFile" "/run/base-secret/model.key" "clientCAFile" "/run/base-secret/model-ca.crt") -}}
+{{- $_ := set $merged.server "grpc" $grpc -}}
+{{- $extra := $merged.extra | default dict -}}
+{{- $_ := set $extra "creditsTLS" (dict "certFile" "/run/base-secret/credits.crt" "keyFile" "/run/base-secret/credits.key" "caFile" "/run/base-secret/credits-ca.crt" "serverName" "base-subscription") -}}
+{{- $_ := set $merged "extra" $extra -}}
+{{- end -}}
 {{- if (.root.Values.services.knowledge | default dict).enabled -}}
 {{- $knowledgeMTLS := dict "certFile" "/run/base-secret/knowledge.crt" "keyFile" "/run/base-secret/knowledge.key" "clientCAFile" "/run/base-secret/knowledge-ca.crt" -}}
 {{- $extra := $merged.extra | default dict -}}
@@ -111,6 +124,12 @@
 {{- if eq .service "subscription" -}}
 {{- $purchase := .root.Values.subscriptionPurchase -}}
 {{- $extra := $merged.extra | default dict -}}
+{{- if hasKey $extra "credits" -}}{{- fail "请用 services.model.enabled 配置点数入口" -}}{{- end -}}
+{{- if (.root.Values.services.model | default dict).enabled -}}
+{{- $tls := dict "certFile" "/run/base-secret/credits.crt" "keyFile" "/run/base-secret/credits.key" "clientCAFile" "/run/base-secret/credits-ca.crt" -}}
+{{- $_ := set $extra "credits" (dict "addr" "0.0.0.0:15011" "mtls" $tls) -}}
+{{- $_ := set $merged "extra" $extra -}}
+{{- end -}}
 {{- if hasKey $extra "commerce" -}}{{- fail "请用 subscriptionPurchase 配置订阅商业入口" -}}{{- end -}}
 {{- if $purchase.enabled -}}
 {{- $mtls := dict "certFile" "/run/base-secret/commerce.crt" "keyFile" "/run/base-secret/commerce.key" "clientCAFile" "/run/base-secret/commerce-ca.crt" -}}

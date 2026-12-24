@@ -223,6 +223,8 @@ message MultiAgentRequest {
 message AgentDraftInput {
   // AGENTS.md 协作规范指令
   optional string agentsMD = 16 [(buf.validate.field).string = {max_len: 65536}];
+  // 模型允许来源
+  repeated string allowedSources = 23;
   // 固定的远端应用
   optional string application = 7 [(buf.validate.field).string = {max_bytes: 255}];
   // 图标或头像标识
@@ -231,6 +233,8 @@ message AgentDraftInput {
   optional string category = 12 [(buf.validate.field).string = {max_bytes: 64}];
   // 固定的配置版本 ID
   optional string configVersionID = 6 [(buf.validate.field).string = {max_bytes: 255}];
+  // 固定部署版本，空值在消费单位按用途解析
+  optional string deploymentVersionID = 22 [(buf.validate.field).string = {max_bytes: 15}];
   // Agent 简介
   optional string description = 10 [(buf.validate.field).string = {max_len: 500}];
   // 是否启用 A2UI 动态交互卡片输出
@@ -246,8 +250,6 @@ message AgentDraftInput {
   }];
   // 运行指令
   optional string instruction = 8 [(buf.validate.field).string = {max_len: 65536}];
-  // 租户或公共模型 ID
-  optional string modelID = 4 [(buf.validate.field).string = {max_bytes: 255}];
   // 授权委派的本体子智能体绑定 ID 列表
   repeated string ontologyBindingIDs = 20;
   // 授权发现只读动作的本体领域 ID 列表
@@ -258,6 +260,8 @@ message AgentDraftInput {
   optional string placeholder = 14 [(buf.validate.field).string = {max_len: 255}];
   // 自有供应商 ID
   optional string providerID = 9 [(buf.validate.field).string = {max_bytes: 255}];
+  // 必需的推理能力
+  repeated string requiredFeatures = 24;
   // 官方应用授权 ID
   optional string shareID = 5 [(buf.validate.field).string = {max_bytes: 255}];
   // 推荐提问列表
@@ -403,6 +407,47 @@ message OneAgentFavoriteRequest {
 }
 
 message MultiAgentFavoriteRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message AgentGrantDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 创建人
+  optional string creatorByStaff = 220;
+  // 更新人
+  optional string updaterByStaff = 221;
+
+  // 边
+}
+
+message AgentGrantMultiReply {
+  repeated AgentGrantDetailReply data = 1;
+}
+
+message AgentGrantListReply {
+  // 数据
+  repeated AgentGrantDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneAgentGrantRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiAgentGrantRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
@@ -580,8 +625,6 @@ message AgentVersionDetailReply {
   string agentID = 2;
   // 执行类型
   optional string executionMode = 3;
-  // 租户或公共模型 ID
-  optional string modelID = 4;
   // 官方应用授权 ID
   optional string shareID = 5;
   // 固定的配置版本 ID
@@ -616,6 +659,12 @@ message AgentVersionDetailReply {
   repeated string ontologyBindingIDs = 20;
   // 是否启用 A2UI 动态交互卡片输出
   optional bool enableA2UI = 21;
+  // 固定部署版本，空值在消费单位按用途解析
+  optional string deploymentVersionID = 22;
+  // 模型允许来源
+  repeated string allowedSources = 23;
+  // 必需的推理能力
+  repeated string requiredFeatures = 24;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -651,8 +700,6 @@ message AgentVersionRowsItem {
   string agentID = 2;
   // 执行类型
   optional string executionMode = 3;
-  // 租户或公共模型 ID
-  optional string modelID = 4;
   // 官方应用授权 ID
   optional string shareID = 5;
   // 固定的配置版本 ID
@@ -683,6 +730,12 @@ message AgentVersionRowsItem {
   repeated string ontologyBindingIDs = 20;
   // 是否启用 A2UI 动态交互卡片输出
   optional bool enableA2UI = 21;
+  // 固定部署版本，空值在消费单位按用途解析
+  optional string deploymentVersionID = 22;
+  // 模型允许来源
+  repeated string allowedSources = 23;
+  // 必需的推理能力
+  repeated string requiredFeatures = 24;
   // 创建时间
   int64 createTime = 201;
   // 更新时间
@@ -743,8 +796,6 @@ message ListAgentVersionRequest {
   optional string agentID = 2;
   // 执行类型
   optional string executionMode = 3;
-  // 租户或公共模型 ID
-  optional string modelID = 4;
   // 官方应用授权 ID
   optional string shareID = 5;
   // 固定的配置版本 ID
@@ -773,6 +824,8 @@ message ListAgentVersionRequest {
   optional string workflowVersionID = 18;
   // 是否启用 A2UI 动态交互卡片输出
   optional bool enableA2UI = 21;
+  // 固定部署版本，空值在消费单位按用途解析
+  optional string deploymentVersionID = 22;
   // 创建时间
   optional int64 createTime = 201;
   // 更新时间
@@ -1911,13 +1964,13 @@ message MessageDetailReply {
   // 供应商消息 ID
   string remoteMessageID = 9;
   // 输入 Token 数
-  int64 inputTokens = 10;
+  optional int64 inputTokens = 10;
   // 输出 Token 数
-  int64 outputTokens = 11;
+  optional int64 outputTokens = 11;
   // 总 Token 数
-  int64 totalTokens = 12;
+  optional int64 totalTokens = 12;
   // 供应商是否返回精确用量
-  bool usageKnown = 13;
+  optional bool usageKnown = 13;
   // 出站执行耗时毫秒
   int64 latencyMs = 14;
   // 首包响应耗时毫秒
@@ -2009,430 +2062,6 @@ message OneMessageArtifactRequest {
 
 message MultiMessageArtifactRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
-}
-
-// 恢复模型归档请求
-message RestoreModelRequest {
-  // 审计归档记录 ID
-  string recordID = 1 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 128
-  }];
-  // 恢复原因与用途说明
-  string purpose = 2 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 255
-  }];
-}
-
-message ModelDetailReply {
-  // ID
-  string id = 1;
-  // 资源稳定编码
-  string code = 2;
-  // 当前草稿版本 ID
-  optional string draftVersionID = 4;
-  // 当前生效发布版本 ID
-  optional string publishedVersionID = 5;
-  // 供应商类型
-  string kind = 7;
-  // 固定服务地址
-  string endpoint = 8;
-  // 供应商账号或工作区
-  string account = 9;
-  // 创建时间
-  int64 createTime = 201;
-  // 更新时间
-  int64 updateTime = 202;
-  // 开关
-  bool switch = 213;
-  // 创建人
-  optional string creatorByStaff = 220;
-  // 更新人
-  optional string updaterByStaff = 221;
-
-  // 当前草稿版本
-  optional ModelVersionDetailReply draftVersion = 20;
-  // 当前发布版本
-  optional ModelVersionDetailReply publishedVersion = 21;
-
-  // 边
-}
-
-message ModelMultiReply {
-  repeated ModelDetailReply data = 1;
-}
-
-message ModelRowsItem {
-  // ID
-  string id = 1;
-  // 资源稳定编码
-  string code = 2;
-  // 当前草稿版本 ID
-  optional string draftVersionID = 4;
-  // 当前生效发布版本 ID
-  optional string publishedVersionID = 5;
-  // 供应商类型
-  string kind = 7;
-  // 固定服务地址
-  string endpoint = 8;
-  // 供应商账号或工作区
-  string account = 9;
-  // 创建时间
-  int64 createTime = 201;
-  // 更新时间
-  int64 updateTime = 202;
-  // 开关
-  bool switch = 213;
-  // 创建人
-  optional string creatorByStaff = 220;
-  // 更新人
-  optional string updaterByStaff = 221;
-
-  // 当前草稿版本
-  optional ModelVersionRowsItem draftVersion = 20;
-  // 当前发布版本
-  optional ModelVersionRowsItem publishedVersion = 21;
-
-  // 边
-}
-
-message ModelRowsReply {
-  repeated ModelRowsItem data = 1;
-}
-
-message ModelListReply {
-  // 数据
-  repeated ModelRowsItem data = 1;
-  // 当前页
-  int32 page = 2;
-  // 每页条数
-  int32 pageSize = 3;
-  // 总条数
-  int64 count = 4;
-  // 总页数
-  int32 totalPages = 5;
-}
-
-message OneModelRequest {
-  // ID
-  string id = 1 [(buf.validate.field).string = {min_len: 1}];
-}
-
-message MultiModelRequest {
-  repeated string ids = 1 [(buf.validate.field).repeated = {
-    min_items: 1
-    max_items: 100
-  }];
-}
-
-message ModelDraftInput {
-  // 最大输出令牌数
-  optional int32 maxTokens = 4 [(buf.validate.field).int32 = {
-    gte: 0
-    lte: 1048576
-  }];
-  // 模型标识
-  optional string modelName = 3 [(buf.validate.field).string = {max_bytes: 255}];
-  // 采样温度
-  optional double temperature = 5 [(buf.validate.field).double = {
-    finite: true
-    gte: 0
-    lte: 2
-  }];
-  // [必填] 标题
-  string title = 219 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string = {max_len: 511}
-  ];
-}
-
-message AddModelRequest {
-  // [必填] 资源稳定编码
-  string code = 2 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string = {
-      min_bytes: 1
-      max_bytes: 127
-    }
-  ];
-  // [必填] 供应商类型
-  string kind = 7 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string = {
-      min_bytes: 1
-      in: ["openai_compatible"]
-    }
-  ];
-  // [必填] 固定服务地址
-  string endpoint = 8 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string = {
-      min_bytes: 1
-      max_bytes: 512
-    }
-  ];
-  // [必填] 供应商账号或工作区
-  string account = 9 [
-    (buf.validate.field).required = true,
-    (buf.validate.field).string = {
-      min_bytes: 1
-      max_bytes: 128
-    }
-  ];
-  // 运行凭据密文
-  optional string credential = 10 [(buf.validate.field).string = {max_len: 16384}];
-  // 开关
-  bool switch = 213;
-
-  // 首个草稿完整 payload
-  ModelDraftInput draft = 20 [(buf.validate.field).required = true];
-}
-
-message AddModelDraftRequest {
-  string id = 1 [(buf.validate.field).string = {min_len: 1}];
-  optional string sourceVersionID = 2 [(buf.validate.field).string = {min_len: 1}];
-  ModelDraftInput draft = 20;
-}
-
-message EditModelDraftRequest {
-  string id = 1 [(buf.validate.field).string = {min_len: 1}];
-  string expectedContentHash = 2 [(buf.validate.field).string = {len: 64}];
-  ModelDraftInput draft = 20 [(buf.validate.field).required = true];
-}
-
-message PublishModelDraftRequest {
-  string id = 1 [(buf.validate.field).string = {min_len: 1}];
-  string expectedContentHash = 2 [(buf.validate.field).string = {len: 64}];
-}
-
-message DelModelDraftRequest {
-  string id = 1 [(buf.validate.field).string = {min_len: 1}];
-  string expectedContentHash = 2 [(buf.validate.field).string = {len: 64}];
-}
-
-message ActivateModelVersionRequest {
-  // 目标历史版本 ID
-  string id = 1 [(buf.validate.field).string = {min_len: 1}];
-  // 操作开始时观察到的生效版本，防止并发覆盖。
-  string expectedPublishedVersionID = 2 [(buf.validate.field).string = {min_len: 1}];
-}
-
-message ModelVersionDetailReply {
-  // ID
-  string id = 1;
-  // 模型 ID
-  string modelID = 2;
-  // 模型标识
-  optional string modelName = 3;
-  // 最大输出令牌数
-  optional int32 maxTokens = 4;
-  // 采样温度
-  optional double temperature = 5;
-  // 创建时间
-  int64 createTime = 201;
-  // 更新时间
-  int64 updateTime = 202;
-  // 标题
-  string title = 219;
-  // 创建人
-  optional string creatorByStaff = 220;
-  // 更新人
-  optional string updaterByStaff = 221;
-  // 资源内单调递增修订号
-  int64 revision = 239;
-  // 版本生命周期
-  string status = 240;
-  // 完整 payload 规范化 SHA-256
-  string contentHash = 241;
-  // 发布时间
-  optional int64 publishedTime = 242;
-  // 发布员工 ID
-  optional string publishedByStaff = 243;
-
-  // 边
-}
-
-message ModelVersionMultiReply {
-  repeated ModelVersionDetailReply data = 1;
-}
-
-message ModelVersionRowsItem {
-  // ID
-  string id = 1;
-  // 模型 ID
-  string modelID = 2;
-  // 模型标识
-  optional string modelName = 3;
-  // 最大输出令牌数
-  optional int32 maxTokens = 4;
-  // 创建时间
-  int64 createTime = 201;
-  // 更新时间
-  int64 updateTime = 202;
-  // 标题
-  string title = 219;
-  // 创建人
-  optional string creatorByStaff = 220;
-  // 更新人
-  optional string updaterByStaff = 221;
-  // 资源内单调递增修订号
-  int64 revision = 239;
-  // 版本生命周期
-  string status = 240;
-  // 完整 payload 规范化 SHA-256
-  string contentHash = 241;
-  // 发布时间
-  optional int64 publishedTime = 242;
-  // 发布员工 ID
-  optional string publishedByStaff = 243;
-
-  // 边
-}
-
-message ModelVersionRowsReply {
-  repeated ModelVersionRowsItem data = 1;
-}
-
-message ModelVersionListReply {
-  // 数据
-  repeated ModelVersionRowsItem data = 1;
-  // 当前页
-  int32 page = 2;
-  // 每页条数
-  int32 pageSize = 3;
-  // 总条数
-  int64 count = 4;
-  // 总页数
-  int32 totalPages = 5;
-}
-
-message OneModelVersionRequest {
-  // ID
-  string id = 1 [(buf.validate.field).string = {min_len: 1}];
-}
-
-message MultiModelVersionRequest {
-  repeated string ids = 1 [(buf.validate.field).repeated = {
-    min_items: 1
-    max_items: 100
-  }];
-}
-
-message ListModelVersionRequest {
-  // ID
-  optional string id = 1;
-  // 模型 ID
-  optional string modelID = 2;
-  // 模型标识
-  optional string modelName = 3;
-  // 最大输出令牌数
-  optional int32 maxTokens = 4;
-  // 采样温度
-  optional double temperature = 5;
-  // 创建时间
-  optional int64 createTime = 201;
-  // 更新时间
-  optional int64 updateTime = 202;
-  // 标题
-  optional string title = 219;
-  // 创建人
-  optional string creatorByStaff = 220;
-  // 更新人
-  optional string updaterByStaff = 221;
-  // 资源内单调递增修订号
-  optional int64 revision = 239;
-  // 版本生命周期 取值:draft,published,deprecated
-  optional string status = 240 [(buf.validate.field).string = {
-    in: [
-      "draft",
-      "published",
-      "deprecated"
-    ]
-  }];
-  // 完整 payload 规范化 SHA-256
-  optional string contentHash = 241;
-  // 发布时间
-  optional int64 publishedTime = 242;
-  // 发布员工 ID
-  optional string publishedByStaff = 243;
-
-  // ID 不等于
-  optional string idNot = 520;
-  // ID 包含
-  repeated string idIn = 521;
-  // ID 不包含
-  repeated string idNotIn = 522;
-  // 模型 ID 包含
-  repeated string modelIDIn = 541;
-  // 创建时间 大于
-  optional int64 createTimeGt = 4523;
-  // 创建时间 大于等于
-  optional int64 createTimeGte = 4524;
-  // 创建时间 小于
-  optional int64 createTimeLt = 4525;
-  // 创建时间 小于等于
-  optional int64 createTimeLte = 4526;
-  // 更新时间 大于
-  optional int64 updateTimeGt = 4543;
-  // 更新时间 大于等于
-  optional int64 updateTimeGte = 4544;
-  // 更新时间 小于
-  optional int64 updateTimeLt = 4545;
-  // 更新时间 小于等于
-  optional int64 updateTimeLte = 4546;
-  // 标题 模糊匹配
-  optional string titleLike = 4887;
-  // 标题 模糊不匹配
-  optional string titleNotLike = 4888;
-  // 创建人 不等于
-  optional string creatorByStaffNot = 4900;
-  // 创建人 包含
-  repeated string creatorByStaffIn = 4901;
-  // 创建人 不包含
-  repeated string creatorByStaffNotIn = 4902;
-  // 更新人 不等于
-  optional string updaterByStaffNot = 4920;
-  // 更新人 包含
-  repeated string updaterByStaffIn = 4921;
-  // 更新人 不包含
-  repeated string updaterByStaffNotIn = 4922;
-  // 资源内单调递增修订号 包含
-  repeated int64 revisionIn = 5281;
-  // 资源内单调递增修订号 不包含
-  repeated int64 revisionNotIn = 5282;
-  // 资源内单调递增修订号 大于
-  optional int64 revisionGt = 5283;
-  // 资源内单调递增修订号 大于等于
-  optional int64 revisionGte = 5284;
-  // 资源内单调递增修订号 小于
-  optional int64 revisionLt = 5285;
-  // 资源内单调递增修订号 小于等于
-  optional int64 revisionLte = 5286;
-  // 版本生命周期 包含 单项取值:draft,published,deprecated
-  repeated string statusIn = 5301;
-  // 版本生命周期 不包含 单项取值:draft,published,deprecated
-  repeated string statusNotIn = 5302;
-  // 完整 payload 规范化 SHA-256 包含
-  repeated string contentHashIn = 5321;
-  // 发布时间 大于
-  optional int64 publishedTimeGt = 5343;
-  // 发布时间 大于等于
-  optional int64 publishedTimeGte = 5344;
-  // 发布时间 小于
-  optional int64 publishedTimeLt = 5345;
-  // 发布时间 小于等于
-  optional int64 publishedTimeLte = 5346;
-
-  // 页码
-  optional int32 page = 103 [(buf.validate.field).int32 = {gte: 1}];
-  // 每页条数
-  optional int32 pageSize = 104 [(buf.validate.field).int32 = {
-    gte: 1
-    lte: 1000
-  }];
-  // 排序
-  repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
 message OntologyAgentBindingDetailReply {
@@ -3728,51 +3357,6 @@ message ListSpeechConfigRequest {
   }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
-}
-
-message TenantSettingDetailReply {
-  // ID
-  string id = 1;
-  // 默认模型来源（空、owned 或 public）
-  string defaultModelSource = 2;
-  // 租户或公共模型 ID
-  string defaultModelID = 3;
-  // 创建时间
-  int64 createTime = 201;
-  // 更新时间
-  int64 updateTime = 202;
-  // 创建人
-  optional string creatorByStaff = 220;
-  // 更新人
-  optional string updaterByStaff = 221;
-
-  // 边
-}
-
-message TenantSettingMultiReply {
-  repeated TenantSettingDetailReply data = 1;
-}
-
-message TenantSettingListReply {
-  // 数据
-  repeated TenantSettingDetailReply data = 1;
-  // 当前页
-  int32 page = 2;
-  // 每页条数
-  int32 pageSize = 3;
-  // 总条数
-  int64 count = 4;
-  // 总页数
-  int32 totalPages = 5;
-}
-
-message OneTenantSettingRequest {
-  // ID
-  string id = 1 [(buf.validate.field).string = {min_len: 1}];
-}
-
-message MultiTenantSettingRequest {
-  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
 }
 
 message UsageRecordDetailReply {

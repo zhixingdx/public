@@ -44,9 +44,22 @@ class MemberContractTest(unittest.TestCase):
             config = yaml.safe_load((BACKEND / "shared" / service / "configs/config.yaml").read_text())
             self.assertEqual(int(config["server"]["httpPortal"]["addr"].rsplit(":", 1)[1]), port, service)
             self.assertRegex(block, rf"\bshared-{service}:{port};")
+            if service == "ai" and "/agentPublication/" in pattern:
+                action = "agent-card.json" if "agent-card" in pattern else "a2a"
+                method = "GET" if action == "agent-card.json" else "POST"
+                self.assertIn("limit_except " + method, block)
+                self.assertRegex("/api/shared/ai/portal/agentPublication/pub-1/" + action, pattern)
+                self.assertNotRegex("/api/shared/ai/portal/agentPublication/x/y/" + action, pattern)
+                self.assertIn(f'pubRoute.{method}("/{action}"', (BACKEND / "shared/ai/internal/server/agent.go").read_text())
+                expected["publication", method].add("/api/shared/ai/portal/agentPublication/*")
+                continue
             routes = list(portal_methods(service, pattern))
             self.assertTrue(routes, service)
-            if service not in ("member", "content"):
+            if service == "ai":
+                paths = {path.split("/portal/")[1] for _, path in routes}
+                self.assertEqual(paths, {"plaza/my/list", "plaza/my/detail", "conversation/my/list", "message/my/list"})
+                self.assertLess(paths, set(shared["ai"]["portal"]["paths"]))
+            elif service not in ("member", "content"):
                 spec = shared[service]["portal"]
                 self.assertEqual((spec["listener"], spec["upstreamPrefix"]), ("portal", "portal"))
                 self.assertCountEqual([path for _, path in routes],
@@ -57,8 +70,8 @@ class MemberContractTest(unittest.TestCase):
                     self.assertEqual(method, allowed[1], path)
                 expected[service, method].add(path)
                 counts[method] += 1
-        self.assertEqual(counts, {"GET": 16, "POST": 211})
-        self.assertEqual(len(expected), 17)
+        self.assertEqual(counts, {"GET": 16, "POST": 215})
+        self.assertEqual(len(expected), 20)
         return expected, catalog
 
     def test_member_portal_contract(self):
@@ -86,6 +99,12 @@ class MemberContractTest(unittest.TestCase):
             self.assertRegex(paths[0], r"^/api/shared/[a-z-]+/portal/")
             service = paths[0].split("/")[3]
             key = service, value["methods"][0]
+            if service == "ai" and "/agentPublication/" in paths[0]:
+                key = "publication", value["methods"][0]
+                action = "agent-card[.]json" if key[1] == "GET" else "a2a"
+                self.assertIn(["uri", "~~", "^/api/shared/ai/portal/agentPublication/[A-Za-z0-9_-]+/" + action + "$"], value["vars"])
+                self.assertEqual(value["upstream"]["timeout"]["read"], 610)
+                self.assertIn("a2a-version", value["plugins"]["serverless-pre-function"]["functions"][0])
             self.assertIn(key, expected)
             self.assertNotIn(key, seen)
             seen.add(key)

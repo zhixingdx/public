@@ -8,6 +8,7 @@ extra:
         - {"id": "p-3c9053f104e0", "name": "p-3c9053f104e0", "title": "单位管理", "level": "menu", "service": "base-tenant", "path": "/governance/organization/units", "parent_id": "p-0d452ac9c877", "root_id": "platform-app", "switch": true, "sort": 10}
         - {"id": "biz-units", "name": "biz-units", "level": "menu", "title": "组织单位", "path": "/governance/access/units", "parent_id": "p-3c9053f104e0", "root_id": "platform-app", "service": "base-tenant", "switch": true, "sort": 10}
         - {"id": "p-7a388d108d8c", "name": "platform-tenant-join", "title": "入驻申请", "level": "menu", "service": "base-tenant", "path": "/settings/services/tenant/join-requests", "parent_id": "p-3c9053f104e0", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "wx-merchants", "name": "wx-merchants", "title": "收款商户核准", "level": "menu", "service": "shared-payment", "path": "/governance/organization/merchants", "parent_id": "p-3c9053f104e0", "root_id": "platform-app", "switch": true, "sort": 30}
         - {"id": "biz-realms", "name": "biz-realms", "level": "menu", "title": "接入渠道", "path": "/governance/config/realms", "parent_id": "p-0d452ac9c877", "root_id": "platform-app", "service": "base-tenant", "switch": true, "sort": 20}
         - {"id": "p-3c8d1ccecaa7", "name": "p-3c8d1ccecaa7", "title": "套餐与配额", "level": "menu", "service": "base-subscription", "path": "/governance/organization/subscriptions", "parent_id": "p-0d452ac9c877", "root_id": "platform-app", "switch": true, "sort": 30}
         - {"id": "p-749f83918c45", "name": "platform-subscription-plan", "title": "订阅方案", "level": "menu", "service": "base-subscription", "path": "/settings/services/subscription/plans", "parent_id": "p-3c8d1ccecaa7", "root_id": "platform-app", "switch": true, "sort": 10}
@@ -88,6 +89,10 @@ extra:
         - {"id": "p-46526dfb12d3", "name": "platform-analysis-analysisJobStage", "title": "分析阶段", "level": "menu", "service": "base-analysis", "path": "/settings/services/analysis/stages", "parent_id": "p-ff0dc628d3d8", "root_id": "platform-app", "switch": true, "sort": 20}
         - {"id": "p-3a96fc2cd9ff", "name": "platform-analysis-analysisModelInvocation", "title": "模型调用", "level": "menu", "service": "base-analysis", "path": "/settings/services/analysis/invocations", "parent_id": "p-ff0dc628d3d8", "root_id": "platform-app", "switch": true, "sort": 30}
         - {"id": "p-6b5e1b6bb63a", "name": "platform-analysis-output", "title": "产物摘要", "level": "menu", "service": "base-analysis", "path": "/settings/services/analysis/outputs", "parent_id": "p-ff0dc628d3d8", "root_id": "platform-app", "switch": true, "sort": 40}
+        - {"id": "model-root", "name": "model-root", "title": "模型服务", "level": "menu", "service": "base-model", "path": "/model-service", "parent_id": "platform-app", "root_id": "platform-app", "switch": true, "sort": 35}
+        - {"id": "model-control", "name": "model-control", "title": "模型供给", "level": "menu", "service": "base-model", "path": "/models/control", "parent_id": "model-root", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "model-config", "name": "platform-model-config", "title": "模型配置", "level": "menu", "service": "base-model", "path": "/models", "parent_id": "model-control", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "model-usage", "name": "platform-model-usage", "title": "平台用量", "level": "menu", "service": "base-model", "path": "/models/usage", "parent_id": "model-control", "root_id": "platform-app", "switch": true, "sort": 20}
         - {"id": "plat-actions", "name": "plat-actions", "level": "menu", "title": "业务行动", "path": "/actions", "parent_id": "platform-app", "root_id": "platform-app", "service": "base-artifact", "switch": true, "sort": 40}
         - {"id": "p-8a268bd76944", "name": "p-8a268bd76944", "title": "流程与算子编排", "level": "menu", "service": "base-workflow", "path": "/actions/orchestration", "parent_id": "plat-actions", "root_id": "platform-app", "switch": true, "sort": 10}
         - {"id": "p-ad228d32f76c", "name": "p-ad228d32f76c", "title": "自定义流程", "level": "menu", "service": "base-workflow", "path": "/actions/automation", "parent_id": "p-8a268bd76944", "root_id": "platform-app", "switch": true, "sort": 10}
@@ -582,6 +587,32 @@ extra:
         - {"name": "/api.base.subscription.BaseSubscriptionManage/EditPlan", "package": "api.base.subscription", "service": "BaseSubscriptionManage", "title": "EditPlan"}
         - {"name": "/api.base.subscription.BaseSubscriptionManage/ListPlan", "package": "api.base.subscription", "service": "BaseSubscriptionManage", "title": "ListPlan"}
         - {"name": "/api.base.subscription.BaseSubscriptionManage/DetailSubscription", "package": "api.base.subscription", "service": "BaseSubscriptionManage", "title": "DetailSubscription"}
+        - {"name": "/api.base.model.BaseModelManagePlus/ListResources", "package": "api.base.model", "service": "BaseModelManagePlus", "title": "查询资源与历史版本"}
+        - {"name": "/api.base.model.BaseModelManagePlus/GetResource", "package": "api.base.model", "service": "BaseModelManagePlus", "title": "读取受控配置详情"}
+        - {"name": "/api.base.model.BaseModelManagePlus/SaveDraft", "package": "api.base.model", "service": "BaseModelManagePlus", "title": "新建或保存配置草稿"}
+        - {"name": "/api.base.model.BaseModelManagePlus/PublishResource", "package": "api.base.model", "service": "BaseModelManagePlus", "title": "发布连接、模型或部署"}
+        - {"name": "/api.base.model.BaseModelManagePlus/ActivateVersion", "package": "api.base.model", "service": "BaseModelManagePlus", "title": "激活已发布的连接、模型或部署版本"}
+        - {"name": "/api.base.model.BaseModelManagePlus/EnableResource", "package": "api.base.model", "service": "BaseModelManagePlus", "title": "启用配置"}
+        - {"name": "/api.base.model.BaseModelManagePlus/DisableResource", "package": "api.base.model", "service": "BaseModelManagePlus", "title": "停用配置"}
+        - {"name": "/api.base.model.BaseModelManagePlus/RemoveConnection", "package": "api.base.model", "service": "BaseModelManagePlus", "title": "归档停用且无引用的连接"}
+        - {"name": "/api.base.model.BaseModelManagePlus/RestoreConnection", "package": "api.base.model", "service": "BaseModelManagePlus", "title": "按审计记录恢复停用连接"}
+        - {"name": "/api.base.model.BaseModelManagePlus/RotateCredential", "package": "api.base.model", "service": "BaseModelManagePlus", "title": "轮换连接认证材料"}
+        - {"name": "/api.base.model.BaseModelManagePlus/CheckConnection", "package": "api.base.model", "service": "BaseModelManagePlus", "title": "核验连接边界"}
+        - {"name": "/api.base.model.BaseModelManagePlus/ListOptions", "package": "api.base.model", "service": "BaseModelManagePlus", "title": "查询可用目标和部署选项"}
+        - {"name": "/api.base.model.BaseModelManagePlus/PreviewRoute", "package": "api.base.model", "service": "BaseModelManagePlus", "title": "预览路由及费用变化"}
+        - {"name": "/api.base.model.BaseModelManagePlus/PublishRoute", "package": "api.base.model", "service": "BaseModelManagePlus", "title": "发布路由"}
+        - {"name": "/api.base.model.BaseModelManagePlus/ActivateRouteVersion", "package": "api.base.model", "service": "BaseModelManagePlus", "title": "恢复已发布路由"}
+        - {"name": "/api.base.model.BaseModelManagePlus/TestDeployment", "package": "api.base.model", "service": "BaseModelManagePlus", "title": "使用合成内容试用推理"}
+        - {"name": "/api.base.model.BaseModelManagePlus/ListUsage", "package": "api.base.model", "service": "BaseModelManagePlus", "title": "查询平台资源消费"}
+        - {"name": "/api.base.model.BaseModelManagePlus/GetCallDetail", "package": "api.base.model", "service": "BaseModelManagePlus", "title": "核对单次平台消费"}
+        - {"name": "/api.base.model.BaseModelManagePlus/SaveRateDraft", "package": "api.base.model", "service": "BaseModelManagePlus", "title": "保存费率草稿"}
+        - {"name": "/api.base.model.BaseModelManagePlus/PublishRate", "package": "api.base.model", "service": "BaseModelManagePlus", "title": "发布平台费率"}
+        - {"name": "/api.base.model.BaseModelManagePlus/ActivateRateVersion", "package": "api.base.model", "service": "BaseModelManagePlus", "title": "激活已发布费率"}
+        - {"name": "/api.base.model.BaseModelManagePlus/EnableRate", "package": "api.base.model", "service": "BaseModelManagePlus", "title": "启用平台费率"}
+        - {"name": "/api.base.model.BaseModelManagePlus/DisableRate", "package": "api.base.model", "service": "BaseModelManagePlus", "title": "停用平台费率"}
+        - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/GetCreditBalance", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "查询消费单位点数余额"}
+        - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/ReconcileCredits", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "核对消费单位点数账本"}
+        - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/ReverseCredits", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "冲正指定点数扣款"}
         - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/ListMetrics", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "ListMetrics"}
         - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/ListApplicablePlans", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "ListApplicablePlans"}
         - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/ListResourcePacks", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "ListResourcePacks"}
@@ -601,6 +632,9 @@ extra:
         - {"name": "/api.base.subscription.BaseSubscriptionManagePlus/GrantTerm", "package": "api.base.subscription", "service": "BaseSubscriptionManagePlus", "title": "GrantTerm"}
         - {"name": "/api.base.subscription.BaseSubscriptionManage/ListSubscription", "package": "api.base.subscription", "service": "BaseSubscriptionManage", "title": "ListSubscription"}
         - {"name": "/api.base.tenant.BaseTenantManage/DetailJoin", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "DetailJoin"}
+        - {"name": "/api.shared.payment.SharedPaymentManagePlus/ListPartnerMerchants", "package": "api.shared.payment", "service": "SharedPaymentManagePlus", "title": "查看收款商户"}
+        - {"name": "/api.shared.payment.SharedPaymentManagePlus/ApprovePartnerMerchant", "package": "api.shared.payment", "service": "SharedPaymentManagePlus", "title": "核准或停用签约商户"}
+        - {"name": "/api.shared.payment.SharedPaymentManagePlus/ConfirmPartnerExit", "package": "api.shared.payment", "service": "SharedPaymentManagePlus", "title": "核实并办结商户解约"}
         - {"name": "/api.base.tenant.BaseTenantManage/ListJoin", "package": "api.base.tenant", "service": "BaseTenantManage", "title": "ListJoin"}
         - {"name": "/api.base.user.BaseUserManage/ListThirdAccountSyncItem", "package": "api.base.user", "service": "BaseUserManage", "title": "ListThirdAccountSyncItem"}
         - {"name": "/api.base.user.BaseUserManage/DetailWechat", "package": "api.base.user", "service": "BaseUserManage", "title": "DetailWechat"}

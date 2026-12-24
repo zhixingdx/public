@@ -60,8 +60,8 @@ message StartPaymentRequest {
   string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
   string orderID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
   int64 expectedRevision = 3 [(buf.validate.field).int64.gt = 0];
-  // 旧客户端省略时沿用微信 Native。
-  string paymentMethod = 4 [(buf.validate.field).string = {in: ["", "wechat_pay_native", "alipay_pc"]}];
+  // 首次发起必须选择当前订单可用的支付方式。
+  string paymentMethod = 4 [(buf.validate.field).string = {in: ["wechat_pay_native", "alipay_pc"]}];
 }
 
 message GetPaymentRequest {
@@ -545,4 +545,20 @@ message ConfirmSubscriptionAdjustmentRequest {
   int64 amount = 4 [(buf.validate.field).int64 = {gt: 0, lte: 999999999}];
   int64 stopAt = 5 [(buf.validate.field).int64 = {gte: 0, lte: 253402300799}];
   string disposition = 6 [(buf.validate.field).string = {in: ["revoke", "compensate"]}];
+}
+
+// 每种支付方式独立选择一个已核准的收款主体。
+message GetShopCollectionRequest {
+  string shopID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  string paymentMethod = 2 [(buf.validate.field).string = {in: ["wechat_pay_native", "alipay_pc"]}];
+}
+
+// 两个版本分别锁定本店当前绑定和平台核准的商户。
+message SetShopCollectionRequest {
+  string shopID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  string channelID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
+  bool enabled = 3;
+  int64 revision = 4 [(buf.validate.field).int64.gte = 0];
+  int64 grantRevision = 5 [(buf.validate.field).int64.gt = 0];
+  string paymentMethod = 6 [(buf.validate.field).string = {in: ["wechat_pay_native", "alipay_pc"]}];
 }

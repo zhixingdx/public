@@ -17,6 +17,7 @@ message Account {
 }
 
 message ProjectQuery {
+  string commandID = 15 [(buf.validate.field).string.max_bytes = 63];
   string projectID = 1 [(buf.validate.field).string = {max_bytes:15,pattern:"^([A-Za-z0-9_-]{1,15})?$"}];
   string objectID = 2 [(buf.validate.field).string = {max_bytes:15,pattern:"^([A-Za-z0-9_-]{1,15})?$"}];
   string dutyID = 3 [(buf.validate.field).string = {max_bytes:15,pattern:"^([A-Za-z0-9_-]{1,15})?$"}];
@@ -35,6 +36,10 @@ message ProjectQuery {
 
 // 管理动作按各自 RPC 受理。只读取该命令允许的输入，不接受客户端提供的操作者。
 message ProjectCommand {
+  string progressGrantID = 46 [(buf.validate.field).string.max_bytes = 15];
+  int64 progressGrantRevision = 47 [(buf.validate.field).int64.gte = 0];
+  string progressAgentVersionID = 48 [(buf.validate.field).string.max_bytes = 15];
+  repeated string progressAllowedSources = 49 [(buf.validate.field).repeated = {max_items:2,unique:true,items:{string:{in:["TENANT","PLATFORM"]}}}];
   string commandID = 1 [(buf.validate.field).string = {min_bytes:16,max_bytes:63,pattern:"^[!-.0-9;-~]{16,63}$"}];
   string projectID = 2 [(buf.validate.field).string = {max_bytes:15,pattern:"^([A-Za-z0-9_-]{1,15})?$"}];
   string objectID = 3 [(buf.validate.field).string = {max_bytes:15,pattern:"^([A-Za-z0-9_-]{1,15})?$"}];
@@ -92,6 +97,10 @@ message ActionResult {
 }
 
 message SettingView {
+  string progressGrantID = 14 [(buf.validate.field).string.max_bytes = 15];
+  int64 progressGrantRevision = 15 [(buf.validate.field).int64.gte = 0];
+  string progressAgentVersionID = 16 [(buf.validate.field).string.max_bytes = 15];
+  repeated string progressAllowedSources = 17 [(buf.validate.field).repeated = {max_items:2,unique:true,items:{string:{in:["TENANT","PLATFORM"]}}}];
   bool allowMemberCreate = 1;
   bool aiEnabled = 2;
   string agentID = 3;
@@ -226,7 +235,23 @@ message CommentList {
   repeated ProjectItem data = 1;
   int64 total = 2;
 }
+message ProgressAgent {
+  string grantID = 1;
+  int64 grantRevision = 2;
+  string agentVersionID = 3;
+  string title = 4;
+  repeated string allowedSources = 5;
+}
+message ListProgressAgentsReply {
+  repeated ProgressAgent data = 1;
+  string next = 2;
+}
+
 message Suggestion {
+  string source = 6;
+  string metering = 7;
+  bool replayed = 8;
+  string status = 9;
   string text = 1;
   repeated ProjectItem data = 2;
   repeated string selectedIDs = 3;

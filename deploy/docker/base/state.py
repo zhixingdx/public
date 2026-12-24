@@ -84,34 +84,47 @@ STATIC_TRANSFER_POLICY = {"callerService": "base-static:platform-files", "allowe
                           "allowedTargetPrefixes": ["artifact-transfer/tenants"], "allowedOperationCodes": ["remote_transfer"]}
 
 
+VIDEO_PROCESSOR = {"code": "video_compose", "version": "1.0.0", "title": "视频片段合成",
+                   "category": "video", "implementation": "builtin/ffmpeg-compose-v1",
+                   "maxAttempts": 1, "maxTimeoutSeconds": 1800}
+DEVICE_VIDEO_POLICY = {"callerService": "base-device", "allowedProfileCodes": ["platform-files"],
+                       "allowedTargetPrefixes": ["video-compose"], "allowedOperationCodes": ["video_compose"],
+                       "maxSourceBytes": 2147483648, "maxConcurrentTasks": 2, "requestsPerMinute": 60}
+
+
+def read_local_config(path):
+    # 初始化文件为 JSON。用户自行维护的 YAML 或符号链接由部署者管理。
+    if path.is_symlink() or not path.is_file():
+        return {}
+    try:
+        config = json.loads(path.read_text())
+    except json.JSONDecodeError:
+        return {}
+    return config if isinstance(config, dict) else {}
+
+
 def upgrade_artifact_seeds(path):
-    # 仅升级旧版生成的两份默认清单，自定义 YAML、处理器和授权仍由部署者维护。
-    content = path.read_text()
-    if not content.lstrip().startswith("{"):
-        return
-    config = json.loads(content)
+    # 仅升级旧版生成的两份默认清单，自定义处理器和授权仍由部署者维护。
+    config = read_local_config(path)
     extra = config.get("extra")
     if not isinstance(extra, dict):
         return
     previous = {"callerService": "base-static", "allowedProfileCodes": ["platform-files"],
                 "allowedTargetPrefixes": ["tenants"], "allowedOperationCodes": ["transfer"]}
-    if (extra.get("initProcessors") != {"data": [TRANSFER_PROCESSOR]} or
-            extra.get("initCallerPolicies") != {"data": [previous]}):
+    current = (extra.get("initProcessors"), extra.get("initCallerPolicies"))
+    if current not in [
+        ({"data": [TRANSFER_PROCESSOR]}, {"data": [previous]}),
+        ({"data": [TRANSFER_PROCESSOR, REMOTE_TRANSFER_PROCESSOR]}, {"data": [STATIC_TRANSFER_POLICY]}),
+    ]:
         return
-    extra["initProcessors"]["data"].append(REMOTE_TRANSFER_PROCESSOR)
-    extra["initCallerPolicies"]["data"] = [STATIC_TRANSFER_POLICY]
+    extra["initProcessors"] = {"data": [TRANSFER_PROCESSOR, REMOTE_TRANSFER_PROCESSOR, VIDEO_PROCESSOR]}
+    extra["initCallerPolicies"] = {"data": [STATIC_TRANSFER_POLICY, DEVICE_VIDEO_POLICY]}
     replace_config(path, config)
 
 
 def upgrade_local_service_config(path):
-    # 初始化文件为 JSON。用户自行维护的 YAML 或符号链接由部署者管理。
-    if path.is_symlink() or not path.is_file():
-        return
-    try:
-        config = json.loads(path.read_text())
-    except json.JSONDecodeError:
-        return
-    extra = config.get("extra") if isinstance(config, dict) else None
+    config = read_local_config(path)
+    extra = config.get("extra")
     if not isinstance(extra, dict):
         return
     changed = extra.get("project") == "oipivot-local"
@@ -141,7 +154,7 @@ def replace_config(path, config):
 
 CORE_SERVICES = ("audit", "safe", "user", "tenant", "iam")
 EXTENDED_SERVICES = (
-    "analysis", "crdt", "device", "im", "notify", "ontology", "knowledge", "rtc", "stat", "subscription", "wechat", "workflow",
+    "analysis", "crdt", "device", "im", "notify", "ontology", "knowledge", "model", "rtc", "stat", "subscription", "wechat", "workflow",
     "shared-ai", "shared-approval", "shared-assessment", "shared-calendar", "shared-catalog", "shared-comment", "shared-content", "shared-elearning", "shared-facility",
     "shared-frontend", "shared-fulfillment", "shared-member", "shared-operations", "shared-payment", "shared-project", "shared-resource", "shared-studio", "shared-task", "shared-trade",
 )

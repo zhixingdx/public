@@ -6,6 +6,7 @@ option java_package = "api.base.subscription";
 
 import "base/subscription/v1/plus_message.proto";
 import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
 
 service BaseSubscriptionPortalPlus {
   // 仅限静态存储服务读取单项平台额度，禁止对外注册。
@@ -46,4 +47,16 @@ service BaseSubscriptionPortalPlus {
   rpc ReleaseRevocation(RevocationRequest) returns (PurchaseReceipt);
   // 仅限履约工作负载查询指定售后号的处置。
   rpc GetRevocation(RevocationRequest) returns (PurchaseReceipt);
+  // 员工按受信会话查询本单位当前有效的模型点数。
+  rpc MyCreditBalance(google.protobuf.Empty) returns (CreditBalance) {
+    option (google.api.http) = {post: "/api/base/subscription/portal/credits/balance", body: "*"};
+  }
+  // 仅限 base-model 工作负载通过独立 mTLS 监听器按消费租户预占。
+  rpc ReserveCredits(ReserveCreditsRequest) returns (CreditReservation);
+  // 仅限 base-model 工作负载通过独立 mTLS 监听器按原租户和调用号查单。
+  rpc GetCreditReservation(GetCreditReservationRequest) returns (CreditReservation);
+  // 仅限 base-model 工作负载通过独立 mTLS 监听器按原凭证结算。
+  rpc CommitCredits(CommitCreditsRequest) returns (CreditReservation);
+  // 仅限 base-model 工作负载通过独立 mTLS 监听器凭无消费证据释放。
+  rpc ReleaseCredits(ReleaseCreditsRequest) returns (CreditReservation);
 }

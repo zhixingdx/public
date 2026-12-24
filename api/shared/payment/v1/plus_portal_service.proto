@@ -2,7 +2,6 @@ syntax = "proto3";
 
 package api.shared.payment;
 
-import "apicommon/v1/common.proto";
 import "google/api/annotations.proto";
 import "shared/payment/v1/plus_message.proto";
 
@@ -11,6 +10,43 @@ option java_multiple_files = true;
 option java_package = "api.shared.payment";
 
 service SharedPaymentPortalPlus {
+  // 为本单位签发支付宝商家授权邀请
+  rpc StartAlipayAuthorization(PartnerListRequest) returns (PartnerProgress) {
+    option (google.api.http) = {post: "/api/shared/payment/portal/partner/alipay/start" body: "*"};
+  }
+  // 核验本单位支付宝授权状态
+  rpc RefreshAlipayAuthorization(PartnerApplicationKey) returns (PartnerProgress) {
+    option (google.api.http) = {post: "/api/shared/payment/portal/partner/alipay/refresh" body: "*"};
+  }
+  // 查看本单位商户总账授权
+  rpc GetMerchantGrant(MerchantGrantKey) returns (MerchantGrantInput) {
+    option (google.api.http) = {post: "/api/shared/payment/portal/merchant/grant/detail" body: "*"};
+  }
+  // 授予或撤销本单位商户总账动作
+  rpc SetMerchantGrant(MerchantGrantInput) returns (MerchantGrantInput) {
+    option (google.api.http) = {post: "/api/shared/payment/portal/merchant/grant/set" body: "*"};
+  }
+  // 查看本单位商户签约及解约进度
+  rpc ListMyPartners(PartnerListRequest) returns (PartnerMerchants) {
+    option (google.api.http) = {post: "/api/shared/payment/portal/partner/list" body: "*"};
+  }
+  // 转传企业进件材料
+  rpc UploadPartnerImage(PartnerImage) returns (PartnerImageRef) {
+    option (google.api.http) = {post: "/api/shared/payment/portal/partner/upload" body: "*"};
+  }
+  // 提交或补充企业进件申请
+  rpc SubmitPartnerApplication(EnterpriseApplication) returns (PartnerProgress) {
+    option (google.api.http) = {post: "/api/shared/payment/portal/partner/submit" body: "*"};
+  }
+  // 获取微信审核结果和超管签约链接
+  rpc RefreshPartnerApplication(PartnerApplicationKey) returns (PartnerProgress) {
+    option (google.api.http) = {post: "/api/shared/payment/portal/partner/refresh" body: "*"};
+  }
+  // 申请解约并停止全部绑定店铺的新收款
+  rpc RequestPartnerExit(PartnerExit) returns (PartnerMerchant) {
+    option (google.api.http) = {post: "/api/shared/payment/portal/partner/exit" body: "*"};
+  }
+
   // 查询本人订单列表
   rpc ListMyOrders(Page) returns (OrderPage) {
     option (google.api.http) = {
@@ -99,34 +135,6 @@ service SharedPaymentPortalPlus {
   rpc OrderStats(StatsWindow) returns (StatsReply) {
     option (google.api.http) = {
       post: "/api/shared/payment/portal/finance/stats"
-      body: "*"
-    };
-  }
-  // 查看本租户支付渠道列表
-  rpc ListChannels(Page) returns (ChannelPage) {
-    option (google.api.http) = {
-      post: "/api/shared/payment/portal/channels/list"
-      body: "*"
-    };
-  }
-  // 新增或轮换本租户支付渠道配置
-  rpc SaveChannel(ChannelInput) returns (ChannelView) {
-    option (google.api.http) = {
-      post: "/api/shared/payment/portal/channels/save"
-      body: "*"
-    };
-  }
-  // 启停本租户支付渠道
-  rpc SetChannelEnabled(ChannelSwitch) returns (ChannelView) {
-    option (google.api.http) = {
-      post: "/api/shared/payment/portal/channels/switch"
-      body: "*"
-    };
-  }
-  // 归档删除无订单引用的停用渠道
-  rpc DeleteChannel(Key) returns (api.apicommon.Bool) {
-    option (google.api.http) = {
-      post: "/api/shared/payment/portal/channels/delete"
       body: "*"
     };
   }

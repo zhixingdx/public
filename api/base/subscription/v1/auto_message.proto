@@ -12,6 +12,86 @@ option go_package = "github.com/zhixingdx/public/api/base/subscription/v1;subscr
 option java_multiple_files = true;
 option java_package = "api.base.subscription";
 
+message BalanceDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
+
+  // 边
+}
+
+message BalanceMultiReply {
+  repeated BalanceDetailReply data = 1;
+}
+
+message BalanceListReply {
+  // 数据
+  repeated BalanceDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneBalanceRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiBalanceRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message EntryDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 租户 ID
+  string tenantID = 205;
+
+  // 边
+}
+
+message EntryMultiReply {
+  repeated EntryDetailReply data = 1;
+}
+
+message EntryListReply {
+  // 数据
+  repeated EntryDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneEntryRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiEntryRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
+}
+
 message PlanDetailReply {
   // ID
   string id = 1;
@@ -485,6 +565,47 @@ message OnePlanRealmRequest {
 
 message MultiPlanRealmRequest {
   repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+}
+
+message ReservationDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
+
+  // 边
+}
+
+message ReservationMultiReply {
+  repeated ReservationDetailReply data = 1;
+}
+
+message ReservationListReply {
+  // 数据
+  repeated ReservationDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneReservationRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiReservationRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 message SubscriptionDetailReply {

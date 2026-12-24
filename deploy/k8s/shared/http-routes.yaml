@@ -25,6 +25,8 @@ trade:
       - seller/afterSale/review
       - seller/check/list
       - seller/check/retry
+      - seller/collection/detail
+      - seller/collection/set
       - seller/delivery/start
       - seller/delivery/submit
       - seller/gate/detail
@@ -93,6 +95,8 @@ catalog:
       - product/version/list
       - shop/create
       - shop/enable
+      - shop/grant/list
+      - shop/grant/set
       - shop/list
       - subscription/draft/save
       - subscription/plan/list
@@ -103,26 +107,33 @@ catalog:
       - listing/accessible/detail
       - listing/accessible/list
 payment:
-  manage: # 平台排障
+  manage: # 平台排障、核准特约商户和确认解约
     listener: manage
     paths:
       - order/inspect
+      - partner/approve
+      - partner/exit
+      - partner/list
   portal: # 租户员工
     listener: portal
     paths:
-      - channel/restore
-      - channels/delete
-      - channels/list
-      - channels/save
-      - channels/switch
       - finance/orders
       - finance/refunds
       - finance/refunds/reconcile
       - finance/refunds/review
       - finance/stats
       - finance/subscriptions
+      - merchant/grant/detail
+      - merchant/grant/set
       - orders/detail
       - orders/mine
+      - partner/alipay/refresh
+      - partner/alipay/start
+      - partner/exit
+      - partner/list
+      - partner/refresh
+      - partner/submit
+      - partner/upload
       - refunds/mine
       - refunds/request
       - subscriptions/cancel
@@ -133,9 +144,10 @@ payment:
       - trade/payments/list
       - trade/refunds/list
       - trade/refunds/review
-  callback: # 签名回调与员工共用端口，仅匹配渠道 ID 和版本两段。
+  callback: # POST 通知与 GET 授权回跳分开，模板在整个分组外锚定路径。
     listener: portal
-    pattern: '[A-Za-z0-9_-]{1,15}/[1-9][0-9]{0,18}'
+    pattern: '(?:[A-Za-z0-9_-]{1,15}/[1-9][0-9]{0,18}|wechat/partner-applyment|alipay/revoke)'
+    authorize: alipay/authorize
 ai:
   manage:
     listener: manage
@@ -211,25 +223,16 @@ ai:
       - discoverApplications
       - library/accessible
       - library/retrieve
+      - translation/translate
+      - listAgentGrants
       - listAgents
+      - upsertAgentGrant
+      - agentPublication/*
       - listAvailableConfigs
       - listConfigShares
-      - listModels
       - listProviders
       - message/my/feedback
       - message/my/list
-      - model/activateVersion
-      - model/add
-      - model/addDraft
-      - model/del
-      - model/delDraft
-      - model/deprecateVersion
-      - model/detail
-      - model/editDraft
-      - model/publishDraft
-      - model/restore
-      - modelVersion/detail
-      - modelVersion/list
       - ontologyAgentBinding/del
       - ontologyAgentBinding/detail
       - ontologyAgentBinding/disable
@@ -259,8 +262,6 @@ ai:
       - publication/unpublish
       - publishConfigShare
       - revokeConfigShare
-      - setting/get
-      - setting/set
       - share/quota
       - skill/accessible
       - skill/activateVersion
@@ -1018,6 +1019,7 @@ project:
       - project/linkTaskToDeliverable
       - project/listComments
       - project/listGovernance
+      - project/listProgressAgents
       - project/listInvitations
       - project/listMyProjects
       - project/listPublishedReleases

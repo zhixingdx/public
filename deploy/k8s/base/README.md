@@ -74,6 +74,17 @@ Base 和 Shared 使用[相同的环境参数](../README.md#租户有效期)。[�
 - [默认授权清单](values.yaml)位于 `services.subscription.config.tenantValidity.allowedIssuers`，仅供订阅服务使用。可按实际业务覆盖整个列表。Chart 根据其中的 `shared-*` 服务名生成限定来源命名空间和工作负载的入站规则，仅开放 TCP 10011。来源命名空间默认为 `<环境>-shared`，可通过 `sharedNamespace` 指定。关闭核验端或清单中没有 Shared 调用方时不会生成这条规则。运行 Secret 不要覆盖清单，以免与网络策略不一致。
 - JWT 模式只给 `base-subscription-runtime` 提供 `signer.pem`，业务服务的运行 Secret 只提供 `verifier.pem`。订阅服务读取 `tenantValidity.key` 即可签发，签发端无需配置 `mode`。仅部分调用方启用 JWT 时，在订阅服务运行 Secret 的 `config.yaml` 中指定 `tenantValidity.key: file:///run/base-secret/signer.pem`。
 
+## 模型供给与点数
+
+`services.model.enabled` 默认关闭。启用时须同一 release 部署 `services.subscription`。按[示例](../examples/base-values.yaml)配置数据库、Redis、租户和 IAM 等依赖，授予 `base-model` 核验租户有效期的权限。项目名称与 Shared 保持一致。额度、点价、凭据和可用范围按模型与订阅服务的业务配置管理。禁用新消费前先保留原单恢复通路，确认没有未结预占再移除工作负载。
+
+| 入站 | 服务端运行 Secret | 客户端运行 Secret |
+| --- | --- | --- |
+| `base-model:10021` | `base-model-runtime` 的 `model.crt`、`model.key`、`model-ca.crt` | `shared-ai-runtime` 同名字段，独立客户端证书的 SPIFFE 工作负载为 `shared-ai` |
+| `base-subscription:15011` | `base-subscription-runtime` 的 `credits.crt`、`credits.key`、`credits-ca.crt` | `base-model-runtime` 同名字段，独立客户端证书的 SPIFFE 工作负载为 `base-model` |
+
+两条链路分别采用环境专属 CA，服务端证书的 DNS SAN 使用表中的服务名。服务运行 Secret 在 Base 挂载到 `/run/base-secret`，Shared 挂载到 `/run/service-secret`。更换证书后滚动更新。NetworkPolicy 仅放行表中的服务调用方。网关仅发布 [Manage](platform-http.yaml) 与 [Portal](tenant-http/model.yaml) 明列的 HTTP 操作，点数冲正须独立授权。部署 Shared 时同步配置 [模型客户端](../shared/README.md#模型客户端)。
+
 ## 官方店订阅商业入口
 
 默认关闭。使用独立项目和环境的 CA，服务端证书设置 DNS 名 `base-subscription` 和 serverAuth。把服务端证书、私钥和专用客户端 CA 公钥分别写入 `base-subscription-runtime` 的 `commerce.crt`、`commerce.key`、`commerce-ca.crt`。保留原有期限核验和访问租户服务的双向 TLS 配置。示例中店铺须已创建，ID 替换为实际值。
@@ -121,6 +132,7 @@ subscriptionPurchase:
 - `services.<服务>.secretMounts` 接受“目录名 → Secret 名”的映射，挂载在 `/run/<目录名>`。`env` 支持原生 Kubernetes env 列表。user、tenant 和两个 IAM 需要在各自运行 Secret 中提供 `fields.json`，user 和 IAM 还需要 `password.pem`。
 - 部分服务在启动时检查审计事件的归属。按该环境实际的归属填写服务配置的 `extra.auditProducer.unscopedTenant`；Safe 和 Notify 的 `extra.project` 默认取环境标识。首次启动 Temporal Worker 之前，在目标 Temporal 创建 `shared.temporalNamespace` 对应的命名空间，并核对保留期。
 - S3 公共配置填写 `shared.objectStore.endpoint`、`region`、`bucket`、`dir` 和 `publicDir`。共享桶示例分别使用 `tenants` 和 `public` 作为受管根和公开目录。浏览器需要能访问签发的外部地址。内网地址使用 `internalEndpoint`，按桶配置 `internalEndpointPathStyle`。授权临时 PUT、预览和正式读取所需的跨域请求头，限制来源站点。按[运行手册](../../../backend/base/static/STORAGE_USAGE.md)配置列举权限和临时清理。仅品牌图片按精确业务路径开放匿名 GET，禁止整桶、整个公开目录及临时目录匿名访问。可参考 [MinIO 初始化策略](../../docker/paas/compose.yaml)。
+- 开启设备录像导出时，参考 [示例配置](../examples/base-values.yaml) 为 Artifact 追加 `video_compose` 和 `base-device` 的独立策略，保留其他业务使用的种子。为私有桶的 `video-compose/` 前缀设置两天过期。内网 S3 需将设备服务的 `extra.artifactOrigin` 设置为实际签名链接的来源，虚拟主机模式要包含桶名。发布顺序与复验见[录像合成](../../../backend/base/artifact/docs/design.md)。
 - Artifact 从运行 Secret 的 `artifact-s3` 文件读取凭据，Static 从 `extra.storage.platform` 获取独立凭据。业务服务通过 `base-static:10004` 签发和确认，平台 IAM 与业务 IAM 都用 `base-iam` 作为服务身份。跨命名空间的调用方按 `catalog.yaml` 的 `storageClients` 和工作负载标签放行。建议内网启用双向 TLS 校验工作负载身份。以 `shared.storagePrefixes` 补充部署专属存储前缀，避免匹配其他业务域名。
 - Static 核对平台容量还需 `base-subscription:10011`。使用外部订阅服务时设置 `subscriptionAddress`。停用有效期中间件不会免除容量校验。对象存储、处理器、调用授权和 OpenIM 配置见相应服务的 `backend/base/<服务>/configs` 和 README。
 - 启用 NetworkPolicy 执行的集群中，除上述订阅核验、订阅商业入口、成员站、知识和交易服务规则外，默认仅同一命名空间可以访问内网 gRPC。其他受信工作负载需要访问时，通过该服务的 `extraIngress` 增加 Kubernetes NetworkPolicy 规则，限定来源和端口。共享的生产者身份和凭据要按环境分别发放。

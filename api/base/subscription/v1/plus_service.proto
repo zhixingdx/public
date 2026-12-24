@@ -58,4 +58,16 @@ service BaseSubscriptionManagePlus {
   rpc SetPlanSellable(SetPlanSellableRequest) returns (SellablePlan) {
     option (google.api.http) = {post: "/api/base/subscription/manage/plan/setSellable", body: "*"};
   }
+  // 查看目标单位当前有效的模型点数。
+  rpc GetCreditBalance(DetailTermRequest) returns (CreditBalance) {
+    option (google.api.http) = {post: "/api/base/subscription/manage/credits/balance", body: "*"};
+  }
+  // 按单位和模型调用号复核预占、结算及冲正分录。
+  rpc ReconcileCredits(ReconcileCreditsRequest) returns (CreditReconciliation) {
+    option (google.api.http) = {post: "/api/base/subscription/manage/credits/reconcile", body: "*"};
+  }
+  // 按已核准差异号将多扣的点数冲回原授予窗口。
+  rpc ReverseCredits(ReverseCreditsRequest) returns (CreditReconciliation) {
+    option (google.api.http) = {post: "/api/base/subscription/manage/credits/reverse", body: "*"};
+  }
 }

@@ -20,19 +20,15 @@ var _ = new(context.Context)
 const _ = http.SupportPackageIsVersion3
 
 const OperationSharedPaymentPortalHealth = "/api.shared.payment.SharedPaymentPortal/Health"
-const OperationSharedPaymentPortalRestoreChannel = "/api.shared.payment.SharedPaymentPortal/RestoreChannel"
 
 type SharedPaymentPortalHTTPServer interface {
 	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
-	// RestoreChannel 恢复支付渠道归档
-	RestoreChannel(context.Context, *RestoreChannelPortalRequest) (*ChannelPortalDetailReply, error)
 }
 
 func RegisterSharedPaymentPortalHTTPServer(s *http.Server, srv SharedPaymentPortalHTTPServer) {
 	r := s.Route("/")
 	r.Handle("GET", "/api/shared/payment/portal/health", _SharedPaymentPortal_Health0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/payment/portal/channel/restore", _SharedPaymentPortal_RestoreChannel0_HTTP_Handler(srv))
 }
 
 func _SharedPaymentPortal_Health0_HTTP_Handler(srv SharedPaymentPortalHTTPServer) func(ctx http.Context) error {
@@ -54,30 +50,9 @@ func _SharedPaymentPortal_Health0_HTTP_Handler(srv SharedPaymentPortalHTTPServer
 	}
 }
 
-func _SharedPaymentPortal_RestoreChannel0_HTTP_Handler(srv SharedPaymentPortalHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in RestoreChannelPortalRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedPaymentPortalRestoreChannel)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.RestoreChannel(ctx, req.(*RestoreChannelPortalRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*ChannelPortalDetailReply)
-		return ctx.Result(200, reply)
-	}
-}
-
 type SharedPaymentPortalHTTPClient interface {
 	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
-	// RestoreChannel 恢复支付渠道归档
-	RestoreChannel(ctx context.Context, req *RestoreChannelPortalRequest, opts ...http.CallOption) (rsp *ChannelPortalDetailReply, err error)
 }
 
 type SharedPaymentPortalHTTPClientImpl struct {
@@ -99,24 +74,6 @@ func (c *SharedPaymentPortalHTTPClientImpl) Health(ctx context.Context, in *empt
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-// RestoreChannel 恢复支付渠道归档
-func (c *SharedPaymentPortalHTTPClientImpl) RestoreChannel(ctx context.Context, in *RestoreChannelPortalRequest, opts ...http.CallOption) (*ChannelPortalDetailReply, error) {
-	var out ChannelPortalDetailReply
-	pattern := "/api/shared/payment/portal/channel/restore"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedPaymentPortalRestoreChannel),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
