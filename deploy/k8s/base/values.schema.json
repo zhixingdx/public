@@ -33,6 +33,16 @@
   },
   "properties": {
     "environment": {"type":"string","pattern":"^([a-z][a-z0-9-]*)?$"},
+    "memberSite": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"enabled": {"type": "boolean"}}
+    },
+    "commerce": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {"enabled": {"type": "boolean"}}
+    },
     "subscriptionPurchase": {
       "type": "object",
       "additionalProperties": false,

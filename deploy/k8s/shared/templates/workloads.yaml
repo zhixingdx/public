@@ -2,13 +2,17 @@
 {{- $base := default (printf "%s-base" $env) .Values.baseNamespace }}
 {{- $catalog := .Files.Get "catalog.yaml" | fromYaml }}
 {{- if not (kindIs "bool" .Values.subscriptionPurchase.enabled) }}{{ fail "subscriptionPurchase.enabled 必须是布尔值" }}{{ end }}
+{{- $managed := dig "enabled" false (.Values.commerce | default dict) }}
+{{- if not (kindIs "bool" $managed) }}{{ fail "commerce.enabled 必须是布尔值" }}{{ end }}
+{{- $localTrade := and (.Values.services.trade | default dict).enabled (.Values.services.fulfillment | default dict).enabled }}
+{{- $commerce := or $managed .Values.subscriptionPurchase.enabled $localTrade }}
 {{- if hasKey .Values.tenantValidity "key" }}{{ fail "tenantValidity.key 只能写入运行时 Secret" }}{{ end }}
 {{- range $key, $item := .Values.services }}
 {{- $spec := required (printf "未知 shared 服务 %s" $key) (index $catalog $key) }}
 {{- if $item.enabled }}
 {{- $name := printf "shared-%s" $key }}
 {{- $purchase := and $.Values.subscriptionPurchase.enabled (has $key (list "catalog" "trade" "fulfillment")) }}
-{{- $requireMTLS := or $spec.requireGrpcMTLS (and $purchase (eq $key "catalog")) }}
+{{- $requireMTLS := or $spec.requireGrpcMTLS (and $commerce (eq $key "catalog")) }}
 {{- $requests := mustMergeOverwrite (deepCopy $.Values.resources.requests) (dig "resources" "requests" (dict) $item) }}
 {{- $services := dict }}
 {{- range $dep, $port := $spec.dependencies }}
@@ -75,6 +79,23 @@
 {{- end }}
 {{- $merged := mustMergeOverwrite $cfg (deepCopy ($item.config | default dict)) }}
 {{- $_ := set $merged "project" (default (printf "oipivot-%s" $env) $.Values.project) }}
+{{- if eq $key "frontend" }}
+{{- $suffix := get ($merged.extra | default dict) "siteDomainSuffix" }}
+{{- if not (kindIs "string" $suffix) }}{{ fail "services.frontend.config.extra.siteDomainSuffix 必须是字符串" }}{{ end }}
+{{- if $suffix }}
+{{- $dns := "^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?([.][a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+$" }}
+{{- if or (gt (len $suffix) 247) (not (regexMatch $dns $suffix)) (regexMatch "^([0-9]{1,3}[.]){3}[0-9]{1,3}$" $suffix) }}
+{{- fail "services.frontend.config.extra.siteDomainSuffix 应填写小写 DNS 域名后缀" }}
+{{- end }}
+{{- range $peer := list "base-tenant" "shared-member" }}
+{{- $addr := index $merged.services $peer }}
+{{- if or (not (kindIs "string" $addr)) (not (trim $addr)) }}{{ fail (printf "成员站点需要 services.frontend.config.services.%s 地址" $peer) }}{{ end }}
+{{- end }}
+{{- end }}
+{{- end }}
+{{- if and $commerce (eq $key "trade") }}
+{{- include "shared.tradeClients" (dict "services" $.Values.services "config" $merged) }}
+{{- end }}
 {{- if $purchase }}
 {{- $_ := set $merged.services "base-subscription-commerce" (default (printf "base-subscription.%s.svc.%s:13011" $base $.Values.clusterDomain) $.Values.subscriptionPurchase.address) }}
 {{- $extra := $merged.extra | default dict }}
@@ -157,5 +178,29 @@ spec:
       volumes:
         - {name: config, configMap: {name: {{ $name }}-config}}
         - {name: credentials, secret: {secretName: {{ default (printf "%s-runtime" $name) $item.existingSecret }}}}
+{{- if or (eq $key "fulfillment") (and $commerce (has $key (list "catalog" "trade" "payment"))) }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: {{ $name }}-commerce-ingress}
+spec:
+  podSelector: {matchLabels: {{ $labels | toJson }}}
+  policyTypes: [Ingress]
+  ingress:
+    {{- if ne $key "fulfillment" }}
+    - from:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: {{ required "请设置 gateway.namespace" $.Values.gateway.namespace | quote }}}
+      ports:
+        - {protocol: TCP, port: {{ $spec.ports.manage }}}
+        - {protocol: TCP, port: {{ $spec.ports.portal }}}
+    {{- end }}
+    {{- if ne $key "trade" }}
+    - from:
+        - podSelector:
+            matchLabels: {app.kubernetes.io/instance: {{ $.Release.Name | quote }}, app.kubernetes.io/name: shared-trade}
+      ports: [{protocol: TCP, port: {{ $spec.ports.grpc }}}]
+    {{- end }}
+{{- end }}
 {{- end }}
 {{- end }}

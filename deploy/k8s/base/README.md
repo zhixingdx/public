@@ -73,7 +73,32 @@ subscriptionPurchase:
     - {realm: default, sellerTenantID: "10000", shopID: "shop001"}
 ```
 
-此开关为订阅 Service 和容器增加 TCP 13011。默认 NetworkPolicy 只允许 `sharedNamespace` 下的 `shared-catalog`、`shared-trade`、`shared-fulfillment` 工作负载访问，网关、同命名空间 Pod 和期限核验清单不自动取得商业权限。启用前核对集群 CNI 支持 NetworkPolicy，其他叠加策略或 `extraIngress` 也须收窄。按[Shared 部署说明](../shared/README.md#官方店订阅购买)配置客户端并重启。更换证书须重启所属工作负载。停卖时保留开关并清空 `shops`，处理完在途订单和退订后再停用端口。
+此开关为订阅 Service 和容器增加 TCP 13011。默认 NetworkPolicy 只允许 `sharedNamespace` 下的 `shared-catalog`、`shared-trade`、`shared-fulfillment` 工作负载访问，网关、同命名空间 Pod 和期限核验清单不自动取得商业权限。`services.subscription.extraIngress` 必须显式指定其他端口，Chart 拒绝覆盖 13011 的全端口、端口范围和命名端口规则。启用前核对集群 CNI 支持 NetworkPolicy，并检查其他叠加策略。按[Shared 部署说明](../shared/README.md#官方店订阅购买)配置客户端并重启。更换证书须重启所属工作负载。停卖时保留开关并清空 `shops`，处理完在途订单和退订后再停用端口。
+
+## 独立站点与成员服务入站
+
+员工站由 `services.tenant.config.extra.siteDomainSuffix` 指定员工域名后缀。成员站的后缀由 [Shared 的 frontend 服务](../shared/README.md#独立成员站)单独配置。两者可以共用域名后缀，分别由 `-t`、`-m` 标签区分。按实际原始租户 ID、渠道、域名部署各自的 [Web 入口](../web/README.md)，同一个域名只能有一个归属。
+
+独立成员站使用 Base 的 `memberSite.enabled: true`。该项默认关闭，仅向 `sharedNamespace`（默认 `<环境>-shared`）中匹配下表标签的工作负载开放指定 gRPC 端口，不开通额外业务。已有的交易来源和各服务的 `extraIngress` 保留。
+
+| 来源 Pod 的 `app.kubernetes.io/name` | Base 目标 |
+| --- | --- |
+| shared-frontend | base-tenant 10017 校验租户和渠道、base-iam 10006 员工管理、base-audit 10012 审计 |
+| shared-member | base-safe 10003、base-static 10004、base-wechat 10001、base-iam 10006、base-audit 10012 |
+
+两个工作负载都通过现有 `allowedIssuers` 核验 10011。按成员站密码登录的范围，额外的通行证绑定、私有媒体签名以及其他业务需独立配置相应上游和入站来源。该开关不会开放平台 IAM、通行证、订阅商业端口或授予应用层权限。使用独立部署的 Base 服务时，由其所属环境维护策略。
+
+## 交易服务入站
+
+启用订阅购买或设置 `commerce.enabled: true` 时，Chart 按[服务清单](catalog.yaml)中的 `commerceClients` 追加以下 gRPC 来源，保留每个实例已有的 `extraIngress`。每条规则同时核对 `sharedNamespace`（缺省为 `<环境>-shared`）和来源 Pod 的 `app.kubernetes.io/name`。业务和平台 IAM 共用镜像与端口，来源分别约束。外置 Base 服务的入站规则由所属环境维护。
+
+| 目标 | 来自 Shared 的工作负载 |
+| --- | --- |
+| base-audit 10012 | shared-catalog、shared-trade、shared-payment、shared-fulfillment |
+| base-tenant 10017、base-iam 10006 | shared-catalog、shared-trade、shared-payment |
+| platform-base-iam 10006 | shared-payment |
+
+单独打开 `commerce.enabled` 不启用 13011，不改变 10011 的 `allowedIssuers`。撤下订阅后保留普通交易时，Base 仍需设置该项。只需审计履约的独立部署可仅追加[履约审计规则](../examples/fulfillment-base-values.yaml)。上线前核对所有自定义规则，尤其检查平台 IAM 和业务 IAM，避免额外来源被其他策略放行。迁移顺序见[交易入站策略](../shared/README.md#交易入站策略)。
 
 ## 公共配置和服务覆盖
 
@@ -82,7 +107,7 @@ subscriptionPurchase:
 - `services.<服务>.secretMounts` 接受“目录名 → Secret 名”的映射，挂载在 `/run/<目录名>`。`env` 支持原生 Kubernetes env 列表。user、tenant 和两个 IAM 需要在各自运行 Secret 中提供 `fields.json`，user 和 IAM 还需要 `password.pem`。
 - 部分服务在启动时检查审计事件的归属。按该环境实际的归属填写服务配置的 `extra.auditProducer.unscopedTenant`；Safe 和 Notify 的 `extra.project` 默认取环境标识。首次启动 Temporal Worker 之前，在目标 Temporal 创建 `shared.temporalNamespace` 对应的命名空间，并核对保留期。
 - S3 公共配置填写 `shared.objectStore.endpoint`、`region` 和 `bucket`。Artifact 从运行 Secret 的 `artifact-s3` 文件读取存储凭据，Static 通过运行配置的 `extra.storage.platform` 取得专用密钥，其余直连服务通过 `data.objectStore` 读取。处理器、调用授权、OpenIM 身份等业务配置以相应服务的 `backend/base/<服务>/configs` 和 README 为准。
-- 启用 NetworkPolicy 执行的集群中，除上述订阅核验规则外，默认仅同一命名空间可以访问内网 gRPC。其他受信工作负载需要访问时，通过该服务的 `extraIngress` 增加 Kubernetes NetworkPolicy 规则，限定来源和端口。共享的生产者身份和凭据要按环境分别发放。
+- 启用 NetworkPolicy 执行的集群中，除上述订阅核验、订阅商业入口、成员站和交易服务规则外，默认仅同一命名空间可以访问内网 gRPC。其他受信工作负载需要访问时，通过该服务的 `extraIngress` 增加 Kubernetes NetworkPolicy 规则，限定来源和端口。共享的生产者身份和凭据要按环境分别发放。
 
 ### 租户管理台菜单
 

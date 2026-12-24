@@ -1,4 +1,5 @@
-# 将此条追加到当前 Base 环境的审计服务 extraIngress，保留其他调用方。
+# 首选在 Base 启用 commerce.enabled 或 subscriptionPurchase.enabled，由 Chart 追加此规则。
+# 仅手工维护时，将此条追加到审计服务 extraIngress，替换示例命名空间，保留其他调用方。
 services:
   audit:
     extraIngress:

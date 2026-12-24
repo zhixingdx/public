@@ -22,6 +22,53 @@ def render(namespace, values):
 
 
 class BaseChartTest(unittest.TestCase):
+    def test_commerce_ingress_matches_shared_dependencies(self):
+        shared = yaml.safe_load((CHART.parent / "shared/catalog.yaml").read_text())
+        expected = {}
+        for service in ("catalog", "trade", "payment", "fulfillment"):
+            for dep, port in shared[service]["dependencies"].items():
+                if not dep.startswith("shared-"):
+                    expected.setdefault((dep, port), set()).add("shared-" + service)
+        self.assertEqual(expected["platform-base-iam", 10006], {"shared-payment"})
+        prior = {"from": [{"podSelector": {"matchLabels": {"app": "other"}}}], "ports": [{"port": 10012}]}
+        values = {
+            "gateway": {"managed": False}, "sharedNamespace": "shop",
+            "commerce": None,  # 旧 release 复用 values 时缺少新增配置块。
+            "shared": {"mysql": "mysql:3306", "redis": "redis:6379", "auditProject": "example"},
+            "platformIAM": {"enabled": True},
+            "services": {key: {"enabled": True} for key in ("audit", "subscription", "iam", "tenant", "safe", "user")},
+        }
+        values["services"]["audit"]["extraIngress"] = [prior]
+        values["services"]["subscription"]["config"] = {"tenantValidity": {"allowedIssuers": ["shared-trade"]}}
+        for switch in (None, "commerce", "subscriptionPurchase"):
+            with self.subTest(switch=switch):
+                result = render("test-base", {**values, **({switch: {"enabled": True}} if switch else {})})
+                self.assertEqual(result.returncode, 0, result.stderr)
+                policies = {x["metadata"]["name"]: x["spec"]["ingress"] for x in yaml.safe_load_all(result.stdout)
+                            if x and x["kind"] == "NetworkPolicy"}
+                self.assertIn(prior, policies["base-audit"])
+                actual = {}
+                for name, rules in policies.items():
+                    for rule in rules:
+                        if not any("namespaceSelector" in peer for peer in rule["from"]):
+                            continue
+                        origin, = rule["from"]
+                        namespace = origin["namespaceSelector"]["matchLabels"]["kubernetes.io/metadata.name"]
+                        if namespace == "gateway":
+                            continue
+                        self.assertEqual(namespace, "shop")
+                        expression, = origin["podSelector"]["matchExpressions"]
+                        self.assertEqual((expression["key"], expression["operator"]), ("app.kubernetes.io/name", "In"))
+                        port, = rule["ports"]
+                        self.assertEqual(port["protocol"], "TCP")
+                        self.assertNotIn((name, port["port"]), actual)
+                        actual[name, port["port"]] = set(expression["values"])
+                self.assertEqual(actual.pop(("base-subscription", 10011)), {"shared-trade"})
+                if switch == "subscriptionPurchase":
+                    self.assertEqual(actual.pop(("base-subscription", 13011)),
+                                     {"shared-catalog", "shared-trade", "shared-fulfillment"})
+                self.assertEqual(actual, expected if switch else {})
+
     def test_purchase_port_scope(self):
         values = {
             "services": {"subscription": {"enabled": True}},
@@ -48,6 +95,13 @@ class BaseChartTest(unittest.TestCase):
         self.assertEqual(origin["namespaceSelector"]["matchLabels"], {"kubernetes.io/metadata.name": "dev-commerce"})
         self.assertEqual(set(origin["podSelector"]["matchExpressions"][0]["values"]),
                          {"shared-catalog", "shared-fulfillment", "shared-trade"})
+        for ports in ([], [{"port": "commerce"}], [{"port": 13010, "endPort": 13012}], [{}]):
+            values["services"]["subscription"]["extraIngress"] = [{"ports": ports}]
+            self.assertNotEqual(render("dev-base", values).returncode, 0)
+        del values["services"]["subscription"]["extraIngress"]
+        values["subscriptionPurchase"]["enabled"] = "false"
+        self.assertNotEqual(render("dev-base", values).returncode, 0)
+        values["subscriptionPurchase"]["enabled"] = True
         values["services"]["subscription"]["enabled"] = False
         self.assertNotEqual(render("dev-base", values).returncode, 0)
 

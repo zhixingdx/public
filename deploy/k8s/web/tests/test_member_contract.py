@@ -1,0 +1,104 @@
+"""用实际 Helm 输出核对成员站的 Docker 白名单、Portal 注册和上游。"""
+import json
+import re
+import subprocess
+import unittest
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import yaml
+
+CHART = Path(__file__).resolve().parents[1]
+SHARED = CHART.parent / "shared"
+BACKEND = CHART.parents[2] / "backend"
+HOST = "acme-m.dev.example.com"
+
+
+def portal_methods(service, pattern):
+    """从已注册的 Kratos 处理器读取 HTTP 方法，避免把查询一律视作 GET。"""
+    api = BACKEND / "api/shared" / service / "v1"
+    server = BACKEND / "shared" / service / "internal/server"
+    registrations = "\n".join(f.read_text() for f in server.glob("*.go") if not f.name.endswith("_test.go"))
+    for binding in api.glob("*_http.pb.go"):
+        handlers = re.findall(r"func (Register\w+Portal(?:Plus)?HTTPServer)\((.*?)\n\}", binding.read_text(), re.DOTALL)
+        for name, body in handlers:
+            if name + "(" not in registrations:
+                continue
+            for method, path in re.findall(r'r\.Handle\("([A-Z]+)", "([^"]+)"', body):
+                if re.match(pattern, path):
+                    yield method, path
+
+
+class MemberContractTest(unittest.TestCase):
+    def expected_routes(self):
+        nginx = (SHARED.parents[1] / "docker/member-web/nginx.conf.template").read_text()
+        catalog = yaml.safe_load((SHARED / "catalog.yaml").read_text())
+        shared = yaml.safe_load((SHARED / "http-routes.yaml").read_text())
+        expected = defaultdict(set)
+        counts = Counter()
+        # frontend 的 public/ 是前缀，其他服务按锚定正则筛选。只取后端已注册的具体路径。
+        locations = re.findall(r"^    location (?:~ )?(\^?/api/shared/([a-z-]+)/portal/\S+) \{(.*?)(?=^    location |^})",
+                               nginx, re.MULTILINE | re.DOTALL)
+        for pattern, service, block in locations:
+            port = catalog[service]["ports"]["portal"]
+            config = yaml.safe_load((BACKEND / "shared" / service / "configs/config.yaml").read_text())
+            self.assertEqual(int(config["server"]["httpPortal"]["addr"].rsplit(":", 1)[1]), port, service)
+            self.assertRegex(block, rf"\bshared-{service}:{port};")
+            routes = list(portal_methods(service, pattern))
+            self.assertTrue(routes, service)
+            if service not in ("member", "content"):
+                spec = shared[service]["portal"]
+                self.assertEqual((spec["listener"], spec["upstreamPrefix"]), ("portal", "portal"))
+                self.assertCountEqual([path for _, path in routes],
+                                      [f"/api/shared/{service}/portal/{p}" for p in spec["paths"]])
+            allowed = re.search(r"limit_except ([A-Z]+)", block)
+            for method, path in routes:
+                if allowed:
+                    self.assertEqual(method, allowed[1], path)
+                expected[service, method].add(path)
+                counts[method] += 1
+        self.assertEqual(counts, {"GET": 16, "POST": 208})
+        self.assertEqual(len(expected), 17)
+        return expected, catalog
+
+    def test_member_portal_contract(self):
+        expected, catalog = self.expected_routes()
+        values = {"hosts": [HOST], "nginx": {"image": "example:test"},
+                  "memberSite": {"enabled": True, "tenantID": "acme", "realm": "default"}}
+        result = subprocess.run(["helm", "template", "web-acme", str(CHART), "-n", "demo-web", "-f", "-"],
+                                input=json.dumps(values), text=True, capture_output=True, check=False)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        plan, = [doc["data"]["apply.json"] for doc in yaml.safe_load_all(result.stdout)
+                 if doc and doc["kind"] == "ConfigMap" and "apply.json" in doc["data"]]
+        seen = set()
+        for rule in json.loads(plan)["rules"]:
+            if not rule["enabled"]:
+                continue
+            value = rule["value"]
+            if rule.get("template") == "web":
+                self.assertNotIn("uris", value)
+                continue
+            self.assertEqual(value["hosts"], [HOST])
+            self.assertIn(["scheme", "==", "https"], value["vars"])
+            self.assertEqual(len(value["methods"]), 1)
+            paths = value["uris"]
+            self.assertTrue(paths)
+            self.assertRegex(paths[0], r"^/api/shared/[a-z-]+/portal/")
+            service = paths[0].split("/")[3]
+            key = service, value["methods"][0]
+            self.assertIn(key, expected)
+            self.assertNotIn(key, seen)
+            seen.add(key)
+            self.assertCountEqual(paths, expected[key], key)
+            self.assertEqual(value["upstream"]["retries"], 0)
+            if service == "project":
+                self.assertEqual(value["upstream"]["timeout"]["read"], 610)
+            self.assertEqual(value["upstream"]["nodes"], [{
+                "host": f"shared-{service}.demo-shared.svc.cluster.local",
+                "port": catalog[service]["ports"]["portal"], "weight": 1,
+            }])
+        self.assertEqual(seen, set(expected))
+
+
+if __name__ == "__main__":
+    unittest.main()

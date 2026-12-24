@@ -61,7 +61,7 @@ frontend:
   tenantValidity: true
   ports: {grpc: 10101, manage: 11101, portal: 12101}
   employeeListener: manage
-  dependencies: {base-audit: 10012, base-iam: 10006, shared-member: 10114}
+  dependencies: {base-audit: 10012, base-iam: 10006, base-tenant: 10017, shared-member: 10114}
 calendar:
   tenantValidity: true
   ports: {grpc: 10109, manage: 11109, portal: 12109}

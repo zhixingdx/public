@@ -1,4 +1,5 @@
-# 履约只向同命名空间的交易服务开放内网 gRPC。
+# 仅供未使用 Shared Chart 的部署参考。Chart 已限制同一 release 的交易访问履约，勿同时应用。
+# 手工部署时按实际环境替换命名空间及标签。
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:

@@ -1,6 +1,13 @@
 {{- $catalog := .Files.Get "catalog.yaml" | fromYaml }}
 {{- if hasKey .Values.tenantValidity "key" }}{{ fail "tenantValidity.key 只能写入运行时 Secret" }}{{ end }}
 {{- $env := default (trimSuffix "-base" .Release.Namespace) .Values.environment }}
+{{- $sharedNS := default (printf "%s-shared" $env) .Values.sharedNamespace }}
+{{- if not (kindIs "bool" .Values.subscriptionPurchase.enabled) }}{{ fail "subscriptionPurchase.enabled 必须是布尔值" }}{{ end }}
+{{- $managed := dig "enabled" false (.Values.commerce | default dict) }}
+{{- if not (kindIs "bool" $managed) }}{{ fail "commerce.enabled 必须是布尔值" }}{{ end }}
+{{- $commerce := or $managed .Values.subscriptionPurchase.enabled }}
+{{- $memberSite := dig "enabled" false (.Values.memberSite | default dict) }}
+{{- if not (kindIs "bool" $memberSite) }}{{ fail "memberSite.enabled 必须是布尔值" }}{{ end }}
 {{- $instances := deepCopy .Values.services }}
 {{- if and .Values.subscriptionPurchase.enabled (not $instances.subscription.enabled) }}{{ fail "订阅商业入口需要启用 services.subscription" }}{{ end }}
 {{- $_ := set $instances "platform-iam" .Values.platformIAM }}
@@ -181,6 +188,19 @@ spec:
         - {protocol: TCP, port: {{ $port }}}
         {{- end }}{{- end }}
     {{- end }}
+    {{- /* 按实例清单授权，普通 IAM 和平台 IAM 共用镜像，调用方不同。 */}}
+    {{- $callers := list }}
+    {{- if and $commerce $spec.commerceClients }}{{ $callers = concat $callers $spec.commerceClients }}{{ end }}
+    {{- if and $memberSite $spec.memberSiteClients }}{{ $callers = concat $callers $spec.memberSiteClients }}{{ end }}
+    {{- if $callers }}
+    - from:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: {{ $sharedNS | quote }}}
+          podSelector:
+            matchExpressions:
+              - {key: app.kubernetes.io/name, operator: In, values: {{ $callers | uniq | toJson }}}
+      ports: [{protocol: TCP, port: {{ $spec.ports.grpc }}}]
+    {{- end }}
     {{- if eq $service "subscription" }}
     {{- /* 仅开放授权的 Shared 工作负载到核验端口，命名空间和 Pod 条件必须同时成立。 */}}
     {{- $clients := list }}
@@ -191,16 +211,26 @@ spec:
     {{- if and $clients (not $validity.disabled) }}
     - from:
         - namespaceSelector:
-            matchLabels: {kubernetes.io/metadata.name: {{ default (printf "%s-shared" $env) $.Values.sharedNamespace | quote }}}
+            matchLabels: {kubernetes.io/metadata.name: {{ $sharedNS | quote }}}
           podSelector:
             matchExpressions:
               - {key: app.kubernetes.io/name, operator: In, values: {{ $clients | uniq | toJson }}}
       ports: [{protocol: TCP, port: {{ $spec.ports.grpc }}}]
     {{- end }}
     {{- if $purchase }}
+    {{- /* 额外入站规则只可授权其他端口，避免全端口规则绕过商业入口的来源限制。 */}}
+    {{- range $rule := $item.extraIngress }}
+    {{- if not $rule.ports }}{{ fail "订阅商业入口启用时，subscription.extraIngress 必须显式限定端口" }}{{ end }}
+    {{- range $p := $rule.ports }}
+    {{- $coversCommerce := and (le (int $p.port) 13011) (ge (int (default $p.port $p.endPort)) 13011) }}
+    {{- if and (eq (default "TCP" $p.protocol) "TCP") (or (not $p.port) (eq (toString $p.port) "commerce") $coversCommerce) }}
+    {{- fail "subscription.extraIngress 不得额外放行商业端口 13011" }}
+    {{- end }}
+    {{- end }}
+    {{- end }}
     - from:
         - namespaceSelector:
-            matchLabels: {kubernetes.io/metadata.name: {{ default (printf "%s-shared" $env) $.Values.sharedNamespace | quote }}}
+            matchLabels: {kubernetes.io/metadata.name: {{ $sharedNS | quote }}}
           podSelector:
             matchExpressions:
               - {key: app.kubernetes.io/name, operator: In, values: [shared-catalog, shared-trade, shared-fulfillment]}

@@ -1,0 +1,154 @@
+"""用 Helm 核对交易证书、内网地址和实际入站范围。"""
+import json
+import subprocess
+import unittest
+from pathlib import Path
+
+import yaml
+
+CHART = Path(__file__).resolve().parents[1]
+SERVICES = ("catalog", "payment", "trade", "fulfillment")
+APP = "app.kubernetes.io/name"
+INSTANCE = "app.kubernetes.io/instance"
+NS = "kubernetes.io/metadata.name"
+
+
+def render(names=SERVICES, **patch):
+    values = {
+        "gateway": {"managed": False, "namespace": "edge"},
+        "clusterDomain": "cluster.example",
+        "baseNamespace": "core",
+        "redis": {"address": "redis:6379", "db": 9},
+        "services": {name: {"enabled": True, "image": "example:test"} for name in names},
+        **patch,
+    }
+    return subprocess.run(
+        ["helm", "template", "shop", str(CHART), "-n", "sandbox-shared", "-f", "-"],
+        input=json.dumps(values), text=True, capture_output=True, check=False,
+    )
+
+
+def objects(*args, **kwargs):
+    result = render(*args, **kwargs)
+    if result.returncode:
+        raise AssertionError(result.stderr)
+    return {(x["kind"], x["metadata"]["name"]): x for x in yaml.safe_load_all(result.stdout) if x}
+
+
+def config(docs, name):
+    return yaml.safe_load(docs["ConfigMap", f"shared-{name}-config"]["data"]["config.yaml"])
+
+
+class CommerceChartTest(unittest.TestCase):
+    def test_purchase_and_regular_trade_boundary(self):
+        for purchase, commerce in ((True, False), (False, True), (False, False)):
+            with self.subTest(purchase=purchase, commerce=commerce):
+                docs = objects(subscriptionPurchase={"enabled": purchase}, commerce={"enabled": commerce})
+                self.assertEqual({name for kind, name in docs if kind == "NetworkPolicy"},
+                                 {f"shared-{name}-commerce-ingress" for name in SERVICES})
+                for name, grpc in [("catalog", 10116), ("payment", 10111), ("trade", 10117), ("fulfillment", 10118)]:
+                    policy = docs["NetworkPolicy", f"shared-{name}-commerce-ingress"]["spec"]
+                    pod = docs["Deployment", "shared-" + name]["spec"]["template"]
+                    self.assertEqual(policy["podSelector"], {"matchLabels": pod["metadata"]["labels"]})
+                    rules = []
+                    if name != "fulfillment":
+                        rules.append({
+                            "from": [{"namespaceSelector": {"matchLabels": {NS: "edge"}}}],
+                            "ports": [{"protocol": "TCP", "port": grpc + offset} for offset in (1000, 2000)],
+                        })
+                    if name != "trade":
+                        rules.append({
+                            "from": [{"podSelector": {"matchLabels": {APP: "shared-trade", INSTANCE: "shop"}}}],
+                            "ports": [{"protocol": "TCP", "port": grpc}],
+                        })
+                        self.assertIn({"name": "OIPIVOT_REQUIRE_GRPC_MTLS", "value": "true"},
+                                      pod["spec"]["containers"][0]["env"])
+                    self.assertEqual(policy["ingress"], rules)
+                    cfg = config(docs, name)
+                    self.assertEqual("base-subscription-commerce" in cfg["services"], purchase and name != "payment")
+                    self.assertEqual("base-subscription" in cfg["services"], name != "fulfillment")
+                    if purchase and name != "payment":
+                        self.assertEqual(cfg["services"]["base-subscription-commerce"],
+                                         "base-subscription.core.svc.cluster.example:13011")
+                trade = config(docs, "trade")
+                self.assertEqual(trade["services"]["shared-fulfillment"],
+                                 "shared-fulfillment.sandbox-shared.svc.cluster.example:10118")
+                self.assertEqual(trade["extra"]["commerceTLS"]["serverNames"],
+                                 {"shared-payment": "shared-payment", "shared-catalog": "shared-catalog"})
+                self.assertEqual(trade["extra"]["fulfillmentTLS"], {
+                    "caFile": "/run/service-secret/fulfillment-ca.crt",
+                    "certFile": "/run/service-secret/fulfillment-client.crt",
+                    "keyFile": "/run/service-secret/fulfillment-client.key",
+                    "serverNames": {"shared-fulfillment": "shared-fulfillment"},
+                })
+
+    def test_standalone_fulfillment_and_unmanaged_deployments(self):
+        docs = objects(["fulfillment"], commerce=None)
+        policy = docs["NetworkPolicy", "shared-fulfillment-commerce-ingress"]["spec"]
+        rule, = policy["ingress"]
+        self.assertEqual(rule["ports"], [{"protocol": "TCP", "port": 10118}])
+        self.assertEqual(rule["from"], [{"podSelector": {"matchLabels": {APP: "shared-trade", INSTANCE: "shop"}}}])
+        docs = objects(["catalog", "trade", "payment"], commerce=None)
+        self.assertFalse(any(kind == "NetworkPolicy" for kind, _ in docs))
+        self.assertNotIn("grpc", config(docs, "catalog")["server"])
+        self.assertNotIn("fulfillmentTLS", config(docs, "trade").get("extra", {}))
+
+    def test_manual_grpc_grants_only_add_one_peer_and_port(self):
+        examples = CHART.parent / "examples"
+        for target, filename, namespace, release, caller in (
+            ("payment", "payment-owner-ingress.yaml", "dev-business", "sales", "business-sales"),
+            ("fulfillment", "fulfillment-external-trade-ingress.yaml", "dev-shared", "checkout", "shared-trade"),
+        ):
+            with self.subTest(target=target):
+                docs = objects([target], commerce={"enabled": True})
+                name = "shared-" + target
+                managed = docs["NetworkPolicy", name + "-commerce-ingress"]
+                ports = docs["Service", name]["spec"]["ports"]
+                grpc, = [p["port"] for p in ports if p["name"] == "grpc"]
+                policy, = yaml.safe_load_all((examples / filename).read_text())
+                self.assertEqual(policy["kind"], "NetworkPolicy")
+                self.assertEqual(policy["metadata"]["namespace"], "dev-shared")
+                self.assertNotIn(("NetworkPolicy", policy["metadata"]["name"]), docs)
+                self.assertEqual(policy["spec"], {
+                    "podSelector": managed["spec"]["podSelector"],
+                    "policyTypes": ["Ingress"],
+                    "ingress": [{
+                        "from": [{
+                            "namespaceSelector": {"matchLabels": {NS: namespace}},
+                            "podSelector": {"matchLabels": {APP: caller, INSTANCE: release}},
+                        }],
+                        "ports": [{"protocol": "TCP", "port": grpc}],
+                    }],
+                })
+
+    def test_custom_credentials_and_dependency(self):
+        custom = {"certFile": "/cert/sender", "keyFile": "/cert/private", "caFile": "/cert/root",
+                  "serverNames": {"shared-fulfillment": "private.target"}}
+        svc = {name: {"enabled": True, "image": "example:test"} for name in SERVICES if name != "fulfillment"}
+        svc["trade"]["config"] = {"extra": {"fulfillmentTLS": custom},
+                                  "services": {"shared-fulfillment": "custom:10118"}}
+        docs = objects(services=svc, commerce={"enabled": True})
+        self.assertEqual(config(docs, "trade")["extra"]["fulfillmentTLS"], custom)
+        self.assertEqual(config(docs, "trade")["services"]["shared-fulfillment"], "custom:10118")
+        del svc["trade"]["config"]["extra"]["fulfillmentTLS"]["keyFile"]
+        result = render(services=svc, commerce={"enabled": True})
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("fulfillmentTLS", result.stderr)
+        result = render(["catalog", "payment", "trade"], commerce={"enabled": True})
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("shared-fulfillment", result.stderr)
+        result = render(commerce={"enabled": "false"})
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("commerce.enabled", result.stderr)
+
+    def test_existing_global_client_keeps_precedence_over_generated_defaults(self):
+        current = {"certFile": "/cert/client", "keyFile": "/cert/private", "caFile": "/cert/root"}
+        svc = {name: {"enabled": True, "image": "example:test"} for name in SERVICES}
+        svc["trade"]["config"] = {"grpcClientTLS": current, "extra": {"sellerScopes": []}}
+        docs = objects(services=svc, subscriptionPurchase={"enabled": True})
+        trade = config(docs, "trade")
+        self.assertEqual(trade["grpcClientTLS"], current)
+        self.assertNotIn("commerceTLS", trade["extra"])
+        self.assertNotIn("fulfillmentTLS", trade["extra"])
+        self.assertEqual(trade["extra"]["sellerScopes"], [])
+        self.assertEqual(trade["extra"]["subscriptionTLS"]["serverNames"], {"base-subscription": "base-subscription"})

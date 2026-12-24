@@ -1,0 +1,18 @@
+# 仅用于交易与履约分开安装的环境。保留 Chart 的规则，按实际部署替换两端命名空间与实例。
+# 此例允许同一命名空间 checkout 实例的交易调用 shop 实例的履约，仍须验证 shared-trade 证书。
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: shared-fulfillment-from-checkout
+  namespace: dev-shared
+spec:
+  podSelector:
+    matchLabels: {app.kubernetes.io/instance: shop, app.kubernetes.io/name: shared-fulfillment}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: dev-shared}
+          podSelector:
+            matchLabels: {app.kubernetes.io/instance: checkout, app.kubernetes.io/name: shared-trade}
+      ports: [{protocol: TCP, port: 10118}]

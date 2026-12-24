@@ -1,0 +1,18 @@
+# 仅为支付 Secret 的 extra.owners 中已有授权的调用方手工追加，保留原网关和交易规则。
+# 替换两端命名空间、实例与来源服务名。该调用方仍需通过 mTLS 和业务授权。
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: shared-payment-from-business-sales
+  namespace: dev-shared
+spec:
+  podSelector:
+    matchLabels: {app.kubernetes.io/instance: shop, app.kubernetes.io/name: shared-payment}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: dev-business}
+          podSelector:
+            matchLabels: {app.kubernetes.io/instance: sales, app.kubernetes.io/name: business-sales}
+      ports: [{protocol: TCP, port: 10111}]

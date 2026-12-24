@@ -1,0 +1,14 @@
+# 每个成员站单独安装。替换镜像摘要、完整域名、原始租户 ID 和实际渠道。
+hosts: [acme-m.dev.example.com]
+mode: nginx
+nginx:
+  image: registry.example.com/team/web-member-web:example
+  # 公开配置可选。租户、渠道、站点域名、后缀和同源 /api 由 Chart 生成。
+  # env:
+  #   tenantValidity: header
+  #   extensions:
+  #     catalogShops: [{shopID: "example", label: 服务中心}]
+memberSite:
+  enabled: true
+  tenantID: "acme"
+  realm: default

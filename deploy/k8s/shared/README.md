@@ -57,28 +57,92 @@ JWT 模式将 `verifier.pem` 放入各调用服务已有的运行 Secret，Chart
 
 AI 需使用支持双监听器的镜像和同环境的 shared-member。公共模型配置放在 shared-ai-runtime Secret 的 config.yaml 下的 `extra.publicModels`，不要写进 ConfigMap。员工卡片默认指向内网 Manage。成员卡片使用托管网关的 `portalHost`，未配置时指向内网 Portal。使用其他网关时分别设置 `services.ai.config.extra.publicBaseURL` 和 `memberBaseURL`。
 
+## 独立成员站
+
+在 [Base](../base/README.md#独立站点与成员服务入站) 启用 `memberSite.enabled`，核对 `sharedNamespace` 和已授权的服务。Shared 使用现有 `services.frontend.config.extra.siteDomainSuffix`，填入小写 DNS 后缀，省略协议、端口和租户标签。以下片段叠加到已配置本环境镜像、数据库、Redis 和 Secret 的 values。
+
+```yaml
+services:
+  frontend:
+    enabled: true
+    config:
+      extra:
+        siteDomainSuffix: dev.example.com
+  member:
+    enabled: true
+```
+
+Chart 向 `shared-frontend` 注入 `base-tenant.<baseNamespace>.svc.<clusterDomain>:10017`，通过当前 Shared 命名空间的 `shared-member:10114` 核验成员会话。独立部署时可在 `services.frontend.config.services` 覆盖这两个地址。保留原有 `extra.domains`、读取权限和服务地址。运行 Secret 后加载，检查其中是否存在冲突的后缀或连接配置。成员密钥、数据库凭据、`extra.authCodeToken`、mTLS 私钥均通过各服务的 Secret 配置，证书使用挂载文件。双向认证需与对应服务端同时配置。
+
+独立站由 [Web Chart](../web/README.md) 逐站绑定精确域名、渠道和租户，保留原始 Host，不需要改动统一入口的 `gateway.portalHost`。首次访问默认域名时，`shared-frontend` 调用 `ResolveMyTenantRealm`，确认租户和渠道有效后会[初始化并发布站点](../../../backend/shared/frontend/README.md#成员站点与域名)。自有域名须另行核实与绑定。启用后缀后，已有域名绑定同样会校验渠道，升级前核对现有入口传入的渠道。
+
+**按业务准备上游**　成员入口涉及下列 13 个服务。所有启用项均需独立数据库和运行凭据、员工 Manage 鉴权所用的业务 IAM、审计和 10011 有效期校验。核对 Base 侧的 `allowedIssuers`、实际部署的 [gRPC 依赖](catalog.yaml) 与网络规则。默认拒绝网络的集群还需允许网关访问各自的 Portal 端口，允许调用方到成员 10114。选配业务须单独启用并合并所需 `extraIngress`、成员核验授权和业务配置，Web 不会自动开通它们。
+
+| 服务 | 额外安装条件 |
+| --- | --- |
+| frontend、member | Base 的成员站规则覆盖基本依赖。前端服务签发私有媒体时另配 base-static 和文件前缀，通行证绑定另配 base-user。员工站与成员站分别核对身份来源 |
+| catalog、trade | [交易入站策略](#交易入站策略)、目录和交易完整链路。成员访问限本站商品及本人订单，不接入订阅购买与支付财务接口 |
+| calendar、task、approval | 需要租户目录。任务和审批另需 IM 和工作流，审批还需静态服务。按业务配置来源及成员校验授权 |
+| operations、project、assessment、studio | 需要租户目录、静态服务、审批与 AI。运营和工作室另需统计，工作室还需知识库，项目还需任务、IM 和评论 |
+| content、elearning | 需要统计和评论。内容另需用户服务，课程另需租户目录、审批、媒体配置和独立票据密钥 |
+
+用独立测试租户验证首访、成员登录、切换身份、匿名与已登录的内容可见范围，并复测统一入口。错域名、错渠道、跨站令牌和员工管理路径应被拒绝。到期时单独核对员工续订入口与成员站受限提示。
+
 ## 商品目录部署
 
-启用 `services.catalog` 前指定目录镜像，使用受控账号在独立 MySQL 库建表并检查 `utf8mb4_0900_bin` 排序规则。运行账号仅授权本库 SELECT、INSERT、UPDATE，保留 `data.noCreateSchema: true`。在 `shared-catalog-runtime` 的 `config.yaml` 配置数据库、审计和[经营范围](../../docker/base/README.md#商品目录)。经营清单变更后更新全部副本。按[目录入站策略](../examples/catalog-ingress.yaml)限定网关和交易来源。将 [Base 入口示例](../examples/catalog-base-values.yaml) 中的 IAM、租户、审计授权追加到现有列表，避免 Helm 覆盖原授权。成员服务另放行本环境目录 Pod 到 10114 的会话核验。
+启用 `services.catalog` 前指定目录镜像，使用受控账号在独立 MySQL 库建表并检查 `utf8mb4_0900_bin` 排序规则。运行账号仅授权本库 SELECT、INSERT、UPDATE，保留 `data.noCreateSchema: true`。在 `shared-catalog-runtime` 的 `config.yaml` 配置数据库、审计和[经营范围](../../docker/base/README.md#商品目录)。经营清单变更后更新全部副本。未使用[交易入站策略](#交易入站策略)时，按[目录入站示例](../examples/catalog-ingress.yaml)限定网关和交易来源。未开启 Base 交易入站时，按 [Base 入口示例](../examples/catalog-base-values.yaml) 将 IAM、租户、审计授权追加到现有列表，避免 Helm 覆盖原授权。成员服务另放行本环境目录 Pod 到 10114 的会话核验。
 
-托管网关只在指定 `services.catalog.memberSite: {tenantID: "10000", realm: default}` 后开放目录成员路径。将示例改为 `gateway.portalHost` 对应的唯一站点，网关覆盖客户端提交的租户和渠道。多个成员站需分域部署外部网关并逐站固定租户和渠道，关闭托管的目录成员路由。IAM 仅授予员工 HTTP 对应的操作。
+Shared 统一网关只在指定 `services.catalog.memberSite: {tenantID: "10000", realm: default}` 后开放目录成员路径。将示例改为 `gateway.portalHost` 对应的唯一站点，网关覆盖客户端提交的租户和渠道。独立成员站在各自 Web release 固定租户和渠道，避免与统一域名重复绑定。IAM 仅授予员工 HTTP 对应的操作。
 
-启用内部核价时将目录服务证书、私钥、客户端 CA 放入本服务 Secret，在 `server.grpc.mtls` 下分别指定 `certFile`、`keyFile` 和 `clientCAFile` 到 `/run/service-secret/` 下的相应文件。未配置时只注册探针。核价只授权工作负载 `shared-trade`，禁止通过公网网关转发。
+启用内部核价时将目录服务证书、私钥、客户端 CA 放入本服务 Secret。托管交易时 Chart 在 `server.grpc.mtls` 下默认引用 `/run/service-secret/` 下的 `service.crt`、`service.key`、`ca.crt`，强制开启 mTLS。单独部署目录时可自行指定 `certFile`、`keyFile` 和 `clientCAFile`，未配置时只注册探针。核价只授权工作负载 `shared-trade`，禁止通过公网网关转发。
+
+## 交易入站策略
+
+设置 `commerce.enabled: true`、启用订阅购买、或在同一 release 中同时启用交易与履约，均会为已启用的交易相关服务生成下表策略和证书文件引用。独立部署履约也始终生成履约策略。其他服务和独立部署的非托管目录、交易、支付沿用各自原配置。集群 CNI 必须支持 NetworkPolicy。
+
+| 目标 | 来自 `gateway.namespace` 的 TCP 端口 | 来自同一命名空间、同一 release 的 `shared-trade` |
+| --- | --- | --- |
+| shared-catalog | 11116、12116 | 10116 核价 |
+| shared-payment | 11111、12111 | 10111 支付 |
+| shared-trade | 11117、12117 | 无。10117 只供探测 |
+| shared-fulfillment | 无 | 10118 派单、履约查证 |
+
+按实际网关所在命名空间配置 `gateway.namespace`，外部管理路由时也需要此值。网络策略只限制监听端口，域名、签名回调和员工、成员路径仍由网关控制。交易的目录、支付、履约依赖需随 release 启用，已有外置服务在 `services.trade.config.services` 显式填写对应服务的地址。外置服务须单独限制来源和验证调用方证书。
+
+在 [Base 交易入站](../base/README.md#交易服务入站)配置 `commerce.enabled` 或 `subscriptionPurchase.enabled`，由 Chart 按各自依赖放行审计、租户和两套 IAM。目录、支付、交易的 10011 核验权限仍取决于 Base 的 `allowedIssuers`。履约仅需要审计和按需启用的订阅商业入口。若设置出站隔离，另按[服务清单](catalog.yaml)放行成员、Temporal 等依赖。
+
+**核对现有调用方**　启用上表策略前，检查两类需要额外授权的部署。以下独立策略由环境按需维护，Chart 不会自动安装。
+
+- 支付还向其他业务提供 gRPC 时，逐个核对支付运行 Secret 中的 `extra.owners` 和客户端证书。按[支付业务来源示例](../examples/payment-owner-ingress.yaml)仅向已授权的调用方开放 TCP 10111。示例中的 `business-sales` 来自[支付配置示例](../../../backend/shared/payment/configs/examples/zz-deployment.yaml.example)。
+- 交易与下游分属不同 release 时，即使同一命名空间也须另行授权。单独安装的履约可按[独立交易来源示例](../examples/fulfillment-external-trade-ingress.yaml)允许指定的交易实例访问 TCP 10118。若目录或支付也分开安装，分别复制该示例，更换策略名、目标命名空间和目标实例，并将目标服务及端口成对改为 `shared-catalog` 与 10116 或 `shared-payment` 与 10111。交易仍须持有 `shared-trade` 工作负载证书。
+
+拆分部署时，同一网关的 Shared 路由只交给一个 release 同步。其他 release 设置 `gateway.managed: false`，避免同名 `shared-routes` 资源冲突或不同 release 相互清理路由。独立履约无需 HTTP 路由。外部维护的支付回调或业务入口仍须单独核对域名、路径、来源和回调地址。
+
+逐项替换来源和目标的命名空间、实例与服务标签。来源的两个选择器须在同一个 `from` 条目中。已有入站隔离时，先追加所需规则并验证调用，再升级。此前没有隔离时，首条选中该 Pod 的策略会同时限制其他入站流量。先在一份临时策略中合并上表所需来源和全部例外，核实允许范围后再启用隔离。待 Chart 和独立策略都已生效，验证网关、交易和既有调用方能访问，其他来源被拒绝，再移除临时策略。停用调用方时同步撤下独立策略与业务授权。
+
+**从手工策略升级**　先备份原规则，比较 `helm template` 与集群中所有命中相同 Pod 的策略。Shared 新规则命名为 `shared-<服务>-commerce-ingress`，Base 直接扩展现有审计、IAM 和租户服务的策略。保留原策略完成升级，无需强行接管同名对象。若原有来源更窄，先将差异纳入部署计划，避免叠加规则扩大访问。确认新规则已生效并验证派单、查证、审计及拒绝越权访问后，逐项撤下已被替代的手工策略，包括旧 `shared-fulfillment` 与 `base-audit-fulfillment`。NetworkPolicy 按允许集合并集生效，仍保留的宽泛策略会抵消新限制。回退到旧 Chart 前先恢复原策略，避免隔离空窗。
 
 ## 履约与交易联动
 
 1. 为每个项目准备独立的履约库，使用 `utf8mb4_0900_bin` 和 UTC 时间。先用受控初始化账号建表，运行账号仅能访问履约库，保留 `data.noCreateSchema: true`。在 `shared-fulfillment-runtime` Secret 的 `config.yaml` 配置数据库、服务密钥和审计。向同一 Secret 放入服务证书 `service.crt`、私钥 `service.key` 和用于验证交易客户端的 `ca.crt`。服务证书 DNS 名需与交易端配置的 SNI 一致。
-2. 按[履约入站示例](../examples/fulfillment-ingress.yaml)限制同命名空间的交易 Pod 访问 10118。将[审计入站示例](../examples/fulfillment-base-values.yaml)追加到 Base 的 `services.audit.extraIngress`，同步改为实际 Shared 命名空间。启用 `services.fulfillment.enabled` 并指定 `services.fulfillment.image`。Chart 使用 gRPC 端口的 TCP 探针。探针就绪后，仍须用交易服务的证书实际验证派单和查证。
-3. 更新 `shared-trade-runtime`。在 `config.yaml` 内合并下列片段，保留已有的 `extra.commerceTLS` 和经营清单。证书、私钥和 CA 放在交易自己的 Secret 中，客户端证书的 SPIFFE 服务身份必须是 `shared-trade`。Chart 自动注入同环境的 `services.shared-fulfillment` 地址。交易员工与成员 HTTP 入口继续按项目核验租户有效期。
+2. 核对 [Base 交易入站](../base/README.md#交易服务入站)的 `sharedNamespace`。在 Shared 启用 `services.fulfillment.enabled` 并指定 `services.fulfillment.image`。TCP 探针就绪后，仍须用交易服务的证书实际验证派单和查证。仅手工部署时参考[履约入站](../examples/fulfillment-ingress.yaml)和[审计入站](../examples/fulfillment-base-values.yaml)。
+3. 更新 `shared-trade-runtime`，保留原经营清单。交易客户端证书的 SPIFFE 服务身份必须是 `shared-trade`。托管交易时 Chart 自动注入下列默认引用，文件放入交易自己的 Secret。可在 `services.trade.config.extra` 覆盖完整证书组，每组须同时提供证书、私钥和 CA 路径。已有 `services.trade.config.grpcClientTLS` 时，未显式配置的组沿用该全局客户端。仅在运行 Secret 中配置了全局证书的旧部署，升级前须把非敏感文件引用写入上述 values，或在 Secret 中显式指定专用组。证书内容、私钥和经营清单不得写入 Helm values。
 
 ```yaml
 extra:
+  commerceTLS:
+    certFile: /run/service-secret/service.crt
+    keyFile: /run/service-secret/service.key
+    caFile: /run/service-secret/ca.crt
+    serverNames: {shared-catalog: shared-catalog, shared-payment: shared-payment}
   fulfillmentTLS:
     certFile: /run/service-secret/fulfillment-client.crt
     keyFile: /run/service-secret/fulfillment-client.key
     caFile: /run/service-secret/fulfillment-ca.crt
     serverNames: {shared-fulfillment: shared-fulfillment}
 ```
+
+升级前对照服务端证书的 DNS 名核对上面两组 `serverNames`。[gRPC 客户端](../../../backend/api/rpcclient/client.go)优先使用逐服务名称，其次才取 `serverName`。旧 Secret 若只指定 `serverName` 或依赖连接地址，须确认合并后的短名与证书相符。使用完整域名签发的证书，应逐个填写实际证书名，并在切流前验证核价、支付查询与履约查证。
 
 首次启用独立履约前，停止旧交易入口和后台 Worker，使用独立新库。先部署履约并验证工作负载身份，再成组切换交易服务、Worker 和前端。禁止新旧交易写入方混跑，不迁移历史数据。换证后重启对应工作负载。停用前先停止新接单并核对在途派单、交付与售后命令，保留两端业务库及回执。
 
@@ -93,7 +157,7 @@ subscriptionPurchase:
   # address: base-subscription.dev-base.svc.cluster.local:13011
 ```
 
-开关只给已启用的目录、交易和履约注入 `services.base-subscription-commerce` 与 `extra.subscriptionTLS`，不修改期限核验的 `subscriptionAddress`。目录同时要求交易入口开启 mTLS，默认读取本服务 Secret 中的 `service.crt`、`service.key`、`ca.crt`，保留原有专用证书路径时须在运行配置覆盖。支付仍无订阅商业权限。若配置出站网络策略，应允许三个客户端连接对应 Base 命名空间的订阅端口 13011。按实际证书查证选品、预览和交付权限，确认各调用方不能越权执行其他操作。
+此开关同时启用上述交易入站与 mTLS 配置，仅给已启用的目录、交易和履约注入 `services.base-subscription-commerce` 与 `extra.subscriptionTLS`，不修改期限核验的 `subscriptionAddress`。目录同时要求交易入口开启 mTLS，默认读取本服务 Secret 中的 `service.crt`、`service.key`、`ca.crt`，保留原有专用证书路径时须在运行配置覆盖。支付仍无订阅商业权限。若配置出站网络策略，应允许三个客户端连接对应 Base 命名空间的订阅端口 13011。按实际证书查证选品、预览和交付权限，确认各调用方不能越权执行其他操作。
 
 ## 支付部署
 

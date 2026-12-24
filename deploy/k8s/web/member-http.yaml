@@ -1,0 +1,44 @@
+# 成员站只开放这些服务。默认复用 Shared 的 portal.paths，未列入 get 的操作均为 POST。
+# 以 Docker 的成员站和 HTTP 绑定为准，禁止用所有 Portal 作为兜底（支付 Portal 属于员工）。
+frontend:
+  get: [public/app/byDomain, public/dictionary/options, public/object/content, public/view/content, public/view/entityContent]
+approval: {}
+assessment:
+  get: [assignment/accessible/detail]
+calendar: {}
+catalog: {}
+elearning: {}
+operations:
+  get:
+    - activity/accessible/detail
+    - activityCheckin/my/detail
+    - activityRegistration/my/detail
+    - announcement/accessible/detail
+    - collection/accessible/detail
+    - collectionSubmission/my/detail
+    - opportunity/accessible/detail
+project: {}
+studio:
+  get: [resource/accessible/detail, studio/accessible/detail]
+task: {}
+trade: {}
+
+# 这两个服务的统一入口按前缀转发，独立站只允许成员 Web 使用的操作。
+member:
+  paths: [id/create, password/key, login/password, my/logout]
+content:
+  get: [article/getCache]
+  paths:
+    - article/getCache
+    - article/list
+    - article/my/favorite/add
+    - article/my/favorite/batchHas
+    - article/my/favorite/del
+    - article/my/favorite/has
+    - article/my/favorite/list
+    - article/my/like/add
+    - article/my/like/batchHas
+    - article/my/like/del
+    - article/my/like/has
+    - article/my/like/list
+    - article/my/interaction/batchGet

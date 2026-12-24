@@ -8,6 +8,8 @@ artifact:
   infrastructure: [mysql, redis, temporal, objectStore]
 audit:
   tenantValidity: true
+  memberSiteClients: [shared-frontend, shared-member]
+  commerceClients: [shared-catalog, shared-trade, shared-payment, shared-fulfillment]
   ports: {grpc: 10012, manage: 11012, portal: 12012}
   requires: []
   infrastructure: [mysql, collector]
@@ -26,6 +28,8 @@ device:
   infrastructure: [mysql, redis, objectStore]
 iam:
   tenantValidity: true
+  memberSiteClients: [shared-frontend, shared-member]
+  commerceClients: [shared-catalog, shared-trade, shared-payment]
   ports: {grpc: 10006, manage: 11006, portal: 12006}
   requires: [platform-iam, safe]
   infrastructure: [mysql, redis]
@@ -54,6 +58,7 @@ rtc:
   requires: [audit]
   infrastructure: [mysql]
 safe:
+  memberSiteClients: [shared-member]
   ports: {grpc: 10003, manage: 11003}
   requires: [audit]
   infrastructure: [mysql, redis]
@@ -64,6 +69,7 @@ stat:
   infrastructure: [mysql, redis, temporal, search]
 static:
   tenantValidity: true
+  memberSiteClients: [shared-member]
   ports: {grpc: 10004, manage: 11004, portal: 12004}
   requires: [audit, artifact]
   infrastructure: [mysql, redis, temporal, objectStore]
@@ -72,6 +78,8 @@ subscription:
   requires: [audit, tenant]
   infrastructure: [mysql]
 tenant:
+  memberSiteClients: [shared-frontend]
+  commerceClients: [shared-catalog, shared-trade, shared-payment]
   ports: {grpc: 10017, manage: 11017, portal: 12017}
   requires: [audit, user]
   infrastructure: [mysql, redis]
@@ -81,6 +89,7 @@ user:
   infrastructure: [mysql, redis]
 wechat:
   tenantValidity: true
+  memberSiteClients: [shared-member]
   ports: {grpc: 10001, manage: 11001, portal: 12001}
   requires: [audit, user, safe]
   infrastructure: [mysql, redis]
@@ -89,6 +98,7 @@ workflow:
   requires: [audit]
   infrastructure: [mysql, redis, temporal]
 platform-iam:
+  commerceClients: [shared-payment]
   ports: {grpc: 10006, manage: 11006, portal: 12006}
   requires: [audit, tenant, user, safe]
   infrastructure: [mysql, redis]

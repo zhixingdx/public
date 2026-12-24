@@ -1,0 +1,213 @@
+"""独立员工站从实际 Helm 渲染结果核对镜像目录、站点隔离和后端 HTTP 契约。"""
+import json
+import re
+import shutil
+import subprocess
+import tempfile
+import unittest
+from contextlib import contextmanager
+from pathlib import Path
+
+import yaml
+
+CHART = Path(__file__).resolve().parents[1]
+K8S = CHART.parent
+API = K8S.parents[1] / "backend/api"
+HOST = "acme-t.dev.example.com"
+STAFF = {"enabled": True, "tenantID": "acme", "realm": "default"}
+SELLER = dict(STAFF, seller=True, finance=True, passwordChange=True)
+
+
+def render(site=STAFF, name="web-acme", chart=CHART, namespace="test-web", **patch):
+    values = {
+        "hosts": [HOST], "nginx": {"image": "example:test", "env": {"language": "zh"}},
+        "clusterDomain": "cluster.example", "staffSite": site, **patch,
+    }
+    return subprocess.run(
+        ["helm", "template", name, str(chart), "--is-upgrade", "-n", namespace, "-f", "-"],
+        input=json.dumps(values), text=True, capture_output=True, check=False,
+    )
+
+
+def objects(*args, **kwargs):
+    result = render(*args, **kwargs)
+    if result.returncode:
+        raise AssertionError(result.stderr)
+    return {o["metadata"]["name"]: o for o in yaml.safe_load_all(result.stdout) if o}
+
+
+def plans(site=STAFF, name="web-acme", **kwargs):
+    data = objects(site, name=name, **kwargs)[name + "-routes"]["data"]
+    return [json.loads(data[action + ".json"])["rules"] for action in ("apply", "remove")]
+
+
+def paths(rules):
+    return {path for r in rules if r["enabled"] for path in r.get("value", {}).get("uris", [])}
+
+
+@contextmanager
+def upgrade_chart():
+    # 离线模板没有 Kubernetes lookup。仅在临时 Chart 中把查询结果替换为上次发布的真实规则。
+    with tempfile.TemporaryDirectory() as tmp:
+        chart = Path(tmp) / "web"
+        shutil.copytree(CHART, chart)
+        tpl = chart / "templates/_site.tpl"
+        content, count = re.subn(r"lookup .*? -}}", ".Values.oldRoutes -}}", tpl.read_text())
+        if count != 1:
+            raise AssertionError("请核对旧站点查询入口")
+        tpl.write_text(content)
+        yield chart
+
+
+class StaffSiteTest(unittest.TestCase):
+    def test_roots_and_default_release(self):
+        ordinary = objects(None)
+        staff = objects()
+        for docs, root in [(ordinary, "/usr/share/nginx/html"), (staff, "/usr/share/nginx/html-tenant")]:
+            self.assertIn("root " + root + ";", docs["web-acme-nginx"]["data"]["nginx.conf"])
+            pod = docs["web-acme"]["spec"]["template"]["spec"]
+            mounts = pod["containers"][0]["volumeMounts"]
+            self.assertIn(root + "/env.json", [m["mountPath"] for m in mounts])
+        self.assertEqual(len(plans({})[0]), 1)
+        apply, remove = plans(None, mode="s3", s3={"originHost": "bucket.example.com", "prefix": "build"})
+        self.assertEqual((len(apply), len(remove), apply[0]["template"]), (1, 1, "web-s3"))
+        self.assertNotIn("value", apply[0])
+
+    def test_exact_methods_services_and_headers(self):
+        rules, remove = plans(SELLER)
+        self.assertEqual(len(rules), 9)
+        self.assertEqual([r["id"] for r in rules], [r["id"] for r in remove])
+        self.assertFalse(any(r["enabled"] for r in remove))
+        self.assertEqual(len(paths(rules)), 55)
+        for rule in rules:
+            value = rule["value"]
+            self.assertIn(["scheme", "==", "https"], value["vars"])
+            if rule.get("template") == "web":
+                self.assertIn("?!api", value["vars"][0][2])
+                self.assertEqual(rule["parameters"]["hosts"], [HOST])
+                continue
+            self.assertEqual(value["hosts"], [HOST])
+            plugins = value["plugins"]
+            lua = plugins["serverless-pre-function"]["functions"][0]
+            self.assertIn("if err then return ngx.exit(400)", lua)
+            self.assertLess(lua.index("clear_header"), lua.index("set_header"))
+            self.assertIn('set_header("X-Md-Global-Tenantid", "acme")', lua)
+            self.assertIn('set_header("X-Md-Global-Realm", "default")', lua)
+            self.assertNotIn('["cookie"]', lua)
+            self.assertEqual(plugins["response-rewrite"]["headers"]["remove"], ["Set-Cookie"])
+            self.assertEqual(value["upstream"]["retries"], 0)
+            _, _, tier, service, listener, _ = value["uris"][0].split("/", 5)
+            spec = yaml.safe_load((K8S / tier / "catalog.yaml").read_text())[service]
+            self.assertEqual(listener, spec.get("employeeListener", "portal"))
+            self.assertEqual(value["upstream"]["nodes"], [{
+                "host": f"{tier}-{service}.test-{tier}.svc.cluster.example",
+                "port": spec["ports"][listener], "weight": 1,
+            }])
+            proto = "\n".join(p.read_text() for p in (API / tier / service).rglob("*.proto"))
+            method, = value["methods"]
+            declared = set(re.findall(r'\b' + method.lower() + r'\s*:\s*"([^"]+)"', proto))
+            for uri in value["uris"]:
+                self.assertTrue(uri.startswith(f"/api/{tier}/{service}/{listener}/"))
+                self.assertIn(uri, declared)
+
+    def test_roles_and_removal(self):
+        buyer, remove = plans()
+        seller, _ = plans(dict(STAFF, seller=True))
+        finance, _ = plans(dict(STAFF, finance=True))
+        full, cleanup = plans(SELLER)
+        self.assertEqual(cleanup, remove)
+        self.assertEqual([r["id"] for r in buyer], [r["id"] for r in full])
+        self.assertEqual(sum(r["enabled"] for r in buyer), 7)
+        shared = yaml.safe_load((K8S / "shared/http-routes.yaml").read_text())
+        trade = "/api/shared/trade/manage/"
+        subscription = {trade + p for p in shared["trade"]["manage"]["paths"] if p.startswith("subscription/")}
+        self.assertEqual({p for p in paths(buyer) if "/shared/" in p},
+                         {p for p in subscription if "/seller/" not in p})
+        self.assertIn("/api/base/subscription/portal/term/resourcePacks", paths(buyer))
+        self.assertIn("/api/base/subscription/portal/term/current", paths(buyer))
+        self.assertTrue(subscription <= paths(seller))
+        self.assertNotIn(trade + "seller/gate/set", paths(seller))
+        self.assertFalse(any("/payment/portal/" in p for p in paths(seller)))
+        self.assertEqual(paths(finance) - paths(buyer), {
+            "/api/shared/payment/portal/trade/" + p for p in ("payments/list", "refunds/list", "refunds/review")
+        })
+        self.assertEqual(paths(full) - (paths(seller) | paths(finance)), {"/api/base/iam/portal/password/change"})
+
+    def test_staff_login_boundary(self):
+        basic = paths(plans()[0])
+        oauth = paths(plans(dict(STAFF, thirdPartyLogin=True))[0])
+        self.assertEqual(oauth - basic, {
+            "/api/base/iam/portal/oauth/third/authorize", "/api/base/iam/portal/oauth/third/loginByCode",
+        })
+        nginx = objects()["web-acme-nginx"]["data"]["nginx.conf"]
+        self.assertIn("Referrer-Policy no-referrer", nginx)
+        self.assertIn("access_log /dev/stdout site;", nginx)
+        self.assertNotRegex(nginx, r"\$(?:request|args|http_referer)\b")
+        for key in ("tenantID", "realm", "apiBaseURL"):
+            result = render(nginx={"image": "employee:test", "env": {key: "other"}})
+            self.assertIn("与员工站绑定冲突", result.stderr)
+
+    def test_gateway_logs_only_normalized_paths(self):
+        # 检查上游 Chart 实际生成的 APISIX 配置，避免日志字段放错 values 层级后被忽略。
+        config = subprocess.check_output([
+            "helm", "template", "gateway", str(K8S / "gateway"), "-n", "gateway",
+            "--show-only", "charts/apisix/templates/configmap.yaml",
+        ], text=True)
+        nginx = yaml.safe_load(yaml.safe_load(config)["data"]["config.yaml"])["nginx_config"]
+        fields = set(re.findall(r"\$([a-z_]+)", nginx["http"]["access_log_format"]))
+        self.assertTrue({"request_method", "uri", "status"} <= fields)
+        self.assertTrue(fields <= {
+            "remote_addr", "time_local", "host", "request_method", "uri", "server_protocol",
+            "status", "body_bytes_sent", "request_time", "upstream_addr", "upstream_status", "upstream_response_time",
+        })
+
+    def test_site_binding_and_rule_ids(self):
+        for tenant in ("Ab_1", "id-test", "office.a"):
+            host = "id-" + tenant.encode().hex() + "-t.example.com"
+            rules, _ = plans(dict(STAFF, tenantID=tenant), "a" * 32, hosts=[host])
+            ids = {r["id"] for r in rules}
+            self.assertEqual(len(ids), 9)
+            self.assertTrue(all(len(i) <= 32 for i in ids))
+        for patch in ({"enabled": False}, {"tenantID": "0"}, {"tenantID": 123}, {"realm": "bad\nrealm"},
+                      {"seller": "false"}, {"finance": 1}, {"routePrefix": "-aa"}, {"routePrefix": "a" * 10}):
+            with self.subTest(patch=patch):
+                self.assertNotEqual(render(dict(STAFF, **patch)).returncode, 0)
+        for patch in ({"namespace": "other"}, {"hosts": ["*.example.com"]}, {"hosts": ["acme-m.example.com"]},
+                      {"hosts": [HOST, HOST]}, {"hosts": ["other-t.example.com"]},
+                      {"mode": "s3", "s3": {"originHost": "bucket.example.com", "prefix": "web"}}):
+            self.assertNotEqual(render(**patch).returncode, 0)
+
+    def test_upgrade_preserves_existing_site(self):
+        with upgrade_chart() as chart:
+            old = objects()["web-acme-routes"]
+            self.assertEqual(render(STAFF, chart=chart, oldRoutes=old).returncode, 0)
+            self.assertIn("保留原员工站", render(None, chart=chart, oldRoutes=old).stderr)
+            self.assertIn("保留原域名", render(STAFF, chart=chart, oldRoutes=old, hosts=["acme-t.test.org"]).stderr)
+            ordinary = objects(None)["web-acme-routes"]
+            self.assertEqual(render(None, chart=chart, oldRoutes=ordinary).returncode, 0)
+            self.assertIn("普通站", render(STAFF, chart=chart, oldRoutes=ordinary).stderr)
+            self.assertNotEqual(render(dict(STAFF, routePrefix="other")).returncode, 0)
+
+    def test_adopt_only_existing_rule_ids(self):
+        # 手工买方站只保存生效组。接管时不能碰其他站点同前缀的目录或财务路由。
+        old = objects()["web-acme-routes"]
+        groups = sorted(yaml.safe_load((CHART / "staff-http.yaml").read_text()))
+        active, cleanup = plans()
+        self.assertEqual(len(groups), len(active) - 1)
+        ids = {r["id"]: "prior-" + groups[i] for i, r in enumerate(active[1:]) if r["enabled"]}
+        for key, rows in (("apply.json", active), ("remove.json", cleanup)):
+            subset = [rows[0], *(dict(r, id=ids[r["id"]]) for r in rows[1:] if r["id"] in ids)]
+            old["data"][key] = json.dumps({"rules": subset})
+        with upgrade_chart() as chart:
+            applied, removed = plans(STAFF, chart=chart, oldRoutes=old)
+            self.assertEqual({r["id"] for r in applied[1:] if r["enabled"]}, set(ids.values()))
+            self.assertEqual({r["id"] for r in removed if r["id"].startswith("prior-")}, set(ids.values()))
+            self.assertIn("旧修订无法回收", render(SELLER, chart=chart, oldRoutes=old).stderr)
+            adopted = objects(STAFF, chart=chart, oldRoutes=old)["web-acme-routes"]
+            self.assertEqual(render(SELLER, chart=chart, oldRoutes=adopted).returncode, 0)
+            old["data"]["remove.json"] = json.dumps({"rules": cleanup})
+            self.assertIn("回收清单不完整", render(STAFF, chart=chart, oldRoutes=old).stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

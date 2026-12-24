@@ -1,0 +1,13 @@
+# 独立员工站。每个站点单独维护一份，镜像替换为双入口构建的实际摘要。
+hosts: [acme-t.dev.example.com]
+mode: nginx
+nginx:
+  image: registry.example.com/team/web-tenant-web:example
+staffSite:
+  enabled: true
+  tenantID: "acme"
+  realm: default
+  # 官方店按岗位按需开放，IAM 仍须单独授权。
+  seller: false
+  finance: false
+  passwordChange: false

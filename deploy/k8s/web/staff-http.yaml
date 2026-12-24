@@ -1,0 +1,66 @@
+# 仅独立员工站。按站点用途合并同一上游、同一方法的精确路径。
+base-tenant-get:
+  port: 12017
+  paths: [site/current, tenant/info, realm/current]
+base-iam-get:
+  port: 12006
+  paths: [captcha/image, oauth/third/providers, staff/info, my/menu]
+base-iam-post:
+  port: 12006
+  paths: [id/create, password/key, login, logout]
+  passwordChange: [password/change]
+  thirdPartyLogin: [oauth/third/authorize, oauth/third/loginByCode]
+base-subscription-get:
+  port: 12011
+  paths: [term/current]
+base-subscription-post:
+  port: 12011
+  paths: [term/resourcePacks]
+shared-trade-post:
+  port: 11117
+  paths:
+    - subscription/confirm
+    - subscription/offers/list
+    - subscription/order/cancel
+    - subscription/order/detail
+    - subscription/order/list
+    - subscription/payment/detail
+    - subscription/payment/resume
+    - subscription/payment/start
+    - subscription/quote
+    - subscription/quote/detail
+    - subscription/refund/confirm
+    - subscription/refund/detail
+    - subscription/refund/preview
+    - subscription/refund/request
+    - subscription/refund/withdraw
+  seller:
+    - seller/afterSale/detail
+    - seller/afterSale/list
+    - seller/gate/detail
+    - seller/order/detail
+    - seller/order/list
+    - subscription/seller/exception
+    - subscription/seller/preview
+    - subscription/seller/record
+    - subscription/seller/review
+shared-catalog-post:
+  port: 11116
+  seller:
+    - category/list
+    - listing/detail
+    - listing/enable
+    - listing/list
+    - listing/price/list
+    - listing/price/replace
+    - listing/save
+    - product/list
+    - product/publish
+    - product/version/detail
+    - product/version/list
+    - shop/list
+    - subscription/draft/save
+    - subscription/plan/list
+shared-payment-post:
+  port: 12111
+  finance: [trade/payments/list, trade/refunds/list, trade/refunds/review]

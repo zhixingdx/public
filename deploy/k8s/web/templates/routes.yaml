@@ -7,7 +7,10 @@
 {{- range $hosts }}
 {{- if not (regexMatch "^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$" .) }}{{ fail (printf "无效的站点域名 %q" .) }}{{ end }}
 {{- end }}
-{{- $remove := dict "id" $name "resource" "routes" "enabled" false }}
+{{- include "web.validateSites" . }}
+{{- $staff := (.Values.staffSite | default dict).enabled }}
+{{- $member := (.Values.memberSite | default dict).enabled }}
+{{- $previous := include "web.previousRules" . | fromJson }}
 {{- $params := dict "hosts" $hosts }}
 {{- $rule := dict "id" $name "enabled" true "parameters" $params }}
 {{- if eq .Values.mode "s3" }}
@@ -22,14 +25,34 @@
 {{- $_ := set $params "service" $name }}
 {{- $_ := set $params "port" 8080 }}
 {{- $_ := set $rule "value" (dict "methods" (list "GET" "HEAD") "priority" -100 "vars" (list (list "uri" "~~" "^/(?!api(?:/|$)|apisix(?:/|$)|\\.well-known(?:/|$))"))) }}
+{{- if or $staff $member }}
+{{- $_ := set $rule.value "vars" (append $rule.value.vars (list "scheme" "==" "https")) }}
+{{- end }}
+{{- end }}
+{{- $apply := list $rule }}
+{{- if $staff }}
+{{- $apply = concat $apply (include "web.staffRoutes" (dict "root" . "previous" $previous) | fromJsonArray) }}
+{{- else if $member }}
+{{- $apply = concat $apply (include "web.memberRoutes" . | fromJsonArray) }}
+{{- end }}
+{{- $remove := list }}
+{{- $known := dict }}
+{{- range $apply }}
+{{- if and $previous .enabled (not (hasKey $previous .id)) }}{{ fail "旧修订无法回收新增路由，请先以原有权限升级，再开启新岗位" }}{{ end }}
+{{- $_ := set $known .id true }}
+{{- $remove = append $remove (dict "id" .id "resource" "routes" "enabled" false) }}
+{{- end }}
+{{- /* 升级后不能静默遗留旧规则。 */}}
+{{- range $id, $_ := $previous }}
+{{- if not (hasKey $known $id) }}{{ fail (printf "升级会遗留路由 %s，请先核对旧站点" $id) }}{{ end }}
 {{- end }}
 apiVersion: v1
 kind: ConfigMap
 metadata:
   name: {{ $name }}-routes
 data:
-  apply.json: {{ dict "settings" (dict "clusterDomain" .Values.clusterDomain) "rules" (list $rule) | toJson | quote }}
-  remove.json: {{ dict "rules" (list $remove) | toJson | quote }}
+  apply.json: {{ dict "settings" (dict "clusterDomain" .Values.clusterDomain) "rules" $apply | mustToJson | quote }}
+  remove.json: {{ dict "rules" $remove | mustToJson | quote }}
 {{- range $action := list "apply" "remove" }}
 ---
 apiVersion: batch/v1

@@ -2,6 +2,20 @@
 hosts: []
 mode: nginx
 clusterDomain: cluster.local
+# 一个独立员工站绑定一个原始租户 ID 和一个渠道。普通 Web 和统一登录站维持关闭。
+staffSite:
+  enabled: false
+  tenantID: "" # 字符串，须与 hosts 唯一域名的首段对应，大小写敏感。
+  realm: "" # base-tenant 中该单位所属的渠道。
+  seller: false # 订阅商品上架与卖方售后入口，仍需官方店、经营范围与 IAM 授权。
+  finance: false # 支付 Portal 中的交易收款查询、退款查询和财务审核。
+  thirdPartyLogin: false # IAM 发布第三方登录服务商前，先配置回调与日志脱敏并开启授权和换票。
+  passwordChange: false # 由允许员工自助修改密码的站点显式开启。
+# 成员站使用 web-member-web 镜像，与员工站分开安装。页面和网关使用同一组绑定。
+memberSite:
+  enabled: false # 仅在此 release 是成员独立站时开启。
+  tenantID: "" # 原始租户 ID 字符串，须与唯一的 -m 域名相符。
+  realm: "" # 该单位所属的渠道。
 nginx:
   image: ""
   # 切换到 S3 时可暂留已有工作负载，验证后设为 false。

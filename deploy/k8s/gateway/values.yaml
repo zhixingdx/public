@@ -23,6 +23,10 @@ apisix:
     limits: {cpu: "2", memory: 1Gi}
   apisix:
     enableServerTokens: false
+    nginx:
+      logs:
+        # 授权回调先经过网关。只记录请求方法与路径，排除查询串、上游 URI 和 Referer。
+        accessLogFormat: '$remote_addr [$time_local] $host "$request_method $uri $server_protocol" $status $body_bytes_sent $request_time $upstream_addr $upstream_status $upstream_response_time'
     # 公网入口的 HTTPS 端口；redirect 插件需使用对外端口。
     pluginAttrs:
       redirect: {https_port: 443}

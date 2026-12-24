@@ -1,0 +1,37 @@
+# 员工订阅采购菜单与权限
+
+[普通租户 IAM 示例](tenant-console-menus.yaml)只定义菜单。首次安装且操作表和策略表都为空时，在 [Base 安装命令](../README.md#安装和升级)的环境 values 后追加 `-f deploy/k8s/base/examples/tenant-console-menus.yaml`。Helm 对列表整体替换，已有 `syncRBAC.policies.data` 时先合并要保留的菜单。示例不创建员工、角色或授权。已有 IAM 直接按下文增补。
+
+## 列出员工操作
+
+在仓库根目录执行以下命令，从 [Web 菜单与操作清单](../../../docker/tenant-web/menus.sql) 输出菜单、级别、策略名、完整 RPC 和操作标题。同名策略下的操作会一起授权，分配前核对整个策略。
+
+```sh
+awk -F"'" '
+  $2 ~ /^(base-subscription-overview|personal-subscription|shared-catalog|shared-trade|trade-finance)$/ &&
+  $4 ~ /^(read|write|manage)$/ && $6 ~ /^\/api\./ {
+    split($6, rpc, "/")
+    policy = $2 "-" $4
+    if ($2 != "base-subscription-overview") policy = policy "-" rpc[3]
+    print $2 "\t" $4 "\t" policy "\t" $6 "\t" $8
+  }
+' deploy/docker/tenant-web/menus.sql
+```
+
+| 员工入口 | 按岗位选择 |
+| --- | --- |
+| 服务概览 `base-subscription-overview` | 已登录员工可通过 [`CurrentTerm`](../../../../backend/base/subscription/README.md) 读取本单位期限，免操作权限校验。查看资源包另需 `ListResourcePacks`。 |
+| 订阅采购 `personal-subscription` | 买方选购、报价、下单、付款及售后按操作分配。续期复用采购流程。 |
+| 商品目录 `shared-catalog` | 官方店选品和草稿需 `ListShopSubscriptionPlans`、`SaveSubscriptionDraft`，再按职责分配发布、定价与上下架。 |
+| 销售订单 `shared-trade` | 打开店铺、订单与售后需 `GetShopGate`、`ListSalesOrders`、`GetSalesOrder`、`ListAfterSales`、`GetSalesAfterSale`。客服试算和代录用 `PreviewSalesSubscriptionRefund`、`RecordSubscriptionRefund`，复核与特批分别用 `ReviewSubscriptionRefund`、`ApproveSubscriptionException`。 |
+| 交易财务 `trade-finance` | 收退款查询用 `ListTradePayments`、`ListTradeRefunds`，退款审核用 `ReviewTradeRefund`。财务与业务经办、复核、特批分人。 |
+
+服务概览的四个操作共用 `base-subscription-overview-read`。[独立员工站](../../web/README.md#独立员工站)只开放本单位期限和资源包，统一站还提供订阅列表和详情。若员工只需查看资源包，可在服务概览下另建只绑定 `ListResourcePacks` 的读取策略，保留原分组和其他员工的授权。
+
+## 增量开通与核验
+
+1. 在平台站点用获授权的管理员操作普通租户 IAM，以下路径均相对 `/api/base/iam/manage/`。先按 `name` 调 `POST policies/query` 和 `POST operation/query`。同名对象要核对归属、层级、路径、开关与已有绑定，冲突时停止。不要用局部清单调用 `rbac/sync`，[全量同步](../../../../backend/base/iam/internal/biz/rbac_sync.go)会删除来源未包含的操作、策略及关联。
+2. 缺失的菜单和操作策略用 `POST policies/add` 逐级创建。`parentID` 用查询返回的实际 ID，菜单挂在示例指定应用下，操作策略挂在所属菜单下并沿用其服务。按清单填写 `level`、`name`、`title`，需启用的项传 `switch: true`。缺失的 RPC 用 `POST operation/add` 登记，`name` 用完整路径。例如 `/api.shared.trade.SharedTradeManagePlus/ListSalesOrders` 的 `package` 为 `api.shared.trade`，`service` 为 `SharedTradeManagePlus`。
+3. 用 `GET policies/operations?value=shared-trade-read-ListSalesOrders` 核对绑定。确认不会扩大已有角色权限后，仅对缺项调用 `POST policies/operations/add`，请求体为 `{"name":"shared-trade-read-ListSalesOrders","operations":["/api.shared.trade.SharedTradeManagePlus/ListSalesOrders"]}`。按同一规则处理其余项。
+4. 核对租户已开通的模块，在 IAM 中给相应角色分配菜单和选定操作策略。对照[官方店部署](../../shared/README.md#官方店订阅购买)核对店铺经营范围与[卖方财务权限](../../../../backend/shared/payment/README.md#卖方财务权限)。平台套餐上架由平台 IAM 单独管理，见[平台操作清单](../../../docker/base/platform-menu.yaml)中的 `SetPlanSellable`。
+5. 分别用买方、销售和财务员工重新登录，核对 `/api/base/iam/portal/my/menu` 和实际页面，确认能查看获权订单且越权审批被拒。回退时仅撤销本次新增的绑定，保留原授权。
