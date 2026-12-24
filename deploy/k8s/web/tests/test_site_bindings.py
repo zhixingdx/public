@@ -63,6 +63,17 @@ class MemberSiteTest(unittest.TestCase):
             self.assertEqual("idempotency-key" in handler, "/calendar/portal/my/" in value["uris"][0])
             self.assertIn("Set-Cookie", plugins["response-rewrite"]["headers"]["remove"])
 
+    def test_page_routes_override_global_referrer_policy(self):
+        for docs, policy in ((objects(SELLER), "no-referrer"), (objects(None, **SITE), "same-origin")):
+            nginx = docs["web-acme-nginx"]["data"]["nginx.conf"]
+            self.assertIn(f"add_header Referrer-Policy {policy} always;", nginx)
+            rules = json.loads(docs["web-acme-routes"]["data"]["apply.json"])["rules"]
+            page, = (rule for rule in rules if rule.get("template") == "web")
+            self.assertEqual(page["value"]["plugins"], {
+                "response-rewrite": {"headers": {"set": {"Referrer-Policy": policy}}},
+            })
+        self.assertNotIn("plugins", plans(None)[0][0]["value"])
+
     def test_standalone_pages_restrict_framing(self):
         for docs in (objects(SELLER), objects(None, **SITE)):
             nginx = docs["web-acme-nginx"]["data"]["nginx.conf"]

@@ -27,6 +27,9 @@
 {{- $_ := set $rule "value" (dict "methods" (list "GET" "HEAD") "priority" -100 "vars" (list (list "uri" "~~" "^/(?!api(?:/|$)|apisix(?:/|$)|\\.well-known(?:/|$))"))) }}
 {{- if or $staff $member }}
 {{- $_ := set $rule.value "vars" (append $rule.value.vars (list "scheme" "==" "https")) }}
+{{- /* 全局 security 会覆盖上游响应头，在页面路由上重新指定本站策略。 */}}
+{{- $headers := dict "set" (dict "Referrer-Policy" (include "web.referrerPolicy" $staff)) }}
+{{- $_ := set $rule.value "plugins" (dict "response-rewrite" (dict "headers" $headers)) }}
 {{- end }}
 {{- end }}
 {{- $apply := list $rule }}

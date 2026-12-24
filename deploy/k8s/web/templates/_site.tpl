@@ -1,3 +1,8 @@
+{{/* 网关和 Nginx 共用页面来源策略。员工登录回调包含临时授权码。 */}}
+{{- define "web.referrerPolicy" -}}
+{{- if . -}}no-referrer{{- else -}}same-origin{{- end -}}
+{{- end -}}
+
 {{/* 员工和成员域名共用 tenant.SiteIDLabel 编码，分别绑定 -t 和 -m。 */}}
 {{- define "web.validateSites" -}}
 {{- $staff := .Values.staffSite | default dict -}}

@@ -56,7 +56,9 @@ helm upgrade --install web-acme deploy/k8s/web -n dev-web -f acme.yaml --reset-v
 
 后四项默认关闭。网关只接受 HTTPS，在同一域名下按方法和路径转发，保留原 Host，清理外来身份头并写入绑定的租户和渠道。请求 Cookie 和响应 Set-Cookie 会被清除，租户有效期采用默认本地模式或 Header。员工身份、经营范围和分岗审批仍由后端核验。
 
-两个独立站直接限制页面只能由同源页面嵌入。员工站保留服务商发现接口。启用 IAM 第三方应用前，须按[员工站登录配置](../../../docs/tenant-web-site.md)确认回调地址，按[网关日志说明](../README.md#安装网关)核对各层不记录授权码和查询参数，先开启 `thirdPartyLogin`。员工页面使用 `no-referrer`。环境中的 `moduleVersionsUrl` 决定加载哪些远程代码，仅限具备发布权限的人员配置，默认使用镜像内的 `/module-versions.json`。
+两个独立站只允许同源页面嵌入。网关全局 `security` 规则会重写上游响应头，独立站在页面路由和 Nginx 使用相同的来源策略。部署后从浏览器检查首页、登录页和深链的最终 `Referrer-Policy`。员工站应为 `no-referrer`，成员站应为 `same-origin`，两站仍保留网关的 HSTS 等其他防护。
+
+员工站保留服务商发现接口。启用 IAM 第三方应用前，须按[员工站登录配置](../../../docs/tenant-web-site.md)确认回调地址，按[网关日志说明](../README.md#安装网关)核对各层不记录授权码和查询参数，先开启 `thirdPartyLogin`。环境中的 `moduleVersionsUrl` 决定加载哪些远程代码，仅限具备发布权限的人员配置，默认使用镜像内的 `/module-versions.json`。
 
 ### 接管与回退
 
