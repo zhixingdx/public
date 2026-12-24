@@ -2218,11 +2218,13 @@ func (x *TradePaymentKey) GetPurpose() string {
 
 // CreateTradePaymentRequest 限人民币分，截止时间为销售单承诺的 Unix 秒。
 type CreateTradePaymentRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Key           *TradePaymentKey       `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
-	Amount        int64                  `protobuf:"varint,2,opt,name=amount,proto3" json:"amount,omitempty"`
-	Currency      string                 `protobuf:"bytes,3,opt,name=currency,proto3" json:"currency,omitempty"`
-	ExpiresAt     int64                  `protobuf:"varint,4,opt,name=expiresAt,proto3" json:"expiresAt,omitempty"`
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Key       *TradePaymentKey       `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Amount    int64                  `protobuf:"varint,2,opt,name=amount,proto3" json:"amount,omitempty"`
+	Currency  string                 `protobuf:"bytes,3,opt,name=currency,proto3" json:"currency,omitempty"`
+	ExpiresAt int64                  `protobuf:"varint,4,opt,name=expiresAt,proto3" json:"expiresAt,omitempty"`
+	// 旧客户端省略时沿用微信 Native。
+	PaymentMethod string `protobuf:"bytes,5,opt,name=paymentMethod,proto3" json:"paymentMethod,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2283,6 +2285,13 @@ func (x *CreateTradePaymentRequest) GetExpiresAt() int64 {
 		return x.ExpiresAt
 	}
 	return 0
+}
+
+func (x *CreateTradePaymentRequest) GetPaymentMethod() string {
+	if x != nil {
+		return x.PaymentMethod
+	}
+	return ""
 }
 
 // TradePaymentView 返回尝试关联的资金事实，不携带调起令牌、渠道密钥或用户支付凭证。
@@ -2447,6 +2456,7 @@ type CreateTradePaymentReply struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Payment       *TradePaymentView      `protobuf:"bytes,1,opt,name=payment,proto3" json:"payment,omitempty"`
 	CodeURL       string                 `protobuf:"bytes,2,opt,name=codeURL,proto3" json:"codeURL,omitempty"`
+	CheckoutURL   string                 `protobuf:"bytes,3,opt,name=checkoutURL,proto3" json:"checkoutURL,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2491,6 +2501,13 @@ func (x *CreateTradePaymentReply) GetPayment() *TradePaymentView {
 func (x *CreateTradePaymentReply) GetCodeURL() string {
 	if x != nil {
 		return x.CodeURL
+	}
+	return ""
+}
+
+func (x *CreateTradePaymentReply) GetCheckoutURL() string {
+	if x != nil {
+		return x.CheckoutURL
 	}
 	return ""
 }
@@ -4709,7 +4726,7 @@ const file_shared_payment_v1_plus_message_proto_rawDesc = "" +
 	"\vinitiatorID\x18\b \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\vinitiatorID\x121\n" +
 	"\tattemptID\x18\t \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\tattemptID\x126\n" +
 	"\apurpose\x18\n" +
-	" \x01(\tB\x1c\xbaH\x19r\x17R\x00R\x13tenant_subscriptionR\apurpose\"\xd0\x01\n" +
+	" \x01(\tB\x1c\xbaH\x19r\x17R\x00R\x13tenant_subscriptionR\apurpose\"\x9d\x02\n" +
 	"\x19CreateTradePaymentRequest\x12=\n" +
 	"\x03key\x18\x01 \x01(\v2#.api.shared.payment.TradePaymentKeyB\x06\xbaH\x03\xc8\x01\x01R\x03key\x12%\n" +
 	"\x06amount\x18\x02 \x01(\x03B\r\xbaH\n" +
@@ -4717,7 +4734,8 @@ const file_shared_payment_v1_plus_message_proto_rawDesc = "" +
 	"\bcurrency\x18\x03 \x01(\tB\n" +
 	"\xbaH\ar\x05\n" +
 	"\x03CNYR\bcurrency\x12%\n" +
-	"\texpiresAt\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\texpiresAt\"\x99\x04\n" +
+	"\texpiresAt\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\texpiresAt\x12K\n" +
+	"\rpaymentMethod\x18\x05 \x01(\tB%\xbaH\"r R\x00R\x11wechat_pay_nativeR\talipay_pcR\rpaymentMethod\"\x99\x04\n" +
 	"\x10TradePaymentView\x125\n" +
 	"\x03key\x18\x01 \x01(\v2#.api.shared.payment.TradePaymentKeyR\x03key\x12\x1c\n" +
 	"\tpaymentID\x18\x02 \x01(\tR\tpaymentID\x12\x18\n" +
@@ -4736,10 +4754,11 @@ const file_shared_payment_v1_plus_message_proto_rawDesc = "" +
 	"closeProof\x12,\n" +
 	"\x11originalReconcile\x18\r \x01(\tR\x11originalReconcile\x124\n" +
 	"\x15returnRefundAttemptID\x18\x0e \x01(\tR\x15returnRefundAttemptID\x12.\n" +
-	"\x12differenceReviewed\x18\x0f \x01(\bR\x12differenceReviewed\"s\n" +
+	"\x12differenceReviewed\x18\x0f \x01(\bR\x12differenceReviewed\"\x95\x01\n" +
 	"\x17CreateTradePaymentReply\x12>\n" +
 	"\apayment\x18\x01 \x01(\v2$.api.shared.payment.TradePaymentViewR\apayment\x12\x18\n" +
-	"\acodeURL\x18\x02 \x01(\tR\acodeURL\"\xb4\a\n" +
+	"\acodeURL\x18\x02 \x01(\tR\acodeURL\x12 \n" +
+	"\vcheckoutURL\x18\x03 \x01(\tR\vcheckoutURL\"\xb4\a\n" +
 	"\x19RequestTradeRefundRequest\x12=\n" +
 	"\x03key\x18\x01 \x01(\v2#.api.shared.payment.TradePaymentKeyB\x06\xbaH\x03\xc8\x01\x01R\x03key\x12=\n" +
 	"\x0frefundAttemptID\x18\x02 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\x0frefundAttemptID\x125\n" +

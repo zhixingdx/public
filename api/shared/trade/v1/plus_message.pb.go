@@ -448,8 +448,10 @@ type StartPaymentRequest struct {
 	CommandID        string                 `protobuf:"bytes,1,opt,name=commandID,proto3" json:"commandID,omitempty"`
 	OrderID          string                 `protobuf:"bytes,2,opt,name=orderID,proto3" json:"orderID,omitempty"`
 	ExpectedRevision int64                  `protobuf:"varint,3,opt,name=expectedRevision,proto3" json:"expectedRevision,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	// 旧客户端省略时沿用微信 Native。
+	PaymentMethod string `protobuf:"bytes,4,opt,name=paymentMethod,proto3" json:"paymentMethod,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *StartPaymentRequest) Reset() {
@@ -501,6 +503,13 @@ func (x *StartPaymentRequest) GetExpectedRevision() int64 {
 		return x.ExpectedRevision
 	}
 	return 0
+}
+
+func (x *StartPaymentRequest) GetPaymentMethod() string {
+	if x != nil {
+		return x.PaymentMethod
+	}
+	return ""
 }
 
 type GetPaymentRequest struct {
@@ -1832,6 +1841,7 @@ type OrderView struct {
 	Activities      []*Activity            `protobuf:"bytes,8,rep,name=activities,proto3" json:"activities,omitempty"`
 	PolicyVersion   string                 `protobuf:"bytes,9,opt,name=policyVersion,proto3" json:"policyVersion,omitempty"`
 	CanCancel       bool                   `protobuf:"varint,10,opt,name=canCancel,proto3" json:"canCancel,omitempty"`
+	PaymentMethods  []string               `protobuf:"bytes,11,rep,name=paymentMethods,proto3" json:"paymentMethods,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -1936,6 +1946,13 @@ func (x *OrderView) GetCanCancel() bool {
 	return false
 }
 
+func (x *OrderView) GetPaymentMethods() []string {
+	if x != nil {
+		return x.PaymentMethods
+	}
+	return nil
+}
+
 type PaymentView struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	OrderID       string                 `protobuf:"bytes,1,opt,name=orderID,proto3" json:"orderID,omitempty"`
@@ -1947,6 +1964,7 @@ type PaymentView struct {
 	PaidAt        int64                  `protobuf:"varint,7,opt,name=paidAt,proto3" json:"paidAt,omitempty"`
 	NextQueryAt   int64                  `protobuf:"varint,8,opt,name=nextQueryAt,proto3" json:"nextQueryAt,omitempty"`
 	CanResume     bool                   `protobuf:"varint,9,opt,name=canResume,proto3" json:"canResume,omitempty"`
+	PaymentMethod string                 `protobuf:"bytes,10,opt,name=paymentMethod,proto3" json:"paymentMethod,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2044,11 +2062,20 @@ func (x *PaymentView) GetCanResume() bool {
 	return false
 }
 
+func (x *PaymentView) GetPaymentMethod() string {
+	if x != nil {
+		return x.PaymentMethod
+	}
+	return ""
+}
+
 // 仅原付款人在支付尚可继续时可获取付款码。查询视图、回执和日志不得包含此字段。
 type PaymentAction struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Payment       *PaymentView           `protobuf:"bytes,1,opt,name=payment,proto3" json:"payment,omitempty"`
-	CodeURL       string                 `protobuf:"bytes,2,opt,name=codeURL,proto3" json:"codeURL,omitempty"`
+	state   protoimpl.MessageState `protogen:"open.v1"`
+	Payment *PaymentView           `protobuf:"bytes,1,opt,name=payment,proto3" json:"payment,omitempty"`
+	CodeURL string                 `protobuf:"bytes,2,opt,name=codeURL,proto3" json:"codeURL,omitempty"`
+	// 仅原发起人可见，不得持久化或记录在日志中。
+	CheckoutURL   string `protobuf:"bytes,3,opt,name=checkoutURL,proto3" json:"checkoutURL,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2093,6 +2120,13 @@ func (x *PaymentAction) GetPayment() *PaymentView {
 func (x *PaymentAction) GetCodeURL() string {
 	if x != nil {
 		return x.CodeURL
+	}
+	return ""
+}
+
+func (x *PaymentAction) GetCheckoutURL() string {
+	if x != nil {
+		return x.CheckoutURL
 	}
 	return ""
 }
@@ -4835,11 +4869,12 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\x04from\x18\x04 \x01(\x03B\x0e\xbaH\v\"\t\x18\xff\x82\xd1\xff\xaf\a(\x00R\x04from\x12$\n" +
 	"\x05until\x18\x05 \x01(\x03B\x0e\xbaH\v\"\t\x18\xff\x82\xd1\xff\xaf\a(\x00R\x05until\x12)\n" +
 	"\x06shopID\x18\x06 \x01(\tB\x11\xbaH\x0er\f(\x0f2\b^[!-~]*$R\x06shopID:Y\xbaHV\x1aT\n" +
-	"\x12orders_time_window\x12\x13invalid time window\x1a)this.until == 0 || this.until > this.from\"\xac\x01\n" +
+	"\x12orders_time_window\x12\x13invalid time window\x1a)this.until == 0 || this.until > this.from\"\xf9\x01\n" +
 	"\x13StartPaymentRequest\x121\n" +
 	"\tcommandID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(@2\b^[!-~]+$R\tcommandID\x12-\n" +
 	"\aorderID\x18\x02 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\aorderID\x123\n" +
-	"\x10expectedRevision\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x10expectedRevision\"u\n" +
+	"\x10expectedRevision\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x10expectedRevision\x12K\n" +
+	"\rpaymentMethod\x18\x04 \x01(\tB%\xbaH\"r R\x00R\x11wechat_pay_nativeR\talipay_pcR\rpaymentMethod\"u\n" +
 	"\x11GetPaymentRequest\x12-\n" +
 	"\aorderID\x18\x01 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\aorderID\x121\n" +
 	"\tattemptID\x18\x02 \x01(\tB\x13\xbaH\x10r\x0e \x01(\x0f2\b^[!-~]+$R\tattemptID\"\xe0\x01\n" +
@@ -4969,7 +5004,7 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\x12subscriptionCaseID\x18\r \x01(\tR\x12subscriptionCaseID\".\n" +
 	"\bActivity\x12\x12\n" +
 	"\x04kind\x18\x01 \x01(\tR\x04kind\x12\x0e\n" +
-	"\x02at\x18\x02 \x01(\x03R\x02at\"\xc1\x03\n" +
+	"\x02at\x18\x02 \x01(\x03R\x02at\"\xe9\x03\n" +
 	"\tOrderView\x128\n" +
 	"\asummary\x18\x01 \x01(\v2\x1e.api.shared.trade.OrderSummaryR\asummary\x12\x18\n" +
 	"\aquoteID\x18\x02 \x01(\tR\aquoteID\x12\x16\n" +
@@ -4983,7 +5018,8 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"activities\x12$\n" +
 	"\rpolicyVersion\x18\t \x01(\tR\rpolicyVersion\x12\x1c\n" +
 	"\tcanCancel\x18\n" +
-	" \x01(\bR\tcanCancel\"\x85\x02\n" +
+	" \x01(\bR\tcanCancel\x12&\n" +
+	"\x0epaymentMethods\x18\v \x03(\tR\x0epaymentMethods\"\xab\x02\n" +
 	"\vPaymentView\x12\x18\n" +
 	"\aorderID\x18\x01 \x01(\tR\aorderID\x12\x1c\n" +
 	"\tattemptID\x18\x02 \x01(\tR\tattemptID\x12\x14\n" +
@@ -4993,10 +5029,13 @@ const file_shared_trade_v1_plus_message_proto_rawDesc = "" +
 	"\texpiresAt\x18\x06 \x01(\x03R\texpiresAt\x12\x16\n" +
 	"\x06paidAt\x18\a \x01(\x03R\x06paidAt\x12 \n" +
 	"\vnextQueryAt\x18\b \x01(\x03R\vnextQueryAt\x12\x1c\n" +
-	"\tcanResume\x18\t \x01(\bR\tcanResume\"b\n" +
+	"\tcanResume\x18\t \x01(\bR\tcanResume\x12$\n" +
+	"\rpaymentMethod\x18\n" +
+	" \x01(\tR\rpaymentMethod\"\x84\x01\n" +
 	"\rPaymentAction\x127\n" +
 	"\apayment\x18\x01 \x01(\v2\x1d.api.shared.trade.PaymentViewR\apayment\x12\x18\n" +
-	"\acodeURL\x18\x02 \x01(\tR\acodeURL\"\xc8\x02\n" +
+	"\acodeURL\x18\x02 \x01(\tR\acodeURL\x12 \n" +
+	"\vcheckoutURL\x18\x03 \x01(\tR\vcheckoutURL\"\xc8\x02\n" +
 	"\fDeliveryView\x12\x1e\n" +
 	"\n" +
 	"deliveryID\x18\x01 \x01(\tR\n" +

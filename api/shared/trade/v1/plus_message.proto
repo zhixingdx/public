@@ -60,6 +60,8 @@ message StartPaymentRequest {
   string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 64, pattern: "^[!-~]+$"}];
   string orderID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15, pattern: "^[!-~]+$"}];
   int64 expectedRevision = 3 [(buf.validate.field).int64.gt = 0];
+  // 旧客户端省略时沿用微信 Native。
+  string paymentMethod = 4 [(buf.validate.field).string = {in: ["", "wechat_pay_native", "alipay_pc"]}];
 }
 
 message GetPaymentRequest {
@@ -216,6 +218,7 @@ message OrderView {
   repeated Activity activities = 8;
   string policyVersion = 9;
   bool canCancel = 10;
+  repeated string paymentMethods = 11;
 }
 
 message PaymentView {
@@ -228,12 +231,15 @@ message PaymentView {
   int64 paidAt = 7;
   int64 nextQueryAt = 8;
   bool canResume = 9;
+  string paymentMethod = 10;
 }
 
 // 仅原付款人在支付尚可继续时可获取付款码。查询视图、回执和日志不得包含此字段。
 message PaymentAction {
   PaymentView payment = 1;
   string codeURL = 2;
+  // 仅原发起人可见，不得持久化或记录在日志中。
+  string checkoutURL = 3;
 }
 
 message DeliveryView {

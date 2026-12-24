@@ -434,6 +434,8 @@ message CreateTradePaymentRequest {
   int64 amount = 2 [(buf.validate.field).int64 = {gt: 0, lte: 999999999}];
   string currency = 3 [(buf.validate.field).string.const = "CNY"];
   int64 expiresAt = 4 [(buf.validate.field).int64.gt = 0];
+  // 旧客户端省略时沿用微信 Native。
+  string paymentMethod = 5 [(buf.validate.field).string = {in: ["", "wechat_pay_native", "alipay_pc"]}];
 }
 
 // TradePaymentView 返回尝试关联的资金事实，不携带调起令牌、渠道密钥或用户支付凭证。
@@ -459,6 +461,7 @@ message TradePaymentView {
 message CreateTradePaymentReply {
   TradePaymentView payment = 1;
   string codeURL = 2;
+  string checkoutURL = 3;
 }
 
 // 托管退款按原付款键办理。账期以北京时间自然日为准。
