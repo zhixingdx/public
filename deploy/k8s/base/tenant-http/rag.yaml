@@ -1,3 +1,0 @@
-scoped:
-  GET:
-  - knowledgeLibrary/configCatalog

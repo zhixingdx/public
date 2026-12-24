@@ -22,12 +22,18 @@ const _ = grpc.SupportPackageIsVersion9
 const (
 	BaseStaticPortalPlus_GetPublicFileAccess_FullMethodName     = "/api.base.static.BaseStaticPortalPlus/GetPublicFileAccess"
 	BaseStaticPortalPlus_GetUploadCredential_FullMethodName     = "/api.base.static.BaseStaticPortalPlus/GetUploadCredential"
+	BaseStaticPortalPlus_IssueMaterialUpload_FullMethodName     = "/api.base.static.BaseStaticPortalPlus/IssueMaterialUpload"
 	BaseStaticPortalPlus_GetTenantStorageUsage_FullMethodName   = "/api.base.static.BaseStaticPortalPlus/GetTenantStorageUsage"
+	BaseStaticPortalPlus_ListStorageQuotaRules_FullMethodName   = "/api.base.static.BaseStaticPortalPlus/ListStorageQuotaRules"
+	BaseStaticPortalPlus_SaveStorageQuotaRule_FullMethodName    = "/api.base.static.BaseStaticPortalPlus/SaveStorageQuotaRule"
+	BaseStaticPortalPlus_DeleteStorageQuotaRule_FullMethodName  = "/api.base.static.BaseStaticPortalPlus/DeleteStorageQuotaRule"
+	BaseStaticPortalPlus_CalibrateStorageUsage_FullMethodName   = "/api.base.static.BaseStaticPortalPlus/CalibrateStorageUsage"
 	BaseStaticPortalPlus_GetFileMetadata_FullMethodName         = "/api.base.static.BaseStaticPortalPlus/GetFileMetadata"
 	BaseStaticPortalPlus_ConfirmTemporaryUploads_FullMethodName = "/api.base.static.BaseStaticPortalPlus/ConfirmTemporaryUploads"
 	BaseStaticPortalPlus_DeleteObjects_FullMethodName           = "/api.base.static.BaseStaticPortalPlus/DeleteObjects"
 	BaseStaticPortalPlus_GetPrivateFileAccess_FullMethodName    = "/api.base.static.BaseStaticPortalPlus/GetPrivateFileAccess"
 	BaseStaticPortalPlus_UploadFromURL_FullMethodName           = "/api.base.static.BaseStaticPortalPlus/UploadFromURL"
+	BaseStaticPortalPlus_ImportFromURL_FullMethodName           = "/api.base.static.BaseStaticPortalPlus/ImportFromURL"
 	BaseStaticPortalPlus_CancelUploadTask_FullMethodName        = "/api.base.static.BaseStaticPortalPlus/CancelUploadTask"
 )
 
@@ -37,10 +43,20 @@ const (
 type BaseStaticPortalPlusClient interface {
 	// [免鉴权] 获取公开文件访问权限（通过 URL host 匹配，验证 publicDir）
 	GetPublicFileAccess(ctx context.Context, in *GetPublicFileAccessRequest, opts ...grpc.CallOption) (*GetPublicFileAccessReply, error)
-	// 获取上传凭证
+	// 已授权业务服务以当前租户和核实的用途申请私有临时上传，限内网。
 	GetUploadCredential(ctx context.Context, in *GetUploadCredentialRequest, opts ...grpc.CallOption) (*GetUploadCredentialReply, error)
-	// 获取当前租户对象存储用量（总字节及一级子路径聚合）；租户由登录上下文决定，路径突出存储资源
+	// 申请本人操作的素材库临时上传凭证
+	IssueMaterialUpload(ctx context.Context, in *GetUploadCredentialByMicroRequest, opts ...grpc.CallOption) (*GetUploadCredentialReply, error)
+	// 查看当前租户存储汇总和适用规则
 	GetTenantStorageUsage(ctx context.Context, in *GetTenantStorageUsageRequest, opts ...grpc.CallOption) (*GetTenantStorageUsageReply, error)
+	// 查询租户存储配额规则
+	ListStorageQuotaRules(ctx context.Context, in *GetTenantStorageUsageRequest, opts ...grpc.CallOption) (*ListStorageQuotaRulesReply, error)
+	// 设置租户存储配额
+	SaveStorageQuotaRule(ctx context.Context, in *SaveStorageQuotaRuleRequest, opts ...grpc.CallOption) (*StorageQuotaRuleItem, error)
+	// 移除租户存储配额
+	DeleteStorageQuotaRule(ctx context.Context, in *DeleteStorageQuotaRuleRequest, opts ...grpc.CallOption) (*v1.Bool, error)
+	// 提交存储用量核对任务
+	CalibrateStorageUsage(ctx context.Context, in *CalibrateStorageUsageRequest, opts ...grpc.CallOption) (*CalibrateStorageUsageReply, error)
 	// 获取文件元数据（通过 S3 key 或 URL，无需下载文件）
 	GetFileMetadata(ctx context.Context, in *GetFileMetadataRequest, opts ...grpc.CallOption) (*GetFileMetadataReply, error)
 	// 内网业务保存前确认租户的临时直传对象，返回可持久化的地址。
@@ -51,6 +67,8 @@ type BaseStaticPortalPlusClient interface {
 	GetPrivateFileAccess(ctx context.Context, in *GetPrivateFileAccessRequest, opts ...grpc.CallOption) (*GetPrivateFileAccessReply, error)
 	// [免权限] 从 URL 转存到 S3（仍需登录；异步任务，返回任务 ID）。
 	UploadFromURL(ctx context.Context, in *UploadFromURLRequest, opts ...grpc.CallOption) (*UploadTaskPortalDetailReply, error)
+	// 员工按预设用途转存，目录、可见性、桶和预算由服务端决定。
+	ImportFromURL(ctx context.Context, in *ImportFromURLRequest, opts ...grpc.CallOption) (*UploadTaskPortalDetailReply, error)
 	// [免权限] 取消当前租户上传任务（仍需登录）。
 	CancelUploadTask(ctx context.Context, in *OneUploadTaskPortalRequest, opts ...grpc.CallOption) (*v1.Bool, error)
 }
@@ -83,10 +101,60 @@ func (c *baseStaticPortalPlusClient) GetUploadCredential(ctx context.Context, in
 	return out, nil
 }
 
+func (c *baseStaticPortalPlusClient) IssueMaterialUpload(ctx context.Context, in *GetUploadCredentialByMicroRequest, opts ...grpc.CallOption) (*GetUploadCredentialReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetUploadCredentialReply)
+	err := c.cc.Invoke(ctx, BaseStaticPortalPlus_IssueMaterialUpload_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *baseStaticPortalPlusClient) GetTenantStorageUsage(ctx context.Context, in *GetTenantStorageUsageRequest, opts ...grpc.CallOption) (*GetTenantStorageUsageReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetTenantStorageUsageReply)
 	err := c.cc.Invoke(ctx, BaseStaticPortalPlus_GetTenantStorageUsage_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseStaticPortalPlusClient) ListStorageQuotaRules(ctx context.Context, in *GetTenantStorageUsageRequest, opts ...grpc.CallOption) (*ListStorageQuotaRulesReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListStorageQuotaRulesReply)
+	err := c.cc.Invoke(ctx, BaseStaticPortalPlus_ListStorageQuotaRules_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseStaticPortalPlusClient) SaveStorageQuotaRule(ctx context.Context, in *SaveStorageQuotaRuleRequest, opts ...grpc.CallOption) (*StorageQuotaRuleItem, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StorageQuotaRuleItem)
+	err := c.cc.Invoke(ctx, BaseStaticPortalPlus_SaveStorageQuotaRule_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseStaticPortalPlusClient) DeleteStorageQuotaRule(ctx context.Context, in *DeleteStorageQuotaRuleRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.Bool)
+	err := c.cc.Invoke(ctx, BaseStaticPortalPlus_DeleteStorageQuotaRule_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *baseStaticPortalPlusClient) CalibrateStorageUsage(ctx context.Context, in *CalibrateStorageUsageRequest, opts ...grpc.CallOption) (*CalibrateStorageUsageReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CalibrateStorageUsageReply)
+	err := c.cc.Invoke(ctx, BaseStaticPortalPlus_CalibrateStorageUsage_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -143,6 +211,16 @@ func (c *baseStaticPortalPlusClient) UploadFromURL(ctx context.Context, in *Uplo
 	return out, nil
 }
 
+func (c *baseStaticPortalPlusClient) ImportFromURL(ctx context.Context, in *ImportFromURLRequest, opts ...grpc.CallOption) (*UploadTaskPortalDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(UploadTaskPortalDetailReply)
+	err := c.cc.Invoke(ctx, BaseStaticPortalPlus_ImportFromURL_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *baseStaticPortalPlusClient) CancelUploadTask(ctx context.Context, in *OneUploadTaskPortalRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1.Bool)
@@ -159,10 +237,20 @@ func (c *baseStaticPortalPlusClient) CancelUploadTask(ctx context.Context, in *O
 type BaseStaticPortalPlusServer interface {
 	// [免鉴权] 获取公开文件访问权限（通过 URL host 匹配，验证 publicDir）
 	GetPublicFileAccess(context.Context, *GetPublicFileAccessRequest) (*GetPublicFileAccessReply, error)
-	// 获取上传凭证
+	// 已授权业务服务以当前租户和核实的用途申请私有临时上传，限内网。
 	GetUploadCredential(context.Context, *GetUploadCredentialRequest) (*GetUploadCredentialReply, error)
-	// 获取当前租户对象存储用量（总字节及一级子路径聚合）；租户由登录上下文决定，路径突出存储资源
+	// 申请本人操作的素材库临时上传凭证
+	IssueMaterialUpload(context.Context, *GetUploadCredentialByMicroRequest) (*GetUploadCredentialReply, error)
+	// 查看当前租户存储汇总和适用规则
 	GetTenantStorageUsage(context.Context, *GetTenantStorageUsageRequest) (*GetTenantStorageUsageReply, error)
+	// 查询租户存储配额规则
+	ListStorageQuotaRules(context.Context, *GetTenantStorageUsageRequest) (*ListStorageQuotaRulesReply, error)
+	// 设置租户存储配额
+	SaveStorageQuotaRule(context.Context, *SaveStorageQuotaRuleRequest) (*StorageQuotaRuleItem, error)
+	// 移除租户存储配额
+	DeleteStorageQuotaRule(context.Context, *DeleteStorageQuotaRuleRequest) (*v1.Bool, error)
+	// 提交存储用量核对任务
+	CalibrateStorageUsage(context.Context, *CalibrateStorageUsageRequest) (*CalibrateStorageUsageReply, error)
 	// 获取文件元数据（通过 S3 key 或 URL，无需下载文件）
 	GetFileMetadata(context.Context, *GetFileMetadataRequest) (*GetFileMetadataReply, error)
 	// 内网业务保存前确认租户的临时直传对象，返回可持久化的地址。
@@ -173,6 +261,8 @@ type BaseStaticPortalPlusServer interface {
 	GetPrivateFileAccess(context.Context, *GetPrivateFileAccessRequest) (*GetPrivateFileAccessReply, error)
 	// [免权限] 从 URL 转存到 S3（仍需登录；异步任务，返回任务 ID）。
 	UploadFromURL(context.Context, *UploadFromURLRequest) (*UploadTaskPortalDetailReply, error)
+	// 员工按预设用途转存，目录、可见性、桶和预算由服务端决定。
+	ImportFromURL(context.Context, *ImportFromURLRequest) (*UploadTaskPortalDetailReply, error)
 	// [免权限] 取消当前租户上传任务（仍需登录）。
 	CancelUploadTask(context.Context, *OneUploadTaskPortalRequest) (*v1.Bool, error)
 	mustEmbedUnimplementedBaseStaticPortalPlusServer()
@@ -191,8 +281,23 @@ func (UnimplementedBaseStaticPortalPlusServer) GetPublicFileAccess(context.Conte
 func (UnimplementedBaseStaticPortalPlusServer) GetUploadCredential(context.Context, *GetUploadCredentialRequest) (*GetUploadCredentialReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetUploadCredential not implemented")
 }
+func (UnimplementedBaseStaticPortalPlusServer) IssueMaterialUpload(context.Context, *GetUploadCredentialByMicroRequest) (*GetUploadCredentialReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method IssueMaterialUpload not implemented")
+}
 func (UnimplementedBaseStaticPortalPlusServer) GetTenantStorageUsage(context.Context, *GetTenantStorageUsageRequest) (*GetTenantStorageUsageReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetTenantStorageUsage not implemented")
+}
+func (UnimplementedBaseStaticPortalPlusServer) ListStorageQuotaRules(context.Context, *GetTenantStorageUsageRequest) (*ListStorageQuotaRulesReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListStorageQuotaRules not implemented")
+}
+func (UnimplementedBaseStaticPortalPlusServer) SaveStorageQuotaRule(context.Context, *SaveStorageQuotaRuleRequest) (*StorageQuotaRuleItem, error) {
+	return nil, status.Error(codes.Unimplemented, "method SaveStorageQuotaRule not implemented")
+}
+func (UnimplementedBaseStaticPortalPlusServer) DeleteStorageQuotaRule(context.Context, *DeleteStorageQuotaRuleRequest) (*v1.Bool, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeleteStorageQuotaRule not implemented")
+}
+func (UnimplementedBaseStaticPortalPlusServer) CalibrateStorageUsage(context.Context, *CalibrateStorageUsageRequest) (*CalibrateStorageUsageReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method CalibrateStorageUsage not implemented")
 }
 func (UnimplementedBaseStaticPortalPlusServer) GetFileMetadata(context.Context, *GetFileMetadataRequest) (*GetFileMetadataReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetFileMetadata not implemented")
@@ -208,6 +313,9 @@ func (UnimplementedBaseStaticPortalPlusServer) GetPrivateFileAccess(context.Cont
 }
 func (UnimplementedBaseStaticPortalPlusServer) UploadFromURL(context.Context, *UploadFromURLRequest) (*UploadTaskPortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method UploadFromURL not implemented")
+}
+func (UnimplementedBaseStaticPortalPlusServer) ImportFromURL(context.Context, *ImportFromURLRequest) (*UploadTaskPortalDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method ImportFromURL not implemented")
 }
 func (UnimplementedBaseStaticPortalPlusServer) CancelUploadTask(context.Context, *OneUploadTaskPortalRequest) (*v1.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method CancelUploadTask not implemented")
@@ -269,6 +377,24 @@ func _BaseStaticPortalPlus_GetUploadCredential_Handler(srv interface{}, ctx cont
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseStaticPortalPlus_IssueMaterialUpload_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetUploadCredentialByMicroRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseStaticPortalPlusServer).IssueMaterialUpload(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseStaticPortalPlus_IssueMaterialUpload_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseStaticPortalPlusServer).IssueMaterialUpload(ctx, req.(*GetUploadCredentialByMicroRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BaseStaticPortalPlus_GetTenantStorageUsage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetTenantStorageUsageRequest)
 	if err := dec(in); err != nil {
@@ -283,6 +409,78 @@ func _BaseStaticPortalPlus_GetTenantStorageUsage_Handler(srv interface{}, ctx co
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BaseStaticPortalPlusServer).GetTenantStorageUsage(ctx, req.(*GetTenantStorageUsageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseStaticPortalPlus_ListStorageQuotaRules_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetTenantStorageUsageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseStaticPortalPlusServer).ListStorageQuotaRules(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseStaticPortalPlus_ListStorageQuotaRules_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseStaticPortalPlusServer).ListStorageQuotaRules(ctx, req.(*GetTenantStorageUsageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseStaticPortalPlus_SaveStorageQuotaRule_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SaveStorageQuotaRuleRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseStaticPortalPlusServer).SaveStorageQuotaRule(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseStaticPortalPlus_SaveStorageQuotaRule_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseStaticPortalPlusServer).SaveStorageQuotaRule(ctx, req.(*SaveStorageQuotaRuleRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseStaticPortalPlus_DeleteStorageQuotaRule_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteStorageQuotaRuleRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseStaticPortalPlusServer).DeleteStorageQuotaRule(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseStaticPortalPlus_DeleteStorageQuotaRule_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseStaticPortalPlusServer).DeleteStorageQuotaRule(ctx, req.(*DeleteStorageQuotaRuleRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BaseStaticPortalPlus_CalibrateStorageUsage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CalibrateStorageUsageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseStaticPortalPlusServer).CalibrateStorageUsage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseStaticPortalPlus_CalibrateStorageUsage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseStaticPortalPlusServer).CalibrateStorageUsage(ctx, req.(*CalibrateStorageUsageRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -377,6 +575,24 @@ func _BaseStaticPortalPlus_UploadFromURL_Handler(srv interface{}, ctx context.Co
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BaseStaticPortalPlus_ImportFromURL_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ImportFromURLRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseStaticPortalPlusServer).ImportFromURL(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseStaticPortalPlus_ImportFromURL_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseStaticPortalPlusServer).ImportFromURL(ctx, req.(*ImportFromURLRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BaseStaticPortalPlus_CancelUploadTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(OneUploadTaskPortalRequest)
 	if err := dec(in); err != nil {
@@ -411,8 +627,28 @@ var BaseStaticPortalPlus_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BaseStaticPortalPlus_GetUploadCredential_Handler,
 		},
 		{
+			MethodName: "IssueMaterialUpload",
+			Handler:    _BaseStaticPortalPlus_IssueMaterialUpload_Handler,
+		},
+		{
 			MethodName: "GetTenantStorageUsage",
 			Handler:    _BaseStaticPortalPlus_GetTenantStorageUsage_Handler,
+		},
+		{
+			MethodName: "ListStorageQuotaRules",
+			Handler:    _BaseStaticPortalPlus_ListStorageQuotaRules_Handler,
+		},
+		{
+			MethodName: "SaveStorageQuotaRule",
+			Handler:    _BaseStaticPortalPlus_SaveStorageQuotaRule_Handler,
+		},
+		{
+			MethodName: "DeleteStorageQuotaRule",
+			Handler:    _BaseStaticPortalPlus_DeleteStorageQuotaRule_Handler,
+		},
+		{
+			MethodName: "CalibrateStorageUsage",
+			Handler:    _BaseStaticPortalPlus_CalibrateStorageUsage_Handler,
 		},
 		{
 			MethodName: "GetFileMetadata",
@@ -433,6 +669,10 @@ var BaseStaticPortalPlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "UploadFromURL",
 			Handler:    _BaseStaticPortalPlus_UploadFromURL_Handler,
+		},
+		{
+			MethodName: "ImportFromURL",
+			Handler:    _BaseStaticPortalPlus_ImportFromURL_Handler,
 		},
 		{
 			MethodName: "CancelUploadTask",

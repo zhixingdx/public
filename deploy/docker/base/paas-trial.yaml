@@ -11,7 +11,7 @@ services:
   base-analysis:
     depends_on:
       temporal-namespace: {condition: service_completed_successfully}
-  base-rag:
+  base-knowledge:
     depends_on:
       temporal-namespace: {condition: service_completed_successfully}
   base-workflow:

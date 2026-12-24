@@ -3688,6 +3688,112 @@ func (x *PurchaseReceipt) GetStopAt() int64 {
 	return 0
 }
 
+// 仅供 base-static 核对受益单位的平台存储容量，租户由服务元数据提供。
+type StorageCapacityRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Project       string                 `protobuf:"bytes,1,opt,name=project,proto3" json:"project,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StorageCapacityRequest) Reset() {
+	*x = StorageCapacityRequest{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[42]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StorageCapacityRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StorageCapacityRequest) ProtoMessage() {}
+
+func (x *StorageCapacityRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[42]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StorageCapacityRequest.ProtoReflect.Descriptor instead.
+func (*StorageCapacityRequest) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{42}
+}
+
+func (x *StorageCapacityRequest) GetProject() string {
+	if x != nil {
+		return x.Project
+	}
+	return ""
+}
+
+type StorageCapacityReply struct {
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	TenantID string                 `protobuf:"bytes,1,opt,name=tenantID,proto3" json:"tenantID,omitempty"`
+	// FINITE、UNLIMITED 或 MISSING。无权益和明确的零额度须区分。
+	Mode          string `protobuf:"bytes,2,opt,name=mode,proto3" json:"mode,omitempty"`
+	LimitBytes    int64  `protobuf:"varint,3,opt,name=limitBytes,proto3" json:"limitBytes,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StorageCapacityReply) Reset() {
+	*x = StorageCapacityReply{}
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[43]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StorageCapacityReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StorageCapacityReply) ProtoMessage() {}
+
+func (x *StorageCapacityReply) ProtoReflect() protoreflect.Message {
+	mi := &file_base_subscription_v1_plus_message_proto_msgTypes[43]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StorageCapacityReply.ProtoReflect.Descriptor instead.
+func (*StorageCapacityReply) Descriptor() ([]byte, []int) {
+	return file_base_subscription_v1_plus_message_proto_rawDescGZIP(), []int{43}
+}
+
+func (x *StorageCapacityReply) GetTenantID() string {
+	if x != nil {
+		return x.TenantID
+	}
+	return ""
+}
+
+func (x *StorageCapacityReply) GetMode() string {
+	if x != nil {
+		return x.Mode
+	}
+	return ""
+}
+
+func (x *StorageCapacityReply) GetLimitBytes() int64 {
+	if x != nil {
+		return x.LimitBytes
+	}
+	return 0
+}
+
 var File_base_subscription_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_base_subscription_v1_plus_message_proto_rawDesc = "" +
@@ -4105,7 +4211,16 @@ const file_base_subscription_v1_plus_message_proto_rawDesc = "" +
 	"\bfreezeID\x18\n" +
 	" \x01(\tR\bfreezeID\x12(\n" +
 	"\x0frevocationState\x18\v \x01(\tR\x0frevocationState\x12\x16\n" +
-	"\x06stopAt\x18\f \x01(\x03R\x06stopAtB\\\n" +
+	"\x06stopAt\x18\f \x01(\x03R\x06stopAt\">\n" +
+	"\x16StorageCapacityRequest\x12$\n" +
+	"\aproject\x18\x01 \x01(\tB\n" +
+	"\xbaH\ar\x05\x10\x01\x18\x80\x01R\aproject\"f\n" +
+	"\x14StorageCapacityReply\x12\x1a\n" +
+	"\btenantID\x18\x01 \x01(\tR\btenantID\x12\x12\n" +
+	"\x04mode\x18\x02 \x01(\tR\x04mode\x12\x1e\n" +
+	"\n" +
+	"limitBytes\x18\x03 \x01(\x03R\n" +
+	"limitBytesB\\\n" +
 	"\x15api.base.subscriptionP\x01ZAgithub.com/zhixingdx/public/api/base/subscription/v1;subscriptionb\x06proto3"
 
 var (
@@ -4120,7 +4235,7 @@ func file_base_subscription_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_base_subscription_v1_plus_message_proto_rawDescData
 }
 
-var file_base_subscription_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 55)
+var file_base_subscription_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 57)
 var file_base_subscription_v1_plus_message_proto_goTypes = []any{
 	(*ProductAllowance)(nil),            // 0: api.base.subscription.ProductAllowance
 	(*ProductMetric)(nil),               // 1: api.base.subscription.ProductMetric
@@ -4164,54 +4279,56 @@ var file_base_subscription_v1_plus_message_proto_goTypes = []any{
 	(*ReservationRef)(nil),              // 39: api.base.subscription.ReservationRef
 	(*RevocationRequest)(nil),           // 40: api.base.subscription.RevocationRequest
 	(*PurchaseReceipt)(nil),             // 41: api.base.subscription.PurchaseReceipt
-	nil,                                 // 42: api.base.subscription.PlanSnapshot.NameI18nEntry
-	nil,                                 // 43: api.base.subscription.TermStatus.PlanNameI18nEntry
-	nil,                                 // 44: api.base.subscription.TermStatus.PublicNoteI18nEntry
-	nil,                                 // 45: api.base.subscription.ChangeTermRequest.PublicNoteI18nEntry
-	nil,                                 // 46: api.base.subscription.TermSummary.PlanNameI18nEntry
-	nil,                                 // 47: api.base.subscription.TermSummary.PublicNoteI18nEntry
-	nil,                                 // 48: api.base.subscription.TermChangeRecord.PublicNoteI18nEntry
-	nil,                                 // 49: api.base.subscription.TermChangeSummary.PublicNoteI18nEntry
-	nil,                                 // 50: api.base.subscription.ResourcePack.PlanNameI18nEntry
-	nil,                                 // 51: api.base.subscription.ResourcePack.PublicNoteI18nEntry
-	nil,                                 // 52: api.base.subscription.ResourcePackSummary.PlanNameI18nEntry
-	nil,                                 // 53: api.base.subscription.ResourcePackSummary.PublicNoteI18nEntry
-	nil,                                 // 54: api.base.subscription.SellablePlan.NameI18nEntry
+	(*StorageCapacityRequest)(nil),      // 42: api.base.subscription.StorageCapacityRequest
+	(*StorageCapacityReply)(nil),        // 43: api.base.subscription.StorageCapacityReply
+	nil,                                 // 44: api.base.subscription.PlanSnapshot.NameI18nEntry
+	nil,                                 // 45: api.base.subscription.TermStatus.PlanNameI18nEntry
+	nil,                                 // 46: api.base.subscription.TermStatus.PublicNoteI18nEntry
+	nil,                                 // 47: api.base.subscription.ChangeTermRequest.PublicNoteI18nEntry
+	nil,                                 // 48: api.base.subscription.TermSummary.PlanNameI18nEntry
+	nil,                                 // 49: api.base.subscription.TermSummary.PublicNoteI18nEntry
+	nil,                                 // 50: api.base.subscription.TermChangeRecord.PublicNoteI18nEntry
+	nil,                                 // 51: api.base.subscription.TermChangeSummary.PublicNoteI18nEntry
+	nil,                                 // 52: api.base.subscription.ResourcePack.PlanNameI18nEntry
+	nil,                                 // 53: api.base.subscription.ResourcePack.PublicNoteI18nEntry
+	nil,                                 // 54: api.base.subscription.ResourcePackSummary.PlanNameI18nEntry
+	nil,                                 // 55: api.base.subscription.ResourcePackSummary.PublicNoteI18nEntry
+	nil,                                 // 56: api.base.subscription.SellablePlan.NameI18nEntry
 }
 var file_base_subscription_v1_plus_message_proto_depIdxs = []int32{
 	1,  // 0: api.base.subscription.ProductMetricsReply.data:type_name -> api.base.subscription.ProductMetric
 	0,  // 1: api.base.subscription.PlanSnapshot.productAllowances:type_name -> api.base.subscription.ProductAllowance
-	42, // 2: api.base.subscription.PlanSnapshot.nameI18n:type_name -> api.base.subscription.PlanSnapshot.NameI18nEntry
+	44, // 2: api.base.subscription.PlanSnapshot.nameI18n:type_name -> api.base.subscription.PlanSnapshot.NameI18nEntry
 	0,  // 3: api.base.subscription.TermStatus.productAllowances:type_name -> api.base.subscription.ProductAllowance
 	5,  // 4: api.base.subscription.TermStatus.next:type_name -> api.base.subscription.TermStatus
-	43, // 5: api.base.subscription.TermStatus.planNameI18n:type_name -> api.base.subscription.TermStatus.PlanNameI18nEntry
-	44, // 6: api.base.subscription.TermStatus.publicNoteI18n:type_name -> api.base.subscription.TermStatus.PublicNoteI18nEntry
-	45, // 7: api.base.subscription.ChangeTermRequest.publicNoteI18n:type_name -> api.base.subscription.ChangeTermRequest.PublicNoteI18nEntry
+	45, // 5: api.base.subscription.TermStatus.planNameI18n:type_name -> api.base.subscription.TermStatus.PlanNameI18nEntry
+	46, // 6: api.base.subscription.TermStatus.publicNoteI18n:type_name -> api.base.subscription.TermStatus.PublicNoteI18nEntry
+	47, // 7: api.base.subscription.ChangeTermRequest.publicNoteI18n:type_name -> api.base.subscription.ChangeTermRequest.PublicNoteI18nEntry
 	5,  // 8: api.base.subscription.ChangeTermReply.before:type_name -> api.base.subscription.TermStatus
 	5,  // 9: api.base.subscription.ChangeTermReply.after:type_name -> api.base.subscription.TermStatus
 	3,  // 10: api.base.subscription.ChangeTermReply.appliedPlan:type_name -> api.base.subscription.PlanSnapshot
 	22, // 11: api.base.subscription.ChangeTermReply.resource:type_name -> api.base.subscription.ResourcePack
 	13, // 12: api.base.subscription.TermSummary.next:type_name -> api.base.subscription.TermSummary
-	46, // 13: api.base.subscription.TermSummary.planNameI18n:type_name -> api.base.subscription.TermSummary.PlanNameI18nEntry
-	47, // 14: api.base.subscription.TermSummary.publicNoteI18n:type_name -> api.base.subscription.TermSummary.PublicNoteI18nEntry
+	48, // 13: api.base.subscription.TermSummary.planNameI18n:type_name -> api.base.subscription.TermSummary.PlanNameI18nEntry
+	49, // 14: api.base.subscription.TermSummary.publicNoteI18n:type_name -> api.base.subscription.TermSummary.PublicNoteI18nEntry
 	13, // 15: api.base.subscription.TermsReply.data:type_name -> api.base.subscription.TermSummary
 	5,  // 16: api.base.subscription.TermChangeRecord.before:type_name -> api.base.subscription.TermStatus
 	5,  // 17: api.base.subscription.TermChangeRecord.after:type_name -> api.base.subscription.TermStatus
 	3,  // 18: api.base.subscription.TermChangeRecord.appliedPlan:type_name -> api.base.subscription.PlanSnapshot
 	22, // 19: api.base.subscription.TermChangeRecord.resource:type_name -> api.base.subscription.ResourcePack
-	48, // 20: api.base.subscription.TermChangeRecord.publicNoteI18n:type_name -> api.base.subscription.TermChangeRecord.PublicNoteI18nEntry
+	50, // 20: api.base.subscription.TermChangeRecord.publicNoteI18n:type_name -> api.base.subscription.TermChangeRecord.PublicNoteI18nEntry
 	13, // 21: api.base.subscription.TermChangeSummary.before:type_name -> api.base.subscription.TermSummary
 	13, // 22: api.base.subscription.TermChangeSummary.after:type_name -> api.base.subscription.TermSummary
-	49, // 23: api.base.subscription.TermChangeSummary.publicNoteI18n:type_name -> api.base.subscription.TermChangeSummary.PublicNoteI18nEntry
+	51, // 23: api.base.subscription.TermChangeSummary.publicNoteI18n:type_name -> api.base.subscription.TermChangeSummary.PublicNoteI18nEntry
 	17, // 24: api.base.subscription.TermChangesReply.data:type_name -> api.base.subscription.TermChangeSummary
 	0,  // 25: api.base.subscription.ResourcePack.productAllowances:type_name -> api.base.subscription.ProductAllowance
-	50, // 26: api.base.subscription.ResourcePack.planNameI18n:type_name -> api.base.subscription.ResourcePack.PlanNameI18nEntry
-	51, // 27: api.base.subscription.ResourcePack.publicNoteI18n:type_name -> api.base.subscription.ResourcePack.PublicNoteI18nEntry
+	52, // 26: api.base.subscription.ResourcePack.planNameI18n:type_name -> api.base.subscription.ResourcePack.PlanNameI18nEntry
+	53, // 27: api.base.subscription.ResourcePack.publicNoteI18n:type_name -> api.base.subscription.ResourcePack.PublicNoteI18nEntry
 	22, // 28: api.base.subscription.ResourcePacksReply.data:type_name -> api.base.subscription.ResourcePack
-	52, // 29: api.base.subscription.ResourcePackSummary.planNameI18n:type_name -> api.base.subscription.ResourcePackSummary.PlanNameI18nEntry
-	53, // 30: api.base.subscription.ResourcePackSummary.publicNoteI18n:type_name -> api.base.subscription.ResourcePackSummary.PublicNoteI18nEntry
+	54, // 29: api.base.subscription.ResourcePackSummary.planNameI18n:type_name -> api.base.subscription.ResourcePackSummary.PlanNameI18nEntry
+	55, // 30: api.base.subscription.ResourcePackSummary.publicNoteI18n:type_name -> api.base.subscription.ResourcePackSummary.PublicNoteI18nEntry
 	26, // 31: api.base.subscription.ResourcePackSummariesReply.data:type_name -> api.base.subscription.ResourcePackSummary
-	54, // 32: api.base.subscription.SellablePlan.nameI18n:type_name -> api.base.subscription.SellablePlan.NameI18nEntry
+	56, // 32: api.base.subscription.SellablePlan.nameI18n:type_name -> api.base.subscription.SellablePlan.NameI18nEntry
 	29, // 33: api.base.subscription.ResolveSellablePlansRequest.plans:type_name -> api.base.subscription.SellablePlanRef
 	30, // 34: api.base.subscription.SellablePlansReply.data:type_name -> api.base.subscription.SellablePlan
 	34, // 35: api.base.subscription.PreviewFulfillmentRequest.scope:type_name -> api.base.subscription.PurchaseScope
@@ -4242,7 +4359,7 @@ func file_base_subscription_v1_plus_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_base_subscription_v1_plus_message_proto_rawDesc), len(file_base_subscription_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   55,
+			NumMessages:   57,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -7,6 +7,7 @@
 package operations
 
 import (
+	v1 "github.com/zhixingdx/public/api/base/static/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -25,8 +26,9 @@ var File_shared_operations_v1_plus_portal_service_proto protoreflect.FileDescrip
 
 const file_shared_operations_v1_plus_portal_service_proto_rawDesc = "" +
 	"\n" +
-	".shared/operations/v1/plus_portal_service.proto\x12\x15api.shared.operations\x1a\x1cgoogle/api/annotations.proto\x1a'shared/operations/v1/plus_message.proto2\x8b\b\n" +
-	"\x1aSharedOperationsPortalPlus\x12\xa3\x01\n" +
+	".shared/operations/v1/plus_portal_service.proto\x12\x15api.shared.operations\x1a\x1cgoogle/api/annotations.proto\x1a!base/static/v1/plus_message.proto\x1a'shared/operations/v1/plus_message.proto2\xbd\t\n" +
+	"\x1aSharedOperationsPortalPlus\x12\xaf\x01\n" +
+	"\x14FormUploadCredential\x12(.api.shared.operations.FormUploadRequest\x1a).api.base.static.GetUploadCredentialReply\"B\x82\xd3\xe4\x93\x02<:\x01*\"7/api/shared/operations/portal/forms/my/uploadCredential\x12\xa3\x01\n" +
 	"\x14DetailMyAnnouncement\x12!.api.shared.operations.VersionKey\x1a'.api.shared.operations.AnnouncementView\"?\x82\xd3\xe4\x93\x029:\x01*\"4/api/shared/operations/portal/announcement/my/detail\x12\xb0\x01\n" +
 	"\x1cGuestAddActivityRegistration\x12\".api.shared.operations.AnswerInput\x1a#.api.shared.operations.GuestReceipt\"G\x82\xd3\xe4\x93\x02A:\x01*\"</api/shared/operations/portal/activityRegistration/guest/add\x12\xb0\x01\n" +
 	"\x1cGuestAddCollectionSubmission\x12\".api.shared.operations.AnswerInput\x1a#.api.shared.operations.GuestReceipt\"G\x82\xd3\xe4\x93\x02A:\x01*\"</api/shared/operations/portal/collectionSubmission/guest/add\x12\xa3\x01\n" +
@@ -36,34 +38,38 @@ const file_shared_operations_v1_plus_portal_service_proto_rawDesc = "" +
 	"\x15api.shared.operationsP\x01Z?github.com/zhixingdx/public/api/shared/operations/v1;operationsb\x06proto3"
 
 var file_shared_operations_v1_plus_portal_service_proto_goTypes = []any{
-	(*VersionKey)(nil),        // 0: api.shared.operations.VersionKey
-	(*AnswerInput)(nil),       // 1: api.shared.operations.AnswerInput
-	(*ResourceKey)(nil),       // 2: api.shared.operations.ResourceKey
-	(*ParticipationPage)(nil), // 3: api.shared.operations.ParticipationPage
-	(*AnnouncementView)(nil),  // 4: api.shared.operations.AnnouncementView
-	(*GuestReceipt)(nil),      // 5: api.shared.operations.GuestReceipt
-	(*ActionReceipt)(nil),     // 6: api.shared.operations.ActionReceipt
-	(*WorkPage)(nil),          // 7: api.shared.operations.WorkPage
-	(*WorkView)(nil),          // 8: api.shared.operations.WorkView
+	(*FormUploadRequest)(nil),           // 0: api.shared.operations.FormUploadRequest
+	(*VersionKey)(nil),                  // 1: api.shared.operations.VersionKey
+	(*AnswerInput)(nil),                 // 2: api.shared.operations.AnswerInput
+	(*ResourceKey)(nil),                 // 3: api.shared.operations.ResourceKey
+	(*ParticipationPage)(nil),           // 4: api.shared.operations.ParticipationPage
+	(*v1.GetUploadCredentialReply)(nil), // 5: api.base.static.GetUploadCredentialReply
+	(*AnnouncementView)(nil),            // 6: api.shared.operations.AnnouncementView
+	(*GuestReceipt)(nil),                // 7: api.shared.operations.GuestReceipt
+	(*ActionReceipt)(nil),               // 8: api.shared.operations.ActionReceipt
+	(*WorkPage)(nil),                    // 9: api.shared.operations.WorkPage
+	(*WorkView)(nil),                    // 10: api.shared.operations.WorkView
 }
 var file_shared_operations_v1_plus_portal_service_proto_depIdxs = []int32{
-	0, // 0: api.shared.operations.SharedOperationsPortalPlus.DetailMyAnnouncement:input_type -> api.shared.operations.VersionKey
-	1, // 1: api.shared.operations.SharedOperationsPortalPlus.GuestAddActivityRegistration:input_type -> api.shared.operations.AnswerInput
-	1, // 2: api.shared.operations.SharedOperationsPortalPlus.GuestAddCollectionSubmission:input_type -> api.shared.operations.AnswerInput
-	2, // 3: api.shared.operations.SharedOperationsPortalPlus.WithdrawMyWork:input_type -> api.shared.operations.ResourceKey
-	3, // 4: api.shared.operations.SharedOperationsPortalPlus.ListMyWorks:input_type -> api.shared.operations.ParticipationPage
-	2, // 5: api.shared.operations.SharedOperationsPortalPlus.DetailMyWork:input_type -> api.shared.operations.ResourceKey
-	4, // 6: api.shared.operations.SharedOperationsPortalPlus.DetailMyAnnouncement:output_type -> api.shared.operations.AnnouncementView
-	5, // 7: api.shared.operations.SharedOperationsPortalPlus.GuestAddActivityRegistration:output_type -> api.shared.operations.GuestReceipt
-	5, // 8: api.shared.operations.SharedOperationsPortalPlus.GuestAddCollectionSubmission:output_type -> api.shared.operations.GuestReceipt
-	6, // 9: api.shared.operations.SharedOperationsPortalPlus.WithdrawMyWork:output_type -> api.shared.operations.ActionReceipt
-	7, // 10: api.shared.operations.SharedOperationsPortalPlus.ListMyWorks:output_type -> api.shared.operations.WorkPage
-	8, // 11: api.shared.operations.SharedOperationsPortalPlus.DetailMyWork:output_type -> api.shared.operations.WorkView
-	6, // [6:12] is the sub-list for method output_type
-	0, // [0:6] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	0,  // 0: api.shared.operations.SharedOperationsPortalPlus.FormUploadCredential:input_type -> api.shared.operations.FormUploadRequest
+	1,  // 1: api.shared.operations.SharedOperationsPortalPlus.DetailMyAnnouncement:input_type -> api.shared.operations.VersionKey
+	2,  // 2: api.shared.operations.SharedOperationsPortalPlus.GuestAddActivityRegistration:input_type -> api.shared.operations.AnswerInput
+	2,  // 3: api.shared.operations.SharedOperationsPortalPlus.GuestAddCollectionSubmission:input_type -> api.shared.operations.AnswerInput
+	3,  // 4: api.shared.operations.SharedOperationsPortalPlus.WithdrawMyWork:input_type -> api.shared.operations.ResourceKey
+	4,  // 5: api.shared.operations.SharedOperationsPortalPlus.ListMyWorks:input_type -> api.shared.operations.ParticipationPage
+	3,  // 6: api.shared.operations.SharedOperationsPortalPlus.DetailMyWork:input_type -> api.shared.operations.ResourceKey
+	5,  // 7: api.shared.operations.SharedOperationsPortalPlus.FormUploadCredential:output_type -> api.base.static.GetUploadCredentialReply
+	6,  // 8: api.shared.operations.SharedOperationsPortalPlus.DetailMyAnnouncement:output_type -> api.shared.operations.AnnouncementView
+	7,  // 9: api.shared.operations.SharedOperationsPortalPlus.GuestAddActivityRegistration:output_type -> api.shared.operations.GuestReceipt
+	7,  // 10: api.shared.operations.SharedOperationsPortalPlus.GuestAddCollectionSubmission:output_type -> api.shared.operations.GuestReceipt
+	8,  // 11: api.shared.operations.SharedOperationsPortalPlus.WithdrawMyWork:output_type -> api.shared.operations.ActionReceipt
+	9,  // 12: api.shared.operations.SharedOperationsPortalPlus.ListMyWorks:output_type -> api.shared.operations.WorkPage
+	10, // 13: api.shared.operations.SharedOperationsPortalPlus.DetailMyWork:output_type -> api.shared.operations.WorkView
+	7,  // [7:14] is the sub-list for method output_type
+	0,  // [0:7] is the sub-list for method input_type
+	0,  // [0:0] is the sub-list for extension type_name
+	0,  // [0:0] is the sub-list for extension extendee
+	0,  // [0:0] is the sub-list for field type_name
 }
 
 func init() { file_shared_operations_v1_plus_portal_service_proto_init() }

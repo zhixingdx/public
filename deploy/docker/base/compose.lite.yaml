@@ -17,7 +17,7 @@ services:
   base-ontology:
     depends_on:
       base-subscription: !reset null
-  base-rag:
+  base-knowledge:
     depends_on:
       base-subscription: !reset null
   base-stat:

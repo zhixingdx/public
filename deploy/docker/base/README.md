@@ -15,7 +15,7 @@
 ```sh
 deploy/docker/base/start.sh base-notify
 deploy/docker/base/start.sh shared-ai shared-facility
-deploy/docker/base/start.sh base-rag base-analysis
+deploy/docker/base/start.sh base-knowledge base-analysis
 deploy/docker/base/start.sh
 deploy/docker/base/start.sh all
 ```
@@ -30,7 +30,28 @@ deploy/docker/base/start.sh all
 
 本机首次启动 `shared-elearning` 时需要同版 `base-stat` 镜像。新环境用独立的 `engagement-redis`，只在测试策略下自动注册并激活 `shared-elearning / lesson-watch`，仅计员工和成员的有效观看。启动中断可重跑同一命令。人工排空的路由须按统计控制面状态处理，启动脚本不会将其重新激活。测试策略不可用于生产。在 shared-approval 中核对 `shared-elearning:coursePublish` 流程，并给独立审核员分配 `r:course-publish-approver` 或适用的全局审批角色。
 
-`APPROVAL_PROCESS_OWNER` 指定官方审批模板的建立单位，默认使用业务官方单位 `10000`。工作室、课程和项目从办理租户的本地已发布引用解析审批。工作室行业元数据空间由 `STUDIO_METADATA_SPACE` 指定，默认留空。工作室向索引服务提交本地桶的内网地址。联调前核对 `shared-studio:profilePublish` 流程，为独立审核员分配 `r:studio-publish-approver`。在 shared-ai 的 `extra.boundCallers` 和 base-rag 的 `extra.runtimeCallers` 中检查 shared-studio 授权，另行核对智能体、索引及归档读取权限。
+`APPROVAL_PROCESS_OWNER` 指定官方审批模板的建立单位，默认使用业务官方单位 `10000`。工作室、课程和项目从办理租户的本地已发布引用解析审批。工作室行业元数据空间由 `STUDIO_METADATA_SPACE` 指定，默认留空。工作室按来源登记私有资料，知识服务通过受控取件接口核对原件。联调前核对 `shared-studio:profilePublish` 流程，为独立审核员分配 `r:studio-publish-approver`。在 shared-ai 的 `extra.boundCallers` 和 base-knowledge 的 `extra.runtimeCallers` 中检查 shared-studio 授权，工作室受限问答还需对受信模型版本显式设置 `extra.publicModels.<模型标识>.allowStudio: true`。
+
+扩展部署在 `.local/knowledge-tls` 为知识、工作流、AI 和工作室分别生成证书，容器仅挂载自己的目录。AI 和工作室经双向 TLS 访问 `base-knowledge:10013`。知识服务按需调用 `shared-studio:10208` 取件，通过 `base-workflow:14010` 解析和启动 `platform/knowledge-index`。工作流原有普通及审批监听保持独立。
+
+知识库以新环境、新库和同版镜像验收，可先用[独立卷试验](#独立卷试验)。启动脚本不会迁移旧库或自动改写已有的工作室接入配置。需要复用工作台时，先备份现有配置和数据，保留原卷，逐项核对以下内容。
+
+1. 在 `.local/extended/shared-studio/config.yaml` 手工检查并移除旧的 `extra.indexBucketURL`。新版严格解码会拒绝该字段。保留现有数据库、密钥、审计和审批配置。
+2. 确认独立的 `knowledge` 库和用户、`.local/extended/knowledge/config.yaml`、四个服务各自的证书目录已就绪。知识服务通过 `base-static` 访问私有原件，无需对象存储管理员凭据。对照当前 Compose 文件核对生效挂载，避免旧覆盖文件继续传入存储密钥或旧服务地址。
+3. 核对单位订阅、员工权限和来源授权。更新相关容器后检查工作室与知识库列表，再以无敏感内容的样本验证上传、来源取件和越权拒绝。工作室向 AI 提交资料的 10105 端口仅用于受信任的隔离网络，不发布到宿主。
+
+工作室私有取件另需在知识服务的 `extra.studioOrigins` 登记签名下载地址的源（协议、域名及端口），不包含对象路径和签名。若使用私有对象存储，为工作室和知识服务分别按域名配置 `extra.privateTargets` 的实际专属地址和信任根公钥。未登记的地址默认拒绝访问。
+
+恢复已删除资料前，还要为 `base-knowledge` 单独授予[审计正文回读](../../../backend/base/audit/README.md#部署配置)。受信内网模式下，将以下片段合并进 `base-audit` 的 `.local/audit/config.local.yaml`，保留已有的生产者配置。示例地址须替换为审计服务实际看到的知识服务专属静态来源 IP，多个副本逐个配置 `/32`。禁止使用整个容器网段、共享代理或宿主 NAT 地址。地址不固定时使用双向 TLS，回读默认关闭。
+
+```yaml
+extra:
+  producer:
+    trustedPayloadReaders:
+      base-knowledge: ["192.0.2.14/32"]
+```
+
+重新加载审计配置后，用独立测试库验证删除与恢复，并核对其他服务身份读取相同记录被拒绝。生产环境推荐按[证书身份](../../../backend/base/audit/configs/examples/zz-deployment.yaml.example)授权，不能同时配置 IP 白名单。
 
 扩展服务的覆盖配置位于 `.local/extended/<服务>/config.yaml`（`base-*` 使用短名如 `device`，`shared-*` 使用部署名如 `shared-ai`）。各数据库账号和微信字段密钥首次随机生成并保留。`base-device` 仅开放内网 gRPC（`:10020`）并默认允许 `shared-facility` 调用，租户终端台账与在线统计经由 `shared-facility`（员工与设备均使用 Manage `:11113`）提供。CRDT 默认沿用文档归属服务名 `shared-resource:10108`，同时放行平台与租户本机来源。RTC 音视频、OpenIM、微信、短信、设备云、支付渠道、模型推理、向量检索及统计查询源，按对应功能填写自己的服务地址与授权。媒体处理任务还需在 Artifact 登记处理器及限于 `base-analysis` 前缀的调用策略。编辑后从相同入口重新启动，必要时执行 `docker compose restart <服务>` 以重新加载配置。
 

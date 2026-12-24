@@ -9,6 +9,7 @@ package ai
 import (
 	context "context"
 	http "github.com/go-kratos/kratos/v3/transport/http"
+	v1 "github.com/zhixingdx/public/api/base/static/v1"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
 )
 
@@ -65,7 +66,6 @@ const OperationSharedAiManagePlusPublishConfigShare = "/api.shared.ai.SharedAiMa
 const OperationSharedAiManagePlusPublishMyMessageArtifact = "/api.shared.ai.SharedAiManagePlus/PublishMyMessageArtifact"
 const OperationSharedAiManagePlusRenameMyConversation = "/api.shared.ai.SharedAiManagePlus/RenameMyConversation"
 const OperationSharedAiManagePlusRetrieveAccessibleLibraryChunks = "/api.shared.ai.SharedAiManagePlus/RetrieveAccessibleLibraryChunks"
-const OperationSharedAiManagePlusRetryDocIndex = "/api.shared.ai.SharedAiManagePlus/RetryDocIndex"
 const OperationSharedAiManagePlusRevokeConfigShare = "/api.shared.ai.SharedAiManagePlus/RevokeConfigShare"
 const OperationSharedAiManagePlusRunAgent = "/api.shared.ai.SharedAiManagePlus/RunAgent"
 const OperationSharedAiManagePlusRunPlazaAgent = "/api.shared.ai.SharedAiManagePlus/RunPlazaAgent"
@@ -90,7 +90,7 @@ const OperationSharedAiManagePlusUnbindAgentSkill = "/api.shared.ai.SharedAiMana
 const OperationSharedAiManagePlusUnbindAgentVoiceTone = "/api.shared.ai.SharedAiManagePlus/UnbindAgentVoiceTone"
 const OperationSharedAiManagePlusUnpublishAgentPublication = "/api.shared.ai.SharedAiManagePlus/UnpublishAgentPublication"
 const OperationSharedAiManagePlusUpdateConfigShareQuota = "/api.shared.ai.SharedAiManagePlus/UpdateConfigShareQuota"
-const OperationSharedAiManagePlusUpsertLibraryDoc = "/api.shared.ai.SharedAiManagePlus/UpsertLibraryDoc"
+const OperationSharedAiManagePlusUploadCredential = "/api.shared.ai.SharedAiManagePlus/UploadCredential"
 const OperationSharedAiManagePlusUpsertOntologyAgentBinding = "/api.shared.ai.SharedAiManagePlus/UpsertOntologyAgentBinding"
 
 type SharedAiManagePlusHTTPServer interface {
@@ -188,8 +188,6 @@ type SharedAiManagePlusHTTPServer interface {
 	RenameMyConversation(context.Context, *RenameMyConversationRequest) (*emptypb.Empty, error)
 	// RetrieveAccessibleLibraryChunks 在可访问知识库范围内执行知识片段召回检索
 	RetrieveAccessibleLibraryChunks(context.Context, *RetrieveAccessibleLibraryChunksRequest) (*RetrieveAccessibleLibraryChunksReply, error)
-	// RetryDocIndex 重试知识库文档的 base-rag 索引任务
-	RetryDocIndex(context.Context, *RetryDocIndexRequest) (*LibraryDocSummary, error)
 	// RevokeConfigShare 撤回官方配置跨租户共享
 	RevokeConfigShare(context.Context, *ConfigID) (*emptypb.Empty, error)
 	// RunAgent 调用已发布智能体对话
@@ -238,14 +236,15 @@ type SharedAiManagePlusHTTPServer interface {
 	UnpublishAgentPublication(context.Context, *UnpublishAgentPublicationRequest) (*AgentPublicationSummary, error)
 	// UpdateConfigShareQuota 更新官方共享项单租户并发与配额限制
 	UpdateConfigShareQuota(context.Context, *UpdateShareQuotaRequest) (*emptypb.Empty, error)
-	// UpsertLibraryDoc 新增或编辑知识库文档并同步 base-rag 索引
-	UpsertLibraryDoc(context.Context, *UpsertLibraryDocRequest) (*LibraryDocSummary, error)
+	// UploadCredential 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+	UploadCredential(context.Context, *v1.ScopedUploadCredentialRequest) (*v1.GetUploadCredentialReply, error)
 	// UpsertOntologyAgentBinding 新增或更新本租户本体作用域到委派智能体的绑定
 	UpsertOntologyAgentBinding(context.Context, *UpsertOntologyAgentBindingRequest) (*OntologyAgentBindingSummary, error)
 }
 
 func RegisterSharedAiManagePlusHTTPServer(s *http.Server, srv SharedAiManagePlusHTTPServer) {
 	r := s.Route("/")
+	r.Handle("POST", "/api/shared/ai/manage/uploadCredential", _SharedAiManagePlus_UploadCredential0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/conversation/my/rename", _SharedAiManagePlus_RenameMyConversation0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/conversation/my/favorite", _SharedAiManagePlus_SetMyConversationFavorite0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/conversation/my/delete", _SharedAiManagePlus_DeleteMyConversation0_HTTP_Handler(srv))
@@ -283,8 +282,6 @@ func RegisterSharedAiManagePlusHTTPServer(s *http.Server, srv SharedAiManagePlus
 	r.Handle("POST", "/api/shared/ai/manage/artifact/my/list", _SharedAiManagePlus_ListMyArtifacts0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/artifact/my/detail", _SharedAiManagePlus_GetMyArtifact0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/artifact/my/save", _SharedAiManagePlus_SaveMyArtifact0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/ai/manage/library/doc/upsert", _SharedAiManagePlus_UpsertLibraryDoc0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/shared/ai/manage/library/doc/retryIndex", _SharedAiManagePlus_RetryDocIndex0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/library/accessible", _SharedAiManagePlus_ListAccessibleLibraries0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/agent/library/bind", _SharedAiManagePlus_BindAgentLibrary0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/agent/library/unbind", _SharedAiManagePlus_UnbindAgentLibrary0_HTTP_Handler(srv))
@@ -320,6 +317,25 @@ func RegisterSharedAiManagePlusHTTPServer(s *http.Server, srv SharedAiManagePlus
 	r.Handle("POST", "/api/shared/ai/manage/speech/my/profile", _SharedAiManagePlus_GetMySpeechProfile0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/speech/my/tts", _SharedAiManagePlus_MyTextToSpeech0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/ai/manage/speech/my/session", _SharedAiManagePlus_CreateMySpeechSession0_HTTP_Handler(srv))
+}
+
+func _SharedAiManagePlus_UploadCredential0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in v1.ScopedUploadCredentialRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedAiManagePlusUploadCredential)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.UploadCredential(ctx, req.(*v1.ScopedUploadCredentialRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.GetUploadCredentialReply)
+		return ctx.Result(200, reply)
+	}
 }
 
 func _SharedAiManagePlus_RenameMyConversation0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
@@ -1021,44 +1037,6 @@ func _SharedAiManagePlus_SaveMyArtifact0_HTTP_Handler(srv SharedAiManagePlusHTTP
 			return err
 		}
 		reply := out.(*MyArtifactDetail)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedAiManagePlus_UpsertLibraryDoc0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in UpsertLibraryDocRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedAiManagePlusUpsertLibraryDoc)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.UpsertLibraryDoc(ctx, req.(*UpsertLibraryDocRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*LibraryDocSummary)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _SharedAiManagePlus_RetryDocIndex0_HTTP_Handler(srv SharedAiManagePlusHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in RetryDocIndexRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationSharedAiManagePlusRetryDocIndex)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.RetryDocIndex(ctx, req.(*RetryDocIndexRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*LibraryDocSummary)
 		return ctx.Result(200, reply)
 	}
 }
@@ -1823,8 +1801,6 @@ type SharedAiManagePlusHTTPClient interface {
 	RenameMyConversation(ctx context.Context, req *RenameMyConversationRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	// RetrieveAccessibleLibraryChunks 在可访问知识库范围内执行知识片段召回检索
 	RetrieveAccessibleLibraryChunks(ctx context.Context, req *RetrieveAccessibleLibraryChunksRequest, opts ...http.CallOption) (rsp *RetrieveAccessibleLibraryChunksReply, err error)
-	// RetryDocIndex 重试知识库文档的 base-rag 索引任务
-	RetryDocIndex(ctx context.Context, req *RetryDocIndexRequest, opts ...http.CallOption) (rsp *LibraryDocSummary, err error)
 	// RevokeConfigShare 撤回官方配置跨租户共享
 	RevokeConfigShare(ctx context.Context, req *ConfigID, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
 	// RunAgent 调用已发布智能体对话
@@ -1873,8 +1849,8 @@ type SharedAiManagePlusHTTPClient interface {
 	UnpublishAgentPublication(ctx context.Context, req *UnpublishAgentPublicationRequest, opts ...http.CallOption) (rsp *AgentPublicationSummary, err error)
 	// UpdateConfigShareQuota 更新官方共享项单租户并发与配额限制
 	UpdateConfigShareQuota(ctx context.Context, req *UpdateShareQuotaRequest, opts ...http.CallOption) (rsp *emptypb.Empty, err error)
-	// UpsertLibraryDoc 新增或编辑知识库文档并同步 base-rag 索引
-	UpsertLibraryDoc(ctx context.Context, req *UpsertLibraryDocRequest, opts ...http.CallOption) (rsp *LibraryDocSummary, err error)
+	// UploadCredential 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+	UploadCredential(ctx context.Context, req *v1.ScopedUploadCredentialRequest, opts ...http.CallOption) (rsp *v1.GetUploadCredentialReply, err error)
 	// UpsertOntologyAgentBinding 新增或更新本租户本体作用域到委派智能体的绑定
 	UpsertOntologyAgentBinding(ctx context.Context, req *UpsertOntologyAgentBindingRequest, opts ...http.CallOption) (rsp *OntologyAgentBindingSummary, err error)
 }
@@ -2733,24 +2709,6 @@ func (c *SharedAiManagePlusHTTPClientImpl) RetrieveAccessibleLibraryChunks(ctx c
 	return &out, nil
 }
 
-// RetryDocIndex 重试知识库文档的 base-rag 索引任务
-func (c *SharedAiManagePlusHTTPClientImpl) RetryDocIndex(ctx context.Context, in *RetryDocIndexRequest, opts ...http.CallOption) (*LibraryDocSummary, error) {
-	var out LibraryDocSummary
-	pattern := "/api/shared/ai/manage/library/doc/retryIndex"
-	path := http.BuildPath(pattern, in)
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedAiManagePlusRetryDocIndex),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
 // RevokeConfigShare 撤回官方配置跨租户共享
 func (c *SharedAiManagePlusHTTPClientImpl) RevokeConfigShare(ctx context.Context, in *ConfigID, opts ...http.CallOption) (*emptypb.Empty, error) {
 	var out emptypb.Empty
@@ -3183,15 +3141,15 @@ func (c *SharedAiManagePlusHTTPClientImpl) UpdateConfigShareQuota(ctx context.Co
 	return &out, nil
 }
 
-// UpsertLibraryDoc 新增或编辑知识库文档并同步 base-rag 索引
-func (c *SharedAiManagePlusHTTPClientImpl) UpsertLibraryDoc(ctx context.Context, in *UpsertLibraryDocRequest, opts ...http.CallOption) (*LibraryDocSummary, error) {
-	var out LibraryDocSummary
-	pattern := "/api/shared/ai/manage/library/doc/upsert"
+// UploadCredential 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+func (c *SharedAiManagePlusHTTPClientImpl) UploadCredential(ctx context.Context, in *v1.ScopedUploadCredentialRequest, opts ...http.CallOption) (*v1.GetUploadCredentialReply, error) {
+	var out v1.GetUploadCredentialReply
+	pattern := "/api/shared/ai/manage/uploadCredential"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationSharedAiManagePlusUpsertLibraryDoc),
+		http.Operation(OperationSharedAiManagePlusUploadCredential),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

@@ -8,6 +8,8 @@ import "base/subscription/v1/plus_message.proto";
 import "google/api/annotations.proto";
 
 service BaseSubscriptionPortalPlus {
+  // 仅限静态存储服务读取单项平台额度，禁止对外注册。
+  rpc StorageCapacity(StorageCapacityRequest) returns (StorageCapacityReply);
   // 员工只查本单位的资源包，不接受客户端指定的单位编号。
   rpc ListResourcePacks(ListMyResourcePacksRequest) returns (ResourcePacksReply) {
     option (google.api.http) = {post: "/api/base/subscription/portal/term/resourcePacks", body: "*"};

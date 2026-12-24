@@ -7,8 +7,9 @@
 package iam
 
 import (
-	v11 "github.com/zhixingdx/public/api/apicommon/v1"
-	v1 "github.com/zhixingdx/public/api/base/tenant/v1"
+	v12 "github.com/zhixingdx/public/api/apicommon/v1"
+	v1 "github.com/zhixingdx/public/api/base/static/v1"
+	v11 "github.com/zhixingdx/public/api/base/tenant/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -28,8 +29,9 @@ var File_base_iam_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_base_iam_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"\x1ebase/iam/v1/plus_service.proto\x12\fapi.base.iam\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1ebase/iam/v1/plus_message.proto\x1a\x1ebase/iam/v1/auto_message.proto\x1a!base/tenant/v1/auto_message.proto\x1a%base/iam/v1/auto_portal_message.proto\x1a\x19apicommon/v1/common.proto2\xcf\x19\n" +
-	"\x11BaseIamManagePlus\x12R\n" +
+	"\x1ebase/iam/v1/plus_service.proto\x12\fapi.base.iam\x1a\x1cgoogle/api/annotations.proto\x1a!base/static/v1/plus_message.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1ebase/iam/v1/plus_message.proto\x1a\x1ebase/iam/v1/auto_message.proto\x1a!base/tenant/v1/auto_message.proto\x1a%base/iam/v1/auto_portal_message.proto\x1a\x19apicommon/v1/common.proto2\xf1\x1a\n" +
+	"\x11BaseIamManagePlus\x12\x9f\x01\n" +
+	"\x10UploadCredential\x12..api.base.static.ScopedUploadCredentialRequest\x1a).api.base.static.GetUploadCredentialReply\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/base/iam/manage/uploadCredential\x12R\n" +
 	"\x16ValidateTaskRecipients\x12#.api.base.iam.TaskRecipientsRequest\x1a\x13.api.apicommon.Bool\x12\x93\x01\n" +
 	"\x11AssignTenantAdmin\x12&.api.base.iam.AssignTenantAdminRequest\x1a!.api.base.iam.AssignedTenantAdmin\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/base/iam/manage/tenant/admin/assign\x12K\n" +
 	"\x12ResolveTenantRealm\x12!.api.base.tenant.OneTenantRequest\x1a\x12.api.apicommon.Str\x12v\n" +
@@ -59,87 +61,91 @@ const file_base_iam_v1_plus_service_proto_rawDesc = "" +
 	"\fapi.base.iamP\x01Z/github.com/zhixingdx/public/api/base/iam/v1;iamb\x06proto3"
 
 var file_base_iam_v1_plus_service_proto_goTypes = []any{
-	(*TaskRecipientsRequest)(nil),             // 0: api.base.iam.TaskRecipientsRequest
-	(*AssignTenantAdminRequest)(nil),          // 1: api.base.iam.AssignTenantAdminRequest
-	(*v1.OneTenantRequest)(nil),               // 2: api.base.tenant.OneTenantRequest
-	(*v11.Str)(nil),                           // 3: api.apicommon.Str
-	(*PoliciesOperationsRequest)(nil),         // 4: api.base.iam.PoliciesOperationsRequest
-	(*RolePoliciesRequest)(nil),               // 5: api.base.iam.RolePoliciesRequest
-	(*TenantRequest)(nil),                     // 6: api.base.iam.TenantRequest
-	(*TenantStaffRequest)(nil),                // 7: api.base.iam.TenantStaffRequest
-	(*UpdateTenantStaffRoleRequest)(nil),      // 8: api.base.iam.UpdateTenantStaffRoleRequest
-	(*TenantRoleRequest)(nil),                 // 9: api.base.iam.TenantRoleRequest
-	(*TenantRoleStaffRequest)(nil),            // 10: api.base.iam.TenantRoleStaffRequest
-	(*emptypb.Empty)(nil),                     // 11: google.protobuf.Empty
-	(*UpdateTenantModuleRequest)(nil),         // 12: api.base.iam.UpdateTenantModuleRequest
-	(*BatchUpsertOperationByNameRequest)(nil), // 13: api.base.iam.BatchUpsertOperationByNameRequest
-	(*StartStaffProfileBackfillRequest)(nil),  // 14: api.base.iam.StartStaffProfileBackfillRequest
-	(*QueryDataCrossTenantRequest)(nil),       // 15: api.base.iam.QueryDataCrossTenantRequest
-	(*v11.Bool)(nil),                          // 16: api.apicommon.Bool
-	(*AssignedTenantAdmin)(nil),               // 17: api.base.iam.AssignedTenantAdmin
-	(*v11.StrArray)(nil),                      // 18: api.apicommon.StrArray
-	(*RolePortalTreeReply)(nil),               // 19: api.base.iam.RolePortalTreeReply
-	(*RolesReply)(nil),                        // 20: api.base.iam.RolesReply
-	(*StaffPortalMultiReply)(nil),             // 21: api.base.iam.StaffPortalMultiReply
-	(*RoleMultiReply)(nil),                    // 22: api.base.iam.RoleMultiReply
-	(*OperationMultiReply)(nil),               // 23: api.base.iam.OperationMultiReply
-	(*SyncRBACReply)(nil),                     // 24: api.base.iam.SyncRBACReply
-	(*StaffProfileBackfillReply)(nil),         // 25: api.base.iam.StaffProfileBackfillReply
-	(*StaffRowsReply)(nil),                    // 26: api.base.iam.StaffRowsReply
+	(*v1.ScopedUploadCredentialRequest)(nil),  // 0: api.base.static.ScopedUploadCredentialRequest
+	(*TaskRecipientsRequest)(nil),             // 1: api.base.iam.TaskRecipientsRequest
+	(*AssignTenantAdminRequest)(nil),          // 2: api.base.iam.AssignTenantAdminRequest
+	(*v11.OneTenantRequest)(nil),              // 3: api.base.tenant.OneTenantRequest
+	(*v12.Str)(nil),                           // 4: api.apicommon.Str
+	(*PoliciesOperationsRequest)(nil),         // 5: api.base.iam.PoliciesOperationsRequest
+	(*RolePoliciesRequest)(nil),               // 6: api.base.iam.RolePoliciesRequest
+	(*TenantRequest)(nil),                     // 7: api.base.iam.TenantRequest
+	(*TenantStaffRequest)(nil),                // 8: api.base.iam.TenantStaffRequest
+	(*UpdateTenantStaffRoleRequest)(nil),      // 9: api.base.iam.UpdateTenantStaffRoleRequest
+	(*TenantRoleRequest)(nil),                 // 10: api.base.iam.TenantRoleRequest
+	(*TenantRoleStaffRequest)(nil),            // 11: api.base.iam.TenantRoleStaffRequest
+	(*emptypb.Empty)(nil),                     // 12: google.protobuf.Empty
+	(*UpdateTenantModuleRequest)(nil),         // 13: api.base.iam.UpdateTenantModuleRequest
+	(*BatchUpsertOperationByNameRequest)(nil), // 14: api.base.iam.BatchUpsertOperationByNameRequest
+	(*StartStaffProfileBackfillRequest)(nil),  // 15: api.base.iam.StartStaffProfileBackfillRequest
+	(*QueryDataCrossTenantRequest)(nil),       // 16: api.base.iam.QueryDataCrossTenantRequest
+	(*v1.GetUploadCredentialReply)(nil),       // 17: api.base.static.GetUploadCredentialReply
+	(*v12.Bool)(nil),                          // 18: api.apicommon.Bool
+	(*AssignedTenantAdmin)(nil),               // 19: api.base.iam.AssignedTenantAdmin
+	(*v12.StrArray)(nil),                      // 20: api.apicommon.StrArray
+	(*RolePortalTreeReply)(nil),               // 21: api.base.iam.RolePortalTreeReply
+	(*RolesReply)(nil),                        // 22: api.base.iam.RolesReply
+	(*StaffPortalMultiReply)(nil),             // 23: api.base.iam.StaffPortalMultiReply
+	(*RoleMultiReply)(nil),                    // 24: api.base.iam.RoleMultiReply
+	(*OperationMultiReply)(nil),               // 25: api.base.iam.OperationMultiReply
+	(*SyncRBACReply)(nil),                     // 26: api.base.iam.SyncRBACReply
+	(*StaffProfileBackfillReply)(nil),         // 27: api.base.iam.StaffProfileBackfillReply
+	(*StaffRowsReply)(nil),                    // 28: api.base.iam.StaffRowsReply
 }
 var file_base_iam_v1_plus_service_proto_depIdxs = []int32{
-	0,  // 0: api.base.iam.BaseIamManagePlus.ValidateTaskRecipients:input_type -> api.base.iam.TaskRecipientsRequest
-	1,  // 1: api.base.iam.BaseIamManagePlus.AssignTenantAdmin:input_type -> api.base.iam.AssignTenantAdminRequest
-	2,  // 2: api.base.iam.BaseIamManagePlus.ResolveTenantRealm:input_type -> api.base.tenant.OneTenantRequest
-	3,  // 3: api.base.iam.BaseIamManagePlus.GetPoliciesOperations:input_type -> api.apicommon.Str
-	4,  // 4: api.base.iam.BaseIamManagePlus.AddPoliciesOperations:input_type -> api.base.iam.PoliciesOperationsRequest
-	4,  // 5: api.base.iam.BaseIamManagePlus.DelPoliciesOperations:input_type -> api.base.iam.PoliciesOperationsRequest
-	3,  // 6: api.base.iam.BaseIamManagePlus.GetRolePolicies:input_type -> api.apicommon.Str
-	5,  // 7: api.base.iam.BaseIamManagePlus.AddRolePolicies:input_type -> api.base.iam.RolePoliciesRequest
-	5,  // 8: api.base.iam.BaseIamManagePlus.DelRolePolicies:input_type -> api.base.iam.RolePoliciesRequest
-	3,  // 9: api.base.iam.BaseIamManagePlus.GetRoleOperations:input_type -> api.apicommon.Str
-	6,  // 10: api.base.iam.BaseIamManagePlus.GetTenantRoleTree:input_type -> api.base.iam.TenantRequest
-	7,  // 11: api.base.iam.BaseIamManagePlus.GetTenantStaffRole:input_type -> api.base.iam.TenantStaffRequest
-	8,  // 12: api.base.iam.BaseIamManagePlus.UpdateTenantStaffRole:input_type -> api.base.iam.UpdateTenantStaffRoleRequest
-	9,  // 13: api.base.iam.BaseIamManagePlus.GetTenantRoleStaffs:input_type -> api.base.iam.TenantRoleRequest
-	10, // 14: api.base.iam.BaseIamManagePlus.UpdateTenantRoleStaff:input_type -> api.base.iam.TenantRoleStaffRequest
-	10, // 15: api.base.iam.BaseIamManagePlus.DelTenantRoleStaff:input_type -> api.base.iam.TenantRoleStaffRequest
-	10, // 16: api.base.iam.BaseIamManagePlus.AddTenantRoleStaff:input_type -> api.base.iam.TenantRoleStaffRequest
-	11, // 17: api.base.iam.BaseIamManagePlus.GetModules:input_type -> google.protobuf.Empty
-	2,  // 18: api.base.iam.BaseIamManagePlus.GetTenantModules:input_type -> api.base.tenant.OneTenantRequest
-	12, // 19: api.base.iam.BaseIamManagePlus.UpdateTenantModules:input_type -> api.base.iam.UpdateTenantModuleRequest
-	13, // 20: api.base.iam.BaseIamManagePlus.BatchUpsertOperationByName:input_type -> api.base.iam.BatchUpsertOperationByNameRequest
-	11, // 21: api.base.iam.BaseIamManagePlus.SyncRBACFromCloud:input_type -> google.protobuf.Empty
-	14, // 22: api.base.iam.BaseIamManagePlus.StartStaffProfileBackfill:input_type -> api.base.iam.StartStaffProfileBackfillRequest
-	11, // 23: api.base.iam.BaseIamManagePlus.GetStaffProfileBackfill:input_type -> google.protobuf.Empty
-	15, // 24: api.base.iam.BaseIamManagePlus.QueryStaffCrossTenantNoLimit:input_type -> api.base.iam.QueryDataCrossTenantRequest
-	16, // 25: api.base.iam.BaseIamManagePlus.ValidateTaskRecipients:output_type -> api.apicommon.Bool
-	17, // 26: api.base.iam.BaseIamManagePlus.AssignTenantAdmin:output_type -> api.base.iam.AssignedTenantAdmin
-	3,  // 27: api.base.iam.BaseIamManagePlus.ResolveTenantRealm:output_type -> api.apicommon.Str
-	18, // 28: api.base.iam.BaseIamManagePlus.GetPoliciesOperations:output_type -> api.apicommon.StrArray
-	16, // 29: api.base.iam.BaseIamManagePlus.AddPoliciesOperations:output_type -> api.apicommon.Bool
-	16, // 30: api.base.iam.BaseIamManagePlus.DelPoliciesOperations:output_type -> api.apicommon.Bool
-	18, // 31: api.base.iam.BaseIamManagePlus.GetRolePolicies:output_type -> api.apicommon.StrArray
-	16, // 32: api.base.iam.BaseIamManagePlus.AddRolePolicies:output_type -> api.apicommon.Bool
-	16, // 33: api.base.iam.BaseIamManagePlus.DelRolePolicies:output_type -> api.apicommon.Bool
-	18, // 34: api.base.iam.BaseIamManagePlus.GetRoleOperations:output_type -> api.apicommon.StrArray
-	19, // 35: api.base.iam.BaseIamManagePlus.GetTenantRoleTree:output_type -> api.base.iam.RolePortalTreeReply
-	20, // 36: api.base.iam.BaseIamManagePlus.GetTenantStaffRole:output_type -> api.base.iam.RolesReply
-	16, // 37: api.base.iam.BaseIamManagePlus.UpdateTenantStaffRole:output_type -> api.apicommon.Bool
-	21, // 38: api.base.iam.BaseIamManagePlus.GetTenantRoleStaffs:output_type -> api.base.iam.StaffPortalMultiReply
-	16, // 39: api.base.iam.BaseIamManagePlus.UpdateTenantRoleStaff:output_type -> api.apicommon.Bool
-	16, // 40: api.base.iam.BaseIamManagePlus.DelTenantRoleStaff:output_type -> api.apicommon.Bool
-	16, // 41: api.base.iam.BaseIamManagePlus.AddTenantRoleStaff:output_type -> api.apicommon.Bool
-	22, // 42: api.base.iam.BaseIamManagePlus.GetModules:output_type -> api.base.iam.RoleMultiReply
-	18, // 43: api.base.iam.BaseIamManagePlus.GetTenantModules:output_type -> api.apicommon.StrArray
-	16, // 44: api.base.iam.BaseIamManagePlus.UpdateTenantModules:output_type -> api.apicommon.Bool
-	23, // 45: api.base.iam.BaseIamManagePlus.BatchUpsertOperationByName:output_type -> api.base.iam.OperationMultiReply
-	24, // 46: api.base.iam.BaseIamManagePlus.SyncRBACFromCloud:output_type -> api.base.iam.SyncRBACReply
-	25, // 47: api.base.iam.BaseIamManagePlus.StartStaffProfileBackfill:output_type -> api.base.iam.StaffProfileBackfillReply
-	25, // 48: api.base.iam.BaseIamManagePlus.GetStaffProfileBackfill:output_type -> api.base.iam.StaffProfileBackfillReply
-	26, // 49: api.base.iam.BaseIamManagePlus.QueryStaffCrossTenantNoLimit:output_type -> api.base.iam.StaffRowsReply
-	25, // [25:50] is the sub-list for method output_type
-	0,  // [0:25] is the sub-list for method input_type
+	0,  // 0: api.base.iam.BaseIamManagePlus.UploadCredential:input_type -> api.base.static.ScopedUploadCredentialRequest
+	1,  // 1: api.base.iam.BaseIamManagePlus.ValidateTaskRecipients:input_type -> api.base.iam.TaskRecipientsRequest
+	2,  // 2: api.base.iam.BaseIamManagePlus.AssignTenantAdmin:input_type -> api.base.iam.AssignTenantAdminRequest
+	3,  // 3: api.base.iam.BaseIamManagePlus.ResolveTenantRealm:input_type -> api.base.tenant.OneTenantRequest
+	4,  // 4: api.base.iam.BaseIamManagePlus.GetPoliciesOperations:input_type -> api.apicommon.Str
+	5,  // 5: api.base.iam.BaseIamManagePlus.AddPoliciesOperations:input_type -> api.base.iam.PoliciesOperationsRequest
+	5,  // 6: api.base.iam.BaseIamManagePlus.DelPoliciesOperations:input_type -> api.base.iam.PoliciesOperationsRequest
+	4,  // 7: api.base.iam.BaseIamManagePlus.GetRolePolicies:input_type -> api.apicommon.Str
+	6,  // 8: api.base.iam.BaseIamManagePlus.AddRolePolicies:input_type -> api.base.iam.RolePoliciesRequest
+	6,  // 9: api.base.iam.BaseIamManagePlus.DelRolePolicies:input_type -> api.base.iam.RolePoliciesRequest
+	4,  // 10: api.base.iam.BaseIamManagePlus.GetRoleOperations:input_type -> api.apicommon.Str
+	7,  // 11: api.base.iam.BaseIamManagePlus.GetTenantRoleTree:input_type -> api.base.iam.TenantRequest
+	8,  // 12: api.base.iam.BaseIamManagePlus.GetTenantStaffRole:input_type -> api.base.iam.TenantStaffRequest
+	9,  // 13: api.base.iam.BaseIamManagePlus.UpdateTenantStaffRole:input_type -> api.base.iam.UpdateTenantStaffRoleRequest
+	10, // 14: api.base.iam.BaseIamManagePlus.GetTenantRoleStaffs:input_type -> api.base.iam.TenantRoleRequest
+	11, // 15: api.base.iam.BaseIamManagePlus.UpdateTenantRoleStaff:input_type -> api.base.iam.TenantRoleStaffRequest
+	11, // 16: api.base.iam.BaseIamManagePlus.DelTenantRoleStaff:input_type -> api.base.iam.TenantRoleStaffRequest
+	11, // 17: api.base.iam.BaseIamManagePlus.AddTenantRoleStaff:input_type -> api.base.iam.TenantRoleStaffRequest
+	12, // 18: api.base.iam.BaseIamManagePlus.GetModules:input_type -> google.protobuf.Empty
+	3,  // 19: api.base.iam.BaseIamManagePlus.GetTenantModules:input_type -> api.base.tenant.OneTenantRequest
+	13, // 20: api.base.iam.BaseIamManagePlus.UpdateTenantModules:input_type -> api.base.iam.UpdateTenantModuleRequest
+	14, // 21: api.base.iam.BaseIamManagePlus.BatchUpsertOperationByName:input_type -> api.base.iam.BatchUpsertOperationByNameRequest
+	12, // 22: api.base.iam.BaseIamManagePlus.SyncRBACFromCloud:input_type -> google.protobuf.Empty
+	15, // 23: api.base.iam.BaseIamManagePlus.StartStaffProfileBackfill:input_type -> api.base.iam.StartStaffProfileBackfillRequest
+	12, // 24: api.base.iam.BaseIamManagePlus.GetStaffProfileBackfill:input_type -> google.protobuf.Empty
+	16, // 25: api.base.iam.BaseIamManagePlus.QueryStaffCrossTenantNoLimit:input_type -> api.base.iam.QueryDataCrossTenantRequest
+	17, // 26: api.base.iam.BaseIamManagePlus.UploadCredential:output_type -> api.base.static.GetUploadCredentialReply
+	18, // 27: api.base.iam.BaseIamManagePlus.ValidateTaskRecipients:output_type -> api.apicommon.Bool
+	19, // 28: api.base.iam.BaseIamManagePlus.AssignTenantAdmin:output_type -> api.base.iam.AssignedTenantAdmin
+	4,  // 29: api.base.iam.BaseIamManagePlus.ResolveTenantRealm:output_type -> api.apicommon.Str
+	20, // 30: api.base.iam.BaseIamManagePlus.GetPoliciesOperations:output_type -> api.apicommon.StrArray
+	18, // 31: api.base.iam.BaseIamManagePlus.AddPoliciesOperations:output_type -> api.apicommon.Bool
+	18, // 32: api.base.iam.BaseIamManagePlus.DelPoliciesOperations:output_type -> api.apicommon.Bool
+	20, // 33: api.base.iam.BaseIamManagePlus.GetRolePolicies:output_type -> api.apicommon.StrArray
+	18, // 34: api.base.iam.BaseIamManagePlus.AddRolePolicies:output_type -> api.apicommon.Bool
+	18, // 35: api.base.iam.BaseIamManagePlus.DelRolePolicies:output_type -> api.apicommon.Bool
+	20, // 36: api.base.iam.BaseIamManagePlus.GetRoleOperations:output_type -> api.apicommon.StrArray
+	21, // 37: api.base.iam.BaseIamManagePlus.GetTenantRoleTree:output_type -> api.base.iam.RolePortalTreeReply
+	22, // 38: api.base.iam.BaseIamManagePlus.GetTenantStaffRole:output_type -> api.base.iam.RolesReply
+	18, // 39: api.base.iam.BaseIamManagePlus.UpdateTenantStaffRole:output_type -> api.apicommon.Bool
+	23, // 40: api.base.iam.BaseIamManagePlus.GetTenantRoleStaffs:output_type -> api.base.iam.StaffPortalMultiReply
+	18, // 41: api.base.iam.BaseIamManagePlus.UpdateTenantRoleStaff:output_type -> api.apicommon.Bool
+	18, // 42: api.base.iam.BaseIamManagePlus.DelTenantRoleStaff:output_type -> api.apicommon.Bool
+	18, // 43: api.base.iam.BaseIamManagePlus.AddTenantRoleStaff:output_type -> api.apicommon.Bool
+	24, // 44: api.base.iam.BaseIamManagePlus.GetModules:output_type -> api.base.iam.RoleMultiReply
+	20, // 45: api.base.iam.BaseIamManagePlus.GetTenantModules:output_type -> api.apicommon.StrArray
+	18, // 46: api.base.iam.BaseIamManagePlus.UpdateTenantModules:output_type -> api.apicommon.Bool
+	25, // 47: api.base.iam.BaseIamManagePlus.BatchUpsertOperationByName:output_type -> api.base.iam.OperationMultiReply
+	26, // 48: api.base.iam.BaseIamManagePlus.SyncRBACFromCloud:output_type -> api.base.iam.SyncRBACReply
+	27, // 49: api.base.iam.BaseIamManagePlus.StartStaffProfileBackfill:output_type -> api.base.iam.StaffProfileBackfillReply
+	27, // 50: api.base.iam.BaseIamManagePlus.GetStaffProfileBackfill:output_type -> api.base.iam.StaffProfileBackfillReply
+	28, // 51: api.base.iam.BaseIamManagePlus.QueryStaffCrossTenantNoLimit:output_type -> api.base.iam.StaffRowsReply
+	26, // [26:52] is the sub-list for method output_type
+	0,  // [0:26] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

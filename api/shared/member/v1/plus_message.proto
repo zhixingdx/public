@@ -300,6 +300,9 @@ message UpdateMyIdentityRequest {
 message AvatarUploadCredentialRequest {
   string filename = 1
       [ (buf.validate.field).string = {min_len : 1, max_len : 255} ];
+  string type = 2 [(buf.validate.field).string = {min_len: 1 max_len: 127}];
+  // 本次直传的精确字节数，服务端签发时固定。
+  int64 sizeBytes = 3 [(buf.validate.field).int64.gt = 0];
 }
 
 // AvatarUploadCredentialReply 返回对象存储直传与预览地址。

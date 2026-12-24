@@ -6,6 +6,7 @@ option java_package = "api.base.static";
 
 import "google/api/annotations.proto";
 import "base/static/v1/plus_message.proto";
+import "base/static/v1/quota_message.proto";
 import "base/static/v1/auto_portal_message.proto";
 import "apicommon/v1/common.proto";
 
@@ -17,19 +18,37 @@ service BaseStaticPortalPlus {
       get : "/api/base/static/portal/file/public/access",
     };
   };
-  // 获取上传凭证
-  rpc GetUploadCredential(GetUploadCredentialRequest)
+  // 已授权业务服务以当前租户和核实的用途申请私有临时上传，限内网。
+  rpc GetUploadCredential(GetUploadCredentialRequest) returns (GetUploadCredentialReply) {};
+  // 申请本人操作的素材库临时上传凭证
+  rpc IssueMaterialUpload(GetUploadCredentialByMicroRequest)
       returns (GetUploadCredentialReply) {
     option (google.api.http) = {
       get : "/api/base/static/portal/getUploadCredential",
     };
   };
-  // 获取当前租户对象存储用量（总字节及一级子路径聚合）；租户由登录上下文决定，路径突出存储资源
+  // 查看当前租户存储汇总和适用规则
   rpc GetTenantStorageUsage(GetTenantStorageUsageRequest)
       returns (GetTenantStorageUsageReply) {
     option (google.api.http) = {
       get : "/api/base/static/portal/storage/usage",
     };
+  };
+  // 查询租户存储配额规则
+  rpc ListStorageQuotaRules(GetTenantStorageUsageRequest) returns (ListStorageQuotaRulesReply) {
+    option (google.api.http) = {get: "/api/base/static/portal/storage/quota/rules"};
+  };
+  // 设置租户存储配额
+  rpc SaveStorageQuotaRule(SaveStorageQuotaRuleRequest) returns (StorageQuotaRuleItem) {
+    option (google.api.http) = {post: "/api/base/static/portal/storage/quota/save", body:"*"};
+  };
+  // 移除租户存储配额
+  rpc DeleteStorageQuotaRule(DeleteStorageQuotaRuleRequest) returns (api.apicommon.Bool) {
+    option (google.api.http) = {post: "/api/base/static/portal/storage/quota/delete", body:"*"};
+  };
+  // 提交存储用量核对任务
+  rpc CalibrateStorageUsage(CalibrateStorageUsageRequest) returns (CalibrateStorageUsageReply) {
+    option (google.api.http) = {post: "/api/base/static/portal/storage/calibrate", body:"*"};
   };
   // 获取文件元数据（通过 S3 key 或 URL，无需下载文件）
   rpc GetFileMetadata(GetFileMetadataRequest) returns (GetFileMetadataReply) {};
@@ -42,7 +61,9 @@ service BaseStaticPortalPlus {
   rpc GetPrivateFileAccess(GetPrivateFileAccessRequest)
       returns (GetPrivateFileAccessReply) {};
   // [免权限] 从 URL 转存到 S3（仍需登录；异步任务，返回任务 ID）。
-  rpc UploadFromURL(UploadFromURLRequest) returns (UploadTaskPortalDetailReply) {
+  rpc UploadFromURL(UploadFromURLRequest) returns (UploadTaskPortalDetailReply);
+  // 员工按预设用途转存，目录、可见性、桶和预算由服务端决定。
+  rpc ImportFromURL(ImportFromURLRequest) returns (UploadTaskPortalDetailReply) {
     option (google.api.http) = {
       post : "/api/base/static/portal/uploadTask/fromURL",
       body : "*"

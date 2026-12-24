@@ -184,3 +184,38 @@ func TestAuthMiddlePortalValidatesRequestTenantAndStaffConsistency(t *testing.T)
 	})(valid, nil)
 	require.NoError(t, err)
 }
+
+// 复用业务权限时，白名单、真实路由和认证主体不能被改写。
+func TestStaffPermissionAliasChecksOnlyMatchingOperation(t *testing.T) {
+	const issue = "/portal/Issue"
+	const add = "/portal/Add"
+	const edit = "/portal/Edit"
+	var checked string
+	authMiddleware := AuthMiddle(
+		func(ctx context.Context, _ *iam.StaffInfoRequest, _ ...grpc.CallOption) (*iam.AuthReply, error) {
+			return &iam.AuthReply{Staff: &iam.StaffDetailReply{Id: "staff", TenantID: "tenant", Switch: true}}, nil
+		},
+		func(ctx context.Context, q *iam.CheckStaffPermissionRequest, _ ...grpc.CallOption) (*apicommon.Bool, error) {
+			checked = q.Path
+			require.Equal(t, "staff", q.StaffID)
+			return &apicommon.Bool{Value: q.Path == add}, nil
+		}, nil, nil, []string{add}, lang.NewCommonLang(nil, nil))
+	for _, tc := range []struct {
+		op, alias, want string
+		ok              bool
+	}{
+		{issue, add, add, true}, {issue, edit, edit, false}, {issue, "", issue, false}, {edit, add, edit, false},
+	} {
+		checked = ""
+		ctx := newTestCtx(tc.op, "Bearer staff", metadata.Metadata{meta.TenantIDHeader: {"tenant"}})
+		ctx = WithPermissionAlias(ctx, issue, tc.alias)
+		_, err := authMiddleware(func(ctx context.Context, req any) (any, error) {
+			require.True(t, tc.ok)
+			tr, _ := transport.FromServerContext(ctx)
+			require.Equal(t, issue, tr.Operation())
+			return nil, nil
+		})(ctx, nil)
+		require.Equal(t, tc.ok, err == nil, tc)
+		require.Equal(t, tc.want, checked)
+	}
+}

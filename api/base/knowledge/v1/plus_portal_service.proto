@@ -1,0 +1,285 @@
+syntax = "proto3";
+
+package api.base.knowledge;
+
+option go_package = "github.com/zhixingdx/public/api/base/knowledge/v1;knowledge";
+option java_multiple_files = true;
+option java_package = "api.base.knowledge";
+
+import "base/knowledge/v1/plus_message.proto";
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+
+// 租户操作由员工 IAM 和领域授权共同校验，内网方法只按白名单注册。
+service BaseKnowledgePortalPlus {
+  // 查询已获治理权限的库。
+  rpc ListLibraries(BrowseLibrariesRequest) returns (BrowseLibrariesReply) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/library/list" body: "*" };
+  }
+  // 查询当前身份可消费的库。
+  rpc ListAccessibleLibraries(BrowseLibrariesRequest) returns (BrowseLibrariesReply) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/library/accessible" body: "*" };
+  }
+  // 核验治理权后读取库配置及修订。
+  rpc GetLibrarySettings(LibraryKey) returns (LibrarySettings) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/library/settings" body: "*" };
+  }
+  // 新建库或保存库说明草稿。
+  rpc SaveLibraryDraft(ConfigureLibraryRequest) returns (LibrarySettings) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/library/saveDraft" body: "*" };
+  }
+  // 按预期摘要发布库信息。
+  rpc PublishLibrary(LibraryCommand) returns (LibrarySettings) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/library/publish" body: "*" };
+  }
+  // 恢复已发布的库说明版本。
+  rpc ActivateLibraryVersion(LibraryCommand) returns (LibrarySettings) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/library/activate" body: "*" };
+  }
+  // 检查可读资料并上架。
+  rpc ListLibrary(LibraryCommand) returns (LibrarySettings) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/library/putOnline" body: "*" };
+  }
+  // 立即下架知识库。
+  rpc UnlistLibrary(LibraryCommand) returns (LibrarySettings) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/library/takeOffline" body: "*" };
+  }
+  // 重新启用已核验的库。
+  rpc EnableLibrary(LibraryCommand) returns (LibrarySettings) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/library/enable" body: "*" };
+  }
+  // 停用知识库并阻止新调用。
+  rpc DisableLibrary(LibraryCommand) returns (LibrarySettings) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/library/disable" body: "*" };
+  }
+  // 归档并删除无依赖的空库。
+  rpc RemoveLibrary(LibraryCommand) returns (google.protobuf.Empty) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/library/remove" body: "*" };
+  }
+  // 按归档记录恢复停用的库。
+  rpc RestoreCatalog(RestoreCatalogRequest) returns (LibrarySettings) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/library/restore" body: "*" };
+  }
+  // 设置员工及成员受众。
+  rpc SetAudience(AudienceRequest) returns (LibrarySettings) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/library/audience" body: "*" };
+  }
+  // 移交知识库责任人。
+  rpc TransferOwnership(OwnerRequest) returns (LibrarySettings) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/library/transfer" body: "*" };
+  }
+  // 由具备独立接管资格的员工接管。
+  rpc TakeOwnership(OwnerRequest) returns (LibrarySettings) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/library/takeover" body: "*" };
+  }
+  // 选定元数据规范和检索策略版本。
+  rpc SetLibraryOptions(LibraryOptionsRequest) returns (LibrarySettings) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/library/options" body: "*" };
+  }
+  // 查询资源的授权清单。
+  rpc ListGrants(GrantListRequest) returns (GrantRows) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/grant/list" body: "*" };
+  }
+  // 在可委派范围内授予一项权限。
+  rpc GrantAccess(GrantChange) returns (GrantItem) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/grant/allow" body: "*" };
+  }
+  // 按授权代次撤销权限。
+  rpc RevokeAccess(GrantChange) returns (google.protobuf.Empty) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/grant/revoke" body: "*" };
+  }
+  // 浏览获准范围内的分类。
+  rpc ListCategories(CatalogPage) returns (CategoryRows) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/category/list" body: "*" };
+  }
+  // 保存分类并校验父级关系。
+  rpc SaveCategory(CategoryEntry) returns (CategoryEntry) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/category/save" body: "*" };
+  }
+  // 删除无依赖的分类。
+  rpc RemoveCategory(ConfigKey) returns (google.protobuf.Empty) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/category/remove" body: "*" };
+  }
+  // 列出本单位和获准使用的官方规范。
+  rpc ListTemplates(CatalogPage) returns (TemplateRows) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/schema/list" body: "*" };
+  }
+  // 保存元数据规范草稿。
+  rpc SaveTemplateDraft(SchemaDraft) returns (TemplateView) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/schema/saveDraft" body: "*" };
+  }
+  // 发布元数据规范。
+  rpc PublishTemplate(ConfigCommand) returns (TemplateView) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/schema/publish" body: "*" };
+  }
+  // 控制元数据规范共享。
+  rpc SetTemplateAudience(SchemaAudienceRequest) returns (TemplateView) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/schema/audience" body: "*" };
+  }
+  // 查询有治理权限的文档。
+  rpc ListDocuments(BrowseDocsRequest) returns (DocRows) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/doc/list" body: "*" };
+  }
+  // 查看指定文档的保留版本。
+  rpc ListDocumentVersions(BrowseDocsRequest) returns (DocRows) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/doc/versions" body: "*" };
+  }
+  // 读取编辑中的原件。
+  rpc ReadDraft(DocReadRequest) returns (OriginalReply) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/doc/draft" body: "*" };
+  }
+  // 保存自有文档草稿。
+  rpc SaveDocumentDraft(DocDraft) returns (DocView) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/doc/saveDraft" body: "*" };
+  }
+  // 评估并准备候选索引。
+  rpc PrepareDocument(DocCommand) returns (JobView) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/doc/prepare" body: "*" };
+  }
+  // 发布指定候选或登记定时发布。
+  rpc PublishDocument(DocCommand) returns (JobView) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/doc/publish" body: "*" };
+  }
+  // 撤回已发布的文档。
+  rpc WithdrawDocument(DocCommand) returns (DocView) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/doc/withdraw" body: "*" };
+  }
+  // 放弃草稿并使候选失效。
+  rpc DiscardDocumentDraft(DocCommand) returns (DocView) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/doc/discard" body: "*" };
+  }
+  // 复核后激活历史内容版本。
+  rpc ActivateDocumentVersion(DocCommand) returns (JobView) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/doc/activate" body: "*" };
+  }
+  // 停止消费并登记原件和索引清理。
+  rpc RemoveDocument(DocCommand) returns (JobView) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/doc/remove" body: "*" };
+  }
+  // 读取当前获准原件。
+  rpc ReadOriginal(DocReadRequest) returns (OriginalReply) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/doc/original" body: "*" };
+  }
+  // 授权下载可见原件。
+  rpc DownloadOriginal(DocReadRequest) returns (OriginalReply) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/doc/download" body: "*" };
+  }
+  // 校验并逐篇导入知识包。
+  rpc ImportPackage(KnowledgePackage) returns (DocRows) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/package/import" body: "*" };
+  }
+  // 审计并导出已获授权的文档。
+  rpc ExportPackage(ExportKnowledgeRequest) returns (KnowledgePackage) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/package/export" body: "*" };
+  }
+  // 返回经授权的连接目录。
+  rpc ListConnections(CatalogPage) returns (ConnectionRows) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/connection/list" body: "*" };
+  }
+  // 创建连接或编辑非秘密配置。
+  rpc SaveConnectionDraft(ConnectionDraft) returns (ConnectionView) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/connection/saveDraft" body: "*" };
+  }
+  // 发布已核验的连接配置。
+  rpc PublishConnection(ConfigCommand) returns (ConnectionView) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/connection/publish" body: "*" };
+  }
+  // 当前责任人移交本单位自配连接的管理权。
+  rpc TransferConnection(ConnectionOwnerRequest) returns (ConnectionOwnerReceipt) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/connection/transfer" body: "*" };
+  }
+  // 具备独立接管资格的员工指定本单位连接的新责任人。
+  rpc TakeConnection(ConnectionOwnerRequest) returns (ConnectionOwnerReceipt) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/connection/takeover" body: "*" };
+  }
+  // 验证同一主体并轮换凭据。
+  rpc RotateCredential(CredentialRotation) returns (ConnectionView) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/connection/rotate" body: "*" };
+  }
+  // 设置连接启用状态。
+  rpc SwitchConnection(ConfigSwitchRequest) returns (ConnectionView) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/connection/switch" body: "*" };
+  }
+  // 验证获准目标的实际能力。
+  rpc ProbeTarget(ProbeRequest) returns (ProbeReply) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/target/probe" body: "*" };
+  }
+  // 创建并验证候选执行配置。
+  rpc PrepareBinding(BindingPlan) returns (JobView) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/binding/prepare" body: "*" };
+  }
+  // 核验候选就绪与水位后切换。
+  rpc ActivateBinding(LibraryCommand) returns (LibrarySettings) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/binding/activate" body: "*" };
+  }
+  // 核销已退出的执行配置。
+  rpc RetireBinding(LibraryCommand) returns (JobView) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/binding/retire" body: "*" };
+  }
+  // 列出可用的策略与能力。
+  rpc ListOptions(CatalogPage) returns (CatalogOptions) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/options/list" body: "*" };
+  }
+  // 查看有权库的任务进度。
+  rpc ListJobs(JobRequest) returns (JobRows) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/job/list" body: "*" };
+  }
+  // 重试当前仍获准的任务。
+  rpc RetryJob(JobRequest) returns (JobView) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/job/retry" body: "*" };
+  }
+  // 取消任务并使候选失效。
+  rpc CancelJob(JobRequest) returns (JobView) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/job/cancel" body: "*" };
+  }
+  // 在当前可读集合检索知识。
+  rpc Search(EvidenceQuery) returns (EvidenceReply) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/read/search" body: "*" };
+  }
+  // 为可编辑库签发本人私有目录的临时上传地址。
+  rpc GetUploadCredential(DocUploadRequest) returns (DocUploadReply) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/doc/upload" body: "*" };
+  }
+  // 读取当前版本的目录。
+  rpc GetOutline(EvidenceQuery) returns (EvidenceReply) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/read/outline" body: "*" };
+  }
+  // 限定索引和版本读取原文节点。
+  rpc ReadNodes(EvidenceQuery) returns (EvidenceReply) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/read/nodes" body: "*" };
+  }
+  // 重新授权并核对引用位置。
+  rpc ResolveCitation(EvidenceQuery) returns (EvidenceReply) {
+    option (google.api.http) = { post: "/api/base/knowledge/portal/read/citation" body: "*" };
+  }
+  // 仅内网 gRPC，shared-ai按经核验的当前主体查询可用库。
+  rpc ListServiceLibraries(ServiceCatalogRequest) returns (BrowseLibrariesReply);
+  // 仅内网 gRPC，shared-ai为指定消费租户的Agent预留挂载。
+  rpc ReserveReference(ReferenceKey) returns (ReferenceReceipt);
+  // 仅内网 gRPC，shared-ai按引用代次确认挂载。
+  rpc ConfirmReference(ReferenceKey) returns (ReferenceReceipt);
+  // 仅内网 gRPC，shared-ai关闭消费后按代次解挂。
+  rpc ReleaseReference(ReferenceKey) returns (ReferenceReceipt);
+  // 仅内网 gRPC，shared-ai或shared-studio按本轮身份与范围检索。
+  rpc SearchKnowledge(ServiceQuery) returns (EvidenceReply);
+  // 仅内网 gRPC，shared-ai或shared-studio按当前授权点读指定节点。
+  rpc ReadKnowledgeNodes(ServiceQuery) returns (EvidenceReply);
+  // 仅内网 gRPC，shared-ai按当前授权提取目录。
+  rpc GetKnowledgeOutline(ServiceQuery) returns (EvidenceReply);
+  // 仅内网 gRPC，shared-ai重验历史消息的完整知识依赖。
+  rpc CheckEvidence(ServiceQuery) returns (EvidenceReply);
+  // 仅内网 gRPC，shared-studio登记独占业务资料库。
+  rpc RegisterBusinessLibrary(BusinessLibrary) returns (RuntimeReceipt);
+  // 仅内网 gRPC，shared-studio查询本业务资料库状态。
+  rpc GetBusinessLibrary(BusinessLibrary) returns (RuntimeReceipt);
+  // 仅内网 gRPC，shared-studio清理无在途资料的业务库。
+  rpc DeleteBusinessLibrary(BusinessLibrary) returns (RuntimeReceipt);
+  // 仅内网 gRPC，shared-studio提交已授权来源的精确修订。
+  rpc SubmitSource(BusinessSource) returns (RuntimeReceipt);
+  // 仅内网 gRPC，shared-studio核对自身来源修订和处理进度。
+  rpc GetSourceState(BusinessSource) returns (RuntimeReceipt);
+  // 仅内网 gRPC，shared-studio按来源序号撤销可读资格并回收索引。
+  rpc RemoveSource(BusinessSource) returns (RuntimeReceipt);
+  // 仅内网 gRPC，shared-studio按当前有效修订重试业务资料。
+  rpc RetrySource(BusinessSource) returns (RuntimeReceipt);
+}

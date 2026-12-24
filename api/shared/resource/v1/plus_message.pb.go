@@ -602,9 +602,12 @@ func (x *FileTagRequest) GetTagIDs() []string {
 }
 
 type StartUploadRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
-	FolderID      string                 `protobuf:"bytes,2,opt,name=folderID,proto3" json:"folderID,omitempty"`
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	Name     string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	FolderID string                 `protobuf:"bytes,2,opt,name=folderID,proto3" json:"folderID,omitempty"`
+	Type     string                 `protobuf:"bytes,3,opt,name=type,proto3" json:"type,omitempty"`
+	// 本次直传的精确字节数，服务端签发时固定。
+	SizeBytes     int64 `protobuf:"varint,4,opt,name=sizeBytes,proto3" json:"sizeBytes,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -651,6 +654,20 @@ func (x *StartUploadRequest) GetFolderID() string {
 		return x.FolderID
 	}
 	return ""
+}
+
+func (x *StartUploadRequest) GetType() string {
+	if x != nil {
+		return x.Type
+	}
+	return ""
+}
+
+func (x *StartUploadRequest) GetSizeBytes() int64 {
+	if x != nil {
+		return x.SizeBytes
+	}
+	return 0
 }
 
 type UploadPermit struct {
@@ -1637,11 +1654,13 @@ const file_shared_resource_v1_plus_message_proto_rawDesc = "" +
 	"\xbaH\ar\x05\x10\x01\x18\xbf\x01R\x04name\"d\n" +
 	"\x0eFileTagRequest\x12&\n" +
 	"\x03ids\x18\x01 \x03(\tB\x14\xbaH\x11\x92\x01\x0e\b\x01\x10d\x18\x01\"\x06r\x04 \x01(\x0fR\x03ids\x12*\n" +
-	"\x06tagIDs\x18\x02 \x03(\tB\x12\xbaH\x0f\x92\x01\f\x10 \x18\x01\"\x06r\x04\x10\x01\x18\x0fR\x06tagIDs\"Y\n" +
+	"\x06tagIDs\x18\x02 \x03(\tB\x12\xbaH\x0f\x92\x01\f\x10 \x18\x01\"\x06r\x04\x10\x01\x18\x0fR\x06tagIDs\"\x9f\x01\n" +
 	"\x12StartUploadRequest\x12\x1e\n" +
 	"\x04name\x18\x01 \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x01\x18\xbf\x01R\x04name\x12#\n" +
-	"\bfolderID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\bfolderID\"f\n" +
+	"\bfolderID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\bfolderID\x12\x1d\n" +
+	"\x04type\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x7fR\x04type\x12%\n" +
+	"\tsizeBytes\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\tsizeBytes\"f\n" +
 	"\fUploadPermit\x12\x1a\n" +
 	"\bticketID\x18\x01 \x01(\tR\bticketID\x12\x1c\n" +
 	"\tuploadURL\x18\x02 \x01(\tR\tuploadURL\x12\x1c\n" +

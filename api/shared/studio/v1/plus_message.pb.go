@@ -23,6 +23,171 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// 仅供知识服务在任务执行时重新核验处理资格。租户由内网元数据指定。
+type FetchSourceRequest struct {
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	Library    *v1.BizCall            `protobuf:"bytes,1,opt,name=library,proto3" json:"library,omitempty"`
+	Source     *v1.BizCall            `protobuf:"bytes,2,opt,name=source,proto3" json:"source,omitempty"`
+	Revision   string                 `protobuf:"bytes,3,opt,name=revision,proto3" json:"revision,omitempty"`
+	Seq        int64                  `protobuf:"varint,4,opt,name=seq,proto3" json:"seq,omitempty"`
+	ResourceID string                 `protobuf:"bytes,5,opt,name=resourceID,proto3" json:"resourceID,omitempty"`
+	// 已确认原件的路径摘要，独立于取件时核实的字节摘要。
+	Digest        string `protobuf:"bytes,6,opt,name=digest,proto3" json:"digest,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FetchSourceRequest) Reset() {
+	*x = FetchSourceRequest{}
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FetchSourceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FetchSourceRequest) ProtoMessage() {}
+
+func (x *FetchSourceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FetchSourceRequest.ProtoReflect.Descriptor instead.
+func (*FetchSourceRequest) Descriptor() ([]byte, []int) {
+	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *FetchSourceRequest) GetLibrary() *v1.BizCall {
+	if x != nil {
+		return x.Library
+	}
+	return nil
+}
+
+func (x *FetchSourceRequest) GetSource() *v1.BizCall {
+	if x != nil {
+		return x.Source
+	}
+	return nil
+}
+
+func (x *FetchSourceRequest) GetRevision() string {
+	if x != nil {
+		return x.Revision
+	}
+	return ""
+}
+
+func (x *FetchSourceRequest) GetSeq() int64 {
+	if x != nil {
+		return x.Seq
+	}
+	return 0
+}
+
+func (x *FetchSourceRequest) GetResourceID() string {
+	if x != nil {
+		return x.ResourceID
+	}
+	return ""
+}
+
+func (x *FetchSourceRequest) GetDigest() string {
+	if x != nil {
+		return x.Digest
+	}
+	return ""
+}
+
+type FetchSourceReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 短期凭据禁止记录日志或持久化。
+	DownloadURL string `protobuf:"bytes,1,opt,name=downloadURL,proto3" json:"downloadURL,omitempty"`
+	Format      string `protobuf:"bytes,2,opt,name=format,proto3" json:"format,omitempty"`
+	ByteSize    int64  `protobuf:"varint,3,opt,name=byteSize,proto3" json:"byteSize,omitempty"`
+	// UTC Unix 秒。
+	ExpiresAt int64 `protobuf:"varint,4,opt,name=expiresAt,proto3" json:"expiresAt,omitempty"`
+	// 私有原件的 SHA-256 小写十六进制值，知识服务必须重新核验。
+	Sha256        string `protobuf:"bytes,5,opt,name=sha256,proto3" json:"sha256,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *FetchSourceReply) Reset() {
+	*x = FetchSourceReply{}
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *FetchSourceReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*FetchSourceReply) ProtoMessage() {}
+
+func (x *FetchSourceReply) ProtoReflect() protoreflect.Message {
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use FetchSourceReply.ProtoReflect.Descriptor instead.
+func (*FetchSourceReply) Descriptor() ([]byte, []int) {
+	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *FetchSourceReply) GetDownloadURL() string {
+	if x != nil {
+		return x.DownloadURL
+	}
+	return ""
+}
+
+func (x *FetchSourceReply) GetFormat() string {
+	if x != nil {
+		return x.Format
+	}
+	return ""
+}
+
+func (x *FetchSourceReply) GetByteSize() int64 {
+	if x != nil {
+		return x.ByteSize
+	}
+	return 0
+}
+
+func (x *FetchSourceReply) GetExpiresAt() int64 {
+	if x != nil {
+		return x.ExpiresAt
+	}
+	return 0
+}
+
+func (x *FetchSourceReply) GetSha256() string {
+	if x != nil {
+		return x.Sha256
+	}
+	return ""
+}
+
 // 所有本人引用都从入口会话解析，tenantID 仅标记工作室归属。
 type StudioKey struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -35,7 +200,7 @@ type StudioKey struct {
 
 func (x *StudioKey) Reset() {
 	*x = StudioKey{}
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[0]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -47,7 +212,7 @@ func (x *StudioKey) String() string {
 func (*StudioKey) ProtoMessage() {}
 
 func (x *StudioKey) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[0]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -60,7 +225,7 @@ func (x *StudioKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StudioKey.ProtoReflect.Descriptor instead.
 func (*StudioKey) Descriptor() ([]byte, []int) {
-	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{0}
+	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *StudioKey) GetId() string {
@@ -98,7 +263,7 @@ type StudioFilter struct {
 
 func (x *StudioFilter) Reset() {
 	*x = StudioFilter{}
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[1]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -110,7 +275,7 @@ func (x *StudioFilter) String() string {
 func (*StudioFilter) ProtoMessage() {}
 
 func (x *StudioFilter) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[1]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -123,7 +288,7 @@ func (x *StudioFilter) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StudioFilter.ProtoReflect.Descriptor instead.
 func (*StudioFilter) Descriptor() ([]byte, []int) {
-	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{1}
+	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *StudioFilter) GetPage() int32 {
@@ -180,7 +345,7 @@ type Audience struct {
 
 func (x *Audience) Reset() {
 	*x = Audience{}
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[2]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -192,7 +357,7 @@ func (x *Audience) String() string {
 func (*Audience) ProtoMessage() {}
 
 func (x *Audience) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[2]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -205,7 +370,7 @@ func (x *Audience) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Audience.ProtoReflect.Descriptor instead.
 func (*Audience) Descriptor() ([]byte, []int) {
-	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{2}
+	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *Audience) GetStaffScope() string {
@@ -253,7 +418,7 @@ type Profile struct {
 
 func (x *Profile) Reset() {
 	*x = Profile{}
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[3]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -265,7 +430,7 @@ func (x *Profile) String() string {
 func (*Profile) ProtoMessage() {}
 
 func (x *Profile) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[3]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -278,7 +443,7 @@ func (x *Profile) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Profile.ProtoReflect.Descriptor instead.
 func (*Profile) Descriptor() ([]byte, []int) {
-	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{3}
+	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *Profile) GetTitle() string {
@@ -355,7 +520,7 @@ type DraftInput struct {
 
 func (x *DraftInput) Reset() {
 	*x = DraftInput{}
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[4]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -367,7 +532,7 @@ func (x *DraftInput) String() string {
 func (*DraftInput) ProtoMessage() {}
 
 func (x *DraftInput) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[4]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -380,7 +545,7 @@ func (x *DraftInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DraftInput.ProtoReflect.Descriptor instead.
 func (*DraftInput) Descriptor() ([]byte, []int) {
-	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{4}
+	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *DraftInput) GetKey() *StudioKey {
@@ -426,7 +591,7 @@ type StudioView struct {
 
 func (x *StudioView) Reset() {
 	*x = StudioView{}
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[5]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -438,7 +603,7 @@ func (x *StudioView) String() string {
 func (*StudioView) ProtoMessage() {}
 
 func (x *StudioView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[5]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -451,7 +616,7 @@ func (x *StudioView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StudioView.ProtoReflect.Descriptor instead.
 func (*StudioView) Descriptor() ([]byte, []int) {
-	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{5}
+	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *StudioView) GetKey() *StudioKey {
@@ -562,7 +727,7 @@ type StudioPage struct {
 
 func (x *StudioPage) Reset() {
 	*x = StudioPage{}
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[6]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -574,7 +739,7 @@ func (x *StudioPage) String() string {
 func (*StudioPage) ProtoMessage() {}
 
 func (x *StudioPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[6]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -587,7 +752,7 @@ func (x *StudioPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StudioPage.ProtoReflect.Descriptor instead.
 func (*StudioPage) Descriptor() ([]byte, []int) {
-	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{6}
+	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *StudioPage) GetData() []*StudioView {
@@ -618,7 +783,7 @@ type ChangeInput struct {
 
 func (x *ChangeInput) Reset() {
 	*x = ChangeInput{}
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[7]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -630,7 +795,7 @@ func (x *ChangeInput) String() string {
 func (*ChangeInput) ProtoMessage() {}
 
 func (x *ChangeInput) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[7]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -643,7 +808,7 @@ func (x *ChangeInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChangeInput.ProtoReflect.Descriptor instead.
 func (*ChangeInput) Descriptor() ([]byte, []int) {
-	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{7}
+	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *ChangeInput) GetKey() *StudioKey {
@@ -700,7 +865,7 @@ type ChangeKey struct {
 
 func (x *ChangeKey) Reset() {
 	*x = ChangeKey{}
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[8]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -712,7 +877,7 @@ func (x *ChangeKey) String() string {
 func (*ChangeKey) ProtoMessage() {}
 
 func (x *ChangeKey) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[8]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -725,7 +890,7 @@ func (x *ChangeKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChangeKey.ProtoReflect.Descriptor instead.
 func (*ChangeKey) Descriptor() ([]byte, []int) {
-	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{8}
+	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *ChangeKey) GetStudioID() string {
@@ -767,7 +932,7 @@ type ChangeReceipt struct {
 
 func (x *ChangeReceipt) Reset() {
 	*x = ChangeReceipt{}
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[9]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -779,7 +944,7 @@ func (x *ChangeReceipt) String() string {
 func (*ChangeReceipt) ProtoMessage() {}
 
 func (x *ChangeReceipt) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[9]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -792,7 +957,7 @@ func (x *ChangeReceipt) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChangeReceipt.ProtoReflect.Descriptor instead.
 func (*ChangeReceipt) Descriptor() ([]byte, []int) {
-	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{9}
+	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ChangeReceipt) GetKey() *ChangeKey {
@@ -870,7 +1035,7 @@ type Restriction struct {
 
 func (x *Restriction) Reset() {
 	*x = Restriction{}
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[10]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -882,7 +1047,7 @@ func (x *Restriction) String() string {
 func (*Restriction) ProtoMessage() {}
 
 func (x *Restriction) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[10]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -895,7 +1060,7 @@ func (x *Restriction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Restriction.ProtoReflect.Descriptor instead.
 func (*Restriction) Descriptor() ([]byte, []int) {
-	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{10}
+	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *Restriction) GetStudioID() string {
@@ -936,7 +1101,7 @@ type AdminInput struct {
 
 func (x *AdminInput) Reset() {
 	*x = AdminInput{}
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[11]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -948,7 +1113,7 @@ func (x *AdminInput) String() string {
 func (*AdminInput) ProtoMessage() {}
 
 func (x *AdminInput) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[11]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -961,7 +1126,7 @@ func (x *AdminInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdminInput.ProtoReflect.Descriptor instead.
 func (*AdminInput) Descriptor() ([]byte, []int) {
-	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{11}
+	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *AdminInput) GetStudioID() string {
@@ -987,7 +1152,7 @@ type SubscribeInput struct {
 
 func (x *SubscribeInput) Reset() {
 	*x = SubscribeInput{}
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[12]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -999,7 +1164,7 @@ func (x *SubscribeInput) String() string {
 func (*SubscribeInput) ProtoMessage() {}
 
 func (x *SubscribeInput) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[12]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1012,7 +1177,7 @@ func (x *SubscribeInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubscribeInput.ProtoReflect.Descriptor instead.
 func (*SubscribeInput) Descriptor() ([]byte, []int) {
-	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{12}
+	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *SubscribeInput) GetStudioID() string {
@@ -1035,7 +1200,7 @@ type SubscriptionView struct {
 
 func (x *SubscriptionView) Reset() {
 	*x = SubscriptionView{}
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[13]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1047,7 +1212,7 @@ func (x *SubscriptionView) String() string {
 func (*SubscriptionView) ProtoMessage() {}
 
 func (x *SubscriptionView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[13]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1060,7 +1225,7 @@ func (x *SubscriptionView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SubscriptionView.ProtoReflect.Descriptor instead.
 func (*SubscriptionView) Descriptor() ([]byte, []int) {
-	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{13}
+	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *SubscriptionView) GetId() string {
@@ -1111,7 +1276,7 @@ type ItemFilter struct {
 
 func (x *ItemFilter) Reset() {
 	*x = ItemFilter{}
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[14]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1123,7 +1288,7 @@ func (x *ItemFilter) String() string {
 func (*ItemFilter) ProtoMessage() {}
 
 func (x *ItemFilter) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[14]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1136,7 +1301,7 @@ func (x *ItemFilter) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ItemFilter.ProtoReflect.Descriptor instead.
 func (*ItemFilter) Descriptor() ([]byte, []int) {
-	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{14}
+	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *ItemFilter) GetStudioID() string {
@@ -1187,7 +1352,7 @@ type BindingView struct {
 
 func (x *BindingView) Reset() {
 	*x = BindingView{}
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[15]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1199,7 +1364,7 @@ func (x *BindingView) String() string {
 func (*BindingView) ProtoMessage() {}
 
 func (x *BindingView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[15]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1212,7 +1377,7 @@ func (x *BindingView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BindingView.ProtoReflect.Descriptor instead.
 func (*BindingView) Descriptor() ([]byte, []int) {
-	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{15}
+	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *BindingView) GetId() string {
@@ -1260,7 +1425,7 @@ type BindingPage struct {
 
 func (x *BindingPage) Reset() {
 	*x = BindingPage{}
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[16]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1272,7 +1437,7 @@ func (x *BindingPage) String() string {
 func (*BindingPage) ProtoMessage() {}
 
 func (x *BindingPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[16]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1285,7 +1450,7 @@ func (x *BindingPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BindingPage.ProtoReflect.Descriptor instead.
 func (*BindingPage) Descriptor() ([]byte, []int) {
-	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{16}
+	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *BindingPage) GetData() []*BindingView {
@@ -1315,7 +1480,7 @@ type ColumnView struct {
 
 func (x *ColumnView) Reset() {
 	*x = ColumnView{}
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[17]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1327,7 +1492,7 @@ func (x *ColumnView) String() string {
 func (*ColumnView) ProtoMessage() {}
 
 func (x *ColumnView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[17]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1340,7 +1505,7 @@ func (x *ColumnView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ColumnView.ProtoReflect.Descriptor instead.
 func (*ColumnView) Descriptor() ([]byte, []int) {
-	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{17}
+	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *ColumnView) GetId() string {
@@ -1388,7 +1553,7 @@ type ColumnPage struct {
 
 func (x *ColumnPage) Reset() {
 	*x = ColumnPage{}
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[18]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1400,7 +1565,7 @@ func (x *ColumnPage) String() string {
 func (*ColumnPage) ProtoMessage() {}
 
 func (x *ColumnPage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[18]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1413,7 +1578,7 @@ func (x *ColumnPage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ColumnPage.ProtoReflect.Descriptor instead.
 func (*ColumnPage) Descriptor() ([]byte, []int) {
-	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{18}
+	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *ColumnPage) GetData() []*ColumnView {
@@ -1431,16 +1596,18 @@ func (x *ColumnPage) GetCount() int64 {
 }
 
 type ItemKey struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	StudioID      string                 `protobuf:"bytes,1,opt,name=studioID,proto3" json:"studioID,omitempty"`
-	Id            string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	StudioID string                 `protobuf:"bytes,1,opt,name=studioID,proto3" json:"studioID,omitempty"`
+	Id       string                 `protobuf:"bytes,2,opt,name=id,proto3" json:"id,omitempty"`
+	// 仅 RetryResource 显式重建就绪资料时填写 UUID。同一操作重放必须复用，失败态重试留空。
+	RebuildCommandID string `protobuf:"bytes,3,opt,name=rebuildCommandID,proto3" json:"rebuildCommandID,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *ItemKey) Reset() {
 	*x = ItemKey{}
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[19]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1452,7 +1619,7 @@ func (x *ItemKey) String() string {
 func (*ItemKey) ProtoMessage() {}
 
 func (x *ItemKey) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[19]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1465,7 +1632,7 @@ func (x *ItemKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ItemKey.ProtoReflect.Descriptor instead.
 func (*ItemKey) Descriptor() ([]byte, []int) {
-	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{19}
+	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *ItemKey) GetStudioID() string {
@@ -1482,6 +1649,13 @@ func (x *ItemKey) GetId() string {
 	return ""
 }
 
+func (x *ItemKey) GetRebuildCommandID() string {
+	if x != nil {
+		return x.RebuildCommandID
+	}
+	return ""
+}
+
 type ColumnMove struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Key           *ItemKey               `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
@@ -1492,7 +1666,7 @@ type ColumnMove struct {
 
 func (x *ColumnMove) Reset() {
 	*x = ColumnMove{}
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[20]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1504,7 +1678,7 @@ func (x *ColumnMove) String() string {
 func (*ColumnMove) ProtoMessage() {}
 
 func (x *ColumnMove) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[20]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1517,7 +1691,7 @@ func (x *ColumnMove) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ColumnMove.ProtoReflect.Descriptor instead.
 func (*ColumnMove) Descriptor() ([]byte, []int) {
-	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{20}
+	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *ColumnMove) GetKey() *ItemKey {
@@ -1558,7 +1732,7 @@ type ResourceView struct {
 
 func (x *ResourceView) Reset() {
 	*x = ResourceView{}
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[21]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1570,7 +1744,7 @@ func (x *ResourceView) String() string {
 func (*ResourceView) ProtoMessage() {}
 
 func (x *ResourceView) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[21]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1583,7 +1757,7 @@ func (x *ResourceView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResourceView.ProtoReflect.Descriptor instead.
 func (*ResourceView) Descriptor() ([]byte, []int) {
-	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{21}
+	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *ResourceView) GetId() string {
@@ -1708,7 +1882,7 @@ type ResourcePage struct {
 
 func (x *ResourcePage) Reset() {
 	*x = ResourcePage{}
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[22]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1720,7 +1894,7 @@ func (x *ResourcePage) String() string {
 func (*ResourcePage) ProtoMessage() {}
 
 func (x *ResourcePage) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[22]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1733,7 +1907,7 @@ func (x *ResourcePage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResourcePage.ProtoReflect.Descriptor instead.
 func (*ResourcePage) Descriptor() ([]byte, []int) {
-	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{22}
+	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *ResourcePage) GetData() []*ResourceView {
@@ -1765,7 +1939,7 @@ type UploadItem struct {
 
 func (x *UploadItem) Reset() {
 	*x = UploadItem{}
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[23]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1777,7 +1951,7 @@ func (x *UploadItem) String() string {
 func (*UploadItem) ProtoMessage() {}
 
 func (x *UploadItem) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[23]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1790,7 +1964,7 @@ func (x *UploadItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UploadItem.ProtoReflect.Descriptor instead.
 func (*UploadItem) Descriptor() ([]byte, []int) {
-	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{23}
+	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *UploadItem) GetObjectKey() string {
@@ -1853,7 +2027,7 @@ type UploadBatch struct {
 
 func (x *UploadBatch) Reset() {
 	*x = UploadBatch{}
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[24]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1865,7 +2039,7 @@ func (x *UploadBatch) String() string {
 func (*UploadBatch) ProtoMessage() {}
 
 func (x *UploadBatch) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[24]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1878,7 +2052,7 @@ func (x *UploadBatch) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UploadBatch.ProtoReflect.Descriptor instead.
 func (*UploadBatch) Descriptor() ([]byte, []int) {
-	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{24}
+	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *UploadBatch) GetStudioID() string {
@@ -1912,7 +2086,7 @@ type FileAccess struct {
 
 func (x *FileAccess) Reset() {
 	*x = FileAccess{}
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[25]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1924,7 +2098,7 @@ func (x *FileAccess) String() string {
 func (*FileAccess) ProtoMessage() {}
 
 func (x *FileAccess) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[25]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1937,7 +2111,7 @@ func (x *FileAccess) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FileAccess.ProtoReflect.Descriptor instead.
 func (*FileAccess) Descriptor() ([]byte, []int) {
-	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{25}
+	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *FileAccess) GetKey() *ItemKey {
@@ -1965,7 +2139,7 @@ type FileTicket struct {
 
 func (x *FileTicket) Reset() {
 	*x = FileTicket{}
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[26]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1977,7 +2151,7 @@ func (x *FileTicket) String() string {
 func (*FileTicket) ProtoMessage() {}
 
 func (x *FileTicket) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[26]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1990,7 +2164,7 @@ func (x *FileTicket) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FileTicket.ProtoReflect.Descriptor instead.
 func (*FileTicket) Descriptor() ([]byte, []int) {
-	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{26}
+	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *FileTicket) GetUrl() string {
@@ -2028,7 +2202,7 @@ type RunInput struct {
 
 func (x *RunInput) Reset() {
 	*x = RunInput{}
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[27]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2040,7 +2214,7 @@ func (x *RunInput) String() string {
 func (*RunInput) ProtoMessage() {}
 
 func (x *RunInput) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[27]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2053,7 +2227,7 @@ func (x *RunInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RunInput.ProtoReflect.Descriptor instead.
 func (*RunInput) Descriptor() ([]byte, []int) {
-	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{27}
+	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *RunInput) GetStudioID() string {
@@ -2108,7 +2282,7 @@ type RunReply struct {
 
 func (x *RunReply) Reset() {
 	*x = RunReply{}
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[28]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2120,7 +2294,7 @@ func (x *RunReply) String() string {
 func (*RunReply) ProtoMessage() {}
 
 func (x *RunReply) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[28]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2133,7 +2307,7 @@ func (x *RunReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RunReply.ProtoReflect.Descriptor instead.
 func (*RunReply) Descriptor() ([]byte, []int) {
-	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{28}
+	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *RunReply) GetConversationID() string {
@@ -2159,7 +2333,7 @@ type StudioResult struct {
 
 func (x *StudioResult) Reset() {
 	*x = StudioResult{}
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[29]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2171,7 +2345,7 @@ func (x *StudioResult) String() string {
 func (*StudioResult) ProtoMessage() {}
 
 func (x *StudioResult) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[29]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2184,7 +2358,7 @@ func (x *StudioResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StudioResult.ProtoReflect.Descriptor instead.
 func (*StudioResult) Descriptor() ([]byte, []int) {
-	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{29}
+	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *StudioResult) GetOk() bool {
@@ -2195,18 +2369,20 @@ func (x *StudioResult) GetOk() bool {
 }
 
 type UploadRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	StudioID      string                 `protobuf:"bytes,1,opt,name=studioID,proto3" json:"studioID,omitempty"`
-	ColumnID      string                 `protobuf:"bytes,2,opt,name=columnID,proto3" json:"columnID,omitempty"`
-	Filename      string                 `protobuf:"bytes,3,opt,name=filename,proto3" json:"filename,omitempty"`
-	Mime          string                 `protobuf:"bytes,4,opt,name=mime,proto3" json:"mime,omitempty"`
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	StudioID string                 `protobuf:"bytes,1,opt,name=studioID,proto3" json:"studioID,omitempty"`
+	ColumnID string                 `protobuf:"bytes,2,opt,name=columnID,proto3" json:"columnID,omitempty"`
+	Filename string                 `protobuf:"bytes,3,opt,name=filename,proto3" json:"filename,omitempty"`
+	Mime     string                 `protobuf:"bytes,4,opt,name=mime,proto3" json:"mime,omitempty"`
+	// 本次直传的精确字节数，服务端签发时固定。
+	SizeBytes     int64 `protobuf:"varint,5,opt,name=sizeBytes,proto3" json:"sizeBytes,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *UploadRequest) Reset() {
 	*x = UploadRequest{}
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[30]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2218,7 +2394,7 @@ func (x *UploadRequest) String() string {
 func (*UploadRequest) ProtoMessage() {}
 
 func (x *UploadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[30]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2231,7 +2407,7 @@ func (x *UploadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UploadRequest.ProtoReflect.Descriptor instead.
 func (*UploadRequest) Descriptor() ([]byte, []int) {
-	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{30}
+	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *UploadRequest) GetStudioID() string {
@@ -2262,6 +2438,13 @@ func (x *UploadRequest) GetMime() string {
 	return ""
 }
 
+func (x *UploadRequest) GetSizeBytes() int64 {
+	if x != nil {
+		return x.SizeBytes
+	}
+	return 0
+}
+
 type UploadTicket struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	UploadURL     string                 `protobuf:"bytes,1,opt,name=uploadURL,proto3" json:"uploadURL,omitempty"`
@@ -2272,7 +2455,7 @@ type UploadTicket struct {
 
 func (x *UploadTicket) Reset() {
 	*x = UploadTicket{}
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[31]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2284,7 +2467,7 @@ func (x *UploadTicket) String() string {
 func (*UploadTicket) ProtoMessage() {}
 
 func (x *UploadTicket) ProtoReflect() protoreflect.Message {
-	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[31]
+	mi := &file_shared_studio_v1_plus_message_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2297,7 +2480,7 @@ func (x *UploadTicket) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UploadTicket.ProtoReflect.Descriptor instead.
 func (*UploadTicket) Descriptor() ([]byte, []int) {
-	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{31}
+	return file_shared_studio_v1_plus_message_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *UploadTicket) GetUploadURL() string {
@@ -2318,7 +2501,22 @@ var File_shared_studio_v1_plus_message_proto protoreflect.FileDescriptor
 
 const file_shared_studio_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
-	"#shared/studio/v1/plus_message.proto\x12\x11api.shared.studio\x1a$apicommon/v1/resource_metadata.proto\x1a\x1bbuf/validate/validate.proto\"p\n" +
+	"#shared/studio/v1/plus_message.proto\x12\x11api.shared.studio\x1a\x1bapicommon/v1/biz_call.proto\x1a$apicommon/v1/resource_metadata.proto\x1a\x1bbuf/validate/validate.proto\"\xa2\x02\n" +
+	"\x12FetchSourceRequest\x128\n" +
+	"\alibrary\x18\x01 \x01(\v2\x16.api.apicommon.BizCallB\x06\xbaH\x03\xc8\x01\x01R\alibrary\x126\n" +
+	"\x06source\x18\x02 \x01(\v2\x16.api.apicommon.BizCallB\x06\xbaH\x03\xc8\x01\x01R\x06source\x12%\n" +
+	"\brevision\x18\x03 \x01(\tB\t\xbaH\x06r\x04 \x01(\x13R\brevision\x12\x19\n" +
+	"\x03seq\x18\x04 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\x03seq\x12)\n" +
+	"\n" +
+	"resourceID\x18\x05 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\n" +
+	"resourceID\x12-\n" +
+	"\x06digest\x18\x06 \x01(\tB\x15\xbaH\x12r\x102\x0e^[a-f0-9]{64}$R\x06digest\"\x9e\x01\n" +
+	"\x10FetchSourceReply\x12 \n" +
+	"\vdownloadURL\x18\x01 \x01(\tR\vdownloadURL\x12\x16\n" +
+	"\x06format\x18\x02 \x01(\tR\x06format\x12\x1a\n" +
+	"\bbyteSize\x18\x03 \x01(\x03R\bbyteSize\x12\x1c\n" +
+	"\texpiresAt\x18\x04 \x01(\x03R\texpiresAt\x12\x16\n" +
+	"\x06sha256\x18\x05 \x01(\tR\x06sha256\"p\n" +
 	"\tStudioKey\x12\x17\n" +
 	"\x02id\x18\x01 \x01(\tB\a\xbaH\x04r\x02(\x0fR\x02id\x12%\n" +
 	"\tversionID\x18\x02 \x01(\tB\a\xbaH\x04r\x02(\x0fR\tversionID\x12#\n" +
@@ -2444,10 +2642,11 @@ const file_shared_studio_v1_plus_message_proto_rawDesc = "" +
 	"\n" +
 	"ColumnPage\x121\n" +
 	"\x04data\x18\x01 \x03(\v2\x1d.api.shared.studio.ColumnViewR\x04data\x12\x14\n" +
-	"\x05count\x18\x02 \x01(\x03R\x05count\"K\n" +
+	"\x05count\x18\x02 \x01(\x03R\x05count\"\x80\x01\n" +
 	"\aItemKey\x12%\n" +
 	"\bstudioID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bstudioID\x12\x19\n" +
-	"\x02id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\"V\n" +
+	"\x02id\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\x02id\x123\n" +
+	"\x10rebuildCommandID\x18\x03 \x01(\tB\a\xbaH\x04r\x02($R\x10rebuildCommandID\"V\n" +
 	"\n" +
 	"ColumnMove\x124\n" +
 	"\x03key\x18\x01 \x01(\v2\x1a.api.shared.studio.ItemKeyB\x06\xbaH\x03\xc8\x01\x01R\x03key\x12\x12\n" +
@@ -2517,13 +2716,14 @@ const file_shared_studio_v1_plus_message_proto_rawDesc = "" +
 	"\x0econversationID\x18\x01 \x01(\tR\x0econversationID\x12\x12\n" +
 	"\x04text\x18\x02 \x01(\tR\x04text\"\x1e\n" +
 	"\fStudioResult\x12\x0e\n" +
-	"\x02ok\x18\x01 \x01(\bR\x02ok\"\xa4\x01\n" +
+	"\x02ok\x18\x01 \x01(\bR\x02ok\"\xcb\x01\n" +
 	"\rUploadRequest\x12%\n" +
 	"\bstudioID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bstudioID\x12%\n" +
 	"\bcolumnID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x0fR\bcolumnID\x12&\n" +
 	"\bfilename\x18\x03 \x01(\tB\n" +
 	"\xbaH\ar\x05 \x01(\xff\x01R\bfilename\x12\x1d\n" +
-	"\x04mime\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\x04mime\"J\n" +
+	"\x04mime\x18\x04 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\x04mime\x12%\n" +
+	"\tsizeBytes\x18\x05 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\tsizeBytes\"J\n" +
 	"\fUploadTicket\x12\x1c\n" +
 	"\tuploadURL\x18\x01 \x01(\tR\tuploadURL\x12\x1c\n" +
 	"\tobjectKey\x18\x02 \x01(\tR\tobjectKeyBN\n" +
@@ -2541,69 +2741,74 @@ func file_shared_studio_v1_plus_message_proto_rawDescGZIP() []byte {
 	return file_shared_studio_v1_plus_message_proto_rawDescData
 }
 
-var file_shared_studio_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 32)
+var file_shared_studio_v1_plus_message_proto_msgTypes = make([]protoimpl.MessageInfo, 34)
 var file_shared_studio_v1_plus_message_proto_goTypes = []any{
-	(*StudioKey)(nil),                     // 0: api.shared.studio.StudioKey
-	(*StudioFilter)(nil),                  // 1: api.shared.studio.StudioFilter
-	(*Audience)(nil),                      // 2: api.shared.studio.Audience
-	(*Profile)(nil),                       // 3: api.shared.studio.Profile
-	(*DraftInput)(nil),                    // 4: api.shared.studio.DraftInput
-	(*StudioView)(nil),                    // 5: api.shared.studio.StudioView
-	(*StudioPage)(nil),                    // 6: api.shared.studio.StudioPage
-	(*ChangeInput)(nil),                   // 7: api.shared.studio.ChangeInput
-	(*ChangeKey)(nil),                     // 8: api.shared.studio.ChangeKey
-	(*ChangeReceipt)(nil),                 // 9: api.shared.studio.ChangeReceipt
-	(*Restriction)(nil),                   // 10: api.shared.studio.Restriction
-	(*AdminInput)(nil),                    // 11: api.shared.studio.AdminInput
-	(*SubscribeInput)(nil),                // 12: api.shared.studio.SubscribeInput
-	(*SubscriptionView)(nil),              // 13: api.shared.studio.SubscriptionView
-	(*ItemFilter)(nil),                    // 14: api.shared.studio.ItemFilter
-	(*BindingView)(nil),                   // 15: api.shared.studio.BindingView
-	(*BindingPage)(nil),                   // 16: api.shared.studio.BindingPage
-	(*ColumnView)(nil),                    // 17: api.shared.studio.ColumnView
-	(*ColumnPage)(nil),                    // 18: api.shared.studio.ColumnPage
-	(*ItemKey)(nil),                       // 19: api.shared.studio.ItemKey
-	(*ColumnMove)(nil),                    // 20: api.shared.studio.ColumnMove
-	(*ResourceView)(nil),                  // 21: api.shared.studio.ResourceView
-	(*ResourcePage)(nil),                  // 22: api.shared.studio.ResourcePage
-	(*UploadItem)(nil),                    // 23: api.shared.studio.UploadItem
-	(*UploadBatch)(nil),                   // 24: api.shared.studio.UploadBatch
-	(*FileAccess)(nil),                    // 25: api.shared.studio.FileAccess
-	(*FileTicket)(nil),                    // 26: api.shared.studio.FileTicket
-	(*RunInput)(nil),                      // 27: api.shared.studio.RunInput
-	(*RunReply)(nil),                      // 28: api.shared.studio.RunReply
-	(*StudioResult)(nil),                  // 29: api.shared.studio.StudioResult
-	(*UploadRequest)(nil),                 // 30: api.shared.studio.UploadRequest
-	(*UploadTicket)(nil),                  // 31: api.shared.studio.UploadTicket
-	(*v1.ResourceMetadataExpression)(nil), // 32: api.apicommon.ResourceMetadataExpression
-	(*v1.ResourceMetadata)(nil),           // 33: api.apicommon.ResourceMetadata
+	(*FetchSourceRequest)(nil),            // 0: api.shared.studio.FetchSourceRequest
+	(*FetchSourceReply)(nil),              // 1: api.shared.studio.FetchSourceReply
+	(*StudioKey)(nil),                     // 2: api.shared.studio.StudioKey
+	(*StudioFilter)(nil),                  // 3: api.shared.studio.StudioFilter
+	(*Audience)(nil),                      // 4: api.shared.studio.Audience
+	(*Profile)(nil),                       // 5: api.shared.studio.Profile
+	(*DraftInput)(nil),                    // 6: api.shared.studio.DraftInput
+	(*StudioView)(nil),                    // 7: api.shared.studio.StudioView
+	(*StudioPage)(nil),                    // 8: api.shared.studio.StudioPage
+	(*ChangeInput)(nil),                   // 9: api.shared.studio.ChangeInput
+	(*ChangeKey)(nil),                     // 10: api.shared.studio.ChangeKey
+	(*ChangeReceipt)(nil),                 // 11: api.shared.studio.ChangeReceipt
+	(*Restriction)(nil),                   // 12: api.shared.studio.Restriction
+	(*AdminInput)(nil),                    // 13: api.shared.studio.AdminInput
+	(*SubscribeInput)(nil),                // 14: api.shared.studio.SubscribeInput
+	(*SubscriptionView)(nil),              // 15: api.shared.studio.SubscriptionView
+	(*ItemFilter)(nil),                    // 16: api.shared.studio.ItemFilter
+	(*BindingView)(nil),                   // 17: api.shared.studio.BindingView
+	(*BindingPage)(nil),                   // 18: api.shared.studio.BindingPage
+	(*ColumnView)(nil),                    // 19: api.shared.studio.ColumnView
+	(*ColumnPage)(nil),                    // 20: api.shared.studio.ColumnPage
+	(*ItemKey)(nil),                       // 21: api.shared.studio.ItemKey
+	(*ColumnMove)(nil),                    // 22: api.shared.studio.ColumnMove
+	(*ResourceView)(nil),                  // 23: api.shared.studio.ResourceView
+	(*ResourcePage)(nil),                  // 24: api.shared.studio.ResourcePage
+	(*UploadItem)(nil),                    // 25: api.shared.studio.UploadItem
+	(*UploadBatch)(nil),                   // 26: api.shared.studio.UploadBatch
+	(*FileAccess)(nil),                    // 27: api.shared.studio.FileAccess
+	(*FileTicket)(nil),                    // 28: api.shared.studio.FileTicket
+	(*RunInput)(nil),                      // 29: api.shared.studio.RunInput
+	(*RunReply)(nil),                      // 30: api.shared.studio.RunReply
+	(*StudioResult)(nil),                  // 31: api.shared.studio.StudioResult
+	(*UploadRequest)(nil),                 // 32: api.shared.studio.UploadRequest
+	(*UploadTicket)(nil),                  // 33: api.shared.studio.UploadTicket
+	(*v1.BizCall)(nil),                    // 34: api.apicommon.BizCall
+	(*v1.ResourceMetadataExpression)(nil), // 35: api.apicommon.ResourceMetadataExpression
+	(*v1.ResourceMetadata)(nil),           // 36: api.apicommon.ResourceMetadata
 }
 var file_shared_studio_v1_plus_message_proto_depIdxs = []int32{
-	32, // 0: api.shared.studio.StudioFilter.metadata:type_name -> api.apicommon.ResourceMetadataExpression
-	33, // 1: api.shared.studio.Profile.metadata:type_name -> api.apicommon.ResourceMetadata
-	0,  // 2: api.shared.studio.DraftInput.key:type_name -> api.shared.studio.StudioKey
-	3,  // 3: api.shared.studio.DraftInput.profile:type_name -> api.shared.studio.Profile
-	0,  // 4: api.shared.studio.StudioView.key:type_name -> api.shared.studio.StudioKey
-	3,  // 5: api.shared.studio.StudioView.profile:type_name -> api.shared.studio.Profile
-	13, // 6: api.shared.studio.StudioView.subscription:type_name -> api.shared.studio.SubscriptionView
-	2,  // 7: api.shared.studio.StudioView.audience:type_name -> api.shared.studio.Audience
-	9,  // 8: api.shared.studio.StudioView.change:type_name -> api.shared.studio.ChangeReceipt
-	5,  // 9: api.shared.studio.StudioPage.data:type_name -> api.shared.studio.StudioView
-	0,  // 10: api.shared.studio.ChangeInput.key:type_name -> api.shared.studio.StudioKey
-	2,  // 11: api.shared.studio.ChangeInput.audience:type_name -> api.shared.studio.Audience
-	8,  // 12: api.shared.studio.ChangeReceipt.key:type_name -> api.shared.studio.ChangeKey
-	2,  // 13: api.shared.studio.Restriction.audience:type_name -> api.shared.studio.Audience
-	15, // 14: api.shared.studio.BindingPage.data:type_name -> api.shared.studio.BindingView
-	17, // 15: api.shared.studio.ColumnPage.data:type_name -> api.shared.studio.ColumnView
-	19, // 16: api.shared.studio.ColumnMove.key:type_name -> api.shared.studio.ItemKey
-	21, // 17: api.shared.studio.ResourcePage.data:type_name -> api.shared.studio.ResourceView
-	23, // 18: api.shared.studio.UploadBatch.files:type_name -> api.shared.studio.UploadItem
-	19, // 19: api.shared.studio.FileAccess.key:type_name -> api.shared.studio.ItemKey
-	20, // [20:20] is the sub-list for method output_type
-	20, // [20:20] is the sub-list for method input_type
-	20, // [20:20] is the sub-list for extension type_name
-	20, // [20:20] is the sub-list for extension extendee
-	0,  // [0:20] is the sub-list for field type_name
+	34, // 0: api.shared.studio.FetchSourceRequest.library:type_name -> api.apicommon.BizCall
+	34, // 1: api.shared.studio.FetchSourceRequest.source:type_name -> api.apicommon.BizCall
+	35, // 2: api.shared.studio.StudioFilter.metadata:type_name -> api.apicommon.ResourceMetadataExpression
+	36, // 3: api.shared.studio.Profile.metadata:type_name -> api.apicommon.ResourceMetadata
+	2,  // 4: api.shared.studio.DraftInput.key:type_name -> api.shared.studio.StudioKey
+	5,  // 5: api.shared.studio.DraftInput.profile:type_name -> api.shared.studio.Profile
+	2,  // 6: api.shared.studio.StudioView.key:type_name -> api.shared.studio.StudioKey
+	5,  // 7: api.shared.studio.StudioView.profile:type_name -> api.shared.studio.Profile
+	15, // 8: api.shared.studio.StudioView.subscription:type_name -> api.shared.studio.SubscriptionView
+	4,  // 9: api.shared.studio.StudioView.audience:type_name -> api.shared.studio.Audience
+	11, // 10: api.shared.studio.StudioView.change:type_name -> api.shared.studio.ChangeReceipt
+	7,  // 11: api.shared.studio.StudioPage.data:type_name -> api.shared.studio.StudioView
+	2,  // 12: api.shared.studio.ChangeInput.key:type_name -> api.shared.studio.StudioKey
+	4,  // 13: api.shared.studio.ChangeInput.audience:type_name -> api.shared.studio.Audience
+	10, // 14: api.shared.studio.ChangeReceipt.key:type_name -> api.shared.studio.ChangeKey
+	4,  // 15: api.shared.studio.Restriction.audience:type_name -> api.shared.studio.Audience
+	17, // 16: api.shared.studio.BindingPage.data:type_name -> api.shared.studio.BindingView
+	19, // 17: api.shared.studio.ColumnPage.data:type_name -> api.shared.studio.ColumnView
+	21, // 18: api.shared.studio.ColumnMove.key:type_name -> api.shared.studio.ItemKey
+	23, // 19: api.shared.studio.ResourcePage.data:type_name -> api.shared.studio.ResourceView
+	25, // 20: api.shared.studio.UploadBatch.files:type_name -> api.shared.studio.UploadItem
+	21, // 21: api.shared.studio.FileAccess.key:type_name -> api.shared.studio.ItemKey
+	22, // [22:22] is the sub-list for method output_type
+	22, // [22:22] is the sub-list for method input_type
+	22, // [22:22] is the sub-list for extension type_name
+	22, // [22:22] is the sub-list for extension extendee
+	0,  // [0:22] is the sub-list for field type_name
 }
 
 func init() { file_shared_studio_v1_plus_message_proto_init() }
@@ -2611,14 +2816,14 @@ func file_shared_studio_v1_plus_message_proto_init() {
 	if File_shared_studio_v1_plus_message_proto != nil {
 		return
 	}
-	file_shared_studio_v1_plus_message_proto_msgTypes[21].OneofWrappers = []any{}
+	file_shared_studio_v1_plus_message_proto_msgTypes[23].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_shared_studio_v1_plus_message_proto_rawDesc), len(file_shared_studio_v1_plus_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   32,
+			NumMessages:   34,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

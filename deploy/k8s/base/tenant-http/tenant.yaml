@@ -16,6 +16,7 @@ site:
   POST:
     - crossTenant/query
     - site/edit
+    - uploadCredential
     - coop/relation/request/initiate
     - coop/relation/request/withdraw
     - coop/relation/request/approve

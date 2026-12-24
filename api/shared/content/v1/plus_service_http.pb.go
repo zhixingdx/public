@@ -9,7 +9,8 @@ package content
 import (
 	context "context"
 	http "github.com/go-kratos/kratos/v3/transport/http"
-	v1 "github.com/zhixingdx/public/api/shared/comment/v1"
+	v1 "github.com/zhixingdx/public/api/base/static/v1"
+	v11 "github.com/zhixingdx/public/api/shared/comment/v1"
 )
 
 // This is a compile-time assertion to ensure that this generated file
@@ -25,6 +26,7 @@ const OperationSharedContentManagePlusListPageCommentsForModeration = "/api.shar
 const OperationSharedContentManagePlusModerateArticleComment = "/api.shared.content.SharedContentManagePlus/ModerateArticleComment"
 const OperationSharedContentManagePlusModeratePageComment = "/api.shared.content.SharedContentManagePlus/ModeratePageComment"
 const OperationSharedContentManagePlusSearchContent = "/api.shared.content.SharedContentManagePlus/SearchContent"
+const OperationSharedContentManagePlusUploadCredential = "/api.shared.content.SharedContentManagePlus/UploadCredential"
 
 type SharedContentManagePlusHTTPServer interface {
 	// AccessibleDetailArticle [免权限] 员工消费详情只返回当前发布版。
@@ -32,19 +34,22 @@ type SharedContentManagePlusHTTPServer interface {
 	// AccessibleListArticle [免权限] 本租户员工按当前发布范围读取文章。
 	AccessibleListArticle(context.Context, *PublishedListArticlePortalRequest) (*PublishedArticlePortalListReply, error)
 	// ListArticleCommentsForModeration 读取本租户文章评论审核队列
-	ListArticleCommentsForModeration(context.Context, *ListManageableContentCommentsRequest) (*v1.CommentPageReply, error)
+	ListArticleCommentsForModeration(context.Context, *ListManageableContentCommentsRequest) (*v11.CommentPageReply, error)
 	// ListPageCommentsForModeration 读取本租户页面评论审核队列
-	ListPageCommentsForModeration(context.Context, *ListManageableContentCommentsRequest) (*v1.CommentPageReply, error)
+	ListPageCommentsForModeration(context.Context, *ListManageableContentCommentsRequest) (*v11.CommentPageReply, error)
 	// ModerateArticleComment 审核本租户文章下的评论（隐藏、恢复或删除）
-	ModerateArticleComment(context.Context, *ModerateContentCommentRequest) (*v1.ModerateCommentReply, error)
+	ModerateArticleComment(context.Context, *ModerateContentCommentRequest) (*v11.ModerateCommentReply, error)
 	// ModeratePageComment 审核本租户页面下的评论（隐藏、恢复或删除）
-	ModeratePageComment(context.Context, *ModerateContentCommentRequest) (*v1.ModerateCommentReply, error)
+	ModeratePageComment(context.Context, *ModerateContentCommentRequest) (*v11.ModerateCommentReply, error)
 	// SearchContent 按本租户检索已发布内容
 	SearchContent(context.Context, *SearchContentRequest) (*SearchContentReply, error)
+	// UploadCredential 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+	UploadCredential(context.Context, *v1.ScopedUploadCredentialRequest) (*v1.GetUploadCredentialReply, error)
 }
 
 func RegisterSharedContentManagePlusHTTPServer(s *http.Server, srv SharedContentManagePlusHTTPServer) {
 	r := s.Route("/")
+	r.Handle("POST", "/api/shared/content/manage/uploadCredential", _SharedContentManagePlus_UploadCredential0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/article/accessible/list", _SharedContentManagePlus_AccessibleListArticle0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/article/accessible/detail", _SharedContentManagePlus_AccessibleDetailArticle0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/articleComment/list", _SharedContentManagePlus_ListArticleCommentsForModeration0_HTTP_Handler(srv))
@@ -52,6 +57,25 @@ func RegisterSharedContentManagePlusHTTPServer(s *http.Server, srv SharedContent
 	r.Handle("POST", "/api/shared/content/manage/pageComment/list", _SharedContentManagePlus_ListPageCommentsForModeration0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/pageComment/moderate", _SharedContentManagePlus_ModeratePageComment0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/content/manage/content/search", _SharedContentManagePlus_SearchContent0_HTTP_Handler(srv))
+}
+
+func _SharedContentManagePlus_UploadCredential0_HTTP_Handler(srv SharedContentManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in v1.ScopedUploadCredentialRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedContentManagePlusUploadCredential)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.UploadCredential(ctx, req.(*v1.ScopedUploadCredentialRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.GetUploadCredentialReply)
+		return ctx.Result(200, reply)
+	}
 }
 
 func _SharedContentManagePlus_AccessibleListArticle0_HTTP_Handler(srv SharedContentManagePlusHTTPServer) func(ctx http.Context) error {
@@ -106,7 +130,7 @@ func _SharedContentManagePlus_ListArticleCommentsForModeration0_HTTP_Handler(srv
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.CommentPageReply)
+		reply := out.(*v11.CommentPageReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -125,7 +149,7 @@ func _SharedContentManagePlus_ModerateArticleComment0_HTTP_Handler(srv SharedCon
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.ModerateCommentReply)
+		reply := out.(*v11.ModerateCommentReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -144,7 +168,7 @@ func _SharedContentManagePlus_ListPageCommentsForModeration0_HTTP_Handler(srv Sh
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.CommentPageReply)
+		reply := out.(*v11.CommentPageReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -163,7 +187,7 @@ func _SharedContentManagePlus_ModeratePageComment0_HTTP_Handler(srv SharedConten
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.ModerateCommentReply)
+		reply := out.(*v11.ModerateCommentReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -193,15 +217,17 @@ type SharedContentManagePlusHTTPClient interface {
 	// AccessibleListArticle [免权限] 本租户员工按当前发布范围读取文章。
 	AccessibleListArticle(ctx context.Context, req *PublishedListArticlePortalRequest, opts ...http.CallOption) (rsp *PublishedArticlePortalListReply, err error)
 	// ListArticleCommentsForModeration 读取本租户文章评论审核队列
-	ListArticleCommentsForModeration(ctx context.Context, req *ListManageableContentCommentsRequest, opts ...http.CallOption) (rsp *v1.CommentPageReply, err error)
+	ListArticleCommentsForModeration(ctx context.Context, req *ListManageableContentCommentsRequest, opts ...http.CallOption) (rsp *v11.CommentPageReply, err error)
 	// ListPageCommentsForModeration 读取本租户页面评论审核队列
-	ListPageCommentsForModeration(ctx context.Context, req *ListManageableContentCommentsRequest, opts ...http.CallOption) (rsp *v1.CommentPageReply, err error)
+	ListPageCommentsForModeration(ctx context.Context, req *ListManageableContentCommentsRequest, opts ...http.CallOption) (rsp *v11.CommentPageReply, err error)
 	// ModerateArticleComment 审核本租户文章下的评论（隐藏、恢复或删除）
-	ModerateArticleComment(ctx context.Context, req *ModerateContentCommentRequest, opts ...http.CallOption) (rsp *v1.ModerateCommentReply, err error)
+	ModerateArticleComment(ctx context.Context, req *ModerateContentCommentRequest, opts ...http.CallOption) (rsp *v11.ModerateCommentReply, err error)
 	// ModeratePageComment 审核本租户页面下的评论（隐藏、恢复或删除）
-	ModeratePageComment(ctx context.Context, req *ModerateContentCommentRequest, opts ...http.CallOption) (rsp *v1.ModerateCommentReply, err error)
+	ModeratePageComment(ctx context.Context, req *ModerateContentCommentRequest, opts ...http.CallOption) (rsp *v11.ModerateCommentReply, err error)
 	// SearchContent 按本租户检索已发布内容
 	SearchContent(ctx context.Context, req *SearchContentRequest, opts ...http.CallOption) (rsp *SearchContentReply, err error)
+	// UploadCredential 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+	UploadCredential(ctx context.Context, req *v1.ScopedUploadCredentialRequest, opts ...http.CallOption) (rsp *v1.GetUploadCredentialReply, err error)
 }
 
 type SharedContentManagePlusHTTPClientImpl struct {
@@ -249,8 +275,8 @@ func (c *SharedContentManagePlusHTTPClientImpl) AccessibleListArticle(ctx contex
 }
 
 // ListArticleCommentsForModeration 读取本租户文章评论审核队列
-func (c *SharedContentManagePlusHTTPClientImpl) ListArticleCommentsForModeration(ctx context.Context, in *ListManageableContentCommentsRequest, opts ...http.CallOption) (*v1.CommentPageReply, error) {
-	var out v1.CommentPageReply
+func (c *SharedContentManagePlusHTTPClientImpl) ListArticleCommentsForModeration(ctx context.Context, in *ListManageableContentCommentsRequest, opts ...http.CallOption) (*v11.CommentPageReply, error) {
+	var out v11.CommentPageReply
 	pattern := "/api/shared/content/manage/articleComment/list"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
@@ -267,8 +293,8 @@ func (c *SharedContentManagePlusHTTPClientImpl) ListArticleCommentsForModeration
 }
 
 // ListPageCommentsForModeration 读取本租户页面评论审核队列
-func (c *SharedContentManagePlusHTTPClientImpl) ListPageCommentsForModeration(ctx context.Context, in *ListManageableContentCommentsRequest, opts ...http.CallOption) (*v1.CommentPageReply, error) {
-	var out v1.CommentPageReply
+func (c *SharedContentManagePlusHTTPClientImpl) ListPageCommentsForModeration(ctx context.Context, in *ListManageableContentCommentsRequest, opts ...http.CallOption) (*v11.CommentPageReply, error) {
+	var out v11.CommentPageReply
 	pattern := "/api/shared/content/manage/pageComment/list"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
@@ -285,8 +311,8 @@ func (c *SharedContentManagePlusHTTPClientImpl) ListPageCommentsForModeration(ct
 }
 
 // ModerateArticleComment 审核本租户文章下的评论（隐藏、恢复或删除）
-func (c *SharedContentManagePlusHTTPClientImpl) ModerateArticleComment(ctx context.Context, in *ModerateContentCommentRequest, opts ...http.CallOption) (*v1.ModerateCommentReply, error) {
-	var out v1.ModerateCommentReply
+func (c *SharedContentManagePlusHTTPClientImpl) ModerateArticleComment(ctx context.Context, in *ModerateContentCommentRequest, opts ...http.CallOption) (*v11.ModerateCommentReply, error) {
+	var out v11.ModerateCommentReply
 	pattern := "/api/shared/content/manage/articleComment/moderate"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
@@ -303,8 +329,8 @@ func (c *SharedContentManagePlusHTTPClientImpl) ModerateArticleComment(ctx conte
 }
 
 // ModeratePageComment 审核本租户页面下的评论（隐藏、恢复或删除）
-func (c *SharedContentManagePlusHTTPClientImpl) ModeratePageComment(ctx context.Context, in *ModerateContentCommentRequest, opts ...http.CallOption) (*v1.ModerateCommentReply, error) {
-	var out v1.ModerateCommentReply
+func (c *SharedContentManagePlusHTTPClientImpl) ModeratePageComment(ctx context.Context, in *ModerateContentCommentRequest, opts ...http.CallOption) (*v11.ModerateCommentReply, error) {
+	var out v11.ModerateCommentReply
 	pattern := "/api/shared/content/manage/pageComment/moderate"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
@@ -329,6 +355,24 @@ func (c *SharedContentManagePlusHTTPClientImpl) SearchContent(ctx context.Contex
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedContentManagePlusSearchContent),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// UploadCredential 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+func (c *SharedContentManagePlusHTTPClientImpl) UploadCredential(ctx context.Context, in *v1.ScopedUploadCredentialRequest, opts ...http.CallOption) (*v1.GetUploadCredentialReply, error) {
+	var out v1.GetUploadCredentialReply
+	pattern := "/api/shared/content/manage/uploadCredential"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedContentManagePlusUploadCredential),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

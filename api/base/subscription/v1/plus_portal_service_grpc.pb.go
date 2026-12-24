@@ -19,6 +19,7 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	BaseSubscriptionPortalPlus_StorageCapacity_FullMethodName            = "/api.base.subscription.BaseSubscriptionPortalPlus/StorageCapacity"
 	BaseSubscriptionPortalPlus_ListResourcePacks_FullMethodName          = "/api.base.subscription.BaseSubscriptionPortalPlus/ListResourcePacks"
 	BaseSubscriptionPortalPlus_CurrentTerm_FullMethodName                = "/api.base.subscription.BaseSubscriptionPortalPlus/CurrentTerm"
 	BaseSubscriptionPortalPlus_IssueTenantValidity_FullMethodName        = "/api.base.subscription.BaseSubscriptionPortalPlus/IssueTenantValidity"
@@ -41,6 +42,8 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseSubscriptionPortalPlusClient interface {
+	// 仅限静态存储服务读取单项平台额度，禁止对外注册。
+	StorageCapacity(ctx context.Context, in *StorageCapacityRequest, opts ...grpc.CallOption) (*StorageCapacityReply, error)
 	// 员工只查本单位的资源包，不接受客户端指定的单位编号。
 	ListResourcePacks(ctx context.Context, in *ListMyResourcePacksRequest, opts ...grpc.CallOption) (*ResourcePacksReply, error)
 	// 员工查询本单位服务状态，套餐到期后仍可访问。
@@ -81,6 +84,16 @@ type baseSubscriptionPortalPlusClient struct {
 
 func NewBaseSubscriptionPortalPlusClient(cc grpc.ClientConnInterface) BaseSubscriptionPortalPlusClient {
 	return &baseSubscriptionPortalPlusClient{cc}
+}
+
+func (c *baseSubscriptionPortalPlusClient) StorageCapacity(ctx context.Context, in *StorageCapacityRequest, opts ...grpc.CallOption) (*StorageCapacityReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StorageCapacityReply)
+	err := c.cc.Invoke(ctx, BaseSubscriptionPortalPlus_StorageCapacity_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *baseSubscriptionPortalPlusClient) ListResourcePacks(ctx context.Context, in *ListMyResourcePacksRequest, opts ...grpc.CallOption) (*ResourcePacksReply, error) {
@@ -247,6 +260,8 @@ func (c *baseSubscriptionPortalPlusClient) GetRevocation(ctx context.Context, in
 // All implementations must embed UnimplementedBaseSubscriptionPortalPlusServer
 // for forward compatibility.
 type BaseSubscriptionPortalPlusServer interface {
+	// 仅限静态存储服务读取单项平台额度，禁止对外注册。
+	StorageCapacity(context.Context, *StorageCapacityRequest) (*StorageCapacityReply, error)
 	// 员工只查本单位的资源包，不接受客户端指定的单位编号。
 	ListResourcePacks(context.Context, *ListMyResourcePacksRequest) (*ResourcePacksReply, error)
 	// 员工查询本单位服务状态，套餐到期后仍可访问。
@@ -289,6 +304,9 @@ type BaseSubscriptionPortalPlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedBaseSubscriptionPortalPlusServer struct{}
 
+func (UnimplementedBaseSubscriptionPortalPlusServer) StorageCapacity(context.Context, *StorageCapacityRequest) (*StorageCapacityReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method StorageCapacity not implemented")
+}
 func (UnimplementedBaseSubscriptionPortalPlusServer) ListResourcePacks(context.Context, *ListMyResourcePacksRequest) (*ResourcePacksReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListResourcePacks not implemented")
 }
@@ -357,6 +375,24 @@ func RegisterBaseSubscriptionPortalPlusServer(s grpc.ServiceRegistrar, srv BaseS
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&BaseSubscriptionPortalPlus_ServiceDesc, srv)
+}
+
+func _BaseSubscriptionPortalPlus_StorageCapacity_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StorageCapacityRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseSubscriptionPortalPlusServer).StorageCapacity(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseSubscriptionPortalPlus_StorageCapacity_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseSubscriptionPortalPlusServer).StorageCapacity(ctx, req.(*StorageCapacityRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _BaseSubscriptionPortalPlus_ListResourcePacks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -654,6 +690,10 @@ var BaseSubscriptionPortalPlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.base.subscription.BaseSubscriptionPortalPlus",
 	HandlerType: (*BaseSubscriptionPortalPlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "StorageCapacity",
+			Handler:    _BaseSubscriptionPortalPlus_StorageCapacity_Handler,
+		},
 		{
 			MethodName: "ListResourcePacks",
 			Handler:    _BaseSubscriptionPortalPlus_ListResourcePacks_Handler,

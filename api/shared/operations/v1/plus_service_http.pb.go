@@ -9,7 +9,8 @@ package operations
 import (
 	context "context"
 	http "github.com/go-kratos/kratos/v3/transport/http"
-	v1 "github.com/zhixingdx/public/api/apicommon/v1"
+	v11 "github.com/zhixingdx/public/api/apicommon/v1"
+	v1 "github.com/zhixingdx/public/api/base/static/v1"
 )
 
 // This is a compile-time assertion to ensure that this generated file
@@ -25,6 +26,7 @@ const OperationSharedOperationsManagePlusCloseMyOpportunity = "/api.shared.opera
 const OperationSharedOperationsManagePlusConfirmResult = "/api.shared.operations.SharedOperationsManagePlus/ConfirmResult"
 const OperationSharedOperationsManagePlusDetailManagedOpportunity = "/api.shared.operations.SharedOperationsManagePlus/DetailManagedOpportunity"
 const OperationSharedOperationsManagePlusEvaluateWithAI = "/api.shared.operations.SharedOperationsManagePlus/EvaluateWithAI"
+const OperationSharedOperationsManagePlusFormUploadCredential = "/api.shared.operations.SharedOperationsManagePlus/FormUploadCredential"
 const OperationSharedOperationsManagePlusGetActivityMetadata = "/api.shared.operations.SharedOperationsManagePlus/GetActivityMetadata"
 const OperationSharedOperationsManagePlusGetMyOpportunityProgress = "/api.shared.operations.SharedOperationsManagePlus/GetMyOpportunityProgress"
 const OperationSharedOperationsManagePlusGetOpportunityMetadata = "/api.shared.operations.SharedOperationsManagePlus/GetOpportunityMetadata"
@@ -66,12 +68,14 @@ type SharedOperationsManagePlusHTTPServer interface {
 	DetailManagedOpportunity(context.Context, *ResourceKey) (*OpportunityView, error)
 	// EvaluateWithAI 执行作品的智能体辅助评分
 	EvaluateWithAI(context.Context, *ResourceKey) (*EvaluationView, error)
+	// FormUploadCredential [免权限] 核验本人提交资格后签发表单附件私有临时凭证。
+	FormUploadCredential(context.Context, *FormUploadRequest) (*v1.GetUploadCredentialReply, error)
 	// GetActivityMetadata 获取活动主体元数据
-	GetActivityMetadata(context.Context, *MetadataKey) (*v1.ResourceMetadataSpace, error)
+	GetActivityMetadata(context.Context, *MetadataKey) (*v11.ResourceMetadataSpace, error)
 	// GetMyOpportunityProgress [免权限] 查看本人合作发布审批状态
 	GetMyOpportunityProgress(context.Context, *OpportunityKey) (*OpportunityProgress, error)
 	// GetOpportunityMetadata 获取合作机会主体元数据
-	GetOpportunityMetadata(context.Context, *MetadataKey) (*v1.ResourceMetadataSpace, error)
+	GetOpportunityMetadata(context.Context, *MetadataKey) (*v11.ResourceMetadataSpace, error)
 	// GetSchemaUsage 查询结构版本的关联使用量
 	GetSchemaUsage(context.Context, *ResourceKey) (*SchemaUsage, error)
 	// IssueCheckinCode 更新现场签到码
@@ -93,15 +97,15 @@ type SharedOperationsManagePlusHTTPServer interface {
 	// RecordCheckin 为已通过的参与者代签
 	RecordCheckin(context.Context, *CheckinRequest) (*ActionReceipt, error)
 	// ReplaceActivityMetadata 替换活动主体元数据
-	ReplaceActivityMetadata(context.Context, *MetadataChange) (*v1.ResourceMetadataSpace, error)
+	ReplaceActivityMetadata(context.Context, *MetadataChange) (*v11.ResourceMetadataSpace, error)
 	// ReplaceOpportunityMetadata 替换合作机会主体元数据
-	ReplaceOpportunityMetadata(context.Context, *MetadataChange) (*v1.ResourceMetadataSpace, error)
+	ReplaceOpportunityMetadata(context.Context, *MetadataChange) (*v11.ResourceMetadataSpace, error)
 	// ReportAnnouncement 查询回执统计与未响应名单
 	ReportAnnouncement(context.Context, *AudienceReportRequest) (*AudienceReport, error)
 	// ReportCollection 汇总有效答卷与字段统计
 	ReportCollection(context.Context, *ResourceKey) (*CollectionReport, error)
 	// RetryTodoDelivery 重新调度本租户公告或活动的待办投递，返回本次入队数量
-	RetryTodoDelivery(context.Context, *TodoRetryRequest) (*v1.BigNum, error)
+	RetryTodoDelivery(context.Context, *TodoRetryRequest) (*v11.BigNum, error)
 	// ReviewRegistration 审核活动报名
 	ReviewRegistration(context.Context, *DecisionRequest) (*ActionReceipt, error)
 	// SaveMyOpportunity [免权限] 创建或修改本人合作草稿
@@ -120,6 +124,7 @@ type SharedOperationsManagePlusHTTPServer interface {
 
 func RegisterSharedOperationsManagePlusHTTPServer(s *http.Server, srv SharedOperationsManagePlusHTTPServer) {
 	r := s.Route("/")
+	r.Handle("POST", "/api/shared/operations/manage/forms/my/uploadCredential", _SharedOperationsManagePlus_FormUploadCredential1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/manage/todoDelivery/retry", _SharedOperationsManagePlus_RetryTodoDelivery0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/manage/activitySubmission/my/withdraw", _SharedOperationsManagePlus_WithdrawMyWork1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/manage/activityEvaluation/my/score", _SharedOperationsManagePlus_ScoreMyEvaluation0_HTTP_Handler(srv))
@@ -154,6 +159,25 @@ func RegisterSharedOperationsManagePlusHTTPServer(s *http.Server, srv SharedOper
 	r.Handle("POST", "/api/shared/operations/manage/opportunity/metadata/search", _SharedOperationsManagePlus_QueryOpportunityIDsByMetadata0_HTTP_Handler(srv))
 }
 
+func _SharedOperationsManagePlus_FormUploadCredential1_HTTP_Handler(srv SharedOperationsManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in FormUploadRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsManagePlusFormUploadCredential)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.FormUploadCredential(ctx, req.(*FormUploadRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.GetUploadCredentialReply)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _SharedOperationsManagePlus_RetryTodoDelivery0_HTTP_Handler(srv SharedOperationsManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in TodoRetryRequest
@@ -168,7 +192,7 @@ func _SharedOperationsManagePlus_RetryTodoDelivery0_HTTP_Handler(srv SharedOpera
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.BigNum)
+		reply := out.(*v11.BigNum)
 		return ctx.Result(200, reply)
 	}
 }
@@ -662,7 +686,7 @@ func _SharedOperationsManagePlus_GetActivityMetadata0_HTTP_Handler(srv SharedOpe
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.ResourceMetadataSpace)
+		reply := out.(*v11.ResourceMetadataSpace)
 		return ctx.Result(200, reply)
 	}
 }
@@ -681,7 +705,7 @@ func _SharedOperationsManagePlus_ReplaceActivityMetadata0_HTTP_Handler(srv Share
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.ResourceMetadataSpace)
+		reply := out.(*v11.ResourceMetadataSpace)
 		return ctx.Result(200, reply)
 	}
 }
@@ -719,7 +743,7 @@ func _SharedOperationsManagePlus_GetOpportunityMetadata0_HTTP_Handler(srv Shared
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.ResourceMetadataSpace)
+		reply := out.(*v11.ResourceMetadataSpace)
 		return ctx.Result(200, reply)
 	}
 }
@@ -738,7 +762,7 @@ func _SharedOperationsManagePlus_ReplaceOpportunityMetadata0_HTTP_Handler(srv Sh
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.ResourceMetadataSpace)
+		reply := out.(*v11.ResourceMetadataSpace)
 		return ctx.Result(200, reply)
 	}
 }
@@ -777,12 +801,14 @@ type SharedOperationsManagePlusHTTPClient interface {
 	DetailManagedOpportunity(ctx context.Context, req *ResourceKey, opts ...http.CallOption) (rsp *OpportunityView, err error)
 	// EvaluateWithAI 执行作品的智能体辅助评分
 	EvaluateWithAI(ctx context.Context, req *ResourceKey, opts ...http.CallOption) (rsp *EvaluationView, err error)
+	// FormUploadCredential [免权限] 核验本人提交资格后签发表单附件私有临时凭证。
+	FormUploadCredential(ctx context.Context, req *FormUploadRequest, opts ...http.CallOption) (rsp *v1.GetUploadCredentialReply, err error)
 	// GetActivityMetadata 获取活动主体元数据
-	GetActivityMetadata(ctx context.Context, req *MetadataKey, opts ...http.CallOption) (rsp *v1.ResourceMetadataSpace, err error)
+	GetActivityMetadata(ctx context.Context, req *MetadataKey, opts ...http.CallOption) (rsp *v11.ResourceMetadataSpace, err error)
 	// GetMyOpportunityProgress [免权限] 查看本人合作发布审批状态
 	GetMyOpportunityProgress(ctx context.Context, req *OpportunityKey, opts ...http.CallOption) (rsp *OpportunityProgress, err error)
 	// GetOpportunityMetadata 获取合作机会主体元数据
-	GetOpportunityMetadata(ctx context.Context, req *MetadataKey, opts ...http.CallOption) (rsp *v1.ResourceMetadataSpace, err error)
+	GetOpportunityMetadata(ctx context.Context, req *MetadataKey, opts ...http.CallOption) (rsp *v11.ResourceMetadataSpace, err error)
 	// GetSchemaUsage 查询结构版本的关联使用量
 	GetSchemaUsage(ctx context.Context, req *ResourceKey, opts ...http.CallOption) (rsp *SchemaUsage, err error)
 	// IssueCheckinCode 更新现场签到码
@@ -804,15 +830,15 @@ type SharedOperationsManagePlusHTTPClient interface {
 	// RecordCheckin 为已通过的参与者代签
 	RecordCheckin(ctx context.Context, req *CheckinRequest, opts ...http.CallOption) (rsp *ActionReceipt, err error)
 	// ReplaceActivityMetadata 替换活动主体元数据
-	ReplaceActivityMetadata(ctx context.Context, req *MetadataChange, opts ...http.CallOption) (rsp *v1.ResourceMetadataSpace, err error)
+	ReplaceActivityMetadata(ctx context.Context, req *MetadataChange, opts ...http.CallOption) (rsp *v11.ResourceMetadataSpace, err error)
 	// ReplaceOpportunityMetadata 替换合作机会主体元数据
-	ReplaceOpportunityMetadata(ctx context.Context, req *MetadataChange, opts ...http.CallOption) (rsp *v1.ResourceMetadataSpace, err error)
+	ReplaceOpportunityMetadata(ctx context.Context, req *MetadataChange, opts ...http.CallOption) (rsp *v11.ResourceMetadataSpace, err error)
 	// ReportAnnouncement 查询回执统计与未响应名单
 	ReportAnnouncement(ctx context.Context, req *AudienceReportRequest, opts ...http.CallOption) (rsp *AudienceReport, err error)
 	// ReportCollection 汇总有效答卷与字段统计
 	ReportCollection(ctx context.Context, req *ResourceKey, opts ...http.CallOption) (rsp *CollectionReport, err error)
 	// RetryTodoDelivery 重新调度本租户公告或活动的待办投递，返回本次入队数量
-	RetryTodoDelivery(ctx context.Context, req *TodoRetryRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	RetryTodoDelivery(ctx context.Context, req *TodoRetryRequest, opts ...http.CallOption) (rsp *v11.BigNum, err error)
 	// ReviewRegistration 审核活动报名
 	ReviewRegistration(ctx context.Context, req *DecisionRequest, opts ...http.CallOption) (rsp *ActionReceipt, err error)
 	// SaveMyOpportunity [免权限] 创建或修改本人合作草稿
@@ -963,9 +989,27 @@ func (c *SharedOperationsManagePlusHTTPClientImpl) EvaluateWithAI(ctx context.Co
 	return &out, nil
 }
 
+// FormUploadCredential [免权限] 核验本人提交资格后签发表单附件私有临时凭证。
+func (c *SharedOperationsManagePlusHTTPClientImpl) FormUploadCredential(ctx context.Context, in *FormUploadRequest, opts ...http.CallOption) (*v1.GetUploadCredentialReply, error) {
+	var out v1.GetUploadCredentialReply
+	pattern := "/api/shared/operations/manage/forms/my/uploadCredential"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsManagePlusFormUploadCredential),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // GetActivityMetadata 获取活动主体元数据
-func (c *SharedOperationsManagePlusHTTPClientImpl) GetActivityMetadata(ctx context.Context, in *MetadataKey, opts ...http.CallOption) (*v1.ResourceMetadataSpace, error) {
-	var out v1.ResourceMetadataSpace
+func (c *SharedOperationsManagePlusHTTPClientImpl) GetActivityMetadata(ctx context.Context, in *MetadataKey, opts ...http.CallOption) (*v11.ResourceMetadataSpace, error) {
+	var out v11.ResourceMetadataSpace
 	pattern := "/api/shared/operations/manage/activity/metadata/get"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
@@ -1000,8 +1044,8 @@ func (c *SharedOperationsManagePlusHTTPClientImpl) GetMyOpportunityProgress(ctx 
 }
 
 // GetOpportunityMetadata 获取合作机会主体元数据
-func (c *SharedOperationsManagePlusHTTPClientImpl) GetOpportunityMetadata(ctx context.Context, in *MetadataKey, opts ...http.CallOption) (*v1.ResourceMetadataSpace, error) {
-	var out v1.ResourceMetadataSpace
+func (c *SharedOperationsManagePlusHTTPClientImpl) GetOpportunityMetadata(ctx context.Context, in *MetadataKey, opts ...http.CallOption) (*v11.ResourceMetadataSpace, error) {
+	var out v11.ResourceMetadataSpace
 	pattern := "/api/shared/operations/manage/opportunity/metadata/get"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
@@ -1198,8 +1242,8 @@ func (c *SharedOperationsManagePlusHTTPClientImpl) RecordCheckin(ctx context.Con
 }
 
 // ReplaceActivityMetadata 替换活动主体元数据
-func (c *SharedOperationsManagePlusHTTPClientImpl) ReplaceActivityMetadata(ctx context.Context, in *MetadataChange, opts ...http.CallOption) (*v1.ResourceMetadataSpace, error) {
-	var out v1.ResourceMetadataSpace
+func (c *SharedOperationsManagePlusHTTPClientImpl) ReplaceActivityMetadata(ctx context.Context, in *MetadataChange, opts ...http.CallOption) (*v11.ResourceMetadataSpace, error) {
+	var out v11.ResourceMetadataSpace
 	pattern := "/api/shared/operations/manage/activity/metadata/replace"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
@@ -1216,8 +1260,8 @@ func (c *SharedOperationsManagePlusHTTPClientImpl) ReplaceActivityMetadata(ctx c
 }
 
 // ReplaceOpportunityMetadata 替换合作机会主体元数据
-func (c *SharedOperationsManagePlusHTTPClientImpl) ReplaceOpportunityMetadata(ctx context.Context, in *MetadataChange, opts ...http.CallOption) (*v1.ResourceMetadataSpace, error) {
-	var out v1.ResourceMetadataSpace
+func (c *SharedOperationsManagePlusHTTPClientImpl) ReplaceOpportunityMetadata(ctx context.Context, in *MetadataChange, opts ...http.CallOption) (*v11.ResourceMetadataSpace, error) {
+	var out v11.ResourceMetadataSpace
 	pattern := "/api/shared/operations/manage/opportunity/metadata/replace"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
@@ -1270,8 +1314,8 @@ func (c *SharedOperationsManagePlusHTTPClientImpl) ReportCollection(ctx context.
 }
 
 // RetryTodoDelivery 重新调度本租户公告或活动的待办投递，返回本次入队数量
-func (c *SharedOperationsManagePlusHTTPClientImpl) RetryTodoDelivery(ctx context.Context, in *TodoRetryRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
+func (c *SharedOperationsManagePlusHTTPClientImpl) RetryTodoDelivery(ctx context.Context, in *TodoRetryRequest, opts ...http.CallOption) (*v11.BigNum, error) {
+	var out v11.BigNum
 	pattern := "/api/shared/operations/manage/todoDelivery/retry"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{

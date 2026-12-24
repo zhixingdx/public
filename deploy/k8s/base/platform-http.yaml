@@ -84,6 +84,7 @@ dataset:
       - dictionaryVersion/detail
       - region/detail
     POST:
+      - uploadCredential
       - dictionaryVersion/list
       - region/add
       - region/del
@@ -298,6 +299,7 @@ platform-iam:
       - role/tree
       - role/treeCache
     POST:
+      - uploadCredential
       - operation/add
       - operation/batchEdit
       - operation/count
@@ -380,53 +382,22 @@ platform-iam:
       - staff/query
       - staff/queryOne
       - staff/role/update
-rag:
+knowledge:
   manage:
-    GET:
-      - modelConfig/detail
-      - modelDefault/detail
-      - pipeline/detail
-      - pipelineVersion/detail
-      - processorDefinition/detail
-      - retrievalProfile/detail
-      - retrievalProfileVersion/detail
     POST:
-      - indexJob/list
-      - indexJobStage/list
-      - modelConfig/add
-      - modelConfig/del
-      - modelConfig/disable
-      - modelConfig/edit
-      - modelConfig/enable
-      - modelConfig/list
-      - modelDefault/del
-      - modelDefault/list
-      - pipeline/activateVersion
-      - pipeline/add
-      - pipeline/addDraft
-      - pipeline/delDraft
-      - pipeline/deprecateVersion
-      - pipeline/editDraft
-      - pipeline/list
-      - pipeline/publishDraft
-      - pipelineVersion/list
-      - plus/indexJob/retry
-      - plus/modelDefault/set
-      - processorDefinition/add
-      - processorDefinition/del
-      - processorDefinition/disable
-      - processorDefinition/edit
-      - processorDefinition/enable
-      - processorDefinition/list
-      - retrievalProfile/activateVersion
-      - retrievalProfile/add
-      - retrievalProfile/addDraft
-      - retrievalProfile/delDraft
-      - retrievalProfile/deprecateVersion
-      - retrievalProfile/editDraft
-      - retrievalProfile/list
-      - retrievalProfile/publishDraft
-      - retrievalProfileVersion/list
+      - job/cancel
+      - job/inspect
+      - job/retry
+      - model/default
+      - model/list
+      - model/register
+      - model/switch
+      - strategy/activate
+      - strategy/default
+      - strategy/list
+      - strategy/publish
+      - strategy/saveDraft
+      - strategy/switch
 safe:
   manage:
     GET:
@@ -506,6 +477,7 @@ tenant:
       - tenant/multi
       - tenant/selectableParents
     POST:
+      - uploadCredential
       - hierarchy/add
       - hierarchy/all
       - hierarchy/del
@@ -562,6 +534,7 @@ user:
       - user/multi
       - wechat/detail
     POST:
+      - uploadCredential
       - app/add
       - app/count
       - app/del

@@ -10,7 +10,7 @@ INSERT INTO mobile_menu VALUES
   ('mobile-im', '即时通信用户', 'base-im', '/im', 40, 1),
   ('mobile-notifications', '短信记录', 'base-notify', '/notifications', 50, 1),
   ('mobile-ontology', '本体目录', 'base-ontology', '/ontology', 60, 1),
-  ('mobile-retrieval', '检索方案', 'base-rag', '/retrieval', 70, 1),
+  ('mobile-knowledge', '知识库', 'base-knowledge', '/knowledge', 70, 1),
   ('mobile-statistics', '统计查询', 'base-stat', '/statistics', 80, 0),
   ('mobile-storage', '存储用量', 'base-static', '/storage', 90, 1),
   ('mobile-subscription', '服务概览', 'base-subscription', '/subscription', 100, 1),
@@ -41,7 +41,11 @@ INSERT INTO mobile_action (menu,level,name,title) VALUES
   ('mobile-im', 'read', '/api.base.im.BaseImPortal/MultiIMUser', '查看即时通信用户'),
   ('mobile-notifications', 'read', '/api.base.notify.BaseNotifyPortal/ListSmsRecord', '查看短信记录'),
   ('mobile-ontology', 'read', '/api.base.ontology.BaseOntologyPortalPlus/ListAgentScopes', '查看本体目录'),
-  ('mobile-retrieval', 'read', '/api.base.rag.BaseRagPortalPlus/ListKnowledgeLibraryConfigCatalog', '查看检索方案'),
+  ('mobile-knowledge', 'read', '/api.base.knowledge.BaseKnowledgePortalPlus/ListAccessibleLibraries', '查看知识库'),
+  ('mobile-knowledge', 'read', '/api.base.knowledge.BaseKnowledgePortalPlus/Search', '检索知识库资料'),
+  ('mobile-knowledge', 'read', '/api.base.knowledge.BaseKnowledgePortalPlus/GetOutline', '浏览资料目录'),
+  ('mobile-knowledge', 'read', '/api.base.knowledge.BaseKnowledgePortalPlus/ReadNodes', '点读目录原文'),
+  ('mobile-knowledge', 'read', '/api.base.knowledge.BaseKnowledgePortalPlus/ResolveCitation', '查看检索结果出处'),
   ('mobile-statistics', 'read', '/api.base.stat.BaseStatPortalPlus/ExecStatQuery', '查看统计查询'),
   ('mobile-storage', 'read', '/api.base.static.BaseStaticPortalPlus/GetTenantStorageUsage', '查看存储用量'),
   ('mobile-subscription', 'read', '/api.base.subscription.BaseSubscriptionPortalPlus/CurrentTerm', '查看本单位服务期限'),
@@ -95,6 +99,7 @@ SELECT CONCAT('ma',LEFT(SHA2(a.policy,256),13)),a.policy,a.title,a.level,m.servi
 FROM (
   SELECT menu,level,policy,CASE WHEN COUNT(*)=1 THEN MAX(title)
     WHEN menu='mobile-subscription' THEN '查看本单位服务概览'
+    WHEN menu='mobile-knowledge' THEN '知识库检索与点读'
     WHEN level='read' THEN '查看我的任务' ELSE '办理我的任务' END AS title
   FROM mobile_action GROUP BY menu,level,policy
 ) a JOIN policies m ON m.name=a.menu LEFT JOIN policies p ON p.name=a.policy

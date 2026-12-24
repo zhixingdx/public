@@ -25,7 +25,7 @@ def load_init_local():
 
 INIT_LOCAL = load_init_local()
 LEGACY_EXTENDED_SERVICES = (
-    "analysis", "crdt", "im", "notify", "ontology", "rag", "rtc", "stat", "subscription", "wechat", "workflow",
+    "analysis", "crdt", "im", "notify", "ontology", "knowledge", "rtc", "stat", "subscription", "wechat", "workflow",
 )
 
 
@@ -252,6 +252,25 @@ class ArtifactSeedsTest(unittest.TestCase):
 
 
 class LocalServiceConfigTest(unittest.TestCase):
+    def test_storage_clients_receive_only_their_own_identity(self):
+        with tempfile.TemporaryDirectory() as root, patch.dict("os.environ", {"PLATFORM_STORAGE_ORIGIN": "https://assets.example/"}):
+            folder = Path(root)
+            INIT_LOCAL.prepare_storage_clients(folder)
+            for name in INIT_LOCAL.STORAGE_CLIENTS:
+                cfg = json.loads((folder / (name + ".storage.yaml")).read_text())
+                self.assertEqual(cfg["services"], {"base-static": "base-static:10004"})
+                store = cfg["data"]["objectStore"]
+                self.assertEqual(store["mode"], "static")
+                self.assertEqual(store["service"], name)
+                self.assertEqual(store["host"], "https://assets.example/platform-files")
+                self.assertTrue(store["s3Presign"]["confirmTemporary"])
+                self.assertNotIn("secretKey", store)
+            existing = folder / "base-static.storage.yaml"
+            existing.unlink()
+            existing.write_text("custom: keep-local")
+            INIT_LOCAL.prepare_storage_clients(folder)
+            self.assertEqual(existing.read_text(), "custom: keep-local")
+
     def test_upgrades_only_old_defaults_and_is_idempotent(self):
         with tempfile.TemporaryDirectory() as directory:
             for filename in ("config.local.yaml", "artifact.yaml", "static.yaml"):
@@ -363,7 +382,13 @@ class LocalServiceConfigTest(unittest.TestCase):
             with patch.dict("os.environ", APPROVAL_PROCESS_OWNER="platform", ELEARNING_PROCESS_OWNER="school"):
                 INIT_LOCAL.initialize_extended(root, ("shared-approval", "shared-studio", "shared-elearning"))
             studio = json.loads((root / "extended/shared-studio/config.yaml").read_text())
-            self.assertEqual(studio["extra"]["indexBucketURL"], "http://object-store:9000/platform-files")
+            self.assertNotIn("indexBucketURL", studio["extra"])
+            compose = Path(__file__).with_name("compose.yaml").read_text()
+            studio_spec = compose.split("\n  shared-studio:\n", 1)[1].split("\n  shared-content:\n", 1)[0]
+            self.assertIn("shared-studio.storage.yaml:/etc/oipivot/studio/zz.storage.yaml", studio_spec)
+            self.assertIn("knowledge-tls/shared-studio:/knowledge-tls:ro", studio_spec)
+            self.assertNotIn("base-knowledge.storage.yaml:/etc/oipivot/knowledge/zz.storage.yaml", compose)
+            self.assertNotIn("management/object-store.yaml:", compose)
             seed = json.loads((root / "extended/shared-approval/config.yaml").read_text())
             self.assertEqual(seed["extra"]["officialTenantID"], "platform")
             for service, field in (("shared-studio", "approvalOwner"), ("shared-elearning", "processOwner")):
@@ -419,6 +444,22 @@ class ExtendedServicesUpgradeTest(unittest.TestCase):
                     self.assertNotIn("project", cfg["extra"], name)
                 if name in REDIS_OVERRIDE_EXTENDED_SERVICES:
                     self.assertEqual(cfg["data"]["redis"], {"isSingle": True, "addr": "redis:6379"}, name)
+
+            knowledge = json.loads((root / "extended/knowledge/config.yaml").read_text())
+            self.assertCountEqual(knowledge["extra"]["runtimeCallers"], ["shared-ai", "shared-studio"])
+            self.assertEqual(knowledge["server"]["grpc"]["mtls"]["clientCAFile"], "/knowledge-tls/ca.pem")
+            self.assertEqual(knowledge["extra"]["runtimeTLS"]["certFile"], "/knowledge-tls/cert.pem")
+            peers = ["base-knowledge", "base-workflow", "shared-ai", "shared-studio"]
+            INIT_LOCAL.prepare_knowledge_tls(root)
+            certificates = [root / "knowledge-tls" / name for name in peers]
+            self.assertEqual(len({(p / "ca.pem").read_bytes() for p in certificates}), 1)
+            self.assertEqual(len({(p / "key.pem").read_bytes() for p in certificates}), len(peers))
+            compose = Path(__file__).with_name("compose.yaml").read_text()
+            for service in peers:
+                self.assertIn(f"/knowledge-tls/{service}:/knowledge-tls:ro", compose)
+            for service in ["ai", "workflow", "studio"]:
+                self.assertIn(f"source: knowledge-{service}, target: /etc/oipivot/{service}/zzz.knowledge.yaml", compose)
+            self.assertNotIn("trustedPayloadReaders", compose)
 
             trade_cfg = json.loads((root / "extended/shared-trade/config.yaml").read_text())
             tls = trade_cfg["extra"]["commerceTLS"]

@@ -8,6 +8,7 @@ package ai
 
 import (
 	context "context"
+	v1 "github.com/zhixingdx/public/api/base/static/v1"
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
@@ -20,6 +21,7 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	SharedAiManagePlus_UploadCredential_FullMethodName                = "/api.shared.ai.SharedAiManagePlus/UploadCredential"
 	SharedAiManagePlus_ResolveBoundExecution_FullMethodName           = "/api.shared.ai.SharedAiManagePlus/ResolveBoundExecution"
 	SharedAiManagePlus_RunBoundExecution_FullMethodName               = "/api.shared.ai.SharedAiManagePlus/RunBoundExecution"
 	SharedAiManagePlus_GetBoundExecution_FullMethodName               = "/api.shared.ai.SharedAiManagePlus/GetBoundExecution"
@@ -63,8 +65,6 @@ const (
 	SharedAiManagePlus_ListMyArtifacts_FullMethodName                 = "/api.shared.ai.SharedAiManagePlus/ListMyArtifacts"
 	SharedAiManagePlus_GetMyArtifact_FullMethodName                   = "/api.shared.ai.SharedAiManagePlus/GetMyArtifact"
 	SharedAiManagePlus_SaveMyArtifact_FullMethodName                  = "/api.shared.ai.SharedAiManagePlus/SaveMyArtifact"
-	SharedAiManagePlus_UpsertLibraryDoc_FullMethodName                = "/api.shared.ai.SharedAiManagePlus/UpsertLibraryDoc"
-	SharedAiManagePlus_RetryDocIndex_FullMethodName                   = "/api.shared.ai.SharedAiManagePlus/RetryDocIndex"
 	SharedAiManagePlus_ListAccessibleLibraries_FullMethodName         = "/api.shared.ai.SharedAiManagePlus/ListAccessibleLibraries"
 	SharedAiManagePlus_BindAgentLibrary_FullMethodName                = "/api.shared.ai.SharedAiManagePlus/BindAgentLibrary"
 	SharedAiManagePlus_UnbindAgentLibrary_FullMethodName              = "/api.shared.ai.SharedAiManagePlus/UnbindAgentLibrary"
@@ -106,6 +106,8 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedAiManagePlusClient interface {
+	// 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+	UploadCredential(ctx context.Context, in *v1.ScopedUploadCredentialRequest, opts ...grpc.CallOption) (*v1.GetUploadCredentialReply, error)
 	// 仅内部 gRPC。拒绝匿名、个人令牌、跨租户、未授权的调用服务和用途。
 	// callerID 取自通过认证的服务身份，保留其授权子域。请求不允许自报调用者或模拟员工、成员。
 	// 三个方法分别配置白名单。tenantID 须与唯一的租户元数据一致，满足 ValidTenantID，且不为 "0"。
@@ -198,10 +200,6 @@ type SharedAiManagePlusClient interface {
 	GetMyArtifact(ctx context.Context, in *GetMyArtifactRequest, opts ...grpc.CallOption) (*MyArtifactDetail, error)
 	// [免权限] 基于期望内容摘要保存本人产物修订
 	SaveMyArtifact(ctx context.Context, in *SaveMyArtifactRequest, opts ...grpc.CallOption) (*MyArtifactDetail, error)
-	// 新增或编辑知识库文档并同步 base-rag 索引
-	UpsertLibraryDoc(ctx context.Context, in *UpsertLibraryDocRequest, opts ...grpc.CallOption) (*LibraryDocSummary, error)
-	// 重试知识库文档的 base-rag 索引任务
-	RetryDocIndex(ctx context.Context, in *RetryDocIndexRequest, opts ...grpc.CallOption) (*LibraryDocSummary, error)
 	// 分页查询当前租户可访问的自有及官方共享知识库
 	ListAccessibleLibraries(ctx context.Context, in *ListAccessibleLibrariesRequest, opts ...grpc.CallOption) (*ListAccessibleLibrariesReply, error)
 	// 为智能体挂载可访问知识库
@@ -280,6 +278,16 @@ type sharedAiManagePlusClient struct {
 
 func NewSharedAiManagePlusClient(cc grpc.ClientConnInterface) SharedAiManagePlusClient {
 	return &sharedAiManagePlusClient{cc}
+}
+
+func (c *sharedAiManagePlusClient) UploadCredential(ctx context.Context, in *v1.ScopedUploadCredentialRequest, opts ...grpc.CallOption) (*v1.GetUploadCredentialReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.GetUploadCredentialReply)
+	err := c.cc.Invoke(ctx, SharedAiManagePlus_UploadCredential_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *sharedAiManagePlusClient) ResolveBoundExecution(ctx context.Context, in *ResolveBoundExecutionRequest, opts ...grpc.CallOption) (*ResolveBoundExecutionReply, error) {
@@ -712,26 +720,6 @@ func (c *sharedAiManagePlusClient) SaveMyArtifact(ctx context.Context, in *SaveM
 	return out, nil
 }
 
-func (c *sharedAiManagePlusClient) UpsertLibraryDoc(ctx context.Context, in *UpsertLibraryDocRequest, opts ...grpc.CallOption) (*LibraryDocSummary, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(LibraryDocSummary)
-	err := c.cc.Invoke(ctx, SharedAiManagePlus_UpsertLibraryDoc_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *sharedAiManagePlusClient) RetryDocIndex(ctx context.Context, in *RetryDocIndexRequest, opts ...grpc.CallOption) (*LibraryDocSummary, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(LibraryDocSummary)
-	err := c.cc.Invoke(ctx, SharedAiManagePlus_RetryDocIndex_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *sharedAiManagePlusClient) ListAccessibleLibraries(ctx context.Context, in *ListAccessibleLibrariesRequest, opts ...grpc.CallOption) (*ListAccessibleLibrariesReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListAccessibleLibrariesReply)
@@ -1086,6 +1074,8 @@ func (c *sharedAiManagePlusClient) CreateMySpeechSession(ctx context.Context, in
 // All implementations must embed UnimplementedSharedAiManagePlusServer
 // for forward compatibility.
 type SharedAiManagePlusServer interface {
+	// 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+	UploadCredential(context.Context, *v1.ScopedUploadCredentialRequest) (*v1.GetUploadCredentialReply, error)
 	// 仅内部 gRPC。拒绝匿名、个人令牌、跨租户、未授权的调用服务和用途。
 	// callerID 取自通过认证的服务身份，保留其授权子域。请求不允许自报调用者或模拟员工、成员。
 	// 三个方法分别配置白名单。tenantID 须与唯一的租户元数据一致，满足 ValidTenantID，且不为 "0"。
@@ -1178,10 +1168,6 @@ type SharedAiManagePlusServer interface {
 	GetMyArtifact(context.Context, *GetMyArtifactRequest) (*MyArtifactDetail, error)
 	// [免权限] 基于期望内容摘要保存本人产物修订
 	SaveMyArtifact(context.Context, *SaveMyArtifactRequest) (*MyArtifactDetail, error)
-	// 新增或编辑知识库文档并同步 base-rag 索引
-	UpsertLibraryDoc(context.Context, *UpsertLibraryDocRequest) (*LibraryDocSummary, error)
-	// 重试知识库文档的 base-rag 索引任务
-	RetryDocIndex(context.Context, *RetryDocIndexRequest) (*LibraryDocSummary, error)
 	// 分页查询当前租户可访问的自有及官方共享知识库
 	ListAccessibleLibraries(context.Context, *ListAccessibleLibrariesRequest) (*ListAccessibleLibrariesReply, error)
 	// 为智能体挂载可访问知识库
@@ -1262,6 +1248,9 @@ type SharedAiManagePlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSharedAiManagePlusServer struct{}
 
+func (UnimplementedSharedAiManagePlusServer) UploadCredential(context.Context, *v1.ScopedUploadCredentialRequest) (*v1.GetUploadCredentialReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method UploadCredential not implemented")
+}
 func (UnimplementedSharedAiManagePlusServer) ResolveBoundExecution(context.Context, *ResolveBoundExecutionRequest) (*ResolveBoundExecutionReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ResolveBoundExecution not implemented")
 }
@@ -1391,12 +1380,6 @@ func (UnimplementedSharedAiManagePlusServer) GetMyArtifact(context.Context, *Get
 func (UnimplementedSharedAiManagePlusServer) SaveMyArtifact(context.Context, *SaveMyArtifactRequest) (*MyArtifactDetail, error) {
 	return nil, status.Error(codes.Unimplemented, "method SaveMyArtifact not implemented")
 }
-func (UnimplementedSharedAiManagePlusServer) UpsertLibraryDoc(context.Context, *UpsertLibraryDocRequest) (*LibraryDocSummary, error) {
-	return nil, status.Error(codes.Unimplemented, "method UpsertLibraryDoc not implemented")
-}
-func (UnimplementedSharedAiManagePlusServer) RetryDocIndex(context.Context, *RetryDocIndexRequest) (*LibraryDocSummary, error) {
-	return nil, status.Error(codes.Unimplemented, "method RetryDocIndex not implemented")
-}
 func (UnimplementedSharedAiManagePlusServer) ListAccessibleLibraries(context.Context, *ListAccessibleLibrariesRequest) (*ListAccessibleLibrariesReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListAccessibleLibraries not implemented")
 }
@@ -1521,6 +1504,24 @@ func RegisterSharedAiManagePlusServer(s grpc.ServiceRegistrar, srv SharedAiManag
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&SharedAiManagePlus_ServiceDesc, srv)
+}
+
+func _SharedAiManagePlus_UploadCredential_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(v1.ScopedUploadCredentialRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedAiManagePlusServer).UploadCredential(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedAiManagePlus_UploadCredential_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedAiManagePlusServer).UploadCredential(ctx, req.(*v1.ScopedUploadCredentialRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _SharedAiManagePlus_ResolveBoundExecution_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -2297,42 +2298,6 @@ func _SharedAiManagePlus_SaveMyArtifact_Handler(srv interface{}, ctx context.Con
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SharedAiManagePlus_UpsertLibraryDoc_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(UpsertLibraryDocRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedAiManagePlusServer).UpsertLibraryDoc(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedAiManagePlus_UpsertLibraryDoc_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedAiManagePlusServer).UpsertLibraryDoc(ctx, req.(*UpsertLibraryDocRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SharedAiManagePlus_RetryDocIndex_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RetryDocIndexRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SharedAiManagePlusServer).RetryDocIndex(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SharedAiManagePlus_RetryDocIndex_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SharedAiManagePlusServer).RetryDocIndex(ctx, req.(*RetryDocIndexRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _SharedAiManagePlus_ListAccessibleLibraries_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ListAccessibleLibrariesRequest)
 	if err := dec(in); err != nil {
@@ -2971,6 +2936,10 @@ var SharedAiManagePlus_ServiceDesc = grpc.ServiceDesc{
 	HandlerType: (*SharedAiManagePlusServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
+			MethodName: "UploadCredential",
+			Handler:    _SharedAiManagePlus_UploadCredential_Handler,
+		},
+		{
 			MethodName: "ResolveBoundExecution",
 			Handler:    _SharedAiManagePlus_ResolveBoundExecution_Handler,
 		},
@@ -3141,14 +3110,6 @@ var SharedAiManagePlus_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SaveMyArtifact",
 			Handler:    _SharedAiManagePlus_SaveMyArtifact_Handler,
-		},
-		{
-			MethodName: "UpsertLibraryDoc",
-			Handler:    _SharedAiManagePlus_UpsertLibraryDoc_Handler,
-		},
-		{
-			MethodName: "RetryDocIndex",
-			Handler:    _SharedAiManagePlus_RetryDocIndex_Handler,
 		},
 		{
 			MethodName: "ListAccessibleLibraries",

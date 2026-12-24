@@ -42,7 +42,7 @@
   for name in pairs(headers) do
     if not keep[string.lower(name)] then ngx.req.clear_header(name) end
   end
-  if app ~= "personal" and app ~= "console" then app = "workspace" end
+  if app ~= "workspace-app" and app ~= "personal" and app ~= "console" then app = "workspace" end
   ngx.req.set_header("X-Md-Global-App", app)
   ngx.req.set_header("X-Md-Global-Realm", %s)
 end` (join "," $entries) $realm -}}

@@ -8,7 +8,8 @@ package operations
 
 import (
 	context "context"
-	v1 "github.com/zhixingdx/public/api/apicommon/v1"
+	v11 "github.com/zhixingdx/public/api/apicommon/v1"
+	v1 "github.com/zhixingdx/public/api/base/static/v1"
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
@@ -20,6 +21,7 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	SharedOperationsManagePlus_FormUploadCredential_FullMethodName          = "/api.shared.operations.SharedOperationsManagePlus/FormUploadCredential"
 	SharedOperationsManagePlus_RetryTodoDelivery_FullMethodName             = "/api.shared.operations.SharedOperationsManagePlus/RetryTodoDelivery"
 	SharedOperationsManagePlus_WithdrawMyWork_FullMethodName                = "/api.shared.operations.SharedOperationsManagePlus/WithdrawMyWork"
 	SharedOperationsManagePlus_ScoreMyEvaluation_FullMethodName             = "/api.shared.operations.SharedOperationsManagePlus/ScoreMyEvaluation"
@@ -60,8 +62,10 @@ const (
 //
 // 运营治理、员工参与、评委任务与合作发布。
 type SharedOperationsManagePlusClient interface {
+	// [免权限] 核验本人提交资格后签发表单附件私有临时凭证。
+	FormUploadCredential(ctx context.Context, in *FormUploadRequest, opts ...grpc.CallOption) (*v1.GetUploadCredentialReply, error)
 	// 重新调度本租户公告或活动的待办投递，返回本次入队数量
-	RetryTodoDelivery(ctx context.Context, in *TodoRetryRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	RetryTodoDelivery(ctx context.Context, in *TodoRetryRequest, opts ...grpc.CallOption) (*v11.BigNum, error)
 	// [免权限] 撤回本人未评审作品
 	WithdrawMyWork(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*ActionReceipt, error)
 	// [免权限] 保存或提交本人评分
@@ -113,15 +117,15 @@ type SharedOperationsManagePlusClient interface {
 	// 管理员紧急关闭招募
 	CloseManagedOpportunity(ctx context.Context, in *ResourceKey, opts ...grpc.CallOption) (*ActionReceipt, error)
 	// 获取活动主体元数据
-	GetActivityMetadata(ctx context.Context, in *MetadataKey, opts ...grpc.CallOption) (*v1.ResourceMetadataSpace, error)
+	GetActivityMetadata(ctx context.Context, in *MetadataKey, opts ...grpc.CallOption) (*v11.ResourceMetadataSpace, error)
 	// 替换活动主体元数据
-	ReplaceActivityMetadata(ctx context.Context, in *MetadataChange, opts ...grpc.CallOption) (*v1.ResourceMetadataSpace, error)
+	ReplaceActivityMetadata(ctx context.Context, in *MetadataChange, opts ...grpc.CallOption) (*v11.ResourceMetadataSpace, error)
 	// 检索活动主体元数据
 	QueryActivityIDsByMetadata(ctx context.Context, in *MetadataFilter, opts ...grpc.CallOption) (*MatchingResources, error)
 	// 获取合作机会主体元数据
-	GetOpportunityMetadata(ctx context.Context, in *MetadataKey, opts ...grpc.CallOption) (*v1.ResourceMetadataSpace, error)
+	GetOpportunityMetadata(ctx context.Context, in *MetadataKey, opts ...grpc.CallOption) (*v11.ResourceMetadataSpace, error)
 	// 替换合作机会主体元数据
-	ReplaceOpportunityMetadata(ctx context.Context, in *MetadataChange, opts ...grpc.CallOption) (*v1.ResourceMetadataSpace, error)
+	ReplaceOpportunityMetadata(ctx context.Context, in *MetadataChange, opts ...grpc.CallOption) (*v11.ResourceMetadataSpace, error)
 	// 检索合作机会主体元数据
 	QueryOpportunityIDsByMetadata(ctx context.Context, in *MetadataFilter, opts ...grpc.CallOption) (*MatchingResources, error)
 }
@@ -134,9 +138,19 @@ func NewSharedOperationsManagePlusClient(cc grpc.ClientConnInterface) SharedOper
 	return &sharedOperationsManagePlusClient{cc}
 }
 
-func (c *sharedOperationsManagePlusClient) RetryTodoDelivery(ctx context.Context, in *TodoRetryRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+func (c *sharedOperationsManagePlusClient) FormUploadCredential(ctx context.Context, in *FormUploadRequest, opts ...grpc.CallOption) (*v1.GetUploadCredentialReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
+	out := new(v1.GetUploadCredentialReply)
+	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_FormUploadCredential_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *sharedOperationsManagePlusClient) RetryTodoDelivery(ctx context.Context, in *TodoRetryRequest, opts ...grpc.CallOption) (*v11.BigNum, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v11.BigNum)
 	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_RetryTodoDelivery_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -394,9 +408,9 @@ func (c *sharedOperationsManagePlusClient) CloseManagedOpportunity(ctx context.C
 	return out, nil
 }
 
-func (c *sharedOperationsManagePlusClient) GetActivityMetadata(ctx context.Context, in *MetadataKey, opts ...grpc.CallOption) (*v1.ResourceMetadataSpace, error) {
+func (c *sharedOperationsManagePlusClient) GetActivityMetadata(ctx context.Context, in *MetadataKey, opts ...grpc.CallOption) (*v11.ResourceMetadataSpace, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.ResourceMetadataSpace)
+	out := new(v11.ResourceMetadataSpace)
 	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_GetActivityMetadata_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -404,9 +418,9 @@ func (c *sharedOperationsManagePlusClient) GetActivityMetadata(ctx context.Conte
 	return out, nil
 }
 
-func (c *sharedOperationsManagePlusClient) ReplaceActivityMetadata(ctx context.Context, in *MetadataChange, opts ...grpc.CallOption) (*v1.ResourceMetadataSpace, error) {
+func (c *sharedOperationsManagePlusClient) ReplaceActivityMetadata(ctx context.Context, in *MetadataChange, opts ...grpc.CallOption) (*v11.ResourceMetadataSpace, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.ResourceMetadataSpace)
+	out := new(v11.ResourceMetadataSpace)
 	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_ReplaceActivityMetadata_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -424,9 +438,9 @@ func (c *sharedOperationsManagePlusClient) QueryActivityIDsByMetadata(ctx contex
 	return out, nil
 }
 
-func (c *sharedOperationsManagePlusClient) GetOpportunityMetadata(ctx context.Context, in *MetadataKey, opts ...grpc.CallOption) (*v1.ResourceMetadataSpace, error) {
+func (c *sharedOperationsManagePlusClient) GetOpportunityMetadata(ctx context.Context, in *MetadataKey, opts ...grpc.CallOption) (*v11.ResourceMetadataSpace, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.ResourceMetadataSpace)
+	out := new(v11.ResourceMetadataSpace)
 	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_GetOpportunityMetadata_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -434,9 +448,9 @@ func (c *sharedOperationsManagePlusClient) GetOpportunityMetadata(ctx context.Co
 	return out, nil
 }
 
-func (c *sharedOperationsManagePlusClient) ReplaceOpportunityMetadata(ctx context.Context, in *MetadataChange, opts ...grpc.CallOption) (*v1.ResourceMetadataSpace, error) {
+func (c *sharedOperationsManagePlusClient) ReplaceOpportunityMetadata(ctx context.Context, in *MetadataChange, opts ...grpc.CallOption) (*v11.ResourceMetadataSpace, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.ResourceMetadataSpace)
+	out := new(v11.ResourceMetadataSpace)
 	err := c.cc.Invoke(ctx, SharedOperationsManagePlus_ReplaceOpportunityMetadata_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -460,8 +474,10 @@ func (c *sharedOperationsManagePlusClient) QueryOpportunityIDsByMetadata(ctx con
 //
 // 运营治理、员工参与、评委任务与合作发布。
 type SharedOperationsManagePlusServer interface {
+	// [免权限] 核验本人提交资格后签发表单附件私有临时凭证。
+	FormUploadCredential(context.Context, *FormUploadRequest) (*v1.GetUploadCredentialReply, error)
 	// 重新调度本租户公告或活动的待办投递，返回本次入队数量
-	RetryTodoDelivery(context.Context, *TodoRetryRequest) (*v1.BigNum, error)
+	RetryTodoDelivery(context.Context, *TodoRetryRequest) (*v11.BigNum, error)
 	// [免权限] 撤回本人未评审作品
 	WithdrawMyWork(context.Context, *ResourceKey) (*ActionReceipt, error)
 	// [免权限] 保存或提交本人评分
@@ -513,15 +529,15 @@ type SharedOperationsManagePlusServer interface {
 	// 管理员紧急关闭招募
 	CloseManagedOpportunity(context.Context, *ResourceKey) (*ActionReceipt, error)
 	// 获取活动主体元数据
-	GetActivityMetadata(context.Context, *MetadataKey) (*v1.ResourceMetadataSpace, error)
+	GetActivityMetadata(context.Context, *MetadataKey) (*v11.ResourceMetadataSpace, error)
 	// 替换活动主体元数据
-	ReplaceActivityMetadata(context.Context, *MetadataChange) (*v1.ResourceMetadataSpace, error)
+	ReplaceActivityMetadata(context.Context, *MetadataChange) (*v11.ResourceMetadataSpace, error)
 	// 检索活动主体元数据
 	QueryActivityIDsByMetadata(context.Context, *MetadataFilter) (*MatchingResources, error)
 	// 获取合作机会主体元数据
-	GetOpportunityMetadata(context.Context, *MetadataKey) (*v1.ResourceMetadataSpace, error)
+	GetOpportunityMetadata(context.Context, *MetadataKey) (*v11.ResourceMetadataSpace, error)
 	// 替换合作机会主体元数据
-	ReplaceOpportunityMetadata(context.Context, *MetadataChange) (*v1.ResourceMetadataSpace, error)
+	ReplaceOpportunityMetadata(context.Context, *MetadataChange) (*v11.ResourceMetadataSpace, error)
 	// 检索合作机会主体元数据
 	QueryOpportunityIDsByMetadata(context.Context, *MetadataFilter) (*MatchingResources, error)
 	mustEmbedUnimplementedSharedOperationsManagePlusServer()
@@ -534,7 +550,10 @@ type SharedOperationsManagePlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSharedOperationsManagePlusServer struct{}
 
-func (UnimplementedSharedOperationsManagePlusServer) RetryTodoDelivery(context.Context, *TodoRetryRequest) (*v1.BigNum, error) {
+func (UnimplementedSharedOperationsManagePlusServer) FormUploadCredential(context.Context, *FormUploadRequest) (*v1.GetUploadCredentialReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method FormUploadCredential not implemented")
+}
+func (UnimplementedSharedOperationsManagePlusServer) RetryTodoDelivery(context.Context, *TodoRetryRequest) (*v11.BigNum, error) {
 	return nil, status.Error(codes.Unimplemented, "method RetryTodoDelivery not implemented")
 }
 func (UnimplementedSharedOperationsManagePlusServer) WithdrawMyWork(context.Context, *ResourceKey) (*ActionReceipt, error) {
@@ -612,19 +631,19 @@ func (UnimplementedSharedOperationsManagePlusServer) DetailManagedOpportunity(co
 func (UnimplementedSharedOperationsManagePlusServer) CloseManagedOpportunity(context.Context, *ResourceKey) (*ActionReceipt, error) {
 	return nil, status.Error(codes.Unimplemented, "method CloseManagedOpportunity not implemented")
 }
-func (UnimplementedSharedOperationsManagePlusServer) GetActivityMetadata(context.Context, *MetadataKey) (*v1.ResourceMetadataSpace, error) {
+func (UnimplementedSharedOperationsManagePlusServer) GetActivityMetadata(context.Context, *MetadataKey) (*v11.ResourceMetadataSpace, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetActivityMetadata not implemented")
 }
-func (UnimplementedSharedOperationsManagePlusServer) ReplaceActivityMetadata(context.Context, *MetadataChange) (*v1.ResourceMetadataSpace, error) {
+func (UnimplementedSharedOperationsManagePlusServer) ReplaceActivityMetadata(context.Context, *MetadataChange) (*v11.ResourceMetadataSpace, error) {
 	return nil, status.Error(codes.Unimplemented, "method ReplaceActivityMetadata not implemented")
 }
 func (UnimplementedSharedOperationsManagePlusServer) QueryActivityIDsByMetadata(context.Context, *MetadataFilter) (*MatchingResources, error) {
 	return nil, status.Error(codes.Unimplemented, "method QueryActivityIDsByMetadata not implemented")
 }
-func (UnimplementedSharedOperationsManagePlusServer) GetOpportunityMetadata(context.Context, *MetadataKey) (*v1.ResourceMetadataSpace, error) {
+func (UnimplementedSharedOperationsManagePlusServer) GetOpportunityMetadata(context.Context, *MetadataKey) (*v11.ResourceMetadataSpace, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetOpportunityMetadata not implemented")
 }
-func (UnimplementedSharedOperationsManagePlusServer) ReplaceOpportunityMetadata(context.Context, *MetadataChange) (*v1.ResourceMetadataSpace, error) {
+func (UnimplementedSharedOperationsManagePlusServer) ReplaceOpportunityMetadata(context.Context, *MetadataChange) (*v11.ResourceMetadataSpace, error) {
 	return nil, status.Error(codes.Unimplemented, "method ReplaceOpportunityMetadata not implemented")
 }
 func (UnimplementedSharedOperationsManagePlusServer) QueryOpportunityIDsByMetadata(context.Context, *MetadataFilter) (*MatchingResources, error) {
@@ -650,6 +669,24 @@ func RegisterSharedOperationsManagePlusServer(s grpc.ServiceRegistrar, srv Share
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&SharedOperationsManagePlus_ServiceDesc, srv)
+}
+
+func _SharedOperationsManagePlus_FormUploadCredential_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(FormUploadRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedOperationsManagePlusServer).FormUploadCredential(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedOperationsManagePlus_FormUploadCredential_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedOperationsManagePlusServer).FormUploadCredential(ctx, req.(*FormUploadRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _SharedOperationsManagePlus_RetryTodoDelivery_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -1235,6 +1272,10 @@ var SharedOperationsManagePlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.shared.operations.SharedOperationsManagePlus",
 	HandlerType: (*SharedOperationsManagePlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "FormUploadCredential",
+			Handler:    _SharedOperationsManagePlus_FormUploadCredential_Handler,
+		},
 		{
 			MethodName: "RetryTodoDelivery",
 			Handler:    _SharedOperationsManagePlus_RetryTodoDelivery_Handler,

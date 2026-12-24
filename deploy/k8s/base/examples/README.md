@@ -1,4 +1,4 @@
-# 员工订阅采购菜单与权限
+# 员工订阅采购和存储菜单权限
 
 [普通租户 IAM 示例](tenant-console-menus.yaml)只定义菜单。首次安装且操作表和策略表都为空时，在 [Base 安装命令](../README.md#安装和升级)的环境 values 后追加 `-f deploy/k8s/base/examples/tenant-console-menus.yaml`。Helm 对列表整体替换，已有 `syncRBAC.policies.data` 时先合并要保留的菜单。示例不创建员工、角色或授权。已有 IAM 直接按下文增补。
 
@@ -8,11 +8,11 @@
 
 ```sh
 awk -F"'" '
-  $2 ~ /^(base-subscription-overview|personal-subscription|shared-catalog|shared-trade|trade-finance)$/ &&
-  $4 ~ /^(read|write|manage)$/ && $6 ~ /^\/api\./ {
+  $2 ~ /^(base-static-usage|base-subscription-overview|personal-subscription|shared-catalog|shared-trade|trade-finance)$/ &&
+  $4 ~ /^(read|write|manage|calibrate|storage)$/ && $6 ~ /^\/api\./ {
     split($6, rpc, "/")
     policy = $2 "-" $4
-    if ($2 != "base-subscription-overview") policy = policy "-" rpc[3]
+    if ($2 != "base-subscription-overview" && $2 != "base-static-usage") policy = policy "-" rpc[3]
     print $2 "\t" $4 "\t" policy "\t" $6 "\t" $8
   }
 ' deploy/docker/tenant-web/menus.sql
@@ -20,6 +20,7 @@ awk -F"'" '
 
 | 员工入口 | 按岗位选择 |
 | --- | --- |
+| 存储服务 `base-static-usage` | `read` 查看用量与规则，`write` 修改限额、签发素材和转存，`calibrate` 手动核对，`storage` 单独授予配置自有桶的管理员。同一级别的操作一起授权。 |
 | 服务概览 `base-subscription-overview` | 已登录员工可通过 [`CurrentTerm`](../../../../backend/base/subscription/README.md) 读取本单位期限，免操作权限校验。查看资源包另需 `ListResourcePacks`。 |
 | 订阅采购 `personal-subscription` | 买方选购、报价、下单、付款及售后按操作分配。续期复用采购流程。 |
 | 商品目录 `shared-catalog` | 官方店选品和草稿需 `ListShopSubscriptionPlans`、`SaveSubscriptionDraft`，再按职责分配发布、定价与上下架。 |

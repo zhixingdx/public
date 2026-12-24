@@ -2808,14 +2808,17 @@ func (x *AttachmentView) GetSize() int64 {
 }
 
 type AttachmentUploadRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	ProcessID     string                 `protobuf:"bytes,1,opt,name=processID,proto3" json:"processID,omitempty"`
-	CommandID     string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
-	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
-	Field         string                 `protobuf:"bytes,4,opt,name=field,proto3" json:"field,omitempty"`
-	InstanceID    string                 `protobuf:"bytes,5,opt,name=instanceID,proto3" json:"instanceID,omitempty"`
-	BizCall       *v1.BizCallRequest     `protobuf:"bytes,6,opt,name=bizCall,proto3" json:"bizCall,omitempty"`
-	Applicant     *AccountRef            `protobuf:"bytes,7,opt,name=applicant,proto3" json:"applicant,omitempty"`
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	ProcessID  string                 `protobuf:"bytes,1,opt,name=processID,proto3" json:"processID,omitempty"`
+	CommandID  string                 `protobuf:"bytes,2,opt,name=commandID,proto3" json:"commandID,omitempty"`
+	Name       string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	Field      string                 `protobuf:"bytes,4,opt,name=field,proto3" json:"field,omitempty"`
+	InstanceID string                 `protobuf:"bytes,5,opt,name=instanceID,proto3" json:"instanceID,omitempty"`
+	BizCall    *v1.BizCallRequest     `protobuf:"bytes,6,opt,name=bizCall,proto3" json:"bizCall,omitempty"`
+	Applicant  *AccountRef            `protobuf:"bytes,7,opt,name=applicant,proto3" json:"applicant,omitempty"`
+	Type       string                 `protobuf:"bytes,8,opt,name=type,proto3" json:"type,omitempty"`
+	// 本次直传的精确字节数，服务端签发时固定。
+	SizeBytes     int64 `protobuf:"varint,9,opt,name=sizeBytes,proto3" json:"sizeBytes,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2897,6 +2900,20 @@ func (x *AttachmentUploadRequest) GetApplicant() *AccountRef {
 		return x.Applicant
 	}
 	return nil
+}
+
+func (x *AttachmentUploadRequest) GetType() string {
+	if x != nil {
+		return x.Type
+	}
+	return ""
+}
+
+func (x *AttachmentUploadRequest) GetSizeBytes() int64 {
+	if x != nil {
+		return x.SizeBytes
+	}
+	return 0
 }
 
 type AttachmentUploadReply struct {
@@ -4154,7 +4171,7 @@ const file_shared_approval_v1_plus_message_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12 \n" +
 	"\vcontentType\x18\x03 \x01(\tR\vcontentType\x12\x12\n" +
-	"\x04size\x18\x04 \x01(\x03R\x04size\"\xcd\x02\n" +
+	"\x04size\x18\x04 \x01(\x03R\x04size\"\x93\x03\n" +
 	"\x17AttachmentUploadRequest\x12'\n" +
 	"\tprocessID\x18\x01 \x01(\tB\t\xbaH\x06r\x04 \x01(?R\tprocessID\x12'\n" +
 	"\tcommandID\x18\x02 \x01(\tB\t\xbaH\x06r\x04 \x01(\x7fR\tcommandID\x12\x1e\n" +
@@ -4165,7 +4182,9 @@ const file_shared_approval_v1_plus_message_proto_rawDesc = "" +
 	"instanceID\x18\x05 \x01(\tB\a\xbaH\x04r\x02(?R\n" +
 	"instanceID\x127\n" +
 	"\abizCall\x18\x06 \x01(\v2\x1d.api.apicommon.BizCallRequestR\abizCall\x12=\n" +
-	"\tapplicant\x18\a \x01(\v2\x1f.api.shared.approval.AccountRefR\tapplicant\"\x87\x01\n" +
+	"\tapplicant\x18\a \x01(\v2\x1f.api.shared.approval.AccountRefR\tapplicant\x12\x1d\n" +
+	"\x04type\x18\b \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x7fR\x04type\x12%\n" +
+	"\tsizeBytes\x18\t \x01(\x03B\a\xbaH\x04\"\x02 \x00R\tsizeBytes\"\x87\x01\n" +
 	"\x15AttachmentUploadReply\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1c\n" +
 	"\tuploadURL\x18\x02 \x01(\tR\tuploadURL\x12\"\n" +

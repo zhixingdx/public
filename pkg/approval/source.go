@@ -15,6 +15,7 @@ import (
 	common "github.com/zhixingdx/public/api/apicommon/v1"
 	pb "github.com/zhixingdx/public/api/shared/approval/v1"
 	"github.com/zhixingdx/public/pkg/middleware/meta"
+	"github.com/zhixingdx/public/pkg/objectstore"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/proto"
@@ -327,14 +328,14 @@ func (s Source) ReadCallback(ctx context.Context, r Ref, record string) Result {
 }
 
 // PrepareAttachment 绑定申请账号、目标流程、来源动作和原提交命令，不允许调用方指定目标服务或对象地址。
-func (s Source) PrepareAttachment(ctx context.Context, r Ref, field, name string) (*pb.AttachmentUploadReply, error) {
-	if !s.bound(r) || r.State != "sending" || field == "" || name == "" {
+func (s Source) PrepareAttachment(ctx context.Context, r Ref, field, name, contentType string, sizeBytes int64) (*pb.AttachmentUploadReply, error) {
+	if !s.bound(r) || r.State != "sending" || field == "" || name == "" || contentType == "" || sizeBytes <= 0 {
 		return nil, ErrEvidence
 	}
-	q := &pb.AttachmentUploadRequest{ProcessID: r.Binding.ProcessID, CommandID: s.CommandID(r), Name: name, Field: field, InstanceID: r.InstanceID, BizCall: s.key(r, "").BizCall, Applicant: r.account()}
+	q := &pb.AttachmentUploadRequest{Type: contentType, SizeBytes: sizeBytes, ProcessID: r.Binding.ProcessID, CommandID: s.CommandID(r), Name: name, Field: field, InstanceID: r.InstanceID, BizCall: s.key(r, "").BizCall, Applicant: r.account()}
 	v, err := s.Client.PrepareAttachment(s.asApplicant(ctx, r), q)
 	if err != nil {
-		return nil, err
+		return nil, objectstore.NormalizeUploadError(err)
 	}
 	if v.GetId() == "" || v.TemporaryURL == "" || v.UploadURL == "" {
 		return nil, ErrEvidence

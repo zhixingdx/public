@@ -10,6 +10,8 @@ import "google/api/annotations.proto";
 import "shared/studio/v1/plus_message.proto";
 
 service SharedStudioManagePlus {
+  // 仅内网 mTLS，base-knowledge 按当前有效的业务资料修订签发短期取件凭据。
+  rpc FetchSource(FetchSourceRequest) returns (FetchSourceReply);
   // 查看治理工作室
   rpc ListManagedStudios(StudioFilter) returns (StudioPage) {
     option (google.api.http) = {post: "/api/shared/studio/manage/studio/list" body: "*"};
@@ -98,7 +100,7 @@ service SharedStudioManagePlus {
   rpc BatchUploadResources(UploadBatch) returns (ResourcePage) {
     option (google.api.http) = {post: "/api/shared/studio/manage/resource/upload" body: "*"};
   }
-  // 重试资料索引
+  // 重试失败资料，或按显式命令重建同一修订的已就绪资料
   rpc RetryResource(ItemKey) returns (ResourceView) {
     option (google.api.http) = {post: "/api/shared/studio/manage/resource/retry" body: "*"};
   }

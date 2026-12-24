@@ -8,7 +8,8 @@ package content
 
 import (
 	context "context"
-	v1 "github.com/zhixingdx/public/api/shared/comment/v1"
+	v1 "github.com/zhixingdx/public/api/base/static/v1"
+	v11 "github.com/zhixingdx/public/api/shared/comment/v1"
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
@@ -20,6 +21,7 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	SharedContentManagePlus_UploadCredential_FullMethodName                 = "/api.shared.content.SharedContentManagePlus/UploadCredential"
 	SharedContentManagePlus_AccessibleListArticle_FullMethodName            = "/api.shared.content.SharedContentManagePlus/AccessibleListArticle"
 	SharedContentManagePlus_AccessibleDetailArticle_FullMethodName          = "/api.shared.content.SharedContentManagePlus/AccessibleDetailArticle"
 	SharedContentManagePlus_ListArticleCommentsForModeration_FullMethodName = "/api.shared.content.SharedContentManagePlus/ListArticleCommentsForModeration"
@@ -33,18 +35,20 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedContentManagePlusClient interface {
+	// 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+	UploadCredential(ctx context.Context, in *v1.ScopedUploadCredentialRequest, opts ...grpc.CallOption) (*v1.GetUploadCredentialReply, error)
 	// [免权限] 本租户员工按当前发布范围读取文章。
 	AccessibleListArticle(ctx context.Context, in *PublishedListArticlePortalRequest, opts ...grpc.CallOption) (*PublishedArticlePortalListReply, error)
 	// [免权限] 员工消费详情只返回当前发布版。
 	AccessibleDetailArticle(ctx context.Context, in *PublishedQueryArticlePortalRequest, opts ...grpc.CallOption) (*PublishedArticlePortalDetailReply, error)
 	// 读取本租户文章评论审核队列
-	ListArticleCommentsForModeration(ctx context.Context, in *ListManageableContentCommentsRequest, opts ...grpc.CallOption) (*v1.CommentPageReply, error)
+	ListArticleCommentsForModeration(ctx context.Context, in *ListManageableContentCommentsRequest, opts ...grpc.CallOption) (*v11.CommentPageReply, error)
 	// 审核本租户文章下的评论（隐藏、恢复或删除）
-	ModerateArticleComment(ctx context.Context, in *ModerateContentCommentRequest, opts ...grpc.CallOption) (*v1.ModerateCommentReply, error)
+	ModerateArticleComment(ctx context.Context, in *ModerateContentCommentRequest, opts ...grpc.CallOption) (*v11.ModerateCommentReply, error)
 	// 读取本租户页面评论审核队列
-	ListPageCommentsForModeration(ctx context.Context, in *ListManageableContentCommentsRequest, opts ...grpc.CallOption) (*v1.CommentPageReply, error)
+	ListPageCommentsForModeration(ctx context.Context, in *ListManageableContentCommentsRequest, opts ...grpc.CallOption) (*v11.CommentPageReply, error)
 	// 审核本租户页面下的评论（隐藏、恢复或删除）
-	ModeratePageComment(ctx context.Context, in *ModerateContentCommentRequest, opts ...grpc.CallOption) (*v1.ModerateCommentReply, error)
+	ModeratePageComment(ctx context.Context, in *ModerateContentCommentRequest, opts ...grpc.CallOption) (*v11.ModerateCommentReply, error)
 	// 按本租户检索已发布内容
 	SearchContent(ctx context.Context, in *SearchContentRequest, opts ...grpc.CallOption) (*SearchContentReply, error)
 }
@@ -55,6 +59,16 @@ type sharedContentManagePlusClient struct {
 
 func NewSharedContentManagePlusClient(cc grpc.ClientConnInterface) SharedContentManagePlusClient {
 	return &sharedContentManagePlusClient{cc}
+}
+
+func (c *sharedContentManagePlusClient) UploadCredential(ctx context.Context, in *v1.ScopedUploadCredentialRequest, opts ...grpc.CallOption) (*v1.GetUploadCredentialReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.GetUploadCredentialReply)
+	err := c.cc.Invoke(ctx, SharedContentManagePlus_UploadCredential_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *sharedContentManagePlusClient) AccessibleListArticle(ctx context.Context, in *PublishedListArticlePortalRequest, opts ...grpc.CallOption) (*PublishedArticlePortalListReply, error) {
@@ -77,9 +91,9 @@ func (c *sharedContentManagePlusClient) AccessibleDetailArticle(ctx context.Cont
 	return out, nil
 }
 
-func (c *sharedContentManagePlusClient) ListArticleCommentsForModeration(ctx context.Context, in *ListManageableContentCommentsRequest, opts ...grpc.CallOption) (*v1.CommentPageReply, error) {
+func (c *sharedContentManagePlusClient) ListArticleCommentsForModeration(ctx context.Context, in *ListManageableContentCommentsRequest, opts ...grpc.CallOption) (*v11.CommentPageReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.CommentPageReply)
+	out := new(v11.CommentPageReply)
 	err := c.cc.Invoke(ctx, SharedContentManagePlus_ListArticleCommentsForModeration_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -87,9 +101,9 @@ func (c *sharedContentManagePlusClient) ListArticleCommentsForModeration(ctx con
 	return out, nil
 }
 
-func (c *sharedContentManagePlusClient) ModerateArticleComment(ctx context.Context, in *ModerateContentCommentRequest, opts ...grpc.CallOption) (*v1.ModerateCommentReply, error) {
+func (c *sharedContentManagePlusClient) ModerateArticleComment(ctx context.Context, in *ModerateContentCommentRequest, opts ...grpc.CallOption) (*v11.ModerateCommentReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.ModerateCommentReply)
+	out := new(v11.ModerateCommentReply)
 	err := c.cc.Invoke(ctx, SharedContentManagePlus_ModerateArticleComment_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -97,9 +111,9 @@ func (c *sharedContentManagePlusClient) ModerateArticleComment(ctx context.Conte
 	return out, nil
 }
 
-func (c *sharedContentManagePlusClient) ListPageCommentsForModeration(ctx context.Context, in *ListManageableContentCommentsRequest, opts ...grpc.CallOption) (*v1.CommentPageReply, error) {
+func (c *sharedContentManagePlusClient) ListPageCommentsForModeration(ctx context.Context, in *ListManageableContentCommentsRequest, opts ...grpc.CallOption) (*v11.CommentPageReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.CommentPageReply)
+	out := new(v11.CommentPageReply)
 	err := c.cc.Invoke(ctx, SharedContentManagePlus_ListPageCommentsForModeration_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -107,9 +121,9 @@ func (c *sharedContentManagePlusClient) ListPageCommentsForModeration(ctx contex
 	return out, nil
 }
 
-func (c *sharedContentManagePlusClient) ModeratePageComment(ctx context.Context, in *ModerateContentCommentRequest, opts ...grpc.CallOption) (*v1.ModerateCommentReply, error) {
+func (c *sharedContentManagePlusClient) ModeratePageComment(ctx context.Context, in *ModerateContentCommentRequest, opts ...grpc.CallOption) (*v11.ModerateCommentReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.ModerateCommentReply)
+	out := new(v11.ModerateCommentReply)
 	err := c.cc.Invoke(ctx, SharedContentManagePlus_ModeratePageComment_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -131,18 +145,20 @@ func (c *sharedContentManagePlusClient) SearchContent(ctx context.Context, in *S
 // All implementations must embed UnimplementedSharedContentManagePlusServer
 // for forward compatibility.
 type SharedContentManagePlusServer interface {
+	// 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+	UploadCredential(context.Context, *v1.ScopedUploadCredentialRequest) (*v1.GetUploadCredentialReply, error)
 	// [免权限] 本租户员工按当前发布范围读取文章。
 	AccessibleListArticle(context.Context, *PublishedListArticlePortalRequest) (*PublishedArticlePortalListReply, error)
 	// [免权限] 员工消费详情只返回当前发布版。
 	AccessibleDetailArticle(context.Context, *PublishedQueryArticlePortalRequest) (*PublishedArticlePortalDetailReply, error)
 	// 读取本租户文章评论审核队列
-	ListArticleCommentsForModeration(context.Context, *ListManageableContentCommentsRequest) (*v1.CommentPageReply, error)
+	ListArticleCommentsForModeration(context.Context, *ListManageableContentCommentsRequest) (*v11.CommentPageReply, error)
 	// 审核本租户文章下的评论（隐藏、恢复或删除）
-	ModerateArticleComment(context.Context, *ModerateContentCommentRequest) (*v1.ModerateCommentReply, error)
+	ModerateArticleComment(context.Context, *ModerateContentCommentRequest) (*v11.ModerateCommentReply, error)
 	// 读取本租户页面评论审核队列
-	ListPageCommentsForModeration(context.Context, *ListManageableContentCommentsRequest) (*v1.CommentPageReply, error)
+	ListPageCommentsForModeration(context.Context, *ListManageableContentCommentsRequest) (*v11.CommentPageReply, error)
 	// 审核本租户页面下的评论（隐藏、恢复或删除）
-	ModeratePageComment(context.Context, *ModerateContentCommentRequest) (*v1.ModerateCommentReply, error)
+	ModeratePageComment(context.Context, *ModerateContentCommentRequest) (*v11.ModerateCommentReply, error)
 	// 按本租户检索已发布内容
 	SearchContent(context.Context, *SearchContentRequest) (*SearchContentReply, error)
 	mustEmbedUnimplementedSharedContentManagePlusServer()
@@ -155,22 +171,25 @@ type SharedContentManagePlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSharedContentManagePlusServer struct{}
 
+func (UnimplementedSharedContentManagePlusServer) UploadCredential(context.Context, *v1.ScopedUploadCredentialRequest) (*v1.GetUploadCredentialReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method UploadCredential not implemented")
+}
 func (UnimplementedSharedContentManagePlusServer) AccessibleListArticle(context.Context, *PublishedListArticlePortalRequest) (*PublishedArticlePortalListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AccessibleListArticle not implemented")
 }
 func (UnimplementedSharedContentManagePlusServer) AccessibleDetailArticle(context.Context, *PublishedQueryArticlePortalRequest) (*PublishedArticlePortalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method AccessibleDetailArticle not implemented")
 }
-func (UnimplementedSharedContentManagePlusServer) ListArticleCommentsForModeration(context.Context, *ListManageableContentCommentsRequest) (*v1.CommentPageReply, error) {
+func (UnimplementedSharedContentManagePlusServer) ListArticleCommentsForModeration(context.Context, *ListManageableContentCommentsRequest) (*v11.CommentPageReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListArticleCommentsForModeration not implemented")
 }
-func (UnimplementedSharedContentManagePlusServer) ModerateArticleComment(context.Context, *ModerateContentCommentRequest) (*v1.ModerateCommentReply, error) {
+func (UnimplementedSharedContentManagePlusServer) ModerateArticleComment(context.Context, *ModerateContentCommentRequest) (*v11.ModerateCommentReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ModerateArticleComment not implemented")
 }
-func (UnimplementedSharedContentManagePlusServer) ListPageCommentsForModeration(context.Context, *ListManageableContentCommentsRequest) (*v1.CommentPageReply, error) {
+func (UnimplementedSharedContentManagePlusServer) ListPageCommentsForModeration(context.Context, *ListManageableContentCommentsRequest) (*v11.CommentPageReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListPageCommentsForModeration not implemented")
 }
-func (UnimplementedSharedContentManagePlusServer) ModeratePageComment(context.Context, *ModerateContentCommentRequest) (*v1.ModerateCommentReply, error) {
+func (UnimplementedSharedContentManagePlusServer) ModeratePageComment(context.Context, *ModerateContentCommentRequest) (*v11.ModerateCommentReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ModeratePageComment not implemented")
 }
 func (UnimplementedSharedContentManagePlusServer) SearchContent(context.Context, *SearchContentRequest) (*SearchContentReply, error) {
@@ -196,6 +215,24 @@ func RegisterSharedContentManagePlusServer(s grpc.ServiceRegistrar, srv SharedCo
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&SharedContentManagePlus_ServiceDesc, srv)
+}
+
+func _SharedContentManagePlus_UploadCredential_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(v1.ScopedUploadCredentialRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedContentManagePlusServer).UploadCredential(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedContentManagePlus_UploadCredential_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedContentManagePlusServer).UploadCredential(ctx, req.(*v1.ScopedUploadCredentialRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _SharedContentManagePlus_AccessibleListArticle_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -331,6 +368,10 @@ var SharedContentManagePlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.shared.content.SharedContentManagePlus",
 	HandlerType: (*SharedContentManagePlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "UploadCredential",
+			Handler:    _SharedContentManagePlus_UploadCredential_Handler,
+		},
 		{
 			MethodName: "AccessibleListArticle",
 			Handler:    _SharedContentManagePlus_AccessibleListArticle_Handler,

@@ -96,13 +96,23 @@ class TaskChartTest(unittest.TestCase):
             incoming = [rule for rule in policy["ingress"] if any(
                 peer.get("namespaceSelector", {}).get("matchLabels", {}).get("kubernetes.io/metadata.name") == "dev-shared"
                 for peer in rule["from"])]
-            self.assertEqual(len(incoming), 1)
-            self.assertEqual(incoming[0]["ports"], [{"protocol": "TCP", "port": port}])
-            selector = incoming[0]["from"][0]["podSelector"]
-            if destination in ("base-workflow", "base-im"):
-                self.assertEqual(selector["matchLabels"]["app.kubernetes.io/name"], "shared-task")
-            else:
-                self.assertIn("shared-task", selector["matchExpressions"][0]["values"])
+            expected = {
+                "base-iam": [{"shared-member", "shared-task", "shared-operations"}, {"shared-ai", "shared-studio"}],
+                "base-audit": [{"shared-member", "shared-task", "shared-operations"}, {"shared-ai", "shared-studio"}],
+                "base-tenant": [{"shared-task", "shared-operations"}, {"shared-studio"}],
+            }.get(destination, [{"shared-task"}])
+            actual = []
+            for rule in incoming:
+                self.assertEqual(rule["ports"], [{"protocol": "TCP", "port": port}])
+                peer, = rule["from"]
+                selector = peer["podSelector"]
+                if destination in ("base-workflow", "base-im"):
+                    actual.append({selector["matchLabels"]["app.kubernetes.io/name"]})
+                else:
+                    expr, = selector["matchExpressions"]
+                    self.assertEqual((expr["key"], expr["operator"]), ("app.kubernetes.io/name", "In"))
+                    actual.append(set(expr["values"]))
+            self.assertCountEqual(actual, expected)
 
     def test_task_examples_keep_member_access_independent_of_template_sharing(self):
         example = K8S.parents[1] / "backend/shared/task/configs/examples/zz-deployment.yaml.example"

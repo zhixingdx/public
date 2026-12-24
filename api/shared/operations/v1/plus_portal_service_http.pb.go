@@ -9,6 +9,7 @@ package operations
 import (
 	context "context"
 	http "github.com/go-kratos/kratos/v3/transport/http"
+	v1 "github.com/zhixingdx/public/api/base/static/v1"
 )
 
 // This is a compile-time assertion to ensure that this generated file
@@ -19,6 +20,7 @@ const _ = http.SupportPackageIsVersion3
 
 const OperationSharedOperationsPortalPlusDetailMyAnnouncement = "/api.shared.operations.SharedOperationsPortalPlus/DetailMyAnnouncement"
 const OperationSharedOperationsPortalPlusDetailMyWork = "/api.shared.operations.SharedOperationsPortalPlus/DetailMyWork"
+const OperationSharedOperationsPortalPlusFormUploadCredential = "/api.shared.operations.SharedOperationsPortalPlus/FormUploadCredential"
 const OperationSharedOperationsPortalPlusGuestAddActivityRegistration = "/api.shared.operations.SharedOperationsPortalPlus/GuestAddActivityRegistration"
 const OperationSharedOperationsPortalPlusGuestAddCollectionSubmission = "/api.shared.operations.SharedOperationsPortalPlus/GuestAddCollectionSubmission"
 const OperationSharedOperationsPortalPlusListMyWorks = "/api.shared.operations.SharedOperationsPortalPlus/ListMyWorks"
@@ -29,6 +31,8 @@ type SharedOperationsPortalPlusHTTPServer interface {
 	DetailMyAnnouncement(context.Context, *VersionKey) (*AnnouncementView, error)
 	// DetailMyWork [免权限] 读取本人作品与已发布结果
 	DetailMyWork(context.Context, *ResourceKey) (*WorkView, error)
+	// FormUploadCredential [免权限] 核验本人提交资格后签发表单附件私有临时凭证。
+	FormUploadCredential(context.Context, *FormUploadRequest) (*v1.GetUploadCredentialReply, error)
 	// GuestAddActivityRegistration [免鉴权] 游客活动报名
 	GuestAddActivityRegistration(context.Context, *AnswerInput) (*GuestReceipt, error)
 	// GuestAddCollectionSubmission [免鉴权] 游客填写表单
@@ -41,12 +45,32 @@ type SharedOperationsPortalPlusHTTPServer interface {
 
 func RegisterSharedOperationsPortalPlusHTTPServer(s *http.Server, srv SharedOperationsPortalPlusHTTPServer) {
 	r := s.Route("/")
+	r.Handle("POST", "/api/shared/operations/portal/forms/my/uploadCredential", _SharedOperationsPortalPlus_FormUploadCredential0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/portal/announcement/my/detail", _SharedOperationsPortalPlus_DetailMyAnnouncement0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/portal/activityRegistration/guest/add", _SharedOperationsPortalPlus_GuestAddActivityRegistration0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/portal/collectionSubmission/guest/add", _SharedOperationsPortalPlus_GuestAddCollectionSubmission0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/portal/activitySubmission/my/withdraw", _SharedOperationsPortalPlus_WithdrawMyWork0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/portal/activitySubmission/my/list", _SharedOperationsPortalPlus_ListMyWorks1_HTTP_Handler(srv))
 	r.Handle("POST", "/api/shared/operations/portal/activitySubmission/my/detail", _SharedOperationsPortalPlus_DetailMyWork1_HTTP_Handler(srv))
+}
+
+func _SharedOperationsPortalPlus_FormUploadCredential0_HTTP_Handler(srv SharedOperationsPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in FormUploadRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationSharedOperationsPortalPlusFormUploadCredential)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.FormUploadCredential(ctx, req.(*FormUploadRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.GetUploadCredentialReply)
+		return ctx.Result(200, reply)
+	}
 }
 
 func _SharedOperationsPortalPlus_DetailMyAnnouncement0_HTTP_Handler(srv SharedOperationsPortalPlusHTTPServer) func(ctx http.Context) error {
@@ -168,6 +192,8 @@ type SharedOperationsPortalPlusHTTPClient interface {
 	DetailMyAnnouncement(ctx context.Context, req *VersionKey, opts ...http.CallOption) (rsp *AnnouncementView, err error)
 	// DetailMyWork [免权限] 读取本人作品与已发布结果
 	DetailMyWork(ctx context.Context, req *ResourceKey, opts ...http.CallOption) (rsp *WorkView, err error)
+	// FormUploadCredential [免权限] 核验本人提交资格后签发表单附件私有临时凭证。
+	FormUploadCredential(ctx context.Context, req *FormUploadRequest, opts ...http.CallOption) (rsp *v1.GetUploadCredentialReply, err error)
 	// GuestAddActivityRegistration [免鉴权] 游客活动报名
 	GuestAddActivityRegistration(ctx context.Context, req *AnswerInput, opts ...http.CallOption) (rsp *GuestReceipt, err error)
 	// GuestAddCollectionSubmission [免鉴权] 游客填写表单
@@ -213,6 +239,24 @@ func (c *SharedOperationsPortalPlusHTTPClientImpl) DetailMyWork(ctx context.Cont
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationSharedOperationsPortalPlusDetailMyWork),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// FormUploadCredential [免权限] 核验本人提交资格后签发表单附件私有临时凭证。
+func (c *SharedOperationsPortalPlusHTTPClientImpl) FormUploadCredential(ctx context.Context, in *FormUploadRequest, opts ...http.CallOption) (*v1.GetUploadCredentialReply, error) {
+	var out v1.GetUploadCredentialReply
+	pattern := "/api/shared/operations/portal/forms/my/uploadCredential"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationSharedOperationsPortalPlusFormUploadCredential),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

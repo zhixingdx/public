@@ -141,7 +141,7 @@ def replace_config(path, config):
 
 CORE_SERVICES = ("audit", "safe", "user", "tenant", "iam")
 EXTENDED_SERVICES = (
-    "analysis", "crdt", "device", "im", "notify", "ontology", "rag", "rtc", "stat", "subscription", "wechat", "workflow",
+    "analysis", "crdt", "device", "im", "notify", "ontology", "knowledge", "rtc", "stat", "subscription", "wechat", "workflow",
     "shared-ai", "shared-approval", "shared-assessment", "shared-calendar", "shared-catalog", "shared-comment", "shared-content", "shared-elearning", "shared-facility",
     "shared-frontend", "shared-fulfillment", "shared-member", "shared-operations", "shared-payment", "shared-project", "shared-resource", "shared-studio", "shared-task", "shared-trade",
 )

@@ -32,6 +32,19 @@ message EntryPage {
   string regionCode = 5 [(buf.validate.field).string.max_bytes = 63];
 }
 
+// FormUploadRequest 登录参与人上传报名、答卷或作品附件，归属由本次身份及已发布表单确定。
+message FormUploadRequest {
+  string kind = 1 [(buf.validate.field).string = {in: ["registration", "submission", "editSubmission", "work", "feedback"]}];
+  // 报名和作品传活动 ID，提交答卷传收集任务 ID，修改答卷传本人答卷 ID。
+  string id = 2 [(buf.validate.field).string = {min_bytes: 1 max_bytes: 15}];
+  string expectedSchemaVersionID = 3 [(buf.validate.field).string = {min_bytes: 1 max_bytes: 15}];
+  // 报名和作品核验当前活动版本，公告反馈核验公告版本。
+  string expectedVersionID = 4 [(buf.validate.field).string.max_bytes = 15];
+  string type = 5 [(buf.validate.field).string = {min_bytes: 1 max_bytes: 127}];
+  string filename = 6 [(buf.validate.field).string = {min_bytes: 1 max_bytes: 255}];
+  int64 sizeBytes = 7 [(buf.validate.field).int64.gt = 0];
+}
+
 // AnswerInput 提交或修改活动报名与收集答卷载荷。
 message AnswerInput {
   optional int64 expectedRevision = 4 [(buf.validate.field).int64.gt = 0];

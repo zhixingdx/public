@@ -2,6 +2,7 @@ syntax = "proto3";
 package api.shared.operations;
 
 import "google/api/annotations.proto";
+import "base/static/v1/plus_message.proto";
 import "shared/operations/v1/plus_message.proto";
 
 option go_package = "github.com/zhixingdx/public/api/shared/operations/v1;operations";
@@ -10,6 +11,14 @@ option java_package = "api.shared.operations";
 
 // 成员门户提供站点查询、报名和答卷。
 service SharedOperationsPortalPlus {
+  // [免权限] 核验本人提交资格后签发表单附件私有临时凭证。
+  rpc FormUploadCredential(FormUploadRequest) returns (api.base.static.GetUploadCredentialReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/portal/forms/my/uploadCredential"
+      body: "*"
+    };
+  }
+
   // [免权限] 通过本站成员待办打开本人应收的指定版本公告
   rpc DetailMyAnnouncement(VersionKey) returns (AnnouncementView) {
     option (google.api.http) = {

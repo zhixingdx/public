@@ -12,6 +12,101 @@ CHART = Path(__file__).resolve().parents[1]
 
 
 class SharedChartTest(unittest.TestCase):
+    def test_storage_selectors_are_per_service(self):
+        services = ("member", "content", "operations", "studio", "ai", "assessment")
+        values = {"gateway": {"managed": False}, "redis": {"address": "redis:6379"},
+                  "services": {name: {"enabled": True, "image": "example:test"} for name in services},
+                  "storagePrefixes": ["https://trusted.example/files/"]}
+        args = ["helm", "template", "shared", str(CHART), "-n", "dev-shared", "-f", "-"]
+        rendered = subprocess.check_output(args, input=json.dumps(values), text=True)
+        configs = {doc["metadata"]["name"]: yaml.safe_load(doc["data"]["config.yaml"])
+                   for doc in yaml.safe_load_all(rendered)
+                   if doc and doc["kind"] == "ConfigMap" and "config.yaml" in doc["data"]}
+        for name in services:
+            service = "shared-" + name
+            store = configs[service + "-config"]["data"]["objectStore"]
+            self.assertEqual(store["service"], service)
+            self.assertEqual(store["s3Presign"]["matchPrefixes"],
+                             ["static://managed/" + service, "https://trusted.example/files/"])
+        for selector in ("static://managed", "static://managed/shared-ai"):
+            values["storagePrefixes"] = [selector]
+            invalid = subprocess.run(args, input=json.dumps(values), text=True, capture_output=True)
+            self.assertNotEqual(invalid.returncode, 0)
+            self.assertIn("storagePrefixes", invalid.stderr)
+
+    def test_ai_ingress_matches_gateway_and_registered_consumers(self):
+        catalog = yaml.safe_load((CHART / "catalog.yaml").read_text())
+        callers = {name for name, spec in catalog.items() if "shared-ai" in spec.get("dependencies", {})}
+        self.assertEqual(callers, {"studio", "operations", "project", "facility", "assessment"})
+        gateway = subprocess.check_output(
+            ["helm", "template", "gateway", str(CHART.parent / "gateway"), "-n", "gateway",
+             "--show-only", "charts/apisix/templates/deployment.yaml"], text=True)
+        gateway_labels = yaml.safe_load(gateway)["spec"]["template"]["metadata"]["labels"]
+        values = {
+            "gateway": {"managed": False}, "redis": {"address": "redis:6379"},
+            "services": {name: {"enabled": True, "image": "example:test"} for name in callers | {"ai"}},
+        }
+        args = ["helm", "template", "shared", str(CHART), "-n", "test-shared", "-f", "-"]
+        for namespace, labels in (("gateway", gateway_labels), ("edge", {"app": "trusted-edge"})):
+            with self.subTest(namespace=namespace):
+                if namespace != "gateway":
+                    values["gateway"].update(namespace=namespace, podLabels=labels)
+                result = subprocess.check_output(args, input=json.dumps(values), text=True)
+                docs = {(o["kind"], o["metadata"]["name"]): o for o in yaml.safe_load_all(result) if o}
+                policy = docs["NetworkPolicy", "shared-ai-ingress"]["spec"]
+                pod = docs["Deployment", "shared-ai"]["spec"]["template"]
+                self.assertEqual(policy["podSelector"], {"matchLabels": pod["metadata"]["labels"]})
+                self.assertEqual(policy["policyTypes"], ["Ingress"])
+                http, grpc = policy["ingress"]
+                self.assertEqual(http["from"], [{
+                    "namespaceSelector": {"matchLabels": {"kubernetes.io/metadata.name": namespace}},
+                    "podSelector": {"matchLabels": labels},
+                }])
+                self.assertCountEqual(http["ports"], [{"protocol": "TCP", "port": n} for n in (11105, 12105)])
+                self.assertEqual(grpc["ports"], [{"protocol": "TCP", "port": 10105}])
+                source, = grpc["from"]
+                self.assertEqual(source["namespaceSelector"], {"matchLabels": {"kubernetes.io/metadata.name": "test-shared"}})
+                expr, = source["podSelector"]["matchExpressions"]
+                self.assertEqual((expr["key"], expr["operator"]), ("app.kubernetes.io/name", "In"))
+                expected = set()
+                for service in callers:
+                    name = "shared-" + service
+                    labels = docs["Deployment", name]["spec"]["template"]["metadata"]["labels"]
+                    expected.add(labels[expr["key"]])
+                    client = yaml.safe_load(docs["ConfigMap", name + "-config"]["data"]["config.yaml"])
+                    self.assertEqual(client["services"]["shared-ai"], "shared-ai.test-shared.svc.cluster.local:10105")
+                self.assertCountEqual(expr["values"], expected)
+                app, = pod["spec"]["containers"]
+                for probe in ("startupProbe", "readinessProbe"):
+                    self.assertEqual(app[probe]["tcpSocket"], {"port": "grpc"})
+                cfg = yaml.safe_load(docs["ConfigMap", "shared-ai-config"]["data"]["config.yaml"])
+                self.assertEqual(cfg["metrics"]["endpoint"], "lgtm-otlp.observability.svc:4317")
+        for invalid in ({"namespace": ""}, {"podLabels": {}}):
+            values["gateway"] = {"managed": False, **invalid}
+            result = subprocess.run(args, input=json.dumps(values), text=True, capture_output=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("gateway.", result.stderr)
+
+    def test_ai_cover_upload_uses_only_employee_gateway(self):
+        rendered = subprocess.check_output([
+            "helm", "template", "shared", str(CHART), "-n", "dev-shared",
+            "--set", "services.ai.enabled=true,services.ai.image=shared-ai:test,redis.address=redis:6379",
+            "--set", "gateway.manageHost=manage.test,gateway.portalHost=portal.test",
+        ], text=True)
+        routes = next(doc for doc in yaml.safe_load_all(rendered)
+                      if doc and doc["kind"] == "ConfigMap" and doc["metadata"]["name"] == "shared-routes")
+        rules = {rule["id"]: rule for rule in json.loads(routes["data"]["apply.json"])["rules"]}
+        for role in ("manage", "portal"):
+            rule = rules["shared-ai-" + role]
+            self.assertTrue(rule["enabled"])
+            route = rule["value"]
+            uploads = [path for path in route["uris"] if path.endswith("/uploadCredential")]
+            self.assertEqual(uploads, ["/api/shared/ai/manage/uploadCredential"] if role == "manage" else [])
+            self.assertEqual(route["hosts"], [role + ".test"])
+        employee = rules["shared-ai-manage"]["value"]
+        self.assertEqual(employee["upstream"]["nodes"][0]["port"], 11105)
+        self.assertNotIn("regex_uri", employee["plugins"]["proxy-rewrite"])
+
     def test_independent_subscription_client_credentials(self):
         args = ["helm", "template", "shared", str(CHART), "-n", "dev-shared",
                 "--set", "gateway.managed=false,redis.address=redis:6379"]
@@ -118,7 +213,7 @@ class SharedChartTest(unittest.TestCase):
         api = root / "backend/api/shared/operations/v1"
         paths = {path for src in api.glob("*service.proto") for path in
                  re.findall(r'(?:get|post|put|delete|patch)\s*:\s*"([^"]+)"', src.read_text())}
-        for role, port, count in (("manage", 11103, 225), ("portal", 12103, 34)):
+        for role, port, count in (("manage", 11103, 226), ("portal", 12103, 35)):
             route = by_id["shared-operations-" + role]["value"]
             prefix = "/api/shared/operations/" + role + "/"
             expected = {p for p in paths if p.startswith(prefix)} - {prefix + "health"}

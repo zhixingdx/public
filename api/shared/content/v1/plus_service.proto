@@ -5,11 +5,17 @@ option java_multiple_files = true;
 option java_package = "api.shared.content";
 
 import "google/api/annotations.proto";
+import "base/static/v1/plus_message.proto";
 import "shared/comment/v1/plus_message.proto";
 import "shared/content/v1/plus_message.proto";
 import "shared/content/v1/plus_message_dag.proto";
 
 service SharedContentManagePlus {
+  // 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+  rpc UploadCredential(api.base.static.ScopedUploadCredentialRequest) returns (api.base.static.GetUploadCredentialReply) {
+    option (google.api.http) = {post: "/api/shared/content/manage/uploadCredential" body: "*"};
+  }
+
   // [免权限] 本租户员工按当前发布范围读取文章。
   rpc AccessibleListArticle(PublishedListArticlePortalRequest) returns (PublishedArticlePortalListReply) {
     option (google.api.http) = { post: "/api/shared/content/manage/article/accessible/list" body: "*" };

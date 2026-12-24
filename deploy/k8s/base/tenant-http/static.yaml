@@ -1,7 +1,18 @@
 scoped:
   GET:
+  - getUploadCredential
   - storage/usage
+  - storage/quota/rules
   - uploadTask/detail
   POST:
+  - secret/add
+  - secret/edit
+  - secret/del
+  - secret/list
+  - secret/enable
+  - secret/disable
+  - storage/calibrate
+  - storage/quota/save
+  - storage/quota/delete
   - uploadTask/cancel
   - uploadTask/fromURL

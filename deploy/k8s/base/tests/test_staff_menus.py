@@ -31,14 +31,14 @@ class StaffMenusTest(unittest.TestCase):
         self.assertEqual(command[-1], str(WEB_MENUS.relative_to(ROOT)))
         result = subprocess.run(command, cwd=ROOT, text=True, capture_output=True, check=True)
 
-        # Docker 仅为 action_seed.policy 中列出的采购菜单按 RPC 拆分，概览按级别分组。
+        # Docker 仅为 action_seed.policy 中列出的采购菜单按 RPC 拆分，概览、存储按级别分组。
         sql = WEB_MENUS.read_text()
         expression = re.search(r"policy VARCHAR\(\d+\) AS .*?menu IN \(([^)]+)\)", sql)[1]
         per_method = set(re.findall(r"'([^']+)'", expression))
         expected = []
         for menu, level, path, title in re.findall(
-                r"\('([^']+)', '(read|write|manage)', '(/api\.[^']+)', '([^']+)'\)", sql):
-            if menu not in (*PURCHASE, "base-subscription-overview"):
+                r"\('([^']+)', '(read|write|manage|calibrate|storage)', '(/api\.[^']+)', '([^']+)'\)", sql):
+            if menu not in (*PURCHASE, "base-subscription-overview", "base-static-usage"):
                 continue
             policy = f"{menu}-{level}"
             if menu in per_method:

@@ -64,7 +64,7 @@ extra:
         - {"id": "p-9a306a1340dd", "name": "platform-ontology-action", "title": "本体动作定义", "level": "menu", "service": "base-ontology", "path": "/ontology/operations/action", "parent_id": "p-91c60ad35b43", "root_id": "platform-app", "switch": true, "sort": 20}
         - {"id": "p-onto-check", "name": "platform-ontology-validation", "title": "校验本体定义", "level": "menu", "service": "base-ontology", "path": "/ontology/checks/validation", "parent_id": "p-91c60ad35b43", "root_id": "platform-app", "switch": true, "sort": 30}
         - {"id": "p-f9c07e742619", "name": "p-f9c07e742619", "title": "意图编译评测", "title_i18n": {"zh": "意图编译评测", "en": "Intent Compilation Evaluation"}, "level": "menu", "service": "base-ontology", "path": "/ontology/checks/evaluation", "parent_id": "p-91c60ad35b43", "root_id": "platform-app", "switch": true, "sort": 40}
-        - {"id": "p-6a4023c37303", "name": "p-6a4023c37303", "title": "组织知识", "level": "menu", "service": "base-rag", "path": "/knowledge", "parent_id": "platform-app", "root_id": "platform-app", "switch": true, "sort": 30}
+        - {"id": "p-6a4023c37303", "name": "p-6a4023c37303", "title": "组织知识", "level": "menu", "service": "base-knowledge", "path": "/knowledge", "parent_id": "platform-app", "root_id": "platform-app", "switch": true, "sort": 30}
         - {"id": "p-43d25e3bd2ab", "name": "p-43d25e3bd2ab", "title": "媒体与多模态分析", "level": "menu", "service": "base-analysis", "path": "/knowledge/media", "parent_id": "p-6a4023c37303", "root_id": "platform-app", "switch": true, "sort": 10}
         - {"id": "p-1d93ffa9eaf0", "name": "p-1d93ffa9eaf0", "title": "制品能力", "level": "menu", "service": "base-artifact", "path": "/actions/file-processing-configuration", "parent_id": "p-43d25e3bd2ab", "root_id": "platform-app", "switch": true, "sort": 10}
         - {"id": "art-processors", "name": "art-processors", "level": "menu", "title": "制品处理器", "path": "/actions/artifact/processors", "parent_id": "p-1d93ffa9eaf0", "root_id": "platform-app", "service": "base-artifact", "switch": true, "sort": 10}
@@ -74,21 +74,15 @@ extra:
         - {"id": "p-0bae7dfa908b", "name": "p-0bae7dfa908b", "title": "分析处理器", "level": "menu", "service": "base-analysis", "path": "/knowledge/retrieval/analysis/processors", "parent_id": "p-70ab39c3e153", "root_id": "platform-app", "switch": true, "sort": 20}
         - {"id": "p-2965afac0f2a", "name": "platform-analysis-analysisSchema", "title": "分析结构", "level": "menu", "service": "base-analysis", "path": "/settings/services/analysis/schemas", "parent_id": "p-70ab39c3e153", "root_id": "platform-app", "switch": true, "sort": 30}
         - {"id": "p-1e874acd10f3", "name": "platform-analysis-analysisModelProfile", "title": "分析模型", "level": "menu", "service": "base-analysis", "path": "/settings/ai/analysis-models", "parent_id": "p-70ab39c3e153", "root_id": "platform-app", "switch": true, "sort": 40}
-        - {"id": "p-9bb5c7400cc6", "name": "p-9bb5c7400cc6", "title": "文档与检索引擎", "level": "menu", "service": "base-rag", "path": "/knowledge/retrieval", "parent_id": "p-6a4023c37303", "root_id": "platform-app", "switch": true, "sort": 20}
-        - {"id": "p-a0f3e3f5d30b", "name": "p-a0f3e3f5d30b", "title": "文档加工", "level": "menu", "service": "base-rag", "path": "/knowledge/retrieval/document-processing", "parent_id": "p-9bb5c7400cc6", "root_id": "platform-app", "switch": true, "sort": 10}
-        - {"id": "p-b1b4bb5ade1d", "name": "platform-rag-pipeline", "title": "检索管道", "level": "menu", "service": "base-rag", "path": "/knowledge/retrieval/rag", "parent_id": "p-a0f3e3f5d30b", "root_id": "platform-app", "switch": true, "sort": 10}
-        - {"id": "p-cf0f9b055112", "name": "platform-rag-processorDefinition", "title": "检索处理器", "level": "menu", "service": "base-rag", "path": "/knowledge/retrieval/rag/processors", "parent_id": "p-a0f3e3f5d30b", "root_id": "platform-app", "switch": true, "sort": 20}
-        - {"id": "p-fc0f4476048f", "name": "platform-rag-retrievalProfile", "title": "检索策略", "level": "menu", "service": "base-rag", "path": "/knowledge/retrieval/rag/profiles", "parent_id": "p-9bb5c7400cc6", "root_id": "platform-app", "switch": true, "sort": 20}
-        - {"id": "p-1c74fc5266f1", "name": "p-1c74fc5266f1", "title": "检索模型", "level": "menu", "service": "base-rag", "path": "/knowledge/retrieval/retrieval-models", "parent_id": "p-9bb5c7400cc6", "root_id": "platform-app", "switch": true, "sort": 30}
-        - {"id": "p-6934e28d4d28", "name": "platform-rag-modelConfig", "title": "检索模型配置", "level": "menu", "service": "base-rag", "path": "/settings/ai/models", "parent_id": "p-1c74fc5266f1", "root_id": "platform-app", "switch": true, "sort": 10}
-        - {"id": "p-8a82b32d71a3", "name": "platform-rag-modelDefault", "title": "检索默认模型", "level": "menu", "service": "base-rag", "path": "/settings/services/rag/defaults", "parent_id": "p-1c74fc5266f1", "root_id": "platform-app", "switch": true, "sort": 20}
-        - {"id": "p-a7197ed315f1", "name": "p-a7197ed315f1", "title": "引擎作业观测", "level": "menu", "service": "base-rag", "path": "/knowledge/jobs", "parent_id": "p-6a4023c37303", "root_id": "platform-app", "switch": true, "sort": 30}
+        - {"id": "p-9bb5c7400cc6", "name": "p-9bb5c7400cc6", "title": "知识库配置", "level": "menu", "service": "base-knowledge", "path": "/knowledge/strategies", "parent_id": "p-6a4023c37303", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "kn-build", "name": "platform-knowledge-build", "title": "构建策略", "level": "menu", "service": "base-knowledge", "path": "/knowledge/strategies/build", "parent_id": "p-9bb5c7400cc6", "root_id": "platform-app", "switch": true, "sort": 10}
+        - {"id": "kn-query", "name": "platform-knowledge-query", "title": "检索策略", "level": "menu", "service": "base-knowledge", "path": "/knowledge/strategies/query", "parent_id": "p-9bb5c7400cc6", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "kn-model", "name": "platform-knowledge-model", "title": "知识模型", "level": "menu", "service": "base-knowledge", "path": "/knowledge/models", "parent_id": "p-9bb5c7400cc6", "root_id": "platform-app", "switch": true, "sort": 30}
+        - {"id": "p-a7197ed315f1", "name": "p-a7197ed315f1", "title": "引擎作业观测", "level": "menu", "service": "base-knowledge", "path": "/knowledge/tasks", "parent_id": "p-6a4023c37303", "root_id": "platform-app", "switch": true, "sort": 30}
         - {"id": "p-1422fe504c6d", "name": "p-1422fe504c6d", "title": "预处理任务", "level": "menu", "service": "base-artifact", "path": "/knowledge/jobs/preprocessing", "parent_id": "p-a7197ed315f1", "root_id": "platform-app", "switch": true, "sort": 10}
         - {"id": "plat-tasks", "name": "plat-tasks", "level": "menu", "title": "制品处理任务", "path": "/actions/tasks", "parent_id": "p-1422fe504c6d", "root_id": "platform-app", "service": "base-artifact", "switch": true, "sort": 10}
         - {"id": "p-9d865e98ecd8", "name": "platform-static-uploadTask", "title": "异步转存任务", "level": "menu", "service": "base-static", "path": "/settings/services/static/uploads", "parent_id": "p-1422fe504c6d", "root_id": "platform-app", "switch": true, "sort": 20}
-        - {"id": "p-6969d36cc64b", "name": "p-6969d36cc64b", "title": "索引任务", "level": "menu", "service": "base-rag", "path": "/knowledge/jobs/index-jobs", "parent_id": "p-a7197ed315f1", "root_id": "platform-app", "switch": true, "sort": 20}
-        - {"id": "p-442f6c5711cc", "name": "platform-rag-indexJob", "title": "索引任务", "level": "menu", "service": "base-rag", "path": "/knowledge/tasks/rag", "parent_id": "p-6969d36cc64b", "root_id": "platform-app", "switch": true, "sort": 10}
-        - {"id": "p-2ae9fb954e52", "name": "platform-rag-indexJobStage", "title": "索引阶段", "level": "menu", "service": "base-rag", "path": "/settings/services/rag/stages", "parent_id": "p-6969d36cc64b", "root_id": "platform-app", "switch": true, "sort": 20}
+        - {"id": "kn-job", "name": "platform-knowledge-job", "title": "知识任务", "level": "menu", "service": "base-knowledge", "path": "/knowledge/jobs", "parent_id": "p-a7197ed315f1", "root_id": "platform-app", "switch": true, "sort": 20}
         - {"id": "p-ff0dc628d3d8", "name": "p-ff0dc628d3d8", "title": "分析任务", "level": "menu", "service": "base-analysis", "path": "/knowledge/jobs/analysis-jobs", "parent_id": "p-a7197ed315f1", "root_id": "platform-app", "switch": true, "sort": 30}
         - {"id": "p-9853ad0ecadc", "name": "platform-analysis-analysisJob", "title": "分析任务", "level": "menu", "service": "base-analysis", "path": "/knowledge/tasks/analysis", "parent_id": "p-ff0dc628d3d8", "root_id": "platform-app", "switch": true, "sort": 10}
         - {"id": "p-46526dfb12d3", "name": "platform-analysis-analysisJobStage", "title": "分析阶段", "level": "menu", "service": "base-analysis", "path": "/settings/services/analysis/stages", "parent_id": "p-ff0dc628d3d8", "root_id": "platform-app", "switch": true, "sort": 20}
@@ -551,15 +545,19 @@ extra:
         - {"name": "/api.base.ontology.BaseOntologyManagePlus/ValidateEndpointVersion", "package": "api.base.ontology", "service": "BaseOntologyManagePlus", "title": "ValidateEndpointVersion"}
         - {"name": "/api.base.ontology.BaseOntologyManagePlus/ValidateMapping", "package": "api.base.ontology", "service": "BaseOntologyManagePlus", "title": "ValidateMapping"}
         - {"name": "/api.base.ontology.BaseOntologyManagePlus/ValidateObject", "package": "api.base.ontology", "service": "BaseOntologyManagePlus", "title": "ValidateObject"}
-        - {"name": "/api.base.rag.BaseRagManage/ListIndexJob", "package": "api.base.rag", "service": "BaseRagManage", "title": "ListIndexJob"}
-        - {"name": "/api.base.rag.BaseRagManage/ListIndexJobStage", "package": "api.base.rag", "service": "BaseRagManage", "title": "ListIndexJobStage"}
-        - {"name": "/api.base.rag.BaseRagManage/ListModelConfig", "package": "api.base.rag", "service": "BaseRagManage", "title": "ListModelConfig"}
-        - {"name": "/api.base.rag.BaseRagManage/ListModelDefault", "package": "api.base.rag", "service": "BaseRagManage", "title": "ListModelDefault"}
-        - {"name": "/api.base.rag.BaseRagManage/ListPipeline", "package": "api.base.rag", "service": "BaseRagManage", "title": "ListPipeline"}
-        - {"name": "/api.base.rag.BaseRagManage/ListPipelineVersion", "package": "api.base.rag", "service": "BaseRagManage", "title": "ListPipelineVersion"}
-        - {"name": "/api.base.rag.BaseRagManage/ListProcessorDefinition", "package": "api.base.rag", "service": "BaseRagManage", "title": "ListProcessorDefinition"}
-        - {"name": "/api.base.rag.BaseRagManage/ListRetrievalProfile", "package": "api.base.rag", "service": "BaseRagManage", "title": "ListRetrievalProfile"}
-        - {"name": "/api.base.rag.BaseRagManage/ListRetrievalProfileVersion", "package": "api.base.rag", "service": "BaseRagManage", "title": "ListRetrievalProfileVersion"}
+        - {"name": "/api.base.knowledge.BaseKnowledgeManagePlus/ListStrategies", "package": "api.base.knowledge", "service": "BaseKnowledgeManagePlus", "title": "分类型列出平台策略"}
+        - {"name": "/api.base.knowledge.BaseKnowledgeManagePlus/SaveStrategyDraft", "package": "api.base.knowledge", "service": "BaseKnowledgeManagePlus", "title": "校验处理或检索策略并保存草稿"}
+        - {"name": "/api.base.knowledge.BaseKnowledgeManagePlus/PublishStrategy", "package": "api.base.knowledge", "service": "BaseKnowledgeManagePlus", "title": "按策略类型独立发布"}
+        - {"name": "/api.base.knowledge.BaseKnowledgeManagePlus/ActivateStrategyVersion", "package": "api.base.knowledge", "service": "BaseKnowledgeManagePlus", "title": "选用同类型的已发布版本"}
+        - {"name": "/api.base.knowledge.BaseKnowledgeManagePlus/SetStrategyDefault", "package": "api.base.knowledge", "service": "BaseKnowledgeManagePlus", "title": "设置指定类型的默认策略"}
+        - {"name": "/api.base.knowledge.BaseKnowledgeManagePlus/SwitchStrategy", "package": "api.base.knowledge", "service": "BaseKnowledgeManagePlus", "title": "切换策略可用状态"}
+        - {"name": "/api.base.knowledge.BaseKnowledgeManagePlus/ListModels", "package": "api.base.knowledge", "service": "BaseKnowledgeManagePlus", "title": "查询脱敏的知识处理模型配置"}
+        - {"name": "/api.base.knowledge.BaseKnowledgeManagePlus/RegisterModel", "package": "api.base.knowledge", "service": "BaseKnowledgeManagePlus", "title": "登记固定端点与模型身份"}
+        - {"name": "/api.base.knowledge.BaseKnowledgeManagePlus/SetModelDefault", "package": "api.base.knowledge", "service": "BaseKnowledgeManagePlus", "title": "切换同类别默认配置"}
+        - {"name": "/api.base.knowledge.BaseKnowledgeManagePlus/SwitchModel", "package": "api.base.knowledge", "service": "BaseKnowledgeManagePlus", "title": "禁用或恢复平台模型"}
+        - {"name": "/api.base.knowledge.BaseKnowledgeManagePlus/InspectJobs", "package": "api.base.knowledge", "service": "BaseKnowledgeManagePlus", "title": "查看指定租户的脱敏任务诊断"}
+        - {"name": "/api.base.knowledge.BaseKnowledgeManagePlus/RetryTenantJob", "package": "api.base.knowledge", "service": "BaseKnowledgeManagePlus", "title": "核验专门授权后重试指定租户任务"}
+        - {"name": "/api.base.knowledge.BaseKnowledgeManagePlus/CancelTenantJob", "package": "api.base.knowledge", "service": "BaseKnowledgeManagePlus", "title": "核验专门授权后取消指定租户任务"}
         - {"name": "/api.base.stat.BaseStatManage/DetailQueryTemplate", "package": "api.base.stat", "service": "BaseStatManage", "title": "DetailQueryTemplate"}
         - {"name": "/api.base.stat.BaseStatManage/AddQueryTemplate", "package": "api.base.stat", "service": "BaseStatManage", "title": "AddQueryTemplate"}
         - {"name": "/api.base.stat.BaseStatManage/AddQueryTemplateDraft", "package": "api.base.stat", "service": "BaseStatManage", "title": "AddQueryTemplateDraft"}
@@ -652,38 +650,4 @@ extra:
         - {"name": "/api.base.analysis.BaseAnalysisManage/DeprecateAnalysisSchemaVersion", "package": "api.base.analysis", "service": "BaseAnalysisManage", "title": "DeprecateAnalysisSchemaVersion"}
         - {"name": "/api.base.analysis.BaseAnalysisManage/ActivateAnalysisSchemaVersion", "package": "api.base.analysis", "service": "BaseAnalysisManage", "title": "ActivateAnalysisSchemaVersion"}
         - {"name": "/api.base.analysis.BaseAnalysisManage/DetailAnalysisSchemaVersion", "package": "api.base.analysis", "service": "BaseAnalysisManage", "title": "DetailAnalysisSchemaVersion"}
-        - {"name": "/api.base.rag.BaseRagManagePlus/SetModelDefault", "package": "api.base.rag", "service": "BaseRagManagePlus", "title": "SetModelDefault"}
-        - {"name": "/api.base.rag.BaseRagManagePlus/RetryIndexJob", "package": "api.base.rag", "service": "BaseRagManagePlus", "title": "RetryIndexJob"}
-        - {"name": "/api.base.rag.BaseRagManage/AddModelConfig", "package": "api.base.rag", "service": "BaseRagManage", "title": "AddModelConfig"}
-        - {"name": "/api.base.rag.BaseRagManage/EditModelConfig", "package": "api.base.rag", "service": "BaseRagManage", "title": "EditModelConfig"}
-        - {"name": "/api.base.rag.BaseRagManage/DetailModelConfig", "package": "api.base.rag", "service": "BaseRagManage", "title": "DetailModelConfig"}
-        - {"name": "/api.base.rag.BaseRagManage/DelModelConfig", "package": "api.base.rag", "service": "BaseRagManage", "title": "DelModelConfig"}
-        - {"name": "/api.base.rag.BaseRagManage/EnableModelConfig", "package": "api.base.rag", "service": "BaseRagManage", "title": "EnableModelConfig"}
-        - {"name": "/api.base.rag.BaseRagManage/DisableModelConfig", "package": "api.base.rag", "service": "BaseRagManage", "title": "DisableModelConfig"}
-        - {"name": "/api.base.rag.BaseRagManage/DetailModelDefault", "package": "api.base.rag", "service": "BaseRagManage", "title": "DetailModelDefault"}
-        - {"name": "/api.base.rag.BaseRagManage/DelModelDefault", "package": "api.base.rag", "service": "BaseRagManage", "title": "DelModelDefault"}
-        - {"name": "/api.base.rag.BaseRagManage/DetailPipeline", "package": "api.base.rag", "service": "BaseRagManage", "title": "DetailPipeline"}
-        - {"name": "/api.base.rag.BaseRagManage/AddPipeline", "package": "api.base.rag", "service": "BaseRagManage", "title": "AddPipeline"}
-        - {"name": "/api.base.rag.BaseRagManage/AddPipelineDraft", "package": "api.base.rag", "service": "BaseRagManage", "title": "AddPipelineDraft"}
-        - {"name": "/api.base.rag.BaseRagManage/EditPipelineDraft", "package": "api.base.rag", "service": "BaseRagManage", "title": "EditPipelineDraft"}
-        - {"name": "/api.base.rag.BaseRagManage/PublishPipelineDraft", "package": "api.base.rag", "service": "BaseRagManage", "title": "PublishPipelineDraft"}
-        - {"name": "/api.base.rag.BaseRagManage/DelPipelineDraft", "package": "api.base.rag", "service": "BaseRagManage", "title": "DelPipelineDraft"}
-        - {"name": "/api.base.rag.BaseRagManage/DeprecatePipelineVersion", "package": "api.base.rag", "service": "BaseRagManage", "title": "DeprecatePipelineVersion"}
-        - {"name": "/api.base.rag.BaseRagManage/ActivatePipelineVersion", "package": "api.base.rag", "service": "BaseRagManage", "title": "ActivatePipelineVersion"}
-        - {"name": "/api.base.rag.BaseRagManage/DetailPipelineVersion", "package": "api.base.rag", "service": "BaseRagManage", "title": "DetailPipelineVersion"}
-        - {"name": "/api.base.rag.BaseRagManage/AddProcessorDefinition", "package": "api.base.rag", "service": "BaseRagManage", "title": "AddProcessorDefinition"}
-        - {"name": "/api.base.rag.BaseRagManage/EditProcessorDefinition", "package": "api.base.rag", "service": "BaseRagManage", "title": "EditProcessorDefinition"}
-        - {"name": "/api.base.rag.BaseRagManage/DetailProcessorDefinition", "package": "api.base.rag", "service": "BaseRagManage", "title": "DetailProcessorDefinition"}
-        - {"name": "/api.base.rag.BaseRagManage/DelProcessorDefinition", "package": "api.base.rag", "service": "BaseRagManage", "title": "DelProcessorDefinition"}
-        - {"name": "/api.base.rag.BaseRagManage/EnableProcessorDefinition", "package": "api.base.rag", "service": "BaseRagManage", "title": "EnableProcessorDefinition"}
-        - {"name": "/api.base.rag.BaseRagManage/DisableProcessorDefinition", "package": "api.base.rag", "service": "BaseRagManage", "title": "DisableProcessorDefinition"}
-        - {"name": "/api.base.rag.BaseRagManage/DetailRetrievalProfile", "package": "api.base.rag", "service": "BaseRagManage", "title": "DetailRetrievalProfile"}
-        - {"name": "/api.base.rag.BaseRagManage/AddRetrievalProfile", "package": "api.base.rag", "service": "BaseRagManage", "title": "AddRetrievalProfile"}
-        - {"name": "/api.base.rag.BaseRagManage/AddRetrievalProfileDraft", "package": "api.base.rag", "service": "BaseRagManage", "title": "AddRetrievalProfileDraft"}
-        - {"name": "/api.base.rag.BaseRagManage/EditRetrievalProfileDraft", "package": "api.base.rag", "service": "BaseRagManage", "title": "EditRetrievalProfileDraft"}
-        - {"name": "/api.base.rag.BaseRagManage/PublishRetrievalProfileDraft", "package": "api.base.rag", "service": "BaseRagManage", "title": "PublishRetrievalProfileDraft"}
-        - {"name": "/api.base.rag.BaseRagManage/DelRetrievalProfileDraft", "package": "api.base.rag", "service": "BaseRagManage", "title": "DelRetrievalProfileDraft"}
-        - {"name": "/api.base.rag.BaseRagManage/DeprecateRetrievalProfileVersion", "package": "api.base.rag", "service": "BaseRagManage", "title": "DeprecateRetrievalProfileVersion"}
-        - {"name": "/api.base.rag.BaseRagManage/ActivateRetrievalProfileVersion", "package": "api.base.rag", "service": "BaseRagManage", "title": "ActivateRetrievalProfileVersion"}
-        - {"name": "/api.base.rag.BaseRagManage/DetailRetrievalProfileVersion", "package": "api.base.rag", "service": "BaseRagManage", "title": "DetailRetrievalProfileVersion"}
         - {"name": "/api.base.static.BaseStaticManage/DetailUploadTask", "package": "api.base.static", "service": "BaseStaticManage", "title": "DetailUploadTask"}

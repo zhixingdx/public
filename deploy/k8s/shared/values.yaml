@@ -8,6 +8,7 @@ subscriptionPurchase:
   address: "" # 留空时使用 base-subscription.<base 命名空间>.svc.<集群域名>:13011。
 tenantValidity: {} # 默认启用本地校验。可配置 disabled、mode、observeOnly、ttlSeconds，密钥写入运行 Secret。
 baseNamespace: ""
+storagePrefixes: [] # 自定义 CDN 或业务读取需要额外匹配的 URL 前缀。
 clusterDomain: cluster.local
 resources:
   requests: {cpu: 25m, memory: 64Mi}
@@ -24,6 +25,8 @@ gateway:
   manageHost: ""
   portalHost: ""
   namespace: gateway
+  # shared-ai 的 HTTP 入站仅授权此命名空间的网关 Pod。使用自管网关时替换以下标签。
+  # podLabels: {app.kubernetes.io/name: apisix, app.kubernetes.io/instance: gateway}
   adminService: apisix-admin
   adminPort: 9180
   existingSecret: shared-route-admin

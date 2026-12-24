@@ -49,14 +49,25 @@
 {{- $_ := set $data "search" (dict "addr" $s.search "prefix" (printf "%s_" $ns)) -}}
 {{- end -}}
 {{- if has "objectStore" .spec.infrastructure -}}
-{{- $bucket := pick $s.objectStore "endpoint" "bucket" "region" -}}
+{{- $bucket := pick $s.objectStore "endpoint" "bucket" "region" "dir" "publicDir" "internalEndpoint" "internalEndpointPathStyle" "signingEndpoint" "cdnHost" -}}
 {{- if eq .service "static" -}}
 {{- $_ := set $cfg "extra" (dict "storage" (dict "use_platform" true "platform" (dict "provider" "custom" "bucket" $bucket))) -}}
 {{- else if eq .service "artifact" -}}
 {{- $_ := set $cfg "extra" (dict "credentials" (dict "artifact-s3" "file:///run/base-secret/artifact-s3") "initStorageProfiles" (dict "data" (list (merge (dict "code" "files" "name" "平台文件" "credentialRef" "config://artifact-s3") $bucket)))) -}}
-{{- else -}}
-{{- $_ := set $data "objectStore" (merge (dict "mode" "s3" "provider" "custom") $s.objectStore) -}}
+
 {{- end -}}
+{{- end -}}
+{{- /* 业务服务仅持有 Static 客户端。依赖在请求时解析，避免 IAM 与 Static 启动时相互等待。 */ -}}
+{{- $staticClient := has .service (list "static" "iam" "tenant" "user" "dataset" "analysis" "device") -}}
+{{- if $staticClient -}}
+{{- $owner := printf "base-%s" .service -}}
+{{- range $s.storagePrefixes -}}
+{{- if hasPrefix "static://" (lower (trim .)) }}{{ fail "shared.storagePrefixes 只接受受信域名或 URL 前缀，受管路径由服务自动注入" }}{{ end -}}
+{{- end -}}
+{{- $prefixes := concat (list (printf "static://managed/%s" $owner)) ($s.storagePrefixes | default list) -}}
+{{- $store := dict "mode" "static" "service" $owner "s3Presign" (dict "confirmTemporary" true "matchPrefixes" $prefixes) -}}
+{{- if $s.objectStore.endpoint -}}{{- $_ := set $store "host" $s.objectStore.endpoint -}}{{- end -}}
+{{- $_ := set $data "objectStore" $store -}}
 {{- end -}}
 {{- if $data -}}{{- $_ := set $cfg "data" $data -}}{{- end -}}
 {{- if $s.services -}}{{- $_ := set $cfg "services" $s.services -}}{{- end -}}
@@ -66,6 +77,35 @@
 {{- $_ := set $cfg "tenantValidity" (pick .root.Values.tenantValidity "disabled") -}}
 {{- end -}}
 {{- $merged := mustMergeOverwrite $cfg (deepCopy $s.config) (deepCopy (.item.config | default dict)) -}}
+{{- if (.root.Values.services.knowledge | default dict).enabled -}}
+{{- $knowledgeMTLS := dict "certFile" "/run/base-secret/knowledge.crt" "keyFile" "/run/base-secret/knowledge.key" "clientCAFile" "/run/base-secret/knowledge-ca.crt" -}}
+{{- $extra := $merged.extra | default dict -}}
+{{- if eq .service "knowledge" -}}
+{{- $sharedNamespace := default (printf "%s-shared" $env) .root.Values.sharedNamespace -}}
+{{- $peers := deepCopy ($merged.services | default dict) -}}
+{{- /* 只在回源或视频处理时访问。显式留空可关闭镜像内的默认地址。 */ -}}
+{{- if not (hasKey $peers "shared-studio") -}}
+{{- $_ := set $peers "shared-studio" (printf "shared-studio.%s.svc.%s:10208" $sharedNamespace .root.Values.clusterDomain) -}}
+{{- end -}}
+{{- if not (hasKey $peers "base-analysis") -}}
+{{- $_ := set $peers "base-analysis" (ternary "base-analysis:10015" "" (dig "analysis" "enabled" false .root.Values.services)) -}}
+{{- end -}}
+{{- /* 必须使用部署就绪检查解析的工作流专用地址。 */ -}}
+{{- $_ := set $peers "base-workflow" (get $s.services "base-workflow") -}}
+{{- $_ := set $merged "services" $peers -}}
+{{- $_ := set $merged "manageAuth" (dict "type" "iam" "addr" .platformIAMAddr "tenantID" "1000") -}}
+{{- $_ := set $merged "portalAuth" (dict "type" "iam" "addr" (default "base-iam:10006" (get $peers "base-iam"))) -}}
+{{- $_ := set $merged.server "grpc" (dict "mtls" $knowledgeMTLS) -}}
+{{- $_ := set $extra "runtimeTLS" (dict "certFile" $knowledgeMTLS.certFile "keyFile" $knowledgeMTLS.keyFile "caFile" $knowledgeMTLS.clientCAFile "serverNames" (dict "base-workflow" "base-workflow" "shared-studio" "shared-studio" "base-analysis" "base-analysis")) -}}
+{{- $_ := set $merged "extra" $extra -}}
+{{- else if eq .service "workflow" -}}
+{{- if $extra.runtimeCallers -}}
+{{- $_ := set $extra "runtimeCallers" (append $extra.runtimeCallers "base-knowledge" | uniq) -}}
+{{- end -}}
+{{- $_ := set $extra "knowledgeGRPC" (dict "addr" "0.0.0.0:14010" "mtls" $knowledgeMTLS) -}}
+{{- $_ := set $merged "extra" $extra -}}
+{{- end -}}
+{{- end -}}
 {{- $_ := set $merged "project" (default (printf "oipivot-%s" $env) .root.Values.project) -}}
 {{- $validity := $merged.tenantValidity | default dict -}}
 {{- if eq .service "subscription" -}}
@@ -86,9 +126,13 @@
 {{- end -}}
 {{- /* 订阅仅运行时按需访问。审计是订阅的启动依赖，不能在 init container 反向等待。租户服务不核验订阅。 */ -}}
 {{- $services := $merged.services | default dict -}}
+{{- if and $staticClient (not (hasKey $services "base-static")) -}}
+{{- $_ := set $services "base-static" (printf "base-static.%s.svc.%s:10004" $ns .root.Values.clusterDomain) -}}
+{{- $_ := set $merged "services" $services -}}
+{{- end -}}
 {{- $address := default (get $services "base-subscription") .root.Values.subscriptionAddress -}}
 {{- $_ := unset $services "base-subscription" -}}
-{{- if and .spec.tenantValidity (not $validity.disabled) -}}
+{{- if or (and .spec.tenantValidity (not $validity.disabled)) (and (eq .service "static") (or $address .root.Values.services.subscription.enabled)) -}}
 {{- if and (not $address) (not .root.Values.services.subscription.enabled) -}}
 {{- fail (printf "%s 已接入租户有效期校验，请启用 services.subscription、设置 subscriptionAddress 或显式设置 tenantValidity.disabled=true" .name) -}}
 {{- end -}}

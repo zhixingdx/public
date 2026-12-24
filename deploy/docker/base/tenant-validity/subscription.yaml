@@ -8,7 +8,7 @@ tenantValidity:
     - base-im
     - base-notify
     - base-ontology
-    - base-rag
+    - base-knowledge
     - base-stat
     - base-static
     - base-wechat

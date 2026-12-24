@@ -6,6 +6,16 @@
 
 [Web Helm Chart](web/README.md) 支持按站点选择 Nginx 镜像或 S3 制品目录，并自动同步 APISIX 页面路由。[独立员工站](web/README.md#独立员工站)用双入口镜像和单独的域名绑定同步订阅相关接口。[独立成员站](web/README.md#独立成员站)使用成员 Web 镜像，按域名生成公开配置和同源 Portal 路由。
 
+## 知识库与业务接入
+
+在 Base 启用 `services.knowledge.enabled` 和清单声明的依赖。按[知识服务入站](base/README.md#知识服务入站)配置 `services.knowledge.sharedClients` 和 `sharedNamespace`，核对 [AI 入站](shared/README.md#ai-入站)、集群域名和 CNI 策略。为 `base-knowledge`、`base-workflow`、`shared-ai`、`shared-studio` 的各自服务 Secret 提供 `knowledge.crt`、`knowledge.key` 和 `knowledge-ca.crt`。私钥按服务独立保管，证书 URI 对应服务身份，服务端证书包含服务名的 DNS SAN。
+
+`base-knowledge-runtime` 中的 `config.yaml` 需要独立的 `data.database.source` 和 16、24 或 32 字节的 `data.secret`，即便暂不接云也要提供字段加密密钥。所有副本使用同一份服务密钥并单独备份。镜像默认 `data.noCreateSchema: false`，生产环境若关闭自动建表，先用受控账号完成建表和索引检查。原件通过 `base-static` 访问，知识服务无需对象存储管理员凭据。启用跨单位官方库时，在知识服务和 AI 的 `extra.officialTenantID` 指定相同的实际官方单位。知识服务留空时不引入其他单位的官方库。
+
+AI 和工作室使用双向 TLS 连接 `base-knowledge:10013`，知识服务回调 `shared-studio:10208` 获取获准的原件。在知识服务的 `extra.studioOrigins` 登记签名下载地址的源，私网对象存储需要为两端分别配置按域名限定的 `extra.privateTargets` 和信任根公钥。工作流为知识服务独立开放 `14010`，只允许解析定义和启动实例。知识配置可通过 `services.knowledge.config.services.base-workflow` 覆盖该专用地址。按实际租户配置订阅授权和工作室模型白名单，默认不允许工作室向普通模型发送业务资料。
+
+资料恢复需要 `base-audit` 对独立知识服务身份开放归档正文回读。生产环境建议启用审计双向 TLS，在 `services.audit.config.extra.producer.identities` 下按[客户端证书 URI](../../backend/base/audit/configs/examples/zz-deployment.yaml.example)绑定实际租户、`service: base-knowledge`、来源部署 ID 和 `readPayload: true`，并为知识服务的审计客户端配套证书。证书模式禁止同时配置 `trustedPayloadReaders`。仅在受信内网且来源固定时，才可在 `services.audit.config.extra.producer.trustedPayloadReaders.base-knowledge` 中逐个登记专属来源 IP 的 `/32` 地址。不得以整个集群网段、共享网关或 NAT 地址放行。未授权时无法恢复归档正文。
+
 ## 订阅购买部署检查
 
 1. 先核对各服务目标版本的数据库结构。Shared 交易相关服务保留 `data.noCreateSchema: true`，建表与变更使用独立受控账号。首次切换独立履约时按[交易部署说明](shared/README.md#交易入站策略)隔离新旧写入。核对目录的商品类型、版本订阅快照、上架履约类型及约束，支付的交易用途和退款审批字段。Helm 不执行数据库变更。

@@ -342,3 +342,50 @@ func TestProcessJSONFieldForRead(t *testing.T) {
 	item := arr[0].(map[string]interface{})
 	assert.Contains(t, item["url"].(string), "X-Amz-Signature=signed")
 }
+
+func TestDynamicStoragePrefix(t *testing.T) {
+	const selector = "static://managed/"
+	for _, item := range []struct{ service, raw string }{
+		{"shared-resource", "https://own.example.test/data/private/staff/abc/shared-resource/a/b.png"},
+		{"shared-resource", "https://own.example.test/data/private/member/00/abc/shared-resource/file.png"},
+		{"base-iam", "https://own.example.test/public/staff/abc/base-iam/avatar/staff_abc/face.png"},
+		{"shared-member", "https://own.example.test/data/private/member/00/abc/shared-member/avatar.png"},
+		{"base-device", "https://own.example.test/public/module/device/20260131/base-device/record.mp4"},
+		{"base-user", "https://own.example.test/public/module/user/202601/base-user/avatar/user.png"},
+		{"shared-operations", "https://own.example.test/data/private/module/operations/202612/shared-operations/forms/ten/m_one/a.pdf"},
+		{"shared-content", "http://store:9000/files/tenants/member/assets/module/content/202612/shared-content/article_cover/a.png"},
+	} {
+		assert.True(t, MatchPrefix(item.raw, []string{selector + item.service}), item.raw)
+		for _, prefix := range []string{"https://other.test/", "static://managed", selector, selector + "shared-ai", selector + "*", selector + item.service + "/"} {
+			assert.False(t, MatchPrefix(item.raw, []string{prefix}), "%s %s", prefix, item.raw)
+		}
+	}
+	prefixes := []string{selector + "shared-member", selector + "base-iam", selector + "shared-resource", selector + "shared-ai"}
+	for _, raw := range []string{
+		"https://own.example.test/data/temp/t/_upload/202601/private/staff/abc/shared-resource/a",
+		"https://own.example.test/data/private/member/abc/shared-member/avatar.png",
+		"https://own.example.test/data/private/staff/abc/shared-member/avatar.png",
+		"https://own.example.test/data/private/member/00/abc/base-iam/avatar.png",
+		"https://own.example.test/data/private/staff/abc/shared-ai/avatar.png",
+		"https://own.example.test/data/private/member/00/abc/shared-ai/avatar.png",
+		"https://own.example.test/data/private/module/content/202612/shared-ai/cover.png",
+		"https://own.example.test/data/private/module/ai/202613/shared-ai/cover.png",
+		"https://own.example.test/data/private/module/ai/202612/shared-ai/",
+		"https://own.example.test/data/private/module/ai/202612/shared-ai/../a.png",
+		"https://own.example.test/data/private//module/ai/202612/shared-ai/a.png",
+		"https://own.example.test/data/private/module/ai/202612/shared-ai/%2E%2E/a.png",
+		"https://own.example.test/data/private/module/ai/202612/shared-ai/a%2Fb.png",
+		"https://own.example.test/data/private/module/ai/202612/shared-ai/%255cfile.png",
+		"https://own.example.test/data/private/module/ai/202612/shared-ai/cover.png#frag",
+		"https://own.example.test/data/private/module/content/202612/shared-content/private/module/ai/202612/shared-ai/a.png",
+		"https://actor@own.example.test/data/private/staff/abc/shared-resource/a",
+		"ftp://own.example.test/data/private/staff/abc/shared-resource/a",
+	} {
+		assert.False(t, MatchPrefix(raw, prefixes), raw)
+	}
+	assert.False(t, MatchPrefix("https://managed/file.png", []string{"static://managed"}))
+	const avatar = "https://own.example.test/private/module/ai/202612/shared-ai/cover.png"
+	const foreign = "https://own.example.test/private/module/content/202612/shared-content/a.png"
+	assert.Equal(t, []string{avatar}, CollectURLsForPresign(avatar+"?X-Amz-Signature=old "+foreign, prefixes))
+	assert.True(t, MatchPrefix(foreign, append(prefixes, "https://own.example.test/private/")))
+}

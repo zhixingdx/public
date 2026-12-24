@@ -3,8 +3,8 @@
   path: /metadata/name
   value: base-workflow
 - op: test
-  path: /spec/ingress/0
-  value: {from: [{podSelector: {}}]}
+  path: /spec/ingress/0/from
+  value: [{podSelector: {}}]
 - op: add
   path: /spec/ingress/0/ports
   value: [{protocol: TCP, port: 10010}, {protocol: TCP, port: 11010}]

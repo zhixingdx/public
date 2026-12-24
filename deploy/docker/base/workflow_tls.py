@@ -19,6 +19,18 @@ def prepare_workflow_tls(root, *, test_namespaces=False):
     prepare_identities(root, identities, "Workflow")
 
 
+def prepare_knowledge_tls(root):
+    """单独签发知识库运行证书，只向各服务挂载自己的叶证书和公开信任根。"""
+    directory = root / "knowledge-tls"
+    directory.mkdir(mode=0o700, exist_ok=True)
+    identities = {}
+    for service in ("base-knowledge", "base-workflow", "shared-ai", "shared-studio"):
+        san = f"DNS:{service},URI:spiffe://oipivot.local/service/{service}"
+        usage = {"shared-ai": "clientAuth", "base-workflow": "serverAuth"}.get(service, "clientAuth,serverAuth")
+        identities[service] = (service, san, usage)
+    prepare_identities(directory, identities, "Knowledge")
+
+
 def prepare_trade_tls(root):
     """与审批分开签发本地电商开发证书，不向容器暴露签发私钥。"""
     prepare_identities(root, {

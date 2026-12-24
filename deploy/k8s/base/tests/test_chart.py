@@ -136,7 +136,8 @@ class BaseChartTest(unittest.TestCase):
                     endpoints = pod["initContainers"][0]["args"][2:]
                     for dep in CATALOG[key]["requires"]:
                         target = "platform-base-iam" if dep == "platform-iam" else "base-" + dep
-                        self.assertIn(f"{target}:{CATALOG[dep]['ports']['grpc']}", endpoints)
+                        port = 14010 if (key, dep) == ("knowledge", "workflow") else CATALOG[dep]["ports"]["grpc"]
+                        self.assertIn(f"{target}:{port}", endpoints)
                 cfg = yaml.safe_load(next(o["data"]["config.yaml"] for o in docs if o["metadata"]["name"] == "base-user-config"))
                 self.assertEqual(cfg["data"]["redis"]["db"], {"dev-base": 0, "test-base": 5, "poc-base": 10}[namespace])
                 self.assertEqual(cfg["data"]["cache"]["prefix"], namespace + ":base-user:")
@@ -229,6 +230,10 @@ class BaseChartTest(unittest.TestCase):
                 route = rule["value"]
                 self.assertEqual(rule["resource"], "routes")
                 self.assertLessEqual(len(rule["id"]), 32)
+                lua = route["plugins"]["serverless-pre-function"]["functions"][0]
+                self.assertEqual(set(re.findall(r'app ~= "([^"]+)"', lua)), {"workspace-app", "personal", "console"})
+                self.assertIn('then app = "workspace" end', lua)
+                self.assertIn('set_header("X-Md-Global-App", app)', lua)
                 if service in {"iam", "user"}:
                     self.assertIn("Set-Cookie", route["plugins"]["response-rewrite"]["headers"]["remove"])
                 self.assertIn(rule["id"], remove)
@@ -251,6 +256,13 @@ class BaseChartTest(unittest.TestCase):
                 expected.add(("GET", prefix + "ws"))
                 self.assertTrue(next(r["value"] for r in rules if r["id"] == "tenant-crdt-websocket-get")["enable_websocket"])
             self.assertEqual(matched, expected)
+            if service == "knowledge":
+                limited = set()
+                for op, pattern, body in re.findall(r"location ([~=]) (\S+) \{(.*?)\n    \}", nginx, re.S):
+                    if "client_max_body_size 4m;" in body:
+                        limited.update(path for _, path in matched if
+                                       (re.fullmatch(pattern, path) if op == "~" else pattern == path))
+                self.assertEqual(limited, {prefix + "doc/saveDraft", prefix + "package/import"})
             if service == "subscription":
                 self.assertEqual(matched, {
                     ("GET", prefix + "term/current"), ("POST", prefix + "term/resourcePacks"),
@@ -291,8 +303,174 @@ class BaseChartTest(unittest.TestCase):
             found = re.findall(r"\('([^']+)', '([^']+)', '/api\.base\.subscription\.BaseSubscriptionPortal([^']+)'", sql)
             self.assertEqual(set(found), {(menu, "read", suffix) for suffix in portals})
 
+    def test_knowledge_listener_and_gateway_contract(self):
+        values = yaml.safe_load((CHART.parent / "examples/base-values.yaml").read_text())
+        result = render("dev-base", values)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        docs = {(o["kind"],o["metadata"]["name"]): o for o in yaml.safe_load_all(result.stdout) if o}
+        def config(name):
+            return yaml.safe_load(docs["ConfigMap", name+"-config"]["data"]["config.yaml"])
+        knowledge = config("base-knowledge")
+        self.assertEqual(knowledge["services"]["base-workflow"], "base-workflow:14010")
+        self.assertEqual(knowledge["services"]["shared-studio"], "shared-studio.dev-shared.svc.cluster.local:10208")
+        self.assertIn("mtls", knowledge["server"]["grpc"])
+        self.assertEqual(knowledge["extra"]["runtimeTLS"]["serverNames"]["base-workflow"], "base-workflow")
+        workflow = config("base-workflow")
+        self.assertNotIn("runtimeCallers", workflow["extra"])
+        self.assertEqual(workflow["extra"]["knowledgeGRPC"]["addr"], "0.0.0.0:14010")
+        self.assertIn(14010, [p["port"] for p in docs["Service","base-workflow"]["spec"]["ports"]])
+        rules = docs["NetworkPolicy","base-workflow"]["spec"]["ingress"]
+        knowledge_rule, = [r for r in rules if any(p["port"]==14010 for p in r.get("ports",[]))]
+        self.assertEqual(knowledge_rule["from"][0]["podSelector"]["matchLabels"]["app.kubernetes.io/name"],"base-knowledge")
+        api = ROOT / "backend/api/base/knowledge/v1"
+        for surface, filename, methods in [
+            ("portal", "plus_portal_service.proto", yaml.safe_load((CHART/"tenant-http/knowledge.yaml").read_text())["scoped"]),
+            ("manage", "plus_service.proto", yaml.safe_load((CHART/"platform-http.yaml").read_text())["knowledge"]["manage"])]:
+            routes = re.findall(r'post:\s*"/api/base/knowledge/'+surface+r'/([^"]+)"', (api/filename).read_text())
+            self.assertCountEqual(routes, methods["POST"])
+            self.assertNotIn("FetchSource", str(methods))
+            docker = ROOT / "deploy/docker"
+            if surface == "manage":
+                proxy = (docker / "base/nginx.conf").read_text()
+                paths = re.findall(r'"POST:/api/base/knowledge/manage/([^"]+)" base-knowledge:11013;', proxy)
+            else:
+                proxy = (docker / "tenant-web/nginx.conf.template").read_text()
+                paths = []
+                # 逐项展开精确路径及有限枚举，拒绝宽泛匹配、重复映射或未登记的操作。
+                for op, pattern, body in re.findall(r"location (\S+) (\S*?/api/base/knowledge/portal/\S+) \{(.*?)\n    \}", proxy, re.S):
+                    self.assertIn("if ($request_method != POST) { return 404; }", body)
+                    self.assertIn("set $service base-knowledge:12013;", body)
+                    if op == "=":
+                        choices = [pattern.removeprefix("/api/base/knowledge/portal/")]
+                    else:
+                        self.assertEqual(op, "~")
+                        self.assertTrue(pattern.startswith("^/api/base/knowledge/portal/") and pattern.endswith("$"))
+                        expr = pattern.removeprefix("^/api/base/knowledge/portal/").removesuffix("$")
+                        stem, marker, options = expr.partition("(?:")
+                        choices = [expr]
+                        if marker:
+                            self.assertTrue(options.endswith(")"))
+                            choices = [stem + name for name in options[:-1].split("|")]
+                    for path in choices:
+                        self.assertRegex(path, r"^[A-Za-z]+/[A-Za-z]+$")
+                        paths.append(path)
+            self.assertCountEqual(routes, paths)
+
+    def test_knowledge_workflow_endpoint_is_the_wait_target(self):
+        values = yaml.safe_load((CHART.parent / "examples/base-values.yaml").read_text())
+        values["services"]["workflow"]["enabled"] = False
+        result = render("dev-base", values)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("shared.services.base-workflow", result.stderr)
+        for shared, override in (("wf-ext:14010", ""), ("", "wf-private:16010"),
+                                 ("wf-ext:14010", "wf-private:16010")):
+            with self.subTest(shared=shared, override=override):
+                values["shared"]["services"] = {"base-workflow": shared} if shared else {}
+                cfg = values["services"]["knowledge"]["config"]
+                cfg["services"] = {"base-workflow": override} if override else {}
+                result = render("dev-base", values)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                docs = {(o["kind"], o["metadata"]["name"]): o for o in yaml.safe_load_all(result.stdout) if o}
+                endpoint = override or shared
+                service = yaml.safe_load(docs["ConfigMap", "base-knowledge-config"]["data"]["config.yaml"])
+                self.assertEqual(service["services"]["base-workflow"], endpoint)
+                pod = docs["Deployment", "base-knowledge"]["spec"]["template"]["spec"]
+                targets = pod["initContainers"][0]["args"][2:]
+                self.assertIn(endpoint, targets)
+                self.assertNotIn("base-workflow:14010", targets)
+                if override and shared:
+                    self.assertNotIn(shared, targets)
+
+    def test_analysis_and_studio_are_optional_runtime_peers(self):
+        values = yaml.safe_load((CHART.parent / "examples/base-values.yaml").read_text())
+        services = values["services"]
+        for enabled, peers, expected in (
+            (False, {"shared-studio": ""}, ""),
+            (False, {"base-analysis": "analysis.remote:15015"}, "analysis.remote:15015"),
+            (True, {}, "base-analysis:10015"),
+            (True, {"base-analysis": ""}, ""),
+        ):
+            with self.subTest(enabled=enabled, peers=peers):
+                services["analysis"]["enabled"] = enabled
+                services["knowledge"]["config"]["services"] = peers
+                result = render("dev-base", values)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                docs = {(o["kind"], o["metadata"]["name"]): o for o in yaml.safe_load_all(result.stdout) if o}
+                cfg = yaml.safe_load(docs["ConfigMap", "base-knowledge-config"]["data"]["config.yaml"])
+                self.assertEqual(cfg["services"]["base-analysis"], expected)
+                studio = peers.get("shared-studio", "shared-studio.dev-shared.svc.cluster.local:10208")
+                self.assertEqual(cfg["services"]["shared-studio"], studio)
+                pod = docs["Deployment", "base-knowledge"]["spec"]["template"]["spec"]
+                targets = pod["initContainers"][0]["args"][2:]
+                self.assertFalse({"base-analysis:10015", expected, studio, ""}.intersection(targets))
+
+    def test_knowledge_uses_static_without_storage_credentials(self):
+        image_config = yaml.safe_load((ROOT / "backend/base/knowledge/configs/config.yaml").read_text())
+        self.assertIs(image_config["data"]["noCreateSchema"], False)
+        self.assertEqual(image_config["services"]["base-static"], "base-static:10004")
+        compose = yaml.safe_load((ROOT / "deploy/docker/base/compose.yaml").read_text())["services"]["base-knowledge"]
+        self.assertIn("base-static", compose["depends_on"])
+        self.assertFalse(any("object-store" in path for path in compose["volumes"]))
+        values = yaml.safe_load((CHART.parent / "examples/base-values.yaml").read_text())
+        values["services"]["knowledge"]["config"]["data"] = {"noCreateSchema": True}
+        result = render("dev-base", values)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        docs = {(o["kind"], o["metadata"]["name"]): o for o in yaml.safe_load_all(result.stdout) if o}
+        config = yaml.safe_load(docs["ConfigMap", "base-knowledge-config"]["data"]["config.yaml"])
+        self.assertIs(config["data"]["noCreateSchema"], True)
+        self.assertNotIn("objectStore", config["data"])
+        pod = docs["Deployment", "base-knowledge"]["spec"]["template"]["spec"]
+        targets = pod["initContainers"][0]["args"][2:]
+        self.assertIn("base-static:10004", targets)
+        self.assertNotIn("s3.example.internal:443", targets)
+
+    def test_knowledge_clients_match_direct_dependencies(self):
+        shared = yaml.safe_load((CHART.parent / "shared/catalog.yaml").read_text())
+        values = yaml.safe_load((CHART.parent / "examples/base-values.yaml").read_text())
+        values["sharedNamespace"] = "apps"
+        values["services"]["im"]["enabled"] = False
+        knowledge = values["services"]["knowledge"]
+        self.assertCountEqual(knowledge.get("sharedClients", []), ["shared-ai", "shared-studio"])
+        for selected in (["shared-ai", "shared-studio"], ["shared-ai"], ["shared-studio"], []):
+            with self.subTest(selected=selected):
+                knowledge["sharedClients"] = selected
+                result = render("dev-base", values)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                # 所有配置了 Static 直连的服务均需要独立访问，知识库调用方只追加自身的其他依赖。
+                storage_clients = {"shared-" + name for name, spec in shared.items()
+                                   if "base-static" in spec.get("dependencies", {})}
+                expected, actual = {("base-static", 10004): storage_clients}, {}
+                for source in selected:
+                    for target, port in shared[source.removeprefix("shared-")]["dependencies"].items():
+                        if not target.startswith("shared-"):
+                            expected.setdefault((target, port), set()).add(source)
+                for doc in yaml.safe_load_all(result.stdout):
+                    if not doc or doc["kind"] != "NetworkPolicy" or doc["metadata"]["name"] == "base-subscription":
+                        continue
+                    for rule in doc["spec"]["ingress"]:
+                        if not any("namespaceSelector" in peer for peer in rule["from"]):
+                            continue
+                        origin, = rule["from"]
+                        namespace = origin["namespaceSelector"]["matchLabels"]["kubernetes.io/metadata.name"]
+                        if namespace == "gateway":
+                            continue
+                        self.assertEqual(namespace, "apps")
+                        expr, = origin["podSelector"]["matchExpressions"]
+                        self.assertEqual((expr["key"], expr["operator"]), ("app.kubernetes.io/name", "In"))
+                        port, = rule["ports"]
+                        self.assertEqual(port["protocol"], "TCP")
+                        key = (doc["metadata"]["name"], port["port"])
+                        self.assertNotIn(key, actual)
+                        actual[key] = set(expr["values"])
+                self.assertEqual(actual, expected)
+        for invalid in ("shared-ai", ["shared-unknown"]):
+            knowledge["sharedClients"] = invalid
+            result = render("dev-base", values)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("sharedClients", result.stderr)
+
     def test_missing_dependency_is_named(self):
-        result = render("dev-base", {"services": {"rag": {"enabled": True}}})
+        result = render("dev-base", {"services": {"knowledge": {"enabled": True}}})
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("shared.services.base-audit", result.stderr)
 
@@ -320,6 +498,43 @@ class BaseChartTest(unittest.TestCase):
         self.assertEqual(cfg["services"]["base-tenant"], external)
         pod = docs["base-subscription"]["spec"]["template"]["spec"]
         self.assertIn(external, pod["initContainers"][0]["args"][2:])
+
+    def test_storage_clients_and_capacity_routing(self):
+        values = yaml.safe_load((CHART.parent / "examples/base-values.yaml").read_text())
+        values["sharedNamespace"] = "storage-test"
+        values["shared"]["storagePrefixes"] = ["https://cdn.example/files/"]
+        result = render("dev-base", values)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        docs = {(o["kind"], o["metadata"]["name"]): o for o in yaml.safe_load_all(result.stdout) if o}
+        def config(name):
+            return yaml.safe_load(docs["ConfigMap", name + "-config"]["data"]["config.yaml"])
+        static = config("base-static")
+        self.assertIn("base-subscription.dev-base.svc.", static["services"]["base-subscription"])
+        self.assertEqual(static["extra"]["storage"]["platform"]["bucket"]["publicDir"], "public")
+        for name in ("base-iam", "base-user", "base-tenant", "base-static", "base-dataset", "base-device", "base-analysis", "platform-base-iam"):
+            if ("Deployment", name) not in docs:
+                continue
+            cfg = config(name)
+            self.assertIn("base-static.dev-base.svc.", cfg["services"]["base-static"])
+            store = cfg["data"]["objectStore"]
+            self.assertEqual(store["service"], "base-iam" if name == "platform-base-iam" else name)
+            self.assertEqual(store["mode"], "static")
+            self.assertNotIn("secretKey", store)
+            self.assertTrue(store["s3Presign"]["confirmTemporary"])
+            self.assertEqual(store["s3Presign"]["matchPrefixes"], ["static://managed/" + store["service"], "https://cdn.example/files/"])
+        ingress = docs["NetworkPolicy", "base-static"]["spec"]["ingress"]
+        rule, = [r for r in ingress if any("namespaceSelector" in x and "podSelector" in x for x in r["from"])]
+        self.assertEqual(rule["ports"], [{"protocol": "TCP", "port": 10004}])
+        peer, = rule["from"]
+        self.assertEqual(peer["namespaceSelector"]["matchLabels"]["kubernetes.io/metadata.name"], "storage-test")
+        consumers = yaml.safe_load((CHART.parent / "shared/catalog.yaml").read_text())
+        expected = {"shared-" + name for name, spec in consumers.items() if "base-static" in spec.get("dependencies", {})}
+        self.assertEqual(set(peer["podSelector"]["matchExpressions"][0]["values"]), expected)
+        for selector in ("static://managed", "static://managed/shared-ai"):
+            values["shared"]["storagePrefixes"] = [selector]
+            invalid = render("dev-base", values)
+            self.assertNotEqual(invalid.returncode, 0)
+            self.assertIn("shared.storagePrefixes", invalid.stderr)
 
     def test_subscription_clients_and_cross_namespace_policy(self):
         # 接入点、调用清单、网络授权和实际渲染必须一致，不能把订阅反向加入启动等待图。

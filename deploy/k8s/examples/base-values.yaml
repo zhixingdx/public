@@ -89,7 +89,8 @@ services:
         auditProducer:
           unscopedTenant: '1000'
     enabled: true
-  rag:
+  knowledge:
+    sharedClients: [shared-ai, shared-studio]
     config:
       extra:
         auditProducer:
@@ -151,6 +152,8 @@ shared:
   auditProject: example-dev
   mysql: mysql.example.internal:3306
   objectStore:
+    dir: tenants
+    publicDir: public
     region: example-region
     endpoint: https://s3.example.internal
     bucket: dev-example-com

@@ -9,8 +9,9 @@ package iam
 import (
 	context "context"
 	http "github.com/go-kratos/kratos/v3/transport/http"
-	v1 "github.com/zhixingdx/public/api/apicommon/v1"
-	v11 "github.com/zhixingdx/public/api/base/tenant/v1"
+	v11 "github.com/zhixingdx/public/api/apicommon/v1"
+	v1 "github.com/zhixingdx/public/api/base/static/v1"
+	v12 "github.com/zhixingdx/public/api/base/tenant/v1"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
 )
 
@@ -42,36 +43,37 @@ const OperationBaseIamManagePlusSyncRBACFromCloud = "/api.base.iam.BaseIamManage
 const OperationBaseIamManagePlusUpdateTenantModules = "/api.base.iam.BaseIamManagePlus/UpdateTenantModules"
 const OperationBaseIamManagePlusUpdateTenantRoleStaff = "/api.base.iam.BaseIamManagePlus/UpdateTenantRoleStaff"
 const OperationBaseIamManagePlusUpdateTenantStaffRole = "/api.base.iam.BaseIamManagePlus/UpdateTenantStaffRole"
+const OperationBaseIamManagePlusUploadCredential = "/api.base.iam.BaseIamManagePlus/UploadCredential"
 
 type BaseIamManagePlusHTTPServer interface {
 	// AddPoliciesOperations 新增策略操作项
-	AddPoliciesOperations(context.Context, *PoliciesOperationsRequest) (*v1.Bool, error)
+	AddPoliciesOperations(context.Context, *PoliciesOperationsRequest) (*v11.Bool, error)
 	// AddRolePolicies 给角色添加策略
-	AddRolePolicies(context.Context, *RolePoliciesRequest) (*v1.Bool, error)
+	AddRolePolicies(context.Context, *RolePoliciesRequest) (*v11.Bool, error)
 	// AddTenantRoleStaff 添加租户角色的员工
-	AddTenantRoleStaff(context.Context, *TenantRoleStaffRequest) (*v1.Bool, error)
+	AddTenantRoleStaff(context.Context, *TenantRoleStaffRequest) (*v11.Bool, error)
 	// AssignTenantAdmin 平台员工为已有租户按手机号匹配或建立员工，并授予管理员角色。
 	AssignTenantAdmin(context.Context, *AssignTenantAdminRequest) (*AssignedTenantAdmin, error)
 	// BatchUpsertOperationByName 按 name 批量 upsert 操作项（无相同 name 则新增，有则更新）
 	BatchUpsertOperationByName(context.Context, *BatchUpsertOperationByNameRequest) (*OperationMultiReply, error)
 	// DelPoliciesOperations 删除策略操作项
-	DelPoliciesOperations(context.Context, *PoliciesOperationsRequest) (*v1.Bool, error)
+	DelPoliciesOperations(context.Context, *PoliciesOperationsRequest) (*v11.Bool, error)
 	// DelRolePolicies 给角色删除策略
-	DelRolePolicies(context.Context, *RolePoliciesRequest) (*v1.Bool, error)
+	DelRolePolicies(context.Context, *RolePoliciesRequest) (*v11.Bool, error)
 	// DelTenantRoleStaff 删除租户角色的员工
-	DelTenantRoleStaff(context.Context, *TenantRoleStaffRequest) (*v1.Bool, error)
+	DelTenantRoleStaff(context.Context, *TenantRoleStaffRequest) (*v11.Bool, error)
 	// GetModules 获取功能模块数据（租户用）
 	GetModules(context.Context, *emptypb.Empty) (*RoleMultiReply, error)
 	// GetPoliciesOperations 获取策略的操作项
-	GetPoliciesOperations(context.Context, *v1.Str) (*v1.StrArray, error)
+	GetPoliciesOperations(context.Context, *v11.Str) (*v11.StrArray, error)
 	// GetRoleOperations 获取角色的操作项
-	GetRoleOperations(context.Context, *v1.Str) (*v1.StrArray, error)
+	GetRoleOperations(context.Context, *v11.Str) (*v11.StrArray, error)
 	// GetRolePolicies 获取角色策略
-	GetRolePolicies(context.Context, *v1.Str) (*v1.StrArray, error)
+	GetRolePolicies(context.Context, *v11.Str) (*v11.StrArray, error)
 	// GetStaffProfileBackfill 查询当前 Realm 最近一次员工资料补全的进度与分类计数。
 	GetStaffProfileBackfill(context.Context, *emptypb.Empty) (*StaffProfileBackfillReply, error)
 	// GetTenantModules 获取租户的功能模块
-	GetTenantModules(context.Context, *v11.OneTenantRequest) (*v1.StrArray, error)
+	GetTenantModules(context.Context, *v12.OneTenantRequest) (*v11.StrArray, error)
 	// GetTenantRoleStaffs 获取租户角色的员工
 	GetTenantRoleStaffs(context.Context, *TenantRoleRequest) (*StaffPortalMultiReply, error)
 	// GetTenantRoleTree 获取租户的角色树
@@ -83,15 +85,18 @@ type BaseIamManagePlusHTTPServer interface {
 	// SyncRBACFromCloud 从云端同步 RBAC 种子数据（operations → policies → casbin p 策略）
 	SyncRBACFromCloud(context.Context, *emptypb.Empty) (*SyncRBACReply, error)
 	// UpdateTenantModules 更新租户的功能模块
-	UpdateTenantModules(context.Context, *UpdateTenantModuleRequest) (*v1.Bool, error)
+	UpdateTenantModules(context.Context, *UpdateTenantModuleRequest) (*v11.Bool, error)
 	// UpdateTenantRoleStaff 更新租户角色的员工
-	UpdateTenantRoleStaff(context.Context, *TenantRoleStaffRequest) (*v1.Bool, error)
+	UpdateTenantRoleStaff(context.Context, *TenantRoleStaffRequest) (*v11.Bool, error)
 	// UpdateTenantStaffRole 更新租户员工的角色
-	UpdateTenantStaffRole(context.Context, *UpdateTenantStaffRoleRequest) (*v1.Bool, error)
+	UpdateTenantStaffRole(context.Context, *UpdateTenantStaffRoleRequest) (*v11.Bool, error)
+	// UploadCredential 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+	UploadCredential(context.Context, *v1.ScopedUploadCredentialRequest) (*v1.GetUploadCredentialReply, error)
 }
 
 func RegisterBaseIamManagePlusHTTPServer(s *http.Server, srv BaseIamManagePlusHTTPServer) {
 	r := s.Route("/")
+	r.Handle("POST", "/api/base/iam/manage/uploadCredential", _BaseIamManagePlus_UploadCredential0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/tenant/admin/assign", _BaseIamManagePlus_AssignTenantAdmin0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/iam/manage/policies/operations", _BaseIamManagePlus_GetPoliciesOperations0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/iam/manage/policies/operations/add", _BaseIamManagePlus_AddPoliciesOperations0_HTTP_Handler(srv))
@@ -116,6 +121,25 @@ func RegisterBaseIamManagePlusHTTPServer(s *http.Server, srv BaseIamManagePlusHT
 	r.Handle("GET", "/api/base/iam/manage/staff/profileBackfill", _BaseIamManagePlus_GetStaffProfileBackfill0_HTTP_Handler(srv))
 }
 
+func _BaseIamManagePlus_UploadCredential0_HTTP_Handler(srv BaseIamManagePlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in v1.ScopedUploadCredentialRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseIamManagePlusUploadCredential)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.UploadCredential(ctx, req.(*v1.ScopedUploadCredentialRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.GetUploadCredentialReply)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _BaseIamManagePlus_AssignTenantAdmin0_HTTP_Handler(srv BaseIamManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in AssignTenantAdminRequest
@@ -137,19 +161,19 @@ func _BaseIamManagePlus_AssignTenantAdmin0_HTTP_Handler(srv BaseIamManagePlusHTT
 
 func _BaseIamManagePlus_GetPoliciesOperations0_HTTP_Handler(srv BaseIamManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in v1.Str
+		var in v11.Str
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBaseIamManagePlusGetPoliciesOperations)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetPoliciesOperations(ctx, req.(*v1.Str))
+			return srv.GetPoliciesOperations(ctx, req.(*v11.Str))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.StrArray)
+		reply := out.(*v11.StrArray)
 		return ctx.Result(200, reply)
 	}
 }
@@ -168,7 +192,7 @@ func _BaseIamManagePlus_AddPoliciesOperations0_HTTP_Handler(srv BaseIamManagePlu
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.Bool)
+		reply := out.(*v11.Bool)
 		return ctx.Result(200, reply)
 	}
 }
@@ -187,26 +211,26 @@ func _BaseIamManagePlus_DelPoliciesOperations0_HTTP_Handler(srv BaseIamManagePlu
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.Bool)
+		reply := out.(*v11.Bool)
 		return ctx.Result(200, reply)
 	}
 }
 
 func _BaseIamManagePlus_GetRolePolicies1_HTTP_Handler(srv BaseIamManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in v1.Str
+		var in v11.Str
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBaseIamManagePlusGetRolePolicies)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetRolePolicies(ctx, req.(*v1.Str))
+			return srv.GetRolePolicies(ctx, req.(*v11.Str))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.StrArray)
+		reply := out.(*v11.StrArray)
 		return ctx.Result(200, reply)
 	}
 }
@@ -225,7 +249,7 @@ func _BaseIamManagePlus_AddRolePolicies0_HTTP_Handler(srv BaseIamManagePlusHTTPS
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.Bool)
+		reply := out.(*v11.Bool)
 		return ctx.Result(200, reply)
 	}
 }
@@ -244,26 +268,26 @@ func _BaseIamManagePlus_DelRolePolicies0_HTTP_Handler(srv BaseIamManagePlusHTTPS
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.Bool)
+		reply := out.(*v11.Bool)
 		return ctx.Result(200, reply)
 	}
 }
 
 func _BaseIamManagePlus_GetRoleOperations0_HTTP_Handler(srv BaseIamManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in v1.Str
+		var in v11.Str
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBaseIamManagePlusGetRoleOperations)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetRoleOperations(ctx, req.(*v1.Str))
+			return srv.GetRoleOperations(ctx, req.(*v11.Str))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.StrArray)
+		reply := out.(*v11.StrArray)
 		return ctx.Result(200, reply)
 	}
 }
@@ -320,7 +344,7 @@ func _BaseIamManagePlus_UpdateTenantStaffRole0_HTTP_Handler(srv BaseIamManagePlu
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.Bool)
+		reply := out.(*v11.Bool)
 		return ctx.Result(200, reply)
 	}
 }
@@ -358,7 +382,7 @@ func _BaseIamManagePlus_UpdateTenantRoleStaff0_HTTP_Handler(srv BaseIamManagePlu
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.Bool)
+		reply := out.(*v11.Bool)
 		return ctx.Result(200, reply)
 	}
 }
@@ -377,7 +401,7 @@ func _BaseIamManagePlus_DelTenantRoleStaff0_HTTP_Handler(srv BaseIamManagePlusHT
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.Bool)
+		reply := out.(*v11.Bool)
 		return ctx.Result(200, reply)
 	}
 }
@@ -396,7 +420,7 @@ func _BaseIamManagePlus_AddTenantRoleStaff0_HTTP_Handler(srv BaseIamManagePlusHT
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.Bool)
+		reply := out.(*v11.Bool)
 		return ctx.Result(200, reply)
 	}
 }
@@ -422,19 +446,19 @@ func _BaseIamManagePlus_GetModules0_HTTP_Handler(srv BaseIamManagePlusHTTPServer
 
 func _BaseIamManagePlus_GetTenantModules0_HTTP_Handler(srv BaseIamManagePlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in v11.OneTenantRequest
+		var in v12.OneTenantRequest
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBaseIamManagePlusGetTenantModules)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetTenantModules(ctx, req.(*v11.OneTenantRequest))
+			return srv.GetTenantModules(ctx, req.(*v12.OneTenantRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.StrArray)
+		reply := out.(*v11.StrArray)
 		return ctx.Result(200, reply)
 	}
 }
@@ -453,7 +477,7 @@ func _BaseIamManagePlus_UpdateTenantModules0_HTTP_Handler(srv BaseIamManagePlusH
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.Bool)
+		reply := out.(*v11.Bool)
 		return ctx.Result(200, reply)
 	}
 }
@@ -536,33 +560,33 @@ func _BaseIamManagePlus_GetStaffProfileBackfill0_HTTP_Handler(srv BaseIamManageP
 
 type BaseIamManagePlusHTTPClient interface {
 	// AddPoliciesOperations 新增策略操作项
-	AddPoliciesOperations(ctx context.Context, req *PoliciesOperationsRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	AddPoliciesOperations(ctx context.Context, req *PoliciesOperationsRequest, opts ...http.CallOption) (rsp *v11.Bool, err error)
 	// AddRolePolicies 给角色添加策略
-	AddRolePolicies(ctx context.Context, req *RolePoliciesRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	AddRolePolicies(ctx context.Context, req *RolePoliciesRequest, opts ...http.CallOption) (rsp *v11.Bool, err error)
 	// AddTenantRoleStaff 添加租户角色的员工
-	AddTenantRoleStaff(ctx context.Context, req *TenantRoleStaffRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	AddTenantRoleStaff(ctx context.Context, req *TenantRoleStaffRequest, opts ...http.CallOption) (rsp *v11.Bool, err error)
 	// AssignTenantAdmin 平台员工为已有租户按手机号匹配或建立员工，并授予管理员角色。
 	AssignTenantAdmin(ctx context.Context, req *AssignTenantAdminRequest, opts ...http.CallOption) (rsp *AssignedTenantAdmin, err error)
 	// BatchUpsertOperationByName 按 name 批量 upsert 操作项（无相同 name 则新增，有则更新）
 	BatchUpsertOperationByName(ctx context.Context, req *BatchUpsertOperationByNameRequest, opts ...http.CallOption) (rsp *OperationMultiReply, err error)
 	// DelPoliciesOperations 删除策略操作项
-	DelPoliciesOperations(ctx context.Context, req *PoliciesOperationsRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	DelPoliciesOperations(ctx context.Context, req *PoliciesOperationsRequest, opts ...http.CallOption) (rsp *v11.Bool, err error)
 	// DelRolePolicies 给角色删除策略
-	DelRolePolicies(ctx context.Context, req *RolePoliciesRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	DelRolePolicies(ctx context.Context, req *RolePoliciesRequest, opts ...http.CallOption) (rsp *v11.Bool, err error)
 	// DelTenantRoleStaff 删除租户角色的员工
-	DelTenantRoleStaff(ctx context.Context, req *TenantRoleStaffRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	DelTenantRoleStaff(ctx context.Context, req *TenantRoleStaffRequest, opts ...http.CallOption) (rsp *v11.Bool, err error)
 	// GetModules 获取功能模块数据（租户用）
 	GetModules(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *RoleMultiReply, err error)
 	// GetPoliciesOperations 获取策略的操作项
-	GetPoliciesOperations(ctx context.Context, req *v1.Str, opts ...http.CallOption) (rsp *v1.StrArray, err error)
+	GetPoliciesOperations(ctx context.Context, req *v11.Str, opts ...http.CallOption) (rsp *v11.StrArray, err error)
 	// GetRoleOperations 获取角色的操作项
-	GetRoleOperations(ctx context.Context, req *v1.Str, opts ...http.CallOption) (rsp *v1.StrArray, err error)
+	GetRoleOperations(ctx context.Context, req *v11.Str, opts ...http.CallOption) (rsp *v11.StrArray, err error)
 	// GetRolePolicies 获取角色策略
-	GetRolePolicies(ctx context.Context, req *v1.Str, opts ...http.CallOption) (rsp *v1.StrArray, err error)
+	GetRolePolicies(ctx context.Context, req *v11.Str, opts ...http.CallOption) (rsp *v11.StrArray, err error)
 	// GetStaffProfileBackfill 查询当前 Realm 最近一次员工资料补全的进度与分类计数。
 	GetStaffProfileBackfill(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *StaffProfileBackfillReply, err error)
 	// GetTenantModules 获取租户的功能模块
-	GetTenantModules(ctx context.Context, req *v11.OneTenantRequest, opts ...http.CallOption) (rsp *v1.StrArray, err error)
+	GetTenantModules(ctx context.Context, req *v12.OneTenantRequest, opts ...http.CallOption) (rsp *v11.StrArray, err error)
 	// GetTenantRoleStaffs 获取租户角色的员工
 	GetTenantRoleStaffs(ctx context.Context, req *TenantRoleRequest, opts ...http.CallOption) (rsp *StaffPortalMultiReply, err error)
 	// GetTenantRoleTree 获取租户的角色树
@@ -574,11 +598,13 @@ type BaseIamManagePlusHTTPClient interface {
 	// SyncRBACFromCloud 从云端同步 RBAC 种子数据（operations → policies → casbin p 策略）
 	SyncRBACFromCloud(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *SyncRBACReply, err error)
 	// UpdateTenantModules 更新租户的功能模块
-	UpdateTenantModules(ctx context.Context, req *UpdateTenantModuleRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	UpdateTenantModules(ctx context.Context, req *UpdateTenantModuleRequest, opts ...http.CallOption) (rsp *v11.Bool, err error)
 	// UpdateTenantRoleStaff 更新租户角色的员工
-	UpdateTenantRoleStaff(ctx context.Context, req *TenantRoleStaffRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	UpdateTenantRoleStaff(ctx context.Context, req *TenantRoleStaffRequest, opts ...http.CallOption) (rsp *v11.Bool, err error)
 	// UpdateTenantStaffRole 更新租户员工的角色
-	UpdateTenantStaffRole(ctx context.Context, req *UpdateTenantStaffRoleRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	UpdateTenantStaffRole(ctx context.Context, req *UpdateTenantStaffRoleRequest, opts ...http.CallOption) (rsp *v11.Bool, err error)
+	// UploadCredential 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+	UploadCredential(ctx context.Context, req *v1.ScopedUploadCredentialRequest, opts ...http.CallOption) (rsp *v1.GetUploadCredentialReply, err error)
 }
 
 type BaseIamManagePlusHTTPClientImpl struct {
@@ -590,8 +616,8 @@ func NewBaseIamManagePlusHTTPClient(client *http.Client) BaseIamManagePlusHTTPCl
 }
 
 // AddPoliciesOperations 新增策略操作项
-func (c *BaseIamManagePlusHTTPClientImpl) AddPoliciesOperations(ctx context.Context, in *PoliciesOperationsRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
+func (c *BaseIamManagePlusHTTPClientImpl) AddPoliciesOperations(ctx context.Context, in *PoliciesOperationsRequest, opts ...http.CallOption) (*v11.Bool, error) {
+	var out v11.Bool
 	pattern := "/api/base/iam/manage/policies/operations/add"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
@@ -608,8 +634,8 @@ func (c *BaseIamManagePlusHTTPClientImpl) AddPoliciesOperations(ctx context.Cont
 }
 
 // AddRolePolicies 给角色添加策略
-func (c *BaseIamManagePlusHTTPClientImpl) AddRolePolicies(ctx context.Context, in *RolePoliciesRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
+func (c *BaseIamManagePlusHTTPClientImpl) AddRolePolicies(ctx context.Context, in *RolePoliciesRequest, opts ...http.CallOption) (*v11.Bool, error) {
+	var out v11.Bool
 	pattern := "/api/base/iam/manage/role/policies/add"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
@@ -626,8 +652,8 @@ func (c *BaseIamManagePlusHTTPClientImpl) AddRolePolicies(ctx context.Context, i
 }
 
 // AddTenantRoleStaff 添加租户角色的员工
-func (c *BaseIamManagePlusHTTPClientImpl) AddTenantRoleStaff(ctx context.Context, in *TenantRoleStaffRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
+func (c *BaseIamManagePlusHTTPClientImpl) AddTenantRoleStaff(ctx context.Context, in *TenantRoleStaffRequest, opts ...http.CallOption) (*v11.Bool, error) {
+	var out v11.Bool
 	pattern := "/api/base/iam/manage/tenant/role/staff/add"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
@@ -680,8 +706,8 @@ func (c *BaseIamManagePlusHTTPClientImpl) BatchUpsertOperationByName(ctx context
 }
 
 // DelPoliciesOperations 删除策略操作项
-func (c *BaseIamManagePlusHTTPClientImpl) DelPoliciesOperations(ctx context.Context, in *PoliciesOperationsRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
+func (c *BaseIamManagePlusHTTPClientImpl) DelPoliciesOperations(ctx context.Context, in *PoliciesOperationsRequest, opts ...http.CallOption) (*v11.Bool, error) {
+	var out v11.Bool
 	pattern := "/api/base/iam/manage/policies/operations/del"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
@@ -698,8 +724,8 @@ func (c *BaseIamManagePlusHTTPClientImpl) DelPoliciesOperations(ctx context.Cont
 }
 
 // DelRolePolicies 给角色删除策略
-func (c *BaseIamManagePlusHTTPClientImpl) DelRolePolicies(ctx context.Context, in *RolePoliciesRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
+func (c *BaseIamManagePlusHTTPClientImpl) DelRolePolicies(ctx context.Context, in *RolePoliciesRequest, opts ...http.CallOption) (*v11.Bool, error) {
+	var out v11.Bool
 	pattern := "/api/base/iam/manage/role/policies/del"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
@@ -716,8 +742,8 @@ func (c *BaseIamManagePlusHTTPClientImpl) DelRolePolicies(ctx context.Context, i
 }
 
 // DelTenantRoleStaff 删除租户角色的员工
-func (c *BaseIamManagePlusHTTPClientImpl) DelTenantRoleStaff(ctx context.Context, in *TenantRoleStaffRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
+func (c *BaseIamManagePlusHTTPClientImpl) DelTenantRoleStaff(ctx context.Context, in *TenantRoleStaffRequest, opts ...http.CallOption) (*v11.Bool, error) {
+	var out v11.Bool
 	pattern := "/api/base/iam/manage/tenant/role/staff/del"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
@@ -751,8 +777,8 @@ func (c *BaseIamManagePlusHTTPClientImpl) GetModules(ctx context.Context, in *em
 }
 
 // GetPoliciesOperations 获取策略的操作项
-func (c *BaseIamManagePlusHTTPClientImpl) GetPoliciesOperations(ctx context.Context, in *v1.Str, opts ...http.CallOption) (*v1.StrArray, error) {
-	var out v1.StrArray
+func (c *BaseIamManagePlusHTTPClientImpl) GetPoliciesOperations(ctx context.Context, in *v11.Str, opts ...http.CallOption) (*v11.StrArray, error) {
+	var out v11.StrArray
 	pattern := "/api/base/iam/manage/policies/operations"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
@@ -768,8 +794,8 @@ func (c *BaseIamManagePlusHTTPClientImpl) GetPoliciesOperations(ctx context.Cont
 }
 
 // GetRoleOperations 获取角色的操作项
-func (c *BaseIamManagePlusHTTPClientImpl) GetRoleOperations(ctx context.Context, in *v1.Str, opts ...http.CallOption) (*v1.StrArray, error) {
-	var out v1.StrArray
+func (c *BaseIamManagePlusHTTPClientImpl) GetRoleOperations(ctx context.Context, in *v11.Str, opts ...http.CallOption) (*v11.StrArray, error) {
+	var out v11.StrArray
 	pattern := "/api/base/iam/manage/role/operations"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
@@ -785,8 +811,8 @@ func (c *BaseIamManagePlusHTTPClientImpl) GetRoleOperations(ctx context.Context,
 }
 
 // GetRolePolicies 获取角色策略
-func (c *BaseIamManagePlusHTTPClientImpl) GetRolePolicies(ctx context.Context, in *v1.Str, opts ...http.CallOption) (*v1.StrArray, error) {
-	var out v1.StrArray
+func (c *BaseIamManagePlusHTTPClientImpl) GetRolePolicies(ctx context.Context, in *v11.Str, opts ...http.CallOption) (*v11.StrArray, error) {
+	var out v11.StrArray
 	pattern := "/api/base/iam/manage/role/policies"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
@@ -819,8 +845,8 @@ func (c *BaseIamManagePlusHTTPClientImpl) GetStaffProfileBackfill(ctx context.Co
 }
 
 // GetTenantModules 获取租户的功能模块
-func (c *BaseIamManagePlusHTTPClientImpl) GetTenantModules(ctx context.Context, in *v11.OneTenantRequest, opts ...http.CallOption) (*v1.StrArray, error) {
-	var out v1.StrArray
+func (c *BaseIamManagePlusHTTPClientImpl) GetTenantModules(ctx context.Context, in *v12.OneTenantRequest, opts ...http.CallOption) (*v11.StrArray, error) {
+	var out v11.StrArray
 	pattern := "/api/base/iam/manage/tenant/modules"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
@@ -923,8 +949,8 @@ func (c *BaseIamManagePlusHTTPClientImpl) SyncRBACFromCloud(ctx context.Context,
 }
 
 // UpdateTenantModules 更新租户的功能模块
-func (c *BaseIamManagePlusHTTPClientImpl) UpdateTenantModules(ctx context.Context, in *UpdateTenantModuleRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
+func (c *BaseIamManagePlusHTTPClientImpl) UpdateTenantModules(ctx context.Context, in *UpdateTenantModuleRequest, opts ...http.CallOption) (*v11.Bool, error) {
+	var out v11.Bool
 	pattern := "/api/base/iam/manage/tenant/modules/update"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
@@ -941,8 +967,8 @@ func (c *BaseIamManagePlusHTTPClientImpl) UpdateTenantModules(ctx context.Contex
 }
 
 // UpdateTenantRoleStaff 更新租户角色的员工
-func (c *BaseIamManagePlusHTTPClientImpl) UpdateTenantRoleStaff(ctx context.Context, in *TenantRoleStaffRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
+func (c *BaseIamManagePlusHTTPClientImpl) UpdateTenantRoleStaff(ctx context.Context, in *TenantRoleStaffRequest, opts ...http.CallOption) (*v11.Bool, error) {
+	var out v11.Bool
 	pattern := "/api/base/iam/manage/tenant/role/staff/update"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
@@ -959,14 +985,32 @@ func (c *BaseIamManagePlusHTTPClientImpl) UpdateTenantRoleStaff(ctx context.Cont
 }
 
 // UpdateTenantStaffRole 更新租户员工的角色
-func (c *BaseIamManagePlusHTTPClientImpl) UpdateTenantStaffRole(ctx context.Context, in *UpdateTenantStaffRoleRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
+func (c *BaseIamManagePlusHTTPClientImpl) UpdateTenantStaffRole(ctx context.Context, in *UpdateTenantStaffRoleRequest, opts ...http.CallOption) (*v11.Bool, error) {
+	var out v11.Bool
 	pattern := "/api/base/iam/manage/tenant/staff/role/update"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseIamManagePlusUpdateTenantStaffRole),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// UploadCredential 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+func (c *BaseIamManagePlusHTTPClientImpl) UploadCredential(ctx context.Context, in *v1.ScopedUploadCredentialRequest, opts ...http.CallOption) (*v1.GetUploadCredentialReply, error) {
+	var out v1.GetUploadCredentialReply
+	pattern := "/api/base/iam/manage/uploadCredential"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseIamManagePlusUploadCredential),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

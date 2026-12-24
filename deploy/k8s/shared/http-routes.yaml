@@ -209,31 +209,8 @@ ai:
       - digitalHuman/restore
       - digitalHuman/visibility
       - discoverApplications
-      - doc/del
-      - doc/detail
-      - doc/disable
-      - doc/enable
-      - doc/list
       - library/accessible
-      - library/add
-      - library/del
-      - library/detail
-      - library/disable
-      - library/doc/retryIndex
-      - library/doc/upsert
-      - library/edit
-      - library/enable
-      - library/list
-      - library/restore
       - library/retrieve
-      - libraryCategory/add
-      - libraryCategory/all
-      - libraryCategory/del
-      - libraryCategory/detail
-      - libraryCategory/disable
-      - libraryCategory/edit
-      - libraryCategory/enable
-      - libraryCategory/list
       - listAgents
       - listAvailableConfigs
       - listConfigShares
@@ -241,14 +218,6 @@ ai:
       - listProviders
       - message/my/feedback
       - message/my/list
-      - metadataSchema/add
-      - metadataSchema/all
-      - metadataSchema/del
-      - metadataSchema/detail
-      - metadataSchema/disable
-      - metadataSchema/edit
-      - metadataSchema/enable
-      - metadataSchema/list
       - model/activateVersion
       - model/add
       - model/addDraft
@@ -320,6 +289,7 @@ ai:
       - speechConfig/list
       - speechConfig/restore
       - speechConfig/test
+      - uploadCredential
       - usage/summary
       - voiceTone/accessible
       - voiceTone/add
@@ -1338,6 +1308,7 @@ operations:
       - dataSchema/publishDraft
       - dataSchema/query
       - dataSchema/queryOne
+      - forms/my/uploadCredential
       - opportunity/accessible/detail
       - opportunity/accessible/list
       - opportunity/close
@@ -1420,6 +1391,7 @@ operations:
       - collectionSubmission/my/detail
       - collectionSubmission/my/edit
       - collectionSubmission/my/list
+      - forms/my/uploadCredential
       - opportunity/accessible/detail
       - opportunity/accessible/list
 approval:

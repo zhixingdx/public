@@ -440,3 +440,15 @@ message PurchaseReceipt {
   string revocationState = 11;
   int64 stopAt = 12;
 }
+
+// 仅供 base-static 核对受益单位的平台存储容量，租户由服务元数据提供。
+message StorageCapacityRequest {
+  string project = 1 [(buf.validate.field).string = {min_len:1, max_len:128}];
+}
+
+message StorageCapacityReply {
+  string tenantID = 1;
+  // FINITE、UNLIMITED 或 MISSING。无权益和明确的零额度须区分。
+  string mode = 2;
+  int64 limitBytes = 3;
+}

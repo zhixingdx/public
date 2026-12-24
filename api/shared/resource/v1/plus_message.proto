@@ -126,6 +126,9 @@ message StartUploadRequest {
     max_len: 191
   }];
   string folderID = 2 [(buf.validate.field).string.max_bytes = 15];
+  string type = 3 [(buf.validate.field).string = {min_len: 1 max_len: 127}];
+  // 本次直传的精确字节数，服务端签发时固定。
+  int64 sizeBytes = 4 [(buf.validate.field).int64.gt = 0];
 }
 message UploadPermit {
   string ticketID = 1;

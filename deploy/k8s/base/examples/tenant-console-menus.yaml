@@ -18,7 +18,7 @@ services:
               - {name: base-static-usage, level: menu, service: base-static, title: 存储服务, parent_id: app-console, root_id: app-console, path: /system/storage/usage, sort: 75, switch: true}
               - {name: base-wechat-miniprograms, level: menu, service: base-wechat, title: 接入服务, parent_id: app-console, root_id: app-console, path: /system/wechat/miniprograms, sort: 80, switch: true}
               - {name: base-ontology-catalog, level: menu, service: base-ontology, title: 本体管理, parent_id: app-console, root_id: app-console, path: /system/ontology/catalog, sort: 90, switch: true}
-              - {name: base-rag-catalog, level: menu, service: base-rag, title: 检索配置, parent_id: app-console, root_id: app-console, path: /system/rag/catalog, sort: 100, switch: true}
+              - {name: base-knowledge, level: menu, service: base-knowledge, title: 知识库管理, parent_id: app-console, root_id: app-console, path: /system/knowledge/libraries, sort: 100, switch: true}
               - {name: base-iam-third-auth-provider, level: menu, service: base-iam, title: 员工登录, parent_id: app-console, root_id: app-console, path: /system/third-auth-provider, sort: 106, switch: true}
               - {name: base-tenant-site, level: menu, service: base-tenant, title: 站点配置, parent_id: app-console, root_id: app-console, path: /system/site, sort: 105, switch: true}
               # 先发布对目标租户可见的统计模板，再填写 extra.statTemplateCode 并启用此菜单。
@@ -28,6 +28,7 @@ services:
               - {name: shared-trade, level: menu, service: shared-trade, title: 销售订单, parent_id: app-console, root_id: app-console, path: /admin/trade, sort: 304, switch: true}
               - {name: trade-finance, level: menu, service: shared-payment, title: 交易财务, parent_id: app-console, root_id: app-console, path: /admin/trade-finance, sort: 305, switch: true}
               - {id: app-workspace, name: app-workspace, level: app, service: base-iam, title: 员工工作台, root_id: app-workspace, switch: true}
+              - {name: workspace-knowledge, level: menu, service: base-knowledge, title: 知识检索, parent_id: app-workspace, root_id: app-workspace, path: /workspace/knowledge, sort: 80, switch: true}
               - {id: app-personal, name: app-personal, level: app, service: base-iam, title: 个人菜单, root_id: app-personal, switch: true}
               - {name: base-user-account, level: menu, service: base-user, title: 账号安全, parent_id: app-personal, root_id: app-personal, path: /workspace/account, sort: 10, switch: true}
               - {name: personal-approval, level: menu, service: shared-approval, title: 审批中心, parent_id: app-personal, root_id: app-personal, path: /workspace/audit, sort: 15, switch: true}

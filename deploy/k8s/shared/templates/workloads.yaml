@@ -68,6 +68,15 @@
 {{- $_ := set $data "search" (dict "addr" $.Values.search.address "prefix" (printf "%s_" $.Release.Namespace)) }}
 {{- $_ := set $cfg "data" $data }}
 {{- end }}
+{{- if has $key (list "member" "content" "operations" "studio" "ai" "assessment") }}
+{{- $data := $cfg.data | default dict }}
+{{- range $.Values.storagePrefixes }}
+{{- if hasPrefix "static://" (lower (trim .)) }}{{ fail "storagePrefixes 只接受受信域名或 URL 前缀，受管路径由服务自动注入" }}{{ end }}
+{{- end }}
+{{- $prefixes := concat (list (printf "static://managed/%s" $name)) ($.Values.storagePrefixes | default list) }}
+{{- $_ := set $data "objectStore" (dict "mode" "static" "service" $name "s3Presign" (dict "confirmTemporary" true "matchPrefixes" $prefixes)) }}
+{{- $_ := set $cfg "data" $data }}
+{{- end }}
 {{- with $.Values.otlp }}
 {{- $_ := set $cfg "trace" (dict "service" $name "env" $.Release.Namespace "insecure" false "endpoint" . "samplingRate" 0.1) }}
 {{- $_ := set $cfg "logger" (dict "provider" "otel" "alsoStd" true "insecure" false "endpoint" .) }}
@@ -78,6 +87,15 @@
 {{- $_ := set $services "base-subscription" (default (printf "base-subscription.%s.svc.%s:10011" $base $.Values.clusterDomain) $.Values.subscriptionAddress) }}
 {{- end }}
 {{- $merged := mustMergeOverwrite $cfg (deepCopy ($item.config | default dict)) }}
+{{- if has $key (list "ai" "studio") }}
+{{- $extra := $merged.extra | default dict }}
+{{- $tls := dict "certFile" "/run/service-secret/knowledge.crt" "keyFile" "/run/service-secret/knowledge.key" "caFile" "/run/service-secret/knowledge-ca.crt" "serverName" "base-knowledge" }}
+{{- $_ := set $extra "knowledgeTLS" $tls }}
+{{- $_ := set $merged "extra" $extra }}
+{{- if eq $key "studio" }}
+{{- $_ := set $merged.server "grpc" (dict "mtls" (dict "certFile" $tls.certFile "keyFile" $tls.keyFile "clientCAFile" $tls.caFile)) }}
+{{- end }}
+{{- end }}
 {{- $_ := set $merged "project" (default (printf "oipivot-%s" $env) $.Values.project) }}
 {{- if eq $key "frontend" }}
 {{- $suffix := get ($merged.extra | default dict) "siteDomainSuffix" }}
@@ -178,6 +196,34 @@ spec:
       volumes:
         - {name: config, configMap: {name: {{ $name }}-config}}
         - {name: credentials, secret: {secretName: {{ default (printf "%s-runtime" $name) $item.existingSecret }}}}
+{{- if eq $key "ai" }}
+{{- /* 只限制入站。探针由节点发起，OTLP 由服务推送。网关与内部调用方不共享端口。 */}}
+{{- $gatewayPods := dig "podLabels" (dict "app.kubernetes.io/name" "apisix" "app.kubernetes.io/instance" "gateway") $.Values.gateway }}
+{{- if or (not (kindIs "map" $gatewayPods)) (empty $gatewayPods) }}{{ fail "gateway.podLabels 必须是非空的网关 Pod 标签映射" }}{{ end }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: {name: shared-ai-ingress}
+spec:
+  podSelector: {matchLabels: {{ $labels | toJson }}}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: {{ required "请设置 gateway.namespace" $.Values.gateway.namespace | quote }}}
+          podSelector:
+            matchLabels: {{ $gatewayPods | toJson }}
+      ports:
+        - {protocol: TCP, port: {{ $spec.ports.manage }}}
+        - {protocol: TCP, port: {{ $spec.ports.portal }}}
+    - from:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: {{ $.Release.Namespace | quote }}}
+          podSelector:
+            matchExpressions:
+              - {key: app.kubernetes.io/name, operator: In, values: {{ $spec.grpcClients | toJson }}}
+      ports: [{protocol: TCP, port: {{ $spec.ports.grpc }}}]
+{{- end }}
 {{- if or (eq $key "fulfillment") (and $commerce (has $key (list "catalog" "trade" "payment"))) }}
 ---
 apiVersion: networking.k8s.io/v1

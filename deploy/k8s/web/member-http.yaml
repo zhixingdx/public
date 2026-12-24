@@ -25,7 +25,7 @@ trade: {}
 
 # 这两个服务的统一入口按前缀转发，独立站只允许成员 Web 使用的操作。
 member:
-  paths: [id/create, password/key, login/password, my/logout]
+  paths: [id/create, password/key, login/password, my/logout, my/avatar/uploadCredential, my/identity/edit]
 content:
   get: [article/getCache]
   paths:

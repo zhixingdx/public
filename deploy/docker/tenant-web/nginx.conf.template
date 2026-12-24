@@ -41,7 +41,7 @@ map $uri $resource_tenant {
     ~^/api/business/comment-owner/portal/comments/ $http_x_md_global_tenantid;
     ~^/api/shared/(?:ai|approval|assessment|calendar|catalog|content|elearning|studio|facility|frontend|operations|project|resource|task|trade)/manage/ $http_x_md_global_tenantid;
     ~^/api/shared/(?:ai|payment|content|member|operations)/portal/ $http_x_md_global_tenantid;
-    ~^/api/base/(?:iam/portal/|tenant/portal/(?:tenant|site)/|(?:dataset|stat|static|audit|im|notify|ontology|rag|subscription|wechat)/portal/) $http_x_md_global_tenantid;
+    ~^/api/base/(?:iam/portal/|tenant/portal/(?:(?:tenant|site)/|uploadCredential$)|(?:dataset|stat|static|audit|im|notify|ontology|knowledge|subscription|wechat)/portal/) $http_x_md_global_tenantid;
 }
 # 渠道读取使用部署的站点身份，宿主可显式读取 default 作为回退。
 map $arg_name $profile_realm {
@@ -57,9 +57,9 @@ map $uri $resource_realm {
     ~^/api/base/(?:iam/portal/|tenant/portal/tenant/info$) "${TENANT_WEB_REALM}";
     /api/base/tenant/portal/realm/current $profile_realm;
     # 单位目录只使用部署站点的渠道，不接受浏览器指定查询渠道。
-    ~^/api/base/tenant/portal/(?:site/(?:settings|edit)|tenant/(?:accessible/all|children|partner|my/directParents)|crossTenant/query|coop.*)$ "${TENANT_WEB_REALM}";
+    ~^/api/base/tenant/portal/(?:uploadCredential|site/(?:settings|edit)|tenant/(?:accessible/all|children|partner|my/directParents)|crossTenant/query|coop.*)$ "${TENANT_WEB_REALM}";
     /api/base/stat/portal/statQuery/exec "${TENANT_WEB_REALM}";
-    ~^/api/base/(?:dataset|static|audit|im|notify|ontology|rag|subscription|wechat)/portal/ $http_x_md_global_realm;
+    ~^/api/base/(?:dataset|static|audit|im|notify|ontology|knowledge|subscription|wechat)/portal/ $http_x_md_global_realm;
 }
 map $uri $member_identity {
     default "";
@@ -138,11 +138,11 @@ server {
         set $service base-iam:12006;
         proxy_pass http://$service;
     }
-    location ~ ^/api/base/iam/portal/(?:id/create|password/key|thirdAuthProvider/(?:settings|save)|department/(?:query|all|accessible/query|add|edit|del)|staff/(?:list|public/list|query|all|accessible/query|listRecords|getAllCache|detail|add|batchAdd|edit|enable|disable|policies|role(?:/update)?|createInviteLink|password/reset)|role/(?:mergedTree|policies|staff(?:/add|/del|/update)?)|privateRole/(?:add|edit|del|policies(?:/add|/del)?)|tenant/policies(?:/tree)?)$ {
+    location ~ ^/api/base/iam/portal/(?:getUploadCredential|id/create|password/key|thirdAuthProvider/(?:settings|save)|department/(?:query|all|accessible/query|add|edit|del)|staff/(?:list|public/list|query|all|accessible/query|listRecords|getAllCache|detail|add|batchAdd|edit|enable|disable|policies|role(?:/update)?|createInviteLink|password/reset)|role/(?:mergedTree|policies|staff(?:/add|/del|/update)?)|privateRole/(?:add|edit|del|policies(?:/add|/del)?)|tenant/policies(?:/tree)?)$ {
         set $service base-iam:12006;
         proxy_pass http://$service;
     }
-    location ~ ^/api/base/tenant/portal/(?:site/(?:settings|edit)|realm/current|tenant/(?:info|accessible/all|children|partner|my/directParents)|crossTenant/query)$ {
+    location ~ ^/api/base/tenant/portal/(?:uploadCredential|site/(?:settings|edit)|realm/current|tenant/(?:info|accessible/all|children|partner|my/directParents)|crossTenant/query)$ {
         set $service base-tenant:12017;
         proxy_pass http://$service;
     }
@@ -154,7 +154,7 @@ server {
         set $service base-dataset:12019;
         proxy_pass http://$service;
     }
-    location ~ ^/api/base/static/portal/(?:storage/usage|uploadTask/(?:fromURL|detail|cancel))$ {
+    location ~ ^/api/base/static/portal/(?:getUploadCredential|storage/(?:usage|calibrate|quota/(?:rules|save|delete))|secret/(?:add|edit|del|list|enable|disable)|uploadTask/(?:fromURL|detail|cancel))$ {
         set $service base-static:12004;
         proxy_pass http://$service;
     }
@@ -166,8 +166,71 @@ server {
         set $service base-im:12018;
         proxy_pass http://$service;
     }
-    location = /api/base/rag/portal/knowledgeLibrary/configCatalog {
-        set $service base-rag:12013;
+    location ~ ^/api/base/knowledge/portal/binding/(?:activate|prepare|retire)$ {
+        if ($request_method != POST) { return 404; }
+        set $service base-knowledge:12013;
+        proxy_pass http://$service;
+    }
+    location ~ ^/api/base/knowledge/portal/category/(?:list|remove|save)$ {
+        if ($request_method != POST) { return 404; }
+        set $service base-knowledge:12013;
+        proxy_pass http://$service;
+    }
+    location ~ ^/api/base/knowledge/portal/connection/(?:list|publish|rotate|saveDraft|switch|takeover|transfer)$ {
+        if ($request_method != POST) { return 404; }
+        set $service base-knowledge:12013;
+        proxy_pass http://$service;
+    }
+    # 仅正文草稿与 OKF 导入使用知识服务的 4 MiB 请求体上限。大文件走私有对象直传。
+    location ~ ^/api/base/knowledge/portal/(?:doc/saveDraft|package/import)$ {
+        if ($request_method != POST) { return 404; }
+        client_max_body_size 4m;
+        set $service base-knowledge:12013;
+        proxy_pass http://$service;
+    }
+    location ~ ^/api/base/knowledge/portal/doc/(?:activate|discard|download|draft|list|original|prepare|publish|remove|upload|versions|withdraw)$ {
+        if ($request_method != POST) { return 404; }
+        set $service base-knowledge:12013;
+        proxy_pass http://$service;
+    }
+    location ~ ^/api/base/knowledge/portal/grant/(?:allow|list|revoke)$ {
+        if ($request_method != POST) { return 404; }
+        set $service base-knowledge:12013;
+        proxy_pass http://$service;
+    }
+    location ~ ^/api/base/knowledge/portal/job/(?:cancel|list|retry)$ {
+        if ($request_method != POST) { return 404; }
+        set $service base-knowledge:12013;
+        proxy_pass http://$service;
+    }
+    location ~ ^/api/base/knowledge/portal/library/(?:accessible|activate|audience|disable|enable|list|options|publish|putOnline|remove|restore|saveDraft|settings|takeOffline|takeover|transfer)$ {
+        if ($request_method != POST) { return 404; }
+        set $service base-knowledge:12013;
+        proxy_pass http://$service;
+    }
+    location ~ ^/api/base/knowledge/portal/options/list$ {
+        if ($request_method != POST) { return 404; }
+        set $service base-knowledge:12013;
+        proxy_pass http://$service;
+    }
+    location = /api/base/knowledge/portal/package/export {
+        if ($request_method != POST) { return 404; }
+        set $service base-knowledge:12013;
+        proxy_pass http://$service;
+    }
+    location ~ ^/api/base/knowledge/portal/read/(?:citation|nodes|outline|search)$ {
+        if ($request_method != POST) { return 404; }
+        set $service base-knowledge:12013;
+        proxy_pass http://$service;
+    }
+    location ~ ^/api/base/knowledge/portal/schema/(?:audience|list|publish|saveDraft)$ {
+        if ($request_method != POST) { return 404; }
+        set $service base-knowledge:12013;
+        proxy_pass http://$service;
+    }
+    location ~ ^/api/base/knowledge/portal/target/probe$ {
+        if ($request_method != POST) { return 404; }
+        set $service base-knowledge:12013;
         proxy_pass http://$service;
     }
     location ~ ^/api/base/audit/portal/plus/record/(?:query|readPayload)$ {

@@ -15,7 +15,7 @@ subscriptionPurchase:
   enabled: false # 独立 mTLS 端口 13011。配套证书放入 base-subscription-runtime。
   shops: [] # 按 realm、sellerTenantID、shopID 登记官方店。留空停止新销售，保留原单处理。
 tenantValidity: {} # 默认启用本地校验。可配置 disabled、mode、observeOnly、ttlSeconds，密钥写入运行 Secret。
-sharedNamespace: "" # 订阅核验、电商和成员站调用方的来源命名空间，缺省为 <环境>-shared。
+sharedNamespace: "" # 订阅核验、电商、知识和成员站调用方的来源命名空间，缺省为 <环境>-shared。
 shared:
   mysql: "" # host:port，每个服务使用自己的 DSN Secret
   redisDB: null # dev/test/poc 默认分别使用 0/5/10，其他环境显式分配
@@ -28,7 +28,8 @@ shared:
   temporalNamespace: "" # 缺省使用 Release.Namespace，须先在 Temporal 创建
   otlp: lgtm-otlp.observability.svc:4317
   search: https://opensearch.search.svc:9200
-  objectStore: {} # endpoint、region、bucket，访问密钥由各服务 Secret 提供
+  objectStore: {} # endpoint、region、bucket、dir、publicDir，访问密钥只交给存储服务。
+  storagePrefixes: [] # 自定义 CDN 或业务读取需要额外匹配的 URL 前缀。
   services: {} # 可将 base-audit 等 gRPC 地址覆盖为已部署的 Service
   config: {} # 叠加到每个服务的非敏感配置
 gateway:
@@ -58,7 +59,9 @@ services:
   im: {enabled: false}
   notify: {enabled: false}
   ontology: {enabled: false}
-  rag: {enabled: false}
+  knowledge:
+    enabled: false
+    sharedClients: [] # 可选 shared-ai、shared-studio。逐个开放到其直接依赖的 gRPC 入站。
   rtc: {enabled: false}
   safe: {enabled: false}
   stat: {enabled: false}
@@ -75,7 +78,7 @@ services:
           - base-im
           - base-notify
           - base-ontology
-          - base-rag
+          - base-knowledge
           - base-stat
           - base-static
           - base-wechat

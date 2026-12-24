@@ -1,6 +1,7 @@
 staff:
   GET:
   - thirdAuthProvider/settings
+  - getUploadCredential
   - my/menu
   - privateRole/policies
   - role/mergedTree

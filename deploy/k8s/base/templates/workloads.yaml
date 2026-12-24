@@ -9,13 +9,17 @@
 {{- $memberSite := dig "enabled" false (.Values.memberSite | default dict) }}
 {{- if not (kindIs "bool" $memberSite) }}{{ fail "memberSite.enabled 必须是布尔值" }}{{ end }}
 {{- $instances := deepCopy .Values.services }}
+{{- $knowledge := $instances.knowledge | default dict }}
+{{- $knowledgeClients := dig "sharedClients" (list) $knowledge }}
 {{- if and .Values.subscriptionPurchase.enabled (not $instances.subscription.enabled) }}{{ fail "订阅商业入口需要启用 services.subscription" }}{{ end }}
 {{- $_ := set $instances "platform-iam" .Values.platformIAM }}
 {{- range $key, $item := $instances }}
 {{- if not (hasKey $catalog $key) }}{{ fail (printf "未知 base 服务 %s" $key) }}{{ end }}
+{{- if and (ne $key "knowledge") (hasKey $item "sharedClients") }}{{ fail "仅 services.knowledge 可配置 sharedClients" }}{{ end }}
 {{- if $item.enabled }}
 {{- $spec := index $catalog $key }}
 {{- $name := include "base.name" $key }}
+{{- $knowledgeListener := and (eq $key "workflow") $knowledge.enabled }}
 {{- $service := ternary "iam" $key (eq $key "platform-iam") }}
 {{- $purchase := and (eq $service "subscription") $.Values.subscriptionPurchase.enabled }}
 {{- $shared := mustMergeOverwrite (deepCopy $.Values.shared) (deepCopy ($item.shared | default dict)) }}
@@ -28,10 +32,18 @@
 {{- range $dep := $spec.requires }}
 {{- $peer := include "base.name" $dep }}
 {{- $addr := get $shared.services $peer }}
+{{- $knowledgeWorkflow := and (eq $key "knowledge") (eq $dep "workflow") }}
+{{- if $knowledgeWorkflow }}
+{{- $addr = coalesce (dig "services" $peer "" ($item.config | default dict)) (dig "services" $peer "" ($shared.config | default dict)) $addr }}
+{{- end }}
 {{- if not $addr }}
 {{- if not (index $instances $dep).enabled }}{{ fail (printf "%s 依赖 %s：请启用它或配置 shared.services.%s 指向已有服务" $name $peer $peer) }}{{ end }}
 {{- $addr = printf "%s:%v" $peer (index $catalog $dep).ports.grpc }}
+{{- if $knowledgeWorkflow }}
+{{- $addr = "base-workflow:14010" }}
 {{- end }}
+{{- end }}
+{{- if $knowledgeWorkflow }}{{ $_ := set $shared.services $peer $addr }}{{ end }}
 {{- if eq $dep "platform-iam" }}{{ $platformIAMAddr = $addr }}{{ end }}
 {{- $targets = append $targets $addr }}
 {{- end }}
@@ -64,6 +76,9 @@ spec:
   ports:
     {{- range $role, $port := $spec.ports }}
     - {name: {{ $role }}, port: {{ $port }}, targetPort: {{ $role }}}
+    {{- end }}
+    {{- if $knowledgeListener }}
+    - {name: knowledge, port: 14010, targetPort: knowledge}
     {{- end }}
     {{- if $purchase }}
     - {name: commerce, port: 13011, targetPort: commerce}
@@ -132,6 +147,9 @@ spec:
             {{- range $role, $port := $spec.ports }}
             - {name: {{ $role }}, containerPort: {{ $port }}}
             {{- end }}
+            {{- if $knowledgeListener }}
+            - {name: knowledge, containerPort: 14010}
+            {{- end }}
             {{- if $purchase }}
             - {name: commerce, containerPort: 13011}
             {{- end }}
@@ -172,11 +190,17 @@ spec:
   ingress:
     - from:
         - podSelector: {}
-    {{- if or (eq $service "im") $purchase }}
+    {{- if or (eq $service "im") $purchase $knowledgeListener }}
       ports:
         {{- range $role, $port := $spec.ports }}
         - {protocol: TCP, port: {{ $port }}}
         {{- end }}
+    {{- end }}
+    {{- if $knowledgeListener }}
+    - from:
+        - podSelector:
+            matchLabels: {app.kubernetes.io/instance: {{ $.Release.Name | quote }}, app.kubernetes.io/name: base-knowledge}
+      ports: [{protocol: TCP, port: 14010}]
     {{- end }}
     {{- if or $spec.ports.manage $spec.ports.portal }}
     - from:
@@ -189,7 +213,12 @@ spec:
         {{- end }}{{- end }}
     {{- end }}
     {{- /* 按实例清单授权，普通 IAM 和平台 IAM 共用镜像，调用方不同。 */}}
-    {{- $callers := list }}
+    {{- $callers := $spec.storageClients | default list }}
+    {{- if $knowledge.enabled }}
+    {{- range $client := $spec.knowledgeClients }}
+    {{- if has $client $knowledgeClients }}{{ $callers = append $callers $client }}{{ end }}
+    {{- end }}
+    {{- end }}
     {{- if and $commerce $spec.commerceClients }}{{ $callers = concat $callers $spec.commerceClients }}{{ end }}
     {{- if and $memberSite $spec.memberSiteClients }}{{ $callers = concat $callers $spec.memberSiteClients }}{{ end }}
     {{- if $callers }}

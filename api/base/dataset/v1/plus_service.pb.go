@@ -7,7 +7,8 @@
 package dataset
 
 import (
-	v1 "github.com/zhixingdx/public/api/apicommon/v1"
+	v11 "github.com/zhixingdx/public/api/apicommon/v1"
+	v1 "github.com/zhixingdx/public/api/base/static/v1"
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
@@ -26,20 +27,25 @@ var File_base_dataset_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_base_dataset_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"\"base/dataset/v1/plus_service.proto\x12\x10api.base.dataset\x1a\x19apicommon/v1/common.proto\x1a\"base/dataset/v1/plus_message.proto\x1a\x1cgoogle/api/annotations.proto2\x95\x01\n" +
-	"\x15BaseDatasetManagePlus\x12|\n" +
+	"\"base/dataset/v1/plus_service.proto\x12\x10api.base.dataset\x1a\x19apicommon/v1/common.proto\x1a\"base/dataset/v1/plus_message.proto\x1a\x1cgoogle/api/annotations.proto\x1a!base/static/v1/plus_message.proto2\xbb\x02\n" +
+	"\x15BaseDatasetManagePlus\x12\xa3\x01\n" +
+	"\x10UploadCredential\x12..api.base.static.ScopedUploadCredentialRequest\x1a).api.base.static.GetUploadCredentialReply\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/base/dataset/manage/uploadCredential\x12|\n" +
 	"\rSetVisibility\x12&.api.base.dataset.SetVisibilityRequest\x1a\x13.api.apicommon.Bool\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/base/dataset/manage/visibilityBM\n" +
 	"\x10api.base.datasetP\x01Z7github.com/zhixingdx/public/api/base/dataset/v1;datasetb\x06proto3"
 
 var file_base_dataset_v1_plus_service_proto_goTypes = []any{
-	(*SetVisibilityRequest)(nil), // 0: api.base.dataset.SetVisibilityRequest
-	(*v1.Bool)(nil),              // 1: api.apicommon.Bool
+	(*v1.ScopedUploadCredentialRequest)(nil), // 0: api.base.static.ScopedUploadCredentialRequest
+	(*SetVisibilityRequest)(nil),             // 1: api.base.dataset.SetVisibilityRequest
+	(*v1.GetUploadCredentialReply)(nil),      // 2: api.base.static.GetUploadCredentialReply
+	(*v11.Bool)(nil),                         // 3: api.apicommon.Bool
 }
 var file_base_dataset_v1_plus_service_proto_depIdxs = []int32{
-	0, // 0: api.base.dataset.BaseDatasetManagePlus.SetVisibility:input_type -> api.base.dataset.SetVisibilityRequest
-	1, // 1: api.base.dataset.BaseDatasetManagePlus.SetVisibility:output_type -> api.apicommon.Bool
-	1, // [1:2] is the sub-list for method output_type
-	0, // [0:1] is the sub-list for method input_type
+	0, // 0: api.base.dataset.BaseDatasetManagePlus.UploadCredential:input_type -> api.base.static.ScopedUploadCredentialRequest
+	1, // 1: api.base.dataset.BaseDatasetManagePlus.SetVisibility:input_type -> api.base.dataset.SetVisibilityRequest
+	2, // 2: api.base.dataset.BaseDatasetManagePlus.UploadCredential:output_type -> api.base.static.GetUploadCredentialReply
+	3, // 3: api.base.dataset.BaseDatasetManagePlus.SetVisibility:output_type -> api.apicommon.Bool
+	2, // [2:4] is the sub-list for method output_type
+	0, // [0:2] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name

@@ -8,7 +8,8 @@ package tenant
 
 import (
 	context "context"
-	v1 "github.com/zhixingdx/public/api/apicommon/v1"
+	v11 "github.com/zhixingdx/public/api/apicommon/v1"
+	v1 "github.com/zhixingdx/public/api/base/static/v1"
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
@@ -21,6 +22,7 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	BaseTenantPortalPlus_UploadCredential_FullMethodName              = "/api.base.tenant.BaseTenantPortalPlus/UploadCredential"
 	BaseTenantPortalPlus_CurrentSite_FullMethodName                   = "/api.base.tenant.BaseTenantPortalPlus/CurrentSite"
 	BaseTenantPortalPlus_GetSiteSettings_FullMethodName               = "/api.base.tenant.BaseTenantPortalPlus/GetSiteSettings"
 	BaseTenantPortalPlus_EditSiteSettings_FullMethodName              = "/api.base.tenant.BaseTenantPortalPlus/EditSiteSettings"
@@ -65,6 +67,8 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseTenantPortalPlusClient interface {
+	// 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+	UploadCredential(ctx context.Context, in *v1.GetUploadCredentialByMicroRequest, opts ...grpc.CallOption) (*v1.GetUploadCredentialReply, error)
 	// [免鉴权] 按已绑定的默认域名初始化并读取员工站点公开品牌
 	CurrentSite(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*SitePublicReply, error)
 	// 读取本单位员工站点设置和域名登记
@@ -78,7 +82,7 @@ type BaseTenantPortalPlusClient interface {
 	// 分页读取当前租户的上下级 DAG，父引用可能位于其他分页。
 	ListMyHierarchy(ctx context.Context, in *ListMyHierarchyRequest, opts ...grpc.CallOption) (*HierarchyReply, error)
 	// [免权限] 获取租户类型
-	GetKindsMap(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.StrMap, error)
+	GetKindsMap(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v11.StrMap, error)
 	// [免权限] 已登录员工查询权限范围内的单位资料。
 	DetailTenantProfile(ctx context.Context, in *OneTenantRequest, opts ...grpc.CallOption) (*TenantProfileDetailReply, error)
 	// [免鉴权] 登录前按名称查找允许发现的租户。
@@ -92,7 +96,7 @@ type BaseTenantPortalPlusClient interface {
 	// [免鉴权] 获取租户注册列表
 	ListJoin(ctx context.Context, in *ListJoinRequest, opts ...grpc.CallOption) (*JoinPortalListReply, error)
 	// [免鉴权] 按 ID 集合归档删除本人申请，返回实际删除数
-	DelJoin(ctx context.Context, in *MultiJoinRequest, opts ...grpc.CallOption) (*v1.BigNum, error)
+	DelJoin(ctx context.Context, in *MultiJoinRequest, opts ...grpc.CallOption) (*v11.BigNum, error)
 	// 当前单位联系方式原值，单独授权并同步审计。
 	ReadTenantContact(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*TenantContactReply, error)
 	// [免权限] 获取当前租户的普通资料，联系方式只返回掩码。
@@ -121,25 +125,25 @@ type BaseTenantPortalPlusClient interface {
 	// 查询当前租户可选择的协作单位
 	GetSelectableCoopTenants(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*SelectableCoopTenantMultiReply, error)
 	// 发起建立或解除协作关系申请
-	InitiateCoopRelation(ctx context.Context, in *InitiateCoopRelationRequest, opts ...grpc.CallOption) (*v1.Str, error)
+	InitiateCoopRelation(ctx context.Context, in *InitiateCoopRelationRequest, opts ...grpc.CallOption) (*v11.Str, error)
 	// 审批协作关系申请
-	ApproveCoopRelation(ctx context.Context, in *ApproveCoopRelationRequest, opts ...grpc.CallOption) (*v1.Bool, error)
+	ApproveCoopRelation(ctx context.Context, in *ApproveCoopRelationRequest, opts ...grpc.CallOption) (*v11.Bool, error)
 	// 撤回协作关系申请
-	WithdrawCoopRelation(ctx context.Context, in *WithdrawCoopRelationRequest, opts ...grpc.CallOption) (*v1.Bool, error)
+	WithdrawCoopRelation(ctx context.Context, in *WithdrawCoopRelationRequest, opts ...grpc.CallOption) (*v11.Bool, error)
 	// 查看当前租户发起的协作关系申请详情和双侧审批链
 	DetailMyInitiatedCoopRelation(ctx context.Context, in *OneCoopRelationRequestRequest, opts ...grpc.CallOption) (*MyInitiatedCoopRelationDetailReply, error)
 	// 查看分配给当前租户的审批详情和所属侧审批链
 	DetailMyCoopRelationApproval(ctx context.Context, in *OneCoopRelationApprovalRequest, opts ...grpc.CallOption) (*MyCoopRelationApprovalDetailReply, error)
 	// [仅内部 gRPC] 按当前 metadata 资源租户解析权威启用 Realm，供门户依赖链路使用。
-	ResolveMyTenantRealm(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Str, error)
+	ResolveMyTenantRealm(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v11.Str, error)
 	// [仅内部 gRPC] 校验当前上下文业务渠道存在且处于启用状态。
-	AssertCurrentRealmEnabled(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error)
+	AssertCurrentRealmEnabled(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v11.Bool, error)
 	// [仅内部 gRPC] 查询当前上下文业务渠道下唯一启用的个人版单位；不存在时返回空对象。
 	GetCurrentPersonalTenant(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*TenantPortalDetailReply, error)
 	// [仅内部 gRPC] 按当前渠道读取有效租户分页，不跨渠道展开。
 	ListActiveTenants(ctx context.Context, in *ActiveTenantPageRequest, opts ...grpc.CallOption) (*ActiveTenantPage, error)
 	// [仅内部 gRPC] 从当前 metadata 资源租户解析跨租户读取授权子集。
-	ResolveProtectedTenantIDs(ctx context.Context, in *v1.StrArray, opts ...grpc.CallOption) (*v1.StrArray, error)
+	ResolveProtectedTenantIDs(ctx context.Context, in *v11.StrArray, opts ...grpc.CallOption) (*v11.StrArray, error)
 	// [仅内部 gRPC] 在当前渠道的有效单位范围内查询供应商绑定。
 	LookupSupplierBindings(ctx context.Context, in *LookupSupplierBindingsRequest, opts ...grpc.CallOption) (*SupplierMultiReply, error)
 }
@@ -150,6 +154,16 @@ type baseTenantPortalPlusClient struct {
 
 func NewBaseTenantPortalPlusClient(cc grpc.ClientConnInterface) BaseTenantPortalPlusClient {
 	return &baseTenantPortalPlusClient{cc}
+}
+
+func (c *baseTenantPortalPlusClient) UploadCredential(ctx context.Context, in *v1.GetUploadCredentialByMicroRequest, opts ...grpc.CallOption) (*v1.GetUploadCredentialReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.GetUploadCredentialReply)
+	err := c.cc.Invoke(ctx, BaseTenantPortalPlus_UploadCredential_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *baseTenantPortalPlusClient) CurrentSite(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*SitePublicReply, error) {
@@ -212,9 +226,9 @@ func (c *baseTenantPortalPlusClient) ListMyHierarchy(ctx context.Context, in *Li
 	return out, nil
 }
 
-func (c *baseTenantPortalPlusClient) GetKindsMap(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.StrMap, error) {
+func (c *baseTenantPortalPlusClient) GetKindsMap(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v11.StrMap, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.StrMap)
+	out := new(v11.StrMap)
 	err := c.cc.Invoke(ctx, BaseTenantPortalPlus_GetKindsMap_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -282,9 +296,9 @@ func (c *baseTenantPortalPlusClient) ListJoin(ctx context.Context, in *ListJoinR
 	return out, nil
 }
 
-func (c *baseTenantPortalPlusClient) DelJoin(ctx context.Context, in *MultiJoinRequest, opts ...grpc.CallOption) (*v1.BigNum, error) {
+func (c *baseTenantPortalPlusClient) DelJoin(ctx context.Context, in *MultiJoinRequest, opts ...grpc.CallOption) (*v11.BigNum, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.BigNum)
+	out := new(v11.BigNum)
 	err := c.cc.Invoke(ctx, BaseTenantPortalPlus_DelJoin_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -422,9 +436,9 @@ func (c *baseTenantPortalPlusClient) GetSelectableCoopTenants(ctx context.Contex
 	return out, nil
 }
 
-func (c *baseTenantPortalPlusClient) InitiateCoopRelation(ctx context.Context, in *InitiateCoopRelationRequest, opts ...grpc.CallOption) (*v1.Str, error) {
+func (c *baseTenantPortalPlusClient) InitiateCoopRelation(ctx context.Context, in *InitiateCoopRelationRequest, opts ...grpc.CallOption) (*v11.Str, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Str)
+	out := new(v11.Str)
 	err := c.cc.Invoke(ctx, BaseTenantPortalPlus_InitiateCoopRelation_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -432,9 +446,9 @@ func (c *baseTenantPortalPlusClient) InitiateCoopRelation(ctx context.Context, i
 	return out, nil
 }
 
-func (c *baseTenantPortalPlusClient) ApproveCoopRelation(ctx context.Context, in *ApproveCoopRelationRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
+func (c *baseTenantPortalPlusClient) ApproveCoopRelation(ctx context.Context, in *ApproveCoopRelationRequest, opts ...grpc.CallOption) (*v11.Bool, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
+	out := new(v11.Bool)
 	err := c.cc.Invoke(ctx, BaseTenantPortalPlus_ApproveCoopRelation_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -442,9 +456,9 @@ func (c *baseTenantPortalPlusClient) ApproveCoopRelation(ctx context.Context, in
 	return out, nil
 }
 
-func (c *baseTenantPortalPlusClient) WithdrawCoopRelation(ctx context.Context, in *WithdrawCoopRelationRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
+func (c *baseTenantPortalPlusClient) WithdrawCoopRelation(ctx context.Context, in *WithdrawCoopRelationRequest, opts ...grpc.CallOption) (*v11.Bool, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
+	out := new(v11.Bool)
 	err := c.cc.Invoke(ctx, BaseTenantPortalPlus_WithdrawCoopRelation_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -472,9 +486,9 @@ func (c *baseTenantPortalPlusClient) DetailMyCoopRelationApproval(ctx context.Co
 	return out, nil
 }
 
-func (c *baseTenantPortalPlusClient) ResolveMyTenantRealm(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Str, error) {
+func (c *baseTenantPortalPlusClient) ResolveMyTenantRealm(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v11.Str, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Str)
+	out := new(v11.Str)
 	err := c.cc.Invoke(ctx, BaseTenantPortalPlus_ResolveMyTenantRealm_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -482,9 +496,9 @@ func (c *baseTenantPortalPlusClient) ResolveMyTenantRealm(ctx context.Context, i
 	return out, nil
 }
 
-func (c *baseTenantPortalPlusClient) AssertCurrentRealmEnabled(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.Bool, error) {
+func (c *baseTenantPortalPlusClient) AssertCurrentRealmEnabled(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v11.Bool, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
+	out := new(v11.Bool)
 	err := c.cc.Invoke(ctx, BaseTenantPortalPlus_AssertCurrentRealmEnabled_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -512,9 +526,9 @@ func (c *baseTenantPortalPlusClient) ListActiveTenants(ctx context.Context, in *
 	return out, nil
 }
 
-func (c *baseTenantPortalPlusClient) ResolveProtectedTenantIDs(ctx context.Context, in *v1.StrArray, opts ...grpc.CallOption) (*v1.StrArray, error) {
+func (c *baseTenantPortalPlusClient) ResolveProtectedTenantIDs(ctx context.Context, in *v11.StrArray, opts ...grpc.CallOption) (*v11.StrArray, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.StrArray)
+	out := new(v11.StrArray)
 	err := c.cc.Invoke(ctx, BaseTenantPortalPlus_ResolveProtectedTenantIDs_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -536,6 +550,8 @@ func (c *baseTenantPortalPlusClient) LookupSupplierBindings(ctx context.Context,
 // All implementations must embed UnimplementedBaseTenantPortalPlusServer
 // for forward compatibility.
 type BaseTenantPortalPlusServer interface {
+	// 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+	UploadCredential(context.Context, *v1.GetUploadCredentialByMicroRequest) (*v1.GetUploadCredentialReply, error)
 	// [免鉴权] 按已绑定的默认域名初始化并读取员工站点公开品牌
 	CurrentSite(context.Context, *emptypb.Empty) (*SitePublicReply, error)
 	// 读取本单位员工站点设置和域名登记
@@ -549,7 +565,7 @@ type BaseTenantPortalPlusServer interface {
 	// 分页读取当前租户的上下级 DAG，父引用可能位于其他分页。
 	ListMyHierarchy(context.Context, *ListMyHierarchyRequest) (*HierarchyReply, error)
 	// [免权限] 获取租户类型
-	GetKindsMap(context.Context, *emptypb.Empty) (*v1.StrMap, error)
+	GetKindsMap(context.Context, *emptypb.Empty) (*v11.StrMap, error)
 	// [免权限] 已登录员工查询权限范围内的单位资料。
 	DetailTenantProfile(context.Context, *OneTenantRequest) (*TenantProfileDetailReply, error)
 	// [免鉴权] 登录前按名称查找允许发现的租户。
@@ -563,7 +579,7 @@ type BaseTenantPortalPlusServer interface {
 	// [免鉴权] 获取租户注册列表
 	ListJoin(context.Context, *ListJoinRequest) (*JoinPortalListReply, error)
 	// [免鉴权] 按 ID 集合归档删除本人申请，返回实际删除数
-	DelJoin(context.Context, *MultiJoinRequest) (*v1.BigNum, error)
+	DelJoin(context.Context, *MultiJoinRequest) (*v11.BigNum, error)
 	// 当前单位联系方式原值，单独授权并同步审计。
 	ReadTenantContact(context.Context, *emptypb.Empty) (*TenantContactReply, error)
 	// [免权限] 获取当前租户的普通资料，联系方式只返回掩码。
@@ -592,25 +608,25 @@ type BaseTenantPortalPlusServer interface {
 	// 查询当前租户可选择的协作单位
 	GetSelectableCoopTenants(context.Context, *emptypb.Empty) (*SelectableCoopTenantMultiReply, error)
 	// 发起建立或解除协作关系申请
-	InitiateCoopRelation(context.Context, *InitiateCoopRelationRequest) (*v1.Str, error)
+	InitiateCoopRelation(context.Context, *InitiateCoopRelationRequest) (*v11.Str, error)
 	// 审批协作关系申请
-	ApproveCoopRelation(context.Context, *ApproveCoopRelationRequest) (*v1.Bool, error)
+	ApproveCoopRelation(context.Context, *ApproveCoopRelationRequest) (*v11.Bool, error)
 	// 撤回协作关系申请
-	WithdrawCoopRelation(context.Context, *WithdrawCoopRelationRequest) (*v1.Bool, error)
+	WithdrawCoopRelation(context.Context, *WithdrawCoopRelationRequest) (*v11.Bool, error)
 	// 查看当前租户发起的协作关系申请详情和双侧审批链
 	DetailMyInitiatedCoopRelation(context.Context, *OneCoopRelationRequestRequest) (*MyInitiatedCoopRelationDetailReply, error)
 	// 查看分配给当前租户的审批详情和所属侧审批链
 	DetailMyCoopRelationApproval(context.Context, *OneCoopRelationApprovalRequest) (*MyCoopRelationApprovalDetailReply, error)
 	// [仅内部 gRPC] 按当前 metadata 资源租户解析权威启用 Realm，供门户依赖链路使用。
-	ResolveMyTenantRealm(context.Context, *emptypb.Empty) (*v1.Str, error)
+	ResolveMyTenantRealm(context.Context, *emptypb.Empty) (*v11.Str, error)
 	// [仅内部 gRPC] 校验当前上下文业务渠道存在且处于启用状态。
-	AssertCurrentRealmEnabled(context.Context, *emptypb.Empty) (*v1.Bool, error)
+	AssertCurrentRealmEnabled(context.Context, *emptypb.Empty) (*v11.Bool, error)
 	// [仅内部 gRPC] 查询当前上下文业务渠道下唯一启用的个人版单位；不存在时返回空对象。
 	GetCurrentPersonalTenant(context.Context, *emptypb.Empty) (*TenantPortalDetailReply, error)
 	// [仅内部 gRPC] 按当前渠道读取有效租户分页，不跨渠道展开。
 	ListActiveTenants(context.Context, *ActiveTenantPageRequest) (*ActiveTenantPage, error)
 	// [仅内部 gRPC] 从当前 metadata 资源租户解析跨租户读取授权子集。
-	ResolveProtectedTenantIDs(context.Context, *v1.StrArray) (*v1.StrArray, error)
+	ResolveProtectedTenantIDs(context.Context, *v11.StrArray) (*v11.StrArray, error)
 	// [仅内部 gRPC] 在当前渠道的有效单位范围内查询供应商绑定。
 	LookupSupplierBindings(context.Context, *LookupSupplierBindingsRequest) (*SupplierMultiReply, error)
 	mustEmbedUnimplementedBaseTenantPortalPlusServer()
@@ -623,6 +639,9 @@ type BaseTenantPortalPlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedBaseTenantPortalPlusServer struct{}
 
+func (UnimplementedBaseTenantPortalPlusServer) UploadCredential(context.Context, *v1.GetUploadCredentialByMicroRequest) (*v1.GetUploadCredentialReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method UploadCredential not implemented")
+}
 func (UnimplementedBaseTenantPortalPlusServer) CurrentSite(context.Context, *emptypb.Empty) (*SitePublicReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method CurrentSite not implemented")
 }
@@ -641,7 +660,7 @@ func (UnimplementedBaseTenantPortalPlusServer) BatchCheckTenantAccess(context.Co
 func (UnimplementedBaseTenantPortalPlusServer) ListMyHierarchy(context.Context, *ListMyHierarchyRequest) (*HierarchyReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListMyHierarchy not implemented")
 }
-func (UnimplementedBaseTenantPortalPlusServer) GetKindsMap(context.Context, *emptypb.Empty) (*v1.StrMap, error) {
+func (UnimplementedBaseTenantPortalPlusServer) GetKindsMap(context.Context, *emptypb.Empty) (*v11.StrMap, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetKindsMap not implemented")
 }
 func (UnimplementedBaseTenantPortalPlusServer) DetailTenantProfile(context.Context, *OneTenantRequest) (*TenantProfileDetailReply, error) {
@@ -662,7 +681,7 @@ func (UnimplementedBaseTenantPortalPlusServer) DetailJoin(context.Context, *OneJ
 func (UnimplementedBaseTenantPortalPlusServer) ListJoin(context.Context, *ListJoinRequest) (*JoinPortalListReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListJoin not implemented")
 }
-func (UnimplementedBaseTenantPortalPlusServer) DelJoin(context.Context, *MultiJoinRequest) (*v1.BigNum, error) {
+func (UnimplementedBaseTenantPortalPlusServer) DelJoin(context.Context, *MultiJoinRequest) (*v11.BigNum, error) {
 	return nil, status.Error(codes.Unimplemented, "method DelJoin not implemented")
 }
 func (UnimplementedBaseTenantPortalPlusServer) ReadTenantContact(context.Context, *emptypb.Empty) (*TenantContactReply, error) {
@@ -704,13 +723,13 @@ func (UnimplementedBaseTenantPortalPlusServer) GetMyDirectParentTenants(context.
 func (UnimplementedBaseTenantPortalPlusServer) GetSelectableCoopTenants(context.Context, *emptypb.Empty) (*SelectableCoopTenantMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetSelectableCoopTenants not implemented")
 }
-func (UnimplementedBaseTenantPortalPlusServer) InitiateCoopRelation(context.Context, *InitiateCoopRelationRequest) (*v1.Str, error) {
+func (UnimplementedBaseTenantPortalPlusServer) InitiateCoopRelation(context.Context, *InitiateCoopRelationRequest) (*v11.Str, error) {
 	return nil, status.Error(codes.Unimplemented, "method InitiateCoopRelation not implemented")
 }
-func (UnimplementedBaseTenantPortalPlusServer) ApproveCoopRelation(context.Context, *ApproveCoopRelationRequest) (*v1.Bool, error) {
+func (UnimplementedBaseTenantPortalPlusServer) ApproveCoopRelation(context.Context, *ApproveCoopRelationRequest) (*v11.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method ApproveCoopRelation not implemented")
 }
-func (UnimplementedBaseTenantPortalPlusServer) WithdrawCoopRelation(context.Context, *WithdrawCoopRelationRequest) (*v1.Bool, error) {
+func (UnimplementedBaseTenantPortalPlusServer) WithdrawCoopRelation(context.Context, *WithdrawCoopRelationRequest) (*v11.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method WithdrawCoopRelation not implemented")
 }
 func (UnimplementedBaseTenantPortalPlusServer) DetailMyInitiatedCoopRelation(context.Context, *OneCoopRelationRequestRequest) (*MyInitiatedCoopRelationDetailReply, error) {
@@ -719,10 +738,10 @@ func (UnimplementedBaseTenantPortalPlusServer) DetailMyInitiatedCoopRelation(con
 func (UnimplementedBaseTenantPortalPlusServer) DetailMyCoopRelationApproval(context.Context, *OneCoopRelationApprovalRequest) (*MyCoopRelationApprovalDetailReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method DetailMyCoopRelationApproval not implemented")
 }
-func (UnimplementedBaseTenantPortalPlusServer) ResolveMyTenantRealm(context.Context, *emptypb.Empty) (*v1.Str, error) {
+func (UnimplementedBaseTenantPortalPlusServer) ResolveMyTenantRealm(context.Context, *emptypb.Empty) (*v11.Str, error) {
 	return nil, status.Error(codes.Unimplemented, "method ResolveMyTenantRealm not implemented")
 }
-func (UnimplementedBaseTenantPortalPlusServer) AssertCurrentRealmEnabled(context.Context, *emptypb.Empty) (*v1.Bool, error) {
+func (UnimplementedBaseTenantPortalPlusServer) AssertCurrentRealmEnabled(context.Context, *emptypb.Empty) (*v11.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method AssertCurrentRealmEnabled not implemented")
 }
 func (UnimplementedBaseTenantPortalPlusServer) GetCurrentPersonalTenant(context.Context, *emptypb.Empty) (*TenantPortalDetailReply, error) {
@@ -731,7 +750,7 @@ func (UnimplementedBaseTenantPortalPlusServer) GetCurrentPersonalTenant(context.
 func (UnimplementedBaseTenantPortalPlusServer) ListActiveTenants(context.Context, *ActiveTenantPageRequest) (*ActiveTenantPage, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListActiveTenants not implemented")
 }
-func (UnimplementedBaseTenantPortalPlusServer) ResolveProtectedTenantIDs(context.Context, *v1.StrArray) (*v1.StrArray, error) {
+func (UnimplementedBaseTenantPortalPlusServer) ResolveProtectedTenantIDs(context.Context, *v11.StrArray) (*v11.StrArray, error) {
 	return nil, status.Error(codes.Unimplemented, "method ResolveProtectedTenantIDs not implemented")
 }
 func (UnimplementedBaseTenantPortalPlusServer) LookupSupplierBindings(context.Context, *LookupSupplierBindingsRequest) (*SupplierMultiReply, error) {
@@ -756,6 +775,24 @@ func RegisterBaseTenantPortalPlusServer(s grpc.ServiceRegistrar, srv BaseTenantP
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&BaseTenantPortalPlus_ServiceDesc, srv)
+}
+
+func _BaseTenantPortalPlus_UploadCredential_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(v1.GetUploadCredentialByMicroRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseTenantPortalPlusServer).UploadCredential(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseTenantPortalPlus_UploadCredential_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseTenantPortalPlusServer).UploadCredential(ctx, req.(*v1.GetUploadCredentialByMicroRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _BaseTenantPortalPlus_CurrentSite_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -1407,7 +1444,7 @@ func _BaseTenantPortalPlus_ListActiveTenants_Handler(srv interface{}, ctx contex
 }
 
 func _BaseTenantPortalPlus_ResolveProtectedTenantIDs_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(v1.StrArray)
+	in := new(v11.StrArray)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -1419,7 +1456,7 @@ func _BaseTenantPortalPlus_ResolveProtectedTenantIDs_Handler(srv interface{}, ct
 		FullMethod: BaseTenantPortalPlus_ResolveProtectedTenantIDs_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantPortalPlusServer).ResolveProtectedTenantIDs(ctx, req.(*v1.StrArray))
+		return srv.(BaseTenantPortalPlusServer).ResolveProtectedTenantIDs(ctx, req.(*v11.StrArray))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1449,6 +1486,10 @@ var BaseTenantPortalPlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.base.tenant.BaseTenantPortalPlus",
 	HandlerType: (*BaseTenantPortalPlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "UploadCredential",
+			Handler:    _BaseTenantPortalPlus_UploadCredential_Handler,
+		},
 		{
 			MethodName: "CurrentSite",
 			Handler:    _BaseTenantPortalPlus_CurrentSite_Handler,

@@ -403,6 +403,9 @@ message AttachmentUploadRequest {
   string instanceID = 5 [(buf.validate.field).string = {max_bytes: 63}];
   api.apicommon.BizCallRequest bizCall = 6;
   AccountRef applicant = 7;
+  string type = 8 [(buf.validate.field).string = {min_len: 1 max_len: 127}];
+  // 本次直传的精确字节数，服务端签发时固定。
+  int64 sizeBytes = 9 [(buf.validate.field).int64.gt = 0];
 }
 message AttachmentUploadReply {
   string id = 1;

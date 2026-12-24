@@ -59,7 +59,7 @@ class ApprovalTLSTest(unittest.TestCase):
                 server = self.check_pod(base, "base-workflow")
                 client = self.check_pod(shared, "shared-approval")
                 ports = base["Service", "base-workflow"]["spec"]["ports"]
-                self.assertEqual({p["port"] for p in ports}, {10010, 11010})
+                self.assertEqual({p["port"] for p in ports}, {10010, 11010, 14010})
                 policy = base["NetworkPolicy", "base-workflow"]["spec"]
                 self.assertEqual(policy["podSelector"], {"matchLabels": server})
                 if mode == "main":
@@ -85,7 +85,7 @@ class ApprovalTLSTest(unittest.TestCase):
                     })
                     target, port = service["metadata"]["name"], 13010
                     patch = yaml.safe_load((TLS / "mixed-policy.patch.yaml").read_text())
-                    self.assertEqual(patch[1]["value"], policy["ingress"][0])
+                    self.assertEqual(patch[1]["value"], policy["ingress"][0]["from"])
                     self.assertEqual(patch[2], {"op": "add", "path": "/spec/ingress/0/ports",
                                                "value": [{"protocol": "TCP", "port": p} for p in (10010, 11010)]})
                     rule = patch[3]["value"]
@@ -104,7 +104,7 @@ class ApprovalTLSTest(unittest.TestCase):
     def test_mixed_keeps_existing_task_access(self):
         base = render("base", "-f", EXAMPLES / "base-values.yaml", "-f", EXAMPLES / "task-base-values.yaml",
                       "-f", TLS / "mixed-base.yaml", "--set-json",
-                      'services.workflow.config.extra.runtimeCallers=["base-rag","shared-task","shared-approval"]')
+                      'services.workflow.config.extra.runtimeCallers=["base-knowledge","shared-task","shared-approval"]')
         shared = render("shared", "-f", EXAMPLES / "task-shared-values.yaml", "-f", TLS / "mixed-shared.yaml")
         self.assertEqual(config(shared, "shared-task")["services"]["base-workflow"],
                          "base-workflow.dev-base.svc.cluster.local:10010")
@@ -116,4 +116,4 @@ class ApprovalTLSTest(unittest.TestCase):
         ingress = json.loads(patched)["spec"]["ingress"]
         self.assertEqual(ingress[1:-1], original["spec"]["ingress"][1:])
         self.assertEqual([[p["port"] for p in rule["ports"]] for rule in ingress],
-                         [[10010, 11010], [11010], [10010], [13010]])
+                         [[10010, 11010], [14010], [11010], [10010], [13010]])

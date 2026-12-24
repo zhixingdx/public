@@ -46,7 +46,7 @@ server {
         return 200 '{"siteDomain":"$host","siteDomainSuffix":"$site_suffix","tenantID":"${MEMBER_TENANT_ID}","realm":"${MEMBER_REALM}","apiBaseURL":"/api","tenantValidity":"${MEMBER_TENANT_VALIDITY}"}';
     }
     location /api/shared/frontend/portal/public/ { proxy_pass http://shared-frontend:12101; }
-    location ~ ^/api/shared/member/portal/(id/create|password/key|login/password|my/logout)$ { proxy_pass http://shared-member:12114; }
+    location ~ ^/api/shared/member/portal/(id/create|password/key|login/password|my/logout|my/avatar/uploadCredential|my/identity/edit)$ { proxy_pass http://shared-member:12114; }
     location ~ ^/api/shared/catalog/portal/listing/accessible/(?:detail|list)$ {
         limit_except POST { deny all; }
         set $catalog shared-catalog:12116;
@@ -76,7 +76,7 @@ server {
         resolver 127.0.0.11 valid=10s;
         proxy_pass http://$tasks;
     }
-    location ~ ^/api/shared/operations/portal/(?:announcement/my/detail|announcement/accessible/(?:list|detail)|announcementReceipt/my/add|activity/accessible/(?:list|detail)|activityCategory/accessible/list|activityCheckin/my/(?:add|detail|count|list)|activityRegistration/(?:guest/add|my/(?:add|detail|list|count|del))|activitySubmission/(?:accessible/list|my/(?:add|detail|list|withdraw))|collection/accessible/(?:list|detail|queryOne)|collectionSubmission/(?:guest/add|my/(?:add|edit|del|count|list|detail))|opportunity/accessible/(?:list|detail))$ {
+    location ~ ^/api/shared/operations/portal/(?:forms/my/uploadCredential|announcement/my/detail|announcement/accessible/(?:list|detail)|announcementReceipt/my/add|activity/accessible/(?:list|detail)|activityCategory/accessible/list|activityCheckin/my/(?:add|detail|count|list)|activityRegistration/(?:guest/add|my/(?:add|detail|list|count|del))|activitySubmission/(?:accessible/list|my/(?:add|detail|list|withdraw))|collection/accessible/(?:list|detail|queryOne)|collectionSubmission/(?:guest/add|my/(?:add|edit|del|count|list|detail))|opportunity/accessible/(?:list|detail))$ {
         set $operations shared-operations:12103;
         resolver 127.0.0.11 valid=10s;
         proxy_pass http://$operations;

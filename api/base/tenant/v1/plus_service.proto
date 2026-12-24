@@ -8,9 +8,15 @@ import "base/tenant/v1/auto_message.proto";
 import "base/tenant/v1/plus_message.proto";
 import "google/protobuf/empty.proto";
 import "google/api/annotations.proto";
+import "base/static/v1/plus_message.proto";
 import "apicommon/v1/common.proto";
 
 service BaseTenantManagePlus {
+  // 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+  rpc UploadCredential(api.base.static.ScopedUploadCredentialRequest) returns (api.base.static.GetUploadCredentialReply) {
+    option (google.api.http) = {post: "/api/base/tenant/manage/uploadCredential" body: "*"};
+  }
+
   // 获取单位站点品牌
   rpc GetManagedSite(ManageSiteRequest) returns (SiteSettingsReply) {
     option (google.api.http) = {get: "/api/base/tenant/manage/site/settings"};

@@ -6,8 +6,30 @@ option go_package = "github.com/zhixingdx/public/api/shared/studio/v1;studio";
 option java_multiple_files = true;
 option java_package = "api.shared.studio";
 
+import "apicommon/v1/biz_call.proto";
 import "apicommon/v1/resource_metadata.proto";
 import "buf/validate/validate.proto";
+
+// 仅供知识服务在任务执行时重新核验处理资格。租户由内网元数据指定。
+message FetchSourceRequest {
+  api.apicommon.BizCall library = 1 [(buf.validate.field).required = true];
+  api.apicommon.BizCall source = 2 [(buf.validate.field).required = true];
+  string revision = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 19}];
+  int64 seq = 4 [(buf.validate.field).int64.gt = 0];
+  string resourceID = 5 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  // 已确认原件的路径摘要，独立于取件时核实的字节摘要。
+  string digest = 6 [(buf.validate.field).string.pattern = "^[a-f0-9]{64}$"];
+}
+message FetchSourceReply {
+  // 短期凭据禁止记录日志或持久化。
+  string downloadURL = 1;
+  string format = 2;
+  int64 byteSize = 3;
+  // UTC Unix 秒。
+  int64 expiresAt = 4;
+  // 私有原件的 SHA-256 小写十六进制值，知识服务必须重新核验。
+  string sha256 = 5;
+}
 
 // 所有本人引用都从入口会话解析，tenantID 仅标记工作室归属。
 message StudioKey {
@@ -151,6 +173,8 @@ message ColumnPage {
 message ItemKey {
   string studioID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
   string id = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  // 仅 RetryResource 显式重建就绪资料时填写 UUID。同一操作重放必须复用，失败态重试留空。
+  string rebuildCommandID = 3 [(buf.validate.field).string = {max_bytes: 36}];
 }
 message ColumnMove {
   ItemKey key = 1 [(buf.validate.field).required = true];
@@ -222,6 +246,8 @@ message UploadRequest {
   string columnID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
   string filename = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 255}];
   string mime = 4 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 127}];
+  // 本次直传的精确字节数，服务端签发时固定。
+  int64 sizeBytes = 5 [(buf.validate.field).int64.gt = 0];
 }
 message UploadTicket {
   string uploadURL = 1;

@@ -3,10 +3,12 @@ analysis:
   requires: [audit, artifact]
   infrastructure: [mysql, redis, temporal, objectStore]
 artifact:
+  knowledgeClients: [shared-ai]
   ports: {grpc: 10014, manage: 11014}
   requires: [audit]
   infrastructure: [mysql, redis, temporal, objectStore]
 audit:
+  knowledgeClients: [shared-ai, shared-studio]
   tenantValidity: true
   memberSiteClients: [shared-frontend, shared-member]
   commerceClients: [shared-catalog, shared-trade, shared-payment, shared-fulfillment]
@@ -27,6 +29,7 @@ device:
   requires: [audit]
   infrastructure: [mysql, redis, objectStore]
 iam:
+  knowledgeClients: [shared-ai, shared-studio]
   tenantValidity: true
   memberSiteClients: [shared-frontend, shared-member]
   commerceClients: [shared-catalog, shared-trade, shared-payment]
@@ -48,11 +51,12 @@ ontology:
   ports: {grpc: 10016, manage: 11016, portal: 12016}
   requires: [audit]
   infrastructure: [mysql]
-rag:
+knowledge:
+  knowledgeClients: [shared-ai, shared-studio]
   tenantValidity: true
   ports: {grpc: 10013, manage: 11013, portal: 12013}
-  requires: [audit, workflow]
-  infrastructure: [mysql, redis, temporal, objectStore]
+  requires: [audit, workflow, iam, platform-iam, tenant, static]
+  infrastructure: [mysql, redis, temporal]
 rtc:
   ports: {grpc: 10008, manage: 11008}
   requires: [audit]
@@ -63,13 +67,15 @@ safe:
   requires: [audit]
   infrastructure: [mysql, redis]
 stat:
+  knowledgeClients: [shared-studio]
   tenantValidity: true
   ports: {grpc: 10005, manage: 11005, portal: 12005}
   requires: [audit, tenant]
   infrastructure: [mysql, redis, temporal, search]
 static:
+  knowledgeClients: [shared-ai, shared-studio]
   tenantValidity: true
-  memberSiteClients: [shared-member]
+  storageClients: [shared-member, shared-approval, shared-project, shared-resource, shared-studio, shared-content, shared-ai, shared-operations, shared-facility, shared-assessment]
   ports: {grpc: 10004, manage: 11004, portal: 12004}
   requires: [audit, artifact]
   infrastructure: [mysql, redis, temporal, objectStore]
@@ -78,6 +84,7 @@ subscription:
   requires: [audit, tenant]
   infrastructure: [mysql]
 tenant:
+  knowledgeClients: [shared-studio]
   memberSiteClients: [shared-frontend]
   commerceClients: [shared-catalog, shared-trade, shared-payment]
   ports: {grpc: 10017, manage: 11017, portal: 12017}

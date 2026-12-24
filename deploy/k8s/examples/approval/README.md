@@ -13,7 +13,7 @@
 
 1. 通过现有证书分发流程，在两个服务各自的运行 Secret 中提供 `tls.crt`、`tls.key` 和用于验证对端的 `ca.crt`。工作流服务端证书的 DNS SAN 包含 `base-workflow`。审批客户端证书的唯一 SPIFFE URI 对应 `shared-approval`，例如 `spiffe://cluster.local/ns/dev-shared/sa/shared-approval`。两端各用自己的工作负载私钥。
 2. Shared 已只读挂载 `shared-approval-runtime` 到 `/run/service-secret`。Base 用 `secretMounts` 将同一份 `base-workflow-runtime` 另挂到该目录，保留 `/run/base-secret` 和原配置文件。自定义 `existingSecret` 时同步更改 `secretMounts.service-secret`。检查后加载的 `zz-90-secret.yaml` 是否覆盖连接配置。更换证书后滚动重启相应服务。
-3. 如果工作流启用了 `services.workflow.config.extra.runtimeCallers`，将 `shared-approval` 加入原名单。例如沿用[任务配置](../task-base-values.yaml)时，合并为 `[base-rag, shared-task, shared-approval]`。Helm 会整体替换数组，主端口示例的 `extraIngress` 也需与现有授权合并。审批其他依赖的网络授权、通知和来源配置按[审批服务说明](../../../../backend/shared/approval/README.md)单独核对。
+3. 如果工作流启用了 `services.workflow.config.extra.runtimeCallers`，将 `shared-approval` 加入原名单。例如沿用[任务配置](../task-base-values.yaml)时，合并为 `[base-knowledge, shared-task, shared-approval]`。Helm 会整体替换数组，主端口示例的 `extraIngress` 也需与现有授权合并。审批其他依赖的网络授权、通知和来源配置按[审批服务说明](../../../../backend/shared/approval/README.md)单独核对。
 
 主端口方案使用 `server.grpc.mtls` 和全局 `grpcClientTLS`。按各依赖的证书填写 `serverNames`。若只有审批到工作流一条连接需启用 mTLS，可将全局客户端配置换成混合示例中的 `extra.workflowTLS`，保留已启用 mTLS 的目标端口。专用配置优先于全局配置。
 

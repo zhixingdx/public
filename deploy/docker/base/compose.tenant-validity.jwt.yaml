@@ -36,10 +36,10 @@ services:
     volumes:
       - *verifier
       - ./tenant-validity/http.jwt.yaml:/etc/oipivot/ontology/zzzzz.validity.jwt.yaml:ro
-  base-rag:
+  base-knowledge:
     volumes:
       - *verifier
-      - ./tenant-validity/http.jwt.yaml:/etc/oipivot/rag/zzzzz.validity.jwt.yaml:ro
+      - ./tenant-validity/http.jwt.yaml:/etc/oipivot/knowledge/zzzzz.validity.jwt.yaml:ro
   base-stat:
     volumes:
       - *verifier

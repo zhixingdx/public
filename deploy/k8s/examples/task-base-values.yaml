@@ -25,7 +25,7 @@ services:
   workflow:
     config:
       extra:
-        runtimeCallers: [base-rag, shared-task]
+        runtimeCallers: [base-knowledge, shared-task]
     extraIngress:
       - from: &task
           - namespaceSelector: *shared

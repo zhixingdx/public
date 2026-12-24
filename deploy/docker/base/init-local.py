@@ -5,7 +5,7 @@ import json
 import os
 import re
 from pathlib import Path
-from workflow_tls import prepare_workflow_tls, prepare_trade_tls, prepare_fulfillment_tls, prepare_subscription_tls
+from workflow_tls import prepare_knowledge_tls, prepare_workflow_tls, prepare_trade_tls, prepare_fulfillment_tls, prepare_subscription_tls
 import secrets
 import shutil
 import subprocess
@@ -289,10 +289,11 @@ def prepare_extended(folder, name):
                 },
             }
         if name == "shared-studio":
-            extra["indexBucketURL"] = "http://object-store:9000/platform-files"
             extra["metadataSpace"] = os.getenv("STUDIO_METADATA_SPACE", "")
-        if name == "rag":
+        if name == "knowledge":
             extra["runtimeCallers"] = ["shared-ai", "shared-studio"]
+            extra["officialTenantID"] = "1000"
+            extra["runtimeTLS"] = {"certFile": "/knowledge-tls/cert.pem", "keyFile": "/knowledge-tls/key.pem", "caFile": "/knowledge-tls/ca.pem"}
         if name == "shared-member":
             extra["allowedMemberIDCallers"] = ["shared-operations"]
             extra["allowedMemberValidationCallers"] = ["shared-task", "shared-operations", "shared-project", "shared-calendar"]
@@ -326,6 +327,9 @@ def prepare_extended(folder, name):
         if name in REDIS_OVERRIDE_EXTENDED_SERVICES:
             data["redis"] = {"isSingle": True, "addr": "redis:6379"}
         config = {"extra": extra, "data": data}
+        if name == "knowledge":
+            config["server"] = {"grpc": {"mtls": {"certFile": "/knowledge-tls/cert.pem", "keyFile": "/knowledge-tls/key.pem",
+                                                 "clientCAFile": "/knowledge-tls/ca.pem"}}}
         if name in ("shared-payment", "shared-trade"):
             config["workflow"] = {"hostPort": "temporal:7233", "namespace": "default"}
         if name == "shared-trade":
@@ -422,6 +426,30 @@ def enable_project_dependencies(target):
             replace_config(path, config)
 
 
+STORAGE_CLIENTS = (
+    "base-iam", "base-tenant", "base-user", "base-dataset", "base-static", "base-device",
+    "base-analysis", "shared-member", "shared-content", "shared-operations",
+    "shared-ai", "shared-studio", "shared-assessment",
+)
+
+
+def prepare_storage_clients(root):
+    """各服务仅接收自己的 Static 调用身份和匹配前缀。桶凭据留在存储服务。"""
+    origin = os.getenv("PLATFORM_STORAGE_ORIGIN", "https://localhost:8002").rstrip("/")
+    host = origin + "/platform-files"
+    for name in STORAGE_CLIENTS:
+        path = root / (name + ".storage.yaml")
+        if path.exists():
+            continue
+        config = {"services": {"base-static": "base-static:10004"}, "data": {"objectStore": {
+            "mode": "static", "service": name, "host": host, "s3Presign": {
+                "confirmTemporary": True, "matchPrefixes": [f"static://managed/{name}", host + "/", "http://object-store:9000/platform-files/"]},
+        }}}
+        if name == "base-static":
+            config["extra"] = {"storage": {"platform": {"bucket": {"publicDir": "public"}}}}
+        write(path, json.dumps(config, indent=2))
+
+
 def main():
     # 串行化同一部署目录的首次初始化，临时文件与最终文件位于同一文件系统。
     lock = os.open(here, os.O_RDONLY)
@@ -474,17 +502,7 @@ def main():
             root.rename(target / "dataset")
     else:
         upgrade_local_service_config(target / "dataset/config.local.yaml")
-    # 复用已有工作台的本机桶和账号，旧版 .local 也能补齐该挂载文件。
-    store_config = target / "management/object-store.yaml"
-    if not store_config.exists():
-        credentials = json.loads((target / "management/credentials.json").read_text())
-        endpoint = "http://object-store:9000"
-        host = endpoint + "/platform-files"
-        write(store_config, json.dumps({"data": {"objectStore": {
-            "mode": "s3", "endpoint": endpoint, "host": host, "region": "us-east-1",
-            "bucket": "platform-files", "secretID": credentials["accessKeyID"],
-            "secretKey": credentials["secretAccessKey"], "s3Presign": {"matchPrefixes": [host + "/"]},
-        }}}))
+    prepare_storage_clients(target / "management")
     # 只把各宿主自己的公开配置目录挂入 Nginx。本机密钥保存在上级私有目录。
     for site in ("platform-web", "tenant-web"):
         folder = target / site
@@ -495,6 +513,7 @@ def main():
     if os.getenv("OIPIVOT_ENABLE_PROJECT") == "1":
         enable_project_dependencies(target)
     prepare_workflow_tls(target)
+    prepare_knowledge_tls(target)
     if domain := os.getenv("OIPIVOT_LOCAL_DOMAIN"):
         from domain import configure
         configure(target, domain)

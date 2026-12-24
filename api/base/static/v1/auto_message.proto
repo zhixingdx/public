@@ -2168,6 +2168,55 @@ message AllImageCategoryRequest {
   repeated api.apicommon.SortOrder sortOrder = 105;
 }
 
+message QuotaRuleDetailReply {
+  // ID
+  string id = 1;
+  // 单位、人员池、个人或模块
+  string scope = 2;
+  // 稳定账号或模块码，个人空主体表示每人默认
+  string subject = 3;
+  // 字节上限，零禁止新增
+  int64 limitBytes = 4;
+  // 调额的乐观锁版本
+  int64 revision = 5;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
+
+  // 边
+}
+
+message QuotaRuleMultiReply {
+  repeated QuotaRuleDetailReply data = 1;
+}
+
+message QuotaRuleListReply {
+  // 数据
+  repeated QuotaRuleDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneQuotaRuleRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiQuotaRuleRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
+}
+
 message SecretDetailReply {
   // ID
   string id = 1;
@@ -2177,7 +2226,7 @@ message SecretDetailReply {
   string provider = 3;
   // 默认配置
   BucketConfig default = 4;
-  // 配置列表
+  // 按服务覆盖的桶配置，留空时使用默认桶
   repeated BucketConfig configs = 5;
   // 创建时间
   int64 createTime = 201;
@@ -3095,6 +3144,47 @@ message ListUploadTaskRequest {
   }];
   // 排序
   repeated api.apicommon.SortOrder sortOrder = 105;
+}
+
+message UsageTotalDetailReply {
+  // ID
+  string id = 1;
+  // 创建时间
+  int64 createTime = 201;
+  // 更新时间
+  int64 updateTime = 202;
+  // 租户 ID
+  string tenantID = 205;
+
+  // 边
+}
+
+message UsageTotalMultiReply {
+  repeated UsageTotalDetailReply data = 1;
+}
+
+message UsageTotalListReply {
+  // 数据
+  repeated UsageTotalDetailReply data = 1;
+  // 当前页
+  int32 page = 2;
+  // 每页条数
+  int32 pageSize = 3;
+  // 总条数
+  int64 count = 4;
+  // 总页数
+  int32 totalPages = 5;
+}
+
+message OneUsageTotalRequest {
+  // ID
+  string id = 1 [(buf.validate.field).string = {min_len: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
+}
+
+message MultiUsageTotalRequest {
+  repeated string ids = 1 [(buf.validate.field).repeated = {min_items: 1}];
+  string tenantID = 205 [(buf.validate.field).string = {min_len: 1}];
 }
 
 // 恢复视频归档请求

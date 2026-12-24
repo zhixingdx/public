@@ -70,7 +70,7 @@ func TestPlaintextAndSPIFFEMutualTLSWorkloadIdentity(t *testing.T) {
 	plainAddr := freeLocalAddr(t)
 	plainEcho := &echoServer{}
 	plainCfg := &config.ServerItem{Addr: plainAddr}
-	plainSrv, err := server.NewGRPCServer(plainCfg, log.NewStdLogger(io.Discard), nil, server.WithGRPCMiddlewares(caller.Server(plainCfg, caller.WithAllowed("base-static", "base-rag"))))
+	plainSrv, err := server.NewGRPCServer(plainCfg, log.NewStdLogger(io.Discard), nil, server.WithGRPCMiddlewares(caller.Server(plainCfg, caller.WithAllowed("base-static", "base-knowledge"))))
 	require.NoError(t, err)
 	plainSrv.RegisterService(&echoServiceDesc, plainEcho)
 	plainCtx, plainCancel := context.WithCancel(context.Background())
@@ -97,14 +97,14 @@ func TestPlaintextAndSPIFFEMutualTLSWorkloadIdentity(t *testing.T) {
 	require.Equal(t, "base-static", plainEcho.lastActor)
 
 	// 2. SPIFFE X.509 mTLS 模式：支持 Istio /ns/<ns>/sa/<svc> 与 /service/<svc>，防止持 A 证书伪造 B 服务头
-	caFile, srvCert, srvKey, ragCert, ragKey, staticCert, staticKey := writeSPIFFETestPKI(t)
+	caFile, srvCert, srvKey, knowledgeCert, knowledgeKey, staticCert, staticKey := writeSPIFFETestPKI(t)
 	mtlsAddr := freeLocalAddr(t)
 	mtlsEcho := &echoServer{}
 	mtlsCfg := &config.ServerItem{
 		Addr: mtlsAddr,
 		Mtls: &config.MutualTLS{CertFile: srvCert, KeyFile: srvKey, ClientCAFile: caFile},
 	}
-	mtlsSrv, err := server.NewGRPCServer(mtlsCfg, log.NewStdLogger(io.Discard), nil, server.WithGRPCMiddlewares(caller.Server(mtlsCfg, caller.WithAllowed("base-rag", "base-static"))))
+	mtlsSrv, err := server.NewGRPCServer(mtlsCfg, log.NewStdLogger(io.Discard), nil, server.WithGRPCMiddlewares(caller.Server(mtlsCfg, caller.WithAllowed("base-knowledge", "base-static"))))
 	require.NoError(t, err)
 	mtlsSrv.RegisterService(&echoServiceDesc, mtlsEcho)
 	mtlsCtx, mtlsCancel := context.WithCancel(context.Background())
@@ -113,17 +113,17 @@ func TestPlaintextAndSPIFFEMutualTLSWorkloadIdentity(t *testing.T) {
 	t.Cleanup(func() { _ = mtlsSrv.Stop(context.Background()) })
 	waitTCP(t, mtlsAddr)
 
-	// 2a. Istio 风格 spiffe://cluster.local/ns/oipivot/sa/base-rag，未手写 header 时自动由证书派生并写回 metadata
+	// 2a. Istio 风格 spiffe://cluster.local/ns/oipivot/sa/base-knowledge，未手写 header 时自动由证书派生并写回 metadata
 	ragConn, err := rpcclient.ConnectWithConfig(mtlsAddr, &config.Config{
-		GrpcClientTLS: &config.ClientTLS{CertFile: ragCert, KeyFile: ragKey, CaFile: caFile, ServerName: "echo.internal"},
+		GrpcClientTLS: &config.ClientTLS{CertFile: knowledgeCert, KeyFile: knowledgeKey, CaFile: caFile, ServerName: "echo.internal"},
 	}, "echo")
 	require.NoError(t, err)
 	t.Cleanup(func() { _ = ragConn.Close() })
 	require.NoError(t, ragConn.Invoke(context.Background(), "/test.Echo/Ping", &emptypb.Empty{}, out))
-	require.Equal(t, "base-rag", mtlsEcho.lastCaller)
-	require.Equal(t, "base-rag", mtlsEcho.lastMeta)
+	require.Equal(t, "base-knowledge", mtlsEcho.lastCaller)
+	require.Equal(t, "base-knowledge", mtlsEcho.lastMeta)
 
-	// 2b. 持 base-rag 证书谎称自己是 base-static -> 直接拒绝
+	// 2b. 持 base-knowledge 证书谎称自己是 base-static -> 直接拒绝
 	spoofCtx := meta.SetClientServiceID(context.Background(), "base-static")
 	err = ragConn.Invoke(spoofCtx, "/test.Echo/Ping", &emptypb.Empty{}, out)
 	require.Equal(t, codes.PermissionDenied, status.Code(err))
@@ -164,7 +164,7 @@ func waitTCP(t *testing.T, addr string) {
 	}, 5*time.Second, 30*time.Millisecond)
 }
 
-func writeSPIFFETestPKI(t *testing.T) (caFile, srvCert, srvKey, ragCert, ragKey, staticCert, staticKey string) {
+func writeSPIFFETestPKI(t *testing.T) (caFile, srvCert, srvKey, knowledgeCert, knowledgeKey, staticCert, staticKey string) {
 	t.Helper()
 	dir := t.TempDir()
 	caPriv, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
@@ -220,7 +220,7 @@ func writeSPIFFETestPKI(t *testing.T) (caFile, srvCert, srvKey, ragCert, ragKey,
 	}
 
 	srvCert, srvKey = issue(2, "echo.internal", "", "server", false)
-	ragCert, ragKey = issue(3, "", "spiffe://cluster.local/ns/oipivot/sa/base-rag", "rag", true)
+	knowledgeCert, knowledgeKey = issue(3, "", "spiffe://cluster.local/ns/oipivot/sa/base-knowledge", "knowledge", true)
 	staticCert, staticKey = issue(4, "", "spiffe://oipivot.internal/service/base-static", "static", true)
 	return
 }

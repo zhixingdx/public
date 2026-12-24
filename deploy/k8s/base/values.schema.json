@@ -23,6 +23,11 @@
         "moderationNamespace": {"type": "string", "minLength": 1},
         "env": {"type": "array", "items": {"type": "object"}},
         "extraIngress": {"type": "array", "items": {"type": "object"}},
+        "sharedClients": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "enum": ["shared-ai", "shared-studio"]}
+        },
         "routes": {
           "type": "object",
           "additionalProperties": false,

@@ -1,0 +1,788 @@
+syntax = "proto3";
+
+package api.base.knowledge;
+
+option go_package = "github.com/zhixingdx/public/api/base/knowledge/v1;knowledge";
+option java_multiple_files = true;
+option java_package = "api.base.knowledge";
+
+import "apicommon/v1/biz_call.proto";
+import "buf/validate/validate.proto";
+import "google/protobuf/struct.proto";
+
+// 资源归属与当前访问者分开校验。仅跨租户消费允许指定外部归属。
+message LibraryRef {
+  string tenantID = 1;
+  string libraryID = 2;
+}
+
+message EditionRef {
+  string versionID = 1;
+  int64 revision = 2;
+  string contentHash = 3;
+  int64 publishedAt = 4;
+  string status = 5;
+}
+
+// 内容写入须带期望的草稿摘要、发布版与资源修订，不能仅按对象 ID 覆盖。
+message WriteGuard {
+  string commandID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 96}];
+  string draftID = 2;
+  string contentHash = 3;
+  string publishedID = 4;
+  int64 accessRevision = 5;
+  int64 configRevision = 6;
+  int64 seq = 7;
+}
+
+message CatalogPage {
+  string keyword = 1 [(buf.validate.field).string.max_len = 128];
+  uint32 limit = 2 [(buf.validate.field).uint32.lte = 100];
+  string cursor = 3 [(buf.validate.field).string.max_bytes = 1024];
+  string kind = 4;
+}
+
+message Audience {
+  string visibilityScope = 1;
+  repeated string visibleTenants = 2;
+  string staffAudience = 3;
+  string memberScope = 4;
+  repeated string identityCodes = 5;
+}
+
+message SchemaRef {
+  string tenantID = 1;
+  string versionID = 2;
+}
+
+message LibraryInfo {
+  string title = 1 [(buf.validate.field).string = {min_len: 1, max_len: 255}];
+  string description = 2 [(buf.validate.field).string.max_len = 2048];
+  string categoryID = 3;
+  string notes = 4;
+}
+
+message LibrarySummary {
+  LibraryRef ref = 1;
+  string code = 2;
+  string origin = 3;
+  string mode = 4;
+  LibraryInfo info = 5;
+  EditionRef published = 6;
+  repeated string actions = 7;
+  repeated string capabilities = 8;
+}
+
+message BrowseLibrariesRequest {
+  CatalogPage page = 1;
+  string categoryID = 2 [(buf.validate.field).string.max_bytes = 15];
+  // 只允许在调用者本来有权的范围内，按用途进一步收窄。
+  string purpose = 3 [(buf.validate.field).string.max_bytes = 63];
+}
+
+message BrowseLibrariesReply {
+  repeated LibrarySummary data = 1;
+  string next = 2;
+}
+
+message ConfigureLibraryRequest {
+  string libraryID = 1;
+  string code = 2;
+  string origin = 3;
+  LibraryInfo info = 4 [(buf.validate.field).required = true];
+  WriteGuard guard = 5 [(buf.validate.field).required = true];
+}
+
+message LibraryCommand {
+  string libraryID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  WriteGuard guard = 2 [(buf.validate.field).required = true];
+  string versionID = 3 [(buf.validate.field).string.max_bytes = 15];
+  string reason = 4 [(buf.validate.field).string.max_bytes = 2048];
+  // 仅退出代管目标后核销云控制台销毁凭据，不传链接或凭据正文。
+  string retirementReceipt = 5 [(buf.validate.field).string.max_bytes = 127];
+}
+
+message LibraryKey {
+  string libraryID = 1 [(buf.validate.field).string.min_bytes = 1];
+}
+
+message LibrarySettings {
+  LibrarySummary library = 1;
+  LibraryInfo draftInfo = 2;
+  EditionRef draft = 3;
+  bool enabled = 4;
+  bool listed = 5;
+  int64 accessRevision = 6;
+  int64 configRevision = 7;
+  string ownerStaffID = 8;
+  Audience audience = 9;
+  SchemaRef schema = 10;
+  string queryVersionID = 11;
+  string bindingID = 12;
+  string pendingBindingID = 13;
+  repeated Destination targets = 14;
+  repeated SchemaField schemaFields = 15;
+  repeated EditionRef history = 16;
+  repeated RetiringBinding retirements = 17;
+}
+
+// 仅持有清理权限的治理员工可见，去除账号、连接详情和凭据。
+message RetiringBinding {
+  string id = 1;
+  string mode = 2;
+  string state = 3;
+  string resourceID = 4;
+  string targetID = 5;
+}
+
+message AudienceRequest {
+  LibraryCommand library = 1 [(buf.validate.field).required = true];
+  Audience audience = 2 [(buf.validate.field).required = true];
+}
+
+message OwnerRequest {
+  LibraryCommand library = 1 [(buf.validate.field).required = true];
+  string staffID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  // 仅独立接管操作可预览，返回库标识和并发修订，不授予任何权限。
+  bool preview = 3;
+}
+
+message LibraryOptionsRequest {
+  LibraryCommand library = 1 [(buf.validate.field).required = true];
+  SchemaRef schema = 2;
+  string queryVersionID = 3;
+}
+
+message RestoreCatalogRequest {
+  string recordID = 1 [(buf.validate.field).string.min_bytes = 1];
+  string purpose = 2 [(buf.validate.field).string = {min_len: 1, max_len: 512}];
+}
+
+message GrantTarget {
+  string resourceType = 1 [(buf.validate.field).string = {in: ["library","connection"]}];
+  string resourceID = 2 [(buf.validate.field).string.min_bytes = 1];
+}
+
+message GrantItem {
+  string id = 1;
+  string subjectType = 2;
+  string subjectID = 3;
+  string action = 4;
+  string scopeKey = 5;
+  int64 validFrom = 6;
+  int64 validUntil = 7;
+  int64 revision = 8;
+}
+
+message GrantChange {
+  GrantTarget target = 1 [(buf.validate.field).required = true];
+  GrantItem grant = 2 [(buf.validate.field).required = true];
+  int64 accessRevision = 3;
+}
+
+message GrantListRequest {
+  GrantTarget target = 1 [(buf.validate.field).required = true];
+  CatalogPage page = 2;
+}
+
+message GrantRows {
+  repeated GrantItem data = 1;
+  string next = 2;
+  int64 accessRevision = 3;
+}
+
+message CategoryEntry {
+  string id = 1;
+  string parentID = 2;
+  string name = 3;
+  int32 sort = 4;
+  bool enabled = 5;
+}
+
+message CategoryRows {
+  repeated CategoryEntry data = 1;
+  string next = 2;
+}
+
+message SchemaField {
+  string key = 1;
+  string title = 2;
+  string type = 3;
+  bool required = 4;
+  repeated string choices = 5;
+  bool filterable = 6;
+  bool allowEgress = 7;
+}
+
+message SchemaDraft {
+  string schemaID = 1;
+  string code = 2;
+  repeated SchemaField fields = 3;
+  WriteGuard guard = 4 [(buf.validate.field).required = true];
+}
+
+message TemplateView {
+  string tenantID = 1;
+  string schemaID = 2;
+  string code = 3;
+  repeated SchemaField fields = 4;
+  EditionRef edition = 5;
+  EditionRef published = 6;
+  bool enabled = 7;
+  Audience audience = 8;
+}
+
+message TemplateRows {
+  repeated TemplateView data = 1;
+  string next = 2;
+}
+
+message ConfigCommand {
+  string id = 1 [(buf.validate.field).string.min_bytes = 1];
+  WriteGuard guard = 2 [(buf.validate.field).required = true];
+  string versionID = 3;
+  string kind = 4;
+}
+
+message SchemaAudienceRequest {
+  string schemaID = 1 [(buf.validate.field).string.min_bytes = 1];
+  string visibilityScope = 2;
+  repeated string visibleTenants = 3;
+}
+
+// 门户不接受外部 URL。原件通过已核实的租户私有对象或内联文本提交。
+message DocUploadRequest {
+  string libraryID = 1 [(buf.validate.field).string.min_bytes = 1];
+  string format = 2 [(buf.validate.field).string.min_bytes = 1];
+  string filename = 3 [(buf.validate.field).string = {min_len: 1, max_len: 255}];
+  // 本次单对象直传的精确字节数，最大 16 MiB。
+  int64 sizeBytes = 4 [(buf.validate.field).int64 = {gt: 0, lte: 16777216}];
+}
+
+message DocUploadReply {
+  string uploadURL = 1;
+  string objectID = 2;
+}
+
+message DocDraft {
+  string libraryID = 1 [(buf.validate.field).string.min_bytes = 1];
+  string docID = 2;
+  string key = 3;
+  string path = 4;
+  string title = 5 [(buf.validate.field).string = {min_len: 1, max_len: 255}];
+  string format = 6;
+  oneof material {
+    string text = 7;
+    string objectID = 8;
+  }
+  google.protobuf.Struct metadata = 9;
+  int64 effectiveFrom = 10;
+  int64 effectiveUntil = 11;
+  string publishPolicy = 12;
+  ProcessingOptions override = 13;
+  WriteGuard guard = 14 [(buf.validate.field).required = true];
+}
+
+message ProcessingOptions {
+  string parser = 1;
+  repeated string structures = 2;
+  repeated int32 pages = 3;
+  bool allowEgress = 4;
+  int64 budgetMicros = 5;
+}
+
+message DocCommand {
+  string libraryID = 1 [(buf.validate.field).string.min_bytes = 1];
+  string docID = 2 [(buf.validate.field).string.min_bytes = 1];
+  WriteGuard guard = 3 [(buf.validate.field).required = true];
+  string versionID = 4;
+  string indexID = 5;
+  int64 runAt = 6;
+  string reason = 7;
+  bool autoPublish = 8;
+}
+
+message DocView {
+  string libraryID = 1;
+  string docID = 2;
+  string key = 3;
+  string path = 4;
+  string title = 5;
+  string format = 6;
+  bool enabled = 7;
+  EditionRef draft = 8;
+  EditionRef published = 9;
+  int64 seq = 10;
+  SchemaRef schema = 11;
+  int64 effectiveFrom = 12;
+  int64 effectiveUntil = 13;
+  string publishPolicy = 14;
+  google.protobuf.Struct metadata = 15;
+  string indexID = 16;
+  string processingState = 17;
+  string jobID = 18;
+  ProcessingOptions override = 19;
+}
+
+message BrowseDocsRequest {
+  string libraryID = 1 [(buf.validate.field).string.min_bytes = 1];
+  CatalogPage page = 2;
+  string docID = 3;
+}
+
+message DocRows {
+  repeated DocView data = 1;
+  string next = 2;
+}
+
+message DocReadRequest {
+  LibraryRef library = 1 [(buf.validate.field).required = true];
+  string docID = 2;
+  string versionID = 3;
+  string readSnapshot = 4;
+}
+
+message OriginalReply {
+  string title = 1;
+  string format = 2;
+  string versionID = 3;
+  string digest = 4;
+  oneof body {
+    string text = 5;
+    string downloadURL = 6;
+  }
+}
+
+message KnowledgePackage {
+  string libraryID = 1;
+  bytes archive = 2;
+  WriteGuard guard = 3;
+}
+
+message ExportKnowledgeRequest {
+  string libraryID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  repeated string docIDs = 2 [(buf.validate.field).repeated = {min_items: 1, max_items: 100, unique: true, items: {string: {min_bytes: 1, max_bytes: 15}}}];
+  string readSnapshot = 3 [(buf.validate.field).string.max_bytes = 256];
+}
+
+// 连接凭据只经写入和轮换请求传递，不进入版本、响应或审计。
+message ConnectionRef {
+  string source = 1 [(buf.validate.field).string = {in: ["public","owned"]}];
+  string id = 2;
+  string versionID = 3;
+  string grantID = 4;
+  int64 grantRevision = 5;
+}
+
+message ProviderAccount {
+  string provider = 1;
+  string apiFamily = 2;
+  string region = 3;
+  string endpoint = 4;
+  string accountScope = 5;
+  string authKind = 6;
+}
+
+message ConnectionPolicy {
+  string title = 1;
+  string apiVersion = 2;
+  repeated string allowedOperations = 3;
+  repeated string resourceScope = 4;
+  repeated string egressFields = 5;
+  int64 budgetMicros = 6;
+  google.protobuf.Struct driverOptions = 7;
+}
+
+message ConnectionDraft {
+  string connectionID = 1;
+  string code = 2;
+  ProviderAccount account = 3;
+  ConnectionPolicy policy = 4;
+  string credential = 5;
+  WriteGuard guard = 6 [(buf.validate.field).required = true];
+}
+
+// 有权员工先核对连接及拟接任者，再携核对结果提交。仅限同租户的自配连接。
+message ConnectionOwnerRequest {
+  string connectionID = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string staffID = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string reason = 3 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 2048}];
+  bool preview = 4;
+  string challenge = 5 [(buf.validate.field).string.max_bytes = 64];
+}
+
+message ConnectionOwnerReceipt {
+  string connectionID = 1;
+  string code = 2;
+  string challenge = 3;
+}
+
+message CredentialRotation {
+  string connectionID = 1 [(buf.validate.field).string.min_bytes = 1];
+  string credential = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 16384}];
+}
+
+message ConnectionView {
+  ConnectionRef ref = 1;
+  string code = 2;
+  ProviderAccount account = 3;
+  ConnectionPolicy policy = 4;
+  EditionRef draft = 5;
+  EditionRef published = 6;
+  bool enabled = 7;
+  bool configured = 8;
+}
+
+message ConnectionRows {
+  repeated ConnectionView data = 1;
+  string next = 2;
+}
+
+message Destination {
+  string id = 1;
+  string engine = 2;
+  string project = 3;
+  string resourceID = 4;
+  string sourceID = 5;
+  string name = 6;
+  ConnectionRef read = 7;
+  ConnectionRef write = 8;
+  ConnectionRef admin = 9;
+  repeated string formats = 10;
+  repeated Capability capabilities = 11;
+  string state = 12;
+}
+
+message Capability {
+  string operation = 1;
+  string status = 2;
+  string scope = 3;
+  int64 checkedAt = 4;
+}
+
+message ProbeRequest {
+  Destination target = 1 [(buf.validate.field).required = true];
+  ProviderAccount account = 2;
+  string credential = 3 [(buf.validate.field).string.max_bytes = 8192];
+  bool acceptCharge = 4;
+}
+
+message ProbeReply {
+  repeated Capability data = 1;
+  string provider = 2;
+  string accountScope = 3;
+  string resourceID = 4;
+}
+
+message BindingPlan {
+  LibraryCommand library = 1 [(buf.validate.field).required = true];
+  string mode = 2 [(buf.validate.field).string = {in: ["local","managed","linked"]}];
+  string strategyVersionID = 3;
+  repeated Destination targets = 4 [(buf.validate.field).repeated = {min_items: 1, max_items: 16}];
+  bool acceptCharge = 5;
+  int64 budgetMicros = 6;
+}
+
+// 内网主体由登记服务从经核验的会话生成，工作负载身份另由 mTLS 提供。
+message Consumer {
+  string tenantID = 1;
+  string realm = 2;
+  string kind = 3;
+  string subjectID = 4;
+  string identityCode = 5;
+  string purpose = 6;
+  string agentID = 7;
+  string authorizationRevision = 8;
+  string agentTenantID = 9;
+}
+
+message ReferenceKey {
+  LibraryRef library = 1 [(buf.validate.field).required = true];
+  Consumer consumer = 2 [(buf.validate.field).required = true];
+  string commandID = 3;
+  string referenceID = 4;
+  int64 revision = 5;
+}
+
+message ReferenceReceipt {
+  string referenceID = 1;
+  int64 revision = 2;
+  string state = 3;
+  int64 expiresAt = 4;
+}
+
+// 允许的业务资料修订与业务键必须成对提供。
+message SourceRevision {
+  api.apicommon.BizCall source = 1;
+  string revision = 2;
+  int64 seq = 3;
+  string digest = 4;
+  int64 filterRevision = 5;
+}
+
+message BusinessLibrary {
+  api.apicommon.BizCall library = 1 [(buf.validate.field).required = true];
+  string title = 2;
+  string commandID = 3;
+}
+
+message BusinessSource {
+  api.apicommon.BizCall library = 1 [(buf.validate.field).required = true];
+  SourceRevision source = 2 [(buf.validate.field).required = true];
+  string resourceID = 3;
+  string format = 4;
+  string title = 5;
+  string commandID = 6;
+}
+
+message RuntimeReceipt {
+  string libraryID = 1;
+  string sourceID = 2;
+  string revision = 3;
+  string state = 4;
+  string jobID = 5;
+  string errorCode = 6;
+  bool reused = 7;
+  string tenantID = 8;
+  SourceRevision source = 9;
+}
+
+message QueryScope {
+  // 未指定即拒绝。onlySources 的空集不会触发召回。
+  string kind = 1 [(buf.validate.field).string = {in: ["allAuthorized","onlySources","none"]}];
+  repeated string docIDs = 2 [(buf.validate.field).repeated.max_items = 128];
+  repeated SourceRevision sources = 3 [(buf.validate.field).repeated.max_items = 100];
+}
+
+message LibrarySelection {
+  LibraryRef library = 1;
+  api.apicommon.BizCall business = 2;
+  string referenceID = 3;
+  int64 referenceRevision = 4;
+  QueryScope scope = 5 [(buf.validate.field).required = true];
+}
+
+message Locator {
+  string nodeKey = 1;
+  string anchor = 2;
+  int32 page = 3;
+  repeated double bounds = 4;
+  optional int64 start = 5;
+  optional int64 end = 6;
+  string unit = 7;
+  string fragmentID = 8;
+}
+
+message Citation {
+  LibraryRef library = 1;
+  string docID = 2;
+  string versionID = 3;
+  SourceRevision source = 4;
+  string indexID = 5;
+  Locator locator = 6;
+  string libraryVersionID = 7;
+  string referenceID = 8;
+  int64 referenceRevision = 9;
+  string targetID = 10;
+  string remoteKey = 11;
+  bool versionUnavailable = 12;
+  int64 observedAt = 13;
+}
+
+message Evidence {
+  Citation citation = 1;
+  string title = 2;
+  string excerpt = 3;
+  string kind = 4;
+  uint32 rank = 5;
+  string parentKey = 6;
+  // 本次访问是否明确允许将该段证据交给外部模型。
+  bool allowEgress = 7;
+}
+
+message EvidenceQuery {
+  repeated LibrarySelection selections = 1 [(buf.validate.field).repeated = {min_items: 1, max_items: 32}];
+  string query = 2 [(buf.validate.field).string.max_len = 8000];
+  uint32 limit = 3 [(buf.validate.field).uint32.lte = 100];
+  uint32 maxEvidenceBytes = 4 [(buf.validate.field).uint32.lte = 1048576];
+  string readSnapshot = 5;
+  repeated Citation citations = 6 [(buf.validate.field).repeated.max_items = 100];
+  google.protobuf.Struct metadataFilter = 7;
+  repeated string requiredCapabilities = 8;
+  optional int64 asOf = 9;
+  bool allowPartial = 10;
+}
+
+message EvidenceReply {
+  repeated Evidence data = 1;
+  string readSnapshot = 2;
+  string coverage = 3;
+  bool truncated = 4;
+  repeated string missingCapabilities = 5;
+  string traceID = 6;
+}
+
+message ServiceQuery {
+  Consumer consumer = 1 [(buf.validate.field).required = true];
+  EvidenceQuery query = 2 [(buf.validate.field).required = true];
+  // 仅 shared-ai 的 useViaAgent 检索可附加聚焦问题。与主查询共用授权和费用预算，合计不超过 8000 个码点。
+  repeated string subqueries = 3 [(buf.validate.field).repeated = {
+    max_items: 2
+    items: {string: {min_len: 1, max_len: 8000}}
+  }];
+  // 仅供同一智能体在付费改写前校验检索范围，问题必须留空。正式检索仍逐次授权。
+  bool validateOnly = 4;
+}
+
+message ServiceCatalogRequest {
+  Consumer consumer = 1 [(buf.validate.field).required = true];
+  CatalogPage page = 2;
+  repeated LibraryRef libraries = 3;
+  string categoryID = 4;
+}
+
+// 平台运维只读诊断字段，禁止携带输入快照、物料或供应商原始响应。
+message JobView {
+  string id = 1;
+  string libraryID = 2;
+  string action = 3;
+  string state = 4;
+  int64 runAt = 5;
+  int64 nextAttemptAt = 6;
+  string errorCode = 7;
+  repeated StageView stages = 8;
+  string indexID = 9;
+  string bindingID = 10;
+}
+
+message StageView {
+  string step = 1;
+  string partition = 2;
+  int32 attempt = 3;
+  string state = 4;
+  repeated string reasons = 5;
+  int64 estimatedMicros = 6;
+}
+
+message JobRequest {
+  string tenantID = 1 [(buf.validate.field).string.max_bytes = 15];
+  string libraryID = 2 [(buf.validate.field).string.max_bytes = 15];
+  string jobID = 3 [(buf.validate.field).string.max_bytes = 15];
+  string commandID = 4 [(buf.validate.field).string.max_bytes = 96];
+  CatalogPage page = 5;
+}
+
+message JobRows {
+  repeated JobView data = 1;
+  string next = 2;
+}
+
+message BuildOptions {
+  repeated string formats = 1;
+  string workflowVersionID = 2;
+  string workflowHash = 3;
+  int64 workflowRevision = 4;
+  string embeddingModelID = 5;
+  string visionModelID = 6;
+  string vectorProvider = 7;
+  uint32 chunkTokens = 8;
+  double scanRatio = 9;
+  double outlineRatio = 10;
+  int64 budgetMicros = 11;
+}
+
+message QueryOptions {
+  string mode = 1;
+  int32 candidateCount = 2;
+  int32 limit = 3;
+  string rerankModelID = 4;
+  double denseWeight = 5;
+  double lexicalWeight = 6;
+  int32 timeoutMillis = 7;
+}
+
+message StrategySpec {
+  string id = 1;
+  string code = 2;
+  string kind = 3;
+  oneof options {
+    BuildOptions build = 4;
+    QueryOptions query = 5;
+  }
+}
+
+message StrategyDraft {
+  StrategySpec spec = 1 [(buf.validate.field).required = true];
+  WriteGuard guard = 2 [(buf.validate.field).required = true];
+}
+
+message StrategyView {
+  StrategySpec spec = 1;
+  EditionRef draft = 2;
+  EditionRef published = 3;
+  bool enabled = 4;
+  bool isDefault = 5;
+  repeated EditionRef history = 6;
+}
+
+message StrategyRows {
+  repeated StrategyView data = 1;
+  string next = 2;
+}
+
+message ModelSpec {
+  string id = 1;
+  string code = 2;
+  string category = 3;
+  string provider = 4;
+  string model = 5;
+  string endpoint = 6;
+  int32 dimension = 7;
+  int64 quota = 8;
+}
+
+message RegisterModelRequest {
+  ModelSpec spec = 1 [(buf.validate.field).required = true];
+  string credentialRef = 2;
+}
+
+message ModelView {
+  ModelSpec spec = 1;
+  bool enabled = 2;
+  bool isDefault = 3;
+}
+
+message ModelRows {
+  repeated ModelView data = 1;
+  string next = 2;
+}
+
+message SetDefaultRequest {
+  string kind = 1 [(buf.validate.field).string.max_bytes = 63];
+  string id = 2 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  string expectedID = 3 [(buf.validate.field).string.max_bytes = 15];
+}
+
+message ConfigSwitchRequest {
+  string id = 1 [(buf.validate.field).string = {min_bytes: 1, max_bytes: 15}];
+  bool enabled = 2;
+  string kind = 3 [(buf.validate.field).string.max_bytes = 63];
+}
+
+message ConfigKey {
+  string id = 1 [(buf.validate.field).string.min_bytes = 1];
+}
+
+message CatalogOption {
+  string id = 1;
+  string code = 2;
+  string versionID = 3;
+  string kind = 4;
+  bool isDefault = 5;
+  repeated string capabilities = 6;
+}
+
+message CatalogOptions {
+  repeated CatalogOption data = 1;
+  string next = 2;
+}

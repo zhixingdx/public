@@ -2,6 +2,7 @@ syntax = "proto3";
 package api.shared.operations;
 
 import "google/api/annotations.proto";
+import "base/static/v1/plus_message.proto";
 import "apicommon/v1/resource_metadata.proto";
 import "apicommon/v1/common.proto";
 import "shared/operations/v1/plus_message.proto";
@@ -14,6 +15,14 @@ option java_package = "api.shared.operations";
 
 // 运营治理、员工参与、评委任务与合作发布。
 service SharedOperationsManagePlus {
+  // [免权限] 核验本人提交资格后签发表单附件私有临时凭证。
+  rpc FormUploadCredential(FormUploadRequest) returns (api.base.static.GetUploadCredentialReply) {
+    option (google.api.http) = {
+      post: "/api/shared/operations/manage/forms/my/uploadCredential"
+      body: "*"
+    };
+  }
+
   // 重新调度本租户公告或活动的待办投递，返回本次入队数量
   rpc RetryTodoDelivery(TodoRetryRequest) returns (api.apicommon.BigNum) {
     option (google.api.http) = {

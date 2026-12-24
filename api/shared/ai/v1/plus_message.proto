@@ -598,6 +598,7 @@ message UsageSummaryRequest {
       "agent_plaza",
       "agent_debug",
       "bound_agent",
+      "knowledge_rewrite",
       "translate",
       "speech_tts",
       "speech_asr",
@@ -877,83 +878,23 @@ message SaveMyArtifactRequest {
   }];
 }
 
-message UpsertLibraryDocRequest {
-  string id = 1 [(buf.validate.field).string = {max_bytes: 63}];
-  string libraryID = 2 [(buf.validate.field).string = {
-    min_bytes: 1
-    max_bytes: 63
-  }];
-  string title = 3 [(buf.validate.field).string = {
-    min_len: 1
-    max_len: 255
-  }];
-  string mimeType = 4 [(buf.validate.field).string = {max_bytes: 127}];
-  string sourceURI = 5 [(buf.validate.field).string = {max_bytes: 1023}];
-  string content = 6 [(buf.validate.field).string = {
-    max_len: 1048576
-    max_bytes: 1048576
-  }];
-  map<string, string> metadata = 7 [(buf.validate.field).map = {
-    max_pairs: 64
-    keys: {
-      string: {
-        min_len: 1
-        max_len: 64
-      }
-    }
-    values: {
-      string: {
-        max_len: 256
-      }
-    }
-  }];
-  optional bool enabled = 8;
-}
-
-message RetryDocIndexRequest {
-  string id = 1 [(buf.validate.field).string = {
-    min_bytes: 1
-    max_bytes: 63
-  }];
-}
-
-message LibraryDocSummary {
-  string id = 1;
-  string libraryID = 2;
-  string title = 3;
-  string mimeType = 4;
-  string contentHash = 5;
-  int64 sizeBytes = 6;
-  map<string, string> metadata = 7;
-  string indexStatus = 8;
-  string indexJobID = 9;
-  string indexError = 10;
-  int32 chunkCount = 11;
-  int64 revision = 12;
-  bool enabled = 13;
-  string updatedAt = 14;
-}
-
 message AccessibleLibrarySummary {
   string id = 1;
   string code = 2;
   string title = 3;
   string description = 4;
   string categoryID = 5;
-  string metadataSchemaCode = 6;
-  string ragCollectionID = 7;
-  string retrievalProfileID = 8;
-  int32 docCount = 9;
+  reserved 6 to 9, 12, 13;
+  reserved "metadataSchemaCode", "ragCollectionID", "retrievalProfileID", "docCount", "visibilityScope", "updatedAt";
   bool official = 10;
   bool enabled = 11;
-  string visibilityScope = 12;
-  string updatedAt = 13;
+  string resourceTenantID = 14;
 }
 
 message ListAccessibleLibrariesRequest {
   string categoryID = 1 [(buf.validate.field).string = {max_bytes: 63}];
   string keyword = 2 [(buf.validate.field).string = {max_len: 128}];
-  string after = 3 [(buf.validate.field).string = {max_len: 256}];
+  string after = 3 [(buf.validate.field).string = {max_bytes: 1024}];
   int32 limit = 4 [(buf.validate.field).int32 = {
     gte: 0
     lte: 100
@@ -978,10 +919,8 @@ message BindAgentLibraryRequest {
     gte: 0
     lte: 30
   }];
-  double minScore = 4 [(buf.validate.field).double = {
-    gte: 0
-    lte: 1
-  }];
+  reserved 4;
+  reserved "minScore";
 }
 
 message UnbindAgentLibraryRequest {
@@ -1010,9 +949,11 @@ message AgentLibrarySummary {
   string libraryTitle = 5;
   bool official = 6;
   bool libraryEnabled = 7;
-  int32 docCount = 8;
+  reserved 8, 10;
+  reserved "docCount", "minScore";
   int32 topK = 9;
-  double minScore = 10;
+  string resourceTenantID = 12;
+  string state = 13;
   string updatedAt = 11;
 }
 
@@ -1063,16 +1004,14 @@ message RetrieveAccessibleLibraryChunksRequest {
   }];
   string query = 2 [(buf.validate.field).string = {
     min_len: 1
-    max_len: 4096
+    max_len: 8000
   }];
   int32 topK = 3 [(buf.validate.field).int32 = {
     gte: 0
     lte: 30
   }];
-  double minScore = 4 [(buf.validate.field).double = {
-    gte: 0
-    lte: 1
-  }];
+  reserved 4;
+  reserved "minScore";
   KnowledgeTagSetFilter tagFilter = 5;
 }
 
@@ -1082,7 +1021,9 @@ message RetrievedKnowledgeChunkItem {
   string docID = 3;
   string title = 4;
   string content = 5;
-  double score = 6;
+  reserved 6;
+  reserved "score";
+  uint32 rank = 8;
   string citationMode = 7;
 }
 

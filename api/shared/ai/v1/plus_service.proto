@@ -2,6 +2,7 @@ syntax = "proto3";
 package api.shared.ai;
 
 import "google/api/annotations.proto";
+import "base/static/v1/plus_message.proto";
 import "google/protobuf/empty.proto";
 import "shared/ai/v1/bound_execution.proto";
 import "shared/ai/v1/plus_message.proto";
@@ -11,6 +12,11 @@ option java_multiple_files = true;
 option java_package = "api.shared.ai";
 
 service SharedAiManagePlus {
+  // 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+  rpc UploadCredential(api.base.static.ScopedUploadCredentialRequest) returns (api.base.static.GetUploadCredentialReply) {
+    option (google.api.http) = {post: "/api/shared/ai/manage/uploadCredential" body: "*"};
+  }
+
   // 仅内部 gRPC。拒绝匿名、个人令牌、跨租户、未授权的调用服务和用途。
   // callerID 取自通过认证的服务身份，保留其授权子域。请求不允许自报调用者或模拟员工、成员。
   // 三个方法分别配置白名单。tenantID 须与唯一的租户元数据一致，满足 ValidTenantID，且不为 "0"。
@@ -286,20 +292,6 @@ service SharedAiManagePlus {
   rpc SaveMyArtifact(SaveMyArtifactRequest) returns (MyArtifactDetail) {
     option (google.api.http) = {
       post: "/api/shared/ai/manage/artifact/my/save"
-      body: "*"
-    };
-  }
-  // 新增或编辑知识库文档并同步 base-rag 索引
-  rpc UpsertLibraryDoc(UpsertLibraryDocRequest) returns (LibraryDocSummary) {
-    option (google.api.http) = {
-      post: "/api/shared/ai/manage/library/doc/upsert"
-      body: "*"
-    };
-  }
-  // 重试知识库文档的 base-rag 索引任务
-  rpc RetryDocIndex(RetryDocIndexRequest) returns (LibraryDocSummary) {
-    option (google.api.http) = {
-      post: "/api/shared/ai/manage/library/doc/retryIndex"
       body: "*"
     };
   }

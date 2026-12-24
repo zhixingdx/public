@@ -18,31 +18,47 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
+const OperationBaseStaticPortalPlusCalibrateStorageUsage = "/api.base.static.BaseStaticPortalPlus/CalibrateStorageUsage"
 const OperationBaseStaticPortalPlusCancelUploadTask = "/api.base.static.BaseStaticPortalPlus/CancelUploadTask"
+const OperationBaseStaticPortalPlusDeleteStorageQuotaRule = "/api.base.static.BaseStaticPortalPlus/DeleteStorageQuotaRule"
 const OperationBaseStaticPortalPlusGetPublicFileAccess = "/api.base.static.BaseStaticPortalPlus/GetPublicFileAccess"
 const OperationBaseStaticPortalPlusGetTenantStorageUsage = "/api.base.static.BaseStaticPortalPlus/GetTenantStorageUsage"
-const OperationBaseStaticPortalPlusGetUploadCredential = "/api.base.static.BaseStaticPortalPlus/GetUploadCredential"
-const OperationBaseStaticPortalPlusUploadFromURL = "/api.base.static.BaseStaticPortalPlus/UploadFromURL"
+const OperationBaseStaticPortalPlusImportFromURL = "/api.base.static.BaseStaticPortalPlus/ImportFromURL"
+const OperationBaseStaticPortalPlusIssueMaterialUpload = "/api.base.static.BaseStaticPortalPlus/IssueMaterialUpload"
+const OperationBaseStaticPortalPlusListStorageQuotaRules = "/api.base.static.BaseStaticPortalPlus/ListStorageQuotaRules"
+const OperationBaseStaticPortalPlusSaveStorageQuotaRule = "/api.base.static.BaseStaticPortalPlus/SaveStorageQuotaRule"
 
 type BaseStaticPortalPlusHTTPServer interface {
+	// CalibrateStorageUsage 提交存储用量核对任务
+	CalibrateStorageUsage(context.Context, *CalibrateStorageUsageRequest) (*CalibrateStorageUsageReply, error)
 	// CancelUploadTask [免权限] 取消当前租户上传任务（仍需登录）。
 	CancelUploadTask(context.Context, *OneUploadTaskPortalRequest) (*v1.Bool, error)
+	// DeleteStorageQuotaRule 移除租户存储配额
+	DeleteStorageQuotaRule(context.Context, *DeleteStorageQuotaRuleRequest) (*v1.Bool, error)
 	// GetPublicFileAccess [免鉴权] 获取公开文件访问权限（通过 URL host 匹配，验证 publicDir）
 	GetPublicFileAccess(context.Context, *GetPublicFileAccessRequest) (*GetPublicFileAccessReply, error)
-	// GetTenantStorageUsage 获取当前租户对象存储用量（总字节及一级子路径聚合）；租户由登录上下文决定，路径突出存储资源
+	// GetTenantStorageUsage 查看当前租户存储汇总和适用规则
 	GetTenantStorageUsage(context.Context, *GetTenantStorageUsageRequest) (*GetTenantStorageUsageReply, error)
-	// GetUploadCredential 获取上传凭证
-	GetUploadCredential(context.Context, *GetUploadCredentialRequest) (*GetUploadCredentialReply, error)
-	// UploadFromURL [免权限] 从 URL 转存到 S3（仍需登录；异步任务，返回任务 ID）。
-	UploadFromURL(context.Context, *UploadFromURLRequest) (*UploadTaskPortalDetailReply, error)
+	// ImportFromURL 员工按预设用途转存，目录、可见性、桶和预算由服务端决定。
+	ImportFromURL(context.Context, *ImportFromURLRequest) (*UploadTaskPortalDetailReply, error)
+	// IssueMaterialUpload 申请本人操作的素材库临时上传凭证
+	IssueMaterialUpload(context.Context, *GetUploadCredentialByMicroRequest) (*GetUploadCredentialReply, error)
+	// ListStorageQuotaRules 查询租户存储配额规则
+	ListStorageQuotaRules(context.Context, *GetTenantStorageUsageRequest) (*ListStorageQuotaRulesReply, error)
+	// SaveStorageQuotaRule 设置租户存储配额
+	SaveStorageQuotaRule(context.Context, *SaveStorageQuotaRuleRequest) (*StorageQuotaRuleItem, error)
 }
 
 func RegisterBaseStaticPortalPlusHTTPServer(s *http.Server, srv BaseStaticPortalPlusHTTPServer) {
 	r := s.Route("/")
 	r.Handle("GET", "/api/base/static/portal/file/public/access", _BaseStaticPortalPlus_GetPublicFileAccess0_HTTP_Handler(srv))
-	r.Handle("GET", "/api/base/static/portal/getUploadCredential", _BaseStaticPortalPlus_GetUploadCredential0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/static/portal/getUploadCredential", _BaseStaticPortalPlus_IssueMaterialUpload0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/static/portal/storage/usage", _BaseStaticPortalPlus_GetTenantStorageUsage0_HTTP_Handler(srv))
-	r.Handle("POST", "/api/base/static/portal/uploadTask/fromURL", _BaseStaticPortalPlus_UploadFromURL0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/static/portal/storage/quota/rules", _BaseStaticPortalPlus_ListStorageQuotaRules0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/portal/storage/quota/save", _BaseStaticPortalPlus_SaveStorageQuotaRule0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/portal/storage/quota/delete", _BaseStaticPortalPlus_DeleteStorageQuotaRule0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/portal/storage/calibrate", _BaseStaticPortalPlus_CalibrateStorageUsage0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/base/static/portal/uploadTask/fromURL", _BaseStaticPortalPlus_ImportFromURL0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/static/portal/uploadTask/cancel", _BaseStaticPortalPlus_CancelUploadTask0_HTTP_Handler(srv))
 }
 
@@ -65,15 +81,15 @@ func _BaseStaticPortalPlus_GetPublicFileAccess0_HTTP_Handler(srv BaseStaticPorta
 	}
 }
 
-func _BaseStaticPortalPlus_GetUploadCredential0_HTTP_Handler(srv BaseStaticPortalPlusHTTPServer) func(ctx http.Context) error {
+func _BaseStaticPortalPlus_IssueMaterialUpload0_HTTP_Handler(srv BaseStaticPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in GetUploadCredentialRequest
+		var in GetUploadCredentialByMicroRequest
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseStaticPortalPlusGetUploadCredential)
+		http.SetOperation(ctx, OperationBaseStaticPortalPlusIssueMaterialUpload)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetUploadCredential(ctx, req.(*GetUploadCredentialRequest))
+			return srv.IssueMaterialUpload(ctx, req.(*GetUploadCredentialByMicroRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -103,15 +119,91 @@ func _BaseStaticPortalPlus_GetTenantStorageUsage0_HTTP_Handler(srv BaseStaticPor
 	}
 }
 
-func _BaseStaticPortalPlus_UploadFromURL0_HTTP_Handler(srv BaseStaticPortalPlusHTTPServer) func(ctx http.Context) error {
+func _BaseStaticPortalPlus_ListStorageQuotaRules0_HTTP_Handler(srv BaseStaticPortalPlusHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in UploadFromURLRequest
+		var in GetTenantStorageUsageRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseStaticPortalPlusListStorageQuotaRules)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListStorageQuotaRules(ctx, req.(*GetTenantStorageUsageRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListStorageQuotaRulesReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseStaticPortalPlus_SaveStorageQuotaRule0_HTTP_Handler(srv BaseStaticPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in SaveStorageQuotaRuleRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseStaticPortalPlusUploadFromURL)
+		http.SetOperation(ctx, OperationBaseStaticPortalPlusSaveStorageQuotaRule)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.UploadFromURL(ctx, req.(*UploadFromURLRequest))
+			return srv.SaveStorageQuotaRule(ctx, req.(*SaveStorageQuotaRuleRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*StorageQuotaRuleItem)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseStaticPortalPlus_DeleteStorageQuotaRule0_HTTP_Handler(srv BaseStaticPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DeleteStorageQuotaRuleRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseStaticPortalPlusDeleteStorageQuotaRule)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DeleteStorageQuotaRule(ctx, req.(*DeleteStorageQuotaRuleRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.Bool)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseStaticPortalPlus_CalibrateStorageUsage0_HTTP_Handler(srv BaseStaticPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in CalibrateStorageUsageRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseStaticPortalPlusCalibrateStorageUsage)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CalibrateStorageUsage(ctx, req.(*CalibrateStorageUsageRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CalibrateStorageUsageReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BaseStaticPortalPlus_ImportFromURL0_HTTP_Handler(srv BaseStaticPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ImportFromURLRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseStaticPortalPlusImportFromURL)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ImportFromURL(ctx, req.(*ImportFromURLRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -142,16 +234,24 @@ func _BaseStaticPortalPlus_CancelUploadTask0_HTTP_Handler(srv BaseStaticPortalPl
 }
 
 type BaseStaticPortalPlusHTTPClient interface {
+	// CalibrateStorageUsage 提交存储用量核对任务
+	CalibrateStorageUsage(ctx context.Context, req *CalibrateStorageUsageRequest, opts ...http.CallOption) (rsp *CalibrateStorageUsageReply, err error)
 	// CancelUploadTask [免权限] 取消当前租户上传任务（仍需登录）。
 	CancelUploadTask(ctx context.Context, req *OneUploadTaskPortalRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	// DeleteStorageQuotaRule 移除租户存储配额
+	DeleteStorageQuotaRule(ctx context.Context, req *DeleteStorageQuotaRuleRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
 	// GetPublicFileAccess [免鉴权] 获取公开文件访问权限（通过 URL host 匹配，验证 publicDir）
 	GetPublicFileAccess(ctx context.Context, req *GetPublicFileAccessRequest, opts ...http.CallOption) (rsp *GetPublicFileAccessReply, err error)
-	// GetTenantStorageUsage 获取当前租户对象存储用量（总字节及一级子路径聚合）；租户由登录上下文决定，路径突出存储资源
+	// GetTenantStorageUsage 查看当前租户存储汇总和适用规则
 	GetTenantStorageUsage(ctx context.Context, req *GetTenantStorageUsageRequest, opts ...http.CallOption) (rsp *GetTenantStorageUsageReply, err error)
-	// GetUploadCredential 获取上传凭证
-	GetUploadCredential(ctx context.Context, req *GetUploadCredentialRequest, opts ...http.CallOption) (rsp *GetUploadCredentialReply, err error)
-	// UploadFromURL [免权限] 从 URL 转存到 S3（仍需登录；异步任务，返回任务 ID）。
-	UploadFromURL(ctx context.Context, req *UploadFromURLRequest, opts ...http.CallOption) (rsp *UploadTaskPortalDetailReply, err error)
+	// ImportFromURL 员工按预设用途转存，目录、可见性、桶和预算由服务端决定。
+	ImportFromURL(ctx context.Context, req *ImportFromURLRequest, opts ...http.CallOption) (rsp *UploadTaskPortalDetailReply, err error)
+	// IssueMaterialUpload 申请本人操作的素材库临时上传凭证
+	IssueMaterialUpload(ctx context.Context, req *GetUploadCredentialByMicroRequest, opts ...http.CallOption) (rsp *GetUploadCredentialReply, err error)
+	// ListStorageQuotaRules 查询租户存储配额规则
+	ListStorageQuotaRules(ctx context.Context, req *GetTenantStorageUsageRequest, opts ...http.CallOption) (rsp *ListStorageQuotaRulesReply, err error)
+	// SaveStorageQuotaRule 设置租户存储配额
+	SaveStorageQuotaRule(ctx context.Context, req *SaveStorageQuotaRuleRequest, opts ...http.CallOption) (rsp *StorageQuotaRuleItem, err error)
 }
 
 type BaseStaticPortalPlusHTTPClientImpl struct {
@@ -160,6 +260,24 @@ type BaseStaticPortalPlusHTTPClientImpl struct {
 
 func NewBaseStaticPortalPlusHTTPClient(client *http.Client) BaseStaticPortalPlusHTTPClient {
 	return &BaseStaticPortalPlusHTTPClientImpl{client}
+}
+
+// CalibrateStorageUsage 提交存储用量核对任务
+func (c *BaseStaticPortalPlusHTTPClientImpl) CalibrateStorageUsage(ctx context.Context, in *CalibrateStorageUsageRequest, opts ...http.CallOption) (*CalibrateStorageUsageReply, error) {
+	var out CalibrateStorageUsageReply
+	pattern := "/api/base/static/portal/storage/calibrate"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseStaticPortalPlusCalibrateStorageUsage),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
 }
 
 // CancelUploadTask [免权限] 取消当前租户上传任务（仍需登录）。
@@ -171,6 +289,24 @@ func (c *BaseStaticPortalPlusHTTPClientImpl) CancelUploadTask(ctx context.Contex
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationBaseStaticPortalPlusCancelUploadTask),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DeleteStorageQuotaRule 移除租户存储配额
+func (c *BaseStaticPortalPlusHTTPClientImpl) DeleteStorageQuotaRule(ctx context.Context, in *DeleteStorageQuotaRuleRequest, opts ...http.CallOption) (*v1.Bool, error) {
+	var out v1.Bool
+	pattern := "/api/base/static/portal/storage/quota/delete"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseStaticPortalPlusDeleteStorageQuotaRule),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -197,7 +333,7 @@ func (c *BaseStaticPortalPlusHTTPClientImpl) GetPublicFileAccess(ctx context.Con
 	return &out, nil
 }
 
-// GetTenantStorageUsage 获取当前租户对象存储用量（总字节及一级子路径聚合）；租户由登录上下文决定，路径突出存储资源
+// GetTenantStorageUsage 查看当前租户存储汇总和适用规则
 func (c *BaseStaticPortalPlusHTTPClientImpl) GetTenantStorageUsage(ctx context.Context, in *GetTenantStorageUsageRequest, opts ...http.CallOption) (*GetTenantStorageUsageReply, error) {
 	var out GetTenantStorageUsageReply
 	pattern := "/api/base/static/portal/storage/usage"
@@ -214,14 +350,32 @@ func (c *BaseStaticPortalPlusHTTPClientImpl) GetTenantStorageUsage(ctx context.C
 	return &out, nil
 }
 
-// GetUploadCredential 获取上传凭证
-func (c *BaseStaticPortalPlusHTTPClientImpl) GetUploadCredential(ctx context.Context, in *GetUploadCredentialRequest, opts ...http.CallOption) (*GetUploadCredentialReply, error) {
+// ImportFromURL 员工按预设用途转存，目录、可见性、桶和预算由服务端决定。
+func (c *BaseStaticPortalPlusHTTPClientImpl) ImportFromURL(ctx context.Context, in *ImportFromURLRequest, opts ...http.CallOption) (*UploadTaskPortalDetailReply, error) {
+	var out UploadTaskPortalDetailReply
+	pattern := "/api/base/static/portal/uploadTask/fromURL"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseStaticPortalPlusImportFromURL),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// IssueMaterialUpload 申请本人操作的素材库临时上传凭证
+func (c *BaseStaticPortalPlusHTTPClientImpl) IssueMaterialUpload(ctx context.Context, in *GetUploadCredentialByMicroRequest, opts ...http.CallOption) (*GetUploadCredentialReply, error) {
 	var out GetUploadCredentialReply
 	pattern := "/api/base/static/portal/getUploadCredential"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
-		http.Operation(OperationBaseStaticPortalPlusGetUploadCredential),
+		http.Operation(OperationBaseStaticPortalPlusIssueMaterialUpload),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -231,15 +385,32 @@ func (c *BaseStaticPortalPlusHTTPClientImpl) GetUploadCredential(ctx context.Con
 	return &out, nil
 }
 
-// UploadFromURL [免权限] 从 URL 转存到 S3（仍需登录；异步任务，返回任务 ID）。
-func (c *BaseStaticPortalPlusHTTPClientImpl) UploadFromURL(ctx context.Context, in *UploadFromURLRequest, opts ...http.CallOption) (*UploadTaskPortalDetailReply, error) {
-	var out UploadTaskPortalDetailReply
-	pattern := "/api/base/static/portal/uploadTask/fromURL"
+// ListStorageQuotaRules 查询租户存储配额规则
+func (c *BaseStaticPortalPlusHTTPClientImpl) ListStorageQuotaRules(ctx context.Context, in *GetTenantStorageUsageRequest, opts ...http.CallOption) (*ListStorageQuotaRulesReply, error) {
+	var out ListStorageQuotaRulesReply
+	pattern := "/api/base/static/portal/storage/quota/rules"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationBaseStaticPortalPlusListStorageQuotaRules),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SaveStorageQuotaRule 设置租户存储配额
+func (c *BaseStaticPortalPlusHTTPClientImpl) SaveStorageQuotaRule(ctx context.Context, in *SaveStorageQuotaRuleRequest, opts ...http.CallOption) (*StorageQuotaRuleItem, error) {
+	var out StorageQuotaRuleItem
+	pattern := "/api/base/static/portal/storage/quota/save"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
-		http.Operation(OperationBaseStaticPortalPlusUploadFromURL),
+		http.Operation(OperationBaseStaticPortalPlusSaveStorageQuotaRule),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

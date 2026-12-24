@@ -85,7 +85,7 @@ type SharedStudioManagePlusHTTPServer interface {
 	RemoveResource(context.Context, *ItemKey) (*StudioResult, error)
 	// RestrictStudio 停用或收窄受众
 	RestrictStudio(context.Context, *Restriction) (*StudioResult, error)
-	// RetryResource 重试资料索引
+	// RetryResource 重试失败资料，或按显式命令重建同一修订的已就绪资料
 	RetryResource(context.Context, *ItemKey) (*ResourceView, error)
 	// SaveColumn 保存专栏
 	SaveColumn(context.Context, *ColumnView) (*ColumnView, error)
@@ -708,7 +708,7 @@ type SharedStudioManagePlusHTTPClient interface {
 	RemoveResource(ctx context.Context, req *ItemKey, opts ...http.CallOption) (rsp *StudioResult, err error)
 	// RestrictStudio 停用或收窄受众
 	RestrictStudio(ctx context.Context, req *Restriction, opts ...http.CallOption) (rsp *StudioResult, err error)
-	// RetryResource 重试资料索引
+	// RetryResource 重试失败资料，或按显式命令重建同一修订的已就绪资料
 	RetryResource(ctx context.Context, req *ItemKey, opts ...http.CallOption) (rsp *ResourceView, err error)
 	// SaveColumn 保存专栏
 	SaveColumn(ctx context.Context, req *ColumnView, opts ...http.CallOption) (rsp *ColumnView, err error)
@@ -1078,7 +1078,7 @@ func (c *SharedStudioManagePlusHTTPClientImpl) RestrictStudio(ctx context.Contex
 	return &out, nil
 }
 
-// RetryResource 重试资料索引
+// RetryResource 重试失败资料，或按显式命令重建同一修订的已就绪资料
 func (c *SharedStudioManagePlusHTTPClientImpl) RetryResource(ctx context.Context, in *ItemKey, opts ...http.CallOption) (*ResourceView, error) {
 	var out ResourceView
 	pattern := "/api/shared/studio/manage/resource/retry"

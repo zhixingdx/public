@@ -83,18 +83,19 @@ studio:
   tenantValidity: true
   ports: {grpc: 10208, manage: 11208, portal: 12208}
   employeeListener: manage
-  dependencies: {base-audit: 10012, base-tenant: 10017, base-iam: 10006, shared-member: 10114, shared-approval: 10106, base-rag: 10013, base-static: 10004, shared-ai: 10105, base-stat: 10005}
+  dependencies: {base-audit: 10012, base-tenant: 10017, base-iam: 10006, shared-member: 10114, shared-approval: 10106, base-knowledge: 10013, base-static: 10004, shared-ai: 10105, base-stat: 10005}
 content:
   tenantValidity: true
   ports: {grpc: 10102, portal: 12102, manage: 11102}
   redis: true
-  dependencies: {base-audit: 10012, base-iam: 10006, base-user: 10007, base-stat: 10005, shared-comment: 10112, shared-member: 10114}
+  dependencies: {base-static: 10004, base-audit: 10012, base-iam: 10006, base-user: 10007, base-stat: 10005, shared-comment: 10112, shared-member: 10114}
 ai:
   tenantValidity: true
   ports: {grpc: 10105, manage: 11105, portal: 12105}
+  grpcClients: [shared-assessment, shared-facility, shared-operations, shared-project, shared-studio]
   employeeListener: manage
   redis: true
-  dependencies: {base-audit: 10012, base-iam: 10006, shared-member: 10114, base-artifact: 10014, base-rag: 10013, base-static: 10004}
+  dependencies: {base-audit: 10012, base-iam: 10006, shared-member: 10114, base-artifact: 10014, base-knowledge: 10013, base-static: 10004}
 facility:
   tenantValidity: true
   ports: {grpc: 10113, manage: 11113}

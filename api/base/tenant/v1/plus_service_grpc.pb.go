@@ -8,7 +8,8 @@ package tenant
 
 import (
 	context "context"
-	v1 "github.com/zhixingdx/public/api/apicommon/v1"
+	v11 "github.com/zhixingdx/public/api/apicommon/v1"
+	v1 "github.com/zhixingdx/public/api/base/static/v1"
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
@@ -21,6 +22,7 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	BaseTenantManagePlus_UploadCredential_FullMethodName                = "/api.base.tenant.BaseTenantManagePlus/UploadCredential"
 	BaseTenantManagePlus_GetManagedSite_FullMethodName                  = "/api.base.tenant.BaseTenantManagePlus/GetManagedSite"
 	BaseTenantManagePlus_EditManagedSite_FullMethodName                 = "/api.base.tenant.BaseTenantManagePlus/EditManagedSite"
 	BaseTenantManagePlus_EnsureInitTenant_FullMethodName                = "/api.base.tenant.BaseTenantManagePlus/EnsureInitTenant"
@@ -44,40 +46,42 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BaseTenantManagePlusClient interface {
+	// 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+	UploadCredential(ctx context.Context, in *v1.ScopedUploadCredentialRequest, opts ...grpc.CallOption) (*v1.GetUploadCredentialReply, error)
 	// 获取单位站点品牌
 	GetManagedSite(ctx context.Context, in *ManageSiteRequest, opts ...grpc.CallOption) (*SiteSettingsReply, error)
 	// 编辑单位站点品牌
 	EditManagedSite(ctx context.Context, in *EditManagedSiteRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	// 部署初始化专用 gRPC。固定 ID 已存在时复用，保留线上资料与启停状态。
-	EnsureInitTenant(ctx context.Context, in *InitTenantRequest, opts ...grpc.CallOption) (*v1.Bool, error)
+	EnsureInitTenant(ctx context.Context, in *InitTenantRequest, opts ...grpc.CallOption) (*v11.Bool, error)
 	// IAM 开通执行器专用 gRPC，按申请 ID 分页读取已批准、尚未完成的任务。
 	ListJoinOpenings(ctx context.Context, in *ListJoinOpeningsRequest, opts ...grpc.CallOption) (*ListJoinOpeningsReply, error)
 	// IAM 完成员工绑定和授权后确认开通。相同申请及目标租户可重复确认。
-	ConfirmJoinOpening(ctx context.Context, in *ConfirmJoinOpeningRequest, opts ...grpc.CallOption) (*v1.Bool, error)
+	ConfirmJoinOpening(ctx context.Context, in *ConfirmJoinOpeningRequest, opts ...grpc.CallOption) (*v11.Bool, error)
 	// IAM 开通执行器专用 gRPC，报告尚未授予首任管理员的已阻塞尝试。
-	FailJoinOpening(ctx context.Context, in *FailJoinOpeningRequest, opts ...grpc.CallOption) (*v1.Bool, error)
+	FailJoinOpening(ctx context.Context, in *FailJoinOpeningRequest, opts ...grpc.CallOption) (*v11.Bool, error)
 	// 内部按权威状态列举有效租户。平台管理可跨渠道；受控范围始终从当前渠道的可信来源租户出发。
 	ListActiveTenants(ctx context.Context, in *ActiveTenantPageRequest, opts ...grpc.CallOption) (*ActiveTenantPage, error)
 	// [仅内部 gRPC] 按租户 ID 解析权威 Realm，不依赖调用方 Realm metadata
-	ResolveTenantRealm(ctx context.Context, in *OneTenantRequest, opts ...grpc.CallOption) (*v1.Str, error)
+	ResolveTenantRealm(ctx context.Context, in *OneTenantRequest, opts ...grpc.CallOption) (*v11.Str, error)
 	// [仅内部 gRPC] 仅供 base-subscription 核对单位存在性、官方身份和可用渠道。
 	CheckSubscriptionTenant(ctx context.Context, in *OneTenantRequest, opts ...grpc.CallOption) (*SubscriptionTenantReply, error)
 	// [仅内部 gRPC] 仅供 base-subscription 创建、调整适用范围前批量确认渠道存在。
-	CheckSubscriptionRealms(ctx context.Context, in *CheckSubscriptionRealmsRequest, opts ...grpc.CallOption) (*v1.Bool, error)
+	CheckSubscriptionRealms(ctx context.Context, in *CheckSubscriptionRealmsRequest, opts ...grpc.CallOption) (*v11.Bool, error)
 	// [仅内部 gRPC] 仅供 base-subscription 在单位批量查询和按期限筛选时确认官方身份。
 	ListOfficialSubscriptionTenants(ctx context.Context, in *ListOfficialSubscriptionTenantsRequest, opts ...grpc.CallOption) (*ListOfficialSubscriptionTenantsReply, error)
 	// [免权限] 获取租户类型
-	GetKindsMap(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.StrMap, error)
+	GetKindsMap(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v11.StrMap, error)
 	// 审批租户注册
-	ApproveJoin(ctx context.Context, in *ApproveJoinRequest, opts ...grpc.CallOption) (*v1.Bool, error)
+	ApproveJoin(ctx context.Context, in *ApproveJoinRequest, opts ...grpc.CallOption) (*v11.Bool, error)
 	// 重试已暂停的租户开通，继续核验原申请人。
-	RetryJoinOpening(ctx context.Context, in *ChangeJoinOpeningRequest, opts ...grpc.CallOption) (*v1.Bool, error)
+	RetryJoinOpening(ctx context.Context, in *ChangeJoinOpeningRequest, opts ...grpc.CallOption) (*v11.Bool, error)
 	// 取消尚未授予管理员的开通，保留申请历史和停用租户。
-	CancelJoinOpening(ctx context.Context, in *ChangeJoinOpeningRequest, opts ...grpc.CallOption) (*v1.Bool, error)
+	CancelJoinOpening(ctx context.Context, in *ChangeJoinOpeningRequest, opts ...grpc.CallOption) (*v11.Bool, error)
 	// 查询可选择的上级单位
 	GetSelectableParentTenants(ctx context.Context, in *SelectableParentTenantsRequest, opts ...grpc.CallOption) (*TenantRelationBriefMultiReply, error)
 	// 获取供应商绑定的值选项
-	GetSupplierOptions(ctx context.Context, in *v1.Str, opts ...grpc.CallOption) (*OptionsReply, error)
+	GetSupplierOptions(ctx context.Context, in *v11.Str, opts ...grpc.CallOption) (*OptionsReply, error)
 }
 
 type baseTenantManagePlusClient struct {
@@ -86,6 +90,16 @@ type baseTenantManagePlusClient struct {
 
 func NewBaseTenantManagePlusClient(cc grpc.ClientConnInterface) BaseTenantManagePlusClient {
 	return &baseTenantManagePlusClient{cc}
+}
+
+func (c *baseTenantManagePlusClient) UploadCredential(ctx context.Context, in *v1.ScopedUploadCredentialRequest, opts ...grpc.CallOption) (*v1.GetUploadCredentialReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(v1.GetUploadCredentialReply)
+	err := c.cc.Invoke(ctx, BaseTenantManagePlus_UploadCredential_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *baseTenantManagePlusClient) GetManagedSite(ctx context.Context, in *ManageSiteRequest, opts ...grpc.CallOption) (*SiteSettingsReply, error) {
@@ -108,9 +122,9 @@ func (c *baseTenantManagePlusClient) EditManagedSite(ctx context.Context, in *Ed
 	return out, nil
 }
 
-func (c *baseTenantManagePlusClient) EnsureInitTenant(ctx context.Context, in *InitTenantRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
+func (c *baseTenantManagePlusClient) EnsureInitTenant(ctx context.Context, in *InitTenantRequest, opts ...grpc.CallOption) (*v11.Bool, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
+	out := new(v11.Bool)
 	err := c.cc.Invoke(ctx, BaseTenantManagePlus_EnsureInitTenant_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -128,9 +142,9 @@ func (c *baseTenantManagePlusClient) ListJoinOpenings(ctx context.Context, in *L
 	return out, nil
 }
 
-func (c *baseTenantManagePlusClient) ConfirmJoinOpening(ctx context.Context, in *ConfirmJoinOpeningRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
+func (c *baseTenantManagePlusClient) ConfirmJoinOpening(ctx context.Context, in *ConfirmJoinOpeningRequest, opts ...grpc.CallOption) (*v11.Bool, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
+	out := new(v11.Bool)
 	err := c.cc.Invoke(ctx, BaseTenantManagePlus_ConfirmJoinOpening_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -138,9 +152,9 @@ func (c *baseTenantManagePlusClient) ConfirmJoinOpening(ctx context.Context, in 
 	return out, nil
 }
 
-func (c *baseTenantManagePlusClient) FailJoinOpening(ctx context.Context, in *FailJoinOpeningRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
+func (c *baseTenantManagePlusClient) FailJoinOpening(ctx context.Context, in *FailJoinOpeningRequest, opts ...grpc.CallOption) (*v11.Bool, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
+	out := new(v11.Bool)
 	err := c.cc.Invoke(ctx, BaseTenantManagePlus_FailJoinOpening_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -158,9 +172,9 @@ func (c *baseTenantManagePlusClient) ListActiveTenants(ctx context.Context, in *
 	return out, nil
 }
 
-func (c *baseTenantManagePlusClient) ResolveTenantRealm(ctx context.Context, in *OneTenantRequest, opts ...grpc.CallOption) (*v1.Str, error) {
+func (c *baseTenantManagePlusClient) ResolveTenantRealm(ctx context.Context, in *OneTenantRequest, opts ...grpc.CallOption) (*v11.Str, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Str)
+	out := new(v11.Str)
 	err := c.cc.Invoke(ctx, BaseTenantManagePlus_ResolveTenantRealm_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -178,9 +192,9 @@ func (c *baseTenantManagePlusClient) CheckSubscriptionTenant(ctx context.Context
 	return out, nil
 }
 
-func (c *baseTenantManagePlusClient) CheckSubscriptionRealms(ctx context.Context, in *CheckSubscriptionRealmsRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
+func (c *baseTenantManagePlusClient) CheckSubscriptionRealms(ctx context.Context, in *CheckSubscriptionRealmsRequest, opts ...grpc.CallOption) (*v11.Bool, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
+	out := new(v11.Bool)
 	err := c.cc.Invoke(ctx, BaseTenantManagePlus_CheckSubscriptionRealms_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -198,9 +212,9 @@ func (c *baseTenantManagePlusClient) ListOfficialSubscriptionTenants(ctx context
 	return out, nil
 }
 
-func (c *baseTenantManagePlusClient) GetKindsMap(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v1.StrMap, error) {
+func (c *baseTenantManagePlusClient) GetKindsMap(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*v11.StrMap, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.StrMap)
+	out := new(v11.StrMap)
 	err := c.cc.Invoke(ctx, BaseTenantManagePlus_GetKindsMap_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -208,9 +222,9 @@ func (c *baseTenantManagePlusClient) GetKindsMap(ctx context.Context, in *emptyp
 	return out, nil
 }
 
-func (c *baseTenantManagePlusClient) ApproveJoin(ctx context.Context, in *ApproveJoinRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
+func (c *baseTenantManagePlusClient) ApproveJoin(ctx context.Context, in *ApproveJoinRequest, opts ...grpc.CallOption) (*v11.Bool, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
+	out := new(v11.Bool)
 	err := c.cc.Invoke(ctx, BaseTenantManagePlus_ApproveJoin_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -218,9 +232,9 @@ func (c *baseTenantManagePlusClient) ApproveJoin(ctx context.Context, in *Approv
 	return out, nil
 }
 
-func (c *baseTenantManagePlusClient) RetryJoinOpening(ctx context.Context, in *ChangeJoinOpeningRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
+func (c *baseTenantManagePlusClient) RetryJoinOpening(ctx context.Context, in *ChangeJoinOpeningRequest, opts ...grpc.CallOption) (*v11.Bool, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
+	out := new(v11.Bool)
 	err := c.cc.Invoke(ctx, BaseTenantManagePlus_RetryJoinOpening_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -228,9 +242,9 @@ func (c *baseTenantManagePlusClient) RetryJoinOpening(ctx context.Context, in *C
 	return out, nil
 }
 
-func (c *baseTenantManagePlusClient) CancelJoinOpening(ctx context.Context, in *ChangeJoinOpeningRequest, opts ...grpc.CallOption) (*v1.Bool, error) {
+func (c *baseTenantManagePlusClient) CancelJoinOpening(ctx context.Context, in *ChangeJoinOpeningRequest, opts ...grpc.CallOption) (*v11.Bool, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(v1.Bool)
+	out := new(v11.Bool)
 	err := c.cc.Invoke(ctx, BaseTenantManagePlus_CancelJoinOpening_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -248,7 +262,7 @@ func (c *baseTenantManagePlusClient) GetSelectableParentTenants(ctx context.Cont
 	return out, nil
 }
 
-func (c *baseTenantManagePlusClient) GetSupplierOptions(ctx context.Context, in *v1.Str, opts ...grpc.CallOption) (*OptionsReply, error) {
+func (c *baseTenantManagePlusClient) GetSupplierOptions(ctx context.Context, in *v11.Str, opts ...grpc.CallOption) (*OptionsReply, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(OptionsReply)
 	err := c.cc.Invoke(ctx, BaseTenantManagePlus_GetSupplierOptions_FullMethodName, in, out, cOpts...)
@@ -262,40 +276,42 @@ func (c *baseTenantManagePlusClient) GetSupplierOptions(ctx context.Context, in 
 // All implementations must embed UnimplementedBaseTenantManagePlusServer
 // for forward compatibility.
 type BaseTenantManagePlusServer interface {
+	// 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+	UploadCredential(context.Context, *v1.ScopedUploadCredentialRequest) (*v1.GetUploadCredentialReply, error)
 	// 获取单位站点品牌
 	GetManagedSite(context.Context, *ManageSiteRequest) (*SiteSettingsReply, error)
 	// 编辑单位站点品牌
 	EditManagedSite(context.Context, *EditManagedSiteRequest) (*emptypb.Empty, error)
 	// 部署初始化专用 gRPC。固定 ID 已存在时复用，保留线上资料与启停状态。
-	EnsureInitTenant(context.Context, *InitTenantRequest) (*v1.Bool, error)
+	EnsureInitTenant(context.Context, *InitTenantRequest) (*v11.Bool, error)
 	// IAM 开通执行器专用 gRPC，按申请 ID 分页读取已批准、尚未完成的任务。
 	ListJoinOpenings(context.Context, *ListJoinOpeningsRequest) (*ListJoinOpeningsReply, error)
 	// IAM 完成员工绑定和授权后确认开通。相同申请及目标租户可重复确认。
-	ConfirmJoinOpening(context.Context, *ConfirmJoinOpeningRequest) (*v1.Bool, error)
+	ConfirmJoinOpening(context.Context, *ConfirmJoinOpeningRequest) (*v11.Bool, error)
 	// IAM 开通执行器专用 gRPC，报告尚未授予首任管理员的已阻塞尝试。
-	FailJoinOpening(context.Context, *FailJoinOpeningRequest) (*v1.Bool, error)
+	FailJoinOpening(context.Context, *FailJoinOpeningRequest) (*v11.Bool, error)
 	// 内部按权威状态列举有效租户。平台管理可跨渠道；受控范围始终从当前渠道的可信来源租户出发。
 	ListActiveTenants(context.Context, *ActiveTenantPageRequest) (*ActiveTenantPage, error)
 	// [仅内部 gRPC] 按租户 ID 解析权威 Realm，不依赖调用方 Realm metadata
-	ResolveTenantRealm(context.Context, *OneTenantRequest) (*v1.Str, error)
+	ResolveTenantRealm(context.Context, *OneTenantRequest) (*v11.Str, error)
 	// [仅内部 gRPC] 仅供 base-subscription 核对单位存在性、官方身份和可用渠道。
 	CheckSubscriptionTenant(context.Context, *OneTenantRequest) (*SubscriptionTenantReply, error)
 	// [仅内部 gRPC] 仅供 base-subscription 创建、调整适用范围前批量确认渠道存在。
-	CheckSubscriptionRealms(context.Context, *CheckSubscriptionRealmsRequest) (*v1.Bool, error)
+	CheckSubscriptionRealms(context.Context, *CheckSubscriptionRealmsRequest) (*v11.Bool, error)
 	// [仅内部 gRPC] 仅供 base-subscription 在单位批量查询和按期限筛选时确认官方身份。
 	ListOfficialSubscriptionTenants(context.Context, *ListOfficialSubscriptionTenantsRequest) (*ListOfficialSubscriptionTenantsReply, error)
 	// [免权限] 获取租户类型
-	GetKindsMap(context.Context, *emptypb.Empty) (*v1.StrMap, error)
+	GetKindsMap(context.Context, *emptypb.Empty) (*v11.StrMap, error)
 	// 审批租户注册
-	ApproveJoin(context.Context, *ApproveJoinRequest) (*v1.Bool, error)
+	ApproveJoin(context.Context, *ApproveJoinRequest) (*v11.Bool, error)
 	// 重试已暂停的租户开通，继续核验原申请人。
-	RetryJoinOpening(context.Context, *ChangeJoinOpeningRequest) (*v1.Bool, error)
+	RetryJoinOpening(context.Context, *ChangeJoinOpeningRequest) (*v11.Bool, error)
 	// 取消尚未授予管理员的开通，保留申请历史和停用租户。
-	CancelJoinOpening(context.Context, *ChangeJoinOpeningRequest) (*v1.Bool, error)
+	CancelJoinOpening(context.Context, *ChangeJoinOpeningRequest) (*v11.Bool, error)
 	// 查询可选择的上级单位
 	GetSelectableParentTenants(context.Context, *SelectableParentTenantsRequest) (*TenantRelationBriefMultiReply, error)
 	// 获取供应商绑定的值选项
-	GetSupplierOptions(context.Context, *v1.Str) (*OptionsReply, error)
+	GetSupplierOptions(context.Context, *v11.Str) (*OptionsReply, error)
 	mustEmbedUnimplementedBaseTenantManagePlusServer()
 }
 
@@ -306,55 +322,58 @@ type BaseTenantManagePlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedBaseTenantManagePlusServer struct{}
 
+func (UnimplementedBaseTenantManagePlusServer) UploadCredential(context.Context, *v1.ScopedUploadCredentialRequest) (*v1.GetUploadCredentialReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method UploadCredential not implemented")
+}
 func (UnimplementedBaseTenantManagePlusServer) GetManagedSite(context.Context, *ManageSiteRequest) (*SiteSettingsReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetManagedSite not implemented")
 }
 func (UnimplementedBaseTenantManagePlusServer) EditManagedSite(context.Context, *EditManagedSiteRequest) (*emptypb.Empty, error) {
 	return nil, status.Error(codes.Unimplemented, "method EditManagedSite not implemented")
 }
-func (UnimplementedBaseTenantManagePlusServer) EnsureInitTenant(context.Context, *InitTenantRequest) (*v1.Bool, error) {
+func (UnimplementedBaseTenantManagePlusServer) EnsureInitTenant(context.Context, *InitTenantRequest) (*v11.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method EnsureInitTenant not implemented")
 }
 func (UnimplementedBaseTenantManagePlusServer) ListJoinOpenings(context.Context, *ListJoinOpeningsRequest) (*ListJoinOpeningsReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListJoinOpenings not implemented")
 }
-func (UnimplementedBaseTenantManagePlusServer) ConfirmJoinOpening(context.Context, *ConfirmJoinOpeningRequest) (*v1.Bool, error) {
+func (UnimplementedBaseTenantManagePlusServer) ConfirmJoinOpening(context.Context, *ConfirmJoinOpeningRequest) (*v11.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method ConfirmJoinOpening not implemented")
 }
-func (UnimplementedBaseTenantManagePlusServer) FailJoinOpening(context.Context, *FailJoinOpeningRequest) (*v1.Bool, error) {
+func (UnimplementedBaseTenantManagePlusServer) FailJoinOpening(context.Context, *FailJoinOpeningRequest) (*v11.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method FailJoinOpening not implemented")
 }
 func (UnimplementedBaseTenantManagePlusServer) ListActiveTenants(context.Context, *ActiveTenantPageRequest) (*ActiveTenantPage, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListActiveTenants not implemented")
 }
-func (UnimplementedBaseTenantManagePlusServer) ResolveTenantRealm(context.Context, *OneTenantRequest) (*v1.Str, error) {
+func (UnimplementedBaseTenantManagePlusServer) ResolveTenantRealm(context.Context, *OneTenantRequest) (*v11.Str, error) {
 	return nil, status.Error(codes.Unimplemented, "method ResolveTenantRealm not implemented")
 }
 func (UnimplementedBaseTenantManagePlusServer) CheckSubscriptionTenant(context.Context, *OneTenantRequest) (*SubscriptionTenantReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method CheckSubscriptionTenant not implemented")
 }
-func (UnimplementedBaseTenantManagePlusServer) CheckSubscriptionRealms(context.Context, *CheckSubscriptionRealmsRequest) (*v1.Bool, error) {
+func (UnimplementedBaseTenantManagePlusServer) CheckSubscriptionRealms(context.Context, *CheckSubscriptionRealmsRequest) (*v11.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method CheckSubscriptionRealms not implemented")
 }
 func (UnimplementedBaseTenantManagePlusServer) ListOfficialSubscriptionTenants(context.Context, *ListOfficialSubscriptionTenantsRequest) (*ListOfficialSubscriptionTenantsReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListOfficialSubscriptionTenants not implemented")
 }
-func (UnimplementedBaseTenantManagePlusServer) GetKindsMap(context.Context, *emptypb.Empty) (*v1.StrMap, error) {
+func (UnimplementedBaseTenantManagePlusServer) GetKindsMap(context.Context, *emptypb.Empty) (*v11.StrMap, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetKindsMap not implemented")
 }
-func (UnimplementedBaseTenantManagePlusServer) ApproveJoin(context.Context, *ApproveJoinRequest) (*v1.Bool, error) {
+func (UnimplementedBaseTenantManagePlusServer) ApproveJoin(context.Context, *ApproveJoinRequest) (*v11.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method ApproveJoin not implemented")
 }
-func (UnimplementedBaseTenantManagePlusServer) RetryJoinOpening(context.Context, *ChangeJoinOpeningRequest) (*v1.Bool, error) {
+func (UnimplementedBaseTenantManagePlusServer) RetryJoinOpening(context.Context, *ChangeJoinOpeningRequest) (*v11.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method RetryJoinOpening not implemented")
 }
-func (UnimplementedBaseTenantManagePlusServer) CancelJoinOpening(context.Context, *ChangeJoinOpeningRequest) (*v1.Bool, error) {
+func (UnimplementedBaseTenantManagePlusServer) CancelJoinOpening(context.Context, *ChangeJoinOpeningRequest) (*v11.Bool, error) {
 	return nil, status.Error(codes.Unimplemented, "method CancelJoinOpening not implemented")
 }
 func (UnimplementedBaseTenantManagePlusServer) GetSelectableParentTenants(context.Context, *SelectableParentTenantsRequest) (*TenantRelationBriefMultiReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetSelectableParentTenants not implemented")
 }
-func (UnimplementedBaseTenantManagePlusServer) GetSupplierOptions(context.Context, *v1.Str) (*OptionsReply, error) {
+func (UnimplementedBaseTenantManagePlusServer) GetSupplierOptions(context.Context, *v11.Str) (*OptionsReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetSupplierOptions not implemented")
 }
 func (UnimplementedBaseTenantManagePlusServer) mustEmbedUnimplementedBaseTenantManagePlusServer() {}
@@ -376,6 +395,24 @@ func RegisterBaseTenantManagePlusServer(s grpc.ServiceRegistrar, srv BaseTenantM
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&BaseTenantManagePlus_ServiceDesc, srv)
+}
+
+func _BaseTenantManagePlus_UploadCredential_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(v1.ScopedUploadCredentialRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BaseTenantManagePlusServer).UploadCredential(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BaseTenantManagePlus_UploadCredential_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BaseTenantManagePlusServer).UploadCredential(ctx, req.(*v1.ScopedUploadCredentialRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _BaseTenantManagePlus_GetManagedSite_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -667,7 +704,7 @@ func _BaseTenantManagePlus_GetSelectableParentTenants_Handler(srv interface{}, c
 }
 
 func _BaseTenantManagePlus_GetSupplierOptions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(v1.Str)
+	in := new(v11.Str)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -679,7 +716,7 @@ func _BaseTenantManagePlus_GetSupplierOptions_Handler(srv interface{}, ctx conte
 		FullMethod: BaseTenantManagePlus_GetSupplierOptions_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BaseTenantManagePlusServer).GetSupplierOptions(ctx, req.(*v1.Str))
+		return srv.(BaseTenantManagePlusServer).GetSupplierOptions(ctx, req.(*v11.Str))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -691,6 +728,10 @@ var BaseTenantManagePlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.base.tenant.BaseTenantManagePlus",
 	HandlerType: (*BaseTenantManagePlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "UploadCredential",
+			Handler:    _BaseTenantManagePlus_UploadCredential_Handler,
+		},
 		{
 			MethodName: "GetManagedSite",
 			Handler:    _BaseTenantManagePlus_GetManagedSite_Handler,

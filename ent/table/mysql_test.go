@@ -103,7 +103,7 @@ type fakeLockConn struct {
 func (c *fakeLockConn) Prepare(query string) (sqldriver.Stmt, error) {
 	return &fakeLockStmt{conn: c, query: query}, nil
 }
-func (c *fakeLockConn) Close() error              { return nil }
+func (c *fakeLockConn) Close() error                 { return nil }
 func (c *fakeLockConn) Begin() (sqldriver.Tx, error) { return fakeLockTx{}, nil }
 
 type fakeLockTx struct{}
@@ -164,7 +164,7 @@ func TestRunExclusiveSchemaInitSingleConnUnderMaxOpenConnsOne(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
 	defer cancel()
 
-	err = RunExclusiveSchemaInit(ctx, entDrv, "base-rag", func(innerCtx context.Context, pinned dialect.Driver) error {
+	err = RunExclusiveSchemaInit(ctx, entDrv, "base-knowledge", func(innerCtx context.Context, pinned dialect.Driver) error {
 		// 验证在同一连接上执行普通 DDL 与事务均不会触发 maxOpenConns=1 死锁。
 		if err := pinned.Exec(innerCtx, "CREATE TABLE IF NOT EXISTS demo (id INT PRIMARY KEY)", []any{}, nil); err != nil {
 			return err

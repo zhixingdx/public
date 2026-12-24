@@ -9,7 +9,8 @@ package tenant
 import (
 	context "context"
 	http "github.com/go-kratos/kratos/v3/transport/http"
-	v1 "github.com/zhixingdx/public/api/apicommon/v1"
+	v11 "github.com/zhixingdx/public/api/apicommon/v1"
+	v1 "github.com/zhixingdx/public/api/base/static/v1"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
 )
 
@@ -47,17 +48,18 @@ const OperationBaseTenantPortalPlusQueryCoopRelationAndParent = "/api.base.tenan
 const OperationBaseTenantPortalPlusQueryCrossTenant = "/api.base.tenant.BaseTenantPortalPlus/QueryCrossTenant"
 const OperationBaseTenantPortalPlusReadTenantContact = "/api.base.tenant.BaseTenantPortalPlus/ReadTenantContact"
 const OperationBaseTenantPortalPlusSearchTenants = "/api.base.tenant.BaseTenantPortalPlus/SearchTenants"
+const OperationBaseTenantPortalPlusUploadCredential = "/api.base.tenant.BaseTenantPortalPlus/UploadCredential"
 const OperationBaseTenantPortalPlusWithdrawCoopRelation = "/api.base.tenant.BaseTenantPortalPlus/WithdrawCoopRelation"
 
 type BaseTenantPortalPlusHTTPServer interface {
 	// AddJoin [免鉴权] 添加租户注册信息
 	AddJoin(context.Context, *AddTenantPortalRequest) (*JoinPortalDetailReply, error)
 	// ApproveCoopRelation 审批协作关系申请
-	ApproveCoopRelation(context.Context, *ApproveCoopRelationRequest) (*v1.Bool, error)
+	ApproveCoopRelation(context.Context, *ApproveCoopRelationRequest) (*v11.Bool, error)
 	// CurrentSite [免鉴权] 按已绑定的默认域名初始化并读取员工站点公开品牌
 	CurrentSite(context.Context, *emptypb.Empty) (*SitePublicReply, error)
 	// DelJoin [免鉴权] 按 ID 集合归档删除本人申请，返回实际删除数
-	DelJoin(context.Context, *MultiJoinRequest) (*v1.BigNum, error)
+	DelJoin(context.Context, *MultiJoinRequest) (*v11.BigNum, error)
 	// DetailJoin [免鉴权] 获取租户注册信息
 	DetailJoin(context.Context, *OneJoinRequest) (*JoinPortalDetailReply, error)
 	// DetailMyCoopRelationApproval 查看分配给当前租户的审批详情和所属侧审批链
@@ -80,7 +82,7 @@ type BaseTenantPortalPlusHTTPServer interface {
 	// GetChildrenTenants [免权限] 查询下级租户 （上级租户默认拥有所有租户的权限）
 	GetChildrenTenants(context.Context, *emptypb.Empty) (*QueryTenantRangeResponse, error)
 	// GetKindsMap [免权限] 获取租户类型
-	GetKindsMap(context.Context, *emptypb.Empty) (*v1.StrMap, error)
+	GetKindsMap(context.Context, *emptypb.Empty) (*v11.StrMap, error)
 	// GetMyDirectParentTenants [免权限] 查询我的直接上级单位
 	GetMyDirectParentTenants(context.Context, *emptypb.Empty) (*TenantRelationBriefMultiReply, error)
 	// GetPartnerTenants 查询协作租户 （可选参数 action 当 action 不为空时，进一步判断具体的权限)
@@ -92,7 +94,7 @@ type BaseTenantPortalPlusHTTPServer interface {
 	// GetTenantInfo [免权限] 获取当前租户的普通资料，联系方式只返回掩码。
 	GetTenantInfo(context.Context, *emptypb.Empty) (*TenantPortalDetailReply, error)
 	// InitiateCoopRelation 发起建立或解除协作关系申请
-	InitiateCoopRelation(context.Context, *InitiateCoopRelationRequest) (*v1.Str, error)
+	InitiateCoopRelation(context.Context, *InitiateCoopRelationRequest) (*v11.Str, error)
 	// ListCrossTenant 获取跨租户租户列表
 	ListCrossTenant(context.Context, *ListCrossTenantPortalRequest) (*TenantCrossListReply, error)
 	// ListJoin [免鉴权] 获取租户注册列表
@@ -107,12 +109,15 @@ type BaseTenantPortalPlusHTTPServer interface {
 	ReadTenantContact(context.Context, *emptypb.Empty) (*TenantContactReply, error)
 	// SearchTenants [免鉴权] 登录前按名称查找允许发现的租户。
 	SearchTenants(context.Context, *SearchTenantsRequest) (*SearchTenantsReply, error)
+	// UploadCredential 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+	UploadCredential(context.Context, *v1.GetUploadCredentialByMicroRequest) (*v1.GetUploadCredentialReply, error)
 	// WithdrawCoopRelation 撤回协作关系申请
-	WithdrawCoopRelation(context.Context, *WithdrawCoopRelationRequest) (*v1.Bool, error)
+	WithdrawCoopRelation(context.Context, *WithdrawCoopRelationRequest) (*v11.Bool, error)
 }
 
 func RegisterBaseTenantPortalPlusHTTPServer(s *http.Server, srv BaseTenantPortalPlusHTTPServer) {
 	r := s.Route("/")
+	r.Handle("POST", "/api/base/tenant/portal/uploadCredential", _BaseTenantPortalPlus_UploadCredential0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/tenant/portal/site/current", _BaseTenantPortalPlus_CurrentSite0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/tenant/portal/site/settings", _BaseTenantPortalPlus_GetSiteSettings0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/base/tenant/portal/site/edit", _BaseTenantPortalPlus_EditSiteSettings0_HTTP_Handler(srv))
@@ -142,6 +147,25 @@ func RegisterBaseTenantPortalPlusHTTPServer(s *http.Server, srv BaseTenantPortal
 	r.Handle("POST", "/api/base/tenant/portal/coop/relation/request/withdraw", _BaseTenantPortalPlus_WithdrawCoopRelation0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/tenant/portal/coop/relation/request/detail", _BaseTenantPortalPlus_DetailMyInitiatedCoopRelation0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/base/tenant/portal/coop/relation/approval/detail", _BaseTenantPortalPlus_DetailMyCoopRelationApproval0_HTTP_Handler(srv))
+}
+
+func _BaseTenantPortalPlus_UploadCredential0_HTTP_Handler(srv BaseTenantPortalPlusHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in v1.GetUploadCredentialByMicroRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBaseTenantPortalPlusUploadCredential)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.UploadCredential(ctx, req.(*v1.GetUploadCredentialByMicroRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*v1.GetUploadCredentialReply)
+		return ctx.Result(200, reply)
+	}
 }
 
 func _BaseTenantPortalPlus_CurrentSite0_HTTP_Handler(srv BaseTenantPortalPlusHTTPServer) func(ctx http.Context) error {
@@ -234,7 +258,7 @@ func _BaseTenantPortalPlus_GetKindsMap0_HTTP_Handler(srv BaseTenantPortalPlusHTT
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.StrMap)
+		reply := out.(*v11.StrMap)
 		return ctx.Result(200, reply)
 	}
 }
@@ -367,7 +391,7 @@ func _BaseTenantPortalPlus_DelJoin1_HTTP_Handler(srv BaseTenantPortalPlusHTTPSer
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.BigNum)
+		reply := out.(*v11.BigNum)
 		return ctx.Result(200, reply)
 	}
 }
@@ -614,7 +638,7 @@ func _BaseTenantPortalPlus_InitiateCoopRelation0_HTTP_Handler(srv BaseTenantPort
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.Str)
+		reply := out.(*v11.Str)
 		return ctx.Result(200, reply)
 	}
 }
@@ -633,7 +657,7 @@ func _BaseTenantPortalPlus_ApproveCoopRelation0_HTTP_Handler(srv BaseTenantPorta
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.Bool)
+		reply := out.(*v11.Bool)
 		return ctx.Result(200, reply)
 	}
 }
@@ -652,7 +676,7 @@ func _BaseTenantPortalPlus_WithdrawCoopRelation0_HTTP_Handler(srv BaseTenantPort
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.Bool)
+		reply := out.(*v11.Bool)
 		return ctx.Result(200, reply)
 	}
 }
@@ -699,11 +723,11 @@ type BaseTenantPortalPlusHTTPClient interface {
 	// AddJoin [免鉴权] 添加租户注册信息
 	AddJoin(ctx context.Context, req *AddTenantPortalRequest, opts ...http.CallOption) (rsp *JoinPortalDetailReply, err error)
 	// ApproveCoopRelation 审批协作关系申请
-	ApproveCoopRelation(ctx context.Context, req *ApproveCoopRelationRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	ApproveCoopRelation(ctx context.Context, req *ApproveCoopRelationRequest, opts ...http.CallOption) (rsp *v11.Bool, err error)
 	// CurrentSite [免鉴权] 按已绑定的默认域名初始化并读取员工站点公开品牌
 	CurrentSite(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *SitePublicReply, err error)
 	// DelJoin [免鉴权] 按 ID 集合归档删除本人申请，返回实际删除数
-	DelJoin(ctx context.Context, req *MultiJoinRequest, opts ...http.CallOption) (rsp *v1.BigNum, err error)
+	DelJoin(ctx context.Context, req *MultiJoinRequest, opts ...http.CallOption) (rsp *v11.BigNum, err error)
 	// DetailJoin [免鉴权] 获取租户注册信息
 	DetailJoin(ctx context.Context, req *OneJoinRequest, opts ...http.CallOption) (rsp *JoinPortalDetailReply, err error)
 	// DetailMyCoopRelationApproval 查看分配给当前租户的审批详情和所属侧审批链
@@ -726,7 +750,7 @@ type BaseTenantPortalPlusHTTPClient interface {
 	// GetChildrenTenants [免权限] 查询下级租户 （上级租户默认拥有所有租户的权限）
 	GetChildrenTenants(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *QueryTenantRangeResponse, err error)
 	// GetKindsMap [免权限] 获取租户类型
-	GetKindsMap(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.StrMap, err error)
+	GetKindsMap(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v11.StrMap, err error)
 	// GetMyDirectParentTenants [免权限] 查询我的直接上级单位
 	GetMyDirectParentTenants(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *TenantRelationBriefMultiReply, err error)
 	// GetPartnerTenants 查询协作租户 （可选参数 action 当 action 不为空时，进一步判断具体的权限)
@@ -738,7 +762,7 @@ type BaseTenantPortalPlusHTTPClient interface {
 	// GetTenantInfo [免权限] 获取当前租户的普通资料，联系方式只返回掩码。
 	GetTenantInfo(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *TenantPortalDetailReply, err error)
 	// InitiateCoopRelation 发起建立或解除协作关系申请
-	InitiateCoopRelation(ctx context.Context, req *InitiateCoopRelationRequest, opts ...http.CallOption) (rsp *v1.Str, err error)
+	InitiateCoopRelation(ctx context.Context, req *InitiateCoopRelationRequest, opts ...http.CallOption) (rsp *v11.Str, err error)
 	// ListCrossTenant 获取跨租户租户列表
 	ListCrossTenant(ctx context.Context, req *ListCrossTenantPortalRequest, opts ...http.CallOption) (rsp *TenantCrossListReply, err error)
 	// ListJoin [免鉴权] 获取租户注册列表
@@ -753,8 +777,10 @@ type BaseTenantPortalPlusHTTPClient interface {
 	ReadTenantContact(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *TenantContactReply, err error)
 	// SearchTenants [免鉴权] 登录前按名称查找允许发现的租户。
 	SearchTenants(ctx context.Context, req *SearchTenantsRequest, opts ...http.CallOption) (rsp *SearchTenantsReply, err error)
+	// UploadCredential 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+	UploadCredential(ctx context.Context, req *v1.GetUploadCredentialByMicroRequest, opts ...http.CallOption) (rsp *v1.GetUploadCredentialReply, err error)
 	// WithdrawCoopRelation 撤回协作关系申请
-	WithdrawCoopRelation(ctx context.Context, req *WithdrawCoopRelationRequest, opts ...http.CallOption) (rsp *v1.Bool, err error)
+	WithdrawCoopRelation(ctx context.Context, req *WithdrawCoopRelationRequest, opts ...http.CallOption) (rsp *v11.Bool, err error)
 }
 
 type BaseTenantPortalPlusHTTPClientImpl struct {
@@ -784,8 +810,8 @@ func (c *BaseTenantPortalPlusHTTPClientImpl) AddJoin(ctx context.Context, in *Ad
 }
 
 // ApproveCoopRelation 审批协作关系申请
-func (c *BaseTenantPortalPlusHTTPClientImpl) ApproveCoopRelation(ctx context.Context, in *ApproveCoopRelationRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
+func (c *BaseTenantPortalPlusHTTPClientImpl) ApproveCoopRelation(ctx context.Context, in *ApproveCoopRelationRequest, opts ...http.CallOption) (*v11.Bool, error) {
+	var out v11.Bool
 	pattern := "/api/base/tenant/portal/coop/relation/request/approve"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
@@ -819,8 +845,8 @@ func (c *BaseTenantPortalPlusHTTPClientImpl) CurrentSite(ctx context.Context, in
 }
 
 // DelJoin [免鉴权] 按 ID 集合归档删除本人申请，返回实际删除数
-func (c *BaseTenantPortalPlusHTTPClientImpl) DelJoin(ctx context.Context, in *MultiJoinRequest, opts ...http.CallOption) (*v1.BigNum, error) {
-	var out v1.BigNum
+func (c *BaseTenantPortalPlusHTTPClientImpl) DelJoin(ctx context.Context, in *MultiJoinRequest, opts ...http.CallOption) (*v11.BigNum, error) {
+	var out v11.BigNum
 	pattern := "/api/base/tenant/portal/tenant/join/del"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
@@ -1011,8 +1037,8 @@ func (c *BaseTenantPortalPlusHTTPClientImpl) GetChildrenTenants(ctx context.Cont
 }
 
 // GetKindsMap [免权限] 获取租户类型
-func (c *BaseTenantPortalPlusHTTPClientImpl) GetKindsMap(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.StrMap, error) {
-	var out v1.StrMap
+func (c *BaseTenantPortalPlusHTTPClientImpl) GetKindsMap(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v11.StrMap, error) {
+	var out v11.StrMap
 	pattern := "/api/base/tenant/portal/kinds"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
@@ -1113,8 +1139,8 @@ func (c *BaseTenantPortalPlusHTTPClientImpl) GetTenantInfo(ctx context.Context, 
 }
 
 // InitiateCoopRelation 发起建立或解除协作关系申请
-func (c *BaseTenantPortalPlusHTTPClientImpl) InitiateCoopRelation(ctx context.Context, in *InitiateCoopRelationRequest, opts ...http.CallOption) (*v1.Str, error) {
-	var out v1.Str
+func (c *BaseTenantPortalPlusHTTPClientImpl) InitiateCoopRelation(ctx context.Context, in *InitiateCoopRelationRequest, opts ...http.CallOption) (*v11.Str, error) {
+	var out v11.Str
 	pattern := "/api/base/tenant/portal/coop/relation/request/initiate"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{
@@ -1254,9 +1280,27 @@ func (c *BaseTenantPortalPlusHTTPClientImpl) SearchTenants(ctx context.Context, 
 	return &out, nil
 }
 
+// UploadCredential 核验当前员工与目标用途后签发单个私有临时对象，保存时按原范围确认。
+func (c *BaseTenantPortalPlusHTTPClientImpl) UploadCredential(ctx context.Context, in *v1.GetUploadCredentialByMicroRequest, opts ...http.CallOption) (*v1.GetUploadCredentialReply, error) {
+	var out v1.GetUploadCredentialReply
+	pattern := "/api/base/tenant/portal/uploadCredential"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationBaseTenantPortalPlusUploadCredential),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // WithdrawCoopRelation 撤回协作关系申请
-func (c *BaseTenantPortalPlusHTTPClientImpl) WithdrawCoopRelation(ctx context.Context, in *WithdrawCoopRelationRequest, opts ...http.CallOption) (*v1.Bool, error) {
-	var out v1.Bool
+func (c *BaseTenantPortalPlusHTTPClientImpl) WithdrawCoopRelation(ctx context.Context, in *WithdrawCoopRelationRequest, opts ...http.CallOption) (*v11.Bool, error) {
+	var out v11.Bool
 	pattern := "/api/base/tenant/portal/coop/relation/request/withdraw"
 	path := http.BuildPath(pattern, in)
 	opts = append([]http.CallOption{

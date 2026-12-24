@@ -33,8 +33,9 @@ const (
 	ServiceBaseWorkflow Service = "base-workflow"
 	// ServiceBaseAudit 基础-审计服务
 	ServiceBaseAudit Service = "base-audit"
-	// ServiceBaseRag 基础-RAG 平台服务
-	ServiceBaseRag Service = "base-rag"
+	// ServiceBaseKnowledge 基础知识库服务
+	ServiceBaseKnowledge Service = "base-knowledge"
+
 	// ServiceBaseAnalysis 基础-通用分析平台服务
 	ServiceBaseAnalysis Service = "base-analysis"
 	// ServiceBaseSubscription 基础-订阅与权益服务
@@ -121,7 +122,7 @@ func ServiceValues() []string {
 		string(ServiceBaseCRDT),
 		string(ServiceBaseWorkflow),
 		string(ServiceBaseAudit),
-		string(ServiceBaseRag),
+		string(ServiceBaseKnowledge),
 		string(ServiceBaseAnalysis),
 		string(ServiceBaseSubscription),
 		string(ServiceBaseArtifact),
@@ -175,7 +176,7 @@ func ServiceLabels() map[string]string {
 		"base-rtc":          "base-rtc",
 		"base-workflow":     "base-workflow",
 		"base-audit":        "base-audit",
-		"base-rag":          "base-rag",
+		"base-knowledge":    "base-knowledge",
 		"base-analysis":     "base-analysis",
 		"base-subscription": "base-subscription",
 		"base-artifact":     "base-artifact",

@@ -25,8 +25,9 @@ var File_shared_studio_v1_plus_service_proto protoreflect.FileDescriptor
 
 const file_shared_studio_v1_plus_service_proto_rawDesc = "" +
 	"\n" +
-	"#shared/studio/v1/plus_service.proto\x12\x11api.shared.studio\x1a\x1cgoogle/api/annotations.proto\x1a#shared/studio/v1/plus_message.proto2\xad\x1e\n" +
-	"\x16SharedStudioManagePlus\x12\x86\x01\n" +
+	"#shared/studio/v1/plus_service.proto\x12\x11api.shared.studio\x1a\x1cgoogle/api/annotations.proto\x1a#shared/studio/v1/plus_message.proto2\x88\x1f\n" +
+	"\x16SharedStudioManagePlus\x12Y\n" +
+	"\vFetchSource\x12%.api.shared.studio.FetchSourceRequest\x1a#.api.shared.studio.FetchSourceReply\x12\x86\x01\n" +
 	"\x12ListManagedStudios\x12\x1f.api.shared.studio.StudioFilter\x1a\x1d.api.shared.studio.StudioPage\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/shared/studio/manage/studio/list\x12\x86\x01\n" +
 	"\x13DetailManagedStudio\x12\x1c.api.shared.studio.StudioKey\x1a\x1d.api.shared.studio.StudioView\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/shared/studio/manage/studio/detail\x12\x89\x01\n" +
 	"\x12ListProfileHistory\x12\x1f.api.shared.studio.StudioFilter\x1a\x1d.api.shared.studio.StudioPage\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/shared/studio/manage/studio/history\x12\x87\x01\n" +
@@ -60,93 +61,97 @@ const file_shared_studio_v1_plus_service_proto_rawDesc = "" +
 	"\x11api.shared.studioP\x01Z7github.com/zhixingdx/public/api/shared/studio/v1;studiob\x06proto3"
 
 var file_shared_studio_v1_plus_service_proto_goTypes = []any{
-	(*StudioFilter)(nil),  // 0: api.shared.studio.StudioFilter
-	(*StudioKey)(nil),     // 1: api.shared.studio.StudioKey
-	(*DraftInput)(nil),    // 2: api.shared.studio.DraftInput
-	(*ChangeInput)(nil),   // 3: api.shared.studio.ChangeInput
-	(*ChangeKey)(nil),     // 4: api.shared.studio.ChangeKey
-	(*Restriction)(nil),   // 5: api.shared.studio.Restriction
-	(*AdminInput)(nil),    // 6: api.shared.studio.AdminInput
-	(*BindingView)(nil),   // 7: api.shared.studio.BindingView
-	(*ItemKey)(nil),       // 8: api.shared.studio.ItemKey
-	(*ItemFilter)(nil),    // 9: api.shared.studio.ItemFilter
-	(*ColumnView)(nil),    // 10: api.shared.studio.ColumnView
-	(*ColumnMove)(nil),    // 11: api.shared.studio.ColumnMove
-	(*UploadRequest)(nil), // 12: api.shared.studio.UploadRequest
-	(*UploadBatch)(nil),   // 13: api.shared.studio.UploadBatch
-	(*ResourceView)(nil),  // 14: api.shared.studio.ResourceView
-	(*FileAccess)(nil),    // 15: api.shared.studio.FileAccess
-	(*RunInput)(nil),      // 16: api.shared.studio.RunInput
-	(*StudioPage)(nil),    // 17: api.shared.studio.StudioPage
-	(*StudioView)(nil),    // 18: api.shared.studio.StudioView
-	(*StudioResult)(nil),  // 19: api.shared.studio.StudioResult
-	(*ChangeReceipt)(nil), // 20: api.shared.studio.ChangeReceipt
-	(*BindingPage)(nil),   // 21: api.shared.studio.BindingPage
-	(*ColumnPage)(nil),    // 22: api.shared.studio.ColumnPage
-	(*UploadTicket)(nil),  // 23: api.shared.studio.UploadTicket
-	(*ResourcePage)(nil),  // 24: api.shared.studio.ResourcePage
-	(*FileTicket)(nil),    // 25: api.shared.studio.FileTicket
-	(*RunReply)(nil),      // 26: api.shared.studio.RunReply
+	(*FetchSourceRequest)(nil), // 0: api.shared.studio.FetchSourceRequest
+	(*StudioFilter)(nil),       // 1: api.shared.studio.StudioFilter
+	(*StudioKey)(nil),          // 2: api.shared.studio.StudioKey
+	(*DraftInput)(nil),         // 3: api.shared.studio.DraftInput
+	(*ChangeInput)(nil),        // 4: api.shared.studio.ChangeInput
+	(*ChangeKey)(nil),          // 5: api.shared.studio.ChangeKey
+	(*Restriction)(nil),        // 6: api.shared.studio.Restriction
+	(*AdminInput)(nil),         // 7: api.shared.studio.AdminInput
+	(*BindingView)(nil),        // 8: api.shared.studio.BindingView
+	(*ItemKey)(nil),            // 9: api.shared.studio.ItemKey
+	(*ItemFilter)(nil),         // 10: api.shared.studio.ItemFilter
+	(*ColumnView)(nil),         // 11: api.shared.studio.ColumnView
+	(*ColumnMove)(nil),         // 12: api.shared.studio.ColumnMove
+	(*UploadRequest)(nil),      // 13: api.shared.studio.UploadRequest
+	(*UploadBatch)(nil),        // 14: api.shared.studio.UploadBatch
+	(*ResourceView)(nil),       // 15: api.shared.studio.ResourceView
+	(*FileAccess)(nil),         // 16: api.shared.studio.FileAccess
+	(*RunInput)(nil),           // 17: api.shared.studio.RunInput
+	(*FetchSourceReply)(nil),   // 18: api.shared.studio.FetchSourceReply
+	(*StudioPage)(nil),         // 19: api.shared.studio.StudioPage
+	(*StudioView)(nil),         // 20: api.shared.studio.StudioView
+	(*StudioResult)(nil),       // 21: api.shared.studio.StudioResult
+	(*ChangeReceipt)(nil),      // 22: api.shared.studio.ChangeReceipt
+	(*BindingPage)(nil),        // 23: api.shared.studio.BindingPage
+	(*ColumnPage)(nil),         // 24: api.shared.studio.ColumnPage
+	(*UploadTicket)(nil),       // 25: api.shared.studio.UploadTicket
+	(*ResourcePage)(nil),       // 26: api.shared.studio.ResourcePage
+	(*FileTicket)(nil),         // 27: api.shared.studio.FileTicket
+	(*RunReply)(nil),           // 28: api.shared.studio.RunReply
 }
 var file_shared_studio_v1_plus_service_proto_depIdxs = []int32{
-	0,  // 0: api.shared.studio.SharedStudioManagePlus.ListManagedStudios:input_type -> api.shared.studio.StudioFilter
-	1,  // 1: api.shared.studio.SharedStudioManagePlus.DetailManagedStudio:input_type -> api.shared.studio.StudioKey
-	0,  // 2: api.shared.studio.SharedStudioManagePlus.ListProfileHistory:input_type -> api.shared.studio.StudioFilter
-	2,  // 3: api.shared.studio.SharedStudioManagePlus.SaveStudioDraft:input_type -> api.shared.studio.DraftInput
-	2,  // 4: api.shared.studio.SharedStudioManagePlus.DiscardStudioDraft:input_type -> api.shared.studio.DraftInput
-	3,  // 5: api.shared.studio.SharedStudioManagePlus.SubmitStudioChange:input_type -> api.shared.studio.ChangeInput
-	4,  // 6: api.shared.studio.SharedStudioManagePlus.GetMyStudioChange:input_type -> api.shared.studio.ChangeKey
-	4,  // 7: api.shared.studio.SharedStudioManagePlus.WithdrawMyStudioChange:input_type -> api.shared.studio.ChangeKey
-	5,  // 8: api.shared.studio.SharedStudioManagePlus.RestrictStudio:input_type -> api.shared.studio.Restriction
-	1,  // 9: api.shared.studio.SharedStudioManagePlus.DeleteEmptyStudio:input_type -> api.shared.studio.StudioKey
-	6,  // 10: api.shared.studio.SharedStudioManagePlus.BindAdmin:input_type -> api.shared.studio.AdminInput
-	6,  // 11: api.shared.studio.SharedStudioManagePlus.UnbindAdmin:input_type -> api.shared.studio.AdminInput
-	7,  // 12: api.shared.studio.SharedStudioManagePlus.BindAgent:input_type -> api.shared.studio.BindingView
-	8,  // 13: api.shared.studio.SharedStudioManagePlus.UnbindAgent:input_type -> api.shared.studio.ItemKey
-	8,  // 14: api.shared.studio.SharedStudioManagePlus.SetPrimaryAgent:input_type -> api.shared.studio.ItemKey
-	9,  // 15: api.shared.studio.SharedStudioManagePlus.ListManagedBindings:input_type -> api.shared.studio.ItemFilter
-	10, // 16: api.shared.studio.SharedStudioManagePlus.SaveColumn:input_type -> api.shared.studio.ColumnView
-	8,  // 17: api.shared.studio.SharedStudioManagePlus.RemoveColumn:input_type -> api.shared.studio.ItemKey
-	11, // 18: api.shared.studio.SharedStudioManagePlus.MoveColumn:input_type -> api.shared.studio.ColumnMove
-	9,  // 19: api.shared.studio.SharedStudioManagePlus.ListManagedColumns:input_type -> api.shared.studio.ItemFilter
-	12, // 20: api.shared.studio.SharedStudioManagePlus.PrepareResourceUpload:input_type -> api.shared.studio.UploadRequest
-	13, // 21: api.shared.studio.SharedStudioManagePlus.BatchUploadResources:input_type -> api.shared.studio.UploadBatch
-	8,  // 22: api.shared.studio.SharedStudioManagePlus.RetryResource:input_type -> api.shared.studio.ItemKey
-	9,  // 23: api.shared.studio.SharedStudioManagePlus.ListManagedResources:input_type -> api.shared.studio.ItemFilter
-	14, // 24: api.shared.studio.SharedStudioManagePlus.SaveResource:input_type -> api.shared.studio.ResourceView
-	8,  // 25: api.shared.studio.SharedStudioManagePlus.RemoveResource:input_type -> api.shared.studio.ItemKey
-	15, // 26: api.shared.studio.SharedStudioManagePlus.AccessResource:input_type -> api.shared.studio.FileAccess
-	16, // 27: api.shared.studio.SharedStudioManagePlus.AskStudio:input_type -> api.shared.studio.RunInput
-	17, // 28: api.shared.studio.SharedStudioManagePlus.ListManagedStudios:output_type -> api.shared.studio.StudioPage
-	18, // 29: api.shared.studio.SharedStudioManagePlus.DetailManagedStudio:output_type -> api.shared.studio.StudioView
-	17, // 30: api.shared.studio.SharedStudioManagePlus.ListProfileHistory:output_type -> api.shared.studio.StudioPage
-	18, // 31: api.shared.studio.SharedStudioManagePlus.SaveStudioDraft:output_type -> api.shared.studio.StudioView
-	19, // 32: api.shared.studio.SharedStudioManagePlus.DiscardStudioDraft:output_type -> api.shared.studio.StudioResult
-	20, // 33: api.shared.studio.SharedStudioManagePlus.SubmitStudioChange:output_type -> api.shared.studio.ChangeReceipt
-	20, // 34: api.shared.studio.SharedStudioManagePlus.GetMyStudioChange:output_type -> api.shared.studio.ChangeReceipt
-	20, // 35: api.shared.studio.SharedStudioManagePlus.WithdrawMyStudioChange:output_type -> api.shared.studio.ChangeReceipt
-	19, // 36: api.shared.studio.SharedStudioManagePlus.RestrictStudio:output_type -> api.shared.studio.StudioResult
-	19, // 37: api.shared.studio.SharedStudioManagePlus.DeleteEmptyStudio:output_type -> api.shared.studio.StudioResult
-	19, // 38: api.shared.studio.SharedStudioManagePlus.BindAdmin:output_type -> api.shared.studio.StudioResult
-	19, // 39: api.shared.studio.SharedStudioManagePlus.UnbindAdmin:output_type -> api.shared.studio.StudioResult
-	7,  // 40: api.shared.studio.SharedStudioManagePlus.BindAgent:output_type -> api.shared.studio.BindingView
-	19, // 41: api.shared.studio.SharedStudioManagePlus.UnbindAgent:output_type -> api.shared.studio.StudioResult
-	19, // 42: api.shared.studio.SharedStudioManagePlus.SetPrimaryAgent:output_type -> api.shared.studio.StudioResult
-	21, // 43: api.shared.studio.SharedStudioManagePlus.ListManagedBindings:output_type -> api.shared.studio.BindingPage
-	10, // 44: api.shared.studio.SharedStudioManagePlus.SaveColumn:output_type -> api.shared.studio.ColumnView
-	19, // 45: api.shared.studio.SharedStudioManagePlus.RemoveColumn:output_type -> api.shared.studio.StudioResult
-	19, // 46: api.shared.studio.SharedStudioManagePlus.MoveColumn:output_type -> api.shared.studio.StudioResult
-	22, // 47: api.shared.studio.SharedStudioManagePlus.ListManagedColumns:output_type -> api.shared.studio.ColumnPage
-	23, // 48: api.shared.studio.SharedStudioManagePlus.PrepareResourceUpload:output_type -> api.shared.studio.UploadTicket
-	24, // 49: api.shared.studio.SharedStudioManagePlus.BatchUploadResources:output_type -> api.shared.studio.ResourcePage
-	14, // 50: api.shared.studio.SharedStudioManagePlus.RetryResource:output_type -> api.shared.studio.ResourceView
-	24, // 51: api.shared.studio.SharedStudioManagePlus.ListManagedResources:output_type -> api.shared.studio.ResourcePage
-	14, // 52: api.shared.studio.SharedStudioManagePlus.SaveResource:output_type -> api.shared.studio.ResourceView
-	19, // 53: api.shared.studio.SharedStudioManagePlus.RemoveResource:output_type -> api.shared.studio.StudioResult
-	25, // 54: api.shared.studio.SharedStudioManagePlus.AccessResource:output_type -> api.shared.studio.FileTicket
-	26, // 55: api.shared.studio.SharedStudioManagePlus.AskStudio:output_type -> api.shared.studio.RunReply
-	28, // [28:56] is the sub-list for method output_type
-	0,  // [0:28] is the sub-list for method input_type
+	0,  // 0: api.shared.studio.SharedStudioManagePlus.FetchSource:input_type -> api.shared.studio.FetchSourceRequest
+	1,  // 1: api.shared.studio.SharedStudioManagePlus.ListManagedStudios:input_type -> api.shared.studio.StudioFilter
+	2,  // 2: api.shared.studio.SharedStudioManagePlus.DetailManagedStudio:input_type -> api.shared.studio.StudioKey
+	1,  // 3: api.shared.studio.SharedStudioManagePlus.ListProfileHistory:input_type -> api.shared.studio.StudioFilter
+	3,  // 4: api.shared.studio.SharedStudioManagePlus.SaveStudioDraft:input_type -> api.shared.studio.DraftInput
+	3,  // 5: api.shared.studio.SharedStudioManagePlus.DiscardStudioDraft:input_type -> api.shared.studio.DraftInput
+	4,  // 6: api.shared.studio.SharedStudioManagePlus.SubmitStudioChange:input_type -> api.shared.studio.ChangeInput
+	5,  // 7: api.shared.studio.SharedStudioManagePlus.GetMyStudioChange:input_type -> api.shared.studio.ChangeKey
+	5,  // 8: api.shared.studio.SharedStudioManagePlus.WithdrawMyStudioChange:input_type -> api.shared.studio.ChangeKey
+	6,  // 9: api.shared.studio.SharedStudioManagePlus.RestrictStudio:input_type -> api.shared.studio.Restriction
+	2,  // 10: api.shared.studio.SharedStudioManagePlus.DeleteEmptyStudio:input_type -> api.shared.studio.StudioKey
+	7,  // 11: api.shared.studio.SharedStudioManagePlus.BindAdmin:input_type -> api.shared.studio.AdminInput
+	7,  // 12: api.shared.studio.SharedStudioManagePlus.UnbindAdmin:input_type -> api.shared.studio.AdminInput
+	8,  // 13: api.shared.studio.SharedStudioManagePlus.BindAgent:input_type -> api.shared.studio.BindingView
+	9,  // 14: api.shared.studio.SharedStudioManagePlus.UnbindAgent:input_type -> api.shared.studio.ItemKey
+	9,  // 15: api.shared.studio.SharedStudioManagePlus.SetPrimaryAgent:input_type -> api.shared.studio.ItemKey
+	10, // 16: api.shared.studio.SharedStudioManagePlus.ListManagedBindings:input_type -> api.shared.studio.ItemFilter
+	11, // 17: api.shared.studio.SharedStudioManagePlus.SaveColumn:input_type -> api.shared.studio.ColumnView
+	9,  // 18: api.shared.studio.SharedStudioManagePlus.RemoveColumn:input_type -> api.shared.studio.ItemKey
+	12, // 19: api.shared.studio.SharedStudioManagePlus.MoveColumn:input_type -> api.shared.studio.ColumnMove
+	10, // 20: api.shared.studio.SharedStudioManagePlus.ListManagedColumns:input_type -> api.shared.studio.ItemFilter
+	13, // 21: api.shared.studio.SharedStudioManagePlus.PrepareResourceUpload:input_type -> api.shared.studio.UploadRequest
+	14, // 22: api.shared.studio.SharedStudioManagePlus.BatchUploadResources:input_type -> api.shared.studio.UploadBatch
+	9,  // 23: api.shared.studio.SharedStudioManagePlus.RetryResource:input_type -> api.shared.studio.ItemKey
+	10, // 24: api.shared.studio.SharedStudioManagePlus.ListManagedResources:input_type -> api.shared.studio.ItemFilter
+	15, // 25: api.shared.studio.SharedStudioManagePlus.SaveResource:input_type -> api.shared.studio.ResourceView
+	9,  // 26: api.shared.studio.SharedStudioManagePlus.RemoveResource:input_type -> api.shared.studio.ItemKey
+	16, // 27: api.shared.studio.SharedStudioManagePlus.AccessResource:input_type -> api.shared.studio.FileAccess
+	17, // 28: api.shared.studio.SharedStudioManagePlus.AskStudio:input_type -> api.shared.studio.RunInput
+	18, // 29: api.shared.studio.SharedStudioManagePlus.FetchSource:output_type -> api.shared.studio.FetchSourceReply
+	19, // 30: api.shared.studio.SharedStudioManagePlus.ListManagedStudios:output_type -> api.shared.studio.StudioPage
+	20, // 31: api.shared.studio.SharedStudioManagePlus.DetailManagedStudio:output_type -> api.shared.studio.StudioView
+	19, // 32: api.shared.studio.SharedStudioManagePlus.ListProfileHistory:output_type -> api.shared.studio.StudioPage
+	20, // 33: api.shared.studio.SharedStudioManagePlus.SaveStudioDraft:output_type -> api.shared.studio.StudioView
+	21, // 34: api.shared.studio.SharedStudioManagePlus.DiscardStudioDraft:output_type -> api.shared.studio.StudioResult
+	22, // 35: api.shared.studio.SharedStudioManagePlus.SubmitStudioChange:output_type -> api.shared.studio.ChangeReceipt
+	22, // 36: api.shared.studio.SharedStudioManagePlus.GetMyStudioChange:output_type -> api.shared.studio.ChangeReceipt
+	22, // 37: api.shared.studio.SharedStudioManagePlus.WithdrawMyStudioChange:output_type -> api.shared.studio.ChangeReceipt
+	21, // 38: api.shared.studio.SharedStudioManagePlus.RestrictStudio:output_type -> api.shared.studio.StudioResult
+	21, // 39: api.shared.studio.SharedStudioManagePlus.DeleteEmptyStudio:output_type -> api.shared.studio.StudioResult
+	21, // 40: api.shared.studio.SharedStudioManagePlus.BindAdmin:output_type -> api.shared.studio.StudioResult
+	21, // 41: api.shared.studio.SharedStudioManagePlus.UnbindAdmin:output_type -> api.shared.studio.StudioResult
+	8,  // 42: api.shared.studio.SharedStudioManagePlus.BindAgent:output_type -> api.shared.studio.BindingView
+	21, // 43: api.shared.studio.SharedStudioManagePlus.UnbindAgent:output_type -> api.shared.studio.StudioResult
+	21, // 44: api.shared.studio.SharedStudioManagePlus.SetPrimaryAgent:output_type -> api.shared.studio.StudioResult
+	23, // 45: api.shared.studio.SharedStudioManagePlus.ListManagedBindings:output_type -> api.shared.studio.BindingPage
+	11, // 46: api.shared.studio.SharedStudioManagePlus.SaveColumn:output_type -> api.shared.studio.ColumnView
+	21, // 47: api.shared.studio.SharedStudioManagePlus.RemoveColumn:output_type -> api.shared.studio.StudioResult
+	21, // 48: api.shared.studio.SharedStudioManagePlus.MoveColumn:output_type -> api.shared.studio.StudioResult
+	24, // 49: api.shared.studio.SharedStudioManagePlus.ListManagedColumns:output_type -> api.shared.studio.ColumnPage
+	25, // 50: api.shared.studio.SharedStudioManagePlus.PrepareResourceUpload:output_type -> api.shared.studio.UploadTicket
+	26, // 51: api.shared.studio.SharedStudioManagePlus.BatchUploadResources:output_type -> api.shared.studio.ResourcePage
+	15, // 52: api.shared.studio.SharedStudioManagePlus.RetryResource:output_type -> api.shared.studio.ResourceView
+	26, // 53: api.shared.studio.SharedStudioManagePlus.ListManagedResources:output_type -> api.shared.studio.ResourcePage
+	15, // 54: api.shared.studio.SharedStudioManagePlus.SaveResource:output_type -> api.shared.studio.ResourceView
+	21, // 55: api.shared.studio.SharedStudioManagePlus.RemoveResource:output_type -> api.shared.studio.StudioResult
+	27, // 56: api.shared.studio.SharedStudioManagePlus.AccessResource:output_type -> api.shared.studio.FileTicket
+	28, // 57: api.shared.studio.SharedStudioManagePlus.AskStudio:output_type -> api.shared.studio.RunReply
+	29, // [29:58] is the sub-list for method output_type
+	0,  // [0:29] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

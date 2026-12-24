@@ -36,6 +36,17 @@ def config(docs, name):
 
 
 class MemberSiteTest(unittest.TestCase):
+    def test_ai_knowledge_routes_are_consumer_only(self):
+        manifest = yaml.safe_load((K8S / "shared/http-routes.yaml").read_text())
+        paths = manifest["ai"]["manage"]["paths"]
+        prefixes = ("doc/", "metadataSchema/", "libraryCategory/", "library/", "agent/library/")
+        consumers = [path for path in paths if path.startswith(prefixes)]
+        source = (K8S.parents[1] / "backend/api/shared/ai/v1/plus_service.proto").read_text()
+        routes = re.findall(r'post:\s*"/api/shared/ai/manage/([^"]+)"', source)
+        self.assertCountEqual(consumers, [route for route in routes if route.startswith(prefixes)])
+        self.assertCountEqual(consumers, ["library/accessible", "library/retrieve",
+                                         "agent/library/bind", "agent/library/unbind", "agent/library/list"])
+
     def test_member_site_uses_configured_directory_and_keeps_portal(self):
         frontend = {"extra": {"siteDomainSuffix": "members.example.org", "domains": {"alias.example.org": "abc"}}}
         values = {
@@ -98,7 +109,11 @@ class MemberSiteTest(unittest.TestCase):
                 clients = set(CORE) if enabled else set()
                 if commerce:
                     clients.update(("catalog", "trade", "payment", "fulfillment"))
-                expected = {}
+                # 知识服务的直接依赖与成员站和商业入口合并，保留各自的来源名单。
+                clients.update(source.removeprefix("shared-") for source in values["services"]["knowledge"]["sharedClients"])
+                storage_clients = {"shared-" + name for name, spec in SHARED.items()
+                                   if "base-static" in spec.get("dependencies", {})}
+                expected = {("base-static", 10004): storage_clients}
                 for service in clients:
                     for dep, port in SHARED[service]["dependencies"].items():
                         # 通行证是独立可选能力，本站密码登录不需要它。

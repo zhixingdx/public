@@ -2,9 +2,9 @@
 // versions:
 // - protoc-gen-go-http v3.0.0
 // - protoc             (unknown)
-// source: base/rag/v1/auto_portal_service.proto
+// source: base/knowledge/v1/auto_service.proto
 
-package rag
+package knowledge
 
 import (
 	context "context"
@@ -19,25 +19,25 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
-const OperationBaseRagPortalHealth = "/api.base.rag.BaseRagPortal/Health"
+const OperationBaseKnowledgeManageHealth = "/api.base.knowledge.BaseKnowledgeManage/Health"
 
-type BaseRagPortalHTTPServer interface {
+type BaseKnowledgeManageHTTPServer interface {
 	// Health [免鉴权] 健康检查 Health
 	Health(context.Context, *emptypb.Empty) (*v1.Bool, error)
 }
 
-func RegisterBaseRagPortalHTTPServer(s *http.Server, srv BaseRagPortalHTTPServer) {
+func RegisterBaseKnowledgeManageHTTPServer(s *http.Server, srv BaseKnowledgeManageHTTPServer) {
 	r := s.Route("/")
-	r.Handle("GET", "/api/base/rag/portal/health", _BaseRagPortal_Health0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/base/knowledge/manage/health", _BaseKnowledgeManage_Health1_HTTP_Handler(srv))
 }
 
-func _BaseRagPortal_Health0_HTTP_Handler(srv BaseRagPortalHTTPServer) func(ctx http.Context) error {
+func _BaseKnowledgeManage_Health1_HTTP_Handler(srv BaseKnowledgeManageHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in emptypb.Empty
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBaseRagPortalHealth)
+		http.SetOperation(ctx, OperationBaseKnowledgeManageHealth)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
 			return srv.Health(ctx, req.(*emptypb.Empty))
 		})
@@ -50,27 +50,27 @@ func _BaseRagPortal_Health0_HTTP_Handler(srv BaseRagPortalHTTPServer) func(ctx h
 	}
 }
 
-type BaseRagPortalHTTPClient interface {
+type BaseKnowledgeManageHTTPClient interface {
 	// Health [免鉴权] 健康检查 Health
 	Health(ctx context.Context, req *emptypb.Empty, opts ...http.CallOption) (rsp *v1.Bool, err error)
 }
 
-type BaseRagPortalHTTPClientImpl struct {
+type BaseKnowledgeManageHTTPClientImpl struct {
 	cc *http.Client
 }
 
-func NewBaseRagPortalHTTPClient(client *http.Client) BaseRagPortalHTTPClient {
-	return &BaseRagPortalHTTPClientImpl{client}
+func NewBaseKnowledgeManageHTTPClient(client *http.Client) BaseKnowledgeManageHTTPClient {
+	return &BaseKnowledgeManageHTTPClientImpl{client}
 }
 
 // Health [免鉴权] 健康检查 Health
-func (c *BaseRagPortalHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
+func (c *BaseKnowledgeManageHTTPClientImpl) Health(ctx context.Context, in *emptypb.Empty, opts ...http.CallOption) (*v1.Bool, error) {
 	var out v1.Bool
-	pattern := "/api/base/rag/portal/health"
+	pattern := "/api/base/knowledge/manage/health"
 	path := http.BuildPath(pattern, in, http.WithQueryParams())
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
-		http.Operation(OperationBaseRagPortalHealth),
+		http.Operation(OperationBaseKnowledgeManageHealth),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)

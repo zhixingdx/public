@@ -2206,8 +2206,11 @@ func (x *UpdateMyIdentityRequest) GetExtra() *structpb.Struct {
 
 // AvatarUploadCredentialRequest 申请本人头像上传凭证。
 type AvatarUploadCredentialRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Filename      string                 `protobuf:"bytes,1,opt,name=filename,proto3" json:"filename,omitempty"`
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	Filename string                 `protobuf:"bytes,1,opt,name=filename,proto3" json:"filename,omitempty"`
+	Type     string                 `protobuf:"bytes,2,opt,name=type,proto3" json:"type,omitempty"`
+	// 本次直传的精确字节数，服务端签发时固定。
+	SizeBytes     int64 `protobuf:"varint,3,opt,name=sizeBytes,proto3" json:"sizeBytes,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2247,6 +2250,20 @@ func (x *AvatarUploadCredentialRequest) GetFilename() string {
 		return x.Filename
 	}
 	return ""
+}
+
+func (x *AvatarUploadCredentialRequest) GetType() string {
+	if x != nil {
+		return x.Type
+	}
+	return ""
+}
+
+func (x *AvatarUploadCredentialRequest) GetSizeBytes() int64 {
+	if x != nil {
+		return x.SizeBytes
+	}
+	return 0
 }
 
 // AvatarUploadCredentialReply 返回对象存储直传与预览地址。
@@ -3733,10 +3750,12 @@ const file_shared_member_v1_plus_message_proto_rawDesc = "" +
 	"\x05extra\x18\x05 \x01(\v2\x17.google.protobuf.StructR\x05extraB\v\n" +
 	"\t_nicknameB\t\n" +
 	"\a_avatarB\x06\n" +
-	"\x04_bio\"G\n" +
+	"\x04_bio\"\x8d\x01\n" +
 	"\x1dAvatarUploadCredentialRequest\x12&\n" +
 	"\bfilename\x18\x01 \x01(\tB\n" +
-	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\bfilename\"\x84\x02\n" +
+	"\xbaH\ar\x05\x10\x01\x18\xff\x01R\bfilename\x12\x1d\n" +
+	"\x04type\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18\x7fR\x04type\x12%\n" +
+	"\tsizeBytes\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\tsizeBytes\"\x84\x02\n" +
 	"\x1bAvatarUploadCredentialReply\x12\x1c\n" +
 	"\tuploadURL\x18\x01 \x01(\tR\tuploadURL\x12\x1c\n" +
 	"\taccessURL\x18\x02 \x01(\tR\taccessURL\x12\x16\n" +

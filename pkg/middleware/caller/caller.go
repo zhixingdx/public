@@ -61,7 +61,7 @@ func WithSPIFFEIdentities(identities map[string]string) Option {
 	}
 }
 
-// FromContext 返回当前上下文已通过校验的调用方标识（如 "base-rag" 或带配置子域的 "base-static:public"）。
+// FromContext 返回当前上下文已通过校验的调用方标识（如 "base-knowledge" 或带配置子域的 "base-static:public"）。
 func FromContext(ctx context.Context) (string, bool) {
 	if ctx == nil {
 		return "", false

@@ -19,6 +19,7 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	SharedStudioManagePlus_FetchSource_FullMethodName            = "/api.shared.studio.SharedStudioManagePlus/FetchSource"
 	SharedStudioManagePlus_ListManagedStudios_FullMethodName     = "/api.shared.studio.SharedStudioManagePlus/ListManagedStudios"
 	SharedStudioManagePlus_DetailManagedStudio_FullMethodName    = "/api.shared.studio.SharedStudioManagePlus/DetailManagedStudio"
 	SharedStudioManagePlus_ListProfileHistory_FullMethodName     = "/api.shared.studio.SharedStudioManagePlus/ListProfileHistory"
@@ -53,6 +54,8 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type SharedStudioManagePlusClient interface {
+	// 仅内网 mTLS，base-knowledge 按当前有效的业务资料修订签发短期取件凭据。
+	FetchSource(ctx context.Context, in *FetchSourceRequest, opts ...grpc.CallOption) (*FetchSourceReply, error)
 	// 查看治理工作室
 	ListManagedStudios(ctx context.Context, in *StudioFilter, opts ...grpc.CallOption) (*StudioPage, error)
 	// 查看工作室及实时配置
@@ -97,7 +100,7 @@ type SharedStudioManagePlusClient interface {
 	PrepareResourceUpload(ctx context.Context, in *UploadRequest, opts ...grpc.CallOption) (*UploadTicket, error)
 	// 批量确认上传并处理资料
 	BatchUploadResources(ctx context.Context, in *UploadBatch, opts ...grpc.CallOption) (*ResourcePage, error)
-	// 重试资料索引
+	// 重试失败资料，或按显式命令重建同一修订的已就绪资料
 	RetryResource(ctx context.Context, in *ItemKey, opts ...grpc.CallOption) (*ResourceView, error)
 	// 查看资料处理状态
 	ListManagedResources(ctx context.Context, in *ItemFilter, opts ...grpc.CallOption) (*ResourcePage, error)
@@ -117,6 +120,16 @@ type sharedStudioManagePlusClient struct {
 
 func NewSharedStudioManagePlusClient(cc grpc.ClientConnInterface) SharedStudioManagePlusClient {
 	return &sharedStudioManagePlusClient{cc}
+}
+
+func (c *sharedStudioManagePlusClient) FetchSource(ctx context.Context, in *FetchSourceRequest, opts ...grpc.CallOption) (*FetchSourceReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(FetchSourceReply)
+	err := c.cc.Invoke(ctx, SharedStudioManagePlus_FetchSource_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *sharedStudioManagePlusClient) ListManagedStudios(ctx context.Context, in *StudioFilter, opts ...grpc.CallOption) (*StudioPage, error) {
@@ -403,6 +416,8 @@ func (c *sharedStudioManagePlusClient) AskStudio(ctx context.Context, in *RunInp
 // All implementations must embed UnimplementedSharedStudioManagePlusServer
 // for forward compatibility.
 type SharedStudioManagePlusServer interface {
+	// 仅内网 mTLS，base-knowledge 按当前有效的业务资料修订签发短期取件凭据。
+	FetchSource(context.Context, *FetchSourceRequest) (*FetchSourceReply, error)
 	// 查看治理工作室
 	ListManagedStudios(context.Context, *StudioFilter) (*StudioPage, error)
 	// 查看工作室及实时配置
@@ -447,7 +462,7 @@ type SharedStudioManagePlusServer interface {
 	PrepareResourceUpload(context.Context, *UploadRequest) (*UploadTicket, error)
 	// 批量确认上传并处理资料
 	BatchUploadResources(context.Context, *UploadBatch) (*ResourcePage, error)
-	// 重试资料索引
+	// 重试失败资料，或按显式命令重建同一修订的已就绪资料
 	RetryResource(context.Context, *ItemKey) (*ResourceView, error)
 	// 查看资料处理状态
 	ListManagedResources(context.Context, *ItemFilter) (*ResourcePage, error)
@@ -469,6 +484,9 @@ type SharedStudioManagePlusServer interface {
 // pointer dereference when methods are called.
 type UnimplementedSharedStudioManagePlusServer struct{}
 
+func (UnimplementedSharedStudioManagePlusServer) FetchSource(context.Context, *FetchSourceRequest) (*FetchSourceReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method FetchSource not implemented")
+}
 func (UnimplementedSharedStudioManagePlusServer) ListManagedStudios(context.Context, *StudioFilter) (*StudioPage, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListManagedStudios not implemented")
 }
@@ -573,6 +591,24 @@ func RegisterSharedStudioManagePlusServer(s grpc.ServiceRegistrar, srv SharedStu
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&SharedStudioManagePlus_ServiceDesc, srv)
+}
+
+func _SharedStudioManagePlus_FetchSource_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(FetchSourceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(SharedStudioManagePlusServer).FetchSource(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: SharedStudioManagePlus_FetchSource_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(SharedStudioManagePlusServer).FetchSource(ctx, req.(*FetchSourceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _SharedStudioManagePlus_ListManagedStudios_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -1086,6 +1122,10 @@ var SharedStudioManagePlus_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "api.shared.studio.SharedStudioManagePlus",
 	HandlerType: (*SharedStudioManagePlusServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "FetchSource",
+			Handler:    _SharedStudioManagePlus_FetchSource_Handler,
+		},
 		{
 			MethodName: "ListManagedStudios",
 			Handler:    _SharedStudioManagePlus_ListManagedStudios_Handler,

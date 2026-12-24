@@ -57,6 +57,17 @@ JWT 模式将 `verifier.pem` 放入各调用服务已有的运行 Secret，Chart
 
 AI 需使用支持双监听器的镜像和同环境的 shared-member。公共模型配置放在 shared-ai-runtime Secret 的 config.yaml 下的 `extra.publicModels`，不要写进 ConfigMap。员工卡片默认指向内网 Manage。成员卡片使用托管网关的 `portalHost`，未配置时指向内网 Portal。使用其他网关时分别设置 `services.ai.config.extra.publicBaseURL` 和 `memberBaseURL`。
 
+## AI 入站
+
+启用 AI 后，`shared-ai-ingress` 只允许以下入站。检查 CNI 支持 NetworkPolicy，并核对叠加规则，避免其他策略扩大准入。节点上的 TCP 探针和 AI 主动向 OTLP 推送指标无需额外 Pod 来源。
+
+| TCP 端口 | 允许的来源 |
+| --- | --- |
+| 11105、12105 | `gateway.namespace` 中符合 `gateway.podLabels` 的网关 Pod。默认命名空间为 `gateway`，标签为 `app.kubernetes.io/name=apisix` 和 `app.kubernetes.io/instance=gateway`。使用外部网关时即使 `gateway.managed: false` 也要填实际值。 |
+| 10105 | 本次 Shared 命名空间内，`app.kubernetes.io/name` 为 `shared-facility`、`shared-studio`、`shared-operations`、`shared-project` 或 `shared-assessment` 的 Pod。跨命名空间调用需独立配置限定来源的策略。 |
+
+网络准入后，分别按实际授权核对 `extra.tokenIssuers`、`extra.boundCallers` 和 `extra.executionCallers`。默认受信内网模式依赖调用方申明身份，应限制创建工作负载、修改标签及策略的权限。各调用方需要独立验证身份时，在 AI 及其所有客户端同时配置双向 TLS，核对证书 URI 与服务名。AI 到知识服务的 `extra.knowledgeTLS` 只用于该下游，不能用于验证 AI 的入站调用方。另需核对[知识服务入站](../base/README.md#知识服务入站)。
+
 ## 独立成员站
 
 在 [Base](../base/README.md#独立站点与成员服务入站) 启用 `memberSite.enabled`，核对 `sharedNamespace` 和已授权的服务。Shared 使用现有 `services.frontend.config.extra.siteDomainSuffix`，填入小写 DNS 后缀，省略协议、端口和租户标签。以下片段叠加到已配置本环境镜像、数据库、Redis 和 Secret 的 values。
@@ -80,6 +91,7 @@ Chart 向 `shared-frontend` 注入 `base-tenant.<baseNamespace>.svc.<clusterDoma
 
 | 服务 | 额外安装条件 |
 | --- | --- |
+| 员工和成员文件 | 启用对应的业务服务与 Base Static，使用 `storagePrefixes` 追加受信存储前缀。跨命名空间访问 `base-static:10004` 的名单见 [Base 清单](../base/catalog.yaml)。确保 `sharedNamespace` 和实际 Shared 命名空间一致。 |
 | frontend、member | Base 的成员站规则覆盖基本依赖。前端服务签发私有媒体时另配 base-static 和文件前缀，通行证绑定另配 base-user。员工站与成员站分别核对身份来源 |
 | catalog、trade | [交易入站策略](#交易入站策略)、目录和交易完整链路。成员访问限本站商品及本人订单，不接入订阅购买与支付财务接口 |
 | calendar、task、approval | 需要租户目录。任务和审批另需 IM 和工作流，审批还需静态服务。按业务配置来源及成员校验授权 |

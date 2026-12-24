@@ -99,6 +99,5 @@ breaking:
     MESSAGE_NO_DELETE:
       - base/analysis/v1/plus_message.proto
       - base/artifact/v1/plus_message.proto
-      - base/rag/v1/plus_message.proto
     FIELD_NO_DELETE:
       - config/config.proto
